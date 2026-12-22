@@ -1,0 +1,82 @@
+"""Slips in the shape of a lesson are named with their line and a way to fix them."""
+
+import pytest
+
+
+def only(problems):
+    assert len(problems) == 1, "\n".join(map(str, problems))
+    return problems[0]
+
+
+def test_the_made_up_lesson_has_no_problems(small):
+    assert [str(p) for p in small.problems()] == []
+
+
+def test_a_misspelt_field_gets_a_suggestion_and_its_line(small):
+    exercise = small.exercise("how-far")
+    exercise["anwser"] = exercise.pop("answer")
+    problems = small.problems("error")
+    messages = {p.rule: p for p in problems}
+    assert set(messages) == {"format/unknown-field", "format/missing"}
+    assert "answer" in messages["format/unknown-field"].message
+    line = (small.lesson_dir / "lesson.yaml").read_text().splitlines()[messages["format/unknown-field"].line - 1]
+    assert "anwser" in line
+
+
+def test_an_unknown_exercise_type_lists_the_known_ones(small):
+    small.exercise("how-far")["type"] = "numeric"
+    problem = only(small.problems("error"))
+    assert problem.rule == "format/type"
+    assert "number" in problem.message and "explore" in problem.message
+
+
+def test_a_number_where_text_belongs(small):
+    small.exercise("which-first")["options"][0]["text"] = 42
+    problem = only(small.problems("error"))
+    assert problem.rule == "format/text"
+    assert "quotes" in problem.message
+
+
+def test_an_id_with_capitals_is_refused(small):
+    small.step("how-far")["id"] = "How Far"
+    assert only(small.problems("error")).rule == "format/id"
+
+
+def test_the_same_id_twice(small):
+    small.step("how-far")["id"] = "look-down"
+    assert small.rules() == ["format/same-id"]
+
+
+@pytest.mark.parametrize(("count", "expected"), [(1, ["format/too-few"]), (7, ["format/too-many"])])
+def test_the_number_of_options(small, count, expected):
+    options = small.exercise("which-first")["options"]
+    extra = [{"text": f"Stone {n}", "say": "No."} for n in range(9)]
+    small.exercise("which-first")["options"] = (options + extra)[:count]
+    assert small.rules() == expected
+
+
+def test_a_lesson_needs_six_to_twelve_steps(small):
+    small.lesson["steps"] = small.lesson["steps"][:5]
+    assert small.rules() == ["format/too-few"]
+
+
+def test_the_folder_and_the_id_must_match(small):
+    small.lesson["id"] = "drop-a-rock"
+    assert "lesson/folder" in small.rules()
+
+
+def test_the_title_must_match_the_map(small):
+    small.lesson["title"] = "Drop a rock"
+    problem = only(small.problems("error"))
+    assert problem.rule == "lesson/title"
+    assert "Drop a stone" in problem.message
+
+
+def test_a_lesson_that_is_not_on_the_map(small):
+    small.unit["lessons"][0]["id"] = "another-lesson"
+    assert "lesson/not-on-map" in small.rules()
+
+
+def test_a_card_must_name_a_concept_that_the_lesson_teaches(small):
+    small.lesson["cards"][0]["concept"] = "gravity"
+    assert small.rules() == ["lesson/concept"]

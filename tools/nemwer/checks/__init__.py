@@ -1,0 +1,114 @@
+"""Everything a lesson and a map must pass."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+
+from .. import schema
+from ..problems import ERROR, FLAG, TODO, Problem
+from ..repo import File, Repo, closest
+from .answers import check_answers, check_plot
+from .figures import check_figures
+from .licence import check_licence
+from .maps import check_maps
+from .models import check_model_use, check_models
+from .safety import check_safety
+from .style import check_style, level_of
+from .texts import check_citations, check_formulas, check_terms, check_texts
+
+__all__ = ["check_lesson", "check_maps", "check_models", "state"]
+
+
+def check_lesson(repo: Repo, ref: str, reviews: bool = True) -> list[Problem]:
+    """All problems of a lesson, such as physics/drop-a-stone, in the order of the file."""
+    from ..reviews import check_reviews, cleared  # reviews use the checks too
+
+    file = repo.lesson(ref)
+    found = list(file.problems)
+    if file.model:
+        found += _check_model(repo, ref, file, file.model, cleared(repo, ref) if reviews else set())
+        if reviews:
+            found += check_reviews(repo, ref, file, file.model)
+    return sorted(set(found), key=lambda p: (p.path, p.line, p.rule, p.message))
+
+
+def state(repo: Repo, ref: str, problems: list[Problem] | None = None) -> str:
+    """How far a lesson has come: draft, checked, reviewed or ready."""
+    problems = check_lesson(repo, ref) if problems is None else problems
+    if any(problem.level in (ERROR, FLAG) for problem in problems):
+        return "draft"
+    waiting = {problem.rule for problem in problems if problem.level == TODO}
+    if waiting - {"review/expert"}:
+        return "checked"
+    return "reviewed" if waiting else "ready"
+
+
+def _check_model(repo: Repo, ref: str, file: File, lesson: schema.Lesson, cleared: set) -> Iterator[Problem]:
+    subject = ref.split("/")[0]
+    on_map = repo.lesson_on_map(ref)
+    unit, entry = on_map or (None, None)
+    yield from _check_place(repo, ref, file, lesson, unit, entry)
+    yield from _check_ids(file, lesson)
+    yield from check_texts(file, lesson)
+    yield from check_formulas(file, lesson)
+    yield from check_citations(repo, file, lesson)
+    yield from check_terms(file, lesson)
+    yield from check_licence(repo, file, lesson)
+    for n, step in enumerate(lesson.steps):
+        yield from check_answers(file, step, ("steps", n))
+        if isinstance(step.visual, schema.Graph):
+            yield from check_plot(file, step.visual, ("steps", n, "visual"))
+    yield from check_figures(repo, file, lesson, repo.lesson_folder(ref))
+    yield from check_model_use(repo, file, lesson)
+    yield from check_safety(file, lesson, subject, cleared)
+    yield from check_style(file, lesson, level_of(unit, entry))
+
+
+def _check_place(repo: Repo, ref: str, file: File, lesson: schema.Lesson, unit, entry) -> Iterator[Problem]:
+    """The folder, the map and the lesson say the same."""
+    subject, _, folder = ref.partition("/")
+    if lesson.id != folder:
+        yield file.problem(("id",), "lesson/folder", f"The folder is called “{folder}”, so the id must be too.")
+    if entry is None:
+        message = f"No unit of {subject} lists “{folder}”. Add it to `lessons` in curriculum/{subject}/."
+        yield file.problem(("id",), "lesson/not-on-map", message)
+        return
+    if lesson.title != entry.title:
+        yield file.problem(("title",), "lesson/title", f"The map calls this lesson “{entry.title}”. Use the same title in both.")
+    is_checkpoint = isinstance(entry, schema.Checkpoint)
+    if is_checkpoint != (lesson.kind == "checkpoint"):
+        kind = "checkpoint" if is_checkpoint else "lesson"
+        yield file.problem(("kind",), "lesson/kind", f"The map lists this as a {kind}, so write `kind: {kind}`.")
+        return
+    known = [concept.id for concept in unit.concepts] if is_checkpoint else entry.teaches
+    for n, card in enumerate(lesson.cards):
+        if card.concept not in known:
+            message = f"This {lesson.kind} doesn't teach “{card.concept}”. It teaches: {', '.join(known)}."
+            yield file.problem(("cards", n, "concept"), "lesson/concept", message)
+    for n, step in enumerate(lesson.steps):
+        if step.about and step.about not in known:
+            message = f"This {lesson.kind} isn't about “{step.about}”.{closest(step.about, known)}"
+            yield file.problem(("steps", n, "about"), "lesson/concept", message)
+    if is_checkpoint:
+        yield from _check_coverage(file, lesson, known)
+
+
+def _check_coverage(file: File, lesson: schema.Lesson, known: list[str]) -> Iterator[Problem]:
+    """A checkpoint asks about everything in its unit, and knows which concept a slip belongs to."""
+    for n, step in enumerate(lesson.steps):
+        if step.exercise and not step.about:
+            message = f"Say which concept this exercise is `about`: {', '.join(known)}."
+            yield file.problem(("steps", n), "lesson/about", message)
+    asked = {step.about for step in lesson.steps if step.exercise}
+    left = [concept for concept in known if concept not in asked]
+    if left and all(step.about for step in lesson.steps if step.exercise):
+        yield file.problem(("steps",), "lesson/not-covered", f"No exercise is about: {', '.join(left)}.")
+
+
+def _check_ids(file: File, lesson: schema.Lesson) -> Iterator[Problem]:
+    for name in ("steps", "terms", "cards", "evidence"):
+        seen = set()
+        for n, item in enumerate(getattr(lesson, name)):
+            if item.id in seen:
+                yield file.problem((name, n, "id"), "format/same-id", f"“{item.id}” is already used in `{name}`.")
+            seen.add(item.id)
