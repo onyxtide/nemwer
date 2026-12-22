@@ -16,7 +16,7 @@ from .safety import check_safety
 from .style import check_style, level_of
 from .texts import check_citations, check_formulas, check_terms, check_texts
 
-__all__ = ["check_lesson", "check_maps", "check_models", "state"]
+__all__ = ["check_lesson", "check_maps", "check_models", "check_records", "state"]
 
 
 def check_lesson(repo: Repo, ref: str, reviews: bool = True) -> list[Problem]:
@@ -30,6 +30,17 @@ def check_lesson(repo: Repo, ref: str, reviews: bool = True) -> list[Problem]:
         if reviews:
             found += check_reviews(repo, ref, file, file.model)
     return sorted(set(found), key=lambda p: (p.path, p.line, p.rule, p.message))
+
+
+def check_records(repo: Repo) -> list[Problem]:
+    """The records of sources can be read. What they say is checked against the registries by `online`."""
+    found: list[Problem] = []
+    for name, file in repo.source_files.items():
+        found += file.problems
+        if file.model and file.model.id != name:
+            message = f"The file is called “{name}.yaml”, so the id must be “{name}”."
+            found.append(file.problem(("id",), "source/file-name", message))
+    return found
 
 
 def state(repo: Repo, ref: str, problems: list[Problem] | None = None) -> str:

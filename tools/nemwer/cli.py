@@ -17,7 +17,7 @@ import yaml
 
 from . import online, reviews
 from .build import BuildError, build
-from .checks import check_lesson, check_maps, check_models, state
+from .checks import check_lesson, check_maps, check_models, check_records, state
 from .checks.maps import concepts
 from .checks.style import level_of
 from .formulas import ToolMissing
@@ -54,7 +54,7 @@ def _parser() -> argparse.ArgumentParser:
     new = command("new", _new, "Start a lesson that is on the map.")
     new.add_argument("lesson", help="such as quantum-mechanics/the-cat-in-the-box")
     check = command("check", _check, "Check lessons, whole subjects, or everything.")
-    check.add_argument("names", nargs="*", metavar="lesson or subject")
+    check.add_argument("names", nargs="*", metavar="lesson, subject or file")
     check.add_argument("--require", choices=("reviewed", "ready"), help="also fail when a lesson has not come this far")
     preview = command("preview", _preview, "Make a page where a lesson can be played.")
     preview.add_argument("lesson")
@@ -70,6 +70,7 @@ def _parser() -> argparse.ArgumentParser:
     online = command("online", _online, "Ask the DOI registries about retractions, and open the links.")
     online.add_argument("lessons", nargs="*", metavar="lesson")
     online.add_argument("--all", action="store_true", help="the whole catalogue, also sources that no lesson uses")
+    online.add_argument("--since", metavar="commit", help="only what has changed since then, such as origin/main")
     find = command("find", _find, "Search concepts, lessons, sources and 3D models.")
     find.add_argument("words", nargs="+")
     status = command("status", _status, "Show how far the lessons are.")
@@ -107,15 +108,17 @@ def _lesson(repo: Repo, name: str) -> str:
 def _check(repo: Repo, args: argparse.Namespace) -> int:
     found: list[Problem] = []
     refs: list[str] = []
-    for name in args.names:
-        if name.strip("/") in repo.subjects:
+    if args.names:
+        for name in args.names:
             subject = name.strip("/")
-            found += [problem for problem in check_maps(repo) if problem.path.startswith(f"curriculum/{subject}/")]
-            refs += [ref for ref in repo.lesson_refs if ref.startswith(f"{subject}/")]
-        else:
-            refs.append(_lesson(repo, name))
-    if not args.names:
-        found += [*check_maps(repo), *check_models(repo)]
+            place = f"curriculum/{subject}/" if subject in repo.subjects else _shared_place(repo, name)
+            if place:
+                found += [problem for problem in _check_shared(repo) if problem.path.startswith(place)]
+                refs += [ref for ref in repo.lesson_refs if ref.startswith(f"{subject}/")]
+            else:
+                refs.append(_lesson(repo, name))
+    else:
+        found += _check_shared(repo)
         refs = repo.lesson_refs
     states = {}
     for ref, problems in _check_many(repo, refs).items():
@@ -129,6 +132,21 @@ def _check(repo: Repo, args: argparse.Namespace) -> int:
     print(", ".join(f"{counts[level]} {what}" for level, what in words.items() if counts[level]) or "Everything is fine.")
     late = args.require and any(STATES.index(how_far) < STATES.index(args.require) for how_far in states.values())
     return 1 if counts[ERROR] or counts[FLAG] or late else 0
+
+
+def _check_shared(repo: Repo) -> list[Problem]:
+    """What isn't a lesson: the maps, the 3D models and the records of sources."""
+    return [*check_maps(repo), *check_models(repo), *check_records(repo)]
+
+
+def _shared_place(repo: Repo, name: str) -> str | None:
+    """A file or folder that isn't in lessons/, as a path from the root."""
+    path = Path(name).resolve()
+    if path.exists() and path.is_relative_to(repo.root):
+        place = path.relative_to(repo.root).as_posix()
+        if place.startswith(("curriculum", "sources", "assets")):
+            return place
+    return None
 
 
 def _check_many(repo: Repo, refs: Iterable[str]) -> dict[str, list[Problem]]:
@@ -275,12 +293,31 @@ def _record(repo: Repo, args: argparse.Namespace) -> int:
 
 def _online(repo: Repo, args: argparse.Namespace) -> int:
     refs = [_lesson(repo, name) for name in args.lessons] or None
-    found = online.check_sources(repo, refs, everything=args.all)
+    records: list[str] = []
+    if args.since:
+        parts = [Path(name).parts for name in _changed(repo, args.since)]
+        refs = [ref for ref in repo.lesson_refs if ("lessons", *ref.split("/"), "lesson.yaml") in parts]
+        records = [name for name in repo.source_files if ("sources", "records", f"{name}.yaml") in parts]
+        if not refs and not records:
+            print("No lesson or source has changed.")
+            return 0
+    found = online.check_sources(repo, refs, everything=args.all, records=records)
     _show(found)
     if found and all(problem.rule == "source/not-checked" for problem in found):
         raise Stop("Nothing could be checked, because no registry can be reached from here. GitHub runs this check on every pull request.")
     print("Every source is there and none has been retracted." if not found else f"{len(found)} to look at")
     return 1 if any(problem.level == ERROR for problem in found) else 0
+
+
+def _changed(repo: Repo, since: str) -> list[str]:
+    """The files that are new or different since a commit, also those that are not committed yet."""
+    found = []
+    for words in (["diff", "--name-only", "--merge-base", since, "--"], ["ls-files", "--others", "--exclude-standard"]):
+        done = subprocess.run(["git", *words], cwd=repo.root, capture_output=True, text=True, check=False)
+        if done.returncode:
+            raise Stop(f"git can't compare with “{since}”: {done.stderr.strip()}")
+        found += done.stdout.splitlines()
+    return found
 
 
 # --- finding your way -----------------------------------------------------------------------------

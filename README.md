@@ -37,8 +37,8 @@ Each stage builds on the one before it.
 | --- | --- | --- | --- |
 | 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | In progress |
 | 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | Logo done, app and website next |
-| 3. Curriculum | What each subject teaches, and in what order | `curriculum/` | Not started |
-| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | `lessons/` | Not started |
+| 3. Curriculum | What each subject teaches, and in what order | [`curriculum/`](curriculum/) | Format ready, maps next |
+| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | [`lessons/`](lessons/) | [Format](docs/format.md) and checks ready, with one [example](lessons/quantum-mechanics/the-cat-in-the-box/) |
 
 The code for the app and the website will get its own folder when work on it begins.
 

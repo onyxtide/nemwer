@@ -1,0 +1,59 @@
+# Everything a lesson has to pass. It runs for each pull request and once a week, because papers can be
+# retracted and links can die long after a lesson was written.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lessons:
+    name: Maps, lessons and tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tools/runtime/package-lock.json
+      - run: uv sync --locked
+      - run: npm ci --prefix tools/runtime
+      - name: Test the tools
+        run: uv run pytest
+      - name: Check every map, lesson and 3D model
+        if: ${{ !cancelled() }}
+        run: uv run nemwer check --require reviewed
+
+  sources:
+    name: Retracted papers and dead links
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2 # the merge and the main branch it is compared with
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - name: Look up the sources of what has changed
+        if: ${{ github.event_name == 'pull_request' }}
+        run: uv run nemwer online --since HEAD^1
+      - name: Look up all sources in use
+        if: ${{ github.event_name != 'pull_request' }}
+        run: uv run nemwer online

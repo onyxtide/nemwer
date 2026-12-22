@@ -47,9 +47,13 @@ def seal(*parts: Any) -> str:
 
 
 def _dump(part: schema.Part, without: set[str] = frozenset()) -> Any:
+    def goes(key: str, value: Any) -> bool:
+        # `from` names a piece of evidence, or it is the number where a range starts, which stays
+        return key in without and not (key == "from" and not isinstance(value, str))
+
     def strip(value):
         if isinstance(value, dict):
-            return {key: strip(item) for key, item in value.items() if key not in without}
+            return {key: strip(item) for key, item in value.items() if not goes(key, item)}
         return [strip(item) for item in value] if isinstance(value, list) else value
 
     return strip(part.model_dump(by_alias=True, exclude_none=True))
@@ -410,6 +414,8 @@ def _source_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str]
         "Open each source yourself and find the place. Compare three things: what the source says, our summary of it, and "
         "every claim in the lesson that cites it. A claim is supported only when it follows from the source. Simpler words "
         "are fine, but nothing may be stronger, wider or more certain than the source.",
+        "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such "
+        "as its preprint. Say in your note which copy you read.",
     ]
     for item in lesson.evidence:
         if item.id not in wanted:

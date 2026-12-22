@@ -167,3 +167,9 @@ def test_a_computer_that_does_not_answer_is_not_asked_again(ask, small):
     found = check_sources(Repo(small.root), None, fetch=silence, everything=True)
     assert sum("api.crossref.org" in address for address in asked) == 1
     assert sum("10.1000/" in problem.message for problem in found) == 2
+
+
+def test_a_record_that_can_not_be_read_was_not_checked(ask):
+    found = ask(Registry(), use="whatever")
+    assert said(found) == [("warning", "source/not-checked")]
+    assert "nemwer check" in found[0].message

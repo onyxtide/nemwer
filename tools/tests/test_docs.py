@@ -1,19 +1,26 @@
 """The examples in the documentation work, so an author can copy them."""
 
+import json
 import re
 from pathlib import Path
 
 import pytest
 import yaml
+from pydantic import TypeAdapter
 
 from nemwer import schema
-from nemwer.checks import check_lesson
+from nemwer.build import index_json, lesson_json
+from nemwer.checks import check_lesson, figures, models
+from nemwer.checks.figures import DARK, ROLES
+from nemwer.cli import _parser
 from nemwer.problems import ERROR, FLAG
 from nemwer.repo import Repo
 
+REF = "physics/drop-a-stone"
 ROOT = Path(__file__).parents[2]
 DOCS = ROOT / "docs"
 TYPES = {"choice", "predict", "number", "formula", "fill", "order", "sort", "label", "spot", "explore"}
+COMMANDS = {"new", "check", "preview", "sheet", "record", "online", "find", "status", "build"}
 
 
 def snippets(page: str, language: str) -> list[str]:
@@ -48,7 +55,7 @@ def test_there_is_an_example_for_every_type():
 def test_every_example_passes_the_checks(small):
     with_all_types(small)
     small.save()
-    found = [p for p in check_lesson(Repo(small.root), "physics/drop-a-stone", reviews=False) if p.level in (ERROR, FLAG)]
+    found = [p for p in check_lesson(Repo(small.root), REF, reviews=False) if p.level in (ERROR, FLAG)]
     assert not found
 
 
@@ -59,3 +66,143 @@ def test_the_page_explains_every_field(name):
     words = (DOCS / "exercises.md").read_text(encoding="utf-8")
     missing = [info.alias or field for field, info in model.model_fields.items() if not re.search(rf"\b{info.alias or field}\b", words)]
     assert not missing
+
+
+# --- the format -----------------------------------------------------------------------------------
+
+
+def words_of(*pages: str) -> str:
+    return "\n".join((DOCS / page).read_text(encoding="utf-8") for page in pages)
+
+
+def test_every_field_of_every_file_is_explained():
+    known = re.findall(r"[a-z_]+", words_of("format.md", "exercises.md"))
+    skipped = (schema.Review, schema.Cleared, *schema.Reviewed.__subclasses__(), schema.Reviewed)  # written by the tool
+    missing = []
+    for model in vars(schema).values():
+        if isinstance(model, type) and issubclass(model, schema.Part) and model not in skipped:
+            names = [info.alias or name for name, info in model.model_fields.items()]
+            missing += [f"{model.__name__}.{name}" for name in names if name not in known]
+    assert not missing
+
+
+PARTS = {
+    "analogy": schema.Analogy,
+    "visual": schema.Visual,
+    "evidence": list[schema.Evidence],
+    "adapted_from": list[schema.Adapted],
+    "exercise": schema.AnyExercise,
+    "cards": list[schema.Card],
+}
+FILES = {"map/1": schema.SubjectMap, "unit/1": schema.Unit, "model/1": schema.ModelFile}
+
+
+@pytest.mark.parametrize("page", ["format.md", "exercises.md"])
+def test_every_example_has_the_right_shape(page):
+    for text in snippets(page, "yaml"):
+        part = yaml.safe_load(text)
+        if "format" in part:
+            FILES[part["format"]].model_validate(part)
+        else:
+            [(name, content)] = part.items()
+            TypeAdapter(PARTS[name]).validate_python(content)
+
+
+def test_the_lengths_are_the_ones_that_are_checked():
+    page = words_of("format.md")
+    for name, rule in {
+        "`text` of a step": schema.BODY,
+        "`ask` and `change`": schema.ASK,
+        "`say`, `right`, `otherwise`, `stops_working`": schema.SAY,
+        "a hint, a point of the recap": schema.HINT,
+        "the answer on a card, the meaning of a term": schema.ANSWER,
+        "an option or an item": schema.ITEM,
+        "a label": schema.LABEL,
+    }.items():
+        assert f"| {name} | {rule.soft} |" in page
+        assert rule.hard >= rule.soft * 1.4
+
+
+def test_the_colours_are_the_ones_that_are_checked():
+    page = words_of("format.md")
+    for name, light in ROLES.items():
+        assert f"| `{name}` | `{light}` | `{DARK[name]}` |" in page
+
+
+def test_the_limits_for_files_are_the_ones_that_are_checked():
+    page = words_of("format.md")
+    assert f"at most {figures.SVG_LIMIT // 1000} kB" in page
+    assert f"up to {figures.PHOTO_LIMIT // 1000} kB" in page
+    assert f"at most {models.LARGEST_POSTER // 1000} kB" in page
+    assert f"at most {models.LARGEST_FILE // 1_000_000} MB, {models.MOST_TRIANGLES:,} triangles" in page
+    assert f"textures of {models.LARGEST_TEXTURE} pixels" in page
+    assert "{} × {}".format(*models.POSTER) in page
+    assert figures.MOST_LABELS == 6 and "at most six labels" in page
+
+
+def test_links_between_pages_lead_somewhere():
+    for page in [*DOCS.glob("*.md"), *ROOT.glob("*.md")]:
+        prose = re.sub(r"```.*?```|`[^`\n]*`", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
+        for link in re.findall(r"\]\(([^)\s]+)\)", prose):
+            if link.startswith(("http", "mailto")):
+                continue
+            path, _, anchor = link.partition("#")
+            target = (page.parent / path).resolve() if path else page
+            assert target.exists(), f"{page.name}: {link}"
+            if anchor and target.suffix == ".md":
+                headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.MULTILINE)
+                anchors = {re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-") for heading in headings}
+                assert anchor in anchors, f"{page.name}: {link}"
+
+
+# --- the guide ------------------------------------------------------------------------------------
+
+
+def test_every_command_on_a_page_exists():
+    seen = set()
+    for page in [*DOCS.glob("*.md"), *ROOT.glob("*.md"), ROOT / ".github" / "workflows" / "check.yml"]:
+        words = page.read_text(encoding="utf-8")
+        assert set(re.findall(r"`nemwer (\w+)", words)) <= COMMANDS
+        for line in re.findall(r"uv run nemwer ([^`\n]+)", words):
+            command = re.split(r"\s+[>#]|\s{2,}", line)[0].replace("<subject>/<lesson>", REF).replace("<subject>", "physics")
+            _parser().parse_args(command.split())  # leaves the test when there is no such command
+            seen.add(command.split()[0])
+    assert seen == COMMANDS
+
+
+def test_the_guide_names_every_subject():
+    page = words_of("subject-guide.md")
+    table = page[page.index("## Skills for each subject") :].casefold()
+    subjects = yaml.safe_load((ROOT / "curriculum" / "subjects.yaml").read_text(encoding="utf-8"))["subjects"]
+    missing = [subject["title"] for subject in subjects if subject["title"].casefold() not in table]
+    assert not missing
+
+
+# --- the data for the app -------------------------------------------------------------------------
+
+
+def keys_of(value) -> set[str]:
+    if isinstance(value, dict):
+        return set(value) | {key for item in value.values() for key in keys_of(item)}
+    return {key for item in value for key in keys_of(item)} if isinstance(value, list) else set()
+
+
+def test_everything_in_the_data_is_explained(small):
+    with_all_types(small)
+    small.save()
+    repo = Repo(small.root)
+    lesson, index = lesson_json(repo, REF), index_json(repo, {REF: "ready"})
+    facts = keys_of([{key: value for key, value in source.items() if key != "evidence"} for source in lesson["sources"]])
+    ids = {*lesson["terms"], *index["concepts"], *index["models"], *exercises()["formula"]["symbols"]}
+    ids |= {control["id"] for control in exercises()["explore"]["controls"]}
+    known = re.findall(r"[a-z_]+", words_of("app-data.md", "format.md", "exercises.md"))
+    # the facts about a source are explained with the source catalogue
+    assert not (keys_of(lesson) | keys_of(index)) - {*known, *ids, *facts}
+
+
+def test_the_table_shows_an_answer_for_every_type():
+    page = words_of("app-data.md")
+    rows = dict(re.findall(r"^\| `(\w+)` \| `([^`]+)` \|", page[page.index("## Marking an answer") :], re.MULTILINE))
+    assert set(rows) == TYPES
+    for name, answer in rows.items():
+        json.loads(answer)
