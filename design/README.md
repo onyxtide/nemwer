@@ -2,4 +2,42 @@
 
 The look of Nemwer: first the logo, then the app and the website.
 
-The logo is being designed and its files will go in `logo/`. Only original artwork belongs in this folder. Reference images stay out, as do files with an unknown licence.
+## Logo
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="logo/nemwer-logo-dark.svg">
+  <img src="logo/nemwer-logo.svg" alt="The Nemwer logo: a bull seen from the front with the sun between its horns, next to the name" width="360">
+</picture>
+
+A bull seen from the front, in as few shapes as possible, with the sun between its horns. [The name](../README.md#the-name) explains why. The drawing and the letters were made for Nemwer, so no font is needed.
+
+| File in [`logo/`](logo/) | Use it for |
+| --- | --- |
+| [`nemwer-logo.svg`](logo/nemwer-logo.svg) | The bull with the name, on a light background |
+| [`nemwer-logo-dark.svg`](logo/nemwer-logo-dark.svg) | The bull with the name, on a dark background |
+| [`nemwer-mark.svg`](logo/nemwer-mark.svg) | The bull alone, on a light background |
+| [`nemwer-mark-dark.svg`](logo/nemwer-mark-dark.svg) | The bull alone, on a dark background |
+| [`nemwer-mark-one-colour.svg`](logo/nemwer-mark-one-colour.svg) | Printing in one colour. Placed inline in a web page, it takes the colour of the text around it |
+| [`app-icon/app-icon.svg`](logo/app-icon/app-icon.svg) | The original of the app icon. The background, the bull and the sun are separate, so each can become a layer of an iOS icon |
+| [`app-icon/app-icon-1024.png`](logo/app-icon/app-icon-1024.png) | Apple App Store and iOS |
+| [`app-icon/app-icon-512.png`](logo/app-icon/app-icon-512.png) | Google Play and the website's app manifest |
+| [`app-icon/app-icon-192.png`](logo/app-icon/app-icon-192.png) | The website's app manifest |
+| [`app-icon/app-icon-maskable-512.png`](logo/app-icon/app-icon-maskable-512.png) | The website's app manifest, as the `maskable` icon that Android crops to its own shape |
+| [`app-icon/apple-touch-icon.png`](logo/app-icon/apple-touch-icon.png) | The website when it is saved to an iPhone or iPad home screen |
+| [`favicon/favicon.svg`](logo/favicon/favicon.svg) and [`favicon/favicon.ico`](logo/favicon/favicon.ico) | Browser tabs |
+
+| Colour | Hex | Where it goes |
+| --- | --- | --- |
+| Blue | `#2F7FD6` | The bull |
+| Gold | `#E9B44C` | The sun on a dark background |
+| Dark gold | `#E0A02C` | The sun on a light background |
+| Navy | `#0B1730` | The app icon background, and the name on a light background |
+| Ivory | `#F3EBDD` | The name on a dark background |
+
+- On a page, leave empty space around the logo, at least as wide as the sun.
+- Keep the app icon files square. The app stores round the corners themselves.
+- Resize the logo as a whole. Do not stretch it, recolour it or redraw its parts.
+
+## What belongs in this folder
+
+Only original artwork. Reference images stay out, as do files with an unknown licence. The Nemwer name and logo are not covered by [the licences of this repository](../README.md#licences).
