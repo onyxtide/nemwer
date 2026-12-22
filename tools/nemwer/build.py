@@ -23,6 +23,10 @@ READING_SPEED = 160  # words per minute: calm, on a phone, with formulas in betw
 PER_EXERCISE = 0.5  # minutes
 
 
+class BuildError(Exception):
+    """The lessons can't be written there."""
+
+
 def lesson_json(repo: Repo, ref: str) -> dict:
     """One lesson, complete with its sources."""
     return _Lesson(repo, ref).content()
@@ -307,6 +311,8 @@ def _card(repo: Repo, subject: str, unit: schema.Unit, entry: Any, states: dict[
 
 def build(repo: Repo, out: Path, drafts: bool = False) -> list[str]:
     """Writes the folder for the app. Returns the lessons in it: only finished ones, unless `drafts` is set."""
+    if out.exists() and any(out.iterdir()) and not _is_ours(out):
+        raise BuildError(f"{out} holds other files, and building would delete them. Choose an empty folder.")
     problems = {ref: check_lesson(repo, ref) for ref in repo.lesson_refs}
     states = {ref: state(repo, ref, found) for ref, found in problems.items()}
     if out.exists():
@@ -331,6 +337,14 @@ def build(repo: Repo, out: Path, drafts: bool = False) -> list[str]:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target)
     return made
+
+
+def _is_ours(folder: Path) -> bool:
+    """Whether an earlier build made this folder."""
+    try:
+        return json.loads((folder / "index.json").read_text(encoding="utf-8"))["format"].startswith("nemwer-index/")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return False
 
 
 def _write(path: Path, content: dict) -> None:

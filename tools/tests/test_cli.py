@@ -1,0 +1,229 @@
+"""The command that people and agents type."""
+
+import json
+import os
+import re
+
+import pytest
+import yaml
+
+from nemwer.cli import main
+from nemwer.repo import Repo
+
+from test_reviews import REF, answers, form, review_everything
+
+
+@pytest.fixture
+def run(small, monkeypatch, capsys):
+    """Runs a command inside the made-up repository. Returns the exit code and what it printed."""
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+
+    def go(*words: str, folder=None):
+        monkeypatch.chdir(folder or small.root)
+        code = main([str(word) for word in words])
+        out = capsys.readouterr()
+        return code, out.out + out.err
+
+    return go
+
+
+# --- check ----------------------------------------------------------------------------------------
+
+
+def test_a_lesson_that_only_waits_for_its_review_passes(run):
+    code, said = run("check", REF)
+    assert code == 0
+    assert "review/questions" in said
+    assert "drop-a-stone: checked" in said
+
+
+def test_a_lesson_on_its_way_to_the_main_branch_needs_its_review(run, small):
+    assert run("check", REF, "--require", "reviewed")[0] == 1
+    review_everything(small)
+    code, said = run("check", REF, "--require", "reviewed")
+    assert code == 0 and "drop-a-stone: ready" in said
+
+
+def test_only_the_expert_may_still_be_missing(run, small):
+    small.subjects["subjects"][0]["expert_review"] = True
+    small.save()
+    review_everything(small)
+    code, said = run("check", REF, "--require", "reviewed")
+    assert code == 0 and "drop-a-stone: reviewed" in said
+
+
+def test_a_problem_says_where_it_is_and_what_to_do(run, small):
+    small.exercise("how-far")["answer"] = 21
+    small.save()
+    code, said = run("check", REF)
+    line = next(n for n, text in enumerate((small.lesson_dir / "lesson.yaml").read_text().splitlines(), 1) if "check: g*t" in text)
+    assert code == 1
+    assert "lessons/physics/drop-a-stone/lesson.yaml" in said
+    assert re.search(rf"^ *{line}  error  answer/check  The check gives", said, re.MULTILINE)
+    assert "drop-a-stone: draft" in said
+
+
+def test_a_flagged_sentence_stops_a_lesson(run, small):
+    small.step("how-far")["text"] = "Take 200 mg every day.[@fall]"
+    small.save()
+    code, said = run("check", REF)
+    assert code == 1 and "safety/" in said
+
+
+def test_check_without_a_name_looks_at_everything(run, small):
+    small.unit["concepts"][1]["needs"] = ["sped"]
+    small.save()
+    code, said = run("check")
+    assert code == 1 and "map/unknown-concept" in said and "drop-a-stone: checked" in said
+
+
+def test_check_a_whole_subject(run):
+    code, said = run("check", "physics")
+    assert code == 0 and "drop-a-stone: checked" in said
+
+
+def test_a_path_works_as_a_name(run, small):
+    assert run("check", "lessons/physics/drop-a-stone/")[0] == 0
+    assert run("check", small.lesson_dir / "lesson.yaml")[0] == 0
+
+
+def test_an_unknown_lesson_gets_a_suggestion(run):
+    code, said = run("check", "physics/drop-a-ston")
+    assert code == 2 and "Did you mean “physics/drop-a-stone”?" in said
+
+
+def test_it_works_from_a_folder_inside_the_repository(run, small):
+    assert run("check", REF, folder=small.lesson_dir)[0] == 0
+
+
+def test_outside_the_repository_it_says_so(run, tmp_path_factory):
+    code, said = run("check", folder=tmp_path_factory.mktemp("elsewhere"))
+    assert code == 2 and "curriculum/subjects.yaml" in said
+
+
+def test_github_shows_problems_next_to_the_lines(run, small, monkeypatch):
+    small.exercise("how-far")["answer"] = 21
+    small.save()
+    monkeypatch.setitem(os.environ, "GITHUB_ACTIONS", "true")
+    said = run("check", REF)[1]
+    assert "::error file=lessons/physics/drop-a-stone/lesson.yaml,line=" in said
+
+
+# --- new ------------------------------------------------------------------------------------------
+
+
+def test_a_new_lesson_starts_from_its_place_on_the_map(run, small):
+    small.unit["lessons"].append(
+        {"id": "throw-a-stone", "title": "Throw a stone", "short": "Throw", "goal": "Throw it far.", "teaches": ["speed"]}
+    )
+    small.save()
+    code, said = run("new", "physics/throw-a-stone")
+    path = small.root / "lessons" / "physics" / "throw-a-stone" / "lesson.yaml"
+    assert code == 0 and "lessons/physics/throw-a-stone/lesson.yaml" in said
+    text = path.read_text()
+    assert yaml.safe_load(text)["title"] == "Throw a stone"
+    assert "Throw it far." in text and "speed" in text
+    code, said = run("check", "physics/throw-a-stone")
+    assert code == 1 and "format/" in said
+
+
+def test_a_new_lesson_never_replaces_an_old_one(run, small):
+    before = (small.lesson_dir / "lesson.yaml").read_text()
+    code, said = run("new", REF)
+    assert code == 2 and "already" in said
+    assert (small.lesson_dir / "lesson.yaml").read_text() == before
+
+
+def test_a_new_lesson_must_be_on_the_map(run):
+    code, said = run("new", "physics/throw-a-stone")
+    assert code == 2 and "curriculum/physics" in said
+
+
+# --- reviews --------------------------------------------------------------------------------------
+
+
+def test_a_review_goes_from_the_sheet_to_the_record(run, small, tmp_path):
+    assert "How far does the stone fall in 2 seconds?" in run("sheet", REF, "questions")[1]
+    path = tmp_path / "filled.yaml"
+    path.write_text(yaml.safe_dump(answers(small)))
+    code, said = run("record", REF, path, "--by", "ai")
+    assert code == 0 and "how-far: right" in said
+    assert (small.lesson_dir / "review.yaml").is_file()
+
+
+def test_a_wrong_answer_shows_at_once(run, small, tmp_path):
+    path = tmp_path / "filled.yaml"
+    path.write_text(yaml.safe_dump(answers(small, **{"how-far": 39.2})))
+    code, said = run("record", REF, path, "--by", "ai")
+    assert code == 1 and "how-far: wrong" in said
+
+
+def test_a_sheet_that_can_not_be_recorded(run, small, tmp_path):
+    path = tmp_path / "filled.yaml"
+    filled = form(small, "sources")
+    filled["seals"]["fall"] = "0" * 12
+    filled["evidence"] = {"fall": {"verdict": "supported"}}
+    path.write_text(yaml.safe_dump(filled))
+    code, said = run("record", REF, path, "--by", "ai")
+    assert code == 2 and "has changed since this sheet was made" in said
+    path.write_text("sheet: [")
+    assert run("record", REF, path, "--by", "ai")[0] == 2
+    assert run("record", REF, tmp_path / "nothing.yaml", "--by", "ai")[0] == 2
+
+
+# --- finding your way -----------------------------------------------------------------------------
+
+
+def test_find_looks_through_concepts_lessons_sources_and_models(run):
+    code, said = run("find", "FREE", "fall")
+    assert code == 0 and "physics/free-fall" in said and "physics/speed" not in said
+    assert "drop-a-stone" in run("find", "stone")[1]
+    assert "open-book" in run("find", "open-book")[1]
+    code, said = run("find", "zebra")
+    assert code == 1 and "Nothing" in said
+
+
+def test_status_counts_what_is_done(run, small):
+    code, said = run("status")
+    assert code == 0 and "Physics" in said
+    row = next(line for line in said.splitlines() if "Physics" in line)
+    assert [int(n) for n in row.split()[1:]] == [1, 0, 1, 0, 0]  # planned, draft, checked, reviewed, ready
+    said = run("status", "physics")[1]
+    assert "drop-a-stone" in said and "falling-checkpoint" in said and "planned" in said
+
+
+# --- for the app ----------------------------------------------------------------------------------
+
+
+def test_build_holds_only_finished_lessons(run, small):
+    code, said = run("build", "--out", "build/app")
+    assert code == 0 and "0 lessons" in said
+    review_everything(small)
+    assert "1 lesson" in run("build", "--out", "build/app")[1]
+    index = json.loads((small.root / "build" / "app" / "index.json").read_text())
+    assert index["format"] == "nemwer-index/1"
+
+
+def test_build_never_empties_a_folder_it_did_not_make(run, small):
+    folder = small.root / "photos"
+    folder.mkdir()
+    (folder / "holiday.jpg").write_bytes(b"x")
+    code, said = run("build", "--out", "photos")
+    assert code == 2 and "photos" in said
+    assert (folder / "holiday.jpg").is_file()
+    assert run("build", "--out", ".")[0] == 2
+    assert Repo(small.root).lesson_refs == [REF]
+
+
+def test_preview_writes_a_page(run, small):
+    code, said = run("preview", REF)
+    page = small.root / "build" / "preview" / "physics" / "drop-a-stone.html"
+    assert code == 0 and str(page.relative_to(small.root)) in said
+    assert "Drop a stone" in page.read_text()
+
+
+def test_preview_of_an_unreadable_lesson(run, small):
+    del small.lesson["title"]
+    small.save()
+    code, said = run("preview", REF)
+    assert code == 2 and "nemwer check physics/drop-a-stone" in said
