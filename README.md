@@ -1,11 +1,16 @@
-# Nemwer
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="design/logo/nemwer-logo-dark.svg">
+    <img src="design/logo/nemwer-logo.svg" alt="Nemwer" width="360">
+  </picture>
+</h1>
 
 **Free, game-like lessons in maths, science, medicine and engineering, built from openly licensed textbooks and research.**
 
 Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established knowledge into interactive lessons that can go as deep as a university course. It will be free for everyone, as an app and as a website, and every lesson will credit the sources it was built from.
 
 > [!NOTE]
-> Work started in December 2026, so there is nothing to play yet. The source catalogue and the logo come first.
+> Work started in December 2026, so there is nothing to play yet. The source catalogue comes first.
 
 ## What the lessons will be like
 
@@ -31,7 +36,7 @@ Each stage builds on the one before it.
 | Stage | What it produces | Folder | State |
 | --- | --- | --- | --- |
 | 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | In progress |
-| 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | Logo in progress |
+| 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | Logo done, app and website next |
 | 3. Curriculum | What each subject teaches, and in what order | `curriculum/` | Not started |
 | 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | `lessons/` | Not started |
 
@@ -63,4 +68,4 @@ The works listed in the source catalogue keep their own licences. The Nemwer nam
 
 ## The name
 
-*Nem-wer* is an ancient Egyptian name for the [Mnevis bull](https://en.wikipedia.org/wiki/Mnevis), the sacred bull of Heliopolis. That is why the logo is a bull too.
+*Nem-wer* is an ancient Egyptian name for the [Mnevis bull](https://en.wikipedia.org/wiki/Mnevis), the sacred bull of Heliopolis. It is often shown wearing a sun disc, which is why the logo is a bull with the sun between its horns.
