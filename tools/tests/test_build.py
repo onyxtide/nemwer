@@ -1,0 +1,155 @@
+"""The app gets finished lessons: no marks to read, no sources to look up, nothing to work out."""
+
+import json
+
+import pytest
+
+from nemwer.build import build, lesson_json
+from nemwer.repo import Repo
+
+
+def built(small) -> dict:
+    small.save()
+    return lesson_json(Repo(small.root), "physics/drop-a-stone")
+
+
+def step(lesson: dict, name: str) -> dict:
+    return next(step for step in lesson["steps"] if step["id"] == name)
+
+
+def test_what_the_map_knows_about_a_lesson(small):
+    small.unit["concepts"][1]["needs"] = ["speed", "biology/cell"]
+    lesson = built(small)
+    assert lesson["id"] == "physics/drop-a-stone"
+    assert (lesson["short"], lesson["level"]) == ("Drop a stone", "foundations")
+    assert lesson["teaches"] == ["physics/speed", "physics/free-fall"]
+    # what the lesson teaches itself is not something the learner has to know before
+    assert lesson["needs"] == ["biology/cell"]
+    assert 2 <= lesson["minutes"] <= 6
+
+
+def test_texts_become_blocks(small):
+    lesson = built(small)
+    assert step(lesson, "look-down")["text"] == [
+        {
+            "type": "paragraph",
+            "content": [
+                {"type": "text", "text": "Drop a stone from a bridge. This is "},
+                {"type": "term", "term": "free-fall", "text": "free fall"},
+                {"type": "text", "text": "."},
+                {"type": "cite", "evidence": "fall", "source": 1},
+            ],
+        }
+    ]
+    assert lesson["terms"]["free-fall"]["term"] == "free fall"
+
+
+def test_formulas_come_with_mathml_and_words(small):
+    maths = step(built(small), "the-rule")["text"][0]["content"][1]
+    assert maths["type"] == "maths" and maths["tex"].startswith("d =")
+    assert "<math" in maths["mathml"]
+    assert maths["say"] == "d equals one half g t squared"
+
+
+def test_sources_are_numbered_in_the_order_in_which_they_appear(small):
+    small.lesson["evidence"].insert(0, {"id": "later", "source": "closed-paper", "where": "Page 3", "says": "Stones fall."})
+    small.step("the-rule")["text"] += "[@later]"
+    lesson = built(small)
+    assert [(source["number"], source["id"]) for source in lesson["sources"]] == [(1, "open-book"), (2, "closed-paper")]
+    first = lesson["sources"][0]
+    assert first["adapted"] == {"parts": "the rule for free fall", "changes": "New words and new numbers."}
+    assert first["licence"] == "CC-BY-4.0" and first["authors"] == ["A. Writer"]
+    assert [item["id"] for item in first["evidence"]] == ["fall"]
+    assert lesson["sources"][1]["adapted"] is None
+
+
+def test_an_adapted_source_that_is_not_cited_is_still_credited(small):
+    small.lesson["adapted_from"].append({"source": "share-alike-course", "parts": "an exercise", "changes": "New numbers."})
+    assert [source["id"] for source in built(small)["sources"]] == ["open-book", "share-alike-course"]
+
+
+def test_a_relative_tolerance_becomes_a_number(small):
+    small.exercise("how-far")["tolerance"] = "5%"
+    small.exercise("how-far")["wrong"][0]["answer"] = 39.2
+    exercise = step(built(small), "how-far")["exercise"]
+    assert exercise["tolerance"] == pytest.approx(0.98)
+    # how an answer was checked is for authors, not for the app
+    assert not {"check", "given", "from"} & set(exercise)
+
+
+def test_a_fill_text_brings_its_tiles(small):
+    small.step("in-order")["exercise"] = {
+        "type": "fill",
+        "ask": "Complete the sentence.",
+        "text": "It falls [[faster]] and [[faster]] until it [[lands]].",
+        "extra": ["slower"],
+        "right": "Yes.",
+        "otherwise": "Read it aloud.",
+    }
+    exercise = step(built(small), "in-order")["exercise"]
+    assert exercise["gaps"] == ["faster", "faster", "lands"]
+    assert sorted(exercise["tiles"]) == ["faster", "faster", "lands", "slower"]
+    assert {"type": "gap", "index": 2} in exercise["text"][0]["content"]
+
+
+def test_values_keep_their_order(small):
+    small.step("in-order")["exercise"] = {
+        "type": "explore",
+        "ask": "Move the clock.",
+        "controls": [{"id": "t", "label": "Time", "unit": "s", "from": 0, "to": 5, "step": 0.5, "start": 1}],
+        "values": {"s": "t^2", "d": "10*s/2"},
+        "readouts": [{"label": "Distance", "value": "d", "unit": "m"}],
+        "goal": "abs(d - 45) < 1",
+        "solution": {"t": 3},
+        "right": "Yes.",
+        "otherwise": "No.",
+    }
+    exercise = step(built(small), "in-order")["exercise"]
+    assert exercise["values"] == [{"name": "s", "formula": "t^2"}, {"name": "d", "formula": "10*s/2"}]
+    assert exercise["goal"] == ["abs(d - 45) < 1"]
+    assert exercise["controls"][0]["from"] == 0
+
+
+def test_an_order_is_a_plain_list(small):
+    small.exercise("in-order")["items"][0] = {"text": "Top mark", "value": 1}
+    small.exercise("in-order")["items"][1] = {"text": "Middle mark", "value": 2}
+    small.exercise("in-order")["items"][2] = {"text": "Bottom mark", "value": 3}
+    items = step(built(small), "in-order")["exercise"]["items"]
+    assert [item[0]["content"][0]["text"] for item in items] == ["Top mark", "Middle mark", "Bottom mark"]
+
+
+def test_the_folder_for_the_app(small, tmp_path):
+    small.save()
+    out = tmp_path / "out"
+    made = build(Repo(small.root), out, drafts=True)
+    assert made == ["physics/drop-a-stone"]
+    index = json.loads((out / "index.json").read_text())
+    subject = next(item for item in index["subjects"] if item["id"] == "physics")
+    unit = subject["units"][0]
+    assert unit["lessons"][0]["id"] == "physics/drop-a-stone"
+    assert unit["lessons"][0]["state"] == "checked"
+    assert unit["checkpoint"]["reward"] == "blue-ibis"
+    assert index["concepts"]["physics/free-fall"]["needs"] == ["physics/speed"]
+    lesson = json.loads((out / "lessons" / "physics" / "drop-a-stone.json").read_text())
+    picture = lesson["steps"][0]["visual"]["file"]
+    assert (out / picture).read_text().startswith("<svg")
+
+
+def test_only_finished_lessons_go_to_the_app(small, tmp_path):
+    small.save()
+    out = tmp_path / "out"
+    assert build(Repo(small.root), out) == []
+    index = json.loads((out / "index.json").read_text())
+    subject = next(item for item in index["subjects"] if item["id"] == "physics")
+    assert subject["units"][0]["lessons"][0]["state"] == "checked"
+    assert not (out / "lessons" / "physics").exists()
+
+
+def test_a_lesson_with_errors_is_a_draft(small, tmp_path):
+    small.exercise("how-far")["answer"] = 7
+    small.save()
+    out = tmp_path / "out"
+    build(Repo(small.root), out)
+    index = json.loads((out / "index.json").read_text())
+    subject = next(item for item in index["subjects"] if item["id"] == "physics")
+    assert subject["units"][0]["lessons"][0]["state"] == "draft"

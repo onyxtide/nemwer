@@ -1,0 +1,40 @@
+format: unit/1
+id: first-look
+title: A first look at the quantum world
+question: Can something be in two states at once?
+summary: What quantum theory says about small things, told with everyday pictures and almost no formulas.
+
+concepts:
+  - id: superposition
+    title: Superposition
+    summary: A quantum object can be in a combination of its possible states.
+    level: foundations
+    needs: []
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: born-rule
+    title: The Born rule
+    summary: The chance of each result is the square of its amplitude.
+    level: foundations
+    needs: [superposition, mathematics/powers]
+    aliases: [square-rule]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: quantum-to-everyday
+    title: From quantum to everyday
+    summary: The surroundings hide the superpositions of large things, but one question stays open.
+    level: foundations
+    needs: [superposition, born-rule]
+    sources: [schlosshauer-quantum-decoherence, hance-solve-measurement-problem]
+
+lessons:
+  - id: the-cat-in-the-box
+    title: The cat in the box
+    short: The cat in the box
+    goal: What Schrödinger's cat really says, and why no one has ever seen a blurred cat.
+    teaches: [superposition, born-rule, quantum-to-everyday]
+
+checkpoint:
+  id: first-look-checkpoint
+  title: Is the box still shut?
+  short: Checkpoint
+  goal: Use superpositions, amplitudes and decoherence together.
+  reward: schrodinger-cat
