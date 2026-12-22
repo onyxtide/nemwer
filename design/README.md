@@ -35,7 +35,7 @@ A bull seen from the front, in as few shapes as possible, with the sun between i
 | Ivory | `#F3EBDD` | The name on a dark background |
 
 - On a page, leave empty space around the logo, at least as wide as the sun.
-- Keep the app icon files square. The app stores round the corners themselves.
+- Keep the app icon files square. Apple and Google round the corners themselves.
 - Resize the logo as a whole. Do not stretch it, recolour it or redraw its parts.
 
 ## What belongs in this folder
