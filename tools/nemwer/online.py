@@ -1,6 +1,7 @@
 """Asks the DOI registries whether our sources are what their records say, and whether one has been retracted.
 
-This needs the network, so it is not part of `nemwer check`. It runs on GitHub every week and on every change.
+This needs the network, so it is not part of `nemwer check`. GitHub runs it for everything once a week, and in
+each pull request for what has changed.
 """
 
 from __future__ import annotations
@@ -52,8 +53,13 @@ def fetch(address: str, want_json: bool = True) -> Answer:
     return status, None
 
 
-def check_sources(repo: Repo, refs: Iterable[str] | None = None, fetch: Fetch = fetch, everything: bool = False) -> list[Problem]:
-    """Looks up the sources of some lessons, of all lessons and maps, or of the whole catalogue."""
+def check_sources(
+    repo: Repo, refs: Iterable[str] | None = None, fetch: Fetch = fetch, everything: bool = False, records: Iterable[str] = ()
+) -> list[Problem]:
+    """Looks up the sources of some lessons, of all lessons and maps, or of the whole catalogue.
+
+    `records` names sources to look up as well, whether a lesson uses them or not.
+    """
     asked: dict[tuple, Answer] = {}
     silent: set[str] = set()
 
@@ -67,10 +73,13 @@ def check_sources(repo: Repo, refs: Iterable[str] | None = None, fetch: Fetch = 
 
     used = _used(repo, refs)
     found: list[Problem] = []
-    for name in repo.source_files if everything else used:
+    for name in repo.source_files if everything else dict.fromkeys([*used, *records]):
         file = repo.source_files.get(name)
         if file and file.model:
             found += _check_source(file, file.model, used.get(name, []), ask)
+        elif file:
+            message = f"This record can't be read, so nothing was looked up. Run `nemwer check {file.path}`."
+            found.append(file.problem((), "source/not-checked", message, WARNING))
     for ref in repo.lesson_refs if refs is None else refs:
         file = repo.lesson(ref)
         if file.model:

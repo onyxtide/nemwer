@@ -96,6 +96,18 @@ def test_the_reading_sheet_shows_everything_a_learner_can_see(small):
         assert words in page
 
 
+def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
+    small.exercise("the-rule")["symbols"]["g"]["from"] = 3
+    assert "from: 3" in sheet(repo(small), REF, "reading")
+    review_everything(small)
+    small.exercise("the-rule")["symbols"]["g"]["from"] = 4
+    assert rules(small, "todo") == ["review/questions", "review/reading"]
+
+
+def test_the_source_sheet_says_what_to_do_when_a_page_is_blocked(small):
+    assert "another copy" in sheet(repo(small), REF, "sources")
+
+
 # --- recording ------------------------------------------------------------------------------------
 
 

@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import subprocess
 
 import pytest
 import yaml
@@ -107,6 +108,30 @@ def test_github_shows_problems_next_to_the_lines(run, small, monkeypatch):
     monkeypatch.setitem(os.environ, "GITHUB_ACTIONS", "true")
     said = run("check", REF)[1]
     assert "::error file=lessons/physics/drop-a-stone/lesson.yaml,line=" in said
+
+
+def test_a_source_record_that_can_not_be_read_is_found(run, small):
+    small.save()
+    small.source("new-paper", use="whatever", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper")
+    code, said = run("check")
+    assert code == 1 and "sources/records/new-paper.yaml" in said and "whatever" in said
+    code, said = run("check", "sources/records/new-paper.yaml")
+    assert code == 1 and "whatever" in said and "drop-a-stone" not in said
+    assert run("check", "sources/records/open-book.yaml") == (0, "Everything is fine.\n")
+
+
+def test_a_record_is_named_after_its_id(run, small):
+    small.save()
+    small.source("new-paper", id="old-paper", use="cite-only", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper")
+    code, said = run("check", "sources/records/new-paper.yaml")
+    assert code == 1 and "source/file-name" in said
+
+
+def test_one_map_file_can_be_checked(run, small):
+    small.unit["concepts"][1]["needs"] = ["sped"]
+    small.save()
+    code, said = run("check", "curriculum/physics")
+    assert code == 1 and "map/unknown-concept" in said and "drop-a-stone: " not in said
 
 
 # --- new ------------------------------------------------------------------------------------------
@@ -256,3 +281,40 @@ def test_without_the_network_it_says_that_nothing_was_checked(run, registry):
     registry["now"] = (0, None)
     code, said = run("online")
     assert code == 2 and "Nothing could be checked" in said
+
+
+@pytest.fixture
+def commit(small):
+    def go():
+        for words in (["init", "-q"], ["add", "."], ["-c", "user.name=T", "-c", "user.email=t@example.org", "commit", "-qm", "Now"]):
+            subprocess.run(["git", *words], cwd=small.root, check=True, capture_output=True)
+
+    return go
+
+
+def test_only_what_has_changed_is_looked_up(run, small, registry, commit):
+    small.save()
+    commit()
+    code, said = run("online", "--since", "HEAD")
+    assert code == 0 and "No lesson or source has changed" in said
+
+    small.lesson["steps"][0]["title"] = "Look down again"
+    small.save()
+    code, said = run("online", "--since", "HEAD")
+    assert code == 1 and "source/retracted" in said and "physics/drop-a-stone" in said
+
+
+def test_a_new_record_is_looked_up_before_a_lesson_uses_it(run, small, registry, commit):
+    small.save()
+    commit()
+    paper = {"title": "Falling from bridges", "authors": ["Ada Müller"], "year": 2019, "doi": "10.1000/bridges.12"}
+    small.source("new-paper", use="cite-only", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", **paper)
+    code, said = run("online", "--since", "HEAD")
+    assert code == 1 and "sources/records/new-paper.yaml" in said and "open-book" not in said
+
+
+def test_a_commit_that_does_not_exist(run, small, registry, commit):
+    small.save()
+    commit()
+    code, said = run("online", "--since", "nowhere")
+    assert code == 2 and "nowhere" in said
