@@ -227,3 +227,32 @@ def test_preview_of_an_unreadable_lesson(run, small):
     small.save()
     code, said = run("preview", REF)
     assert code == 2 and "nemwer check physics/drop-a-stone" in said
+
+
+# --- the registries -------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def registry(small, monkeypatch):
+    """Answers in place of the network."""
+    from nemwer import online
+    from test_online import BRIDGES, RETRACTED
+
+    record = {"title": "Falling from bridges", "authors": ["Ada Müller"], "year": 2019, "doi": BRIDGES}
+    small.source("open-book", use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", **record)
+    answer = {"now": (200, {"message": RETRACTED})}
+    ask = online.check_sources
+    monkeypatch.setattr(online, "check_sources", lambda *args, **more: ask(*args, **more, fetch=lambda *_: answer["now"]))
+    return answer
+
+
+def test_a_retracted_source_fails(run, registry):
+    code, said = run("online")
+    assert code == 1 and "source/retracted" in said and "physics/drop-a-stone" in said
+    assert run("online", REF)[0] == 1
+
+
+def test_without_the_network_it_says_that_nothing_was_checked(run, registry):
+    registry["now"] = (0, None)
+    code, said = run("online")
+    assert code == 2 and "Nothing could be checked" in said

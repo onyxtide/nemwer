@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from . import reviews
+from . import online, reviews
 from .build import BuildError, build
 from .checks import check_lesson, check_maps, check_models, state
 from .checks.maps import concepts
@@ -67,6 +67,9 @@ def _parser() -> argparse.ArgumentParser:
     record.add_argument("lesson")
     record.add_argument("file", type=Path)
     record.add_argument("--by", choices=("ai", "person"), required=True)
+    online = command("online", _online, "Ask the DOI registries about retractions, and open the links.")
+    online.add_argument("lessons", nargs="*", metavar="lesson")
+    online.add_argument("--all", action="store_true", help="the whole catalogue, also sources that no lesson uses")
     find = command("find", _find, "Search concepts, lessons, sources and 3D models.")
     find.add_argument("words", nargs="+")
     status = command("status", _status, "Show how far the lessons are.")
@@ -268,6 +271,16 @@ def _record(repo: Repo, args: argparse.Namespace) -> int:
     for part, passed in results.items():
         print(f"{part}: {good if passed else bad}")
     return 0 if all(results.values()) else 1
+
+
+def _online(repo: Repo, args: argparse.Namespace) -> int:
+    refs = [_lesson(repo, name) for name in args.lessons] or None
+    found = online.check_sources(repo, refs, everything=args.all)
+    _show(found)
+    if found and all(problem.rule == "source/not-checked" for problem in found):
+        raise Stop("Nothing could be checked, because no registry can be reached from here. GitHub runs this check on every pull request.")
+    print("Every source is there and none has been retracted." if not found else f"{len(found)} to look at")
+    return 1 if any(problem.level == ERROR for problem in found) else 0
 
 
 # --- finding your way -----------------------------------------------------------------------------
