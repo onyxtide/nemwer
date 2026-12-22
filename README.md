@@ -1,0 +1,66 @@
+# Nemwer
+
+**Free, game-like lessons in maths, science, medicine and engineering, built from openly licensed textbooks and research.**
+
+Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established knowledge into interactive lessons that can go as deep as a university course. It will be free for everyone, as an app and as a website, and every lesson will credit the sources it was built from.
+
+> [!NOTE]
+> Work started in December 2026, so there is nothing to play yet. The source catalogue and the logo come first.
+
+## What the lessons will be like
+
+- **You learn by doing.** Lessons are built around puzzles, questions and interactive models instead of long lectures.
+- **They can go deep.** A subject starts with the basics and continues to the level taught at universities and medical schools.
+- **You can see where everything comes from.** Each lesson lists its sources, their authors and their licences, and every claim points to one of them.
+- **They stick to settled knowledge.** Preprints and disputed findings are not taught as fact.
+
+## Subjects
+
+| Area | Subjects |
+| --- | --- |
+| Maths and physics | Advanced mathematics, physics, quantum mechanics, quantum computing |
+| Chemistry | Chemistry, biochemistry, biophysics |
+| Life sciences | Biology, cell biology, genetics, neuroscience, bioinformatics, marine biology, botany, zoology |
+| Medicine | Medicine, pharmacology |
+| Applied sciences | Engineering, agriculture |
+
+## Plan and progress
+
+Each stage builds on the one before it.
+
+| Stage | What it produces | Folder | State |
+| --- | --- | --- | --- |
+| 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | In progress |
+| 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | Logo in progress |
+| 3. Curriculum | What each subject teaches, and in what order | `curriculum/` | Not started |
+| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | `lessons/` | Not started |
+
+The code for the app and the website will get its own folder when work on it begins.
+
+## What Nemwer leaves out
+
+Nemwer explains how things work. It does not tell anyone what to do, so it leaves out:
+
+- medical, legal and financial advice, including doses and treatment plans
+- step-by-step instructions for operations, lab work and experiments
+
+If you have a question about your own health, ask a doctor or a pharmacist.
+
+## Help out
+
+Do you know a good open textbook, or have you found a mistake? [Open an issue](https://github.com/onyxtide/nemwer/issues/new). To add something yourself, read [CONTRIBUTING.md](CONTRIBUTING.md) first. It covers which sources can be used, how to credit them and what a lesson may contain.
+
+## Licences
+
+| What | Licence |
+| --- | --- |
+| Code | [Apache License 2.0](LICENSE) |
+| Lessons, curriculum, source catalogue and other written content | [CC BY-SA 4.0](LICENSE-CONTENT) |
+
+You can reuse and change the content, including commercially, as long as you credit Nemwer and share your version under the same licence. A lesson adapted from a source that forbids commercial use is the exception: it is marked CC BY-NC-SA 4.0 and cannot be used commercially.
+
+The works listed in the source catalogue keep their own licences. The Nemwer name and logo are not covered by either licence.
+
+## The name
+
+*Nem-wer* is an ancient Egyptian name for the [Mnevis bull](https://en.wikipedia.org/wiki/Mnevis), the sacred bull of Heliopolis. That is why the logo is a bull too.
