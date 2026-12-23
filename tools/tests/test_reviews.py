@@ -185,6 +185,14 @@ def test_the_sheets_show_the_points_of_a_graph(small):
     assert "Curves: Stone: y = 10*x^2/2. Points: (1, 5), In water (2, 20).\n  > It speeds up. **(here)**" in sources
 
 
+def test_a_graph_in_percent_is_described_as_it_is_drawn(small):
+    chance = {"label": "Chance", "from": 0, "to": 1, "as": "percent"}
+    points = [{"x": "1", "y": "0.5"}]
+    small.step("look-down")["visual"] = {**CLOCK["graph"], "type": "graph", "y": chance, "curves": [{"label": "Stone", "y": "x/10"}], "points": points}
+    page = sheet(repo(small), REF, "questions")
+    assert "Chance from 0% to 100%." in page and "Points: (1, 50%)." in page
+
+
 def test_the_question_sheet_shows_the_words_under_a_picture(small):
     """A learner reads them as well, and an exercise can need them."""
     small.step("look-down")["visual"]["caption"] = "The stone lands after 2 seconds.[@fall]"
@@ -243,7 +251,7 @@ def test_the_source_sheet_shows_the_whole_question_around_a_claim(small):
     right = {name: lines[-1].strip().removeprefix("Right answer: ") for name, lines in context.items()}
     assert right["choice"] == next(option["text"] for option in steps["choice"]["options"] if option.get("correct"))
     assert context["predict"][0] == f"  Change: {steps['predict']['change']}"
-    assert right["predict"] == steps["predict"]["items"][0]["goes"]
+    assert right["predict"] == f"Right answer, out of up, same and down: {steps['predict']['items'][0]['goes']}"
     assert right["number"] == f"{steps['number']['answer']:g} {steps['number']['unit']}"
     assert right["formula"] == steps["formula"]["answer"]
     assert right["fill"] == re.sub(r"\[\[(.+?)\]\]", r"\1", steps["fill"]["text"]).strip()
@@ -271,9 +279,10 @@ def test_the_source_sheet_shows_which_words_belong_to_another_source(small):
     [
         "One word that is too strong is enough",
         "a place that is wrong or that doesn't cover our whole summary",
-        "Questions, guesses and everyday pictures are not claims",
+        "Questions, guesses and comparisons with everyday things are not claims",
         "A general rule may be applied to the case in the lesson",
-        "behind the last mark",
+        "as certain as the more certain of the two",
+        "When they need one, write `partly` for the source of that mark",
         "or has been before",
         "The first link",
     ],
@@ -325,10 +334,34 @@ def test_the_reading_sheet_says_who_the_lesson_is_for(small):
     assert "It is made for students in the later years of a physics degree. Lessons before it explain: cell (biology)." in page
 
 
-@pytest.mark.parametrize("words", ["The app mixes", "`about`", "`concept`", "`mixes_up`", "`tolerance`", "top folder", "the reply to their own answer"])
+@pytest.mark.parametrize(
+    "words",
+    [
+        "The app mixes",
+        "`tolerance`",
+        "top folder",
+        "the reply to their own answer",
+        "try again",
+        "reply to each item",
+        "`about`",
+        "`concept`",
+        "one of the ideas above",
+        "the nearest one is fine",
+        "`mixes_up`",
+        "still picture",
+    ],
+)
 def test_the_reading_sheet_explains_what_a_reader_can_not_know(small, words):
     """How the app shows and marks an exercise, and what the names of the fields mean. Readers had to guess all of this."""
     assert words in sheet(repo(small), REF, "reading").split("\n## ")[0]
+
+
+def test_the_reading_sheet_explains_the_marks_of_a_step_when_there_are_some(small):
+    marks = ("`(challenge)`", "`(unsettled)`", "`uncited`")
+    assert not any(mark in sheet(repo(small), REF, "reading") for mark in marks)
+    small.step("the-rule").update(challenge=True, uncited="It only uses the step before.")
+    small.step("how-far")["unsettled"] = True
+    assert all(mark in sheet(repo(small), REF, "reading").split("\n## ")[0] for mark in marks)
 
 
 def test_the_reading_sheet_says_what_belongs_to_the_part_that_is_no_step(small):
@@ -377,7 +410,7 @@ def test_a_reader_of_a_few_parts_still_sees_the_others(small):
     review_everything(small)
     small.exercise("how-far")["right"] = "That is it."
     page = sheet(repo(small), REF, "reading")
-    assert "## how-far\n" in page
+    assert "## how-far\n" in page and "## which-first (read before, " in page
     assert "Everyday picture: A slide that gets steeper" in page and "Where the picture stops working: A slide ends" in page
     assert "Now drop a big stone and a small one together." in page
     assert "which-first" not in page.split("## Your answers")[1]
@@ -400,6 +433,12 @@ def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
     assert rules(small, "todo") == ["review/questions", "review/reading"]
 
 
+@pytest.mark.parametrize("words", ["nobody draws a wrong conclusion", "judge the one that has to change", "can stay empty"])
+def test_the_reading_sheet_says_where_a_fix_belongs(small, words):
+    """A usual simplification, and a slip in one step that hurts another: readers had to guess what to do with them."""
+    assert words in sheet(repo(small), REF, "reading").split("## Your answers")[1]
+
+
 @pytest.mark.parametrize("words", ["connector", "another copy", "quotes the whole passage", "not-opened"])
 def test_the_source_sheet_says_what_to_do_when_a_page_is_blocked(small, words):
     """On many machines most sites are blocked, and one reader even found the connector refused."""
@@ -410,6 +449,8 @@ def test_the_source_sheet_says_what_to_do_when_a_page_is_blocked(small, words):
 def test_a_sheet_says_which_lines_of_the_form_stay_as_they_are(small, kind):
     before, _, _ = sheet(repo(small), REF, kind).rpartition("```yaml\n")
     assert "`seals`" in before.split("## Your answers")[1]
+    # everybody can read review.yaml on GitHub
+    assert "Notes are published" in before
 
 
 # --- recording ------------------------------------------------------------------------------------

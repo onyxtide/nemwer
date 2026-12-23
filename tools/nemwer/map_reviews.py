@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from . import schema
 from .problems import ERROR, TODO, Problem
 from .repo import File, Repo, closest
-from .reviews import BLOCKED, COPY, RecordError, form, given_parts, make, refuse_unread, save_review, seal, source_lines, work, written
+from .reviews import BLOCKED, COPY, LINKS, RecordError, form, given_parts, make, refuse_unread, save_review, seal, source_lines, work, written
 
 # the review of the list as a whole. No unit can have this id, because map.yaml is taken
 WHOLE = "map"
@@ -79,13 +79,18 @@ teacher of {subject} who has the standard textbooks at hand. For each unit, ask:
 - Is every summary true, and still true for somebody who knows more? Look a summary up when you have a doubt, and name \
 the source in your note. The lessons cite their own.
 - Is each concept one idea that can be explained, practised and repeated on its own?
-- Is its level right? `foundations` needs no training, `core` is for the first years of university, `advanced` for \
-the later years, and `expert` for graduates and specialists.
-- Do its needs name what a learner must know first, and does each lesson build on earlier ones?
-- Would the question make somebody curious, and do the lessons answer it?
+- Is its level right? `foundations` is for somebody without any training in {subject}, `core` for the first years of \
+university, `advanced` for the later years, and `expert` for graduates and specialists.
+- Do its needs name what a learner must know first, and does each lesson build on earlier ones? Is an idea missing without \
+which the others stay vague?
+- Would the question make somebody curious, and can lessons with these goals answer it?
 - Is the story of the animal true? Open its source and find the place. Every part of the story must follow from the \
 source, and it must have to do with the unit. Never judge this from memory.
 - Is anything medical, legal or financial advice, a dose, or an instruction for an experiment or an operation?"""
+
+_GROWS = (
+    "This map is not finished, so a unit that is still missing is no `fix`, and neither is an idea that a later unit can teach."
+)
 
 _ELSEWHERE = "Needs such as `{need}` belong to another subject. You see only their names here, so judge them by those."
 
@@ -106,8 +111,9 @@ some-unit:
 
 - `ok`: true, clear and at its place. Small remarks and ideas for better words go into the note, also when something \
 true could say more, or when one more need would help.
-- `fix`: something is wrong, or not in the source, or missing, so that a learner could not follow. A concept holds two \
-ideas that need exercises of their own. Or the source of the story could not be opened. Say what."""
+- `fix`: something is wrong, or not in the source, or missing, so that a learner could not follow. A rule has well-known \
+exceptions, and no word such as “usually” says so. A concept holds two ideas that need exercises of their own. Or the \
+source of the story could not be opened. Say what."""
 
 
 def map_sheet(repo: Repo, subject: str, everything: bool = False) -> str:
@@ -120,7 +126,9 @@ def map_sheet(repo: Repo, subject: str, everything: bool = False) -> str:
     if not wanted:
         return f"Nothing is left to do on the map of {subject}.\n"
     title = repo.subjects[subject].title if subject in repo.subjects else subject
-    page = [f"# The map of {title}", _WHO.format(subject=title.lower()), BLOCKED]
+    page = [f"# The map of {title}", _WHO.format(subject=title.lower()), LINKS, BLOCKED]
+    if not _is_complete(repo, subject):
+        page.append(_GROWS)
     needs = [need for _, unit in repo.unit_models(subject) if unit.id in wanted for concept in unit.concepts for need in concept.needs]
     if elsewhere := [need for need in needs if "/" in need]:
         page.append(_ELSEWHERE.format(need=elsewhere[0]))

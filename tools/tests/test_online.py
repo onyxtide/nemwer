@@ -103,6 +103,13 @@ def test_another_first_author_or_year(ask):
     assert ask(Registry(), year=2020) == []  # online first, in print a year later
 
 
+def test_a_name_that_the_registry_has_damaged(ask):
+    """Crossref has lost letters of some old names. It writes a replacement character there."""
+    registry = Registry(crossref=(200, {"message": {**GOOD, "author": [{"family": "M\ufffdller"}]}}))
+    assert ask(registry) == []
+    assert said(ask(registry, authors=["Ada Mills"])) == [("warning", "source/authors")]
+
+
 def test_a_doi_from_datacite(ask):
     record = {"data": {"attributes": {"titles": [{"title": "Falling from bridges"}], "creators": [{"familyName": "Muller"}], "publicationYear": 2019}}}
     assert ask(Registry(crossref=(404, None), datacite=(200, record))) == []

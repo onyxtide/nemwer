@@ -108,7 +108,7 @@ def _around(exercise: Any, owner: Any) -> dict[str, str]:
     """The rest of the exercise, as far as a reply in it needs that."""
     if isinstance(exercise, schema.Predict):
         goes = owner.goes if isinstance(owner, schema.PredictItem) else ", ".join(item.goes for item in exercise.items)
-        return {"Change": _plain(exercise.change), "Right answer": goes}
+        return {"Change": _plain(exercise.change), "Right answer, out of up, same and down": goes}
     if isinstance(exercise, schema.Sort):
         home = [group.name for group in exercise.groups if any(item is owner for item in group.items)]
         return {"Right answer": home[0]} if home else {}
@@ -344,11 +344,15 @@ def _stands(lesson: schema.Lesson, kind: str, part: str, state: Standing) -> boo
 
 
 # what every reader is told, here and on the sheet of a map
-COPY = "Copy this form into a file. Leave `seals` and the lines above it as they are, because they say what you have read."
+COPY = (
+    "Copy this form into a file. Leave `seals` and the lines above it as they are, because they say what you have read. Notes "
+    "are published, so keep them short and leave out everything private."
+)
+LINKS = "All links of a source lead to the same work. The first link is the one closest to the place."
 BLOCKED = (
     "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such as its "
-    "preprint. A page that quotes the whole passage will do as well. Say in your note which page you read, or which ones you "
-    "tried when all of them were blocked."
+    "preprint or a published translation. A page that quotes the whole passage will do as well. Say in your note which page you "
+    "read, and when it didn't show the page or section number. When all of them were blocked, say which ones you tried."
 )
 
 _HOW = {
@@ -390,7 +394,8 @@ some-step:
 
 `fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
 something should stay out. Everything else is `ok`, also when you have an idea for better words, or when the next sentence \
-puts a bold one right. Put that into the note.""",
+puts a bold one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
+nobody draws a wrong conclusion from it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change.""",
 }
 _HOW_TO_CLEAR = (
     "\n\nWhen a flagged sentence is harmless, add it under `cleared` with its rule and your reason, such as\n"
@@ -481,10 +486,14 @@ def _seen(repo: Repo, ref: str, visual: Any) -> list[str]:
 
 def _graph(plot: schema.Plot, as_drawn: bool = False) -> str:
     """A graph in words. As it is drawn, it has no formulas, because one could be the answer to a later exercise."""
-    axes = f"{plot.x.label} from {plot.x.from_:g} to {plot.x.to:g}, {plot.y.label} from {plot.y.from_:g} to {plot.y.to:g}"
+
+    def on(axis: schema.Axis, value: float) -> str:
+        return _amount(value, axis.as_) if as_drawn else f"{value:g}"
+
+    axes = ", ".join(f"{axis.label} from {on(axis, axis.from_)} to {on(axis, axis.to)}" for axis in (plot.x, plot.y))
     curves = "; ".join(f"{curve.label}: {_read_off(plot, curve) if as_drawn else f'y = {curve.y}'}" for curve in plot.curves)
     spots = [(point, _constant(point.x), _constant(point.y)) for point in plot.points]
-    points = ", ".join(f"{f'{point.label} ' if point.label else ''}({x:g}, {y:g})" for point, x, y in spots if None not in (x, y))
+    points = ", ".join(f"{f'{point.label} ' if point.label else ''}({on(plot.x, x)}, {on(plot.y, y)})" for point, x, y in spots if None not in (x, y))
     return f"{plot.alt} Axes: {axes}.{f' Curves: {curves}.' if curves else ''}{f' Points: {points}.' if points else ''}"
 
 
@@ -501,7 +510,7 @@ def _read_off(plot: schema.Plot, curve: schema.Curve) -> str:
     start, end = plot.x.from_, plot.x.to
     spots = [start * (end / start) ** (n / 10) if plot.x.scale == "log" else start + (end - start) * n / 10 for n in range(11)]
     heights = [(x, expr.evaluate(tree, {"x": x})) for x in spots]
-    return ", ".join(f"{_amount(y, plot.y.as_)} at {x:.3g}" for x, y in heights if y is not None and plot.y.from_ <= y <= plot.y.to)
+    return ", ".join(f"{_amount(y, plot.y.as_)} at {_amount(x, plot.x.as_)}" for x, y in heights if y is not None and plot.y.from_ <= y <= plot.y.to)
 
 
 def _amount(value: float | None, shown_as: str) -> str:
@@ -637,13 +646,14 @@ def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
         "every claim in the lesson that cites it. A claim is supported only when it follows from the source. Other and "
         "simpler words are fine when they mean the same, but nothing may be stronger, wider or more certain than the source. "
         "A general rule may be applied to the case in the lesson, as long as that case falls under the rule. Questions, "
-        "guesses and everyday pictures are not claims.",
+        "guesses and comparisons with everyday things are not claims.",
         "In a claim, **(here)** is the mark that points to this source, and **(other source: `name`)** points to another "
         "one, which is checked on its own, or has been before. A mark covers the words before it, back to the mark before it "
         "or to the start. Behind a caption, it covers what stands above the caption as well. The rest is only there so that "
-        "you can follow. When two marks stand side by side, the sources share the claim, and it is enough when this one "
-        "carries its part. Words behind the last mark have no source. Say in your note when they need one.",
-        "All links of a source lead to the same work. The first link is the one closest to the place.",
+        "you can follow. When two marks stand side by side, the sources share the claim. It is enough when this one carries "
+        "its part, and the claim may be as certain as the more certain of the two. Words behind the last mark have no source. "
+        "When they need one, write `partly` for the source of that mark, and say what is missing.",
+        LINKS,
         BLOCKED,
     ]
     for item in lesson.evidence:
@@ -712,6 +722,17 @@ def _learner(repo: Repo, ref: str) -> list[str]:
     return [f"The lesson is part of “{unit.title}”. Its goal: {entry.goal}", out, "It teaches these ideas:\n\n" + "\n".join(ideas)]
 
 
+def _signs(lesson: schema.Lesson) -> list[str]:
+    """The marks that some steps carry."""
+    meaning = {
+        "challenge": "`(challenge)` marks an extra step for those who want more.",
+        "unsettled": "`(unsettled)` marks a step about an open question.",
+        "uncited": "`uncited` says why a step names no source. Learners don't see it.",
+    }
+    found = [words for name, words in meaning.items() if any(getattr(step, name) for step in lesson.steps)]
+    return [" ".join(found)] if found else []
+
+
 def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], flags: list[Problem]) -> str:
     page = [
         f"# Reading: {lesson.title}",
@@ -726,10 +747,14 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         *_learner(repo, ref),
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
         "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
-        "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository.",
-        "Learners see only the reply to their own answer, so a reply is no place for something new that a later step needs. "
-        "`about` and `concept` name the idea that an exercise or a card trains, and `mixes_up` names the idea that a wrong "
-        "answer really belongs to. The profile of a learner counts by these names. Say so when another one fits better.",
+        "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository. "
+        "You see a 3D model as a still picture, and what moves in it only in words.",
+        "Learners see only the reply to their own answer. They can try again or go on, so a reply is no place for something new "
+        "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item.",
+        "`about` and `concept` name the idea that an exercise or a card trains, always one of the ideas above. `mixes_up` names "
+        "the idea that a wrong answer really belongs to. The profile of a learner counts by these names. Say so when another "
+        "one fits better. When none fits well, the nearest one is fine.",
+        *_signs(lesson),
     ]
     if flags:
         page.append("Flagged by the safety check, to rewrite or to clear:\n\n" + "\n".join(f"- `{f.rule}` line {f.line}: {f.message}" for f in flags))
@@ -740,7 +765,7 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
             shown = _everything(step).replace("file: figures/", f"file: lessons/{ref}/figures/")
             page += [shown, *(_seen(repo, ref, step.visual) if isinstance(step.visual, schema.Model3D) else [])]
         else:
-            page += [f"## {step.id} (nothing to do, only so that you can follow)", _plain(step.text), *_analogy(step)]
+            page += [f"## {step.id} (read before, and here only so that you can follow)", _plain(step.text), *_analogy(step)]
     if REST in wanted:
         page.append(f"## {REST}")
         page.append(
