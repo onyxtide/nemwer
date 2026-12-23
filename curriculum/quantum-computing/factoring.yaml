@@ -1,0 +1,92 @@
+format: unit/1
+id: factoring
+title: Factoring and secret codes
+question: Why could a quantum computer break the codes that protect the internet?
+summary: Shor's algorithm turns factoring into finding a rhythm. It would break much of today's public-key cryptography, and new codes are ready to replace it.
+
+animal:
+  model: bearded-vulture
+  name: Bearded vulture
+  story: >-
+    In 1977 a secret message was locked with a number of 129 digits. When many computers had split
+    the number in 1994, it read: the magic words are squeamish ossifrage. Ossifrage is an old name
+    of the bearded vulture.
+  source: wikipedia-squeamish-ossifrage
+  where: The first three paragraphs
+
+concepts:
+  - id: quantum-fourier-transform
+    title: The quantum Fourier transform
+    summary: Turns a repeating pattern of amplitudes into peaks that show how often it repeats. It needs few gates, but shows one peak per run.
+    level: core
+    needs: [controlled-gates, rotation-gates, mathematics/complex-exponential]
+    related: [mathematics/discrete-fourier-transform]
+    aliases: [qft]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: phase-estimation
+    title: Phase estimation
+    summary: Reads the angle by which a gate turns one of its special states, digit by digit, with controlled repeats of the gate.
+    level: core
+    needs: [quantum-fourier-transform, phase-kickback, mathematics/eigenvalues]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: order-finding
+    title: Order finding
+    summary: The powers of a number, divided by another, leave remainders that repeat. Phase estimation finds after how many steps.
+    level: core
+    needs: [phase-estimation, mathematics/modular-arithmetic]
+    aliases: [period-finding]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: shors-algorithm
+    title: Shor's algorithm
+    summary: Splits a large number into its factors by finding the rhythm of remainders. Known ordinary methods take far longer for large numbers.
+    level: core
+    needs: [order-finding, mathematics/euclidean-algorithm, mathematics/prime-factorisation]
+    related: [mathematics/rsa]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: discrete-logarithm-algorithm
+    title: Shor's algorithm for discrete logarithms
+    summary: The same idea finds which power of a number leaves a given remainder. Codes based on elliptic curves rest on a problem of this kind.
+    level: core
+    needs: [shors-algorithm, mathematics/discrete-logarithm]
+    sources: [montanaro-quantum-algorithms, de-wolf-quantum-computing]
+  - id: codes-at-risk
+    title: Which codes are at risk
+    summary: A large enough quantum computer would break RSA and elliptic-curve codes. New standards, published in 2024, are designed to withstand it.
+    level: core
+    needs: [shors-algorithm, discrete-logarithm-algorithm]
+    related: [mathematics/post-quantum-cryptography]
+    aliases: [quantum-safe-cryptography]
+    sources: [nist-post-quantum-standards, gidney-factor-rsa-integers]
+
+lessons:
+  - id: from-repeats-to-peaks
+    title: From repeats to peaks
+    short: From repeats to peaks
+    goal: How a quantum circuit turns a hidden repeat into a peak that you can read.
+    teaches: [quantum-fourier-transform]
+  - id: reading-a-phase
+    title: Reading a phase
+    short: Reading a phase
+    goal: How to measure an angle digit by digit.
+    teaches: [phase-estimation]
+  - id: the-rhythm-of-powers
+    title: The rhythm of powers
+    short: The rhythm of powers
+    goal: How remainders repeat, and how a quantum computer finds their rhythm.
+    teaches: [order-finding]
+  - id: taking-a-number-apart
+    title: Taking a number apart
+    short: Taking a number apart
+    goal: How a rhythm gives away the factors of a number.
+    teaches: [shors-algorithm]
+  - id: new-locks-for-the-internet
+    title: New locks for the internet
+    short: New locks for the internet
+    goal: Which codes would fall, and what replaces them.
+    teaches: [discrete-logarithm-algorithm, codes-at-risk]
+
+checkpoint:
+  id: factoring-checkpoint
+  title: The magic words
+  short: Checkpoint
+  goal: Take a small number apart the way Shor's algorithm does, and judge which codes it threatens.

@@ -1,0 +1,99 @@
+format: unit/1
+id: quantum-information
+title: Information in quantum states
+question: How much can a qubit really carry?
+summary: The most general measurements, the best way to tell states apart, and the laws that limit how much information quantum states can hold.
+
+animal:
+  model: black-capped-chickadee
+  name: Black-capped chickadee
+  story: >-
+    A black-capped chickadee packs more into its alarm call than a cry for help. The call changes
+    with the size of the predator, and other chickadees hear the difference and answer a greater
+    threat more fiercely.
+  source: templeton-alarm-calls
+  where: Abstract
+
+concepts:
+  - id: general-measurements
+    title: General measurements
+    summary: A measurement can have more answers than the system has states. Extra qubits and an ordinary measurement can carry out each of them.
+    level: advanced
+    needs: [measuring-in-any-basis, tensor-products, quantum-mechanics/density-matrix]
+    aliases: [povm, naimarks-theorem]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: state-discrimination
+    title: Telling states apart
+    summary: No measurement can always tell apart two states that aren't perpendicular. The best possible guess has a known limit.
+    level: advanced
+    needs: [general-measurements, fidelity]
+    aliases: [helstrom-bound]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: von-neumann-entropy
+    title: Quantum entropy
+    summary: It measures how mixed a state is. For one half of a pure entangled state, it measures how strong the entanglement is.
+    level: advanced
+    needs: [quantum-mechanics/density-matrix, mathematics/information-entropy, mathematics/eigenvalues]
+    aliases: [entanglement-entropy]
+    sources: [wilde-quantum-shannon-theory]
+  - id: holevo-bound
+    title: The Holevo bound
+    summary: However a message is stored in qubits, a measurement gets out at most one ordinary bit for each of them.
+    level: advanced
+    needs: [von-neumann-entropy, general-measurements]
+    related: [superdense-coding]
+    aliases: [holevos-theorem]
+    sources: [wilde-quantum-shannon-theory, de-wolf-quantum-computing]
+  - id: quantum-compression
+    title: Compressing quantum data
+    summary: Many copies from a quantum source fit into fewer qubits. The entropy says how few are enough.
+    level: advanced
+    needs: [von-neumann-entropy]
+    related: [mathematics/data-compression]
+    aliases: [schumacher-compression]
+    sources: [wilde-quantum-shannon-theory]
+  - id: quantum-channel-capacity
+    title: What a noisy channel can carry
+    summary: The most that can get through a noisy channel. It differs for bits, secret bits and qubits, and is often hard to compute.
+    level: expert
+    needs: [holevo-bound, quantum-channels, quantum-compression]
+    related: [mathematics/channel-capacity]
+    sources: [wilde-quantum-shannon-theory]
+
+lessons:
+  - id: more-answers-than-states
+    title: More answers than states
+    short: More answers than states
+    goal: How to design measurements beyond the usual ones.
+    teaches: [general-measurements]
+  - id: guessing-at-its-best
+    title: Guessing at its best
+    short: Guessing at its best
+    goal: How well two states can be told apart, and why never better.
+    teaches: [state-discrimination]
+  - id: how-mixed-is-mixed
+    title: How mixed is mixed?
+    short: How mixed is mixed?
+    goal: How entropy counts what you don't know about a state.
+    teaches: [von-neumann-entropy]
+  - id: one-bit-per-qubit
+    title: One bit per qubit
+    short: One bit per qubit
+    goal: Why a qubit holds endless detail but gives up one bit.
+    teaches: [holevo-bound]
+  - id: squeezing-qubits
+    title: Squeezing qubits
+    short: Squeezing qubits
+    goal: How to store many quantum states in fewer qubits.
+    teaches: [quantum-compression]
+  - id: through-the-noise
+    title: Through the noise
+    short: Through the noise
+    goal: How much gets through a noisy channel, and what nobody can compute yet.
+    teaches: [quantum-channel-capacity]
+
+checkpoint:
+  id: quantum-information-checkpoint
+  title: What did the call say?
+  short: Checkpoint
+  goal: Work out how much a quantum message carries, and how much of it can be read.

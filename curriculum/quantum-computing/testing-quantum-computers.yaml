@@ -1,0 +1,72 @@
+format: unit/1
+id: testing-quantum-computers
+title: Testing a quantum computer
+question: How do you check a machine that you can't look into?
+summary: How to rebuild an unknown state from many measurements, how to measure the quality of gates, and what a single score can and can't say.
+
+animal:
+  model: canary
+  name: Canary
+  story: >-
+    Until 1986 British coal mines kept canaries. The birds suffer from carbon monoxide long before
+    people do, so a bird in trouble warned the miners of a gas that they could neither see nor
+    smell.
+  source: smithsonian-canary
+  where: The first paragraphs, and the paragraph on how canaries breathe
+
+concepts:
+  - id: quantum-tomography
+    title: Quantum tomography
+    summary: Rebuilds an unknown state or gate from many measurements in different bases. The effort explodes with the number of qubits.
+    level: advanced
+    needs: [measuring-in-any-basis, quantum-channels, quantum-mechanics/density-matrix]
+    sources: [hashim-benchmarking-quantum-computers, watrous-understanding-quantum-information-computation]
+  - id: classical-shadows
+    title: Random measurements
+    summary: Random measurement settings give snapshots from which many properties can be predicted, without rebuilding the whole state.
+    level: advanced
+    needs: [quantum-tomography]
+    aliases: [randomised-measurements]
+    sources: [cieslinski-randomised-measurements]
+  - id: randomised-benchmarking
+    title: Randomised benchmarking
+    summary: Runs longer and longer random circuits that should do nothing. How fast the results decay gives the average error of a gate.
+    level: advanced
+    needs: [common-noise, fidelity]
+    aliases: [randomized-benchmarking]
+    sources: [silva-randomized-benchmarking, hashim-benchmarking-quantum-computers]
+  - id: whole-machine-benchmarks
+    title: One score for a whole machine
+    summary: Tests such as quantum volume score how large a circuit a machine can run well. A single score never tells everything.
+    level: advanced
+    needs: [randomised-benchmarking, compiling-circuits]
+    aliases: [quantum-volume]
+    sources: [hashim-benchmarking-quantum-computers]
+
+lessons:
+  - id: looks-from-all-sides
+    title: Looks from all sides
+    short: Looks from all sides
+    goal: How to rebuild a state that you can only look at once.
+    teaches: [quantum-tomography]
+  - id: snapshots-at-random
+    title: Snapshots at random
+    short: Snapshots at random
+    goal: How random measurements predict a lot from little.
+    teaches: [classical-shadows]
+  - id: a-circuit-that-does-nothing
+    title: A circuit that does nothing
+    short: A circuit that does nothing
+    goal: How to measure the quality of a gate without trusting your measurements.
+    teaches: [randomised-benchmarking]
+  - id: one-number-for-a-machine
+    title: One number for a machine
+    short: One number for a machine
+    goal: What a score like quantum volume says, and what it leaves out.
+    teaches: [whole-machine-benchmarks]
+
+checkpoint:
+  id: testing-quantum-computers-checkpoint
+  title: Can you trust it?
+  short: Checkpoint
+  goal: Choose a test for a quantum device, and read what the result says.

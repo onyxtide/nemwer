@@ -1,0 +1,89 @@
+format: unit/1
+id: error-correction
+title: Correcting errors without looking
+question: How can you repair something that you aren't allowed to look at?
+summary: How spare qubits and clever questions find errors without revealing what is stored, and why a few kinds of errors stand for them all.
+
+animal:
+  model: african-giant-pouched-rat
+  name: African giant pouched rat
+  story: >-
+    Trained African giant pouched rats find buried land mines by their smell. The rats are too light
+    to set them off, so they can show where the danger lies without making it happen.
+  source: poling-pouched-rats
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3120071/
+
+concepts:
+  - id: repetition-code
+    title: The repetition code
+    summary: One qubit is spread over three entangled ones, so that a majority vote can undo a single bit flip.
+    level: advanced
+    needs: [entangling-qubits, common-noise]
+    aliases: [bit-flip-code]
+    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+  - id: error-syndrome
+    title: Error syndromes
+    summary: Spare qubits compare the others and report where an error sits. They say nothing about the stored state, so it survives.
+    level: advanced
+    needs: [repetition-code, partial-measurement]
+    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+  - id: shor-code
+    title: Shor's nine-qubit code
+    summary: Nine qubits protect one against any error on a single qubit, by guarding against bit flips and phase flips at once.
+    level: advanced
+    needs: [error-syndrome, pauli-gates]
+    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+  - id: error-discretisation
+    title: Every error becomes a flip
+    summary: Small, gradual errors turn into no error or a full flip when the syndrome is measured. So a few repairs are enough.
+    level: advanced
+    needs: [shor-code]
+    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+  - id: stabiliser-codes
+    title: Stabiliser codes
+    summary: A code is described by a list of checks that all give the answer yes. Errors show up as checks that change.
+    level: advanced
+    needs: [error-syndrome, pauli-gates, quantum-mechanics/commutator]
+    aliases: [stabilizer-codes]
+    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+  - id: code-distance
+    title: Code distance
+    summary: The smallest number of single errors that can change the stored state unseen. A larger distance means more errors can be corrected.
+    level: advanced
+    needs: [stabiliser-codes]
+    related: [mathematics/error-correcting-codes]
+    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+
+lessons:
+  - id: outvoting-an-error
+    title: Outvoting an error
+    short: Outvoting an error
+    goal: How three qubits protect one against a flip.
+    teaches: [repetition-code]
+  - id: asking-without-looking
+    title: Asking without looking
+    short: Asking without looking
+    goal: How to find an error and leave the stored state alone.
+    teaches: [error-syndrome]
+  - id: nine-qubits-for-one
+    title: Nine qubits for one
+    short: Nine qubits for one
+    goal: How one code guards against every error on a single qubit.
+    teaches: [shor-code]
+  - id: small-errors-become-flips
+    title: Small errors become flips
+    short: Small errors become flips
+    goal: Why you don't have to correct endlessly many kinds of errors.
+    teaches: [error-discretisation]
+  - id: a-code-is-a-list-of-checks
+    title: A code is a list of checks
+    short: A code is a list of checks
+    goal: How one language describes many codes.
+    teaches: [stabiliser-codes, code-distance]
+
+checkpoint:
+  id: error-correction-checkpoint
+  title: Find the fault
+  short: Checkpoint
+  goal: Read syndromes, find errors and say how many a code can bear.

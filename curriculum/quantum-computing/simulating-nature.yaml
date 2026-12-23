@@ -1,0 +1,71 @@
+format: unit/1
+id: simulating-nature
+title: Simulating nature
+question: How can a few qubits behave like a molecule?
+summary: How to let qubits evolve like another quantum system, how electrons are written in qubits, and how to find the energy of a molecule.
+
+animal:
+  model: superb-lyrebird
+  name: Superb lyrebird
+  story: >-
+    A male superb lyrebird can imitate a whole flock of birds of several species mobbing a predator,
+    down to the beating of wings. One bird acts out many, so well that other birds are fooled.
+  source: dalziell-lyrebirds
+  where: Summary
+
+concepts:
+  - id: hamiltonian-simulation
+    title: Simulating time step by step
+    summary: Splits the evolution of a system into many short steps, each made of a few gates. Smaller steps make a smaller error.
+    level: advanced
+    needs: [rotation-gates, controlled-gates, quantum-mechanics/hamiltonian, quantum-mechanics/unitary-evolution]
+    aliases: [trotterisation]
+    sources: [fauseweh-quantum-many-body-simulations, au-yeung-quantum-algorithms-scientific-computing]
+  - id: mapping-particles-to-qubits
+    title: Electrons as qubits
+    summary: Rules such as the Jordan–Wigner transformation write electrons as rows of qubits, including the minus sign when two of them swap.
+    level: advanced
+    needs: [pauli-gates, tensor-products, quantum-mechanics/second-quantisation]
+    aliases: [jordan-wigner-transformation]
+    sources: [tilly-variational-quantum-eigensolver, fauseweh-quantum-many-body-simulations]
+  - id: ground-state-energies
+    title: The energy of a molecule
+    summary: Phase estimation can read the lowest energy of a molecule to high precision, if the computer starts from a good guess.
+    level: advanced
+    needs: [phase-estimation, hamiltonian-simulation, mapping-particles-to-qubits]
+    sources: [tilly-variational-quantum-eigensolver, au-yeung-quantum-algorithms-scientific-computing]
+  - id: analogue-simulation
+    title: Analogue simulators
+    summary: Atoms or ions are arranged so that they obey the same rules as the system under study. No gates are needed.
+    level: advanced
+    needs: [hamiltonian-simulation, neutral-atom-qubits]
+    aliases: [quantum-simulator]
+    sources: [altman-quantum-simulators, henriet-quantum-computing-neutral-atoms, foss-feig-trapped-ion-quantum-simulation]
+
+lessons:
+  - id: time-in-small-steps
+    title: Time in small steps
+    short: Time in small steps
+    goal: How to make qubits evolve like another system.
+    teaches: [hamiltonian-simulation]
+  - id: electrons-in-qubits
+    title: Electrons in qubits
+    short: Electrons in qubits
+    goal: How to write down electrons with qubits and keep their minus sign.
+    teaches: [mapping-particles-to-qubits]
+  - id: the-lowest-energy
+    title: The lowest energy
+    short: The lowest energy
+    goal: How a quantum computer could read the energy of a molecule.
+    teaches: [ground-state-energies]
+  - id: nature-as-its-own-model
+    title: Nature as its own model
+    short: Nature as its own model
+    goal: How one quantum system can stand in for another.
+    teaches: [analogue-simulation]
+
+checkpoint:
+  id: simulating-nature-checkpoint
+  title: One bird, many voices
+  short: Checkpoint
+  goal: Plan the simulation of a small quantum system, from its rules to its energy.

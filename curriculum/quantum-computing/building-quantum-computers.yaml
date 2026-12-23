@@ -1,0 +1,98 @@
+format: unit/1
+id: building-quantum-computers
+title: The main kinds of hardware
+question: What is inside a quantum computer?
+summary: "Superconducting circuits, trapped ions, neutral atoms, electron spins and single photons: how each makes a qubit, and what each does well and badly."
+
+animal:
+  model: andean-condor
+  name: Condor
+  story: >-
+    In 2023 IBM showed a quantum chip with 1,121 superconducting qubits and named it after the
+    condor. It performed about as well as a chip with 433. Size alone doesn't make a better quantum
+    computer.
+  source: ibm-roadmap-2033
+  where: Section "Breaking the 1,000-qubit barrier with Condor"
+
+concepts:
+  - id: hardware-requirements
+    title: What a quantum computer needs
+    summary: Many good qubits, a way to set them to 0, long memory, a universal set of gates, and a way to read them.
+    level: advanced
+    needs: [universal-gate-sets, noisy-qubits]
+    aliases: [divincenzo-criteria]
+    sources: [divincenzo-physical-implementation, chae-qubits-quantum-computing]
+  - id: superconducting-qubits
+    title: Superconducting qubits
+    summary: Tiny electric circuits, cooled close to absolute zero, that behave like artificial atoms. Gates take tens of billionths of a second.
+    level: advanced
+    needs: [hardware-requirements, quantum-mechanics/quantum-harmonic-oscillator, physics/josephson-effect]
+    related: [physics/superconductivity, physics/lc-circuit]
+    aliases: [transmon]
+    sources: [gao-superconducting-quantum-devices, rasmussen-superconducting-circuit-companion]
+  - id: trapped-ion-qubits
+    title: Trapped ions
+    summary: Charged atoms held in empty space by electric fields. They are all alike and remember well, but their gates are slow.
+    level: advanced
+    needs: [hardware-requirements, quantum-mechanics/energy-levels]
+    related: [quantum-mechanics/laser-cooling]
+    sources: [chae-qubits-quantum-computing, lau-nisq-computing, foss-feig-trapped-ion-quantum-simulation]
+  - id: neutral-atom-qubits
+    title: Neutral atoms
+    summary: Atoms held in rows by focused laser light. Swelling an atom to a giant state lets it act on its neighbours.
+    level: advanced
+    needs: [hardware-requirements, quantum-mechanics/energy-levels]
+    aliases: [rydberg-atoms, optical-tweezers]
+    sources: [henriet-quantum-computing-neutral-atoms, chae-qubits-quantum-computing]
+  - id: spin-qubits
+    title: Spin qubits
+    summary: The spin of a single electron in a chip much like those in a phone. The qubits are tiny, but hard to wire up.
+    level: advanced
+    needs: [hardware-requirements, quantum-mechanics/spin]
+    related: [quantum-mechanics/quantum-dots, quantum-mechanics/magnetic-resonance, physics/semiconductor]
+    sources: [vandersypen-spin-qubits, chae-qubits-quantum-computing]
+  - id: photonic-qubits
+    title: Photons as qubits
+    summary: Single particles of light travel far and hardly lose their state. Making two of them interact is the hard part.
+    level: advanced
+    needs: [hardware-requirements, quantum-mechanics/photon]
+    related: [physics/polarisation]
+    sources: [lau-nisq-computing, zhu-integrated-photonic-quantum-computation]
+
+lessons:
+  - id: five-things-it-must-do
+    title: Five things it must do
+    short: Five things it must do
+    goal: What every quantum computer has to be able to do.
+    teaches: [hardware-requirements]
+  - id: an-atom-made-of-wire
+    title: An atom made of wire
+    short: An atom made of wire
+    goal: How an electric circuit can behave like a single atom.
+    teaches: [superconducting-qubits]
+  - id: held-by-electric-fields
+    title: Held by electric fields
+    short: Held by electric fields
+    goal: How single ions are trapped, cooled and used as qubits.
+    teaches: [trapped-ion-qubits]
+  - id: atoms-in-tweezers-of-light
+    title: Atoms in tweezers of light
+    short: Atoms in tweezers of light
+    goal: How hundreds of atoms are lined up by laser beams and made to interact.
+    teaches: [neutral-atom-qubits]
+  - id: one-electron-one-qubit
+    title: One electron, one qubit
+    short: One electron, one qubit
+    goal: How the spin of one electron in a chip becomes a qubit.
+    teaches: [spin-qubits]
+  - id: computing-with-light
+    title: Computing with light
+    short: Computing with light
+    goal: Why light is a good messenger and a stubborn partner.
+    teaches: [photonic-qubits]
+
+checkpoint:
+  id: building-quantum-computers-checkpoint
+  title: Which machine fits?
+  short: Checkpoint
+  goal: Compare the kinds of hardware, and match each to what it does well.
