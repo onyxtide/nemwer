@@ -352,7 +352,8 @@ LINKS = "All links of a source lead to the same work. The first link is the one 
 BLOCKED = (
     "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such as its "
     "preprint or a published translation. A page that quotes the whole passage will do as well. Say in your note which page you "
-    "read, and when it didn't show the page or section number. When all of them were blocked, say which ones you tried."
+    "read, and when it didn't show the page or section number. A request that is denied to you stays denied: don't try the same "
+    "page another way. When all of them were blocked, say which ones you tried, and write `not-opened`. That is a good answer."
 )
 
 _HOW = {
@@ -395,7 +396,8 @@ some-step:
 `fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
 something should stay out. Everything else is `ok`, also when you have an idea for better words, or when the next sentence \
 puts a bold one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
-nobody draws a wrong conclusion from it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change.""",
+nobody draws a wrong conclusion from it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change. \
+When that one has no line in the form, write `fix` for the part where the slip shows up, and name the other in the note.""",
 }
 _HOW_TO_CLEAR = (
     "\n\nWhen a flagged sentence is harmless, add it under `cleared` with its rule and your reason, such as\n"
@@ -759,7 +761,8 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository. "
         "You see a 3D model as a still picture, and what moves in it only in words.",
         "Learners see only the reply to their own answer. They can try again or go on, so a reply is no place for something new "
-        "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item.",
+        "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item. In `explore`, the numbers "
+        "and the graph follow the control at once, percentages to one decimal place. The reply comes after a tap on “Check”.",
         "`about` and `concept` name the idea that an exercise or a card trains, always one of the ideas above. `mixes_up` names "
         "the idea that a wrong answer really belongs to. The profile of a learner counts by these names. Say so when another "
         "one fits better. When none fits well, the nearest one is fine.",
@@ -767,7 +770,7 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
     ]
     if flags:
         page.append("Flagged by the safety check, to rewrite or to clear:\n\n" + "\n".join(f"- `{f.rule}` line {f.line}: {f.message}" for f in flags))
-    before = "(read before, and here only so that you can follow)"
+    before = "(checked before, and here only so that you can follow)"
     for step in lesson.steps:
         notes = [name for name in ("challenge", "unsettled") if getattr(step, name)]
         if step.id in wanted:

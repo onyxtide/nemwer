@@ -359,6 +359,8 @@ def test_the_reading_sheet_says_who_the_lesson_is_for(small):
         "the nearest one is fine",
         "`mixes_up`",
         "still picture",
+        "percentages to one decimal place",
+        "The reply comes after a tap on “Check”",
     ],
 )
 def test_the_reading_sheet_explains_what_a_reader_can_not_know(small, words):
@@ -420,7 +422,7 @@ def test_a_reader_of_a_few_parts_still_sees_the_others(small):
     review_everything(small)
     small.exercise("how-far")["right"] = "That is it."
     page = sheet(repo(small), REF, "reading")
-    assert "## how-far\n" in page and "## which-first (read before, " in page
+    assert "## how-far\n" in page and "## which-first (checked before, " in page
     assert "Everyday picture: A slide that gets steeper" in page and "Where the picture stops working: A slide ends" in page
     assert "Now drop a big stone and a small one together." in page
     assert "which-first" not in page.split("## Your answers")[1]
@@ -433,14 +435,14 @@ def test_a_reader_of_a_few_parts_can_tell_which_words_came_before(small):
     review_everything(small)
     small.exercise("how-far")["right"] = "That is it."
     page = sheet(repo(small), REF, "reading")
-    first = page.split("## look-down (read before, ")[1].split("\n## ")[0]
+    first = page.split("## look-down (checked before, ")[1].split("\n## ")[0]
     assert "A stone falls from a bridge towards the water." in first and "The bridge over the river." in first
-    later = page.split("## which-first (read before, ")[1].split("\n## ")[0]
+    later = page.split("## which-first (checked before, ")[1].split("\n## ")[0]
     assert "Which one lands first without air?" in later and "The big stone" in later
-    words = page.split("## The word list (read before, ")[1].split("\n## ")[0]
+    words = page.split("## The word list (checked before, ")[1].split("\n## ")[0]
     assert "*free fall*: Falling with nothing in the way." in words
     small.lesson["recap"][0] = "Something else to remember."  # now the word list is on the sheet as part of the lesson
-    assert "## The word list (read before, " not in sheet(repo(small), REF, "reading")
+    assert "## The word list (checked before, " not in sheet(repo(small), REF, "reading")
 
 
 def test_the_reading_sheet_asks_no_question_of_an_earlier_step(small):
@@ -452,7 +454,7 @@ def test_the_reading_sheet_asks_no_question_of_an_earlier_step(small):
     small.lesson["recap"][0] = "Something else to remember."
     page = sheet(repo(small), REF, "reading")
     for step in small.lesson["steps"]:
-        assert f"## {step['id']} (read before, " in page
+        assert f"## {step['id']} (checked before, " in page
         assert f"**{step['exercise']['ask']}**" in page
     assert "Answer with" not in page
     assert page.count("Answer with") < sheet(repo(small), REF, "questions").count("Answer with") == len(small.lesson["steps"])
@@ -474,13 +476,15 @@ def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
     assert rules(small, "todo") == ["review/questions", "review/reading"]
 
 
-@pytest.mark.parametrize("words", ["nobody draws a wrong conclusion", "judge the one that has to change", "can stay empty"])
+@pytest.mark.parametrize(
+    "words", ["nobody draws a wrong conclusion", "judge the one that has to change", "When that one has no line in the form", "can stay empty"]
+)
 def test_the_reading_sheet_says_where_a_fix_belongs(small, words):
     """A usual simplification, and a slip in one step that hurts another: readers had to guess what to do with them."""
     assert words in sheet(repo(small), REF, "reading").split("## Your answers")[1]
 
 
-@pytest.mark.parametrize("words", ["connector", "another copy", "quotes the whole passage", "not-opened"])
+@pytest.mark.parametrize("words", ["connector", "another copy", "quotes the whole passage", "stays denied", "not-opened"])
 def test_the_source_sheet_says_what_to_do_when_a_page_is_blocked(small, words):
     """On many machines most sites are blocked, and one reader even found the connector refused."""
     assert words in sheet(repo(small), REF, "sources")
