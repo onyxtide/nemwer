@@ -1,0 +1,214 @@
+/* --- the menu on a wide screen --- */
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-block: 20px 12px;
+}
+.home {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+.header-menu {
+  display: flex;
+  gap: 2px;
+}
+.header-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 24px;
+  color: var(--nw-ink);
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+.header-menu a[aria-current] {
+  background: var(--nw-ground);
+  font-weight: 650;
+}
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.header-day {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 8px;
+  color: var(--nw-ink);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.header .phone {
+  display: none;
+}
+/* the header lies over the sky, so the sky leaves room for it */
+.sky.first {
+  padding-top: 92px;
+}
+
+/* --- the menu on a phone --- */
+
+.tabs {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .header:not(.site) {
+    display: none;
+  }
+  .header.site .header-menu,
+  .header.site .header-day {
+    display: none;
+  }
+  .header .phone {
+    display: inline-flex;
+  }
+  .header-row {
+    padding-block: 12px 4px;
+  }
+  .sky.first {
+    padding-top: calc(28px + env(safe-area-inset-top));
+  }
+  .header.site + main .sky.first {
+    padding-top: 84px;
+  }
+
+  .tabs {
+    position: fixed;
+    z-index: 6;
+    inset: auto 16px calc(14px + env(safe-area-inset-bottom));
+    display: flex;
+    max-width: 480px;
+    height: 64px;
+    margin-inline: auto;
+    padding: 4px;
+    border-radius: 32px;
+    background: var(--nw-bar);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 0 1px var(--nw-line), 0 6px 22px rgba(11, 23, 48, 0.12);
+  }
+  .tabs a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 28px;
+    color: var(--nw-ink-soft);
+    font-size: 0.75rem;
+    line-height: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .tabs a[aria-current] {
+    background: var(--nw-pill);
+    color: var(--nw-ink);
+    font-weight: 650;
+  }
+  /* the last lines of a page stay above the menu */
+  .foot:nth-last-child(2) {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+}
+
+/* --- the foot --- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block: 20px 34px;
+  color: var(--nw-ink-soft);
+  font-size: 1rem;
+}
+.foot::before {
+  content: '';
+  flex: 0 0 100%;
+  height: 1.5px;
+  margin-bottom: 12px;
+  background: var(--nw-line);
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--nw-ink);
+}
+
+/* --- sheets --- */
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: min(86dvh, 760px);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nw-round-sheet) var(--nw-round-sheet) 0 0;
+  background: var(--nw-sky);
+  color: var(--nw-ink);
+  box-shadow: 0 0 0 1.5px var(--nw-line), 0 -8px 30px rgba(4, 9, 20, 0.28);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet[open] {
+  animation: rise 0.35s var(--ease);
+}
+.sheet::backdrop {
+  background: var(--nw-scrim);
+}
+.sheet-body {
+  padding: 22px 24px calc(24px + env(safe-area-inset-bottom));
+}
+.sheet-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sheet-top h2 {
+  padding-top: 7px;
+  font-size: 1.5rem;
+  line-height: 1.95rem;
+}
+.sheet-top .round {
+  margin-right: -10px;
+  color: var(--nw-ink-soft);
+}
+@media (min-width: 760px) {
+  .sheet {
+    margin: auto;
+    border-radius: 28px;
+  }
+  .sheet.side {
+    width: 440px;
+    margin: auto clamp(12px, 4vw, 48px) clamp(12px, 4vw, 40px) auto;
+  }
+  .sheet.side::backdrop {
+    background: transparent;
+  }
+  .sheet-body {
+    padding: 24px 28px 28px;
+  }
+}

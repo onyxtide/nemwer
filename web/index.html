@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--head-->
+    <meta name="theme-color" content="#14264a" />
+    <script>
+      // Before anything is drawn: the look somebody chose, and whether they have learned here before.
+      (function () {
+        try {
+          var root = document.documentElement;
+          var kept = JSON.parse(localStorage.getItem('nemwer') || 'null');
+          var state = kept && kept.state;
+          if (!state) return;
+          var chosen = state.settings || {};
+          if (chosen.look === 'light' || chosen.look === 'device') root.dataset.look = chosen.look;
+          if (chosen.still) root.dataset.still = '';
+          if (!Object.keys(state.lessons || {}).length) return;
+          root.dataset.back = '';
+          var from = performance.getEntriesByType('navigation')[0];
+          var arrived = from && from.type === 'navigate' && document.referrer.indexOf(location.origin) !== 0;
+          if (location.pathname === '/' && arrived) location.replace('/today');
+        } catch (error) {}
+      })();
+    </script>
+    <link rel="icon" href="/icons/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="module" src="/src/client.tsx"></script>
+  </head>
+  <body>
+    <div id="app"><!--app--></div>
+    <!--data-->
+  </body>
+</html>
