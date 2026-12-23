@@ -4,7 +4,7 @@ On 23 December 2026 all open branches were joined on one computer, with `sh hand
 
 - All branches fit together. Only one file was written differently on two branches, see below.
 - `uv run nemwer check` found 165 errors, of three kinds. 131 are source records that aren't written yet, all of them named in the map of biochemistry (82 records). 11 are the repairs that a reader asked for and two slips in a first draft, all in quantum computing. The rest are listed below.
-- `uv run pytest` passed.
+- `uv run pytest` passed. The unit tests of the website pass too (`uv run nemwer build`, then `npm ci`, `npm test` and `npm run build` in `web/`).
 
 ## To repair before the second of two maps is merged
 
@@ -16,6 +16,7 @@ On 23 December 2026 all open branches were joined on one computer, with `sh hand
 | Links to ideas that mathematics planned in its two unfinished units | `gradient-descent`, `convexity`, `linear-programming`, `optimisation-duality`, `calculus-of-variations`, `condition-number` | They disappear when the units `best-choice` and `numbers-in-a-machine` have their animals |
 | Quantum mechanics links to other names than quantum computing uses | `adiabatic-quantum-computing`, `photonic-qubit`, `superconducting-qubit`, `neutral-atom-qubit`, `quantum-noise`, `quantum-simulation` | The names there are `adiabatic-computing`, `photonic-qubits`, `superconducting-qubits`, `neutral-atom-qubits`, and for the last two look at the unit `noise` and at `analogue-simulation` |
 | Biology links to a concept that cell biology doesn't have | `cell-junction` in `what-selection-acts-on` | Look for the fitting one with `uv run nemwer find junction` |
+| A source with a stricter licence than its label said | `stollar-protein-structure`, named as a source in five units of biochemistry (18) and in the draft of biophysics (12) | Pull request 28 makes it `cite-only`. It can still back a claim, but no lesson may adapt its text or pictures |
 | Two concepts with one title | "The nucleus" in chemistry and cell biology, "Resonance" in chemistry and mathematics | They mean different things, so chemistry can say "The atomic nucleus" and "Resonance in molecules" |
 
 ## Animals

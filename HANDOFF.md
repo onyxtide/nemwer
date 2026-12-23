@@ -52,8 +52,8 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 
 | Part | State | Where to start |
 | --- | --- | --- |
-| Source catalogue | **On `main`.** 738 checked sources and 9,850 open papers for 21 subjects. A few corrections are open | [sources/README.md](sources/README.md), `handoff/sources.md` |
-| Lesson format, checks, build | **On `main`.** One small pull request is ready, another is a draft | [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md), `handoff/lesson-format.md` |
+| Source catalogue | **On `main`.** 738 checked sources and 9,850 open papers for 21 subjects. Corrections and two more books are in pull request 28 | [sources/README.md](sources/README.md), `handoff/sources.md` in [28](https://github.com/onyxtide/nemwer/pull/28) |
+| Lesson format, checks, build | **On `main`.** Pull request 6 is ready, and 27 holds two small additions | [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md), `handoff/lesson-format.md` in [27](https://github.com/onyxtide/nemwer/pull/27) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
 | Design of app and website | Chosen by Mario in the main lines. Draft pull request 5 | `design/` on that branch, `handoff/design.md` |
 | Website | The lesson player and most pages work. Not finished and not online. nemwer.web.app shows a page that says it is being built | `web/` on its branch, `handoff/website.md` |
@@ -98,9 +98,9 @@ Everything is uploaded, and nothing was merged for the handoff, because merging 
 
 1. **[6](https://github.com/onyxtide/nemwer/pull/6)**, ready: only Android and the website, the detector in the cat lesson, clearer review sheets.
 2. **This handoff**, so that the start page is on `main`.
-3. **The branch `handoff/lesson-format`**: small additions to the format. It builds on 6.
+3. **[27](https://github.com/onyxtide/nemwer/pull/27)**: small additions to the format. It builds on 6.
 4. **[5](https://github.com/onyxtide/nemwer/pull/5)**, the design, once Mario has looked at it.
-5. **The branch `handoff/sources`**: corrections to the source catalogue.
+5. **[28](https://github.com/onyxtide/nemwer/pull/28)**: corrections to the source catalogue. No other pull request touches the same files, so it can also go earlier.
 6. **The website**, its own branch, when it is finished and Mario has seen it.
 7. **The maps**, one by one, each only after an independent reader has passed it. Mathematics, chemistry, biology, genetics and cell biology first, because the others lean on them. Until then their checks stay red, which is right. Leave the working files in `handoff/<subject>/` out of the merge, or delete them afterwards.
 
@@ -118,8 +118,8 @@ After a round of merges, run `python3 sources/build.py` on `main` once, so that 
 
 ## What waits for others
 
-- **OpenStax** was asked on 23 December 2026 whether AI may use its books for Nemwer. The answer may take eight weeks or longer. 41 sources depend on it. Until there is a yes, leave the current OpenStax editions alone and start from other books. Good days to ask again: 20 January and 22 February 2027.
-- **Fundamentals of Biochemistry (Jakubowski and Flatt).** One of the two authors has agreed to noncommercial use under CC BY-NC-SA 4.0, and to AI drafting content and exercises **as long as somebody checks the work for accuracy**. The two wrote the book together, so it can't be split into chapters by author. **The other author hasn't answered yet**, so the book stays closed apart from the 14 pages that show an open licence themselves. If a yes comes, each lesson built from it must be CC BY-NC-SA, and a person has to check it, not only an AI reader.
+- **OpenStax** was asked on 23 December 2026 whether AI may use its books for Nemwer. The answer may take eight weeks or longer. 41 records depend on it. Until there is a yes, leave the current OpenStax editions alone, use older copies only under the [four rules](sources/README.md#older-openstax-copies), and start from other books. Good days to ask again: 20 January and 22 February 2027.
+- **Fundamentals of Biochemistry (Jakubowski and Flatt).** One of the two authors has agreed to noncommercial use under CC BY-NC-SA 4.0, and to AI drafting content and exercises **as long as somebody checks the work for accuracy**. The two wrote the book together, so it can't be split into chapters by author. **The other author hasn't answered yet**, so the book stays closed, apart from nine pages labelled CC BY 4.0, which can go into NonCommercial lessons. (Older notes speak of 14 pages. Five of them turned out to be CC BY-SA.) Two earlier books by the same authors are open for NonCommercial lessons already, see `handoff/sources.md` in [28](https://github.com/onyxtide/nemwer/pull/28). If a yes comes, each lesson built from it must be CC BY-NC-SA, and a person has to check it, not only an AI reader.
 - Nobody has asked the authors of *Principles of Heliophysics* yet. They could help space science in the same way.
 
 When an answer comes, change the records that it affects (licence, who agreed to what and when, what AI may do), run `python3 sources/build.py`, and open a pull request. Keep the letters themselves out of the repository.
@@ -127,12 +127,13 @@ When an answer comes, change the records that it affects (licence, who agreed to
 ## Next steps, in order
 
 1. **Website: finish the first version.** The stone animals, the profile, the home page and the small pages, then tests on phone and computer sizes with accessibility checks. Then show Mario, and publish after a yes. One finished lesson is enough for a first look.
-2. **Maps of the subjects that others lean on:** mathematics, chemistry, biology, genetics, cell biology. Repair what their pages name, give them to independent readers, and have them merged.
-3. **Turn the drafts into the final format:** physics, astrophysics, biophysics, botany, bioinformatics, space science, marine biology. Most drafts were written so that a short script can do it. Then readers, then merge.
-4. **Start what hasn't been started:** medicine, zoology, pharmacology and agriculture. Medicine and pharmacology lean on biology, cell biology and biochemistry, so they go last.
-5. **Lessons, unit by unit.** Quantum mechanics has the example to follow, and quantum computing and genetics have plans for their first units. Finish one whole unit in one subject before you go wide, so that Mario can play it and say what to change.
-6. **3D animals**, in the order in which their units get lessons.
-7. **Android app** around the website's code, once the website works well on a phone.
+2. **Two false alarms in the checks.** `nemwer online` calls some right papers wrong and gives up when one page refuses robots. The page of the lesson format ([27](https://github.com/onyxtide/nemwer/pull/27)) says how to repair both. It is a small job, and it takes false red marks away from three maps.
+3. **Maps of the subjects that others lean on:** mathematics, chemistry, biology, genetics, cell biology. Repair what their pages name, give them to independent readers, and have them merged.
+4. **Turn the drafts into the final format:** physics, astrophysics, biophysics, botany, bioinformatics, space science, marine biology. Most drafts were written so that a short script can do it. Then readers, then merge.
+5. **Start what hasn't been started:** medicine, zoology, pharmacology and agriculture. Medicine and pharmacology lean on biology, cell biology and biochemistry, so they go last.
+6. **Lessons, unit by unit.** Quantum mechanics has the example to follow, and quantum computing and genetics have plans for their first units. Finish one whole unit in one subject before you go wide, so that Mario can play it and say what to change.
+7. **3D animals**, in the order in which their units get lessons.
+8. **Android app** around the website's code, once the website works well on a phone.
 
 ## How the work is done
 
@@ -171,7 +172,9 @@ A long guide on building such a platform, which Mario pasted early on, shaped so
 - **Don't trust a licence label from an index.** OpenAlex, LibreTexts and even Crossref were wrong several times. Open the page of the work itself. A record says how its licence was checked.
 - **New editions get stricter:** OpenStax, PhET (since 29 March 2026), Annual Reviews (volumes of 2026), Illustrative Mathematics v.360.
 - **Generated pages** in `sources/` are rebuilt on `main` after merging, with `python3 sources/build.py`. A branch only adds record files.
-- **The check of a pull request is red until a reader has passed the map or lesson.** That is meant so. Never edit `review.yaml` by hand to make it green.
+- **The check "Maps, lessons and tools" is red until a reader has passed the map or lesson.** That is meant so. Never edit `review.yaml` by hand to make it green.
+- **The check "Retracted papers and dead links" is red in 9, 11 and 13 because of two false alarms** in `nemwer online`, not because of those maps. The page of the lesson format ([27](https://github.com/onyxtide/nemwer/pull/27)) describes both and the repair. One finding in 9 is true: no registry knows the DOI 10.4404/hystrix-28.1-11504.
+- **For 283 papers and books only the publisher's registration was checked, not the work itself** (`checked_how: publisher-deposit`). Of 105 that were compared, one had a stricter licence. Read the article's own licence before a lesson adapts it.
 - **`map/waiting` warnings** are links to maps that aren't merged yet. They turn into errors when that map is merged without the id.
 - **No two units of any subject may have the same animal.** The check only sees what is in the same checkout, so look in [handoff/animals.md](handoff/animals.md) first.
 - **The repository is public.** No keys, email addresses, private letters, or files with an unknown licence.
