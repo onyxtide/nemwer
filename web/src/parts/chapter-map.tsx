@@ -100,7 +100,7 @@ export function ChapterPicture({ chapter, chosen, wide, onChoose }: Props) {
             style={{ left: `${node.x * 100}%`, top: `${middle(node) - half(node.id)}px` }}
             aria-pressed={wide ? node.id === chosen : undefined}
             aria-haspopup={wide ? undefined : 'dialog'}
-            aria-label={`${checkpoint ? `Checkpoint: ${lesson.title}` : node.title}, ${SUN_WORDS[now]}`}
+            aria-label={checkpoint ? `${lesson.title}. Checkpoint, wakes ${chapter.animal.called}, ${SUN_WORDS[now]}` : `${node.title}, ${SUN_WORDS[now]}`}
             onClick={() => onChoose(lesson)}
           >
             {checkpoint ? <Horns /> : now === 'ready' ? <span class="map-ring" /> : <Sun state={now} size={52} />}
