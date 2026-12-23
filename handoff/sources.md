@@ -107,11 +107,10 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 
 ## Next steps, in order
 
-1. Merge the pull request that adds this page. It changes no `id`, and no other open pull request touches the same files.
-2. Settle the three clashes above, then merge the subjects' pull requests as they become ready. After that, run `python3 sources/build.py` once.
-3. Ask Henry Jakubowski for the same agreement, with four points: non-commercial lessons under CC BY-NC-SA 4.0, AI drafting with an accuracy check, which figures come from elsewhere, and the voluntary donations, which the first letter didn't mention. The project owner sends all letters personally.
-4. Find a person who can check biochemistry lessons for accuracy, before the first one from these books is published.
-5. Read the licences of the 14 manuscripts and the 2 unclear papers at their publishers. Then do the rest subject by subject, always before a lesson adapts the paper.
-6. When OpenStax answers, update its 41 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
+1. Settle the three clashes above, then merge the subjects' pull requests as they become ready. After that, run `python3 sources/build.py` once.
+2. Ask Henry Jakubowski for the same agreement, with four points: non-commercial lessons under CC BY-NC-SA 4.0, AI drafting with an accuracy check, which figures come from elsewhere, and the voluntary donations, which the first letter didn't mention. The project owner sends all letters personally.
+3. Find a person who can check biochemistry lessons for accuracy, before the first one from these books is published.
+4. Read the licences of the 14 manuscripts and the 2 unclear papers at their publishers. Then do the rest subject by subject, always before a lesson adapts the paper.
+5. When OpenStax answers, update its 41 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
 7. Ask the authors of *Principles of Heliophysics*.
 8. An idea for the tools: let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.

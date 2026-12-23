@@ -1,6 +1,6 @@
 # Handoff: the website
 
-The state is that of 23 December 2026. All code is in [`web/`](../web/), on the branch `claude/project-thread-jj3uow`. It builds on the design of [pull request 5](https://github.com/onyxtide/nemwer/pull/5), which this branch already contains up to its commit `bca2a76`.
+The state is that of 23 December 2026. All code is in [`web/`](../web/) on `main`, merged with [pull request 29](https://github.com/onyxtide/nemwer/pull/29). It takes its colours, signs and pictures from [`design/`](../design/). After the merge, the types, the 358 tests of the logic and the build passed on `main` too.
 
 - [In short](#in-short)
 - [Run, test and build it](#run-test-and-build-it)
@@ -49,7 +49,7 @@ Run `uv run nemwer build` again after a lesson, a map or a 3D model has changed.
 
 The browser tests cover the reviews only. Each of them also fails when a page reports an error or is wider than its window. `play.mjs` plays the lesson of the cat with wrong and right answers and takes a picture of every state. It isn't an automatic test yet.
 
-I also tried it in two separate copies. With pull requests 5 and [6](https://github.com/onyxtide/nemwer/pull/6) joined, the changed lesson of pull request 6 plays well. With all open branches joined by `handoff/join-branches.sh` (pull request 24), the website has 359 pages and builds in two seconds, and the maps of mathematics, chemistry and biology look right. The tests of the website pass in both.
+I also tried it with the branches of all subjects joined by [join-branches.sh](join-branches.sh). The website then has 359 pages and builds in two seconds, and the maps of mathematics, chemistry and biology look right. The tests of the website pass there too.
 
 ## What works and what is missing
 
@@ -66,7 +66,7 @@ I also tried it in two separate copies. With pull requests 5 and [6](https://git
 | `/settings` | Goal of the day, look, text size, reading aloud, less movement, own data | **Only a heading**. The look can be changed in the header |
 | `/sources`, `/licences`, `/privacy`, `/support`, and the page for a wrong address | | **Only a heading** |
 
-Everything that the missing pages say and show is designed. On the branch of pull request 5, open `design/screens/pages/index.html` in a browser. It leads to every screen in both looks:
+Everything that the missing pages say and show is designed. Open `design/screens/pages/index.html` in a browser. It leads to every screen in both looks:
 
 | Page to write | Its design in `design/screens/pages/` | What helps you |
 | --- | --- | --- |
@@ -215,30 +215,28 @@ firebase deploy --only hosting --project nemwer                    # the real on
 1. Connect nemwer.com, as described above.
 2. Send the addresses of Ko-fi and PayPal, and read the text of the Support page. Where the money goes, and that Nemwer isn't a registered charity, are drafts.
 3. Look at the website before it goes online, and say yes to it.
-4. Merge the pull requests. This one comes after 6 and 5.
-5. Later, run the script for automatic publishing.
+4. Later, run the script for automatic publishing.
 
 ## Next steps, in order
 
-1. **Merge** pull requests 6 and 5, then this one. Run `uv run nemwer build` again afterwards.
-2. **Turn `play.mjs` into real browser tests** for the lesson, before you change anything in the player.
-3. **Write the profile**, with progress, hints, saved things, animals and settings. Mario asked for it in particular.
-4. **Write the home page.**
-5. **Write the small pages.**
+1. **Turn `play.mjs` into real browser tests** for the lesson, before you change anything in the player.
+2. **Write the profile**, with progress, hints, saved things, animals and settings. Mario asked for it in particular.
+3. **Write the home page.**
+4. **Write the small pages.**
    - All sources: every work that a finished lesson uses, with its licence and the lessons that use it.
    - Licences: lessons under CC BY-SA 4.0, or CC BY-NC-SA 4.0 when a source asks for it. Code under Apache 2.0. The fonts Commissioner and STIX Two under the Open Font License. The name and the logo aren't covered, as the [README](../README.md#licences) says. The design leaves out the figure of the bull too, and Mario still has to confirm that.
    - Privacy: nothing leaves the browser, there is no account, no cookie and no counting. Firebase, as the host, sees the network address of each visitor. Mario should read this page before the launch, and say which address people can write to.
    - Wrong address: one line, the search, and a way back.
-6. **Show the new 3D box** in the lesson, and try the 3D viewer with the security rules of the page.
-7. **Check it as a whole**: `axe-core` on every page, keyboard only, both looks, 360 to 1600 pixels, Firefox and Safari, and how fast it opens on a slow phone.
-8. **Add a workflow for `web/`** to `.github/workflows/` with types, unit tests, build and browser tests. The one that is there checks the lessons only. Add a short `web/README.md` as well.
-9. **Update the main README.** It still says that the code for the website will get its folder later, and that there is nothing to play yet.
-10. **Publish it, still hidden from search engines,** and show Mario. One finished lesson is enough for a first look.
-11. **Launch** with the domain and `NEMWER_LAUNCHED=1`, once Mario says yes.
-12. **Android**: wrap the same code with [Capacitor](https://capacitorjs.com/), built with `VITE_APP=1`, starting at `/today`. [`design/screens.md`](../design/screens.md#on-android) says what differs there.
+5. **Show the new 3D box** in the lesson, and try the 3D viewer with the security rules of the page.
+6. **Check it as a whole**: `axe-core` on every page, keyboard only, both looks, 360 to 1600 pixels, Firefox and Safari, and how fast it opens on a slow phone.
+7. **Add a workflow for `web/`** to `.github/workflows/` with types, unit tests, build and browser tests. The one that is there checks the lessons only. Add a short `web/README.md` as well.
+8. **Update the main README.** It still says that the code for the website will get its folder later, and that there is nothing to play yet.
+9. **Publish it, still hidden from search engines,** and show Mario. One finished lesson is enough for a first look.
+10. **Launch** with the domain and `NEMWER_LAUNCHED=1`, once Mario says yes.
+11. **Android**: wrap the same code with [Capacitor](https://capacitorjs.com/), built with `VITE_APP=1`, starting at `/today`. [`design/screens.md`](../design/screens.md#on-android) says what differs there.
 
 ## For the other parts of the project
 
 - [`docs/app-data.md`](../docs/app-data.md) polishes an animal by the share of *concepts* that somebody knows, and wakes it with the last one. The website counts *lessons*, and the checkpoint wakes it. The words on the screen say "ideas", which means lessons. One of the two should change.
 - The heights of the sun in [`design/figures.md`](../design/figures.md) belong to a bull that is 269 pixels wide.
-- An animal shows its stages only if its folder has a file `stages.webp`, with six pictures in a row, each 400 × 500 pixels. Without it, the map shows the name and the story only. The branch `handoff/lesson-format` adds that file to the format.
+- An animal shows its stages only if its folder has a file `stages.webp`, with six pictures in a row, each 400 × 500 pixels. Without it, the map shows the name and the story only. [docs/format.md](../docs/format.md) describes the file.
