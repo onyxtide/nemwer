@@ -37,7 +37,7 @@ test('the last grade can be taken back', async ({ page, open }) => {
 
 test('a forgotten card comes back on the same day', async ({ page, open }) => {
   await open('/review', learner([['Vectors', 0, 1], ['Slopes', 3, 1]]));
-  if (onPhone()) await page.getByRole('button', { name: 'Lift it, one card' }).click();
+  if (onPhone()) await page.getByRole('button', { name: 'Lift it, 1 card' }).click();
   await page.getByRole('button', { name: 'Show the answer' }).click();
   await page.getByRole('button', { name: /^Forgot/ }).click();
   await expect(page.getByText('One card comes back in 10 minutes.')).toBeVisible();
@@ -60,12 +60,14 @@ test('two ideas that somebody takes for each other can be told apart', async ({ 
   expect(Object.values((await memory(page)).mixups)[0]).toMatchObject({ cleared: expect.any(Number) });
 });
 
-test('says when nothing is sinking, and when the sky is still empty', async ({ page, open }) => {
+test('says when nothing is sinking', async ({ page, open }) => {
   await open('/review', learner([['Vectors', 1, 1], ['Slopes', 3, 1]]));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Every sun is up');
   if (!onPhone()) await expect(page.getByText('The next to touch the horizon is Vectors, tomorrow.')).toBeVisible();
-  await page.evaluate(() => localStorage.clear());
-  await page.goto('/review');
+});
+
+test('shows somebody new an empty sky and where to begin', async ({ page, open }) => {
+  await open('/review');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your sky is still empty');
   await expect(page.getByRole('link', { name: 'Learn your first idea' })).toBeVisible();
 });
