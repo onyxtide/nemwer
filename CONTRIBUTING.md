@@ -8,19 +8,23 @@ To write a curriculum map or a lesson, follow [the guide](docs/subject-guide.md)
 
 ## Which sources can be used
 
+Every source that a lesson adapts has a record in the [catalogue](sources/README.md), which says what the lesson may do with it. If a source has no record yet, [add one](sources/README.md#adding-a-source) in the same pull request.
+
 A source's licence decides whether a lesson can adapt it, and which licence that lesson then carries.
 
 | Licence of the source | Can a lesson adapt it? | Licence of the lesson |
 | --- | --- | --- |
-| Public domain, CC0, CC BY | Yes | CC BY-SA 4.0 |
-| CC BY-SA | Yes | CC BY-SA 4.0 |
+| Public domain, CC0, CC BY, MIT | Yes | CC BY-SA 4.0 |
+| CC BY-SA, version 2.0 or later | Yes | CC BY-SA 4.0 |
 | CC BY-NC, CC BY-NC-SA | Yes, but never in the same lesson as a CC BY-SA source | CC BY-NC-SA 4.0 |
 | CC BY-ND, CC BY-NC-ND | No | |
+| GNU Free Documentation License | No, because it can't be combined with CC BY-SA | |
 | No open licence, including pages that are only free to read | No | |
 
 - **Why the two kinds don't mix:** CC BY-SA requires the result to allow commercial use, and the NonCommercial licences forbid it. Creative Commons explains this in its [FAQ](https://creativecommons.org/faq/).
 - **Citing is different from adapting.** Any reliable publication can be cited to back up a fact. The table is about copying or adapting its text, figures or exercises.
-- **Check the licence on the source's own site, for the exact edition.** One site can hold works under different licences, and a new edition can change the licence of a book. Figures inside an open book sometimes have a separate licence too.
+- **Check the licence on the source's own site, for the exact edition and the exact page.** One site can hold works under different licences, a new edition can change the licence of a book, and the label in a library can be wrong. Figures inside an open book sometimes have a separate licence too. [How to check a licence](sources/libraries.md#how-to-check-a-licence) shows where to look.
+- **AI terms come on top of the licence.** Some owners want to be asked before their text goes into an AI tool, as OpenStax does, and some forbid it, as CK-12 does. The record of a source holds this in `ai_terms`.
 
 ## How to credit a source
 
@@ -28,12 +32,12 @@ Each lesson lists every source it adapts, with the title, the authors, a link, t
 
 > Adapted from [*Title*](https://example.org) by Author One and Author Two (2025), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shortened and rewritten as interactive questions.
 
-Use a DOI for the link when there is one.
+Use a DOI for the link when there is one. Some owners ask for a set credit line, for their logo to stay visible, or for certain words to be avoided. The notes in the source's record say so.
 
 ## What a lesson may contain
 
 - **Settled knowledge.** Teach what textbooks, reviews and repeated results agree on. A preprint or a single new study can be mentioned as an open question, but not taught as fact.
-- **A source for every claim.** If no source backs it up, it doesn't go in.
+- **A source for every claim.** If no source backs it up, it doesn't go in. Before a lesson is published, `python3 sources/build.py retractions` shows whether a paper has been retracted.
 - **Explanations, not instructions.** Explain how a drug, an operation or an experiment works. Leave out doses, treatment plans and step-by-step procedures, and never give medical, legal or financial advice.
 - **An expert check for medicine.** Medicine and pharmacology lessons are reviewed by someone qualified in the field before they are published.
 
