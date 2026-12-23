@@ -1,0 +1,88 @@
+format: unit/1
+id: viruses
+title: Viruses
+question: How did a virus become part of the koala?
+summary: What a virus is made of, how it takes over a cell, and how viruses leave their genes behind in ours.
+
+animal:
+  model: koala
+  name: Koala
+  story: >-
+    A virus is settling in the genome of the koala, so that parents pass it on like a gene of their own. In a
+    single koala, scientists found it at 133 places in the DNA.
+  source: hobbs-long-read-genome-sequence
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5696478/
+
+concepts:
+  - id: virus-structure
+    title: Virus structure
+    summary: Genes of DNA or RNA in a shell of protein. Some viruses also wear a membrane that they took from a cell.
+    level: core
+    needs: [virus]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: infection-cycle
+    title: Infection cycle
+    summary: A virus attaches to a cell and gets its genes in. The cell builds new viruses, which leave to find other cells.
+    level: core
+    needs: [virus-structure]
+    related: [cell-biology/endocytosis]
+    sources: [kaiser-microbiology, white-viral-membrane-fusion]
+
+  - id: lytic-and-lysogenic-cycle
+    title: Lytic and lysogenic cycles
+    summary: Some viruses of bacteria burst the cell at once. Others hide in its DNA and are copied along with it.
+    level: core
+    needs: [infection-cycle, bacterial-cell]
+    aliases: [bacteriophage]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: viral-genomes
+    title: Viral genomes
+    summary: Viruses keep their genes as DNA or RNA, in one strand or two. Each kind has its own way to make messages from them.
+    level: core
+    needs: [infection-cycle]
+    related: [genetics/transcription]
+    aliases: [baltimore-classification]
+    sources: [kaiser-microbiology]
+
+  - id: endogenous-retrovirus
+    title: Endogenous retrovirus
+    summary: Some viruses once wrote their genes into egg or sperm cells. These have been inherited ever since, in us too.
+    level: core
+    needs: [viral-genomes]
+    related: [genetics/transposable-element]
+    sources: [hobbs-long-read-genome-sequence, kimball-biology]
+
+  - id: virus-emergence
+    title: Virus emergence
+    summary: Many new viruses of people come from other animals. Only a few of them go on to pass from person to person.
+    level: core
+    needs: [infection-cycle, natural-selection]
+    sources: [holmes-ecology-viral-emergence]
+
+lessons:
+  - id: a-parcel-of-genes
+    title: A parcel of genes
+    short: A parcel of genes
+    goal: Take a virus apart, and follow it into a cell and out again.
+    teaches: [virus-structure, infection-cycle]
+
+  - id: burst-or-wait
+    title: Burst or wait
+    short: Burst or wait
+    goal: Compare viruses that kill at once with viruses that hide, and sort them by their genes.
+    teaches: [lytic-and-lysogenic-cycle, viral-genomes]
+
+  - id: viruses-in-the-family
+    title: Viruses in the family
+    short: Viruses in the family
+    goal: Find old viruses in our own genome, and see how new ones reach us.
+    teaches: [endogenous-retrovirus, virus-emergence]
+
+checkpoint:
+  id: viruses-checkpoint
+  title: Follow the virus
+  short: Checkpoint
+  goal: Explain step by step what a virus does in a cell, and what it can leave behind.

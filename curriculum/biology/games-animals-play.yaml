@@ -1,0 +1,87 @@
+format: unit/1
+id: games-animals-play
+title: Games animals play
+question: Why does none of three kinds of lizard win for good?
+summary: When the best thing to do depends on what others do, evolution plays a game. How to work out where it leads.
+
+animal:
+  model: side-blotched-lizard
+  name: Side-blotched lizard
+  story: >-
+    Male side-blotched lizards have an orange, a blue or a yellow throat, and each kind behaves differently.
+    Orange beats blue, blue beats yellow, and yellow beats orange, as in rock, paper, scissors.
+  source: friedman-evolutionary-games-climate-generation
+  where: Introduction
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5578633/
+
+concepts:
+  - id: hawk-dove-game
+    title: Hawk–dove game
+    summary: Fighters win more but get hurt. Where most give way, it pays to fight. Where most fight, it pays to give way.
+    level: advanced
+    needs: [fitness, trade-offs]
+    related: [mathematics/nash-equilibrium]
+    sources: [izquierdo-agent-based-evolutionary-game-dynamics]
+
+  - id: evolutionarily-stable-strategy
+    title: Evolutionarily stable strategy
+    summary: A way to behave that no rare newcomer can beat once nearly everybody follows it.
+    level: advanced
+    needs: [hawk-dove-game]
+    related: [mathematics/evolutionary-games]
+    sources: [izquierdo-agent-based-evolutionary-game-dynamics]
+
+  - id: negative-frequency-dependence
+    title: The advantage of being rare
+    summary: If a rare type does best, it becomes common and loses its edge. So several types can last side by side.
+    level: advanced
+    needs: [balancing-selection, hawk-dove-game]
+    sources: [friedman-evolutionary-games-climate-generation]
+
+  - id: replicator-dynamics
+    title: Replicator dynamics
+    summary: "An equation for the game: types that do better than average become more common, and all others rarer."
+    level: advanced
+    needs: [evolutionarily-stable-strategy, mathematics/differential-equation]
+    related: [mathematics/evolutionary-games]
+    sources: [izquierdo-agent-based-evolutionary-game-dynamics, friedman-evolutionary-games-climate-generation]
+
+  - id: evolution-of-cooperation
+    title: Evolution of cooperation
+    summary: If the same players keep meeting, it can pay to start out friendly and then to answer like with like.
+    level: advanced
+    needs: [reciprocity, evolutionarily-stable-strategy]
+    related: [mathematics/prisoners-dilemma]
+    sources: [izquierdo-agent-based-evolutionary-game-dynamics]
+
+  - id: sex-ratio
+    title: Sex ratio
+    summary: When sons are rare, sons are the better bet, and the other way round. So most species end up near one to one.
+    level: advanced
+    needs: [negative-frequency-dependence, sexual-reproduction]
+    sources: [coop-population-genetics-notes]
+
+lessons:
+  - id: fight-or-give-way
+    title: Fight or give way?
+    short: Fight or give way?
+    goal: Work out which mix of fighters and peacemakers nobody can break into.
+    teaches: [hawk-dove-game, evolutionarily-stable-strategy]
+
+  - id: rock-paper-scissors
+    title: Rock, paper, scissors
+    short: Rock, paper, scissors
+    goal: Follow three kinds of lizard as each of them becomes common and then rare again.
+    teaches: [negative-frequency-dependence, replicator-dynamics]
+
+  - id: friends-sons-and-daughters
+    title: Friends, sons and daughters
+    short: Friends, sons, daughters
+    goal: See when friendliness wins, and why most species have about as many sons as daughters.
+    teaches: [evolution-of-cooperation, sex-ratio]
+
+checkpoint:
+  id: games-animals-play-checkpoint
+  title: Find the winning move
+  short: Checkpoint
+  goal: Set up a game for a real animal, and work out where evolution will lead.

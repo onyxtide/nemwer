@@ -1,0 +1,76 @@
+format: unit/1
+id: rules-of-size
+title: The rules of size
+question: Why does a shrew's heart beat a thousand times a minute?
+summary: Why small animals live fast and big ones slowly, and how far a single rule about size can carry biology.
+
+animal:
+  model: etruscan-shrew
+  name: Etruscan shrew
+  story: >-
+    The Etruscan shrew weighs two grams. At rest its heart beats about 835 times a minute. The highest rate
+    measured was 1,511, more than in any other warm-blooded animal known when it was published in 1996.
+  source: jurgens-heart-respiratory-rates-their
+  where: Abstract
+  link: https://doi.org/10.1242/jeb.199.12.2579
+
+concepts:
+  - id: allometric-growth
+    title: Allometric growth
+    summary: Parts of a body grow at different speeds. A baby has a large head for its size, because the legs catch up later.
+    level: advanced
+    needs: [growth-from-one-cell]
+    related: [mathematics/scaling-laws]
+
+  - id: metabolic-scaling
+    title: Metabolic scaling
+    summary: An animal ten times as heavy needs not ten times the energy, but less than six times.
+    level: advanced
+    needs: [allometric-growth, body-temperature, mathematics/logarithmic-scales]
+    aliases: [kleibers-law]
+    sources: [jurgens-heart-respiratory-rates-their]
+
+  - id: pace-of-life
+    title: Pace of life
+    summary: Hearts, growth and lifetimes follow size too. Small mammals live fast and die young, large ones take their time.
+    level: advanced
+    needs: [metabolic-scaling, survivorship]
+    sources: [jurgens-heart-respiratory-rates-their]
+
+  - id: scaling-from-networks
+    title: Scaling from networks
+    summary: One explanation starts from the branching vessels that must reach every cell. It fits many animals, but is still debated.
+    level: advanced
+    needs: [metabolic-scaling, exchange-surfaces]
+    related: [mathematics/fractal-dimension]
+
+  - id: metabolic-theory-of-ecology
+    title: Metabolic theory of ecology
+    summary: If size and warmth set the pace of every body, perhaps they also set that of populations and whole ecosystems.
+    level: advanced
+    needs: [metabolic-scaling, carrying-capacity, primary-production]
+
+lessons:
+  - id: from-mouse-to-elephant
+    title: From mouse to elephant
+    short: From mouse to elephant
+    goal: Turn a curve into a straight line, and read off how an animal's needs grow with its size.
+    teaches: [allometric-growth, metabolic-scaling]
+
+  - id: life-in-the-fast-lane
+    title: Life in the fast lane
+    short: Life in the fast lane
+    goal: Predict heartbeat and lifetime from weight, and find the animals that break the rule.
+    teaches: [pace-of-life]
+
+  - id: pipes-and-patterns
+    title: Pipes and patterns
+    short: Pipes and patterns
+    goal: Test an explanation of the rule against the data that fit it and the data that don't.
+    teaches: [scaling-from-networks, metabolic-theory-of-ecology]
+
+checkpoint:
+  id: rules-of-size-checkpoint
+  title: Guess from the weight alone
+  short: Checkpoint
+  goal: Estimate the food, the heartbeat and the numbers of an animal from what it weighs.

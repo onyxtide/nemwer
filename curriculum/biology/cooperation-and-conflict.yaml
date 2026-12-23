@@ -1,0 +1,79 @@
+format: unit/1
+id: cooperation-and-conflict
+title: Cooperation and conflict
+question: Why would a bat give away its meal?
+summary: Why animals help each other, why some never have young at all, and why most signals can be trusted.
+
+animal:
+  model: vampire-bat
+  name: Vampire bat
+  story: >-
+    Vampire bats give some of their meal to roost mates that found none. In a test over two years, whether a bat
+    had been given food before mattered far more than whether the two were related.
+  source: carter-food-sharing-vampire-bats
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3574350/
+
+concepts:
+  - id: reciprocity
+    title: Reciprocity
+    summary: Help pays off for both if it is returned, as long as the two meet often and can tell helpers from cheats.
+    level: core
+    needs: [fitness]
+    related: [mathematics/prisoners-dilemma]
+    sources: [carter-food-sharing-vampire-bats]
+
+  - id: kin-selection
+    title: Kin selection
+    summary: Relatives share genes. So a gene for helping can spread if the relative gains enough from it.
+    level: core
+    needs: [fitness, sexual-reproduction]
+    aliases: [hamiltons-rule, inclusive-fitness]
+    sources: [kimball-biology, coop-population-genetics-notes]
+
+  - id: eusociality
+    title: Eusociality
+    summary: In ants, honeybees and naked mole-rats, most never have young. They help to raise those of a few others.
+    level: core
+    needs: [kin-selection]
+    sources: [kimball-biology]
+
+  - id: honest-signal
+    title: Honest signal
+    summary: A signal can be trusted if a cheat couldn't afford it or couldn't make it.
+    level: core
+    needs: [sexual-selection, trade-offs]
+    sources: [kimball-biology]
+
+  - id: family-conflict
+    title: Family conflict
+    summary: A chick gains by asking for more food than its parents do best to give. So even families disagree.
+    level: core
+    needs: [kin-selection, honest-signal]
+    aliases: [parent-offspring-conflict]
+    sources: [kilner-signals-need-parentoffspring-communication]
+
+lessons:
+  - id: a-gift-of-blood
+    title: A gift of blood
+    short: A gift of blood
+    goal: Find out when it pays to help, and whom.
+    teaches: [reciprocity, kin-selection]
+
+  - id: workers-without-children
+    title: Workers without children
+    short: Workers without children
+    goal: Explain how a body that never has young can be shaped by selection.
+    teaches: [eusociality]
+
+  - id: can-you-trust-a-signal
+    title: Can you trust a signal?
+    short: Can you trust a signal?
+    goal: Tell an honest signal from a bluff, and see why even parents and young disagree.
+    teaches: [honest-signal, family-conflict]
+
+checkpoint:
+  id: cooperation-and-conflict-checkpoint
+  title: Help or cheat?
+  short: Checkpoint
+  goal: Predict when helping will spread, and when cheats will take over.
