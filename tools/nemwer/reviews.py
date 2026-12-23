@@ -486,10 +486,14 @@ def _seen(repo: Repo, ref: str, visual: Any) -> list[str]:
 
 def _graph(plot: schema.Plot, as_drawn: bool = False) -> str:
     """A graph in words. As it is drawn, it has no formulas, because one could be the answer to a later exercise."""
-    axes = f"{plot.x.label} from {plot.x.from_:g} to {plot.x.to:g}, {plot.y.label} from {plot.y.from_:g} to {plot.y.to:g}"
+
+    def on(axis: schema.Axis, value: float) -> str:
+        return _amount(value, axis.as_) if as_drawn else f"{value:g}"
+
+    axes = ", ".join(f"{axis.label} from {on(axis, axis.from_)} to {on(axis, axis.to)}" for axis in (plot.x, plot.y))
     curves = "; ".join(f"{curve.label}: {_read_off(plot, curve) if as_drawn else f'y = {curve.y}'}" for curve in plot.curves)
     spots = [(point, _constant(point.x), _constant(point.y)) for point in plot.points]
-    points = ", ".join(f"{f'{point.label} ' if point.label else ''}({x:g}, {y:g})" for point, x, y in spots if None not in (x, y))
+    points = ", ".join(f"{f'{point.label} ' if point.label else ''}({on(plot.x, x)}, {on(plot.y, y)})" for point, x, y in spots if None not in (x, y))
     return f"{plot.alt} Axes: {axes}.{f' Curves: {curves}.' if curves else ''}{f' Points: {points}.' if points else ''}"
 
 
@@ -506,7 +510,7 @@ def _read_off(plot: schema.Plot, curve: schema.Curve) -> str:
     start, end = plot.x.from_, plot.x.to
     spots = [start * (end / start) ** (n / 10) if plot.x.scale == "log" else start + (end - start) * n / 10 for n in range(11)]
     heights = [(x, expr.evaluate(tree, {"x": x})) for x in spots]
-    return ", ".join(f"{_amount(y, plot.y.as_)} at {x:.3g}" for x, y in heights if y is not None and plot.y.from_ <= y <= plot.y.to)
+    return ", ".join(f"{_amount(y, plot.y.as_)} at {_amount(x, plot.x.as_)}" for x, y in heights if y is not None and plot.y.from_ <= y <= plot.y.to)
 
 
 def _amount(value: float | None, shown_as: str) -> str:
