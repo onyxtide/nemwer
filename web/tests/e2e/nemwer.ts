@@ -11,7 +11,9 @@ export const test = base.extend<Tools>({
   page: async ({ page }, use) => {
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(String(error)));
-    page.on('console', (message) => ['error', 'warning'].includes(message.type()) && problems.push(message.text()));
+    page.on('console', (message) => {
+      if (['error', 'warning'].includes(message.type()) && !message.text().includes('GL Driver Message')) problems.push(message.text());
+    });
     await page.route('**/data/**', (route) => {
       const name = new URL(route.request().url()).pathname.replace(/^\/data\/|\.json$/g, '');
       return name in files ? route.fulfill({ json: files[name] }) : route.continue();

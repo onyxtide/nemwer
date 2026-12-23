@@ -249,6 +249,11 @@
   width: 100%;
   margin-top: -22px;
 }
+.step-meet .box-actions {
+  order: -2;
+  align-self: flex-end;
+  justify-content: flex-end;
+}
 .step-meet .box-button {
   order: -2;
   align-self: flex-end;
@@ -261,8 +266,16 @@
   order: 1;
   margin-top: 20px;
 }
+.box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  align-self: center;
+}
 .box-button {
   align-self: center;
+  scroll-margin-top: 132px;
 }
 .visual-model {
   display: flex;
@@ -270,6 +283,10 @@
 }
 .step:not(.step-meet) .box {
   width: min(100%, 370px);
+}
+.step:not(.step-meet) .box-actions {
+  align-self: flex-start;
+  justify-content: flex-start;
 }
 .step:not(.step-meet) .box-button {
   align-self: flex-start;
@@ -361,10 +378,16 @@
     max-width: 690px;
     margin: -34px auto 0;
   }
+  .step-meet .box-actions {
+    order: 0;
+    align-self: center;
+    justify-content: center;
+    margin-top: -6px;
+  }
   .step-meet .box-button {
     order: 0;
     align-self: center;
-    margin-top: -6px;
+    margin-top: 0;
     background: var(--nw-sky);
   }
   .step-meet .step-text {
