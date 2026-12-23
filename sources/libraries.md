@@ -41,7 +41,7 @@ Two rules of Creative Commons are easy to miss:
 | [Pressbooks Directory](https://pressbooks.directory/) | Each book or chapter has its own | 9,775 books from universities and colleges |
 | [Open Textbook Library](https://open.umn.edu/opentextbooks) | Each book has its own | An index of about 2,000 books with reviews by teachers. Its licence labels can be out of date, so check the book itself |
 | [B.C. Open Collection](https://collection.bccampus.ca/) | Each book has its own | An index of books and courses |
-| [OpenStax](https://openstax.org/) | CC BY-NC-SA 4.0 | Ask before any AI use. See [Older OpenStax copies](README.md#older-openstax-copies) |
+| [OpenStax](https://openstax.org/) | CC BY-NC-SA 4.0 | Don't use it until OpenStax has answered our request. It allows AI tools for [noncommercial teaching](https://help.openstax.org/s/article/Using-OpenStax-Content-with-AI-Tools), but wants to be asked about AI products and large-scale use. See [Older OpenStax copies](README.md#older-openstax-copies) |
 | [MIT OpenCourseWare](https://ocw.mit.edu/) | CC BY-NC-SA 4.0 | Its [terms](https://ocw.mit.edu/pages/privacy-and-terms-of-use/) allow AI training that is non-commercial, gives credit and shares alike. Leave out anything marked "All rights reserved" |
 | [OpenLearn](https://www.open.edu/openlearn/about-openlearn/frequently-asked-questions-on-openlearn) | CC BY-NC-SA, with exceptions | Free courses of the Open University |
 | [TU Delft OPEN](https://books.open.tudelft.nl/) | Each edition has its own | Engineering, physics and mathematics, often CC BY 4.0 |

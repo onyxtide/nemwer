@@ -62,7 +62,13 @@ Every record has a `use` field, which says what a lesson may do with the source.
 
 Start every lesson from an `adapt` source. Use an `adapt-nc` one only when nothing else covers the topic.
 
-**What adverts or paid plans would change.** The `adapt` sources allow commercial use, so nothing changes for them. The `adapt-nc` sources don't. Even adverts that only pay for the servers can count as commercial use, so every lesson built on those sources would be at risk. Some subjects lean on them more than others:
+**Donations, adverts and paid plans.** Nemwer will accept voluntary donations and have no adverts or paid plans. As we read them, the NonCommercial licences allow that, because they look at the [main purpose](https://wiki.creativecommons.org/wiki/NonCommercial_interpretation) of a use, and these lessons are made to teach, not to earn money. Three rules keep it that way:
+
+1. A donation unlocks nothing.
+2. Every lesson stays free for everyone.
+3. The donation button stays outside the lessons.
+
+Adverts, paid plans or extras for donors would put every lesson built on `adapt-nc` sources at risk. Even adverts that only pay for the servers can count as commercial use. Nothing would change for the `adapt` sources, which allow it. Some subjects lean on `adapt-nc` sources more than others:
 
 - biochemistry, where the only complete textbook with a clear licence is NonCommercial
 - medicine, for the heart, the lungs and the kidneys
@@ -78,7 +84,9 @@ Start every lesson from an `adapt` source. Use an `adapt-nc` one only when nothi
 
 Most open introductory books in biology, anatomy and astronomy are built on text from OpenStax, so this affects about 30 records.
 
-The current OpenStax books are CC BY-NC-SA 4.0, and OpenStax [wants to be asked](https://openstax.org/r/content-reuse-request) before its text goes into an AI tool. Earlier editions were CC BY 4.0. LibreTexts and several universities still host copies and adaptations from that time, with the CC BY notice on them. A Creative Commons licence [can't be withdrawn](https://creativecommons.org/licenses/by/4.0/) from people who follow it, and the OpenStax request form itself says that material made from its CC BY books can still be used under that licence.
+The current OpenStax books are CC BY-NC-SA 4.0. OpenStax [allows AI tools](https://help.openstax.org/s/article/Using-OpenStax-Content-with-AI-Tools) for noncommercial teaching, for example to write practice questions from a chapter. It [wants to be asked](https://openstax.org/r/content-reuse-request) before its books go into an AI product or are used on a large scale. Agents that draft lessons for a whole app come close to that, so we asked on 23 December 2026.
+
+Earlier editions were CC BY 4.0. LibreTexts and several universities still host copies and adaptations from that time, with the CC BY notice on them. A Creative Commons licence [can't be withdrawn](https://creativecommons.org/licenses/by/4.0/) from people who follow it, and the OpenStax request form itself says that material made from its CC BY books can still be used under that licence.
 
 It isn't clear whether the AI condition reaches these older copies. OpenStax's own pages for its [retired first editions](https://openstax.org/books/chemistry/pages/1-introduction) show the condition and a CC BY licence side by side. Until OpenStax has answered, these records say `ai_terms: unclear`, and these rules apply:
 

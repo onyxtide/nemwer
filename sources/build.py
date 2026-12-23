@@ -55,7 +55,7 @@ LICENCE_NAMES = {"CC0-1.0": "CC0", "MIT": "MIT", "Apache-2.0": "Apache 2.0", "GF
                  "LicenseRef-own-terms": "Its own terms"}
 # The Retraction Watch list, which Crossref publishes and updates every working day. About 70 MB.
 RETRACTION_LIST = "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv"
-AI_WARNINGS = {"unclear": "AI terms unclear.", "ask-first": "Ask before any AI use.", "forbidden": "No AI use allowed.",
+AI_WARNINGS = {"unclear": "AI terms unclear.", "ask-first": "Needs permission for AI use.", "forbidden": "No AI use allowed.",
                "allowed-noncommercial": "AI use allowed for non-commercial work."}
 
 
