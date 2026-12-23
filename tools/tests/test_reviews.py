@@ -185,6 +185,14 @@ def test_the_sheets_show_the_points_of_a_graph(small):
     assert "Curves: Stone: y = 10*x^2/2. Points: (1, 5), In water (2, 20).\n  > It speeds up. **(here)**" in sources
 
 
+def test_a_graph_in_percent_is_described_as_it_is_drawn(small):
+    chance = {"label": "Chance", "from": 0, "to": 1, "as": "percent"}
+    points = [{"x": "1", "y": "0.5"}]
+    small.step("look-down")["visual"] = {**CLOCK["graph"], "type": "graph", "y": chance, "curves": [{"label": "Stone", "y": "x/10"}], "points": points}
+    page = sheet(repo(small), REF, "questions")
+    assert "Chance from 0% to 100%." in page and "Points: (1, 50%)." in page
+
+
 def test_the_question_sheet_shows_the_words_under_a_picture(small):
     """A learner reads them as well, and an exercise can need them."""
     small.step("look-down")["visual"]["caption"] = "The stone lands after 2 seconds.[@fall]"
