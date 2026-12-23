@@ -130,7 +130,7 @@ def _check_source(file: File, source: schema.Source, used: list[str], ask: Fetch
         message = f"The DOI {source.doi} belongs to “{title}”, not to “{source.title}”."
         yield file.problem(at, "source/another-paper", message, ERROR)
         return
-    if record["author"] and _plain(record["author"]) not in _plain(" ".join(source.authors)):
+    if not _is_among(record["author"], source.authors):
         yield file.problem(("authors",), "source/authors", f"The registry names {record['author']} as the first author.", WARNING)
     if record["year"] and source.year and abs(record["year"] - source.year) > 1:
         yield file.problem(("year",), "source/year", f"The registry says {record['year']}, the record {source.year}.", WARNING)
@@ -200,6 +200,12 @@ def _plain(words: str) -> str:
     words = re.sub(r"<[^>]+>", "", words)
     words = "".join(sign for sign in unicodedata.normalize("NFKD", words) if not unicodedata.combining(sign))
     return re.sub(r"[\W_]+", " ", words).casefold().strip()
+
+
+def _is_among(name: str, authors: list[str]) -> bool:
+    """Whether we name this author too. Where the registry has lost a letter, any letter will do."""
+    pieces = [re.escape(_plain(piece)) for piece in name.split("\N{REPLACEMENT CHARACTER}")]
+    return re.search(r"\w*".join(pieces), _plain(" ".join(authors))) is not None
 
 
 def _same_title(one: str, two: str) -> bool:

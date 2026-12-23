@@ -66,6 +66,13 @@ def test_sources_are_numbered_in_the_order_in_which_they_appear(small):
     assert lesson["sources"][1]["adapted"] is None
 
 
+def test_the_steps_get_their_numbers_before_the_word_list(small):
+    """The word list stands first in the file, but a learner only opens it from a step."""
+    small.lesson["evidence"].insert(0, {"id": "later", "source": "closed-paper", "where": "Page 3", "says": "Stones fall."})
+    small.lesson["terms"][0]["means"] += "[@later]"
+    assert [source["id"] for source in built(small)["sources"]] == ["open-book", "closed-paper"]
+
+
 def test_an_adapted_source_that_is_not_cited_is_still_credited(small):
     small.lesson["adapted_from"].append({"source": "share-alike-course", "parts": "an exercise", "changes": "New numbers."})
     assert [source["id"] for source in built(small)["sources"]] == ["open-book", "share-alike-course"]
