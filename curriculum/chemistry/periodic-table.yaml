@@ -1,0 +1,87 @@
+format: unit/1
+id: periodic-table
+title: The table of the elements
+question: How could a table know elements that nobody had found?
+summary: >-
+  A map of all the elements, in which the place of an element tells you how it behaves.
+
+animal:
+  model: tiktaalik
+  name: Tiktaalik
+  story: >-
+    Fossil hunters searched Arctic rocks of the right age, about 375 million years, for a relative
+    between fish and land animals. In 2004 they found it. Mendeleev's gaps were filled like that:
+    first expected, then found.
+  source: swartz-tiktaalik-ucmp
+  where: >-
+    The first two paragraphs
+
+concepts:
+  - id: periodic-table
+    title: The periodic table
+    summary: >-
+      All the elements in order of atomic number, in rows set so that elements that behave alike
+      stand below each other.
+    level: foundations
+    needs: [atomic-number]
+    sources: [hutchinson-concept-development-studies-chemistry, lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+  - id: groups-and-periods
+    title: Groups and periods
+    summary: >-
+      The columns are groups, and their members react alike. The rows are periods, and along each
+      one the properties change step by step.
+    level: foundations
+    needs: [periodic-table]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry]
+
+  - id: metals-and-nonmetals
+    title: Metals and nonmetals
+    summary: >-
+      Most elements are metals: shiny, bendable and good conductors. The nonmetals stand at the top
+      right, with a few in-between elements along the border.
+    level: foundations
+    needs: [groups-and-periods]
+    related: [physics/conductors-and-insulators]
+    aliases: [metalloid]
+    sources: [eames-general-chemistry-supplement, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: outer-electrons
+    title: Outer electrons
+    summary: >-
+      The electrons farthest from the nucleus, which take part in bonds. The elements of a main
+      group all have the same number of them.
+    level: foundations
+    needs: [groups-and-periods, electron]
+    related: [quantum-mechanics/electron-shells]
+    aliases: [valence-electrons]
+    sources: [hutchinson-concept-development-studies-chemistry, young-introductory-chemistry-online]
+
+lessons:
+  - id: the-gaps-in-the-table
+    title: The gaps in Mendeleev's table
+    short: Gaps in the table
+    goal: >-
+      How empty places in a table told chemists what to look for.
+    teaches: [periodic-table]
+
+  - id: families-and-rows
+    title: Families and rows
+    short: Families and rows
+    goal: >-
+      How to read what an element is like from where it stands.
+    teaches: [groups-and-periods, metals-and-nonmetals]
+
+  - id: why-families-behave-alike
+    title: Why families behave alike
+    short: Why families behave alike
+    goal: >-
+      What the members of a family have in common, deep inside.
+    teaches: [outer-electrons]
+
+checkpoint:
+  id: periodic-table-checkpoint
+  title: The missing card
+  short: Checkpoint
+  goal: >-
+    Use its neighbours to say what an unknown element must be like.

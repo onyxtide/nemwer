@@ -1,0 +1,93 @@
+format: unit/1
+id: aromatic-rings
+title: Rings that hold together
+question: Why is benzene so hard to upset?
+summary: >-
+  Some flat rings are far more stable than they should be. Their electrons run all the way round.
+
+animal:
+  model: armadillo-lizard
+  name: Armadillo lizard
+  story: >-
+    In danger, the armadillo lizard bites its own tail and becomes a ring. In 1890, August Kekulé
+    told how he had dozed by the fire, seen a snake do the same, and thought of the ring of benzene.
+  source: discover-snakes-eat-themselves
+  where: >-
+    The section on strange snake behaviours. Kekulé's speech is in the Berichte of 1890, page 1306.
+  link: https://doi.org/10.1002/cber.189002301204
+
+concepts:
+  - id: conjugation
+    title: Conjugated double bonds
+    summary: >-
+      Double bonds that take turns with single ones. Their electrons spread over the whole row,
+      which makes the molecule more stable.
+    level: core
+    needs: [pi-bond, resonance]
+    sources: [morsch-organic-chemistry]
+
+  - id: aromaticity
+    title: Aromatic rings
+    summary: >-
+      A flat ring whose electrons run all the way round is unusually stable. Benzene keeps its ring
+      even when it reacts.
+    level: core
+    needs: [conjugation]
+    aliases: [benzene]
+    sources: [morsch-organic-chemistry]
+
+  - id: huckels-rule
+    title: Counting to 4n + 2
+    summary: >-
+      A flat ring is aromatic with 2, 6 or 10 electrons in its circle, and so on in steps of four.
+      With 4 or 8 it is not.
+    level: advanced
+    needs: [aromaticity, molecular-orbital]
+    sources: [morsch-organic-chemistry]
+
+  - id: electrophilic-aromatic-substitution
+    title: Swapping a group on the ring
+    summary: >-
+      The ring lets a hydrogen atom go and takes something else, instead of giving up its special
+      stability.
+    level: core
+    needs: [aromaticity, electrophilic-addition]
+    sources: [morsch-organic-chemistry]
+
+  - id: directing-groups
+    title: Groups that point the way
+    summary: >-
+      What already sits on the ring decides where the next group goes, and how fast.
+    level: advanced
+    needs: [electrophilic-aromatic-substitution]
+    aliases: [ortho-meta-para]
+    sources: [morsch-organic-chemistry]
+
+lessons:
+  - id: electrons-all-the-way-round
+    title: Electrons all the way round
+    short: Electrons run in a circle
+    goal: >-
+      Why benzene has no single and no double bonds, but something in between.
+    teaches: [conjugation, aromaticity]
+
+  - id: count-to-six
+    title: Count to six
+    short: Count to six
+    goal: >-
+      How to tell from a count of electrons whether a ring is one of the stable ones.
+    teaches: [huckels-rule]
+
+  - id: the-ring-survives
+    title: The ring survives
+    short: The ring survives
+    goal: >-
+      How to change a benzene ring without breaking it.
+    teaches: [electrophilic-aromatic-substitution, directing-groups]
+
+checkpoint:
+  id: aromatic-rings-checkpoint
+  title: Aromatic or not?
+  short: Checkpoint
+  goal: >-
+    Judge new rings, and say where the next group will go.

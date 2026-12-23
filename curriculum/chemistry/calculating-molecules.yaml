@@ -1,0 +1,103 @@
+format: unit/1
+id: calculating-molecules
+title: Calculating a molecule
+question: Can you calculate a molecule instead of making it?
+summary: >-
+  The laws are known, but nobody can solve them exactly for more than the simplest molecules. The
+  art lies in leaving out the right things.
+
+animal:
+  model: weather-frog
+  name: Weather frog
+  story: >-
+    People used to keep a tree frog in a jar with a small ladder. If it climbed up, they expected
+    fine weather. As a forecaster, it was no good. A method has to be tested before anybody trusts
+    it.
+  source: trippler-wetterfrosch
+  where: >-
+    The whole article
+
+concepts:
+  - id: hartree-fock-method
+    title: In the average crowd
+    summary: >-
+      Each electron feels only the average of all the others. The answer is fed back in, until it no
+      longer changes.
+    level: advanced
+    needs: [bond-order, quantum-mechanics/schrodinger-equation, quantum-mechanics/born-oppenheimer-approximation]
+    aliases: [self-consistent-field]
+    sources: [peverati-live-textbook-physical-chemistry]
+
+  - id: basis-set
+    title: Building blocks for orbitals
+    summary: >-
+      The simple functions from which the orbitals are put together. More of them give a better
+      answer and take longer.
+    level: advanced
+    needs: [hartree-fock-method]
+    related: [mathematics/basis-and-dimension]
+    sources: [peverati-live-textbook-physical-chemistry]
+
+  - id: electron-correlation
+    title: What the average misses
+    summary: >-
+      Electrons keep out of each other's way more cleverly than an average can show. The small
+      energy that is missed can decide a reaction.
+    level: advanced
+    needs: [hartree-fock-method]
+    sources: [peverati-live-textbook-physical-chemistry]
+
+  - id: density-functional-theory
+    title: One cloud for all
+    summary: >-
+      The energy of a molecule follows from how densely its electrons are spread. One cloud stands
+      in for all of them.
+    level: advanced
+    needs: [hartree-fock-method, electron-correlation]
+    aliases: [dft]
+    sources: [peverati-live-textbook-physical-chemistry]
+
+  - id: exchange-correlation-functional
+    title: The part that nobody knows
+    summary: >-
+      One term of the theory has no known exact form. There are hundreds of approximations, and each
+      is good at some things and poor at others.
+    level: expert
+    needs: [density-functional-theory]
+    sources: [kaplan-exact-constraints-dft]
+
+lessons:
+  - id: in-the-average-crowd
+    title: In the average crowd
+    short: In the average crowd
+    goal: >-
+      How to calculate a molecule by letting every electron look at the average of the rest.
+    teaches: [hartree-fock-method, basis-set]
+
+  - id: what-the-average-misses
+    title: What the average misses
+    short: What the average misses
+    goal: >-
+      Why the last per cent of the energy is the part that matters.
+    teaches: [electron-correlation]
+
+  - id: one-cloud-for-all
+    title: One cloud for all
+    short: One cloud for all
+    goal: >-
+      How to replace a hundred electrons by one cloud.
+    teaches: [density-functional-theory]
+
+  - id: the-part-that-nobody-knows
+    title: The part that nobody knows
+    short: The part nobody knows
+    goal: >-
+      Why the most used method of all still rests on a guess.
+    teaches: [exchange-correlation-functional]
+
+checkpoint:
+  id: calculating-molecules-checkpoint
+  title: Trust, but check
+  short: Checkpoint
+  goal: >-
+    Choose a method for a new molecule, and judge what it can tell you.

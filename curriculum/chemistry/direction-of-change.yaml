@@ -1,0 +1,103 @@
+format: unit/1
+id: direction-of-change
+title: Which way things go
+question: Why does sweat dry by itself, if drying costs heat?
+summary: >-
+  Some changes run by themselves and never back. Two ideas are enough to say which: energy and
+  entropy.
+
+animal:
+  model: patas-monkey
+  name: Patas monkey
+  story: >-
+    Patas monkeys sweat far more than other monkeys, nearly as much as people. Each drop that
+    evaporates takes heat with it. So their body stays at about 38 °C, even when the air is at 40
+    °C.
+  source: kolka-patas-monkey-thermoregulation
+  where: >-
+    Abstract
+
+concepts:
+  - id: spontaneous-change
+    title: Changes that run by themselves
+    summary: >-
+      A change that needs no push from outside. It can still be very slow, and it can even take in
+      heat.
+    level: core
+    needs: [enthalpy, reaction-rate]
+    related: [physics/irreversibility]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: entropy
+    title: Entropy in reactions
+    summary: >-
+      How widely energy and matter are spread out. Count a reaction and its surroundings together,
+      and it never falls.
+    level: core
+    needs: [spontaneous-change]
+    related: [physics/entropy, physics/statistical-entropy, biophysics/life-and-entropy]
+    sources: [hutchinson-concept-development-studies-chemistry, lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium, peverati-live-textbook-physical-chemistry]
+
+  - id: gibbs-free-energy
+    title: Gibbs free energy
+    summary: >-
+      Heat and entropy in one number. At constant temperature and pressure, a change can run by
+      itself when this number falls.
+    level: core
+    needs: [entropy]
+    related: [physics/free-energy]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, peverati-live-textbook-physical-chemistry, devoe-thermodynamics-chemistry, hutchinson-concept-development-studies-chemistry]
+
+  - id: free-energy-and-equilibrium
+    title: Free energy and equilibrium
+    summary: >-
+      Free energy falls until the mixture has come to equilibrium. How far it can fall fixes the
+      equilibrium constant.
+    level: core
+    needs: [gibbs-free-energy, equilibrium-constant, mathematics/logarithms]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium, hutchinson-concept-development-studies-chemistry]
+
+  - id: coupled-reactions
+    title: Coupled reactions
+    summary: >-
+      A reaction that can't run alone can be pulled along by one that falls much further, if they
+      share a step.
+    level: core
+    needs: [gibbs-free-energy]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+lessons:
+  - id: it-happens-by-itself
+    title: It happens by itself
+    short: It happens by itself
+    goal: >-
+      Why a drop of ink spreads in water and never comes back together.
+    teaches: [spontaneous-change, entropy]
+
+  - id: heat-and-entropy-in-one-number
+    title: Heat and entropy in one number
+    short: Two reasons in one number
+    goal: >-
+      Why ice melts on one side of 0 °C and forms on the other.
+    teaches: [gibbs-free-energy]
+
+  - id: where-it-comes-to-rest
+    title: Where it comes to rest
+    short: Where it comes to rest
+    goal: >-
+      How free energy and the equilibrium constant tell the same story.
+    teaches: [free-energy-and-equilibrium]
+
+  - id: pulled-uphill
+    title: Pulled uphill
+    short: Pulled uphill
+    goal: >-
+      How cells and blast furnaces make things that would never make themselves.
+    teaches: [coupled-reactions]
+
+checkpoint:
+  id: direction-of-change-checkpoint
+  title: Will it run?
+  short: Checkpoint
+  goal: >-
+    Decide whether a change runs by itself, and at which temperature.

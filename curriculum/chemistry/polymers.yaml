@@ -1,0 +1,114 @@
+format: unit/1
+id: polymers
+title: Very long molecules
+question: How can a bee make its own plastic?
+summary: >-
+  Join small molecules a thousand times over, and you get silk, rubber, nylon and bottles.
+
+animal:
+  model: cellophane-bee
+  name: Cellophane bee
+  story: >-
+    This bee nests in the ground and lines every chamber with a clear film. The film is a natural
+    polyester. The bee makes it from ring-shaped molecules out of a gland of its own.
+  source: hefetz-colletes-polyester
+  where: >-
+    Abstract
+
+concepts:
+  - id: polymer
+    title: Polymers
+    summary: >-
+      A very long molecule made of small units, joined again and again. Plastics, silk, starch and
+      DNA are polymers.
+    level: foundations
+    needs: [structural-formula]
+    aliases: [monomer, plastic]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, morsch-organic-chemistry]
+
+  - id: molar-mass-distribution
+    title: Chains of many lengths
+    summary: >-
+      The chains in a plastic are not all alike. Their average length and their spread decide how it
+      flows and how tough it is.
+    level: advanced
+    needs: [polymer, molar-mass]
+    related: [mathematics/histograms]
+    aliases: [dispersity]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: step-growth-polymerisation
+    title: Link by link
+    summary: >-
+      Units with two reactive ends join in any order. Long chains appear only near the end. Nylon
+      and polyester are made this way.
+    level: core
+    needs: [polymer, acyl-substitution]
+    aliases: [condensation-polymer]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, morsch-organic-chemistry]
+
+  - id: chain-growth-polymerisation
+    title: One after the other
+    summary: >-
+      A radical or an ion opens one double bond after the other. Each chain grows to its full length
+      very quickly.
+    level: core
+    needs: [polymer, radical, pi-bond]
+    aliases: [addition-polymer]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, morsch-organic-chemistry]
+
+  - id: glass-transition
+    title: Where a plastic goes stiff
+    summary: >-
+      Below a certain temperature, the chains can no longer slip past each other, and a soft plastic
+      turns stiff.
+    level: advanced
+    needs: [polymer, structure-of-liquids]
+    related: [physics/glass-transition]
+    sources: [raja-physical-methods-chemistry-nano-science, morsch-organic-chemistry]
+
+  - id: polymer-recycling
+    title: Back to the beginning
+    summary: >-
+      Melting a plastic again wears its chains down. Cutting it back into its units gives new
+      material, but not every plastic allows that.
+    level: advanced
+    needs: [step-growth-polymerisation, chain-growth-polymerisation]
+    aliases: [chemical-recycling]
+    sources: [campbell-sustainable-polymers]
+
+lessons:
+  - id: very-long-molecules
+    title: Very long molecules
+    short: Very long molecules
+    goal: >-
+      What makes a molecule of ten thousand atoms so different from one of ten.
+    teaches: [polymer, molar-mass-distribution]
+
+  - id: link-by-link
+    title: Link by link
+    short: Link by link
+    goal: >-
+      Two ways to grow a chain, and why they end so differently.
+    teaches: [step-growth-polymerisation, chain-growth-polymerisation]
+
+  - id: stiff-or-soft
+    title: Stiff or soft?
+    short: Stiff or soft?
+    goal: >-
+      Why chewing gum gets hard in cold water.
+    teaches: [glass-transition]
+
+  - id: back-to-the-beginning
+    title: Back to the beginning
+    short: Back to the beginning
+    goal: >-
+      Why some plastics can become new again, and others only something poorer.
+    teaches: [polymer-recycling]
+
+checkpoint:
+  id: polymers-checkpoint
+  title: Choose your chain
+  short: Checkpoint
+  goal: >-
+    Say from its chains how a new plastic will behave, and what can become of it.

@@ -1,0 +1,104 @@
+format: unit/1
+id: crystals
+title: Crystals
+question: How can the same stuff make chalk and pearl?
+summary: >-
+  A crystal is one small box, repeated without end. The way the atoms are stacked decides how it
+  looks and what it can do.
+
+animal:
+  model: pearl-oyster
+  name: Pearl oyster
+  story: >-
+    The shell of the pearl oyster has two layers: prisms of calcite outside, and thin tablets of
+    aragonite inside, which shine as mother-of-pearl. Both are calcium carbonate, only stacked in
+    different ways.
+  source: cuif-pearl-oyster-shell
+  where: >-
+    Abstract
+
+concepts:
+  - id: unit-cell
+    title: The unit cell
+    summary: >-
+      The small box that builds up the whole crystal when it is repeated in every direction.
+    level: core
+    needs: [ionic-crystal]
+    related: [physics/crystal-lattice, physics/bragg-diffraction]
+    sources: [iucr-online-dictionary-crystallography, raja-physical-methods-chemistry-nano-science, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: close-packing
+    title: Close packing
+    summary: >-
+      The tightest way to stack equal balls, like oranges in a shop. They fill 74 per cent of the
+      space.
+    level: core
+    needs: [unit-cell]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, raja-physical-methods-chemistry-nano-science]
+
+  - id: polymorphism
+    title: One substance, several crystals
+    summary: >-
+      The same atoms can be stacked in more than one way. Carbon can be graphite or diamond, and
+      calcium carbonate can be calcite or aragonite.
+    level: core
+    needs: [unit-cell]
+    aliases: [allotrope]
+    sources: [iucr-online-dictionary-crystallography]
+
+  - id: lattice-energy
+    title: Lattice energy
+    summary: >-
+      The energy set free when ions from a gas come together as a crystal. Small ions with much
+      charge release the most.
+    level: core
+    needs: [ionic-crystal, hess-law, ionisation-energy, electron-affinity]
+    related: [physics/coulombs-law]
+    aliases: [born-haber-cycle]
+    sources: [wikibooks-inorganic-chemistry, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: crystal-defect
+    title: Mistakes in a crystal
+    summary: >-
+      Real crystals have gaps, strangers and shifted rows. They give gems their colour, let ions
+      wander and let metals bend.
+    level: advanced
+    needs: [close-packing, lattice-energy]
+    aliases: [vacancy, dislocation]
+    sources: [wikibooks-inorganic-chemistry]
+
+lessons:
+  - id: the-box-that-repeats
+    title: The box that repeats
+    short: The box that repeats
+    goal: >-
+      How to describe a crystal of a billion billion atoms with one small box.
+    teaches: [unit-cell, close-packing]
+
+  - id: same-atoms-other-crystal
+    title: Same atoms, other crystal
+    short: Same atoms, other crystal
+    goal: >-
+      Why pencil lead is soft and diamond is hard, although both are carbon.
+    teaches: [polymorphism]
+
+  - id: what-holds-salt-together
+    title: What holds salt together?
+    short: What holds salt together?
+    goal: >-
+      How to find an energy that nobody can measure, by going round in a circle.
+    teaches: [lattice-energy]
+
+  - id: useful-mistakes
+    title: Useful mistakes
+    short: Useful mistakes
+    goal: >-
+      Why a perfect crystal would be a poor one.
+    teaches: [crystal-defect]
+
+checkpoint:
+  id: crystals-checkpoint
+  title: Stack it up
+  short: Checkpoint
+  goal: >-
+    Work out how new solids are built, and what follows from it.

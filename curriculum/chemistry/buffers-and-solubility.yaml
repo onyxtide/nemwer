@@ -1,0 +1,104 @@
+format: unit/1
+id: buffers-and-solubility
+title: Acids in balance
+question: Why does a little acid hardly change the sea?
+summary: >-
+  Some mixtures hold their pH against all comers. The sea and your blood depend on it.
+
+animal:
+  model: sea-butterfly
+  name: Sea butterfly
+  story: >-
+    This winged snail drifts through the Southern Ocean and builds its shell from calcium carbonate.
+    Where our carbon dioxide has added to that of the deep water, scientists caught living ones
+    whose shells were dissolving.
+  source: bednarsek-pteropod-dissolution
+  where: >-
+    Abstract
+
+concepts:
+  - id: acid-dissociation-constant
+    title: The strength of an acid in numbers
+    summary: >-
+      The equilibrium constant of an acid that gives its proton to water. It is often written as
+      pKa, which is small for a strong acid.
+    level: core
+    needs: [acid-strength, mathematics/logarithms]
+    aliases: [pka]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, morsch-organic-chemistry, young-introductory-chemistry-online]
+
+  - id: buffer
+    title: Buffers
+    summary: >-
+      A weak acid together with its partner base. It catches added acid or base, so that the pH
+      hardly moves.
+    level: core
+    needs: [acid-dissociation-constant, le-chateliers-principle]
+    aliases: [henderson-hasselbalch-equation]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: titration-curve
+    title: Titration curves
+    summary: >-
+      The pH while a base is added to an acid, drop by drop. It jumps when the last of the acid is
+      used up.
+    level: core
+    needs: [buffer, neutralisation, stoichiometry]
+    aliases: [titration]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+  - id: solubility-product
+    title: The solubility product
+    summary: >-
+      The limit for a salt that hardly dissolves. When there are more ions than it allows, solid
+      falls out.
+    level: core
+    needs: [reaction-quotient, precipitation, solubility]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+  - id: carbonate-system
+    title: The chemistry of the sea
+    summary: >-
+      Dissolved carbon dioxide, bicarbonate and carbonate keep each other in balance. This buffers
+      the sea, and decides whether shells grow or dissolve.
+    level: advanced
+    needs: [buffer, solubility-product, gas-solubility]
+    related: [marine-biology/ocean-acidification]
+    aliases: [carbonic-acid]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: how-a-buffer-works
+    title: How a buffer works
+    short: How a buffer works
+    goal: >-
+      How two partners can swallow acid and base alike.
+    teaches: [acid-dissociation-constant, buffer]
+
+  - id: drop-by-drop
+    title: Drop by drop
+    short: Drop by drop
+    goal: >-
+      What a curve with a sudden jump tells about an unknown acid.
+    teaches: [titration-curve]
+
+  - id: when-solids-fall-out
+    title: When solids fall out
+    short: When solids fall out
+    goal: >-
+      How scale gets into the kettle.
+    teaches: [solubility-product]
+
+  - id: shells-in-a-changing-sea
+    title: Shells in a changing sea
+    short: Shells in a changing sea
+    goal: >-
+      What carbon dioxide does to the sea, and to everything in it that builds a shell.
+    teaches: [carbonate-system]
+
+checkpoint:
+  id: buffers-and-solubility-checkpoint
+  title: Hold the line
+  short: Checkpoint
+  goal: >-
+    Predict how a balanced mixture answers to acid, base and salt.

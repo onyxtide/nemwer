@@ -1,0 +1,94 @@
+format: unit/1
+id: molecular-symmetry
+title: Symmetry
+question: What can you do to a molecule without anybody noticing?
+summary: >-
+  Turn it, mirror it, and it looks the same as before. From this alone you can tell a great deal
+  about a molecule.
+
+animal:
+  model: moon-jelly
+  name: Moon jelly
+  story: >-
+    When a young moon jelly loses some of its arms, it doesn't grow new ones. It moves the others
+    until they are evenly spaced. Within a few days, it is symmetrical again.
+  source: abrams-jellyfish-symmetry
+  where: >-
+    Abstract
+
+concepts:
+  - id: symmetry-operation
+    title: Moves that change nothing
+    summary: >-
+      A turn, a reflection or an inversion after which a molecule looks exactly as before.
+    level: core
+    needs: [electron-pair-repulsion, mathematics/symmetry]
+    aliases: [symmetry-element]
+    sources: [vallance-symmetry, landskron-inorganic-coordination-chemistry]
+
+  - id: point-group
+    title: Point groups
+    summary: >-
+      All the symmetry operations of a molecule together. Molecules with the same set belong to the
+      same group.
+    level: advanced
+    needs: [symmetry-operation, mathematics/group]
+    sources: [vallance-symmetry, landskron-inorganic-coordination-chemistry]
+
+  - id: character-table
+    title: Character tables
+    summary: >-
+      A table with one row for each way in which an orbital or a vibration can behave when the
+      molecule is turned and mirrored.
+    level: advanced
+    needs: [point-group, mathematics/matrices]
+    aliases: [irreducible-representation]
+    sources: [vallance-symmetry, landskron-inorganic-coordination-chemistry]
+
+  - id: symmetry-adapted-orbitals
+    title: Orbitals that fit
+    summary: >-
+      Combinations of atomic orbitals that behave like one row of the table. Only orbitals of the
+      same kind can mix.
+    level: advanced
+    needs: [character-table, bond-order]
+    sources: [vallance-symmetry, landskron-inorganic-coordination-chemistry]
+
+  - id: symmetry-and-spectra
+    title: What light can see
+    summary: >-
+      From the symmetry alone, you can tell which vibrations take up infrared light, before anybody
+      has measured.
+    level: advanced
+    needs: [character-table, infrared-spectrum]
+    related: [quantum-mechanics/selection-rules]
+    sources: [vallance-symmetry]
+
+lessons:
+  - id: nobody-noticed
+    title: Nobody noticed
+    short: Nobody noticed
+    goal: >-
+      How to find every turn and mirror that leaves a molecule as it was.
+    teaches: [symmetry-operation, point-group]
+
+  - id: a-table-of-behaviours
+    title: A table of behaviours
+    short: A table of behaviours
+    goal: >-
+      What a small table of ones and minus ones knows about a molecule.
+    teaches: [character-table]
+
+  - id: orbitals-that-fit
+    title: Orbitals that fit
+    short: Orbitals that fit
+    goal: >-
+      How symmetry saves pages of calculation, for bonds and for spectra.
+    teaches: [symmetry-adapted-orbitals, symmetry-and-spectra]
+
+checkpoint:
+  id: molecular-symmetry-checkpoint
+  title: Turn it, mirror it
+  short: Checkpoint
+  goal: >-
+    Sort new molecules by symmetry, and predict what follows from it.

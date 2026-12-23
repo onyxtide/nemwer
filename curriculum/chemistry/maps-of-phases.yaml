@@ -1,0 +1,110 @@
+format: unit/1
+id: maps-of-phases
+title: Maps of mixtures
+question: How does a beetle survive a hundred degrees below freezing?
+summary: >-
+  Mixtures melt, boil and freeze in ways that no pure substance does. One quantity explains them
+  all.
+
+animal:
+  model: red-flat-bark-beetle
+  name: Red flat bark beetle
+  story: >-
+    Some larvae of this Alaskan beetle can survive at 100 °C below zero. They fill up with glycerol,
+    and at about 58 °C below zero the water in their bodies turns into a glass instead of ice.
+  source: sformo-red-flat-bark-beetle
+  where: >-
+    Abstract
+
+concepts:
+  - id: chemical-potential
+    title: What makes matter move
+    summary: >-
+      How much the free energy changes when a little more of one substance is added. Everything
+      moves to where this is lower.
+    level: advanced
+    needs: [gibbs-free-energy, concentration]
+    related: [physics/chemical-potential]
+    sources: [devoe-thermodynamics-chemistry, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: phase-rule
+    title: How many things can you choose?
+    summary: >-
+      A count that says how many quantities, such as temperature and pressure, you can choose freely
+      while several phases stay together.
+    level: advanced
+    needs: [chemical-potential, phase-diagram]
+    aliases: [gibbs-phase-rule]
+    sources: [devoe-thermodynamics-chemistry, ellgen-thermodynamics-chemical-equilibrium, peverati-live-textbook-physical-chemistry]
+
+  - id: raoults-law
+    title: Vapour above a mixture
+    summary: >-
+      Each liquid in a mixture gives off vapour in step with its share of the molecules.
+    level: core
+    needs: [vapour-pressure, mixture, partial-pressure]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium, peverati-live-textbook-physical-chemistry]
+
+  - id: azeotrope
+    title: Mixtures that boil unchanged
+    summary: >-
+      Some mixtures boil without changing. This is why plain distilling stops at about 96 per cent
+      alcohol.
+    level: advanced
+    needs: [raoults-law, distillation]
+    sources: [ellgen-thermodynamics-chemical-equilibrium, peverati-live-textbook-physical-chemistry, coleman-distillation-science]
+
+  - id: eutectic
+    title: The lowest melting point
+    summary: >-
+      The one mixture that melts at the lowest temperature of all. Solder makes use of it, and so
+      does salt on an icy road.
+    level: advanced
+    needs: [phase-diagram, colligative-properties, chemical-potential]
+    sources: [ellgen-thermodynamics-chemical-equilibrium, peverati-live-textbook-physical-chemistry]
+
+  - id: supercritical-fluid
+    title: Neither liquid nor gas
+    summary: >-
+      Above a certain temperature and pressure, liquid and gas become one. Carbon dioxide in this
+      state takes the caffeine out of coffee.
+    level: advanced
+    needs: [phase-diagram]
+    aliases: [critical-point]
+    sources: [peverati-live-textbook-physical-chemistry, lower-chem1-general-chemistry-virtual-textbook, raja-physical-methods-chemistry-nano-science]
+
+lessons:
+  - id: what-makes-matter-move
+    title: What makes matter move
+    short: What makes matter move
+    goal: >-
+      Why substances wander from one place to another, and when they stop.
+    teaches: [chemical-potential, phase-rule]
+
+  - id: stuck-at-96-per-cent
+    title: Stuck at 96 per cent
+    short: Stuck at 96 per cent
+    goal: >-
+      How distilling works on paper, and why it gives up just before the end.
+    teaches: [raoults-law, azeotrope]
+
+  - id: the-lowest-melting-point
+    title: The lowest melting point
+    short: The lowest melting point
+    goal: >-
+      Why two solids can melt each other.
+    teaches: [eutectic]
+
+  - id: neither-liquid-nor-gas
+    title: Neither liquid nor gas
+    short: Neither liquid nor gas
+    goal: >-
+      What happens when a liquid is too hot to be one.
+    teaches: [supercritical-fluid]
+
+checkpoint:
+  id: maps-of-phases-checkpoint
+  title: Read the map
+  short: Checkpoint
+  goal: >-
+    Find your way on phase diagrams of mixtures that you haven't seen.

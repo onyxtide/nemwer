@@ -1,0 +1,96 @@
+format: unit/1
+id: solving-structures
+title: Finding out a structure
+question: How do you find the shape of a molecule that nobody has ever seen?
+summary: >-
+  Weigh it, shine light on it, listen to its nuclei. Put the clues together, and the molecule
+  appears.
+
+animal:
+  model: poison-frog
+  name: Poison frog
+  story: >-
+    From the skins of 750 small frogs in Ecuador, chemists obtained half a milligram of epibatidine.
+    They had found traces of it in 1974, but its structure was only known in 1992.
+  source: oliveira-epibatidine-syntheses
+  where: >-
+    Introduction
+
+concepts:
+  - id: mass-spectrum
+    title: Mass spectra
+    summary: >-
+      Molecules are charged, broken up and sorted by mass. The pattern shows how heavy the whole is,
+      and its pieces.
+    level: core
+    needs: [ion, relative-atomic-mass, covalent-bond]
+    aliases: [mass-spectrometry]
+    sources: [van-bramer-introduction-mass-spectrometry, morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+  - id: degree-of-unsaturation
+    title: Counting rings and double bonds
+    summary: >-
+      A formula with less hydrogen than a plain chain must hide rings or double bonds. You can count
+      how many.
+    level: core
+    needs: [chemical-formula, skeletal-formula, multiple-bond]
+    sources: [morsch-organic-chemistry]
+
+  - id: infrared-spectrum
+    title: Infrared spectra
+    summary: >-
+      Each kind of bond takes up infrared light at a frequency of its own. The spectrum shows which
+      groups are there.
+    level: core
+    needs: [functional-group, physics/electromagnetic-spectrum]
+    aliases: [infrared-spectroscopy]
+    sources: [morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+  - id: chemical-shift
+    title: Chemical shift
+    summary: >-
+      In a strong magnet, each hydrogen or carbon nucleus answers at a slightly different frequency.
+      It tells what surrounds the nucleus.
+    level: advanced
+    needs: [functional-group, electronegativity, quantum-mechanics/magnetic-resonance]
+    aliases: [nmr-spectrum]
+    sources: [morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+  - id: spin-spin-coupling
+    title: Signals that split
+    summary: >-
+      Neighbouring nuclei split each other's signals into several lines. Count the lines, and you
+      know the number of neighbours.
+    level: advanced
+    needs: [chemical-shift]
+    aliases: [j-coupling]
+    sources: [morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+lessons:
+  - id: weighing-the-pieces
+    title: Weighing the pieces
+    short: Weighing the pieces
+    goal: >-
+      How to learn from the fragments what the whole was.
+    teaches: [mass-spectrum, degree-of-unsaturation]
+
+  - id: bonds-that-swallow-light
+    title: Bonds that swallow light
+    short: Bonds that swallow light
+    goal: >-
+      How a few dips in a curve show which groups are there.
+    teaches: [infrared-spectrum]
+
+  - id: listening-to-nuclei
+    title: Listening to nuclei
+    short: Listening to nuclei
+    goal: >-
+      How the nuclei of a molecule tell you who their neighbours are.
+    teaches: [chemical-shift, spin-spin-coupling]
+
+checkpoint:
+  id: solving-structures-checkpoint
+  title: Case closed
+  short: Checkpoint
+  goal: >-
+    Solve the structure of an unknown molecule from its spectra.

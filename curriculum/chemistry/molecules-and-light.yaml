@@ -1,0 +1,105 @@
+format: unit/1
+id: molecules-and-light
+title: Molecules and light
+question: What happens to a molecule after it has swallowed light?
+summary: >-
+  Light makes molecules turn, shake and glow. What comes back tells how long their bonds are and how
+  fast they move.
+
+animal:
+  model: flying-squirrel
+  name: Flying squirrel
+  story: >-
+    Under ultraviolet light, the fur of American flying squirrels glows bright pink. Three kinds of
+    squirrel that are active by day don't glow. What it is good for remains to be found out.
+  source: kohler-flying-squirrel-fluorescence
+  where: >-
+    Abstract
+
+concepts:
+  - id: rotational-spectrum
+    title: Molecules that turn
+    summary: >-
+      Turning molecules take up microwaves at evenly spaced frequencies. The spacing gives the
+      length of a bond very exactly.
+    level: advanced
+    needs: [molecular-energy-levels, molecular-polarity, physics/moment-of-inertia]
+    aliases: [microwave-spectroscopy]
+    sources: [peverati-live-textbook-physical-chemistry, crittenden-statistical-thermodynamics]
+
+  - id: molecular-vibrations
+    title: Molecules that shake
+    summary: >-
+      Every molecule has a fixed number of basic vibrations. The atoms stretch and bend in step,
+      each time at one frequency.
+    level: advanced
+    needs: [infrared-spectrum, molecular-energy-levels]
+    related: [physics/normal-modes]
+    sources: [vallance-symmetry, peverati-live-textbook-physical-chemistry, raja-physical-methods-chemistry-nano-science]
+
+  - id: raman-scattering
+    title: Light with a changed colour
+    summary: >-
+      A little of the light that bounces off a molecule has lost energy, or gained some. The
+      difference shows how the molecule vibrates.
+    level: advanced
+    needs: [molecular-vibrations, physics/light-scattering]
+    aliases: [raman-spectroscopy]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: franck-condon-principle
+    title: Nuclei stand still
+    summary: >-
+      An electron jumps so fast that the nuclei stay where they are. This is what gives an
+      absorption band its shape.
+    level: advanced
+    needs: [molecular-vibrations, bond-length, chromophore]
+    related: [quantum-mechanics/born-oppenheimer-approximation]
+    sources: [rioux-quantum-tutorials, peverati-live-textbook-physical-chemistry]
+
+  - id: excited-state-fates
+    title: Ways out
+    summary: >-
+      An excited molecule can glow at once, glow slowly, turn the energy into heat, or react. The
+      fastest way mostly wins.
+    level: advanced
+    needs: [franck-condon-principle]
+    related: [biophysics/fluorescence]
+    aliases: [jablonski-diagram, phosphorescence]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+lessons:
+  - id: molecules-that-turn
+    title: Molecules that turn
+    short: Molecules that turn
+    goal: >-
+      How to measure a bond by the way a molecule spins.
+    teaches: [rotational-spectrum]
+
+  - id: molecules-that-shake
+    title: Molecules that shake
+    short: Molecules that shake
+    goal: >-
+      How many ways there are to shake a molecule, and two ways to see them.
+    teaches: [molecular-vibrations, raman-scattering]
+
+  - id: nuclei-stand-still
+    title: Nuclei stand still
+    short: Nuclei stand still
+    goal: >-
+      Why taking up light is like a photograph with a very short flash.
+    teaches: [franck-condon-principle]
+
+  - id: ways-out
+    title: Ways out
+    short: Ways out
+    goal: >-
+      Why some things glow in the dark, some only under a lamp, and most not at all.
+    teaches: [excited-state-fates]
+
+checkpoint:
+  id: molecules-and-light-checkpoint
+  title: What did the light do?
+  short: Checkpoint
+  goal: >-
+    Read from a spectrum how a molecule moved.

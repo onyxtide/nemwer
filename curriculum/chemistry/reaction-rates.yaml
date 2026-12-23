@@ -1,0 +1,113 @@
+format: unit/1
+id: reaction-rates
+title: How fast reactions run
+question: Why does milk keep longer in the fridge?
+summary: >-
+  Some reactions are over in a flash, and others take a thousand years. What sets the pace, and how
+  can we change it?
+
+animal:
+  model: velvety-tree-ant
+  name: Velvety tree ant
+  story: >-
+    The astronomer Harlow Shapley timed ants on Mount Wilson over a distance of 30 centimetres. At
+    38.5 °C they ran 15 times as fast as at 9 °C. Like reactions, they speed up as it gets warmer.
+  source: shapley-ant-thermokinetics
+  where: >-
+    Table I, for the runs over 30 centimetres
+
+concepts:
+  - id: reaction-rate
+    title: Reaction rate
+    summary: >-
+      How much of a substance is used up or made in each second. It mostly falls as the starting
+      materials run out.
+    level: foundations
+    needs: [chemical-reaction, concentration]
+    sources: [hutchinson-concept-development-studies-chemistry, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: collision-theory
+    title: Molecules must meet
+    summary: >-
+      Particles have to meet before they can react, and they have to hit each other hard enough and
+      the right way round.
+    level: foundations
+    needs: [reaction-rate]
+    related: [physics/thermal-motion]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium, hutchinson-concept-development-studies-chemistry]
+
+  - id: activation-energy
+    title: Activation energy
+    summary: >-
+      The energy that particles must bring along to get over the hump between the old bonds and the
+      new ones.
+    level: core
+    needs: [collision-theory, bond-energy]
+    related: [physics/maxwell-boltzmann-distribution]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: arrhenius-equation
+    title: The Arrhenius equation
+    summary: >-
+      How the pace of a reaction grows with temperature. Near room temperature, ten degrees more
+      often double it.
+    level: core
+    needs: [activation-energy, mathematics/exponential-function, mathematics/logarithms]
+    related: [physics/boltzmann-distribution, biophysics/q10]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, peverati-live-textbook-physical-chemistry, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: rate-law
+    title: Rate laws
+    summary: >-
+      How the rate depends on each concentration. It has to be measured, because the chemical
+      equation doesn't tell.
+    level: core
+    needs: [reaction-rate, mathematics/powers]
+    aliases: [reaction-order]
+    sources: [hutchinson-concept-development-studies-chemistry, lower-chem1-general-chemistry-virtual-textbook, peverati-live-textbook-physical-chemistry]
+
+  - id: first-order-reaction
+    title: First-order reactions
+    summary: >-
+      A rate in step with what is left. Half of it goes in a certain time, half of the rest in the
+      same time again, and so on.
+    level: core
+    needs: [rate-law, mathematics/exponential-function]
+    related: [physics/half-life, mathematics/first-order-linear-equations]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, peverati-live-textbook-physical-chemistry, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: rush-hour-for-molecules
+    title: Rush hour for molecules
+    short: Rush hour for molecules
+    goal: >-
+      Why crushing, stirring and crowding make a reaction run faster.
+    teaches: [reaction-rate, collision-theory]
+
+  - id: over-the-hump
+    title: Over the hump
+    short: Over the hump
+    goal: >-
+      Why a little warmth makes such a great difference.
+    teaches: [activation-energy, arrhenius-equation]
+
+  - id: what-sets-the-pace
+    title: What sets the pace?
+    short: What sets the pace?
+    goal: >-
+      How to find out which ingredient a reaction is waiting for.
+    teaches: [rate-law]
+
+  - id: half-and-half-again
+    title: Half, and half again
+    short: Half, and half again
+    goal: >-
+      Why some things never quite run out, and yet you can say when they are gone.
+    teaches: [first-order-reaction]
+
+checkpoint:
+  id: reaction-rates-checkpoint
+  title: Faster or slower?
+  short: Checkpoint
+  goal: >-
+    Predict and explain how the pace of a reaction changes.

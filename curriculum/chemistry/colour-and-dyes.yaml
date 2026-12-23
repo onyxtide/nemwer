@@ -1,0 +1,83 @@
+format: unit/1
+id: colour-and-dyes
+title: Colour
+question: What makes a dye purple?
+summary: >-
+  Why some molecules have a colour and most have none, and how a colour can tell you how much is
+  there.
+
+animal:
+  model: murex
+  name: Murex
+  story: >-
+    Purple once came from sea snails. To find out what the dye is, Paul Friedländer used 12,000 of
+    them, and in 1909 he had 1.4 grams. It was indigo with two atoms of bromine.
+  source: wolk-tyrian-purple
+  where: >-
+    Introduction
+
+concepts:
+  - id: complementary-colour
+    title: The colour that is left
+    summary: >-
+      You see the light that a substance doesn't take up. What swallows yellow looks violet.
+    level: foundations
+    needs: [physics/colour, physics/electromagnetic-spectrum]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: chromophore
+    title: The part that takes up light
+    summary: >-
+      The longer the row of double and single bonds in a molecule, the redder the light it takes up.
+    level: core
+    needs: [conjugation, complementary-colour]
+    related: [biophysics/light-absorption]
+    sources: [morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+  - id: dyes-and-pigments
+    title: Dyes and pigments
+    summary: >-
+      A dye dissolves and holds on to the fibre. A pigment stays a solid powder. Good ones keep
+      their colour in the sun.
+    level: core
+    needs: [chromophore, solubility]
+    sources: []
+
+  - id: beer-lambert-law
+    title: How much light gets through
+    summary: >-
+      Twice the concentration or twice the way through a solution, and the absorbance is twice as
+      large.
+    level: core
+    needs: [concentration, complementary-colour, mathematics/logarithms]
+    aliases: [absorbance]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+lessons:
+  - id: the-colour-that-is-left
+    title: The colour that is left
+    short: The colour that is left
+    goal: >-
+      Why a leaf looks green although it hardly uses green light.
+    teaches: [complementary-colour]
+
+  - id: the-longer-the-redder
+    title: The longer, the redder
+    short: The longer, the redder
+    goal: >-
+      What carrots, blue jeans and royal purple have in common.
+    teaches: [chromophore, dyes-and-pigments]
+
+  - id: measuring-with-light
+    title: Measuring with light
+    short: Measuring with light
+    goal: >-
+      How to count molecules by the shadow they throw.
+    teaches: [beer-lambert-law]
+
+checkpoint:
+  id: colour-and-dyes-checkpoint
+  title: Mix your own colour
+  short: Checkpoint
+  goal: >-
+    Predict the colour of new molecules, and measure how much there is.

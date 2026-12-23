@@ -1,0 +1,97 @@
+format: unit/1
+id: gases
+title: Gases
+question: Why does a squeezed balloon push back?
+summary: >-
+  A gas is mostly empty space and flying molecules. A few short laws describe them all, from tyres
+  to fizzy drinks.
+
+animal:
+  model: viper
+  name: Viper
+  story: >-
+    In 1670, Robert Boyle told how he had put a viper under his air pump. As the air thinned, a
+    bubble appeared in one of its eyes and moved to and fro. Dissolved gas comes out when the
+    pressure falls.
+  source: boyle-respiration-continued
+  where: >-
+    The page before 2045, about a viper in the "exhausted receiver"
+
+concepts:
+  - id: gas-pressure
+    title: Gas pressure
+    summary: >-
+      The push of countless molecules that hit the walls. More of them, faster ones or a smaller
+      space make it greater.
+    level: foundations
+    needs: [states-of-matter, physics/pressure]
+    related: [physics/atmospheric-pressure]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+  - id: gas-laws
+    title: Boyle's and Charles's laws
+    summary: >-
+      Half the space means double the pressure. At the same pressure, a gas swells in step with its
+      temperature in kelvin.
+    level: foundations
+    needs: [gas-pressure, mathematics/proportionality, physics/temperature]
+    aliases: [boyles-law, charless-law]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+  - id: ideal-gas-law
+    title: The gas law with moles
+    summary: >-
+      Pressure times volume grows in step with the number of moles and the temperature, almost
+      whatever the gas.
+    level: core
+    needs: [gas-laws, mole]
+    related: [physics/ideal-gas-law, physics/kinetic-theory-of-gases]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online, hutchinson-concept-development-studies-chemistry, peverati-live-textbook-physical-chemistry]
+
+  - id: partial-pressure
+    title: Partial pressure
+    summary: >-
+      The part of the pressure that comes from one gas in a mixture, as if it had the space to
+      itself.
+    level: core
+    needs: [ideal-gas-law, mixture]
+    aliases: [daltons-law]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry]
+
+  - id: gas-solubility
+    title: Gases dissolved in liquids
+    summary: >-
+      More gas dissolves when it presses harder on the liquid, and less when the liquid is warm.
+    level: core
+    needs: [partial-pressure]
+    aliases: [henrys-law]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: molecules-against-the-wall
+    title: Molecules against the wall
+    short: Molecules hit the wall
+    goal: >-
+      Where the push of a balloon comes from, and what happens when you squeeze it or warm it.
+    teaches: [gas-pressure, gas-laws]
+
+  - id: one-law-for-every-gas
+    title: One law for every gas
+    short: One law for every gas
+    goal: >-
+      How to count the molecules of a gas with a gauge and a thermometer.
+    teaches: [ideal-gas-law, partial-pressure]
+
+  - id: why-a-bottle-fizzes
+    title: Why a bottle fizzes
+    short: Why a bottle fizzes
+    goal: >-
+      What holds the gas in a drink, and why it leaves when you open the bottle.
+    teaches: [gas-solubility]
+
+checkpoint:
+  id: gases-checkpoint
+  title: Tyres, divers and balloons
+  short: Checkpoint
+  goal: >-
+    Use the gas laws where you meet them in daily life.
