@@ -759,7 +759,8 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
         "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
         "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository. "
-        "You see a 3D model as a still picture, and what moves in it only in words.",
+        "You see a 3D model as a still picture, and what moves in it only in words. Learners see that picture too, until they "
+        "open the model.",
         "Learners see only the reply to their own answer. They can try again or go on, so a reply is no place for something new "
         "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item. In `explore`, the numbers "
         "and the graph follow the control at once, percentages to one decimal place. The reply comes after a tap on “Check”.",

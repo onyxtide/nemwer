@@ -409,6 +409,8 @@ def test_the_reading_sheet_describes_a_3d_model(small):
     )
     page = sheet(repo(small), REF, "reading")
     assert "3D model (picture: `assets/models/blue-ibis/poster.webp`): A bird with a long curved beak. It moves: The bird nods twice." in page
+    # both readers of a caption about the end of a movement asked what somebody sees who doesn't open the model
+    assert "until they open the model" in page
 
 
 def test_the_reading_sheet_speaks_of_flags_only_when_there_are_some(small):
