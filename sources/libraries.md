@@ -22,7 +22,7 @@ Read the licence on the exact page you want to adapt. When a label, a cover and 
 | LibreTexts | `https://commons.libretexts.org/api/v1/commons/book/<library>-<number of the cover page>/licensereport` lists the licence of every page. LibreTexts sets these labels itself, so compare them with the original book too |
 | TU Delft | The book's own page. Two editions of the same book can have different licences |
 | arXiv | The licence link on the paper's page, or `rightsList` at `https://api.datacite.org/dois/10.48550/arXiv.<number>`. arXiv's search API doesn't show it. Most papers have the default licence, which allows no reuse |
-| Journal articles | The article's own page, or `https://api.crossref.org/works/<doi>`. If Crossref shows only a "tdm" licence, the article is not open: that one covers text mining |
+| Journal articles | The article's own page or its full text. For an article in PubMed Central, `https://pmc-oa-opendata.s3.amazonaws.com/PMC<number>.1/PMC<number>.1.json` shows the licence as `license_code`. `https://api.crossref.org/works/<doi>` shows what the publisher registered, which is nearly always right but not always. If either shows only a "tdm" licence, that copy is not open: it covers text mining |
 | Wikimedia Commons | The page of each single file |
 | Pictures inside a book or paper | The caption and the credits page. Pictures often come from somewhere else and keep their own licence |
 

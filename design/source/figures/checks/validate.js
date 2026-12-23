@@ -1,0 +1,3 @@
+// is a 3D file correct? node validate.js model.glb …
+const v = require('gltf-validator'), fs = require('fs');
+(async () => { for (const f of process.argv.slice(2)) { const r = await v.validateBytes(new Uint8Array(fs.readFileSync(f)), { maxIssues: 20 }); const i = r.issues; console.log(f.split('/').pop(), 'errors', i.numErrors, 'warnings', i.numWarnings, 'infos', i.numInfos, 'draws', r.info.drawCallCount, 'triangles', r.info.totalTriangleCount, 'materials', r.info.materialCount, 'extensions', r.info.extensionsUsed || []); i.messages.slice(0, 6).forEach(m => console.log('   ', m.code, m.message.slice(0, 160), m.pointer)); } })();

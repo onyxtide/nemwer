@@ -206,11 +206,12 @@ def test_an_animal_comes_with_everything_it_needs_to_come_alive(small, tmp_path)
     build(Repo(small.root), out)
     model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
     assert (model["kind"], model["polish"]) == ("animal", POLISH)
-    assert model["alive"] == "models/blue-ibis/alive.webp" and "alive_turn" not in model
-    (folder / "alive-turn.webp").write_bytes(b"x")
+    assert model["alive"] == "models/blue-ibis/alive.webp" and not {"alive_turn", "stages"} & set(model)
+    for name in ("alive-turn.webp", "stages.webp"):
+        (folder / name).write_bytes(b"x")
     build(Repo(small.root), out)
     model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
-    for name in ("file", "poster", "alive", "alive_turn"):
+    for name in ("file", "poster", "alive", "alive_turn", "stages"):
         assert (out / model[name]).is_file(), name
 
 
