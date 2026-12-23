@@ -86,9 +86,9 @@ Each subject has its own page `handoff/<subject>.md` on its branch, with what is
 | Botany | Map as a draft in plain text | 45 | 278 | 136 | 140 source records, then YAML | [15](https://github.com/onyxtide/nemwer/pull/15) |
 | Zoology | Not started. A page with what the next author needs |  |  |  | The map | [23](https://github.com/onyxtide/nemwer/pull/23) |
 | Medicine | Not started. A page with what the next author needs |  |  |  | The map, after biology and cell biology | [22](https://github.com/onyxtide/nemwer/pull/22) |
-| Pharmacology | On its way |  |  |  |  |  |
-| Engineering | On its way |  |  |  |  |  |
-| Agriculture | On its way |  |  |  |  |  |
+| Pharmacology | Not started. [A page](handoff/pharmacology.md) with what the next author needs |  |  |  | The map, after biochemistry and cell biology | [24](https://github.com/onyxtide/nemwer/pull/24) |
+| Engineering | Units 1 to 27 as drafts in the final format, 28 to 66 as a plan. 6 of 66 animal stories | 66 |  |  | 60 animal stories, each with a source | [26](https://github.com/onyxtide/nemwer/pull/26) |
+| Agriculture | Not started. [A page](handoff/agriculture.md) with what the next author needs |  |  |  | The map, after botany and genetics | [24](https://github.com/onyxtide/nemwer/pull/24) |
 
 "In its final format" means that `nemwer check` reads it. "A reader" means an [independent reader](docs/subject-guide.md#independent-readers), without whom no map can be merged. Many summaries were written from general knowledge and still have to be compared with a source. Each page says how far that went.
 
