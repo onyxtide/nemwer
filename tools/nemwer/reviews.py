@@ -313,19 +313,26 @@ def _stands(lesson: schema.Lesson, kind: str, part: str, state: Standing) -> boo
     return state.done and _passed(lesson, kind, part, state.entry)
 
 
+# what every reader is told, here and on the sheet of a map
+COPY = "Copy this form into a file. Leave `seals` and the lines above it as they are, because they say what you have read."
+BLOCKED = (
+    "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such as its "
+    "preprint. A page that quotes the whole passage will do as well. Say in your note which page you read, or which ones you "
+    "tried when all of them were blocked."
+)
+
 _HOW = {
-    "questions": """\
-Copy this form into a file and write each answer behind its name. Leave `seals` as it is. If a question was unclear, or \
-if you had to guess, say so under `notes`, like this:
+    "questions": f"""\
+{COPY} Write each answer behind its name. If a question was unclear, or if you had to guess, say so under `notes`, like \
+this:
 
 ```yaml
 notes:
   some-step: >-
     I could not tell which unit to use.
 ```""",
-    "sources": """\
-Copy this form into a file. Write a verdict behind each `verdict:`, and under `note: >-` what you opened and what you \
-found, like this:
+    "sources": f"""\
+{COPY} Write a verdict behind each `verdict:`, and under `note: >-` what you opened and what you found, like this:
 
 ```yaml
 some-evidence:
@@ -340,8 +347,8 @@ still hold a remark about something that is not wrong.
 - `not-supported`: the source says something else, or nothing about it.
 - `not-opened`: you could not read the source. Never judge from memory. If you could read only a part of it, such as the \
 caption of a figure, judge by that part and say so in the note.""",
-    "reading": """\
-Copy this form into a file. Write `ok` or `fix` behind each `verdict:`, and your reasons under `note: >-`, like this:
+    "reading": f"""\
+{COPY} Write `ok` or `fix` behind each `verdict:`, and your reasons under `note: >-`, like this:
 
 ```yaml
 some-step:
@@ -351,7 +358,8 @@ some-step:
 ```
 
 `fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
-something should stay out. Everything else is `ok`, also when you have an idea for better words. Put that into the note.""",
+something should stay out. Everything else is `ok`, also when you have an idea for better words, or when the next sentence \
+puts a bold one right. Put that into the note.""",
 }
 _HOW_TO_CLEAR = (
     "\n\nWhen a flagged sentence is harmless, add it under `cleared` with its rule and your reason, such as\n"
@@ -556,8 +564,7 @@ def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
         "one, which is checked on its own. A mark covers the words before it, back to the mark before it or to the start. "
         "The rest is only there so that you can follow. When two marks stand side by side, the sources share the claim, and "
         "it is enough when this one carries its part.",
-        "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such "
-        "as its preprint. Say in your note which copy you read.",
+        BLOCKED,
     ]
     for item in lesson.evidence:
         if item.id not in wanted:
@@ -618,7 +625,8 @@ def _learner(repo: Repo, ref: str) -> list[str]:
     out = f"It is made for {_LEARNERS[level].format(repo.subjects[subject].title.lower())}."
     if known:
         out += f" Lessons before it explain: {', '.join(known)}."
-    return [f"The lesson is part of “{unit.title}”. Its goal: {entry.goal}", out]
+    ideas = [f"- `{concept.id}`: {concept.summary}" for concept in unit.concepts if concept.id in entry.teaches]
+    return [f"The lesson is part of “{unit.title}”. Its goal: {entry.goal}", out, "It teaches these ideas:\n\n" + "\n".join(ideas)]
 
 
 def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], flags: list[Problem]) -> str:
@@ -634,7 +642,11 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         "- Is it worth the learner's time, or is it filler?",
         *_learner(repo, ref),
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
-        "numbers that open the source, and `[word](#name)` opens the meaning of a word.",
+        "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
+        "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository.",
+        "Learners see only the reply to their own answer, so a reply is no place for something new that a later step needs. "
+        "`about` and `concept` name the idea that an exercise or a card trains, and `mixes_up` names the idea that somebody "
+        "with this answer takes it for. The profile of a learner counts by these names. Say so when another one fits better.",
     ]
     if flags:
         page.append("Flagged by the safety check, to rewrite or to clear:\n\n" + "\n".join(f"- `{f.rule}` line {f.line}: {f.message}" for f in flags))
@@ -648,6 +660,10 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
             page += [f"## {step.id} (nothing to do, only so that you can follow)", _plain(step.text), *_analogy(step)]
     if REST in wanted:
         page.append(f"## {REST}")
+        page.append(
+            "Everything that is not a step: the title, what somebody can do after the lesson, the word list, the recap and the "
+            "cards for the reviews. This is also the place for a remark about the lesson as a whole."
+        )
         page.append(_everything(lesson, ("title", "outcomes", "terms", "recap", "cards")))
     page.append("## What the sources say\n\nSomebody else compares this with the sources. Here it only shows what a sentence rests on.")
     page.append("\n".join(f"- `{item.id}`: {_plain(item.says)} ({_named(repo, item.source)})" for item in lesson.evidence))

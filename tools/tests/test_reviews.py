@@ -260,8 +260,16 @@ def test_the_reading_sheet_says_who_the_lesson_is_for(small):
     assert "It is made for students in the later years of a physics degree. Lessons before it explain: cell (biology)." in page
 
 
-def test_the_reading_sheet_explains_what_the_app_mixes(small):
-    assert "The app mixes" in sheet(repo(small), REF, "reading")
+@pytest.mark.parametrize("words", ["The app mixes", "`about`", "`concept`", "`mixes_up`", "`tolerance`", "top folder", "the reply to their own answer"])
+def test_the_reading_sheet_explains_what_a_reader_can_not_know(small, words):
+    """How the app shows and marks an exercise, and what the names of the fields mean. Readers had to guess all of this."""
+    assert words in sheet(repo(small), REF, "reading").split("\n## ")[0]
+
+
+def test_the_reading_sheet_says_what_belongs_to_the_part_that_is_no_step(small):
+    page = sheet(repo(small), REF, "reading")
+    intro = page.split("\n## lesson\n")[1].split("```")[0]
+    assert "not a step" in intro and "recap" in intro
 
 
 def test_the_reading_sheet_shows_what_the_sources_say(small):
@@ -327,8 +335,16 @@ def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
     assert rules(small, "todo") == ["review/questions", "review/reading"]
 
 
-def test_the_source_sheet_says_what_to_do_when_a_page_is_blocked(small):
-    assert "another copy" in sheet(repo(small), REF, "sources")
+@pytest.mark.parametrize("words", ["connector", "another copy", "quotes the whole passage", "not-opened"])
+def test_the_source_sheet_says_what_to_do_when_a_page_is_blocked(small, words):
+    """On many machines most sites are blocked, and one reader even found the connector refused."""
+    assert words in sheet(repo(small), REF, "sources")
+
+
+@pytest.mark.parametrize("kind", ["questions", "sources", "reading"])
+def test_a_sheet_says_which_lines_of_the_form_stay_as_they_are(small, kind):
+    before, _, _ = sheet(repo(small), REF, kind).rpartition("```yaml\n")
+    assert "`seals`" in before.split("## Your answers")[1]
 
 
 # --- recording ------------------------------------------------------------------------------------
