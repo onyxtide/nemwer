@@ -2,7 +2,7 @@ format: unit/1
 id: error-correction
 title: Correcting errors without looking
 question: How can you repair something that you aren't allowed to look at?
-summary: How spare qubits and clever questions find errors without revealing what is stored, and why a few kinds of errors stand for them all.
+summary: How spare qubits and clever questions find errors without revealing what is stored, which errors a code can undo, and how two ordinary codes make a quantum one.
 
 animal:
   model: african-giant-pouched-rat
@@ -40,6 +40,13 @@ concepts:
     level: advanced
     needs: [shor-code]
     sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+  - id: correctable-errors
+    title: Which errors a code can correct
+    summary: "The Knill–Laflamme condition says when a code can undo a set of errors: they must neither blur codewords together nor reveal the stored state."
+    level: advanced
+    needs: [error-discretisation, quantum-channels]
+    aliases: [knill-laflamme-condition]
+    sources: [spencer-quantum-error-correction, girvin-quantum-error-correction]
   - id: stabiliser-codes
     title: Stabiliser codes
     summary: A code is described by a list of checks that all give the answer yes. Errors show up as checks that change.
@@ -54,6 +61,13 @@ concepts:
     needs: [stabiliser-codes]
     related: [mathematics/error-correcting-codes]
     sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+  - id: css-codes
+    title: CSS codes
+    summary: "Quantum codes built from two ordinary ones: one finds bit flips, and the other finds phase flips."
+    level: advanced
+    needs: [stabiliser-codes, mathematics/error-correcting-codes]
+    aliases: [steane-code]
+    sources: [watrous-understanding-quantum-information-computation]
 
 lessons:
   - id: outvoting-an-error
@@ -74,13 +88,18 @@ lessons:
   - id: small-errors-become-flips
     title: Small errors become flips
     short: Small errors become flips
-    goal: Why you don't have to correct endlessly many kinds of errors.
-    teaches: [error-discretisation]
+    goal: Why small errors become flips, and the rule that says which errors a code can undo.
+    teaches: [error-discretisation, correctable-errors]
   - id: a-code-is-a-list-of-checks
     title: A code is a list of checks
     short: A code is a list of checks
     goal: How one language describes many codes.
     teaches: [stabiliser-codes, code-distance]
+  - id: two-codes-in-one
+    title: Two codes in one
+    short: Two codes in one
+    goal: How two ordinary codes make a quantum one.
+    teaches: [css-codes]
 
 checkpoint:
   id: error-correction-checkpoint

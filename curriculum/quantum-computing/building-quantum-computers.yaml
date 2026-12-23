@@ -2,7 +2,7 @@ format: unit/1
 id: building-quantum-computers
 title: The main kinds of hardware
 question: What is inside a quantum computer?
-summary: "Superconducting circuits, trapped ions, neutral atoms, electron spins and single photons: how each makes a qubit, and what each does well and badly."
+summary: "Superconducting circuits, trapped ions, neutral atoms, spins in chips and diamond, and single photons: how each makes a qubit, and what each does well and badly."
 
 animal:
   model: andean-condor
@@ -24,7 +24,7 @@ concepts:
     sources: [divincenzo-physical-implementation, chae-qubits-quantum-computing]
   - id: superconducting-qubits
     title: Superconducting qubits
-    summary: Tiny electric circuits, cooled close to absolute zero, that behave like artificial atoms. Gates take tens of billionths of a second.
+    summary: Tiny electric circuits, cooled close to absolute zero, that behave like artificial atoms. Gates take tens to hundreds of billionths of a second.
     level: advanced
     needs: [hardware-requirements, quantum-mechanics/quantum-harmonic-oscillator, physics/josephson-effect]
     related: [physics/superconductivity, physics/lc-circuit]
@@ -51,9 +51,17 @@ concepts:
     needs: [hardware-requirements, quantum-mechanics/spin]
     related: [quantum-mechanics/quantum-dots, quantum-mechanics/magnetic-resonance, physics/semiconductor]
     sources: [vandersypen-spin-qubits, chae-qubits-quantum-computing]
+  - id: diamond-defect-qubits
+    title: Defects in diamond
+    summary: A nitrogen atom beside a gap in diamond traps a long-lived spin, even at room temperature, that links to light, though scaling is hard.
+    level: advanced
+    needs: [hardware-requirements, quantum-mechanics/spin]
+    related: [quantum-mechanics/magnetic-resonance]
+    aliases: [nv-centres, nv-centers, colour-centres]
+    sources: [cheng-nisq-computers]
   - id: photonic-qubits
     title: Photons as qubits
-    summary: Single particles of light travel far and hardly lose their state. Making two of them interact is the hard part.
+    summary: Single particles of light travel far and ignore heat, but photons are easily lost and hard to make interact.
     level: advanced
     needs: [hardware-requirements, quantum-mechanics/photon]
     related: [physics/polarisation]
@@ -78,17 +86,17 @@ lessons:
   - id: atoms-in-tweezers-of-light
     title: Atoms in tweezers of light
     short: Atoms in tweezers of light
-    goal: How hundreds of atoms are lined up by laser beams and made to interact.
+    goal: How large arrays of atoms are lined up by laser beams and made to interact.
     teaches: [neutral-atom-qubits]
   - id: one-electron-one-qubit
-    title: One electron, one qubit
-    short: One electron, one qubit
-    goal: How the spin of one electron in a chip becomes a qubit.
-    teaches: [spin-qubits]
+    title: Spins in chips and diamond
+    short: Spins in chips and diamond
+    goal: How electron spins in silicon chips and defects in diamond serve as qubits.
+    teaches: [spin-qubits, diamond-defect-qubits]
   - id: computing-with-light
     title: Computing with light
     short: Computing with light
-    goal: Why light is a good messenger and a stubborn partner.
+    goal: Why light is a good messenger, yet easily lost and hard to make interact.
     teaches: [photonic-qubits]
 
 checkpoint:

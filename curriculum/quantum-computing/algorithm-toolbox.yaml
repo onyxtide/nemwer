@@ -12,7 +12,7 @@ animal:
     wants to scare away. When a call stops working, it switches to another. A good trick has to fit
     its victim.
   source: flower-drongo-deception
-  where: Abstract
+  where: Abstract and Fig. 4 (repeated food-theft attempts)
 
 concepts:
   - id: quantum-walks
@@ -35,11 +35,18 @@ concepts:
     level: advanced
     needs: [simons-algorithm, order-finding, discrete-logarithm-algorithm, mathematics/subgroups-and-cosets]
     sources: [montanaro-quantum-algorithms, de-wolf-quantum-computing]
+  - id: data-loading
+    title: Loading data into amplitudes
+    summary: Huge lists of numbers fit into the amplitudes of few qubits, but preparing an arbitrary list generally takes exponentially many gates and can erase speed-ups.
+    level: advanced
+    needs: [several-qubits, universal-gate-sets]
+    aliases: [amplitude-encoding, state-preparation, qram]
+    sources: [au-yeung-quantum-algorithms-scientific-computing]
   - id: linear-systems-algorithm
     title: Solving systems of equations
     summary: Can prepare the solution of a huge system of equations as a quantum state. Reading it out in full would waste the gain.
     level: advanced
-    needs: [phase-estimation, hamiltonian-simulation, mathematics/linear-systems, mathematics/condition-number]
+    needs: [data-loading, phase-estimation, hamiltonian-simulation, mathematics/linear-systems, mathematics/condition-number]
     aliases: [hhl-algorithm]
     sources: [au-yeung-quantum-algorithms-scientific-computing, montanaro-quantum-algorithms]
   - id: singular-value-transformation
@@ -53,7 +60,7 @@ concepts:
     title: When ordinary computers catch up
     summary: Some quantum speed-ups vanished when ordinary methods learned to sample data in a similar way. Every claimed gain needs such a test.
     level: expert
-    needs: [linear-systems-algorithm]
+    needs: [linear-systems-algorithm, data-loading]
     aliases: [quantum-inspired-algorithms]
     sources: [arrazola-quantum-inspired-algorithms]
 
@@ -76,8 +83,8 @@ lessons:
   - id: a-million-equations
     title: A million equations
     short: A million equations
-    goal: What a quantum computer can and can't do with a huge system of equations.
-    teaches: [linear-systems-algorithm]
+    goal: How data is loaded into amplitudes, and what a quantum computer can and can't do with a huge system of equations.
+    teaches: [data-loading, linear-systems-algorithm]
   - id: one-trick-behind-many
     title: One trick behind many
     short: One trick behind many

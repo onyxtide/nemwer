@@ -2,7 +2,7 @@ format: unit/1
 id: universal-circuits
 title: Circuits that can do anything
 question: How few kinds of gates are enough for every quantum computation?
-summary: How to write down many qubits, measure only some of them, compute without throwing anything away, and build every circuit from a small box of parts.
+summary: How to write down many qubits, measure only some of them, turn ordinary logic into reversible circuits, and build every circuit from a small box of parts.
 
 animal:
   model: new-caledonian-crow
@@ -33,23 +33,30 @@ concepts:
     level: core
     needs: [tensor-products, cnot-gate, unitary-matrices]
     sources: [watrous-understanding-quantum-information-computation]
+  - id: boolean-circuits
+    title: Ordinary logic circuits
+    summary: Ordinary computers build every calculation from simple gates such as AND, OR and NOT. Counting gates measures how much work a task takes.
+    level: core
+    needs: [bit, mathematics/algorithms]
+    aliases: [logic-gates, classical-circuits]
+    sources: [watrous-understanding-quantum-information-computation, wong-introduction-classical-quantum-computing]
   - id: reversible-computing
     title: Computing without forgetting
     summary: Any ordinary calculation can be rewritten so that every step can be undone, with Toffoli gates and some spare qubits.
     level: core
-    needs: [controlled-gates]
+    needs: [boolean-circuits, controlled-gates]
     related: [physics/landauers-principle]
     aliases: [toffoli-gate]
     sources: [watrous-understanding-quantum-information-computation]
   - id: uncomputing
     title: Clearing up
-    summary: Leftover results stay entangled with the answer and spoil interference. Running the steps backwards clears them away.
+    summary: Leftover results stay entangled with the answer and spoil interference. Copying the answer out first lets you run the steps backwards to clear them.
     level: core
     needs: [reversible-computing, interference-in-circuits, entangling-qubits]
     sources: [watrous-understanding-quantum-information-computation]
   - id: universal-gate-sets
     title: Universal gate sets
-    summary: A few kinds of gates, such as Hadamard, T and controlled NOT, come as close as you like to every circuit.
+    summary: A few gates, such as Hadamard, T and controlled NOT, approximate any circuit as closely as you like without needing too many extra gates.
     level: core
     needs: [controlled-gates, rotation-gates]
     aliases: [solovay-kitaev-theorem]
@@ -71,6 +78,11 @@ lessons:
     short: If this, then that
     goal: How one qubit can switch any gate on for another.
     teaches: [controlled-gates]
+  - id: ordinary-logic-gates
+    title: Ordinary logic gates
+    short: Ordinary logic gates
+    goal: How AND, OR and NOT build any ordinary calculation, and how we count the steps.
+    teaches: [boolean-circuits]
   - id: computing-without-forgetting
     title: Computing without forgetting
     short: Computing without forgetting
@@ -79,7 +91,7 @@ lessons:
   - id: a-small-box-of-parts
     title: A small box of parts
     short: A small box of parts
-    goal: Why three kinds of gates are enough for every circuit.
+    goal: Why three kinds of gates are enough for every circuit, and how few gates a good fit takes.
     teaches: [universal-gate-sets]
 
 checkpoint:
