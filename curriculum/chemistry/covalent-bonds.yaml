@@ -1,0 +1,103 @@
+format: unit/1
+id: covalent-bonds
+title: Shared electrons
+question: What holds a molecule together?
+summary: >-
+  Atoms can hold on to each other by sharing electrons, sometimes fairly and sometimes not.
+
+animal:
+  model: army-ant
+  name: Army ant
+  story: >-
+    Army ants bridge gaps with their own bodies, holding on to one another. The bridge moves until
+    the shorter way no longer makes up for the ants it ties down. A bond also settles where gain and
+    cost balance.
+  source: reid-army-ant-bridges
+  where: >-
+    Abstract
+
+concepts:
+  - id: covalent-bond
+    title: Covalent bonds
+    summary: >-
+      Two atoms hold together because both nuclei pull on the same pair of electrons.
+    level: foundations
+    needs: [outer-electrons, molecule, physics/electric-charge]
+    sources: [hutchinson-concept-development-studies-chemistry, lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+  - id: bond-length
+    title: Bond length
+    summary: >-
+      The distance at which two bonded atoms have the least energy. Any closer they push each other
+      away, any farther they are pulled back.
+    level: core
+    needs: [covalent-bond, physics/potential-energy]
+    related: [physics/potential-energy-curve]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: lewis-structure
+    title: Lewis structures
+    summary: >-
+      A drawing with a line for each shared pair of electrons, and dots for the outer electrons that
+      are not shared.
+    level: foundations
+    needs: [covalent-bond]
+    aliases: [octet-rule, lone-pair]
+    sources: [young-introductory-chemistry-online, hutchinson-concept-development-studies-chemistry, eames-general-chemistry-supplement]
+
+  - id: multiple-bond
+    title: Double and triple bonds
+    summary: >-
+      Two or three pairs shared by the same two atoms. More pairs make a bond shorter and stronger.
+    level: core
+    needs: [lewis-structure, bond-length]
+    aliases: [double-bond, triple-bond]
+    sources: [hutchinson-concept-development-studies-chemistry, young-introductory-chemistry-online]
+
+  - id: electronegativity
+    title: Electronegativity
+    summary: >-
+      How strongly an atom pulls on the electrons it shares. It is highest at the top right of the
+      table, with fluorine in the lead.
+    level: core
+    needs: [covalent-bond, groups-and-periods]
+    sources: [barron-chemistry-main-group-elements, young-introductory-chemistry-online, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: polar-bond
+    title: Polar bonds
+    summary: >-
+      A bond whose electrons sit closer to one of the atoms. One end is slightly negative, and the
+      other slightly positive.
+    level: core
+    needs: [electronegativity]
+    related: [physics/electric-dipole]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+lessons:
+  - id: two-nuclei-one-pair
+    title: Two nuclei, one pair
+    short: Two nuclei, one pair
+    goal: >-
+      Why two hydrogen atoms are better off together, but not too close.
+    teaches: [covalent-bond, bond-length]
+
+  - id: dots-and-lines
+    title: Dots and lines
+    short: Dots and lines
+    goal: >-
+      How to draw a molecule so that no electron gets lost.
+    teaches: [lewis-structure, multiple-bond]
+
+  - id: an-unfair-tug-of-war
+    title: An unfair tug of war
+    short: An unfair tug of war
+    goal: >-
+      What happens when two atoms share a pair, and one of them pulls harder.
+    teaches: [electronegativity, polar-bond]
+
+checkpoint:
+  id: covalent-bonds-checkpoint
+  title: Draw it, then judge it
+  short: Checkpoint
+  goal: >-
+    Draw new molecules, and say where their electrons spend most of their time.

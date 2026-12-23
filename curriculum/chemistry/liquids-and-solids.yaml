@@ -1,0 +1,86 @@
+format: unit/1
+id: liquids-and-solids
+title: Between ice and steam
+question: What is a liquid, neither orderly like ice nor free like steam?
+summary: >-
+  How particles settle down, slip past each other and fly off, and what heat and pressure have to do
+  with it.
+
+animal:
+  model: king-penguin
+  name: King penguin
+  story: >-
+    King penguins build no nests, but each keeps its neighbours at pecking distance. Seen from the
+    air, a colony has the order of a liquid: regular around each bird, and lost a few birds farther
+    on.
+  source: gerum-king-penguin-colonies
+  where: >-
+    Abstract
+
+concepts:
+  - id: phase-change
+    title: Melting and boiling
+    summary: >-
+      While ice melts or water boils, the temperature stays where it is. All the heat goes into
+      pulling the particles apart.
+    level: foundations
+    needs: [states-of-matter, physics/latent-heat, physics/temperature]
+    related: [physics/phase-transition]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry]
+
+  - id: structure-of-liquids
+    title: The order in a liquid
+    summary: >-
+      Each particle has a few neighbours at nearly fixed distances. Farther away the order is lost,
+      and nothing keeps its place.
+    level: core
+    needs: [states-of-matter]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: vapour-pressure
+    title: Vapour pressure
+    summary: >-
+      The pressure of the vapour above a liquid when as many molecules leave as come back. A liquid
+      boils when this matches the pressure outside.
+    level: core
+    needs: [phase-change, gas-pressure]
+    aliases: [evaporation]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry, coleman-distillation-science]
+
+  - id: phase-diagram
+    title: Phase diagrams
+    summary: >-
+      A map of temperature and pressure that shows where a substance is solid, liquid or gas.
+    level: core
+    needs: [vapour-pressure, mathematics/coordinates]
+    aliases: [triple-point]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, peverati-live-textbook-physical-chemistry]
+
+lessons:
+  - id: the-stubborn-temperature
+    title: The stubborn temperature
+    short: The stubborn temperature
+    goal: >-
+      Why boiling soup never gets hotter, however high you turn the flame.
+    teaches: [phase-change]
+
+  - id: order-for-a-moment
+    title: Order for a moment
+    short: Order for a moment
+    goal: >-
+      What the molecules in a glass of water do while it stands still.
+    teaches: [structure-of-liquids]
+
+  - id: boiling-on-a-mountain
+    title: Boiling on a mountain
+    short: Boiling on a mountain
+    goal: >-
+      Why water boils at a lower temperature high up, and how one map shows it all.
+    teaches: [vapour-pressure, phase-diagram]
+
+checkpoint:
+  id: liquids-and-solids-checkpoint
+  title: Snow, soup and puddles
+  short: Checkpoint
+  goal: >-
+    Read what matter does from its temperature and pressure.

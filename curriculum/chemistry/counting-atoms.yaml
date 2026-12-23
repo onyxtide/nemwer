@@ -1,0 +1,110 @@
+format: unit/1
+id: counting-atoms
+title: Counting by weighing
+question: How do you count something far too small to see?
+summary: >-
+  Nobody can count atoms one by one. Chemists weigh them, much as a bank weighs coins.
+
+animal:
+  model: passenger-pigeon
+  name: Passenger pigeon
+  story: >-
+    Alexander Wilson once set out to count a flock of passenger pigeons. He took its width, its
+    speed, the hours it took to pass and three birds to a square yard, and arrived at more than two
+    billion.
+  source: wilson-american-ornithology
+  where: >-
+    The chapter on the passenger pigeon, in the passage on the flock between Frankfort and the
+    Indiana territory
+
+concepts:
+  - id: mole
+    title: The mole
+    summary: >-
+      A fixed number of particles, like a dozen but far larger: about 602 followed by 21 zeros.
+    level: foundations
+    needs: [atom, mathematics/scientific-notation]
+    aliases: [avogadro-constant]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+  - id: molar-mass
+    title: Molar mass
+    summary: >-
+      The mass of one mole of a substance. In grams, it is the same number as the relative mass of
+      one of its particles.
+    level: foundations
+    needs: [mole, relative-atomic-mass, chemical-formula]
+    sources: [young-introductory-chemistry-online, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: stoichiometry
+    title: Amounts in a reaction
+    summary: >-
+      The numbers in an equation are ratios of moles. With them you can work out how much of one
+      substance goes with another.
+    level: core
+    needs: [chemical-equation, molar-mass, mathematics/ratios]
+    related: [mathematics/unit-conversion]
+    aliases: [mole-ratio]
+    sources: [young-introductory-chemistry-online, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: limiting-reactant
+    title: The limiting reactant
+    summary: >-
+      The ingredient that runs out first. It decides how much can be made, however much there is of
+      the others.
+    level: core
+    needs: [stoichiometry]
+    sources: [young-introductory-chemistry-online, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: percentage-yield
+    title: Yield
+    summary: >-
+      What was really made, as a percentage of the most that the equation allows.
+    level: core
+    needs: [limiting-reactant, mathematics/percentages]
+    sources: [young-introductory-chemistry-online]
+
+  - id: empirical-formula
+    title: A formula from masses
+    summary: >-
+      The simplest ratio of the atoms in a compound, worked out from how much of each element it
+      holds.
+    level: core
+    needs: [molar-mass, mathematics/ratios]
+    sources: [young-introductory-chemistry-online, lower-chem1-general-chemistry-virtual-textbook]
+
+lessons:
+  - id: counting-by-weighing
+    title: Counting by weighing
+    short: Counting by weighing
+    goal: >-
+      How a pair of scales can count atoms.
+    teaches: [mole, molar-mass]
+
+  - id: recipes-for-reactions
+    title: Recipes for reactions
+    short: Recipes for reactions
+    goal: >-
+      How to work out how much you need of one substance for a given amount of another.
+    teaches: [stoichiometry]
+
+  - id: what-runs-out-first
+    title: What runs out first?
+    short: What runs out first?
+    goal: >-
+      Which ingredient sets the limit, and why you hardly ever get everything.
+    teaches: [limiting-reactant, percentage-yield]
+
+  - id: from-masses-to-a-formula
+    title: From masses to a formula
+    short: From mass to formula
+    goal: >-
+      How the weights of the elements give away the formula of an unknown substance.
+    teaches: [empirical-formula]
+
+checkpoint:
+  id: counting-atoms-checkpoint
+  title: The carbon in your breath
+  short: Checkpoint
+  goal: >-
+    Follow the atoms through a reaction by weight.

@@ -1,0 +1,103 @@
+format: unit/1
+id: air-chemistry
+title: The chemistry of the air
+question: How can a gas from plankton make clouds?
+summary: >-
+  Less than a thousandth of dry air is a mix of rare gases. They clean it, foul it, and shield us
+  from the Sun.
+
+animal:
+  model: blue-petrel
+  name: Blue petrel
+  story: >-
+    Blue petrels can smell dimethyl sulfide, a gas that rises from plankton. In a test, 16 of 20
+    chicks turned towards it before they had ever been to sea. In the air, the gas helps clouds to
+    form.
+  source: bonadonna-blue-petrel-dms
+  where: >-
+    Abstract. The test with the chicks is in the results.
+
+concepts:
+  - id: trace-gas
+    title: Trace gases
+    summary: >-
+      Gases such as carbon dioxide, methane and ozone make up less than a thousandth of dry air.
+      They still decide much of what the air does.
+    level: core
+    needs: [partial-pressure]
+    aliases: [carbon-dioxide-in-air]
+    sources: [barron-chemistry-main-group-elements]
+
+  - id: hydroxyl-radical
+    title: The cleaner of the air
+    summary: >-
+      A very short-lived radical that attacks most of what we and nature let out into the air.
+    level: advanced
+    needs: [radical, trace-gas]
+    sources: []
+
+  - id: ozone-layer
+    title: The ozone layer
+    summary: >-
+      Ozone high up keeps out harmful ultraviolet light. Chlorine from spray cans and fridges broke
+      it down, and one atom did so thousands of times.
+    level: core
+    needs: [radical, catalyst, trace-gas, physics/electromagnetic-spectrum]
+    aliases: [ozone-hole, chlorofluorocarbons]
+    sources: [barron-chemistry-main-group-elements]
+
+  - id: photochemical-smog
+    title: Ozone in the wrong place
+    summary: >-
+      Sunlight on exhaust gases makes ozone near the ground, where it harms lungs and leaves.
+    level: advanced
+    needs: [hydroxyl-radical]
+    sources: [barron-chemistry-main-group-elements]
+
+  - id: aerosol
+    title: Dust, haze and cloud seeds
+    summary: >-
+      Tiny drops and grains that float in the air. They dim the sunlight, and cloud droplets grow on
+      them.
+    level: core
+    needs: [colloid, trace-gas]
+    aliases: [cloud-condensation-nuclei]
+    sources: [limmer-aerosol-interfaces]
+
+  - id: acid-rain
+    title: Acid rain
+    summary: >-
+      Oxides of sulfur and nitrogen from smoke turn into acids in the air, and come down with the
+      rain on lakes and stone.
+    level: core
+    needs: [acidic-and-basic-oxides, ph-scale, trace-gas]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+lessons:
+  - id: the-last-thousandth
+    title: The last thousandth
+    short: The last thousandth
+    goal: >-
+      Why the rarest gases in the air do most of its chemistry.
+    teaches: [trace-gas, hydroxyl-radical]
+
+  - id: ozone-above-and-below
+    title: Ozone above and below
+    short: Ozone above and below
+    goal: >-
+      How the same gas protects us up there and harms us down here.
+    teaches: [ozone-layer, photochemical-smog]
+
+  - id: seeds-of-clouds
+    title: The seeds of clouds
+    short: The seeds of clouds
+    goal: >-
+      What clouds grow on, and what else can come down with the rain.
+    teaches: [aerosol, acid-rain]
+
+checkpoint:
+  id: air-chemistry-checkpoint
+  title: What is in the air?
+  short: Checkpoint
+  goal: >-
+    Follow gases and dust from the ground to the sky and back.

@@ -1,0 +1,111 @@
+format: unit/1
+id: handed-molecules
+title: Left and right
+question: Can a molecule be left-handed?
+summary: >-
+  Some molecules come in two forms, like a pair of gloves. To your nose, or to a medicine, the two
+  can be worlds apart.
+
+animal:
+  model: bowhead-whale
+  name: Bowhead whale
+  story: >-
+    In the lens of an eye, left-handed aspartic acid slowly turns into its mirror image. Measuring
+    the two in bowhead whales gave four of the whales an age of more than a hundred years.
+  source: george-bowhead-whale-ages
+  where: >-
+    Abstract
+
+concepts:
+  - id: chirality
+    title: Molecules with a mirror image
+    summary: >-
+      Being different from your own mirror image, like a hand. A carbon atom with four different
+      groups is enough.
+    level: core
+    needs: [electron-pair-repulsion, skeletal-formula, mathematics/symmetry]
+    sources: [morsch-organic-chemistry, barron-chemistry-main-group-elements]
+
+  - id: enantiomer
+    title: Mirror-image twins
+    summary: >-
+      Two molecules that are mirror images of each other. They differ only when they meet something
+      that has a left and a right itself.
+    level: core
+    needs: [chirality]
+    sources: [morsch-organic-chemistry]
+
+  - id: r-and-s-labels
+    title: Names for left and right
+    summary: >-
+      Rank the four groups, look with the lowest pointing away, and follow the rest. Turning right
+      is R, turning left is S.
+    level: core
+    needs: [enantiomer, atomic-number]
+    aliases: [cahn-ingold-prelog-rules]
+    sources: [morsch-organic-chemistry]
+
+  - id: diastereomer
+    title: Half a mirror image
+    summary: >-
+      Molecules with several handed centres that differ in some of them, but not in all. Unlike
+      mirror images, they boil and dissolve differently.
+    level: core
+    needs: [r-and-s-labels]
+    aliases: [meso-compound]
+    sources: [morsch-organic-chemistry]
+
+  - id: optical-activity
+    title: Molecules that turn light
+    summary: >-
+      Handed molecules turn the plane of polarised light. Their mirror image turns it just as far
+      the other way.
+    level: core
+    needs: [enantiomer, physics/polarisation]
+    aliases: [optical-rotation]
+    sources: [morsch-organic-chemistry]
+
+  - id: racemisation
+    title: From one hand to both
+    summary: >-
+      One form slowly turns into a mixture of both. In eyes, teeth and shells, this is a clock.
+    level: advanced
+    needs: [enantiomer, first-order-reaction, dynamic-equilibrium]
+    aliases: [racemic-mixture]
+    sources: [morsch-organic-chemistry]
+
+lessons:
+  - id: hands-and-mirrors
+    title: Hands and mirrors
+    short: Hands and mirrors
+    goal: >-
+      Why a glove shows you what a carbon atom with four groups is like.
+    teaches: [chirality, enantiomer]
+
+  - id: naming-the-hands
+    title: Naming the hands
+    short: Naming the hands
+    goal: >-
+      How to say which hand you mean, even when there are several.
+    teaches: [r-and-s-labels, diastereomer]
+
+  - id: molecules-that-turn-light
+    title: Molecules that turn light
+    short: Molecules that turn light
+    goal: >-
+      How a beam of light can tell left from right.
+    teaches: [optical-activity]
+
+  - id: a-clock-in-the-eye
+    title: A clock in the eye
+    short: A clock in the eye
+    goal: >-
+      How the slow loss of handedness gives away the age of a whale.
+    teaches: [racemisation]
+
+checkpoint:
+  id: handed-molecules-checkpoint
+  title: Left, right or neither?
+  short: Checkpoint
+  goal: >-
+    Tell mirror images, half mirror images and plain copies apart.

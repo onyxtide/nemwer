@@ -1,0 +1,102 @@
+format: unit/1
+id: forces-between-molecules
+title: Why drops hold together
+question: Why do drops hold together?
+summary: >-
+  Weak forces between molecules decide what boils when, why drops are round and why ice floats.
+
+animal:
+  model: palmetto-beetle
+  name: Palmetto beetle
+  story: >-
+    When it is attacked, this beetle presses down some 60,000 oily bristles and holds on, even
+    against a pull of 60 times its own weight. Forces between molecules are weak, but there are a
+    great many of them.
+  source: eisner-beetle-foot-adhesion
+  where: >-
+    Abstract
+
+concepts:
+  - id: dispersion-force
+    title: Dispersion forces
+    summary: >-
+      The electrons of neighbouring molecules move in step, and this makes them attract each other.
+      It works between all molecules, and most between large ones.
+    level: core
+    needs: [covalent-bond, electron]
+    related: [quantum-mechanics/van-der-waals-force]
+    aliases: [london-force]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry]
+
+  - id: dipole-force
+    title: Forces between dipoles
+    summary: >-
+      Polar molecules turn the positive side of one towards the negative side of the next, and pull
+      on each other.
+    level: core
+    needs: [molecular-polarity]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, eames-general-chemistry-supplement]
+
+  - id: hydrogen-bond
+    title: Hydrogen bonds
+    summary: >-
+      A hydrogen atom bonded to oxygen, nitrogen or fluorine is also drawn to such an atom in the
+      next molecule.
+    level: core
+    needs: [dipole-force]
+    related: [biophysics/hydrophobic-effect]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online, barron-chemistry-main-group-elements]
+
+  - id: boiling-point-trends
+    title: What boils first
+    summary: >-
+      The stronger the forces between its molecules, the hotter a liquid must get before they part.
+    level: core
+    needs: [dispersion-force, hydrogen-bond, vapour-pressure]
+    sources: [hutchinson-concept-development-studies-chemistry, lower-chem1-general-chemistry-virtual-textbook, morsch-organic-chemistry]
+
+  - id: surface-tension
+    title: The skin of a drop
+    summary: >-
+      Molecules at the surface have fewer neighbours to hold on to, so a liquid pulls itself into
+      the smallest surface.
+    level: core
+    needs: [structure-of-liquids, dispersion-force]
+    related: [physics/surface-tension]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+lessons:
+  - id: weak-but-everywhere
+    title: Weak, but everywhere
+    short: Weak, but everywhere
+    goal: >-
+      What makes even the loneliest atoms stick together when it gets cold enough.
+    teaches: [dispersion-force, dipole-force]
+
+  - id: the-bond-that-makes-water-odd
+    title: The bond that makes water odd
+    short: What makes water odd
+    goal: >-
+      Why ice floats and water boils so late.
+    teaches: [hydrogen-bond]
+
+  - id: who-boils-first
+    title: Who boils first?
+    short: Who boils first?
+    goal: >-
+      How to put liquids in the order in which they boil, from their molecules alone.
+    teaches: [boiling-point-trends]
+
+  - id: the-skin-of-a-drop
+    title: The skin of a drop
+    short: The skin of a drop
+    goal: >-
+      Why drops are round and some insects can stand on a pond.
+    teaches: [surface-tension]
+
+checkpoint:
+  id: forces-between-molecules-checkpoint
+  title: Sticky, runny, gone
+  short: Checkpoint
+  goal: >-
+    Say from its molecules how a liquid will behave.
