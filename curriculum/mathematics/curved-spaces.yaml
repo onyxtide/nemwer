@@ -1,0 +1,117 @@
+format: unit/1
+id: curved-spaces
+title: Curved spaces
+question: What does it mean that space itself is curved?
+summary: >-
+  Spaces of any dimension that look flat from close up. Whoever can measure lengths inside them can feel
+  their curvature.
+
+animal:
+  model: ladybird
+  name: Ladybird
+  story: >-
+    Richard Feynman imagined a bug whose ruler grows in the warm places of a flat hot plate. Its squares
+    don't close, its circles come out wrong. It doesn't know why, yet by measuring it finds that its space
+    is curved.
+  source: feynman-lectures-physics-volume-2
+  where: Volume II, chapter 42 "Curved Space", section 42–1, the third bug (Figs. 42–3, 42–6, 42–9 and 42–12)
+  link: https://www.feynmanlectures.caltech.edu/II_42.html
+
+concepts:
+  - id: manifolds
+    title: Manifolds
+    summary: >-
+      Near each of its points, a manifold looks like flat space, as the Earth looks flat to a walker. An
+      atlas of maps covers it.
+    level: advanced
+    needs: [topological-spaces, inverse-function-theorem]
+    aliases: [manifold, charts-and-atlases]
+  - id: tangent-spaces
+    title: Tangent spaces
+    summary: >-
+      At each point, all directions and speeds form a vector space. Arrows at two different points can't
+      be compared without a rule for it.
+    level: advanced
+    needs: [manifolds, vector-space]
+    aliases: [tangent-bundle]
+  - id: tensors
+    title: Tensors
+    summary: >-
+      A tensor takes in arrows and gives out a number, in proportion to each of them. Its components
+      depend on the coordinates, its result doesn't.
+    level: advanced
+    needs: [tangent-spaces, tensor-product, dual-space]
+    aliases: [tensor, tensor-fields]
+  - id: riemannian-metric
+    title: The metric
+    summary: >-
+      A metric tells at each point how long arrows are, and at which angle they meet. Lengths, areas and
+      straightest paths follow from it.
+    level: advanced
+    needs: [tensors, arc-length]
+    aliases: [metric-tensor, lorentzian-metric]
+  - id: curvature-tensor
+    title: The curvature tensor
+    summary: >-
+      Carry an arrow around a tiny loop, and the curvature tensor tells how it has turned. It vanishes
+      exactly where space is flat.
+    level: advanced
+    needs: [riemannian-metric, parallel-transport]
+    aliases: [riemann-tensor, ricci-tensor, christoffel-symbols, covariant-derivative]
+  - id: differential-forms
+    title: Differential forms
+    summary: >-
+      Forms are what can be added up over curves, surfaces and bodies. In their language, the great
+      theorems of vector calculus become one short formula.
+    level: advanced
+    needs: [tensors, stokes-theorem, divergence-theorem]
+    aliases: [exterior-derivative]
+  - id: symplectic-geometry
+    title: The geometry of motion
+    summary: >-
+      In a space of positions and momenta, areas of a special kind can be measured. Motion without
+      friction leaves them unchanged.
+    level: expert
+    needs: [differential-forms, phase-plane]
+    aliases: [hamiltonian-flows]
+  - id: ricci-flow
+    title: Ricci flow
+    summary: >-
+      Ricci flow smooths out the curvature of a space, much as heat evens out. With it, Grigori Perelman
+      proved the Poincaré conjecture.
+    level: expert
+    needs: [curvature-tensor, heat-equation, fundamental-group]
+    aliases: [poincare-conjecture]
+
+lessons:
+  - id: an-atlas-for-any-space
+    title: An atlas for any space
+    short: An atlas for any space
+    goal: Cover a curved space with flat maps, and find the directions in it.
+    teaches: [manifolds, tangent-spaces]
+  - id: measuring-from-inside
+    title: Measuring from inside
+    short: Measuring from inside
+    goal: Give a space lengths and angles that don't depend on the map.
+    teaches: [tensors, riemannian-metric]
+  - id: feeling-the-curve
+    title: Feeling the curve
+    short: Feeling the curve
+    goal: Find out that a space is curved without seeing it from outside.
+    teaches: [curvature-tensor]
+  - id: one-theorem-for-all-of-them
+    title: One theorem for all of them
+    short: One theorem for all of them
+    goal: See the great theorems of calculus become a single line.
+    teaches: [differential-forms]
+  - id: spaces-that-flow
+    title: Spaces that flow
+    short: Spaces that flow
+    goal: Follow motion that keeps areas, and a flow that rounds off a whole space.
+    teaches: [symplectic-geometry, ricci-flow]
+
+checkpoint:
+  id: curved-spaces-checkpoint
+  title: A world without an outside
+  short: Checkpoint
+  goal: Describe and measure a space with nothing but what can be done inside it.

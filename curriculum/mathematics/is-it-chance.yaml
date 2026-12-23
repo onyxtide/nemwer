@@ -1,0 +1,118 @@
+format: unit/1
+id: is-it-chance
+title: Is it only chance?
+question: How do you tell a real effect from luck?
+summary: >-
+  Tests ask how surprising the data would be if nothing were going on. This unit shows what they can say,
+  and how they are misused.
+
+animal:
+  model: groundhog
+  name: Groundhog
+  story: >-
+    If a groundhog sees its shadow on 2 February, says a North American custom, spring will come late. In
+    2021 researchers checked 530 such forecasts from 33 places. Exactly half were right, no better than a
+    coin toss.
+  source: ross-groundhog-spring-predictions
+  where: Abstract and significance statement, page 503; the custom, pages 503 and 504; Section 3, page 507
+  link: https://ceelab.ca/wp-content/uploads/2021/11/2021-Ross-et-al-WCS.pdf
+
+concepts:
+  - id: hypothesis-tests
+    title: Hypothesis tests
+    summary: >-
+      A p-value is the probability of data at least as extreme as yours if there were no effect. It
+      isn't the probability of no effect.
+    level: core
+    needs: [standard-error, binomial-distribution]
+    aliases: [hypothesis-test, p-value, p-values, statistical-significance]
+  - id: statistical-power
+    title: Power
+    summary: >-
+      Power is the probability that a study notices an effect of a given size. Small studies often miss
+      effects that are really there.
+    level: core
+    needs: [hypothesis-tests, normal-distribution]
+    aliases: [type-i-and-type-ii-errors, effect-size, sample-size]
+  - id: t-test
+    title: The t-test
+    summary: >-
+      The t-test compares averages when the spread must be estimated from the same data. With few data,
+      this doubt makes a large difference less surprising.
+    level: core
+    needs: [hypothesis-tests, confidence-intervals]
+    aliases: [comparing-means]
+  - id: chi-squared-test
+    title: The chi-squared test
+    summary: >-
+      The chi-squared test adds up how far counts lie from expected ones. It can check whether a die is
+      fair, or two traits are linked.
+    level: core
+    needs: [hypothesis-tests]
+    aliases: [goodness-of-fit, contingency-tables]
+  - id: analysis-of-variance
+    title: Analysis of variance
+    summary: >-
+      To compare several groups at once, weigh the spread between their averages against the spread
+      within the groups.
+    level: core
+    needs: [t-test]
+    aliases: [anova]
+  - id: multiple-comparisons
+    title: Testing too many things
+    summary: >-
+      Test twenty effects that don't exist at the 5 per cent level, and on average one looks real. So
+      studies must report all their tests.
+    level: core
+    needs: [hypothesis-tests]
+    aliases: [p-hacking, false-discovery-rate]
+  - id: randomised-experiments
+    title: Randomised experiments
+    summary: >-
+      When chance decides who gets what, all other differences even out on average. A difference beyond
+      luck then points to a cause.
+    level: core
+    needs: [hypothesis-tests]
+    related: [causal-inference]
+    aliases: [randomised-controlled-trial, control-group, experimental-design]
+  - id: meta-analysis
+    title: Putting studies together
+    summary: >-
+      Combining all studies of a question, with more weight for the more precise ones, gives a sharper
+      answer. Studies that nobody published can bend it.
+    level: core
+    needs: [confidence-intervals, statistical-power]
+    aliases: [publication-bias]
+
+lessons:
+  - id: the-lady-tasting-tea
+    title: The lady tasting tea
+    short: The lady tasting tea
+    goal: Ask how surprising a result would be by luck alone, and what a study can miss.
+    teaches: [hypothesis-tests, statistical-power]
+  - id: are-these-groups-different
+    title: Are these groups different?
+    short: Are these groups different?
+    goal: Compare two averages or more against the noise inside each group.
+    teaches: [t-test, analysis-of-variance]
+  - id: is-this-die-fair
+    title: Is this die fair?
+    short: Is this die fair?
+    goal: Test counts against what chance alone would give.
+    teaches: [chi-squared-test]
+  - id: look-often-enough
+    title: Look often enough
+    short: Look often enough
+    goal: See how luck turns into findings when many questions are asked at once.
+    teaches: [multiple-comparisons]
+  - id: let-the-coin-decide
+    title: Let the coin decide
+    short: Let the coin decide
+    goal: Learn why chance makes the fairest groups, and how many studies become one answer.
+    teaches: [randomised-experiments, meta-analysis]
+
+checkpoint:
+  id: is-it-chance-checkpoint
+  title: The groundhog on trial
+  short: Checkpoint
+  goal: Judge a claim by its data, by its design, and by what was left out.

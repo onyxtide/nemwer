@@ -1,0 +1,99 @@
+format: unit/1
+id: hearing-shapes
+title: Hearing shapes
+question: Can you hear the shape of a drum?
+summary: >-
+  Strings, drums and spheres each have natural shapes in which they vibrate, and each shape has its own
+  tone. Special functions describe them.
+
+animal:
+  model: bilby
+  name: Bilby
+  story: >-
+    In 1992 three mathematicians found two different shapes of drum that give exactly the same tones. Each
+    can be made from seven equal triangles. One is now known as the hawk, the other as the bilby.
+  source: driscoll-isospectral-shapes-boundary-conditions
+  where: >-
+    Abstract, first paragraph of the introduction (page 2 of the authors' copy), reference 2 (page 12) and
+    Figure 1 (page 19)
+  link: https://research-repository.griffith.edu.au/server/api/core/bitstreams/dd6c677b-20b5-5240-92b6-d45f8dffbd6a/content
+
+concepts:
+  - id: sturm-liouville-theory
+    title: Natural shapes of vibration
+    summary: >-
+      Many vibrating systems have a ladder of natural shapes, at right angles to each other as
+      functions. Together they build any starting shape.
+    level: advanced
+    needs: [separation-of-variables, hermitian-matrix]
+    related: [spectral-theory]
+    aliases: [eigenfunctions, eigenfunction-expansions]
+  - id: orthogonal-polynomials
+    title: Polynomials at right angles
+    summary: >-
+      Polynomials can stand at right angles to each other, once you say how much each point counts. Each
+      choice gives a family with simple rules.
+    level: advanced
+    needs: [sturm-liouville-theory]
+    related: [random-matrices]
+    aliases: [hermite-polynomials, chebyshev-polynomials]
+  - id: bessel-functions
+    title: Bessel functions
+    summary: >-
+      Bessel functions are to a round drum what sine waves are to a string. Going outwards, their swings
+      get slowly lower.
+    level: advanced
+    needs: [sturm-liouville-theory, power-series]
+    aliases: [bessel-function]
+  - id: legendre-polynomials
+    title: Legendre polynomials
+    summary: >-
+      In this family, all points between minus 1 and 1 count alike. It often appears when something
+      depends only on the angle to an axis.
+    level: advanced
+    needs: [orthogonal-polynomials]
+    aliases: [legendre-polynomial]
+  - id: spherical-harmonics
+    title: Spherical harmonics
+    summary: >-
+      Spherical harmonics are the natural vibrations of a sphere's surface. Smooth patterns on it, like
+      a map of Earth's gravity, are sums of them.
+    level: advanced
+    needs: [legendre-polynomials, laplace-equation, change-of-variables]
+    related: [harmonic-analysis-on-groups]
+  - id: shape-of-a-drum
+    title: What a drum gives away
+    summary: >-
+      The tones of an ideal drum reveal its area and the length of its rim. Yet two drums of different
+      shape can sound the same.
+    level: expert
+    needs: [bessel-functions]
+    aliases: [isospectral-drums, weyls-law]
+
+lessons:
+  - id: a-ladder-of-natural-shapes
+    title: A ladder of natural shapes
+    short: A ladder of natural shapes
+    goal: Find the natural vibrations of a system, and use them like axes at right angles.
+    teaches: [sturm-liouville-theory, orthogonal-polynomials]
+  - id: the-round-drum
+    title: The round drum
+    short: The round drum
+    goal: See how a drum skin moves, and why it sounds so unlike a string.
+    teaches: [bessel-functions]
+  - id: patterns-on-a-ball
+    title: Patterns on a ball
+    short: Patterns on a ball
+    goal: Describe anything spread over a sphere, from gravity to electron clouds.
+    teaches: [legendre-polynomials, spherical-harmonics]
+  - id: two-drums-one-sound
+    title: Two drums, one sound
+    short: Two drums, one sound
+    goal: Follow a question by Mark Kac to its surprising answer.
+    teaches: [shape-of-a-drum]
+
+checkpoint:
+  id: hearing-shapes-checkpoint
+  title: Tones and shapes
+  short: Checkpoint
+  goal: Choose the functions that fit a shape, and read its tones.

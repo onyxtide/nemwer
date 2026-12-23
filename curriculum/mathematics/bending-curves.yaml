@@ -1,0 +1,99 @@
+format: unit/1
+id: bending-curves
+title: Curves that bend
+question: What path does a thrown ball take?
+summary: >-
+  Parabolas, polynomials and what you get by dividing them, ellipses and hyperbolas, and curves drawn by a
+  moving point.
+
+animal:
+  model: archerfish
+  name: Archerfish
+  story: >-
+    An insect that an archerfish shoots down falls like a thrown ball, and the fish turns at once to where
+    it will land. When flies slid over glass and never fell, the fish turned to where they would have
+    landed.
+  source: krause-highspeed-decision-archerfish
+  where: >-
+    Abstract; and the Introduction, Figure 2 with the paragraph just before it ("An essential feature of
+    the decisions")
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC12194133/
+
+concepts:
+  - id: quadratic-functions
+    title: Quadratic functions and parabolas
+    summary: >-
+      A quadratic function draws a parabola, with one turning point and a mirror line. A thrown ball
+      nearly follows one when air hardly matters.
+    level: foundations
+    needs: [functions, quadratic-equations]
+    aliases: [parabola, parabolas]
+  - id: polynomials
+    title: Polynomials
+    summary: >-
+      Add up whole powers of x with numbers in front, and you get a polynomial. With highest power n, it
+      has at most n zeros.
+    level: foundations
+    needs: [quadratic-functions]
+    related: [taylor-series]
+    aliases: [polynomial]
+  - id: rational-functions
+    title: Rational functions
+    summary: >-
+      One polynomial divided by another can shoot off to infinity where the lower one is zero. Far out,
+      its graph often approaches a straight line.
+    level: foundations
+    needs: [polynomials, fraction-arithmetic]
+    aliases: [asymptotes, asymptote]
+  - id: ellipses
+    title: Ellipses
+    summary: >-
+      An ellipse is a circle stretched in one direction. From each of its points, the distances to two
+      fixed points have the same sum.
+    level: foundations
+    needs: [circles, coordinates, pythagorean-theorem]
+    aliases: [ellipse, eccentricity]
+  - id: conic-sections
+    title: Conic sections
+    summary: >-
+      A flat cut through a cone, away from its tip, gives a circle, an ellipse, a parabola or a
+      hyperbola, depending on the tilt.
+    level: foundations
+    needs: [ellipses, quadratic-functions]
+    aliases: [conics, hyperbola]
+  - id: parametric-curves
+    title: Curves drawn over time
+    summary: >-
+      A moving point draws a curve when each of its coordinates depends on time. This describes loops
+      that no single function of x can.
+    level: foundations
+    needs: [functions, unit-circle]
+    aliases: [parametric-equations]
+
+lessons:
+  - id: the-path-of-a-ball
+    title: The path of a ball
+    short: The path of a ball
+    goal: Read the top, the zeros and the shape of a curve from its formula.
+    teaches: [quadratic-functions, polynomials]
+  - id: where-graphs-run-away
+    title: Where graphs run away
+    short: Where graphs run away
+    goal: See what happens to a fraction when its lower part comes close to zero.
+    teaches: [rational-functions]
+  - id: slicing-a-cone
+    title: Slicing a cone
+    short: Slicing a cone
+    goal: Draw an ellipse with a loop of string, and meet it again as a cut through a cone.
+    teaches: [ellipses, conic-sections]
+  - id: the-pen-that-keeps-time
+    title: The pen that keeps time
+    short: The pen that keeps time
+    goal: Draw curves with two clocks, one for across and one for up.
+    teaches: [parametric-curves]
+
+checkpoint:
+  id: bending-curves-checkpoint
+  title: Name that curve
+  short: Checkpoint
+  goal: Match curves with formulas, cuts and movements.

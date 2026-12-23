@@ -1,0 +1,118 @@
+format: unit/1
+id: dots-and-lines
+title: Dots and lines
+question: What do a map, a family tree and a train network have in common?
+summary: >-
+  Networks of dots and lines keep only what is joined to what. That is enough to plan routes, colour maps
+  and find where traffic gets stuck.
+
+animal:
+  model: wolf
+  name: Wolf
+  story: >-
+    About 1,200 years ago, a puzzle book credited to the monk Alcuin asked how to ferry a wolf, a goat and
+    cabbages across a river. Mathematicians draw them as dots, with lines between those that cannot be
+    left together.
+  source: csorba-alcuin-number-graph
+  where: Section 1, page 142, under "Alcuin's River Crossing Problem" and "Graph-Theoretic Model"
+  link: https://pure.tue.nl/ws/files/3740945/392629944726656.pdf
+
+concepts:
+  - id: networks
+    title: Networks of dots and lines
+    summary: >-
+      A network, which mathematicians call a graph, has dots, and lines that join some of them. Only the
+      links count, not how it is drawn.
+    level: foundations
+    needs: []
+    aliases: [graph-theory, network]
+  - id: euler-paths
+    title: Walking every line once
+    summary: >-
+      You can walk every line of a connected network exactly once only when at most two of its dots have
+      an odd number of lines.
+    level: foundations
+    needs: [networks, divisibility]
+    aliases: [seven-bridges-of-koenigsberg]
+  - id: trees
+    title: Trees
+    summary: >-
+      A tree is a connected network without loops. With n dots it has n minus 1 lines, and exactly one
+      way between any two dots.
+    level: core
+    needs: [networks, mathematical-induction]
+    aliases: [spanning-trees]
+  - id: shortest-paths
+    title: Shortest paths
+    summary: >-
+      When lines have lengths, the shortest ways from one dot to all others can be found by always
+      settling the nearest open dot next.
+    level: core
+    needs: [networks]
+    aliases: [dijkstras-algorithm]
+  - id: hamilton-paths
+    title: Visiting every dot once
+    summary: >-
+      A path that visits every dot of a network exactly once can be very hard to find. No quick method
+      is known that always works.
+    level: core
+    needs: [euler-paths, permutations]
+    aliases: [travelling-salesman-problem]
+  - id: planar-graphs
+    title: Networks without crossings
+    summary: >-
+      A planar network can be drawn without crossings. If it is connected, dots minus lines plus
+      regions, with the outside, is always 2.
+    level: core
+    needs: [trees]
+    aliases: [planar-graph]
+  - id: graph-colouring
+    title: Colouring maps and networks
+    summary: >-
+      Colour the dots so that joined ones differ. When no lines cross, four colours are always enough,
+      which was proved with the help of computers.
+    level: core
+    needs: [planar-graphs]
+    aliases: [four-colour-theorem]
+  - id: network-flows
+    title: Flows through a network
+    summary: >-
+      The most that can flow through a network from start to goal equals the smallest capacity you must
+      cut to separate the two.
+    level: core
+    needs: [networks, inequalities]
+    related: [linear-programming]
+    aliases: [max-flow-min-cut, bipartite-matching]
+
+lessons:
+  - id: the-seven-bridges
+    title: The seven bridges
+    short: The seven bridges
+    goal: Turn a city into dots and lines, and tell at a glance which walks are possible.
+    teaches: [networks, euler-paths]
+  - id: branches-and-shortcuts
+    title: Branches and shortcuts
+    short: Branches and shortcuts
+    goal: Connect everything without waste, and find the shortest way like a route planner.
+    teaches: [trees, shortest-paths]
+  - id: visit-every-town-once
+    title: Visit every town once
+    short: Visit every town once
+    goal: Meet a question that is easy to ask and very hard to answer.
+    teaches: [hamilton-paths]
+  - id: four-colours-are-enough
+    title: Four colours are enough
+    short: Four colours are enough
+    goal: Untangle networks, and find out how few colours a map needs.
+    teaches: [planar-graphs, graph-colouring]
+  - id: the-narrowest-place
+    title: The narrowest place
+    short: The narrowest place
+    goal: Find how much a network can carry, and what limits it.
+    teaches: [network-flows]
+
+checkpoint:
+  id: dots-and-lines-checkpoint
+  title: Plan the city
+  short: Checkpoint
+  goal: Find the question about networks that is hidden in a real problem.

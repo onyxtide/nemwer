@@ -1,0 +1,86 @@
+format: unit/1
+id: shapes
+title: Shapes and angles
+question: What can you know about a triangle without measuring it?
+summary: >-
+  Angles, triangles and mirror images. Shapes with equal angles share their proportions, and a right angle
+  ties the sides of a triangle together.
+
+animal:
+  model: donkey
+  name: Donkey
+  story: >-
+    Euclid proved that two sides of a triangle together are longer than the third. The Epicureans laughed,
+    Proclus wrote, because even a donkey knows it and walks straight to its food. He answered that seeing
+    it isn't knowing why.
+  source: euclid-elements-heath
+  where: Book I, Proposition 20, Heath's note under the proof
+  link: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0086:book=1:type=Prop:number=20
+
+concepts:
+  - id: angles
+    title: Angles
+    summary: An angle measures a turn. A full turn has 360 degrees, a half turn 180, and a right angle 90.
+    level: foundations
+    needs: [fractions]
+    aliases: [angle]
+  - id: triangles
+    title: Triangles
+    summary: >-
+      On a flat surface, the angles of a triangle add up to 180 degrees. Two sides together are always
+      longer than the third.
+    level: foundations
+    needs: [angles]
+    related: [spherical-geometry]
+    aliases: [triangle-inequality, polygons]
+  - id: symmetry
+    title: Symmetry
+    summary: A shape is symmetric when some move, such as a flip or a turn, leaves it looking the same.
+    level: foundations
+    needs: [angles]
+    aliases: [reflections, mirror-symmetry]
+  - id: similarity
+    title: Similar shapes
+    summary: >-
+      Similar shapes have equal angles and sides in the same ratio, like a photo and its enlargement.
+      For triangles, equal angles are enough.
+    level: foundations
+    needs: [triangles, ratios]
+    aliases: [congruence, scale-factor]
+  - id: pythagorean-theorem
+    title: The theorem of Pythagoras
+    summary: >-
+      In a flat triangle with a right angle, the squares on the two short sides together equal the
+      square on the longest side.
+    level: foundations
+    needs: [triangles, roots]
+    related: [vector-components]
+    aliases: [pythagoras, distance-formula]
+
+lessons:
+  - id: tear-off-the-corners
+    title: Tear off the corners
+    short: Tear off the corners
+    goal: Find out why the corners of every flat triangle fit together to a straight line.
+    teaches: [angles, triangles]
+  - id: what-a-mirror-leaves-alone
+    title: What a mirror leaves alone
+    short: What a mirror leaves alone
+    goal: Find the flips and turns that leave a shape as it was.
+    teaches: [symmetry]
+  - id: a-tree-and-its-shadow
+    title: Measuring a tree by its shadow
+    short: A tree and its shadow
+    goal: Use equal angles to measure what you can't reach.
+    teaches: [similarity]
+  - id: squares-on-a-triangle
+    title: Squares on a triangle
+    short: Squares on a triangle
+    goal: See why the theorem of Pythagoras is true, and use it to find distances.
+    teaches: [pythagorean-theorem]
+
+checkpoint:
+  id: shapes-checkpoint
+  title: The surveyor's day
+  short: Checkpoint
+  goal: Combine angles, similar triangles and right angles to find lengths that nobody measured.

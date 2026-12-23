@@ -1,0 +1,115 @@
+format: unit/1
+id: right-angles
+title: The power of right angles
+question: What is the best answer when there is no exact one?
+summary: >-
+  Lengths and right angles make sense in any number of dimensions. They find the nearest answer, and show
+  what matters most in a large table.
+
+animal:
+  model: painted-turtle
+  name: Painted turtle
+  story: >-
+    In 1960 Pierre Jolicoeur and James Mosimann studied the length, width and height of 48 painted
+    turtles. The three measurements are almost one: a single new number, read as the turtle's size,
+    describes nearly all the differences between them.
+  source: holmes-modern-statistics-modern-biology
+  where: >-
+    Chapter 7, first example in Section 7.2, Figure 7.2 with the sentence below it, and Section 7.7.1 with
+    Figure 7.18
+  link: https://www.huber.embl.de/msmb/07-chap.html#pca-of-the-turtles-data
+
+concepts:
+  - id: inner-product
+    title: Inner products
+    summary: >-
+      An inner product gives a vector space lengths and angles. Then even two functions can stand at
+      right angles to each other.
+    level: core
+    needs: [vector-space]
+    related: [hilbert-space]
+    aliases: [inner-products, orthogonality]
+  - id: orthonormal-basis
+    title: Axes at right angles
+    summary: >-
+      When the arrows of a basis have length 1 and stand at right angles, each component is one inner
+      product. Every basis can become one.
+    level: core
+    needs: [inner-product]
+    aliases: [gram-schmidt, qr-decomposition]
+  - id: least-squares
+    title: Least squares
+    summary: >-
+      When equations have no exact solution, take the nearest point within reach. A right angle finds
+      it, and makes the sum of squared errors smallest.
+    level: core
+    needs: [orthonormal-basis]
+    aliases: [orthogonal-projection]
+  - id: unitary-matrix
+    title: Orthogonal and unitary matrices
+    summary: >-
+      These matrices keep all lengths and angles, like turns and mirror flips. To invert one, swap rows
+      and columns, and conjugate if it is complex.
+    level: core
+    needs: [orthonormal-basis, inverse-matrix, complex-plane]
+    aliases: [orthogonal-matrix, unitary-matrices]
+  - id: hermitian-matrix
+    title: Symmetric and Hermitian matrices
+    summary: >-
+      A matrix that equals its own conjugate transpose has only real eigenvalues. Its eigenvectors can
+      be chosen at right angles to each other.
+    level: core
+    needs: [diagonalisation, unitary-matrix]
+    aliases: [symmetric-matrix, spectral-theorem, hermitian-matrices]
+  - id: quadratic-forms
+    title: Bowls, domes and saddles
+    summary: >-
+      A quadratic form adds up squares and products of variables. The signs of its eigenvalues tell
+      whether its graph is a bowl, dome or saddle.
+    level: core
+    needs: [hermitian-matrix, conic-sections]
+    aliases: [positive-definite-matrix]
+  - id: singular-value-decomposition
+    title: Singular values
+    summary: >-
+      Every real matrix is a turn or flip, a stretch along axes, and another turn or flip. Keeping the
+      largest stretches gives a good summary.
+    level: core
+    needs: [hermitian-matrix, kernel-and-image]
+    aliases: [singular-values, low-rank-approximation]
+  - id: principal-component-analysis
+    title: Principal components
+    summary: >-
+      Turn the axes of a cloud of data so that the first catches as much spread as possible. Sometimes a
+      few axes tell almost everything.
+    level: core
+    needs: [singular-value-decomposition, correlation]
+    aliases: [pca]
+
+lessons:
+  - id: right-angles-everywhere
+    title: Right angles everywhere
+    short: Right angles everywhere
+    goal: Measure lengths and angles in spaces that nobody can draw.
+    teaches: [inner-product, orthonormal-basis]
+  - id: the-closest-you-can-get
+    title: The closest you can get
+    short: The closest you can get
+    goal: Find the best answer when equations contradict each other.
+    teaches: [least-squares]
+  - id: turns-mirrors-and-bowls
+    title: Turns, mirrors and bowls
+    short: Turns, mirrors and bowls
+    goal: Recognise matrices that keep all lengths, and those that stretch along right angles.
+    teaches: [unitary-matrix, hermitian-matrix, quadratic-forms]
+  - id: what-matters-most
+    title: What matters most
+    short: What matters most
+    goal: Squeeze a picture or a table of data down to its main parts.
+    teaches: [singular-value-decomposition, principal-component-analysis]
+
+checkpoint:
+  id: right-angles-checkpoint
+  title: Finding the signal
+  short: Checkpoint
+  goal: Use right angles to fit, compress and understand data.

@@ -1,0 +1,118 @@
+format: unit/1
+id: order-and-chaos
+title: Order and chaos
+question: Why can't we forecast the weather for next month?
+summary: >-
+  Exact rules can lead to behaviour that nobody can predict for long. In it hide patterns of a new kind, and
+  sometimes sudden order.
+
+animal:
+  model: gull
+  name: Gull
+  story: >-
+    If tiny disturbances can grow into whole weather systems, a meteorologist remarked, one flap of a sea
+    gull's wings could change the weather forever. In 1963 Edward Lorenz wrote that the latest evidence
+    seemed to favour the sea gulls.
+  source: lorenz-predictability-hydrodynamic-flow
+  where: Page 431 (page 23 of the PDF), the last paragraph before the references
+  link: https://wind.mit.edu/~emanuel/Lorenz/EdLorenz/Predictability_hydrodynamic_flow_1963.pdf
+
+concepts:
+  - id: logistic-map
+    title: One rule, again and again
+    summary: >-
+      Multiply a number between 0 and 1 by its distance to 1 and by a growth factor. Repeating this
+      gives rest, cycles or chaos.
+    level: core
+    needs: [composite-functions, quadratic-functions, sequences]
+    aliases: [iterated-maps]
+  - id: chaos
+    title: Chaos
+    summary: >-
+      In a chaotic system, tiny differences at the start grow exponentially on average. The rule is
+      exact, and still long forecasts fail.
+    level: core
+    needs: [logistic-map, exponential-function]
+    aliases: [butterfly-effect, sensitive-dependence, lyapunov-exponent]
+  - id: fractal-dimension
+    title: Fractal dimension
+    summary: >-
+      A fractal shows new detail at every scale. Its dimension says how fast this detail adds up, and
+      need not be a whole number.
+    level: core
+    needs: [logarithms, scaling-laws]
+    aliases: [fractals, fractal, hausdorff-dimension]
+  - id: cellular-automata
+    title: Cellular automata
+    summary: >-
+      Cells on a grid follow one rule that looks only at neighbours. In the Game of Life, this is enough
+      to build a whole computer.
+    level: core
+    needs: [algorithms]
+    related: [turing-machines]
+    aliases: [game-of-life]
+  - id: bifurcations
+    title: Bifurcations
+    summary: >-
+      A small change in a setting can suddenly change how a system behaves. One state of rest becomes
+      two, or a cycle doubles its length.
+    level: advanced
+    needs: [logistic-map, stability]
+    aliases: [bifurcation, period-doubling, tipping-points]
+  - id: strange-attractors
+    title: Strange attractors
+    summary: >-
+      Chaotic motion can settle onto a set of fractal shape, where it never repeats. Edward Lorenz met
+      one in a small model of moving air.
+    level: advanced
+    needs: [chaos, phase-plane, fractal-dimension]
+    aliases: [lorenz-attractor]
+  - id: synchronisation
+    title: Falling into step
+    summary: >-
+      Clocks, fireflies and heart cells can fall into step, once their influence on each other is strong
+      enough to beat their differences.
+    level: advanced
+    needs: [bifurcations]
+    aliases: [kuramoto-model, coupled-oscillators]
+  - id: solitons
+    title: Solitons
+    summary: >-
+      A soliton is a single wave that keeps its shape, even after meeting another. In it, spreading and
+      steepening hold each other in balance.
+    level: advanced
+    needs: [method-of-characteristics]
+    aliases: [korteweg-de-vries-equation, integrable-systems]
+
+lessons:
+  - id: one-rule-three-fates
+    title: One rule, three fates
+    short: One rule, three fates
+    goal: Watch a harmless rule turn into chaos, and see why long forecasts fail.
+    teaches: [logistic-map, chaos]
+  - id: when-everything-suddenly-changes
+    title: When everything suddenly changes
+    short: Sudden change
+    goal: Find the setting at which a system changes its habits.
+    teaches: [bifurcations]
+  - id: between-a-line-and-a-surface
+    title: Between a line and a surface
+    short: Between a line and a surface
+    goal: Measure rough shapes, and meet the attractor of Edward Lorenz.
+    teaches: [fractal-dimension, strange-attractors]
+  - id: a-world-of-little-squares
+    title: A world of little squares
+    short: A world of little squares
+    goal: Build moving patterns from one rule about neighbours.
+    teaches: [cellular-automata]
+  - id: order-out-of-nowhere
+    title: Order out of nowhere
+    short: Order out of nowhere
+    goal: See how clocks fall into step, and how a lone wave keeps its shape.
+    teaches: [synchronisation, solitons]
+
+checkpoint:
+  id: order-and-chaos-checkpoint
+  title: Order or chaos?
+  short: Checkpoint
+  goal: Tell rest, rhythm and chaos apart, and say how far a forecast can reach.

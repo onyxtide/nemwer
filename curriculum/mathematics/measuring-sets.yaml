@@ -1,0 +1,116 @@
+format: unit/1
+id: measuring-sets
+title: Measuring almost anything
+question: How long is a line full of holes?
+summary: >-
+  A theory of size that works even for very ragged sets. It gives a stronger integral, and a firm base for
+  probability.
+
+animal:
+  model: rock-ant
+  name: Rock ant
+  story: >-
+    Rock ant scouts seem to measure a nest's floor by how often they cross their own earlier trail: fewer
+    crossings, more floor. When Bath scientists removed about half the trail, roughly half the colonies
+    chose a nest usually too small.
+  source: mallon-ants-buffons-needle
+  where: >-
+    Page 765 (abstract; University of Bath; nests of half the standard size are reliably rejected), pages
+    766-769 (the method), page 769 (the "magic carpet" test and its result), which is page 5 of the file
+  link: https://fermatslibrary.com/s/ants-estimate-area-using-buffon-s-needle
+
+concepts:
+  - id: measure
+    title: Measure
+    summary: >-
+      A measure gives sets a size, such as length or area. The sizes of separate pieces add up, even for
+      an endless list of pieces.
+    level: advanced
+    needs: [cardinality, compactness, infinite-series]
+    aliases: [lebesgue-measure, sigma-algebras]
+  - id: lebesgue-integral
+    title: The Lebesgue integral
+    summary: >-
+      Don't cut the input into strips: sort by the output. For each height, ask how large the set is on
+      which the function reaches it.
+    level: advanced
+    needs: [measure, integral]
+    aliases: [lebesgue-integration, measurable-functions]
+  - id: convergence-theorems
+    title: Swapping limits and integrals
+    summary: >-
+      A limit and an integral can be swapped when one function with a finite integral stays above the
+      size of all the others.
+    level: advanced
+    needs: [lebesgue-integral, uniform-convergence]
+    aliases: [dominated-convergence-theorem, monotone-convergence-theorem]
+  - id: non-measurable-sets
+    title: Sets without a size
+    summary: >-
+      The axiom of choice gives sets that have no sensible length. It even splits a ball into a few
+      pieces that form two such balls.
+    level: advanced
+    needs: [measure, equivalence-relations]
+    aliases: [banach-tarski-paradox, vitali-set]
+  - id: lp-spaces
+    title: Spaces of functions
+    summary: >-
+      For any power from 1 on, take the functions whose size to this power has a finite integral. They
+      form a space without gaps.
+    level: advanced
+    needs: [convergence-theorems, metric-spaces, convexity]
+    aliases: [hoelders-inequality]
+  - id: radon-nikodym-theorem
+    title: One measure in terms of another
+    summary: >-
+      If one measure gives zero wherever another does, it usually has a density with respect to the
+      other. So probabilities can be weighted anew.
+    level: advanced
+    needs: [lebesgue-integral, probability-density]
+    related: [relative-entropy]
+    aliases: [change-of-measure]
+  - id: probability-spaces
+    title: Probability as a measure
+    summary: >-
+      Probability is a measure with total size 1. Random variables are functions on it, and expected
+      values are integrals.
+    level: advanced
+    needs: [joint-distribution, radon-nikodym-theorem]
+    aliases: [kolmogorovs-axioms, conditional-expectation]
+  - id: ergodic-theorem
+    title: Time average and space average
+    summary: >-
+      For many systems, the average over a long time equals the average over all states. The ergodic
+      theorem says when.
+    level: expert
+    needs: [probability-spaces, law-of-large-numbers]
+    related: [markov-chains]
+    aliases: [ergodicity]
+
+lessons:
+  - id: the-length-of-dust
+    title: The length of dust
+    short: The length of dust
+    goal: Find a length for sets full of holes, and meet one that has none.
+    teaches: [measure, non-measurable-sets]
+  - id: sort-first-then-add
+    title: Sort first, then add
+    short: Sort first, then add
+    goal: Integrate by sorting values, and swap limits safely.
+    teaches: [lebesgue-integral, convergence-theorems]
+  - id: how-large-is-a-function
+    title: How large is a function?
+    short: How large is a function?
+    goal: Measure functions, and trade one measure for another.
+    teaches: [lp-spaces, radon-nikodym-theorem]
+  - id: chance-is-a-size
+    title: Chance is a size
+    short: Chance is a size
+    goal: Build probability on measure, and compare averages over time and over states.
+    teaches: [probability-spaces, ergodic-theorem]
+
+checkpoint:
+  id: measuring-sets-checkpoint
+  title: Almost everywhere
+  short: Checkpoint
+  goal: Decide what has a size, what can be integrated, and what may be swapped.

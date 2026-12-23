@@ -1,0 +1,120 @@
+format: unit/1
+id: random-paths
+title: Random paths
+question: How far do you get if every step is random?
+summary: >-
+  Walks without a plan, from coin tosses to pollen in water. They solve integrals, describe queues, and need
+  a calculus of their own.
+
+animal:
+  model: albatross
+  name: Albatross
+  story: >-
+    In 1996 scientists reported that albatrosses search the sea by a random walk with rare, very long
+    flights. In 2007 a check showed that one 69-hour flight had lasted about three hours. Time on the nest
+    had counted as flying.
+  source: edwards-revisiting-levy-flight-search
+  where: >-
+    Accepted manuscript, page 2 (the claim), pages 6 to 8 (the corrected flights, 69 hours against 3),
+    page 12 (Methods, "Initial and final albatross flights") and page 25 (caption of figure 2). In the
+    journal it is pages 1044 to 1047.
+  link: https://nora.nerc.ac.uk/id/eprint/5946/1/Edwards_natpp07.pdf
+
+concepts:
+  - id: random-walks
+    title: Random walks
+    summary: >-
+      After n random steps forwards or backwards, you are typically about the square root of n steps
+      away. Four times the steps, twice the distance.
+    level: core
+    needs: [binomial-distribution, central-limit-theorem]
+    aliases: [random-walk]
+  - id: monte-carlo-method
+    title: The Monte Carlo method
+    summary: >-
+      Throw random points and count, and you can estimate areas, integrals and chances. The error
+      shrinks with the square root of the number of points.
+    level: core
+    needs: [law-of-large-numbers, integral, standard-error]
+    aliases: [monte-carlo-methods]
+  - id: markov-chain-monte-carlo
+    title: Walking through a distribution
+    summary: >-
+      When you can't draw from a distribution directly, walk through it at random. Good rules make you
+      visit each place as often as it deserves.
+    level: advanced
+    needs: [markov-chains, monte-carlo-method, bayesian-inference]
+    aliases: [mcmc, metropolis-algorithm]
+  - id: poisson-process
+    title: Events at random moments
+    summary: >-
+      Events that come independently at a steady rate, like calls at night, form a Poisson process.
+      Having waited long says nothing about the next one.
+    level: advanced
+    needs: [poisson-distribution, exponential-distribution]
+    aliases: [poisson-processes, queues]
+  - id: martingales
+    title: Fair games
+    summary: >-
+      In a fair game, your expected fortune after the next round is what you have now. No plan for
+      stopping within a fixed time helps.
+    level: advanced
+    needs: [probability-spaces, random-walks]
+    aliases: [martingale, optional-stopping]
+  - id: wiener-process
+    title: Brownian motion
+    summary: >-
+      Let the steps of a random walk shrink in the right way, and you get Brownian motion: an unbroken
+      path that nowhere has a slope.
+    level: advanced
+    needs: [random-walks, heat-equation]
+    aliases: [brownian-motion]
+  - id: stochastic-calculus
+    title: Calculus with noise
+    summary: >-
+      When noise acts at every moment, the chain rule gets an extra term, because the squares of tiny
+      random steps add up instead of fading.
+    level: advanced
+    needs: [wiener-process, martingales, taylor-series]
+    aliases: [stochastic-differential-equations, itos-lemma, fokker-planck-equation]
+  - id: singular-stochastic-equations
+    title: Equations with wild noise
+    summary: >-
+      In some equations, the noise is so wild that products make no sense at first. New theories give
+      them a meaning by taking away infinities.
+    level: expert
+    needs: [stochastic-calculus, generalised-functions]
+    aliases: [regularity-structures, kpz-equation]
+
+lessons:
+  - id: a-walk-without-a-plan
+    title: A walk without a plan
+    short: A walk without a plan
+    goal: Find out how far chance carries you, and let it solve integrals.
+    teaches: [random-walks, monte-carlo-method]
+  - id: walk-where-the-odds-are-good
+    title: Walk where the odds are good
+    short: Walk where the odds are good
+    goal: Explore a distribution that you can't draw from.
+    teaches: [markov-chain-monte-carlo]
+  - id: queues-and-fair-games
+    title: Queues and fair games
+    short: Queues and fair games
+    goal: Describe arrivals by chance, and see why no plan beats a fair game.
+    teaches: [poisson-process, martingales]
+  - id: the-path-without-a-slope
+    title: The path without a slope
+    short: The path without a slope
+    goal: Shrink the steps of a walk to nothing, and do calculus with what remains.
+    teaches: [wiener-process, stochastic-calculus]
+  - id: taming-wild-noise
+    title: Taming wild noise
+    short: Taming wild noise
+    goal: Get an idea of how surfaces that grow with noise found an exact theory.
+    teaches: [singular-stochastic-equations]
+
+checkpoint:
+  id: random-paths-checkpoint
+  title: The search at sea
+  short: Checkpoint
+  goal: Choose the random model that fits, and say how far it can be trusted.

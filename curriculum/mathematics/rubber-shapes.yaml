@@ -1,0 +1,118 @@
+format: unit/1
+id: rubber-shapes
+title: Shapes made of rubber
+question: Why is a mug the same as a doughnut?
+summary: >-
+  Topology studies what survives bending and stretching, without tearing or gluing. A few numbers and groups
+  tell shapes apart.
+
+animal:
+  model: hedgehog
+  name: Hedgehog
+  story: >-
+    In German a theorem is named after the hedgehog: rolled into a ball, it can't be combed flat without a
+    swirl. A hedgehog shaped like a ring could be. In topology, a mug with a handle is a ring too.
+  source: soergel-topologie-mit-grundlagen
+  where: >-
+    Theorem 5.4.4 and remark 5.4.5 with the drawings after them (pp. 115–118) for the hedgehog; paragraph
+    5.1.2 (p. 100) for the coffee cup
+  link: https://home.mathematik.uni-freiburg.de/soergel/Skripten/XXTOPOLOGIEMG.pdf#page=117
+
+concepts:
+  - id: euler-characteristic
+    title: Euler's number for shapes
+    summary: >-
+      Corners minus edges plus faces is 2 for every solid without dents. For a ring it is 0, however you
+      cut its surface into tiles.
+    level: core
+    needs: [planar-graphs]
+    aliases: [polyhedron-formula]
+  - id: topological-spaces
+    title: Near without distance
+    summary: >-
+      Say which sets are open, and you know what near means, without any distance. This is all that is
+      needed to say what continuous means.
+    level: advanced
+    needs: [metric-spaces]
+    aliases: [topology, open-sets]
+  - id: connectedness
+    title: In one piece
+    summary: >-
+      A connected space doesn't fall into separate pieces. Remove a closed curve that never crosses
+      itself, and the plane falls into two: inside and outside.
+    level: advanced
+    needs: [topological-spaces]
+    aliases: [path-connectedness, jordan-curve-theorem]
+  - id: homeomorphism
+    title: Same for topology
+    summary: >-
+      Two shapes count as the same when a continuous map pairs off their points and can be undone
+      continuously. What such maps keep distinguishes shapes.
+    level: advanced
+    needs: [connectedness]
+    aliases: [homeomorphisms, topological-invariants]
+  - id: classification-of-surfaces
+    title: Every closed surface
+    summary: >-
+      Every closed surface in one piece is a sphere with handles, or one with Möbius bands sewn in.
+      Counting these tells all of them apart.
+    level: advanced
+    needs: [homeomorphism, euler-characteristic]
+    aliases: [genus, moebius-strip, klein-bottle]
+  - id: fundamental-group
+    title: Loops around holes
+    summary: >-
+      Loops that can be slid into each other count as one. Joined end to end, they form a group that
+      notices many kinds of holes.
+    level: advanced
+    needs: [homeomorphism, group-homomorphisms]
+    aliases: [homotopy, covering-spaces]
+  - id: hairy-ball-theorem
+    title: The hedgehog theorem
+    summary: >-
+      You can't comb a hairy ball flat without a crown somewhere. So if wind changes smoothly across the
+      Earth, some place has no sideways wind.
+    level: advanced
+    needs: [fundamental-group, vector-fields, euler-characteristic]
+    aliases: [winding-number, brouwer-fixed-point-theorem]
+  - id: knots
+    title: Knots
+    summary: >-
+      In mathematics, a knot is a closed loop in space. Numbers that don't change when the loop moves
+      can show that it never comes undone.
+    level: advanced
+    needs: [homeomorphism, graph-colouring]
+    aliases: [knot-theory, knot-invariants]
+
+lessons:
+  - id: corners-edges-faces
+    title: Corners, edges, faces
+    short: Corners, edges, faces
+    goal: Find a number that doesn't care how a shape is cut up.
+    teaches: [euler-characteristic]
+  - id: stretched-but-still-the-same
+    title: Stretched, but still the same
+    short: Stretched, but the same
+    goal: Say exactly when two shapes are the same, although one of them is stretched.
+    teaches: [topological-spaces, connectedness, homeomorphism]
+  - id: every-surface-there-is
+    title: Every surface there is
+    short: Every surface there is
+    goal: Sort all closed surfaces, also those without an inside.
+    teaches: [classification-of-surfaces]
+  - id: a-string-around-a-hole
+    title: A string around a hole
+    short: A string around a hole
+    goal: Find holes with a piece of string, and prove that a hedgehog needs a crown.
+    teaches: [fundamental-group, hairy-ball-theorem]
+  - id: knots-that-stay-knotted
+    title: Knots that stay knotted
+    short: Knots that stay knotted
+    goal: Show that a knot can never be undone.
+    teaches: [knots]
+
+checkpoint:
+  id: rubber-shapes-checkpoint
+  title: Stretch, don't tear
+  short: Checkpoint
+  goal: Decide which shapes are the same, and name what tells the others apart.

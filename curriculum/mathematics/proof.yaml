@@ -1,0 +1,120 @@
+format: unit/1
+id: proof
+title: How to prove something
+question: How can you be sure of something for ever?
+summary: >-
+  Logic, sets, and the main ways to prove. One argument can settle endlessly many cases, and even compare
+  one infinity with another.
+
+animal:
+  model: black-swan
+  name: Black swan
+  story: >-
+    For thousands of years Europeans saw only white swans and were sure that all swans are white. The
+    black swans of Australia disproved it. With them John Stuart Mill showed that even countless examples
+    don't always prove a rule.
+  source: mill-system-of-logic
+  where: >-
+    Book III, Chapter III, sections 2 and 3 (pages 226 and 227); Australia is named in Book II, Chapter
+    VII, section 2 (page 196)
+  link: https://www.gutenberg.org/cache/epub/27942/pg27942-images.html#page227
+
+concepts:
+  - id: logical-statements
+    title: Statements and logic
+    summary: >-
+      A statement is true or false. The claim that A implies B fails only when A holds and B doesn't. It
+      doesn't claim the reverse.
+    level: foundations
+    needs: []
+    related: [first-order-logic]
+    aliases: [logic, boolean-algebra, contrapositive]
+  - id: sets
+    title: Sets
+    summary: >-
+      A set collects things into one object. Sets can be joined, overlapped and compared, and Venn
+      diagrams show how.
+    level: foundations
+    needs: [logical-statements]
+    aliases: [set, venn-diagrams]
+  - id: quantifiers
+    title: For all, and there exists
+    summary: >-
+      Many mathematical claims say something about all things, or that something exists. A single
+      counterexample refutes a claim about all.
+    level: core
+    needs: [logical-statements]
+    aliases: [counterexample, counterexamples]
+  - id: direct-proof
+    title: Direct proof
+    summary: >-
+      A direct proof leads from what is known to what is claimed, and each step follows from those
+      before. It covers every case at once.
+    level: core
+    needs: [logical-statements, divisibility, variables]
+  - id: proof-by-contradiction
+    title: Proof by contradiction
+    summary: >-
+      Assume the opposite of what you want to show. If this leads to something impossible, the
+      assumption was false.
+    level: core
+    needs: [direct-proof, irrational-numbers]
+    aliases: [indirect-proof]
+  - id: mathematical-induction
+    title: Mathematical induction
+    summary: >-
+      Show that a claim holds for the first number, and that each number passes it on to the next. Then
+      it holds for all.
+    level: core
+    needs: [direct-proof, sigma-notation]
+    aliases: [induction, proof-by-induction]
+  - id: equivalence-relations
+    title: Counting as the same
+    summary: >-
+      An equivalence relation says which things count as the same, like times that look alike on a
+      clock. It sorts everything into separate groups.
+    level: core
+    needs: [sets, quantifiers]
+    aliases: [equivalence-classes]
+  - id: cardinality
+    title: Sizes of infinity
+    summary: >-
+      Two sets have the same size when their members can be paired off completely. There are as many
+      fractions as whole numbers, yet more reals.
+    level: core
+    needs: [sets, inverse-functions, proof-by-contradiction]
+    related: [continuum-hypothesis]
+    aliases: [countable-sets, bijection, infinity]
+
+lessons:
+  - id: the-small-word-if
+    title: The small word if
+    short: The small word if
+    goal: Read if, and, or, all and some the way a proof does.
+    teaches: [logical-statements, quantifiers]
+  - id: sorting-into-sets
+    title: Sorting things into sets
+    short: Sorting things into sets
+    goal: Put things into sets, and decide when different things count as the same.
+    teaches: [sets, equivalence-relations]
+  - id: every-number-at-once
+    title: For every number at once
+    short: For every number at once
+    goal: Follow a first proof, and see how the opposite of a truth walks into a trap.
+    teaches: [direct-proof, proof-by-contradiction]
+  - id: an-endless-row-of-dominoes
+    title: An endless row of dominoes
+    short: An endless row of dominoes
+    goal: Prove a claim for all whole numbers in two steps.
+    teaches: [mathematical-induction]
+  - id: infinity-comes-in-sizes
+    title: Infinity comes in sizes
+    short: Infinity comes in sizes
+    goal: Pair off endless sets, and meet one that is too large to list.
+    teaches: [cardinality]
+
+checkpoint:
+  id: proof-checkpoint
+  title: Convince the doubter
+  short: Checkpoint
+  goal: Find the gap in an argument, and close it with the right kind of proof.

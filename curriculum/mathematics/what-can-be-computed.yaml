@@ -1,0 +1,118 @@
+format: unit/1
+id: what-can-be-computed
+title: What computers can and can't do
+question: Is there a question that no computer can ever answer?
+summary: >-
+  Algorithms, how their work grows with the size of a problem, and a proof that some questions have no
+  algorithm at all.
+
+animal:
+  model: beaver
+  name: Beaver
+  story: >-
+    A Busy Beaver is a tiny program that works longer than any other of its size before it stops. Tibor
+    Radó showed in 1962 that no computer can find them all. The one with five states makes 47,176,870
+    steps.
+  source: bbchallenge-fifth-busy-beaver
+  where: Abstract on page 1, and Section 1.1 on page 2 (first two paragraphs and Theorem 1.1)
+  link: https://arxiv.org/pdf/2509.12337
+
+concepts:
+  - id: algorithms
+    title: Algorithms
+    summary: >-
+      An algorithm is a list of exact steps from an input to an answer. A recipe is one only if it
+      leaves nothing to taste.
+    level: foundations
+    needs: []
+    aliases: [algorithm]
+  - id: computational-complexity
+    title: How the work grows
+    summary: >-
+      What counts is how the number of steps grows with the input. By halving a sorted list, a name
+      among a million takes about twenty.
+    level: core
+    needs: [algorithms, polynomials, logarithms]
+    aliases: [big-o-notation, running-time]
+  - id: dynamic-programming
+    title: Never solving it twice
+    summary: >-
+      Split a problem into smaller ones that overlap, solve each only once, and keep the answers. This
+      can make a hopeless search quick.
+    level: core
+    needs: [computational-complexity]
+    related: [recurrence-relations]
+  - id: finite-automata
+    title: Machines with few states
+    summary: >-
+      A machine with a fixed number of states can recognise simple patterns, such as the right door
+      code. It can't count without limit.
+    level: core
+    needs: [algorithms]
+    aliases: [finite-state-machines, regular-expressions]
+  - id: turing-machines
+    title: Turing machines
+    summary: >-
+      A Turing machine reads and writes signs on an endless tape by simple rules. As far as anyone
+      knows, it can compute whatever computers can.
+    level: core
+    needs: [finite-automata]
+    aliases: [turing-machine, church-turing-thesis]
+  - id: halting-problem
+    title: The halting problem
+    summary: >-
+      No program can tell, for every program and every input, whether it will ever stop. To assume that
+      there is one leads to a contradiction.
+    level: core
+    needs: [turing-machines, proof-by-contradiction]
+    aliases: [undecidability, busy-beaver]
+  - id: p-versus-np
+    title: P versus NP
+    summary: >-
+      P holds the yes-or-no problems that can be solved quickly, NP those whose solutions can be checked
+      quickly. Nobody knows whether they are the same.
+    level: core
+    needs: [computational-complexity, hamilton-paths]
+    aliases: [np-completeness, complexity-classes]
+  - id: randomised-algorithms
+    title: Algorithms that toss coins
+    summary: >-
+      An algorithm that tosses coins can be faster or simpler than any known one without. Repeating it
+      often makes errors as unlikely as you wish.
+    level: advanced
+    needs: [computational-complexity, independent-events, expected-value]
+    related: [monte-carlo-method]
+    aliases: [probabilistic-algorithms]
+
+lessons:
+  - id: recipes-for-machines
+    title: Recipes for machines
+    short: Recipes for machines
+    goal: Judge a method by how its work grows, not by the clock.
+    teaches: [algorithms, computational-complexity]
+  - id: remember-and-reuse
+    title: Remember and reuse
+    short: Remember and reuse
+    goal: Turn a slow search into a quick one by keeping what you found.
+    teaches: [dynamic-programming]
+  - id: from-door-locks-to-computers
+    title: From door locks to computers
+    short: From door locks to computers
+    goal: Build machines from states and rules, up to one that can do what any computer can.
+    teaches: [finite-automata, turing-machines]
+  - id: will-it-ever-stop
+    title: Will it ever stop?
+    short: Will it ever stop?
+    goal: Follow the proof that one question is beyond every computer.
+    teaches: [halting-problem]
+  - id: easy-to-check-hard-to-find
+    title: Easy to check, hard to find
+    short: Easy to check, hard to find
+    goal: Meet the best known open question about computing, and see what tossing coins can do.
+    teaches: [p-versus-np, randomised-algorithms]
+
+checkpoint:
+  id: what-can-be-computed-checkpoint
+  title: Can it be done?
+  short: Checkpoint
+  goal: Sort problems into quick, slow and impossible, and say why.

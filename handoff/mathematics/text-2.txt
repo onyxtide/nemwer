@@ -1,0 +1,278 @@
+== chance
+T|Chance
+Q|How can you calculate something you can't predict?
+S|Nobody knows the next throw of a die, but the share of sixes in many throws is no mystery. What you learn on the way can change the odds.
+probability|Probability|A probability is a number from 0 to 1 that says how likely something is. With equally likely cases, divide the wanted ones by all.|probability-spaces
+independent-events|Independent events|Two events are independent when one says nothing about the other. The probability that both happen is then the product of the two.|
+conditional-probability|Conditional probability|New information can change the odds. The probability of A given B looks only at the cases in which B happens.|
+bayes-theorem|Bayes' theorem|Bayes' theorem turns a conditional probability around. When something is rare, a good test for it can still be wrong in most of its alarms.|bayesian-inference
+expected-value|Expected value|The expected value is the average of all outcomes, weighted by their probabilities. It may never come up itself, like 3.5 for a die.|
+law-of-large-numbers|The law of large numbers|Over many independent tries, the average settles near the expected value. Bad luck isn't paid back: it is swamped by all that follows.|monte-carlo-method
+L|two-dice-and-a-coin|Two dice and a coin|Two dice and a coin|Count cases to find a probability, and multiply when events don't touch each other.|probability, independent-events
+L|behind-three-doors|Behind three doors|Behind three doors|Let new information change the odds, and solve the puzzle of the car and the goats.|conditional-probability
+L|a-good-test-mostly-wrong|When a good test is mostly wrong|A good test, mostly wrong|Find out what an alarm really tells you when the thing it looks for is rare.|bayes-theorem
+L|in-the-long-run|In the long run|In the long run|Work out what a game is worth, and why luck keeps no accounts.|expected-value, law-of-large-numbers
+C|At the fair|Judge games and clues with probabilities instead of gut feeling.
+== describing-data
+T|Describing data
+Q|Can very different data have the same average?
+S|Averages, spread and pictures of data, the bell curve, and what a sample can and can't say about the whole.
+mean-and-median|Mean and median|The mean shares the total out equally, and the median is the middle value. One extreme value can move the mean far, the median hardly.|
+percentiles|Percentiles and quartiles|About 90 per cent of the values lie below the 90th percentile. Quartiles cut sorted data into four parts, and a box plot draws them.|
+standard-deviation|Standard deviation|The standard deviation measures how far values typically lie from their mean. It is the square root of the average squared distance.|variance
+histograms|Histograms|A histogram counts how many values fall into each interval, and draws the counts as bars. It shows a shape that averages hide.|probability-density
+normal-distribution|The bell curve|Amounts that add up many small influences often nearly follow the bell curve. About 68 per cent lie within one standard deviation of the mean.|central-limit-theorem
+correlation|Correlation|The correlation coefficient, from minus 1 to 1, says how closely two amounts follow a straight line. It doesn't show that one causes the other.|confounding, linear-regression
+sampling|Sampling|A fairly small random sample can describe a huge group well. A large sample that was picked in a one-sided way can mislead.|standard-error
+L|when-the-average-misleads|When the average misleads|When the average misleads|Choose between mean and median, and place one value among all the others.|mean-and-median, percentiles
+L|the-shape-of-the-data|The shape of the data|The shape of the data|Measure spread, and see the shape that a single number hides.|standard-deviation, histograms
+L|under-the-bell-curve|Under the bell curve|Under the bell curve|Tell from the bell curve how unusual a value is.|normal-distribution
+L|moving-together|Moving together|Moving together|Measure how closely two amounts move together, and see what this can't prove.|correlation
+L|a-spoonful-of-soup|A spoonful of soup|A spoonful of soup|See why stirring matters more than the size of the spoon.|sampling
+C|What the numbers hide|Look behind averages, spreads and correlations before you trust them.
+== proof
+T|How to prove something
+Q|How can you be sure of something for ever?
+S|Logic, sets, and the main ways to prove. One argument can settle endlessly many cases, and even compare one infinity with another.
+logical-statements|Statements and logic|A statement is true or false. The claim that A implies B fails only when A holds and B doesn't. It doesn't claim the reverse.|first-order-logic
+sets|Sets|A set collects things into one object. Sets can be joined, overlapped and compared, and Venn diagrams show how.|axiomatic-set-theory
+quantifiers|For all, and there exists|Many mathematical claims say something about all things, or that something exists. A single counterexample refutes a claim about all.|
+direct-proof|Direct proof|A direct proof leads from what is known to what is claimed, and each step follows from those before. It covers every case at once.|
+proof-by-contradiction|Proof by contradiction|Assume the opposite of what you want to show. If this leads to something impossible, the assumption was false.|
+mathematical-induction|Mathematical induction|Show that a claim holds for the first number, and that each number passes it on to the next. Then it holds for all.|
+equivalence-relations|Counting as the same|An equivalence relation says which things count as the same, like times that look alike on a clock. It sorts everything into separate groups.|
+cardinality|Sizes of infinity|Two sets have the same size when their members can be paired off completely. There are as many fractions as whole numbers, yet more reals.|continuum-hypothesis
+L|the-small-word-if|The small word if|The small word if|Read if, and, or, all and some the way a proof does.|logical-statements, quantifiers
+L|sorting-into-sets|Sorting things into sets|Sorting things into sets|Put things into sets, and decide when different things count as the same.|sets, equivalence-relations
+L|every-number-at-once|For every number at once|For every number at once|Follow a first proof, and see how the opposite of a truth walks into a trap.|direct-proof, proof-by-contradiction
+L|an-endless-row-of-dominoes|An endless row of dominoes|An endless row of dominoes|Prove a claim for all whole numbers in two steps.|mathematical-induction
+L|infinity-comes-in-sizes|Infinity comes in sizes|Infinity comes in sizes|Pair off endless sets, and meet one that is too large to list.|cardinality
+C|Convince the doubter|Find the gap in an argument, and close it with the right kind of proof.
+== dots-and-lines
+T|Dots and lines
+Q|What do a map, a family tree and a train network have in common?
+S|Networks of dots and lines keep only what is joined to what. That is enough to plan routes, colour maps and find where traffic gets stuck.
+networks|Networks of dots and lines|A network, which mathematicians call a graph, has dots, and lines that join some of them. Only the links count, not how it is drawn.|random-graphs
+euler-paths|Walking every line once|You can walk every line of a connected network exactly once only when at most two of its dots have an odd number of lines.|
+trees|Trees|A tree is a connected network without loops. With n dots it has n minus 1 lines, and exactly one way between any two dots.|
+shortest-paths|Shortest paths|When lines have lengths, the shortest ways from one dot to all others can be found by always settling the nearest open dot next.|
+hamilton-paths|Visiting every dot once|A path that visits every dot of a network exactly once can be very hard to find. No quick method is known that always works.|p-versus-np
+planar-graphs|Networks without crossings|A planar network can be drawn without crossings. If it is connected, dots minus lines plus regions, with the outside, is always 2.|euler-characteristic
+graph-colouring|Colouring maps and networks|Colour the dots so that joined ones differ. When no lines cross, four colours are always enough, which was proved with the help of computers.|
+network-flows|Flows through a network|The most that can flow through a network from start to goal equals the smallest capacity you must cut to separate the two.|linear-programming
+L|the-seven-bridges|The seven bridges|The seven bridges|Turn a city into dots and lines, and tell at a glance which walks are possible.|networks, euler-paths
+L|branches-and-shortcuts|Branches and shortcuts|Branches and shortcuts|Connect everything without waste, and find the shortest way like a route planner.|trees, shortest-paths
+L|visit-every-town-once|Visit every town once|Visit every town once|Meet a question that is easy to ask and very hard to answer.|hamilton-paths
+L|four-colours-are-enough|Four colours are enough|Four colours are enough|Untangle networks, and find out how few colours a map needs.|planar-graphs, graph-colouring
+L|the-narrowest-place|The narrowest place|The narrowest place|Find how much a network can carry, and what limits it.|network-flows
+C|Plan the city|Find the question about networks that is hidden in a real problem.
+== secrets-and-remainders
+T|Secrets and remainders
+Q|How can two strangers share a secret while everybody listens?
+S|Arithmetic with remainders, one of the oldest methods of calculation still in use, and how both protect messages on the internet.
+modular-arithmetic|Clock arithmetic|Calculate with remainders, as a clock does: five hours after 10 o'clock comes 3 o'clock. Adding and multiplying still follow the usual rules.|finite-fields
+euclidean-algorithm|Euclid's algorithm|To find the largest number that divides two others, replace the larger by its remainder after division by the smaller. Repeat until nothing is left.|continued-fractions
+chinese-remainder-theorem|The Chinese remainder theorem|If divisors have no common factors, the remainders for each of them fix a number completely, up to multiples of their product.|
+fermats-little-theorem|Fermat's little theorem|If p is prime, the p-th power of any whole number leaves the same remainder as the number itself when you divide by p.|
+rsa|Public keys and RSA|Anyone can lock a message with a public number, but unlocking needs its prime factors. Ordinary computers have no known quick way to find them.|
+discrete-logarithm|The discrete logarithm|In clock arithmetic, powers are quick to compute, but the exponent is hard to recover. So two people can agree on a secret in public.|
+post-quantum-cryptography|Locks for the age of quantum computers|A large quantum computer could break many locks in use today. New ones rest on other hard problems, such as finding short vectors in lattices.|lattices
+L|numbers-on-a-clock|Numbers on a clock|Numbers on a clock|Calculate with remainders, and find common factors the way Euclid did.|modular-arithmetic, euclidean-algorithm
+L|what-remainders-give-away|What remainders give away|What remainders give away|Rebuild a number from its remainders, and test whether a number could be prime.|chinese-remainder-theorem, fermats-little-theorem
+L|a-lock-anyone-can-close|A lock that anyone can close|A lock anyone can close|Follow a message through RSA, with numbers small enough for paper.|rsa
+L|a-secret-made-in-public|Agreeing on a secret in public|A secret made in public|Make a shared key while others listen, and see what quantum computers would change.|discrete-logarithm, post-quantum-cryptography
+C|The open letter|Use remainders to lock, unlock and test messages.
+== what-can-be-computed
+T|What computers can and can't do
+Q|Is there a question that no computer can ever answer?
+S|Algorithms, how their work grows with the size of a problem, and a proof that some questions have no algorithm at all.
+algorithms|Algorithms|An algorithm is a list of exact steps from an input to an answer. A recipe is one only if it leaves nothing to taste.|
+computational-complexity|How the work grows|What counts is how the number of steps grows with the input. By halving a sorted list, a name among a million takes about twenty.|
+dynamic-programming|Never solving it twice|Split a problem into smaller ones that overlap, solve each only once, and keep the answers. This can make a hopeless search quick.|recurrence-relations
+finite-automata|Machines with few states|A machine with a fixed number of states can recognise simple patterns, such as the right door code. It can't count without limit.|
+turing-machines|Turing machines|A Turing machine reads and writes signs on an endless tape by simple rules. As far as anyone knows, it can compute whatever computers can.|
+halting-problem|The halting problem|No program can tell, for every program and every input, whether it will ever stop. To assume that there is one leads to a contradiction.|incompleteness-theorems
+p-versus-np|P versus NP|P holds the yes-or-no problems that can be solved quickly, NP those whose solutions can be checked quickly. Nobody knows whether they are the same.|
+randomised-algorithms|Algorithms that toss coins|An algorithm that tosses coins can be faster or simpler than any known one without. Repeating it often makes errors as unlikely as you wish.|monte-carlo-method
+L|recipes-for-machines|Recipes for machines|Recipes for machines|Judge a method by how its work grows, not by the clock.|algorithms, computational-complexity
+L|remember-and-reuse|Remember and reuse|Remember and reuse|Turn a slow search into a quick one by keeping what you found.|dynamic-programming
+L|from-door-locks-to-computers|From door locks to computers|From door locks to computers|Build machines from states and rules, up to one that can do what any computer can.|finite-automata, turing-machines
+L|will-it-ever-stop|Will it ever stop?|Will it ever stop?|Follow the proof that one question is beyond every computer.|halting-problem
+L|easy-to-check-hard-to-find|Easy to check, hard to find|Easy to check, hard to find|Meet the best known open question about computing, and see what tossing coins can do.|p-versus-np, randomised-algorithms
+C|Can it be done?|Sort problems into quick, slow and impossible, and say why.
+== instant-speed
+T|Speed at a single moment
+Q|How fast are you going at this very moment?
+S|Limits make exact sense of coming closer and closer. With them, the derivative gives the speed of any smooth change at a single moment.
+limits|Limits|The limit is the value that a function comes as close to as you like, once its input is close enough to a point.|epsilon-delta
+continuity|Continuity|A continuous function makes no jumps: the output changes as little as you like, if the input changes little enough.|
+derivative|The derivative|The derivative is the slope of a graph at one point. It is the limit of slopes between two points that move together.|
+differentiation-rules|Rules for derivatives|Rules for sums, products, quotients and powers give derivatives without going back to limits. The derivative of a product isn't the product of the derivatives.|
+standard-derivatives|Derivatives of well-known functions|The exponential function with base e is its own derivative. The derivative of sine is cosine, with angles in radians.|
+chain-rule|The chain rule|When one change drives a second and this one a third, the rates multiply, like the gears of a bicycle.|backpropagation
+implicit-differentiation|Slopes without a formula for y|A curve given by an equation has slopes, even when you can't solve for y. Differentiate both sides, and solve for the slope.|inverse-function-theorem
+L|closer-and-closer|Closer and closer|Closer and closer|Say where a function is heading, even at a point where it has no value.|limits, continuity
+L|the-speed-of-now|The speed of now|The speed of now|Find the speed at one moment by shrinking the time between two.|derivative
+L|rules-instead-of-limits|Rules instead of limits|Rules instead of limits|Find derivatives quickly, and see where the rules come from.|differentiation-rules, standard-derivatives
+L|gears-that-turn-gears|Gears that turn gears|Gears that turn gears|Multiply rates of change, and find slopes on curves that aren't functions.|chain-rule, implicit-differentiation
+C|The speedometer|Find and read rates of change in graphs, formulas and stories.
+== using-derivatives
+T|Putting derivatives to work
+Q|How do you find the best point without trying them all?
+S|Where the slope is zero, a curve may turn. Derivatives find peaks and valleys, show how curves bend, and give quick estimates.
+extrema|Peaks and valleys of functions|At a peak or valley inside its range, a smooth function has slope zero. The ends of the range can still be higher or lower.|gradient-descent, convexity
+second-derivative|The second derivative|The second derivative says how the slope changes. Where it is positive, a graph bends upwards like a bowl, and where it is negative, downwards.|curvature
+mean-value-theorem|The mean value theorem|If you averaged 80 kilometres an hour, then at some moment your speed was exactly 80. The theorem says the same for every smooth function.|
+linear-approximation|Curves that look straight|Close to a point, a smooth curve is almost its tangent line. So the slope alone is enough to estimate small changes.|taylor-series
+lhopitals-rule|L'Hôpital's rule|When both parts of a fraction head for zero, the limit is often found from their derivatives: divide one derivative by the other instead.|
+L|peaks-and-valleys|Peaks and valleys|Peaks and valleys|Find the best value of a function, and tell a peak from a valley.|extrema, second-derivative
+L|caught-by-the-average|Caught by the average|Caught by the average|Learn what an average speed proves about a single moment.|mean-value-theorem
+L|zoom-in-until-straight|Zoom in until it is straight|Zoom in until it is straight|Replace curves by lines, to estimate values and to settle zero over zero.|linear-approximation, lhopitals-rule
+C|The best shape for a box|Use slopes to find, test and estimate the best choice.
+== adding-up-change
+T|Adding up change
+Q|How do you measure something with curved edges?
+S|The integral adds up ever more, ever thinner pieces. A great theorem says that this undoes the finding of slopes.
+integral|The integral|Cut the area under a curve into thin strips and add them up. What the sum approaches as the strips get thinner is the integral.|lebesgue-integral
+antiderivatives|Antiderivatives|An antiderivative of a function has this function as its derivative. On an interval, any two of them differ only by a constant.|
+fundamental-theorem-of-calculus|The fundamental theorem of calculus|Adding up a rate of change gives the total change. So an integral is an antiderivative's value at the end minus that at the start.|stokes-theorem
+integration-by-substitution|Integration by substitution|Substitution is the chain rule read backwards. A new variable can turn a tangled integral into one you know.|change-of-variables
+integration-by-parts|Integration by parts|Integration by parts is the product rule read backwards. It moves the derivative from one factor to the other, which can leave an easier integral.|
+volumes-by-slicing|Volumes from slices|Cut a body into thin slices, find the area of each, and let an integral add them up. This works for balls and for vases.|
+arc-length|The length of a curve|Seen close up, a smooth curve is almost straight. Pythagoras gives the length of each tiny piece, and an integral adds them.|
+improper-integrals|Areas that never end|An area that stretches on for ever can still be finite. Stop at a far point, calculate, and then let that point move away.|
+L|thin-strips|Thin strips|Thin strips|Find an area with a curved edge by cutting it into ever thinner strips.|integral
+L|the-great-shortcut|The great shortcut|The great shortcut|See why adding up and finding slopes undo each other.|antiderivatives, fundamental-theorem-of-calculus
+L|untangling-integrals|Untangling integrals|Untangling integrals|Read two rules for derivatives backwards to solve harder integrals.|integration-by-substitution, integration-by-parts
+L|slices-of-a-vase|Slices of a vase|Slices of a vase|Measure bodies and curves by adding up small pieces.|volumes-by-slicing, arc-length
+L|areas-without-end|Areas without end|Areas without end|Decide whether an endless area is finite.|improper-integrals
+C|Measure the lake|Set up the right integral for a length, an area, a volume or a total.
+== endless-sums
+T|Endless sums
+Q|Can you add up infinitely many numbers and finish?
+S|When an endless sum has a value, how to tell, and how such sums rebuild functions like sine from plain powers.
+infinite-series|Infinite series|An endless sum has a value when its partial sums settle down to one number. A half, a quarter, an eighth and so on: 1.|
+harmonic-series|The harmonic series|One, a half, a third, a quarter and so on: the terms shrink to zero, and yet their sum slowly grows beyond every bound.|
+convergence-tests|Tests for convergence|Compare a series with one you know, or look at the ratio of neighbouring terms. This can show that it settles, without telling its value.|
+power-series|Power series|A power series is like a polynomial that never ends. It converges inside some radius around its centre, possibly zero or infinite, and diverges outside.|laurent-series, generating-functions
+taylor-series|Taylor series|The derivatives of a function at one point build a power series. For sine, cosine and the exponential function, it gives the function everywhere.|
+asymptotic-expansion|Series that help without converging|Some series never settle, and yet their first few terms give very good estimates for large values. Stirling's series for factorials is one.|
+L|halfway-and-halfway-again|Halfway, and halfway again|Halfway, and halfway again|Tell an endless sum that settles from one that creeps to infinity.|infinite-series, harmonic-series
+L|does-it-settle-down|Does it settle down?|Does it settle down?|Choose a test that decides whether a series converges.|convergence-tests
+L|sine-made-of-powers|Sine made of powers|Sine made of powers|Rebuild a function from its derivatives at a single point.|power-series, taylor-series
+L|useful-without-settling|Useful, though it never settles|Useful without settling|Use the first terms of a series that diverges, and know when to stop.|asymptotic-expansion
+C|To infinity, with care|Decide what an endless sum is worth, and how many terms are enough.
+== boxes-of-numbers
+T|Boxes of numbers
+Q|How do you solve a hundred equations at once?
+S|Many linear equations fit into one box of numbers, a matrix. Clearing it row by row solves them, and one number tells whether there is exactly one solution.
+linear-systems|Systems of linear equations|Several linear equations with real numbers have one solution, none, or endlessly many, like planes that meet in a point, nowhere, or along a line.|
+gaussian-elimination|Gaussian elimination|Subtract multiples of one equation from the others until they form a staircase. Then read off the unknowns, one after the other.|
+matrices|Matrices|A matrix is a rectangle of numbers in rows and columns. Matrices of the same shape are added entry by entry.|
+matrix-multiplication|Matrix multiplication|Each entry of the product comes from a row of the first matrix and a column of the second. Swapping them usually changes the result.|
+inverse-matrix|The inverse of a matrix|The inverse of a square matrix undoes it, as one fifth undoes 5. It exists exactly when the equations always have one solution.|
+determinant|Determinants|The size of the determinant tells how a square matrix scales areas or volumes. A negative sign means a mirror flip, zero means no inverse.|
+L|a-staircase-of-equations|A staircase of equations|A staircase of equations|Solve many equations by clearing one unknown after the other.|linear-systems, gaussian-elimination
+L|rows-times-columns|Rows times columns|Rows times columns|Pack numbers into matrices, and see what their product means.|matrices, matrix-multiplication
+L|can-it-be-undone|Can it be undone?|Can it be undone?|Find the inverse of a matrix, and tell from one number whether there is one.|inverse-matrix, determinant
+C|Sparrows and swallows|Set up, solve and judge systems of linear equations.
+== stretching-space
+T|Stretching space
+Q|What can a box of numbers do to a picture?
+S|A matrix moves every point of space at once. The ideas of basis and dimension say what such moves keep, what they lose, and where they can reach.
+linear-maps|Linear maps|A linear map keeps sums and multiples, so evenly spaced straight lines usually stay so. The columns of its matrix show where unit arrows go.|
+linear-independence|Independent directions|Arrows are independent when none of them can be built from the others. Three arrows in a plane never are.|
+basis-and-dimension|Basis and dimension|A basis is a set of arrows from which every arrow can be built in exactly one way. Their number is the dimension.|
+vector-space|Vector spaces|Whatever can be added and scaled by the usual rules forms a vector space: arrows, polynomials, sounds, and the solutions of many equations.|
+kernel-and-image|Kernel, image and rank|The kernel holds all that a linear map sends to zero, the image all that it reaches. Their dimensions add up to the starting space's.|
+change-of-basis|Changing the basis|The same arrow has other components in another basis, and the same map has another matrix. What the map does stays the same.|
+tensor-product|Tensor products|The tensor product joins two spaces by pairing every direction of one with every direction of the other. Dimensions multiply instead of adding up.|
+L|what-a-matrix-does-to-a-grid|What a matrix does to a grid|What a matrix does to a grid|See a matrix stretch, turn and slant a picture, and read this from its columns.|linear-maps
+L|how-many-directions|How many directions are there?|How many directions?|Find as few arrows as possible that build all the others.|linear-independence, basis-and-dimension
+L|sounds-are-vectors-too|Sounds are vectors too|Sounds are vectors too|Recognise vector spaces in places without arrows.|vector-space
+L|what-gets-lost|What gets lost|What gets lost|Count what a map squeezes to nothing, and describe the same map in another basis.|kernel-and-image, change-of-basis
+L|every-one-with-every-other|Every direction with every other|Every one with every other|Combine two spaces into one, as quantum theory does for two particles.|tensor-product
+C|The shadow play|Explain what a linear map keeps, loses and reaches.
+== directions-that-stay
+T|Directions that stay
+Q|What stays the same when everything is stretched and turned?
+S|Some directions survive a linear map and are only stretched. They tell what happens when the map is applied again and again.
+eigenvalues|Eigenvalues and eigenvectors|An eigenvector stays on its own line under a matrix and is only scaled. The factor is its eigenvalue, which can be negative or complex.|
+diagonalisation|Diagonalisation|In a basis of eigenvectors, a matrix only scales along each axis, so all other entries are zero. Not every matrix has such a basis.|
+matrix-powers|A matrix again and again|Apply a matrix many times, and its eigenvalue of largest size usually takes over. So models of animal numbers often settle into steady age groups.|
+markov-chains|Markov chains|In a Markov chain, the next state depends only on the present one. In the long run, the chances often forget where it started.|markov-chain-monte-carlo
+perron-frobenius-theorem|Why positive matrices settle|A square matrix of positive numbers has a positive eigenvalue larger in size than all others. Its positive eigenvector can, for example, rank web pages.|
+jordan-normal-form|Jordan normal form|Over the complex numbers, every square matrix is almost diagonal in a good basis. What remains is a few ones just beside the diagonal.|
+L|the-arrow-that-keeps-its-way|The arrow that keeps its way|The arrow that keeps its way|Find the directions that a matrix only stretches.|eigenvalues
+L|again-and-again|The same step, again and again|Again and again|Predict what a matrix does after a hundred steps.|diagonalisation, matrix-powers
+L|where-will-it-end-up|Where will it end up?|Where will it end up?|Follow chances from state to state until they settle.|markov-chains, perron-frobenius-theorem
+L|when-eigenvectors-run-out|When eigenvectors run out|When eigenvectors run out|Bring a matrix that can't be made diagonal as close to it as possible.|jordan-normal-form
+C|The forest in fifty years|Use eigenvalues to see where repeated steps lead.
+== right-angles
+T|The power of right angles
+Q|What is the best answer when there is no exact one?
+S|Lengths and right angles make sense in any number of dimensions. They find the nearest answer, and show what matters most in a large table.
+inner-product|Inner products|An inner product gives a vector space lengths and angles. Then even two functions can stand at right angles to each other.|hilbert-space
+orthonormal-basis|Axes at right angles|When the arrows of a basis have length 1 and stand at right angles, each component is one inner product. Every basis can become one.|
+least-squares|Least squares|When equations have no exact solution, take the nearest point within reach. A right angle finds it, and makes the sum of squared errors smallest.|linear-regression
+unitary-matrix|Orthogonal and unitary matrices|These matrices keep all lengths and angles, like turns and mirror flips. To invert one, swap rows and columns, and conjugate if it is complex.|rotations-in-space
+hermitian-matrix|Symmetric and Hermitian matrices|A matrix that equals its own conjugate transpose has only real eigenvalues. Its eigenvectors can be chosen at right angles to each other.|spectral-theory
+quadratic-forms|Bowls, domes and saddles|A quadratic form adds up squares and products of variables. The signs of its eigenvalues tell whether its graph is a bowl, dome or saddle.|
+singular-value-decomposition|Singular values|Every real matrix is a turn or flip, a stretch along axes, and another turn or flip. Keeping the largest stretches gives a good summary.|
+principal-component-analysis|Principal components|Turn the axes of a cloud of data so that the first catches as much spread as possible. Sometimes a few axes tell almost everything.|
+L|right-angles-everywhere|Right angles everywhere|Right angles everywhere|Measure lengths and angles in spaces that nobody can draw.|inner-product, orthonormal-basis
+L|the-closest-you-can-get|The closest you can get|The closest you can get|Find the best answer when equations contradict each other.|least-squares
+L|turns-mirrors-and-bowls|Turns, mirrors and bowls|Turns, mirrors and bowls|Recognise matrices that keep all lengths, and those that stretch along right angles.|unitary-matrix, hermitian-matrix, quadratic-forms
+L|what-matters-most|What matters most|What matters most|Squeeze a picture or a table of data down to its main parts.|singular-value-decomposition, principal-component-analysis
+C|Finding the signal|Use right angles to fit, compress and understand data.
+== chance-in-numbers
+T|Chance in numbers
+Q|Why does the same curve appear everywhere?
+S|Numbers that depend on chance, the patterns they follow, and why the sum of many of them ends up under the bell curve.
+random-variables|Random variables|A random variable gives each outcome a number. Its distribution says how likely each value or range of values is.|
+variance|Variance|The variance is the expected squared distance from the expected value. For independent variables, variances add up, while standard deviations don't.|
+binomial-distribution|The binomial distribution|How many successes come from n independent tries with the same chance? The binomial distribution gives the probability of each number.|
+poisson-distribution|The Poisson distribution|When events happen independently at a steady rate, the number in a given time follows the Poisson distribution. Its variance equals its mean.|poisson-process
+probability-density|Probability density|Where any value in a range is possible, a single one has probability zero. Areas under the density curve give the probabilities of ranges.|
+exponential-distribution|Waiting without memory|When events come independently at a steady rate, the waiting time is exponential. However long you have waited, the expected wait stays the same.|survival-analysis
+joint-distribution|Two random amounts together|A joint distribution gives the probabilities of pairs of values. The covariance tells whether the two amounts tend to rise and fall together.|mutual-information
+central-limit-theorem|The central limit theorem|Add up many independent random amounts of the same kind and with finite variance. The sum nearly follows a bell curve, whatever their own shape.|
+L|when-chance-becomes-a-number|When chance becomes a number|When chance becomes a number|Describe a random number by its distribution, its centre and its spread.|random-variables, variance
+L|how-many-times|How many times will it happen?|How many times?|Choose a model for counts, from coin tosses to rare events.|binomial-distribution, poisson-distribution
+L|how-long-until-the-next|How long until the next one?|How long until the next one?|Find probabilities for times and lengths, and meet waiting that has no memory.|probability-density, exponential-distribution
+L|two-at-a-time|Two at a time|Two at a time|Describe two random numbers that may depend on each other.|joint-distribution
+L|why-the-bell-appears|Why the bell appears|Why the bell appears|Add up random numbers until the bell curve shows itself.|central-limit-theorem
+C|Random typing|Pick the right distribution for a story, and calculate with it.
+== from-sample-to-world
+T|From a sample to the world
+Q|How do you count fish that you can't see?
+S|What a sample says about everything it was taken from, how sure you can be, and which explanation fits the data best.
+standard-error|The standard error|Another sample would give another average. The standard error says how much such averages vary. It shrinks with the square root of the sample size.|
+confidence-intervals|Confidence intervals|A method with 95 per cent confidence gives intervals that hold the true value in about 95 of 100 studies. It doesn't say which studies.|
+bootstrap|The bootstrap|Draw new samples from your own sample, putting each value back, and watch how much the result varies. This estimates its error without a formula.|
+maximum-likelihood|Maximum likelihood|Choose the value under which the data you saw would be most probable. That isn't the same as the most probable value.|
+bayesian-inference|Bayesian inference|Say how probable each value was before, multiply by how well it explains the data, and rescale. That is how probable each value is now.|
+fisher-information|How much data can tell|The sharper the peak of the likelihood, the more the data tell. Under mild conditions, this sets a limit that no unbiased estimate can beat.|
+L|another-sample-another-answer|Another sample, another answer|Another sample|Say how sure an estimate is, and read an interval correctly.|standard-error, confidence-intervals
+L|pulled-up-by-your-bootstraps|Pulled up by your bootstraps|Pulled up by your bootstraps|Measure uncertainty with nothing but your own sample and a computer.|bootstrap
+L|the-least-surprising-value|The least surprising value|The least surprising value|Estimate an unknown number, and see how much the data can tell about it.|maximum-likelihood, fisher-information
+L|before-and-after-the-evidence|Before and after the evidence|Before and after evidence|Combine what was known before with what has been seen.|bayesian-inference
+C|The fish in the lake|Estimate a total from marked fish, and say how sure you are.
+== is-it-chance
+T|Is it only chance?
+Q|How do you tell a real effect from luck?
+S|Tests ask how surprising the data would be if nothing were going on. This unit shows what they can say, and how they are misused.
+hypothesis-tests|Hypothesis tests|A p-value is the probability of data at least as extreme as yours if there were no effect. It isn't the probability of no effect.|
+statistical-power|Power|Power is the probability that a study notices an effect of a given size. Small studies often miss effects that are really there.|
+t-test|The t-test|The t-test compares averages when the spread must be estimated from the same data. With few data, this doubt makes a large difference less surprising.|
+chi-squared-test|The chi-squared test|The chi-squared test adds up how far counts lie from expected ones. It can check whether a die is fair, or two traits are linked.|
+analysis-of-variance|Analysis of variance|To compare several groups at once, weigh the spread between their averages against the spread within the groups.|
+multiple-comparisons|Testing too many things|Test twenty effects that don't exist at the 5 per cent level, and on average one looks real. So studies must report all their tests.|
+randomised-experiments|Randomised experiments|When chance decides who gets what, all other differences even out on average. A difference beyond luck then points to a cause.|causal-inference
+meta-analysis|Putting studies together|Combining all studies of a question, with more weight for the more precise ones, gives a sharper answer. Studies that nobody published can bend it.|
+L|the-lady-tasting-tea|The lady tasting tea|The lady tasting tea|Ask how surprising a result would be by luck alone, and what a study can miss.|hypothesis-tests, statistical-power
+L|are-these-groups-different|Are these groups different?|Are these groups different?|Compare two averages or more against the noise inside each group.|t-test, analysis-of-variance
+L|is-this-die-fair|Is this die fair?|Is this die fair?|Test counts against what chance alone would give.|chi-squared-test
+L|look-often-enough|Look often enough|Look often enough|See how luck turns into findings when many questions are asked at once.|multiple-comparisons
+L|let-the-coin-decide|Let the coin decide|Let the coin decide|Learn why chance makes the fairest groups, and how many studies become one answer.|randomised-experiments, meta-analysis
+C|The groundhog on trial|Judge a claim by its data, by its design, and by what was left out.

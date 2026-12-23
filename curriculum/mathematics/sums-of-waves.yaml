@@ -1,0 +1,117 @@
+format: unit/1
+id: sums-of-waves
+title: Sums of waves
+question: What is a sound made of?
+summary: >-
+  Almost any signal can be written as a sum of pure waves. This view runs through music, pictures and
+  quantum theory.
+
+animal:
+  model: chaffinch
+  name: Chaffinch
+  story: >-
+    The chaffinch's song was long written down as chip-chip-chip-chwee-chwee-tissi-chooeeo. In the early
+    1950s scientists turned a wartime code-breaking machine, the sound spectrograph, into a tool that
+    sorts birdsong into its frequencies and draws them.
+  source: bruyninckx-sound-diagrams-field-recording
+  where: >-
+    First paragraph (the nonsense syllables), and the paragraph that begins "Such recording practices"
+    (the sound spectrograph)
+  link: https://www.mpiwg-berlin.mpg.de/content/scientific-scores-and-musical-ears-sound-diagrams-field-recording-0
+
+concepts:
+  - id: fourier-series
+    title: Fourier series
+    summary: >-
+      Most functions that repeat can be built from sine and cosine waves whose frequencies are multiples
+      of one. Integrals tell how much each contributes.
+    level: core
+    needs: [sine-waves, integral, infinite-series, inner-product]
+  - id: fourier-transform
+    title: The Fourier transform
+    summary: >-
+      A function that never repeats needs a whole range of frequencies. The transform tells how much of
+      each it holds, and a similar formula returns.
+    level: core
+    needs: [fourier-series, complex-exponential, improper-integrals]
+    aliases: [fourier-transforms]
+  - id: delta-function
+    title: The delta function
+    summary: >-
+      Think of an endlessly thin spike with area 1. It picks out a function's value at one point, but
+      strictly speaking it isn't a function.
+    level: core
+    needs: [integral]
+    aliases: [dirac-delta]
+  - id: convolution
+    title: Convolution
+    summary: >-
+      Convolution mixes each value with its neighbours, like a blur in a photo or an echo in a hall. The
+      Fourier transform makes it multiplication.
+    level: core
+    needs: [delta-function, fourier-transform]
+  - id: discrete-fourier-transform
+    title: Fourier for lists of numbers
+    summary: >-
+      A matrix finds the frequencies in a list of n samples. The fast Fourier transform needs about n
+      log n steps instead of n squared.
+    level: core
+    needs: [fourier-transform, roots-of-unity, matrix-multiplication]
+    aliases: [fast-fourier-transform]
+  - id: sampling-theorem
+    title: The sampling theorem
+    summary: >-
+      If a signal has no frequency above some limit, samples at more than twice this rate hold all of
+      it. Slower sampling creates false tones.
+    level: core
+    needs: [convolution]
+    aliases: [nyquist-frequency, aliasing]
+  - id: time-frequency-uncertainty
+    title: When, or how high?
+    summary: >-
+      A short sound has no sharp pitch. The spread in time multiplied by the spread in frequency can't
+      fall below a fixed bound.
+    level: advanced
+    needs: [fourier-transform, gaussian-integral, variance]
+    aliases: [bandwidth-theorem, spectrogram]
+  - id: wavelets
+    title: Wavelets
+    summary: >-
+      Wavelets are short waves that are shifted and stretched. They show which frequencies occur when,
+      with the finest timing for the high ones.
+    level: advanced
+    needs: [time-frequency-uncertainty, orthonormal-basis]
+    aliases: [wavelet-transform]
+
+lessons:
+  - id: chords-of-pure-tones
+    title: Chords of pure tones
+    short: Chords of pure tones
+    goal: Build square and jagged waves from smooth ones.
+    teaches: [fourier-series]
+  - id: all-frequencies-at-once
+    title: All frequencies at once
+    short: All frequencies at once
+    goal: Take a signal apart into frequencies, and see what a single spike is made of.
+    teaches: [fourier-transform, delta-function]
+  - id: blurs-and-echoes
+    title: Blurs and echoes
+    short: Blurs and echoes
+    goal: Describe blurs and echoes with one idea, and see how to undo them.
+    teaches: [convolution]
+  - id: music-as-a-list-of-numbers
+    title: Music as a list of numbers
+    short: Music as a list of numbers
+    goal: Find out how often to sample a sound, and how a computer hears its pitch.
+    teaches: [discrete-fourier-transform, sampling-theorem]
+  - id: when-or-how-high
+    title: When, or how high?
+    short: When, or how high?
+    goal: See why nobody can know both exactly, and how wavelets share the doubt well.
+    teaches: [time-frequency-uncertainty, wavelets]
+
+checkpoint:
+  id: sums-of-waves-checkpoint
+  title: The song in the file
+  short: Checkpoint
+  goal: Read, sample, blur and rebuild a sound.

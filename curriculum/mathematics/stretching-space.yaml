@@ -1,0 +1,108 @@
+format: unit/1
+id: stretching-space
+title: Stretching space
+question: What can a box of numbers do to a picture?
+summary: >-
+  A matrix moves every point of space at once. The ideas of basis and dimension say what such moves keep,
+  what they lose, and where they can reach.
+
+animal:
+  model: hatchetfish
+  name: Hatchetfish
+  story: >-
+    In 1917 D'Arcy Thompson put a hatchetfish on a square grid, then slanted the grid to 70 degrees. This
+    simple shear gave a very good picture of a related fish, as far as his small drawing could show.
+  source: thompson-growth-and-form
+  where: Chapter XVII, pages 748 and 749, Figs. 373 and 374
+  link: https://www.gutenberg.org/cache/epub/55264/pg55264-images.html#p748
+
+concepts:
+  - id: linear-maps
+    title: Linear maps
+    summary: >-
+      A linear map keeps sums and multiples, so evenly spaced straight lines usually stay so. The
+      columns of its matrix show where unit arrows go.
+    level: core
+    needs: [matrix-multiplication]
+    aliases: [linear-transformations, linear-map]
+  - id: linear-independence
+    title: Independent directions
+    summary: >-
+      Arrows are independent when none of them can be built from the others. Three arrows in a plane
+      never are.
+    level: core
+    needs: [gaussian-elimination]
+    aliases: [span, linear-combinations]
+  - id: basis-and-dimension
+    title: Basis and dimension
+    summary: >-
+      A basis is a set of arrows from which every arrow can be built in exactly one way. Their number is
+      the dimension.
+    level: core
+    needs: [linear-independence]
+    aliases: [basis, dimension]
+  - id: vector-space
+    title: Vector spaces
+    summary: >-
+      Whatever can be added and scaled by the usual rules forms a vector space: arrows, polynomials,
+      sounds, and the solutions of many equations.
+    level: core
+    needs: [basis-and-dimension]
+    aliases: [vector-spaces, subspaces]
+  - id: kernel-and-image
+    title: Kernel, image and rank
+    summary: >-
+      The kernel holds all that a linear map sends to zero, the image all that it reaches. Their
+      dimensions add up to the starting space's.
+    level: core
+    needs: [linear-maps, basis-and-dimension]
+    aliases: [rank, null-space]
+  - id: change-of-basis
+    title: Changing the basis
+    summary: >-
+      The same arrow has other components in another basis, and the same map has another matrix. What
+      the map does stays the same.
+    level: core
+    needs: [linear-maps, basis-and-dimension, inverse-matrix]
+    aliases: [similar-matrices]
+  - id: tensor-product
+    title: Tensor products
+    summary: >-
+      The tensor product joins two spaces by pairing every direction of one with every direction of the
+      other. Dimensions multiply instead of adding up.
+    level: core
+    needs: [vector-space, matrix-multiplication]
+    aliases: [kronecker-product]
+
+lessons:
+  - id: what-a-matrix-does-to-a-grid
+    title: What a matrix does to a grid
+    short: What a matrix does to a grid
+    goal: See a matrix stretch, turn and slant a picture, and read this from its columns.
+    teaches: [linear-maps]
+  - id: how-many-directions
+    title: How many directions are there?
+    short: How many directions?
+    goal: Find as few arrows as possible that build all the others.
+    teaches: [linear-independence, basis-and-dimension]
+  - id: sounds-are-vectors-too
+    title: Sounds are vectors too
+    short: Sounds are vectors too
+    goal: Recognise vector spaces in places without arrows.
+    teaches: [vector-space]
+  - id: what-gets-lost
+    title: What gets lost
+    short: What gets lost
+    goal: Count what a map squeezes to nothing, and describe the same map in another basis.
+    teaches: [kernel-and-image, change-of-basis]
+  - id: every-one-with-every-other
+    title: Every direction with every other
+    short: Every one with every other
+    goal: Combine two spaces into one, as quantum theory does for two particles.
+    teaches: [tensor-product]
+
+checkpoint:
+  id: stretching-space-checkpoint
+  title: The shadow play
+  short: Checkpoint
+  goal: Explain what a linear map keeps, loses and reaches.

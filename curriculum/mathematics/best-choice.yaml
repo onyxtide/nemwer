@@ -1,0 +1,94 @@
+format: unit/1
+id: best-choice
+title: The best choice
+question: What is the best you can do with what you have?
+summary: >-
+  How to find the best plan, path or shape when there are limits. Some problems are friendly, and others
+  have to be felt out step by step.
+
+concepts:
+  - id: linear-programming
+    title: Linear programming
+    summary: >-
+      When the goal and all limits are linear, a best plan can usually be found at a corner. One method
+      walks from corner to corner.
+    level: core
+    needs: [inequalities, linear-systems]
+    aliases: [simplex-method]
+  - id: convexity
+    title: Convexity
+    summary: >-
+      A line between two points of a convex curve never dips below the curve. So a valley in a convex
+      landscape is always the deepest.
+    level: core
+    needs: [hessian, expected-value]
+    aliases: [convex-functions, convex-sets, jensens-inequality]
+  - id: gradient-descent
+    title: Gradient descent
+    summary: >-
+      Take small steps in the direction that leads down most steeply. Many learning machines are trained
+      by a version of this.
+    level: core
+    needs: [gradient, extrema]
+    aliases: [stochastic-gradient-descent]
+  - id: optimisation-duality
+    title: Duality and hidden prices
+    summary: >-
+      Every linear plan has a mirror problem with the same best value. Its unknowns say what one more
+      unit of each resource would be worth.
+    level: core
+    needs: [linear-programming, lagrange-multipliers]
+    related: [zero-sum-games]
+    aliases: [shadow-prices]
+  - id: calculus-of-variations
+    title: Calculus of variations
+    summary: >-
+      Here the unknown is a whole curve, such as the fastest slide between two points. The best one has
+      to obey a differential equation.
+    level: core
+    needs: [integration-by-parts, partial-derivative, arc-length, differential-equation]
+    aliases: [euler-lagrange-equation, brachistochrone]
+  - id: optimal-control
+    title: Optimal control
+    summary: >-
+      Steer a system from moment to moment so that the whole trip costs least. From any point on the
+      best way, the rest is best.
+    level: advanced
+    needs: [calculus-of-variations, dynamic-programming, systems-of-differential-equations]
+    aliases: [bellman-equation, pontryagins-principle]
+  - id: optimal-transport
+    title: Optimal transport
+    summary: >-
+      What is the cheapest way to turn one heap of sand into another? The cost serves as a distance
+      between distributions.
+    level: advanced
+    needs: [optimisation-duality, joint-distribution]
+    aliases: [wasserstein-distance, earth-movers-distance]
+
+lessons:
+  - id: the-best-corner
+    title: The best corner
+    short: The best corner
+    goal: Plan with limited resources, and find out what each of them is worth.
+    teaches: [linear-programming, optimisation-duality]
+  - id: downhill-in-the-fog
+    title: Downhill in the fog
+    short: Downhill in the fog
+    goal: Look for the lowest point by feeling the slope, and learn when it can be trusted.
+    teaches: [convexity, gradient-descent]
+  - id: the-fastest-slide
+    title: The fastest slide
+    short: The fastest slide
+    goal: Search among all curves for the best one.
+    teaches: [calculus-of-variations]
+  - id: steering-and-moving
+    title: Steering and moving
+    short: Steering and moving
+    goal: Choose the best action at every moment, and the cheapest way to move a heap.
+    teaches: [optimal-control, optimal-transport]
+
+checkpoint:
+  id: best-choice-checkpoint
+  title: The best menu
+  short: Checkpoint
+  goal: Recognise what kind of best is wanted, and which method finds it.

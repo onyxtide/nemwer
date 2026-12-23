@@ -1,0 +1,111 @@
+format: unit/1
+id: hills-and-valleys
+title: Hills and valleys
+question: Which way is straight up the hill?
+summary: >-
+  Functions of two or more variables are landscapes. Calculus finds their slopes, peaks and passes, and the
+  volume beneath them.
+
+animal:
+  model: ibex
+  name: Alpine ibex
+  story: >-
+    To lick salt, Alpine ibex climb Italian dam walls that rise at least 123 centimetres for each metre
+    across. Two researchers filmed 54 of them: going up, they zigzagged along paths that rose only 37
+    centimetres on average.
+  source: biancardi-ibex-gradient-limits
+  where: Abstract; "Field work" (page 2) and "Gradients" (page 3) of the PDF file
+  link: https://air.unimi.it/bitstream/2434/494509/2/11504_Biancardi_C_ibex.pdf
+
+concepts:
+  - id: functions-of-several-variables
+    title: Functions of several variables
+    summary: >-
+      A function of two variables is a landscape above a map. Contour lines join points of equal height,
+      and crowd together where it is steep.
+    level: core
+    needs: [functions]
+    aliases: [contour-lines, level-curves]
+  - id: partial-derivative
+    title: Partial derivatives
+    summary: >-
+      Change one variable and hold the others still. The partial derivative is the slope in this one
+      direction.
+    level: core
+    needs: [functions-of-several-variables, differentiation-rules]
+    aliases: [partial-derivatives]
+  - id: gradient
+    title: The gradient
+    summary: >-
+      The gradient collects the partial derivatives in one arrow. It points the steepest way up, at
+      right angles to the contour line.
+    level: core
+    needs: [partial-derivative, dot-product, chain-rule]
+    aliases: [directional-derivative]
+  - id: hessian
+    title: Second derivatives in a matrix
+    summary: >-
+      Where the gradient is zero, the matrix of second derivatives usually tells whether you stand on a
+      peak, in a valley or on a pass.
+    level: core
+    needs: [partial-derivative, second-derivative, quadratic-forms]
+    aliases: [saddle-points]
+  - id: lagrange-multipliers
+    title: Lagrange multipliers
+    summary: >-
+      At the highest point of a smooth path over a hill, path and contour line usually touch. Their
+      gradients are then parallel, which gives equations.
+    level: core
+    needs: [gradient, extrema]
+    aliases: [constrained-optimisation]
+  - id: multiple-integrals
+    title: Integrals over areas and bodies
+    summary: >-
+      Add up thin columns over a region, first in one direction, then in the other. Except for wild
+      functions, the order makes no difference.
+    level: core
+    needs: [functions-of-several-variables, volumes-by-slicing]
+    aliases: [double-integrals]
+  - id: change-of-variables
+    title: Changing the coordinates
+    summary: >-
+      New coordinates, such as those of circles and spheres, can make a problem much easier. A
+      determinant corrects how large each small piece has become.
+    level: core
+    needs: [multiple-integrals, partial-derivative, determinant, polar-coordinates]
+    aliases: [jacobian, spherical-coordinates, cylindrical-coordinates]
+  - id: gaussian-integral
+    title: The area under the bell curve
+    summary: >-
+      The whole area under the curve e to the minus x squared is the square root of pi. Going round in
+      circles proves it.
+    level: core
+    needs: [change-of-variables, improper-integrals, normal-distribution]
+
+lessons:
+  - id: reading-a-landscape
+    title: Reading a landscape
+    short: Reading a landscape
+    goal: Read contour lines, and measure a slope in one direction at a time.
+    teaches: [functions-of-several-variables, partial-derivative]
+  - id: the-steepest-way-up
+    title: The steepest way up
+    short: The steepest way up
+    goal: Find the way up, and tell peaks from valleys and passes.
+    teaches: [gradient, hessian]
+  - id: the-best-point-on-a-path
+    title: The highest point of the path
+    short: The best point on a path
+    goal: Find the best choice when you aren't free to choose everything.
+    teaches: [lagrange-multipliers]
+  - id: the-volume-under-a-hill
+    title: The volume under a hill
+    short: The volume under a hill
+    goal: Add up columns, switch to circles, and solve a famous integral.
+    teaches: [multiple-integrals, change-of-variables, gaussian-integral]
+
+checkpoint:
+  id: hills-and-valleys-checkpoint
+  title: The mountain tour
+  short: Checkpoint
+  goal: Combine slopes, contour lines and volumes on one landscape.
