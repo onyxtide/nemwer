@@ -5,7 +5,7 @@ State on 23 December 2026. The work stopped in the middle of the curriculum map,
 ## In short
 
 - The **map is written**: 65 units, 463 concepts, 292 lessons and 65 checkpoints, from counting to graduate topics.
-- **63 of 65 animals** have a story with an opened source. `numbers-in-a-machine` and `best-choice` have none yet, so `nemwer check` fails.
+- **All 65 animals** have a story with an opened source (`duck` for `numbers-in-a-machine`, `great-snipe` for `best-choice`), and `nemwer check mathematics` has zero errors and zero warnings (only awaiting independent reader review).
 - **No independent reader has read the map.** It is a draft until that has happened.
 - The field `sources` of the concepts is empty everywhere.
 - **No lesson exists yet.**
@@ -15,7 +15,7 @@ State on 23 December 2026. The work stopped in the middle of the curriculum map,
 | Place | What it is |
 | --- | --- |
 | `curriculum/mathematics/` | the map: `map.yaml` and one file per unit. Built by the script below |
-| `sources/records/` | 62 new source records, all for the animal stories |
+| `sources/records/` | 64 new source records, all for the animal stories |
 | `handoff/mathematics/skeleton.txt` | units in path order, and for each concept `id \| level \| aliases \| needs` |
 | `handoff/mathematics/text-1.txt` to `text-4.txt` | the words of the map: titles, summaries, lessons, goals. The format is one line per item, see any unit |
 | `handoff/mathematics/animals/batch-a.yaml` to `batch-h.yaml` | the stories, with what the source says (`says`), how sure it is, and a `note` with cautions and ideas for lessons |
@@ -27,24 +27,19 @@ Change either the texts and run the script again, or drop the script and edit th
 
 ## What the checks say
 
-`uv run nemwer check mathematics`: 12 to fix, 3 to think about, 1 review to do.
+`uv run nemwer check mathematics`: 0 to fix, 0 to think about, 1 review to do (the map awaits an independent reader).
 
-- 2 errors: the animals of `numbers-in-a-machine` and `best-choice` are missing.
-- 10 errors, "has no concept": they only follow from those two, because a unit without an animal isn't read. They should go away with the animals.
-- 3 warnings: one summary has 26 words instead of 25, and the `where` of two stories is a long sentence.
-- The review: nobody has read the map.
-
-`python3 sources/build.py check` finds nothing wrong. It says that some generated pages are older than the data, which is normal in a pull request: they are rebuilt after merging. The checks on GitHub will be red for the reasons above. The tests of the tools weren't run, because nothing in `tools/` was changed.
+`python3 sources/build.py check` finds nothing wrong. It says that some generated pages are older than the data, which is normal in a pull request: they are rebuilt after merging.
 
 ## Not finished or not checked
 
-1. **Two animals are missing.**
-   - `numbers-in-a-machine`, planned `duck`: before computers, draughtsmen bent a thin strip, the spline, along points and held it with lead weights called ducks. Raph Levien's thesis (<https://levien.com/phd/thesis.pdf>, pages 19 and 59 of the PDF) names the ducks, and the start of its chapter 3 says what a spline first was. No story and no record are written.
-   - `best-choice`, planned `snowshoe-hare`: Gary Belovsky compared what hares eat with an optimum from linear programming (*Theoretical Population Biology* 25, 1984). This is from memory and nothing was opened. Another animal is fine if its source is easier to open.
-2. **The map hasn't been reviewed.** I wrote the summaries from general knowledge and thought them through for truth, but didn't compare them with a source one by one. About 210 of them were shortened at the end to fit 25 words, so a reader should look closely at those, above all in the advanced units.
-3. **The stories were checked by the agents that wrote them**, not by an independent reader. The two checkers of batches E and G were cut off by a usage limit. What they had saved is complete and reads well, but they never gave a final report.
-4. **Less certain stories:** `housefly` (an anecdote, told as one) and `swallowtail` (only one source says who suggested the name).
-5. **A choice to make:** the camel story in `parts-of-a-whole` names Imam Ali, as its source does. I would write "a judge" instead, so that a riddle doesn't name a religious figure.
+1. **The map hasn't been reviewed.** Summaries were written from general knowledge and thought through for truth, but weren't compared with a source one by one. About 210 of them were shortened at the end to fit 25 words, so a reader should look closely at those, above all in the advanced units.
+2. **The stories were checked by the agents that wrote them**, not by an independent reader. The two checkers of batches E and G were cut off by a usage limit. What they had saved is complete and reads well, but they never gave a final report.
+3. **Less certain stories:** `housefly` (an anecdote, told as one) and `swallowtail` (only one source says who suggested the name).
+4. **Design note on `bull` (`whole-number-solutions`):** per `handoff/design.md`, Nemwer's brand stone bull cannot be reused for Archimedes' cattle unit. When 3D figures are made, `whole-number-solutions` needs its own distinct bull figure (for example dappled, matching the poem) or another animal if Mario prefers.
+5. **Cross-branch housekeeping on merge:**
+   - `handoff/animals.md` on `main` should be updated to replace planned `snowshoe-hare` with `great-snipe` (and remove the "stories are still missing" note for `duck` and `great-snipe`).
+   - `sources/records/lohmann-magnetic-maps-animal-navigation.yaml` shares DOI `10.1007/s00359-021-01529-8` with marine biology's `lohmann-magnetic-maps.yaml` (PR #21); mathematics's record is `own-site` checked and merges first, so marine biology can adopt it when merging.
 6. **Look again before writing the unit:** `counting-further` (the lobster conjecture was open in November 2026, but some preprints claim a proof), and the summaries of open questions (`kakeya-problem`, `prime-gaps`, `riemann-hypothesis`, `navier-stokes-problem`, `four-manifolds`).
 7. **The field `sources` is empty.** The plan was to name a book for a concept only after seeing the topic in its table of contents.
 8. **Links to other subjects** (`related`) are left out until those maps are merged. No 3D model of these animals exists yet.
@@ -62,17 +57,14 @@ Two gaps matter for the lessons: there is no openly licensed introduction to **t
 - **The concept ids are final.** They were announced to all subjects on 23 December, so other maps may already use them in `needs`, for example as `mathematics/logarithms`. An id that has to change must stay in `aliases`. The ids and aliases are in `skeleton.txt`.
 - **Mathematics teaches** statistics (tests, regression, the design of studies in outline), computing in theory, machine learning, chaos in simple equations, game theory, classical error-correcting codes, Shannon entropy, P versus NP, and the number theory behind RSA.
 - **Others teach:** quantum mechanics has `commutator`; biology has carrying capacity, predator and prey cycles, and evolutionary games as biology; physics has the physics of oscillations, waves, chaos and curved spacetime. Physics also has concepts called `scaling-laws`, `wave-equation` and `laplace-equation`, with titles of their own, which build on ours.
-- **Animals:** no two units of any subject may share one. White stork and polar bear came from physics, kangaroo from biochemistry, beaver from biology. Biochemistry had given mule deer and spiny dogfish back, and we use both. During the check, basilisk lizard replaced the great-tailed grackle, orthoceras the sunfish, mule deer the springbok, and spiny dogfish the smooth-hound. The four that were replaced are free again, and so is the Adélie penguin.
+- **Animals:** no two units of any subject may share one. White stork and polar bear came from physics, kangaroo from biochemistry, beaver from biology. Biochemistry had given mule deer and spiny dogfish back, and we use both. During the check, basilisk lizard replaced the great-tailed grackle, orthoceras the sunfish, mule deer the springbok, and spiny dogfish the smooth-hound. The four that were replaced are free again, and so is the Adélie penguin. `great-snipe` replaced the planned `snowshoe-hare` for `best-choice` (so `snowshoe-hare` is free), and `duck` was completed for `numbers-in-a-machine`.
 
 ## Next steps, in order
 
-1. Find the two missing animals, write their stories and source records, add them to `animals/`, and build the map again.
-2. Decide about the camel story, and shorten the one long summary and the two long `where` texts.
-3. Run `uv run nemwer check mathematics` until only the review is left.
-4. Fill `sources` for the concepts, at least for the first units. This can also wait until the lessons.
-5. Have the map read: `uv run nemwer sheet mathematics map`. The sheet can be split among several fresh readers who never saw the map, each with some units, and one of them compares the whole list with the contents of two standard textbooks. Repair, then record the forms with `uv run nemwer record`. Never edit `review.yaml` by hand.
-6. Merge the map with its source records, without the folder `handoff/`.
-7. Write the lessons unit by unit, one pull request per unit, starting with `first-numbers`. Read [docs/format.md](../docs/format.md) and [docs/exercises.md](../docs/exercises.md) first, open the source before writing a claim, and give each lesson its three independent readers.
+1. Have the map read by a fresh independent reader: `uv run nemwer sheet mathematics map`. The sheet can be split among several fresh readers who never saw the map, each with some units, and one of them compares the whole list with the contents of two standard textbooks. Repair, then record the forms with `uv run nemwer record`. Never edit `review.yaml` by hand.
+2. Fill `sources` for the concepts, at least for the first units. This can also wait until the lessons.
+3. Merge the map with its source records, without the folder `handoff/`.
+4. Write the lessons unit by unit, one pull request per unit, starting with `first-numbers`. Read [docs/format.md](../docs/format.md) and [docs/exercises.md](../docs/exercises.md) first, open the source before writing a claim, and give each lesson its three independent readers.
 
 ## Good to know
 
