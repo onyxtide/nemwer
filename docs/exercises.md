@@ -23,7 +23,7 @@ There is an eleventh screen in the app, `recall`. You don't write it as an exerc
 - **Every wrong answer teaches something.** Collect the slips that people really make, and tell each one what went wrong. "Wrong, try again" is never enough.
 - **Each `say`, `right` and `otherwise` gives a reason.** After the answer the learner knows why, also when they guessed. Everybody sees only the reply to their own answer, so nothing that a later step needs may stand only there.
 - **It is fair.** The steps before it, or the lessons before this one, contain everything it needs.
-- **It works without seeing, hearing or dragging.** Describe drawings and graphs in `alt`, and places in `find`. Never ask about a colour alone.
+- **It works without seeing, hearing or dragging.** Describe drawings and graphs in `alt`, and places in `find`. Never ask about a colour alone. Write "choose" and "put in order", not "tap", "click" or "drag".
 - **It has a second road to its answer.** `check` reaches the answer again in another way, and the checks compare the two.
 
 `ask` is the task, and `hints` holds one or two hints. Every exercise has both. The first hint points somebody in the right direction, and the second leads closer without giving the answer.
@@ -238,7 +238,7 @@ One line is wrong, and the learner finds it. For a line that can be checked, `ch
 ```yaml
 exercise:
   type: spot
-  ask: Somebody solves an equation. Tap the line where it goes wrong.
+  ask: Somebody solves an equation. Choose the line where it goes wrong.
   hints:
     - Ask of each line whether it follows from the one before.
   lines:
