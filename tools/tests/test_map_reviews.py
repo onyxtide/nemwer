@@ -57,6 +57,14 @@ def test_the_sheet_shows_a_unit_and_where_its_animal_comes_from(small):
     assert "https://example.org/open-book" in page and "Place: Chapter 1" in page
 
 
+def test_the_sheet_shows_how_a_filled_part_looks(small):
+    """The readers of the lesson sheets asked for this: a note with a quotation mark in it breaks a form that is filled in freely."""
+    answers = map_sheet(repo(small), "physics").split("## Your answers")[1]
+    example, blank = (yaml.safe_load(block.split("```")[0]) for block in answers.split("```yaml\n")[1:])
+    ((name, filled),) = example.items()
+    assert name not in blank["units"] and filled["verdict"] == "fix" and filled["note"]
+
+
 def test_a_reviewed_map_has_nothing_left_to_do(small):
     assert review(small) == {"falling": True}
     assert rules(small) == []

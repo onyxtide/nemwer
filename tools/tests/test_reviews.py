@@ -3,6 +3,8 @@
 What they find counts only for the exact words they saw.
 """
 
+import re
+
 import pytest
 import yaml
 
@@ -12,6 +14,7 @@ from nemwer.repo import Repo
 from nemwer.reviews import RecordError, record, sheet
 
 from conftest import write_yaml
+from test_docs import with_all_types
 
 REF = "physics/drop-a-stone"
 
@@ -85,6 +88,46 @@ def test_the_question_sheet_is_the_same_each_time(small):
     assert sheet(repo(small), REF, "questions") == sheet(repo(small), REF, "questions")
 
 
+def test_the_examples_on_the_question_sheet_show_the_shape_and_never_the_answer(small):
+    with_all_types(small)
+    steps = {step["id"]: step["exercise"] for step in small.lesson["steps"]}
+    page = sheet(repo(small), REF, "questions")
+    examples = {}
+    for part in page.split("\n## ")[1:]:
+        found = re.search(r"such as (\[.*\]|\{.*\})\.$", part, re.MULTILINE)
+        if found:
+            examples[part.split(":")[0]] = yaml.safe_load(found[1])
+    assert set(examples) == set(steps) - {"number", "formula"}
+    assert len(examples["predict"]) == len(steps["predict"]["items"])
+    assert len(examples["order"]) == len(steps["order"]["items"])
+    assert len(examples["label"]) == len(steps["label"]["places"])
+    assert len(examples["sort"]) == len(steps["sort"]["groups"])
+    assert set(examples["explore"]) == {control["id"] for control in steps["explore"]["controls"]}
+    filled = form(small, "questions")
+    for name, example in examples.items():
+        filled["answers"] = {name: example}
+        with pytest.raises(RecordError, match=name):
+            record(repo(small), REF, filled, by="ai", on="2026-12-22")
+
+
+def test_the_question_sheet_says_which_exercises_are_answered_already(small):
+    said = "Another reader has already answered the exercise of this step."
+    assert said not in sheet(repo(small), REF, "questions")
+    review_everything(small)
+    small.exercise("how-far")["ask"] = "How far does it fall in 2 seconds?"
+    parts = sheet(repo(small), REF, "questions").split("\n## ")
+    assert [part.split(":")[0] for part in parts if said in part] == [name for name in RIGHT if name != "how-far"]
+
+
+def test_a_note_to_a_question_can_hold_any_sign(small):
+    page = sheet(repo(small), REF, "questions").split("```yaml\n")[-1].split("```")[0]
+    page = page.replace("  how-far:\n", "  how-far: 19.6\n", 1)
+    page = page.replace("  how-far: >-\n", "  how-far: >-\n      Metres: I guessed that, \"g\" is 9.8.\n")
+    record(repo(small), REF, yaml.safe_load(page), by="ai", on="2026-12-22")
+    [answer] = yaml.safe_load((small.lesson_dir / "review.yaml").read_text())["answers"]
+    assert answer["note"] == 'Metres: I guessed that, "g" is 9.8.'
+
+
 def test_the_question_sheet_shows_the_whole_analogy(small):
     page = sheet(repo(small), REF, "questions")
     assert "Everyday picture: A slide that gets steeper" in page
@@ -120,29 +163,81 @@ def test_the_source_sheet_says_where_each_claim_stands(small):
     small.exercise("how-far")["right"] = "Half of 9.8 times 4 is 19.6.[@fall]"
     small.exercise("how-far")["wrong"][0]["say"] = "You left out the one half.[@fall]"
     page = sheet(repo(small), REF, "sources")
-    for place, claim in {
-        "`look-down`, text": "Drop a stone from a bridge. This is free fall. **(here)**",
-        "`which-first`, about “Both together” in “Which one lands first without air?”": "Yes. Weight makes no difference. **(here)**",
-        "`how-far`, after the right answer to “How far does the stone fall in 2 seconds?”": "Half of 9.8 times 4 is 19.6. **(here)**",
-        "`how-far`, about “39.2” in “How far does the stone fall in 2 seconds?”": "You left out the one half. **(here)**",
-        "Recap": "Weight makes no difference without air. **(here)**",
-        "Card `heavier`, answer to “Do heavy stones fall faster?”": "Not without air. **(here)**",
-    }.items():
-        assert f"{place}\n  > {claim}\n" in page + "\n", place
+    for place, context, claim in [
+        ("`look-down`, text", "", "Drop a stone from a bridge. This is free fall. **(here)**"),
+        (
+            "`which-first`, about “Both together” in “Which one lands first without air?”",
+            "Right answer: Both together",
+            "Yes. Weight makes no difference. **(here)**",
+        ),
+        (
+            "`how-far`, after the right answer to “How far does the stone fall in 2 seconds?”",
+            "Right answer: 19.6 m",
+            "Half of 9.8 times 4 is 19.6. **(here)**",
+        ),
+        (
+            "`how-far`, about “39.2” in “How far does the stone fall in 2 seconds?”",
+            "Right answer: 19.6 m",
+            "You left out the one half. **(here)**",
+        ),
+        ("Recap", "", "Weight makes no difference without air. **(here)**"),
+        ("Card `heavier`, answer to “Do heavy stones fall faster?”", "", "Not without air. **(here)**"),
+    ]:
+        assert f"{place}\n{f'  {context}\n' if context else ''}  > {claim}\n" in page + "\n", place
+
+
+def test_the_source_sheet_shows_the_whole_question_around_a_claim(small):
+    with_all_types(small)
+    steps = {step["id"]: step["exercise"] for step in small.lesson["steps"]}
+    spots = steps["spot"].get("lines") or steps["spot"]["places"]
+    with_a_reply = {"choice": steps["choice"]["options"], "predict": steps["predict"]["items"], "sort": steps["sort"]["groups"][0]["items"], "spot": spots}
+    for name, exercise in steps.items():
+        part, field = (with_a_reply[name][0], "say") if name in with_a_reply else (exercise, "right")
+        part[field] = f"The claim of {name}.[@fall]"
+    page = sheet(repo(small), REF, "sources")
+    context = {}
+    for name in steps:
+        before = page[: page.index(f"  > The claim of {name}.")]
+        context[name] = before[before.rindex("\n- ") :].strip().splitlines()[1:]
+    right = {name: lines[-1].strip().removeprefix("Right answer: ") for name, lines in context.items()}
+    assert right["choice"] == next(option["text"] for option in steps["choice"]["options"] if option.get("correct"))
+    assert context["predict"][0] == f"  Change: {steps['predict']['change']}"
+    assert right["predict"] == steps["predict"]["items"][0]["goes"]
+    assert right["number"] == f"{steps['number']['answer']:g} {steps['number']['unit']}"
+    assert right["formula"] == steps["formula"]["answer"]
+    assert right["fill"] == re.sub(r"\[\[(.+?)\]\]", r"\1", steps["fill"]["text"]).strip()
+    first = [item["text"] if isinstance(item, dict) else item for item in steps["order"]["items"]]
+    assert right["order"] == ", then ".join(first)
+    assert right["sort"] == steps["sort"]["groups"][0]["name"]
+    assert steps["label"]["places"][0]["name"] in right["label"]
+    assert right["spot"] == next(line.get("text") or line["find"] for line in spots if line.get("correct"))
+    assert right["explore"] == ", ".join(f"{name} = {value}" for name, value in steps["explore"]["solution"].items())
 
 
 def test_the_source_sheet_shows_which_words_belong_to_another_source(small):
     small.lesson["evidence"].append({"id": "water", "source": "closed-paper", "where": "Page 3", "says": "Water is wet."})
     small.step("look-down")["text"] = "Stones fall.[@fall] Water is wet.[@water] Look down."
     page = sheet(repo(small), REF, "sources")
-    assert "Stones fall. **(here)** Water is wet. **(other source)** Look down." in page
-    assert "Stones fall. **(other source)** Water is wet. **(here)** Look down." in page
+    assert "Stones fall. **(here)** Water is wet. **(other source: `water`)** Look down." in page
+    assert "Stones fall. **(other source: `fall`)** Water is wet. **(here)** Look down." in page
     assert "back to the mark before it" in page
+    # the other source is not always on the sheet: somebody may have checked it already
+    assert "which is checked on its own" in page
 
 
 def test_the_source_sheet_says_when_a_claim_goes_too_far(small):
     page = sheet(repo(small), REF, "sources")
-    assert "One claim that goes too far is enough" in page
+    assert "One word that is too strong is enough" in page
+    assert "Questions, guesses and everyday pictures are not claims" in page
+
+
+@pytest.mark.parametrize("kind", ["sources", "reading"])
+def test_the_example_on_a_sheet_can_be_copied_into_its_form(small, kind):
+    page = sheet(repo(small), REF, kind)
+    example, blank = (yaml.safe_load(part.split("```")[0]) for part in page.split("```yaml\n")[-2:])
+    [facts] = example.values()
+    [field] = set(blank) - {"sheet", "lesson", "seals"}
+    assert all(set(empty) == set(facts) == {"verdict", "note"} for empty in blank[field].values())
 
 
 def test_where_a_claim_stands_does_not_change_its_seal(small):
@@ -174,8 +269,12 @@ def test_the_reading_sheet_shows_what_the_sources_say(small):
     assert "- `fall`: Without air all things fall alike, and the distance is half g times the time squared. (Open Book, 2020)" in page
 
 
+def test_the_reading_sheet_says_where_a_drawing_is(small):
+    assert "file: lessons/physics/drop-a-stone/figures/bridge.svg" in sheet(repo(small), REF, "reading")
+
+
 def test_the_reading_sheet_describes_a_3d_model(small):
-    small.step("how-far")["visual"] = {"type": "model", "model": "blue-ibis"}
+    small.step("how-far")["visual"] = {"type": "model", "model": "blue-ibis", "animation": "nod"}
     write_yaml(
         small.root / "assets" / "models" / "blue-ibis" / "model.yaml",
         {
@@ -184,13 +283,14 @@ def test_the_reading_sheet_describes_a_3d_model(small):
             "title": "A blue ibis",
             "kind": "character",
             "alt": "A bird with a long curved beak.",
+            "animations": {"nod": "The bird nods twice."},
             "licence": "CC-BY-SA-4.0",
             "made_by": "Nemwer",
             "made_with": "Blender",
         },
     )
     page = sheet(repo(small), REF, "reading")
-    assert "3D model (picture: `assets/models/blue-ibis/poster.webp`): A bird with a long curved beak." in page
+    assert "3D model (picture: `assets/models/blue-ibis/poster.webp`): A bird with a long curved beak. It moves: The bird nods twice." in page
 
 
 def test_the_reading_sheet_speaks_of_flags_only_when_there_are_some(small):
@@ -205,6 +305,7 @@ def test_a_reader_of_a_few_parts_still_sees_the_others(small):
     small.exercise("how-far")["right"] = "That is it."
     page = sheet(repo(small), REF, "reading")
     assert "## how-far\n" in page
+    assert "Everyday picture: A slide that gets steeper" in page and "Where the picture stops working: A slide ends" in page
     assert "Now drop a big stone and a small one together." in page
     assert "which-first" not in page.split("## Your answers")[1]
     assert "Weight makes no difference." not in page
@@ -215,7 +316,7 @@ def test_a_small_remark_does_not_need_a_fix(small):
     reading["parts"] = {**dict.fromkeys(reading["parts"], {"verdict": "ok"}), "how-far": {"verdict": "ok", "note": "Lovely."}}
     record(repo(small), REF, reading, by="ai", on="2026-12-22")
     assert "review/reading" not in rules(small, "todo") + rules(small, "error")
-    assert "{verdict: ok, note:" in sheet(repo(small), REF, "reading", everything=True)
+    assert "Everything else is `ok`, also when you have an idea for better words" in sheet(repo(small), REF, "reading", everything=True)
 
 
 def test_where_a_range_starts_is_part_of_what_was_reviewed(small):

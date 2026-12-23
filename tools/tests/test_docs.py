@@ -253,5 +253,5 @@ def test_the_table_shows_an_answer_for_every_type():
     page = words_of("app-data.md")
     rows = dict(re.findall(r"^\| `(\w+)` \| `([^`]+)` \|", page[page.index("## Marking an answer") :], re.MULTILINE))
     assert set(rows) == TYPES
-    for name, answer in rows.items():
+    for answer in rows.values():
         json.loads(answer)

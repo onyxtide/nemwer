@@ -5,8 +5,6 @@ import pytest
 from nemwer.online import check_sources
 from nemwer.repo import Repo
 
-from conftest import write_yaml
-
 BRIDGES = "10.1000/bridges.12"
 
 # shaped like the answers of api.crossref.org in December 2026

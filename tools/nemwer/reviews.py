@@ -70,14 +70,58 @@ def _files(repo: Repo, ref: str, step: schema.Step) -> list[str]:
     return found
 
 
-def _citing(lesson: schema.Lesson, evidence: str) -> list[tuple[str, str]]:
-    """Every text that cites a piece of evidence, after the place where it stands."""
-    found = [(_place(lesson, text), text.text) for text in schema.texts(lesson) if evidence in parse(text.text, gaps=True).cites]
+@dataclass
+class Claim:
+    """A text that cites a piece of evidence."""
+
+    text: str
+    place: str
+    around: list[str]  # what somebody who sees only this claim has to know
+
+
+def _citing(lesson: schema.Lesson, evidence: str) -> list[Claim]:
+    found = []
+    for text in schema.texts(lesson):
+        if evidence in parse(text.text, gaps=True).cites:
+            exercise = lesson.steps[text.where[1]].exercise if text.where[0] == "steps" and "exercise" in text.where else None
+            found.append(Claim(text.text, _place(lesson, text), _around(exercise, text.owner) if exercise else []))
     for step in lesson.steps:
         if getattr(step.exercise, "from_", None) == evidence:
-            answer = f"{step.exercise.ask} {step.exercise.answer:g} {step.exercise.unit or ''}".strip()
-            found.append((f"`{step.id}`, question and answer", answer))
+            found.append(Claim(f"{step.exercise.ask} {_solution(step.exercise)}", f"`{step.id}`, question and answer", []))
     return found
+
+
+def _around(exercise: Any, owner: Any) -> list[str]:
+    """The rest of the exercise, as far as a reply in it needs that."""
+    if isinstance(exercise, schema.Predict):
+        goes = owner.goes if isinstance(owner, schema.PredictItem) else ", ".join(item.goes for item in exercise.items)
+        return [f"Change: {_plain(exercise.change)}", f"Right answer: {goes}"]
+    if isinstance(exercise, schema.Sort):
+        home = [group.name for group in exercise.groups if any(item is owner for item in group.items)]
+        return [f"Right answer: {home[0]}"] if home else []
+    return [f"Right answer: {_solution(exercise)}"]
+
+
+def _solution(exercise: Any) -> str:
+    match exercise:
+        case schema.Choice():
+            return " and ".join(_plain(option.text) if option.text else option.picture.alt for option in exercise.options if option.correct)
+        case schema.Number():
+            return f"{exercise.answer:g} {exercise.unit or ''}".strip()
+        case schema.FormulaExercise():
+            return exercise.answer
+        case schema.Fill():
+            return _plain(re.sub(r"\[\[(.+?)\]\]", r"\1", exercise.text))
+        case schema.Order():
+            return ", then ".join(_plain(item.text if isinstance(item, schema.OrderItem) else item) for item in exercise.items)
+        case schema.Label():
+            return ". ".join(f"{place.name}: {place.find}" for place in exercise.places)
+        case schema.Spot():
+            return next((_plain(line.text) for line in exercise.lines if line.correct), "") or next(
+                (place.find for place in exercise.places if place.correct), ""
+            )
+        case _:
+            return ", ".join(f"{name} = {value:g}" for name, value in exercise.solution.items())
 
 
 def _place(lesson: schema.Lesson, text: schema.Found) -> str:
@@ -114,7 +158,7 @@ def seals(repo: Repo, ref: str, lesson: schema.Lesson, kind: str) -> dict[str, s
         for item in lesson.evidence:
             source = repo.source(item.source)
             record = [source.title, source.doi, source.link, source.year] if source else []
-            found[item.id] = seal(_dump(item), record, [text for _, text in _citing(lesson, item.id)])
+            found[item.id] = seal(_dump(item), record, [claim.text for claim in _citing(lesson, item.id)])
         return found
     found = {step.id: seal(_dump(step), _files(repo, ref, step)) for step in lesson.steps}
     whole = _dump(lesson)
@@ -261,7 +305,8 @@ def form(facts: dict, field: str, parts: list[str], verdicts: bool = True) -> st
     """The end of a sheet, to be copied and filled in. A note has a line of its own, where every sign is allowed."""
     room = "    verdict:\n    note: >-\n" if verdicts else ""
     blanks = "".join(f"  {part}:\n{room}" for part in parts)
-    return f"{yaml.safe_dump(facts, sort_keys=False, allow_unicode=True, width=1000)}{field}:\n{blanks}"
+    notes = "" if verdicts else "notes:\n" + "".join(f"  {part}: >-\n" for part in parts)
+    return f"{yaml.safe_dump(facts, sort_keys=False, allow_unicode=True, width=1000)}{field}:\n{blanks}{notes}"
 
 
 def _stands(lesson: schema.Lesson, kind: str, part: str, state: Standing) -> bool:
@@ -269,24 +314,44 @@ def _stands(lesson: schema.Lesson, kind: str, part: str, state: Standing) -> boo
 
 
 _HOW = {
-    "questions": (
-        "Copy this form into a file and fill it in. Leave `seals` as it is. If a question is unclear, or if you had to\n"
-        "guess, say so under `notes`, such as `notes: {some-step: I could not tell which unit to use.}`"
-    ),
-    "sources": (
-        "Copy this form into a file and give each piece of evidence a verdict and a note, such as\n"
-        "`some-evidence: {verdict: supported, note: Read page 12 of the PDF.}` The verdicts are:\n\n"
-        "- `supported`: you opened the source. The place, the summary and the exact words are right, and every claim\n"
-        "  follows. Small remarks can go into the note.\n"
-        "- `partly`: something is not right. One claim that goes too far is enough, and so is a wrong place. Say what.\n"
-        "- `not-supported`: the source says something else, or nothing about it.\n"
-        "- `not-opened`: you could not read the source. Never judge from memory."
-    ),
-    "reading": (
-        "Copy this form into a file and give each part a verdict. `fix` is for whatever is wrong, unclear or unfair, such as\n"
-        "`some-step: {verdict: fix, note: The second sentence needs a word that comes later.}` Everything else is `ok`, and a\n"
-        "small remark can go with it, such as `some-step: {verdict: ok, note: The last sentence could be shorter.}`"
-    ),
+    "questions": """\
+Copy this form into a file and write each answer behind its name. Leave `seals` as it is. If a question was unclear, or \
+if you had to guess, say so under `notes`, like this:
+
+```yaml
+notes:
+  some-step: >-
+    I could not tell which unit to use.
+```""",
+    "sources": """\
+Copy this form into a file. Write a verdict behind each `verdict:`, and under `note: >-` what you opened and what you \
+found, like this:
+
+```yaml
+some-evidence:
+  verdict: partly
+  note: >-
+    Page 12 of the PDF. The source says “most”, and our summary says “all”.
+```
+
+- `supported`: you opened the source, the place is right, and our summary and every claim follow from it. The note can \
+still hold a remark about something that is not wrong.
+- `partly`: something is not right. One word that is too strong is enough, and so is a wrong place. Say which.
+- `not-supported`: the source says something else, or nothing about it.
+- `not-opened`: you could not read the source. Never judge from memory. If you could read only a part of it, such as the \
+caption of a figure, judge by that part and say so in the note.""",
+    "reading": """\
+Copy this form into a file. Write `ok` or `fix` behind each `verdict:`, and your reasons under `note: >-`, like this:
+
+```yaml
+some-step:
+  verdict: fix
+  note: >-
+    The second sentence needs a word that is only explained later.
+```
+
+`fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
+something should stay out. Everything else is `ok`, also when you have an idea for better words. Put that into the note.""",
 }
 _HOW_TO_CLEAR = (
     "\n\nWhen a flagged sentence is harmless, add it under `cleared` with its rule and your reason, such as\n"
@@ -335,14 +400,22 @@ def _question_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[st
         page.append(_plain(step.text))
         linked = dict.fromkeys(parse(step.text).terms)
         page += [f"*{terms[name].term}*: {_plain(terms[name].means)}" for name in linked if name in terms]
-        page += _seen(repo, ref, step.visual)
-        if step.analogy:
-            page.append(f"Everyday picture: {_plain(step.analogy.picture)}")
-            page.append("\n".join(f"- {_plain(pair.here)}: {_plain(pair.means)}" for pair in step.analogy.stands_for))
-            page.append(f"Where the picture stops working: {_plain(step.analogy.stops_working)}")
+        page += [*_seen(repo, ref, step.visual), *_analogy(step)]
         if step.exercise and step.id in wanted:
             page += _question(repo, ref, step.exercise, now[step.id])
+        elif step.exercise:
+            page.append("Another reader has already answered the exercise of this step.")
     return "\n\n".join(page)
+
+
+def _analogy(step: schema.Step) -> list[str]:
+    if not step.analogy:
+        return []
+    return [
+        f"Everyday picture: {_plain(step.analogy.picture)}",
+        "\n".join(f"- {_plain(pair.here)}: {_plain(pair.means)}" for pair in step.analogy.stands_for),
+        f"Where the picture stops working: {_plain(step.analogy.stops_working)}",
+    ]
 
 
 def _seen(repo: Repo, ref: str, visual: Any) -> list[str]:
@@ -355,8 +428,9 @@ def _seen(repo: Repo, ref: str, visual: Any) -> list[str]:
         file = repo.model_files.get(visual.model)
         if not file or not file.model:
             return [f"3D model: {visual.model}"]
-        scale = f" {file.model.not_to_scale}" if file.model.not_to_scale else ""
-        return [f"3D model (picture: `assets/models/{visual.model}/poster.webp`): {file.model.alt}{scale}"]
+        more = [file.model.not_to_scale, visual.animation and f"It moves: {file.model.animations.get(visual.animation, visual.animation)}"]
+        words = " ".join([file.model.alt, *filter(None, more)])
+        return [f"3D model (picture: `assets/models/{visual.model}/poster.webp`): {words}"]
     if isinstance(visual, schema.Picture):
         return [f"Picture (`lessons/{ref}/{visual.file}`): {visual.alt}"]
     return [_graph(visual)]
@@ -390,6 +464,12 @@ def _numbered(words: list[str]) -> str:
     return "\n".join(f"{n}. {_plain(word)}" for n, word in enumerate(words, 1))
 
 
+def _example(count: int, word: str | None = None) -> str:
+    """The shape of an answer, with letters from the end of the alphabet that no question uses."""
+    letters = [_letter(26 - max(count, 3) + n) for n in range(count)]
+    return f"[{', '.join([word] * count if word else letters)}]"
+
+
 def _names(exercise: Any, by: str) -> list[Any]:
     """What the letters on a sheet stand for. `record` uses the same list to read the answers."""
     if isinstance(exercise, schema.Choice):
@@ -415,11 +495,11 @@ def _question(repo: Repo, ref: str, exercise: Any, by: str) -> list[str]:
         case schema.Choice():
             options = [exercise.options[n] for n in names]
             shown = [option.text or f"Picture (`lessons/{ref}/{option.picture.file}`): {option.picture.alt}" for option in options]
-            how = "one letter, such as [B]" if exercise.pick == "one" else "every letter that is right, such as [A, C]"
+            how = f"one letter, such as {_example(1)}" if exercise.pick == "one" else f"every letter that is right, such as {_example(2)}"
             out += [_lettered(shown), f"Answer with {how}."]
         case schema.Predict():
             out += [f"Change: {_plain(exercise.change)}", _numbered([item.text for item in exercise.items])]
-            out.append("Answer with up, same or down for each line, such as [up, same].")
+            out.append(f"Answer with up, same or down for each line, such as {_example(len(exercise.items), 'word')}.")
         case schema.Number():
             out.append(f"Answer with a number{f', in {exercise.unit}' if exercise.unit else ''}.")
         case schema.FormulaExercise():
@@ -427,24 +507,29 @@ def _question(repo: Repo, ref: str, exercise: Any, by: str) -> list[str]:
             out.append(f"Answer with a formula such as `2*x^3`, `sqrt(x)` or `exp(-x)`, in quotes. Use {symbols}.")
         case schema.Fill():
             tiles = sorted([*parse(exercise.text, gaps=True).gaps, *exercise.extra], key=str.casefold)
-            out += [_plain(exercise.text), f"Tiles: {', '.join(tiles)}", "Answer with one tile for each gap, such as [first, second]."]
+            gaps = len(parse(exercise.text, gaps=True).gaps)
+            out += [_plain(exercise.text), f"Tiles: {', '.join(tiles)}"]
+            out.append(f"Answer with one tile for each gap, such as {_example(gaps, 'word')}.")
         case schema.Order():
             items = [exercise.items[n] for n in names]
             out.append(_lettered([item.text if isinstance(item, schema.OrderItem) else item for item in items]))
             ends = f", from “{exercise.ends.first}” to “{exercise.ends.last}”" if exercise.ends else ""
-            out.append(f"Answer with all letters in order{ends}, such as [C, A, B].")
+            out.append(f"Answer with all letters in order{ends}, such as {_example(len(items))}.")
         case schema.Sort():
             out += [_numbered([group.name for group in exercise.groups]), _lettered(names)]
-            out.append("Answer with the letters for each number, such as {1: [A, D], 2: [B, C]}.")
+            count = len(exercise.groups)
+            shape = ", ".join(f"{n}: [{_letter(25 - count + n)}]" for n in range(1, count + 1))
+            out.append(f"Answer with the letters for each number, such as {{{shape}}}.")
         case schema.Label():
             out.append(f"Drawing: `lessons/{ref}/{exercise.figure.file}`. {exercise.figure.alt}")
             out += [_numbered([place.find for place in exercise.places]), _lettered(names)]
-            out.append("Answer with the letter of the name for each numbered place, such as [B, A]. Names can be left over.")
+            out.append("Names can be left over." if exercise.extra else "")
+            out.append(f"Answer with the letter of the name for each numbered place, such as {_example(len(exercise.places))}.")
         case schema.Spot():
             if exercise.figure:
                 out.append(f"Drawing: `lessons/{ref}/{exercise.figure.file}`. {exercise.figure.alt}")
             out.append(_lettered([line.text for line in exercise.lines] or [place.find for place in exercise.places]))
-            out.append("Answer with one letter.")
+            out.append(f"Answer with one letter, such as {_example(1)}.")
         case schema.Explore():
             for control in exercise.controls:
                 unit = f" {control.unit}" if control.unit else ""
@@ -456,7 +541,7 @@ def _question(repo: Repo, ref: str, exercise: Any, by: str) -> list[str]:
             out += [f"Only for you, because learners see just the results: {values}" if values else "", f"It shows {readouts}."]
             if exercise.graph:
                 out.append(_graph(exercise.graph))
-            out.append("Answer with the setting of each control, such as {x: 3}.")
+            out.append(f"Answer with the setting of each control, such as {{{', '.join(f'{control.id}: number' for control in exercise.controls)}}}.")
     return [part for part in out if part]
 
 
@@ -464,12 +549,13 @@ def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
     page = [
         f"# Sources: {lesson.title}",
         "Open each source yourself and find the place. Compare three things: what the source says, our summary of it, and "
-        "every claim in the lesson that cites it. A claim is supported only when it follows from the source. Simpler words "
-        "are fine, but nothing may be stronger, wider or more certain than the source.",
-        "In a claim, **(here)** is the mark that points to this source, and **(other source)** points to another one. A mark "
-        "covers the words before it, back to the mark before it or to the start. The rest is only there so that you can "
-        "follow. When two marks stand side by side, the sources share the claim, and it is enough when this one carries "
-        "its part.",
+        "every claim in the lesson that cites it. A claim is supported only when it follows from the source. Other and "
+        "simpler words are fine when they mean the same, but nothing may be stronger, wider or more certain than the source. "
+        "Questions, guesses and everyday pictures are not claims.",
+        "In a claim, **(here)** is the mark that points to this source, and **(other source: `name`)** points to another "
+        "one, which is checked on its own. A mark covers the words before it, back to the mark before it or to the start. "
+        "The rest is only there so that you can follow. When two marks stand side by side, the sources share the claim, and "
+        "it is enough when this one carries its part.",
         "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such "
         "as its preprint. Say in your note which copy you read.",
     ]
@@ -480,7 +566,8 @@ def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
         page.append(f"Our summary: {_plain(item.says)}")
         if item.quote:
             page.append(f"Exact words: “{item.quote}”")
-        page.append("Claims that cite it:\n\n" + "\n".join(f"- {where}\n  > {_mark(text, item.id)}" for where, text in _citing(lesson, item.id)))
+        claims = ["\n  ".join([f"- {claim.place}", *claim.around, f"> {_mark(claim.text, item.id)}"]) for claim in _citing(lesson, item.id)]
+        page.append("Claims that cite it:\n\n" + "\n".join(claims))
     return "\n\n".join(page)
 
 
@@ -498,9 +585,10 @@ def source_lines(repo: Repo, name: str, link: str | None = None) -> list[str]:
 
 
 def _mark(text: str, evidence: str) -> str:
-    """The claim with a sign where this evidence is cited, and another one for all others."""
-    signed = re.sub(r"\[@([^\]]*)\]", lambda cite: " (here) " if cite[1] == evidence else " (other source) ", text)
-    return re.sub(r" (\((?:here|other source)\))", r" **\1**", " ".join(_plain(signed).split()))
+    """The claim with a sign where this evidence is cited, and another one with the name of any other."""
+    signed = re.sub(r"\[@([^\]]*)\]", lambda cite: " (here) " if cite[1] == evidence else f" (other source: {cite[1]}) ", text)
+    words = " ".join(_plain(signed).split()).replace(" (here)", " **(here)**")
+    return re.sub(r" \(other source: ([^)]+)\)", r" **(other source: `\1`)**", words)
 
 
 _LEARNERS = {
@@ -554,9 +642,10 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         notes = [name for name in ("challenge", "unsettled") if getattr(step, name)]
         if step.id in wanted:
             page.append(f"## {step.id}{f' ({", ".join(notes)})' if notes else ''}")
-            page += [_everything(step), *(_seen(repo, ref, step.visual) if isinstance(step.visual, schema.Model3D) else [])]
+            shown = _everything(step).replace("file: figures/", f"file: lessons/{ref}/figures/")
+            page += [shown, *(_seen(repo, ref, step.visual) if isinstance(step.visual, schema.Model3D) else [])]
         else:
-            page += [f"## {step.id} (nothing to do, only so that you can follow)", _plain(step.text)]
+            page += [f"## {step.id} (nothing to do, only so that you can follow)", _plain(step.text), *_analogy(step)]
     if REST in wanted:
         page.append(f"## {REST}")
         page.append(_everything(lesson, ("title", "outcomes", "terms", "recap", "cards")))
@@ -633,7 +722,7 @@ def _record_parts(
             exercise = next(step.exercise for step in lesson.steps if step.id == part)
             answer = _read(exercise, value, now[part], part)
             right = marking.is_right(exercise, answer)
-            made[part] = make(schema.AnswerReview, step=part, answer=answer, right=right, note=notes.get(part), **facts)
+            made[part] = make(schema.AnswerReview, step=part, answer=answer, right=right, note=notes.get(part) or None, **facts)
         else:
             model, name = (schema.SourceReview, "evidence") if kind == "sources" else (schema.ReadingReview, "part")
             made[part] = make(model, **{name: part}, **facts, **value)
@@ -709,6 +798,10 @@ def _read(exercise: Any, value: Any, by: str, part: str) -> Any:
             case schema.Explore():
                 return {str(name): float(number) for name, number in value.items()}
             case _:
+                known = {"up", "same", "down"} if isinstance(exercise, schema.Predict) else set(marking.tiles(exercise))
+                strange = [word for word in value if str(word) not in known]
+                if strange:
+                    raise RecordError(f"“{strange[0]}” can't be an answer to “{part}”. Possible are {', '.join(sorted(known))}.")
                 return [str(word) for word in value]
     except (TypeError, ValueError, AttributeError):
         raise RecordError(f"The answer to “{part}” has the wrong shape. The sheet shows an example under each question.") from None
