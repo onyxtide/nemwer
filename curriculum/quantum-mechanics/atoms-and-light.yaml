@@ -1,0 +1,109 @@
+format: unit/1
+id: atoms-and-light
+title: Atoms and light
+question: How does an atom know when to let its light go?
+summary: Light can drive an atom up and down in rhythm. Left alone, the atom lets go of its light at a moment that nobody can predict.
+
+animal:
+  model: scorpion
+  name: Scorpion
+  story: >-
+    Under ultraviolet light, a scorpion glows blue-green. Chemicals in its outer shell take in
+    the light and send light out again. Why scorpions do this is still a mystery, and even some
+    fossil ones glow.
+  source: queensland-museum-scorpions-glow
+  where: Section "Is it true that scorpions glow in the dark?", paragraphs 2 to 4
+  link: https://blog.qm.qld.gov.au/2018/07/09/ask-an-expert/
+
+concepts:
+  - id: rabi-oscillations
+    title: Rabi oscillations
+    summary: Light of just the right colour swings an atom from its lower level to the upper one and back, again and again.
+    level: advanced
+    needs: [quantum-beats, emission-and-absorption, magnetic-resonance]
+    related: [quantum-computing/quantum-gate]
+    aliases: [rabi-frequency]
+    sources: [benedict-physics-atoms-molecules-photons, likharev-quantum-mechanics]
+  - id: ramsey-interferometry
+    title: Two taps and a wait
+    summary: Two short pulses with a pause between them turn an atom into the hand of a clock. The longer the pause, the finer the reading.
+    level: advanced
+    needs: [rabi-oscillations, quantum-interference]
+    related: [hyperfine-structure]
+    aliases: [ramsey-fringes]
+    sources: [rioux-quantum-tutorials, kielinski-ramsey-optical-atomic-clocks]
+  - id: time-dependent-perturbation-theory
+    title: A push in rhythm
+    summary: A weak push that changes with time moves a system to other states, above all when its rhythm fits the energy step.
+    level: advanced
+    needs: [perturbation-theory, rabi-oscillations]
+    sources: [fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: fermis-golden-rule
+    title: Fermi's golden rule
+    summary: A state that can pass into very many others does so at a steady rate, set by the link's strength and the number of states.
+    level: advanced
+    needs: [time-dependent-perturbation-theory]
+    related: [physics/decay-law]
+    aliases: [transition-rate]
+    sources: [chong-quantum-mechanics-iii, likharev-quantum-mechanics]
+  - id: selection-rules
+    title: Jumps that aren't allowed
+    summary: Symmetry forbids most jumps between levels. In the strongest kind, parity flips and the orbital angular momentum changes by exactly one step.
+    level: advanced
+    needs: [time-dependent-perturbation-theory, parity, orbital-angular-momentum]
+    aliases: [forbidden-transition, electric-dipole-transition]
+    sources: [benedict-physics-atoms-molecules-photons, fitzpatrick-introductory-quantum-mechanics, rioux-quantum-tutorials]
+  - id: spontaneous-emission
+    title: A clock without hands
+    summary: An excited atom left alone lets go of its light at a moment nobody can predict. The shorter its lifetime, the wider its spectral line.
+    level: advanced
+    needs: [fermis-golden-rule, emission-and-absorption]
+    related: [stimulated-emission, vacuum-fluctuations, physics/half-life]
+    aliases: [natural-linewidth, lifetime-of-a-state]
+    sources: [raven-atomic-physics-everyone, chong-quantum-mechanics-iii, fitzpatrick-introductory-quantum-mechanics]
+  - id: laser-cooling
+    title: Cooling with light
+    summary: Atoms that fly towards a laser beam catch its photons, and each catch slows them a little. This cools a gas almost to absolute zero.
+    level: advanced
+    needs: [spontaneous-emission, photon-momentum, physics/doppler-effect]
+    related: [physics/bose-einstein-condensation]
+    aliases: [doppler-cooling]
+    sources: [wolswijk-ultracold-atoms-tutorial, benedict-physics-atoms-molecules-photons]
+
+lessons:
+  - id: up-and-down-with-light
+    title: Up and down with light
+    short: Up and down with light
+    goal: How a steady beam makes an atom swing between two levels.
+    teaches: [rabi-oscillations]
+  - id: two-taps-and-a-wait
+    title: Two taps and a wait
+    short: Two taps and a wait
+    goal: How the best clocks in the world compare themselves with atoms.
+    teaches: [ramsey-interferometry]
+  - id: the-golden-rule
+    title: The golden rule
+    short: The golden rule
+    goal: How a weak push turns into a steady rate of jumps.
+    teaches: [time-dependent-perturbation-theory, fermis-golden-rule]
+  - id: jumps-that-arent-allowed
+    title: Jumps that aren't allowed
+    short: Jumps that aren't allowed
+    goal: How symmetry decides which colours are bright and which are missing.
+    teaches: [selection-rules]
+  - id: a-clock-without-hands
+    title: A clock without hands
+    short: A clock without hands
+    goal: Why nobody can say when an atom will let go, but everybody can say how often.
+    teaches: [spontaneous-emission]
+  - id: cooling-with-light
+    title: Cooling with light
+    short: Cooling with light
+    goal: How a beam that heats most things can make a gas colder than anything in nature.
+    teaches: [laser-cooling]
+
+checkpoint:
+  id: atoms-and-light-checkpoint
+  title: Push, wait, watch
+  short: Checkpoint
+  goal: Predict what atoms do when light drives them, tickles them or leaves them alone.

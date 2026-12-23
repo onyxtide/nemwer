@@ -1,0 +1,106 @@
+format: unit/1
+id: the-language-of-states
+title: The language of quantum theory
+question: What do a photon, an electron and an atom have in common?
+summary: A state is an arrow in a space of possibilities, and a question is an operator. With this language, all quantum systems follow the same few rules.
+
+animal:
+  model: mantis-shrimp
+  name: Mantis shrimp
+  story: >-
+    Polarised light can turn like a corkscrew, to the left or the right. No animal was known to
+    tell which, until a study in 2008 showed that some mantis shrimps can. This unit asks light
+    such questions too.
+  source: chiou-circular-polarization-vision
+  where: Page 429, summary
+  link: https://pubmed.ncbi.nlm.nih.gov/18356053/
+
+concepts:
+  - id: state-vector
+    title: States as arrows
+    summary: Every state is an arrow in a space with one direction for each possible result. Its parts along these directions are the amplitudes.
+    level: core
+    needs: [superposition, born-rule, mathematics/vectors, mathematics/complex-numbers, mathematics/orthonormal-basis]
+    related: [wave-function, quantum-computing/qubit]
+    aliases: [ket, dirac-notation]
+    sources: [watrous-understanding-quantum-information-computation, rioux-quantum-tutorials, hughes-quantum-computing-curious]
+  - id: overlap
+    title: The overlap of two states
+    summary: The overlap shows how much of one state lies along another. Its squared size is the chance to pass as the other.
+    level: core
+    needs: [state-vector, mathematics/dot-product]
+    related: [quantum-computing/fidelity]
+    aliases: [bra-ket, inner-product-of-states]
+    sources: [watrous-understanding-quantum-information-computation, rioux-quantum-tutorials]
+  - id: change-of-basis
+    title: The same arrow, another question
+    summary: One arrow can be split along different sets of directions. Each set answers a different question, and none is the only right one.
+    level: core
+    needs: [overlap]
+    related: [momentum-space, physics/polarisation]
+    aliases: [measurement-basis]
+    sources: [watrous-understanding-quantum-information-computation, rioux-quantum-tutorials]
+  - id: observable
+    title: Questions as operators
+    summary: Each quantity has an operator. Its eigenvalues are the possible results, and its eigenvectors the states in which a result is certain.
+    level: core
+    needs: [change-of-basis, quantum-measurement, mathematics/hermitian-matrix, mathematics/eigenvalues]
+    aliases: [hermitian-operator]
+    sources: [weideman-physics-9d, watrous-understanding-quantum-information-computation, benedict-physics-atoms-molecules-photons]
+  - id: commutator
+    title: The commutator
+    summary: The commutator is the difference between doing A after B and doing B after A. For place and momentum it is never zero.
+    level: core
+    needs: [observable, momentum-operator, mathematics/matrix-multiplication]
+    related: [mathematics/lie-algebra, physics/poisson-bracket]
+    aliases: [commutation-relation]
+    sources: [benedict-physics-atoms-molecules-photons, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: compatible-observables
+    title: Questions that fit together
+    summary: If two operators commute, there are states with a certain result for both. If not, asking one question spoils the answer to the other.
+    level: core
+    needs: [commutator]
+    related: [contextuality]
+    aliases: [commuting-observables, incompatible-observables]
+    sources: [weideman-physics-9d, fitzpatrick-introductory-quantum-mechanics]
+  - id: generalised-uncertainty
+    title: Uncertainty for any pair
+    summary: For any two quantities, the commutator sets a lower limit for the product of their spreads. Place and momentum are only one case.
+    level: core
+    needs: [commutator, uncertainty-principle]
+    related: [squeezed-light]
+    aliases: [robertson-inequality]
+    sources: [fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+
+lessons:
+  - id: one-arrow-for-everything
+    title: One arrow for everything
+    short: One arrow for everything
+    goal: How one simple picture describes the state of any quantum system.
+    teaches: [state-vector, overlap]
+  - id: the-same-light-another-question
+    title: The same light, another question
+    short: Same light, new question
+    goal: Why a third filter can let light through where two filters block it all.
+    teaches: [change-of-basis]
+  - id: questions-as-operators
+    title: Questions as operators
+    short: Questions as operators
+    goal: How one matrix holds all possible results of a measurement and the states that go with them.
+    teaches: [observable]
+  - id: when-the-order-matters
+    title: When the order matters
+    short: When the order matters
+    goal: Why asking A and then B can differ from asking B and then A, and how to calculate it.
+    teaches: [commutator, compatible-observables]
+  - id: heisenberg-for-any-pair
+    title: Heisenberg for any pair
+    short: Heisenberg for any pair
+    goal: How the uncertainty principle follows from the order of two questions.
+    teaches: [generalised-uncertainty]
+
+checkpoint:
+  id: the-language-of-states-checkpoint
+  title: Speak the language
+  short: Checkpoint
+  goal: Use arrows, overlaps and operators to predict results for a system that you haven't met before.

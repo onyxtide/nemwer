@@ -1,0 +1,90 @@
+format: unit/1
+id: trapped
+title: Trapped
+question: Why can't a trapped particle sit still?
+summary: Lock a wave in, and only certain shapes fit. That is where energy steps come from, in atoms, in glowing nanocrystals and in everything else that is held in place.
+
+animal:
+  model: northern-cardinal
+  name: Northern cardinal
+  story: >-
+    The northern cardinal eats yellow pigments and turns them into the red of its feathers. This
+    change gives the pigment's electrons a longer stretch to move along, and that shifts the
+    colour from yellow to red.
+  source: toomey-red-coloration-mechanism
+  where: Introduction, second paragraph, and figure 1 (panels A and C)
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC9588406/
+
+concepts:
+  - id: particle-in-a-box
+    title: A particle in a box
+    summary: Between two solid walls only whole numbers of half wavelengths fit. So a trapped particle can have only certain energies.
+    level: core
+    needs: [stationary-state, physics/standing-wave]
+    aliases: [infinite-square-well]
+    sources: [weideman-physics-9d, rioux-quantum-tutorials, raven-atomic-physics-everyone]
+  - id: zero-point-energy
+    title: Zero-point energy
+    summary: A trapped particle can't have zero energy. Lying still in one place would break the uncertainty principle.
+    level: core
+    needs: [particle-in-a-box, uncertainty-principle]
+    related: [vacuum-fluctuations]
+    aliases: [ground-state-energy]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons]
+  - id: finite-well
+    title: Walls that give way
+    summary: If the walls have a limited height, the wave reaches a little way into them, and only a limited number of states stay trapped.
+    level: core
+    needs: [particle-in-a-box]
+    related: [tunnelling]
+    aliases: [finite-square-well, bound-state]
+    sources: [weideman-physics-9d, fitzpatrick-introductory-quantum-mechanics]
+  - id: quantum-dots
+    title: Quantum dots
+    summary: A tiny crystal traps electrons like a box. The smaller the crystal, the bluer the light it gives out.
+    level: core
+    needs: [particle-in-a-box, emission-and-absorption]
+    related: [physics/semiconductor]
+    aliases: [nanocrystal]
+    sources: [rioux-quantum-tutorials]
+  - id: degeneracy
+    title: States that share an energy
+    summary: Different states can have exactly the same energy. Mostly a symmetry is behind it, as in a box with equal sides.
+    level: core
+    needs: [particle-in-a-box]
+    related: [symmetry-and-conservation]
+    aliases: [degenerate-states]
+    sources: [weideman-physics-9d, rioux-quantum-tutorials]
+
+lessons:
+  - id: waves-that-fit
+    title: Waves that fit
+    short: Waves that fit
+    goal: Why a trapped particle has energy steps, and how the size of the trap sets them.
+    teaches: [particle-in-a-box]
+  - id: never-quite-still
+    title: Never quite still
+    short: Never quite still
+    goal: Why even the coldest trapped particle keeps moving.
+    teaches: [zero-point-energy]
+  - id: walls-that-give-way
+    title: Walls that give way
+    short: Walls that give way
+    goal: What changes when the walls of the trap aren't endlessly high.
+    teaches: [finite-well]
+  - id: colour-by-size
+    title: Colour by size
+    short: Colour by size
+    goal: How the same material glows red or blue, only because its crystals differ in size.
+    teaches: [quantum-dots]
+  - id: same-energy-different-shape
+    title: Same energy, different shape
+    short: Same energy, new shape
+    goal: How symmetry gives several states one energy, and what happens when it breaks.
+    teaches: [degeneracy]
+
+checkpoint:
+  id: trapped-checkpoint
+  title: Design a trap
+  short: Checkpoint
+  goal: Choose the size and the shape of a trap so that its energies come out as you want them.

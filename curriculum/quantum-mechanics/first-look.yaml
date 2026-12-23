@@ -35,6 +35,27 @@ concepts:
     level: foundations
     needs: [superposition, born-rule]
     sources: [schlosshauer-quantum-decoherence, hance-solve-measurement-problem]
+  - id: quantum-interference
+    title: Interference of amplitudes
+    summary: When a result can come about in several ways that can't be told apart, their amplitudes add before squaring. So they can cancel out.
+    level: foundations
+    needs: [superposition, born-rule]
+    related: [physics/wave-interference]
+    sources: [hughes-quantum-computing-curious, watrous-understanding-quantum-information-computation, rioux-quantum-tutorials]
+  - id: quantum-measurement
+    title: Measuring a quantum object
+    summary: A measurement gives one definite result, which often can't be predicted. It leaves the object in the matching state, so asking again gives the same.
+    level: foundations
+    needs: [superposition, born-rule]
+    related: [measurement-problem]
+    aliases: [wave-function-collapse]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: interaction-free-measurement
+    title: Seeing without touching
+    summary: Where two ways cancel, something that blocks one of them can give itself away even though no photon ever hits it.
+    level: foundations
+    needs: [quantum-interference, quantum-measurement]
+    sources: [rioux-quantum-tutorials]
 
 lessons:
   - id: the-cat-in-the-box
@@ -42,9 +63,24 @@ lessons:
     short: The cat in the box
     goal: What Schrödinger's cat really says, and why no one has ever seen a blurred cat.
     teaches: [superposition, born-rule, decoherence]
+  - id: two-ways-that-cancel-out
+    title: Two ways that cancel out
+    short: Two ways that cancel
+    goal: Why a single photon always takes the same exit, though each mirror on its way is a toss-up.
+    teaches: [quantum-interference]
+  - id: what-a-look-changes
+    title: What a look changes
+    short: What a look changes
+    goal: What you can know before a measurement, what you know after it, and why asking twice gives the same answer.
+    teaches: [quantum-measurement]
+  - id: seeing-without-touching
+    title: Seeing without touching
+    short: Seeing without touching
+    goal: How light can reveal a thing that it never touched.
+    teaches: [interaction-free-measurement]
 
 checkpoint:
   id: first-look-checkpoint
   title: What is in the box?
   short: Checkpoint
-  goal: Use superpositions, amplitudes, chances and decoherence together, in situations that are new to you.
+  goal: Use superpositions, amplitudes, interference, measurements and decoherence together, in situations that are new to you.

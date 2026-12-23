@@ -1,0 +1,91 @@
+format: unit/1
+id: hydrogen
+title: The hydrogen atom
+question: Why doesn't the electron fall into the nucleus?
+summary: The simplest atom can be solved exactly. The solution explains how large atoms are, which energies they have, and what their electron clouds look like.
+
+animal:
+  model: moth
+  name: Moth
+  story: >-
+    Moths really do circle lamps, unlike the electrons in this unit. Most flying insects turn
+    their backs to the brightest light, which used to be the sky. Near a lamp, that habit steers
+    them round and round.
+  source: fabian-insects-artificial-light
+  where: Page 1, abstract and last paragraph; page 2, "Motion capture" (moths orbit the light)
+  link: https://doi.org/10.1038/s41467-024-44785-3
+
+concepts:
+  - id: atomic-size
+    title: Why atoms don't collapse
+    summary: The closer an electron is held to the nucleus, the more energy of motion it needs. Its balance with the pull sets the atom's size.
+    level: core
+    needs: [zero-point-energy, physics/coulombs-law]
+    related: [degeneracy-pressure]
+    aliases: [bohr-radius, stability-of-matter]
+    sources: [rioux-quantum-tutorials]
+  - id: orbital-angular-momentum
+    title: Turning in whole steps
+    summary: Angular momentum around the nucleus comes in steps. Its size and one of its directions can be certain together, but never all three directions.
+    level: core
+    needs: [compatible-observables, physics/angular-momentum]
+    related: [spin]
+    aliases: [angular-momentum-quantisation]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons, raven-atomic-physics-everyone]
+  - id: central-potential
+    title: Splitting the wave in two
+    summary: If the pull depends only on the distance, the wave function splits into one part for the distance and one for the direction.
+    level: core
+    needs: [orbital-angular-momentum, stationary-state]
+    related: [mathematics/spherical-harmonics]
+    aliases: [radial-equation]
+    sources: [weideman-physics-9d, fitzpatrick-introductory-quantum-mechanics, benedict-physics-atoms-molecules-photons]
+  - id: hydrogen-atom
+    title: The hydrogen atom, solved
+    summary: For hydrogen, Schrödinger's equation can be solved exactly. The solutions give the energies, and three whole numbers that name each state.
+    level: core
+    needs: [central-potential, bohr-model, physics/electric-potential]
+    related: [hidden-symmetry]
+    aliases: [quantum-numbers]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons, raven-atomic-physics-everyone]
+  - id: atomic-orbitals
+    title: Electron clouds
+    summary: Each solution is a cloud that shows where the electron is likely to be. Some clouds are round, others have two or more lobes.
+    level: core
+    needs: [hydrogen-atom, position-probability]
+    related: [electron-shells]
+    aliases: [orbital, electron-cloud]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone, rioux-quantum-tutorials]
+
+lessons:
+  - id: why-atoms-dont-collapse
+    title: Why atoms don't collapse
+    short: Why atoms don't collapse
+    goal: What holds the electron away from the nucleus that pulls on it.
+    teaches: [atomic-size]
+  - id: turning-in-whole-steps
+    title: Turning in whole steps
+    short: Turning in whole steps
+    goal: Which turning motions an electron can have, and how much of its direction you can know.
+    teaches: [orbital-angular-momentum]
+  - id: splitting-the-wave
+    title: Splitting the wave
+    short: Splitting the wave
+    goal: How one hard problem in space becomes easier ones for distance and direction.
+    teaches: [central-potential]
+  - id: the-hydrogen-atom-solved
+    title: The hydrogen atom, solved
+    short: The hydrogen atom, solved
+    goal: Where the energies of hydrogen come from, and what its three whole numbers mean.
+    teaches: [hydrogen-atom]
+  - id: the-shapes-of-electron-clouds
+    title: The shapes of electron clouds
+    short: Shapes of electron clouds
+    goal: How to read the pictures of orbitals, and what they do and don't show.
+    teaches: [atomic-orbitals]
+
+checkpoint:
+  id: hydrogen-checkpoint
+  title: Name that cloud
+  short: Checkpoint
+  goal: Match energies, whole numbers and cloud shapes, and explain why the atom has the size it has.

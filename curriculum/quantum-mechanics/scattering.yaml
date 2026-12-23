@@ -1,0 +1,104 @@
+format: unit/1
+id: scattering
+title: Scattering
+question: How can you see something by throwing things at it?
+summary: Send waves at a target and watch where they go. That is how people learned what atoms, nuclei and forces look like, down to the smallest sizes.
+
+animal:
+  model: crocodile
+  name: Crocodile
+  story: >-
+    Ernest Rutherford studied atoms by firing particles at them. His colleague Pyotr Kapitsa
+    called him the Crocodile. The animal cannot turn back, he explained: it just goes straight
+    ahead with gaping jaws, like science.
+  source: bonolis-pyotr-kapitsa-research-profile
+  where: Section 1, the lines on 1919 and the paragraph that begins with the word Crocodile
+  link: https://mediatheque.lindau-nobel.org/laureates/kapitsa/research-profile
+
+concepts:
+  - id: scattering-amplitude
+    title: The scattered wave
+    summary: Far behind the target, a round wave runs outwards. Its strength in each direction gives the chance to be scattered that way.
+    level: advanced
+    needs: [plane-wave, probability-current, physics/cross-section]
+    related: [feynman-diagrams]
+    aliases: [differential-cross-section]
+    sources: [chong-quantum-mechanics-iii, oller-scattering-partial-wave-amplitudes]
+  - id: lippmann-schwinger-equation
+    title: Bounce after bounce
+    summary: The scattered wave starts from the target and can hit it again. One equation adds up all these bounces, step by step.
+    level: advanced
+    needs: [scattering-amplitude, mathematics/greens-function]
+    related: [propagator]
+    aliases: [born-series]
+    sources: [sindelka-introduction-scattering-theory, chong-quantum-mechanics-iii, oller-scattering-partial-wave-amplitudes]
+  - id: born-approximation
+    title: One bounce is enough
+    summary: For a weak target a single bounce is enough. The pattern is then the Fourier transform of the target.
+    level: advanced
+    needs: [lippmann-schwinger-equation, mathematics/fourier-transform]
+    related: [electron-diffraction]
+    sources: [chong-quantum-mechanics-iii, sindelka-introduction-scattering-theory]
+  - id: partial-waves
+    title: Wave by wave
+    summary: A beam is a sum of waves, each with its own angular momentum. A round target that swallows nothing only shifts their phases.
+    level: advanced
+    needs: [scattering-amplitude, central-potential]
+    related: [mathematics/legendre-polynomials]
+    aliases: [phase-shift]
+    sources: [chong-quantum-mechanics-iii, oller-scattering-partial-wave-amplitudes, fitzpatrick-introductory-quantum-mechanics]
+  - id: optical-theorem
+    title: What the shadow knows
+    summary: What is scattered straight ahead tells how much the target takes out of the beam in all directions together.
+    level: advanced
+    needs: [partial-waves, probability-current]
+    sources: [oller-scattering-partial-wave-amplitudes, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: scattering-resonance
+    title: Caught for a moment
+    summary: At certain energies the target holds a particle for a while. The longer the stay, the narrower the peak in the scattering.
+    level: advanced
+    needs: [partial-waves, finite-well]
+    related: [spontaneous-emission]
+    aliases: [breit-wigner-resonance]
+    sources: [chong-quantum-mechanics-iii, oller-scattering-partial-wave-amplitudes, fitzpatrick-introductory-quantum-mechanics]
+  - id: scattering-length
+    title: One number is enough
+    summary: At very low energy the details of the target blur, and one length describes it all. In cold gases a magnetic field can tune it.
+    level: advanced
+    needs: [partial-waves, scattering-resonance]
+    related: [bcs-bec-crossover]
+    aliases: [feshbach-resonance]
+    sources: [wolswijk-ultracold-atoms-tutorial, shaffer-ultracold-rydberg-molecules]
+
+lessons:
+  - id: waves-sent-on-by-a-target
+    title: Waves sent on by a target
+    short: Waves sent on by a target
+    goal: How to turn a target that nobody can see into a pattern that everybody can measure.
+    teaches: [scattering-amplitude]
+  - id: bounce-after-bounce
+    title: Bounce after bounce
+    short: Bounce after bounce
+    goal: How to count every bounce inside a target, and when the first one is enough.
+    teaches: [lippmann-schwinger-equation, born-approximation]
+  - id: wave-by-wave
+    title: Wave by wave
+    short: Wave by wave
+    goal: How a few phases sum up everything that a round target does, and what its shadow gives away.
+    teaches: [partial-waves, optical-theorem]
+  - id: caught-for-a-moment
+    title: Caught for a moment
+    short: Caught for a moment
+    goal: How a sharp peak reveals something that lives only for an instant.
+    teaches: [scattering-resonance]
+  - id: one-number-is-enough
+    title: One number is enough
+    short: One number is enough
+    goal: Why slow particles see only one number of a target, and how to turn that number like a dial.
+    teaches: [scattering-length]
+
+checkpoint:
+  id: scattering-checkpoint
+  title: Guess the target
+  short: Checkpoint
+  goal: Work out size, strength and hidden resonances of a target from the way it scatters.

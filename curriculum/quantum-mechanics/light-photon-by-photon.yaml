@@ -1,0 +1,99 @@
+format: unit/1
+id: light-photon-by-photon
+title: Light, photon by photon
+question: Is empty space really empty?
+summary: Each kind of light wave is a swing with whole steps. That explains how photons arrive, how they stick together, and why even darkness isn't completely still.
+
+animal:
+  model: octopus
+  name: Octopus
+  story: >-
+    An octopus arm has no bones, and its volume hardly changes. So when the arm gets thinner, it
+    has to get longer. Squeezed light is much the same: where one uncertainty shrinks, another
+    grows.
+  source: kier-musculature-cephalopod-arms
+  where: Section "Biomechanics of support and movement in octopus arms", paragraph 2; abstract
+  link: https://doi.org/10.3389/fcell.2016.00010
+
+concepts:
+  - id: field-quantisation
+    title: Light as a swing
+    summary: Every mode of light is a harmonic oscillator. Its steps are the photons.
+    level: advanced
+    needs: [ladder-operators, physics/electromagnetic-wave]
+    related: [photon, quantum-field]
+    aliases: [quantum-optics, photon-number-state]
+    sources: [benedict-physics-atoms-molecules-photons, chong-quantum-mechanics-iii, likharev-quantum-mechanics]
+  - id: vacuum-fluctuations
+    title: The restless vacuum
+    summary: Even without a single photon the field isn't quite still. The small pull between two bare metal plates can be worked out from this.
+    level: advanced
+    needs: [field-quantisation, zero-point-energy]
+    related: [van-der-waals-force, lamb-shift]
+    aliases: [casimir-effect]
+    sources: [bimonte-quantum-fluctuations-casimir, horsley-macroscopic-qed-vacuum-forces]
+  - id: photon-statistics
+    title: How photons arrive
+    summary: The photons of a laser arrive at random, those of a lamp in bunches, and those of a single atom one at a time.
+    level: advanced
+    needs: [field-quantisation, coherent-states, spontaneous-emission]
+    related: [physics/coherence, quantum-computing/quantum-key-distribution]
+    aliases: [antibunching, single-photon-source]
+    sources: [eisaman-single-photon-sources-detectors, likharev-quantum-mechanics]
+  - id: hong-ou-mandel-effect
+    title: Photons that stick together
+    summary: Two identical photons that meet at a half-silvered mirror always leave on the same side, never one on each.
+    level: advanced
+    needs: [field-quantisation, bosons-and-fermions, quantum-interference]
+    related: [quantum-computing/photonic-qubit]
+    aliases: [two-photon-interference]
+    sources: [jaouni-hong-ou-mandel-tutorial, rioux-quantum-tutorials]
+  - id: squeezed-light
+    title: Squeezing light
+    summary: Light can be made quieter in one respect if it gets noisier in another. Detectors of gravitational waves hear more this way.
+    level: advanced
+    needs: [coherent-states, field-quantisation, generalised-uncertainty]
+    related: [wigner-function]
+    aliases: [squeezed-state]
+    sources: [dwyer-squeezing-gravitational-wave-detectors, likharev-quantum-mechanics]
+  - id: jaynes-cummings-model
+    title: An atom in a box of mirrors
+    summary: An atom between very good mirrors swaps a photon with the light around it, to and fro. More photons make it go faster.
+    level: advanced
+    needs: [field-quantisation, rabi-oscillations]
+    related: [quantum-computing/superconducting-qubit]
+    aliases: [cavity-quantum-electrodynamics]
+    sources: [ciani-lecture-notes-quantum-electrical-circuits, likharev-quantum-mechanics]
+
+lessons:
+  - id: light-as-a-swing
+    title: Light as a swing
+    short: Light as a swing
+    goal: What a photon is, seen as a step of an oscillator, and what is left when there are none.
+    teaches: [field-quantisation, vacuum-fluctuations]
+  - id: how-photons-arrive
+    title: How photons arrive
+    short: How photons arrive
+    goal: How to tell a laser, a lamp and a single atom apart only by counting clicks.
+    teaches: [photon-statistics]
+  - id: photons-that-stick-together
+    title: Photons that stick together
+    short: Photons sticking together
+    goal: Why two equal photons can't go separate ways, and how to test whether they are equal.
+    teaches: [hong-ou-mandel-effect]
+  - id: squeezing-light
+    title: Squeezing light
+    short: Squeezing light
+    goal: How to move noise to where it doesn't matter.
+    teaches: [squeezed-light]
+  - id: an-atom-in-a-box-of-mirrors
+    title: An atom in a box of mirrors
+    short: An atom among mirrors
+    goal: What happens when one atom and one photon can't get away from each other.
+    teaches: [jaynes-cummings-model]
+
+checkpoint:
+  id: light-photon-by-photon-checkpoint
+  title: Count the clicks
+  short: Checkpoint
+  goal: Tell from clicks, noise and coincidences what kind of light you have in front of you.

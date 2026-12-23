@@ -1,0 +1,84 @@
+format: unit/1
+id: nearly-solved
+title: Nearly solved
+question: What do you do when the equation can't be solved?
+summary: Most quantum problems have no exact solution. So start from one that has, or make a good guess and improve it. Both roads lead surprisingly far.
+
+animal:
+  model: flea
+  name: Flea
+  story: >-
+    Can a flea move an elephant? In 1985 Barry Simon used this picture for a quantum problem. A
+    small change, the flea, leaves the elephant's shape alone, but can irritate it enough to
+    shift its weight.
+  source: simon-flea-on-the-elephant
+  where: Page 124, the paragraph below the conditions (a) to (e)
+  link: http://www.math.caltech.edu/SimonPapers/177.pdf
+
+concepts:
+  - id: perturbation-theory
+    title: A small change
+    summary: Start from a problem you can solve, add something small, and work out step by step how energies and states shift.
+    level: advanced
+    needs: [stationary-state, observable, expectation-value]
+    related: [mathematics/asymptotic-expansion]
+    aliases: [time-independent-perturbation-theory]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: degenerate-perturbation-theory
+    title: When levels share an energy
+    summary: If states share an energy, even a tiny change first picks out certain mixtures of them and then splits their energies.
+    level: advanced
+    needs: [perturbation-theory, degeneracy]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: avoided-crossing
+    title: Levels that avoid each other
+    summary: Two levels that would cross as something is changed push each other apart, if any link connects them.
+    level: advanced
+    needs: [degenerate-perturbation-theory]
+    related: [quantum-chaos]
+    aliases: [level-repulsion, anticrossing]
+    sources: [ivakhnenko-landau-zener-transitions, likharev-quantum-mechanics]
+  - id: variational-method
+    title: Guess low
+    summary: The average energy of any guess is never below the true lowest energy. So among several guesses the lowest one is the best.
+    level: advanced
+    needs: [expectation-value, hamiltonian, stationary-state]
+    related: [mathematics/calculus-of-variations]
+    aliases: [variational-principle]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+  - id: helium-atom
+    title: One electron too many
+    summary: Because its two electrons repel each other, no simple formula solves the atom. Good guesses still come very close to the measured energy.
+    level: advanced
+    needs: [variational-method, perturbation-theory, hydrogen-atom, exclusion-principle]
+    related: [physics/exchange-interaction]
+    aliases: [electron-correlation, exchange-energy]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+
+lessons:
+  - id: a-small-change
+    title: A small change
+    short: A small change
+    goal: How to get new answers from old ones, one small correction at a time.
+    teaches: [perturbation-theory]
+  - id: levels-that-avoid-each-other
+    title: Levels that avoid each other
+    short: Levels that avoid each other
+    goal: What happens when two energies come close, and why they rarely meet.
+    teaches: [degenerate-perturbation-theory, avoided-crossing]
+  - id: guess-low
+    title: Guess low
+    short: Guess low
+    goal: How a guess can tell you something certain about the lowest energy.
+    teaches: [variational-method]
+  - id: one-electron-too-many
+    title: One electron too many
+    short: One electron too many
+    goal: How to get helium almost right, though its equation has no simple solution.
+    teaches: [helium-atom]
+
+checkpoint:
+  id: nearly-solved-checkpoint
+  title: Close enough
+  short: Checkpoint
+  goal: Pick the right method for a problem without an exact solution, and judge how far to trust it.
