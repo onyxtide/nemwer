@@ -2,7 +2,7 @@ format: unit/1
 id: fault-tolerance
 title: Computing with faulty parts
 question: How can a computer made of unreliable parts give reliable answers?
-summary: Codes whose checks fit on a chip, gates that don't spread errors, and the threshold below which bigger means better.
+summary: Codes whose checks fit on a chip, gates and checks that don't spread errors, and the threshold below which bigger means better.
 
 animal:
   model: sociable-weaver
@@ -15,13 +15,6 @@ animal:
   where: Section "About"
 
 concepts:
-  - id: css-codes
-    title: CSS codes
-    summary: "Quantum codes built from two ordinary ones: one finds bit flips, and the other finds phase flips."
-    level: expert
-    needs: [stabiliser-codes, mathematics/error-correcting-codes]
-    aliases: [steane-code]
-    sources: [watrous-understanding-quantum-information-computation]
   - id: transversal-gates
     title: Gates that don't spread errors
     summary: Acting on each qubit of a block separately keeps a single error single. No code allows every gate in this way.
@@ -36,11 +29,18 @@ concepts:
     needs: [transversal-gates]
     aliases: [magic-state-distillation]
     sources: [watrous-understanding-quantum-information-computation, litinski-game-of-surface-codes]
+  - id: faulty-checks
+    title: When the checks fail too
+    summary: Syndrome measurements and their spare qubits can fail and spread errors. Fault-tolerant checks use careful circuits and repeat the readings to spot mistakes.
+    level: expert
+    needs: [error-syndrome, transversal-gates]
+    aliases: [fault-tolerant-syndrome-extraction]
+    sources: [spencer-quantum-error-correction, girvin-quantum-error-correction, watrous-understanding-quantum-information-computation]
   - id: threshold-theorem
     title: The threshold theorem
     summary: If each part fails rarely enough, larger codes make a computation as reliable as you like.
     level: expert
-    needs: [code-distance, transversal-gates]
+    needs: [code-distance, transversal-gates, faulty-checks]
     sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
   - id: surface-code
     title: The surface code
@@ -53,15 +53,10 @@ concepts:
     title: Decoding
     summary: An ordinary computer must guess the errors from the checks, faster than new ones arrive.
     level: expert
-    needs: [surface-code, error-syndrome]
+    needs: [surface-code, error-syndrome, faulty-checks]
     sources: [demarti-decoding-surface-codes]
 
 lessons:
-  - id: two-codes-in-one
-    title: Two codes in one
-    short: Two codes in one
-    goal: How two ordinary codes make a quantum one.
-    teaches: [css-codes]
   - id: keeping-errors-apart
     title: Keeping errors apart
     short: Keeping errors apart
@@ -72,6 +67,11 @@ lessons:
     short: A pinch of magic
     goal: How to get the one gate that a code doesn't allow.
     teaches: [magic-states]
+  - id: checking-with-faulty-tools
+    title: Checking with faulty tools
+    short: Checking with faulty tools
+    goal: Why error checks can fail and spread errors, and how repeating them carefully keeps them safe.
+    teaches: [faulty-checks]
   - id: below-the-threshold
     title: Below the threshold
     short: Below the threshold

@@ -23,7 +23,7 @@ concepts:
     sources: [watrous-understanding-quantum-information-computation]
   - id: purification
     title: Purification
-    summary: Every mixed state can be seen as one part of a larger, pure state. What is unknown is shared with the rest.
+    summary: Every mixed state can be part of a larger, pure state. What you don't know about it comes from its entanglement with the rest.
     level: advanced
     needs: [tensor-products, quantum-mechanics/reduced-state]
     sources: [watrous-understanding-quantum-information-computation]
@@ -50,11 +50,17 @@ concepts:
     aliases: [depolarising-channel, amplitude-damping]
     sources: [hashim-benchmarking-quantum-computers, silva-randomized-benchmarking]
   - id: fidelity
-    title: Fidelity and trace distance
-    summary: Two numbers that say how close two states are. One compares their overlap, the other how well a measurement can tell them apart.
+    title: Fidelity
+    summary: Measures how closely two quantum states overlap, from 0 for perpendicular states to 1 for the same state.
     level: advanced
     needs: [purification, quantum-mechanics/density-matrix]
-    aliases: [trace-distance]
+    sources: [watrous-understanding-quantum-information-computation, hashim-benchmarking-quantum-computers]
+  - id: trace-distance
+    title: Trace distance
+    summary: Measures how far apart two quantum states are, and sets the best chance that any measurement can tell them apart.
+    level: advanced
+    needs: [bloch-ball, quantum-mechanics/density-matrix]
+    related: [fidelity]
     sources: [watrous-understanding-quantum-information-computation, hashim-benchmarking-quantum-computers]
 
 lessons:
@@ -71,8 +77,13 @@ lessons:
   - id: every-possible-change
     title: Every possible change
     short: Every possible change
-    goal: How to describe anything that can happen to a qubit.
-    teaches: [quantum-channels, channel-representations]
+    goal: How to describe any change that can happen to a qubit, from gates to noise.
+    teaches: [quantum-channels]
+  - id: three-ways-to-write-a-channel
+    title: Three ways to write a channel
+    short: Ways to write a channel
+    goal: How to write the same channel with a larger system, Kraus matrices or a Choi matrix.
+    teaches: [channel-representations]
   - id: how-qubits-go-wrong
     title: How qubits go wrong
     short: How qubits go wrong
@@ -81,8 +92,8 @@ lessons:
   - id: how-close-is-close
     title: How close is close?
     short: How close is close?
-    goal: How to put a number on the difference between two states.
-    teaches: [fidelity]
+    goal: Two ways to put a number on how similar or distinguishable two states are.
+    teaches: [fidelity, trace-distance]
 
 checkpoint:
   id: noise-checkpoint

@@ -23,6 +23,13 @@ concepts:
     needs: [rotation-gates, quantum-programs]
     aliases: [ansatz, parametrised-circuits]
     sources: [tilly-variational-quantum-eigensolver, lau-nisq-computing]
+  - id: parameter-shift-rule
+    title: Finding which way to turn
+    summary: The parameter-shift rule finds how sensitive the score is to each angle by running the same circuit with that angle shifted forwards and backwards.
+    level: advanced
+    needs: [variational-circuits]
+    aliases: [quantum-gradients]
+    sources: [tilly-variational-quantum-eigensolver]
   - id: variational-quantum-eigensolver
     title: The variational quantum eigensolver
     summary: Searches for the lowest energy of a molecule with a short adjustable circuit. Every state gives an energy at or above the true lowest.
@@ -41,7 +48,7 @@ concepts:
     title: Barren plateaus
     summary: For many large circuits the score hardly changes, whichever way you turn. The computer then learns nothing from its tries.
     level: advanced
-    needs: [variational-circuits]
+    needs: [variational-circuits, parameter-shift-rule]
     sources: [mcclean-barren-plateaus, larocca-barren-plateaus]
   - id: quantum-machine-learning
     title: Quantum machine learning
@@ -57,10 +64,15 @@ lessons:
     short: Turning the knobs
     goal: How a quantum and an ordinary computer search together.
     teaches: [variational-circuits]
+  - id: finding-which-way-to-turn
+    title: Finding which way to turn
+    short: Which way to turn
+    goal: How running a circuit at shifted angles tells you which way to turn each knob.
+    teaches: [parameter-shift-rule]
   - id: never-below-the-truth
     title: Never below the truth
     short: Never below the truth
-    goal: Why any guess gives an energy that is too high, and how that helps.
+    goal: Why the true energy of any state is never too low, and how that helps.
     teaches: [variational-quantum-eigensolver]
   - id: a-cut-through-a-network
     title: A cut through a network
