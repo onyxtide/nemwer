@@ -11,6 +11,8 @@ Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established k
 
 > [!NOTE]
 > Work started in December 2026, so there is nothing to play yet. The [source catalogue](sources/) and the [lesson format](docs/format.md) are ready, and the design of the app and the website comes next.
+>
+> Taking over the work, or wondering what is on the way? [HANDOFF.md](HANDOFF.md) says where everything stands.
 
 ## What the lessons will be like
 
