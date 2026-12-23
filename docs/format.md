@@ -17,7 +17,7 @@ You don't have to learn this by heart. `uv run nemwer check` names the line, say
 | `assets/models/<model>/` | [the 3D library](#3d-models), shared by all subjects | anybody adds, nobody changes another's |
 | `sources/records/<source>.yaml` | one source with its licence, explained in [`sources/`](../sources/) | anybody adds |
 
-Ids use lower case letters, digits and hyphens, such as `the-cat-in-the-box`. Once an id is in `main` it never changes, because other files, links and the progress of learners depend on it.
+Ids use lower case letters, digits and hyphens, such as `the-cat-in-the-box`. Once an id is in `main` it stays, even when you rewrite everything behind it, because learners keep their progress, their saved things and their notes under it. This goes for concepts, lessons, steps, terms, cards and 3D models. A concept that needs a better id keeps the old one in its `aliases`. The checks compare each branch with `main` and tell you what is gone.
 
 ## Writing YAML
 
