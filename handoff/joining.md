@@ -23,4 +23,6 @@ On 23 December 2026 all open branches were joined on one computer, with `sh hand
 
 The maps and drafts of 15 subjects were compared with each other. **No animal is used twice.** The list is in [animals.md](animals.md).
 
-The table of first animals in `design/figures.md` (pull request 5) is older than the maps. Several of its animals now belong to another unit or subject. The platypus, for example, went from zoology to biology. **The maps win**, and that table needs an update.
+The table of first animals in `design/figures.md` (pull request 5) is older than the maps, and several of its animals now belong to another unit or subject. The page says so itself: **the maps win**.
+
+Two units have a bull: `bull` in mathematics (Archimedes) and `mnevis-bull` in astrophysics. The Nemwer bull can't serve for either, because it belongs to the brand. Each needs a figure that looks different, or another animal.
