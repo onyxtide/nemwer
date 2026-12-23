@@ -1,0 +1,101 @@
+format: unit/1
+id: the-cells-skeleton
+title: Beams, rails and ropes
+question: What holds a cell in shape, when its beams are falling apart all the time?
+summary: >-
+  Three kinds of protein thread, how they are built and taken apart, and what shapes they give a
+  cell.
+
+animal:
+  model: hagfish
+  name: Hagfish
+  story: >-
+    Its slime holds threads about 15 centimetres long, each made inside a single cell out of
+    intermediate filaments. The thread lies coiled up like a ball of wool and unravels in a fraction
+    of a second.
+  source: fudge-hagfish-thread-cell
+  where: Section 2, first and third paragraph
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC4931674/
+
+concepts:
+  - id: actin-filament
+    title: Actin filaments
+    summary: >-
+      Thin, bendy threads of actin, often close below the membrane. They shape the surface of a cell
+      and let it crawl and pull.
+    level: core
+    needs: [cytoskeleton]
+    aliases: [microfilament]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: microtubule
+    title: Microtubules
+    summary: >-
+      Stiff, hollow tubes made of tubulin. They work as rails for transport, and form the spindle
+      when a cell divides.
+    level: core
+    needs: [cytoskeleton]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: intermediate-filament
+    title: Intermediate filaments
+    summary: >-
+      Tough threads twisted like ropes, such as keratin. They let animal cells stretch without
+      tearing.
+    level: core
+    needs: [cytoskeleton]
+    aliases: [keratin]
+    sources: [bergtrom-cell-molecular-biology, fudge-hagfish-thread-cell]
+  - id: centrosome
+    title: The centrosome
+    summary: >-
+      The place from which most microtubules of many animal cells grow. It is copied before the cell
+      divides.
+    level: core
+    needs: [microtubule, cell-cycle, mitotic-spindle]
+    aliases: [centriole]
+    sources: [bergtrom-cell-molecular-biology, tovey-microtubule-nucleation]
+  - id: filament-turnover
+    title: Threads that grow and shrink
+    summary: >-
+      Threads of actin and tubulin are built up and taken apart all the time, driven by the
+      splitting of ATP or GTP.
+    level: advanced
+    needs: [actin-filament, microtubule]
+    aliases: [dynamic-instability, treadmilling]
+    sources: [bergtrom-cell-molecular-biology, tovey-microtubule-nucleation]
+  - id: actin-network
+    title: Branches and bundles
+    summary: >-
+      The same actin builds flat sheets, thin spikes and tight belts, depending on the proteins that
+      branch, bundle or cut it.
+    level: advanced
+    needs: [filament-turnover]
+    aliases: [arp2-3-complex]
+    sources: [chugh-actin-cortex]
+
+lessons:
+  - id: three-kinds-of-thread
+    title: Three kinds of thread
+    short: Three kinds of thread
+    goal: What the three kinds of thread are made of, and which job suits each of them.
+    teaches: [actin-filament, microtubule, intermediate-filament]
+  - id: where-the-rails-begin
+    title: Where the rails begin
+    short: Where the rails begin
+    goal: How an animal cell puts its microtubules in order, and what a centrosome does before a division.
+    teaches: [centrosome]
+  - id: built-to-fall-apart
+    title: Built to fall apart
+    short: Built to fall apart
+    goal: Why threads that keep falling apart can do more than beams that last.
+    teaches: [filament-turnover]
+  - id: sheets-spikes-and-belts
+    title: Sheets, spikes and belts
+    short: Sheets, spikes and belts
+    goal: How one protein builds many shapes.
+    teaches: [actin-network]
+
+checkpoint:
+  id: the-cells-skeleton-checkpoint
+  title: Build it, break it
+  short: Checkpoint
+  goal: Choose the right thread for a job, and predict what a cell looks like without it.

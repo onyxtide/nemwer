@@ -1,0 +1,96 @@
+format: unit/1
+id: the-cells-edge
+title: The edge of the cell
+question: How does a cell keep its inside in, when there is water on both sides?
+summary: >-
+  The thin skin around every cell, what it lets through, and why cells swell or shrink with the
+  water around them.
+
+animal:
+  model: bull-shark
+  name: Bull shark
+  story: >-
+    Bull sharks live both in the sea and in fresh water. They always keep their blood rich in salt
+    and urea, so in fresh water too much water gets in. Only the kidneys can remove it.
+  source: imaseki-bull-shark-kidney
+  where: Abstract
+
+concepts:
+  - id: cell-membrane
+    title: The cell membrane
+    summary: >-
+      The thin, soft skin of fat and protein around every cell. It keeps the inside in and lets only
+      some things through.
+    level: foundations
+    needs: [cell]
+    aliases: [plasma-membrane]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+  - id: membrane-permeability
+    title: What gets through
+    summary: >-
+      Oxygen and oily molecules slip through a bare membrane, water seeps, and salt and sugar hardly
+      pass without help.
+    level: foundations
+    needs: [cell-membrane, biophysics/diffusion]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+  - id: osmosis
+    title: Osmosis
+    summary: >-
+      Water moves through a membrane towards the side with more dissolved particles that can't
+      cross. Animal cells swell in fresh water and shrink in brine.
+    level: foundations
+    needs: [membrane-permeability]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: lipid-bilayer
+    title: The double layer of lipids
+    summary: >-
+      Phospholipids line up by themselves in two layers, with their water-loving heads outwards and
+      their oily tails facing each other.
+    level: core
+    needs: [cell-membrane, chemistry/molecular-polarity]
+    aliases: [phospholipid]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+  - id: membrane-protein
+    title: Proteins in the membrane
+    summary: >-
+      Proteins that sit in or on the membrane work as doors, pumps, aerials, anchors and enzymes.
+    level: core
+    needs: [lipid-bilayer]
+    sources: [bergtrom-cell-molecular-biology, watson-biological-membranes]
+  - id: fluid-mosaic
+    title: The fluid mosaic
+    summary: >-
+      Lipids and many proteins drift about within the plane of the membrane, while others are held
+      in place.
+    level: core
+    needs: [membrane-protein]
+    aliases: [fluid-mosaic-model]
+    sources: [bergtrom-cell-molecular-biology, watson-biological-membranes]
+
+lessons:
+  - id: the-thinnest-wall
+    title: The thinnest wall
+    short: The thinnest wall
+    goal: What surrounds a cell, and why some things pass through it while others stay outside.
+    teaches: [cell-membrane, membrane-permeability]
+  - id: water-finds-its-way
+    title: Water finds its way
+    short: Water finds its way
+    goal: Why salted cucumber gives off water, and what fresh and salty water do to a cell.
+    teaches: [osmosis]
+  - id: two-layers-of-fat
+    title: Two layers of fat
+    short: Two layers of fat
+    goal: How molecules that love and shun water at once build a membrane without any builder.
+    teaches: [lipid-bilayer]
+  - id: a-sea-of-proteins
+    title: A sea with proteins afloat
+    short: A sea of proteins
+    goal: What the proteins of a membrane do, and how far they can drift.
+    teaches: [membrane-protein, fluid-mosaic]
+
+checkpoint:
+  id: the-cells-edge-checkpoint
+  title: Who may cross the border?
+  short: Checkpoint
+  goal: Predict what gets in, what stays out, and what then happens to the cell.

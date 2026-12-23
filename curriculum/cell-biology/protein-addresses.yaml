@@ -1,0 +1,114 @@
+format: unit/1
+id: protein-addresses
+title: Proteins with an address
+question: A cell makes thousands of different proteins. How does each one find the right room?
+summary: >-
+  Short stretches of a protein work as its address. How they are read, how proteins fold and get
+  their sugar coats, and how the Golgi sends them on.
+
+animal:
+  model: swiftlet
+  name: Swiftlet
+  story: >-
+    Some swiftlets build their nests mostly from saliva. Two glands under the tongue give out
+    strands of mucin, a protein laden with sugars, which dry and harden.
+  source: shim-edible-bird-nest
+  where: Introduction, first paragraph
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5069265/
+
+concepts:
+  - id: protein-sorting
+    title: Addresses in proteins
+    summary: >-
+      Many proteins carry a short stretch that works as an address. Proteins without one mostly stay
+      in the fluid of the cell.
+    level: core
+    needs: [ribosome, organelle]
+    related: [genetics/translation]
+    aliases: [signal-sequence]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: signal-recognition
+    title: Docking at the ER
+    summary: >-
+      When the address for the ER appears, a particle holds the ribosome up and docks it at a
+      channel, which the growing protein enters.
+    level: core
+    needs: [protein-sorting, endomembrane-system]
+    aliases: [signal-recognition-particle, translocon]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: protein-folding-in-the-er
+    title: Folding in the ER
+    summary: >-
+      Helpers fold new proteins in the ER and check them. Those that stay misfolded are mostly sent
+      out and taken apart.
+    level: core
+    needs: [signal-recognition]
+    sources: [bergtrom-cell-molecular-biology, chen-endoplasmic-reticulum-stress]
+  - id: glycosylation
+    title: Sugar coats
+    summary: >-
+      Chains of sugars are added to many proteins in the ER and the Golgi. They help with folding,
+      protect the protein and serve as signs.
+    level: core
+    needs: [signal-recognition]
+    aliases: [glycoprotein]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: golgi-apparatus
+    title: The Golgi
+    summary: >-
+      A stack of flat sacs that finishes proteins and lipids, sorts them and sends them on to the
+      right place.
+    level: core
+    needs: [glycosylation, endomembrane-system]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: membrane-protein-insertion
+    title: How proteins get into membranes
+    summary: >-
+      Oily stretches of a growing protein leave the channel sideways and stay in the membrane.
+      Nearby charges help to set which way round.
+    level: advanced
+    needs: [signal-recognition, membrane-protein]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+  - id: rna-localisation
+    title: Recipes with an address
+    summary: >-
+      Some messages are carried to one part of the cell before they are read, so the protein appears
+      where it is needed.
+    level: advanced
+    needs: [protein-sorting, genetics/transcription]
+    related: [intracellular-transport]
+    aliases: [local-translation, mrna-localisation]
+    sources: [parton-mrna-localisation]
+
+lessons:
+  - id: a-postcode-in-the-chain
+    title: A postcode in the chain
+    short: A postcode in the chain
+    goal: How a protein carries its own address, and how the ER reads it while the protein is still being made.
+    teaches: [protein-sorting, signal-recognition]
+  - id: fold-check-repeat
+    title: Fold, check, repeat
+    short: Fold, check, repeat
+    goal: How the ER helps proteins to fold, and what it does with those that don't.
+    teaches: [protein-folding-in-the-er]
+  - id: sugar-coats-and-the-golgi
+    title: Sugar coats and the Golgi
+    short: Sugar coats and the Golgi
+    goal: Why proteins wear sugars, and how the Golgi sorts what passes through it.
+    teaches: [glycosylation, golgi-apparatus]
+  - id: threaded-into-the-membrane
+    title: Threaded into the membrane
+    short: Threaded into the membrane
+    goal: How a protein that belongs in a membrane gets there, the right way round.
+    teaches: [membrane-protein-insertion]
+  - id: send-the-recipe
+    title: Send the recipe
+    short: Send the recipe
+    goal: Why a cell sometimes ships the instructions and builds the protein on the spot.
+    teaches: [rna-localisation]
+
+checkpoint:
+  id: protein-addresses-checkpoint
+  title: Return to sender
+  short: Checkpoint
+  goal: Read the address of a protein, and work out where it ends up when the address is changed.

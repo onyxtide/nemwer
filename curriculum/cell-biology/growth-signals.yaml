@@ -1,0 +1,123 @@
+format: unit/1
+id: growth-signals
+title: Signals for growth
+question: How does a message at the edge of a cell reach the genes in its middle?
+summary: >-
+  Well-known chains of signals that tell cells to grow, to divide or to change, and the brakes that
+  end them.
+
+animal:
+  model: cottonmouth
+  name: Cottonmouth
+  story: >-
+    To break down part of an extract that makes nerves grow, Stanley Cohen and Rita Levi-Montalcini
+    added this snake's venom. By luck they found that the venom itself makes nerves grow. It holds
+    nerve growth factor.
+  source: kunalan-malaysian-snake-venoms
+  where: Section "NGF", first paragraph. It names the snake Agkistrodon piscivorus, which is the cottonmouth.
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6266455/
+
+concepts:
+  - id: receptor-tyrosine-kinase
+    title: Receptors that work in pairs
+    summary: >-
+      The signal usually brings two receptors together. They put phosphates on each other, and other
+      proteins dock there.
+    level: advanced
+    needs: [signal-receptor, protein-switch]
+    sources: [reactome, bergtrom-cell-molecular-biology]
+  - id: map-kinase-cascade
+    title: The MAP kinase chain
+    summary: >-
+      The switch Ras starts three kinases in a row. The last one enters the nucleus and changes
+      which genes are read.
+    level: advanced
+    needs: [receptor-tyrosine-kinase, signal-amplification]
+    aliases: [ras]
+    sources: [reactome, bergtrom-cell-molecular-biology]
+  - id: pi3k-akt-signalling
+    title: A signal written in lipids
+    summary: >-
+      An enzyme adds a phosphate to lipids in the membrane. The kinase Akt gathers there and tells
+      the cell to grow and survive.
+    level: advanced
+    needs: [receptor-tyrosine-kinase, lipid-bilayer]
+    aliases: [phosphoinositide]
+    sources: [reactome]
+  - id: nutrient-sensing
+    title: Is there enough to grow?
+    summary: >-
+      The kinase mTOR gathers on lysosomes. When amino acids, energy and growth signals are there,
+      it turns building on and recycling down.
+    level: advanced
+    needs: [pi3k-akt-signalling, lysosome]
+    aliases: [mtor]
+    sources: [rabanal-ruiz-mtorc1-autophagy, reactome]
+  - id: stats-and-smads
+    title: The short way to the genes
+    summary: >-
+      Some receptors switch on a protein that itself goes to the nucleus and acts on genes, without
+      a long chain between.
+    level: advanced
+    needs: [receptor-tyrosine-kinase, genetics/transcription]
+    aliases: [jak-stat-signalling, tgf-beta-signalling]
+    sources: [reactome]
+  - id: notch-signalling
+    title: Signals by touch
+    summary: >-
+      A signal on one cell pulls at Notch on its neighbour. The inner part of Notch is cut free and
+      goes to the genes.
+    level: advanced
+    needs: [signal-receptor, genetics/transcription]
+    sources: [reactome, bolt-regulatory-landscapes-developmental-genes]
+  - id: wnt-signalling
+    title: Stopping the shredder
+    summary: >-
+      Without Wnt, the protein beta-catenin is shredded all the time. With Wnt, it piles up and
+      helps to switch on genes.
+    level: advanced
+    needs: [signal-receptor, ubiquitin-proteasome-system, genetics/transcription]
+    aliases: [beta-catenin]
+    sources: [reactome]
+  - id: signalling-feedback
+    title: Signals with brakes
+    summary: >-
+      The answer of a cell acts back on the signal. Brakes end it or make it pulse, and boosters
+      make it last.
+    level: advanced
+    needs: [map-kinase-cascade]
+    aliases: [negative-feedback-in-signalling]
+    sources: [reactome]
+
+lessons:
+  - id: receptors-in-pairs
+    title: Receptors in pairs
+    short: Receptors in pairs
+    goal: How a growth signal is passed from the membrane to the genes, hand to hand.
+    teaches: [receptor-tyrosine-kinase, map-kinase-cascade]
+  - id: is-there-enough-to-grow
+    title: Is there enough to grow?
+    short: Is there enough to grow?
+    goal: How a cell weighs growth signals against food before it builds.
+    teaches: [pi3k-akt-signalling, nutrient-sensing]
+  - id: the-short-way
+    title: The short way to the genes
+    short: The short way to the genes
+    goal: How some signals reach the genes in only a few steps.
+    teaches: [stats-and-smads]
+  - id: touch-and-shredders
+    title: Touch and shredders
+    short: Touch and shredders
+    goal: "Two signals that shape embryos: one works by touch, the other by saving a protein."
+    teaches: [notch-signalling, wnt-signalling]
+  - id: signals-with-brakes
+    title: Signals with brakes
+    short: Signals with brakes
+    goal: Why a signal has to be switched off, and how a loop can turn it into a pulse.
+    teaches: [signalling-feedback]
+
+checkpoint:
+  id: growth-signals-checkpoint
+  title: From edge to gene
+  short: Checkpoint
+  goal: Follow four signals to the genes, and predict what a stuck switch or a missing brake does.

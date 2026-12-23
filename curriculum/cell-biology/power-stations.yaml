@@ -1,0 +1,98 @@
+format: unit/1
+id: power-stations
+title: Power stations with a past
+question: Why do the power stations of your cells carry DNA of their own?
+summary: >-
+  What happens on the folded membranes of mitochondria and chloroplasts, where both came from, and
+  how a cell supplies them. The chemistry of energy is told in biochemistry.
+
+animal:
+  model: alpine-marmot
+  name: Alpine marmot
+  story: >-
+    In 1551 Conrad Gessner found brown fat in the marmot, which sleeps through the winter. This fat
+    is full of mitochondria that make heat, and warms the animal up when it wakes.
+  source: gaudry-brown-fat-evolution
+  where: Section "Brown Adipose Tissue and Thermogenic Function", first and fourth paragraph
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC13770890/
+
+concepts:
+  - id: mitochondrial-membranes
+    title: Inside a mitochondrion
+    summary: >-
+      Protons are pumped out across the folded inner membrane. When they flow back, they drive the
+      machine that makes ATP.
+    level: core
+    needs: [mitochondrion, active-transport]
+    aliases: [cristae]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: thylakoid
+    title: Inside a chloroplast
+    summary: >-
+      Flat sacs of membrane catch light and use its energy to pump protons. The way back drives the
+      making of ATP, as in mitochondria.
+    level: core
+    needs: [chloroplast, mitochondrial-membranes]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: endosymbiosis
+    title: The cell within the cell
+    summary: >-
+      Mitochondria and chloroplasts descend from bacteria that once came to live inside other cells,
+      and stayed.
+    level: core
+    needs: [two-kinds-of-cell, mitochondrion, chloroplast]
+    aliases: [endosymbiotic-theory]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: organelle-dna
+    title: DNA outside the nucleus
+    summary: >-
+      Mitochondria and chloroplasts still have a little DNA and ribosomes of their own. Most of
+      their old genes were lost or moved to the nucleus.
+    level: core
+    needs: [endosymbiosis, nucleus]
+    aliases: [mitochondrial-dna]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: mitochondrial-protein-import
+    title: How proteins get into mitochondria
+    summary: >-
+      Nearly all proteins of a mitochondrion are made outside it. Many are threaded unfolded through
+      gates in both membranes and fold inside.
+    level: advanced
+    needs: [organelle-dna, mitochondrial-membranes]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: mitochondrial-dynamics
+    title: Mitochondria that fuse and split
+    summary: >-
+      Mitochondria join and divide all the time. This mixes their contents, spreads them through the
+      cell, and helps to sort out damaged ones.
+    level: advanced
+    needs: [mitochondrial-membranes]
+    sources: [tilokani-mitochondrial-dynamics]
+
+lessons:
+  - id: batteries-made-of-protons
+    title: Batteries made of protons
+    short: Batteries made of protons
+    goal: How mitochondria and chloroplasts use the same trick to charge a membrane.
+    teaches: [mitochondrial-membranes, thylakoid]
+  - id: the-cell-that-moved-in
+    title: The cell that moved in
+    short: The cell that moved in
+    goal: What speaks for the idea that your mitochondria were once bacteria.
+    teaches: [endosymbiosis, organelle-dna]
+  - id: parcels-for-the-power-station
+    title: Parcels for the power station
+    short: Parcels for mitochondria
+    goal: How a protein made outside a mitochondrion gets through two membranes to its place.
+    teaches: [mitochondrial-protein-import]
+  - id: never-standing-still
+    title: Never standing still
+    short: Never standing still
+    goal: Why mitochondria keep joining and splitting, and what happens when they can't.
+    teaches: [mitochondrial-dynamics]
+
+checkpoint:
+  id: power-stations-checkpoint
+  title: The guest that stayed
+  short: Checkpoint
+  goal: Weigh the evidence for an old partnership, and trace protons and proteins across its membranes.

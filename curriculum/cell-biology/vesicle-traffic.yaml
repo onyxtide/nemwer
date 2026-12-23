@@ -1,0 +1,129 @@
+format: unit/1
+id: vesicle-traffic
+title: Parcels of membrane
+question: How does a bubble of membrane know where to go, and when to open?
+summary: >-
+  How cells load, send and open small bubbles of membrane, to give things out, to drink and to eat.
+
+animal:
+  model: water-flea
+  name: Water flea
+  story: >-
+    Water fleas are transparent. So Élie Metchnikoff could watch, in the living animal, how single
+    cells of a parasite were swallowed by cells of its body. He received a Nobel Prize in 1908.
+  source: ebert-daphnia-model-system
+  where: Sections "Early beginnings" and "Host–parasite interaction"
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC9360664/
+
+concepts:
+  - id: transport-vesicle
+    title: Transport vesicles
+    summary: >-
+      A small bubble that pinches off from one membrane and joins another. It carries cargo inside
+      and in its skin.
+    level: core
+    needs: [golgi-apparatus, lipid-bilayer]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: vesicle-coat
+    title: Coats that make bubbles
+    summary: >-
+      Proteins such as clathrin gather cargo and bend a piece of membrane into a bubble. Then the
+      coat comes off.
+    level: core
+    needs: [transport-vesicle]
+    aliases: [clathrin]
+    sources: [bergtrom-cell-molecular-biology, arakel-copi-coated-vesicles]
+  - id: exocytosis
+    title: Exocytosis
+    summary: >-
+      A bubble joins the outer membrane and pours out what it holds. Its skin becomes part of the
+      cell's edge.
+    level: core
+    needs: [transport-vesicle]
+    aliases: [secretion]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: endocytosis
+    title: Endocytosis
+    summary: >-
+      A piece of the outer membrane folds inwards and pinches off, with fluid and whatever was bound
+      to it.
+    level: core
+    needs: [vesicle-coat]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: phagocytosis
+    title: Phagocytosis
+    summary: >-
+      A cell wraps its membrane around something large, such as a bacterium, takes it in and digests
+      it.
+    level: core
+    needs: [endocytosis, lysosome]
+    sources: [depierre-phagocytosis, bergtrom-cell-molecular-biology]
+  - id: vesicle-targeting
+    title: How bubbles find their target
+    summary: >-
+      Switch proteins called Rabs label each membrane, and long tethers there catch the right
+      bubbles.
+    level: advanced
+    needs: [transport-vesicle]
+    aliases: [rab-protein]
+    sources: [homma-rab-proteins, arakel-copi-coated-vesicles]
+  - id: membrane-fusion
+    title: How two membranes become one
+    summary: >-
+      Proteins of the two membranes, the SNAREs, zip together and pull them so close that they
+      merge.
+    level: advanced
+    needs: [vesicle-targeting]
+    aliases: [snare-protein]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: endosome
+    title: The sorting station
+    summary: >-
+      What a cell takes in is sorted in endosomes: back to the surface, on to the lysosome, or out
+      again in tiny bubbles.
+    level: advanced
+    needs: [endocytosis, lysosome]
+    aliases: [multivesicular-body]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: extracellular-vesicle
+    title: Messages in bubbles?
+    summary: >-
+      Cells send out tiny bubbles with proteins and RNA, which other cells take up. Whether these
+      carry messages or mostly waste is debated.
+    level: advanced
+    needs: [endosome]
+    aliases: [exosome]
+    sources: [ngo-extracellular-vesicles]
+
+lessons:
+  - id: bubbles-with-cargo
+    title: Bubbles with cargo
+    short: Bubbles with cargo
+    goal: How a flat membrane becomes a round bubble with the right cargo in it.
+    teaches: [transport-vesicle, vesicle-coat]
+  - id: out-of-the-cell
+    title: Out of the cell
+    short: Out of the cell
+    goal: How a cell gives out mucus, hormones or digestive juice without tearing itself open.
+    teaches: [exocytosis]
+  - id: into-the-cell
+    title: Into the cell
+    short: Into the cell
+    goal: How a cell drinks, picks up what it needs, and swallows a bacterium whole.
+    teaches: [endocytosis, phagocytosis]
+  - id: the-right-door
+    title: The right door
+    short: The right door
+    goal: How a bubble finds the right membrane, and how two membranes become one.
+    teaches: [vesicle-targeting, membrane-fusion]
+  - id: the-sorting-station
+    title: The sorting station
+    short: The sorting station
+    goal: What happens to the things that a cell has swallowed, and what the bubbles are for that leave again.
+    teaches: [endosome, extracellular-vesicle]
+
+checkpoint:
+  id: vesicle-traffic-checkpoint
+  title: Follow the parcel
+  short: Checkpoint
+  goal: Trace cargo through a cell, and predict where it piles up when one step is blocked.

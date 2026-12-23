@@ -1,0 +1,99 @@
+format: unit/1
+id: repair-and-recycling
+title: Repair and recycle
+question: How does a cell stay in good order when everything in it wears out?
+summary: >-
+  How cells mark, shred and eat their own worn-out parts, and how they cope with heat, pile-ups and
+  a lack of oxygen.
+
+animal:
+  model: saharan-silver-ant
+  name: Saharan silver ant
+  story: >-
+    It looks for food in the Sahara with a body temperature above 50 °C. The proteins that protect
+    its cells against heat are already stocked up before it goes out.
+  source: gehring-cataglyphis-heat-shock
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC42345/
+
+concepts:
+  - id: ubiquitin-proteasome-system
+    title: Marked for the shredder
+    summary: >-
+      Chains of a small protein, ubiquitin, mark others for destruction. The proteasome unfolds them
+      and cuts them into pieces.
+    level: core
+    needs: [ribosome]
+    aliases: [proteasome]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: heat-shock-response
+    title: Help in the heat
+    summary: >-
+      Heat makes proteins unfold and clump together. The cell answers by making many more helpers
+      that keep them apart and fold them again.
+    level: advanced
+    needs: [protein-folding-in-the-er, genetics/transcription]
+    aliases: [chaperone]
+    sources: [gehring-cataglyphis-heat-shock]
+  - id: unfolded-protein-response
+    title: When the ER is overloaded
+    summary: >-
+      Sensors in the ER notice unfolded proteins. The cell then makes fewer proteins and more
+      helpers, and may die if that fails.
+    level: advanced
+    needs: [protein-folding-in-the-er]
+    aliases: [er-stress]
+    sources: [chen-endoplasmic-reticulum-stress]
+  - id: autophagy
+    title: Autophagy
+    summary: >-
+      A double membrane closes around worn-out parts or a bit of cell fluid, and brings them to the
+      lysosome to be recycled.
+    level: advanced
+    needs: [lysosome, transport-vesicle]
+    sources: [rabanal-ruiz-mtorc1-autophagy, ganley-mitophagy-pathways]
+  - id: mitophagy
+    title: Clearing away bad mitochondria
+    summary: >-
+      Two proteins, PINK1 and Parkin, can mark a damaged mitochondrion, so that the cell wraps it up
+      and digests it.
+    level: advanced
+    needs: [autophagy, mitochondrial-dynamics, ubiquitin-proteasome-system]
+    sources: [ganley-mitophagy-pathways]
+  - id: oxygen-sensing
+    title: How cells sense a lack of oxygen
+    summary: >-
+      With enough oxygen, the protein HIF is marked and destroyed. When oxygen runs low, it survives
+      and switches on genes that help.
+    level: advanced
+    needs: [ubiquitin-proteasome-system, genetics/transcription]
+    aliases: [hypoxia, hif]
+    sources: [reactome]
+
+lessons:
+  - id: marked-for-the-shredder
+    title: Marked for the shredder
+    short: Marked for the shredder
+    goal: How a cell chooses which proteins to destroy, and why it does so all the time.
+    teaches: [ubiquitin-proteasome-system]
+  - id: help-in-the-heat
+    title: Help in the heat
+    short: Help in the heat
+    goal: What a cell does when its proteins lose their shape.
+    teaches: [heat-shock-response, unfolded-protein-response]
+  - id: eating-yourself-to-live
+    title: Eating yourself to live
+    short: Eating yourself to live
+    goal: How a cell eats parts of itself to stay in order, and to get through hunger.
+    teaches: [autophagy, mitophagy]
+  - id: short-of-breath
+    title: Short of breath
+    short: Short of breath
+    goal: How a cell notices that oxygen is running low, and what it changes.
+    teaches: [oxygen-sensing]
+
+checkpoint:
+  id: repair-and-recycling-checkpoint
+  title: Keep the cell tidy
+  short: Checkpoint
+  goal: Choose the right way to clear a problem away, and see what builds up without it.
