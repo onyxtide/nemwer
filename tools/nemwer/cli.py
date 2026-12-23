@@ -22,6 +22,7 @@ from .checks.maps import concepts
 from .checks.style import level_of
 from .formulas import ToolMissing
 from .problems import ERROR, FLAG, TODO, WARNING, Problem
+from .published import check_published, is_commit, shared
 from .repo import Repo, closest
 
 STATES = ("planned", "draft", "checked", "reviewed", "ready")
@@ -56,6 +57,7 @@ def _parser() -> argparse.ArgumentParser:
     check = command("check", _check, "Check lessons, whole subjects, or everything.")
     check.add_argument("names", nargs="*", metavar="lesson, subject or file")
     check.add_argument("--require", choices=("reviewed", "ready"), help="also fail when a lesson has not come this far")
+    check.add_argument("--base", metavar="commit", help="compare the names with this commit, and not with the one where this branch left main")
     preview = command("preview", _preview, "Make a page where a lesson can be played.")
     preview.add_argument("lesson")
     preview.add_argument("--pictures", action="store_true", help="also play it in a browser and take pictures of every step")
@@ -106,22 +108,29 @@ def _lesson(repo: Repo, name: str) -> str:
 
 
 def _check(repo: Repo, args: argparse.Namespace) -> int:
+    if args.base and not is_commit(repo.root, args.base):
+        raise Stop(f"There is no commit “{args.base}” here.")
+    shared_files = [*_check_shared(repo), *check_published(repo, args.base or shared(repo.root))]
     found: list[Problem] = []
     refs: list[str] = []
     empty: list[str] = []
     if args.names:
+        places: list[str] = []
         for name in args.names:
             subject = name.strip("/")
-            place = f"curriculum/{subject}/" if subject in repo.subjects else _shared_place(repo, name)
-            if subject in repo.subjects and _nothing_yet(repo, subject):
-                empty.append(subject)
-            elif place:
-                found += [problem for problem in _check_shared(repo) if problem.path.startswith(place)]
+            place = _shared_place(repo, name)
+            if subject in repo.subjects:
+                places += [f"curriculum/{subject}/", f"lessons/{subject}/"]
                 refs += [ref for ref in repo.lesson_refs if ref.startswith(f"{subject}/")]
+                empty += [subject] if _nothing_yet(repo, subject) else []
+            elif place:
+                places.append(place)
             else:
                 refs.append(_lesson(repo, name))
+                places.append(f"lessons/{refs[-1]}/")
+        found += [problem for problem in shared_files if problem.path.startswith(tuple(places))]
     else:
-        found += _check_shared(repo)
+        found += shared_files
         refs = repo.lesson_refs
     states = {}
     for ref, problems in _check_many(repo, refs).items():

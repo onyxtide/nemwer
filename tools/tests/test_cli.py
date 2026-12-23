@@ -11,6 +11,8 @@ import yaml
 from nemwer.cli import main
 from nemwer.repo import Repo
 
+from conftest import write_yaml
+from test_published import commit_all, git
 from test_reviews import REF, answers, form, review_everything
 
 
@@ -140,6 +142,42 @@ def test_one_map_file_can_be_checked(run, small):
     small.save()
     code, said = run("check", "curriculum/physics")
     assert code == 1 and "map/unknown-concept" in said and "drop-a-stone: " not in said
+
+
+@pytest.fixture
+def renamed(small):
+    """A branch on which a step has lost the id that it has in main."""
+    small.save()
+    git(small, "init", "--quiet", "-b", "work")
+    commit_all(small)
+    git(small, "update-ref", "refs/remotes/origin/main", "HEAD")
+    small.step("how-far")["id"] = "the-distance"
+    small.save()
+    return small
+
+
+def test_check_finds_a_name_that_is_gone_from_main(run, renamed):
+    for words in ([], ["physics"], [REF]):
+        code, said = run("check", *words)
+        assert code == 0 and "id/gone" in said and "“how-far”" in said, words
+    renamed.unit["concepts"][1]["id"] = "falling-freely"
+    renamed.save()
+    code, said = run("check", "curriculum/physics")
+    assert code == 1 and "“free-fall”" in said and "“how-far”" not in said
+
+
+def test_check_says_nothing_about_names_of_others(run, renamed):
+    write_yaml(renamed.root / "curriculum" / "biology" / "map.yaml", {"format": "map/1", "subject": "biology", "complete": False, "units": []})
+    assert "id/gone" not in run("check", "biology")[1]
+
+
+def test_check_against_another_commit(run, renamed):
+    commit_all(renamed)
+    git(renamed, "update-ref", "-d", "refs/remotes/origin/main")
+    assert "id/gone" not in run("check", REF)[1]
+    assert "id/gone" in run("check", REF, "--base", "HEAD^1")[1]
+    code, said = run("check", REF, "--base", "nowhere")
+    assert code == 2 and "no commit “nowhere”" in said
 
 
 # --- new ------------------------------------------------------------------------------------------
