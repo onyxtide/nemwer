@@ -109,7 +109,7 @@ Don't adapt these until the owner has said yes or the licence is clear.
 
 | Source | Licence | Notes |
 | --- | --- | --- |
-| [Biology 2e](https://openstax.org/details/books/biology-2e)<br>Mary Ann Clark, Matthew Douglas and Jung Choi, current edition, 2018<br>[`openstax-biology-current`](../records/openstax-biology-current.yaml) | [CC BY-NC-SA 4.0](https://openstax.org/books/biology-2e/pages/19-visual-connection-questions) | **Ask before any AI use.** Current OpenStax edition. OpenStax asks for written permission before its text goes into AI tools: https://openstax.org/r/content-reuse-request |
+| [Biology 2e](https://openstax.org/details/books/biology-2e)<br>Mary Ann Clark, Matthew Douglas and Jung Choi, current edition, 2018<br>[`openstax-biology-current`](../records/openstax-biology-current.yaml) | [CC BY-NC-SA 4.0](https://openstax.org/books/biology-2e/pages/19-visual-connection-questions) | **Needs permission for AI use.** Current OpenStax edition. We asked on 23 December 2026 whether our agents may adapt it. OpenStax allows AI tools for noncommercial teaching, but wants to be asked about AI products and large-scale use: https://help.openstax.org/s/article/Using-OpenStax-Content-with-AI-Tools |
 
 ## Papers to begin with
 
