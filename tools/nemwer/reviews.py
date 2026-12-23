@@ -448,7 +448,7 @@ def _question_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[st
         if step.exercise and step.id in wanted:
             page += _question(repo, ref, step.exercise, now[step.id])
         elif step.exercise:
-            page.append("Another reader has already answered the exercise of this step.")
+            page += [*_asked(repo, ref, step), "Another reader has already answered the exercise of this step."]
     return "\n\n".join(page)
 
 
@@ -620,6 +620,11 @@ def _question(repo: Repo, ref: str, exercise: Any, by: str) -> list[str]:
     return [part for part in out if part]
 
 
+def _asked(repo: Repo, ref: str, step: schema.Step) -> list[str]:
+    """The exercise of a step, for a reader who doesn't have to answer it. The last line only says how to answer."""
+    return _question(repo, ref, step.exercise, step.id)[:-1]
+
+
 def _screen(exercise: schema.Explore) -> list[str]:
     """What the controls do. One control has few enough places to say what appears at each of them."""
     first, *others = exercise.controls
@@ -647,15 +652,16 @@ def _source_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str]
         "simpler words are fine when they mean the same, but nothing may be stronger, wider or more certain than the source. "
         "A general rule may be applied to the case in the lesson, as long as that case falls under the rule. Questions, "
         "guesses and comparisons with everyday things are not claims. What everybody knows needs no source, and a claim may "
-        "build on a sentence before it that has its own mark.",
+        "build on a sentence before it that has its own mark. When a claim is worked out from the source, do the sum again.",
         "The place has to cover our whole summary, and whatever else a claim takes from the source. A section includes its "
-        "subsections. Where we give exact words, they must stand there like that.",
+        "subsections. When we name a place in an original and one in its translation, reading one of them is enough. Where we "
+        "give exact words, they must stand there like that.",
         "In a claim, **(here)** is the mark that points to this source, and **(other source: `name`)** points to another "
         "one, which is checked on its own, or has been before. A mark covers the words before it, back to the mark before it "
         "or to the start. Behind a caption, it covers what stands above the caption as well. The rest is only there so that "
         "you can follow. When two marks stand side by side, the sources share the claim. It is enough when this one carries "
         "its part, and the claim may be as certain as the more certain of the two. Words behind the last mark have no source. "
-        "When they need one, write `partly` for the source of that mark, and say what is missing.",
+        "When they need one, and this source doesn't say them either, write `partly` for it, and say what is missing.",
         LINKS,
         BLOCKED,
     ]
@@ -761,6 +767,7 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
     ]
     if flags:
         page.append("Flagged by the safety check, to rewrite or to clear:\n\n" + "\n".join(f"- `{f.rule}` line {f.line}: {f.message}" for f in flags))
+    before = "(read before, and here only so that you can follow)"
     for step in lesson.steps:
         notes = [name for name in ("challenge", "unsettled") if getattr(step, name)]
         if step.id in wanted:
@@ -768,7 +775,8 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
             shown = _everything(step).replace("file: figures/", f"file: lessons/{ref}/figures/")
             page += [shown, *(_seen(repo, ref, step.visual) if isinstance(step.visual, schema.Model3D) else [])]
         else:
-            page += [f"## {step.id} (read before, and here only so that you can follow)", _plain(step.text), *_analogy(step)]
+            page += [f"## {step.id} {before}", _plain(step.text), *_seen(repo, ref, step.visual), *_caption(step.visual), *_analogy(step)]
+            page += _asked(repo, ref, step) if step.exercise else []
     if REST in wanted:
         page.append(f"## {REST}")
         page.append(
@@ -776,6 +784,8 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
             "cards for the reviews. This is also the place for a remark about the lesson as a whole."
         )
         page.append(_everything(lesson, ("title", "outcomes", "terms", "recap", "cards")))
+    elif lesson.terms:
+        page += [f"## The word list {before}", "\n".join(f"- *{term.term}*: {_plain(term.means)}" for term in lesson.terms)]
     page.append("## What the sources say\n\nSomebody else compares this with the sources. Here it only shows what a sentence rests on.")
     page.append("\n".join(f"- `{item.id}`: {_plain(item.says)} ({_named(repo, item.source)})" for item in lesson.evidence))
     return "\n\n".join(page)
