@@ -1,0 +1,71 @@
+format: unit/1
+id: quantum-search
+title: Searching with amplitudes
+question: How can you find one marked item without looking at them all?
+summary: Grover's algorithm makes the right answer grow step by step. It is faster than any ordinary search, and nobody can do better.
+
+animal:
+  model: red-knot
+  name: Red knot
+  story: >-
+    A red knot finds buried shellfish that its bill never touches. Researchers think that each quick
+    probe adds a little pressure in the wet sand, until the trace of a hard shell is strong enough
+    to feel.
+  source: piersma-pressure-sensory
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC1689215/
+
+concepts:
+  - id: grovers-algorithm
+    title: Grover's algorithm
+    summary: It marks the right answer with a minus sign, then mirrors all amplitudes about their average. Round by round, the answer gets likelier.
+    level: core
+    needs: [phase-kickback, hadamard-gate]
+    aliases: [grover-search]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: grover-rotation
+    title: Search as a rotation
+    summary: Each round turns the state by the same angle towards the answer. Turn too often, and you pass it.
+    level: core
+    needs: [grovers-algorithm, mathematics/sine-and-cosine]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: search-limit
+    title: The limit of search
+    summary: Searching a million places takes about 800 rounds instead of hundreds of thousands. No quantum method can do much better.
+    level: core
+    needs: [grover-rotation]
+    sources: [watrous-understanding-quantum-information-computation, de-wolf-quantum-computing]
+  - id: amplitude-amplification
+    title: Amplitude amplification
+    summary: The same two mirrors raise the chance of success of any quantum algorithm whose answers can be checked.
+    level: core
+    needs: [grover-rotation]
+    sources: [de-wolf-quantum-computing, montanaro-quantum-algorithms]
+
+lessons:
+  - id: mark-and-mirror
+    title: Mark and mirror
+    short: Mark and mirror
+    goal: How two moves make one amplitude grow out of many.
+    teaches: [grovers-algorithm]
+  - id: turning-towards-the-answer
+    title: Turning towards the answer
+    short: Turning towards the answer
+    goal: Why Grover's algorithm is a rotation, and when to stop.
+    teaches: [grover-rotation]
+  - id: how-fast-can-a-search-be
+    title: How fast can a search be?
+    short: How fast can a search be?
+    goal: How many rounds a search takes, and why nobody can beat it.
+    teaches: [search-limit]
+  - id: boosting-any-algorithm
+    title: Boosting any algorithm
+    short: Boosting any algorithm
+    goal: How to use the same trick far beyond searching lists.
+    teaches: [amplitude-amplification]
+
+checkpoint:
+  id: quantum-search-checkpoint
+  title: Build it up
+  short: Checkpoint
+  goal: Plan a quantum search, count its rounds and tell when to stop.

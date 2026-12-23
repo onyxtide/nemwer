@@ -1,0 +1,94 @@
+format: unit/1
+id: quantum-networks
+title: Quantum networks
+question: How do you send a state that can't be copied across a continent?
+summary: How to clean up entanglement and pass it on over long distances, how to trust keys from untrusted devices, and how to compute on a machine without telling it what.
+
+animal:
+  model: cuttlefish
+  name: Cuttlefish
+  story: >-
+    Cuttlefish wear a pattern of polarised light on their arms and around their eyes. People can't
+    see it without a filter, but cuttlefish can. Experiments suggest that they use it to recognise
+    each other.
+  source: shashar-cuttlefish-polarisation
+  where: Abstract
+
+concepts:
+  - id: entanglement-distillation
+    title: Entanglement distillation
+    summary: Turns many weakly entangled pairs into a few strongly entangled ones, with local gates and ordinary messages only.
+    level: advanced
+    needs: [bell-states, von-neumann-entropy, quantum-mechanics/density-matrix]
+    aliases: [entanglement-purification]
+    sources: [azuma-quantum-repeaters, wilde-quantum-shannon-theory]
+  - id: quantum-repeaters
+    title: Quantum repeaters
+    summary: Stations along the way link short entangled pairs into long ones, because light fades in fibres and states can't be copied.
+    level: advanced
+    needs: [entanglement-swapping, entanglement-distillation, no-cloning]
+    sources: [muralidharan-long-distance-quantum-communication, azuma-quantum-repeaters]
+  - id: practical-key-distribution
+    title: Key distribution in the real world
+    summary: Real light sources sometimes send two photons, and detectors can be fooled. Decoy signals and better designs close such gaps.
+    level: advanced
+    needs: [detecting-an-eavesdropper, von-neumann-entropy]
+    aliases: [decoy-states]
+    sources: [diamanti-quantum-key-distribution]
+  - id: device-independent-keys
+    title: Keys from untrusted devices
+    summary: If the results win the CHSH game often enough, the key is secret even when the maker of the devices isn't trusted.
+    level: expert
+    needs: [chsh-game, practical-key-distribution, quantum-mechanics/self-testing]
+    sources: [zapatero-device-independent-quantum-key, primaatmaja-device-independent-qkd]
+  - id: quantum-random-numbers
+    title: Random numbers from quantum physics
+    summary: Measuring a superposition gives numbers that nobody could know beforehand, and a Bell test can certify it.
+    level: advanced
+    needs: [chsh-game, qubit-measurement]
+    aliases: [certified-randomness]
+    sources: [ma-quantum-random-number-generation]
+  - id: blind-quantum-computing
+    title: Blind quantum computing
+    summary: A customer can use a distant quantum computer without showing it the data, the program or the result.
+    level: expert
+    needs: [measurement-based-computing, one-time-pad]
+    sources: [fitzsimons-private-quantum-computation]
+
+lessons:
+  - id: a-few-good-pairs
+    title: A few good pairs
+    short: A few good pairs
+    goal: How to get strong entanglement out of weak.
+    teaches: [entanglement-distillation]
+  - id: stations-along-the-way
+    title: Stations along the way
+    short: Stations along the way
+    goal: How entanglement can cross distances that no photon survives.
+    teaches: [quantum-repeaters]
+  - id: mind-the-gaps
+    title: Mind the gaps
+    short: Mind the gaps
+    goal: Where real devices fall short of the perfect plan, and how to close the gaps.
+    teaches: [practical-key-distribution]
+  - id: trust-nobody
+    title: Trust nobody
+    short: Trust nobody
+    goal: How a game can prove that a key is secret.
+    teaches: [device-independent-keys]
+  - id: chance-you-can-prove
+    title: Chance that you can prove
+    short: Chance that you can prove
+    goal: How to show that a number was truly random.
+    teaches: [quantum-random-numbers]
+  - id: working-in-the-dark
+    title: Working in the dark
+    short: Working in the dark
+    goal: How a computer can work without knowing on what.
+    teaches: [blind-quantum-computing]
+
+checkpoint:
+  id: quantum-networks-checkpoint
+  title: Across the continent
+  short: Checkpoint
+  goal: Plan a network that carries entanglement, keys and computations over long distances.

@@ -1,0 +1,95 @@
+format: unit/1
+id: limits
+title: What stays hard
+question: What is out of reach even for a quantum computer?
+summary: The classes of problems that quantum computers can solve or only check, proofs of what they can't speed up, and how far ordinary computers can follow them.
+
+animal:
+  model: truffle-dog
+  name: Truffle dog
+  story: >-
+    Truffles grow under the ground, hidden from view. In a study in Oregon, a trained dog named Rye
+    found them by smell. Finding one is hard without a good nose. Checking the place that Rye shows
+    is easy.
+  source: dawson-truffle-dog
+  where: Introduction, and the part of the methods about the truffle dog Rye
+
+concepts:
+  - id: bqp
+    title: What quantum computers can solve
+    summary: The class BQP holds the problems that quantum computers solve quickly, such as factoring. The hardest problems in NP are believed to lie outside.
+    level: expert
+    needs: [universal-gate-sets, shors-algorithm, mathematics/p-versus-np]
+    sources: [de-wolf-quantum-computing]
+  - id: qma-and-local-hamiltonians
+    title: Easy to check, hard to find
+    summary: Finding the lowest energy of a general quantum system is believed to be hard even for quantum computers, though an answer can be checked.
+    level: expert
+    needs: [bqp, quantum-mechanics/hamiltonian]
+    aliases: [qma, local-hamiltonian-problem]
+    sources: [de-wolf-quantum-computing, montanaro-quantum-algorithms]
+  - id: query-lower-bounds
+    title: Proving that no one can do better
+    summary: Two methods, with polynomials and with adversaries, prove how many questions any quantum algorithm must ask at least.
+    level: expert
+    needs: [search-limit, query-model]
+    aliases: [polynomial-method, adversary-method]
+    sources: [de-wolf-quantum-computing]
+  - id: gottesman-knill-theorem
+    title: The Gottesman–Knill theorem
+    summary: Circuits made only of Hadamard, phase and controlled NOT gates are easy to follow on an ordinary computer, entanglement and all.
+    level: expert
+    needs: [stabiliser-codes, universal-gate-sets]
+    aliases: [clifford-circuits]
+    sources: [watrous-understanding-quantum-information-computation, xu-classical-simulation-quantum-computers]
+  - id: classical-simulation
+    title: Imitating a quantum computer
+    summary: Ordinary computers can follow many quantum circuits, with cleverly ordered tensor networks. The cost grows with entanglement and depth.
+    level: expert
+    needs: [gottesman-knill-theorem, quantum-mechanics/tensor-networks]
+    sources: [xu-classical-simulation-quantum-computers]
+  - id: quantum-advantage-experiments
+    title: Quantum advantage
+    summary: Several machines have sampled from random circuits or photons faster than known ordinary methods. Better ordinary methods have overturned some of these claims.
+    level: expert
+    needs: [classical-simulation, whole-machine-benchmarks, boson-sampling]
+    aliases: [quantum-supremacy, random-circuit-sampling]
+    sources: [larose-quantum-computational-advantage, hangleiter-quantum-random-sampling]
+
+lessons:
+  - id: what-is-quick-for-qubits
+    title: What is quick for qubits
+    short: What is quick for qubits
+    goal: Which problems quantum computers can solve quickly, as far as anybody knows.
+    teaches: [bqp]
+  - id: easy-to-check-hard-to-find
+    title: Easy to check, hard to find
+    short: Easy to check, hard to find
+    goal: Why some energies are hard to find even for quantum computers.
+    teaches: [qma-and-local-hamiltonians]
+  - id: proving-a-limit
+    title: Proving a limit
+    short: Proving a limit
+    goal: How to prove that no quantum algorithm can be faster.
+    teaches: [query-lower-bounds]
+  - id: circuits-that-are-easy-to-follow
+    title: Circuits that are easy to follow
+    short: Easy to follow
+    goal: Why entanglement alone is not enough for a speed-up.
+    teaches: [gottesman-knill-theorem]
+  - id: the-ordinary-rival
+    title: The ordinary rival
+    short: The ordinary rival
+    goal: How far ordinary computers can imitate quantum ones.
+    teaches: [classical-simulation]
+  - id: a-race-that-goes-on
+    title: A race that goes on
+    short: A race that goes on
+    goal: What has been claimed, what was overturned and what stands.
+    teaches: [quantum-advantage-experiments]
+
+checkpoint:
+  id: limits-checkpoint
+  title: What is out of reach?
+  short: Checkpoint
+  goal: Sort problems by how hard they are, and weigh claims of quantum advantage.

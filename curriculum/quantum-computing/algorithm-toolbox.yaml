@@ -1,0 +1,96 @@
+format: unit/1
+id: algorithm-toolbox
+title: A box of quantum tricks
+question: Which trick fits which problem?
+summary: Walks, counting, hidden symmetries, systems of equations and one method that unites most of them, and how ordinary computers strike back.
+
+animal:
+  model: fork-tailed-drongo
+  name: Fork-tailed drongo
+  story: >-
+    The fork-tailed drongo steals food with false alarm calls, often copied from the species that it
+    wants to scare away. When a call stops working, it switches to another. A good trick has to fit
+    its victim.
+  source: flower-drongo-deception
+  where: Abstract
+
+concepts:
+  - id: quantum-walks
+    title: Quantum walks
+    summary: A walker in superposition explores a network along all paths at once. Interference can bring it to its goal sooner than chance would.
+    level: advanced
+    needs: [interference-in-circuits, mathematics/random-walks]
+    related: [grovers-algorithm]
+    sources: [montanaro-quantum-algorithms, de-wolf-quantum-computing]
+  - id: amplitude-estimation
+    title: Amplitude estimation
+    summary: Measures how likely an event is in fewer runs. Being ten times more exact takes ten times the work, not a hundred times.
+    level: advanced
+    needs: [amplitude-amplification, phase-estimation]
+    aliases: [quantum-counting]
+    sources: [de-wolf-quantum-computing, grinko-iterative-amplitude-estimation]
+  - id: hidden-subgroup-problem
+    title: The hidden subgroup problem
+    summary: Simon's and Shor's algorithms look for a hidden symmetry in a group. For some groups, nobody knows a fast method yet.
+    level: advanced
+    needs: [simons-algorithm, order-finding, discrete-logarithm-algorithm, mathematics/subgroups-and-cosets]
+    sources: [montanaro-quantum-algorithms, de-wolf-quantum-computing]
+  - id: linear-systems-algorithm
+    title: Solving systems of equations
+    summary: Can prepare the solution of a huge system of equations as a quantum state. Reading it out in full would waste the gain.
+    level: advanced
+    needs: [phase-estimation, hamiltonian-simulation, mathematics/linear-systems, mathematics/condition-number]
+    aliases: [hhl-algorithm]
+    sources: [au-yeung-quantum-algorithms-scientific-computing, montanaro-quantum-algorithms]
+  - id: singular-value-transformation
+    title: The singular value transformation
+    summary: Places a matrix inside a larger gate and changes its singular values by a chosen polynomial. Many known algorithms are special cases.
+    level: expert
+    needs: [linear-systems-algorithm, amplitude-amplification, mathematics/singular-value-decomposition]
+    aliases: [block-encoding, qsvt]
+    sources: [martyn-grand-unification-quantum-algorithms, de-wolf-quantum-computing]
+  - id: dequantised-algorithms
+    title: When ordinary computers catch up
+    summary: Some quantum speed-ups vanished when ordinary methods learned to sample data in a similar way. Every claimed gain needs such a test.
+    level: expert
+    needs: [linear-systems-algorithm]
+    aliases: [quantum-inspired-algorithms]
+    sources: [arrazola-quantum-inspired-algorithms]
+
+lessons:
+  - id: a-walk-along-all-paths
+    title: A walk along all paths
+    short: A walk along all paths
+    goal: How a quantum walker spreads, and when it arrives sooner.
+    teaches: [quantum-walks]
+  - id: counting-without-counting
+    title: Counting without counting
+    short: Counting without counting
+    goal: How to estimate a chance with far fewer runs.
+    teaches: [amplitude-estimation]
+  - id: a-hidden-symmetry
+    title: A hidden symmetry
+    short: A hidden symmetry
+    goal: What Simon's and Shor's algorithms have in common.
+    teaches: [hidden-subgroup-problem]
+  - id: a-million-equations
+    title: A million equations
+    short: A million equations
+    goal: What a quantum computer can and can't do with a huge system of equations.
+    teaches: [linear-systems-algorithm]
+  - id: one-trick-behind-many
+    title: One trick behind many
+    short: One trick behind many
+    goal: How one method unites search, factoring and simulation.
+    teaches: [singular-value-transformation]
+  - id: ordinary-computers-strike-back
+    title: Ordinary computers strike back
+    short: Ordinary computers return
+    goal: How a speed-up can disappear, and how to test a claim.
+    teaches: [dequantised-algorithms]
+
+checkpoint:
+  id: algorithm-toolbox-checkpoint
+  title: Pick the right trick
+  short: Checkpoint
+  goal: Choose the algorithm that fits a problem, and spot the catch.
