@@ -267,13 +267,13 @@ def _preview(repo: Repo, args: argparse.Namespace) -> int:
     if not args.pictures:
         return 0
     code = 0
-    for look in (["--width", "390"], ["--width", "320", "--dark"]):
-        done = subprocess.run(
-            ["node", str(PLAYER / "look.cjs"), str(page), str(page.with_suffix("")), *look], capture_output=True, text=True, check=False
-        )
+    command = ["node", str(PLAYER / "look.cjs"), str(page), str(page.with_suffix(""))]
+    looks = (["--width", "390"], ["--width", "320", "--dark"])
+    running = [subprocess.Popen([*command, *look], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for look in looks]
+    for done, (out, error) in [(browser, browser.communicate()) for browser in running]:
         if done.returncode:
-            raise Stop(f"The lesson could not be played in a browser:\n{done.stderr.strip()}")
-        seen = json.loads(done.stdout)
+            raise Stop(f"The lesson could not be played in a browser:\n{error.strip()}")
+        seen = json.loads(out)
         notes = [f"The page reports: {words}" for words in seen["problems"]]
         for step in seen["steps"]:
             if step["type"] and not step["right"]:

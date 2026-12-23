@@ -82,6 +82,47 @@ def test_a_3d_model_opens_in_the_browser(small, tmp_path):
     assert all("poster" in problem or "image" in problem for problem in seen["problems"])
 
 
+def ask_the_page(small, tmp_path, question: str) -> object:
+    """Opens the lesson on a dark phone and returns what a piece of JavaScript finds there."""
+    small.save()
+    page = tmp_path / "page.html"
+    page.write_text(preview(Repo(small.root), "physics/drop-a-stone"), encoding="utf-8")
+    script = """
+    const { chromium } = require("playwright");
+    (async () => {
+      const browser = await chromium.launch();
+      const page = await browser.newPage({ viewport: { width: 390, height: 800 }, colorScheme: "dark" });
+      await page.goto(`file://${process.argv[1]}`);
+      console.log(JSON.stringify(await page.evaluate(process.argv[2])));
+      await browser.close();
+    })();
+    """
+    done = subprocess.run(["node", "-e", script, str(page), question], capture_output=True, text=True, check=True)
+    return json.loads(done.stdout)
+
+
+def test_the_words_in_a_drawing_keep_their_own_colour_and_size(small, tmp_path):
+    drawing = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 280"><text x="9" y="99" font-size="20" fill="var(--nw-on-gold, #0B1730)">Dust</text></svg>'
+    small.figure("dust.svg", drawing)
+    small.step("look-down")["visual"] = {"type": "image", "file": "figures/dust.svg", "alt": "A grain of dust."}
+    found = ask_the_page(small, tmp_path, "(({ fill, fontSize }) => [fill, fontSize])(getComputedStyle(document.querySelector('figure text')))")
+    assert found == ["rgb(11, 23, 48)", "20px"]
+
+
+def test_a_3d_model_comes_into_view_when_it_opens(small, tmp_path):
+    with_a_model(small, triangle())
+    groups = [{"name": name, "items": [{"text": f"{name} {n}", "say": "Yes."} for n in range(5)]} for name in ("Fast", "Slow")]
+    small.step("look-down").update(about="speed", exercise={"type": "sort", "ask": "Sort these.", "hints": ["Read them."], "groups": groups})
+    place = """(async () => {
+      const button = [...document.querySelectorAll("button")].find((one) => one.textContent === "Turn it in 3D");
+      button.scrollIntoView({ block: "start" });
+      button.click();
+      await new Promise(requestAnimationFrame);
+      return document.querySelector("model-viewer").getBoundingClientRect().top;
+    })()"""
+    assert ask_the_page(small, tmp_path, place) >= 0, "a model above the edge of the screen would only load once somebody scrolls up"
+
+
 def test_a_3d_model_that_no_browser_can_open(small, tmp_path):
     with_a_model(small, triangle()[:-40])
     assert look(small, tmp_path)["steps"][0]["model"] == "failed"

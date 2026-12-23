@@ -143,6 +143,7 @@ function model(item) {
     solid ??= viewer(item);
     const open = box.firstChild === flat;
     box.replaceChildren(open ? solid : flat);
+    box.scrollIntoView({ block: "nearest" }); // a model outside of the screen would wait and not load
     event.currentTarget.textContent = open ? "Back to the picture" : "Turn it in 3D";
   };
   const note = item.not_to_scale ? h("p", { class: "note" }, item.not_to_scale) : null;
