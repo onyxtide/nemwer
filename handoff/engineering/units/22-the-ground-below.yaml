@@ -1,0 +1,80 @@
+format: unit/1
+id: the-ground-below
+title: The ground below
+question: Why does the Tower of Pisa lean?
+summary: Every building stands on sand, clay or rock, and on the water between the grains.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: soil-types
+    title: Sand, silt and clay
+    summary: The size of its grains decides how soil behaves. Water runs through sand quickly, but can take years to leave clay.
+    level: core
+    needs: []
+    sources: [kouretzis-foundation-engineering]
+  - id: effective-stress
+    title: Effective stress
+    summary: Water between the grains carries part of the load. Only the rest presses the grains together and gives soil its strength.
+    level: core
+    needs: [soil-types, stress, physics/hydrostatic-pressure]
+    sources: [kouretzis-foundation-engineering]
+  - id: settlement
+    title: Settlement
+    summary: Under a new building, water is slowly squeezed out of clay, and the ground can sink for years.
+    level: core
+    needs: [effective-stress]
+    aliases: [consolidation]
+    sources: [kouretzis-foundation-engineering]
+  - id: bearing-capacity
+    title: Bearing capacity
+    summary: The load at which the soil under a foundation gives way sideways. Wider or deeper foundations usually carry more.
+    level: core
+    needs: [effective-stress, shear-stress]
+    sources: [kouretzis-foundation-engineering]
+  - id: pile-foundation
+    title: Piles
+    summary: Long columns pass a building's load down through soft ground, by friction along their sides and by their tips.
+    level: core
+    needs: [bearing-capacity, load-path]
+    sources: [kouretzis-foundation-engineering]
+  - id: slope-stability
+    title: Slopes that slide
+    summary: A slope slides when the weight along a hidden surface beats the strength of the soil. Rain often tips the balance.
+    level: advanced
+    needs: [effective-stress, shear-stress]
+    sources: [kouretzis-foundation-engineering]
+  - id: soil-liquefaction
+    title: Liquefaction
+    summary: Shaken by an earthquake, loose wet sand can lose the contact between its grains and flow like a liquid.
+    level: advanced
+    needs: [effective-stress]
+    sources: [kouretzis-foundation-engineering]
+
+lessons:
+  - id: what-soil-carries
+    title: What soil carries
+    short: What soil carries
+    goal: Find out why the water in the ground matters as much as the ground.
+    teaches: [soil-types, effective-stress]
+  - id: a-tower-that-leans
+    title: A tower that leans
+    short: A tower that leans
+    goal: How ground gives way slowly, and how it gives way at once.
+    teaches: [settlement, bearing-capacity]
+  - id: feet-in-deep-ground
+    title: Feet in deep ground
+    short: Feet in deep ground
+    goal: How cities stand on mud.
+    teaches: [pile-foundation]
+  - id: when-the-ground-moves
+    title: When the ground moves
+    short: When the ground moves
+    goal: Why hills slide after rain and streets turn to soup in an earthquake.
+    teaches: [slope-stability, soil-liquefaction]
+
+checkpoint:
+  id: the-ground-below-checkpoint
+  title: Where would you build?
+  short: Checkpoint
+  goal: Judge building grounds by their grains, their water and their slope.

@@ -1,0 +1,80 @@
+format: unit/1
+id: how-bridges-stand
+title: How bridges stand
+question: How does a bridge stay up when a train rolls over it?
+summary: What bridges carry, how the load gets down to the ground, and what beams, triangles, arches and cables do with it.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: loads
+    title: Loads
+    summary: "Everything a structure has to carry: its own weight, the people and things on it, and pushes from wind, snow or earthquakes."
+    level: foundations
+    needs: [physics/force, physics/weight]
+    sources: [moore-mechanics-map, venkataraman-essential-mechanics]
+  - id: load-path
+    title: Load paths
+    summary: Each load travels from part to part down to the ground. Where the path is broken, something falls.
+    level: foundations
+    needs: [loads]
+    sources: []
+  - id: tension-and-compression
+    title: Tension and compression
+    summary: Tension pulls a part longer, and compression pushes it shorter. A rope can only do the first.
+    level: foundations
+    needs: [physics/force]
+    sources: [moore-mechanics-map, venkataraman-essential-mechanics]
+  - id: bending
+    title: Bending
+    summary: A beam that sags is squeezed along the top and stretched along the bottom. The middle layer keeps its length.
+    level: foundations
+    needs: [tension-and-compression]
+    sources: [venkataraman-essential-mechanics]
+  - id: truss
+    title: Trusses
+    summary: Straight bars joined in triangles. A triangle can't change its shape unless a bar changes its length, so a truss stays stiff.
+    level: foundations
+    needs: [tension-and-compression, mathematics/triangles]
+    sources: [moore-mechanics-map, venkataraman-essential-mechanics]
+  - id: arch
+    title: Arches
+    summary: An arch turns the loads on it mostly into compression, and pushes outwards at its feet.
+    level: foundations
+    needs: [tension-and-compression, load-path]
+    sources: []
+  - id: suspension-cable
+    title: Hanging cables
+    summary: A cable takes the shape that its loads give it, and hands the pull on to towers and anchors.
+    level: foundations
+    needs: [tension-and-compression, load-path]
+    aliases: [catenary]
+    sources: []
+
+lessons:
+  - id: what-a-bridge-carries
+    title: What a bridge carries
+    short: What a bridge carries
+    goal: Follow a load from the road all the way down to the rock.
+    teaches: [loads, load-path]
+  - id: pull-push-and-bend
+    title: Pull, push and bend
+    short: Pull, push and bend
+    goal: Feel what happens inside a plank when you stand on it.
+    teaches: [tension-and-compression, bending]
+  - id: why-triangles
+    title: Why cranes are full of triangles
+    short: Why triangles
+    goal: What a triangle can do that a square can't.
+    teaches: [truss]
+  - id: arches-and-cables
+    title: Arches and cables
+    short: Arches and cables
+    goal: Why an arch and a hanging chain are mirror images of each other.
+    teaches: [arch, suspension-cable]
+
+checkpoint:
+  id: how-bridges-stand-checkpoint
+  title: Cross the valley
+  short: Checkpoint
+  goal: Choose a bridge for a valley, and show where it is pulled and where it is pushed.

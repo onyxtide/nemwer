@@ -1,0 +1,63 @@
+format: unit/1
+id: what-holds-a-wing-up
+title: What holds a wing up
+question: What holds three hundred tonnes up in thin air?
+summary: How a wing pushes on the air and the air pushes back, and why tilting it too far goes wrong.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: forces-of-flight
+    title: The four forces of flight
+    summary: In steady, level flight, lift balances weight and thrust balances drag.
+    level: foundations
+    needs: [physics/weight, physics/newtons-first-law]
+    sources: [faa-pilots-handbook, marchman-aerodynamics-aircraft-performance]
+  - id: lift
+    title: Lift
+    summary: A wing turns the air downwards, and the air pushes the wing up. The pressure above the wing is lower than below.
+    level: foundations
+    needs: [physics/newtons-third-law, physics/pressure]
+    related: [physics/bernoullis-principle, biophysics/viscous-drag]
+    sources: [faa-pilots-handbook, marchman-aerodynamics-aircraft-performance]
+  - id: angle-of-attack
+    title: Angle of attack
+    summary: The angle between the wing and the oncoming air. Up to a point, more of it gives more lift.
+    level: foundations
+    needs: [lift, mathematics/angles]
+    sources: [faa-pilots-handbook, marchman-aerodynamics-aircraft-performance]
+  - id: stall
+    title: Stall
+    summary: Tilt a wing too far, and the air no longer follows its upper side. Much of the lift is lost.
+    level: foundations
+    needs: [angle-of-attack]
+    sources: [faa-pilots-handbook, marchman-aerodynamics-aircraft-performance]
+  - id: propeller
+    title: Propellers
+    summary: A propeller blade is a wing that turns. It pushes air backwards, and the air pushes the aircraft forwards.
+    level: foundations
+    needs: [lift]
+    sources: [faa-pilots-handbook, soler-fundamentals-aerospace-engineering]
+
+lessons:
+  - id: held-up-by-air
+    title: Held up by air
+    short: Held up by air
+    goal: What pushes a wing up, explained in two ways that belong together.
+    teaches: [forces-of-flight, lift]
+  - id: tilt-and-stall
+    title: Tilt and stall
+    short: Tilt and stall
+    goal: How far you can tilt a wing before the air lets go.
+    teaches: [angle-of-attack, stall]
+  - id: a-wing-that-turns
+    title: A wing that turns
+    short: A wing that turns
+    goal: What a propeller, a wind turbine and a maple seed have in common.
+    teaches: [propeller]
+
+checkpoint:
+  id: what-holds-a-wing-up-checkpoint
+  title: Keep it flying
+  short: Checkpoint
+  goal: Predict what an aircraft does when its speed, weight or tilt changes.
