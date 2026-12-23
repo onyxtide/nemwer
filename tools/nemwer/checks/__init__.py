@@ -10,7 +10,7 @@ from ..repo import File, Repo, closest
 from .answers import check_answers, check_plot
 from .figures import check_figures
 from .licence import check_licence
-from .maps import check_maps
+from .maps import aliases, check_maps, concepts, full, missing
 from .models import check_model_use, check_models
 from .safety import check_safety
 from .style import check_style, level_of
@@ -102,6 +102,7 @@ def _check_place(repo: Repo, ref: str, file: File, lesson: schema.Lesson, unit, 
             yield file.problem(("steps", n, "about"), "lesson/concept", message)
     if len(known) > 1:
         yield from _check_coverage(file, lesson, known)
+    yield from _check_mix_ups(repo, subject, file, lesson, known)
 
 
 def _check_coverage(file: File, lesson: schema.Lesson, known: list[str]) -> Iterator[Problem]:
@@ -115,6 +116,32 @@ def _check_coverage(file: File, lesson: schema.Lesson, known: list[str]) -> Iter
     if left and all(step.about for step in lesson.steps if step.exercise):
         besides = " besides the challenge" if any(step.challenge for step in lesson.steps) else ""
         yield file.problem(("steps",), "lesson/not-covered", f"No exercise{besides} is about: {', '.join(left)}.")
+
+
+def _check_mix_ups(repo: Repo, subject: str, file: File, lesson: schema.Lesson, known: list[str]) -> Iterator[Problem]:
+    """A wrong answer can belong to another concept, which some map knows."""
+    found = [
+        (step.about or known[0], ("steps", n, "exercise", *where), part)
+        for n, step in enumerate(lesson.steps)
+        if step.exercise
+        for where, part in schema.parts(step.exercise)
+        if getattr(part, "mixes_up", None)
+    ]
+    if not found:
+        return
+    places = concepts(repo)
+    names = aliases(places)
+    for own, where, part in found:
+        target = full(part.mixes_up, subject)
+        target = names.get(target, target)
+        here = (*where, "mixes_up")
+        if getattr(part, "correct", False):
+            yield file.problem(here, "lesson/mixes-up", "This answer is right, so it doesn't mix anything up.")
+        elif target == full(own, subject):
+            message = f"The exercise practises “{own}” itself. Name the other concept, the one that this answer really belongs to."
+            yield file.problem(here, "lesson/mixes-up", message)
+        elif target not in places:
+            yield missing(repo, subject, file, here, target, places)
 
 
 def _check_ids(file: File, lesson: schema.Lesson) -> Iterator[Problem]:

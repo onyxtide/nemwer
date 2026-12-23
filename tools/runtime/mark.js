@@ -7,15 +7,16 @@
 //   say      the texts to show, as blocks
 //   parts    for answers with several parts, which of them are right
 //   missing  for “pick many”: nothing is wrong yet, but something is missing
+//   mixes_up the other concepts that this answer really belongs to
 
 import { close, evaluate, names, parse, same } from "./expr.js";
 
 export function mark(exercise, answer) {
   try {
-    return MARK[exercise.type](exercise, answer);
+    return { mixes_up: [], ...MARK[exercise.type](exercise, answer) };
   } catch (error) {
     if (error instanceof RangeError) throw error;
-    return { right: false, say: exercise.otherwise ? [exercise.otherwise] : [] };
+    return { right: false, say: exercise.otherwise ? [exercise.otherwise] : [], mixes_up: [] };
   }
 }
 
@@ -28,6 +29,7 @@ export function exploreValues(exercise, controls) {
 
 const all = (parts) => parts.length > 0 && parts.every(Boolean);
 const feedback = (exercise, right) => [right ? exercise.right : exercise.otherwise];
+const mixed = (slips) => [...new Set(slips.flatMap((slip) => slip?.mixes_up ?? []))];
 
 const MARK = {
   choice(exercise, answer) {
@@ -35,12 +37,13 @@ const MARK = {
     const wanted = exercise.options.flatMap((option, n) => (option.correct ? [n] : []));
     const right = picked.length === wanted.length && picked.length === new Set(answer).size && picked.every((n, i) => n === wanted[i]);
     const missing = !right && picked.length > 0 && picked.every((n) => exercise.options[n].correct);
-    return { right, missing, say: picked.map((n) => exercise.options[n].say) };
+    const options = picked.map((n) => exercise.options[n]);
+    return { right, missing, say: options.map((option) => option.say), mixes_up: mixed(options) };
   },
 
   predict(exercise, answer) {
     const parts = exercise.items.map((item, n) => item.goes === answer[n]);
-    return { right: all(parts), parts, say: exercise.items.map((item) => item.say) };
+    return { right: all(parts), parts, say: exercise.items.map((item) => item.say), mixes_up: mixed(exercise.items.filter((_, n) => !parts[n])) };
   },
 
   number(exercise, answer) {
@@ -48,7 +51,7 @@ const MARK = {
     const near = (value) => Math.abs(answer - value) <= exercise.tolerance * (1 + 1e-9) || close(answer, value);
     if (near(exercise.answer)) return { right: true, say: [exercise.right] };
     const slip = (exercise.wrong ?? []).find((wrong) => near(wrong.answer));
-    return { right: false, say: [slip ? slip.say : exercise.otherwise] };
+    return { right: false, say: [slip ? slip.say : exercise.otherwise], mixes_up: mixed([slip]) };
   },
 
   formula(exercise, answer) {
@@ -57,14 +60,14 @@ const MARK = {
     if ([...names(tree)].some((name) => !Object.hasOwn(ranges, name))) return { right: false, say: [exercise.otherwise] };
     if (same(parse(exercise.answer), tree, ranges)) return { right: true, say: [exercise.right] };
     const slip = (exercise.wrong ?? []).find((wrong) => same(parse(wrong.answer), tree, ranges));
-    return { right: false, say: [slip ? slip.say : exercise.otherwise] };
+    return { right: false, say: [slip ? slip.say : exercise.otherwise], mixes_up: mixed([slip]) };
   },
 
   fill(exercise, answer) {
     const parts = exercise.gaps.map((gap, n) => gap === answer[n]);
     if (all(parts)) return { right: true, parts, say: [exercise.right] };
     const slips = (exercise.wrong ?? []).filter((wrong) => answer.some((tile, n) => !parts[n] && tile === wrong.tile));
-    return { right: false, parts, say: slips.length ? slips.map((slip) => slip.say) : [exercise.otherwise] };
+    return { right: false, parts, say: slips.length ? slips.map((slip) => slip.say) : [exercise.otherwise], mixes_up: mixed(slips) };
   },
 
   order(exercise, answer) {
@@ -76,7 +79,7 @@ const MARK = {
     // parts and texts follow the items in the order of the lesson, group by group
     const items = exercise.groups.flatMap((group, n) => group.items.map((item) => ({ ...item, group: n })));
     const parts = items.map((item) => answer[item.group].includes(item.key) && !answer.some((group, n) => n !== item.group && group.includes(item.key)));
-    return { right: all(parts), parts, say: items.map((item) => item.say) };
+    return { right: all(parts), parts, say: items.map((item) => item.say), mixes_up: mixed(items.filter((_, n) => !parts[n])) };
   },
 
   label(exercise, answer) {
@@ -86,7 +89,7 @@ const MARK = {
 
   spot(exercise, answer) {
     const picked = (exercise.lines ?? exercise.places)[answer];
-    return { right: Boolean(picked?.correct), say: picked ? [picked.say] : [] };
+    return { right: Boolean(picked?.correct), say: picked ? [picked.say] : [], mixes_up: mixed([picked]) };
   },
 
   explore(exercise, answer) {

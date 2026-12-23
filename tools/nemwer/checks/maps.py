@@ -163,7 +163,7 @@ def _check_needs(repo: Repo, subject: str, places: dict[str, Place], names: dict
                     if name == "needs":
                         yield from _check_level(place, places[target].concept, where)
                 else:
-                    yield from _check_missing(repo, subject, place, other, target, where, places)
+                    yield missing(repo, subject, place.file, where, target, places)
 
 
 def _check_level(place: Place, needed: schema.Concept, where: tuple) -> Iterator[Problem]:
@@ -172,20 +172,16 @@ def _check_level(place: Place, needed: schema.Concept, where: tuple) -> Iterator
         yield place.file.problem(where, "map/level", message)
 
 
-def _check_missing(
-    repo: Repo, subject: str, place: Place, other: str, target: str, where: tuple, places: dict[str, Place]
-) -> Iterator[Problem]:
+def missing(repo: Repo, subject: str, file: File, where: tuple, target: str, places: dict[str, Place]) -> Problem:
+    """What to say in a file of this subject when no map has the concept yet."""
     home, _, concept = target.partition("/")
     there = [ref.split("/")[1] for ref in places if ref.startswith(f"{home}/")]
     if home not in repo.subjects:
-        message = f"“{home}” is not a subject of Nemwer.{closest(home, repo.subjects)}"
-        yield place.file.problem(where, "map/unknown-subject", message)
-    elif home != subject and (home not in repo.maps or not repo.maps[home].model or not repo.maps[home].model.complete):
+        return file.problem(where, "map/unknown-subject", f"“{home}” is not a subject of Nemwer.{closest(home, repo.subjects)}")
+    if home != subject and (home not in repo.maps or not repo.maps[home].model or not repo.maps[home].model.complete):
         message = f"The map of {home} has no “{concept}” yet.{closest(concept, there)} This is fine until that map is complete."
-        yield place.file.problem(where, "map/waiting", message, WARNING)
-    else:
-        message = f"The map of {home} has no concept “{concept}”.{closest(concept, there)}"
-        yield place.file.problem(where, "map/unknown-concept", message)
+        return file.problem(where, "map/waiting", message, WARNING)
+    return file.problem(where, "map/unknown-concept", f"The map of {home} has no concept “{concept}”.{closest(concept, there)}")
 
 
 def _check_order(repo: Repo, subject: str, places: dict[str, Place], names: dict[str, str]) -> Iterator[Problem]:

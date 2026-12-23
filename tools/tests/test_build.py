@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from nemwer.build import build, lesson_json
+from nemwer.build import build, index_json, lesson_json
 from nemwer.repo import Repo
 
 
@@ -115,6 +115,15 @@ def test_every_exercise_names_the_concept_that_it_practises(small):
     assert "about" not in step(built(small), "look-down")
 
 
+def test_a_mix_up_names_the_subject_and_the_id_of_today(small):
+    small.unit["concepts"][0]["aliases"] = ["velocity"]
+    small.exercise("which-first")["options"][1]["mixes_up"] = "velocity"
+    small.exercise("how-far")["wrong"][0]["mixes_up"] = "biology/cell"
+    lesson = built(small)
+    assert step(lesson, "which-first")["exercise"]["options"][1]["mixes_up"] == "physics/speed"
+    assert step(lesson, "how-far")["exercise"]["wrong"][0]["mixes_up"] == "biology/cell"
+
+
 def test_the_only_concept_of_a_lesson_is_filled_in(small):
     small.unit["lessons"][0]["teaches"] = ["free-fall"]
     for part in small.lesson["steps"]:
@@ -145,9 +154,16 @@ def test_the_folder_for_the_app(small, tmp_path):
     assert unit["lessons"][0]["state"] == "checked"
     assert unit["checkpoint"]["reward"] == "blue-ibis"
     assert index["concepts"]["physics/free-fall"]["needs"] == ["physics/speed"]
+    assert index["concepts"]["physics/free-fall"]["aliases"] == []
     lesson = json.loads((out / "lessons" / "physics" / "drop-a-stone.json").read_text())
     picture = lesson["steps"][0]["visual"]["file"]
     assert (out / picture).read_text().startswith("<svg")
+
+
+def test_progress_under_an_old_id_can_be_found(small):
+    small.unit["concepts"][0]["aliases"] = ["velocity"]
+    small.save()
+    assert index_json(Repo(small.root), {})["concepts"]["physics/speed"]["aliases"] == ["physics/velocity"]
 
 
 def test_only_finished_lessons_go_to_the_app(small, tmp_path):

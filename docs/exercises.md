@@ -28,6 +28,8 @@ There is an eleventh screen in the app, `recall`. You don't write it as an exerc
 
 `ask` is the task, and `hints` holds one or two hints. Every exercise has both. The first hint points somebody in the right direction, and the second leads closer without giving the answer.
 
+Some wrong answers show that the learner takes one idea for another. Then write `mixes_up` below the `say` of that answer, with the concept that it really belongs to, such as `mixes_up: molar-mass` or `mixes_up: physics/weight`. The profile of a learner shows which two ideas they mix up. This works for a wrong option, line or place, for an entry of `wrong`, and for the items of `predict` and `sort`. Leave it out when the answer is only a slip, such as a forgotten minus.
+
 ## choice
 
 One right option, or several with `pick: many`. The options are mixed each time, unless you write `keep_order: true`. A `check` is a statement that is true for right options and false for wrong ones. Options can be pictures too, with `picture: {file, alt}` in place of `text`.
