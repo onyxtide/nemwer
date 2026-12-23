@@ -4,6 +4,8 @@ These rules apply to everyone who adds to this repository, including AI agents.
 
 Work on a branch and open a pull request against `main`. To report a mistake or suggest a source, [open an issue](https://github.com/onyxtide/nemwer/issues/new) instead.
 
+To write a curriculum map or a lesson, follow [the guide](docs/subject-guide.md). It also explains the checks that every lesson has to pass.
+
 ## Which sources can be used
 
 Every source that a lesson adapts has a record in the [catalogue](sources/README.md), which says what the lesson may do with it. If a source has no record yet, [add one](sources/README.md#adding-a-source) in the same pull request.
