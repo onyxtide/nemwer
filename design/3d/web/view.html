@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Look at a stone figure</title>
+    <!-- Start `python -m http.server` in the folder design and open
+         http://localhost:8000/3d/web/view.html?model=../out/cat/model.glb -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ground: #14264a;
+        --ink: #f3ebdd;
+      }
+      :root.light {
+        color-scheme: light;
+        --ground: #e3eefa;
+        --ink: #0b1730;
+      }
+      body {
+        margin: 0;
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        background: var(--ground);
+        color: var(--ink);
+        font: 16px/1.4 system-ui, sans-serif;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        touch-action: none;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 28px;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      label {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-height: 44px;
+      }
+      output {
+        min-width: 11em;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas></canvas>
+    <form>
+      <label id="polished">Polished parts <input name="done" type="range" min="0" /> <output></output></label>
+      <label id="moving"><input name="move" type="checkbox" checked /> Movement</label>
+      <label><input name="light" type="checkbox" /> Light background</label>
+      <span id="facts"></span>
+    </form>
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+      import { polish, startAt, stoneLight } from './stone.js';
+
+      const canvas = document.querySelector('canvas');
+      const form = document.forms[0];
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.setPixelRatio(devicePixelRatio);
+      const scene = new THREE.Scene();
+      scene.environment = stoneLight(renderer);
+
+      const file = new URLSearchParams(location.search).get('model') ?? '../out/cat/model.glb';
+      const { scene: figure, cameras, animations, asset } = await new GLTFLoader().loadAsync(file);
+      scene.add(figure);
+      const parts = asset.extras?.polish ?? [];
+      const movement = new THREE.AnimationMixer(figure);
+      for (const clip of animations) movement.clipAction(clip).play();
+
+      const camera = new THREE.PerspectiveCamera();
+      const controls = new OrbitControls(camera, canvas);
+      startAt(camera, cameras[0], 1);
+      const distance = camera.position.length();
+      controls.target.copy(camera.getWorldDirection(new THREE.Vector3())).multiplyScalar(distance).add(camera.position);
+
+      function resize() {
+        const { clientWidth: width, clientHeight: height } = canvas;
+        renderer.setSize(width, height, false);
+        const { position, quaternion } = camera.clone();
+        startAt(camera, cameras[0], width / height);
+        camera.position.copy(position);
+        camera.quaternion.copy(quaternion);
+      }
+      new ResizeObserver(resize).observe(canvas);
+
+      function change() {
+        const done = form.done.valueAsNumber;
+        polish(figure, parts, done);
+        form.querySelector('output').textContent = `${done} of ${parts.length}${done ? `, ${parts[done - 1]}` : ''}`;
+        document.documentElement.classList.toggle('light', form.light.checked);
+      }
+      form.done.max = parts.length;
+      form.done.value = parts.length;
+      form.querySelector('#polished').hidden = !parts.length;
+      form.querySelector('#moving').hidden = !animations.length;
+      form.addEventListener('input', change);
+      change();
+
+      let triangles = 0;
+      figure.traverse((thing) => (triangles += thing.isMesh ? thing.geometry.index.count / 3 : 0));
+      form.querySelector('#facts').textContent = `${triangles.toLocaleString('en')} triangles`;
+
+      const clock = new THREE.Timer();
+      renderer.setAnimationLoop((now) => {
+        clock.update(now);
+        if (form.move.checked) movement.update(clock.getDelta());
+        controls.update();
+        renderer.render(scene, camera);
+      });
+    </script>
+  </body>
+</html>
