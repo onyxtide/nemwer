@@ -295,8 +295,9 @@ def _models(repo: Repo) -> dict[str, dict]:
     for name, file in repo.model_files.items():
         if file.model:
             found[name] = model_json(file.model)
-            if (repo.model_folder(name) / "alive-turn.webp").is_file():
-                found[name]["alive_turn"] = f"models/{name}/alive-turn.webp"
+            for key, picture in (("alive_turn", "alive-turn.webp"), ("stages", "stages.webp")):
+                if (repo.model_folder(name) / picture).is_file():
+                    found[name][key] = f"models/{name}/{picture}"
     return found
 
 
@@ -386,7 +387,7 @@ def build(repo: Repo, out: Path, drafts: bool = False) -> list[str]:
                 shutil.copyfile(repo.lesson_folder(ref) / name, target)
             made.append(ref)
     for name in repo.model_files:
-        for file in ("model.glb", "poster.webp", "alive.webp", "alive-turn.webp"):
+        for file in ("model.glb", "poster.webp", "alive.webp", "alive-turn.webp", "stages.webp"):
             source = repo.model_folder(name) / file
             if source.is_file():
                 target = out / "models" / name / file
