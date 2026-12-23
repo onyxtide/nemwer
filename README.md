@@ -37,7 +37,7 @@ Each stage builds on the one before it.
 | Stage | What it produces | Folder | State |
 | --- | --- | --- | --- |
 | 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | First version ready |
-| 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | Logo done, app and website next |
+| 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | First version ready |
 | 3. Curriculum | What each subject teaches, and in what order | `curriculum/` | Not started |
 | 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | `lessons/` | Not started |
 

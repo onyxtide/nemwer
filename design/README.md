@@ -1,6 +1,24 @@
 # Design
 
-The look of Nemwer: first the logo, then the app and the website.
+The look of Nemwer: the logo, the app for iPhone and Android, and the website.
+
+<img src="screens/app/today.webp" alt="Today: a blue stone bull with the sun rising between its horns" width="200"> <img src="screens/app/map.webp" alt="The map of a subject: every idea is a sun" width="200"> <img src="screens/app/lesson.webp" alt="A lesson: the cat in its box" width="200"> <img src="screens/app/profile.webp" alt="The profile: every known idea in one sky, above the animals" width="200">
+
+| Page | What it explains |
+| --- | --- |
+| [The look](look.md) | Colours, type, suns, signs, icons, movement and words |
+| [The screens](screens.md) | Every screen of the app and the website, and the rules behind it |
+| [The figures](figures.md) | The stone animals that come alive, and the story of each one |
+| [Donations](donations.md) | Ko-fi and PayPal, and what Apple and Google allow |
+
+| Folder | What is in it |
+| --- | --- |
+| [`tokens/`](tokens/) | The colours, type and shapes: `nemwer.css` for the website, `nemwer.json` for the apps, and a check for both |
+| [`signs/`](signs/) | A sign for every subject, and the script that draws them |
+| [`icons/`](icons/) | The icons for buttons, the menu and the six states of a sun |
+| [`figures/`](figures/) | Pictures of the 3D figures |
+| [`screens/`](screens/) | Pictures of all screens |
+| [`logo/`](logo/) | The logo and the app icons |
 
 ## Logo
 
@@ -40,4 +58,6 @@ A bull seen from the front, in as few shapes as possible, with the sun between i
 
 ## What belongs in this folder
 
-Only original artwork. Reference images stay out, as do files with an unknown licence. The Nemwer name and logo are not covered by [the licences of this repository](../README.md#licences).
+Only original artwork. Reference images stay out, as do files with an unknown licence, and fonts are taken from their own packages.
+
+Signs, icons, figures and pictures of screens can be reused under [CC BY-SA 4.0](../LICENSE-CONTENT), and the scripts, `nemwer.css` and `nemwer.json` under the [Apache License 2.0](../LICENSE). Neither covers what makes Nemwer recognisable: its name, its logo, and the figure of its bull (`figures/bull-front.webp`, `figures/bull-side.webp` and `figures/sun.webp`).
