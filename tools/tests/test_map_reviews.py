@@ -65,6 +65,16 @@ def test_the_sheet_shows_how_a_filled_part_looks(small):
     assert name not in blank["units"] and filled["verdict"] == "fix" and filled["note"]
 
 
+def test_the_sheet_says_what_a_reader_could_get_stuck_on(small):
+    """All of this was asked by readers: which lines to leave alone, and what to do when every road to a source is blocked."""
+    page = map_sheet(repo(small), "physics")
+    assert "`seals`" in page.split("## Your answers")[1].rpartition("```yaml\n")[0]
+    assert "quotes the whole passage" in page
+    assert "another subject" not in page
+    small.unit["concepts"][0]["needs"] = ["mathematics/powers"]
+    assert "`mathematics/powers`" in map_sheet(repo(small), "physics").split("another subject")[0]
+
+
 def test_a_reviewed_map_has_nothing_left_to_do(small):
     assert review(small) == {"falling": True}
     assert rules(small) == []

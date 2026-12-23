@@ -12,7 +12,7 @@ from typing import Any
 from . import schema
 from .problems import ERROR, TODO, Problem
 from .repo import File, Repo, closest
-from .reviews import RecordError, form, given_parts, make, save_review, seal, source_lines
+from .reviews import BLOCKED, COPY, RecordError, form, given_parts, make, save_review, seal, source_lines
 
 # the review of the list as a whole. No unit can have this id, because map.yaml is taken
 WHOLE = "map"
@@ -82,19 +82,17 @@ the later years, and `expert` for graduates and specialists.
 - Would the question make somebody curious, and do the lessons answer it?
 - Is the story of the animal true? Open its source and find the place. Every part of the story must follow from the \
 source, and it must have to do with the unit. Never judge this from memory.
-- Is anything medical, legal or financial advice, a dose, or an instruction for an experiment or an operation?
+- Is anything medical, legal or financial advice, a dose, or an instruction for an experiment or an operation?"""
 
-If a page is blocked where you are, read it through a web connector, or find another copy of the same work. Say in \
-your note which copy you read."""
+_ELSEWHERE = "Needs such as `{need}` belong to another subject. You see only their names here, so judge them by those."
 
 _WHOLE = """\
 The author says that this map is complete, from the basics to what specialists argue about. Open the table of contents \
 of two standard textbooks of {subject}, one for beginners and one for later years, and compare them with the list of \
 units at the top and below. Is something important missing? Is something in the wrong place? Name the books in your note."""
 
-_HOW = """\
-Copy this form into a file. Write `ok` or `fix` behind each `verdict:`, and under `note: >-` what you checked and what \
-you found, like this:
+_HOW = f"""\
+{COPY} Write `ok` or `fix` behind each `verdict:`, and under `note: >-` what you checked and what you found, like this:
 
 ```yaml
 some-unit:
@@ -103,8 +101,10 @@ some-unit:
     The story says that the ibis was painted. The source only says that it was drawn.
 ```
 
-- `ok`: true, clear and at its place. Small remarks and ideas for better words can go into the note.
-- `fix`: something is wrong, missing or not in the source, or the source could not be opened. Say what."""
+- `ok`: true, clear and at its place. Small remarks and ideas for better words go into the note, also when something \
+true could say more.
+- `fix`: something is wrong, missing or not in the source, a concept holds two ideas that need exercises of their own, or \
+the source could not be opened. Say what."""
 
 
 def map_sheet(repo: Repo, subject: str, everything: bool = False) -> str:
@@ -117,7 +117,10 @@ def map_sheet(repo: Repo, subject: str, everything: bool = False) -> str:
     if not wanted:
         return f"Nothing is left to do on the map of {subject}.\n"
     title = repo.subjects[subject].title if subject in repo.subjects else subject
-    page = [f"# The map of {title}", _WHO.format(subject=title.lower())]
+    page = [f"# The map of {title}", _WHO.format(subject=title.lower()), BLOCKED]
+    needs = [need for _, unit in repo.unit_models(subject) if unit.id in wanted for concept in unit.concepts for need in concept.needs]
+    if elsewhere := [need for need in needs if "/" in need]:
+        page.append(_ELSEWHERE.format(need=elsewhere[0]))
     known = [unit for _, unit in repo.unit_models(subject) if unit.id not in wanted]
     if known:
         listed = "\n".join(f"- {unit.title}: {', '.join(concept.title for concept in unit.concepts)}" for unit in known)
