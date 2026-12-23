@@ -108,7 +108,7 @@ def _around(exercise: Any, owner: Any) -> dict[str, str]:
     """The rest of the exercise, as far as a reply in it needs that."""
     if isinstance(exercise, schema.Predict):
         goes = owner.goes if isinstance(owner, schema.PredictItem) else ", ".join(item.goes for item in exercise.items)
-        return {"Change": _plain(exercise.change), "Right answer": goes}
+        return {"Change": _plain(exercise.change), "Right answer, out of up, same and down": goes}
     if isinstance(exercise, schema.Sort):
         home = [group.name for group in exercise.groups if any(item is owner for item in group.items)]
         return {"Right answer": home[0]} if home else {}
@@ -642,12 +642,13 @@ def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
         "every claim in the lesson that cites it. A claim is supported only when it follows from the source. Other and "
         "simpler words are fine when they mean the same, but nothing may be stronger, wider or more certain than the source. "
         "A general rule may be applied to the case in the lesson, as long as that case falls under the rule. Questions, "
-        "guesses and everyday pictures are not claims.",
+        "guesses and comparisons with everyday things are not claims.",
         "In a claim, **(here)** is the mark that points to this source, and **(other source: `name`)** points to another "
         "one, which is checked on its own, or has been before. A mark covers the words before it, back to the mark before it "
         "or to the start. Behind a caption, it covers what stands above the caption as well. The rest is only there so that "
-        "you can follow. When two marks stand side by side, the sources share the claim, and it is enough when this one "
-        "carries its part. Words behind the last mark have no source. Say in your note when they need one.",
+        "you can follow. When two marks stand side by side, the sources share the claim. It is enough when this one carries "
+        "its part, and the claim may be as certain as the more certain of the two. Words behind the last mark have no source. "
+        "When they need one, write `partly` for the source of that mark, and say what is missing.",
         LINKS,
         BLOCKED,
     ]

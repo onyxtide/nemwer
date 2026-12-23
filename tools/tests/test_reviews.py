@@ -243,7 +243,7 @@ def test_the_source_sheet_shows_the_whole_question_around_a_claim(small):
     right = {name: lines[-1].strip().removeprefix("Right answer: ") for name, lines in context.items()}
     assert right["choice"] == next(option["text"] for option in steps["choice"]["options"] if option.get("correct"))
     assert context["predict"][0] == f"  Change: {steps['predict']['change']}"
-    assert right["predict"] == steps["predict"]["items"][0]["goes"]
+    assert right["predict"] == f"Right answer, out of up, same and down: {steps['predict']['items'][0]['goes']}"
     assert right["number"] == f"{steps['number']['answer']:g} {steps['number']['unit']}"
     assert right["formula"] == steps["formula"]["answer"]
     assert right["fill"] == re.sub(r"\[\[(.+?)\]\]", r"\1", steps["fill"]["text"]).strip()
@@ -271,9 +271,10 @@ def test_the_source_sheet_shows_which_words_belong_to_another_source(small):
     [
         "One word that is too strong is enough",
         "a place that is wrong or that doesn't cover our whole summary",
-        "Questions, guesses and everyday pictures are not claims",
+        "Questions, guesses and comparisons with everyday things are not claims",
         "A general rule may be applied to the case in the lesson",
-        "behind the last mark",
+        "as certain as the more certain of the two",
+        "When they need one, write `partly` for the source of that mark",
         "or has been before",
         "The first link",
     ],

@@ -46,7 +46,9 @@ class _Lesson:
     def _number_sources(self) -> dict[str, int]:
         """Sources get numbers in the order in which a learner meets them."""
         home = {item.id: item.source for item in self.lesson.evidence}
-        met = [cite for found in schema.texts(self.lesson) for cite in parse(found.text, gaps=True).cites]
+        # the word list comes first in the file, but is opened from a step
+        texts = sorted(schema.texts(self.lesson), key=lambda found: found.where[0] != "steps")
+        met = [cite for found in texts for cite in parse(found.text, gaps=True).cites]
         met += [getattr(step.exercise, "from_", None) for step in self.lesson.steps]
         ordered = [home[cite] for cite in met if cite in home]
         ordered += [source for source, _ in adapted_sources(self.lesson)]
