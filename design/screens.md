@@ -1,6 +1,6 @@
 # The screens
 
-The app for Android and the website have the same places, words and pictures. [`screens/`](screens/) holds a picture of every screen: [`app/`](screens/app/), [`web/`](screens/web/), [`exercises/`](screens/exercises/), and a few in the [light look](screens/light/). What they show is an example: a learner in the first chapter of quantum mechanics, and for the profile the same learner a month later.
+The app for Android and the website have the same places, words and pictures. [`screens/`](screens/) holds a picture of every screen: [`app/`](screens/app/), [`web/`](screens/web/), [`exercises/`](screens/exercises/), and a few in the [light look](screens/light/). To try them out, download the repository and open `design/screens/pages/index.html` in a browser. What they show is an example: a learner in the first chapter of quantum mechanics, and for the profile the same learner a month later.
 
 Some words here have another name in the files of the lessons. A **chapter** is a `unit`. An **idea** is one lesson together with the concepts that it teaches, and it is one sun.
 
