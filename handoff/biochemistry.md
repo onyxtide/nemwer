@@ -82,24 +82,27 @@ is no written record of such a check. The map's reader (step 3 below) has to jud
 
 ## Fundamentals of Biochemistry (Jakubowski and Flatt)
 
-**Nothing in this map comes from the book, and nothing beyond the 14 open pages is cleared so far.**
+**Nothing in this map comes from the book, and nothing beyond nine open pages is cleared so far.**
 
-- The catalogue has a record for 14 pages that show an open licence themselves
-  (`jakubowski-fundamentals-biochemistry-open-pages`, `use: adapt`). Look at the label on each page again before you use it.
+- Nine pages can be used, and only for NonCommercial lessons: 1.1 to 1.4, 2.1, 2.2, 17.2, 17.3 and 31.1. They are labelled
+  CC BY 4.0. Their record is `jakubowski-fundamentals-biochemistry-open-pages`. Look at the label on each page again first.
+- Five more pages (8.1, 8.3, 13.3, 23.1 and 23.3) are labelled CC BY-SA 4.0, which can't go into a NonCommercial lesson. They
+  wait for the second author, like the rest of the book.
 - The rest of the book stays `ask-first` (`jakubowski-fundamentals-biochemistry`).
 - One of the two authors has agreed, for their own part, to non-commercial use under CC BY-NC-SA 4.0. Lessons drafted with AI
   are fine with this author too, as long as someone has checked them for accuracy.
 - The other author hasn't answered. The two authors' parts can't be separated cleanly, because both worked on most chapters.
-  So don't try to clear the book page by page: apart from the 14 open pages, wait until the other author agrees too.
+  So don't try to clear the book page by page: apart from the nine open pages, wait until the other author agrees too.
 - If the other author agrees, two conditions stay: the lessons are non-commercial, and each one is checked for accuracy
   before it is published. The agreement doesn't say who has to check. The safe reading is a person, not only AI readers.
-- Neither record in the catalogue shows this yet. That was a task of the sources work, so look at its handoff first.
+- [Pull request 28](https://github.com/onyxtide/nemwer/pull/28) records this answer in the catalogue. Until it is merged, `main`
+  still has the older list of 14 pages.
 - Text under CC BY-NC-SA can only go into a lesson that is itself CC BY-NC-SA. Never mix it with CC BY-SA text.
 
 Other traps with licences:
 
-- `stollar-protein-structure`: the record says CC BY 4.0, as Crossref does, but the article in PubMed Central (PMC7545034)
-  says CC BY-NC-ND 4.0. The sources work knows about it. Until the record is corrected, cite it and don't adapt it.
+- `stollar-protein-structure` is cite-only: the article in PubMed Central (PMC7545034) says CC BY-NC-ND 4.0, although Crossref
+  says CC BY 4.0. Pull request 28 corrects the record.
 - `ahern-biochemistry` is non-commercial. Its chapter on nucleic acids is missing on LibreTexts.
 - Citing a fact in your own words is fine from any reliable publication. Adapting text or pictures isn't.
 
