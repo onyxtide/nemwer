@@ -1,0 +1,201 @@
+/* --- the texts of a lesson --- */
+
+.words {
+  font-size: calc(var(--size) - 1px);
+  line-height: 1.55;
+}
+.words > * + * {
+  margin-top: 0.9em;
+}
+
+/* The number of a source. It is small, but the room around it can be tapped too. */
+.cite {
+  position: relative;
+  padding: 1em 1.15em;
+  margin: -1em -1.05em -1em -1.1em;
+  color: var(--nw-action);
+  font-size: 0.74em;
+  line-height: 1;
+  font-weight: 700;
+  vertical-align: super;
+  text-decoration: none;
+}
+.cite.also::before {
+  content: ',';
+  margin-right: 0.2em;
+}
+.cite:hover {
+  text-decoration: underline;
+}
+.cite:focus-visible {
+  outline-offset: -0.55em;
+  border-radius: 1.2em;
+}
+
+.term {
+  text-decoration: underline dotted 2px var(--nw-action);
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.term:hover {
+  color: var(--nw-action);
+}
+.term:focus-visible {
+  border-radius: 4px;
+}
+
+.dots {
+  display: grid;
+  gap: 0.4em;
+}
+.dots li {
+  position: relative;
+  padding-left: 1.25em;
+}
+.dots li::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: 0.15em;
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: var(--nw-action);
+}
+
+math {
+  font-family: 'STIX Two Math', var(--nw-maths);
+}
+.maths {
+  position: relative;
+}
+.formula {
+  padding-block: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  font-size: 1.25em;
+}
+
+/* --- pictures --- */
+
+.visual {
+  position: relative;
+}
+.visual figcaption {
+  margin-top: 10px;
+  color: var(--nw-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.visual figcaption > * + * {
+  margin-top: 4px;
+}
+.credit {
+  font-size: 0.875rem;
+}
+
+.drawing {
+  display: block;
+}
+.drawing svg {
+  width: 100%;
+  height: auto;
+  color: var(--nw-ink);
+  font-family: var(--nw-text);
+}
+.photo {
+  width: 100%;
+  border-radius: var(--nw-round);
+}
+
+.graph text {
+  fill: var(--nw-ink);
+  font-size: 14px;
+}
+.graph .soft {
+  fill: var(--nw-ink-soft);
+  font-size: 13px;
+}
+.graph .name {
+  font-weight: 600;
+}
+.graph .grid {
+  stroke: var(--nw-line);
+  stroke-width: 1.2;
+}
+.graph .axis {
+  fill: none;
+  stroke: var(--nw-ink);
+  stroke-width: 2;
+}
+.graph .curve {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.graph .point {
+  fill: var(--nw-gold);
+  stroke: var(--nw-ground);
+  stroke-width: 2.5;
+}
+
+.table {
+  overflow-x: auto;
+}
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  text-align: left;
+}
+.table thead th {
+  padding: 8px 10px;
+  border-bottom: 2.5px solid var(--nw-ink);
+  color: var(--nw-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.table tbody > tr > * {
+  padding: 9px 10px;
+  border-bottom: 1.5px solid var(--nw-line);
+  font-weight: 400;
+}
+.table tbody th {
+  font-weight: 650;
+}
+.table tr > :first-child {
+  padding-left: 0;
+}
+
+.box,
+.solid {
+  position: relative;
+  aspect-ratio: 5 / 4;
+}
+.box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.box img[data-on='true'] {
+  opacity: 1;
+}
+/* the open box is drawn with a part of its lid above, which the design leaves out */
+.box-awake,
+.box-asleep {
+  clip-path: inset(16.8% 0 0);
+}
+.solid > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  --poster-color: transparent;
+}
