@@ -19,7 +19,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import yaml
 from pydantic import ValidationError
 
 from . import expr, marking, schema
@@ -27,6 +26,7 @@ from .checks.figures import pictures
 from .problems import ERROR, TODO, Problem
 from .repo import File, Repo, closest
 from .text import parse
+from .yamlfile import write_text
 
 KINDS = ("questions", "sources", "reading")
 # the reading review of everything that is not a step: title, outcomes, words, recap and cards
@@ -336,7 +336,7 @@ def form(facts: dict, field: str, parts: list[str], verdicts: bool = True) -> st
     room = "    verdict:\n    note: >-\n" if verdicts else ""
     blanks = "".join(f"  {part}:\n{room}" for part in parts)
     notes = "" if verdicts else "notes:\n" + "".join(f"  {part}: >-\n" for part in parts)
-    return f"{yaml.safe_dump(facts, sort_keys=False, allow_unicode=True, width=1000)}{field}:\n{blanks}{notes}"
+    return f"{write_text(facts)}{field}:\n{blanks}{notes}"
 
 
 def _stands(lesson: schema.Lesson, kind: str, part: str, state: Standing) -> bool:
@@ -763,12 +763,12 @@ def _everything(part: schema.Part, fields: tuple[str, ...] | None = None) -> str
     content = written(part, without=_FOR_AUTHORS)
     if fields:
         content = {name: content[name] for name in fields if name in content}
-    return "```\n" + yaml.safe_dump(content, sort_keys=False, allow_unicode=True, width=1000).strip() + "\n```"
+    return f"```\n{write_text(content).strip()}\n```"
 
 
 def _expert_sheet(repo: Repo, ref: str, lesson: schema.Lesson) -> str:
     form = {"sheet": "expert", "lesson": ref, "seal": lesson_seal(repo, ref), "name": None, "role": None, "note": None}
-    filled = yaml.safe_dump(form, sort_keys=False).replace(": null", ":")
+    filled = write_text(form).replace(": null", ":")
     return (
         f"# Expert review: {lesson.title}\n\n"
         "Play the lesson from start to finish. If everything in it is correct and safe to publish, fill in this form. "
@@ -786,6 +786,7 @@ def record(repo: Repo, ref: str, form: dict, by: str, on: str) -> dict[str, bool
     kind = form.get("sheet")
     if form.get("lesson") not in (None, ref):
         raise RecordError(f"This sheet is about {form['lesson']}, not {ref}.")
+    refuse_unread(repo.review(ref))
     review = _review(repo, ref)
     if kind == "expert":
         results = _record_expert(repo, ref, review, form, by, on)
@@ -909,5 +910,12 @@ def _read(exercise: Any, value: Any, by: str, part: str) -> Any:
 def save_review(path: Path, review: schema.Part) -> None:
     content = review.model_dump(by_alias=True, exclude_none=True)
     content = {name: value for name, value in content.items() if value != []}
-    text = yaml.safe_dump(content, sort_keys=False, allow_unicode=True, width=110)
-    path.write_text(f"# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.\n{text}", encoding="utf-8")
+    note = "# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.\n"
+    path.write_text(note + write_text(content, width=110), encoding="utf-8")
+
+
+def refuse_unread(file: File | None) -> None:
+    """Reviews that can't be read would be lost when new ones are written."""
+    if file and file.problems:
+        slip = file.problems[0]
+        raise RecordError(f"{slip.path} can't be read, see line {slip.line}: {slip.message} Bring the file back from git, and record again.")

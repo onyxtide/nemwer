@@ -4,7 +4,7 @@ import textwrap
 
 import pytest
 
-from nemwer.yamlfile import read_text
+from nemwer.yamlfile import read_text, write_text
 
 
 def read(source):
@@ -129,3 +129,19 @@ def test_folded_text_keeps_paragraphs_as_new_lines():
         """
     )
     assert doc.data["text"] == "First line goes on.\nSecond paragraph."
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["0329e6418738", "12e5", "1.5", ".5", "7.", "123456789012", "-3", "2026-12-22", "true", "no", "on", "null", "~", "", " a", "a: b", "a #b", "- a", "a\nb\n", "“π”"],
+)
+def test_a_text_is_read_back_as_the_same_text(value):
+    """The seal of a review can look like a number with an exponent."""
+    content = {"seal": value, "list": [value], value or "empty": 1}
+    doc = read_text(write_text(content), "example.yaml")
+    assert (doc.data, doc.problems) == (content, [])
+
+
+def test_numbers_and_flags_are_read_back_as_what_they_are():
+    content = {"whole": 36, "half": 0.5, "tiny": 1e-31, "large": 1.5e22, "flag": True, "nothing": None}
+    assert read_text(write_text(content), "example.yaml").data == content

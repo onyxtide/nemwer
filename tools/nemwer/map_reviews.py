@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from . import schema
 from .problems import ERROR, TODO, Problem
 from .repo import File, Repo, closest
-from .reviews import BLOCKED, COPY, RecordError, form, given_parts, make, save_review, seal, source_lines, work, written
+from .reviews import BLOCKED, COPY, RecordError, form, given_parts, make, refuse_unread, save_review, seal, source_lines, work, written
 
 # the review of the list as a whole. No unit can have this id, because map.yaml is taken
 WHOLE = "map"
@@ -164,6 +164,7 @@ def record_map(repo: Repo, subject: str, filled: dict, by: str, on: str) -> dict
     """Keeps a filled sheet next to the map. Returns for each part whether it passed."""
     if filled.get("subject") not in (None, subject):
         raise RecordError(f"This sheet is about {filled['subject']}, not {subject}.")
+    refuse_unread(repo.map_review(subject))
     now = seals(repo, subject)
     made = {
         part: make(schema.ReadingReview, part=part, seal=now[part], by=by, on=on, **facts)

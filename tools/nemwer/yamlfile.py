@@ -1,4 +1,4 @@
-"""Reads YAML strictly.
+"""Reads YAML strictly, and writes it so that it is read back as it was.
 
 Agents and people write these files by hand, so a slip must not change a lesson quietly. Words such
 as `no` stay words, a key written twice is reported, text cut short by a `#` is reported, and every
@@ -139,3 +139,22 @@ def _broken(error: yaml.MarkedYAMLError, source: str, path: str) -> Problem:
 def _line(source: str, number: int) -> str:
     lines = source.splitlines()
     return lines[number - 1] if 0 < number <= len(lines) else ""
+
+
+# --- writing --------------------------------------------------------------------------------------
+
+
+class _Writer(yaml.SafeDumper):
+    """Puts a text in quotes when the reader above would take it for something else."""
+
+
+def _quoted_if_needed(writer: yaml.SafeDumper, text: str) -> yaml.ScalarNode:
+    looks_like_more = text in _WORDS or _NUMBER.fullmatch(text)
+    return writer.represent_scalar("tag:yaml.org,2002:str", text, style="'" if looks_like_more else None)
+
+
+_Writer.add_representer(str, _quoted_if_needed)
+
+
+def write_text(content: Any, width: int = 1000) -> str:
+    return yaml.dump(content, Dumper=_Writer, sort_keys=False, allow_unicode=True, width=width)
