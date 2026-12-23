@@ -43,7 +43,7 @@ Agriculture has made none of its own.
 | 8 Farming, climate and people | `chemistry/haber-bosch-process`, `biology/eutrophication`, `chemistry/water-treatment` |
 | 9 Measuring and mapping | `biology/experimental-design`, `mathematics/randomised-experiments`, `mathematics/analysis-of-variance`, `mathematics/linear-regression`, `mathematics/sampling` |
 
-**Animals.** Agriculture has chosen none, and many farm animals are gone: cow, sheep, pig, hen, goat, turkey, goose, duck, donkey, alpaca, llama, yak, water buffalo and merino sheep all belong to another subject. The table of first animals in the [design](https://github.com/onyxtide/nemwer/pull/5), `design/figures.md`, gives the **honeybee** to agriculture, but mathematics uses it now. Compare with [animals.md](animals.md) before you choose, and correct that table when you do.
+**Animals.** Agriculture has chosen none, and many farm animals are gone: cow, sheep, pig, hen, goat, turkey, goose, duck, donkey, alpaca, llama, yak, water buffalo and merino sheep all belong to another subject. The table of first animals in [design/figures.md](../design/figures.md) gives the **honeybee** to agriculture, but mathematics uses it now. Compare with [animals.md](animals.md) before you choose, and correct that table when you do.
 
 ## Next steps, in order
 
