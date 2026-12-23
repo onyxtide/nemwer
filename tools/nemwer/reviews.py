@@ -123,7 +123,7 @@ def _beside(visual: Any) -> dict[str, str]:
         case schema.Model3D():
             return {"3D model": f"`assets/models/{visual.model}/poster.webp`"}
         case schema.Picture():
-            return {"Picture": visual.alt}
+            return {f"Picture (`{visual.file}`)": visual.alt}
         case _:
             return {"Graph": _graph(visual)}
 
@@ -317,7 +317,7 @@ def sheet(repo: Repo, ref: str, kind: str, everything: bool = False) -> str:
     if kind == "questions":
         page = _question_sheet(repo, ref, lesson, wanted, now)
     elif kind == "sources":
-        page = _source_sheet(repo, lesson, wanted)
+        page = _source_sheet(repo, ref, lesson, wanted)
     else:
         flags = _flags(repo, ref)
         page = _reading_sheet(repo, ref, lesson, wanted, flags)
@@ -377,8 +377,8 @@ some-evidence:
 
 - `supported`: you opened the source, the place is right, and our summary and every claim follow from it. The note can \
 still hold a remark about something that is not wrong.
-- `partly`: something is not right. One word that is too strong is enough, and so is a place that is wrong or that \
-doesn't cover our whole summary. Say which.
+- `partly`: something is not right. One word that is too strong is enough, and so are exact words that differ, or a place \
+that is wrong or that doesn't cover our whole summary. Say which.
 - `not-supported`: the source says something else, or nothing about it.
 - `not-opened`: you could not read the source. Never judge from memory. If you could read only a part of it, such as the \
 caption of a figure, judge by that part and say so in the note.""",
@@ -639,14 +639,17 @@ def _screen(exercise: schema.Explore) -> list[str]:
     return ["It shows, for each place of the control:", "\n".join(lines)]
 
 
-def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
+def _source_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str]) -> str:
     page = [
         f"# Sources: {lesson.title}",
         "Open each source yourself and find the place. Compare three things: what the source says, our summary of it, and "
         "every claim in the lesson that cites it. A claim is supported only when it follows from the source. Other and "
         "simpler words are fine when they mean the same, but nothing may be stronger, wider or more certain than the source. "
         "A general rule may be applied to the case in the lesson, as long as that case falls under the rule. Questions, "
-        "guesses and comparisons with everyday things are not claims.",
+        "guesses and comparisons with everyday things are not claims. What everybody knows needs no source, and a claim may "
+        "build on a sentence before it that has its own mark.",
+        "The place has to cover our whole summary, and whatever else a claim takes from the source. A section includes its "
+        "subsections. Where we give exact words, they must stand there like that.",
         "In a claim, **(here)** is the mark that points to this source, and **(other source: `name`)** points to another "
         "one, which is checked on its own, or has been before. A mark covers the words before it, back to the mark before it "
         "or to the start. Behind a caption, it covers what stands above the caption as well. The rest is only there so that "
@@ -665,7 +668,7 @@ def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
             page.append(f"Exact words: “{item.quote}”")
         claims = []
         for claim in _citing(lesson, item.id):
-            around = [f"{what}: {words}" for what, words in claim.around.items()]
+            around = [f"{what}: {words}".replace("(`figures/", f"(`lessons/{ref}/figures/") for what, words in claim.around.items()]
             claims.append("\n  ".join([f"- {claim.place}", *around, f"> {_mark(claim.text, item.id)}"]))
         page.append("Claims that cite it:\n\n" + "\n".join(claims))
     return "\n\n".join(page)
