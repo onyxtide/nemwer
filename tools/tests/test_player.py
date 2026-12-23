@@ -1,6 +1,7 @@
 """Plays a lesson in a real browser. Needs Playwright, which cloud sessions have and a plain computer may not."""
 
 import json
+import struct
 import subprocess
 
 import pytest
@@ -9,6 +10,7 @@ from nemwer.preview import PLAYER, preview
 from nemwer.repo import Repo
 
 from test_docs import with_all_types
+from test_models import MODEL, webp
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -17,8 +19,7 @@ def browser():
         pytest.skip("Playwright is not installed")
 
 
-def test_every_type_can_be_solved_in_the_browser(small, tmp_path):
-    with_all_types(small)
+def look(small, tmp_path) -> dict:
     small.save()
     page = tmp_path / "page.html"
     page.write_text(preview(Repo(small.root), "physics/drop-a-stone"), encoding="utf-8")
@@ -26,7 +27,69 @@ def test_every_type_can_be_solved_in_the_browser(small, tmp_path):
         ["node", str(PLAYER / "look.cjs"), str(page), str(tmp_path / "pictures")], capture_output=True, text=True, check=False
     )
     assert done.returncode == 0, done.stderr + done.stdout
-    seen = json.loads(done.stdout)
+    return json.loads(done.stdout)
+
+
+def triangle() -> bytes:
+    """A 3D model that a browser can open: one triangle that slides to the side."""
+    corners = struct.pack("<9f", 0, 0, 0, 1, 0, 0, 0, 1, 0)
+    binary = corners + struct.pack("<3H2x", 0, 1, 2) + struct.pack("<2f", 0, 1) + struct.pack("<6f", 0, 0, 0, 1, 0, 0)
+    places = [(0, 36), (36, 6), (44, 8), (52, 24)]
+    content = {
+        "asset": {"version": "2.0"},
+        "scene": 0,
+        "scenes": [{"nodes": [0, 1]}],
+        "nodes": [{"name": "bird", "mesh": 0}, {"name": "beak", "mesh": 0}],
+        "meshes": [{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}],
+        "accessors": [
+            {"bufferView": 0, "componentType": 5126, "count": 3, "type": "VEC3", "min": [0, 0, 0], "max": [1, 1, 0]},
+            {"bufferView": 1, "componentType": 5123, "count": 3, "type": "SCALAR"},
+            {"bufferView": 2, "componentType": 5126, "count": 2, "type": "SCALAR", "min": [0], "max": [1]},
+            {"bufferView": 3, "componentType": 5126, "count": 2, "type": "VEC3"},
+        ],
+        "animations": [
+            {
+                "name": "nod",
+                "samplers": [{"input": 2, "output": 3}],
+                "channels": [{"sampler": 0, "target": {"node": 1, "path": "translation"}}],
+            }
+        ],
+        "bufferViews": [{"buffer": 0, "byteOffset": start, "byteLength": length} for start, length in places],
+        "buffers": [{"byteLength": len(binary)}],
+    }
+    text = json.dumps(content).encode()
+    text += b" " * (-len(text) % 4)
+    body = struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(binary), b"BIN\0") + binary
+    return struct.pack("<4sII", b"glTF", 2, 12 + len(body)) + body
+
+
+def with_a_model(small, file: bytes) -> None:
+    folder = small.root / "assets" / "models" / "blue-ibis"
+    folder.mkdir(parents=True)
+    (folder / "model.yaml").write_text(json.dumps({**MODEL, "not_to_scale": "A real one is 60 cm tall."}))
+    (folder / "model.glb").write_bytes(file)
+    (folder / "poster.webp").write_bytes(webp(1400, 1120))
+    small.lesson["steps"] = small.lesson["steps"][:1]
+    small.step("look-down")["visual"] = {"type": "model", "model": "blue-ibis", "animation": "nod", "caption": "The ibis nods."}
+
+
+def test_a_3d_model_opens_in_the_browser(small, tmp_path):
+    with_a_model(small, triangle())
+    seen = look(small, tmp_path)
+    assert seen["steps"][0]["model"] == "opened"
+    assert seen["steps"][0]["moved"] <= 1, "the model is as large as its picture, so the page stays where it is"
+    # the poster of the tests is only the head of a picture, so the browser can't draw it
+    assert all("poster" in problem or "image" in problem for problem in seen["problems"])
+
+
+def test_a_3d_model_that_no_browser_can_open(small, tmp_path):
+    with_a_model(small, triangle()[:-40])
+    assert look(small, tmp_path)["steps"][0]["model"] == "failed"
+
+
+def test_every_type_can_be_solved_in_the_browser(small, tmp_path):
+    with_all_types(small)
+    seen = look(small, tmp_path)
     assert [step["right"] for step in seen["steps"] if step["type"]] == [True] * 10
     assert not seen["problems"]
     assert all(not step["sticks_out"] and not step["small"] for step in seen["steps"])

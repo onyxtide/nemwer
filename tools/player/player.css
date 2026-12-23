@@ -64,7 +64,10 @@ h3 { font-size: 1.0625rem; margin: 0 0 0.5rem; }
 p { margin: 0 0 0.9rem; }
 a { color: inherit; text-underline-offset: 0.2em; }
 figure { margin: 1.25rem 0; }
-figure > svg, figure > img, .model > img, .live svg { display: block; width: 100%; height: auto; }
+figure > svg, figure > img, .live svg { display: block; width: 100%; height: auto; }
+/* the picture and the model share one frame, so the page stays where it is */
+.model { aspect-ratio: 5 / 4; }
+.model > * { display: block; width: 100%; height: 100%; }
 figcaption, .note { color: var(--nw-ink-soft); font-size: 0.9375rem; margin-top: 0.5rem; }
 .waiting { border: 1px dashed var(--nw-ink-soft); border-radius: 0.75rem; padding: 1rem; }
 
@@ -159,7 +162,7 @@ svg text.soft { fill: var(--nw-ink-soft); font-size: 13px; }
 svg text.name { font-weight: 600; paint-order: stroke; stroke: var(--nw-ground); stroke-width: 4px; }
 svg .marker circle { fill: var(--nw-ink); stroke: var(--nw-ground); stroke-width: 2; }
 svg .marker text { fill: var(--nw-ground); font-weight: 700; }
-model-viewer { width: 100%; aspect-ratio: 5 / 4; background: transparent; }
+model-viewer { background: transparent; --progress-bar-height: 0px; }
 
 .recap li { margin-bottom: 0.5rem; }
 details { border-top: 1px solid var(--nw-line); }

@@ -35,7 +35,7 @@ def check_texts(file: File, part: schema.Part, cites_allowed: bool = True) -> It
             yield file.problem(found.where, slip.rule, slip.message)
         name = found.where[-1] if isinstance(found.where[-1], str) else found.where[-2]
         if not found.rule.marks and _has_marks(text):
-            yield file.problem(found.where, "text/plain", f"“{name}” is read out or drawn as it is, so use plain words without marks.")
+            yield file.problem(found.where, "text/plain", f"“{name}” is shown and read out as it is, so use plain words without marks.")
         if not cites_allowed and text.cites:
             yield file.problem(found.where, "text/plain", f"“{name}” can't hold a citation. List sources under `sources`.")
         if text.words > found.rule.hard:

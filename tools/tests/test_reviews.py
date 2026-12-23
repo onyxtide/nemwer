@@ -83,6 +83,29 @@ def test_the_question_sheet_is_the_same_each_time(small):
     assert sheet(repo(small), REF, "questions") == sheet(repo(small), REF, "questions")
 
 
+def test_the_question_sheet_shows_the_whole_analogy(small):
+    page = sheet(repo(small), REF, "questions")
+    assert "Everyday picture: A slide that gets steeper" in page
+    assert "- the slope: the speed" in page
+    assert "Where the picture stops working: A slide ends" in page
+
+
+def test_the_question_sheet_says_which_formulas_a_learner_does_not_see(small):
+    small.step("how-far")["exercise"] = {
+        "type": "explore",
+        "ask": "Move the clock until the stone has fallen 45 metres.",
+        "controls": [{"id": "t", "label": "Time", "unit": "s", "from": 0, "to": 5, "step": 0.5, "start": 1}],
+        "values": {"d": "10*t^2/2"},
+        "readouts": [{"label": "Distance", "value": "d", "unit": "m"}],
+        "goal": "abs(d - 45) < 1",
+        "solution": {"t": 3},
+        "right": "Three seconds.",
+        "otherwise": "Watch the distance.",
+    }
+    page = sheet(repo(small), REF, "questions")
+    assert "Only for you, because learners see just the results: d = 10*t^2/2" in page
+
+
 def test_the_source_sheet_puts_claims_next_to_what_the_source_says(small):
     page = sheet(repo(small), REF, "sources")
     assert "https://example.org/open-book" in page

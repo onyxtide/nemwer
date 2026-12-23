@@ -136,16 +136,25 @@ function visual(item) {
 
 function model(item) {
   if (!item.poster || !FILES[item.poster]) return h("figure", { class: "waiting" }, h("p", {}, `The 3D model “${item.model}” is not in the library yet.`), caption(item));
-  const box = h("div", { class: "model" }, h("img", { src: FILES[item.poster], alt: item.alt }));
-  const open = () => {
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const props = { src: FILES[item.file], poster: FILES[item.poster], alt: item.alt, "camera-controls": true, "touch-action": "pan-y", "shadow-intensity": "0.6" };
-    if (!calm) props["auto-rotate"] = true;
-    if (item.animation) Object.assign(props, { "animation-name": item.animation, autoplay: !calm });
-    box.replaceChildren(h("model-viewer", props));
+  const flat = h("img", { src: FILES[item.poster], alt: item.alt });
+  const box = h("div", { class: "model" }, flat);
+  let solid;
+  const swap = (event) => {
+    solid ??= viewer(item);
+    const open = box.firstChild === flat;
+    box.replaceChildren(open ? solid : flat);
+    event.currentTarget.textContent = open ? "Back to the picture" : "Turn it in 3D";
   };
-  const note = item.not_to_scale ? h("p", { class: "note" }, inline(item.not_to_scale)) : null;
-  return h("figure", {}, box, h("button", { type: "button", class: "quiet", onclick: (event) => { open(); event.currentTarget.remove(); } }, "Turn it in 3D"), note, caption(item));
+  const note = item.not_to_scale ? h("p", { class: "note" }, item.not_to_scale) : null;
+  return h("figure", {}, box, h("button", { type: "button", class: "quiet", onclick: swap }, "Turn it in 3D"), note, caption(item));
+}
+
+function viewer(item) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const props = { src: FILES[item.file], poster: FILES[item.poster], alt: item.alt, "camera-controls": true, "touch-action": "pan-y", "shadow-intensity": "0.6", "interaction-prompt": "none" };
+  if (!calm) props["auto-rotate"] = true;
+  if (item.animation) Object.assign(props, { "animation-name": item.animation, autoplay: !calm });
+  return h("model-viewer", props);
 }
 
 function analogy(item) {

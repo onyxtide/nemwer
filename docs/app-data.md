@@ -53,7 +53,7 @@ A text is a list of blocks: `paragraph` with `content`, `list` with `items`, or 
 | `term` | `text`, and `term`, the id of its meaning |
 | `gap` | `index`, only in the text of a `fill` exercise |
 
-Fields such as `title`, `alt`, `label` and `caption` that are plain in the YAML are plain strings here too.
+Plain strings are `title`, `alt`, `label`, `name`, `find`, `not_to_scale` and everything in the index, because lists, drawings and screen readers show them as they are. Lists of blocks are all other words that a learner reads, even short ones such as `ask`, `right`, `hints` and `caption`. In a list like `hints` or `rows`, each entry is one text.
 
 Show the number of a source once when the same one comes twice in a row. Put no space between a number and % or °.
 

@@ -38,7 +38,7 @@ Ids use lower case letters, digits and hyphens, such as `the-cat-in-the-box`. On
 | `[[word]]` | a gap, only in the `text` of a `fill` exercise |
 | `\$`, `\*`, `\[` | the sign itself |
 
-Titles, labels, names, `alt` and `find` are plain words without any of these, because a screen reader or a drawing shows them as they are.
+Titles, labels, names, `alt`, `find` and everything in a map are plain words without any of these, because lists, drawings and screen readers show them as they are.
 
 A phone shows little text at once, so aim for these lengths. A text can go over by about half, and then the check fails.
 
@@ -302,7 +302,7 @@ Photos can be used as `.webp`, `.png` or `.jpg` up to 300 kB when their licence 
 
 A model belongs to everybody. Search before you make one, with `uv run nemwer find 3D cat`. Its folder `assets/models/<model>/` holds three files:
 
-- `model.glb`: everything in one file, at most 2 MB, 50,000 triangles and textures of 1024 pixels.
+- `model.glb`: everything in one file, at most 2 MB, 50,000 triangles and textures of 1024 pixels. Export it without Draco or other compression, because not every phone can unpack that.
 - `poster.webp`: a picture of it, 1400 × 1120 with a transparent background, at most 300 kB. The app shows it until the model is loaded, and to anybody who doesn't open it.
 - `model.yaml`: its description.
 
