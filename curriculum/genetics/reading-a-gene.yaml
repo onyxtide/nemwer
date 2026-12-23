@@ -1,0 +1,95 @@
+format: unit/1
+id: reading-a-gene
+title: Reading a gene
+question: How can one gene make several proteins?
+summary: How a cell copies a gene, cuts the copy into shape and reads it three letters at a time.
+
+animal:
+  model: hen
+  name: Hen
+  story: >-
+    In 1977, researchers found that the hen's gene for ovalbumin, a protein of egg white, lies
+    in pieces. It is split in the cells that make this protein and in red blood cells alike.
+  source: breathnach-ovalbumin-gene-split
+  where: Abstract
+  link: https://www.nature.com/articles/270314a0
+
+concepts:
+  - id: transcription
+    title: Transcription
+    summary: RNA polymerase starts at a promoter and copies one strand of a gene into RNA. A cell can copy the same gene again and again.
+    level: core
+    needs: [gene-to-protein]
+    aliases: [rna-polymerase, promoter]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary, minchin-nucleic-acids]
+  - id: split-gene
+    title: Exons and introns
+    summary: Most genes of animals and plants come in pieces. Exons stay in the finished RNA, and the introns between them are cut out.
+    level: core
+    needs: [transcription]
+    aliases: [exon, intron]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology, nhgri-genetics-glossary]
+  - id: rna-splicing
+    title: RNA splicing
+    summary: Most introns are cut out by the spliceosome, a large machine of RNA and proteins, which joins the exons.
+    level: core
+    needs: [split-gene]
+    aliases: [splicing, spliceosome]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology]
+  - id: alternative-splicing
+    title: Alternative splicing
+    summary: Cells can join the exons of one gene in different ways. One gene can then give several proteins, often in different tissues.
+    level: core
+    needs: [rna-splicing]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology, nhgri-genetics-glossary]
+  - id: translation
+    title: Translation
+    summary: A ribosome reads messenger RNA three letters at a time. Transfer RNAs bring the amino acid that fits each codon.
+    level: core
+    needs: [transcription, genetic-code]
+    related: [cell-biology/ribosome]
+    aliases: [trna, mrna]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary, wu-translation-mrna-stability-control]
+  - id: reading-frame
+    title: Reading frames
+    summary: RNA is read in threes from a fixed start, so the same letters could be read in three ways. Usually, only one makes sense.
+    level: core
+    needs: [translation]
+    aliases: [open-reading-frame, start-codon]
+    sources: [kimball-biology, nhgri-genetics-glossary]
+  - id: noncoding-rna
+    title: RNA with a job of its own
+    summary: Many RNAs are never translated. Some help to build proteins, others switch genes off, and for many nobody knows yet whether they do anything.
+    level: core
+    needs: [transcription, translation]
+    related: [biology/rna-world]
+    aliases: [ncrna, lncrna, microrna]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology]
+
+lessons:
+  - id: copying-a-gene
+    title: Copying a gene
+    short: Copying a gene
+    goal: How a cell finds the start of a gene and copies just that stretch.
+    teaches: [transcription]
+  - id: cut-and-join
+    title: Cut and join
+    short: Cut and join
+    goal: How one gene can give several proteins.
+    teaches: [split-gene, rna-splicing, alternative-splicing]
+  - id: three-letters-at-a-time
+    title: Three letters at a time
+    short: Three letters at a time
+    goal: How a ribosome turns RNA into protein, and why the starting point matters.
+    teaches: [translation, reading-frame]
+  - id: rna-with-a-job
+    title: RNA with a job
+    short: RNA with a job
+    goal: What all the RNA does that never becomes a protein.
+    teaches: [noncoding-rna]
+
+checkpoint:
+  id: reading-a-gene-checkpoint
+  title: From gene to protein
+  short: Checkpoint
+  goal: Follow one gene all the way to its proteins, and find where it went wrong.

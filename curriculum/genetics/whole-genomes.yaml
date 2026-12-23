@@ -1,0 +1,103 @@
+format: unit/1
+id: whole-genomes
+title: Whole genomes
+question: Why does a lungfish have thirty times as much DNA as you?
+summary: What fills a genome besides genes, how new genes arise, and why one genome can't stand for a whole species.
+
+animal:
+  model: lungfish
+  name: South American lungfish
+  story: >-
+    The South American lungfish has the largest animal genome read up to 2024, about thirty
+    times the size of ours. Much of it lies between and inside the genes, in stretches that
+    consist of repeats for about 90 per cent.
+  source: schartl-lungfish-genomes
+  where: Abstract
+  link: https://www.nature.com/articles/s41586-024-07830-1
+
+concepts:
+  - id: genome-size
+    title: The size of a genome
+    summary: Among animals and plants, the amount of DNA says little about complexity. Some fish, salamanders and plants have many times more than we do.
+    level: advanced
+    needs: [genome]
+    aliases: [c-value-paradox]
+    sources: [kimball-biology, nickle-online-open-genetics]
+  - id: repetitive-dna
+    title: DNA that repeats
+    summary: Large genomes consist mostly of sequences that occur over and over. Many are the remains of elements that once copied themselves.
+    level: advanced
+    needs: [genome-size, transposable-element]
+    aliases: [satellite-dna, junk-dna]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: gene-family
+    title: Gene families
+    summary: Copies of one gene, changed over time, form a family with related tasks. Some copies break and remain as pseudogenes.
+    level: advanced
+    needs: [gene-duplication]
+    aliases: [pseudogene, paralogue, orthologue]
+    sources: [kimball-biology]
+  - id: conserved-sequence
+    title: What evolution kept
+    summary: Stretches that stay almost the same in distant species are probably useful, because harmful changes in them were weeded out.
+    level: advanced
+    needs: [neutral-theory]
+    aliases: [purifying-selection, comparative-genomics]
+    sources: [coop-population-genetics-notes]
+  - id: functional-dna
+    title: How much DNA do we need?
+    summary: Which share of our genome matters is disputed. Comparisons with other species suggest about a tenth, while a much larger part shows some activity.
+    level: expert
+    needs: [conserved-sequence, repetitive-dna]
+  - id: structural-variant
+    title: Structural variants
+    summary: Changes of 50 letters or more, such as lost, doubled or turned pieces. Together they alter more letters than all changes of a single letter.
+    level: advanced
+    needs: [copy-number-variation, dna-sequencing]
+    sources: [mahmoud-structural-variant-calling, warburton-long-read-dna-sequencing]
+  - id: pangenome
+    title: Pangenomes
+    summary: A pangenome joins the genomes of many individuals, because a single reference lacks sequences that others carry.
+    level: advanced
+    needs: [structural-variant]
+    aliases: [pan-genome, reference-genome]
+    sources: [tettelin-pangenome]
+  - id: de-novo-gene
+    title: Genes from scratch
+    summary: Some genes didn't arise from older genes, but from DNA that coded for no protein before.
+    level: expert
+    needs: [gene-family, noncoding-rna]
+    aliases: [orphan-gene]
+
+lessons:
+  - id: the-heaviest-genome
+    title: The heaviest genome
+    short: The heaviest genome
+    goal: What fills a genome that is thirty times the size of ours.
+    teaches: [genome-size, repetitive-dna]
+  - id: families-of-genes
+    title: Families of genes
+    short: Families of genes
+    goal: How genes come to have relatives, some of them broken.
+    teaches: [gene-family]
+  - id: what-evolution-kept
+    title: What evolution kept
+    short: What evolution kept
+    goal: How to spot useful DNA by comparing species, and why the total is disputed.
+    teaches: [conserved-sequence, functional-dna]
+  - id: one-genome-is-not-enough
+    title: One genome is not enough
+    short: One genome is not enough
+    goal: What a single reference misses, and how many genomes together fill the gaps.
+    teaches: [structural-variant, pangenome]
+  - id: genes-from-scratch
+    title: Genes from scratch
+    short: Genes from scratch
+    goal: How a gene can come from DNA that was none.
+    teaches: [de-novo-gene]
+
+checkpoint:
+  id: whole-genomes-checkpoint
+  title: Read a genome
+  short: Checkpoint
+  goal: Sort the parts of a genome that is new to you, and say what each may be for.

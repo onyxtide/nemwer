@@ -1,0 +1,100 @@
+format: unit/1
+id: changing-chromosomes
+title: When chromosomes change
+question: Why do mules almost never have foals?
+summary: What happens when there are too many or too few chromosomes, when pieces move, and when a gene is copied twice.
+
+animal:
+  model: mule
+  name: Mule
+  story: >-
+    A mule has a horse for a mother and a donkey for a father. Horses have 64 chromosomes and
+    donkeys 62, so a mule has 63. Mules are considered unable to have young of their own in
+    nature.
+  source: ren-mule-genomes
+  where: Introduction, first paragraph
+  link: https://www.mdpi.com/2073-4425/13/12/2188
+
+concepts:
+  - id: karyotype
+    title: Karyotypes
+    summary: The karyotype is the full set of chromosomes of a cell, usually shown sorted by size and shape. Extra, missing or changed ones stand out.
+    level: core
+    needs: [homologous-chromosomes]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: nondisjunction
+    title: Chromosomes that don't part
+    summary: Sometimes chromosomes don't part as they should in meiosis. One egg or sperm cell then gets one too many, and another one too few.
+    level: core
+    needs: [meiosis]
+    aliases: [non-disjunction]
+    sources: [nickle-online-open-genetics, kimball-biology]
+  - id: aneuploidy
+    title: One too many, one too few
+    summary: One chromosome too many or too few upsets the balance of many genes. Most human embryos can't develop with it. Trisomy 21 is an exception.
+    level: core
+    needs: [nondisjunction, karyotype]
+    aliases: [trisomy, monosomy, gene-balance]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: hybrid-sterility
+    title: Sterile hybrids
+    summary: When the chromosomes of two parent species don't match, their young can often not make working egg or sperm cells.
+    level: core
+    needs: [meiosis, homologous-chromosomes]
+    related: [biology/reproductive-barriers]
+    sources: [nickle-online-open-genetics, kimball-biology]
+  - id: polyploidy
+    title: More than two sets
+    summary: Polyploid cells have more than two sets of chromosomes. This is common in plants, such as bread wheat with six sets, and rare in animals.
+    level: core
+    needs: [hybrid-sterility, haploid-and-diploid]
+    aliases: [polyploid]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: chromosome-rearrangement
+    title: Pieces that moved
+    summary: Pieces of chromosomes can be lost, doubled, turned round or moved. A person whose pieces are all there, but in new places, is often healthy.
+    level: core
+    needs: [karyotype, crossing-over]
+    aliases: [inversion, translocation, chromosomal-deletion]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: gene-duplication
+    title: A spare copy
+    summary: When a gene is doubled, one copy can keep the old job while the other is free to change. Many new genes arose this way.
+    level: core
+    needs: [mutation, chromosome-rearrangement]
+    sources: [nickle-online-open-genetics, kimball-biology]
+  - id: copy-number-variation
+    title: Copy numbers
+    summary: People differ in how many copies they carry of some stretches of DNA. Most such differences do little, but some affect health.
+    level: core
+    needs: [gene-duplication]
+    aliases: [cnv]
+    sources: [nhgri-genetics-glossary]
+
+lessons:
+  - id: counting-chromosomes
+    title: Counting chromosomes
+    short: Counting chromosomes
+    goal: How one slip in meiosis changes the balance of a whole body.
+    teaches: [karyotype, nondisjunction, aneuploidy]
+  - id: why-mules-have-no-foals
+    title: Why mules have no foals
+    short: Why mules have no foals
+    goal: Why two healthy sets of chromosomes may not work together, and how plants get round it.
+    teaches: [hybrid-sterility, polyploidy]
+  - id: pieces-that-moved
+    title: Pieces that moved
+    short: Pieces that moved
+    goal: How somebody can carry a jumbled set of chromosomes and never notice.
+    teaches: [chromosome-rearrangement]
+  - id: a-spare-copy
+    title: A spare copy
+    short: A spare copy
+    goal: How a doubled gene can become something new.
+    teaches: [gene-duplication, copy-number-variation]
+
+checkpoint:
+  id: changing-chromosomes-checkpoint
+  title: Sort the chromosomes
+  short: Checkpoint
+  goal: Find out from a set of chromosomes what happened, and what may follow.

@@ -1,0 +1,99 @@
+format: unit/1
+id: tools-of-genetics
+title: The tools of genetics
+question: How do you find one gene among thousands?
+summary: How researchers cut, copy, find and read DNA, and how they learn what a gene does.
+
+animal:
+  model: african-clawed-frog
+  name: African clawed frog
+  story: >-
+    In 1974, researchers joined DNA of this frog to a plasmid and brought it into bacteria. The
+    bacteria copied the frog's DNA along with their own, generation after generation, and even
+    made RNA from it.
+  source: morrow-eukaryotic-dna-escherichia-coli
+  where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/4600264/
+
+concepts:
+  - id: recombinant-dna
+    title: Recombinant DNA
+    summary: Enzymes can cut and join DNA from different sources. Built into a plasmid, the new piece is copied whenever the bacteria grow.
+    level: core
+    needs: [plasmid]
+    aliases: [molecular-cloning, restriction-enzyme]
+    sources: [kimball-biology, nickle-online-open-genetics, roberts-recombinant-dna-sequencing]
+  - id: dna-probe
+    title: Finding by pairing
+    summary: A short single strand of DNA finds its matching partner among millions of others. With a label on it, it shows where the partner is.
+    level: core
+    needs: [double-helix]
+    aliases: [hybridisation, fluorescence-in-situ-hybridisation]
+    sources: [nickle-online-open-genetics, kimball-biology]
+  - id: pcr
+    title: PCR
+    summary: PCR doubles a chosen stretch of DNA again and again. After thirty rounds, one molecule can have become about a billion.
+    level: core
+    needs: [dna-replication, dna-probe, mathematics/powers]
+    aliases: [polymerase-chain-reaction]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: dna-sequencing
+    title: Reading DNA
+    summary: Machines read the order of letters in DNA, for example by watching a polymerase copy it, or a strand pass through a tiny pore.
+    level: core
+    needs: [dna-replication, pcr]
+    aliases: [sequencing, sanger-sequencing, nanopore-sequencing]
+    sources: [nickle-online-open-genetics, kimball-biology, warburton-long-read-dna-sequencing, roberts-recombinant-dna-sequencing]
+  - id: reporter-gene
+    title: Genes that glow
+    summary: A gene whose product is easy to see, such as a glowing protein, is joined to a switch and shows where that switch works.
+    level: core
+    needs: [recombinant-dna, enhancer]
+    aliases: [green-fluorescent-protein]
+    sources: [nickle-online-open-genetics]
+  - id: model-organism
+    title: Model organisms
+    summary: Much of what we know about genes comes from a few species that are easy to keep and breed, such as fruit flies and mice.
+    level: core
+    needs: [gene]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: genetic-screen
+    title: Break it and see
+    summary: Researchers change genes at random, look for individuals with an unusual trait, and then find out which gene was hit.
+    level: core
+    needs: [mutation, model-organism]
+    aliases: [forward-genetics, mutant-screen]
+    sources: [nickle-online-open-genetics]
+
+lessons:
+  - id: cut-join-and-copy
+    title: Cut, join and copy
+    short: Cut, join and copy
+    goal: How to make bacteria copy a gene that isn't theirs.
+    teaches: [recombinant-dna]
+  - id: finding-by-pairing
+    title: Finding by pairing
+    short: Finding by pairing
+    goal: How one short strand finds its place among three billion letters.
+    teaches: [dna-probe, pcr]
+  - id: reading-the-letters
+    title: Reading the letters
+    short: Reading the letters
+    goal: How machines read DNA, and why they do it in pieces.
+    teaches: [dna-sequencing]
+  - id: genes-that-glow
+    title: Genes that glow
+    short: Genes that glow
+    goal: How to see where a gene is switched on.
+    teaches: [reporter-gene]
+  - id: break-it-and-see
+    title: Break it and see
+    short: Break it and see
+    goal: How flies and worms with one broken gene reveal what the gene is for.
+    teaches: [model-organism, genetic-screen]
+
+checkpoint:
+  id: tools-of-genetics-checkpoint
+  title: Choose your tool
+  short: Checkpoint
+  goal: Pick the right tool for each question, and say what its result means.

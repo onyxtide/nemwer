@@ -1,0 +1,108 @@
+format: unit/1
+id: many-genes-one-trait
+title: Many genes, one trait
+question: What does it mean that a trait is 80 per cent heritable?
+summary: How thousands of small effects add up to one trait, and what heritability does and doesn't say.
+
+animal:
+  model: silver-fox
+  name: Silver fox
+  story: >-
+    In 1959, researchers in Siberia began to breed only the tamest of their silver foxes. Within
+    six generations, some licked hands and wagged their tails. In less than a decade, some also
+    had floppy ears.
+  source: dugatkin-silver-fox-experiment
+  where: The section on the experiment, from its start in 1959
+  link: https://doi.org/10.1186/s12052-018-0090-x
+
+concepts:
+  - id: polygenic-trait
+    title: Traits with many genes
+    summary: Many traits, such as height, depend on thousands of places in the genome and on the surroundings. Many small effects together give a smooth range.
+    level: core
+    needs: [gene-and-environment, independent-assortment, mathematics/normal-distribution]
+    aliases: [complex-trait, quantitative-trait]
+    sources: [nickle-online-open-genetics, coop-population-genetics-notes, nhgri-genetics-glossary]
+  - id: genetic-variance
+    title: Splitting the differences
+    summary: The differences in a trait within a population can be split into a part that goes with genes and a part that goes with surroundings.
+    level: advanced
+    needs: [polygenic-trait, mathematics/variance]
+    aliases: [additive-variance]
+    sources: [coop-population-genetics-notes]
+  - id: heritability
+    title: Heritability
+    summary: Heritability is the share of the differences within one population that goes with genetic differences. It says nothing about one person, and it can change.
+    level: advanced
+    needs: [genetic-variance]
+    sources: [coop-population-genetics-notes, nickle-online-open-genetics]
+  - id: twin-study
+    title: Twin studies
+    summary: Identical twins share nearly all their DNA, other twins about half of what varies. Comparing them gives an estimate of heritability, under certain assumptions.
+    level: advanced
+    needs: [heritability]
+    aliases: [twins]
+    sources: [nickle-online-open-genetics]
+  - id: response-to-selection
+    title: The breeder's equation
+    summary: How far a trait shifts in one generation of selection is predicted by its heritability, times the head start of the chosen parents.
+    level: advanced
+    needs: [heritability]
+    related: [biology/artificial-selection]
+    aliases: [breeders-equation]
+    sources: [coop-population-genetics-notes, kimball-biology]
+  - id: qtl-mapping
+    title: Mapping traits of degree
+    summary: In a cross of two different lines, markers show which stretches of the genome go together with a trait that varies by degrees.
+    level: advanced
+    needs: [polygenic-trait, genetic-marker]
+    aliases: [quantitative-trait-locus, qtl]
+    sources: [nickle-online-open-genetics]
+  - id: genome-wide-association
+    title: Searching the whole genome
+    summary: Millions of variants are compared in many thousands of people, to find those that go along with a trait. Most only sit near the cause.
+    level: advanced
+    needs: [genetic-variant, polygenic-trait, linkage-disequilibrium]
+    related: [mathematics/multiple-comparisons]
+    aliases: [gwas, genome-wide-association-study]
+    sources: [nickle-online-open-genetics, coop-population-genetics-notes, nhgri-genetics-glossary]
+  - id: polygenic-score
+    title: Polygenic scores
+    summary: The score adds up many small effects. It predicts averages better than single people, and works less well outside the ancestry that was studied.
+    level: advanced
+    needs: [genome-wide-association]
+    aliases: [polygenic-risk-score]
+    sources: [lewis-polygenic-risk-scores, coop-population-genetics-notes, nhgri-genetics-glossary]
+
+lessons:
+  - id: a-thousand-small-effects
+    title: A thousand small effects
+    short: A thousand small effects
+    goal: Why height has no gene of its own, but thousands of them.
+    teaches: [polygenic-trait, genetic-variance]
+  - id: what-heritability-means
+    title: What heritability means
+    short: What heritability means
+    goal: What the number says, and the three things that it doesn't.
+    teaches: [heritability, twin-study]
+  - id: foxes-in-fast-forward
+    title: Foxes in fast forward
+    short: Foxes in fast forward
+    goal: How to predict how quickly breeding changes a trait.
+    teaches: [response-to-selection]
+  - id: searching-the-whole-genome
+    title: Searching the whole genome
+    short: Searching the whole genome
+    goal: How to find small effects among millions of variants without fooling yourself.
+    teaches: [qtl-mapping, genome-wide-association]
+  - id: adding-up-a-score
+    title: Adding up a score
+    short: Adding up a score
+    goal: What a polygenic score can tell, and where it fails.
+    teaches: [polygenic-score]
+
+checkpoint:
+  id: many-genes-one-trait-checkpoint
+  title: Eighty per cent of what?
+  short: Checkpoint
+  goal: Judge what heritability, a study of the genome and a score really say.
