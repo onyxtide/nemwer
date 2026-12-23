@@ -100,20 +100,21 @@ def _check_place(repo: Repo, ref: str, file: File, lesson: schema.Lesson, unit, 
         if step.about and step.about not in known:
             message = f"This {lesson.kind} isn't about “{step.about}”.{closest(step.about, known)}"
             yield file.problem(("steps", n, "about"), "lesson/concept", message)
-    if is_checkpoint:
+    if len(known) > 1:
         yield from _check_coverage(file, lesson, known)
 
 
 def _check_coverage(file: File, lesson: schema.Lesson, known: list[str]) -> Iterator[Problem]:
-    """A checkpoint asks about everything in its unit, and knows which concept a slip belongs to."""
+    """Each concept is practised, and the app knows which one an answer belongs to."""
     for n, step in enumerate(lesson.steps):
         if step.exercise and not step.about:
             message = f"Say which concept this exercise is `about`: {', '.join(known)}."
             yield file.problem(("steps", n), "lesson/about", message)
-    asked = {step.about for step in lesson.steps if step.exercise}
+    asked = {step.about for step in lesson.steps if step.exercise and not step.challenge}
     left = [concept for concept in known if concept not in asked]
     if left and all(step.about for step in lesson.steps if step.exercise):
-        yield file.problem(("steps",), "lesson/not-covered", f"No exercise is about: {', '.join(left)}.")
+        besides = " besides the challenge" if any(step.challenge for step in lesson.steps) else ""
+        yield file.problem(("steps",), "lesson/not-covered", f"No exercise{besides} is about: {', '.join(left)}.")
 
 
 def _check_ids(file: File, lesson: schema.Lesson) -> Iterator[Problem]:

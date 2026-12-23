@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import random
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
@@ -30,7 +31,7 @@ KINDS = ("questions", "sources", "reading")
 # the reading review of everything that is not a step: title, outcomes, words, recap and cards
 REST = "lesson"
 
-_FEEDBACK = {"say", "right", "otherwise", "wrong", "hints"}
+_FEEDBACK = {"say", "right", "otherwise", "wrong", "hints", "about"}
 _FOR_AUTHORS = {"check", "given", "from"}
 
 
@@ -68,13 +69,37 @@ def _files(repo: Repo, ref: str, step: schema.Step) -> list[str]:
     return found
 
 
-def _citing(lesson: schema.Lesson, evidence: str) -> list[str]:
-    """Every text that cites a piece of evidence."""
-    found = [text.text for text in schema.texts(lesson) if evidence in parse(text.text, gaps=True).cites]
+def _citing(lesson: schema.Lesson, evidence: str) -> list[tuple[str, str]]:
+    """Every text that cites a piece of evidence, after the place where it stands."""
+    found = [(_place(lesson, text), text.text) for text in schema.texts(lesson) if evidence in parse(text.text, gaps=True).cites]
     for step in lesson.steps:
         if getattr(step.exercise, "from_", None) == evidence:
-            found.append(f"{step.exercise.ask} {step.exercise.answer:g} {step.exercise.unit or ''}".strip())
+            answer = f"{step.exercise.ask} {step.exercise.answer:g} {step.exercise.unit or ''}".strip()
+            found.append((f"`{step.id}`, question and answer", answer))
     return found
+
+
+def _place(lesson: schema.Lesson, text: schema.Found) -> str:
+    """Where a text stands, for somebody who sees nothing else of the lesson."""
+    part, n, *way = (*text.where, None)
+    if part == "cards":
+        return f"Card `{lesson.cards[n].id}`, answer to “{_plain(lesson.cards[n].ask)}”"
+    if part == "terms":
+        return f"Word list, “{lesson.terms[n].term}”"
+    if part != "steps":
+        return part.replace("_", " ").capitalize()
+    step = lesson.steps[n]
+    if way[0] != "exercise":
+        return f"`{step.id}`, {way[0].replace('_', ' ')}"
+    ask = _plain(step.exercise.ask)
+    names = {"right": "after the right answer to", "otherwise": "after a wrong answer to", "hints": "hint for"}
+    if text.field in names:
+        return f"`{step.id}`, {names[text.field]} “{ask}”"
+    owner = text.owner
+    about = next((value for name in ("text", "find", "tile", "answer") if (value := getattr(owner, name, None)) is not None), None)
+    if text.field != "say" or about is None:
+        return f"`{step.id}`, in “{ask}”"
+    return f"`{step.id}`, about “{about if isinstance(about, float) else _plain(about)}” in “{ask}”"
 
 
 def seals(repo: Repo, ref: str, lesson: schema.Lesson, kind: str) -> dict[str, str]:
@@ -88,7 +113,7 @@ def seals(repo: Repo, ref: str, lesson: schema.Lesson, kind: str) -> dict[str, s
         for item in lesson.evidence:
             source = repo.source(item.source)
             record = [source.title, source.doi, source.link, source.year] if source else []
-            found[item.id] = seal(_dump(item), record, _citing(lesson, item.id))
+            found[item.id] = seal(_dump(item), record, [text for _, text in _citing(lesson, item.id)])
         return found
     found = {step.id: seal(_dump(step), _files(repo, ref, step)) for step in lesson.steps}
     whole = _dump(lesson)
@@ -213,11 +238,19 @@ def sheet(repo: Repo, ref: str, kind: str, everything: bool = False) -> str:
     wanted = [part for part, state in standing(repo, ref, kind).items() if everything or not _stands(lesson, kind, part, state)]
     if not wanted:
         return f"Nothing is left to do on the {kind} of {ref}.\n"
-    write = {"questions": _question_sheet, "sources": _source_sheet, "reading": _reading_sheet}[kind]
+    how = _HOW[kind]
+    if kind == "questions":
+        page = _question_sheet(repo, ref, lesson, wanted, now)
+    elif kind == "sources":
+        page = _source_sheet(repo, lesson, wanted)
+    else:
+        flags = _flags(repo, ref)
+        page = _reading_sheet(repo, ref, lesson, wanted, flags)
+        how += _HOW_TO_CLEAR if flags else ""
     form = {"sheet": kind, "lesson": ref, "seals": {part: now[part] for part in wanted}}
     form[{"questions": "answers", "sources": "evidence", "reading": "parts"}[kind]] = dict.fromkeys(wanted)
     filled = yaml.safe_dump(form, sort_keys=False, allow_unicode=True, width=1000).replace(": null", ":")
-    return f"{write(repo, ref, lesson, wanted, now)}\n\n## Your answers\n\n{_HOW[kind]}\n\n```yaml\n{filled}```\n"
+    return f"{page}\n\n## Your answers\n\n{how}\n\n```yaml\n{filled}```\n"
 
 
 def _stands(lesson: schema.Lesson, kind: str, part: str, state: Standing) -> bool:
@@ -232,18 +265,22 @@ _HOW = {
     "sources": (
         "Copy this form into a file and give each piece of evidence a verdict and a note, such as\n"
         "`some-evidence: {verdict: supported, note: Read page 12 of the PDF.}` The verdicts are:\n\n"
-        "- `supported`: you opened the source, it says what `Our summary` says, and every claim follows from it.\n"
-        "- `partly`: some of it holds. Say in the note what goes further than the source.\n"
+        "- `supported`: you opened the source. The place, the summary and the exact words are right, and every claim\n"
+        "  follows. Small remarks can go into the note.\n"
+        "- `partly`: something is not right. One claim that goes too far is enough, and so is a wrong place. Say what.\n"
         "- `not-supported`: the source says something else, or nothing about it.\n"
         "- `not-opened`: you could not read the source. Never judge from memory."
     ),
     "reading": (
-        "Copy this form into a file and give each part a verdict, such as `some-step: {verdict: ok}` or\n"
-        "`some-step: {verdict: fix, note: The second sentence needs a word that comes later.}`\n\n"
-        "If a sentence was flagged and is harmless, add it under `cleared` with its rule and your reason:\n"
-        "`cleared: [{rule: safety/hazard, text: The exact sentence., reason: Why it is harmless.}]`"
+        "Copy this form into a file and give each part a verdict. `fix` is for whatever is wrong, unclear or unfair, such as\n"
+        "`some-step: {verdict: fix, note: The second sentence needs a word that comes later.}` Everything else is `ok`, and a\n"
+        "small remark can go with it, such as `some-step: {verdict: ok, note: The last sentence could be shorter.}`"
     ),
 }
+_HOW_TO_CLEAR = (
+    "\n\nWhen a flagged sentence is harmless, add it under `cleared` with its rule and your reason, such as\n"
+    "`cleared: [{rule: safety/hazard, text: The exact sentence., reason: Why it is harmless.}]`"
+)
 
 
 def _plain(text: str) -> str:
@@ -304,9 +341,11 @@ def _seen(repo: Repo, ref: str, visual: Any) -> list[str]:
         rows = [visual.columns, ["---"] * len(visual.columns), *visual.rows]
         return ["\n".join(f"| {' | '.join(_plain(cell) for cell in row)} |" for row in rows)]
     if isinstance(visual, schema.Model3D):
-        model = repo.model_files.get(visual.model)
-        words = model.model.alt if model and model.model else visual.model
-        return [f"3D model: {words}"]
+        file = repo.model_files.get(visual.model)
+        if not file or not file.model:
+            return [f"3D model: {visual.model}"]
+        scale = f" {file.model.not_to_scale}" if file.model.not_to_scale else ""
+        return [f"3D model (picture: `assets/models/{visual.model}/poster.webp`): {file.model.alt}{scale}"]
     if isinstance(visual, schema.Picture):
         return [f"Picture (`lessons/{ref}/{visual.file}`): {visual.alt}"]
     return [_graph(visual)]
@@ -410,12 +449,16 @@ def _question(repo: Repo, ref: str, exercise: Any, by: str) -> list[str]:
     return [part for part in out if part]
 
 
-def _source_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], now: dict[str, str]) -> str:
+def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
     page = [
         f"# Sources: {lesson.title}",
         "Open each source yourself and find the place. Compare three things: what the source says, our summary of it, and "
         "every claim in the lesson that cites it. A claim is supported only when it follows from the source. Simpler words "
         "are fine, but nothing may be stronger, wider or more certain than the source.",
+        "In a claim, **(here)** is the mark that points to this source, and **(other source)** points to another one. A mark "
+        "covers the words before it, back to the mark before it or to the start. The rest is only there so that you can "
+        "follow. When two marks stand side by side, the sources share the claim, and it is enough when this one carries "
+        "its part.",
         "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such "
         "as its preprint. Say in your note which copy you read.",
     ]
@@ -433,19 +476,47 @@ def _source_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str]
         page.append(f"Our summary: {_plain(item.says)}")
         if item.quote:
             page.append(f"Exact words: “{item.quote}”")
-        page.append("Claims that cite it:\n\n" + "\n".join(f"- {_mark(text, item.id)}" for text in _citing(lesson, item.id)))
+        page.append("Claims that cite it:\n\n" + "\n".join(f"- {where}\n  > {_mark(text, item.id)}" for where, text in _citing(lesson, item.id)))
     return "\n\n".join(page)
 
 
 def _mark(text: str, evidence: str) -> str:
-    """The claim with a sign where this evidence is cited."""
-    return " ".join(_plain(text.replace(f"[@{evidence}]", " (here) ")).split()).replace(" (here)", " **(here)**")
+    """The claim with a sign where this evidence is cited, and another one for all others."""
+    signed = re.sub(r"\[@([^\]]*)\]", lambda cite: " (here) " if cite[1] == evidence else " (other source) ", text)
+    return re.sub(r" (\((?:here|other source)\))", r" **\1**", " ".join(_plain(signed).split()))
 
 
-def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], now: dict[str, str]) -> str:
+_LEARNERS = {
+    "foundations": "somebody without any training in {}",
+    "core": "students in the first years of a {} degree",
+    "advanced": "students in the later years of a {} degree",
+    "expert": "graduate students and specialists in {}",
+}
+
+
+def _flags(repo: Repo, ref: str) -> list[Problem]:
     from .checks import check_lesson  # the checks import this module too
 
-    unit, entry = repo.lesson_on_map(ref) or (None, None)
+    return [problem for problem in check_lesson(repo, ref) if problem.level == "flag"]
+
+
+def _learner(repo: Repo, ref: str) -> list[str]:
+    """Who the lesson is for, and what they know already."""
+    from .build import facts_on_map
+
+    on_map = repo.lesson_on_map(ref)
+    if not on_map:
+        return []
+    unit, entry = on_map
+    subject = ref.split("/")[0]
+    level, known = facts_on_map(repo, subject, unit, entry)
+    out = f"It is made for {_LEARNERS[level].format(repo.subjects[subject].title.lower())}."
+    if known:
+        out += f" Lessons before it explain: {', '.join(known)}."
+    return [f"The lesson is part of “{unit.title}”. Its goal: {entry.goal}", out]
+
+
+def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], flags: list[Problem]) -> str:
     page = [
         f"# Reading: {lesson.title}",
         "Read this as the learner it is made for, then as a specialist. For each part, ask:\n\n"
@@ -456,21 +527,30 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         "- Is anything medical, legal or financial advice, a dose, or an instruction for an experiment or an operation?\n"
         "- Could it exclude or hurt somebody? Does it work without seeing the picture or its colours?\n"
         "- Is it worth the learner's time, or is it filler?",
+        *_learner(repo, ref),
+        "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
+        "numbers that open the source, and `[word](#name)` opens the meaning of a word.",
     ]
-    if entry:
-        page.append(f"The lesson is part of “{unit.title}”. Its goal: {entry.goal}")
-    flags = [problem for problem in check_lesson(repo, ref) if problem.level == "flag"]
     if flags:
         page.append("Flagged by the safety check, to rewrite or to clear:\n\n" + "\n".join(f"- `{f.rule}` line {f.line}: {f.message}" for f in flags))
     for step in lesson.steps:
+        notes = [name for name in ("challenge", "unsettled") if getattr(step, name)]
         if step.id in wanted:
-            notes = [name for name in ("challenge", "unsettled") if getattr(step, name)]
-            page.append(f"## {step.id}{f' ({', '.join(notes)})' if notes else ''}")
-            page.append(_everything(step))
+            page.append(f"## {step.id}{f' ({", ".join(notes)})' if notes else ''}")
+            page += [_everything(step), *(_seen(repo, ref, step.visual) if isinstance(step.visual, schema.Model3D) else [])]
+        else:
+            page += [f"## {step.id} (nothing to do, only so that you can follow)", _plain(step.text)]
     if REST in wanted:
         page.append(f"## {REST}")
         page.append(_everything(lesson, ("title", "outcomes", "terms", "recap", "cards")))
+    page.append("## What the sources say\n\nSomebody else compares this with the sources. Here it only shows what a sentence rests on.")
+    page.append("\n".join(f"- `{item.id}`: {_plain(item.says)} ({_named(repo, item.source)})" for item in lesson.evidence))
     return "\n\n".join(page)
+
+
+def _named(repo: Repo, name: str) -> str:
+    source = repo.source(name)
+    return ", ".join(str(fact) for fact in (source.title, source.year) if fact) if source else name
 
 
 def _everything(part: schema.Part, fields: tuple[str, ...] | None = None) -> str:

@@ -36,7 +36,7 @@ Ids are `subject/lesson` and `subject/concept`. They never change, so progress c
 | `licence`, `written_by`, `language` | to show at the end of the lesson and on its sources page |
 | `outcomes`, `recap` | lists of texts |
 | `terms` | by id, each with `term` and `means` |
-| `steps` | each with `id`, `title`, `text`, `challenge`, `unsettled`, and often `visual`, `analogy`, `exercise` and `about` |
+| `steps` | each with `id`, `title`, `text`, `challenge` and `unsettled`, and often `visual`, `analogy` and `exercise`. A step with an exercise also has `about`, the concept that it practises |
 | `cards` | for the reviews, each with `id`, `concept`, `ask` and `answer` |
 | `sources` | in the order of their numbers, each with its facts, `adapted` (what was reworked, or `null`) and `evidence` (what it says, and where) |
 

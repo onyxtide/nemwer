@@ -110,6 +110,21 @@ def test_values_keep_their_order(small):
     assert exercise["controls"][0]["from"] == 0
 
 
+def test_every_exercise_names_the_concept_that_it_practises(small):
+    assert step(built(small), "in-order")["about"] == "physics/speed"
+    assert "about" not in step(built(small), "look-down")
+
+
+def test_the_only_concept_of_a_lesson_is_filled_in(small):
+    small.unit["lessons"][0]["teaches"] = ["free-fall"]
+    for part in small.lesson["steps"]:
+        part.pop("about", None)
+    small.lesson["cards"] = [{**card, "concept": "free-fall"} for card in small.lesson["cards"]]
+    lesson = built(small)
+    assert {part.get("about") for part in lesson["steps"] if "exercise" in part} == {"physics/free-fall"}
+    assert "about" not in step(lesson, "look-down")
+
+
 def test_an_order_is_a_plain_list(small):
     small.exercise("in-order")["items"][0] = {"text": "Top mark", "value": 1}
     small.exercise("in-order")["items"][1] = {"text": "Middle mark", "value": 2}

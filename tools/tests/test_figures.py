@@ -59,6 +59,7 @@ def test_none_and_transparent_are_not_colours(small):
 LABEL = {
     "type": "label",
     "ask": "Put the names in place.",
+    "hints": ["Which part stands still?"],
     "figure": {"file": "figures/bridge.svg", "alt": "A stone falls next to a bridge."},
     "places": [
         {"part": "stone", "name": "Stone", "find": "The round thing on the right"},

@@ -96,10 +96,12 @@ LESSON = {
         {
             "id": "how-far",
             "title": "How far?",
+            "about": "free-fall",
             "text": "The distance grows with the square of the time.[@fall]",
             "exercise": {
                 "type": "number",
                 "ask": "How far does the stone fall in 2 seconds?",
+                "hints": ["What is 2 seconds squared?"],
                 "answer": 19.6,
                 "unit": "m",
                 "tolerance": 0.1,
@@ -113,10 +115,12 @@ LESSON = {
         {
             "id": "which-first",
             "title": "Which lands first?",
+            "about": "free-fall",
             "text": "Now drop a big stone and a small one together.[@fall]",
             "exercise": {
                 "type": "choice",
                 "ask": "Which one lands first without air?",
+                "hints": ["On the Moon, a hammer and a feather landed together."],
                 "options": [
                     {"text": "Both together", "correct": True, "say": "Yes. Weight makes no difference."},
                     {"text": "The big stone", "say": "It is heavier, but also harder to speed up."},
@@ -127,10 +131,12 @@ LESSON = {
         {
             "id": "in-order",
             "title": "Put it in order",
+            "about": "speed",
             "text": "A stone passes three marks on its way down.[@fall]",
             "exercise": {
                 "type": "order",
                 "ask": "Sort the marks from slowest to fastest.",
+                "hints": ["Where has the stone been falling for the longest time?"],
                 "items": ["Top mark", "Middle mark", "Bottom mark"],
                 "right": "The stone gets faster all the way.",
                 "otherwise": "Think about how long it has been falling.",
@@ -139,10 +145,12 @@ LESSON = {
         {
             "id": "what-changes",
             "title": "What changes?",
+            "about": "speed",
             "text": "Take the stone to the Moon, where things fall more slowly.[@fall]",
             "exercise": {
                 "type": "predict",
                 "ask": "What happens to each of these?",
+                "hints": ["Does the stone itself change on the way to the Moon?"],
                 "change": "The stone falls on the Moon instead of on Earth.",
                 "items": [
                     {"text": "Time to land", "goes": "up", "say": "Slower falling takes longer."},
@@ -153,10 +161,12 @@ LESSON = {
         {
             "id": "the-rule",
             "title": "The rule",
+            "about": "free-fall",
             "text": "Here is the rule as a formula: $d = \\frac{1}{2} g t^2$.[@fall]",
             "exercise": {
                 "type": "formula",
                 "ask": "Write the distance after $t$ seconds, with $g$ for gravity.",
+                "hints": ["The step above shows it with a fraction."],
                 "answer": "g*t^2/2",
                 "symbols": {
                     "g": {"means": "how fast gravity speeds things up", "from": 1, "to": 20},

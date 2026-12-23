@@ -49,6 +49,9 @@ def check_style(file: File, lesson: schema.Lesson, level: str | None) -> Iterato
             yield file.problem(("steps", n), "style/challenge", "Only the last step can be a challenge.")
         if step.challenge and not step.exercise:
             yield file.problem(("steps", n), "style/challenge", "A challenge needs an exercise.")
+        if step.exercise and not step.exercise.hints:
+            message = "Give this exercise one or two `hints`. The first one is vague, and the second leads closer."
+            yield file.problem(("steps", n, "exercise"), "style/no-hint", message)
         if isinstance(step.exercise, schema.Choice):
             yield from _check_options(file, step.exercise, ("steps", n, "exercise", "options"))
 

@@ -121,11 +121,9 @@ def test_feedback_that_is_too_long(small):
 
 def test_a_lesson_needs_four_exercises_of_three_kinds(small):
     del small.step("in-order")["exercise"]
-    del small.step("what-changes")["exercise"]
+    same = small.step("which-first").pop("exercise")
     assert small.rules() == ["style/few-exercises"]
-    small.exercise("how-far")
-    same = small.exercise("which-first")
-    for name in ("how-far", "in-order", "what-changes"):
+    for name in ("how-far", "which-first", "in-order", "what-changes"):
         small.step(name)["exercise"] = same
     assert small.rules() == ["style/few-kinds"]
 

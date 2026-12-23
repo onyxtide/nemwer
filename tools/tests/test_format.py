@@ -80,3 +80,51 @@ def test_a_lesson_that_is_not_on_the_map(small):
 def test_a_card_must_name_a_concept_that_the_lesson_teaches(small):
     small.lesson["cards"][0]["concept"] = "gravity"
     assert small.rules() == ["lesson/concept"]
+
+
+# --- what a profile needs: help on every exercise, and progress for every concept --------------------
+
+
+def test_every_exercise_has_a_hint(small):
+    del small.exercise("how-far")["hints"]
+    problem = only(small.problems("error"))
+    assert problem.rule == "style/no-hint"
+    line = (small.lesson_dir / "lesson.yaml").read_text().splitlines()[problem.line - 1]
+    assert "exercise" in line
+
+
+def test_a_lesson_on_several_concepts_says_which_one_an_exercise_is_about(small):
+    del small.step("how-far")["about"]
+    problem = only(small.problems("error"))
+    assert problem.rule == "lesson/about"
+    assert "speed" in problem.message and "free-fall" in problem.message
+
+
+def test_every_concept_of_a_lesson_gets_an_exercise(small):
+    for step in small.lesson["steps"]:
+        if "exercise" in step:
+            step["about"] = "speed"
+    problem = only(small.problems("error"))
+    assert problem.rule == "lesson/not-covered"
+    assert "free-fall" in problem.message
+
+
+def test_a_challenge_does_not_count_as_the_exercise_for_a_concept(small):
+    for step in small.lesson["steps"]:
+        if "exercise" in step:
+            step["about"] = "speed"
+    small.lesson["steps"][-1].update(about="free-fall", challenge=True)
+    assert small.rules() == ["lesson/not-covered"]
+
+
+def test_a_lesson_on_one_concept_does_not_have_to_repeat_it(small):
+    on_one_concept(small)
+    assert small.rules() == []
+
+
+def on_one_concept(small) -> None:
+    small.unit["lessons"][0]["teaches"] = ["free-fall"]
+    for step in small.lesson["steps"]:
+        step.pop("about", None)
+    for card in small.lesson["cards"]:
+        card["concept"] = "free-fall"

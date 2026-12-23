@@ -35,7 +35,13 @@ def exercises() -> dict[str, dict]:
 def with_all_types(small) -> None:
     """One lesson with every example from the page."""
     small.lesson["steps"] = [
-        {"id": name, "title": f"Example {n}", "text": "A step for this example.[@fall]", "exercise": exercise}
+        {
+            "id": name,
+            "title": f"Example {n}",
+            "about": ["speed", "free-fall"][n % 2],
+            "text": "A step for this example.[@fall]",
+            "exercise": exercise,
+        }
         for n, (name, exercise) in enumerate(exercises().items(), 1)
     ]
     small.lesson["terms"] = []

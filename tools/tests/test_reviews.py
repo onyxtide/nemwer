@@ -11,6 +11,8 @@ from nemwer.checks import check_lesson, state
 from nemwer.repo import Repo
 from nemwer.reviews import RecordError, record, sheet
 
+from conftest import write_yaml
+
 REF = "physics/drop-a-stone"
 
 RIGHT = {
@@ -113,10 +115,107 @@ def test_the_source_sheet_puts_claims_next_to_what_the_source_says(small):
     assert "The distance grows with the square of the time." in page
 
 
+def test_the_source_sheet_says_where_each_claim_stands(small):
+    small.exercise("which-first")["options"][0]["say"] = "Yes. Weight makes no difference.[@fall]"
+    small.exercise("how-far")["right"] = "Half of 9.8 times 4 is 19.6.[@fall]"
+    small.exercise("how-far")["wrong"][0]["say"] = "You left out the one half.[@fall]"
+    page = sheet(repo(small), REF, "sources")
+    for place, claim in {
+        "`look-down`, text": "Drop a stone from a bridge. This is free fall. **(here)**",
+        "`which-first`, about “Both together” in “Which one lands first without air?”": "Yes. Weight makes no difference. **(here)**",
+        "`how-far`, after the right answer to “How far does the stone fall in 2 seconds?”": "Half of 9.8 times 4 is 19.6. **(here)**",
+        "`how-far`, about “39.2” in “How far does the stone fall in 2 seconds?”": "You left out the one half. **(here)**",
+        "Recap": "Weight makes no difference without air. **(here)**",
+        "Card `heavier`, answer to “Do heavy stones fall faster?”": "Not without air. **(here)**",
+    }.items():
+        assert f"{place}\n  > {claim}\n" in page + "\n", place
+
+
+def test_the_source_sheet_shows_which_words_belong_to_another_source(small):
+    small.lesson["evidence"].append({"id": "water", "source": "closed-paper", "where": "Page 3", "says": "Water is wet."})
+    small.step("look-down")["text"] = "Stones fall.[@fall] Water is wet.[@water] Look down."
+    page = sheet(repo(small), REF, "sources")
+    assert "Stones fall. **(here)** Water is wet. **(other source)** Look down." in page
+    assert "Stones fall. **(other source)** Water is wet. **(here)** Look down." in page
+    assert "back to the mark before it" in page
+
+
+def test_the_source_sheet_says_when_a_claim_goes_too_far(small):
+    page = sheet(repo(small), REF, "sources")
+    assert "One claim that goes too far is enough" in page
+
+
+def test_where_a_claim_stands_does_not_change_its_seal(small):
+    review_everything(small)
+    small.step("look-down")["id"] = "from-the-bridge"
+    assert rules(small, "todo") == ["review/reading"]
+
+
 def test_the_reading_sheet_shows_everything_a_learner_can_see(small):
     page = sheet(repo(small), REF, "reading")
     for words in ("Look down", "A slide ends", "You left out the one half.", "Falling with nothing in the way.", "Not without air."):
         assert words in page
+
+
+def test_the_reading_sheet_says_who_the_lesson_is_for(small):
+    page = sheet(repo(small), REF, "reading")
+    assert "It is made for somebody without any training in physics." in page
+    small.unit["concepts"][1].update(level="advanced", needs=["speed", "biology/cell"])
+    page = sheet(repo(small), REF, "reading")
+    assert "It is made for students in the later years of a physics degree. Lessons before it explain: cell (biology)." in page
+
+
+def test_the_reading_sheet_explains_what_the_app_mixes(small):
+    assert "The app mixes" in sheet(repo(small), REF, "reading")
+
+
+def test_the_reading_sheet_shows_what_the_sources_say(small):
+    page = sheet(repo(small), REF, "reading")
+    assert "- `fall`: Without air all things fall alike, and the distance is half g times the time squared. (Open Book, 2020)" in page
+
+
+def test_the_reading_sheet_describes_a_3d_model(small):
+    small.step("how-far")["visual"] = {"type": "model", "model": "blue-ibis"}
+    write_yaml(
+        small.root / "assets" / "models" / "blue-ibis" / "model.yaml",
+        {
+            "format": "model/1",
+            "id": "blue-ibis",
+            "title": "A blue ibis",
+            "kind": "character",
+            "alt": "A bird with a long curved beak.",
+            "licence": "CC-BY-SA-4.0",
+            "made_by": "Nemwer",
+            "made_with": "Blender",
+        },
+    )
+    page = sheet(repo(small), REF, "reading")
+    assert "3D model (picture: `assets/models/blue-ibis/poster.webp`): A bird with a long curved beak." in page
+
+
+def test_the_reading_sheet_speaks_of_flags_only_when_there_are_some(small):
+    assert "cleared" not in sheet(repo(small), REF, "reading")
+    small.step("how-far")["text"] = "An explosive needs fuel and an oxidiser.[@fall]"
+    page = sheet(repo(small), REF, "reading")
+    assert "safety/hazard" in page and "cleared" in page
+
+
+def test_a_reader_of_a_few_parts_still_sees_the_others(small):
+    review_everything(small)
+    small.exercise("how-far")["right"] = "That is it."
+    page = sheet(repo(small), REF, "reading")
+    assert "## how-far\n" in page
+    assert "Now drop a big stone and a small one together." in page
+    assert "which-first" not in page.split("## Your answers")[1]
+    assert "Weight makes no difference." not in page
+
+
+def test_a_small_remark_does_not_need_a_fix(small):
+    reading = form(small, "reading")
+    reading["parts"] = {**dict.fromkeys(reading["parts"], {"verdict": "ok"}), "how-far": {"verdict": "ok", "note": "Lovely."}}
+    record(repo(small), REF, reading, by="ai", on="2026-12-22")
+    assert "review/reading" not in rules(small, "todo") + rules(small, "error")
+    assert "{verdict: ok, note:" in sheet(repo(small), REF, "reading", everything=True)
 
 
 def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
