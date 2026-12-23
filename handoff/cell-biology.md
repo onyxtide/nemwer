@@ -19,6 +19,7 @@ The map has 20 concepts at foundations, 72 at core, 83 at advanced and 22 at exp
 - Every concept names at least one source.
 - `uv run nemwer check cell-biology` finds nothing to fix. It lists 47 warnings, all about links to maps that aren't in `main` yet, and one review to do.
 - `uv run pytest` and `python3 sources/build.py check` pass. The second one says that 14 generated pages are older than the data. That is expected: they are rebuilt after merging.
+- The check "Retracted papers and dead links" passed in this pull request (number 17).
 
 ## Unfinished or unchecked
 
@@ -26,7 +27,6 @@ The map has 20 concepts at foundations, 72 at core, 83 at advanced and 22 at exp
 - **The summaries of the concepts were compared with sources only by the author, and not all of them.** The `sources` of a concept say where to look first. They don't prove the summary, and the places in the books aren't noted.
 - **Ten stories rest on the abstract alone:** `ageing-cells`, `becoming-different`, `cell-death`, `go-or-wait`, `measuring-cells`, `repair-and-recycling`, `rooms-without-walls`, `seeing-cells`, `the-cell-as-a-system`, `the-cells-edge`.
 - **Licences.** For 33 of the 34 papers behind concepts, the licence was compared with Crossref, Europe PMC or the article itself. The last one, `hutchison-minimal-genome`, shows no open licence and is `cite-only`. So are 13 of the 30 sources behind the stories: they can be cited, but not adapted.
-- `uv run nemwer online` has not been run by hand. It runs in the pull request and looks up DOIs and retractions.
 - The record `bergtrom-cell-molecular-biology` links to a sample of 57 pages. The complete book is at Minds@UW, see [Sources](#sources-worth-knowing). The guide allows changing the link after reading the licence there again.
 - Biochemistry hadn't published its concept ids. Once it has, add `related` links to it, for example from `active-transport` to its concept for ATP.
 
