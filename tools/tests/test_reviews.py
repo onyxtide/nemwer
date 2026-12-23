@@ -117,6 +117,9 @@ def test_the_question_sheet_says_which_exercises_are_answered_already(small):
     small.exercise("how-far")["ask"] = "How far does it fall in 2 seconds?"
     parts = sheet(repo(small), REF, "questions").split("\n## ")
     assert [part.split(":")[0] for part in parts if said in part] == [name for name in RIGHT if name != "how-far"]
+    answered = next(part for part in parts if part.startswith("which-first"))
+    assert "**Which one lands first without air?**" in answered and "The big stone" in answered
+    assert "Answer with" not in answered
 
 
 def test_a_note_to_a_question_can_hold_any_sign(small):
@@ -282,7 +285,9 @@ def test_the_source_sheet_shows_which_words_belong_to_another_source(small):
         "Questions, guesses and comparisons with everyday things are not claims",
         "A general rule may be applied to the case in the lesson",
         "as certain as the more certain of the two",
-        "When they need one, write `partly` for the source of that mark",
+        "When they need one, and this source doesn't say them either, write `partly` for it",
+        "When a claim is worked out from the source, do the sum again",
+        "a place in an original and one in its translation, reading one of them is enough",
         "What everybody knows needs no source",
         "a claim may build on a sentence before it that has its own mark",
         "A section includes its subsections",
@@ -420,6 +425,37 @@ def test_a_reader_of_a_few_parts_still_sees_the_others(small):
     assert "Now drop a big stone and a small one together." in page
     assert "which-first" not in page.split("## Your answers")[1]
     assert "Weight makes no difference." not in page
+
+
+def test_a_reader_of_a_few_parts_can_tell_which_words_came_before(small):
+    """A new word is often explained by a picture, a question or the word list, and not by the text."""
+    small.lesson["steps"][0]["visual"]["caption"] = "The bridge over the river."
+    review_everything(small)
+    small.exercise("how-far")["right"] = "That is it."
+    page = sheet(repo(small), REF, "reading")
+    first = page.split("## look-down (read before, ")[1].split("\n## ")[0]
+    assert "A stone falls from a bridge towards the water." in first and "The bridge over the river." in first
+    later = page.split("## which-first (read before, ")[1].split("\n## ")[0]
+    assert "Which one lands first without air?" in later and "The big stone" in later
+    words = page.split("## The word list (read before, ")[1].split("\n## ")[0]
+    assert "*free fall*: Falling with nothing in the way." in words
+    small.lesson["recap"][0] = "Something else to remember."  # now the word list is on the sheet as part of the lesson
+    assert "## The word list (read before, " not in sheet(repo(small), REF, "reading")
+
+
+def test_the_reading_sheet_asks_no_question_of_an_earlier_step(small):
+    with_all_types(small)
+    repo(small)
+    reading = form(small, "reading")
+    reading["parts"] = dict.fromkeys(reading["parts"], {"verdict": "ok"})
+    record(repo(small), REF, reading, by="ai", on="2026-12-22")
+    small.lesson["recap"][0] = "Something else to remember."
+    page = sheet(repo(small), REF, "reading")
+    for step in small.lesson["steps"]:
+        assert f"## {step['id']} (read before, " in page
+        assert f"**{step['exercise']['ask']}**" in page
+    assert "Answer with" not in page
+    assert page.count("Answer with") < sheet(repo(small), REF, "questions").count("Answer with") == len(small.lesson["steps"])
 
 
 def test_a_small_remark_does_not_need_a_fix(small):
@@ -567,9 +603,9 @@ def test_only_the_changed_exercise_is_asked_again(small):
     review_everything(small)
     small.exercise("how-far")["ask"] = "How far does it fall in 2 seconds?"
     page = sheet(repo(small), REF, "questions")
-    assert "How far does it fall in 2 seconds?" in page
-    assert "Which one lands first" not in page
-    assert "Which one lands first" in sheet(repo(small), REF, "questions", everything=True)
+    assert "How far does it fall in 2 seconds?" in page and page.count("Answer with") == 1
+    assert list(form(small, "questions")["answers"]) == ["how-far"]
+    assert sheet(repo(small), REF, "questions", everything=True).count("Answer with") == len(RIGHT)
 
 
 def test_answers_to_an_old_sheet_are_refused(small):
