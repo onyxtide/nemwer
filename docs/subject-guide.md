@@ -27,7 +27,8 @@ The map comes before any lesson, because other subjects link to it.
 2. List the concepts, from the first thing a beginner needs to what specialists still argue about. The tables of contents of two or three good textbooks are a safe start. A concept is one idea that can be explained, practised and repeated on its own.
 3. Search before you add one, with `uv run nemwer find entropy`. If another subject teaches it, link to it with `needs` or `related`.
 4. Group the concepts into units. Each unit answers one question that makes somebody curious, and builds on the units before it.
-5. Run `uv run nemwer check <subject>`, and open a pull request with the map alone. Set `complete: true` when it covers all four levels.
+5. Write the list of units in `curriculum/<subject>/map.yaml`, and each unit in a file of its own beside it. [The format](format.md#the-map) shows both.
+6. Run `uv run nemwer check <subject>`, and open a pull request with the map alone. Set `complete: true` when it covers all four levels.
 
 ## Then the lessons
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import struct
 from collections.abc import Iterator
 from pathlib import Path
@@ -73,6 +74,9 @@ def _check_scene(file: File, model: schema.ModelFile, path: Path) -> Iterator[Pr
     if scene.outside:
         message = f"model.glb loads “{scene.outside[0][:60]}” from outside. Put every texture inside the file."
         yield file.problem(here, "model/outside-file", message)
+    for name in scene.packed:
+        message = f"model.glb is packed with “{name}”, and not every phone and browser can unpack that. Export it without compression."
+        yield file.problem(here, "model/compressed", message)
     if scene.triangles > MOST_TRIANGLES:
         message = f"model.glb shows {scene.triangles:,} triangles. The limit is {MOST_TRIANGLES:,}, so that older phones can turn it."
         yield file.problem(here, "model/triangles", message)
@@ -107,6 +111,7 @@ class Scene:
         self.parts = [node["name"] for node in nodes if node.get("name")]
         self.animations = [item["name"] for item in self.content.get("animations", []) if item.get("name")]
         self.triangles = sum(self._triangles(node["mesh"]) for node in nodes if "mesh" in node)
+        self.packed = [name for name in self.content.get("extensionsRequired", []) if re.search("compression|basisu", name)]
         files = [*self.content.get("images", []), *self.content.get("buffers", [])]
         self.outside = [item["uri"] for item in files if "uri" in item and not item["uri"].startswith("data:")]
         sizes = [image_size(self._view(image["bufferView"])) for image in self.content.get("images", []) if "bufferView" in image]

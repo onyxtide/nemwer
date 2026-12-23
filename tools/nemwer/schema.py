@@ -41,6 +41,9 @@ FIND = TextRule(20, 30, marks=False)
 CAPTION = TextRule(20, 35)
 NOTE = TextRule(90, 150, marks=False)
 SOURCE = TextRule(90, 150)
+# what lists, search and notifications show, where nothing can be drawn or tapped
+LINE = TextRule(25, 40, marks=False)
+ABOUT = TextRule(40, 60, marks=False)
 
 
 def _as_text(value: Any) -> Any:
@@ -455,7 +458,7 @@ class Subject(Part):
     area: Title
     line: Words
     expert_review: bool = False
-    TEXTS = {"line": RECAP}
+    TEXTS = {"title": LABEL, "line": LINE}
 
 
 class Subjects(Part):
@@ -479,7 +482,7 @@ class Concept(Part):
     related: list[ConceptRef] = []
     aliases: list[Id] = []
     sources: list[Id] = []
-    TEXTS = {"summary": RECAP}
+    TEXTS = {"title": LABEL, "summary": LINE}
 
 
 class MapLesson(Part):
@@ -488,7 +491,7 @@ class MapLesson(Part):
     short: Short
     goal: Words
     teaches: list[Id] = Field(min_length=1, max_length=3)
-    TEXTS = {"goal": RECAP}
+    TEXTS = {"title": LABEL, "short": LABEL, "goal": LINE}
 
 
 class Checkpoint(Part):
@@ -497,7 +500,7 @@ class Checkpoint(Part):
     short: Short
     goal: Words
     reward: Id
-    TEXTS = {"goal": RECAP}
+    TEXTS = {"title": LABEL, "short": LABEL, "goal": LINE}
 
 
 class Unit(Part):
@@ -509,7 +512,7 @@ class Unit(Part):
     concepts: list[Concept] = Field(min_length=1)
     lessons: list[MapLesson] = Field(min_length=1)
     checkpoint: Checkpoint | None = None
-    TEXTS = {"question": ASK, "summary": SAY}
+    TEXTS = {"title": LABEL, "question": LINE, "summary": ABOUT}
 
 
 # --- the 3D library -------------------------------------------------------------------------------
@@ -529,7 +532,7 @@ class ModelFile(Part):
     link: Annotated[str, StringConstraints(pattern=r"^https?://\S+$")] | None = None
     sources: list[Id] = []
     not_to_scale: Words | None = None
-    TEXTS = {"alt": ALT, "not_to_scale": SAY}
+    TEXTS = {"title": LABEL, "alt": ALT, "not_to_scale": ABOUT}
 
 
 # --- reviews --------------------------------------------------------------------------------------

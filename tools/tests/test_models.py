@@ -39,7 +39,7 @@ def webp(width: int, height: int) -> bytes:
     return b"RIFF" + struct.pack("<I", len(body)) + body
 
 
-def glb(nodes=("bird", "beak"), animations=("nod",), triangles=100, texture=512, uri=None, padding=0) -> bytes:
+def glb(nodes=("bird", "beak"), animations=("nod",), triangles=100, texture=512, uri=None, padding=0, needs=()) -> bytes:
     """The smallest file that has the right shape: the checks read its table of contents."""
     image = png(texture, texture)
     content = {
@@ -51,6 +51,7 @@ def glb(nodes=("bird", "beak"), animations=("nod",), triangles=100, texture=512,
         "images": [{"uri": uri} if uri else {"mimeType": "image/png", "bufferView": 0}],
         "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": len(image)}],
         "buffers": [{"byteLength": len(image) + padding}],
+        "extensionsRequired": list(needs),
     }
     text = json.dumps(content).encode()
     text += b" " * (-len(text) % 4)
@@ -102,6 +103,8 @@ def test_a_missing_file(library, name):
         (glb(texture=2048), "model/texture"),
         (glb(uri="https://example.org/skin.png"), "model/outside-file"),
         (glb(padding=2_100_000), "model/heavy"),
+        (glb(needs=["KHR_draco_mesh_compression"]), "model/compressed"),
+        (glb(needs=["KHR_materials_unlit", "KHR_texture_basisu"]), "model/compressed"),
         (glb(nodes=("bird",)), "model/no-such-part"),
         (glb(animations=()), "model/no-such-animation"),
     ],
@@ -130,6 +133,13 @@ def test_a_scientific_model_names_the_sources_of_its_shape(library):
     assert library.rules() == ["source/unknown"]
     library(model={"kind": "scientific", "sources": ["open-book"]})
     assert library.rules() == []
+
+
+def test_the_note_about_its_scale_is_plain_words(library):
+    library(model={"not_to_scale": "A real one is 60 cm tall."})
+    assert library.rules() == []
+    library(model={"not_to_scale": "A real one is $6 \\times 10^{-1}$ m tall."})
+    assert library.rules() == ["text/plain"]
 
 
 def test_a_lesson_shows_a_model(library, small):

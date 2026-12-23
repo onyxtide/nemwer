@@ -2,8 +2,9 @@
 //
 //   node tools/player/look.cjs page.html folder [--dark] [--width 320]
 //
-// It prints what it found as JSON: whether each right answer was accepted, what sticks out of the page, and
-// what is too small to tap. The pictures show four steps side by side, to look through quickly.
+// It prints what it found as JSON: whether each right answer was accepted, whether 3D models open, what sticks
+// out of the page, and what is too small to tap. The pictures show four steps side by side, to look through
+// quickly. A step with a 3D model is there twice: with its picture, and with the model itself.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -69,6 +70,24 @@ function measure() {
   return { sticks_out: outside.map(name), small: small.map(name) };
 }
 
+/** Turns a picture into its 3D model, and waits until it is there. */
+async function open3D(page) {
+  const button = page.getByRole("button", { name: "Turn it in 3D" });
+  if (!(await button.count())) return null;
+  await page.evaluate(() => {
+    window.model = new Promise((done) => {
+      const tell = (word) => (event) => event.target.localName === "model-viewer" && done(word);
+      document.addEventListener("load", tell("opened"), true);
+      document.addEventListener("error", tell("failed"), true);
+      setTimeout(done, 30_000, "too slow");
+    });
+  });
+  await button.click();
+  const model = await page.evaluate(() => window.model);
+  await page.waitForTimeout(500); // the picture fades out
+  return model;
+}
+
 async function main() {
   fs.mkdirSync(folder, { recursive: true });
   const browser = await chromium.launch();
@@ -92,8 +111,15 @@ async function main() {
       found.right = (await form.locator(".result.yes").count()) === 1;
     }
     Object.assign(found, await page.evaluate(measure));
-    steps.push(found);
     shots.push(await page.screenshot({ fullPage: true }));
+    const height = () => page.evaluate(() => document.querySelector("main").getBoundingClientRect().height);
+    const before = await height();
+    found.model = await open3D(page);
+    if (found.model) {
+      found.moved = Math.abs((await height()) - before);
+      shots.push(await page.screenshot({ fullPage: true }));
+    }
+    steps.push(found);
   }
 
   const pictures = [];

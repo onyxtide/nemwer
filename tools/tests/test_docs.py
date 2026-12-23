@@ -200,6 +200,31 @@ def test_everything_in_the_data_is_explained(small):
     assert not (keys_of(lesson) | keys_of(index)) - {*known, *ids, *facts}
 
 
+def values_of(value, name: str) -> list:
+    """Everything that is stored under this name, at any depth."""
+    if isinstance(value, dict):
+        return [value[name] for _ in range(name in value)] + [found for item in value.values() for found in values_of(item, name)]
+    return [found for item in value for found in values_of(item, name)] if isinstance(value, list) else []
+
+
+def test_which_words_are_strings_and_which_are_blocks(small):
+    with_all_types(small)
+    small.lesson["steps"][1]["visual"] = {"type": "table", "columns": ["A", "B"], "rows": [["1", "2"]], "caption": "Two numbers."}
+    small.save()
+    lesson = lesson_json(Repo(small.root), REF)
+    for source in lesson["sources"]:
+        del source["evidence"]
+    page = words_of("app-data.md")
+    said = re.search(r"Plain strings are (.+?)\. Lists of blocks are (.+?)\. ", page)
+    strings, blocks = (re.findall(r"`(\w+)`", names) for names in said.groups())
+    assert strings and blocks
+    for name in strings:
+        assert all(isinstance(value, str) for value in values_of(lesson, name)), name
+    for name in blocks:
+        found = values_of(lesson["steps"], name)
+        assert found and all(isinstance(value, list) for value in found), name
+
+
 def test_the_table_shows_an_answer_for_every_type():
     page = words_of("app-data.md")
     rows = dict(re.findall(r"^\| `(\w+)` \| `([^`]+)` \|", page[page.index("## Marking an answer") :], re.MULTILINE))

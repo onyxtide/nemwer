@@ -289,7 +289,9 @@ def _question_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[st
         page += [f"*{terms[name].term}*: {_plain(terms[name].means)}" for name in linked if name in terms]
         page += _seen(repo, ref, step.visual)
         if step.analogy:
-            page.append(f"Compare it with: {_plain(step.analogy.picture)}. {_plain(step.analogy.stops_working)}")
+            page.append(f"Everyday picture: {_plain(step.analogy.picture)}")
+            page.append("\n".join(f"- {_plain(pair.here)}: {_plain(pair.means)}" for pair in step.analogy.stands_for))
+            page.append(f"Where the picture stops working: {_plain(step.analogy.stops_working)}")
         if step.exercise and step.id in wanted:
             page += _question(repo, ref, step.exercise, now[step.id])
     return "\n\n".join(page)
@@ -401,7 +403,7 @@ def _question(repo: Repo, ref: str, exercise: Any, by: str) -> list[str]:
                 )
             values = "; ".join(f"{name} = {formula}" for name, formula in exercise.values.items())
             readouts = "; ".join(f"{readout.label}: {readout.value}{' (as a percentage)' * (readout.as_ == 'percent')}" for readout in exercise.readouts)
-            out += [f"The screen works out {values}." if values else "", f"It shows {readouts}."]
+            out += [f"Only for you, because learners see just the results: {values}" if values else "", f"It shows {readouts}."]
             if exercise.graph:
                 out.append(_graph(exercise.graph))
             out.append("Answer with the setting of each control, such as {x: 3}.")

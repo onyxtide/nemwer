@@ -83,6 +83,14 @@ def test_check_a_whole_subject(run):
     assert code == 0 and "drop-a-stone: checked" in said
 
 
+def test_a_subject_that_has_nothing_yet(run):
+    """An empty subject is not fine: whoever starts it needs to know where."""
+    for command in ("check", "status"):
+        code, said = run(command, "biology")
+        assert code == 0 and "Biology has no map yet" in said, command
+        assert "curriculum/biology/map.yaml" in said and "Everything is fine" not in said, command
+
+
 def test_a_path_works_as_a_name(run, small):
     assert run("check", "lessons/physics/drop-a-stone/")[0] == 0
     assert run("check", small.lesson_dir / "lesson.yaml")[0] == 0

@@ -108,11 +108,14 @@ def _lesson(repo: Repo, name: str) -> str:
 def _check(repo: Repo, args: argparse.Namespace) -> int:
     found: list[Problem] = []
     refs: list[str] = []
+    empty: list[str] = []
     if args.names:
         for name in args.names:
             subject = name.strip("/")
             place = f"curriculum/{subject}/" if subject in repo.subjects else _shared_place(repo, name)
-            if place:
+            if subject in repo.subjects and _nothing_yet(repo, subject):
+                empty.append(subject)
+            elif place:
                 found += [problem for problem in _check_shared(repo) if problem.path.startswith(place)]
                 refs += [ref for ref in repo.lesson_refs if ref.startswith(f"{subject}/")]
             else:
@@ -129,7 +132,10 @@ def _check(repo: Repo, args: argparse.Namespace) -> int:
         print(f"{ref}: {how_far}")
     counts = Counter(problem.level for problem in found)
     words = {ERROR: "to fix", FLAG: "to judge", WARNING: "to think about", TODO: "reviews to do"}
-    print(", ".join(f"{counts[level]} {what}" for level, what in words.items() if counts[level]) or "Everything is fine.")
+    for subject in empty:
+        print(_first_step(repo, subject))
+    if counts or not empty:
+        print(", ".join(f"{counts[level]} {what}" for level, what in words.items() if counts[level]) or "Everything is fine.")
     late = args.require and any(STATES.index(how_far) < STATES.index(args.require) for how_far in states.values())
     return 1 if counts[ERROR] or counts[FLAG] or late else 0
 
@@ -137,6 +143,16 @@ def _check(repo: Repo, args: argparse.Namespace) -> int:
 def _check_shared(repo: Repo) -> list[Problem]:
     """What isn't a lesson: the maps, the 3D models and the records of sources."""
     return [*check_maps(repo), *check_models(repo), *check_records(repo)]
+
+
+def _nothing_yet(repo: Repo, subject: str) -> bool:
+    started = subject in repo.maps or repo.units.get(subject)
+    return not started and not any(ref.startswith(f"{subject}/") for ref in repo.lesson_refs)
+
+
+def _first_step(repo: Repo, subject: str) -> str:
+    title = repo.subjects[subject].title
+    return f"{title} has no map yet. It starts with curriculum/{subject}/map.yaml, as docs/subject-guide.md explains."
 
 
 def _shared_place(repo: Repo, name: str) -> str | None:
@@ -262,6 +278,8 @@ def _preview(repo: Repo, args: argparse.Namespace) -> int:
         for step in seen["steps"]:
             if step["type"] and not step["right"]:
                 notes.append(f"{step['step']}: the right answer was not accepted")
+            if step["model"] not in (None, "opened"):
+                notes.append(f"{step['step']}: the 3D model does not open: {step['model']}")
             notes += [f"{step['step']}: sticks out of the page: {what}" for what in step["sticks_out"][:3]]
             notes += [f"{step['step']}: too small to tap: {what}" for what in step["small"][:3]]
         print("\n".join([*(Path(name).relative_to(repo.root).as_posix() for name in seen["pictures"]), *notes]))
@@ -355,6 +373,8 @@ def _status(repo: Repo, args: argparse.Namespace) -> int:
     refs = [ref for ref in repo.lesson_refs if ref.split("/")[0] in wanted]
     states = {ref: state(repo, ref, problems) for ref, problems in _check_many(repo, refs).items()}
     if args.subject:
+        if _nothing_yet(repo, args.subject):
+            print(_first_step(repo, args.subject))
         for _, unit in repo.unit_models(args.subject):
             print(unit.title)
             for entry in [*unit.lessons, *([unit.checkpoint] if unit.checkpoint else [])]:

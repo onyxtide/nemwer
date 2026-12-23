@@ -40,6 +40,20 @@ def test_a_map_without_problems(small):
     assert rules(small) == []
 
 
+@pytest.mark.parametrize("place", ["concept", "lesson", "unit", "subject"])
+def test_a_map_is_plain_words(small, place):
+    """Lists, search and notifications show these words as they are."""
+    home = {
+        "concept": (small.unit["concepts"][0], "summary"),
+        "lesson": (small.unit["lessons"][0], "goal"),
+        "unit": (small.unit, "question"),
+        "subject": (small.subjects["subjects"][0], "line"),
+    }
+    part, field = home[place]
+    part[field] = "Distance $d$ divided by *time*."
+    assert rules(small) == ["text/plain"]
+
+
 def test_a_concept_that_needs_something_nobody_teaches(small):
     small.unit["concepts"][1]["needs"] = ["sped"]
     found = problems(small)

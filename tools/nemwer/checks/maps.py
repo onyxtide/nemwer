@@ -52,6 +52,8 @@ def full(ref: str, subject: str) -> str:
 
 def check_maps(repo: Repo) -> list[Problem]:
     found = list(repo.subjects_file.problems)
+    if repo.subjects_file.model:
+        found += check_texts(repo.subjects_file, repo.subjects_file.model, cites_allowed=False)
     for subject, file in repo.maps.items():
         found += file.problems
         found += _check_units(repo, subject, file)
