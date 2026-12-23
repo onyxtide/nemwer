@@ -46,7 +46,7 @@ notes: "Use this second edition. The first (2021), which LibreTexts hosts, is CC
 | `licence` | See below |
 | `licence_page` | The page or record where the licence was read |
 | `checked_on` | The day it was read, such as `2026-12-22` |
-| `checked_how` | `own-site`, `publisher-deposit` (the licence that the publisher registered with Crossref) or `index-only` (only a library catalogue says so, so read the source's own page before you use it) |
+| `checked_how` | `own-site` (the source's own page, or an article's full text in PubMed Central), `publisher-deposit` (only what the publisher registered with Crossref, so read the article before you adapt it) or `index-only` (only a library catalogue says so, so read the source's own page before you use it) |
 | `ai_terms` | See below |
 | `use` | See below |
 
