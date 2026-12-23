@@ -1,0 +1,472 @@
+#!/usr/bin/env python3
+"""Checks the source catalogue and builds its pages. Needs Python 3.8 or later and no extra packages.
+
+    python3 sources/build.py                rebuild the generated pages
+    python3 sources/build.py check          check every record, subject file and paper list
+    python3 sources/build.py record <doi>   start a record for a paper from the paper lists
+    python3 sources/build.py retractions    look for our papers in the public list of retracted papers
+
+Written by hand:  records/*.yaml, subjects/*.json and papers/*.csv
+Generated:        subjects/*.md and the table in README.md
+"""
+import csv
+import datetime
+import io
+import json
+import re
+import sys
+import unicodedata
+import urllib.error
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RECORDS, SUBJECTS, PAPERS, README = HERE / "records", HERE / "subjects", HERE / "papers", HERE / "README.md"
+
+FIELDS = ["id", "title", "edition", "authors", "et_al", "editors", "institution", "journal", "volume", "issue",
+          "pages", "year", "kind", "subjects", "level", "link", "doi", "licence", "licence_note", "licence_page",
+          "checked_on", "checked_how", "ai_terms", "use", "notes"]
+REQUIRED = ["id", "title", "authors", "kind", "subjects", "level", "link", "licence", "licence_page",
+            "checked_on", "checked_how", "ai_terms", "use"]
+KINDS = {"textbook", "monograph", "course", "lecture-notes", "handbook", "reference", "review", "paper", "preprint",
+         "database", "dataset", "image", "video", "exercises"}
+LEVELS = ["foundations", "core", "advanced"]
+CHECKED_HOW = {"own-site", "publisher-deposit", "index-only"}
+AI_TERMS = {"none-seen", "allowed-noncommercial", "not-checked", "unclear", "ask-first", "forbidden"}
+USES = ["adapt", "adapt-nc", "ask-first", "cite-only"]
+SUBJECT_KEYS = {"id", "title", "group", "covers", "leaves_to", "gaps", "watch_out", "start_here", "work_packages"}
+PAPER_COLUMNS = ["title", "first_author", "year", "journal", "doi", "licence", "licence_check", "notice", "kind",
+                 "branch", "topic", "tier", "cited_by"]
+
+# Licences whose text can go into CC BY-SA 4.0 lessons, and those that only fit NonCommercial ones.
+# CC BY-SA 1.0 is missing on purpose: it has no way to move to a later version.
+OPEN = re.compile(r"CC-BY(-[1-4]\.\d(-[A-Z]+)?)?|CC-BY-SA(-(2\.\d|3\.0|4\.0)(-[A-Z]+)?)?|CC0-1\.0|MIT|Apache-2\.0"
+                  r"|LicenseRef-public-domain")
+NONCOMMERCIAL = re.compile(r"CC-BY-NC(-SA)?(-[1-4]\.\d(-[A-Z]+)?)?")
+OTHER = {"GFDL", "LicenseRef-none-shown", "LicenseRef-arXiv-default", "LicenseRef-all-rights-reserved",
+         "LicenseRef-unclear", "LicenseRef-own-terms"}
+NO_CHANGES = re.compile(r"CC-BY(-NC)?-ND(-[1-4]\.\d(-[A-Z]+)?)?")
+
+LICENCE_NAMES = {"CC0-1.0": "CC0", "MIT": "MIT", "Apache-2.0": "Apache 2.0", "GFDL": "GNU FDL",
+                 "LicenseRef-public-domain": "Public domain", "LicenseRef-none-shown": "None shown",
+                 "LicenseRef-arXiv-default": "arXiv's default licence",
+                 "LicenseRef-all-rights-reserved": "All rights reserved", "LicenseRef-unclear": "Unclear",
+                 "LicenseRef-own-terms": "Its own terms"}
+# The Retraction Watch list, which Crossref publishes and updates every working day. About 70 MB.
+RETRACTION_LIST = "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv"
+AI_WARNINGS = {"unclear": "AI terms unclear.", "ask-first": "Ask before any AI use.", "forbidden": "No AI use allowed.",
+               "allowed-noncommercial": "AI use allowed for non-commercial work."}
+
+
+# Reading ------------------------------------------------------------------------------------------------------
+
+def read_record(path):
+    """A record is YAML in which every value is also valid JSON, one field per line."""
+    record = {}
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        key, separator, value = line.partition(": ")
+        try:
+            if not separator or key in record:
+                raise ValueError
+            record[key] = json.loads(value)
+        except ValueError:
+            raise ValueError(f"{path.name}, line {number}: write each field once, as `key: value` on one line, "
+                             'with text in "double quotes"') from None
+    return record
+
+
+def write_record(record):
+    lines = [f"{key}: {json.dumps(record[key], ensure_ascii=False)}" for key in FIELDS
+             if record.get(key) not in (None, "", [])]
+    (RECORDS / f"{record['id']}.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def read_all(errors):
+    """Returns records, subjects and papers, and adds a line to errors for every file that can't be read."""
+    records, subjects, papers = {}, {}, {}
+    for path in sorted(RECORDS.glob("*.yaml")):
+        try:
+            records[path.stem] = read_record(path)
+        except ValueError as problem:
+            errors.append(f"records/{problem}")
+    for path in sorted(SUBJECTS.glob("*.json")):
+        try:
+            subjects[path.stem] = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as problem:
+            errors.append(f"subjects/{path.name}: not valid JSON ({problem})")
+    for name in subjects:
+        path = PAPERS / f"{name}.csv"
+        if not path.exists():
+            errors.append(f"papers/{name}.csv is missing")
+            papers[name] = []
+            continue
+        with path.open(encoding="utf-8", newline="") as file:
+            reader = csv.DictReader(file)
+            papers[name] = list(reader)
+            if reader.fieldnames != PAPER_COLUMNS:
+                errors.append(f"papers/{name}.csv: the columns should be {', '.join(PAPER_COLUMNS)}")
+                papers[name] = []
+    return records, subjects, papers
+
+
+def is_paper(record):
+    return "journal" in record or record["kind"] in ("paper", "preprint")
+
+
+# Checking -----------------------------------------------------------------------------------------------------
+
+def check_record(name, record, subjects):
+    """Yields one message per problem."""
+    missing = [key for key in REQUIRED if key not in record]
+    if missing:
+        yield f"missing: {', '.join(missing)}"
+        return
+    unknown = [key for key in record if key not in FIELDS]
+    if unknown:
+        yield f"unknown fields: {', '.join(unknown)}"
+    if record["id"] != name:
+        yield f"the id is \"{record['id']}\", but it has to match the file name"
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+        yield "the file name may only hold lower-case letters, digits and single hyphens"
+    for key in ("title", "link", "licence", "licence_page"):
+        if not isinstance(record[key], str) or not record[key].strip():
+            yield f"{key} has to be text"
+            return
+    for key in ("authors", "subjects"):
+        if not isinstance(record[key], list) or not record[key] or not all(isinstance(x, str) for x in record[key]):
+            yield f"{key} has to be a list of texts"
+            return
+    for key in ("et_al", "editors"):
+        if key in record and record[key] is not True:
+            yield f"{key} is either true or left out"
+    for key, allowed in (("kind", KINDS), ("level", LEVELS), ("checked_how", CHECKED_HOW), ("ai_terms", AI_TERMS),
+                         ("use", USES)):
+        if record[key] not in allowed:
+            yield f"{key} is \"{record[key]}\", but it has to be one of: {', '.join(sorted(allowed))}"
+    for subject in record["subjects"]:
+        if subject not in subjects:
+            yield f"unknown subject \"{subject}\""
+    for key in ("link", "licence_page"):
+        if not re.match(r"https?://\S+$", record[key]):
+            yield f"{key} has to be a web address"
+    try:
+        if datetime.date.fromisoformat(record["checked_on"]) > datetime.date.today() + datetime.timedelta(days=1):
+            yield "checked_on is in the future"
+    except (TypeError, ValueError):
+        yield "checked_on has to be a date such as 2026-12-22"
+    if "year" in record and not (isinstance(record["year"], int) and 1600 <= record["year"] <= 2100):
+        yield "year has to be a number such as 2026"
+
+    licence, use = record["licence"], record["use"]
+    is_open, is_nc = OPEN.fullmatch(licence), NONCOMMERCIAL.fullmatch(licence)
+    if not (is_open or is_nc or licence in OTHER or NO_CHANGES.fullmatch(licence)):
+        yield f"unknown licence \"{licence}\""
+    elif use == "adapt" and not (is_open or licence == "LicenseRef-own-terms"):
+        yield f"{licence} does not fit CC BY-SA lessons, so use can't be \"adapt\""
+    elif use == "adapt-nc" and not (is_nc or licence == "LicenseRef-own-terms"):
+        yield f"use is \"adapt-nc\", but {licence} is not a NonCommercial licence"
+    elif use == "cite-only" and (is_open or is_nc):
+        yield f"{licence} allows adaptation, so \"cite-only\" is too strict; use \"ask-first\" if something is unclear"
+    if licence in ("LicenseRef-own-terms", "LicenseRef-unclear") and not record.get("licence_note"):
+        yield "say in licence_note what the terms allow"
+
+
+def check(records, subjects, papers):
+    errors = []
+    for name, record in records.items():
+        errors += [f"records/{name}.yaml: {problem}" for problem in check_record(name, record, subjects)]
+    for key in ("doi", "link"):
+        seen = {}
+        for name, record in records.items():
+            value = str(record.get(key, "")).lower().rstrip("/")
+            if value and value in seen:
+                errors.append(f"records/{name}.yaml: same {key} as {seen[value]}")
+            seen.setdefault(value, name)
+
+    for name, subject in subjects.items():
+        where = f"subjects/{name}.json"
+        if set(subject) != SUBJECT_KEYS or subject["id"] != name:
+            errors.append(f"{where}: the keys should be {', '.join(sorted(SUBJECT_KEYS))}, and the id the file name")
+            continue
+        for item in subject["leaves_to"]:
+            if item["subject"] not in subjects:
+                errors.append(f"{where}: unknown subject \"{item['subject']}\"")
+        packages = [source for package in subject["work_packages"] for source in package["sources"]]
+        for source in dict.fromkeys(subject["start_here"] + packages):
+            if source not in records:
+                errors.append(f"{where}: there is no record \"{source}\"")
+            elif records[source].get("use") != "adapt":
+                errors.append(f"{where}: \"{source}\" can't go into CC BY-SA lessons, so it can't be listed there")
+
+    for name, rows in papers.items():
+        for number, row in enumerate(rows, 2):
+            if not row["doi"] or not OPEN.fullmatch(row["licence"] or ""):
+                errors.append(f"papers/{name}.csv, line {number}: every paper needs a DOI and an open licence")
+    return errors
+
+
+# Writing pages ------------------------------------------------------------------------------------------------
+
+def cell(text):
+    return " ".join(str(text).split()).replace("|", "\\|")
+
+
+def licence_name(licence):
+    if licence in LICENCE_NAMES:
+        return LICENCE_NAMES[licence]
+    parts = licence.split("-")
+    kinds = [part for part in parts[1:] if part in ("BY", "NC", "SA", "ND")]
+    return " ".join(["CC", "-".join(kinds)] + parts[1 + len(kinds):])
+
+
+def author_names(record):
+    names = record["authors"]
+    if record.get("et_al") or len(names) > 3:
+        text = f"{names[0]} and others"
+    else:
+        text = ", ".join(names[:-1]) + (" and " if len(names) > 1 else "") + names[-1]
+    return f"edited by {text}" if record.get("editors") else text
+
+
+def notes(record):
+    warnings = []
+    if record["ai_terms"] in AI_WARNINGS:
+        warnings.append(f"**{AI_WARNINGS[record['ai_terms']]}**")
+    if record["checked_how"] == "index-only":
+        warnings.append("**Licence read in a library only.**")
+    text = " ".join(warnings + [record.get("notes", "")]).strip()
+    return cell(text.replace('"Older OpenStax copies" in sources/README.md',
+                             "[Older OpenStax copies](../README.md#older-openstax-copies)"))
+
+
+def source_table(records):
+    lines = ["| Source | Licence | Notes |", "| --- | --- | --- |"]
+    for record in records:
+        details = ", ".join(str(part) for part in (author_names(record), record.get("edition"), record.get("year"))
+                            if part)
+        if is_paper(record) and record.get("journal"):
+            details += f", *{record['journal']}*"
+        lines.append(f"| [{cell(record['title'])}]({record['link']})<br>{cell(details)}<br>"
+                     f"[`{record['id']}`](../records/{record['id']}.yaml) "
+                     f"| [{licence_name(record['licence'])}]({record['licence_page']}) | {notes(record)} |")
+    return lines
+
+
+def subject_page(subject, subjects, records, papers):
+    name = subject["id"]
+    mine = [record for record in records.values() if name in record["subjects"]]
+    mine.sort(key=lambda r: (LEVELS.index(r["level"]), r["subjects"][0] != name, r["title"].lower()))
+    books = {use: [r for r in mine if r["use"] == use and not is_paper(r)] for use in USES}
+    chosen = [r for r in mine if is_paper(r) and r["use"] == "adapt"]
+    link_only = books["cite-only"] + [r for r in mine if is_paper(r) and r["use"] == "cite-only"]
+    rows = papers[name]
+    explainers = sum(row["kind"].startswith("explainer") for row in rows)
+    branches = Counter(row["branch"] for row in rows if row["branch"]).most_common(12)
+
+    page = [f"<!-- Built by sources/build.py from {name}.json, the records and the paper list. Change those instead. -->",
+            f"# {subject['title']}", "", subject["covers"], "",
+            "| Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only "
+            "| Papers |", "| --- | --- | --- | --- | --- |",
+            f"| {len(books['adapt'])} | {len(books['adapt-nc'])} | {len(books['ask-first'])} | {len(link_only)} "
+            f"| {len(rows):,} |", "",
+            "**Taught in other subjects:** " + "; ".join(
+                f"{item['topic'][0].lower() if item['topic'][1:2].islower() else item['topic'][0]}{item['topic'][1:]} "
+                f"([{subjects[item['subject']]['title']}]({item['subject']}.md))" for item in subject["leaves_to"]) + ".",
+            "", "## Gaps and cautions", ""]
+    page += [f"- {text}" for text in subject["watch_out"]]
+    page += ["", "## Start here", ""] + source_table([records[source] for source in subject["start_here"]])
+    page += ["", "## Work packages", "",
+             "A suggested way to split the subject, so that several agents can work at the same time. Each one names the "
+             "sources to begin with. The curriculum stage may change it.", "", "| | Package | Begin with |",
+             "| --- | --- | --- |"]
+    for number, package in enumerate(subject["work_packages"], 1):
+        sources = ", ".join(f"[{cell(records[source]['title'])}](../records/{source}.yaml)"
+                            for source in package["sources"])
+        page.append(f"| {number} | {cell(package['title'])} | {sources}. {cell(package.get('note', ''))}".rstrip() + " |")
+    page += ["", "## Everything for CC BY-SA lessons", ""]
+    for level in LEVELS:
+        found = [record for record in books["adapt"] if record["level"] == level]
+        if found:
+            page += [f"### {level.capitalize()}", ""] + source_table(found) + [""]
+    for title, text, found in (
+            ("For NonCommercial lessons only", "A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't "
+             "also adapt a CC BY-SA source.", books["adapt-nc"]),
+            ("Ask first", "Don't adapt these until the owner has said yes or the licence is clear.", books["ask-first"]),
+            ("Link only", "State the facts in our own words and cite them. Reuse no text or pictures.", link_only)):
+        if found:
+            page += [f"## {title}", "", text, ""] + source_table(found) + [""]
+    page += ["## Papers to begin with", "",
+             "Chosen by title, journal and number of citations. Nobody has read them in full yet, so read a paper before "
+             "you build on it.", ""] + source_table(chosen)
+    page += ["", "## More papers", "",
+             f"[`papers/{name}.csv`](../papers/{name}.csv) lists {len(rows):,} papers, all with a confirmed open licence"
+             + (f". {explainers} of them are short explainers written for young readers (`kind` starts with \"explainer\"), "
+                "which are good for analogies and first lessons." if explainers else ".")
+             + " [How the lists were made](../papers/README.md).", "",
+             "Largest branches: " + ", ".join(f"{branch} ({count})" for branch, count in branches) + ".", ""]
+    return "\n".join(page)
+
+
+def readme_table(subjects, records, papers):
+    """The part of README.md between the two markers."""
+    everything = {row["doi"] for rows in papers.values() for row in rows}
+    lines = [f"{len(records)} records and {len(everything):,} papers, in {len(subjects)} subjects.", "",
+             "| Subject | Open | NC only | Papers | Start with | Thin on |", "| --- | --- | --- | --- | --- | --- |"]
+    groups = {}
+    for subject in subjects.values():
+        groups.setdefault(subject["group"], []).append(subject)
+    for group in ("Maths and physics", "Astronomy and space", "Chemistry", "Life sciences", "Medicine",
+                  "Applied sciences"):
+        lines.append(f"| **{group}** | | | | | |")
+        for subject in groups.pop(group, []):
+            count = Counter(r["use"] for r in records.values() if subject["id"] in r["subjects"] and not is_paper(r))
+            first = ", ".join(f"[{cell(records[source]['title'])}]({records[source]['link']})"
+                              for source in subject["start_here"][:2])
+            lines.append(f"| [{subject['title']}](subjects/{subject['id']}.md) | {count['adapt']} | {count['adapt-nc']} "
+                         f"| {len(papers[subject['id']]):,} | {first} | {cell(subject['gaps'])} |")
+    if groups:
+        raise SystemExit(f"Unknown group: {', '.join(groups)}")
+    return "\n".join(lines)
+
+
+def pages(records, subjects, papers):
+    """Returns {path: text} for everything that is generated."""
+    order = sorted(subjects)
+    result = {SUBJECTS / f"{name}.md": subject_page(subjects[name], subjects, records, papers) for name in order}
+    text = README.read_text(encoding="utf-8")
+    start, end = "<!-- built by build.py: start -->", "<!-- built by build.py: end -->"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise SystemExit(f"README.md has to hold each marker once: {start} and {end}")
+    before, rest = text.split(start)
+    after = rest.split(end)[1]
+    result[README] = f"{before}{start}\n{readme_table(subjects, records, papers)}\n{end}{after}"
+    return result
+
+
+# Starting a record ----------------------------------------------------------------------------------------------
+
+def crossref(doi):
+    """The publisher's own data about a paper, or None if api.crossref.org can't be reached from here."""
+    request = urllib.request.Request(f"https://api.crossref.org/works/{doi}", headers={"User-Agent": "nemwer-sources"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as answer:
+            return json.load(answer)["message"]
+    except (urllib.error.URLError, OSError, ValueError, KeyError):
+        return None
+
+
+def make_id(author, title):
+    plain = unicodedata.normalize("NFKD", f"{author.split()[-1]} {title}").encode("ascii", "ignore").decode().lower()
+    words = [word for word in re.findall(r"[a-z0-9]+", plain)
+             if word not in {"a", "an", "and", "the", "of", "in", "on", "to", "for", "from", "with", "at", "by", "as", "is"}]
+    return "-".join(words[:5])
+
+
+def new_record(doi, records, papers):
+    doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", doi.strip()).lower()
+    for record in records.values():
+        if record.get("doi", "").lower() == doi:
+            raise SystemExit(f"There is a record already: records/{record['id']}.yaml")
+    found = {name: row for name, rows in papers.items() for row in rows if row["doi"] == doi}
+    if not found:
+        raise SystemExit("This paper is not in the lists. Check its licence on its own page and write the record by hand.")
+    row = next(iter(found.values()))
+    data = crossref(doi) or {}
+    authors = [" ".join(filter(None, (a.get("given"), a.get("family")))) or a.get("name", "")
+               for a in data.get("author", [])] or [row["first_author"].replace(" and others", "")]
+    date = (data.get("published-print") or data.get("published") or {}).get("date-parts", [[None]])[0][0]
+    kind = "review" if row["kind"] in ("tutorial",) or row["kind"].startswith("explainer") else row["kind"].replace(" ", "-")
+    record = {
+        "id": make_id(authors[0], row["title"]), "title": row["title"], "authors": authors[:10],
+        "et_al": len(authors) > 10 or (not data and row["first_author"].endswith(" and others")) or None,
+        "journal": row["journal"], "volume": data.get("volume"), "issue": data.get("issue"), "pages": data.get("page"),
+        "year": date or int(row["year"]), "kind": kind, "subjects": list(found),
+        "level": "foundations" if row["kind"].startswith("explainer") else "advanced", "link": f"https://doi.org/{doi}",
+        "doi": doi, "licence": row["licence"], "ai_terms": "not-checked", "use": "adapt",
+        "checked_on": datetime.date.today().isoformat()}
+    if row["licence_check"] == "publisher deposit":
+        record.update(licence_page=f"https://api.crossref.org/works/{doi}", checked_how="publisher-deposit")
+    else:
+        record.update(licence_page=record["link"], checked_how="own-site")
+    if row["notice"]:
+        record["notes"] = "A correction has been published. Read it on the article's page."
+    if record["id"] in records:
+        record["id"] += f"-{record['year']}"
+    write_record(record)
+    print(f"Wrote records/{record['id']}.yaml. Before you use it:")
+    if not data:
+        print("- api.crossref.org can't be reached from here, so add the other authors, the volume and the pages by hand.")
+    print("- open the article, and check that its page shows the same licence and no retraction")
+    print("- see what the page says about AI, and set ai_terms")
+    print("- put the main subject first, set the level, and add a note that says what the paper is good for")
+
+
+# Retractions ----------------------------------------------------------------------------------------------------
+
+def retractions(records, papers):
+    """Prints what the list says about our papers. Ends with an error if one is retracted or in doubt."""
+    ours = {}
+    for record in records.values():
+        if record.get("doi"):
+            ours.setdefault(record["doi"].lower(), []).append(f"records/{record['id']}.yaml")
+    for name, rows in papers.items():
+        for row in rows:
+            ours.setdefault(row["doi"].lower(), []).append(f"papers/{name}.csv")
+
+    csv.field_size_limit(10 ** 7)
+    request = urllib.request.Request(RETRACTION_LIST, headers={"User-Agent": "nemwer-sources"})
+    total, found = 0, []
+    with urllib.request.urlopen(request, timeout=60) as answer:
+        for row in csv.DictReader(io.TextIOWrapper(answer, encoding="utf-8", errors="replace", newline="")):
+            total += 1
+            doi = (row["OriginalPaperDOI"] or "").strip().lower()
+            if doi in ours:
+                date = datetime.datetime.strptime(row["RetractionDate"].split(" ")[0], "%m/%d/%Y").date()
+                found.append((doi, date, row["RetractionNature"], row["Title"]))
+    if total < 50_000:
+        raise SystemExit(f"The list held only {total:,} lines, so it did not arrive whole. Try again.")
+    print(f"Compared {len(ours):,} DOIs with {total:,} notices.")
+    for doi, date, nature, title in sorted(found):
+        print(f"- {date} {nature}: {title} (https://doi.org/{doi}), in {', '.join(ours[doi])}")
+    serious = {doi for doi, _, nature, _ in found if nature in ("Retraction", "Expression of concern")}
+    if serious:
+        raise SystemExit(f"Papers to take out, because they are retracted or in doubt: {len(serious)}")
+    print("None of our papers is retracted or in doubt.")
+
+
+# Commands -----------------------------------------------------------------------------------------------------
+
+def main(arguments):
+    command = arguments[0] if arguments else "build"
+    if command not in ("build", "check", "record", "retractions") or len(arguments) > (2 if command == "record" else 1):
+        raise SystemExit(__doc__)
+    errors = []
+    records, subjects, papers = read_all(errors)
+    if command == "record":
+        if len(arguments) != 2:
+            raise SystemExit("Give the DOI of the paper: python3 sources/build.py record <doi>")
+        return new_record(arguments[1], records, papers)
+    if command == "retractions":
+        return retractions(records, papers)
+    errors += check(records, subjects, papers)
+    if errors:
+        print("\n".join(errors))
+        raise SystemExit(f"\n{len(errors)} problem{'s' if len(errors) > 1 else ''} to fix.")
+    built = pages(records, subjects, papers)
+    old = [path for path, text in built.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
+    if command == "check":
+        print(f"All good: {len(records)} records, {len(subjects)} subjects, "
+              f"{sum(map(len, papers.values())):,} lines in the paper lists.")
+        if old:
+            print(f"Pages older than the data: {len(old)}. Run python3 sources/build.py after merging to rebuild them.")
+        return
+    for path in old:
+        path.write_text(built[path], encoding="utf-8")
+    print(f"{len(old)} pages rebuilt, {len(built) - len(old)} already up to date.")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
