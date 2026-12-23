@@ -80,7 +80,7 @@ Each subject has its own page `handoff/<subject>.md` on its branch, with what is
 | Biology | Map in its final format | 45 | 249 | 138 | A reader | [11](https://github.com/onyxtide/nemwer/pull/11) |
 | Cell biology | Map in its final format | 30 | 197 | 137 | A reader | [17](https://github.com/onyxtide/nemwer/pull/17) |
 | Genetics | Map read by one independent reader and repaired. Plan and pictures for unit 1 | 25 | 188 | 119 | A second reader for 18 units | [7](https://github.com/onyxtide/nemwer/pull/7) |
-| Neuroscience | On its way | 44 |  |  |  |  |
+| Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
 | Bioinformatics | Map as a plan in plain text, 119 source records | 32 | 221 | 147 | Confirm 19 sources, then YAML | [16](https://github.com/onyxtide/nemwer/pull/16) |
 | Marine biology | Units 1 to 10 as a draft, 11 to 29 as a plan, 122 source records | 29 | about 160 |  | Finish units 11 to 29 | [21](https://github.com/onyxtide/nemwer/pull/21) |
 | Botany | Map as a draft in plain text | 45 | 278 | 136 | 140 source records, then YAML | [15](https://github.com/onyxtide/nemwer/pull/15) |
