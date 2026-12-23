@@ -50,7 +50,9 @@ All pictures in [`figures/`](figures/) have a transparent background and work on
 
 ## The animals of the subjects
 
-These are the first animals, one for each subject. Every new chapter brings its own, and no two chapters have the same. Whoever writes a chapter chooses its animal and finds a source for its story.
+Every chapter has its own animal, and no two chapters have the same. Whoever writes a chapter chooses its animal and finds a source for its story.
+
+These were the first ideas, one for each subject, from before the maps were written. Several have moved since then. The platypus, for example, now belongs to biology, and the honeybee to mathematics. **Where a map in `curriculum/` says something else, the map is right.**
 
 | Subject | Animal | Its story | Source |
 | --- | --- | --- | --- |
