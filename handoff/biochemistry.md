@@ -87,10 +87,13 @@ is no written record of such a check. The map's reader (step 3 below) has to jud
 - The catalogue has a record for 14 pages that show an open licence themselves
   (`jakubowski-fundamentals-biochemistry-open-pages`, `use: adapt`). Look at the label on each page again before you use it.
 - The rest of the book stays `ask-first` (`jakubowski-fundamentals-biochemistry`).
-- One of the two authors has confirmed CC BY-NC-SA 4.0 for their own contributions, for non-commercial use only. Which pages
-  these are hasn't been settled in the catalogue. The other author's part, and drafting with AI, are still open.
-- The sources work was to update both records and say exactly which pages may be used. Look at its handoff and at the
-  records before you draw on the book.
+- One of the two authors has agreed, for their own part, to non-commercial use under CC BY-NC-SA 4.0. Lessons drafted with AI
+  are fine with this author too, as long as someone has checked them for accuracy.
+- The other author hasn't answered. The two authors' parts can't be separated cleanly, because both worked on most chapters.
+  So don't try to clear the book page by page: apart from the 14 open pages, wait until the other author agrees too.
+- If the other author agrees, two conditions stay: the lessons are non-commercial, and each one is checked for accuracy
+  before it is published. The agreement doesn't say who has to check. The safe reading is a person, not only AI readers.
+- Neither record in the catalogue shows this yet. That was a task of the sources work, so look at its handoff first.
 - Text under CC BY-NC-SA can only go into a lesson that is itself CC BY-NC-SA. Never mix it with CC BY-SA text.
 
 Other traps with licences:
