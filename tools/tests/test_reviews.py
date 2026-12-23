@@ -283,6 +283,10 @@ def test_the_source_sheet_shows_which_words_belong_to_another_source(small):
         "A general rule may be applied to the case in the lesson",
         "as certain as the more certain of the two",
         "When they need one, write `partly` for the source of that mark",
+        "What everybody knows needs no source",
+        "a claim may build on a sentence before it that has its own mark",
+        "A section includes its subsections",
+        "exact words that differ",
         "or has been before",
         "The first link",
     ],
@@ -297,7 +301,8 @@ def test_the_source_sheet_shows_what_a_caption_belongs_to(small):
     step = small.step("look-down")
     step["visual"]["caption"] = "It falls faster and faster.[@fall]"
     page = sheet(repo(small), REF, "sources")
-    assert f"- `look-down`, visual\n  Picture: {step['visual']['alt']}\n  > It falls faster and faster. **(here)**" in page
+    picture = f"Picture (`lessons/physics/drop-a-stone/figures/bridge.svg`): {step['visual']['alt']}"
+    assert f"- `look-down`, visual\n  {picture}\n  > It falls faster and faster. **(here)**" in page
     step["visual"] = {"type": "table", "columns": ["Stone", "Time"], "rows": [["Big", "2 s.[@fall]"], ["Small", "2 s"]], "caption": "Both land together.[@fall]"}
     page = sheet(repo(small), REF, "sources")
     table = "Table: Stone | Time; Big | 2 s.; Small | 2 s"
