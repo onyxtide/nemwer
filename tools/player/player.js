@@ -157,9 +157,15 @@ function model(item) {
   return h("figure", {}, box, h("button", { type: "button", class: "quiet", onclick: swap }, "Turn it in 3D"), note, caption(item));
 }
 
+/** A file as a blob: address. Some sites that show this page don't let a script load data: addresses. */
+function address(file) {
+  const [, type, content] = file.match(/^data:([^;]+);base64,(.*)$/);
+  return URL.createObjectURL(new Blob([Uint8Array.from(atob(content), (sign) => sign.charCodeAt(0))], { type }));
+}
+
 function viewer(item) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const props = { src: FILES[item.file], poster: FILES[item.poster], alt: item.alt, "camera-controls": true, "touch-action": "pan-y", "shadow-intensity": "0.6", "interaction-prompt": "none" };
+  const props = { src: address(FILES[item.file]), poster: FILES[item.poster], alt: item.alt, "camera-controls": true, "touch-action": "pan-y", "shadow-intensity": "0.6", "interaction-prompt": "none" };
   if (!calm) props["auto-rotate"] = true;
   if (item.animation) Object.assign(props, { "animation-name": item.animation, autoplay: !calm });
   return h("model-viewer", props);
@@ -473,9 +479,9 @@ function sources() {
 }
 
 sources();
-document.getElementById("theme").addEventListener("click", () => {
+document.getElementById("look").addEventListener("click", () => {
   const { dataset } = document.documentElement;
-  dataset.theme = dataset.theme === "light" ? "dark" : "light";
+  dataset.look = dataset.look === "light" ? "dark" : "light";
 });
 window.addEventListener("hashchange", () => {
   const n = lesson.steps.findIndex((item) => `#${item.id}` === location.hash);

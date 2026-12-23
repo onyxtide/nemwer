@@ -19,10 +19,10 @@ def browser():
         pytest.skip("Playwright is not installed")
 
 
-def look(small, tmp_path) -> dict:
+def look(small, tmp_path, head: str = "") -> dict:
     small.save()
     page = tmp_path / "page.html"
-    page.write_text(preview(Repo(small.root), "physics/drop-a-stone"), encoding="utf-8")
+    page.write_text(preview(Repo(small.root), "physics/drop-a-stone").replace("<title>", f"{head}<title>"), encoding="utf-8")
     done = subprocess.run(
         ["node", str(PLAYER / "look.cjs"), str(page), str(tmp_path / "pictures")], capture_output=True, text=True, check=False
     )
@@ -106,13 +106,16 @@ def test_the_page_opens_dark_and_light_is_one_tap_away(small, tmp_path):
       const ground = () => getComputedStyle(document.body).backgroundColor;
       const seen = [ground()];
       for (let n = 0; n < 2; n++) {
-        document.getElementById("theme").click();
+        document.getElementById("look").click();
         seen.push(ground());
       }
       return seen;
     })()"""
     dark, light = "rgb(11, 23, 48)", "rgb(255, 255, 255)"
     assert ask_the_page(small, tmp_path, question) == [dark, light, dark]
+    # a viewer around the page may write its own theme on it, and Nemwer still opens dark
+    framed = question.replace("const seen", 'document.documentElement.dataset.theme = "light"; const seen')
+    assert ask_the_page(small, tmp_path, framed) == [dark, light, dark]
 
 
 def test_credit_lines_stay_word_for_word_on_every_screen(small, tmp_path):
@@ -153,6 +156,14 @@ def test_a_3d_model_comes_into_view_when_it_opens(small, tmp_path):
       return document.querySelector("model-viewer").getBoundingClientRect().top;
     })()"""
     assert ask_the_page(small, tmp_path, place) >= 0, "a model above the edge of the screen would only load once somebody scrolls up"
+
+
+def test_a_3d_model_opens_where_data_addresses_are_blocked(small, tmp_path):
+    """Sites that show pages of others, such as claude.ai, let a script load blob: addresses but no data: addresses."""
+    with_a_model(small, triangle())
+    rule = '<meta http-equiv="Content-Security-Policy" content="connect-src blob:">'
+    seen = look(small, tmp_path, rule)
+    assert seen["steps"][0]["model"] == "opened" and not seen["problems"]
 
 
 def test_a_3d_model_that_no_browser_can_open(small, tmp_path):

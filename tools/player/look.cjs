@@ -99,7 +99,7 @@ async function main() {
   page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
   page.on("pageerror", (error) => problems.push(String(error)));
   await page.goto(`file://${path.resolve(file)}`);
-  if (look === "light") await page.locator("#theme").click();
+  if (look === "light") await page.locator("#look").click();
   const lesson = await page.evaluate(() => JSON.parse(document.getElementById("lesson").textContent).lesson);
 
   const steps = [];
