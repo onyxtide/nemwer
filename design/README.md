@@ -1,6 +1,6 @@
 # Design
 
-The look of Nemwer: the logo, the app for iPhone and Android, and the website.
+The look of Nemwer: the logo, the app for Android, and the website.
 
 <img src="screens/app/today.webp" alt="Today: a blue stone bull with the sun rising between its horns" width="200"> <img src="screens/app/map.webp" alt="The map of a subject: every idea is a sun" width="200"> <img src="screens/app/lesson.webp" alt="A lesson: the cat in its box" width="200"> <img src="screens/app/profile.webp" alt="The profile: every known idea in one sky, above the animals" width="200">
 
@@ -9,11 +9,11 @@ The look of Nemwer: the logo, the app for iPhone and Android, and the website.
 | [The look](look.md) | Colours, type, suns, signs, icons, movement and words |
 | [The screens](screens.md) | Every screen of the app and the website, and the rules behind it |
 | [The figures](figures.md) | The stone animals that come alive, and the story of each one |
-| [Donations](donations.md) | Ko-fi and PayPal, and what Apple and Google allow |
+| [Donations](donations.md) | Ko-fi and PayPal, and what Google Play allows |
 
 | Folder | What is in it |
 | --- | --- |
-| [`tokens/`](tokens/) | The colours, type and shapes: `nemwer.css` for the website, `nemwer.json` for the apps, and a check for both |
+| [`tokens/`](tokens/) | The colours, type and shapes: `nemwer.css` for the website, `nemwer.json` for the app, and a check for both |
 | [`signs/`](signs/) | A sign for every subject, and the script that draws them |
 | [`icons/`](icons/) | The icons for buttons, the menu and the six states of a sun |
 | [`figures/`](figures/) | Pictures of the 3D figures |
@@ -37,12 +37,12 @@ A bull seen from the front, in as few shapes as possible, with the sun between i
 | [`nemwer-mark.svg`](logo/nemwer-mark.svg) | The bull alone, on a light background |
 | [`nemwer-mark-dark.svg`](logo/nemwer-mark-dark.svg) | The bull alone, on a dark background |
 | [`nemwer-mark-one-colour.svg`](logo/nemwer-mark-one-colour.svg) | Printing in one colour. Placed inline in a web page, it takes the colour of the text around it |
-| [`app-icon/app-icon.svg`](logo/app-icon/app-icon.svg) | The original of the app icon. The background, the bull and the sun are separate, so each can become a layer of an iOS icon |
-| [`app-icon/app-icon-1024.png`](logo/app-icon/app-icon-1024.png) | Apple App Store and iOS |
+| [`app-icon/app-icon.svg`](logo/app-icon/app-icon.svg) | The original of the app icon. The background, the bull and the sun are separate, so each can become a layer of [Android's adaptive icon](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive) |
+| [`app-icon/app-icon-1024.png`](logo/app-icon/app-icon-1024.png) | Wherever a bigger picture of the app icon is needed |
 | [`app-icon/app-icon-512.png`](logo/app-icon/app-icon-512.png) | Google Play and the website's app manifest |
 | [`app-icon/app-icon-192.png`](logo/app-icon/app-icon-192.png) | The website's app manifest |
 | [`app-icon/app-icon-maskable-512.png`](logo/app-icon/app-icon-maskable-512.png) | The website's app manifest, as the `maskable` icon that Android crops to its own shape |
-| [`app-icon/apple-touch-icon.png`](logo/app-icon/apple-touch-icon.png) | The website when it is saved to an iPhone or iPad home screen |
+| [`app-icon/apple-touch-icon.png`](logo/app-icon/apple-touch-icon.png) | The website when somebody puts it on the home screen of a phone or tablet. Browsers look for it under this name |
 | [`favicon/favicon.svg`](logo/favicon/favicon.svg) and [`favicon/favicon.ico`](logo/favicon/favicon.ico) | Browser tabs |
 
 | Colour | Hex | Where it goes |
@@ -54,7 +54,7 @@ A bull seen from the front, in as few shapes as possible, with the sun between i
 | Ivory | `#F3EBDD` | The name on a dark background |
 
 - On a page, leave empty space around the logo, at least as wide as the sun.
-- Keep the app icon files square. Apple and Google round the corners themselves.
+- Keep the app icon files square. Google Play and Android round the corners themselves.
 - Resize the logo as a whole. Do not stretch it, recolour it or redraw its parts.
 
 ## What belongs in this folder
