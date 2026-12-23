@@ -15,7 +15,7 @@ Every idea that somebody learns is a small sun. It rises when they learn it, sin
 
 Nemwer opens dark for everybody. Light is one tap away, and so is "Like my phone", which follows the setting of the device.
 
-[`tokens/nemwer.css`](tokens/nemwer.css) holds everything on this page as CSS variables, and [`tokens/nemwer.json`](tokens/nemwer.json) holds the colours for the apps.
+[`tokens/nemwer.css`](tokens/nemwer.css) holds everything on this page as CSS variables, and [`tokens/nemwer.json`](tokens/nemwer.json) holds the colours for the app.
 
 ```html
 <html>                      <!-- dark -->
@@ -28,7 +28,7 @@ Nemwer opens dark for everybody. Light is one tap away, and so is "Like my phone
 | Variable | Dark | Light | What it is for |
 | --- | --- | --- | --- |
 | `--nw-sky` | `#14264A` | `#E3EEFA` | The upper part of a screen, cards on the ground, quiet buttons |
-| `--nw-sky-high` | `#1C3260` | `#D3E3F5` | One step above the sky, for a card on the sky or an open row |
+| `--nw-sky-high` | `#1C3260` | `#D3E3F5` | One step above the sky, for a card on the sky, an open row or the open entry of the menu |
 | `--nw-ground` | `#0B1730` | `#FFFFFF` | The page |
 | `--nw-ink` | `#F3EBDD` | `#0B1730` | Words, and the line of the horizon |
 | `--nw-ink-soft` | `#A9B6CC` | `#4A5872` | Second lines, captions, labels |
@@ -107,7 +107,7 @@ Place an SVG in the page itself rather than in an `<img>`. Then signs, suns and 
 ## For everybody
 
 - Words have a contrast of at least 4.5 to 1, and edges, suns and shapes in pictures at least 3 to 1, in both looks. `tokens/check.py` measures it.
-- Everything that can be tapped is at least 44 points high on iPhone and 48 on Android and the website.
+- Every button is at least 48 pixels high and 48 wide, in the app and on the website, as [Google asks for Android](https://support.google.com/accessibility/android/answer/7101858).
 - Everything works with a keyboard and a screen reader, and shows where the focus is. Whatever can be dragged can also be tapped or typed.
 - Every picture, graph and figure has a description in words.
 - Text grows with the size that is set on the device, and there is a slider for the text of lessons.

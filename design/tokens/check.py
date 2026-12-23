@@ -23,7 +23,7 @@ BLOCKS = {":root {": "dark", ':root[data-look="light"] {': "light", ':root[data-
 BACKGROUNDS = ("ground", "sky", "sky-high")
 WORDS = [(word, back) for word in ("ink", "ink-soft", "action", "ember-text") for back in BACKGROUNDS[:2]]
 WORDS += [("ink", "sky-high"), ("ink-soft", "sky-high"), ("action", "sky-high")]
-WORDS += [("on-action", "action"), ("on-gold", "gold"), ("ink", "pill"), ("ink", "gold-wash")]
+WORDS += [("on-action", "action"), ("on-gold", "gold"), ("ink", "gold-wash")]
 WORDS += [("ink", "ember-wash"), ("ember-text", "ember-wash")]
 SHAPES = [(shape, back) for shape in ("edge", "sun", "blue", "ember", "leaf", "violet") for back in BACKGROUNDS[:2]]
 

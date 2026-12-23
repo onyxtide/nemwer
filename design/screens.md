@@ -1,6 +1,6 @@
 # The screens
 
-The app for iPhone and Android and the website have the same places, words and pictures. [`screens/`](screens/) holds a picture of every screen: [`app/`](screens/app/), [`web/`](screens/web/), [`exercises/`](screens/exercises/), and a few in the [light look](screens/light/). What they show is an example: a learner in the first chapter of quantum mechanics, and for the profile the same learner a month later.
+The app for Android and the website have the same places, words and pictures. [`screens/`](screens/) holds a picture of every screen: [`app/`](screens/app/), [`web/`](screens/web/), [`exercises/`](screens/exercises/), and a few in the [light look](screens/light/). What they show is an example: a learner in the first chapter of quantum mechanics, and for the profile the same learner a month later.
 
 Some words here have another name in the files of the lessons. A **chapter** is a `unit`. An **idea** is one lesson together with the concepts that it teaches, and it is one sun.
 
@@ -102,17 +102,17 @@ In the app they are the menu at the lower edge, on the website the menu at the t
 - The home page explains Nemwer by letting people try it: lower the sun, shut the box, learn eight ideas. Somebody who has learned here before starts at Today.
 - In a wide window, lessons, sources and the map have two columns. In a narrow one they look like the app.
 - The profile is one long page instead of five screens.
-- The foot of a page links to "Support Nemwer". Lessons and reviews don't have a foot. [Donations](donations.md) says why the apps don't have that link at all.
+- The foot of a page links to "Support Nemwer". Lessons and reviews don't have a foot. [Donations](donations.md) says why the app doesn't have that link at all.
 
-## iPhone and Android
+## On Android
 
-<img src="screens/boards/phones.webp" alt="The same screen on an iPhone and on an Android phone" width="800">
+<img src="screens/boards/android.webp" alt="Two Android phones. On one the menu fills the lower edge. On the other a page shrinks on the way back, and the page behind it is already visible" width="800">
 
-| | iPhone | Android |
-| --- | --- | --- |
-| Menu | Floats above the page, as [Apple describes it](https://developer.apple.com/design/human-interface-guidelines/tab-bars) | Fills the lower edge, with a [pill behind the open entry](https://9to5google.com/2025/05/14/material-3-expressive-navigation/) |
-| Going back | Swipe from the left | Swipe from either side. The page behind is visible before the finger lets go |
-| Least size to tap | 44 points | 48 dp |
-| Text size, less motion, screen reader | From the settings of the phone | The same |
+| | How it works in the app |
+| --- | --- |
+| Menu | Fills the lower edge, with a [pill behind the open entry](https://m3.material.io/components/navigation-bar/overview) |
+| Going back | Swipe in from either side. The page behind is [visible before the finger lets go](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back) |
+| Least size to tap | [48 × 48 dp](https://support.google.com/accessibility/android/answer/7101858) |
+| Text size, less motion, screen reader | From the settings of the phone |
 
-Everything else is the same on both.
+Everything else is the same as on the website.
