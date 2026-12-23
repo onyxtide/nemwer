@@ -10,7 +10,7 @@
 Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established knowledge into interactive lessons that can go as deep as a university course. It will be free for everyone, as an app and as a website, and every lesson will credit the sources it was built from.
 
 > [!NOTE]
-> Work started in December 2026, so there is nothing to play yet. The [source catalogue](sources/) is ready, and the design of the app and the website comes next.
+> Work started in December 2026, so there is nothing to play yet. The [source catalogue](sources/) and the [lesson format](docs/format.md) are ready, and the design of the app and the website comes next.
 
 ## What the lessons will be like
 
@@ -38,8 +38,8 @@ Each stage builds on the one before it.
 | --- | --- | --- | --- |
 | 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | First version ready |
 | 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | Logo done, app and website next |
-| 3. Curriculum | What each subject teaches, and in what order | `curriculum/` | Not started |
-| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | `lessons/` | Not started |
+| 3. Curriculum | What each subject teaches, and in what order | [`curriculum/`](curriculum/) | Format ready, maps next |
+| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | [`lessons/`](lessons/) | [Format](docs/format.md) and checks ready, with one [example](lessons/quantum-mechanics/the-cat-in-the-box/) |
 
 The code for the app and the website will get its own folder when work on it begins.
 
