@@ -40,7 +40,7 @@ Pharmacology has made none of its own.
 | 5 Finding new medicines | `chemistry/natural-product`, `chemistry/polymorphism`, `biochemistry/transition-state-analogues`, `cell-biology/perturbation-screen`, `mathematics/randomised-experiments`, `mathematics/statistical-power`, `mathematics/survival-analysis`, `mathematics/meta-analysis` |
 | 6 Poisons, venoms and expectations | `biochemistry/alkaloids`, `biology/biomagnification`, `chemistry/persistence`, `mathematics/logarithmic-scales` |
 
-**Animals.** Pharmacology has chosen none. The table of first animals in the [design](https://github.com/onyxtide/nemwer/pull/5), `design/figures.md`, suggests the **cone snail**, because its venom led to a medicine for severe pain, and names a source. No other subject uses it. The poison frog, the king cobra, the monocled cobra, the Gila monster, the cottonmouth and the viper are taken. Compare with [animals.md](animals.md) before you choose.
+**Animals.** Pharmacology has chosen none. The table of first animals in [design/figures.md](../design/figures.md) suggests the **cone snail**, because its venom led to a medicine for severe pain, and names a source. No other subject uses it. The poison frog, the king cobra, the monocled cobra, the Gila monster, the cottonmouth and the viper are taken. Compare with [animals.md](animals.md) before you choose.
 
 ## Next steps, in order
 
