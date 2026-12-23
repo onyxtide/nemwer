@@ -119,7 +119,7 @@ class _Lesson:
         self.used_files.append(picture.file)
         out["file"] = f"lessons/{self.ref}/{picture.file.removeprefix('figures/')}"
         if picture.credit:
-            out["credit"] = {"source": self.numbers[picture.credit.source], "changes": picture.credit.changes}
+            out["credit"] = {**self.part(picture.credit), "source": self.numbers[picture.credit.source]}
         return out
 
     def visual(self, visual: Any) -> dict:
@@ -198,6 +198,7 @@ class _Lesson:
                 for card in lesson.cards
             ],
             "sources": self.sources(),
+            "credit_lines": [item.credit_line for item in lesson.adapted_from if item.credit_line],
         }
 
     def facts(self, steps: list[dict]) -> dict:
@@ -211,17 +212,13 @@ class _Lesson:
         return facts
 
     def sources(self) -> list[dict]:
-        adapted = {item.source: {"parts": item.parts, "changes": item.changes} for item in self.lesson.adapted_from}
+        adapted = {item.source: item.model_dump(exclude={"source"}, exclude_none=True) for item in self.lesson.adapted_from}
         out = []
         for name, number in self.numbers.items():
-            source = self.repo.source(name)
-            facts = source.model_dump(exclude_none=True) if source else {"id": name}
-            kept = ("id", "title", "authors", "et_al", "editors", "edition", "institution", "year", "kind", "journal", "volume")
-            kept += ("issue", "pages", "doi", "link", "licence", "checked_on")
             out.append(
                 {
                     "number": number,
-                    **{key: facts[key] for key in kept if key in facts},
+                    **source_facts(self.repo, name),
                     "adapted": adapted.get(name),
                     "evidence": [
                         {**self.part(item, without=("source",)), "says": self.blocks(item.says, count=False)}
@@ -273,6 +270,7 @@ def model_json(model: schema.ModelFile) -> dict:
     folder = f"models/{model.id}"
     out = {
         "model": model.id,
+        "kind": model.kind,
         "title": model.title,
         "alt": model.alt,
         "file": f"{folder}/model.glb",
@@ -284,7 +282,35 @@ def model_json(model: schema.ModelFile) -> dict:
     }
     if model.not_to_scale:
         out["not_to_scale"] = model.not_to_scale
+    if model.kind == "animal":
+        out.update(polish=model.polish, alive=f"{folder}/alive.webp")
     return out
+
+
+def _models(repo: Repo) -> dict[str, dict]:
+    """The 3D library, by id."""
+    found = {}
+    for name, file in repo.model_files.items():
+        if file.model:
+            found[name] = model_json(file.model)
+            if (repo.model_folder(name) / "alive-turn.webp").is_file():
+                found[name]["alive_turn"] = f"models/{name}/alive-turn.webp"
+    return found
+
+
+def _animal(repo: Repo, animal: schema.Animal) -> dict:
+    """The animal of a unit with its story, and the facts to credit where the story comes from."""
+    out = {name: getattr(animal, name) for name in ("model", "name", "story", "where", "link") if getattr(animal, name)}
+    return {**out, "source": source_facts(repo, animal.source)}
+
+
+def source_facts(repo: Repo, name: str) -> dict:
+    """What the app shows about a source."""
+    source = repo.source(name)
+    facts = source.model_dump(exclude_none=True) if source else {"id": name}
+    kept = ("id", "title", "authors", "et_al", "editors", "edition", "institution", "year", "kind", "journal", "volume")
+    kept += ("issue", "pages", "doi", "link", "licence", "checked_on")
+    return {key: facts[key] for key in kept if key in facts}
 
 
 def index_json(repo: Repo, states: dict[str, str]) -> dict:
@@ -302,10 +328,10 @@ def index_json(repo: Repo, states: dict[str, str]) -> dict:
         units = []
         for _, unit in repo.unit_models(subject.id):
             lessons = [_card(repo, subject.id, unit, entry, states) for entry in unit.lessons]
-            made = {"id": unit.id, "title": unit.title, "question": unit.question, "summary": unit.summary, "lessons": lessons}
+            made = {name: getattr(unit, name) for name in ("id", "title", "question", "summary")}
+            made.update(animal=_animal(repo, unit.animal), lessons=lessons)
             if unit.checkpoint:
-                reward = unit.checkpoint.reward
-                made["checkpoint"] = {**_card(repo, subject.id, unit, unit.checkpoint, states), "reward": reward}
+                made["checkpoint"] = _card(repo, subject.id, unit, unit.checkpoint, states)
             units.append(made)
         subjects.append(
             {"id": subject.id, "title": subject.title, "area": subject.area, "line": subject.line, "units": units}
@@ -324,7 +350,7 @@ def index_json(repo: Repo, states: dict[str, str]) -> dict:
             }
             for ref, place in places.items()
         },
-        "models": {name: model_json(file.model) for name, file in repo.model_files.items() if file.model},
+        "models": _models(repo),
     }
 
 
@@ -358,8 +384,8 @@ def build(repo: Repo, out: Path, drafts: bool = False) -> list[str]:
                 shutil.copyfile(repo.lesson_folder(ref) / name, target)
             made.append(ref)
     for name in repo.model_files:
-        for file in ("model.glb", "poster.webp"):
-            source = repo.root / "assets" / "models" / name / file
+        for file in ("model.glb", "poster.webp", "alive.webp", "alive-turn.webp"):
+            source = repo.model_folder(name) / file
             if source.is_file():
                 target = out / "models" / name / file
                 target.parent.mkdir(parents=True, exist_ok=True)

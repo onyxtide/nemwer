@@ -17,7 +17,7 @@ uv run pytest                              # the tools
 
 ## Rules for agents
 
-- Change only the folders of your own subject. New source records and 3D models are welcome, but never change those of others.
+- Change only the folders of your own subject. New source records and 3D models are welcome, but don't change those of others. The guide names [the one exception](docs/subject-guide.md#what-is-yours).
 - Don't change `tools/`, `docs/`, `design/`, `curriculum/subjects.yaml` or another subject unless that is your task.
 - Never write a claim from memory. Open the source, and note where it says so.
 - Never edit `review.yaml` by hand, and never answer a review sheet for a lesson you wrote.

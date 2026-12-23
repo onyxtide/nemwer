@@ -12,6 +12,8 @@ from nemwer.cli import main
 from nemwer.repo import Repo
 
 from conftest import write_yaml
+from test_map_reviews import review as review_map
+from test_models import ANIMAL, MODEL
 from test_published import commit_all, git
 from test_reviews import REF, answers, form, review_everything
 
@@ -222,6 +224,27 @@ def test_a_review_goes_from_the_sheet_to_the_record(run, small, tmp_path):
     assert (small.lesson_dir / "review.yaml").is_file()
 
 
+def test_the_review_of_a_map_goes_from_the_sheet_to_the_record(run, small, tmp_path):
+    page = run("sheet", "physics", "map")[1]
+    filled = yaml.safe_load(page.split("```yaml\n")[-1].split("```")[0])
+    filled["units"]["falling"] = {"verdict": "ok"}
+    path = tmp_path / "map.yaml"
+    path.write_text(yaml.safe_dump(filled))
+    assert run("record", "physics", path, "--by", "ai") == (0, "falling: passed\n")
+    assert (small.root / "curriculum" / "physics" / "review.yaml").is_file()
+    code, said = run("sheet", REF, "map")
+    assert code == 2 and "whole subject" in said
+
+
+def test_a_map_on_its_way_to_the_main_branch_needs_its_review(run, small):
+    review_everything(small)
+    code, said = run("check", "physics", "--require", "reviewed")
+    assert code == 1 and "review/map" in said and "drop-a-stone: ready" in said
+    review_map(small)
+    assert run("check", "physics", "--require", "reviewed")[0] == 0
+    assert run("check", REF, "--require", "reviewed")[0] == 0
+
+
 def test_a_wrong_answer_shows_at_once(run, small, tmp_path):
     path = tmp_path / "filled.yaml"
     path.write_text(yaml.safe_dump(answers(small, **{"how-far": 39.2})))
@@ -250,6 +273,7 @@ def test_find_looks_through_concepts_lessons_sources_and_models(run):
     assert code == 0 and "physics/free-fall" in said and "physics/speed" not in said
     assert "drop-a-stone" in run("find", "stone")[1]
     assert "open-book" in run("find", "open-book")[1]
+    assert "animal  physics/falling  Ibis. An ibis folds its wings" in run("find", "ibis")[1]
     code, said = run("find", "zebra")
     assert code == 1 and "Nothing" in said
 
@@ -261,6 +285,12 @@ def test_status_counts_what_is_done(run, small):
     assert [int(n) for n in row.split()[1:]] == [1, 0, 1, 0, 0]  # planned, draft, checked, reviewed, ready
     said = run("status", "physics")[1]
     assert "drop-a-stone" in said and "falling-checkpoint" in said and "planned" in said
+
+
+def test_status_names_the_animals_that_still_have_to_be_modelled(run, small):
+    assert "Falling things (Ibis, 3D model still to make)" in run("status", "physics")[1]
+    write_yaml(small.root / "assets" / "models" / "blue-ibis" / "model.yaml", {**MODEL, **ANIMAL})
+    assert "Falling things (Ibis)\n" in run("status", "physics")[1]
 
 
 # --- for the app ----------------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 // Plays a lesson from start to end in a browser, answers every exercise correctly and takes pictures.
 //
-//   node tools/player/look.cjs page.html folder [--dark] [--width 320]
+//   node tools/player/look.cjs page.html folder [--light] [--width 320]
 //
 // It prints what it found as JSON: whether each right answer was accepted, whether 3D models open, what sticks
 // out of the page, and what is too small to tap. The pictures show four steps side by side, to look through
@@ -11,7 +11,7 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const [file, folder] = process.argv.slice(2);
-const dark = process.argv.includes("--dark");
+const look = process.argv.includes("--light") ? "light" : "dark";
 const width = process.argv.includes("--width") ? Number(process.argv[process.argv.indexOf("--width") + 1]) : 390;
 
 // one function for each type: it gives the right answer the way a learner would
@@ -91,11 +91,12 @@ async function open3D(page) {
 async function main() {
   fs.mkdirSync(folder, { recursive: true });
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width, height: 800 }, colorScheme: dark ? "dark" : "light" });
+  const page = await browser.newPage({ viewport: { width, height: 800 } });
   const problems = [];
   page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
   page.on("pageerror", (error) => problems.push(String(error)));
   await page.goto(`file://${path.resolve(file)}`);
+  if (look === "light") await page.locator("#theme").click();
   const lesson = await page.evaluate(() => JSON.parse(document.getElementById("lesson").textContent).lesson);
 
   const steps = [];
@@ -127,7 +128,7 @@ async function main() {
     const images = shots.slice(n, n + 4).map((shot) => `<img src="data:image/png;base64,${shot.toString("base64")}">`);
     const sheet = await browser.newPage({ viewport: { width: 4 * (width + 12), height: 800 } });
     await sheet.setContent(`<body style="margin:0;display:flex;gap:12px;align-items:start;background:#888">${images.join("")}`);
-    const name = path.join(folder, `${dark ? "dark" : "light"}-${width}-${n / 4 + 1}.png`);
+    const name = path.join(folder, `${look}-${width}-${n / 4 + 1}.png`);
     await sheet.screenshot({ path: name, fullPage: true });
     await sheet.close();
     pictures.push(name);

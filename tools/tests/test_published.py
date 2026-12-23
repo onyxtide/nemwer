@@ -46,6 +46,14 @@ def test_nothing_is_gone_when_nothing_was_renamed(published):
     assert gone(published) == []
 
 
+def test_the_review_of_a_map_has_no_names_to_keep(published):
+    write_yaml(published.root / "curriculum" / "physics" / "review.yaml", {"format": "map-review/1", "subject": "physics", "units": []})
+    commit_all(published)
+    git(published, "update-ref", "refs/remotes/origin/main", "HEAD")
+    (published.root / "curriculum" / "physics" / "review.yaml").write_text("changed: true\n")
+    assert gone(published) == []
+
+
 def test_a_concept_keeps_its_id(published):
     published.unit["concepts"][0]["id"] = "velocity"
     (message,) = gone(published, "error")

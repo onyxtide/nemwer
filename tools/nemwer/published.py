@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from .problems import WARNING, Problem
-from .repo import Repo
+from .repo import NO_UNIT, Repo
 from .yamlfile import read_text
 
 _PLACES = ("curriculum", "lessons", "assets/models")
@@ -38,7 +38,7 @@ def check_published(repo: Repo, commit: str | None) -> list[Problem]:
     units: dict[str, list[str]] = {}
     for path in (_git(repo.root, *wanted) or "").split("\0"):
         match path.split("/"):
-            case ["curriculum", subject, name] if name != "map.yaml":
+            case ["curriculum", subject, name] if name not in NO_UNIT:
                 units.setdefault(subject, []).append(path)
             case ["lessons", subject, lesson, "lesson.yaml"]:
                 found += _check_lesson(repo, commit, path, f"{subject}/{lesson}")

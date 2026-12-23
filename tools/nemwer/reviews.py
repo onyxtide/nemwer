@@ -16,6 +16,7 @@ import random
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import yaml
@@ -247,10 +248,20 @@ def sheet(repo: Repo, ref: str, kind: str, everything: bool = False) -> str:
         flags = _flags(repo, ref)
         page = _reading_sheet(repo, ref, lesson, wanted, flags)
         how += _HOW_TO_CLEAR if flags else ""
-    form = {"sheet": kind, "lesson": ref, "seals": {part: now[part] for part in wanted}}
-    form[{"questions": "answers", "sources": "evidence", "reading": "parts"}[kind]] = dict.fromkeys(wanted)
-    filled = yaml.safe_dump(form, sort_keys=False, allow_unicode=True, width=1000).replace(": null", ":")
-    return f"{page}\n\n## Your answers\n\n{how}\n\n```yaml\n{filled}```\n"
+    facts = {"sheet": kind, "lesson": ref, "seals": {part: now[part] for part in wanted}}
+    blank = form(facts, _FIELD[kind], wanted, verdicts=kind != "questions")
+    return f"{page}\n\n## Your answers\n\n{how}\n\n```yaml\n{blank}```\n"
+
+
+# where the answers of each sheet go
+_FIELD = {"questions": "answers", "sources": "evidence", "reading": "parts"}
+
+
+def form(facts: dict, field: str, parts: list[str], verdicts: bool = True) -> str:
+    """The end of a sheet, to be copied and filled in. A note has a line of its own, where every sign is allowed."""
+    room = "    verdict:\n    note: >-\n" if verdicts else ""
+    blanks = "".join(f"  {part}:\n{room}" for part in parts)
+    return f"{yaml.safe_dump(facts, sort_keys=False, allow_unicode=True, width=1000)}{field}:\n{blanks}"
 
 
 def _stands(lesson: schema.Lesson, kind: str, part: str, state: Standing) -> bool:
@@ -465,19 +476,25 @@ def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
     for item in lesson.evidence:
         if item.id not in wanted:
             continue
-        source = repo.source(item.source)
-        page.append(f"## {item.id}")
-        if source:
-            where = [f"“{source.title}”", ", ".join(source.authors), str(source.year or ""), source.journal or ""]
-            page.append(f"Source: {'. '.join(part for part in where if part)}. {source.kind.capitalize()}.")
-            links = [link for link in (item.link, source.link, source.doi and f"https://doi.org/{source.doi}") if link]
-            page.append(f"Links: {' and '.join(dict.fromkeys(links))}")
-        page.append(f"Place: {item.where}")
+        page += [f"## {item.id}", *source_lines(repo, item.source, item.link), f"Place: {item.where}"]
         page.append(f"Our summary: {_plain(item.says)}")
         if item.quote:
             page.append(f"Exact words: “{item.quote}”")
         page.append("Claims that cite it:\n\n" + "\n".join(f"- {where}\n  > {_mark(text, item.id)}" for where, text in _citing(lesson, item.id)))
     return "\n\n".join(page)
+
+
+def source_lines(repo: Repo, name: str, link: str | None = None) -> list[str]:
+    """What a reader needs to find a source. The link leads to the place, if there is one."""
+    source = repo.source(name)
+    if source is None:
+        return []
+    facts = [f"“{source.title}”", ", ".join(source.authors), str(source.year or ""), source.journal or ""]
+    links = [found for found in (link, source.link, source.doi and f"https://doi.org/{source.doi}") if found]
+    return [
+        f"Source: {'. '.join(fact for fact in facts if fact)}. {source.kind.capitalize()}.",
+        f"Links: {' and '.join(dict.fromkeys(links))}",
+    ]
 
 
 def _mark(text: str, evidence: str) -> str:
@@ -588,7 +605,7 @@ def record(repo: Repo, ref: str, form: dict, by: str, on: str) -> dict[str, bool
         results = _record_parts(repo, ref, lesson, review, kind, form, by, on)
     else:
         raise RecordError(f"“sheet” must be {', '.join(KINDS)} or expert.")
-    _save(repo, ref, review)
+    save_review(repo.lesson_folder(ref) / "review.yaml", review)
     return results
 
 
@@ -600,7 +617,7 @@ def _record_expert(repo: Repo, ref: str, review: schema.Review, form: dict, by: 
         raise RecordError("The lesson has changed since this sheet was made. The expert has to see the new version.")
     fields = {name: form[name] for name in ("name", "role", "note") if form.get(name)}
     review.expert = [entry for entry in review.expert if entry.seal == now and entry.name != fields.get("name")]
-    review.expert.append(_make(schema.ExpertReview, seal=now, by=by, on=on, **fields))
+    review.expert.append(make(schema.ExpertReview, seal=now, by=by, on=on, **fields))
     return {"lesson": True}
 
 
@@ -608,40 +625,51 @@ def _record_parts(
     repo: Repo, ref: str, lesson: schema.Lesson, review: schema.Review, kind: str, form: dict, by: str, on: str
 ) -> dict[str, bool]:
     now = seals(repo, ref, lesson, kind)
-    seen = form.get("seals") or {}
-    given = form.get({"questions": "answers", "sources": "evidence", "reading": "parts"}[kind]) or {}
     notes = form.get("notes") or {}
     made, results = {}, {}
-    for part, value in given.items():
-        if part not in now:
-            raise RecordError(f"“{part}” is not a part of this sheet.{closest(part, now)}")
-        if value is None:
-            continue
-        if seen.get(part) != now[part]:
-            raise RecordError(f"“{part}” has changed since this sheet was made. Make a new sheet and look at it again.")
+    for part, value in given_parts(form, _FIELD[kind], now).items():
         facts = {"seal": now[part], "by": by, "on": on}
         if kind == "questions":
             exercise = next(step.exercise for step in lesson.steps if step.id == part)
             answer = _read(exercise, value, now[part], part)
             right = marking.is_right(exercise, answer)
-            made[part] = _make(schema.AnswerReview, step=part, answer=answer, right=right, note=notes.get(part), **facts)
+            made[part] = make(schema.AnswerReview, step=part, answer=answer, right=right, note=notes.get(part), **facts)
         else:
-            value = {"verdict": value} if isinstance(value, str) else value
             model, name = (schema.SourceReview, "evidence") if kind == "sources" else (schema.ReadingReview, "part")
-            made[part] = _make(model, **{name: part}, **facts, **value)
+            made[part] = make(model, **{name: part}, **facts, **value)
         results[part] = _passed(lesson, kind, part, made[part])
 
     field, name = {"questions": ("answers", "step"), "sources": ("sources", "evidence"), "reading": ("reading", "part")}[kind]
     old = {getattr(entry, name): entry for entry in getattr(review, field)}
     setattr(review, field, [entry for part in now if (entry := made.get(part) or old.get(part))])
     if kind == "reading":
-        new = [_make(schema.Cleared, by=by, on=on, **item) for item in form.get("cleared") or []]
+        new = [make(schema.Cleared, by=by, on=on, **item) for item in form.get("cleared") or []]
         known = {(item.rule, item.text) for item in new}
         review.cleared = [item for item in review.cleared if (item.rule, item.text) not in known] + new
     return results
 
 
-def _make(model: type[schema.Part], **facts: Any) -> Any:
+def given_parts(form: dict, field: str, now: dict[str, str]) -> dict[str, Any]:
+    """What a reader has filled in, for the parts that are still as they were on the sheet."""
+    seen = form.get("seals") or {}
+    found = {}
+    for part, value in (form.get(field) or {}).items():
+        if part not in now:
+            raise RecordError(f"“{part}” is not a part of this sheet.{closest(part, now)}")
+        if isinstance(value, dict) and "verdict" in value:
+            # an empty note is no note
+            value = {name: fact for name, fact in value.items() if name != "note" or fact} if value["verdict"] else None
+        elif isinstance(value, str) and field != _FIELD["questions"]:
+            value = {"verdict": value}
+        if value is None:
+            continue
+        if seen.get(part) != now[part]:
+            raise RecordError(f"“{part}” has changed since this sheet was made. Make a new sheet and look at it again.")
+        found[part] = value
+    return found
+
+
+def make(model: type[schema.Part], **facts: Any) -> Any:
     try:
         return model.model_validate(facts)
     except ValidationError as error:
@@ -686,9 +714,8 @@ def _read(exercise: Any, value: Any, by: str, part: str) -> Any:
         raise RecordError(f"The answer to “{part}” has the wrong shape. The sheet shows an example under each question.") from None
 
 
-def _save(repo: Repo, ref: str, review: schema.Review) -> None:
+def save_review(path: Path, review: schema.Part) -> None:
     content = review.model_dump(by_alias=True, exclude_none=True)
     content = {name: value for name, value in content.items() if value != []}
     text = yaml.safe_dump(content, sort_keys=False, allow_unicode=True, width=110)
-    path = repo.lesson_folder(ref) / "review.yaml"
     path.write_text(f"# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.\n{text}", encoding="utf-8")

@@ -16,6 +16,9 @@ from nemwer.cli import _parser
 from nemwer.problems import ERROR, FLAG
 from nemwer.repo import Repo
 
+from conftest import write_yaml
+from test_models import ANIMAL, MODEL
+
 REF = "physics/drop-a-stone"
 ROOT = Path(__file__).parents[2]
 DOCS = ROOT / "docs"
@@ -83,7 +86,7 @@ def words_of(*pages: str) -> str:
 
 def test_every_field_of_every_file_is_explained():
     known = re.findall(r"[a-z_]+", words_of("format.md", "exercises.md"))
-    skipped = (schema.Review, schema.Cleared, *schema.Reviewed.__subclasses__(), schema.Reviewed)  # written by the tool
+    skipped = {schema.Review, schema.MapReview, schema.Cleared, schema.Reviewed, *schema.Reviewed.__subclasses__()}  # written by the tool
     missing = []
     for model in vars(schema).values():
         if isinstance(model, type) and issubclass(model, schema.Part) and model not in skipped:
@@ -146,6 +149,16 @@ def test_the_limits_for_files_are_the_ones_that_are_checked():
     assert figures.MOST_LABELS == 6 and "at most six labels" in page
 
 
+def test_the_limits_for_the_animal_of_a_unit_are_the_ones_that_are_checked():
+    page = words_of("format.md")
+    part = page[page.index("### The animal of a unit") :]
+    assert "{} × {}".format(*models.ANIMAL_POSTER) in part
+    assert f"at least {models.FEWEST_PARTS} parts" in part
+    assert models.VIEWS == (6, 4) and "six across and four down" in part
+    assert f"at most {models.LARGEST_TURN // 1_000_000} MB" in part
+    assert f"at most {schema.Animal.TEXTS['story'].soft} words" in page
+
+
 def test_links_between_pages_lead_somewhere():
     for page in [*DOCS.glob("*.md"), *ROOT.glob("*.md")]:
         prose = re.sub(r"```.*?```|`[^`\n]*`", "", page.read_text(encoding="utf-8"), flags=re.DOTALL)
@@ -195,7 +208,12 @@ def keys_of(value) -> set[str]:
 
 def test_everything_in_the_data_is_explained(small):
     with_all_types(small)
+    credit = {"source": "open-book", "changes": "Redrawn.", "credit_line": "A. Writer"}
+    small.step("order")["visual"] = {"type": "image", "file": "figures/plant.svg", "alt": "A plant.", "credit": credit}
     small.save()
+    animal = small.root / "assets" / "models" / "blue-ibis"
+    write_yaml(animal / "model.yaml", {**MODEL, **ANIMAL, "not_to_scale": "A real one is 60 cm tall."})
+    (animal / "alive-turn.webp").write_bytes(b"")
     repo = Repo(small.root)
     lesson, index = lesson_json(repo, REF), index_json(repo, {REF: "ready"})
     facts = keys_of([{key: value for key, value in source.items() if key != "evidence"} for source in lesson["sources"]])

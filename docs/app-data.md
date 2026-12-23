@@ -12,7 +12,7 @@ uv run nemwer build --drafts --out build/try   # also lessons that still wait fo
 | `index.json` | every subject, unit, lesson, concept and 3D model, for all screens outside a lesson |
 | `lessons/<subject>/<lesson>.json` | one lesson with everything in it |
 | `lessons/<subject>/<lesson>/` | its drawings and photos |
-| `models/<model>/model.glb` and `poster.webp` | the 3D library |
+| `models/<model>/` | the 3D library: `model.glb` and `poster.webp`, and for the animal of a unit also `alive.webp` and `alive-turn.webp` |
 
 Addresses of files inside the JSON start at the folder of `index.json`.
 
@@ -20,12 +20,26 @@ Addresses of files inside the JSON start at the folder of `index.json`.
 
 `format` is `nemwer-index/1`.
 
-- `subjects`: each with `id`, `title`, `area`, `line` and its `units`. A unit has `id`, `title`, `question`, `summary`, `lessons`, and often a `checkpoint` with its `reward`, the id of a 3D model.
+- `subjects`: each with `id`, `title`, `area`, `line` and its `units`. A unit has `id`, `title`, `question`, `summary`, its [`animal`](#the-animal-of-a-unit), `lessons`, and often a `checkpoint`.
 - Each lesson and checkpoint has `id`, `title`, `short`, `goal`, `level`, `state`, `teaches` and `needs`, and `minutes` once it can be played. Only a lesson whose `state` is `ready` has a file, unless the build was made with `--drafts`. All others are still being written, and the app can show them as coming later.
 - `concepts`: each with `title`, `summary`, `level`, `needs` and `related`. Together they are the map that connects all subjects. `aliases` holds the ids that a concept had before.
-- `models`: each with `title`, `alt`, `file`, `poster`, `parts`, `animations`, `made_by` and `licence`.
+- `models`: each with `kind`, `title`, `alt`, `file`, `poster`, `parts`, `animations`, `made_by` and `licence`, and some with `not_to_scale`.
 
 Ids are `subject/lesson` and `subject/concept`. They never change, so progress can be stored under them.
+
+### The animal of a unit
+
+The `animal` of a unit has a `name`, a true `story`, the `source` of the story with `where` and often a `link`, and the id of its `model`. The model may not be in `models` yet. Then show the name and the story without a figure.
+
+Such a model has the `kind` `animal` and three more fields:
+
+- `polish`: the names of its parts inside the file, in the order in which they are polished, the eyes last.
+- `alive`: the picture of the living animal.
+- `alive_turn`: the living animal from 24 sides on one sheet, six across and four down. It is missing when there is no such sheet.
+
+The app paints the raw stone itself: dark blue `#1E2C49`, rough and without shine, with its lines in dull bronze `#4A4534`. When somebody has learned some of the concepts of the unit, polish the same share of the parts, rounded down. With 5 concepts and 9 parts, that is 1, 3, 5, 7 and then all 9 parts. With the last concept the eyes open, and the living animal takes the place of the stone.
+
+What counts as learned is up to the app. The index has everything it needs for that: each lesson names what it `teaches`, and each exercise says what it is `about`.
 
 ## A lesson
 
@@ -39,6 +53,7 @@ Ids are `subject/lesson` and `subject/concept`. They never change, so progress c
 | `steps` | each with `id`, `title`, `text`, `challenge` and `unsettled`, and often `visual`, `analogy` and `exercise`. A step with an exercise also has `about`, the concept that it practises |
 | `cards` | for the reviews, each with `id`, `concept`, `ask` and `answer` |
 | `sources` | in the order of their numbers, each with its facts, `adapted` (what was reworked, or `null`) and `evidence` (what it says, and where) |
+| `credit_lines` | words that the owner of a source asks for. Show each one at the foot of every screen of this lesson, exactly as it is |
 
 ### Texts
 
@@ -60,6 +75,8 @@ Show the number of a source once when the same one comes twice in a row. Put no 
 ### Visuals
 
 `type` is `image`, `graph`, `table` or `model`, with the fields from [the format](format.md#a-step). Drawings use the colours of the app through the variables `--nw-ink`, `--nw-blue` and so on, so place an SVG in the page itself and not in an `<img>`. `tools/player/graph.js` draws a graph as SVG.
+
+A picture from another source has a `credit` with the number of the `source`, the `changes` and sometimes a `credit_line`. Show it right below the picture.
 
 ### Exercises
 
@@ -104,3 +121,19 @@ mark(step.exercise, answer); // { right, say, parts, missing, mixes_up }
 | `explore` | `{"t": 2}` | where the controls stand |
 
 `tools/player/` plays a lesson with all of this in a few hundred lines, and is a good example to start from.
+
+## What a profile can keep
+
+Everything that a learner meets has an id that stays. So the app can store progress, saved things and notes without storing the lesson itself.
+
+| What | Where it belongs |
+| --- | --- |
+| how far somebody got | the id of the lesson, and the ids of its `steps` |
+| what somebody knows | the concept: `about` of an exercise, or `concept` of a card |
+| which hints were opened | the lesson and the step |
+| a saved lesson, concept or 3D model | its id in the index |
+| a saved step, word or card | the lesson, the list (`steps`, `terms` or `cards`), and the id in it |
+| two ideas that somebody mixes up | the concept of the exercise, and those that marking returns in `mixes_up` |
+
+- When a stored concept isn't in the index any more, look for it in the `aliases` of the others.
+- Store the words together with everything that is saved. Lessons are improved, and one can be taken back when a source turns out to be wrong.

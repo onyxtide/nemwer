@@ -40,6 +40,9 @@ jobs:
       - name: Check every map, lesson and 3D model
         if: ${{ !cancelled() }}
         run: uv run nemwer check --require reviewed --base HEAD^1
+      - name: Check the source catalogue
+        if: ${{ !cancelled() && hashFiles('sources/build.py') != '' }}
+        run: python3 sources/build.py check
 
   sources:
     name: Retracted papers and dead links
@@ -58,3 +61,6 @@ jobs:
       - name: Look up all sources in use
         if: ${{ github.event_name != 'pull_request' }}
         run: uv run nemwer online
+      - name: Compare the whole catalogue with the list of retracted papers
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && hashFiles('sources/build.py') != '' }}
+        run: python3 sources/build.py retractions

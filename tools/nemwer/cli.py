@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from . import online, reviews
+from . import map_reviews, online, reviews
 from .build import BuildError, build
 from .checks import check_lesson, check_maps, check_models, check_records, state
 from .checks.maps import concepts
@@ -62,18 +62,18 @@ def _parser() -> argparse.ArgumentParser:
     preview.add_argument("lesson")
     preview.add_argument("--pictures", action="store_true", help="also play it in a browser and take pictures of every step")
     sheet = command("sheet", _sheet, "Print a review sheet for an independent reader.")
-    sheet.add_argument("lesson")
-    sheet.add_argument("kind", choices=(*reviews.KINDS, "expert"))
+    sheet.add_argument("lesson", metavar="lesson or subject")
+    sheet.add_argument("kind", choices=(*reviews.KINDS, "expert", "map"))
     sheet.add_argument("--everything", action="store_true", help="also what has been reviewed already")
     record = command("record", _record, "Record a filled review sheet.")
-    record.add_argument("lesson")
+    record.add_argument("lesson", metavar="lesson or subject")
     record.add_argument("file", type=Path)
     record.add_argument("--by", choices=("ai", "person"), required=True)
     online = command("online", _online, "Ask the DOI registries about retractions, and open the links.")
     online.add_argument("lessons", nargs="*", metavar="lesson")
     online.add_argument("--all", action="store_true", help="the whole catalogue, also sources that no lesson uses")
     online.add_argument("--since", metavar="commit", help="only what has changed since then, such as origin/main")
-    find = command("find", _find, "Search concepts, lessons, sources and 3D models.")
+    find = command("find", _find, "Search concepts, lessons, animals, sources and 3D models.")
     find.add_argument("words", nargs="+")
     status = command("status", _status, "Show how far the lessons are.")
     status.add_argument("subject", nargs="?")
@@ -145,13 +145,16 @@ def _check(repo: Repo, args: argparse.Namespace) -> int:
         print(_first_step(repo, subject))
     if counts or not empty:
         print(", ".join(f"{counts[level]} {what}" for level, what in words.items() if counts[level]) or "Everything is fine.")
-    late = args.require and any(STATES.index(how_far) < STATES.index(args.require) for how_far in states.values())
+    late = args.require and (
+        any(STATES.index(how_far) < STATES.index(args.require) for how_far in states.values())
+        or any(problem.rule == "review/map" for problem in found)
+    )
     return 1 if counts[ERROR] or counts[FLAG] or late else 0
 
 
 def _check_shared(repo: Repo) -> list[Problem]:
     """What isn't a lesson: the maps, the 3D models and the records of sources."""
-    return [*check_maps(repo), *check_models(repo), *check_records(repo)]
+    return [*check_maps(repo), *map_reviews.check_map_reviews(repo), *check_models(repo), *check_records(repo)]
 
 
 def _nothing_yet(repo: Repo, subject: str) -> bool:
@@ -277,7 +280,7 @@ def _preview(repo: Repo, args: argparse.Namespace) -> int:
         return 0
     code = 0
     command = ["node", str(PLAYER / "look.cjs"), str(page), str(page.with_suffix(""))]
-    looks = (["--width", "390"], ["--width", "320", "--dark"])
+    looks = (["--width", "390"], ["--width", "320", "--light"])
     running = [subprocess.Popen([*command, *look], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for look in looks]
     for done, (out, error) in [(browser, browser.communicate()) for browser in running]:
         if done.returncode:
@@ -297,8 +300,19 @@ def _preview(repo: Repo, args: argparse.Namespace) -> int:
 
 
 def _sheet(repo: Repo, args: argparse.Namespace) -> int:
-    print(reviews.sheet(repo, _lesson(repo, args.lesson), args.kind, args.everything), end="")
+    if args.kind == "map":
+        page = map_reviews.map_sheet(repo, _subject(repo, args.lesson), args.everything)
+    else:
+        page = reviews.sheet(repo, _lesson(repo, args.lesson), args.kind, args.everything)
+    print(page, end="")
     return 0
+
+
+def _subject(repo: Repo, name: str) -> str:
+    subject = name.strip("/")
+    if subject not in repo.subjects:
+        raise Stop(f"The sheet of a map is for a whole subject, not for “{name}”.{closest(subject, repo.subjects)}")
+    return subject
 
 
 def _record(repo: Repo, args: argparse.Namespace) -> int:
@@ -311,7 +325,10 @@ def _record(repo: Repo, args: argparse.Namespace) -> int:
     if not isinstance(form, dict):
         raise Stop(f"{args.file} holds no form. Copy the one at the end of the sheet and fill it in.")
     today = datetime.now(UTC).date().isoformat()
-    results = reviews.record(repo, _lesson(repo, args.lesson), form, by=args.by, on=today)
+    if form.get("sheet") == "map":
+        results = map_reviews.record_map(repo, _subject(repo, args.lesson), form, by=args.by, on=today)
+    else:
+        results = reviews.record(repo, _lesson(repo, args.lesson), form, by=args.by, on=today)
     good, bad = ("right", "wrong") if form.get("sheet") == "questions" else ("passed", "not passed")
     for part, passed in results.items():
         print(f"{part}: {good if passed else bad}")
@@ -357,6 +374,7 @@ def _find(repo: Repo, args: argparse.Namespace) -> int:
         rows.append(("concept", ref, f"{concept.title}. {concept.summary}", " ".join(concept.aliases)))
     for subject in repo.subjects:
         for _, unit in repo.unit_models(subject):
+            rows.append(("animal", f"{subject}/{unit.id}", f"{unit.animal.name}. {unit.animal.story}", unit.animal.model))
             for entry in [*unit.lessons, *([unit.checkpoint] if unit.checkpoint else [])]:
                 rows.append(("lesson", f"{subject}/{entry.id}", f"{entry.title}. {entry.goal}", ""))
     for name, file in repo.source_files.items():
@@ -385,7 +403,8 @@ def _status(repo: Repo, args: argparse.Namespace) -> int:
         if _nothing_yet(repo, args.subject):
             print(_first_step(repo, args.subject))
         for _, unit in repo.unit_models(args.subject):
-            print(unit.title)
+            waiting = "" if unit.animal.model in repo.model_files else ", 3D model still to make"
+            print(f"{unit.title} ({unit.animal.name}{waiting})")
             for entry in [*unit.lessons, *([unit.checkpoint] if unit.checkpoint else [])]:
                 print(f"  {states.get(f'{args.subject}/{entry.id}', 'planned'):<9} {entry.id}")
         return 0

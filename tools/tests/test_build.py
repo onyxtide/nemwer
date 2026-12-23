@@ -7,6 +7,9 @@ import pytest
 from nemwer.build import build, index_json, lesson_json
 from nemwer.repo import Repo
 
+from conftest import write_yaml
+from test_models import ANIMAL, MODEL, POLISH
+
 
 def built(small) -> dict:
     small.save()
@@ -66,6 +69,22 @@ def test_sources_are_numbered_in_the_order_in_which_they_appear(small):
 def test_an_adapted_source_that_is_not_cited_is_still_credited(small):
     small.lesson["adapted_from"].append({"source": "share-alike-course", "parts": "an exercise", "changes": "New numbers."})
     assert [source["id"] for source in built(small)["sources"]] == ["open-book", "share-alike-course"]
+
+
+def test_the_credit_lines_that_belong_on_every_screen(small):
+    line = "Download for free at https://example.org/open-book"
+    assert built(small)["credit_lines"] == []
+    small.lesson["adapted_from"][0]["credit_line"] = line
+    lesson = built(small)
+    assert lesson["credit_lines"] == [line]
+    assert lesson["sources"][0]["adapted"]["credit_line"] == line
+
+
+def test_a_picture_keeps_its_own_credit_line(small):
+    credit = {"source": "share-alike-course", "changes": "Redrawn.", "credit_line": "Sky Pictures / A. Watcher"}
+    small.step("look-down")["visual"]["credit"] = credit
+    visual = step(built(small), "look-down")["visual"]
+    assert visual["credit"] == {"source": 2, "changes": "Redrawn.", "credit_line": "Sky Pictures / A. Watcher"}
 
 
 def test_a_relative_tolerance_becomes_a_number(small):
@@ -152,12 +171,40 @@ def test_the_folder_for_the_app(small, tmp_path):
     unit = subject["units"][0]
     assert unit["lessons"][0]["id"] == "physics/drop-a-stone"
     assert unit["lessons"][0]["state"] == "checked"
-    assert unit["checkpoint"]["reward"] == "blue-ibis"
+    assert unit["checkpoint"]["id"] == "physics/falling-checkpoint"
     assert index["concepts"]["physics/free-fall"]["needs"] == ["physics/speed"]
     assert index["concepts"]["physics/free-fall"]["aliases"] == []
     lesson = json.loads((out / "lessons" / "physics" / "drop-a-stone.json").read_text())
     picture = lesson["steps"][0]["visual"]["file"]
     assert (out / picture).read_text().startswith("<svg")
+
+
+def test_the_animal_of_a_unit_brings_its_story_and_its_source(small):
+    small.unit["animal"]["link"] = "https://example.org/open-book/1"
+    small.save()
+    animal = index_json(Repo(small.root), {})["subjects"][0]["units"][0]["animal"]
+    assert (animal["model"], animal["name"]) == ("blue-ibis", "Ibis")
+    assert animal["story"].startswith("An ibis folds its wings")
+    assert (animal["where"], animal["link"]) == ("Chapter 1", "https://example.org/open-book/1")
+    assert animal["source"]["title"] == "Open Book" and animal["source"]["licence"] == "CC-BY-4.0"
+
+
+def test_an_animal_comes_with_everything_it_needs_to_come_alive(small, tmp_path):
+    small.save()
+    folder = small.root / "assets" / "models" / "blue-ibis"
+    write_yaml(folder / "model.yaml", {**MODEL, **ANIMAL})
+    for name in ("model.glb", "poster.webp", "alive.webp"):
+        (folder / name).write_bytes(b"x")
+    out = tmp_path / "out"
+    build(Repo(small.root), out)
+    model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
+    assert (model["kind"], model["polish"]) == ("animal", POLISH)
+    assert model["alive"] == "models/blue-ibis/alive.webp" and "alive_turn" not in model
+    (folder / "alive-turn.webp").write_bytes(b"x")
+    build(Repo(small.root), out)
+    model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
+    for name in ("file", "poster", "alive", "alive_turn"):
+        assert (out / model[name]).is_file(), name
 
 
 def test_progress_under_an_old_id_can_be_found(small):
