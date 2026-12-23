@@ -40,6 +40,8 @@ Ids use lower case letters, digits and hyphens, such as `the-cat-in-the-box`. On
 
 Titles, labels, names, `alt`, `find` and everything in a map are plain words without any of these, because lists, drawings and screen readers show them as they are.
 
+A citation covers the words in front of it, back to the citation before it or to the start of the text. Put each one right after the part it supports, so that nobody has to guess which source says what. Two next to each other share the same words.
+
 A phone shows little text at once, so aim for these lengths. A text can go over by about half, and then the check fails.
 
 | Text | Words |
@@ -144,7 +146,7 @@ The level of a lesson is that of its hardest concept. The checks follow `needs` 
 | Field | What it holds |
 | --- | --- |
 | `id`, `title`, `text` | one idea |
-| `about` | the concept it belongs to. Needed in checkpoints |
+| `about` | the concept that its exercise practises. Every exercise needs it, unless the lesson teaches only one concept |
 | `visual` | an [image](#an-image), a [graph](#a-graph), a [table](#a-table) or a [3D model](#a-3d-model-in-a-step) |
 | `analogy` | [a comparison with everyday life](#an-analogy) |
 | `exercise` | [one of ten types](exercises.md) |
@@ -152,7 +154,7 @@ The level of a lesson is that of its hardest concept. The checks follow `needs` 
 | `unsettled` | `true` when the step is about an open question. Only such a step can cite a preprint |
 | `uncited` | why a step needs no source. Each step has a citation or this |
 
-A lesson needs at least four exercises of three types besides the challenge. A lesson at the levels foundations and core needs an analogy.
+A lesson needs at least four exercises of three types besides the challenge, and at least one for each concept it teaches. A lesson at the levels foundations and core needs an analogy.
 
 ### An analogy
 
@@ -251,7 +253,7 @@ adapted_from:
 
 ## A checkpoint
 
-A checkpoint is a lesson with `kind: checkpoint` in a folder of its own. It has 8 to 20 steps with at least eight exercises, no analogy, recap or cards, and it asks about every concept of its unit. Each of its exercises says which concept it is `about`, so that the app can suggest what to repeat. Use new situations, and mix the concepts as real problems do.
+A checkpoint is a lesson with `kind: checkpoint` in a folder of its own. It has 8 to 20 steps with at least eight exercises, no analogy, recap or cards, and it asks about every concept of its unit. Use new situations, and mix the concepts as real problems do.
 
 ## Formulas
 

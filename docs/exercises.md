@@ -26,7 +26,7 @@ There is an eleventh screen in the app, `recall`. You don't write it as an exerc
 - **It works without seeing, hearing or dragging.** Describe drawings and graphs in `alt`, and places in `find`. Never ask about a colour alone.
 - **It has a second road to its answer.** `check` reaches the answer again in another way, and the checks compare the two.
 
-`ask` is the task. `hints` holds up to two hints, from vague to clear. Every type has both.
+`ask` is the task, and `hints` holds one or two hints. Every exercise has both. The first hint points somebody in the right direction, and the second leads closer without giving the answer.
 
 ## choice
 
@@ -36,6 +36,8 @@ One right option, or several with `pick: many`. The options are mixed each time,
 exercise:
   type: choice
   ask: Which fraction is the largest?
+  hints:
+    - Write each one as a decimal number.
   options:
     - text: $\frac{2}{3}$
       correct: true
@@ -58,6 +60,8 @@ exercise:
   type: predict
   ask: What happens to each of these?
   change: A car drives the same road at twice the speed.
+  hints:
+    - Try it with a road of 100 km, first at 50 km an hour and then at 100.
   items:
     - text: The time for the trip
       goes: down
@@ -130,6 +134,8 @@ The words in double brackets become gaps, and also the tiles to fill them with. 
 exercise:
   type: fill
   ask: Complete the sentences.
+  hints:
+    - One of the gases is what you breathe out, and another is what you breathe in for.
   text: >-
     In the light, a leaf takes in water and [[carbon dioxide]]. It makes [[sugar]] from them, and gives off
     [[oxygen]].
@@ -151,6 +157,8 @@ Write the items in the right order. The app mixes them. `ends` names both ends o
 exercise:
   type: order
   ask: Put these in order of size.
+  hints:
+    - Which of them can get into which?
   ends: {first: Smallest, last: Largest}
   items:
     - {text: A water molecule, value: 3*10^(-10)}
@@ -169,6 +177,8 @@ Two to four groups, two to eight items in total. Every item says why it belongs 
 exercise:
   type: sort
   ask: Which of these are fish?
+  hints:
+    - What an animal looks like can mislead. Ask how it breathes, and whether it has a skeleton.
   groups:
     - name: Fish
       items:
@@ -188,6 +198,8 @@ Numbers appear on parts of a drawing, and the learner gives each a name. `part` 
 exercise:
   type: label
   ask: Name the parts of the plant.
+  hints:
+    - Start with the part that is under the ground.
   figure:
     file: figures/plant.svg
     alt: A whole plant, with one part under the ground and three above it.
@@ -225,6 +237,8 @@ One line is wrong, and the learner finds it. For a line that can be checked, `ch
 exercise:
   type: spot
   ask: Somebody solves an equation. Tap the line where it goes wrong.
+  hints:
+    - Ask of each line whether it follows from the one before.
   lines:
     - text: We want $x$ from $2(x + 3) = 10$.
       say: This is only the question. The slip comes later.
@@ -248,6 +262,8 @@ The learner moves one to three controls and watches a graph and up to four numbe
 exercise:
   type: explore
   ask: You throw a ball at 10 metres per second. Which angle takes it furthest?
+  hints:
+    - Try a flat throw and a steep one first.
   controls:
     - {id: angle, label: Angle of the throw, unit: °, from: 10, to: 80, step: 5, start: 20}
   values:

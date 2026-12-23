@@ -156,11 +156,13 @@ class _Lesson:
 
     def content(self) -> dict:
         lesson = self.lesson
+        taught = getattr(self.entry, "teaches", [])
         steps = []
         for step in lesson.steps:
             made: dict[str, Any] = {"id": step.id, "title": step.title, "text": self.blocks(step.text)}
-            if step.about:
-                made["about"] = f"{self.subject}/{step.about}"
+            about = step.about or (taught[0] if step.exercise and len(taught) == 1 else None)
+            if about:
+                made["about"] = f"{self.subject}/{about}"
             if step.visual:
                 made["visual"] = self.visual(step.visual)
             if step.analogy:
@@ -246,6 +248,18 @@ def _connections(repo: Repo, subject: str, unit: schema.Unit, entry: Any) -> dic
         if concept.id in taught:
             needs += [names.get(full(other, subject), full(other, subject)) for other in concept.needs]
     return {"teaches": teaches, "needs": [ref for ref in dict.fromkeys(needs) if ref not in teaches]}
+
+
+def facts_on_map(repo: Repo, subject: str, unit: schema.Unit, entry: Any) -> tuple[str, list[str]]:
+    """The level of a lesson, and the names of the concepts it builds on."""
+    places = concepts(repo)
+
+    def name(ref: str) -> str:
+        home, _, concept = ref.partition("/")
+        title = places[ref].concept.title if ref in places else concept.replace("-", " ")
+        return f"{title} ({repo.subjects[home].title.lower() if home in repo.subjects else home})"
+
+    return level_of(unit, entry), [name(ref) for ref in _connections(repo, subject, unit, entry)["needs"]]
 
 
 def model_json(model: schema.ModelFile) -> dict:

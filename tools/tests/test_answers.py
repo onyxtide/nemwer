@@ -145,6 +145,7 @@ def test_an_order_against_its_values(small):
 FILL = {
     "type": "fill",
     "ask": "Complete the sentence.",
+    "hints": ["Think of a stone."],
     "text": "A stone falls [[faster]] and [[faster]] until it [[lands]].",
     "extra": ["slower"],
     "right": "Falling speeds it up.",
@@ -174,6 +175,7 @@ def test_slips_in_a_fill_text(small, change, rule):
 SORT = {
     "type": "sort",
     "ask": "What pushes and what pulls?",
+    "hints": ["Where does the push come from?"],
     "groups": [
         {"name": "Pushes", "items": [{"text": "Wind", "say": "Air pushes."}]},
         {"name": "Pulls", "items": [{"text": "Gravity", "say": "It pulls."}, {"text": "A rope", "say": "It pulls."}]},
@@ -192,6 +194,7 @@ def test_an_item_in_two_groups(small):
 SPOT = {
     "type": "spot",
     "ask": "Tap the line that is wrong.",
+    "hints": ["Check each line on its own."],
     "lines": [
         {"text": "$2 + 2 = 4$", "check": "2 + 2 == 4", "say": "This holds."},
         {"text": "$2 + 3 = 6$", "correct": True, "check": "2 + 3 == 6", "say": "Yes, it is 5."},
@@ -210,6 +213,7 @@ def test_the_wrong_line_must_really_be_wrong(small):
 EXPLORE = {
     "type": "explore",
     "ask": "Move the clock until the stone has fallen 45 metres.",
+    "hints": ["Move the clock and watch the number."],
     "controls": [{"id": "t", "label": "Time", "unit": "s", "from": 0, "to": 5, "step": 0.5, "start": 1}],
     "values": {"d": "10*t^2/2"},
     "readouts": [{"label": "Distance", "value": "d", "unit": "m"}],
