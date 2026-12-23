@@ -1,12 +1,12 @@
 # Paper lists
 
-One list per subject: 9,850 different papers in all, compiled on 22 December 2026. A paper that fits several subjects is in each of their lists. The files are plain CSV, so any spreadsheet program or a few lines of Python can filter them.
+One list per subject: 9,849 different papers in all, compiled on 22 December 2026. A paper that fits several subjects is in each of their lists. The files are plain CSV, so any spreadsheet program or a few lines of Python can filter them.
 
 **These are lists to search, not reading lists.** The papers were chosen by rules, and nobody has read them. The [subject pages](../README.md#subjects) hold a short selection to begin with.
 
 | What they are | Papers |
 | --- | --- |
-| Review articles, which sum up what is known about a topic | 7,945 |
+| Review articles, which sum up what is known about a topic | 7,944 |
 | Short explainers from *Frontiers for Young Minds*, written for children and teenagers | 1,440 |
 | Tutorials and primers | 174 |
 | Preprints that teach a topic, such as lecture notes on arXiv | 155 |
@@ -36,7 +36,7 @@ One list per subject: 9,850 different papers in all, compiled on 22 December 202
 
 ## Before you use a paper
 
-- **Read all of it**, and look at the licence on its own page. A single figure can have a different licence, often because it comes from another paper.
+- **Read all of it**, and look at the licence in the article itself. Of 105 papers that were compared with their full text in December 2026, one had a stricter licence there than its publisher had registered. A single figure can have a different licence too, often because it comes from another paper.
 - **Check for a retraction or correction** with `python3 sources/build.py retractions` and on the article's page.
 - **Look for newer reviews.** A quarter of the papers are from before 2021.
 - **Treat preprints with care.** Nobody has reviewed them, so they can explain settled knowledge but not prove a new claim.
