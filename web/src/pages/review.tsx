@@ -114,8 +114,10 @@ export default function Review() {
 
   const onGrade = (given: Grade) => {
     if (!card || grade) return;
+    const gradedAt = Date.now();
     setUndo({ at, state: state.value });
-    change((now) => review(now, card.key, given, Date.now()));
+    clock.value = gradedAt;
+    change((now) => review(now, card.key, given, gradedAt));
     setGrade(given);
     setGrades((all) => ({ ...all, [card.key]: given }));
     timer.current = window.setTimeout(

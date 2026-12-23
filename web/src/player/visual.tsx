@@ -73,7 +73,7 @@ function Middle({ visual }: { visual: Shown }) {
     case 'table':
       return <Rows table={visual} />;
     case 'model':
-      return visual.model === 'schrodinger-cat' ? <Box animation={visual.animation} /> : <Solid model={visual} />;
+      return visual.model === 'schrodinger-cat' ? <Box animation={visual.animation} model={visual} /> : <Solid model={visual} />;
   }
 }
 
