@@ -32,7 +32,7 @@ concepts:
     sources: [kimball-biology, nhgri-genetics-glossary]
   - id: loss-and-gain-of-function
     title: Broken or overactive
-    summary: Many mutations make a gene work less or not at all. A few make it do more or something new, and those are often dominant.
+    summary: Many mutations make a gene do less or nothing. They show at once only where one working copy isn't enough. A few make it do more, and are often dominant.
     level: core
     needs: [point-mutation, dominance]
     aliases: [loss-of-function, gain-of-function, haploinsufficiency]
@@ -57,11 +57,18 @@ concepts:
     needs: [dna-damage, double-helix]
     aliases: [base-excision-repair, nucleotide-excision-repair, mismatch-repair]
     sources: [kimball-biology, bergtrom-cell-molecular-biology]
-  - id: homologous-recombination
-    title: Mending a broken molecule
-    summary: When both strands break, a cell can copy the missing part from a matching DNA molecule, often the chromosome's own copy.
+  - id: end-joining
+    title: Gluing broken ends
+    summary: When both strands break, a cell often just joins the loose ends. That is quick, but letters can get lost, or the wrong ends joined.
     level: core
-    needs: [dna-repair, crossing-over]
+    needs: [dna-repair]
+    aliases: [non-homologous-end-joining, nhej]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology, nickle-online-open-genetics]
+  - id: homologous-recombination
+    title: Mending with a pattern
+    summary: A cell can also mend a double break without a loss. It copies the missing part from a matching DNA molecule, often the chromosome's own copy.
+    level: core
+    needs: [end-joining, crossing-over]
     aliases: [double-strand-break-repair]
     sources: [kimball-biology, bergtrom-cell-molecular-biology]
   - id: transposable-element
@@ -91,8 +98,8 @@ lessons:
   - id: how-cells-mend-dna
     title: How cells mend DNA
     short: How cells mend DNA
-    goal: How a cell repairs a message with the help of its second copy.
-    teaches: [dna-repair, homologous-recombination]
+    goal: How a cell repairs a message with the help of a second copy, and what it does without one.
+    teaches: [dna-repair, end-joining, homologous-recombination]
   - id: jumping-genes
     title: Jumping genes
     short: Jumping genes
