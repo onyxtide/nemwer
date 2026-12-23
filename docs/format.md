@@ -327,7 +327,7 @@ Photos can be used as `.webp`, `.png` or `.jpg` up to 300 kB when their licence 
 A model belongs to everybody. Search before you make one, with `uv run nemwer find 3D cat`. Its folder `assets/models/<model>/` holds three files:
 
 - `model.glb`: everything in one file, at most 2 MB, 50,000 triangles and textures of 1024 pixels. Export it without Draco or other compression, because not every phone can unpack that.
-- `poster.webp`: a picture of it, 1400 × 1120 with a transparent background, at most 300 kB. The app shows it until the model is loaded, and to anybody who doesn't open it.
+- `poster.webp`: a picture of it, 1400 × 1120 with a transparent background, at most 300 kB. The app shows it until the model is loaded, and to anybody who doesn't open it. Look at it on `#14264A` first, because Nemwer opens dark, and then on `#E3EEFA`.
 - `model.yaml`: its description.
 
 ```yaml

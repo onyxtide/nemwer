@@ -10,7 +10,7 @@
 Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established knowledge into interactive lessons that can go as deep as a university course. It will be free for everyone, as an app and as a website, and every lesson will credit the sources it was built from.
 
 > [!NOTE]
-> Work started in December 2026, so there is nothing to play yet. The [source catalogue](sources/) is ready, and the design of the app and the website comes next.
+> Work started in December 2026, so there is nothing to play yet. The [source catalogue](sources/) and the [lesson format](docs/format.md) are ready, and the design of the app and the website comes next.
 
 ## What the lessons will be like
 

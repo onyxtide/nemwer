@@ -24,7 +24,7 @@ uv run nemwer status <subject>
 
 The map comes before any lesson, because other subjects link to it.
 
-1. Read the page of your subject in [`sources/`](../sources/). It lists the books, courses and papers you can use.
+1. Read the page of your subject in [`sources/subjects/`](../sources/subjects/). It lists the books, courses and papers you can use, says which topics belong to other subjects, and splits the subject into work packages that several agents can take at the same time.
 2. List the concepts, from the first thing a beginner needs to what specialists still argue about. The tables of contents of two or three good textbooks are a safe start. A concept is one idea that can be explained, practised and repeated on its own.
 3. Search before you add one, with `uv run nemwer find entropy`. If another subject teaches it, link to it with `needs` or `related`.
 4. Group the concepts into units. Each unit answers one question that makes somebody curious, and builds on the units before it.
@@ -37,7 +37,7 @@ The map comes before any lesson, because other subjects link to it.
 
 Go unit by unit, with one pull request for each. The lessons of a unit can be written at the same time by several agents, because each lesson has its own folder.
 
-1. **Collect.** Read the record of each source first. Its `notes` and `licence_note` say what the owner asks for, such as a credit in set words, and [`sources/`](../sources/) has the rules for NASA, PhET and older OpenStax text. Then open the source and write down under `evidence` what it says and where, before you write anything else. What you remember is not a source.
+1. **Collect.** Start from a source for CC BY-SA lessons, and take a NonCommercial one only when nothing else covers the topic. Read the record of each source first. Its `notes` and `licence_note` say what the owner asks for, such as a credit in set words. NASA, PhET, CK-12 and older OpenStax text have [rules of their own](../sources/README.md#sources-that-need-care). Then open the source and write down under `evidence` what it says and where, before you write anything else. What you remember is not a source.
 2. **Start** the file with `uv run nemwer new <subject>/<lesson>`.
 3. **Write** the steps. The next section says what makes them good.
 4. **Check** with `uv run nemwer check <subject>/<lesson>`, and repair until it only asks for reviews.
