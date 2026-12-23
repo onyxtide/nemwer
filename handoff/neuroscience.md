@@ -17,7 +17,7 @@ The notation is explained at the top of each file.
 
 - The order of topics from the basics to expert: 8 units of foundations, 17 core, 13 advanced and 6 expert.
 - A small script read the design. Every concept is taught by exactly one lesson, nothing needs a later or a harder concept, no id appears twice, and every unit keeps to the limits of the format.
-- The links to genetics and biology were compared with the maps on their branches (`claude/project-thread-fopr9z` and `claude/project-thread-w0egbj`). All ids exist there, and no animal is shared.
+- The links to other subjects were compared with what all seven of them had pushed to their own branches by the evening of 23 December. Every id exists there, and no other subject uses one of these 44 animals.
 - Every animal has a source. For 30 of them the full text was opened, for 14 only the abstract. Every DOI was looked up, and its title fits.
 
 ## Unfinished or unchecked
@@ -50,7 +50,7 @@ These ideas are argued over, so their steps need `unsettled: true` or careful wo
 - **Mathematics** teaches statistics, Bayes' theorem, entropy, stability, neural networks and backpropagation.
 - **Medicine and pharmacology** teach diagnosis, care, treatment and drugs. Neuroscience explains how a disease arises, and no more.
 - `sensory-adaptation` exists in biophysics too, so the one here needs another title, such as "Getting used to things".
-- The ids of mathematics were announced as final. Those of physics, biophysics, cell biology and quantum mechanics came from plans that could still change, so compare them again.
+- None of the other maps was merged at that time, so compare the ids once more before merging. `nemwer check` does it for every map in the same branch.
 - **Animals:** no two units of any subject may share one. The 44 in `animals.yaml` are reserved for neuroscience. Bioinformatics has the horse, astrophysics the jumping spider, mathematics the archerfish and physics the ferret. Physics also lists a `hamster`, a different model from the `golden-hamster` here.
 
 ## Next steps, in order
