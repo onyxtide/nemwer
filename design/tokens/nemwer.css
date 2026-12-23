@@ -1,0 +1,151 @@
+/* Nemwer: colours, type and shapes as CSS variables. look.md says what each one is for.
+   The colours come from nemwer.json. Change them there, then run check.py --write.
+
+   Dark is what everybody sees first. Light is one tap away:
+     <html>                      dark
+     <html data-look="light">    light
+     <html data-look="device">   whatever the phone or the computer is set to
+
+   Pictures in lessons use the same names, so one SVG file works in both looks. */
+
+:root {
+  color-scheme: dark;
+  --nw-sky: #14264a;
+  --nw-sky-high: #1c3260;
+  --nw-ground: #0b1730;
+  --nw-ink: #f3ebdd;
+  --nw-ink-soft: #a9b6cc;
+  --nw-line: #2f4470;
+  --nw-edge: #7f93b5;
+  --nw-action: #7db4f0;
+  --nw-on-action: #0b1730;
+  --nw-pill: #27437a;
+  --nw-bar: rgba(20, 38, 74, 0.9);
+  --nw-scrim: rgba(4, 9, 20, 0.6);
+  --nw-gold: #e9b44c;
+  --nw-gold-line: transparent;
+  --nw-gold-wash: #3a3320;
+  --nw-on-gold: #0b1730;
+  --nw-ember-text: #f08a6c;
+  --nw-ember-wash: #3a2230;
+  --nw-blue: #4f9ae8;
+  --nw-ember: #e0664c;
+  --nw-leaf: #2ba58c;
+  --nw-violet: #9c80e6;
+  --nw-wash: var(--nw-sky); /* the name that pictures in lessons use */
+
+  /* type: Commissioner for everything, STIX Two Text for formulas. Both are free (SIL Open Font License). */
+  --nw-text: "Commissioner Variable", Commissioner, "Segoe UI", system-ui, sans-serif;
+  --nw-maths: "STIX Two Text Variable", "STIX Two Text", "Times New Roman", serif;
+
+  /* corners */
+  --nw-round: 22px; /* cards */
+  --nw-round-field: 20px; /* fields, and answers to choose from */
+  --nw-round-small: 16px; /* small tiles to tap */
+  --nw-round-sheet: 26px; /* the two upper corners of a sheet */
+  --nw-round-button: 999px;
+
+  /* room */
+  --nw-side: clamp(20px, 5vw, 64px); /* left and right of a page */
+  --nw-page: 1240px; /* the widest a web page gets, sides included */
+  --nw-tap: 48px; /* the least height of anything that can be tapped: 44 on iPhone, 48 on Android */
+}
+
+:root[data-look="light"] {
+  color-scheme: light;
+  --nw-sky: #e3eefa;
+  --nw-sky-high: #d3e3f5;
+  --nw-ground: #ffffff;
+  --nw-ink: #0b1730;
+  --nw-ink-soft: #4a5872;
+  --nw-line: #c3d0e0;
+  --nw-edge: #6b7f9c;
+  --nw-action: #1d5fb0;
+  --nw-on-action: #ffffff;
+  --nw-pill: #e3eefa;
+  --nw-bar: rgba(255, 255, 255, 0.88);
+  --nw-scrim: rgba(11, 23, 48, 0.35);
+  --nw-gold: #e0a02c;
+  --nw-gold-line: #a8741a;
+  --nw-gold-wash: #fbefd6;
+  --nw-on-gold: #0b1730;
+  --nw-ember-text: #b5402a;
+  --nw-ember-wash: #f9e4df;
+  --nw-blue: #2f7fd6;
+  --nw-ember: #c2452d;
+  --nw-leaf: #0f8a73;
+  --nw-violet: #7656c9;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-look="device"] {
+    color-scheme: light;
+    --nw-sky: #e3eefa;
+    --nw-sky-high: #d3e3f5;
+    --nw-ground: #ffffff;
+    --nw-ink: #0b1730;
+    --nw-ink-soft: #4a5872;
+    --nw-line: #c3d0e0;
+    --nw-edge: #6b7f9c;
+    --nw-action: #1d5fb0;
+    --nw-on-action: #ffffff;
+    --nw-pill: #e3eefa;
+    --nw-bar: rgba(255, 255, 255, 0.88);
+    --nw-scrim: rgba(11, 23, 48, 0.35);
+    --nw-gold: #e0a02c;
+    --nw-gold-line: #a8741a;
+    --nw-gold-wash: #fbefd6;
+    --nw-on-gold: #0b1730;
+    --nw-ember-text: #b5402a;
+    --nw-ember-wash: #f9e4df;
+    --nw-blue: #2f7fd6;
+    --nw-ember: #c2452d;
+    --nw-leaf: #0f8a73;
+    --nw-violet: #7656c9;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--nw-ground);
+  color: var(--nw-ink);
+  font: 400 1.0625rem/1.5 var(--nw-text);
+}
+
+/* the title of a page and of its big sections, in the flared cut that echoes the strokes of the logo */
+h1,
+h2 {
+  margin: 0;
+  font-weight: 680;
+  font-variation-settings: "FLAR" 100;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(1.8rem, 4.6vw, 3.5rem); line-height: 1.1; }
+h2 { font-size: clamp(1.45rem, 3.4vw, 2.625rem); line-height: 1.15; }
+
+/* the heading of a group or a card */
+h3 { margin: 0; font-size: 1.1875rem; line-height: 1.35; font-weight: 650; }
+
+a { color: var(--nw-action); text-underline-offset: 0.18em; }
+
+:focus-visible { outline: 3px solid var(--nw-action); outline-offset: 2px; }
+
+/* signs and suns placed inside a page follow the look; as <img> they keep the colours of the dark one */
+.nw-sign { color: var(--nw-blue); }
+.nw-sun {
+  fill: var(--nw-gold);
+  stroke: var(--nw-gold-line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.nw-state .nw-edge { stroke: var(--nw-edge); }
+.nw-state .nw-action { stroke: var(--nw-action); }
+.nw-state .nw-ground-line { stroke: var(--nw-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after { animation: none !important; transition: none !important; }
+}
