@@ -1,0 +1,583 @@
+format: lesson/1
+id: the-cat-in-the-box
+title: The cat in the box
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Tell the story of Schrödinger's cat and say why he made it up
+  - Say what a superposition is, and what it is not
+  - Turn an amplitude into a chance, and follow how that chance changes with time
+  - Explain why nobody sees a blurred cat, and which questions are still open
+
+terms:
+  - id: thought-experiment
+    term: thought experiment
+    means: A made-up situation that tests an idea by thinking it through. It works without anybody carrying it out.
+  - id: decay
+    term: decay
+    means: A sudden change of an unstable atom that sends out radiation. Nobody can tell in advance when it will happen.
+  - id: quantum-theory
+    term: quantum theory
+    means: The physics that describes atoms and light. No test has found a size yet where it stops working.[@tests]
+  - id: superposition
+    term: superposition
+    means: A combination of possible states, with one number for each of them.
+  - id: amplitude
+    term: amplitude
+    means: The number that quantum theory gives to a possible state. The square of its size is the chance of finding that state.
+  - id: qubit
+    term: qubit
+    means: The basic part of a quantum computer. It has two special states, and can be in a superposition of them.
+  - id: decoherence
+    term: decoherence
+    means: >-
+      What hides a superposition. Air, light or anything else around an object picks up traces of its
+      state, and then the superposition can no longer be seen.
+  - id: measurement-problem
+    term: measurement problem
+    means: The open question of why a measurement ends with one single result.
+
+steps:
+  - id: meet-the-cat
+    title: Meet the cat
+    text: >-
+      In 1935 the physicist Erwin Schrödinger imagined a cat shut in a steel box, with a machine that
+      held a poison. It was a [thought experiment](#thought-experiment), made up to test an idea.[@cat-story]
+
+      Our machine holds a strong sleeping potion, so you will find our cat awake or asleep. An hour passes.
+      How is the cat? Let's look at the machine.
+    visual:
+      type: model
+      model: schrodinger-cat
+      caption: The cat and its box, before the lid is closed.
+
+  - id: one-atom
+    title: It starts with one atom
+    about: superposition
+    text: >-
+      The machine holds a speck of radioactive material. The speck is so small that in one hour perhaps
+      one atom [decays](#decay), and just as likely none does.[@cat-story] If one does, the machine
+      starts to move.
+    visual:
+      type: image
+      file: figures/machine.svg
+      alt: >-
+        A box seen from the front. On the left a detector points at a small speck. A dashed line leads from
+        the detector to a red hammer, which hangs over a glass flask with a violet liquid. On the right sits
+        a blue cat with a gold collar, wide awake.
+      caption: The machine in the box.
+    exercise:
+      type: order
+      ask: One atom decays. Put the rest of the story in order.
+      items:
+        - The detector clicks
+        - The hammer falls
+        - The flask breaks
+        - Sleepy fumes fill the box
+        - The cat falls asleep
+      right: >-
+        Each part sets off the next, so one tiny event decides what happens to a whole cat.[@cat-story]
+        Keep that in mind when we look closer at the atom.
+      otherwise: Ask what each part is waiting for. The hammer, for example, waits for the detector.
+      hints:
+        - Start with the part that can notice an atom.
+        - The cat comes last. What has to break before the fumes can reach it?
+
+  - id: spinning-coin
+    title: A coin that has not landed
+    text: >-
+      Now something for the kitchen table. Spin a coin. While it spins, "heads or tails?" has no answer
+      yet. Slap your hand on it and you get one. An atom is a bit like that. Until somebody checks it,
+      [quantum theory](#quantum-theory) gives only the chances of what they will find.[@born-rule]
+    visual:
+      type: image
+      file: figures/coin.svg
+      alt: A coin spinning on its edge on a table, with curved lines that show the movement. A hand waits above it.
+    analogy:
+      picture: A coin spinning on a table
+      stands_for:
+        - here: the spinning coin
+          means: an atom that nobody has checked
+        - here: your hand coming down
+          means: a measurement, which is any check of the atom
+        - here: heads or tails
+          means: decayed or not decayed
+      stops_working: >-
+        A good film of the coin would let you work out how it will land. Quantum theory has no such film
+        of the atom. Soon you will also see something that a coin with a secret side can't do.
+
+  - id: superposition
+    title: The word for it
+    about: superposition
+    text: >-
+      Quantum theory combines the possible states of an unchecked atom, "decayed" and "not decayed", with a
+      number for each. This is called a [superposition](#superposition).[@superposition][@blurred-atom]
+
+      Boxes and cats are made of atoms too. Described this way, our cat is blurred, awake and asleep at
+      once. Schrödinger called this ridiculous, and warned us not to take a blurred picture for
+      reality.[@cat-story]
+    exercise:
+      type: fill
+      ask: Complete the sentences.
+      text: >-
+        A superposition [[combines]] possible states, and each state has its own [[number]]. Whoever
+        checks will find [[one]] of the states.
+      extra: [both, hides]
+      right: The theory keeps a number for every possibility, but each check finds a single state.[@born-rule]
+      wrong:
+        - tile: both
+          say: Nobody ever finds both. Every check gives one result.
+        - tile: hides
+          say: >-
+            A superposition doesn't mean that the atom is secretly in one of the two states. Further on, a
+            test shows the difference.
+      otherwise: Read the sentence again with your word in it. The first gap says what a superposition does with the states.
+      hints:
+        - The unchecked atom has two of them, one for "decayed" and one for "not decayed". That fills the second gap.
+        - When your hand comes down on the spinning coin, how many sides do you see?
+
+  - id: square-rule
+    title: From a number to a chance
+    about: born-rule
+    text: >-
+      Each of those numbers is called an [amplitude](#amplitude).[@amplitude] Square its size, and you
+      have the chance of finding that state. An amplitude can also be negative. Its size is then the same
+      number without the minus.[@born-rule]
+
+      After 39 minutes, the theory gives "awake" an amplitude of about 0.8. The chance is 0.8 × 0.8 = 0.64,
+      or 64%.[@no-ageing][@born-rule]
+    visual:
+      type: image
+      file: figures/squares.svg
+      alt: >-
+        Two squares side by side. The larger one, for awake, has sides of 0.8 and an area of 64%. The
+        smaller one, for asleep, has sides of 0.6 and its area is a question mark.
+      caption: Each chance is the area of a square.
+    exercise:
+      type: number
+      ask: At the same moment, the amplitude for "asleep" is 0.6. What is the chance of finding the cat asleep?
+      answer: 36
+      unit: "%"
+      tolerance: 0.5
+      check: 0.6^2
+      right: 0.6 × 0.6 = 0.36, which is 36%. Together with 64% for "awake" that makes 100%.
+      wrong:
+        - answer: 60
+          say: That is the amplitude written as a percentage. Square it first.
+          mixes_up: superposition
+        - answer: 64
+          say: That is the chance of "awake". Use the amplitude for "asleep", which is 0.6.
+        - answer: 0.36
+          say: You squared it correctly. Now write 0.36 as a percentage.
+        - answer: 120
+          say: That is 0.6 doubled. Squaring means multiplying 0.6 by itself.
+      otherwise: Multiply the amplitude by itself, then write the result as a percentage.
+      hints:
+        - Work out 0.6 × 0.6 first.
+        - As a percentage, 0.5 is 50%. What is your result as a percentage?
+
+  - id: waiting
+    title: How long do you wait?
+    about: born-rule
+    text: >-
+      In the story, the chance of a decay within one hour is one half.[@cat-story] Atoms do not grow old.
+      If nothing has decayed by then, the next hour is a fresh 50-50.[@no-ageing]
+
+      While you wait, the amplitude for "awake" shrinks, and so does its square, the chance.[@born-rule]
+    exercise:
+      type: explore
+      ask: Imagine many such boxes. Move the clock to the hour when you would find 3 cats out of 4 asleep.
+      controls:
+        - id: t
+          label: Hours since the box was shut
+          unit: h
+          from: 0
+          to: 5
+          step: 0.25
+          start: 1
+      values:
+        awake: 2^(-t)
+        asleep: 1 - 2^(-t)
+      graph:
+        alt: >-
+          The chance of awake starts at 100% and halves every hour. The chance of asleep starts at zero
+          and climbs towards 100%.
+        x: {label: Hours, from: 0, to: 5}
+        y: {label: Chance, from: 0, to: 1, as: percent}
+        curves:
+          - {label: Awake, y: 2^(-x), colour: blue}
+          - {label: Asleep, y: 1 - 2^(-x), colour: gold}
+        points:
+          - {x: t, y: awake}
+          - {x: t, y: asleep}
+      readouts:
+        - {label: Awake, value: awake, as: percent}
+        - {label: Asleep, value: asleep, as: percent}
+      goal: abs(asleep - 0.75) < 0.01
+      solution: {t: 2}
+      right: >-
+        Two hours. After the first, you would find the cat asleep in half of the boxes. The second adds
+        half of the rest.
+      otherwise: Three out of four is 75%. Move the clock until "asleep" shows that number.
+      hints:
+        - After one hour you would find half of the cats asleep. What does the next hour add?
+        - Three out of four is the same as 75%.
+
+  - id: halving
+    title: Write it as a formula
+    about: born-rule
+    text: >-
+      The chance of "awake" is 1/2 after one hour, 1/4 after two and 1/8 after three. Every hour
+      multiplies it by 1/2.[@no-ageing]
+    exercise:
+      type: formula
+      ask: What is the chance that the cat is still awake after $t$ hours?
+      answer: 2^(-t)
+      symbols:
+        t: {means: hours since the box was shut, from: 0, to: 10}
+      check: exp(-ln(2)*t)
+      right: Multiplying by 1/2 a number of times is a power, so one short formula covers any waiting time.
+      wrong:
+        - answer: 1/(2*t)
+          say: That works for one hour and for two, but after three hours it gives 1/6 instead of 1/8.
+        - answer: t/2
+          say: That is 1/2 times the hours, and it grows. Each hour multiplies the chance by 1/2 once more.
+        - answer: 1 - 2^(-t)
+          say: That is the chance of "asleep". The two add up to 1.
+        - answer: 2^t
+          say: That grows with time, and a chance can't be more than 1. Which power of 2 gives 1/2?
+      otherwise: Try your formula for one, two and three hours. It should give 1/2, 1/4 and 1/8.
+      hints:
+        - Multiplying by the same number again and again is a power.
+        - After three hours it is 1/2 × 1/2 × 1/2. How many halves are there after $t$ hours?
+
+  - id: only-hidden
+    title: Is it only a secret?
+    about: superposition
+    text: >-
+      Perhaps the atom has secretly made up its mind. Let's test that with a [qubit](#qubit) in a quantum
+      computer. It also has two special states, which we call heads and tails.[@qubit]
+
+      A step called H turns either one into a 50-50 coin. Quantum theory says that it makes a superposition
+      of both.[@h-twice] Look what happens when it is done twice.
+    visual:
+      type: table
+      columns: [You start with heads and do, Then you look and find]
+      rows:
+        - [H once, heads half of the time]
+        - [H twice, heads every time]
+      caption: What a perfect quantum computer shows when nobody looks in between.[@h-twice]
+    exercise:
+      type: choice
+      ask: Suppose the first H had only picked a side in secret. What would you find after the second H?
+      options:
+        - text: Heads half of the time
+          correct: true
+          say: >-
+            Yes, H turns either side into a 50-50 coin. But you really find heads every time. So H did not
+            just pick a side. It combined both into a new state.[@h-twice] Quantum theory says the same of
+            our atom.[@superposition][@blurred-atom]
+        - text: Heads every time
+          say: That is what you really find. But a coin with a secret side is heads or tails, and H turns either one into a 50-50 coin.
+        - text: Tails every time
+          say: Look again at what H does. It turns heads into a 50-50 coin, and tails as well.
+      hints:
+        - Take a coin that is secretly heads, and then one that is secretly tails.
+        - What does H make of heads? And what does it make of tails?
+
+  - id: blurred-cat
+    title: Why nobody sees a blurred cat
+    about: decoherence
+    text: >-
+      So H does more than pick a side.[@h-twice] But look in between, and the second H makes the coin 50-50
+      again.[@after-a-look][@h-twice] Looking hides the superposition.
+
+      Air and light look at the cat all the time. They bounce off differently when it sleeps, and carry away
+      traces of its state. This is called [decoherence](#decoherence).[@decoherence] It is fastest for large
+      things.[@dust-grain]
+    visual:
+      type: image
+      file: figures/dust.svg
+      alt: A grain of dust in the middle. Air molecules and rays of light come in from all sides, bounce off and fly away.
+      caption: Even in the dark, nearly everything around us sends out light that our eyes can't see.[@heat-light][@decoherence]
+    exercise:
+      type: predict
+      ask: >-
+        Imagine a grain of dust in a superposition of two places, as far apart as the grain is wide. What is
+        different in the second try?
+      change: >-
+        The first try is in ordinary air, the second in the best vacuum of a laboratory. The room is just as
+        warm and bright both times.
+      items:
+        - text: How often air hits the grain
+          goes: down
+          say: A vacuum has almost no air in it, so there is little left to hit the grain.
+        - text: How often light hits the grain
+          goes: same
+          say: Light needs no air, so it crosses a vacuum as well.
+        - text: How long it takes until the superposition is hidden
+          goes: up
+          check: {before: 10^(-31), after: 10^(-18)}
+          say: >-
+            It takes longer, because less hits the grain. But the light that a warm room sends out still
+            hides it in far less than a billionth of a second.[@dust-grain]
+      hints:
+        - What is missing in a vacuum, and what can still get through?
+        - Every hit carries away a trace. Fewer hits need more time to hide the superposition.
+
+  - id: still-open
+    title: What is still open
+    about: decoherence
+    unsettled: true
+    text: >-
+      Decoherence hides the superposition. But the theory is still left with both results, each with its
+      chance. Why you find only one of them is the [measurement problem](#measurement-problem). Physicists
+      still argue about it.[@open-problem][@one-result]
+
+      Experiments have put molecules into superpositions and watched a gas hide them.[@gas-test] Now they
+      reach metal specks with thousands of atoms, and have found no limit yet.[@tests]
+    visual:
+      type: model
+      model: schrodinger-cat
+      animation: fall-asleep
+      caption: When you open the box, you find one result. This time, an atom has decayed.
+    exercise:
+      type: sort
+      ask: Which questions have experiments answered, and which are still open?
+      groups:
+        - name: Answered
+          items:
+            - text: Can a molecule be in a superposition?
+              say: Yes. Many experiments have shown it, even with molecules found in living things.[@tests]
+            - text: Can a gas hide a superposition?
+              say: >-
+                Yes. The more gas there is around the molecules, the more the signs of their superposition
+                fade, just as the theory predicts.[@gas-test]
+        - name: Still open
+          items:
+            - text: Why do you find only one result?
+              say: This is the measurement problem. Physicists still argue about the answer.[@open-problem]
+            - text: Is there a size limit, even without air and light?
+              say: >-
+                Nobody knows. In 2026 a team reported a superposition in particles of more than 7,000
+                atoms and saw no limit, but larger things could still have one.[@tests]
+      hints:
+        - For which of these can you name an experiment that settled it?
+        - Finding no limit so far is not the same as knowing that there is none.
+
+  - id: find-the-slip
+    title: Find the slip
+    about: born-rule
+    challenge: true
+    uncited: It uses only the square rule and the chance from the steps before.
+    text: >-
+      After one hour the chance of "awake" is one half. Somebody works out the size of its amplitude, but
+      one line goes wrong.
+    exercise:
+      type: spot
+      ask: Tap the line that is wrong.
+      lines:
+        - text: The chance is the size of the amplitude, squared.
+          say: This is the square rule, and it holds. The slip comes later.
+        - text: Call the size $a$. Then $a^2 = \frac{1}{2}$.
+          say: This is the square rule with a chance of one half. It is fine.
+        - text: That gives $a = \frac{1}{4}$.
+          correct: true
+          check: (1/4)^2 == 1/2
+          say: >-
+            Yes. We need the size whose square is one half. That is $\sqrt{\frac{1}{2}}$, about 0.71. The
+            square of 1/4 is only 1/16.
+        - text: The amplitude for "asleep" has the same size.
+          say: This is true. Both chances are one half, so both amplitudes have the same size.
+      hints:
+        - Put the result back into the rule. Do you get one half again?
+        - What is 1/4 squared?
+
+recap:
+  - One atom decides the fate of Schrödinger's cat. The story warns us not to take the picture of a blurred cat literally.[@cat-story]
+  - >-
+    A superposition combines possible states into a new one.[@superposition] It is not one of them in
+    secret.[@h-twice] A check finds one of them.[@born-rule]
+  - Square the size of an amplitude, and you have a chance.[@born-rule]
+  - In the story, the chance of "awake" halves every hour, because atoms do not grow old.[@cat-story][@no-ageing]
+  - Air and light hide the superpositions of everyday things.[@decoherence]
+  - Why a check ends with one single result is still an open question.[@open-problem][@one-result]
+
+cards:
+  - id: why-the-cat
+    concept: superposition
+    ask: Why did Schrödinger tell the story of the cat in the box?
+    answer: As a warning. He called such a case ridiculous, and asked us not to take a blurred picture for the real thing.[@cat-story]
+  - id: what-is-a-superposition
+    concept: superposition
+    ask: What is a superposition?
+    answer: A combination of possible states, with one amplitude for each.[@superposition][@amplitude]
+  - id: amplitude-to-chance
+    concept: born-rule
+    ask: A state has the amplitude 0.5. What is the chance of finding it?
+    answer: 25%. Square the amplitude, 0.5 × 0.5 = 0.25.[@born-rule]
+  - id: not-just-hidden
+    concept: superposition
+    ask: >-
+      Call the two special states of a qubit heads and tails. A step called H turns either one into a 50-50
+      coin. How can you tell that H doesn't just pick a side in secret?
+    answer: Start with heads, do H twice, then look. You find heads every time. With a secret side it would be 50-50.[@h-twice]
+  - id: no-blurred-cats
+    concept: decoherence
+    ask: What hides the superposition of a large thing such as a cat?
+    answer: Air and light. They keep hitting it and carry away traces of its state. This is decoherence.[@decoherence]
+  - id: the-open-question
+    concept: decoherence
+    ask: Which question about the cat does decoherence leave open?
+    answer: Why you find only one result when you open the box. That is the measurement problem.[@open-problem][@one-result]
+
+adapted_from:
+  - source: watrous-understanding-quantum-information-computation
+    parts: the definition of a superposition, the rule for chances, and the test with H
+    changes: Rewritten in everyday words, with a cat and a coin instead of qubits and vectors, new numbers and new exercises.
+
+evidence:
+  - id: cat-story
+    source: schrodinger-present-situation
+    where: Section 5, page 812. Page 328 in the English translation by J. D. Trimmer (1980).
+    link: https://www.jstor.org/stable/986572
+    says: >-
+      A cat is shut in a steel chamber with a tiny bit of radioactive substance. Within an hour perhaps
+      one atom decays, or with equal probability none does. A decay makes a counter tube release a
+      hammer, which breaks a flask of poison. The state of the whole system would then hold the living
+      and the dead cat in equal parts. Schrödinger calls such cases ridiculous, and uses them to warn
+      against naively taking a blurred model for a picture of reality.
+  - id: blurred-atom
+    source: schrodinger-present-situation
+    where: Section 5, end of page 811 and page 812. Pages 327 and 328 in the English translation by J. D. Trimmer (1980).
+    link: https://www.jstor.org/stable/986572
+    says: >-
+      In quantum theory the state of a radioactive nucleus is presumably blurred, so that neither the
+      moment of its decay nor the direction of its radiation is settled. After an hour, the wave function
+      of the whole box holds the living and the dead cat, so no decay and a decay, in equal parts.
+  - id: superposition
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2 on quantum state vectors
+    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information
+    says: >-
+      A state vector that is a linear combination of the standard states 0 and 1 is called a
+      superposition of them. Its entries are numbers, one for each standard state.
+    quote: superposition and linear combination are essentially synonymous
+  - id: amplitude
+    source: matuschak-quantum-country
+    where: The essay "Quantum computing for the very curious", Part I, the section on general states of a qubit
+    link: https://quantum.country/qcvc
+    says: >-
+      The numbers in a superposition are called amplitudes. In the state 0.6 |0⟩ + 0.8 |1⟩ the amplitude
+      for 0 is 0.6 and the amplitude for 1 is 0.8.
+    quote: An amplitude is the coefficient for a particular state in superposition
+  - id: born-rule
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2 on quantum state vectors and on measuring quantum states
+    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information
+    says: >-
+      The entries of a state vector can be negative or complex numbers. A measurement gives one of the
+      standard states, and the probability of each is the absolute value squared of its entry. This is
+      the Born rule.
+    quote: >-
+      if a quantum state is measured, each classical state of the system appears with probability equal
+      to the absolute value squared of the entry in the quantum state vector corresponding to that
+      classical state
+  - id: no-ageing
+    source: beceiro-novo-introductory-physics-2
+    where: Chapter "Half-Life and Activity", the section on half-life and the summary
+    link: https://openbooks.lib.msu.edu/collegephysics2/chapter/half-life-and-activity-2
+    says: >-
+      A nucleus does not age. One that has survived has the same chance of decaying in the next stretch
+      of time as it had before. After each half-life, half of what was left remains. After any time $t$,
+      the share that is left is $e^{-\lambda t}$, where $\lambda$ is 0.693 divided by the half-life.
+  - id: qubit
+    source: matuschak-quantum-country
+    where: >-
+      The essay "Quantum computing for the very curious", start of Part I, and its section "Connecting qubits
+      to bits: the computational basis states"
+    link: https://quantum.country/qcvc
+    says: >-
+      Quantum computers are made up of qubits, as other computers are made up of bits. Two special
+      states of a qubit correspond to the 0 and the 1 of a bit.
+    quote: quantum computers are made up of quantum bits, or qubits
+  - id: h-twice
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2 on quantum state vectors, and on unitary operations, the Hadamard operation
+    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information
+    says: >-
+      The Hadamard operation H turns the state 0 into the plus state and the state 1 into the minus
+      state. Both are superpositions of 0 and 1, and each gives 0 or 1 with equal probability when it is
+      measured. H turns the plus state back into 0, so a measurement then gives 0 with certainty.
+    quote: >-
+      if we first apply a Hadamard operation and then measure, we obtain the outcome 0 with certainty if
+      the original state was ∣+⟩
+  - id: after-a-look
+    source: matuschak-quantum-country
+    where: The essay "Quantum computing for the very curious", Part II, the section "Measuring a qubit"
+    link: https://quantum.country/qcvc
+    says: >-
+      Measuring a qubit disturbs its state. When the result is 0, the qubit is in the state 0 afterwards,
+      and when the result is 1, it is in the state 1.
+    quote: A fundamental fact about this measurement process is that it disturbs the state of the quantum system
+  - id: decoherence
+    source: schlosshauer-quantum-decoherence
+    where: The start of section 2 with figure 1, section 2.1, and section 4.1 with figure 4
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      Photons and gas molecules that scatter off an object carry away information about where it is, so
+      its surroundings keep measuring it. This makes interference between the different positions
+      unobservable, and is called collisional decoherence. It is extremely effective for everyday objects.
+  - id: dust-grain
+    source: schlosshauer-quantum-decoherence
+    where: Table 1 with its caption, in section 4.1.2
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      Rough estimates of how fast collisions hide a superposition of a dust grain of 0.001 cm in two
+      places that are as far apart as the grain is wide. Air at normal pressure takes $10^{-31}$
+      seconds, the air left in the best laboratory vacuum $10^{-14}$ seconds, and the photons in a room
+      at normal temperature $10^{-18}$ seconds. For a large molecule, a thousand times smaller, each of
+      these takes at least a trillion times longer.
+  - id: heat-light
+    source: beceiro-novo-introductory-physics-2
+    where: Chapter "The Electromagnetic Spectrum", the section on infrared radiation
+    link: https://openbooks.lib.msu.edu/collegephysics2/chapter/the-electromagnetic-spectrum-2
+    says: >-
+      Infrared radiation lies next to visible light in the electromagnetic spectrum. Our eyes can't see
+      it, but nearly every object at ordinary temperatures sends it out, because its atoms and molecules
+      keep moving.
+  - id: one-result
+    source: schlosshauer-quantum-decoherence
+    where: Section 7.1 on the measurement problem
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      The measurement problem asks how the smooth evolution in the Schrödinger equation fits with the
+      single, random results that we observe. Decoherence can't solve this problem.
+  - id: open-problem
+    source: hance-solve-measurement-problem
+    where: Abstract, section 1, the end of section 3.1 on the Heisenberg cut, and section 5.4 on decoherence
+    says: >-
+      The measurement problem is real, still needs a solution, and is still hotly debated. Decoherence
+      follows the Schrödinger equation, so it cannot produce the jump to a single result. It explains
+      why we never find a cat in a superposition of dead and alive, but not why we never find one that
+      is half dead and half alive.
+    quote: We argue that it is a real problem which requires a solution
+  - id: gas-test
+    source: schlosshauer-quantum-decoherence
+    where: Section 6.2 with figure 17a
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      When large molecules called fullerenes fly through an interferometer, their interference pattern
+      gets weaker as the pressure of the gas around them rises. This agrees very well with the theory of
+      decoherence.
+  - id: tests
+    source: pedalino-nanoparticle-interferometry
+    where: Abstract, first paragraph of the main text, and Discussion
+    says: >-
+      The quantum wave function has passed all tests to date. Interference has been seen with complex
+      molecules, including biomolecules. The new experiment saw it with sodium particles of more than
+      7,000 atoms and found no breakdown with size. Whether quantum theory needs to be extended is still
+      a matter of debate.
+    quote: has withstood all tests to date
