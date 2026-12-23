@@ -1,0 +1,87 @@
+format: unit/1
+id: how-enzymes-do-it
+title: How enzymes do it
+question: What happens inside an enzyme in a thousandth of a second?
+summary: The tricks with which side chains, metals and vitamins make and break bonds.
+
+animal:
+  model: langur
+  name: Langur
+  story: >-
+    Cows and langurs, a group of monkeys, both let bacteria break down their food in the front of the
+    stomach. Then the enzyme lysozyme opens the bacteria. Over time, the langur's has become more like the
+    cow's.
+  source: stewart-stomach-lysozymes
+  where: Abstract, second and fifth sentences
+
+concepts:
+  - id: acid-base-catalysis
+    title: Lending a proton
+    summary: Side chains give a proton to one part of a substrate or take one away from another. This steadies charges that appear in the reaction.
+    level: advanced
+    needs: [side-chains, transition-state-binding, chemistry/proton-transfer]
+    sources: [ahern-biochemistry]
+  - id: covalent-catalysis
+    title: Holding on for a moment
+    summary: For a moment, a true bond ties the enzyme to part of the substrate. One hard step becomes two easier ones.
+    level: advanced
+    needs: [transition-state-binding, chemistry/nucleophile-and-electrophile]
+    aliases: [enzyme-intermediate]
+    sources: [ahern-biochemistry]
+  - id: metal-ion-catalysis
+    title: What a metal ion can do
+    summary: A metal ion in the active site can hold the substrate in place, steady negative charges or turn water into a sharper tool.
+    level: advanced
+    needs: [metals-in-proteins, acid-base-catalysis]
+    aliases: [metalloenzyme]
+    sources: [ahern-biochemistry]
+  - id: serine-proteases
+    title: Scissors for proteins
+    summary: In enzymes such as trypsin, three side chains work as a team. They turn an ordinary serine into a group that cuts protein chains.
+    level: advanced
+    needs: [acid-base-catalysis, covalent-catalysis, digestive-enzymes]
+    aliases: [catalytic-triad, chymotrypsin]
+    sources: [ahern-biochemistry]
+  - id: lysozyme-mechanism
+    title: Cutting the wall of a bacterium
+    summary: Lysozyme cuts sugar chains in the walls of bacteria. One acid side chain gives a proton, another holds the cut sugar for a moment.
+    level: advanced
+    needs: [acid-base-catalysis, covalent-catalysis, glycosidic-bond]
+    aliases: [lysozyme]
+    sources: [vocadlo-lysozyme-covalent-intermediate]
+  - id: coenzyme-chemistry
+    title: Borrowed chemistry
+    summary: Some reactions are too hard for side chains alone. Helpers made from vitamins B1 and B6 take the electrons left when carbon bonds break.
+    level: advanced
+    needs: [covalent-catalysis, b-vitamins, transamination]
+    aliases: [pyridoxal-phosphate, thiamine-pyrophosphate]
+    sources: [ahern-biochemistry]
+  - id: transition-state-analogues
+    title: Copying the moment of change
+    summary: Molecules that look like the transition state can bind far more tightly than the substrate. Chemists use this to design strong inhibitors.
+    level: advanced
+    needs: [transition-state-binding, competitive-inhibition]
+    sources: [schramm-transition-states-drug-design]
+
+lessons:
+  - id: three-tricks-of-enzymes
+    title: Three tricks of enzymes
+    short: Three tricks
+    goal: How a proton, a short bond and a metal ion make a hard reaction easy.
+    teaches: [acid-base-catalysis, covalent-catalysis, metal-ion-catalysis]
+  - id: scissors-and-wall-breakers
+    title: Scissors and wall breakers
+    short: Scissors at work
+    goal: Watch two famous enzymes cut a chain, step by step.
+    teaches: [serine-proteases, lysozyme-mechanism]
+  - id: borrowed-chemistry
+    title: Borrowed chemistry
+    short: Borrowed chemistry
+    goal: What vitamins add to the toolbox, and how to jam an enzyme with a near copy.
+    teaches: [coenzyme-chemistry, transition-state-analogues]
+
+checkpoint:
+  id: how-enzymes-do-it-checkpoint
+  title: Read the mechanism
+  short: Checkpoint
+  goal: Work out from a few clues how an unknown enzyme does its job.

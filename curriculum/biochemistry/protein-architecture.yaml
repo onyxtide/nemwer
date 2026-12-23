@@ -1,0 +1,88 @@
+format: unit/1
+id: protein-architecture
+title: The architecture of proteins
+question: What does a protein look like inside?
+summary: From a stiff backbone to spirals, sheets, domains and whole teams of chains.
+
+animal:
+  model: sperm-whale
+  name: Sperm whale
+  story: >-
+    John Kendrew wanted to see how a protein is built, and for this he needed good crystals of myoglobin.
+    His search went through the animal kingdom and ended with the sperm whale.
+  source: kendrew-myoglobin-nobel-lecture
+  where: Page 2, the sentence on the choice of the sperm whale
+  link: https://www.nobelprize.org/uploads/2025/08/kendrew-lecture-2.pdf
+
+concepts:
+  - id: backbone-angles
+    title: A stiff backbone that can turn
+    summary: Each peptide bond is flat and stiff. The chain can turn only on either side of it, and most angles would make atoms collide.
+    level: core
+    needs: [peptide-chain]
+    aliases: [ramachandran-plot, dihedral-angles]
+    sources: [stollar-protein-structure]
+  - id: alpha-helix
+    title: The alpha helix
+    summary: The backbone winds into a spiral. Hydrogen bonds hold it, each from a CO group to the NH group four places further on.
+    level: core
+    needs: [backbone-angles, chemistry/hydrogen-bond]
+    aliases: [secondary-structure]
+    sources: [stollar-protein-structure]
+  - id: beta-sheet
+    title: The beta sheet
+    summary: Stretches of backbone lie side by side, and hydrogen bonds join them into a pleated sheet. Neighbours can run the same or opposite ways.
+    level: core
+    needs: [backbone-angles, chemistry/hydrogen-bond]
+    aliases: [beta-strand]
+    sources: [stollar-protein-structure]
+  - id: side-chains
+    title: The characters of side chains
+    summary: Side chains can be oily, polar or charged. Oily ones are mostly found inside a protein, and charged ones mostly on its surface.
+    level: core
+    needs: [amino-acid, protein-folding]
+    sources: [stollar-protein-structure]
+  - id: tertiary-structure
+    title: Folds and domains
+    summary: Helices and sheets pack together into compact domains. A long chain can have several, and evolution has reused the same kinds many times.
+    level: core
+    needs: [alpha-helix, beta-sheet, side-chains]
+    aliases: [protein-domain, protein-fold, disulfide-bridge]
+    sources: [stollar-protein-structure, rcsb-pdb]
+  - id: quaternary-structure
+    title: Teams of chains
+    summary: Several folded chains can join into one working protein. Haemoglobin has four, and the coat of a virus can have hundreds.
+    level: core
+    needs: [tertiary-structure]
+    aliases: [protein-subunit]
+    sources: [stollar-protein-structure]
+  - id: fibrous-proteins
+    title: Proteins that make ropes
+    summary: In collagen, keratin and silk, a short pattern repeats along the chain. This makes long, strong fibres in place of compact shapes.
+    level: core
+    needs: [alpha-helix, beta-sheet]
+    aliases: [collagen, keratin, coiled-coil]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: spirals-and-sheets
+    title: Spirals and sheets
+    short: Spirals and sheets
+    goal: Why nearly every protein uses the same two patterns.
+    teaches: [backbone-angles, alpha-helix, beta-sheet]
+  - id: what-hides-inside
+    title: What hides inside a protein
+    short: What hides inside
+    goal: How side chains decide what goes in, what stays out and how the parts pack.
+    teaches: [side-chains, tertiary-structure]
+  - id: teams-and-ropes
+    title: Teams and ropes
+    short: Teams and ropes
+    goal: How chains work together, and what makes hair and tendons strong.
+    teaches: [quaternary-structure, fibrous-proteins]
+
+checkpoint:
+  id: protein-architecture-checkpoint
+  title: Read a protein
+  short: Checkpoint
+  goal: Look at real structures and explain what holds them together.

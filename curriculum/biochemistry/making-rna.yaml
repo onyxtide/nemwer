@@ -1,0 +1,104 @@
+format: unit/1
+id: making-rna
+title: Making RNA
+question: What happens to a gene's message before it is used?
+summary: How cells copy DNA into RNA, dress and cut the copy, and take it apart when it has done its work.
+
+animal:
+  model: eastern-newt
+  name: Eastern newt
+  story: >-
+    The first pictures of genes at work, from the end of the 1960s, show the egg cells of a newt. The new
+    RNA strands stand out from the DNA, longer and longer, like the branches of a Christmas tree.
+  source: gerber-miller-spreads
+  where: The passage on Miller spreads, and Figure 1a. The newt is called Triturus viridescens there.
+  link: https://doi.org/10.1080/21541264.2023.2199669
+
+concepts:
+  - id: rna-polymerase
+    title: RNA polymerase
+    summary: RNA polymerase opens a short stretch of DNA and copies one strand into RNA. Unlike DNA polymerase, it can start without a primer.
+    level: core
+    needs: [dna-polymerase, genetics/transcription]
+    sources: [ahern-biochemistry, minchin-nucleic-acids]
+  - id: finding-a-promoter
+    title: Where to start
+    summary: In bacteria, a sigma factor helps the polymerase to find the start of a gene. In our cells, a whole team of proteins does that.
+    level: core
+    needs: [rna-polymerase, reading-the-grooves]
+    related: [genetics/transcription-factor]
+    aliases: [sigma-factor, general-transcription-factor, tata-box]
+    sources: [ahern-biochemistry]
+  - id: caps-and-tails
+    title: A cap and a tail
+    summary: In animals, plants and fungi, a message gets a cap in front and a long tail of A's behind. Both protect it and help ribosomes.
+    level: core
+    needs: [rna-polymerase]
+    aliases: [five-prime-cap, poly-a-tail]
+    sources: [ahern-biochemistry]
+  - id: splicing-in-two-steps
+    title: Scissors made of RNA
+    summary: Small RNAs and many proteins form the spliceosome. It cuts out an intron in two steps, and RNA sits at the heart of the reaction.
+    level: core
+    needs: [caps-and-tails, rna-folding, genetics/rna-splicing]
+    aliases: [snrna, lariat]
+    sources: [ahern-biochemistry]
+  - id: ribozymes
+    title: RNA as an enzyme
+    summary: Some RNAs speed up reactions, a job once thought to be only for proteins. One of the first known cuts out its own intron.
+    level: core
+    needs: [rna-folding, enzyme]
+    related: [biology/rna-world, genetics/riboswitch]
+    aliases: [catalytic-rna]
+    sources: [ahern-biochemistry]
+  - id: rna-decay
+    title: How a message ends
+    summary: Cells shorten the tail of a message, take off its cap and break it down. The longer it lasts, the more protein it can give.
+    level: core
+    needs: [caps-and-tails]
+    related: [genetics/rna-interference]
+    aliases: [mrna-decay, deadenylation]
+    sources: [wu-translation-mrna-stability-control]
+  - id: rna-modifications
+    title: Small marks on RNA
+    summary: Enzymes add small marks to the letters of RNA, and far more than a hundred kinds are known. Some change how long a message lasts.
+    level: advanced
+    needs: [rna-decay, one-carbon-units]
+    aliases: [pseudouridine, m6a, epitranscriptome]
+    sources: [gilbert-mrna-modifications]
+  - id: reverse-transcriptase
+    title: From RNA back to DNA
+    summary: The enzyme reverse transcriptase copies RNA into DNA. HIV can't multiply without it, and many mobile pieces of our genome use it too.
+    level: core
+    needs: [dna-polymerase]
+    related: [genetics/transposable-element, cell-biology/telomerase]
+    aliases: [retrovirus]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: the-start-of-a-gene
+    title: The start of a gene
+    short: The start of a gene
+    goal: How a machine finds the right spot among millions of letters, and starts to write.
+    teaches: [rna-polymerase, finding-a-promoter]
+  - id: cap-tail-and-scissors
+    title: Cap, tail and scissors
+    short: Cap, tail and scissors
+    goal: Get a fresh message ready for use, and meet RNA that works like an enzyme.
+    teaches: [caps-and-tails, splicing-in-two-steps, ribozymes]
+  - id: the-life-of-a-message
+    title: The life of a message
+    short: The life of a message
+    goal: Who decides when a message has done its job.
+    teaches: [rna-decay, rna-modifications]
+  - id: from-rna-back-to-dna
+    title: From RNA back to DNA
+    short: From RNA back to DNA
+    goal: How a virus writes itself into our DNA, and what that enzyme does in our own cells.
+    teaches: [reverse-transcriptase]
+
+checkpoint:
+  id: making-rna-checkpoint
+  title: From gene to message
+  short: Checkpoint
+  goal: Follow a message from its first letter to its last day.

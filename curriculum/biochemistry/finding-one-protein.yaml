@@ -1,0 +1,87 @@
+format: unit/1
+id: finding-one-protein
+title: Finding one protein
+question: How do you find one protein among thousands?
+summary: The ideas behind the methods with which biochemists sort, watch and weigh molecules.
+
+animal:
+  model: sea-firefly
+  name: Sea firefly
+  story: >-
+    Osamu Shimomura wanted to know what makes this small sea creature glow. From 500 grams of dried animals,
+    he got about two milligrams of the substance that gives light. After ten months, he had crystals.
+  source: shimomura-nobel-lecture
+  where: Pages 118 to 119, on the purification of Cypridina luciferin
+
+concepts:
+  - id: protein-purification
+    title: One out of thousands
+    summary: Proteins differ in size, charge and what they hold on to. Every step of a purification uses one difference, until one protein is left.
+    level: core
+    needs: [side-chains, reversible-binding]
+    sources: [ahern-biochemistry, mattaini-encyclopedia-biological-methods]
+  - id: protein-chromatography
+    title: Columns that sort
+    summary: Proteins flow through a column with a filling. Some hold on to it longer than others, so they come out one after the other.
+    level: core
+    needs: [protein-purification, chemistry/chromatography]
+    aliases: [affinity-chromatography, ion-exchange-chromatography, gel-filtration]
+    sources: [ahern-biochemistry]
+  - id: gel-electrophoresis
+    title: A race through a gel
+    summary: An electric field pulls molecules through a gel, and small ones get ahead. When a soap has unfolded the proteins, only their size counts.
+    level: core
+    needs: [protein-purification, denaturation]
+    aliases: [sds-page]
+    sources: [ahern-biochemistry, mattaini-encyclopedia-biological-methods]
+  - id: enzyme-assays
+    title: Catching an enzyme at work
+    summary: An assay measures how fast an enzyme does its job. Often, a product absorbs light or glows, so that the reaction can be watched.
+    level: core
+    needs: [saturation-curve]
+    sources: [robinson-enzymes]
+  - id: antibody-methods
+    title: Antibodies as search dogs
+    summary: An antibody grips one target among thousands. With a label tied to it, it shows where a protein is and how much there is.
+    level: core
+    needs: [reversible-binding, gel-electrophoresis]
+    related: [biology/antibody]
+    aliases: [western-blot, elisa]
+    sources: [ahern-biochemistry, mattaini-encyclopedia-biological-methods]
+  - id: weighing-proteins
+    title: Weighing proteins
+    summary: Enzymes cut proteins into pieces, and a mass spectrometer weighs them. The masses are like a fingerprint and tell which proteins were there.
+    level: advanced
+    needs: [peptide-chain, chemistry/mass-spectrum]
+    aliases: [proteomics, protein-mass-spectrometry]
+    sources: [ahern-biochemistry, van-bramer-introduction-mass-spectrometry]
+  - id: isotope-tracing
+    title: Following marked atoms
+    summary: Molecules can be marked with radioactive or heavier atoms and given to cells. Where these atoms turn up later shows which path they took.
+    level: advanced
+    needs: [metabolic-pathway, calvin-cycle, chemistry/isotopic-tracer]
+    aliases: [metabolic-labelling]
+    sources: [johnson-photosynthesis]
+
+lessons:
+  - id: sorting-thousands
+    title: Sorting thousands
+    short: Sorting thousands
+    goal: How to get one protein out of a crowd by its size, its charge and its habits.
+    teaches: [protein-purification, protein-chromatography, gel-electrophoresis]
+  - id: known-by-its-work
+    title: Known by its work
+    short: Known by its work
+    goal: How to see something that is far too small to see.
+    teaches: [enzyme-assays, antibody-methods]
+  - id: weighing-and-tracing
+    title: Weighing and tracing
+    short: Weighing and tracing
+    goal: How a scale names proteins, and how marked atoms gave away the path of carbon in a leaf.
+    teaches: [weighing-proteins, isotope-tracing]
+
+checkpoint:
+  id: finding-one-protein-checkpoint
+  title: Solve the case
+  short: Checkpoint
+  goal: Choose the method that can answer the question, and read what it shows.

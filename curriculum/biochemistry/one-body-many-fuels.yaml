@@ -1,0 +1,72 @@
+format: unit/1
+id: one-body-many-fuels
+title: One body, many fuels
+question: What keeps your brain going overnight?
+summary: How liver, muscles, brain and fat share their fuels, at dinner, at dawn and in a race.
+
+animal:
+  model: great-knot
+  name: Great knot
+  story: >-
+    Great knots fly 5,400 kilometres from Australia to China in one go. On the way they use up fat, but
+    many of their organs shrink as well. Only the brain and the lungs seem to be spared.
+  source: battley-great-knot-organs
+  where: Abstract, the sentences on the flight of 5400 km, on seven organs and on brains and lungs
+
+concepts:
+  - id: fed-and-fasting
+    title: After a meal, before a meal
+    summary: After a meal, insulin tells the body to store sugar. Hours later, the hormone glucagon tells the liver to give sugar back.
+    level: core
+    needs: [insulin-signalling, camp-cascade, gluconeogenesis]
+    aliases: [glucagon, blood-glucose]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: organs-and-their-fuels
+    title: Every organ has its taste
+    summary: The brain burns mostly glucose, the resting heart mostly fatty acids. Red blood cells have no mitochondria and live on glucose alone.
+    level: core
+    needs: [fed-and-fasting, beta-oxidation, cellular-respiration]
+    sources: [judge-metabolism]
+  - id: long-fasting
+    title: When food stays away
+    summary: After days without food, ketone bodies feed much of the brain. This spares protein, which would otherwise be turned into glucose.
+    level: core
+    needs: [fed-and-fasting, ketone-bodies, fate-of-the-carbon-skeletons]
+    aliases: [starvation]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: fuels-for-muscles
+    title: Sprint or marathon
+    summary: A sprint runs on creatine phosphate and on sugar split without oxygen. A long run needs oxygen, and burns both sugar and fat.
+    level: core
+    needs: [creatine, fermentation, beta-oxidation]
+    sources: [judge-metabolism]
+  - id: ampk
+    title: The fuel gauge
+    summary: The enzyme AMPK notices when ATP runs low. It turns up the burning of fuel and turns down costly building work.
+    level: core
+    needs: [energy-charge, phosphorylation-switch, malonyl-coa]
+    related: [cell-biology/nutrient-sensing]
+    sources: [smiles-ampk-mtorc1, judge-metabolism]
+
+lessons:
+  - id: a-day-of-sugar
+    title: A day in the life of sugar
+    short: A day of sugar
+    goal: Follow the sugar in your blood from dinner to breakfast.
+    teaches: [fed-and-fasting, organs-and-their-fuels]
+  - id: days-without-food
+    title: Days without food
+    short: Days without food
+    goal: How the body changes its fuel when nothing more comes in.
+    teaches: [long-fasting]
+  - id: sprint-or-marathon
+    title: Sprint or marathon?
+    short: Sprint or marathon?
+    goal: Which fuel a muscle uses in the first second, the first minute and the second hour.
+    teaches: [fuels-for-muscles, ampk]
+
+checkpoint:
+  id: one-body-many-fuels-checkpoint
+  title: Read the body's accounts
+  short: Checkpoint
+  goal: Tell from the fuels in the blood what somebody has been doing.

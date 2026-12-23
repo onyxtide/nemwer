@@ -1,0 +1,87 @@
+format: unit/1
+id: natures-chemists
+title: Nature's chemists
+question: Where do so many antibiotics come from?
+summary: How microbes and plants build antibiotics, scents and poisons, and how we find and borrow the recipes.
+
+animal:
+  model: beewolf
+  name: Beewolf
+  story: >-
+    The beewolf is a wasp that raises bacteria and puts them into the cocoons of its young. There, the
+    bacteria make a mixture of nine antibiotics, which protects the larvae.
+  source: kroiss-beewolf-antibiotics
+  where: Abstract, all three sentences
+
+concepts:
+  - id: polyketides
+    title: An assembly line for molecules
+    summary: Some giant enzymes work like an assembly line. Each station adds a few carbons and can change them before the chain moves on.
+    level: advanced
+    needs: [fatty-acid-synthesis]
+    aliases: [polyketide-synthase]
+    sources: [soohoo-assembly-line-polyketide-synthases]
+  - id: nonribosomal-peptides
+    title: Peptides without a ribosome
+    summary: Bacteria and fungi build some peptides without a ribosome. Each station of the enzyme picks one building block, even kinds that proteins never contain.
+    level: advanced
+    needs: [polyketides, peptide-bond-formation]
+    aliases: [nonribosomal-peptide-synthetase]
+    sources: [hwang-polyketide-synthases-peptide-synthetases]
+  - id: terpenes
+    title: Scents from blocks of five
+    summary: Plants, fungi and bacteria join blocks of five carbons to terpenes. Such blocks give the scent of lemons, natural rubber and our own cholesterol.
+    level: advanced
+    needs: [cholesterol-synthesis]
+    aliases: [terpenoid, isoprenoid]
+    sources: [li-terpenoid-biosynthesis]
+  - id: alkaloids
+    title: The sharp tools of plants
+    summary: Caffeine, nicotine and morphine are alkaloids, small molecules with nitrogen. Plants build many of them from amino acids, often to keep animals away.
+    level: advanced
+    needs: [amine-messengers, shikimate-pathway]
+    sources: [kishimoto-alkaloid-biosynthesis]
+  - id: cytochrome-p450
+    title: Putting oxygen in
+    summary: Cytochrome P450 enzymes use haem to put an oxygen atom into molecules that hardly react. Our liver changes many medicines with them.
+    level: advanced
+    needs: [haem, nad-and-fad]
+    aliases: [p450, monooxygenase]
+    sources: [esteves-cytochrome-p450]
+  - id: gene-clusters
+    title: Recipes side by side
+    summary: In bacteria and fungi, the genes for one natural product often lie side by side. So a genome can show recipes nobody knew of.
+    level: expert
+    needs: [polyketides, nonribosomal-peptides]
+    aliases: [biosynthetic-gene-cluster, genome-mining]
+    sources: [albarano-genome-mining]
+  - id: pathway-engineering
+    title: New homes for old pathways
+    summary: Genes for a whole pathway can be moved into yeast. It then makes a plant's substance, such as the raw material for a malaria medicine.
+    level: expert
+    needs: [gene-clusters, terpenes, cytochrome-p450, genetics/recombinant-dna]
+    aliases: [metabolic-engineering]
+    sources: [paddon-artemisinin-yeast, garner-principles-synthetic-biology]
+
+lessons:
+  - id: molecular-assembly-lines
+    title: Molecular assembly lines
+    short: Assembly lines
+    goal: How a single giant protein builds an antibiotic, one station at a time.
+    teaches: [polyketides, nonribosomal-peptides]
+  - id: scents-and-stimulants
+    title: Scents and stimulants
+    short: Scents and stimulants
+    goal: What lemons, rubber, coffee and tobacco have in common with your own cells.
+    teaches: [terpenes, alkaloids, cytochrome-p450]
+  - id: recipes-in-a-genome
+    title: Recipes in a genome
+    short: Recipes in a genome
+    goal: How to read a genome like a cookbook, and let yeast do the cooking.
+    teaches: [gene-clusters, pathway-engineering]
+
+checkpoint:
+  id: natures-chemists-checkpoint
+  title: Who made this molecule?
+  short: Checkpoint
+  goal: Tell from the build of a molecule which assembly line it came from.

@@ -1,0 +1,87 @@
+format: unit/1
+id: life-in-water
+title: Life in water
+question: Why does life need water?
+summary: What living things are made of, why oil and water part, and how blood keeps its balance.
+
+animal:
+  model: alligator
+  name: American alligator
+  story: >-
+    After a big meal, an alligator's blood carries half as much hydrogencarbonate again as before.
+    Carbon dioxide in the blood rises at the same time, and so the pH hardly changes.
+  source: busk-feeding-alligator-blood
+  where: Abstract, the sentence on plasma hydrogencarbonate and arterial pH
+
+concepts:
+  - id: elements-of-life
+    title: The elements of life
+    summary: The molecules of life are built almost entirely from six elements, which are carbon, hydrogen, oxygen, nitrogen, phosphorus and sulfur.
+    level: foundations
+    needs: [chemistry/chemical-element]
+    sources: [jonsson-essential-chemistry-biochemists]
+  - id: carbon-skeletons
+    title: Carbon skeletons
+    summary: A carbon atom usually makes four bonds, also with other carbon atoms. So it can build chains, branches and rings.
+    level: foundations
+    needs: [elements-of-life, chemistry/covalent-bond]
+    sources: [jonsson-essential-chemistry-biochemists]
+  - id: water-as-a-solvent
+    title: Water as a solvent
+    summary: A water molecule has a slightly negative and a slightly positive side. So it can surround salts and sugars and keep them dissolved.
+    level: foundations
+    needs: [chemistry/ion]
+    aliases: [polarity-of-water]
+    sources: [jonsson-essential-chemistry-biochemists]
+  - id: water-loving-and-water-fearing
+    title: Water-loving and water-fearing
+    summary: Parts of a molecule that are charged or polar mix well with water. Oily parts don't, and they gather together.
+    level: foundations
+    needs: [water-as-a-solvent]
+    related: [biophysics/hydrophobic-effect]
+    aliases: [hydrophilic, hydrophobic, amphipathic]
+    sources: [jonsson-essential-chemistry-biochemists]
+  - id: weak-bonds-together
+    title: Many weak bonds together
+    summary: Weak attractions hold large molecules in shape and let partners meet. One breaks easily, many together hold, and still they can let go again.
+    level: foundations
+    needs: [water-as-a-solvent, water-loving-and-water-fearing]
+    related: [chemistry/hydrogen-bond, biophysics/weak-bonds]
+    sources: [jonsson-essential-chemistry-biochemists]
+  - id: ph-in-living-things
+    title: pH in living things
+    summary: Blood is slightly alkaline, with a pH close to 7.4, while the stomach is very acidic. Proteins are suited to the pH where they work.
+    level: foundations
+    needs: [water-as-a-solvent, chemistry/ph-scale]
+    sources: [jonsson-essential-chemistry-biochemists]
+  - id: blood-buffer
+    title: How blood resists acid
+    summary: Hydrogencarbonate in the blood catches extra acid and turns into carbon dioxide, which the lungs breathe out. So the pH of the blood hardly moves.
+    level: foundations
+    needs: [ph-in-living-things]
+    related: [chemistry/buffer]
+    aliases: [bicarbonate-buffer]
+    sources: [jonsson-essential-chemistry-biochemists]
+
+lessons:
+  - id: what-you-are-made-of
+    title: What are you made of?
+    short: What you are made of
+    goal: Which few elements build you, and why carbon holds it all together.
+    teaches: [elements-of-life, carbon-skeletons]
+  - id: why-oil-and-water-part
+    title: Why oil and water part
+    short: Why oil and water part
+    goal: How water sorts molecules, and how weak bonds can hold strong things.
+    teaches: [water-as-a-solvent, water-loving-and-water-fearing, weak-bonds-together]
+  - id: how-blood-keeps-its-balance
+    title: How blood keeps its balance
+    short: Blood keeps its balance
+    goal: Why a sprint or a big meal hardly changes the pH of your blood.
+    teaches: [ph-in-living-things, blood-buffer]
+
+checkpoint:
+  id: life-in-water-checkpoint
+  title: A drop of life
+  short: Checkpoint
+  goal: Use elements, water, weak bonds and pH together, in places you haven't seen yet.

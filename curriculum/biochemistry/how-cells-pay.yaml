@@ -1,0 +1,81 @@
+format: unit/1
+id: how-cells-pay
+title: How cells pay
+question: Where does the sugar go when you run?
+summary: How food becomes energy that a cell can spend, with ATP as its small change.
+
+animal:
+  model: hopping-mouse
+  name: Spinifex hopping mouse
+  story: >-
+    The spinifex hopping mouse of the Australian desert can live without drinking. Burning food makes
+    water, too. When water is short, the mouse burns more sugar and less fat, which gives more water
+    for the same oxygen.
+  source: takei-hopping-mouse-water
+  where: Abstract, first sentence and the sentence on switching from lipids to carbohydrates
+  link: https://doi.org/10.1098/rspb.2011.2627
+
+concepts:
+  - id: metabolism
+    title: Metabolism
+    summary: Metabolism is the sum of all reactions in a living thing. Some take molecules apart, others build new ones.
+    level: foundations
+    needs: [enzyme]
+    aliases: [catabolism, anabolism]
+    sources: [judge-metabolism]
+  - id: metabolic-pathway
+    title: Pathways
+    summary: Reactions follow each other in a row, and what one enzyme makes is taken over by the next. Such a row is a pathway.
+    level: foundations
+    needs: [metabolism]
+    sources: [judge-metabolism]
+  - id: atp
+    title: ATP
+    summary: ATP is the small change of the cell. Energy from food goes into making it, and much of the cell's work spends it.
+    level: foundations
+    needs: [nucleotides, metabolism]
+    aliases: [adenosine-triphosphate]
+    sources: [judge-metabolism]
+  - id: paying-with-atp
+    title: One reaction pays for another
+    summary: An enzyme can link a reaction that sets energy free to one that needs energy. Often, the splitting of ATP does the paying.
+    level: foundations
+    needs: [atp, lower-barrier]
+    related: [chemistry/coupled-reactions]
+    aliases: [energy-coupling]
+    sources: [judge-metabolism]
+  - id: cellular-respiration
+    title: Burning food slowly
+    summary: With oxygen, cells burn sugar and fat in many small steps. They save part of the energy in ATP and release carbon dioxide and water.
+    level: foundations
+    needs: [atp, sugars, metabolic-pathway]
+    sources: [judge-metabolism]
+  - id: life-without-oxygen
+    title: Energy without oxygen
+    summary: Without oxygen, many cells can still win a little ATP from sugar. They make lactate or alcohol on the way.
+    level: foundations
+    needs: [cellular-respiration]
+    sources: [judge-metabolism]
+
+lessons:
+  - id: a-map-of-reactions
+    title: A map with thousands of roads
+    short: A map of reactions
+    goal: How thousands of reactions in a cell join up into roads.
+    teaches: [metabolism, metabolic-pathway]
+  - id: small-change
+    title: The small change of the cell
+    short: Small change
+    goal: What ATP is, and how a cell pays with it.
+    teaches: [atp, paying-with-atp]
+  - id: fire-without-flames
+    title: Fire without flames
+    short: Fire without flames
+    goal: How you burn a slice of bread at body temperature, and what happens when oxygen runs out.
+    teaches: [cellular-respiration, life-without-oxygen]
+
+checkpoint:
+  id: how-cells-pay-checkpoint
+  title: The energy budget
+  short: Checkpoint
+  goal: Follow energy from food to work through three situations.

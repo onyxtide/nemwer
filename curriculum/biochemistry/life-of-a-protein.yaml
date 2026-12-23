@@ -1,0 +1,81 @@
+format: unit/1
+id: life-of-a-protein
+title: The life of a protein
+question: What happens to a protein once it is made?
+summary: How proteins are changed, anchored, dressed with sugar, and in the end taken apart.
+
+animal:
+  model: black-bear
+  name: American black bear
+  story: >-
+    A black bear spends four to seven months of the year in its den and doesn't eat. Its muscles then build
+    less protein than in summer. But they also break less down, so that the two stay in balance.
+  source: lohuis-hibernating-bear-muscle
+  where: Abstract, first sentence and the sentence on synthesis and breakdown in winter
+
+concepts:
+  - id: protein-modification
+    title: Changes after the making
+    summary: Enzymes can cut a finished protein or add small groups to it. Such changes can switch it on, move it or mark it.
+    level: core
+    needs: [peptide-chain, phosphorylation-switch]
+    aliases: [post-translational-modification]
+    sources: [ahern-biochemistry, morris-protein-function]
+  - id: lipid-anchors
+    title: Anchors of fat
+    summary: Some proteins get a fatty chain tied to them. Like an anchor, it holds them to a membrane.
+    level: core
+    needs: [protein-modification, phospholipids]
+    aliases: [palmitoylation, prenylation]
+    sources: [ahern-biochemistry]
+  - id: building-sugar-trees
+    title: Building sugar trees
+    summary: While many proteins are still being made, an enzyme fixes a whole tree of sugars to them. Others trim it and add to it.
+    level: core
+    needs: [protein-modification, glycoproteins]
+    related: [cell-biology/golgi-apparatus]
+    aliases: [n-glycosylation]
+    sources: [de-haan-human-glycocode]
+  - id: protein-turnover
+    title: Always being replaced
+    summary: Cells break down and rebuild their proteins all the time. Some last for minutes, others for years.
+    level: core
+    needs: [peptide-chain, jobs-of-proteins]
+    aliases: [protein-half-life]
+    sources: [ahern-biochemistry]
+  - id: ubiquitin
+    title: The tag for the shredder
+    summary: Three enzymes in a row tie the small protein ubiquitin to another protein. A chain of these tags usually means destruction.
+    level: core
+    needs: [protein-turnover, protein-modification]
+    related: [cell-biology/ubiquitin-proteasome-system]
+    sources: [gupta-ubiquitin-script, sahu-proteasome]
+  - id: proteasome
+    title: The shredder
+    summary: The proteasome is a barrel with blades on the inside. With energy from ATP, it unfolds tagged proteins, pulls them in and cuts them up.
+    level: core
+    needs: [ubiquitin, denaturation, paying-with-atp]
+    sources: [sahu-proteasome]
+
+lessons:
+  - id: dressed-and-anchored
+    title: Dressed and anchored
+    short: Dressed and anchored
+    goal: What cells add to a finished protein, and how that changes its job.
+    teaches: [protein-modification, lipid-anchors, building-sugar-trees]
+  - id: always-being-replaced
+    title: Always being replaced
+    short: Always being replaced
+    goal: Why your proteins are younger than you are.
+    teaches: [protein-turnover]
+  - id: tag-and-shredder
+    title: Tag and shredder
+    short: Tag and shredder
+    goal: How a cell picks the right proteins and takes them apart without harming the rest.
+    teaches: [ubiquitin, proteasome]
+
+checkpoint:
+  id: life-of-a-protein-checkpoint
+  title: From first day to last
+  short: Checkpoint
+  goal: Follow proteins with different fates and find out what decides them.

@@ -1,0 +1,80 @@
+format: unit/1
+id: enzymes-at-work
+title: Enzymes at work
+question: How can a stomach take meat apart without cooking it?
+summary: The helpers that make the reactions of life fast enough, and what they need to work.
+
+animal:
+  model: buzzard
+  name: Buzzard
+  story: >-
+    In the 18th century, René de Réaumur let his tame buzzard swallow small hollow metal tubes. They
+    held food and sponges, and so he could study the juice of its stomach.
+  source: kousoulis-stomach-secretion
+  where: Section "The first experiments", the sentence on Réaumur
+  link: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3959394/
+
+concepts:
+  - id: enzyme
+    title: Enzymes
+    summary: An enzyme is a catalyst made by a living thing, almost always a protein. It speeds up certain reactions without being used up.
+    level: foundations
+    needs: [jobs-of-proteins, chemistry/catalyst]
+    sources: [robinson-enzymes]
+  - id: enzyme-pocket
+    title: The pocket of an enzyme
+    summary: The active site is a pocket where the substrate binds and reacts. Many enzymes change their shape a little to close around it.
+    level: foundations
+    needs: [enzyme, shape-and-function, weak-bonds-together]
+    related: [chemistry/active-site]
+    aliases: [induced-fit, substrate, enzyme-active-site]
+    sources: [robinson-enzymes]
+  - id: lower-barrier
+    title: An easier way over the hill
+    summary: A reaction has to get over an energy barrier. An enzyme offers a way with a lower barrier, but doesn't change the final balance.
+    level: foundations
+    needs: [enzyme-pocket]
+    related: [chemistry/activation-energy]
+    sources: [robinson-enzymes]
+  - id: enzyme-helpers
+    title: Helpers of enzymes
+    summary: Many enzymes need a helper, such as a metal ion or a small molecule. The body makes some of these helpers from vitamins.
+    level: foundations
+    needs: [enzyme-pocket]
+    aliases: [cofactor, coenzyme]
+    sources: [robinson-enzymes]
+  - id: enzymes-heat-and-ph
+    title: The right warmth and acidity
+    summary: Each enzyme works best in a certain range of temperature and pH. Cold slows it down, and too much heat unfolds it.
+    level: foundations
+    needs: [enzyme, denaturation, ph-in-living-things]
+    sources: [robinson-enzymes]
+  - id: digestive-enzymes
+    title: Enzymes of digestion
+    summary: Enzymes in the mouth, stomach and gut cut starch, proteins and fats into pieces small enough to be taken up.
+    level: foundations
+    needs: [enzyme, monomers-and-polymers, lipids]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: the-pocket-where-it-happens
+    title: The pocket where it happens
+    short: The enzyme's pocket
+    goal: What an enzyme is, and how it takes hold of a molecule.
+    teaches: [enzyme, enzyme-pocket]
+  - id: an-easier-way-over-the-hill
+    title: An easier way over the hill
+    short: Over the hill
+    goal: How enzymes save energy at the start of a reaction, and who helps them.
+    teaches: [lower-barrier, enzyme-helpers]
+  - id: a-journey-through-the-gut
+    title: A journey through the gut
+    short: Through the gut
+    goal: Follow a sandwich and meet enzymes that like it sour, warm or neither.
+    teaches: [enzymes-heat-and-ph, digestive-enzymes]
+
+checkpoint:
+  id: enzymes-at-work-checkpoint
+  title: Enzyme detective
+  short: Checkpoint
+  goal: Work out what enzymes do in a washing machine, a pineapple and a stomach.

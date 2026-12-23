@@ -1,0 +1,87 @@
+format: unit/1
+id: vitamins-and-metals
+title: Vitamins and metals
+question: Why did sailors lose their teeth?
+summary: Small amounts, large effects. What vitamins and metals do inside proteins.
+
+animal:
+  model: capybara
+  name: Capybara
+  story: >-
+    Capybaras need vitamin C in their food. When young ones in captivity were given feed without it, they
+    showed the signs of scurvy. Their gums became inflamed and their front teeth broke.
+  source: cueto-capybara-scurvy
+  where: Abstract, first two sentences
+
+concepts:
+  - id: vitamins
+    title: What a vitamin is
+    summary: Your body needs vitamins in tiny amounts but can't make enough of them. A vitamin for us need not be one for a dog.
+    level: core
+    needs: [metabolism, enzyme-helpers]
+    sources: [hawaii-human-nutrition, gibson-principles-nutritional-assessment]
+  - id: b-vitamins
+    title: B vitamins become tools
+    summary: The body turns B vitamins into helpers for enzymes. Niacin becomes NAD, riboflavin becomes FAD, and pantothenic acid becomes part of coenzyme A.
+    level: core
+    needs: [vitamins, nad-and-fad, coenzyme-a]
+    aliases: [niacin, riboflavin, thiamine]
+    sources: [hawaii-human-nutrition]
+  - id: vitamin-c-and-collagen
+    title: What vitamin C holds together
+    summary: Enzymes need vitamin C to finish collagen, the rope of skin, gums and blood vessels. Without it, the ropes grow weak, and scurvy follows.
+    level: core
+    needs: [vitamins, fibrous-proteins]
+    aliases: [scurvy, ascorbic-acid]
+    sources: [hawaii-human-nutrition, ahern-biochemistry]
+  - id: fat-soluble-vitamins
+    title: Vitamins that dissolve in fat
+    summary: Vitamin A helps us to see, D steers calcium, E protects membranes, and K makes clotting proteins ready for work.
+    level: core
+    needs: [vitamins, lipids, clotting-cascade]
+    aliases: [vitamin-a, vitamin-d, vitamin-e, vitamin-k]
+    sources: [hawaii-human-nutrition, ahern-biochemistry]
+  - id: metals-in-proteins
+    title: Metals at work
+    summary: Many proteins hold metal atoms. Zinc often helps to split bonds, and iron and copper pass electrons on. Without the metal, the work stops.
+    level: core
+    needs: [enzyme-helpers, haem]
+    aliases: [metalloprotein]
+    sources: [hay-mele-oxidoreductases-metal-cofactors]
+  - id: handling-iron
+    title: Iron under guard
+    summary: Free iron does harm, so proteins guard it. Transferrin carries it in the blood, and ferritin locks thousands of iron atoms in a shell.
+    level: core
+    needs: [metals-in-proteins]
+    aliases: [ferritin, transferrin]
+    sources: [ahern-biochemistry, hawaii-human-nutrition]
+  - id: vitamin-b12
+    title: The vitamin with a metal
+    summary: Vitamin B12 holds a cobalt atom. Only some bacteria and archaea can make it, so animals get it from microbes or from food.
+    level: core
+    needs: [b-vitamins, metals-in-proteins, one-carbon-units]
+    aliases: [cobalamin]
+    sources: [gibson-principles-nutritional-assessment, ahern-biochemistry]
+
+lessons:
+  - id: tools-made-from-vitamins
+    title: Tools made from vitamins
+    short: Tools from vitamins
+    goal: Why such tiny amounts matter so much, and what becomes of them.
+    teaches: [vitamins, b-vitamins]
+  - id: why-sailors-fell-ill
+    title: Why sailors fell ill
+    short: Why sailors fell ill
+    goal: What scurvy has to do with ropes, and what four other vitamins do.
+    teaches: [vitamin-c-and-collagen, fat-soluble-vitamins]
+  - id: metals-at-work
+    title: Metals at work
+    short: Metals at work
+    goal: How proteins tame iron, zinc, copper and cobalt.
+    teaches: [metals-in-proteins, handling-iron, vitamin-b12]
+
+checkpoint:
+  id: vitamins-and-metals-checkpoint
+  title: What is missing?
+  short: Checkpoint
+  goal: Find the missing vitamin or metal from what no longer works.

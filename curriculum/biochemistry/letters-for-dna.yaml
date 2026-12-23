@@ -1,0 +1,82 @@
+format: unit/1
+id: letters-for-dna
+title: Letters for DNA
+question: What do Dalmatians and people have in common?
+summary: How cells build the letters of RNA and DNA, use them again and throw away the rest.
+
+animal:
+  model: dalmatian
+  name: Dalmatian
+  story: >-
+    Almost all mammals break down leftover purines, two of the letters of DNA, to allantoin. Humans, great
+    apes and one breed of dog, the Dalmatian, are left with uric acid.
+  source: bannasch-dalmatian-uric-acid
+  where: Abstract, first two sentences
+  link: https://doi.org/10.1371/journal.pgen.1000246
+
+concepts:
+  - id: making-purines
+    title: Building a purine
+    summary: Cells build the double ring of adenine and guanine piece by piece on a ribose. The pieces come from amino acids, carbon dioxide and folate.
+    level: core
+    needs: [nucleotides, pentose-phosphate-pathway, one-carbon-units]
+    aliases: [purine-synthesis]
+    sources: [ahern-biochemistry]
+  - id: making-pyrimidines
+    title: Building a pyrimidine
+    summary: For cytosine and uracil, cells close the single ring first. Only then do they join it to a ribose.
+    level: core
+    needs: [nucleotides, pentose-phosphate-pathway]
+    aliases: [pyrimidine-synthesis]
+    sources: [ahern-biochemistry]
+  - id: ribonucleotide-reductase
+    title: From RNA letters to DNA letters
+    summary: One enzyme takes an oxygen atom off the ribose, with the help of a radical. It also keeps the four letters for DNA in balance.
+    level: core
+    needs: [nucleotides, allosteric-enzyme]
+    related: [chemistry/radical]
+    aliases: [deoxyribonucleotide]
+    sources: [ahern-biochemistry]
+  - id: making-thymine
+    title: The letter that only DNA has
+    summary: Cells make the letter T by adding one carbon from folate to a uracil letter. Without it, they can't copy their DNA.
+    level: core
+    needs: [one-carbon-units, making-pyrimidines, ribonucleotide-reductase]
+    aliases: [thymidylate-synthase, thymidine]
+    sources: [ahern-biochemistry]
+  - id: nucleotide-salvage
+    title: Recycling letters
+    summary: Cells use many bases from worn-out nucleic acids again. This costs much less energy than building new ones.
+    level: core
+    needs: [making-purines]
+    aliases: [salvage-pathway]
+    sources: [ahern-biochemistry]
+  - id: uric-acid
+    title: Uric acid
+    summary: Uric acid is left over from purines. It dissolves badly, and too much of it can form the painful crystals of gout.
+    level: core
+    needs: [making-purines]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: building-the-rings
+    title: Building the rings
+    short: Building the rings
+    goal: Two ways to build a ring, and how the letters of RNA come out of food.
+    teaches: [making-purines, making-pyrimidines]
+  - id: from-rna-to-dna-letters
+    title: Take one oxygen away
+    short: Take one oxygen away
+    goal: How one missing oxygen atom and one extra carbon turn RNA letters into DNA letters.
+    teaches: [ribonucleotide-reductase, making-thymine]
+  - id: recycling-and-waste
+    title: Recycling and waste
+    short: Recycling and waste
+    goal: What happens to old letters, and why the rest can hurt a big toe.
+    teaches: [nucleotide-salvage, uric-acid]
+
+checkpoint:
+  id: letters-for-dna-checkpoint
+  title: Keep the letters coming
+  short: Checkpoint
+  goal: Work out what a cell needs before it can copy its DNA.

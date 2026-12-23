@@ -1,0 +1,89 @@
+format: unit/1
+id: dna-and-rna-as-molecules
+title: DNA and RNA as molecules
+question: How long can DNA last?
+summary: What holds DNA together, how proteins read it, and what one more oxygen atom does to RNA.
+
+animal:
+  model: moa
+  name: Moa
+  story: >-
+    Moa were huge birds of New Zealand that died out. In 158 of their bones, researchers measured how fast
+    old DNA breaks down. For one stretch of it, half was gone after about 521 years on average.
+  source: allentoft-moa-dna-half-life
+  where: Abstract, the sentences on 158 bones and the average half-life of 521 years
+
+concepts:
+  - id: dna-backbone
+    title: A chain with a direction
+    summary: Phosphate groups link the sugars of DNA into a chain with two different ends, 5′ and 3′. The two strands run opposite ways.
+    level: core
+    needs: [nucleotides, genetics/double-helix]
+    aliases: [phosphodiester-bond, antiparallel-strands]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: base-stacking
+    title: Stacked like coins
+    summary: The flat bases of DNA lie on top of each other like coins. This stacking holds the helix together more than the pairing does.
+    level: core
+    needs: [dna-backbone, weak-bonds-together]
+    sources: [yakovchuk-base-stacking]
+  - id: dna-melting
+    title: Melting and pairing again
+    summary: Heat separates the two strands of DNA. When it cools down, matching strands can find each other again, and many methods rely on this.
+    level: core
+    needs: [base-stacking]
+    related: [genetics/pcr]
+    aliases: [hybridisation-of-dna, melting-temperature]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: shapes-of-dna
+    title: DNA in other shapes
+    summary: Most DNA is a right-handed helix called the B form. Some stretches can also wind to the left or fold into four strands.
+    level: core
+    needs: [dna-backbone, base-stacking]
+    aliases: [b-form-dna, z-dna, g-quadruplex]
+    sources: [minchin-nucleic-acids]
+  - id: reading-the-grooves
+    title: Reading without opening
+    summary: The edges of the base pairs lie open in the grooves of the helix. Many proteins read a sequence there without parting the strands.
+    level: core
+    needs: [dna-backbone, reversible-binding, side-chains]
+    related: [genetics/enhancer]
+    aliases: [major-groove, dna-binding-protein]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: rna-hydroxyl
+    title: One oxygen more
+    summary: Each sugar in RNA has a hydroxyl group that DNA lacks. It makes RNA break more easily, but also helps it to fold and react.
+    level: core
+    needs: [dna-backbone]
+    aliases: [ribose]
+    sources: [minchin-nucleic-acids]
+  - id: rna-folding
+    title: RNA folds back on itself
+    summary: A single strand of RNA can pair with itself. It forms stems and loops, and these can pack into complicated shapes.
+    level: core
+    needs: [rna-hydroxyl, base-stacking]
+    aliases: [hairpin-loop, rna-secondary-structure]
+    sources: [minchin-nucleic-acids]
+
+lessons:
+  - id: a-pile-of-coins
+    title: A pile of coins
+    short: A pile of coins
+    goal: What holds two strands together, and how to pull them apart and get them back.
+    teaches: [dna-backbone, base-stacking, dna-melting]
+  - id: reading-in-the-groove
+    title: Reading in the groove
+    short: Reading in the groove
+    goal: How a protein can read a book that stays closed.
+    teaches: [shapes-of-dna, reading-the-grooves]
+  - id: one-oxygen-more
+    title: One oxygen more
+    short: One oxygen more
+    goal: Why RNA is short-lived, and what it can do that DNA can't.
+    teaches: [rna-hydroxyl, rna-folding]
+
+checkpoint:
+  id: dna-and-rna-as-molecules-checkpoint
+  title: Read the molecule
+  short: Checkpoint
+  goal: Predict how DNA and RNA behave in heat, in water and in the grip of a protein.

@@ -1,0 +1,80 @@
+format: unit/1
+id: splitting-sugar
+title: Splitting sugar
+question: What do a sprinter and a yeast cell have in common?
+summary: Glycolysis, the road from sugar to pyruvate that almost all living things use, and what to do without oxygen.
+
+animal:
+  model: crucian-carp
+  name: Crucian carp
+  story: >-
+    Without oxygen, most animals with a backbone die within minutes. The crucian carp survives much longer,
+    because it turns its waste into alcohol, with an enzyme that works like the one in brewer's yeast.
+  source: fagernes-crucian-carp-ethanol
+  where: Abstract, first three sentences
+  link: https://doi.org/10.1038/s41598-017-07385-4
+
+concepts:
+  - id: glycolysis-spending
+    title: First spend, then split
+    summary: The first half of glycolysis spends two ATP on each glucose. Then it splits the sugar into two pieces with three carbon atoms each.
+    level: core
+    needs: [sugar-rings, metabolic-pathway, paying-with-atp]
+    aliases: [glycolysis]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: glycolysis-earning
+    title: Then earn
+    summary: The second half of glycolysis turns both pieces into pyruvate. It makes four ATP and two NADH, so that two ATP are gained in all.
+    level: core
+    needs: [glycolysis-spending, nad-and-fad]
+    aliases: [pyruvate]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: substrate-level-phosphorylation
+    title: ATP straight from a reaction
+    summary: Some enzymes pass a phosphate group directly from a molecule of the pathway to ADP. This makes ATP without oxygen and without a membrane.
+    level: core
+    needs: [glycolysis-earning, phosphate-ladder]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: fermentation
+    title: Winning back NAD
+    summary: Glycolysis uses up NAD and stops without it. When oxygen is missing, cells win NAD back by turning pyruvate into lactate, or into alcohol.
+    level: core
+    needs: [glycolysis-earning, life-without-oxygen]
+    aliases: [lactic-acid-fermentation, alcoholic-fermentation]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: control-of-glycolysis
+    title: The taps of glycolysis
+    summary: Three steps of glycolysis run only one way in a cell. The main tap is phosphofructokinase. ATP slows it down, and AMP speeds it up.
+    level: core
+    needs: [glycolysis-spending, glycolysis-earning, allosteric-enzyme, energy-charge]
+    aliases: [phosphofructokinase, hexokinase]
+    sources: [judge-metabolism]
+  - id: fructose-and-galactose
+    title: Fructose and galactose join in
+    summary: Enzymes turn fructose and galactose into molecules of glycolysis. In the liver, most fructose joins in below the main tap.
+    level: core
+    needs: [control-of-glycolysis]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: spend-split-earn
+    title: Spend, split, earn
+    short: Spend, split, earn
+    goal: Walk through glycolysis and keep the accounts.
+    teaches: [glycolysis-spending, glycolysis-earning, substrate-level-phosphorylation]
+  - id: life-under-the-ice
+    title: Life under the ice
+    short: Life under the ice
+    goal: What yeast, a sprinter and a fish under the ice do when oxygen runs out.
+    teaches: [fermentation]
+  - id: who-holds-the-tap
+    title: Who holds the tap?
+    short: Who holds the tap?
+    goal: How a cell slows its sugar road, and which sugar slips past the control.
+    teaches: [control-of-glycolysis, fructose-and-galactose]
+
+checkpoint:
+  id: splitting-sugar-checkpoint
+  title: Run, bake, hold your breath
+  short: Checkpoint
+  goal: Predict what happens to sugar in cells with and without oxygen.

@@ -1,0 +1,89 @@
+format: unit/1
+id: catching-light
+title: Catching light
+question: How does a leaf turn light into sugar?
+summary: Two machines that lift electrons with light, and a slow enzyme that builds sugar out of air.
+
+animal:
+  model: mint-sauce-worm
+  name: Mint-sauce worm
+  story: >-
+    The mint-sauce worm lives on Atlantic beaches and is green, because living algae sit in its body. It has
+    to take them up from the sea when it is young. Without them it dies.
+  source: bailly-roscoff-worm
+  where: Abstract, and the passage on how young worms take up algae
+  link: https://doi.org/10.3389/fmicb.2014.00498
+
+concepts:
+  - id: photosystems
+    title: Photosystems
+    summary: Chlorophyll and other pigments catch light and pass its energy to a special pair of chlorophylls. The pair then gives away an electron.
+    level: core
+    needs: [falling-electrons]
+    related: [cell-biology/chloroplast, biophysics/light-harvesting]
+    aliases: [reaction-centre, chlorophyll]
+    sources: [johnson-photosynthesis]
+  - id: water-splitting
+    title: Where the oxygen comes from
+    summary: A small cluster with manganese and calcium takes electrons out of water. The oxygen in the air is what remains.
+    level: core
+    needs: [photosystems]
+    aliases: [oxygen-evolving-complex]
+    sources: [johnson-photosynthesis]
+  - id: z-scheme
+    title: Two lifts for electrons
+    summary: Two photosystems work one after the other. With the energy of light, they lift electrons from water up to NADPH.
+    level: core
+    needs: [photosystems, water-splitting, nad-and-fad]
+    aliases: [linear-electron-flow]
+    sources: [johnson-photosynthesis]
+  - id: photophosphorylation
+    title: ATP from light
+    summary: On their way, the electrons help to pump protons into the thylakoids. The protons flow back through ATP synthase, much as in mitochondria.
+    level: core
+    needs: [z-scheme, atp-synthase]
+    aliases: [cyclic-electron-flow]
+    sources: [johnson-photosynthesis]
+  - id: calvin-cycle
+    title: The Calvin cycle
+    summary: The enzyme rubisco ties carbon dioxide to a sugar with five carbons. ATP and NADPH turn the product into sugar and restore the first one.
+    level: core
+    needs: [photophosphorylation, sugars]
+    aliases: [carbon-fixation, calvin-benson-cycle, rubisco]
+    sources: [johnson-photosynthesis]
+  - id: photorespiration
+    title: Rubisco's costly mistake
+    summary: Rubisco sometimes takes oxygen in place of carbon dioxide. Dealing with the useless product costs the plant energy and carbon.
+    level: core
+    needs: [calvin-cycle]
+    sources: [johnson-photosynthesis, prywes-rubisco]
+  - id: feeding-rubisco
+    title: Plants that feed rubisco
+    summary: Maize first catches carbon dioxide with another enzyme and sets it free right beside rubisco. So rubisco meets less oxygen and makes fewer mistakes.
+    level: core
+    needs: [photorespiration]
+    aliases: [c4-photosynthesis, cam-photosynthesis, carbon-concentrating-mechanism]
+    sources: [johnson-photosynthesis, prywes-rubisco]
+
+lessons:
+  - id: light-lifts-electrons
+    title: Light lifts electrons
+    short: Light lifts electrons
+    goal: How light pulls electrons out of water, and gives us the air we breathe.
+    teaches: [photosystems, water-splitting, z-scheme]
+  - id: sugar-from-air
+    title: Sugar out of air
+    short: Sugar out of air
+    goal: How a leaf turns carbon dioxide into something solid.
+    teaches: [photophosphorylation, calvin-cycle]
+  - id: slow-and-careless
+    title: The slow and careless enzyme
+    short: Slow and careless
+    goal: Why the enzyme behind nearly all our food makes mistakes, and how some plants help it.
+    teaches: [photorespiration, feeding-rubisco]
+
+checkpoint:
+  id: catching-light-checkpoint
+  title: A leaf at noon
+  short: Checkpoint
+  goal: Predict how a leaf copes with bright light, little water and warm air.

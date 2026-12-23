@@ -1,0 +1,93 @@
+format: unit/1
+id: running-the-network
+title: Running the network
+question: Who is in charge of a pathway?
+summary: How thousands of reactions run together, share control and send messages of their own.
+
+animal:
+  model: elephant-shrew
+  name: Elephant shrew
+  story: >-
+    The lens in the eye of an elephant shrew is full of a protein that is really an enzyme. It can still do
+    its chemistry. But in the lens, it also serves as building material.
+  source: graham-eta-crystallin
+  where: Abstract, first two sentences and the last one
+
+concepts:
+  - id: metabolic-flux
+    title: How fast it flows
+    summary: Flux is how much material runs through a pathway in a given time. A pool can keep its size while a lot flows through.
+    level: advanced
+    needs: [metabolic-pathway, free-energy-in-cells]
+    related: [biophysics/non-equilibrium-steady-state]
+    aliases: [steady-state]
+    sources: [moreno-sanchez-metabolic-control-analysis]
+  - id: shared-control
+    title: Nobody is the only boss
+    summary: A pathway needn't have one single bottleneck. Its enzymes share control, and the shares shift when conditions change.
+    level: advanced
+    needs: [metabolic-flux, control-of-glycolysis]
+    aliases: [metabolic-control-analysis, rate-limiting-step]
+    sources: [moreno-sanchez-metabolic-control-analysis]
+  - id: metabolons
+    title: Enzymes that work side by side
+    summary: Enzymes of one pathway can gather and pass molecules on directly. How often this happens in living cells is still being studied.
+    level: advanced
+    needs: [metabolic-flux, quaternary-structure]
+    aliases: [substrate-channelling]
+    sources: [omini-mdh-citrate-synthase-metabolon, kastritis-enzymatic-complexes]
+  - id: moonlighting-proteins
+    title: Proteins with a second job
+    summary: Some proteins have a second job besides the first. An enzyme may also bind RNA, or fill the lens of an eye.
+    level: advanced
+    needs: [jobs-of-proteins, enzyme]
+    sources: [jeffery-moonlighting-proteins]
+  - id: warburg-effect
+    title: The sugar hunger of cancer cells
+    summary: Many cancer cells turn a lot of glucose into lactate, even with enough oxygen. One likely reason is that they need building material to grow.
+    level: advanced
+    needs: [fermentation, pentose-phosphate-pathway]
+    related: [cell-biology/cancer-cell]
+    sources: [pascale-warburg-effect]
+  - id: metabolites-as-signals
+    title: Metabolism talks back
+    summary: Small molecules of metabolism also carry news. Acetyl-CoA, for example, supplies the marks on histones and so links food to genes.
+    level: advanced
+    needs: [citric-acid-cycle, protein-modification]
+    related: [genetics/histone-marks]
+    sources: [martinez-reyes-tca-cycle-metabolites]
+  - id: metabolic-models
+    title: A whole metabolism in a computer
+    summary: All known reactions of a cell can be put into one model. It predicts, for example, which genes the cell can't do without.
+    level: expert
+    needs: [metabolic-flux]
+    aliases: [genome-scale-metabolic-model, flux-balance-analysis]
+    sources: [bernstein-genome-scale-models]
+
+lessons:
+  - id: flow-and-control
+    title: Flow and control
+    short: Flow and control
+    goal: Why the largest pool says little about the flow, and why turning up one enzyme often does nothing.
+    teaches: [metabolic-flux, shared-control]
+  - id: enzymes-in-company
+    title: Enzymes in company
+    short: Enzymes in company
+    goal: Which enzymes may work hand in hand, and which have a secret second job.
+    teaches: [metabolons, moonlighting-proteins]
+  - id: metabolism-talks-back
+    title: Metabolism talks back
+    short: Metabolism talks back
+    goal: What cancer cells do with sugar, and how a small molecule can reach the genes.
+    teaches: [warburg-effect, metabolites-as-signals]
+  - id: a-cell-in-the-computer
+    title: A cell in the computer
+    short: A cell in the computer
+    goal: How to predict the life of a microbe from a list of its reactions.
+    teaches: [metabolic-models]
+
+checkpoint:
+  id: running-the-network-checkpoint
+  title: Take the controls
+  short: Checkpoint
+  goal: Predict what happens to the whole network when you change a single part.
