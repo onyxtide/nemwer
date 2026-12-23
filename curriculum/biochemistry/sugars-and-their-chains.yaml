@@ -1,0 +1,88 @@
+format: unit/1
+id: sugars-and-their-chains
+title: Sugars and their chains
+question: Why can you digest bread but not wood?
+summary: One kind of sugar, two kinds of bond, and very different results.
+
+animal:
+  model: honeypot-ant
+  name: Honeypot ant
+  story: >-
+    Some workers of the honeypot ant are living pantries. Others feed them until their bellies swell,
+    and then they hang from the roof of the nest and give the honey back when it is needed.
+  source: dong-honeypot-ant-honey
+  where: Introduction, the passage on repletes
+  link: https://doi.org/10.7717/peerj.15645
+
+concepts:
+  - id: sugar-rings
+    title: Sugars close into rings
+    summary: In water, almost all glucose molecules close into rings. The ring comes in two forms, alpha and beta, which differ in where one group points.
+    level: core
+    needs: [sugars]
+    aliases: [anomer, pyranose]
+    sources: [ahern-biochemistry]
+  - id: handed-molecules
+    title: Life is one-handed
+    summary: Many molecules of life have a mirror image that doesn't fit. Proteins are built from L-amino acids, and most sugars in cells are D-sugars.
+    level: core
+    needs: [amino-acid, sugars, chemistry/chirality]
+    related: [chemistry/enantiomer]
+    aliases: [homochirality]
+    sources: [jonsson-essential-chemistry-biochemists, stollar-protein-structure]
+  - id: glycosidic-bond
+    title: The bond between sugars
+    summary: A glycosidic bond joins two sugars by an alpha or a beta link. An enzyme that cuts one kind usually leaves the other alone.
+    level: core
+    needs: [sugar-rings, monomers-and-polymers, enzyme-pocket]
+    aliases: [disaccharide, lactose, sucrose]
+    sources: [ahern-biochemistry]
+  - id: starch-and-glycogen
+    title: Sugar stores
+    summary: Plants store glucose as starch, animals as glycogen. Many branches offer many ends, so the store can be emptied quickly.
+    level: core
+    needs: [glycosidic-bond]
+    aliases: [amylose, amylopectin]
+    sources: [ahern-biochemistry]
+  - id: cellulose-and-chitin
+    title: Sugars that build walls
+    summary: With beta links, chains of glucose lie straight and pack into tough fibres of cellulose. Chitin, in insects and fungi, works in a similar way.
+    level: core
+    needs: [glycosidic-bond, chemistry/hydrogen-bond]
+    sources: [ahern-biochemistry]
+  - id: glycoproteins
+    title: Proteins with a sugar coat
+    summary: Many proteins on the outside of cells carry chains of sugars. These help them to fold, protect them and mark the cell.
+    level: core
+    needs: [glycosidic-bond, tertiary-structure]
+    aliases: [proteoglycan, blood-group-sugars]
+    sources: [ahern-biochemistry]
+  - id: lectins
+    title: Proteins that read sugars
+    summary: Lectins are proteins that hold on to certain sugar chains. Cells use them to find each other, and some viruses use them to get in.
+    level: core
+    needs: [glycoproteins, reversible-binding]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: rings-and-mirrors
+    title: Rings and mirrors
+    short: Rings and mirrors
+    goal: What glucose really looks like in water, and why its mirror image would not feed you.
+    teaches: [sugar-rings, handed-molecules]
+  - id: bread-and-wood
+    title: Bread and wood
+    short: Bread and wood
+    goal: How the same sugar becomes food in one chain and timber in another.
+    teaches: [glycosidic-bond, starch-and-glycogen, cellulose-and-chitin]
+  - id: the-sugar-coat-of-a-cell
+    title: The sugar coat of a cell
+    short: A cell's sugar coat
+    goal: How cells wear sugars like name tags, and who reads them.
+    teaches: [glycoproteins, lectins]
+
+checkpoint:
+  id: sugars-and-their-chains-checkpoint
+  title: Sweet, starchy, woody
+  short: Checkpoint
+  goal: Predict what a sugar chain can do from the way it is linked.

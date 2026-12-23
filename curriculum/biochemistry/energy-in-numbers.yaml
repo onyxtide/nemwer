@@ -1,0 +1,94 @@
+format: unit/1
+id: energy-in-numbers
+title: Energy in numbers
+question: What makes ATP such a good currency?
+summary: Which way reactions run in a living cell, and the molecules that carry phosphate, electrons and carbon.
+
+animal:
+  model: glow-worm
+  name: Glow-worm
+  story: >-
+    The glow-worm is a beetle that makes its own light. Its enzyme luciferase, a chain of 547 amino acids,
+    needs two things for it, a substance called luciferin and ATP.
+  source: sala-newby-glow-worm-luciferase
+  where: Abstract, sentences 1, 2 and 6
+  link: https://doi.org/10.1042/bj3130761
+
+concepts:
+  - id: free-energy-in-cells
+    title: Free energy in a living cell
+    summary: The concentrations in a cell help to decide which way a reaction runs. The standard value alone doesn't tell. At equilibrium, life stops.
+    level: core
+    needs: [paying-with-atp, chemistry/gibbs-free-energy]
+    related: [biophysics/life-and-entropy]
+    aliases: [actual-free-energy]
+    sources: [ahern-biochemistry, judge-metabolism]
+  - id: why-atp-gives-energy
+    title: Why splitting ATP sets energy free
+    summary: The products are more stable than ATP, and cells keep far more ATP than equilibrium would allow. The energy isn't stored in one bond.
+    level: core
+    needs: [free-energy-in-cells]
+    sources: [ahern-biochemistry]
+  - id: phosphate-ladder
+    title: The phosphate ladder
+    summary: Some molecules pass on phosphate more readily than ATP, others less. ATP stands in between, so it can take from some and give to others.
+    level: core
+    needs: [why-atp-gives-energy]
+    aliases: [phosphoryl-transfer-potential]
+    sources: [ahern-biochemistry]
+  - id: coenzyme-a
+    title: Coenzyme A
+    summary: Coenzyme A carries acetyl and other acyl groups on a sulfur atom. This bond opens easily, so the group is ready to react.
+    level: core
+    needs: [enzyme-helpers, free-energy-in-cells]
+    aliases: [acetyl-coa, thioester]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: nad-and-fad
+    title: Carriers of electrons
+    summary: NAD and FAD take up electrons from food and pass them on. NADPH, a close relative of NADH, brings electrons for building new molecules.
+    level: core
+    needs: [enzyme-helpers, nucleotides, chemistry/oxidation-and-reduction]
+    aliases: [nadh, fadh2, nadph, electron-carriers]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: falling-electrons
+    title: The fall of the electrons
+    summary: Electrons pass from carriers that hold them loosely to carriers that hold them tightly. A larger step in potential sets more energy free.
+    level: core
+    needs: [nad-and-fad, free-energy-in-cells, chemistry/electrode-potential]
+    aliases: [reduction-potential]
+    sources: [ahern-biochemistry]
+  - id: energy-charge
+    title: AMP sounds the alarm
+    summary: Cells keep much more ATP than ADP or AMP. When ATP falls a little, AMP multiplies, and this makes it a good alarm.
+    level: core
+    needs: [atp, why-atp-gives-energy]
+    aliases: [adenylate-kinase]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: which-way-is-downhill
+    title: Which way is downhill?
+    short: Which way is downhill?
+    goal: Work out which way a reaction runs in a real cell, and why ATP is far from its resting point.
+    teaches: [free-energy-in-cells, why-atp-gives-energy]
+  - id: passing-it-on
+    title: Passing it on
+    short: Passing it on
+    goal: Why ATP sits in the middle of the ladder, and how coenzyme A holds what it carries.
+    teaches: [phosphate-ladder, coenzyme-a]
+  - id: electrons-on-the-way-down
+    title: Electrons on the way down
+    short: Electrons going down
+    goal: Follow electrons from food to oxygen, and work out what they pay.
+    teaches: [nad-and-fad, falling-electrons]
+  - id: the-low-battery-warning
+    title: The low battery warning
+    short: Low battery warning
+    goal: Why a cell watches AMP and not ATP.
+    teaches: [energy-charge]
+
+checkpoint:
+  id: energy-in-numbers-checkpoint
+  title: Do the sums of life
+  short: Checkpoint
+  goal: Use free energy, phosphate and electrons to predict what a cell can do.

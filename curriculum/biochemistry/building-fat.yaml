@@ -1,0 +1,88 @@
+format: unit/1
+id: building-fat
+title: Building fat and cholesterol
+question: How can bread turn into body fat?
+summary: How cells build fatty acids and cholesterol, send them through the blood and turn them into hormones.
+
+animal:
+  model: hooded-seal
+  name: Hooded seal
+  story: >-
+    A hooded seal drinks its mother's milk for only four days. The milk is 60 per cent fat. Every day,
+    the pup gains about seven kilograms, most of it fat for its blubber.
+  source: iverson-hooded-seal-milk
+  where: Abstract, sentences 2 and 3
+
+concepts:
+  - id: fatty-acid-synthesis
+    title: Building a fatty acid
+    summary: In animals, one large enzyme in the cytosol adds two carbons at a time until the chain usually has sixteen. NADPH supplies the electrons.
+    level: core
+    needs: [coenzyme-a, pentose-phosphate-pathway, fatty-acids]
+    aliases: [fatty-acid-synthase, palmitate]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: malonyl-coa
+    title: Build or burn, not both
+    summary: Building fat takes malonyl-CoA. This molecule also closes the carnitine shuttle, so that a cell doesn't build and burn fat at the same time.
+    level: core
+    needs: [fatty-acid-synthesis, carnitine-shuttle]
+    aliases: [acetyl-coa-carboxylase]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: essential-fatty-acids
+    title: Fats you have to eat
+    summary: Our cells can't put a double bond near the tail end of a fatty acid. So omega-3 and omega-6 fatty acids must come from food.
+    level: core
+    needs: [fatty-acid-synthesis]
+    aliases: [omega-3-fatty-acids, desaturase]
+    sources: [cockcroft-mammalian-lipids, ahern-biochemistry]
+  - id: making-fats-and-phospholipids
+    title: From one stem, two branches
+    summary: Two fatty acids on glycerol phosphate make phosphatidate. From there, a cell can go on to storage fat or to the phospholipids of its membranes.
+    level: core
+    needs: [fatty-acid-synthesis, phospholipids]
+    aliases: [phosphatidate, triacylglycerol-synthesis]
+    sources: [cockcroft-mammalian-lipids, ahern-biochemistry]
+  - id: cholesterol-synthesis
+    title: Making cholesterol
+    summary: Cells build all 27 carbons of cholesterol out of acetyl-CoA. The enzyme HMG-CoA reductase is the tap, and plenty of cholesterol turns it down.
+    level: core
+    needs: [coenzyme-a, cholesterol-in-membranes, feedback-inhibition]
+    aliases: [mevalonate-pathway, hmg-coa-reductase]
+    sources: [cockcroft-mammalian-lipids, ahern-biochemistry]
+  - id: lipoproteins
+    title: Fat travels in parcels
+    summary: Fat and cholesterol travel through the blood in particles with a coat of phospholipids and proteins. LDL brings cholesterol to cells, HDL picks it up.
+    level: core
+    needs: [phospholipids, cholesterol-in-membranes]
+    aliases: [ldl, hdl, chylomicron]
+    sources: [cockcroft-mammalian-lipids, ahern-biochemistry]
+  - id: what-cholesterol-becomes
+    title: What cholesterol becomes
+    summary: The body turns cholesterol into bile acids, which help to digest fat, and into steroid hormones such as oestrogen and cortisol.
+    level: core
+    needs: [cholesterol-synthesis]
+    aliases: [bile-acids, steroid-hormones]
+    sources: [cockcroft-mammalian-lipids, ahern-biochemistry]
+
+lessons:
+  - id: bread-becomes-fat
+    title: How bread becomes fat
+    short: How bread becomes fat
+    goal: Follow spare sugar until it is a fatty acid, and see who keeps order.
+    teaches: [fatty-acid-synthesis, malonyl-coa]
+  - id: fats-you-have-to-eat
+    title: Fats you have to eat
+    short: Fats you have to eat
+    goal: What our cells can't build, and where a finished fatty acid goes.
+    teaches: [essential-fatty-acids, making-fats-and-phospholipids]
+  - id: the-lives-of-cholesterol
+    title: The many lives of cholesterol
+    short: Lives of cholesterol
+    goal: How a molecule with a bad name is made, sent around and put to good use.
+    teaches: [cholesterol-synthesis, lipoproteins, what-cholesterol-becomes]
+
+checkpoint:
+  id: building-fat-checkpoint
+  title: Build, pack, send
+  short: Checkpoint
+  goal: Follow carbon from a meal into fat, membranes and hormones.

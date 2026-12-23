@@ -1,0 +1,91 @@
+format: unit/1
+id: oxygen-the-dangerous-friend
+title: Oxygen, the dangerous friend
+question: How can the air that keeps you alive do you harm?
+summary: What happens when electrons go astray, how cells defend themselves, and how they feel a lack of oxygen.
+
+animal:
+  model: epaulette-shark
+  name: Epaulette shark
+  story: >-
+    Where the epaulette shark lives, oxygen almost runs out again and again. Its return is dangerous for
+    most brains. In a test, mitochondria from this shark's brain made half as many harmful oxygen molecules
+    as those of a close relative.
+  source: devaux-epaulette-shark
+  where: Abstract, the sentences on repeated near anoxia and on ROS production
+  link: https://doi.org/10.1098/rsbl.2023.0344
+
+concepts:
+  - id: reactive-oxygen-species
+    title: Electrons that escape
+    summary: Some electrons leave the respiratory chain too early and jump to oxygen. This makes superoxide and other reactive molecules that can damage a cell.
+    level: advanced
+    needs: [respiratory-chain]
+    related: [biophysics/radical-damage]
+    aliases: [superoxide, hydrogen-peroxide, oxidative-stress]
+    sources: [nolfi-donegan-electron-transport-chain]
+  - id: antioxidant-enzymes
+    title: The cleaning crew
+    summary: Superoxide dismutase turns superoxide into hydrogen peroxide. Catalase then splits this into water and oxygen, and other enzymes help.
+    level: advanced
+    needs: [reactive-oxygen-species, metals-in-proteins]
+    aliases: [superoxide-dismutase, catalase]
+    sources: [nolfi-donegan-electron-transport-chain, trist-superoxide-dismutase]
+  - id: glutathione
+    title: The cell's own shield
+    summary: Glutathione is a small molecule with a sulfur group. It gives electrons to harmful molecules, and NADPH makes it ready for use again.
+    level: advanced
+    needs: [antioxidant-enzymes, pentose-phosphate-pathway]
+    sources: [benhar-thiol-switches]
+  - id: thiol-switches
+    title: Switches made of sulfur
+    summary: Hydrogen peroxide can change the sulfur atoms of some proteins. This switches them on or off, so a cell can use it as a signal.
+    level: advanced
+    needs: [glutathione, side-chains]
+    aliases: [redox-signalling, disulfide-bond]
+    sources: [benhar-thiol-switches]
+  - id: iron-sulfur-clusters
+    title: Small cages of iron and sulfur
+    summary: In many proteins, iron and sulfur atoms form small clusters that pass electrons on. Oxygen can destroy them. Cells build them with special machines.
+    level: advanced
+    needs: [metals-in-proteins, respiratory-chain]
+    aliases: [iron-sulphur-cluster]
+    sources: [ahern-biochemistry, hay-mele-oxidoreductases-metal-cofactors]
+  - id: ferroptosis
+    title: Death by rusting fat
+    summary: With the help of iron, oxygen can attack the fatty acids of membranes in a chain reaction. If nothing stops it, the cell dies.
+    level: advanced
+    needs: [glutathione, handling-iron, phospholipids]
+    related: [cell-biology/apoptosis]
+    aliases: [lipid-peroxidation]
+    sources: [li-ferroptosis-lipid-quality-control]
+  - id: oxygen-sensing
+    title: How cells feel a lack of oxygen
+    summary: With enough oxygen, enzymes mark the protein HIF for the shredder. When oxygen runs low, HIF stays and turns on genes that help.
+    level: advanced
+    needs: [ubiquitin]
+    aliases: [hypoxia-inducible-factor, hif]
+    sources: [strowitzki-hif-hydroxylases]
+
+lessons:
+  - id: when-electrons-escape
+    title: When electrons escape
+    short: When electrons escape
+    goal: Where harmful oxygen comes from, and who cleans up after it.
+    teaches: [reactive-oxygen-species, antioxidant-enzymes, glutathione]
+  - id: sulfur-and-iron
+    title: Sulfur switches, iron cages
+    short: Sulfur and iron
+    goal: How cells turn a danger into a signal, and why oxygen troubles some of their oldest tools.
+    teaches: [thiol-switches, iron-sulfur-clusters]
+  - id: too-much-or-too-little
+    title: Too much or too little
+    short: Too much or too little
+    goal: How membranes go rancid, and how a cell notices that its air is thin.
+    teaches: [ferroptosis, oxygen-sensing]
+
+checkpoint:
+  id: oxygen-the-dangerous-friend-checkpoint
+  title: Keep the balance
+  short: Checkpoint
+  goal: Find out why some cells survive a flood of oxygen and others don't.

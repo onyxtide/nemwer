@@ -1,0 +1,91 @@
+format: unit/1
+id: handling-nitrogen
+title: Handling nitrogen
+question: Where does the nitrogen in your food go?
+summary: How life gets nitrogen out of the air, hands it from molecule to molecule and gets rid of what is left.
+
+animal:
+  model: magadi-tilapia
+  name: Lake Magadi tilapia
+  story: >-
+    The water of Lake Magadi is highly alkaline. The tilapia that lives there is an unusual fish. It gets
+    rid of all its waste nitrogen as urea, and lets it out through the gills.
+  source: walsh-magadi-tilapia-urea
+  where: Abstract, first and last sentences
+
+concepts:
+  - id: nitrogen-fixation
+    title: Nitrogen from the air
+    summary: Only some bacteria and archaea can turn nitrogen gas into ammonia. Their enzyme nitrogenase spends at least 16 ATP on every molecule.
+    level: core
+    needs: [paying-with-atp, enzyme-helpers]
+    related: [biology/nitrogen-cycle, chemistry/haber-bosch-process]
+    aliases: [nitrogenase]
+    sources: [ahern-biochemistry]
+  - id: transamination
+    title: Passing nitrogen on
+    summary: Enzymes move amino groups from one carbon skeleton to another. Most of this trade goes by way of glutamate.
+    level: core
+    needs: [amino-acid, enzyme-helpers]
+    aliases: [aminotransferase, glutamate]
+    sources: [ahern-biochemistry, judge-metabolism]
+  - id: nitrogen-carriers
+    title: Safe parcels of nitrogen
+    summary: Free ammonia harms the brain. So tissues pack spare nitrogen into glutamine and alanine, and the blood carries these away.
+    level: core
+    needs: [transamination]
+    aliases: [glucose-alanine-cycle]
+    sources: [ahern-biochemistry, judge-metabolism]
+  - id: urea-cycle
+    title: The urea cycle
+    summary: In mammals, the liver spends ATP to turn ammonia into urea. Urea dissolves well, does little harm and leaves with the urine.
+    level: core
+    needs: [nitrogen-carriers, citric-acid-cycle]
+    sources: [ahern-biochemistry, judge-metabolism]
+  - id: fate-of-the-carbon-skeletons
+    title: What is left of an amino acid
+    summary: Without its nitrogen, an amino acid becomes fuel. Some can be turned into glucose, some into ketone bodies, and some into both.
+    level: core
+    needs: [transamination, gluconeogenesis, ketone-bodies]
+    aliases: [glucogenic, ketogenic]
+    sources: [ahern-biochemistry, judge-metabolism]
+  - id: essential-amino-acids
+    title: Amino acids you have to eat
+    summary: People can't make nine of the twenty amino acids and need them in their food. Plants and many microbes make all twenty.
+    level: core
+    needs: [transamination]
+    sources: [ling-amino-acid-metabolism, ahern-biochemistry]
+  - id: shikimate-pathway
+    title: Rings that animals can't build
+    summary: Plants, fungi and bacteria build the ring of the aromatic amino acids along the shikimate pathway. Animals don't have this pathway.
+    level: core
+    needs: [essential-amino-acids]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: nitrogen-from-the-air
+    title: Nitrogen from the air
+    short: Nitrogen from the air
+    goal: Why we swim in nitrogen and still depend on a few microbes.
+    teaches: [nitrogen-fixation]
+  - id: passing-nitrogen-on
+    title: Pass it on, pack it safely
+    short: Pass it on
+    goal: Follow an amino group from a muscle to the urine.
+    teaches: [transamination, nitrogen-carriers, urea-cycle]
+  - id: amino-acids-as-fuel
+    title: Amino acids as fuel
+    short: Amino acids as fuel
+    goal: Where the carbon goes once the nitrogen is gone.
+    teaches: [fate-of-the-carbon-skeletons]
+  - id: amino-acids-you-have-to-eat
+    title: Amino acids you have to eat
+    short: What you have to eat
+    goal: Why your cells can't make everything, and what plants know better.
+    teaches: [essential-amino-acids, shikimate-pathway]
+
+checkpoint:
+  id: handling-nitrogen-checkpoint
+  title: The way of the nitrogen
+  short: Checkpoint
+  goal: Follow nitrogen from the air, through a meal and out again.

@@ -1,0 +1,94 @@
+format: unit/1
+id: carrying-oxygen
+title: Carrying oxygen
+question: How does blood pick up oxygen and let it go in the right place?
+summary: Haemoglobin and myoglobin, two relatives that hold oxygen in different ways.
+
+animal:
+  model: ruppells-vulture
+  name: Rüppell's vulture
+  story: >-
+    Rüppell's vulture can fly as high as 11,300 metres, where the air is very thin. Its blood holds four
+    kinds of haemoglobin, and each of them grips oxygen with a different strength.
+  source: hiebl-ruppells-griffon-haemoglobins
+  where: Abstract, first sentence and the sentences on four haemoglobins
+
+concepts:
+  - id: reversible-binding
+    title: Holding on and letting go
+    summary: A protein and its partner meet and part all the time. The dissociation constant is the concentration at which half of the protein is occupied.
+    level: core
+    needs: [shape-and-function, chemistry/equilibrium-constant]
+    related: [biophysics/binding-curve]
+    aliases: [ligand-binding, dissociation-constant, affinity]
+    sources: [morris-protein-function]
+  - id: haem
+    title: Haem
+    summary: Haem is a flat ring of atoms with iron in its centre. In haemoglobin and myoglobin, this iron holds the oxygen.
+    level: core
+    needs: [tertiary-structure]
+    aliases: [heme]
+    sources: [ahern-biochemistry]
+  - id: myoglobin-and-haemoglobin
+    title: Two curves for oxygen
+    summary: Myoglobin holds oxygen tightly in the muscles. Haemoglobin fills up in the lungs and lets much go in the tissues, as its S-shaped curve shows.
+    level: core
+    needs: [reversible-binding, haem]
+    aliases: [oxygen-binding-curve]
+    sources: [ahern-biochemistry]
+  - id: cooperativity
+    title: Four sites that work together
+    summary: When one site of haemoglobin takes up oxygen, the others do so more easily, because the whole protein shifts towards a second shape.
+    level: core
+    needs: [myoglobin-and-haemoglobin, quaternary-structure]
+    related: [biophysics/cooperative-binding]
+    aliases: [t-and-r-state]
+    sources: [ahern-biochemistry]
+  - id: bohr-effect
+    title: The Bohr effect
+    summary: Acid and carbon dioxide make haemoglobin let go of oxygen. Hard-working tissue makes both, and so it gets more oxygen.
+    level: core
+    needs: [cooperativity, blood-buffer]
+    sources: [ahern-biochemistry]
+  - id: tuning-haemoglobin
+    title: Fine tuning with BPG
+    summary: BPG, a small molecule in red blood cells, loosens haemoglobin's grip. An unborn child's haemoglobin feels it less, and so takes oxygen from the mother's.
+    level: core
+    needs: [cooperativity]
+    aliases: [bisphosphoglycerate, fetal-haemoglobin]
+    sources: [ahern-biochemistry]
+  - id: sickle-cell-haemoglobin
+    title: One amino acid and a bent cell
+    summary: In sickle cell disease, one amino acid in haemoglobin is exchanged. Without oxygen, the molecules stick together in fibres that bend the red blood cell.
+    level: core
+    needs: [side-chains, quaternary-structure, myoglobin-and-haemoglobin]
+    related: [genetics/mutation]
+    sources: [stollar-protein-structure, barr-biochemical-basis-disease]
+
+lessons:
+  - id: a-grip-that-lets-go
+    title: A grip that can let go
+    short: A grip that lets go
+    goal: How to read a binding curve, and why muscles and blood need different ones.
+    teaches: [reversible-binding, haem, myoglobin-and-haemoglobin]
+  - id: four-that-pull-together
+    title: Four that pull together
+    short: Four pull together
+    goal: How four sites in one protein tell each other what they hold.
+    teaches: [cooperativity]
+  - id: oxygen-where-it-is-needed
+    title: Oxygen where it is needed
+    short: Where oxygen is needed
+    goal: How acid, carbon dioxide and one small molecule tell blood where to unload.
+    teaches: [bohr-effect, tuning-haemoglobin]
+  - id: one-amino-acid
+    title: What one amino acid can do
+    short: One amino acid
+    goal: Follow a single change from the gene to the shape of a blood cell.
+    teaches: [sickle-cell-haemoglobin]
+
+checkpoint:
+  id: carrying-oxygen-checkpoint
+  title: From the lungs to the toes
+  short: Checkpoint
+  goal: Follow oxygen through the body, up a mountain and into an unborn child.

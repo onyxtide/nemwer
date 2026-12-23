@@ -1,0 +1,83 @@
+format: unit/1
+id: what-amino-acids-become
+title: What amino acids become
+question: Why does a bruise change its colour?
+summary: Blood pigment, messengers and quick energy, all built from amino acids.
+
+animal:
+  model: green-blooded-skink
+  name: Green-blooded skink
+  story: >-
+    Some skinks in New Guinea have bright green blood. It is full of biliverdin, a waste product of red
+    blood pigment. In other animals with a backbone, so much waste pigment would cause jaundice.
+  source: rodriguez-green-blooded-lizards
+  where: Abstract, first three sentences
+  link: https://doi.org/10.1126/sciadv.aao5017
+
+concepts:
+  - id: making-haem
+    title: Making haem
+    summary: Our cells build the ring of haem from glycine and a molecule of the citric acid cycle. The iron goes in at the very end.
+    level: core
+    needs: [haem, citric-acid-cycle, amino-acid]
+    aliases: [porphyrin]
+    sources: [ahern-biochemistry]
+  - id: haem-breakdown
+    title: The colours of a bruise
+    summary: The body cuts old haem open into green biliverdin and turns this into yellow bilirubin. The liver sends bilirubin out with the bile.
+    level: core
+    needs: [haem]
+    aliases: [bilirubin, biliverdin]
+    sources: [ahern-biochemistry]
+  - id: amine-messengers
+    title: Messengers from amino acids
+    summary: Adrenaline and dopamine come from tyrosine, serotonin from tryptophan and histamine from histidine. All of them lose carbon dioxide on the way.
+    level: core
+    needs: [amino-acid]
+    related: [neuroscience/neurotransmitter]
+    aliases: [biogenic-amines, catecholamines]
+    sources: [ahern-biochemistry]
+  - id: nitric-oxide
+    title: A gas as a message
+    summary: An enzyme makes the gas nitric oxide from arginine. It slips into neighbouring cells and tells blood vessels to widen.
+    level: core
+    needs: [amino-acid]
+    sources: [ahern-biochemistry]
+  - id: creatine
+    title: A quick reserve
+    summary: Muscles store creatine phosphate, built from amino acids. It hands its phosphate to ADP at once and covers the first seconds of hard work.
+    level: core
+    needs: [phosphate-ladder, amino-acid]
+    aliases: [phosphocreatine]
+    sources: [ahern-biochemistry]
+  - id: one-carbon-units
+    title: Carriers of single carbons
+    summary: Folate and S-adenosylmethionine carry groups with one carbon atom. Cells use them to build nucleotides and to mark DNA and proteins.
+    level: core
+    needs: [enzyme-helpers, amino-acid]
+    related: [genetics/dna-methylation]
+    aliases: [folate, s-adenosylmethionine]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: colours-of-a-bruise
+    title: The colours of a bruise
+    short: Colours of a bruise
+    goal: Follow the red of the blood until it is green, yellow and gone.
+    teaches: [making-haem, haem-breakdown]
+  - id: messages-made-from-food
+    title: Messages made from food
+    short: Messages from food
+    goal: How a few small changes turn an amino acid into a message.
+    teaches: [amine-messengers, nitric-oxide]
+  - id: small-things-on-loan
+    title: Small things on loan
+    short: Small things on loan
+    goal: Who lends out phosphate for a sprint, and who lends single carbon atoms.
+    teaches: [creatine, one-carbon-units]
+
+checkpoint:
+  id: what-amino-acids-become-checkpoint
+  title: One supply, many products
+  short: Checkpoint
+  goal: Trace pigments, messengers and reserves back to the amino acids they come from.
