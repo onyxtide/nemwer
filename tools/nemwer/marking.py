@@ -37,6 +37,12 @@ def ranges(exercise: schema.FormulaExercise) -> dict[str, tuple[float, float]]:
     return {name: (symbol.from_, symbol.to) for name, symbol in exercise.symbols.items()}
 
 
+def settings(control: schema.Control) -> list[float]:
+    """Every place where a control can stand."""
+    count = int((control.to - control.from_) / control.step + 1e-6) + 1
+    return [control.from_ + n * control.step for n in range(count)]
+
+
 def explore_values(exercise: schema.Explore, controls: dict[str, float]) -> dict[str, float | None]:
     """The controls together with everything that is worked out from them."""
     known: dict[str, float | None] = dict(controls)

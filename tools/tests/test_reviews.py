@@ -135,20 +135,54 @@ def test_the_question_sheet_shows_the_whole_analogy(small):
     assert "Where the picture stops working: A slide ends" in page
 
 
+CLOCK = {
+    "type": "explore",
+    "ask": "Move the clock until the stone has fallen 45 metres.",
+    "controls": [{"id": "t", "label": "Time", "unit": "s", "from": 0, "to": 5, "step": 0.5, "start": 1}],
+    "values": {"d": "10*t^2/2"},
+    "graph": {
+        "alt": "The distance grows faster and faster.",
+        "x": {"label": "Seconds", "from": 0, "to": 5},
+        "y": {"label": "Metres", "from": 0, "to": 125},
+        "curves": [{"label": "Stone", "y": "10*x^2/2"}, {"label": "Now", "y": "d"}],
+        "points": [{"x": "t", "y": "d"}],
+    },
+    "readouts": [{"label": "Distance", "value": "d", "unit": "m"}, {"label": "Of the way", "value": "d/125", "as": "percent"}],
+    "goal": "abs(d - 45) < 1",
+    "solution": {"t": 3},
+    "right": "Three seconds.",
+    "otherwise": "Watch the distance.",
+}
+
+
+def test_the_question_sheet_shows_what_a_learner_can_read_off(small):
+    """A formula could be the answer to a later exercise, so the sheet has the numbers that appear on the screen."""
+    small.step("how-far")["exercise"] = CLOCK
+    step = sheet(repo(small), REF, "questions").split("## how-far")[1].split("\n## ")[0]
+    assert "- 0 s: Distance 0 m, Of the way 0%\n- 0.5 s: Distance 1.25 m, Of the way 1%\n" in step
+    assert "- 3 s: Distance 45 m, Of the way 36%\n" in step
+    assert "Stone: 0 at 0, 1.25 at 0.5, 5 at 1, " in step and "Now: it moves with the controls" in step
+    assert "t^2" not in step and "x^2" not in step
+
+
 def test_the_question_sheet_says_which_formulas_a_learner_does_not_see(small):
-    small.step("how-far")["exercise"] = {
-        "type": "explore",
-        "ask": "Move the clock until the stone has fallen 45 metres.",
-        "controls": [{"id": "t", "label": "Time", "unit": "s", "from": 0, "to": 5, "step": 0.5, "start": 1}],
-        "values": {"d": "10*t^2/2"},
-        "readouts": [{"label": "Distance", "value": "d", "unit": "m"}],
-        "goal": "abs(d - 45) < 1",
-        "solution": {"t": 3},
-        "right": "Three seconds.",
-        "otherwise": "Watch the distance.",
-    }
+    """Two controls have too many positions to list them all."""
+    gravity = {"id": "g", "label": "Gravity", "from": 2, "to": 10, "step": 2, "start": 2}
+    controls = [*CLOCK["controls"], gravity]
+    small.step("how-far")["exercise"] = {**CLOCK, "controls": controls, "values": {"d": "g*t^2/2"}, "solution": {"t": 3, "g": 10}}
     page = sheet(repo(small), REF, "questions")
-    assert "Only for you, because learners see just the results: d = 10*t^2/2" in page
+    assert "Only for you, because learners see just the results: d = g*t^2/2" in page
+    assert "It shows Distance: d; Of the way: d/125 (as a percentage)." in page
+
+
+def test_the_sheets_show_the_points_of_a_graph(small):
+    """In a graph of data they are the picture, and the words under it rest on them."""
+    points = [{"x": "1", "y": "5"}, {"x": "2", "y": "20", "label": "In water"}]
+    stone = CLOCK["graph"]["curves"][:1]
+    small.step("look-down")["visual"] = {**CLOCK["graph"], "type": "graph", "curves": stone, "points": points, "caption": "It speeds up.[@fall]"}
+    questions, sources = (sheet(repo(small), REF, kind) for kind in ("questions", "sources"))
+    assert "Points: (1, 5), In water (2, 20)." in questions and "x^2" not in questions
+    assert "Curves: Stone: y = 10*x^2/2. Points: (1, 5), In water (2, 20).\n  > It speeds up. **(here)**" in sources
 
 
 def test_the_question_sheet_shows_the_words_under_a_picture(small):

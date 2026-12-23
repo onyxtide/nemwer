@@ -368,10 +368,7 @@ def _reaches(control: schema.Control, value: float) -> bool:
 
 
 def _share_that_works(exercise: schema.Explore) -> float:
-    positions = []
-    for control in exercise.controls:
-        count = int((control.to - control.from_) / control.step + 1e-6) + 1
-        positions.append([control.from_ + n * control.step for n in range(count)])
+    positions = [marking.settings(control) for control in exercise.controls]
     total = 1
     for places in positions:
         total *= len(places)
