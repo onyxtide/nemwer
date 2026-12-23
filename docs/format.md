@@ -240,6 +240,8 @@ visual:
 
 `highlight` names parts and `animation` a movement from the [description of the model](#3d-models). `uv run nemwer find 3D cat` searches the models that exist.
 
+Some learners never open the model and see only its still picture. When something moves, let the caption say what happens.
+
 ### Sources of a lesson
 
 `evidence` holds what a source says, in your own words, at a place that somebody else can find. A text cites it with `[@water-rises]`.
