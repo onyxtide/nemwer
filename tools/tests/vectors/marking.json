@@ -1,5 +1,5 @@
 {
-  "about": "Shared by the Python checks and the JavaScript runtime: which answers are right, and what the learner reads. `say` lists the first words of each text.",
+  "about": "Shared by the Python checks and the JavaScript runtime: which answers are right, what the learner reads, and which other concepts a wrong answer belongs to. `say` lists the first words of each text.",
   "exercises": [
     {
       "name": "choice, one option",
@@ -8,12 +8,13 @@
         "options": [
           {"text": "A", "say": "Not this."},
           {"text": "B", "correct": true, "say": "Yes, this."},
-          {"text": "C", "say": "Nor this."}
+          {"text": "C", "say": "Nor this.", "mixes_up": "speed"}
         ]
       },
       "cases": [
-        {"answer": [1], "right": true, "say": ["Yes, this."]},
-        {"answer": [2], "right": false, "say": ["Nor this."]},
+        {"answer": [1], "right": true, "say": ["Yes, this."], "mixes_up": []},
+        {"answer": [2], "right": false, "say": ["Nor this."], "mixes_up": ["physics/speed"]},
+        {"answer": [0], "right": false, "say": ["Not this."], "mixes_up": []},
         {"answer": [], "right": false, "say": []},
         {"answer": [7], "right": false, "say": []}
       ]
@@ -40,25 +41,25 @@
         "type": "predict", "ask": "What happens?", "change": "It gets hotter.",
         "items": [
           {"text": "Speed", "goes": "up", "say": "Faster."},
-          {"text": "Mass", "goes": "same", "say": "The same."}
+          {"text": "Mass", "goes": "same", "say": "The same.", "mixes_up": "biology/cell"}
         ]
       },
       "cases": [
-        {"answer": ["up", "same"], "right": true, "parts": [true, true], "say": ["Faster.", "The same."]},
-        {"answer": ["up", "down"], "right": false, "parts": [true, false], "say": ["Faster.", "The same."]}
+        {"answer": ["up", "same"], "right": true, "parts": [true, true], "say": ["Faster.", "The same."], "mixes_up": []},
+        {"answer": ["up", "down"], "right": false, "parts": [true, false], "say": ["Faster.", "The same."], "mixes_up": ["biology/cell"]}
       ]
     },
     {
       "name": "number",
       "exercise": {
         "type": "number", "ask": "How far?", "answer": 19.6, "unit": "m", "tolerance": "1%", "check": "9.8*2",
-        "right": "Good.", "wrong": [{"answer": 39.2, "say": "The half is missing."}], "otherwise": "Square the time."
+        "right": "Good.", "wrong": [{"answer": 39.2, "say": "The half is missing.", "mixes_up": "speed"}], "otherwise": "Square the time."
       },
       "cases": [
         {"answer": 19.6, "right": true, "say": ["Good."]},
         {"answer": 19.796, "right": true, "say": ["Good."]},
-        {"answer": 19.8, "right": false, "say": ["Square the time."]},
-        {"answer": 39.3, "right": false, "say": ["The half is missing."]},
+        {"answer": 19.8, "right": false, "say": ["Square the time."], "mixes_up": []},
+        {"answer": 39.3, "right": false, "say": ["The half is missing."], "mixes_up": ["physics/speed"]},
         {"answer": "many", "right": false, "say": ["Square the time."]}
       ]
     },
@@ -67,15 +68,15 @@
       "exercise": {
         "type": "formula", "ask": "Write it.", "answer": "2^(-t)", "check": "exp(-ln(2)*t)",
         "symbols": {"t": {"means": "hours", "from": 0, "to": 10}},
-        "right": "Good.", "wrong": [{"answer": "2^t", "say": "It grows."}], "otherwise": "Try one hour."
+        "right": "Good.", "wrong": [{"answer": "2^t", "say": "It grows.", "mixes_up": "speed"}], "otherwise": "Try one hour."
       },
       "cases": [
         {"answer": "0.5^t", "right": true, "say": ["Good."]},
         {"answer": "1/2^t", "right": true, "say": ["Good."]},
         {"answer": "2^t", "right": false, "say": ["It grows."]},
-        {"answer": "4^(t/2)", "right": false, "say": ["It grows."]},
+        {"answer": "4^(t/2)", "right": false, "say": ["It grows."], "mixes_up": ["physics/speed"]},
         {"answer": "2^(-x)", "right": false, "say": ["Try one hour."]},
-        {"answer": "2^(", "right": false, "say": ["Try one hour."]},
+        {"answer": "2^(", "right": false, "say": ["Try one hour."], "mixes_up": []},
         {"answer": "1 - t/2", "right": false, "say": ["Try one hour."]}
       ]
     },
@@ -83,11 +84,12 @@
       "name": "fill",
       "exercise": {
         "type": "fill", "ask": "Complete it.", "text": "It is [[one]] or [[two]].", "extra": ["three", "four"],
-        "right": "Good.", "wrong": [{"tile": "three", "say": "Not three."}], "otherwise": "Read it again."
+        "right": "Good.", "wrong": [{"tile": "three", "say": "Not three.", "mixes_up": "speed"}, {"tile": "four", "say": "Not four.", "mixes_up": "speed"}], "otherwise": "Read it again."
       },
       "cases": [
         {"answer": ["one", "two"], "right": true, "parts": [true, true], "say": ["Good."]},
-        {"answer": ["one", "three"], "right": false, "parts": [true, false], "say": ["Not three."]},
+        {"answer": ["one", "three"], "right": false, "parts": [true, false], "say": ["Not three."], "mixes_up": ["physics/speed"]},
+        {"answer": ["four", "three"], "right": false, "parts": [false, false], "say": ["Not three.", "Not four."], "mixes_up": ["physics/speed"]},
         {"answer": ["two", "one"], "right": false, "parts": [false, false], "say": ["Read it again."]}
       ]
     },
@@ -96,7 +98,7 @@
       "exercise": {"type": "order", "ask": "Sort them.", "items": ["a", "b", "c"], "right": "Good.", "otherwise": "Start with a."},
       "cases": [
         {"answer": [0, 1, 2], "right": true, "parts": [true, true, true], "say": ["Good."]},
-        {"answer": [0, 2, 1], "right": false, "parts": [true, false, false], "say": ["Start with a."]}
+        {"answer": [0, 2, 1], "right": false, "parts": [true, false, false], "say": ["Start with a."], "mixes_up": []}
       ]
     },
     {
@@ -105,12 +107,12 @@
         "type": "sort", "ask": "Where does each belong?",
         "groups": [
           {"name": "Push", "items": [{"text": "Wind", "say": "Wind pushes."}]},
-          {"name": "Pull", "items": [{"text": "Rope", "say": "A rope pulls."}, {"text": "Gravity", "say": "Gravity pulls."}]}
+          {"name": "Pull", "items": [{"text": "Rope", "say": "A rope pulls.", "mixes_up": "speed"}, {"text": "Gravity", "say": "Gravity pulls."}]}
         ]
       },
       "cases": [
-        {"answer": [["Wind"], ["Gravity", "Rope"]], "right": true, "parts": [true, true, true], "say": ["Wind pushes.", "A rope pulls.", "Gravity pulls."]},
-        {"answer": [["Wind", "Rope"], ["Gravity"]], "right": false, "parts": [true, false, true], "say": ["Wind pushes.", "A rope pulls.", "Gravity pulls."]}
+        {"answer": [["Wind"], ["Gravity", "Rope"]], "right": true, "parts": [true, true, true], "say": ["Wind pushes.", "A rope pulls.", "Gravity pulls."], "mixes_up": []},
+        {"answer": [["Wind", "Rope"], ["Gravity"]], "right": false, "parts": [true, false, true], "say": ["Wind pushes.", "A rope pulls.", "Gravity pulls."], "mixes_up": ["physics/speed"]}
       ]
     },
     {
@@ -129,12 +131,12 @@
       "name": "spot, a line",
       "exercise": {
         "type": "spot", "ask": "Which line is wrong?",
-        "lines": [{"text": "One", "say": "This holds."}, {"text": "Two", "correct": true, "say": "Yes, here."}]
+        "lines": [{"text": "One", "say": "This holds.", "mixes_up": "speed"}, {"text": "Two", "correct": true, "say": "Yes, here."}]
       },
       "cases": [
         {"answer": 1, "right": true, "say": ["Yes, here."]},
-        {"answer": 0, "right": false, "say": ["This holds."]},
-        {"answer": -1, "right": false, "say": []}
+        {"answer": 0, "right": false, "say": ["This holds."], "mixes_up": ["physics/speed"]},
+        {"answer": -1, "right": false, "say": [], "mixes_up": []}
       ]
     },
     {

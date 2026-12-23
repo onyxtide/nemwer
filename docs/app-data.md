@@ -22,7 +22,7 @@ Addresses of files inside the JSON start at the folder of `index.json`.
 
 - `subjects`: each with `id`, `title`, `area`, `line` and its `units`. A unit has `id`, `title`, `question`, `summary`, `lessons`, and often a `checkpoint` with its `reward`, the id of a 3D model.
 - Each lesson and checkpoint has `id`, `title`, `short`, `goal`, `level`, `state`, `teaches` and `needs`, and `minutes` once it can be played. Only a lesson whose `state` is `ready` has a file, unless the build was made with `--drafts`. All others are still being written, and the app can show them as coming later.
-- `concepts`: each with `title`, `summary`, `level`, `needs` and `related`. Together they are the map that connects all subjects.
+- `concepts`: each with `title`, `summary`, `level`, `needs` and `related`. Together they are the map that connects all subjects. `aliases` holds the ids that a concept had before.
 - `models`: each with `title`, `alt`, `file`, `poster`, `parts`, `animations`, `made_by` and `licence`.
 
 Ids are `subject/lesson` and `subject/concept`. They never change, so progress can be stored under them.
@@ -81,13 +81,14 @@ Shuffle options, tiles, items and names before you show them, unless `keep_order
 
 ```js
 import { mark } from "./mark.js";
-mark(step.exercise, answer); // { right, say, parts, missing }
+mark(step.exercise, answer); // { right, say, parts, missing, mixes_up }
 ```
 
 - `right`: whether the whole answer is right.
 - `say`: the texts to show. For `predict` and `sort` there is one for each item, to be shown next to it.
 - `parts`: which parts are right, for exercises that have several.
 - `missing`: with `pick: many`, that nothing is wrong yet but something is still missing.
+- `mixes_up`: a list of other concepts that this answer really belongs to, such as `["physics/weight"]`. It is empty when the answer is right or only a slip.
 
 | Type | An answer looks like | |
 | --- | --- | --- |

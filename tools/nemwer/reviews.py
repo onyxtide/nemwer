@@ -31,7 +31,7 @@ KINDS = ("questions", "sources", "reading")
 # the reading review of everything that is not a step: title, outcomes, words, recap and cards
 REST = "lesson"
 
-_FEEDBACK = {"say", "right", "otherwise", "wrong", "hints", "about"}
+_FEEDBACK = {"say", "right", "otherwise", "wrong", "hints", "about", "mixes_up"}
 _FOR_AUTHORS = {"check", "given", "from"}
 
 

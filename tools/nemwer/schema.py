@@ -154,11 +154,14 @@ class Exercise(Part):
     hints: list[Words] = Field([], max_length=2)
 
 
+# `say` is what the app says to one answer. When that answer shows that somebody takes one idea for another,
+# `mixes_up` names the other one.
 class Option(Part):
     text: Words | None = None
     picture: Picture | None = None
     correct: bool = False
     say: Words
+    mixes_up: ConceptRef | None = None
     check: Formula | None = None
     TEXTS = {"text": ITEM, "say": SAY}
 
@@ -180,6 +183,7 @@ class PredictItem(Part):
     text: Words
     goes: Literal["up", "same", "down"]
     say: Words
+    mixes_up: ConceptRef | None = None
     check: BeforeAfter | None = None
     TEXTS = {"text": ITEM, "say": SAY}
 
@@ -194,6 +198,7 @@ class Predict(Exercise):
 class WrongNumber(Part):
     answer: float
     say: Words
+    mixes_up: ConceptRef | None = None
     TEXTS = {"say": SAY}
 
 
@@ -221,6 +226,7 @@ class Symbol(Part):
 class WrongFormula(Part):
     answer: Formula
     say: Words
+    mixes_up: ConceptRef | None = None
     TEXTS = {"say": SAY}
 
 
@@ -238,6 +244,7 @@ class FormulaExercise(Exercise):
 class WrongTile(Part):
     tile: Words
     say: Words
+    mixes_up: ConceptRef | None = None
     TEXTS = {"say": SAY}
 
 
@@ -275,6 +282,7 @@ class Order(Exercise):
 class SortItem(Part):
     text: Words
     say: Words
+    mixes_up: ConceptRef | None = None
     TEXTS = {"text": ITEM, "say": SAY}
 
 
@@ -311,6 +319,7 @@ class SpotLine(Part):
     text: Words
     correct: bool = False
     say: Words
+    mixes_up: ConceptRef | None = None
     check: Formula | None = None
     TEXTS = {"text": ITEM, "say": SAY}
 
@@ -320,6 +329,7 @@ class SpotPlace(Part):
     find: Words
     correct: bool = False
     say: Words
+    mixes_up: ConceptRef | None = None
     TEXTS = {"find": FIND, "say": SAY}
 
 
@@ -608,7 +618,21 @@ class Source(BaseModel):
     notes: str | None = None
 
 
-# --- walking through the words of a file ----------------------------------------------------------
+# --- walking through a file -----------------------------------------------------------------------
+
+
+def parts(part: Part, where: tuple[str | int, ...] = ()) -> Iterator[tuple[tuple[str | int, ...], Part]]:
+    """This part of a file and every part inside it, each after the way to it."""
+    yield where, part
+    for name, info in type(part).model_fields.items():
+        value = getattr(part, name)
+        here = (*where, info.alias or name)
+        if isinstance(value, Part):
+            yield from parts(value, here)
+        elif isinstance(value, list | dict):
+            for key, item in value.items() if isinstance(value, dict) else enumerate(value):
+                if isinstance(item, Part):
+                    yield from parts(item, (*here, key))
 
 
 @dataclass(frozen=True)

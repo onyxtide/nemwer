@@ -88,6 +88,8 @@ class _Lesson:
             value = getattr(part, name)
             if name in without or value is None or value == []:
                 continue
+            if name == "mixes_up":
+                value = self.concept(value)
             rule = part.TEXTS.get(name)
             out[info.alias or name] = self._value(value, bool(rule and rule.marks), count)
         return out
@@ -104,6 +106,11 @@ class _Lesson:
         if isinstance(value, str) and is_text:
             return self.blocks(value, count=count)
         return value
+
+    def concept(self, name: str) -> str:
+        """The full name that a concept has today, such as physics/speed."""
+        ref = full(name, self.subject)
+        return aliases(concepts(self.repo)).get(ref, ref)
 
     # --- pictures and exercises ---
 
@@ -284,6 +291,12 @@ def index_json(repo: Repo, states: dict[str, str]) -> dict:
     """Everything the app shows before a lesson is opened."""
     places = concepts(repo)
     names = aliases(places)
+
+    def today(others: list[str], ref: str) -> list[str]:
+        """These concepts by the full names that they have today."""
+        found = (full(other, ref.split("/")[0]) for other in others)
+        return [names.get(other, other) for other in found]
+
     subjects = []
     for subject in repo.subjects.values():
         units = []
@@ -305,8 +318,9 @@ def index_json(repo: Repo, states: dict[str, str]) -> dict:
                 "title": place.concept.title,
                 "summary": place.concept.summary,
                 "level": place.concept.level,
-                "needs": [names.get(full(other, ref.split("/")[0]), full(other, ref.split("/")[0])) for other in place.concept.needs],
-                "related": [names.get(full(other, ref.split("/")[0]), full(other, ref.split("/")[0])) for other in place.concept.related],
+                "needs": today(place.concept.needs, ref),
+                "related": today(place.concept.related, ref),
+                "aliases": [full(other, ref.split("/")[0]) for other in place.concept.aliases],
             }
             for ref, place in places.items()
         },

@@ -122,6 +122,45 @@ def test_a_lesson_on_one_concept_does_not_have_to_repeat_it(small):
     assert small.rules() == []
 
 
+def test_a_wrong_answer_can_name_the_concept_it_really_belongs_to(small):
+    small.exercise("which-first")["options"][1]["mixes_up"] = "speed"
+    small.exercise("how-far")["wrong"][0]["mixes_up"] = "physics/speed"
+    assert small.rules() == []
+
+
+def test_a_mix_up_with_a_concept_that_nobody_knows(small):
+    small.exercise("which-first")["options"][1]["mixes_up"] = "sped"
+    problem = only(small.problems("error"))
+    assert problem.rule == "map/unknown-concept"
+    assert "Did you mean “speed”?" in problem.message
+    line = (small.lesson_dir / "lesson.yaml").read_text().splitlines()[problem.line - 1]
+    assert "mixes_up: sped" in line
+
+
+def test_a_mix_up_with_a_concept_that_another_map_does_not_have_yet(small):
+    small.exercise("how-far")["wrong"][0]["mixes_up"] = "biology/cell"
+    assert small.rules("error") == []
+    assert small.rules("warning") == ["map/waiting"]
+
+
+def test_a_mix_up_needs_two_different_concepts(small):
+    small.exercise("how-far")["wrong"][0]["mixes_up"] = "free-fall"
+    problem = only(small.problems("error"))
+    assert problem.rule == "lesson/mixes-up"
+    assert "“free-fall”" in problem.message
+
+
+def test_a_mix_up_in_a_lesson_on_one_concept(small):
+    on_one_concept(small)
+    small.exercise("how-far")["wrong"][0]["mixes_up"] = "free-fall"
+    assert small.rules() == ["lesson/mixes-up"]
+
+
+def test_the_right_answer_mixes_nothing_up(small):
+    small.exercise("which-first")["options"][0]["mixes_up"] = "speed"
+    assert small.rules() == ["lesson/mixes-up"]
+
+
 def on_one_concept(small) -> None:
     small.unit["lessons"][0]["teaches"] = ["free-fall"]
     for step in small.lesson["steps"]:
