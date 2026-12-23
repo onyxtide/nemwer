@@ -315,10 +315,13 @@ Draw your own in SVG. They are small, sharp on every screen, and their parts can
 | `wash` | `#E3EEFA` | `#14264A` | soft areas |
 | `blue` | `#2F7FD6` | `#4F9AE8` | the main thing |
 | `gold` | `#E0A02C` | `#E9B44C` | the second thing, light, energy |
-| `on-gold` | `#0B1730` | `#0B1730` | text and lines on gold |
+| `white` | `#FFFFFF` | `#F7F3EA` | only what is really white, such as snow, bone or a white mouse |
+| `on-gold` | `#0B1730` | `#0B1730` | text and lines on gold and on white |
 | `ember` | `#C2452D` | `#E0664C` | heat, danger, the thing to notice |
 | `leaf` | `#0F8A73` | `#2BA58C` | living things |
 | `violet` | `#7656C9` | `#9C80E6` | anything else |
+
+`white` stays light in both modes, and `on-gold` stays dark. So give a white thing an outline in `on-gold`. In light mode the line shows it, and in dark mode the filling does.
 
 Never let a colour carry the meaning alone. Add a label, a pattern or a shape.
 
@@ -374,3 +377,4 @@ made_with: Blender
 - `poster.webp` is upright here, 1000 × 1250, and shows the polished animal.
 - `alive.webp` shows the living animal, also 1000 × 1250 with a transparent background and at most 300 kB. Both pictures and the model share one camera and one place to stand, so that the living animal appears exactly where the stone was.
 - `alive-turn.webp` is optional and lets the living animal turn. It holds 24 views on one transparent sheet, six across and four down, at most 1 MB.
+- `stages.webp` is optional and shows how far the stone is polished, so that a list or a map needs no 3D file. It holds small pictures of 400 × 500 on one transparent sheet, six in a row, at most 500 kB. The first is the raw stone, and each of the others has one part more polished, in the order of `polish`.
