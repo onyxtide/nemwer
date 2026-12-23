@@ -1,6 +1,6 @@
 # The data for the app and the website
 
-`uv run nemwer build` turns the finished lessons into plain JSON. The apps for iOS and Android and the website all read the same files, and never the YAML. Nothing is left for them to look up or to work out: texts are split into pieces, formulas are drawn and spelled out, sources are numbered.
+`uv run nemwer build` turns the finished lessons into plain JSON. The Android app and the website read the same files, and never the YAML. Nothing is left for them to look up or to work out: texts are split into pieces, formulas are drawn and spelled out, sources are numbered.
 
 ```sh
 uv run nemwer build                     # finished lessons only, into build/app
