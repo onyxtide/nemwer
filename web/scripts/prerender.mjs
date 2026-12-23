@@ -52,7 +52,7 @@ function policy() {
   const inside = [...template.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`);
   const rules = {
     'default-src': "'self'",
-    'script-src': ["'self'", ...inside].join(' '),
+    'script-src': ["'self'", "'wasm-unsafe-eval'", ...inside].join(' '),
     'style-src': "'self' 'unsafe-inline'",
     'img-src': "'self' data: blob:",
     'connect-src': "'self' blob: data:",

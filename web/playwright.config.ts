@@ -1,9 +1,10 @@
 import { existsSync } from 'node:fs';
-import { defineConfig, devices } from '@playwright/test';
+import { chromium, defineConfig, devices } from '@playwright/test';
 
 // A browser that is on the machine already saves a download of 150 MB.
-const HERE = '/opt/pw-browsers/chromium';
-const launchOptions = existsSync(HERE) ? { executablePath: HERE } : {};
+const BROWSERS = [process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, '/opt/pw-browsers/chromium', chromium.executablePath(), '/usr/bin/google-chrome', '/usr/bin/chromium'];
+const found = BROWSERS.find((path) => path && existsSync(path));
+const launchOptions = found && found !== chromium.executablePath() ? { executablePath: found } : {};
 
 /** The pages as they are built, on a computer and on a phone. Run `npm run build` first. */
 export default defineConfig({

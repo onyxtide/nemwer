@@ -49,6 +49,21 @@
   color: var(--nw-ink);
   font-size: 1rem;
   text-decoration: none;
+  white-space: nowrap;
+}
+@media (min-width: 760px) and (max-width: 899px) {
+  .header-row {
+    gap: 10px;
+  }
+  .header-menu a {
+    padding: 0 11px;
+    font-size: 1rem;
+  }
+  .header-day {
+    gap: 6px;
+    padding: 0 4px;
+    font-size: 0.9375rem;
+  }
 }
 .header .phone {
   display: none;
@@ -177,6 +192,8 @@
 }
 .sheet::backdrop {
   background: var(--nw-scrim);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 .sheet-body {
   padding: 22px 24px calc(24px + env(safe-area-inset-bottom));
