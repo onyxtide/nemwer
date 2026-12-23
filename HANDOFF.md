@@ -55,12 +55,12 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 | Source catalogue | **On `main`.** 738 checked sources and 9,850 open papers for 21 subjects. Corrections and two more books are in pull request 28 | [sources/README.md](sources/README.md), `handoff/sources.md` in [28](https://github.com/onyxtide/nemwer/pull/28) |
 | Lesson format, checks, build | **On `main`.** Pull request 6 is ready, and 27 holds two small additions | [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md), `handoff/lesson-format.md` in [27](https://github.com/onyxtide/nemwer/pull/27) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
-| Design of app and website | Chosen by Mario in the main lines. Draft pull request 5 | `design/` on that branch, `handoff/design.md` |
+| Design of app and website | Chosen by Mario in the main lines. All 84 screens open in a browser. Draft pull request 5 | `design/screens/pages/index.html` and `handoff/design.md` in [5](https://github.com/onyxtide/nemwer/pull/5) |
 | Website | The lesson player and most pages work. Not finished and not online. nemwer.web.app shows a page that says it is being built | `web/` on its branch, `handoff/website.md` |
 | Android app | Not started. The plan is to wrap the website's code with Capacitor | `handoff/website.md` |
 | Curriculum maps | Drafts for most subjects. **None has passed an independent reader, and none is merged** | [The subjects](#the-subjects) |
 | Lessons | One is finished: [the cat in the box](lessons/quantum-mechanics/the-cat-in-the-box/). One more is a first draft | [docs/subject-guide.md](docs/subject-guide.md) |
-| 3D animals | The cat is made, and a recipe for the rest. Each unit has chosen its animal | `design/3d/` on the design branch, [handoff/animals.md](handoff/animals.md) |
+| 3D animals | The cat is finished, the rabbit exists in stone, and there is a recipe for the rest. Most units have chosen their animal. Lessons don't have to wait for the figures | `design/3d/` on the design branch, [handoff/animals.md](handoff/animals.md) |
 
 ## The subjects
 
