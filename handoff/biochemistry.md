@@ -37,7 +37,9 @@ the licence in the publisher's Crossref entry, and the concepts that use it. The
 
 - **The licence column isn't proof.** For Stollar and Smith (see below) the article and Crossref disagree. Open the article.
 - No Creative Commons licence in the column means: `licence: "LicenseRef-none-shown"` and `use: "cite-only"`, unless the
-  article itself says something else. `bailly-roscoff-worm` is such a case: the article says CC BY 4.0.
+  article itself says something else. Four are noted as open although Crossref doesn't show it:
+  `bailly-roscoff-worm`, `devaux-epaulette-shark` and `leong-fluoroacetate` as CC BY 4.0, and
+  `rodriguez-green-blooded-lizards` as CC BY-NC 4.0. Confirm it on the article.
 - `judge-metabolism` is used by 43 concepts. It is CC BY-NC-ND 4.0, so it can be cited but not adapted.
   `nolfi-donegan-electron-transport-chain` is CC BY-NC-ND too. `yakovchuk-base-stacking` has its own non-commercial
   terms. `shi-tau-filament-folds` was read as an author's manuscript. Treat all of them as cite-only.
