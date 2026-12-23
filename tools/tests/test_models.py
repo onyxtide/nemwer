@@ -221,6 +221,27 @@ def test_the_living_animal_can_turn(animal):
         assert animal.rules() == [rule]
 
 
+def test_small_pictures_show_how_far_the_stone_is_polished(animal):
+    """From raw stone to fully polished: one picture more than the nine parts, six in a row."""
+    animal(stages=webp(2400, 1000))
+    assert animal.rules() == []
+    for wrong, rule in [
+        (webp(2400, 500), "model/poster"),
+        (webp(4000, 500), "model/poster"),
+        (webp(2400, 1000, transparent=False), "model/poster"),
+        (webp(2400, 1000, padding=500_000), "model/heavy"),
+    ]:
+        animal(stages=wrong)
+        assert animal.rules() == [rule]
+
+
+def test_the_message_says_how_large_the_sheet_of_stages_must_be(animal, small):
+    animal(stages=webp(2400, 500))
+    small.save()
+    found = [p.message for p in check_models(Repo(small.root)) if p.level == "error"]
+    assert len(found) == 1 and "2400 × 1000" in found[0] and "10 pictures" in found[0]
+
+
 @pytest.mark.parametrize(
     ("polish", "words"),
     [
