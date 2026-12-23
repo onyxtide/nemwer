@@ -10,7 +10,7 @@ The start page of the whole handoff is `HANDOFF.md` ([pull request 24](https://g
 | --- | --- | --- |
 | `main` | The format, all checks, the sheets for readers, the player, the build, the guide, and one finished lesson, [the cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/) | Merged as pull request 3 |
 | [Pull request 6](https://github.com/onyxtide/nemwer/pull/6) | Only the website and Android are named. The cat lesson explains the detector, and independent readers passed that. The sheets are clearer about what a reader has to answer | Ready to merge, all checks green |
-| This branch, `handoff/lesson-format` | Everything in 6, and two small additions that other parts asked for, see below | Draft. Merge it after 6 |
+| [Pull request 27](https://github.com/onyxtide/nemwer/pull/27), branch `handoff/lesson-format` | Everything in 6, this page, and two small additions that other parts asked for, see below | Draft. Merge it after 6 |
 
 The two additions:
 
@@ -89,7 +89,7 @@ What we learned while doing it:
 ## What other parts count on
 
 - **Design:** `stages.webp` is accepted as they make it. They were asked to add `--nw-white` to the colours.
-- **Genetics and zoology:** the role `white` comes to `main` with this branch. Until then, draw a white animal as an outline with the word "white" beside it. Afterwards use `var(--nw-white, #FFFFFF)`, and keep the word.
+- **Genetics and zoology:** the role `white` comes to `main` with pull request 27. Until then, draw a white animal as an outline with the word "white" beside it. Afterwards use `var(--nw-white, #FFFFFF)`, and keep the word.
 - **Website:** the format of the data stays as it is, and `stages` is a new field that may be missing. Run `nemwer build` again after a merge.
 - **Sources:** the pull request of a lesson only adds source records. `matuschak-quantum-country` may be cited, but nothing may be adapted from it.
 - **All subjects:** they don't change `tools/` or `docs/`. What is missing there is collected and changed in a pull request of its own.
@@ -98,7 +98,7 @@ What we learned while doing it:
 
 1. [Pull request 6](https://github.com/onyxtide/nemwer/pull/6).
 2. The start page of the handoff, [24](https://github.com/onyxtide/nemwer/pull/24).
-3. This branch. It contains 6, so after 6 only the two additions and this page are left. It merges cleanly, also when 6 is squashed.
+3. [Pull request 27](https://github.com/onyxtide/nemwer/pull/27). It contains 6, so after 6 only the two additions and this page are left. It merges cleanly, also when 6 is squashed.
 4. The design, [5](https://github.com/onyxtide/nemwer/pull/5), once Mario has looked at it. It was tried together with 6: all checks pass, and the cat lesson works with the new cat.
 5. The rest as `HANDOFF.md` lists it: the source corrections, the website, and then the maps one by one, each after a reader has passed it. `handoff/joining.md` in 24 says what the checks find when everything comes together.
 
@@ -106,7 +106,7 @@ After a round of merges, run `python3 sources/build.py` on `main`, so that the p
 
 ## Next steps
 
-1. Merge 6, and then this branch.
+1. Merge 6, and then 27.
 2. Repair the two false alarms above. Then run the checks of pull requests 9, 11 and 13 again.
 3. Add `--nw-white` to the colours of the design.
 4. Write one whole unit of lessons in one subject before going wide. The format has been proved with one lesson and no checkpoint yet, so expect to find a few gaps, and close them in `tools/` and `docs/` before many authors meet them.
