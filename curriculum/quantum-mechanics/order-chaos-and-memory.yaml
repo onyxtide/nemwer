@@ -1,0 +1,114 @@
+format: unit/1
+id: order-chaos-and-memory
+title: Order, chaos and memory
+question: Can a quantum system forget how it began?
+summary: Many particles together can freeze into order, settle down or refuse to. How much they are entangled decides which, and how hard it is to compute them.
+
+animal:
+  model: goldfish
+  name: Goldfish
+  story: >-
+    Does a goldfish forget within seconds? In 1916 a scientist reported on goldfish that had
+    learned to swim through a maze to their food. After thirteen days without practice, two of
+    them still remembered it fairly well.
+  source: churchill-learning-maze-goldfish
+  where: Pages 253-254 (retention tests with two fish) and pages 254-255 (summary)
+  link: https://archive.org/details/journalofanimalb06alba/page/254
+
+concepts:
+  - id: quantum-phase-transition
+    title: Melting at absolute zero
+    summary: Even at absolute zero, matter can switch from one kind of order to another when a field or a pressure is turned up.
+    level: advanced
+    needs: [quasiparticles, pauli-matrices, physics/phase-transition]
+    related: [physics/ising-model, physics/mott-insulator]
+    aliases: [transverse-field-ising-model]
+    sources: [mbeng-quantum-ising-chain-beginners, lami-quantum-spin-chains-beginners]
+  - id: area-law
+    title: Entanglement at the border
+    summary: In many states of lowest energy, a region is entangled with the rest mostly near its border. Twice the volume doesn't mean twice the entanglement.
+    level: expert
+    needs: [reduced-state, quantum-phase-transition]
+    related: [quantum-computing/von-neumann-entropy]
+    aliases: [entanglement-entropy]
+    sources: [silvi-tensor-networks-anthology, lami-quantum-spin-chains-beginners]
+  - id: tensor-networks
+    title: Nets of small tables
+    summary: A state with little entanglement can be stored as a net of small tables, where a full list of its amplitudes would be hopelessly long.
+    level: expert
+    needs: [area-law, mathematics/tensor-product]
+    related: [quantum-computing/quantum-simulation]
+    aliases: [matrix-product-states]
+    sources: [silvi-tensor-networks-anthology, ran-tensor-network-contractions, lami-quantum-spin-chains-beginners]
+  - id: quantum-chaos
+    title: Levels that keep their distance
+    summary: In systems without simple rules of motion, energy levels keep their distance from each other. The same pattern shows up in matrices filled at random.
+    level: expert
+    needs: [avoided-crossing]
+    related: [physics/deterministic-chaos]
+    aliases: [random-matrix-theory]
+    sources: [alishahiha-eigenstate-thermalization-primer, sierant-many-body-localization]
+  - id: eigenstate-thermalisation
+    title: Each level is already warm
+    summary: In most large systems, every single energy state looks warm when you see only a small part. So they settle down without losing information.
+    level: expert
+    needs: [quantum-chaos, reduced-state, stationary-state, physics/boltzmann-distribution]
+    related: [physics/entropy, physics/irreversibility]
+    aliases: [quantum-thermalisation]
+    sources: [alishahiha-eigenstate-thermalization-primer]
+  - id: many-body-localisation
+    title: Systems that remember
+    summary: Strong disorder can keep a system from settling for a very long time. Whether it can do so for ever is still debated.
+    level: expert
+    needs: [eigenstate-thermalisation]
+    aliases: [anderson-localisation]
+    sources: [sierant-many-body-localization]
+  - id: many-body-scars
+    title: Rare states that come back
+    summary: In some systems a few special states return again and again to where they began, while nearly all the others settle down.
+    level: expert
+    needs: [eigenstate-thermalisation]
+    related: [quantum-beats]
+    aliases: [quantum-scars]
+    sources: [chandran-quantum-many-body-scars]
+  - id: anyons
+    title: Neither boson nor fermion
+    summary: In a flat world, swapping two particles can do more than change a sign. The state can remember how their paths were braided.
+    level: expert
+    needs: [bosons-and-fermions, berry-phase, aharonov-bohm-effect]
+    related: [physics/fractional-quantum-hall-effect, physics/majorana-zero-modes]
+    aliases: [braiding]
+    sources: [lahtinen-topological-quantum-computation]
+
+lessons:
+  - id: melting-at-absolute-zero
+    title: Melting at absolute zero
+    short: Melting at absolute zero
+    goal: How matter can change its order without any heat.
+    teaches: [quantum-phase-transition]
+  - id: entanglement-at-the-border
+    title: Entanglement at the border
+    short: Entangled at the border
+    goal: Why computers can handle some huge quantum systems and not others.
+    teaches: [area-law, tensor-networks]
+  - id: each-level-is-already-warm
+    title: Each level is already warm
+    short: Each level is warm
+    goal: How something that forgets nothing can still settle down like a cup of tea.
+    teaches: [quantum-chaos, eigenstate-thermalisation]
+  - id: systems-that-remember
+    title: Systems that remember
+    short: Systems that remember
+    goal: How disorder and rare states can keep the past alive, and what is still debated.
+    teaches: [many-body-localisation, many-body-scars]
+  - id: neither-boson-nor-fermion
+    title: Neither boson nor fermion
+    short: Neither boson nor fermion
+    goal: What becomes possible when particles can only move in a plane.
+    teaches: [anyons]
+
+checkpoint:
+  id: order-chaos-and-memory-checkpoint
+  title: Settle or remember?
+  short: Checkpoint
+  goal: Predict which systems order, settle or remember, and which a computer can handle.

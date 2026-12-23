@@ -1,0 +1,84 @@
+format: unit/1
+id: spin
+title: Spin
+question: What spins when an electron spins?
+summary: Electrons have a built-in angular momentum that nothing in daily life resembles. It turns them into tiny magnets, and hospital scanners make pictures with spins like these.
+
+animal:
+  model: clam
+  name: Clam
+  story: >-
+    The first living thing pictured with magnetic resonance was a clam, because it would lie
+    still. Paul Lauterbur's son brought him the biggest he could find, but one of his daughter's
+    small ones was perfect.
+  source: lauterbur-discoverer-of-mri
+  where: Page 16, "Personal life", first paragraph after the quotation
+  link: https://www.life.illinois.edu/govindjee/recent_papers_files/Paul_Lauterbur.pdf
+
+concepts:
+  - id: stern-gerlach
+    title: The Stern–Gerlach experiment
+    summary: An uneven magnetic field splits a beam of silver atoms in two. Each atom's magnet points one way or the other, never in between.
+    level: core
+    needs: [quantum-measurement, physics/magnetic-moment]
+    sources: [hughes-quantum-computing-curious, weideman-physics-9d, benedict-physics-atoms-molecules-photons, rioux-quantum-tutorials]
+  - id: spin
+    title: Spin
+    summary: Electrons have an angular momentum of their own, though nothing in them turns. Measured along any direction, it has just two possible values.
+    level: core
+    needs: [stern-gerlach, physics/angular-momentum]
+    related: [quantum-computing/qubit]
+    aliases: [spin-one-half, electron-spin]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone, benedict-physics-atoms-molecules-photons]
+  - id: pauli-matrices
+    title: The Pauli matrices
+    summary: Three small matrices stand for the spin along three directions. They don't commute, so only one of the three can be certain at a time.
+    level: core
+    needs: [spin, observable, compatible-observables]
+    related: [quantum-computing/bloch-sphere]
+    aliases: [spin-matrices]
+    sources: [watrous-understanding-quantum-information-computation, rioux-quantum-tutorials]
+  - id: spin-precession
+    title: Spins that circle
+    summary: In a magnetic field the direction of a spin circles around the field, at a rate set by the strength of the field.
+    level: core
+    needs: [pauli-matrices, schrodinger-equation, quantum-beats]
+    related: [physics/precession]
+    aliases: [larmor-precession]
+    sources: [weideman-physics-9d, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: magnetic-resonance
+    title: Magnetic resonance
+    summary: Radio waves that keep time with the circling turn spins over. Hospital scanners build their pictures from the signals that such spins send back.
+    level: core
+    needs: [spin-precession, physics/resonance]
+    related: [biophysics/protein-nmr, rabi-oscillations]
+    aliases: [nmr, mri]
+    sources: [hoyos-magnetic-resonance-imaging-brain, rioux-quantum-tutorials, benedict-physics-atoms-molecules-photons]
+
+lessons:
+  - id: the-beam-that-splits-in-two
+    title: The beam that splits in two
+    short: The beam that splits in two
+    goal: What an experiment from 1922 found in a beam of silver, and why spin is the answer.
+    teaches: [stern-gerlach, spin]
+  - id: three-questions-three-matrices
+    title: Three questions, three matrices
+    short: Three questions about spin
+    goal: Why you can ask a spin about any direction, but only trust one answer at a time.
+    teaches: [pauli-matrices]
+  - id: the-spin-that-circles
+    title: The spin that circles
+    short: The spin that circles
+    goal: How a magnetic field sets the clock of a spin.
+    teaches: [spin-precession]
+  - id: seeing-with-spins
+    title: Seeing with spins
+    short: Seeing with spins
+    goal: How radio waves and circling spins turn into a picture of what is inside.
+    teaches: [magnetic-resonance]
+
+checkpoint:
+  id: spin-checkpoint
+  title: Which way is up?
+  short: Checkpoint
+  goal: Follow spins through magnets, fields and radio waves, and predict what is measured at the end.

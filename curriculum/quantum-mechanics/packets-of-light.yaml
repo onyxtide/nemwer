@@ -1,0 +1,85 @@
+format: unit/1
+id: packets-of-light
+title: Light comes in packets
+question: Why can a faint violet light do what a bright red one can't?
+summary: Light arrives in small packets, and its colour says how much energy each packet carries. This one idea explains glowing metal, solar panels and a push made of light.
+
+animal:
+  model: toad
+  name: Toad
+  story: >-
+    One light-sensing cell from a toad's eye can react to a single photon, one packet of light.
+    After a very faint flash it gave either no signal or a small one, about the same size each
+    time.
+  source: baylor-single-photons
+  where: Page 613, summary, points 2 to 4
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC1281447/
+
+concepts:
+  - id: photon
+    title: Photons
+    summary: Light arrives in whole packets called photons. Bright light brings many of them, faint light few, and a detector never catches half of one.
+    level: foundations
+    needs: []
+    related: [physics/light-as-a-wave]
+    aliases: [light-quantum]
+    sources: [raven-atomic-physics-everyone, weideman-physics-9d]
+  - id: planck-constant
+    title: The Planck constant
+    summary: A photon's energy is its frequency times a tiny fixed number, the Planck constant. So a violet photon carries more energy than a red one.
+    level: foundations
+    needs: [photon, physics/frequency]
+    related: [physics/electromagnetic-spectrum]
+    aliases: [photon-energy]
+    sources: [raven-atomic-physics-everyone, weideman-physics-9d, nist-codata-constants-2022]
+  - id: photoelectric-effect
+    title: The photoelectric effect
+    summary: Light frees electrons from a metal only if each photon carries enough energy. More light of one colour frees more electrons, not faster ones.
+    level: foundations
+    needs: [planck-constant, physics/kinetic-energy]
+    related: [physics/solar-cells-and-leds]
+    sources: [weideman-physics-9d]
+  - id: blackbody-radiation
+    title: The glow of hot things
+    summary: Everything warm glows, in colours set by its temperature. The right colours only come out if light and matter trade energy in packets.
+    level: foundations
+    needs: [planck-constant, physics/temperature]
+    related: [physics/thermal-radiation, physics/planck-distribution]
+    aliases: [black-body]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone]
+  - id: photon-momentum
+    title: The push of a photon
+    summary: A photon also carries momentum. When it bounces off an electron, the electron recoils, and the light leaves with a longer wavelength.
+    level: foundations
+    needs: [planck-constant, physics/momentum, physics/wavelength]
+    related: [physics/radiation-pressure]
+    aliases: [compton-effect, compton-scattering]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons]
+
+lessons:
+  - id: the-smallest-bit-of-light
+    title: The smallest bit of light
+    short: The smallest bit of light
+    goal: What faint light is made of, and why its colour matters more than its brightness.
+    teaches: [photon, planck-constant]
+  - id: knocking-electrons-loose
+    title: Knocking electrons loose
+    short: Knocking electrons loose
+    goal: Why light of the wrong colour can shine on a metal for ever without freeing one electron.
+    teaches: [photoelectric-effect]
+  - id: why-hot-things-glow
+    title: Why hot things glow
+    short: Why hot things glow
+    goal: Why iron glows red before it glows white, and how this glow started quantum theory.
+    teaches: [blackbody-radiation]
+  - id: a-push-from-light
+    title: A push from light
+    short: A push from light
+    goal: How light can push, and what a collision between a photon and an electron leaves behind.
+    teaches: [photon-momentum]
+
+checkpoint:
+  id: packets-of-light-checkpoint
+  title: Count the packets
+  short: Checkpoint
+  goal: Use photons, their energy and their momentum to explain what light does to metals, electrons and hot things.

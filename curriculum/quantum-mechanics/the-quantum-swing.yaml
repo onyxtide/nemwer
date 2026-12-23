@@ -1,0 +1,64 @@
+format: unit/1
+id: the-quantum-swing
+title: The quantum swing
+question: Can a swing ever hang perfectly still?
+summary: Almost everything that wobbles around a resting place is a harmonic oscillator. Its quantum version has evenly spaced energy steps and never comes to rest.
+
+animal:
+  model: gibbon
+  name: Gibbon
+  story: >-
+    Gibbons swing below the branches from hand to hand, much like a pendulum. Worked out that
+    way, one swing should take 0.98 seconds. Real gibbons that swing slowly need 0.83 to 0.95.
+  source: bertram-gibbon-locomotion
+  where: Page 2609, Introduction, first two paragraphs
+  link: https://doi.org/10.1242/jeb.202.19.2609
+
+concepts:
+  - id: quantum-harmonic-oscillator
+    title: The quantum oscillator
+    summary: Anything that swings gently around a resting place has evenly spaced energy levels. Even in the lowest one it isn't at rest.
+    level: core
+    needs: [stationary-state, zero-point-energy, physics/harmonic-oscillator]
+    related: [physics/phonon]
+    aliases: [harmonic-oscillator-levels]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone, benedict-physics-atoms-molecules-photons]
+  - id: ladder-operators
+    title: Ladder operators
+    summary: One operator lifts the oscillator by a step, another lowers it. With these two, all its energies follow without solving a differential equation.
+    level: core
+    needs: [quantum-harmonic-oscillator, commutator]
+    related: [second-quantisation, field-quantisation]
+    aliases: [raising-and-lowering-operators, annihilation-operator]
+    sources: [rioux-quantum-tutorials, benedict-physics-atoms-molecules-photons, fitzpatrick-introductory-quantum-mechanics]
+  - id: coherent-states
+    title: Coherent states
+    summary: Mixed in the right way, the levels form a packet that swings to and fro like a pendulum and keeps its shape.
+    level: core
+    needs: [ladder-operators, quantum-beats, wave-packet]
+    related: [photon-statistics]
+    aliases: [glauber-state]
+    sources: [rioux-quantum-tutorials, chong-quantum-mechanics-iii, benedict-physics-atoms-molecules-photons]
+
+lessons:
+  - id: steps-of-the-same-height
+    title: Steps of the same height
+    short: Steps of the same height
+    goal: Why the energy steps of a swing are all alike, and why nobody notices them on a playground.
+    teaches: [quantum-harmonic-oscillator]
+  - id: up-and-down-the-ladder
+    title: Up and down the ladder
+    short: Up and down the ladder
+    goal: How two operators replace a whole page of calculus.
+    teaches: [ladder-operators]
+  - id: a-packet-that-swings
+    title: A packet that swings
+    short: A packet that swings
+    goal: How states that stand still add up to one that swings like a pendulum.
+    teaches: [coherent-states]
+
+checkpoint:
+  id: the-quantum-swing-checkpoint
+  title: Keep it swinging
+  short: Checkpoint
+  goal: Use energy steps, ladder operators and coherent states to describe things that vibrate.

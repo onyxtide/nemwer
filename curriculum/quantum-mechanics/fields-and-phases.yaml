@@ -1,0 +1,90 @@
+format: unit/1
+id: fields-and-phases
+title: Fields and phases
+question: Can a field act where it isn't?
+summary: Electric and magnetic fields turn the phase of a quantum wave. That has effects even where the fields are zero, and after a round trip that ends where it began.
+
+animal:
+  model: frog
+  name: Frog
+  story: >-
+    A young frog once floated inside a very strong magnet and tried to swim in mid-air. The
+    magnetic field made tiny currents in its atoms and pushed against them, just enough to
+    balance its weight.
+  source: berry-flying-frogs-levitrons
+  where: Abstract; page 312 (young frog, currents in atoms); page 313 (it tries to swim)
+  link: https://michaelberryphysics.files.wordpress.com/2013/07/berry285.pdf
+
+concepts:
+  - id: gauge-invariance
+    title: Free to choose the phase
+    summary: You may turn the phase by a different amount at every place, if the potentials change to match. Nothing you can measure changes.
+    level: advanced
+    needs: [hamiltonian, physics/vector-potential]
+    related: [gauge-theory, physics/gauge-freedom]
+    aliases: [gauge-transformation]
+    sources: [chong-quantum-mechanics-iii, likharev-quantum-mechanics]
+  - id: aharonov-bohm-effect
+    title: Touched by nothing
+    summary: Electrons that pass on both sides of a magnet, but never through its field, still end up with shifted interference stripes.
+    level: advanced
+    needs: [gauge-invariance, double-slit]
+    related: [anyons, physics/flux-quantisation]
+    sources: [chong-quantum-mechanics-iii, rioux-quantum-tutorials]
+  - id: landau-levels
+    title: Circles in steps
+    summary: In a strong magnetic field, charged particles in a plane have evenly spaced energies. Each level holds a huge number of states.
+    level: advanced
+    needs: [gauge-invariance, quantum-harmonic-oscillator, degeneracy]
+    related: [physics/quantum-hall-effect]
+    aliases: [landau-quantisation]
+    sources: [likharev-quantum-mechanics, lahtinen-topological-quantum-computation]
+  - id: adiabatic-theorem
+    title: Slowly does it
+    summary: If a system changes slowly enough, it stays on its own energy level all the way. In a hurry, it may jump to the next.
+    level: advanced
+    needs: [unitary-evolution, avoided-crossing]
+    related: [quantum-computing/adiabatic-quantum-computing, physics/adiabatic-invariant]
+    aliases: [landau-zener-transition]
+    sources: [bradlyn-berry-phases-topology, ivakhnenko-landau-zener-transitions, duncan-taming-quantum-systems]
+  - id: berry-phase
+    title: The phase of a round trip
+    summary: Lead a system slowly around a loop and back. Its phase keeps a trace of the path it took, not only of the time.
+    level: advanced
+    needs: [adiabatic-theorem, gauge-invariance, spin-precession]
+    related: [physics/topological-invariant]
+    aliases: [geometric-phase]
+    sources: [bradlyn-berry-phases-topology, klepp-fundamental-phenomena-neutron-interferometers, likharev-quantum-mechanics]
+
+lessons:
+  - id: free-to-choose-the-phase
+    title: Free to choose the phase
+    short: Free to choose the phase
+    goal: Why something that nobody can measure still shapes all of electricity and magnetism.
+    teaches: [gauge-invariance]
+  - id: touched-by-nothing
+    title: Touched by nothing
+    short: Touched by nothing
+    goal: How a magnet can shift stripes without its field ever touching an electron.
+    teaches: [aharonov-bohm-effect]
+  - id: circles-in-steps
+    title: Circles in steps
+    short: Circles in steps
+    goal: What becomes of a circling electron when the circle itself comes in steps.
+    teaches: [landau-levels]
+  - id: slowly-does-it
+    title: Slowly does it
+    short: Slowly does it
+    goal: How slow is slow enough to carry a quantum state from one place to another unharmed.
+    teaches: [adiabatic-theorem]
+  - id: the-phase-of-a-round-trip
+    title: The phase of a round trip
+    short: The phase of a round trip
+    goal: How a system can come home and still show where it has been.
+    teaches: [berry-phase]
+
+checkpoint:
+  id: fields-and-phases-checkpoint
+  title: Follow the phase
+  short: Checkpoint
+  goal: Keep track of phases around magnets, along slow journeys and through closed loops.

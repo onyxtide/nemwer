@@ -1,0 +1,89 @@
+format: unit/1
+id: through-the-wall
+title: Through the wall
+question: How can something get through a wall it can't climb?
+summary: Waves reach into places where a ball could never go. Old atoms fall apart this way, and a special microscope feels single atoms this way.
+
+animal:
+  model: lion
+  name: Lion
+  story: >-
+    In 1938 a mathematics journal printed a joke about catching lions. The Schrödinger method:
+    at any moment there is some chance that a lion is inside your locked cage. So sit down and
+    wait.
+  source: petard-big-game-hunting
+  where: Section 2, "The Schrödinger method". The locked cage is in section 1, first method
+  link: https://mathshistory.st-andrews.ac.uk/Extras/lion_hunting/
+
+concepts:
+  - id: quantum-reflection
+    title: Bouncing off a sudden change
+    summary: Where the potential rises or drops suddenly, part of a wave bounces back, even where a ball would roll on.
+    level: core
+    needs: [stationary-state, probability-current]
+    aliases: [potential-step, transmission-coefficient]
+    sources: [weideman-physics-9d, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: tunnelling
+    title: Tunnelling
+    summary: Behind a thin wall the wave function isn't quite zero. So the particle can turn up there without the energy to climb over.
+    level: core
+    needs: [finite-well, position-probability]
+    related: [wkb-approximation, instantons]
+    aliases: [tunnel-effect, quantum-tunnelling]
+    sources: [weideman-physics-9d, rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+  - id: alpha-decay
+    title: Alpha decay
+    summary: A piece of a heavy nucleus gets out by tunnelling. If it has a little less energy, the wait becomes enormously longer.
+    level: core
+    needs: [tunnelling, physics/radioactivity]
+    related: [physics/half-life, physics/decay-law]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+  - id: scanning-tunnelling-microscope
+    title: The scanning tunnelling microscope
+    summary: Electrons tunnel across the gap between a fine tip and a surface. The current changes so steeply with the distance that single atoms show up.
+    level: core
+    needs: [tunnelling]
+    related: [biophysics/atomic-force-microscope]
+    aliases: [stm]
+    sources: [ko-atomic-scale-manipulation-stm, rioux-quantum-tutorials]
+  - id: double-well
+    title: Two rooms, one particle
+    summary: With two wells side by side, the lowest states spread over both. A particle placed in one drifts to the other and back.
+    level: core
+    needs: [tunnelling, quantum-beats]
+    related: [hydrogen-molecule-ion]
+    aliases: [ammonia-inversion, double-well-potential]
+    sources: [rioux-quantum-tutorials]
+
+lessons:
+  - id: bouncing-off-nothing
+    title: Bouncing off nothing
+    short: Bouncing off nothing
+    goal: Why a quantum wave can turn back where there is no wall at all.
+    teaches: [quantum-reflection]
+  - id: leaking-through
+    title: Leaking through
+    short: Leaking through
+    goal: What decides whether a particle gets through a wall that it can't climb.
+    teaches: [tunnelling]
+  - id: the-long-wait-of-uranium
+    title: The long wait of uranium
+    short: The long wait of uranium
+    goal: Why one kind of atom lasts a moment and another lasts billions of years.
+    teaches: [alpha-decay]
+  - id: feeling-atoms-one-by-one
+    title: Feeling atoms one by one
+    short: Feeling atoms one by one
+    goal: How a tiny current draws a picture of single atoms.
+    teaches: [scanning-tunnelling-microscope]
+  - id: two-rooms-one-particle
+    title: Two rooms, one particle
+    short: Two rooms, one particle
+    goal: How a particle can belong to two places at once, and how it moves between them.
+    teaches: [double-well]
+
+checkpoint:
+  id: through-the-wall-checkpoint
+  title: Will it get through?
+  short: Checkpoint
+  goal: Judge how likely tunnelling is in new situations, and what makes it faster or slower.

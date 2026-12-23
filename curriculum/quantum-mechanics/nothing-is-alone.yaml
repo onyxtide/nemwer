@@ -1,0 +1,106 @@
+format: unit/1
+id: nothing-is-alone
+title: Nothing is alone
+question: Where does the quantum weirdness go?
+summary: Nothing is ever quite cut off from its surroundings. What leaks out explains how quantum states fade, and why all of us see the same world.
+
+animal:
+  model: mockingbird
+  name: Mockingbird
+  story: >-
+    On the Galápagos Islands, the kind of mockingbird you see depends on the island you are on.
+    This made Charles Darwin question, for the first time in writing, whether species always
+    stay the same.
+  source: hoeck-saving-darwins-muse
+  where: Abstract, first sentence; section 1 (Introduction), first paragraph
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC2865062/
+
+concepts:
+  - id: density-matrix
+    title: Not knowing everything
+    summary: "One matrix can hold two kinds of chance: the one built into a quantum state, and the one from not knowing which state it is."
+    level: advanced
+    needs: [state-vector, observable, mathematics/matrices]
+    related: [quantum-computing/bloch-sphere, quantum-computing/von-neumann-entropy]
+    aliases: [density-operator, mixed-state]
+    sources: [watrous-understanding-quantum-information-computation, chong-quantum-mechanics-iii, rioux-quantum-tutorials]
+  - id: reduced-state
+    title: Half of a pair
+    summary: Leave out half of an entangled pair, and only a density matrix can describe the rest, even if you know the pair perfectly.
+    level: advanced
+    needs: [density-matrix, entanglement, mathematics/tensor-product]
+    related: [quantum-computing/purification]
+    aliases: [partial-trace, reduced-density-matrix]
+    sources: [watrous-understanding-quantum-information-computation, chong-quantum-mechanics-iii, rioux-quantum-tutorials]
+  - id: relaxation-and-dephasing
+    title: How states fade
+    summary: "Quantum states fade in two ways: energy leaks out, or the phase gets lost. Each takes its own time."
+    level: advanced
+    needs: [reduced-state, decoherence]
+    related: [quantum-computing/quantum-noise, magnetic-resonance]
+    aliases: [coherence-time]
+    sources: [szankowski-open-quantum-systems, stefanini-is-lindblad-for-me, benedict-physics-atoms-molecules-photons]
+  - id: lindblad-equation
+    title: An equation for leaky systems
+    summary: The Lindblad equation does for leaky systems what Schrödinger's does for closed ones, as long as the surroundings forget quickly.
+    level: advanced
+    needs: [relaxation-and-dephasing, unitary-evolution]
+    related: [quantum-computing/quantum-channels]
+    aliases: [master-equation, open-quantum-system]
+    sources: [stefanini-is-lindblad-for-me, szankowski-open-quantum-systems, lambert-qutip-5]
+  - id: quantum-zeno-effect
+    title: The watched pot
+    summary: Check often enough whether a system has changed, and it hardly changes at all.
+    level: advanced
+    needs: [quantum-measurement, rabi-oscillations]
+    aliases: [zeno-effect]
+    sources: [greenfield-quantum-zeno-tutorial]
+  - id: pointer-states
+    title: States that survive
+    summary: The surroundings leave a few states almost untouched and quickly ruin the mixtures of them. These sturdy states are the ones we get to see.
+    level: expert
+    needs: [relaxation-and-dephasing]
+    related: [measurement-problem]
+    aliases: [einselection]
+    sources: [korbicz-quantum-darwinism, schlosshauer-quantum-decoherence]
+  - id: quantum-darwinism
+    title: Copies that everyone can read
+    summary: Sturdy states leave many traces of themselves in the surroundings. So many people can look at the same thing and agree, without disturbing it.
+    level: expert
+    needs: [pointer-states]
+    related: [quantum-computing/no-cloning]
+    aliases: [spectrum-broadcast-structure]
+    sources: [korbicz-quantum-darwinism]
+
+lessons:
+  - id: not-knowing-everything
+    title: Not knowing everything
+    short: Not knowing everything
+    goal: How to write down a state when you aren't sure which one it is.
+    teaches: [density-matrix]
+  - id: half-of-a-pair
+    title: Half of a pair
+    short: Half of a pair
+    goal: What you can say about one particle when its partner is out of reach.
+    teaches: [reduced-state]
+  - id: how-states-fade
+    title: How states fade
+    short: How states fade
+    goal: Which ways lead from a quantum state to an ordinary one, and one equation for them all.
+    teaches: [relaxation-and-dephasing, lindblad-equation]
+  - id: the-watched-pot
+    title: The watched pot
+    short: The watched pot
+    goal: How looking again and again can stop a change, and when it does the opposite.
+    teaches: [quantum-zeno-effect]
+  - id: copies-everyone-can-read
+    title: Copies that everyone can read
+    short: Copies everyone can read
+    goal: Why you and a friend agree on where the cup stands, though it is made of quantum things.
+    teaches: [pointer-states, quantum-darwinism]
+
+checkpoint:
+  id: nothing-is-alone-checkpoint
+  title: Trace the leak
+  short: Checkpoint
+  goal: Follow what leaks into the surroundings, and predict what is left of a quantum state.

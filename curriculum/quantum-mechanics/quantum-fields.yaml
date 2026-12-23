@@ -1,0 +1,119 @@
+format: unit/1
+id: quantum-fields
+title: Quantum fields
+question: Why are all electrons exactly alike?
+summary: Because they are ripples of one and the same field. Fields explain forces, antimatter and the most precise predictions that people have ever tested.
+
+animal:
+  model: penguin
+  name: Penguin
+  story: >-
+    In 1977 John Ellis lost a bet over darts and had to put the word penguin into his next
+    paper. Then he noticed that some famous diagrams in particle physics look like penguins, and
+    the name stuck.
+  source: shifman-itep-lectures-particle-physics
+  where: Foreword, section 1.1, pages 5 and 6
+  link: https://arxiv.org/abs/hep-ph/9510397
+
+concepts:
+  - id: quantum-field
+    title: One field, many ripples
+    summary: For each kind of particle one field fills all of space. Its ripples come in whole numbers, and these are the particles.
+    level: expert
+    needs: [field-quantisation, second-quantisation, klein-gordon-equation]
+    related: [identical-particles, physics/elementary-particle]
+    aliases: [quantum-field-theory]
+    sources: [chong-quantum-mechanics-iii, date-lectures-quantum-field-theory]
+  - id: spin-statistics
+    title: Why spin decides
+    summary: "Relativity and quantum theory together leave no choice: particles with whole spin are bosons, those with half spin are fermions."
+    level: expert
+    needs: [quantum-field, dirac-equation, bosons-and-fermions]
+    related: [anyons]
+    aliases: [spin-statistics-theorem]
+    sources: [date-lectures-quantum-field-theory]
+  - id: feynman-diagrams
+    title: Sums in pictures
+    summary: Each drawing stands for one term of a long sum. When the force is weak, a drawing with more corners counts for less.
+    level: expert
+    needs: [quantum-field, propagator, time-dependent-perturbation-theory]
+    related: [scattering-amplitude]
+    aliases: [feynman-rules]
+    sources: [badger-scattering-amplitudes-quantum-field-theory, date-lectures-quantum-field-theory, raven-atomic-physics-everyone]
+  - id: quantum-electrodynamics
+    title: Light meets matter
+    summary: Charges act on each other by passing photons. The theory of this is one of the most precisely tested theories there are.
+    level: expert
+    needs: [feynman-diagrams, dirac-equation]
+    related: [physics/coulombs-law, electron-g-factor]
+    aliases: [qed]
+    sources: [chong-quantum-mechanics-iii, date-lectures-quantum-field-theory, aoyama-anomalous-magnetic-moment-electron]
+  - id: lamb-shift
+    title: The shiver of empty space
+    summary: Dirac's equation gives two levels of hydrogen the same energy, but they differ a little. The restless field of light shifts them.
+    level: expert
+    needs: [quantum-electrodynamics, fine-structure, vacuum-fluctuations]
+    related: [physics/statistical-significance]
+    sources: [maclay-history-lamb-shift]
+  - id: renormalisation
+    title: Closer looks, other numbers
+    summary: The charge you measure depends on how closely you look. Take this into account, and endless sums turn into finite predictions.
+    level: expert
+    needs: [quantum-electrodynamics]
+    related: [physics/renormalisation-group, physics/effective-field-theory]
+    aliases: [running-coupling]
+    sources: [date-lectures-quantum-field-theory, altarelli-collider-physics-within-standard-model]
+  - id: gauge-theory
+    title: Forces from freedom
+    summary: Demand that phases may be chosen freely at every point, and a field with particles that carry a force has to exist.
+    level: expert
+    needs: [gauge-invariance, quantum-electrodynamics, mathematics/lie-group]
+    related: [physics/standard-model, physics/higgs-mechanism]
+    aliases: [yang-mills-theory]
+    sources: [badger-scattering-amplitudes-quantum-field-theory, altarelli-collider-physics-within-standard-model]
+  - id: on-shell-amplitudes
+    title: Short cuts past the diagrams
+    summary: Pages full of diagrams can shrink to a single line. Newer methods build that line directly from smaller processes.
+    level: expert
+    needs: [feynman-diagrams, gauge-theory]
+    related: [optical-theorem]
+    aliases: [scattering-amplitudes-methods]
+    sources: [badger-scattering-amplitudes-quantum-field-theory]
+
+lessons:
+  - id: one-field-many-ripples
+    title: One field, many ripples
+    short: One field, many ripples
+    goal: What it means that every electron is a ripple in the same field.
+    teaches: [quantum-field]
+  - id: why-spin-decides
+    title: Why spin decides
+    short: Why spin decides
+    goal: Why a particle's spin settles whether it shares its state or insists on its own.
+    teaches: [spin-statistics]
+  - id: sums-in-pictures
+    title: Sums in pictures
+    short: Sums in pictures
+    goal: How to read a drawing of light and matter as a piece of a calculation.
+    teaches: [feynman-diagrams, quantum-electrodynamics]
+  - id: the-shiver-of-empty-space
+    title: The shiver of empty space
+    short: The shiver of empty space
+    goal: How a tiny gap in hydrogen showed that empty space takes part.
+    teaches: [lamb-shift]
+  - id: closer-looks-other-numbers
+    title: Closer looks, other numbers
+    short: Closer looks, new numbers
+    goal: Why the charge of the electron depends on the distance, and how infinities went away.
+    teaches: [renormalisation]
+  - id: forces-from-freedom
+    title: Forces from freedom
+    short: Forces from freedom
+    goal: How a free choice of phase leads to forces, and how to skip a thousand diagrams.
+    teaches: [gauge-theory, on-shell-amplitudes]
+
+checkpoint:
+  id: quantum-fields-checkpoint
+  title: Ripples and rules
+  short: Checkpoint
+  goal: Use fields, drawings and symmetry to explain particles, forces and very fine numbers.

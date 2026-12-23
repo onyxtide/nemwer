@@ -1,0 +1,89 @@
+format: unit/1
+id: waves-of-matter
+title: Matter makes waves
+question: How can one particle go through two slits?
+summary: Electrons, atoms and even clusters of thousands of atoms spread out like waves and land as dots. Finding out which way they went spoils the pattern.
+
+animal:
+  model: gazelle
+  name: Gazelle
+  story: >-
+    In George Gamow's tale of 1939, a herd of gazelles seems to leave a bamboo grove. There is
+    only one, says the professor, but like a wave of light it spreads out behind the gaps
+    between the stems.
+  source: gamow-more-uncertainty
+  where: Pages 140 and 141 (pages n35 and n36 of the scan)
+  link: https://archive.org/details/sim_discovery-uk_1939-03_2_12/page/n35/mode/1up
+
+concepts:
+  - id: matter-waves
+    title: Matter waves
+    summary: "Everything that moves has a wavelength: the Planck constant divided by its momentum. For a ball it is far too small to notice."
+    level: foundations
+    needs: [planck-constant, physics/momentum, physics/wavelength]
+    related: [photon-momentum]
+    aliases: [de-broglie-wavelength]
+    sources: [weideman-physics-9d, rioux-quantum-tutorials]
+  - id: double-slit
+    title: The double slit
+    summary: Particles sent one by one land as single dots. Yet many dots together build the stripes of a wave that went through both slits.
+    level: foundations
+    needs: [matter-waves, quantum-interference, physics/wave-interference]
+    related: [physics/double-slit-interference]
+    aliases: [wave-particle-duality]
+    sources: [weideman-physics-9d, rioux-quantum-tutorials, benedict-physics-atoms-molecules-photons]
+  - id: complementarity
+    title: Which way did it go?
+    summary: As soon as anything records which slit a particle took, the stripes are gone, whether or not anybody reads the record.
+    level: foundations
+    needs: [double-slit, quantum-measurement]
+    related: [entanglement]
+    aliases: [which-way-information, quantum-eraser]
+    sources: [rioux-quantum-tutorials, benedict-physics-atoms-molecules-photons]
+  - id: electron-diffraction
+    title: Electron diffraction
+    summary: Electrons that pass through a crystal make a pattern of spots or rings, which shows how the crystal's atoms are arranged.
+    level: foundations
+    needs: [matter-waves, physics/wave-interference]
+    related: [physics/bragg-diffraction, cell-biology/electron-microscope]
+    sources: [huang-three-dimensional-electron-diffraction, rioux-quantum-tutorials]
+  - id: large-particle-interference
+    title: Interference of large particles
+    summary: Clusters of thousands of atoms still interfere when they are shielded well. So far nobody has found a size at which the quantum rules stop.
+    level: foundations
+    needs: [complementarity, decoherence]
+    related: [collapse-theories]
+    sources: [pedalino-nanoparticle-interferometry]
+
+lessons:
+  - id: everything-has-a-wavelength
+    title: Everything has a wavelength
+    short: Everything has a wavelength
+    goal: How long the wave of an electron is, and why you never notice your own.
+    teaches: [matter-waves]
+  - id: one-dot-at-a-time
+    title: One dot at a time
+    short: One dot at a time
+    goal: How single dots build up stripes, though every particle arrives alone.
+    teaches: [double-slit]
+  - id: which-way-did-it-go
+    title: Which way did it go?
+    short: Which way did it go?
+    goal: What happens to the stripes when something notes the path, and how the stripes can come back.
+    teaches: [complementarity]
+  - id: seeing-with-electrons
+    title: Seeing with electrons
+    short: Seeing with electrons
+    goal: How the waves of electrons show the places of atoms in a crystal.
+    teaches: [electron-diffraction]
+  - id: how-big-can-it-get
+    title: How big can it get?
+    short: How big can it get?
+    goal: Which is the largest thing that has shown interference, and what makes larger ones so hard.
+    teaches: [large-particle-interference]
+
+checkpoint:
+  id: waves-of-matter-checkpoint
+  title: Stripes or no stripes?
+  short: Checkpoint
+  goal: Decide when matter shows stripes, how wide they are, and what makes them disappear.
