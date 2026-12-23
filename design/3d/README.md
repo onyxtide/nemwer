@@ -21,10 +21,10 @@ python make.py cat poster --quick
 | `python make.py cat poster` | `poster.webp` | The polished stone | 1 min |
 | `python make.py cat raw` | `raw.webp` | The raw stone, before the first idea is learned | 1 min |
 | `python make.py cat stages` | `stages.webp` | Every step from raw to polished on one sheet, six in a row | 2 min |
-| `python make.py cat alive` | `alive.webp` | The living animal | 5 min |
+| `python make.py cat alive` | `alive.webp` | The living animal | 8 min |
 | `python make.py cat turn` | `alive-turn.webp` | The living animal from 24 sides on one sheet, six in a row | 25 min |
 
-The times are for a computer with four cores and no graphics card. `all` makes everything a figure has.
+The times are for a computer with four cores and no graphics card. A picture of the box or of the cell takes about 2 minutes. `all` makes everything a figure has.
 
 | Figure | Its parts | More pictures |
 | --- | --- | --- |

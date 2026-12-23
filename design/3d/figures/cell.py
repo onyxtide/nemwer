@@ -166,7 +166,7 @@ def membrane(kit):
     band(kit, "inner", line(56, RIM), line(56, RIM + 0.03, -0.17), jitter=0.10)
     for inset in (0.026, RIM - 0.026):
         kit.beads("lipids", at_height(even_steps(membrane_outline(400, inset), 0.060), 0.012), 0.0265, kit.gold)
-    kit.group("cell_membrane")
+    kit.group("cell-membrane")
 
 
 def cytoplasm(kit, top=-0.135):
@@ -292,7 +292,7 @@ def rough_er(kit, c=(-0.42, 0.14)):
     w = 0.034
     profile = lambda i: [(-w, -0.15), (-w, high[i] - 0.030), (-w * 0.42, high[i]), (w * 0.42, high[i]), (w, high[i] - 0.030), (w, -0.15)]
     wall(kit, "sheets", P, profile, 0.0070, around=False, angle=11, tones=BLUE, mat=gem("sheets", 0.10, 0.10), jitter=0.12)
-    kit.group("rough_er")
+    kit.group("rough-er")
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     t = np.arange(0.09, s[-1] - 0.02, 0.155)
     beads = np.c_[np.interp(t, s, P[:, 0]), np.interp(t, s, P[:, 1]), np.interp(t, s, high) + 0.016]
@@ -310,7 +310,7 @@ def golgi(kit):
         w, t = 0.034, 0.125 + 0.022 * i - 0.006 * i * i
         profile = lambda _: [(-w, -0.15), (-w, t - 0.026), (-w * 0.4, t), (w * 0.4, t), (w, t - 0.026), (w, -0.15)]
         wall(kit, f"sac{i}", P, profile, 0.0050, angle=11, wide=1 + 0.55 * (np.abs(u) / half) ** 4, tones=EMERALD, mat=green, jitter=0.12)
-    kit.group("golgi_apparatus")
+    kit.group("golgi-apparatus")
     for i, (at, r) in enumerate(
         (((0.585, 0.40, 0.03), 0.044), ((1.21, 0.56, -0.03), 0.052), ((1.27, 0.38, -0.02), 0.046), ((1.12, 0.24, -0.05), 0.044))
     ):

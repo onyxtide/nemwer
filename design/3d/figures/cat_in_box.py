@@ -1,7 +1,7 @@
 """Schrödinger's cat: the box and its lid, the machine beside the cat, and the cat itself.
 
 In the 3D file the lid comes down over everything. Inside, the atom decays: the needle of the detector jumps, the
-hammer falls and the flask tips over. When the lid rises again, the cat is asleep. It is asleep and never hurt, because
+hammer falls and the flask breaks. When the lid rises again, the cat is asleep. It is asleep and never hurt, because
 the question is what we know about the box, and a sleeping cat asks it just as well."""
 
 import math
@@ -18,7 +18,7 @@ from . import cat
 
 ID = "schrodinger-cat"
 SIZE = WIDE
-CAMERA = Camera((0.10, 0.55, 1.24), 12.4, -17, 14, 80)
+CAMERA = Camera((-0.155, 0.628, 1.24), 12.4, -17, 14, 80)
 IN_FRONT = Camera((0, -0.05, 1.20), 11.2, -16, 15, 80)
 LOOK = dict(scale=1.2, exposure=-0.05)
 LAMPS = [
@@ -27,10 +27,17 @@ LAMPS = [
     ((-1, -7, 3.2), (0, 0, 1.2), 190, 1.0, (1, 1, 1)),
 ]
 
-# where things are before the atom has decayed, and after: degrees, or a place and how it is turned
-NEEDLE, HAMMER = (-38, 40), (-24, 17)
-FLASK = (((1.36, 0.08, 0.105), (0, 0, 0)), ((1.34, -0.10, 0.33), (10, -97, -26)))
-SPILL = (0.76, -0.36, 0.112)
+# how far things are turned before the atom has decayed, and after
+NEEDLE, HAMMER = (-38, 40), (-24, 38)
+SIDES = 9
+FLASK = [(0, 0.0), (0.22, 0.02), (0.23, 0.09), (0.085, 0.44), (0.085, 0.62), (0.105, 0.64)]  # radius and height
+TORN = np.array([0.29, 0.15, 0.24, 0.13, 0.31, 0.18, 0.26, 0.14, 0.21])  # how high the broken flask still stands
+SHARDS = [  # where its splinters lie, seen from its foot
+    [(-0.13, -0.42, 0), (0.03, -0.37, 0), (-0.05, -0.27, 0.05)],
+    [(-0.35, -0.17, 0), (-0.25, -0.31, 0), (-0.19, -0.20, 0.03)],
+    [(0.05, -0.56, 0), (0.17, -0.47, 0), (0.03, -0.45, 0.04)],
+    [(-0.64, -0.10, 0), (-0.53, -0.18, 0.02), (-0.55, -0.05, 0)],
+]
 AWAKE, ASLEEP = dict(at=(-0.70, 0.04, 0.10), size=0.80, turned=(0, 0, 8)), dict(at=(-0.56, 0.10, 0.10), size=0.80, turned=(0, 0, 0))
 LID_BEHIND, LID_ABOVE = dict(at=(-0.37, 2.30, 0)), dict(at=(-0.30, 0.42, 2.90), turned=(-5, -8, 4))
 FACETS = 0.8  # fewer on the cat than when it sits alone
@@ -107,12 +114,12 @@ def lid(kit, high=2.70):
     kit.lathe("knob", profile, 10, AMBER, gem("knob", 0.10, 0.30, glow=0.10), r=0.009)
 
 
-# --- the machine: an atom decides whether the flask tips over ------------------------------------
+# --- the machine: an atom decides whether the flask breaks ---------------------------------------
 
 
 def machine(kit, decayed=False, both=False):
-    """detector, needle, atom, hammer and flask, before or after the atom has decayed. With `both`, the liquid is in
-    the flask and on the floor, for the 3D file, which shows one or the other"""
+    """detector, needle, atom, hammer and flask, before or after the atom has decayed. With `both`, the flask is there
+    whole and broken, for the 3D file, which shows one or the other"""
     X, Y = 0.86, 0.14
     here = lambda *at, turned=np.eye(3): lambda C: np.asarray(C) @ turned.T + np.array(at, float)
     kit.lathe("foot", [(0, 0.10), (0.31, 0.10), (0.31, 0.145), (0.20, 0.20), (0, 0.20)], 12, NIGHT, place=here(X, Y + 0.22, 0), r=0.010)
@@ -165,35 +172,47 @@ def machine(kit, decayed=False, both=False):
     )
     kit.group("hammer", (X, Y, 1.12), 1, (0, HAMMER[decayed], 0))
 
-    at, turned = FLASK[decayed]
-    kit.lathe(
-        "flask",
-        [(0, 0.0), (0.24, 0.02), (0.25, 0.09), (0.085, 0.44), (0.085, 0.62), (0.105, 0.64)],
-        9,
-        GLASS,
-        gem("glass", 0.04, 0, 0.95),
-        r=0.0085,
-    )
-    flask = kit.group("flask", at, 1, turned)
+    flask = kit.group("flask", (1.30, 0.08, 0.105))
     if both or not decayed:
-        kit.lathe(
-            "liquid",
-            [(0, 0.025), (0.215, 0.035), (0.222, 0.09), (0.155, 0.255), (0, 0.255)],
-            9,
-            VIOLET,
-            gem("liquid", 0.10, 0.05, glow=0.25),
-            wire=False,
-        )
-        kit.group("liquid", parent=flask)
+        glass = gem("glass", 0.04, 0, 0.95)
+        kit.lathe("flask", FLASK, SIDES, GLASS, glass, r=0.0085)
+        whole = kit.group("flask-whole", parent=flask)
+        liquid = [(0, 0.025), (0.198, 0.035), (0.204, 0.09), (0.140, 0.255), (0, 0.255)]
+        kit.lathe("liquid", liquid, SIDES, VIOLET, gem("liquid", 0.10, 0.05, glow=0.25), wire=False)
+        kit.group("liquid", parent=whole)
     if both or decayed:
-        a = np.linspace(0, 2 * np.pi, 10)[:-1]
-        C = [(math.cos(q) * 0.36 * (1 + 0.16 * math.sin(3 * q)), math.sin(q) * 0.20 * (1 + 0.12 * math.cos(2 * q)), 0) for q in a] + [
-            (0, 0, 0.023)
-        ]
-        kit.lay(
-            "spill", C, [(i, (i + 1) % 9, 9) for i in range(9)], 0.008, 3, tones=VIOLET, mat=gem("spill", 0.06, 0.05, glow=0.25), jitter=0.2
-        )
-        kit.group("spill", SPILL)
+        broken_flask(kit)
+        kit.group("flask-broken", parent=flask)
+
+
+def broken_flask(kit):
+    """what the hammer leaves of the flask: its foot, the neck on the floor, a few splinters and a puddle"""
+    glass = gem("glass", 0.04, 0, 0.95)
+    _, (wide, low), (narrow, high) = FLASK[1:4]
+    at = lambda z: wide + (narrow - wide) * (z - low) / (high - low)  # the radius of the glass at this height
+
+    def torn(ring, heights, then=lambda C: C):
+        """puts the corners of one ring at different heights, so that the edge is jagged"""
+
+        def place(C):
+            C = np.array(C)
+            around = np.arctan2(C[ring, 1], C[ring, 0])
+            C[ring] = np.stack([at(heights) * np.cos(around), at(heights) * np.sin(around), heights], 1)
+            return then(C)
+
+        return place
+
+    lie_down = lambda C: (C - (0, 0, 0.5)) @ (turn("z", 152) @ turn("y", 90)).T + (-0.44, -0.44, 0.105)
+    kit.lathe("flask", [*FLASK[:3], (at(0.2), 0.2)], SIDES, GLASS, glass, torn(slice(-SIDES, None), TORN), 0.0085)
+    kit.lathe("neck", [(at(0.4), 0.4), *FLASK[3:]], SIDES, GLASS, glass, torn(slice(0, SIDES), 0.36 + TORN[::-1] / 5, lie_down), 0.0085)
+    for i, shard in enumerate(SHARDS):
+        kit.lay(f"shard-{i}", shard, [(0, 1, 2)], 0.0085, tones=GLASS, mat=glass)
+    violet = gem("spill", 0.06, 0.05, glow=0.25)
+    kit.lathe("rest", [(0, 0.025), (0.198, 0.035), (0.204, 0.085), (0, 0.09)], SIDES, VIOLET, violet, wire=False)
+    a = np.linspace(0, 2 * np.pi, SIDES + 1)[:-1]
+    rim = np.stack([0.38 * (1 + 0.16 * np.sin(3 * a)) * np.cos(a), 0.21 * (1 + 0.12 * np.cos(2 * a)) * np.sin(a), 0 * a], 1)
+    puddle = np.vstack([rim, (0, 0, 0.023)]) + (-0.18, -0.34, 0.007)
+    kit.lay("spill", puddle, [(i, (i + 1) % SIDES, SIDES) for i in range(SIDES)], 0.008, 3, tones=VIOLET, mat=violet, jitter=0.2)
 
 
 # --- pictures ------------------------------------------------------------------------------------
@@ -237,7 +256,7 @@ def build(kit):
     lid(kit)
     kit.group("lid", **LID_BEHIND)
     machine(kit, both=True)
-    kit.nodes[-1].scale = (GONE,) * 3  # the spill
+    kit.nodes[-1].scale = (GONE,) * 3  # the broken flask
     both = kit.group("cat")
     kit.part, kit.order = cat.part, cat.PARTS
     cat.sit(kit, FACETS)
@@ -281,10 +300,8 @@ def moves(track):
     needle, hammer = ([(0, d, 0) for d in x] for x in (NEEDLE, HAMMER))
     go("needle", "rotation", [(0, needle[0]), (2.2, needle[0]), (2.4, needle[1]), (SECONDS, needle[1])])
     go("hammer", "rotation", [(0, hammer[0]), (2.4, hammer[0]), (2.65, hammer[1]), (SECONDS, hammer[1])], falling)
-    for what, before, after in zip(("translation", "rotation"), *FLASK):
-        go("flask", what, [(0, before), (2.65, before), (2.9, after), (SECONDS, after)], falling)
     here, gone, size = [1] * 3, [GONE] * 3, [AWAKE["size"]] * 3
-    track("liquid", "scale", [0, 2.8], [here, gone], "STEP")
-    go("spill", "scale", [(0, gone), (2.8, gone), (3.2, here), (SECONDS, here)])
+    track("flask-whole", "scale", [0, 2.6], [here, gone], "STEP")
+    track("flask-broken", "scale", [0, 2.6], [gone, here], "STEP")
     track("cat-awake", "scale", [0, 3.0], [size, gone], "STEP")
     track("cat-asleep", "scale", [0, 3.0], [gone, size], "STEP")
