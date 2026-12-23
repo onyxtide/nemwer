@@ -22,7 +22,7 @@ from typing import Any
 import yaml
 from pydantic import ValidationError
 
-from . import marking, schema
+from . import expr, marking, schema
 from .checks.figures import pictures
 from .problems import ERROR, TODO, Problem
 from .repo import File, Repo, closest
@@ -476,13 +476,38 @@ def _seen(repo: Repo, ref: str, visual: Any) -> list[str]:
         return [f"3D model (picture: `assets/models/{visual.model}/poster.webp`): {words}"]
     if isinstance(visual, schema.Picture):
         return [f"Picture (`lessons/{ref}/{visual.file}`): {visual.alt}"]
-    return [f"Graph: {_graph(visual)}"]
+    return [f"Graph: {_graph(visual, as_drawn=True)}"]
 
 
-def _graph(plot: schema.Plot) -> str:
+def _graph(plot: schema.Plot, as_drawn: bool = False) -> str:
+    """A graph in words. As it is drawn, it has no formulas, because one could be the answer to a later exercise."""
     axes = f"{plot.x.label} from {plot.x.from_:g} to {plot.x.to:g}, {plot.y.label} from {plot.y.from_:g} to {plot.y.to:g}"
-    curves = "; ".join(f"{curve.label}: y = {curve.y}" for curve in plot.curves)
-    return f"{plot.alt} Axes: {axes}. Curves: {curves or 'none'}."
+    curves = "; ".join(f"{curve.label}: {_read_off(plot, curve) if as_drawn else f'y = {curve.y}'}" for curve in plot.curves)
+    spots = [(point, _constant(point.x), _constant(point.y)) for point in plot.points]
+    points = ", ".join(f"{f'{point.label} ' if point.label else ''}({x:g}, {y:g})" for point, x, y in spots if None not in (x, y))
+    return f"{plot.alt} Axes: {axes}.{f' Curves: {curves}.' if curves else ''}{f' Points: {points}.' if points else ''}"
+
+
+def _constant(formula: str) -> float | None:
+    """The value of a formula, unless it moves with the controls."""
+    tree = expr.parse(formula)
+    return None if expr.names(tree) else expr.evaluate(tree, {})
+
+
+def _read_off(plot: schema.Plot, curve: schema.Curve) -> str:
+    tree = expr.parse(curve.y)
+    if expr.names(tree) - {"x"}:
+        return "it moves with the controls"
+    start, end = plot.x.from_, plot.x.to
+    spots = [start * (end / start) ** (n / 10) if plot.x.scale == "log" else start + (end - start) * n / 10 for n in range(11)]
+    heights = [(x, expr.evaluate(tree, {"x": x})) for x in spots]
+    return ", ".join(f"{_amount(y, plot.y.as_)} at {x:.3g}" for x, y in heights if y is not None and plot.y.from_ <= y <= plot.y.to)
+
+
+def _amount(value: float | None, shown_as: str) -> str:
+    if value is None:
+        return "nothing"
+    return f"{100 * value:.3g}%" if shown_as == "percent" else f"{value:.4g}"
 
 
 def _mixed(count: int, by: str, never_sorted: bool = False) -> list[int]:
@@ -579,13 +604,30 @@ def _question(repo: Repo, ref: str, exercise: Any, by: str) -> list[str]:
                 out.append(
                     f"Control `{control.id}`, {control.label}: from {control.from_:g} to {control.to:g}{unit} in steps of {control.step:g}."
                 )
-            values = "; ".join(f"{name} = {formula}" for name, formula in exercise.values.items())
-            readouts = "; ".join(f"{readout.label}: {readout.value}{' (as a percentage)' * (readout.as_ == 'percent')}" for readout in exercise.readouts)
-            out += [f"Only for you, because learners see just the results: {values}" if values else "", f"It shows {readouts}."]
+            out += _screen(exercise)
             if exercise.graph:
-                out.append(f"Graph: {_graph(exercise.graph)}")
+                out.append(f"Graph: {_graph(exercise.graph, as_drawn=True)}")
             out.append(f"Answer with the setting of each control, such as {{{', '.join(f'{control.id}: number' for control in exercise.controls)}}}.")
     return [part for part in out if part]
+
+
+def _screen(exercise: schema.Explore) -> list[str]:
+    """What the controls do. One control has few enough places to say what appears at each of them."""
+    first, *others = exercise.controls
+    places = marking.settings(first)
+    if others or len(places) > 101:
+        values = "; ".join(f"{name} = {formula}" for name, formula in exercise.values.items())
+        readouts = "; ".join(f"{readout.label}: {readout.value}{' (as a percentage)' * (readout.as_ == 'percent')}" for readout in exercise.readouts)
+        return [f"Only for you, because learners see just the results: {values}" if values else "", f"It shows {readouts}."]
+    lines = []
+    for place in places:
+        known = marking.explore_values(exercise, {first.id: place})
+        shown = []
+        for readout in exercise.readouts:
+            unit = f" {readout.unit}" if readout.unit else ""
+            shown.append(f"{readout.label} {_amount(expr.evaluate(expr.parse(readout.value), known), readout.as_)}{unit}")
+        lines.append(f"- {place:g}{f' {first.unit}' if first.unit else ''}: {', '.join(shown)}")
+    return ["It shows, for each place of the control:", "\n".join(lines)]
 
 
 def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
