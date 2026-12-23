@@ -10,7 +10,7 @@
 Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established knowledge into interactive lessons that can go as deep as a university course. It will be free for everyone, as an app and as a website, and every lesson will credit the sources it was built from.
 
 > [!NOTE]
-> Work started in December 2026, so there is nothing to play yet. The source catalogue comes first.
+> Work started in December 2026, so there is nothing to play yet. The [source catalogue](sources/) is ready, and the design of the app and the website comes next.
 
 ## What the lessons will be like
 
@@ -23,7 +23,8 @@ Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established k
 
 | Area | Subjects |
 | --- | --- |
-| Maths and physics | Advanced mathematics, physics, quantum mechanics, quantum computing |
+| Maths and physics | Mathematics, physics, quantum mechanics, quantum computing |
+| Astronomy and space | Astrophysics, space science |
 | Chemistry | Chemistry, biochemistry, biophysics |
 | Life sciences | Biology, cell biology, genetics, neuroscience, bioinformatics, marine biology, botany, zoology |
 | Medicine | Medicine, pharmacology |
@@ -35,7 +36,7 @@ Each stage builds on the one before it.
 
 | Stage | What it produces | Folder | State |
 | --- | --- | --- | --- |
-| 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | In progress |
+| 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | First version ready |
 | 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | Logo done, app and website next |
 | 3. Curriculum | What each subject teaches, and in what order | `curriculum/` | Not started |
 | 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | `lessons/` | Not started |
