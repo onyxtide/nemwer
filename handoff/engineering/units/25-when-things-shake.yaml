@@ -1,0 +1,64 @@
+format: unit/1
+id: when-things-shake
+title: When things shake
+question: Can the wind tear down a steel bridge?
+summary: Everything has a rhythm of its own. Meet it, and small pushes grow into large swings.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: natural-frequency
+    title: Natural frequency
+    summary: The rhythm in which a structure swings by itself. More stiffness makes it faster, and more mass makes it slower.
+    level: core
+    needs: [physics/harmonic-oscillator, youngs-modulus]
+    related: [physics/normal-modes]
+    sources: [steeneken-introductory-dynamics, moore-mechanics-map]
+  - id: vibration-isolation
+    title: Vibration isolation
+    summary: Soft mounts keep out shaking that is clearly faster than their own rhythm. Close to that rhythm they make it worse.
+    level: core
+    needs: [natural-frequency, physics/driven-oscillation]
+    sources: [steeneken-introductory-dynamics, moore-mechanics-map]
+  - id: tuned-mass-damper
+    title: Tuned mass dampers
+    summary: A weight on springs high up in a tower swings against its motion and takes energy out of it.
+    level: core
+    needs: [natural-frequency, physics/damped-oscillation]
+    sources: [steeneken-introductory-dynamics]
+  - id: critical-speed
+    title: Critical speed
+    summary: At certain speeds a turning shaft shakes hard, because its turns meet its natural frequency.
+    level: core
+    needs: [natural-frequency, balancing]
+    sources: []
+  - id: flutter
+    title: Flutter
+    summary: Moving air can feed a swing that it helped to start. If it gives more energy than damping takes, the swings grow.
+    level: advanced
+    needs: [natural-frequency, lift, physics/damped-oscillation]
+    aliases: [aeroelastic-flutter]
+    sources: []
+
+lessons:
+  - id: a-rhythm-of-its-own
+    title: A rhythm of its own
+    short: A rhythm of its own
+    goal: Find the beat of a bridge, a glass and a tower.
+    teaches: [natural-frequency]
+  - id: keeping-the-shaking-out
+    title: Keeping the shaking out
+    short: Keep the shaking out
+    goal: How soft feet and a swinging weight bring calm.
+    teaches: [vibration-isolation, tuned-mass-damper]
+  - id: shafts-and-bridges-that-dance
+    title: Shafts and bridges that dance
+    short: Shafts and bridges dance
+    goal: Why some speeds are to be passed quickly, and some winds are dangerous.
+    teaches: [critical-speed, flutter]
+
+checkpoint:
+  id: when-things-shake-checkpoint
+  title: Calm it down
+  short: Checkpoint
+  goal: Find out why something shakes, and choose what would stop it.

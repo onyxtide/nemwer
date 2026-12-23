@@ -1,0 +1,58 @@
+format: unit/1
+id: logic-from-switches
+title: Logic from switches
+question: How can a heap of switches add two numbers?
+summary: From ones and zeros to gates, from gates to sums, and from sums to a circuit that remembers.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: digital-signal
+    title: Digital signals
+    summary: Only two levels count, high and low, so small disturbances can be cleaned away at every step.
+    level: foundations
+    needs: [physics/voltage]
+    sources: [johnson-fundamentals-electrical-engineering, kuphaldt-modular-electronics-learning-project]
+  - id: logic-gate
+    title: Logic gates
+    summary: A small circuit that turns ones and zeros into an answer, by a rule such as AND, OR or NOT.
+    level: foundations
+    needs: [digital-signal, mathematics/logical-statements]
+    aliases: [and-gate]
+    sources: [kuphaldt-modular-electronics-learning-project]
+  - id: adder
+    title: Adders
+    summary: A few gates add two bits and pass on the carry. A row of them adds whole numbers.
+    level: foundations
+    needs: [logic-gate, mathematics/number-bases]
+    sources: [johnson-fundamentals-electrical-engineering]
+  - id: memory-cell
+    title: Memory cells
+    summary: Feed the outputs of two gates back into each other, and they remember one bit.
+    level: foundations
+    needs: [logic-gate]
+    aliases: [latch, flip-flop]
+    sources: [kuphaldt-modular-electronics-learning-project]
+
+lessons:
+  - id: only-ones-and-zeros
+    title: Only ones and zeros
+    short: Only ones and zeros
+    goal: Why computers use just two levels, and what a gate does with them.
+    teaches: [digital-signal, logic-gate]
+  - id: switches-that-add
+    title: Switches that add
+    short: Switches that add
+    goal: Build a sum from gates, one carry at a time.
+    teaches: [adder]
+  - id: switches-that-remember
+    title: Switches that remember
+    short: Switches that remember
+    goal: How a loop of two gates holds on to a bit.
+    teaches: [memory-cell]
+
+checkpoint:
+  id: logic-from-switches-checkpoint
+  title: A machine that decides
+  short: Checkpoint
+  goal: Read, repair and design small circuits of gates.

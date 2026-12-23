@@ -1,0 +1,71 @@
+format: unit/1
+id: cracks-and-fatigue
+title: Cracks and fatigue
+question: Why can a part break after a million gentle pushes?
+summary: Cracks start where stress crowds together, and grow a little at a time, until they don't stop.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: stress-concentration
+    title: Stress concentration
+    summary: Stress crowds around holes, notches and sharp corners. That is why aircraft windows have round corners.
+    level: core
+    needs: [stress]
+    sources: [janssen-fracture-mechanics]
+  - id: fatigue
+    title: Fatigue
+    summary: Many small loads can break a part that easily carries one large load. A crack starts and grows a little each time.
+    level: core
+    needs: [stress-concentration, strength]
+    sources: [janssen-fracture-mechanics]
+  - id: griffith-criterion
+    title: The energy of a crack
+    summary: A crack can grow when the energy set free by the relaxing material pays for the new surfaces.
+    level: advanced
+    needs: [stress-concentration, toughness]
+    aliases: [energy-release-rate]
+    sources: [janssen-fracture-mechanics]
+  - id: fracture-toughness
+    title: Fracture toughness
+    summary: How well a material resists a crack that is already there. Together with the stress, it sets how long a crack may get.
+    level: advanced
+    needs: [griffith-criterion]
+    aliases: [stress-intensity-factor]
+    sources: [janssen-fracture-mechanics]
+  - id: crack-growth
+    title: Growing cracks
+    summary: In the middle of its life, a fatigue crack grows with each cycle by a power of the swing in stress intensity.
+    level: advanced
+    needs: [fatigue, fracture-toughness, mathematics/powers]
+    aliases: [paris-law]
+    sources: [janssen-fracture-mechanics]
+  - id: damage-tolerance
+    title: Living with cracks
+    summary: Design as if cracks were there from the start, and make sure they are found before they become dangerous.
+    level: advanced
+    needs: [crack-growth]
+    sources: [janssen-fracture-mechanics]
+
+lessons:
+  - id: round-corners
+    title: Round corners
+    short: Round corners
+    goal: Why a small notch matters more than a large load.
+    teaches: [stress-concentration, fatigue]
+  - id: what-a-crack-costs
+    title: What a crack costs
+    short: What a crack costs
+    goal: Weigh the energy a crack needs against the energy it sets free.
+    teaches: [griffith-criterion, fracture-toughness]
+  - id: cracks-under-watch
+    title: Cracks under watch
+    short: Cracks under watch
+    goal: Predict how fast a crack grows, and when to look again.
+    teaches: [crack-growth, damage-tolerance]
+
+checkpoint:
+  id: cracks-and-fatigue-checkpoint
+  title: Is it safe to fly?
+  short: Checkpoint
+  goal: Decide what a crack in a part means, and what has to be known.
