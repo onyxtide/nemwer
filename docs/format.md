@@ -315,10 +315,13 @@ Draw your own in SVG. They are small, sharp on every screen, and their parts can
 | `wash` | `#E3EEFA` | `#14264A` | soft areas |
 | `blue` | `#2F7FD6` | `#4F9AE8` | the main thing |
 | `gold` | `#E0A02C` | `#E9B44C` | the second thing, light, energy |
-| `on-gold` | `#0B1730` | `#0B1730` | text and lines on gold |
+| `white` | `#FFFFFF` | `#F7F3EA` | only what is really white, such as snow, bone or a white mouse |
+| `on-gold` | `#0B1730` | `#0B1730` | text and lines on gold and on white |
 | `ember` | `#C2452D` | `#E0664C` | heat, danger, the thing to notice |
 | `leaf` | `#0F8A73` | `#2BA58C` | living things |
 | `violet` | `#7656C9` | `#9C80E6` | anything else |
+
+`white` stays light in both modes, and `on-gold` stays dark. So give a white thing an outline in `on-gold`. In light mode the line shows it, and in dark mode the filling does.
 
 Never let a colour carry the meaning alone. Add a label, a pattern or a shape.
 
