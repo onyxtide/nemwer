@@ -1,6 +1,6 @@
 # What happens when all branches come together
 
-On 23 December 2026 all open branches were joined on one computer, with `sh handoff/join-branches.sh`, and checked. Nothing of this was merged on GitHub. The points below don't show up in any single pull request, because each branch only sees itself and `main`.
+On 23 December 2026, after Mario had merged the lesson format, the sources, the design and the website, the 19 branches of the subjects were joined with `main` on one computer, with `sh handoff/join-branches.sh`, and checked. On GitHub they are all still open. The points below don't show up in any single pull request, because each branch only sees itself and `main`.
 
 - All branches fit together. Only one file was written differently on two branches, see below.
 - `uv run nemwer check` found 165 errors, of three kinds. 131 are source records that aren't written yet, all of them named in the map of biochemistry (82 records). 11 are the repairs that a reader asked for and two slips in a first draft, all in quantum computing. The rest are listed below.
@@ -16,13 +16,13 @@ On 23 December 2026 all open branches were joined on one computer, with `sh hand
 | Links to ideas that mathematics planned in its two unfinished units | `gradient-descent`, `convexity`, `linear-programming`, `optimisation-duality`, `calculus-of-variations`, `condition-number` | They disappear when the units `best-choice` and `numbers-in-a-machine` have their animals |
 | Quantum mechanics links to other names than quantum computing uses | `adiabatic-quantum-computing`, `photonic-qubit`, `superconducting-qubit`, `neutral-atom-qubit`, `quantum-noise`, `quantum-simulation` | The names there are `adiabatic-computing`, `photonic-qubits`, `superconducting-qubits`, `neutral-atom-qubits`, and for the last two look at the unit `noise` and at `analogue-simulation` |
 | Biology links to a concept that cell biology doesn't have | `cell-junction` in `what-selection-acts-on` | Look for the fitting one with `uv run nemwer find junction` |
-| A source with a stricter licence than its label said | `stollar-protein-structure`, named as a source in five units of biochemistry (18) and in the draft of biophysics (12) | Pull request 28 makes it `cite-only`. It can still back a claim, but no lesson may adapt its text or pictures |
+| A source with a stricter licence than its label said | `stollar-protein-structure`, named as a source in five units of biochemistry (18) and in the draft of biophysics (12) | It is `cite-only` on `main`. It can still back a claim, but no lesson may adapt its text or pictures |
 | Two concepts with one title | "The nucleus" in chemistry and cell biology, "Resonance" in chemistry and mathematics | They mean different things, so chemistry can say "The atomic nucleus" and "Resonance in molecules" |
 
 ## Animals
 
 The maps and drafts of 15 subjects were compared with each other. **No animal is used twice.** The list is in [animals.md](animals.md).
 
-The table of first animals in `design/figures.md` (pull request 5) is older than the maps, and several of its animals now belong to another unit or subject. The page says so itself: **the maps win**.
+The table of first animals in [design/figures.md](../design/figures.md) is older than the maps, and several of its animals now belong to another unit or subject. The page says so itself: **the maps win**.
 
 Two units have a bull: `bull` in mathematics (Archimedes) and `mnevis-bull` in astrophysics. The Nemwer bull can't serve for either, because it belongs to the brand. Each needs a figure that looks different, or another animal.

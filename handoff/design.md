@@ -1,12 +1,12 @@
 # Design of the app and the website
 
-State on 23 December 2026. This page is about the look, the screens, the 3D figures and the page for donations. All of it is on branch `claude/project-thread-getadj`, [pull request 5](https://github.com/onyxtide/nemwer/pull/5), a draft that hasn't been merged. It is up to date with `main`, and its checks are green.
+State on 23 December 2026. This page is about the look, the screens, the 3D figures and the page for donations. All of it is on `main`, merged with [pull request 5](https://github.com/onyxtide/nemwer/pull/5).
 
-The start page of the whole handoff is `HANDOFF.md` ([pull request 24](https://github.com/onyxtide/nemwer/pull/24)).
+The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 
 ## Where to start
 
-1. Get the branch and open `design/screens/pages/index.html` in a browser. It lists every screen of the app and the website, and all of them can be tried out. No server and no account is needed. They are complete: nothing of the design exists only somewhere else.
+1. Open `design/screens/pages/index.html` in a browser. It lists every screen of the app and the website, and all of them can be tried out. No server and no account is needed. They are complete: nothing of the design exists only somewhere else.
 2. Read [design/README.md](../design/README.md) and the four short pages that it links to: the look, the screens, the figures, donations.
 3. Read [design/source/README.md](../design/source/README.md) before you change a screen, and [design/3d/README.md](../design/3d/README.md) before you make a figure.
 
@@ -47,16 +47,16 @@ By us, and seen by the owner, who can still change it:
 
 | What | Where it stands |
 | --- | --- |
-| **The lesson screens show an older wording** of The cat in the box, and an older box | The final wording is in [pull request 6](https://github.com/onyxtide/nemwer/pull/6). The change is half done in [design/source/lesson-update](../design/source/lesson-update/README.md), with a list of what is missing. Until then the lesson in the repository is right, and the screens are right about everything but its words |
-| **The colour `white` for drawings** | Lessons may soon use it for things that are really white, such as a polar bear. `--nw-white` is missing in `design/tokens`: `#FFFFFF` in the light look, `#F7F3EA` in the dark one, with lines on it in `on-gold`. The rule for it comes with [pull request 27](https://github.com/onyxtide/nemwer/pull/27) |
+| **The lesson screens show an older wording** of The cat in the box, and an older box | The final wording is in [the lesson](../lessons/quantum-mechanics/the-cat-in-the-box/). The change is half done in [design/source/lesson-update](../design/source/lesson-update/README.md), with a list of what is missing. Until then the lesson in the repository is right, and the screens are right about everything but its words |
+| **The colour `white` for drawings** | Lessons can use it for things that are really white, such as a polar bear. `--nw-white` is missing in `design/tokens`: `#FFFFFF` in the light look, `#F7F3EA` in the dark one, with lines on it in `on-gold`. The rule for it is in [docs/format.md](../docs/format.md) |
 | **Newer pictures of the figures** | The screens and `design/figures/` show the first version of the figures. The newer ones look almost the same, so this can wait |
 | **The rabbit isn't alive yet** | Its stone version is finished, in `design/source/figures/finished/rabbit/`. It needs `figures/rabbit_alive.py`, like `cat_alive.py`. Then it can go into the library for the chapter about Fibonacci in mathematics |
-| **All other animals** | The maps have chosen 729 of them, listed in `handoff/animals.md` ([pull request 24](https://github.com/onyxtide/nemwer/pull/24)). Only the cat is complete. Feathers, scales, shells and wet skin still need a module each, like `nemwer3d/fur.py` for fur. **Lessons don't have to wait for them:** the format allows a chapter without its figure, and the app then shows the name and the story alone |
+| **All other animals** | The maps have chosen 729 of them, listed in [animals.md](animals.md). Only the cat is complete. Feathers, scales, shells and wet skin still need a module each, like `nemwer3d/fur.py` for fur. **Lessons don't have to wait for them:** the format allows a chapter without its figure, and the app then shows the name and the story alone |
 | **Two bulls** | Mathematics has chosen a `bull` (Archimedes) and astrophysics the bull of the sun god. Our figure can't be used for either, because it is part of the brand. Each needs a figure of its own that looks different, or another animal |
 | **The animals named in `design/figures.md`** | Chosen before the maps were written. Several have moved to another chapter or subject. The maps win |
 | **The page "Support Nemwer"** | The two addresses of Ko-fi and PayPal are missing, in `p_web.py`. The owner has to confirm two drafts: the lines about where the money goes, and that Nemwer is not a registered charity. [donations.md](../design/donations.md) has the list |
-| **The website** | Another part of the project builds it, on branch `claude/project-thread-jj3uow`. That branch holds an earlier state of this design. Merge this one into it again |
-| **The Android app** | Not started. The plan is to wrap the code of the website, see `handoff/website.md` on its branch. What differs from the website is in [screens.md](../design/screens.md#on-android) |
+| **The website** | Its code is in [`web/`](../web/), and [website.md](website.md) says what works and what is missing. It takes the design straight from these folders |
+| **The Android app** | Not started. The plan is to wrap the code of the website, see [website.md](website.md#next-steps-in-order). What differs from the website is in [screens.md](../design/screens.md#on-android) |
 
 ## Rebuild the screens
 
@@ -92,17 +92,16 @@ Whoever makes figures or screens has to **look at the pictures**. The checks fin
 
 ## Next steps, in order
 
-1. Merge pull request 6, later 27, and this one when the owner has looked at it. `HANDOFF.md` has the order for everything. The owner merges.
-2. Add `--nw-white` to `design/tokens`.
-3. Finish `design/source/lesson-update`, following its page, and write pages and pictures again.
-4. Bring the living rabbit, and put the rabbit into the library.
-5. Make the animals of the first chapters that get lessons, a few at a time. Show the owner the first ones of each kind of skin, before making many.
-6. Put the addresses into the support page when the owner has them.
-7. The Android app, after the website.
+1. Add `--nw-white` to `design/tokens`.
+2. Finish `design/source/lesson-update`, following its page, and write pages and pictures again.
+3. Bring the living rabbit, and put the rabbit into the library.
+4. Make the animals of the first chapters that get lessons, a few at a time. Show the owner the first ones of each kind of skin, before making many.
+5. Put the addresses into the support page when the owner has them.
+6. The Android app, after the website.
 
 ## Agreements with other parts
 
-- **Lesson format.** `docs/` and `tools/` belong to it. An animal in the library needs `model.glb`, `poster.webp`, `alive.webp` and at least 9 parts to polish. `stages.webp` is optional and comes with pull request 27.
+- **Lesson format.** `docs/` and `tools/` belong to it. An animal in the library needs `model.glb`, `poster.webp`, `alive.webp` and at least 9 parts to polish. `stages.webp` is optional, see [docs/format.md](../docs/format.md).
 - **Subjects** choose their animals and find the sources of the stories. They don't make figures.
 - **Website.** Its code takes `design/tokens/nemwer.css`, the logo, the signs, the icons and several pictures of `design/figures/` straight from these folders. Don't rename or move them.
-- **Logo.** Its files are final. How they were drawn is in `design/logo/source` in pull request 24.
+- **Logo.** Its files are final. How they were drawn is in [design/logo/source](../design/logo/source/).

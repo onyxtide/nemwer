@@ -6,14 +6,11 @@ The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 
 ## Where it stands
 
-| Where | What | State |
-| --- | --- | --- |
-| `main` | The format, all checks, the sheets for readers, the player, the build, the guide, and one finished lesson, [the cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/). Independent readers have passed it, also the part that explains what a detector does | Merged as pull requests 3 and 6 |
-| [Pull request 27](https://github.com/onyxtide/nemwer/pull/27) | This page, and two small additions that other parts asked for, see below | Ready to merge |
+There are the format, all checks, the sheets for readers, the player, the build, the guide, and one finished lesson, [the cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/). Independent readers have passed it, also the part that explains what a detector does.
 
-The two additions:
+**All of it is on `main`**, merged with pull requests 3, 6 and 27. The last one brought two small additions that other parts had asked for:
 
-- **`stages.webp` of an animal.** An optional picture with small views of the animal from raw stone to polished, so that lists and maps don't have to load the 3D model. [docs/format.md](../docs/format.md) has the size and the order. The build copies it and names it `stages` in the index, see [docs/app-data.md](../docs/app-data.md). The real one of the cat, in pull request 5, passes the check.
+- **`stages.webp` of an animal.** An optional picture with small views of the animal from raw stone to polished, so that lists and maps don't have to load the 3D model. [docs/format.md](../docs/format.md) has the size and the order. The build copies it and names it `stages` in the index, see [docs/app-data.md](../docs/app-data.md). The one of the cat is in the library.
 - **The colour role `white` for drawings** (`--nw-white`), for things that are really white, such as a polar bear or a white mouse. Lines on it and its outline use `on-gold`, which stays dark in both modes.
 
 ## What is known to be wrong
@@ -36,7 +33,7 @@ Add the cases to `tools/tests/test_online.py` and `tools/tests/test_cli.py` firs
 
 **Small things:**
 
-- `--nw-white` is missing among the colours of the design (`design/tokens` in pull request 5). Until it is there, a drawing falls back to the light value, so nothing breaks.
+- `--nw-white` is missing among the colours of the design (`design/tokens`). Until it is there, a drawing falls back to the light value, so nothing breaks.
 - Ideas for the cat lesson, for when it changes anyway. In the step `still-open` the still picture shows the cat awake, while the caption says that an atom decayed. In the same step, "watched a gas hide them" can be read as if the gas hid the molecules. In `spinning-coin`, "something that no coin can do" is plainer than "something that a coin with a secret side can't do". The card `why-the-cat` is hard to understand weeks later without the lesson.
 
 ## Run the checks and the build
@@ -88,24 +85,19 @@ What we learned while doing it:
 ## What other parts count on
 
 - **Design:** `stages.webp` is accepted as they make it. They were asked to add `--nw-white` to the colours.
-- **Genetics and zoology:** the role `white` comes to `main` with pull request 27. Until then, draw a white animal as an outline with the word "white" beside it. Afterwards use `var(--nw-white, #FFFFFF)`, and keep the word.
+- **Genetics and zoology:** the role `white` is on `main` now. Draw a white animal with `var(--nw-white, #FFFFFF)`, and keep the word "white" beside it.
 - **Website:** the format of the data stays as it is, and `stages` is a new field that may be missing. Run `nemwer build` again after a merge.
 - **Sources:** the pull request of a lesson only adds source records. `matuschak-quantum-country` may be cited, but nothing may be adapted from it.
 - **All subjects:** they don't change `tools/` or `docs/`. What is missing there is collected and changed in a pull request of its own.
 
 ## Order of merging
 
-Pull request 6 and the start page (24) are merged. Then:
-
-1. [Pull request 27](https://github.com/onyxtide/nemwer/pull/27), the one with this page.
-2. The design, [5](https://github.com/onyxtide/nemwer/pull/5), once Mario has looked at it. It was tried together with the cat lesson as it is now: all checks pass, and the lesson works with the new cat.
-3. The rest as [HANDOFF.md](../HANDOFF.md#open-pull-requests) lists it: the source corrections, the website, and then the maps one by one, each after a reader has passed it. [joining.md](joining.md) says what the checks find when everything comes together.
+The format, the sources, the design and the website are merged. The maps are left, one by one, each after a reader has passed it, as [HANDOFF.md](../HANDOFF.md#open-pull-requests) lists them. [joining.md](joining.md) says what the checks find when everything comes together.
 
 After a round of merges, run `python3 sources/build.py` on `main`, so that the pages of the catalogue match the data.
 
 ## Next steps
 
-1. Merge 27.
-2. Repair the two false alarms above. Then run the checks of pull requests 9, 11 and 13 again.
-3. Add `--nw-white` to the colours of the design.
-4. Write one whole unit of lessons in one subject before going wide. The format has been proved with one lesson and no checkpoint yet, so expect to find a few gaps, and close them in `tools/` and `docs/` before many authors meet them.
+1. Repair the two false alarms above. Then run the checks of pull requests 9, 11 and 13 again.
+2. Add `--nw-white` to the colours of the design.
+3. Write one whole unit of lessons in one subject before going wide. The format has been proved with one lesson and no checkpoint yet, so expect to find a few gaps, and close them in `tools/` and `docs/` before many authors meet them.
