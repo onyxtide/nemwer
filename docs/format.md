@@ -127,7 +127,7 @@ Every unit has an animal. It stands on the page of the unit as raw stone, each c
 
 | Field of a concept | What it means |
 | --- | --- |
-| `level` | `foundations` (needs no training), `core` (first years of university), `advanced` (later years), `expert` (graduate level and specialists) |
+| `level` | `foundations` (for somebody without training in the subject), `core` (first years of university), `advanced` (later years), `expert` (graduate level and specialists) |
 | `needs` | what a learner must know first: concepts of this subject by their id, or `mathematics/powers` for another subject. Name only the direct ones |
 | `related` | worth a look, but not needed |
 | `aliases` | other names, so that a search finds it. An id that had to be renamed goes here too |

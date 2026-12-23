@@ -86,11 +86,25 @@ def test_the_sheet_says_what_a_reader_could_get_stuck_on(small):
         # a missing need is an error only when it stops somebody
         "missing, so that a learner could not follow",
         "one more need would help",
+        # the lessons themselves are not on the sheet
+        "can lessons with these goals answer it",
+        "somebody without any training in physics",
+        # something true of most cases, but not of all
+        "no word such as “usually”",
+        "The first link",
+        "Notes are published",
     ],
 )
 def test_the_sheet_says_how_to_judge(small, words):
     """Readers had to guess all of this."""
     assert words in map_sheet(repo(small), "physics")
+
+
+def test_the_sheet_says_whether_the_map_is_finished(small):
+    """One reader could not tell whether a map with a single unit was all there will ever be."""
+    assert "a unit that is still missing is no `fix`" in map_sheet(repo(small), "physics")
+    complete(small)
+    assert "still missing" not in map_sheet(Repo(small.root), "physics")
 
 
 def test_the_seal_of_a_unit_stays_the_same(small):

@@ -98,7 +98,7 @@ uv run nemwer record <subject>/<lesson> build/sheets/<lesson>/questions.yaml --b
 
 For the map, write `<subject>` in place of `<subject>/<lesson>` and of `<lesson>`, and `map` in place of `questions`.
 
-Hand out all sheets at the same time, and wait for every reader before you change anything, because each change needs another look. A wrong answer is a finding about the lesson. Improve the exercise, not the reader. After a change, a new sheet asks only for the parts that changed, and it goes to a new reader.
+Hand out all sheets at the same time, and wait for every reader before you change anything, because each change needs another look. A wrong answer is a finding about the lesson. Improve the exercise, not the reader. Then change what is marked `fix` or `partly`, and follow other remarks only where they clearly help. A new sheet asks only for the parts that changed, and it goes to a new reader.
 
 Medicine and pharmacology also need a person who is qualified in the field. `uv run nemwer sheet <subject>/<lesson> expert` prints what they need, and an agent can't sign it. Until then the lesson can be merged, but the app leaves it out.
 
