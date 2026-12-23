@@ -20,9 +20,11 @@ Three rules keep the figures in one family:
 
 The Nemwer bull is always polished stone. It carries the sun of the day and never comes alive.
 
+[The recipe](3d/README.md) makes all of them with scripts, and explains how to add the next animal.
+
 ## How many parts are polished
 
-Share the parts out over the ideas of the chapter and round down. With 5 ideas and 9 parts, that is 1, 3, 5, 7 and then all 9. The eyes come last.
+Share the parts out over the ideas of the chapter and round down. With 5 ideas and 9 parts, that is 1, 3, 5, 7 and then all 9. The eyes come last. Each part must be visible from the front, so that every idea shows.
 
 ```js
 const polished = Math.floor((known * parts) / ideas);
