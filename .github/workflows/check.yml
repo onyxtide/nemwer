@@ -41,7 +41,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: uv run nemwer check --require reviewed --base HEAD^1
       - name: Check the source catalogue
-        if: ${{ !cancelled() && hashFiles('sources/build.py') != '' }}
+        if: ${{ !cancelled() }}
         run: python3 sources/build.py check
 
   sources:
@@ -62,5 +62,5 @@ jobs:
         if: ${{ github.event_name != 'pull_request' }}
         run: uv run nemwer online
       - name: Compare the whole catalogue with the list of retracted papers
-        if: ${{ !cancelled() && github.event_name != 'pull_request' && hashFiles('sources/build.py') != '' }}
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
         run: python3 sources/build.py retractions
