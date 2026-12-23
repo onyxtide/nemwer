@@ -16,7 +16,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 *Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts those that fit NonCommercial lessons only. All the papers listed are open.
 
 <!-- built by build.py: start -->
-738 records and 9,850 papers, in 21 subjects.
+740 records and 9,849 papers, in 21 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |
@@ -29,15 +29,15 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Astrophysics](subjects/astrophysics.md) | 18 | 9 | 345 | [Modern Astrophysics (ASTR 4410)](https://saturnaxis.github.io/ModernAstro/home.html), [Cosmology (ASTR 3220)](https://saturnaxis.github.io/Cosmology/home.html) | introductory astronomy, galaxies |
 | [Space science](subjects/space-science.md) | 15 | 5 | 410 | [Introduction to Planetary Science](https://ecampusontario.pressbooks.pub/ersc1p94), [Orbital Mechanics & Astrodynamics](https://orbital-mechanics.space) | the Sun and space weather for beginners |
 | **Chemistry** | | | | | |
-| [Biochemistry](subjects/biochemistry.md) | 10 | 7 | 1,102 | [Essential chemistry for biochemists](https://doi.org/10.1042/ebc20160094), [Uncovering protein structure](https://doi.org/10.1042/ebc20190042) | a full textbook |
-| [Biophysics](subjects/biophysics.md) | 12 | 3 | 498 | [Mathematics for Biomedical Physics](https://digitalcommons.wayne.edu/cgi/viewcontent.cgi?article=1000&context=oa_textbooks), [Introducing Mathematical Biology](https://sheffield.pressbooks.pub/introducingmathematicalbiology/) | a general textbook |
+| [Biochemistry](subjects/biochemistry.md) | 9 | 10 | 1,101 | [Essential chemistry for biochemists](https://doi.org/10.1042/ebc20160094), [Uncovering protein function: from classification to complexes](https://doi.org/10.1042/ebc20200108) | a full textbook that isn't NonCommercial |
+| [Biophysics](subjects/biophysics.md) | 12 | 4 | 497 | [Mathematics for Biomedical Physics](https://digitalcommons.wayne.edu/cgi/viewcontent.cgi?article=1000&context=oa_textbooks), [Introducing Mathematical Biology](https://sheffield.pressbooks.pub/introducingmathematicalbiology/) | a general textbook |
 | [Chemistry](subjects/chemistry.md) | 31 | 4 | 461 | [Chem1 General Chemistry Virtual Textbook](http://www.chem1.com/acad/webtext/virtualtextbook.html), [Concept Development Studies in Chemistry](https://archive.org/details/cnx-org-col10264) | analytical chemistry |
 | **Life sciences** | | | | | |
 | [Bioinformatics](subjects/bioinformatics.md) | 22 | 3 | 337 | [Introduction to Bioinformatics](https://bio.libretexts.org/Courses/Elmhurst_University/Introduction_to_Bioinformatics_(Mehta)), [Applied Bioinformatics](https://open.oregonstate.education/appliedbioinformatics/) | one textbook for the whole field |
 | [Biology](subjects/biology.md) | 35 | 3 | 1,209 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Microbiology](https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)) | a beginner's book without OpenStax text |
 | [Botany](subjects/botany.md) | 12 | 3 | 488 | [Inanimate Life](https://milnepublishing.geneseo.edu/botany/), [Introduction to Botany](https://bio.libretexts.org/Bookshelves/Botany/Introduction_to_Botany_(Shipunov)) | how plants work, beyond the basics |
-| [Cell biology](subjects/cell-biology.md) | 17 | 3 | 721 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
-| [Genetics](subjects/genetics.md) | 21 | 5 | 556 | [Online Open Genetics](https://bio.libretexts.org/Bookshelves/Genetics/Online_Open_Genetics_(Nickle_and_Barrette-Ng)), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | human genetics, genome work since 2016 |
+| [Cell biology](subjects/cell-biology.md) | 16 | 6 | 721 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
+| [Genetics](subjects/genetics.md) | 21 | 6 | 556 | [Online Open Genetics](https://bio.libretexts.org/Bookshelves/Genetics/Online_Open_Genetics_(Nickle_and_Barrette-Ng)), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | human genetics, genome work since 2016 |
 | [Marine biology](subjects/marine-biology.md) | 9 | 3 | 469 | [Introduction to Oceanography](https://rwu.pressbooks.pub/webboceanography/), [Our World Ocean: Understanding the Most Important Ecosystem on Earth](https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)) | animals and their habitats |
 | [Neuroscience](subjects/neuroscience.md) | 8 | 5 | 741 | [Neuroscience: Canadian 2nd Edition Open Textbook](https://pressbooks.claremont.edu/neurosciencecdn2), [On Becoming a Neuroscientist](https://colorado.pressbooks.pub/neuroscience) | cells and molecules beyond the basics |
 | [Zoology](subjects/zoology.md) | 16 | 3 | 450 | [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/), [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | invertebrates |
@@ -70,7 +70,7 @@ Start every lesson from an `adapt` source. Use an `adapt-nc` one only when nothi
 
 Adverts, paid plans or extras for donors would put every lesson built on `adapt-nc` sources at risk. Even adverts that only pay for the servers can count as commercial use. Nothing would change for the `adapt` sources, which allow it. Some subjects lean on `adapt-nc` sources more than others:
 
-- biochemistry, where the only complete textbook with a clear licence is NonCommercial
+- biochemistry, where every complete textbook is NonCommercial
 - medicine, for the heart, the lungs and the kidneys
 - pharmacology, for both textbooks that explain how drugs work
 - neuroscience, for five of the introductions
@@ -107,14 +107,15 @@ NASA's pictures and texts are free to use for teaching, but NASA has [its own ru
 
 ### Labels that are wrong
 
-The label in a library, or the licence on a book's cover page, can differ from what the pages inside say. The stricter one counts. About 185 web books in this catalogue were read page by page for that reason. A few examples:
+The label in a library, the licence that a publisher registers with Crossref, or the one on a book's cover page can differ from what the pages inside say. The stricter one counts. About 185 web books in this catalogue were read page by page for that reason. A few examples:
 
-| Book | The label says | The book itself says |
+| Source | The label says | The source itself says |
 | --- | --- | --- |
 | *Human Nutrition*, University of Hawaii | CC BY 4.0 on the cover | CC BY-NC-SA 4.0 on 117 of 134 pages |
 | *On Becoming a Neuroscientist*, Hutchins | CC BY-SA 4.0 on the cover | all rights reserved on 130 of 343 pages |
 | *Essentials of Pharmacology*, Vuckovic | CC BY 4.0 on LibreTexts | CC BY-NC-SA 4.0 in the chapters |
 | *Mathematical Analysis II*, Zakon | CC BY on LibreTexts | only [one chapter](http://www.trillia.com/zakon-analysisII.html) is open |
+| *Uncovering protein structure*, Stollar and Smith | CC BY 4.0 at Crossref | CC BY-NC-ND 4.0 in [the article](https://pmc.ncbi.nlm.nih.gov/articles/PMC7545034) |
 
 ### New editions
 

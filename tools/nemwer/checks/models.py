@@ -23,6 +23,9 @@ ANIMAL_POSTER = (1000, 1250)
 FEWEST_PARTS = 9  # with the eyes, so that each concept of a unit polishes at least one
 VIEWS = (6, 4)  # across and down, on the sheet that lets the living animal turn
 LARGEST_TURN = 1_000_000
+STAGE = (400, 500)  # one small picture on the sheet that shows how far the stone is polished
+STAGES_ACROSS = 6
+LARGEST_STAGES = 500_000
 
 
 def check_models(repo: Repo) -> list[Problem]:
@@ -63,6 +66,8 @@ def _check_model(repo: Repo, name: str, file: File, model: schema.ModelFile) -> 
         yield from _check_picture(file, folder / "alive.webp", size, "It shows the living animal, which steps out at the end.")
         if (folder / "alive-turn.webp").is_file():
             yield from _check_turn(file, folder / "alive-turn.webp")
+        if (folder / "stages.webp").is_file():
+            yield from _check_stages(file, len(model.polish), folder / "stages.webp")
     yield from _check_list_to_polish(file, model)
 
 
@@ -89,6 +94,21 @@ def _check_turn(file: File, path: Path) -> Iterator[Problem]:
         yield file.problem(("id",), "model/poster", message)
     elif len(data) > LARGEST_TURN:
         yield file.problem(("id",), "model/heavy", f"alive-turn.webp must stay under {LARGEST_TURN / 1e6:g} MB.")
+
+
+def _check_stages(file: File, parts: int, path: Path) -> Iterator[Problem]:
+    """Raw stone first, then one part more in each picture."""
+    data = path.read_bytes()
+    pictures = parts + 1
+    size = (STAGE[0] * STAGES_ACROSS, STAGE[1] * -(-pictures // STAGES_ACROSS))
+    if image_size(data) != size or not is_transparent(data):
+        message = (
+            f"stages.webp must be a transparent WebP picture of {size[0]} × {size[1]} pixels: {pictures} pictures of "
+            f"{STAGE[0]} × {STAGE[1]}, {STAGES_ACROSS} in a row, one more than there are parts in `polish`."
+        )
+        yield file.problem(("id",), "model/poster", message)
+    elif len(data) > LARGEST_STAGES:
+        yield file.problem(("id",), "model/heavy", f"stages.webp must stay under {LARGEST_STAGES // 1000} kB.")
 
 
 def _check_list_to_polish(file: File, model: schema.ModelFile) -> Iterator[Problem]:
