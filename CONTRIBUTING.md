@@ -22,7 +22,7 @@ A source's licence decides whether a lesson can adapt it, and which licence that
 - **Why the two kinds don't mix:** CC BY-SA requires the result to allow commercial use, and the NonCommercial licences forbid it. Creative Commons explains this in its [FAQ](https://creativecommons.org/faq/).
 - **Citing is different from adapting.** Any reliable publication can be cited to back up a fact. The table is about copying or adapting its text, figures or exercises.
 - **Check the licence on the source's own site, for the exact edition and the exact page.** One site can hold works under different licences, a new edition can change the licence of a book, and the label in a library can be wrong. Figures inside an open book sometimes have a separate licence too. [How to check a licence](sources/libraries.md#how-to-check-a-licence) shows where to look.
-- **AI terms come on top of the licence.** Some owners want to be asked before their text goes into an AI tool, as OpenStax does, and some forbid it, as CK-12 does. The record of a source holds this in `ai_terms`.
+- **AI terms come on top of the licence.** Some owners want to be asked first, as OpenStax does, and some forbid AI use, as CK-12 does. The record of a source holds this in `ai_terms`.
 
 ## How to credit a source
 
