@@ -348,7 +348,7 @@ def _online(repo: Repo, args: argparse.Namespace) -> int:
             return 0
     found = online.check_sources(repo, refs, everything=args.all, records=records)
     _show(found)
-    if found and all(problem.rule == "source/not-checked" for problem in found):
+    if found and not found.answered:
         raise Stop("Nothing could be checked, because no registry can be reached from here. GitHub runs this check on every pull request.")
     print("Every source is there and none has been retracted." if not found else f"{len(found)} to look at")
     return 1 if any(problem.level == ERROR for problem in found) else 0
