@@ -1,0 +1,87 @@
+format: unit/1
+id: who-eats-whom
+title: Who eats whom
+question: Why are big hunters so rare?
+summary: Energy flows from sunlight through plants to hunters and is used up on the way. Matter goes round and is used again.
+
+animal:
+  model: osprey
+  name: Osprey
+  story: >-
+    The insecticide DDT built up along food chains until birds of prey such as the osprey laid eggs with thin
+    shells, and their nests failed. Many countries banned it, and in North America the osprey came back.
+  source: madliger-success-stories-emerging-themes
+  where: Section on toxicology, under “Successes in conservation physiology”
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC4922248/
+
+concepts:
+  - id: producers-and-consumers
+    title: Producers and consumers
+    summary: Plants, algae and some bacteria make their own food. All others eat them, or eat somebody who did.
+    level: foundations
+    needs: [energy-for-life]
+    aliases: [autotroph, heterotroph]
+    sources: [kimball-biology]
+
+  - id: food-web
+    title: Food web
+    summary: Arrows run from the eaten to the eaters. Most species have several foods and several enemies, so the chains form a web.
+    level: foundations
+    needs: [producers-and-consumers]
+    related: [marine-biology/keystone-species]
+    aliases: [food-chain]
+    sources: [kimball-biology]
+
+  - id: energy-pyramid
+    title: Energy pyramid
+    summary: At each step most of the energy is used for living and lost as heat. As a rule of thumb, a tenth moves up.
+    level: foundations
+    needs: [food-web]
+    aliases: [trophic-level]
+    sources: [kimball-biology]
+
+  - id: biomagnification
+    title: Biomagnification
+    summary: Some poisons stay in the body. Every hunter takes in those of all its prey, so the top hunter ends up with the most.
+    level: foundations
+    needs: [food-web]
+    sources: [kimball-biology, madliger-success-stories-emerging-themes]
+
+  - id: decomposer
+    title: Decomposer
+    summary: Fungi, bacteria and small animals live on what is dead. They set free what plants need in order to grow.
+    level: foundations
+    needs: [producers-and-consumers, fungus]
+    sources: [kimball-biology]
+
+  - id: cycling-of-matter
+    title: Cycling of matter
+    summary: Energy comes in new every day, but atoms are used again. The carbon in you was in other living things before.
+    level: foundations
+    needs: [decomposer]
+    sources: [kimball-biology, kirk-microbiology-earth-scientists]
+
+lessons:
+  - id: from-sunlight-to-osprey
+    title: From sunlight to osprey
+    short: From sunlight to osprey
+    goal: Follow the food from the first green cell to the hunter at the top.
+    teaches: [producers-and-consumers, food-web]
+
+  - id: why-big-hunters-are-rare
+    title: Why big hunters are rare
+    short: Why big hunters are rare
+    goal: Work out why each step up leaves less energy and more poison.
+    teaches: [energy-pyramid, biomagnification]
+
+  - id: nothing-is-wasted
+    title: Nothing is wasted
+    short: Nothing is wasted
+    goal: Find out how dead leaves turn into new ones.
+    teaches: [decomposer, cycling-of-matter]
+
+checkpoint:
+  id: who-eats-whom-checkpoint
+  title: Pull one thread
+  short: Checkpoint
+  goal: Predict what happens to a food web when one member goes.

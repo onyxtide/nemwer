@@ -1,0 +1,79 @@
+format: unit/1
+id: communities
+title: Communities
+question: How can one animal build a home for hundreds?
+summary: How a burnt or bare place fills with life again, and how a single species can shape the life of all the others.
+
+animal:
+  model: gopher-tortoise
+  name: Gopher tortoise
+  story: >-
+    The gopher tortoise digs burrows in dry, sandy ground under pines and oaks. About 350 other kinds of animals
+    use them too, to escape from bad weather, fire and hunters.
+  source: usfs-gopher-tortoise-burrow
+  where: Second paragraph, and the caption of the tortoise picture
+  link: https://www.fs.usda.gov/about-agency/features/one-burrow-time-saving-gopher-tortoise
+
+concepts:
+  - id: succession
+    title: Succession
+    summary: On bare ground, quick settlers come first. They change the place, and slower species that live longer take over.
+    level: core
+    needs: [competition, ecosystem]
+    sources: [kimball-biology]
+
+  - id: disturbance
+    title: Disturbance
+    summary: Fire, storms and floods clear space. Some ecosystems, such as many pine forests, need fires in order to last.
+    level: core
+    needs: [succession]
+    sources: [usfs-gopher-tortoise-burrow, wilson-conservation-biology-sub-saharan-africa]
+
+  - id: ecosystem-engineer
+    title: Ecosystem engineer
+    summary: A species that changes the place itself, like a beaver with its dam, and so decides who else can live there.
+    level: core
+    needs: [ecosystem]
+    related: [marine-biology/keystone-species]
+    sources: [usfs-gopher-tortoise-burrow]
+
+  - id: invasive-species
+    title: Invasive species
+    summary: A species that people brought to a new place, where it spreads and does harm. Most newcomers don't.
+    level: core
+    needs: [competition, ecosystem]
+    sources: [wilson-conservation-biology-sub-saharan-africa, kimball-biology]
+
+  - id: species-diversity
+    title: Species diversity
+    summary: It counts how many species there are and how evenly they are mixed. Ten equally common trees beat one common and nine rare.
+    level: core
+    needs: [biodiversity]
+    related: [mathematics/logarithms]
+    aliases: [shannon-index]
+    sources: [fieberg-statistics-ecologists]
+
+lessons:
+  - id: after-the-fire
+    title: After the fire
+    short: After the fire
+    goal: Predict who comes back first and who comes last.
+    teaches: [succession, disturbance]
+
+  - id: builders-and-newcomers
+    title: Builders and newcomers
+    short: Builders and newcomers
+    goal: See how one species can change the life of all the others, for better or worse.
+    teaches: [ecosystem-engineer, invasive-species]
+
+  - id: measuring-variety
+    title: Measuring variety
+    short: Measuring variety
+    goal: Give two forests a number that says which one is more varied.
+    teaches: [species-diversity]
+
+checkpoint:
+  id: communities-checkpoint
+  title: Bring back a forest
+  short: Checkpoint
+  goal: Predict how a place changes over fifty years, and measure its variety.

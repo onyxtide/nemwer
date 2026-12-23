@@ -1,0 +1,87 @@
+format: unit/1
+id: evolution-on-a-tree
+title: Evolution on a tree
+question: Would evolution find the same lizards twice?
+summary: Related species are not independent witnesses. How to compare them fairly, and how to read speeds and ancestors from a tree.
+
+animal:
+  model: anole
+  name: Anole
+  story: >-
+    Anole lizards settled the four large islands of the Greater Antilles and evolved on each of them separately.
+    Again and again the same six types appeared, each suited to moving about in its own small habitat.
+  source: feiner-plasticity-evolutionary-convergence-locomotor
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7508556/
+
+concepts:
+  - id: phylogenetic-non-independence
+    title: Relatives as witnesses
+    summary: Ten finches that got a trait from the same ancestor are one case, not ten.
+    level: advanced
+    needs: [tree-of-life, pseudoreplication]
+    sources: [harmon-phylogenetic-comparative-methods, cornwallis-phylogenetic-comparative-methods]
+
+  - id: independent-contrasts
+    title: Independent contrasts
+    summary: Compare neighbours on the tree instead of species. Each such difference arose by itself, so it may be counted once.
+    level: advanced
+    needs: [phylogenetic-non-independence]
+    related: [mathematics/linear-regression]
+    sources: [harmon-phylogenetic-comparative-methods]
+
+  - id: brownian-trait-evolution
+    title: Evolution as a random walk
+    summary: The plainest model lets a trait wander up and down by chance. The longer two species are apart, the more they differ.
+    level: advanced
+    needs: [phylogenetic-non-independence]
+    related: [mathematics/random-walks, genetics/genetic-drift]
+    sources: [harmon-phylogenetic-comparative-methods]
+
+  - id: ancestral-state-reconstruction
+    title: Reconstructing ancestors
+    summary: With a tree and a model you can estimate what an ancestor was like. The deeper in the tree, the less sure it is.
+    level: advanced
+    needs: [brownian-trait-evolution, parsimony]
+    sources: [harmon-phylogenetic-comparative-methods]
+
+  - id: birth-death-model
+    title: Birth–death model
+    summary: Species are born when one splits, and they die out. From the shape of a tree one can try to estimate both rates.
+    level: advanced
+    needs: [clade, extinction]
+    related: [mathematics/branching-processes]
+    sources: [harmon-phylogenetic-comparative-methods, morlon-phylogenetic-insights-diversification]
+
+  - id: tempo-of-evolution
+    title: The tempo of evolution
+    summary: Some lines hardly change for ages and then change fast. Whether that is the rule is an old dispute.
+    level: advanced
+    needs: [fossil, molecular-clock]
+    aliases: [punctuated-equilibrium]
+    sources: [harmon-phylogenetic-comparative-methods]
+
+lessons:
+  - id: ten-finches-or-one
+    title: Ten finches or one?
+    short: Ten finches or one?
+    goal: Count how often a trait really evolved, instead of how many species have it.
+    teaches: [phylogenetic-non-independence, independent-contrasts]
+
+  - id: ancestors-by-numbers
+    title: Ancestors by numbers
+    short: Ancestors by numbers
+    goal: Estimate what an ancestor was like, and how unsure the estimate is.
+    teaches: [brownian-trait-evolution, ancestral-state-reconstruction]
+
+  - id: fast-and-slow
+    title: Fast and slow
+    short: Fast and slow
+    goal: Read from trees and fossils when evolution hurried and when it stood still.
+    teaches: [birth-death-model, tempo-of-evolution]
+
+checkpoint:
+  id: evolution-on-a-tree-checkpoint
+  title: Compare fairly
+  short: Checkpoint
+  goal: Test a claim about many species without counting relatives twice.

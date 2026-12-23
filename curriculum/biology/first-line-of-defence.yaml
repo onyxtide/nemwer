@@ -1,0 +1,85 @@
+format: unit/1
+id: first-line-of-defence
+title: The first line of defence
+question: What happens in the first hours after a thorn goes in?
+summary: "Walls, guards and alarms: the defences that animals are born with and that act within minutes or hours."
+
+animal:
+  model: starfish
+  name: Starfish
+  story: >-
+    Elie Metchnikoff put rose thorns into starfish larvae that were as clear as water. The next morning, moving
+    cells had crowded around the thorns. From this grew his idea that such cells fight off intruders.
+  source: metchnikoff-life-elie
+  where: Chapter XVIII
+  link: https://www.gutenberg.org/ebooks/44194
+
+concepts:
+  - id: body-barriers
+    title: Body barriers
+    summary: Skin, slime, tears and stomach acid keep most microbes out before any cell has to fight.
+    level: core
+    needs: [microbe]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: phagocyte
+    title: Phagocyte
+    summary: A cell that swallows microbes and dead cells. Many animals have such guards, from starfish to people.
+    level: core
+    needs: [body-barriers]
+    related: [cell-biology/phagocytosis]
+    sources: [kaiser-microbiology, metchnikoff-life-elie]
+
+  - id: pattern-recognition
+    title: Pattern recognition
+    summary: The guards carry sensors for things that many microbes share and that your own healthy cells don't show.
+    level: core
+    needs: [phagocyte]
+    aliases: [toll-like-receptor]
+    sources: [kaiser-microbiology, nicholson-immune-system]
+
+  - id: complement
+    title: Complement
+    summary: A set of proteins in the blood that marks microbes, calls for help and can punch holes in them.
+    level: core
+    needs: [pattern-recognition]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: inflammation
+    title: Inflammation
+    summary: Redness, heat, swelling and pain are signs that blood vessels have opened up to let the defenders through.
+    level: core
+    needs: [pattern-recognition]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: interferon
+    title: Interferon
+    summary: An alarm signal from a cell with a virus inside. Cells nearby that receive it get ready to resist.
+    level: core
+    needs: [pattern-recognition, infection-cycle]
+    sources: [kaiser-microbiology]
+
+lessons:
+  - id: walls-and-guards
+    title: Walls and guards
+    short: Walls and guards
+    goal: Find the body's walls, and meet the cells that guard them.
+    teaches: [body-barriers, phagocyte]
+
+  - id: how-cells-know-a-stranger
+    title: How cells know a stranger
+    short: How cells know a stranger
+    goal: Work out how a guard can tell a microbe from one of your own cells.
+    teaches: [pattern-recognition, complement]
+
+  - id: redness-has-a-reason
+    title: Redness has a reason
+    short: Redness has a reason
+    goal: Explain redness, heat and swelling, and find out how one cell warns the next.
+    teaches: [inflammation, interferon]
+
+checkpoint:
+  id: first-line-of-defence-checkpoint
+  title: The first hours
+  short: Checkpoint
+  goal: Put the body's first answers to a thorn in order, and say what each is for.

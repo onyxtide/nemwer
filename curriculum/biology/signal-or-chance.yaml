@@ -1,0 +1,88 @@
+format: unit/1
+id: signal-or-chance
+title: Signal or chance?
+question: Did the storm choose which sparrows lived?
+summary: How to plan a study so that its answer means something, and how to tell a real effect from luck.
+
+animal:
+  model: house-sparrow
+  name: House sparrow
+  story: >-
+    After a great storm in 1898, 136 sparrows were brought to a laboratory in Providence. 72 recovered and 64
+    died. A professor measured them all: among the dead, more were far from the average.
+  source: allen-bumpus-elimination-unfit
+  where: Page 87
+  link: https://archive.org/details/jstor-4069105
+
+concepts:
+  - id: experimental-design
+    title: Experimental design
+    summary: Chance decides who gets which treatment, and several get each. So only the treatment can explain a clear difference.
+    level: core
+    needs: [fair-comparison, blinding]
+    related: [mathematics/randomised-experiments, mathematics/confounding]
+    sources: [reid-statistics-life-sciences, openintro-modern-statistics]
+
+  - id: pseudoreplication
+    title: Pseudoreplication
+    summary: Ten fish from one tank are not ten tanks. Whoever counts them as ten takes chance for a discovery.
+    level: core
+    needs: [experimental-design]
+    sources: [fieberg-statistics-ecologists]
+
+  - id: effect-size
+    title: Effect size
+    summary: Ask not only whether there is a difference, but how big it is and how surely you know that.
+    level: core
+    needs: [experimental-design]
+    related: [mathematics/confidence-intervals]
+    sources: [reid-statistics-life-sciences, openintro-modern-statistics]
+
+  - id: sample-size
+    title: Sample size
+    summary: The smaller the effect and the more the individuals differ, the more of them you must measure to see it.
+    level: core
+    needs: [effect-size, variation]
+    related: [mathematics/statistical-power, mathematics/hypothesis-tests]
+    sources: [reid-statistics-life-sciences]
+
+  - id: natural-experiment
+    title: Natural experiment
+    summary: "Sometimes nature sets up the comparison: a storm, a new island, a dam. It can show much, but it proves less."
+    level: core
+    needs: [experimental-design]
+    related: [mathematics/causal-inference]
+    sources: [allen-bumpus-elimination-unfit]
+
+  - id: reproducibility
+    title: Reproducibility
+    summary: A result counts for more once others have found it again. Some famous ones didn't pass.
+    level: core
+    needs: [sample-size]
+    related: [mathematics/meta-analysis]
+    sources: [reid-statistics-life-sciences]
+
+lessons:
+  - id: planning-a-fair-test
+    title: Planning a fair test
+    short: Planning a fair test
+    goal: Plan a study in which nothing but the treatment can explain the difference.
+    teaches: [experimental-design, pseudoreplication]
+
+  - id: how-big-how-sure
+    title: How big, how sure?
+    short: How big, how sure?
+    goal: Say how large an effect is, and how many you must measure to see it.
+    teaches: [effect-size, sample-size]
+
+  - id: when-you-cannot-experiment
+    title: When you can't experiment
+    short: When you can't experiment
+    goal: Learn from what nature did by itself, and see why results are tested twice.
+    teaches: [natural-experiment, reproducibility]
+
+checkpoint:
+  id: signal-or-chance-checkpoint
+  title: Judge the study
+  short: Checkpoint
+  goal: Read a short report and say how far you would trust it.

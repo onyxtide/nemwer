@@ -1,0 +1,76 @@
+format: unit/1
+id: would-it-happen-again
+title: Would it happen again?
+question: If life started over, would it look the same?
+summary: Evolution in the laboratory, run many times over, shows what chance decides and what selection finds again and again.
+
+animal:
+  model: thylacine
+  name: Thylacine
+  story: >-
+    The skull of the thylacine, an extinct marsupial, looks strikingly like that of a wolf. And yet the two had
+    been evolving separately for 160 million years. Selection had arrived at almost the same skull twice.
+  source: newton-ontogenetic-origins-cranial-convergence
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7794302/
+
+concepts:
+  - id: experimental-evolution
+    title: Experimental evolution
+    summary: Bacteria kept for tens of thousands of generations show evolution as it happens. Frozen ancestors can be thawed and compared with them.
+    level: expert
+    needs: [natural-selection, growth-by-doubling, experimental-design]
+    sources: [coop-population-genetics-notes]
+
+  - id: historical-contingency
+    title: Historical contingency
+    summary: What can evolve next depends on what happened before. Some new abilities appear only where earlier changes have paved the way.
+    level: expert
+    needs: [experimental-evolution]
+    related: [genetics/mutation]
+
+  - id: fitness-landscape
+    title: Fitness landscape
+    summary: A map in which height stands for fitness. Selection climbs the nearest hill, and that need not be the highest one.
+    level: expert
+    needs: [fitness, kinds-of-selection]
+    related: [mathematics/gradient-descent]
+
+  - id: evolvability
+    title: Evolvability
+    summary: Some living things can change more readily than others, because of the way their genes and bodies are put together.
+    level: expert
+    needs: [fitness-landscape, modularity]
+    sources: [feiner-plasticity-evolutionary-convergence-locomotor]
+
+  - id: predicting-evolution
+    title: Predicting evolution
+    summary: Which mutation comes next, nobody can say. But which traits will help in a place can often be foreseen.
+    level: expert
+    needs: [fitness-landscape, historical-contingency, convergent-evolution]
+    sources: [newton-ontogenetic-origins-cranial-convergence, feiner-plasticity-evolutionary-convergence-locomotor]
+
+lessons:
+  - id: evolution-in-a-flask
+    title: Evolution in a flask
+    short: Evolution in a flask
+    goal: Read an experiment that has run for tens of thousands of generations.
+    teaches: [experimental-evolution, historical-contingency]
+
+  - id: hills-and-valleys
+    title: Hills and valleys
+    short: Hills and valleys
+    goal: Use a landscape of hills to see where selection can go, and where it gets stuck.
+    teaches: [fitness-landscape, evolvability]
+
+  - id: can-it-be-foreseen
+    title: Can it be foreseen?
+    short: Can it be foreseen?
+    goal: Say which parts of evolution can be predicted, for how long, and which can't.
+    teaches: [predicting-evolution]
+
+checkpoint:
+  id: would-it-happen-again-checkpoint
+  title: Play the tape again
+  short: Checkpoint
+  goal: Predict what would come out the same if evolution ran twice, and what wouldn't.

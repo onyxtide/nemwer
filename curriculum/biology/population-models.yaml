@@ -1,0 +1,90 @@
+format: unit/1
+id: population-models
+title: Models of populations
+question: How did five muskrats conquer Europe?
+summary: Equations for hunters and prey, for young and old, for chance and for spread, and what each of them leaves out.
+
+animal:
+  model: muskrat
+  name: Muskrat
+  story: >-
+    In 1905 five muskrats escaped from a farm near Prague. In less than thirty years muskrats had spread across
+    Europe. Year by year, the square root of the area they lived in grew along a straight line.
+  source: du-invasion-dynamics-super-invaders
+  where: Introduction, with Figure 1
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC12568829/
+
+concepts:
+  - id: predator-prey-model
+    title: Predator–prey model
+    summary: Two equations, one for the hunters and one for the prey, are enough to give cycles. Make them more realistic, and the cycles may vanish.
+    level: advanced
+    needs: [predator-prey-cycles, mathematics/differential-equation]
+    related: [mathematics/phase-plane]
+    aliases: [lotka-volterra-model]
+    sources: [chasnov-mathematical-biology, best-introducing-mathematical-biology]
+
+  - id: population-chaos
+    title: Chaos in populations
+    summary: Even a rule without any chance in it can make numbers jump about so wildly that nobody can foresee them for long.
+    level: advanced
+    needs: [density-dependence]
+    related: [mathematics/logistic-map, mathematics/chaos]
+    sources: [best-introducing-mathematical-biology]
+
+  - id: age-structured-model
+    title: Age-structured model
+    summary: Count the young and the old separately and give each age its chances. The model then shows how the whole population grows.
+    level: advanced
+    needs: [survivorship, unlimited-growth, mathematics/matrices]
+    related: [mathematics/eigenvalues]
+    aliases: [leslie-matrix]
+    sources: [chasnov-mathematical-biology]
+
+  - id: demographic-stochasticity
+    title: Chance in small populations
+    summary: In a small group a run of bad luck can be the end, even if births outnumber deaths on average.
+    level: advanced
+    needs: [unlimited-growth]
+    related: [mathematics/branching-processes]
+    sources: [chasnov-mathematical-biology, wilson-conservation-biology-sub-saharan-africa]
+
+  - id: spread-in-waves
+    title: Spread in waves
+    summary: Where animals multiply and wander at random, the edge of their range moves outwards at a steady speed.
+    level: advanced
+    needs: [unlimited-growth]
+    related: [biophysics/diffusion, mathematics/reaction-diffusion]
+    sources: [du-invasion-dynamics-super-invaders]
+
+  - id: metapopulation
+    title: Metapopulation
+    summary: Small groups, each of which may die out, can last together as long as empty places are settled again.
+    level: advanced
+    needs: [demographic-stochasticity, habitat-and-niche]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+lessons:
+  - id: cycles-and-chaos
+    title: Cycles and chaos
+    short: Cycles and chaos
+    goal: Find out what two short equations say about hunters and prey, and where prediction ends.
+    teaches: [predator-prey-model, population-chaos]
+
+  - id: young-old-and-lucky
+    title: Young, old and lucky
+    short: Young, old and lucky
+    goal: Work out how a population grows when age matters, and when bad luck can end it.
+    teaches: [age-structured-model, demographic-stochasticity]
+
+  - id: waves-and-patches
+    title: Waves and patches
+    short: Waves and patches
+    goal: Predict how fast newcomers spread, and how scattered groups last.
+    teaches: [spread-in-waves, metapopulation]
+
+checkpoint:
+  id: population-models-checkpoint
+  title: Predict the invasion
+  short: Checkpoint
+  goal: Choose a model for a real case, use it, and say what it leaves out.

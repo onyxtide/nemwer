@@ -1,0 +1,80 @@
+format: unit/1
+id: tipping-points
+title: Tipping points
+question: Does a lake give a warning before it flips?
+summary: Some ecosystems have two stable states and can tip from one into the other. When they do, and whether anybody can see it coming.
+
+animal:
+  model: largemouth-bass
+  name: Largemouth bass
+  story: >-
+    For an experiment, largemouth bass were slowly added to a lake ruled by small fish, until the whole food web
+    tipped. Some automatic sensors showed a change more than a year before it was complete.
+  source: batt-changes-ecosystem-resilience-detected
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3808621/
+
+concepts:
+  - id: alternative-stable-states
+    title: Alternative stable states
+    summary: The same lake can stay clear or murky under the same conditions. To win it back, one must go further than where it tipped.
+    level: expert
+    needs: [eutrophication, density-dependence]
+    related: [mathematics/stability, mathematics/bifurcations]
+    aliases: [hysteresis]
+    sources: [batt-changes-ecosystem-resilience-detected]
+
+  - id: resilience
+    title: Resilience
+    summary: How hard a knock a system can take before it turns into something else, and how fast it recovers from smaller ones.
+    level: expert
+    needs: [alternative-stable-states, disturbance]
+    sources: [batt-changes-ecosystem-resilience-detected]
+
+  - id: complexity-and-stability
+    title: Complexity and stability
+    summary: Are rich ecosystems steadier? In models with random links they are not. In nature, the pattern of the links makes the difference.
+    level: expert
+    needs: [food-web, predator-prey-model, mathematics/eigenvalues]
+    related: [mathematics/random-matrices]
+    sources: [best-introducing-mathematical-biology]
+
+  - id: ecological-network
+    title: Ecological networks
+    summary: Who eats or pollinates whom forms a net with hubs and groups. Its shape decides how far a loss spreads.
+    level: expert
+    needs: [complexity-and-stability, mutualism]
+    related: [mathematics/networks]
+
+  - id: early-warning-signals
+    title: Early warning signals
+    summary: Close to a tipping point, a system recovers more slowly from small knocks. Sometimes this can be measured in time, but not always.
+    level: expert
+    needs: [resilience]
+    related: [mathematics/variance]
+    sources: [batt-changes-ecosystem-resilience-detected]
+
+lessons:
+  - id: clear-or-murky
+    title: Clear or murky
+    short: Clear or murky
+    goal: Find out why a lake that has tipped doesn't tip back when the cause is gone.
+    teaches: [alternative-stable-states, resilience]
+
+  - id: who-holds-it-together
+    title: Who holds it together?
+    short: Who holds it together?
+    goal: See which links in a web of species matter most when one of them breaks.
+    teaches: [complexity-and-stability, ecological-network]
+
+  - id: warning-signs
+    title: Warning signs
+    short: Warning signs
+    goal: Look for signs of a coming change in noisy data, and see when they fail.
+    teaches: [early-warning-signals]
+
+checkpoint:
+  id: tipping-points-checkpoint
+  title: How close to the edge?
+  short: Checkpoint
+  goal: Judge from a series of measurements how close an ecosystem is to tipping.

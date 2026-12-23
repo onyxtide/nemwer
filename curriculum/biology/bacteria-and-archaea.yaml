@@ -1,0 +1,101 @@
+format: unit/1
+id: bacteria-and-archaea
+title: Bacteria and archaea
+question: How do cells without a brain know that they are many?
+summary: How bacteria and archaea are built, how fast they multiply, what they live on, and how they act as a crowd.
+
+animal:
+  model: bobtail-squid
+  name: Bobtail squid
+  story: >-
+    By day the bobtail squid sleeps buried in the sand. At night it hunts, and bacteria in its body glow, so
+    that its outline fades against the light from above. At dawn it throws most of them out.
+  source: soto-emerging-research-topics-vibrionaceae
+  where: Introduction
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC9607633/
+
+concepts:
+  - id: bacterial-cell
+    title: Bacterial cell
+    summary: No nucleus, usually one ring of DNA, a wall that keeps the cell from bursting, and in many kinds threads to swim with.
+    level: core
+    needs: [bacterium]
+    related: [cell-biology/two-kinds-of-cell]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: archaea
+    title: Archaea
+    summary: They look like bacteria but form a domain of their own. Some live in boiling springs, many more in soil and sea.
+    level: core
+    needs: [three-domains, bacterial-cell]
+    sources: [kimball-biology, jaffe-habitat-transition-bacteria-archaea]
+
+  - id: growth-by-doubling
+    title: Growth by doubling
+    summary: One cell becomes two, then four, then eight. With enough food a few bacteria become millions overnight, until something runs out.
+    level: core
+    needs: [bacterial-cell]
+    related: [mathematics/exponential-function, mathematics/doubling-time]
+    sources: [kaiser-microbiology]
+
+  - id: antibiotic-resistance
+    title: Antibiotic resistance
+    summary: An antibiotic kills the bacteria that can't withstand it. The few that can are left to multiply, and pass on their genes.
+    level: core
+    needs: [growth-by-doubling, natural-selection]
+    related: [genetics/horizontal-gene-transfer]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: metabolic-diversity
+    title: Metabolic diversity
+    summary: Some bacteria and archaea live on light, others on sugar, iron, sulfur or hydrogen, with oxygen or without.
+    level: core
+    needs: [bacterial-cell, producers-and-consumers]
+    related: [chemistry/oxidation-and-reduction]
+    sources: [kirk-microbiology-earth-scientists, kaiser-microbiology]
+
+  - id: biofilm
+    title: Biofilm
+    summary: Many microbes live in slimy layers that they build together, on teeth, stones and pipes.
+    level: core
+    needs: [bacterial-cell]
+    sources: [kaiser-microbiology, kirk-microbiology-earth-scientists]
+
+  - id: quorum-sensing
+    title: Quorum sensing
+    summary: Each cell gives off a signal. Where many are close together the signal grows strong, and all of them act at once.
+    level: core
+    needs: [bacterial-cell, growth-by-doubling]
+    related: [cell-biology/cell-signalling]
+    sources: [kaiser-microbiology, soto-emerging-research-topics-vibrionaceae]
+
+lessons:
+  - id: built-to-last
+    title: Built to last
+    short: Built to last
+    goal: Compare the build of bacteria and archaea with that of your own cells.
+    teaches: [bacterial-cell, archaea]
+
+  - id: numbers-that-explode
+    title: Numbers that explode
+    short: Numbers that explode
+    goal: Work out how fast bacteria multiply, and what that means for medicines.
+    teaches: [growth-by-doubling, antibiotic-resistance]
+
+  - id: anything-for-a-living
+    title: Anything for a living
+    short: Anything for a living
+    goal: Sort microbes by where they get their energy and their carbon.
+    teaches: [metabolic-diversity]
+
+  - id: talking-bacteria
+    title: Talking bacteria
+    short: Talking bacteria
+    goal: Find out how single cells act together at the same moment.
+    teaches: [biofilm, quorum-sensing]
+
+checkpoint:
+  id: bacteria-and-archaea-checkpoint
+  title: A day in the life of a crowd
+  short: Checkpoint
+  goal: Follow a colony from one cell to a crowd, and explain what it does at each stage.
