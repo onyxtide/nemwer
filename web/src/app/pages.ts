@@ -20,9 +20,11 @@ export interface Page<D = any> {
   default: ComponentType<PageProps<D>>;
   head(data: D, params: Record<string, string>): Head;
   load?(at: { params: Record<string, string>; get: Get }): Promise<D>;
-  /** What stands around it. A lesson has nothing around it. */
-  frame?: 'app' | 'site' | 'none';
+  frame?: Frame | (() => Frame);
 }
+
+/** What stands around a page: the menu and the foot, the menu alone, only its form for wide screens, or nothing as in a lesson. */
+export type Frame = 'app' | 'site' | 'menu' | 'head' | 'none';
 
 export const pages: Record<RouteName, () => Promise<Page>> = {
   home: () => import('../pages/home'),

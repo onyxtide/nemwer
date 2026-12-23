@@ -9,6 +9,9 @@ export const thousands = (n: number): string => String(n).replace(/\B(?=(\d{3})+
 export const plural = (n: number, one: string, many = `${one}s`): string => (n === 1 ? one : many);
 export const count = (n: number, one: string, many?: string): string => `${thousands(n)} ${plural(n, one, many)}`;
 
+/** No space stands between a number and % or °, but one does before any other unit. */
+export const withUnit = (value: string, unit: string | undefined): string => (unit ? `${value}${/^[%°]/.test(unit) ? '' : '\u00a0'}${unit}` : value);
+
 export function list(items: string[]): string {
   if (items.length < 2) return items[0] ?? '';
   return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;

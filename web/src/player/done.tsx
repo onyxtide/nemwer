@@ -7,7 +7,7 @@ import type { Lesson } from '../lib/content';
 import { chapter, daysLeft } from '../lib/learn';
 import { to } from '../lib/routes';
 import { capital, plural } from '../lib/text';
-import { Animal, hasFigure } from '../parts/animal';
+import { Animal } from '../parts/animal';
 import { Bull } from '../parts/bull';
 import { Inline } from '../parts/words';
 import { Keep } from './keep';
@@ -113,11 +113,11 @@ export function Done({ lesson, before, heading, onAgain }: Props) {
               )}
             </p>
           </div>
-          {hasFigure(animal.model) && (
+          {animal.figure && (
             <div class="done-animal">
               <div class="done-stages">
-                {before && before.known !== now.known && <Animal model={animal.model} name={animal.name} known={before.known} total={now.total} awake={false} class="done-old" />}
-                <Animal model={animal.model} name={animal.name} known={now.known} total={now.total} awake={now.awake} class={before && before.known !== now.known ? 'done-new' : ''} />
+                {before && before.known !== now.known && <Animal animal={animal} now={{ known: before.known, total: now.total, awake: false }} class="done-old" />}
+                <Animal animal={animal} now={now} class={before && before.known !== now.known ? 'done-new' : ''} />
               </div>
               <p>
                 <strong>{animal.name}</strong>

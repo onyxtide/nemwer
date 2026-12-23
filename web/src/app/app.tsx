@@ -6,7 +6,7 @@ export function App() {
   if (!now) return null;
   const { route, page, data } = now;
   const Content = page.default;
-  const frame = page.frame ?? 'app';
+  const frame = (typeof page.frame === 'function' ? page.frame() : page.frame) ?? 'app';
   return (
     <>
       <a class="skip" href="#main">
@@ -17,8 +17,8 @@ export function App() {
       <main id="main" tabIndex={-1} class={`page-${route.name}`}>
         <Content key={[route.name, ...Object.values(route.params), query.value].join(' ')} data={data} params={route.params} />
       </main>
-      {frame !== 'none' && <Footer />}
-      {frame === 'app' && <Tabs />}
+      {(frame === 'app' || frame === 'site') && <Footer />}
+      {(frame === 'app' || frame === 'menu') && <Tabs />}
     </>
   );
 }

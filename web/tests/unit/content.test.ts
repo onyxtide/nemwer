@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { called, chapterFile, drawing, placeLesson, prepareLesson, searchEntries, shelf, subjectFile, typeset, works } from '../../scripts/content.mjs';
+import { called, chapterFile, cuts, drawing, folderOf, placeLesson, prepareLesson, searchEntries, shelf, subjectFile, typeset, works } from '../../scripts/content.mjs';
 
 const lesson = (id: string, more: object = {}) => ({
   id, title: id, short: id, goal: `Goal of ${id}`, level: 'foundations', state: 'ready', teaches: [], needs: [], minutes: 5, ...more,
@@ -29,7 +29,7 @@ const index = {
     'physics/colour': { title: 'Colour', summary: 'What the eye makes of light.', level: 'core', needs: ['physics/shadow'], related: [], aliases: [] },
     'physics/next': { title: 'Next', summary: 'Later.', level: 'core', needs: [], related: [], aliases: [] },
   },
-  models: { frog: { model: 'frog', title: 'Frog' }, cat: { model: 'cat', title: 'Cat' } },
+  models: { frog: { model: 'frog', title: 'Frog', figure: { folder: '/models/frog-1a2b', parts: 9 } }, cat: { model: 'cat', title: 'Cat' } },
 };
 
 describe('the shelf', () => {
@@ -53,7 +53,7 @@ describe('a subject', () => {
   it('holds only what lists need, because a subject can have sixty chapters', () => {
     expect(Object.keys(physics).sort()).toEqual(['area', 'id', 'line', 'title', 'units']);
     expect(light).toEqual({
-      id: 'light', title: 'Light', level: 'foundations', animal: { model: 'frog', name: 'Frog', called: 'the frog' },
+      id: 'light', title: 'Light', level: 'foundations', animal: { model: 'frog', name: 'Frog', called: 'the frog', figure: { folder: '/models/frog-1a2b', parts: 9 } },
       lessons: [
         { id: 'physics/late', title: 'physics/late', level: 'foundations', state: 'ready', minutes: 5, after: ['physics/shadow'] },
         { id: 'physics/shadow', title: 'physics/shadow', level: 'foundations', state: 'ready', minutes: 5, after: [] },
@@ -137,12 +137,31 @@ it('puts drawings into the lesson and lists the other files', () => {
       { id: 'c', visual: { type: 'model', model: 'cat', file: 'models/cat/model.glb', poster: 'models/cat/poster.webp' } },
     ],
   };
-  const { lesson: made, files } = prepareLesson(given, () => '<svg viewBox="0 0 1 1"><g id="leaf"/></svg>');
+  const { lesson: made, files } = prepareLesson(given, () => '<svg viewBox="0 0 1 1"><g id="leaf"/></svg>', { cat: 'models/cat-77aa' });
   expect(made.steps[0].visual).toEqual({ type: 'image', svg: expect.stringContaining('data-part="leaf"'), alt: 'A tree' });
   expect(made.steps[1].exercise.figure.svg).toContain('<svg');
   expect(made.steps[1].visual.file).toBe('/data/lessons/physics/shadow/photo.webp');
-  expect(made.steps[2].visual).toMatchObject({ file: '/models/cat/model.glb', poster: '/models/cat/poster.webp' });
+  expect(made.steps[2].visual).toMatchObject({ file: '/models/cat-77aa/model.glb', poster: '/models/cat-77aa/poster.webp' });
   expect(files.sort()).toEqual(['lessons/physics/shadow/photo.webp', 'models/cat/model.glb', 'models/cat/poster.webp']);
+});
+
+describe('the pictures of a figure', () => {
+  it('lie in a folder whose name changes with them, so that browsers can keep them for good', () => {
+    const one = folderOf('cat', [Buffer.from('a'), Buffer.from('b')]);
+    expect(one).toMatch(/^models\/cat-[0-9a-f]{8}$/);
+    expect(folderOf('cat', [Buffer.from('a'), Buffer.from('b')])).toBe(one);
+    expect(folderOf('cat', [Buffer.from('a'), Buffer.from('c')])).not.toBe(one);
+  });
+  it('are cut out of a sheet with six in a row, the raw stone first', () => {
+    const made = cuts(2400, 1000, 11);
+    expect(made).toHaveLength(12);
+    expect(made[0]).toEqual({ left: 0, top: 0, width: 400, height: 500 });
+    expect(made[7]).toEqual({ left: 400, top: 500, width: 400, height: 500 });
+    expect(cuts(2400, 500, 5)).toHaveLength(6);
+  });
+  it('must have the shape that the number of parts asks for', () => {
+    expect(() => cuts(2400, 1100, 12)).toThrow('3 rows');
+  });
 });
 
 it('lists every work once for each subject, with the lessons that use it', () => {

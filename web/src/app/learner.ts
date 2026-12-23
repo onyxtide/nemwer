@@ -2,7 +2,7 @@
 import { computed, effect, signal } from '@preact/signals';
 import type { Subject } from '../lib/content';
 import { subjectOf } from '../lib/content';
-import { due, stillNew, suggest, today } from '../lib/learn';
+import { due, stillNew, suggest, today, type Due } from '../lib/learn';
 import { source } from './data';
 import { shelf } from './router';
 import { clock, ready, state } from './store';
@@ -10,9 +10,16 @@ import { clock, ready, state } from './store';
 /** The goal of the day, and how far it is reached. */
 export const day = computed(() => today(state.value, clock.value, shelf.value ? stillNew(state.value, shelf.value) : Infinity));
 
+/** Lessons and questions that this version of Nemwer doesn't have. They stay in the memory, but nobody can be asked about them. */
+const gone = signal<ReadonlySet<string>>(new Set());
+export const lose = (name: string): void => {
+  gone.value = new Set([...gone.value, name]);
+};
+export const isThere = ({ key, lesson }: Pick<Due, 'key' | 'lesson'>): boolean => !gone.value.has(key) && !gone.value.has(lesson);
+
 /** The ideas with something to review now. */
 export const sinking = computed(() => {
-  const cards = due(state.value, clock.value);
+  const cards = due(state.value, clock.value).filter(isThere);
   return { cards, ideas: new Set(cards.map((card) => card.lesson)).size };
 });
 
