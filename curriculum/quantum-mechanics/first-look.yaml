@@ -1,0 +1,50 @@
+format: unit/1
+id: first-look
+title: A first look at the quantum world
+question: Can something be in two states at once?
+summary: What quantum theory says about small things, told with everyday pictures and almost no formulas.
+
+animal:
+  model: cat
+  name: Cat
+  story: >-
+    In 1935 Erwin Schrödinger imagined a cat in a steel box, where the decay of a single atom would
+    decide its fate. He called such cases ridiculous, and used them to warn against taking a blurred
+    picture for reality.
+  source: schrodinger-present-situation
+  where: Section 5, page 812. Page 328 in the English translation by J. D. Trimmer (1980).
+  link: https://www.jstor.org/stable/986572
+
+concepts:
+  - id: superposition
+    title: Superposition
+    summary: A quantum object can be in a combination of its possible states, each with its own amplitude.
+    level: foundations
+    needs: []
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: born-rule
+    title: The Born rule
+    summary: The chance of each result is the square of the size of its amplitude. When that size changes with time, so does the chance.
+    level: foundations
+    needs: [superposition, mathematics/powers]
+    aliases: [square-rule]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: decoherence
+    title: Decoherence
+    summary: The surroundings pick up traces of an object's state, and this hides its superpositions. For large things in ordinary surroundings, it happens almost at once.
+    level: foundations
+    needs: [superposition, born-rule]
+    sources: [schlosshauer-quantum-decoherence, hance-solve-measurement-problem]
+
+lessons:
+  - id: the-cat-in-the-box
+    title: The cat in the box
+    short: The cat in the box
+    goal: What Schrödinger's cat really says, and why no one has ever seen a blurred cat.
+    teaches: [superposition, born-rule, decoherence]
+
+checkpoint:
+  id: first-look-checkpoint
+  title: What is in the box?
+  short: Checkpoint
+  goal: Use superpositions, amplitudes, chances and decoherence together, in situations that are new to you.
