@@ -5,9 +5,11 @@
 // It reads what `uv run nemwer build` wrote (docs/app-data.md describes that) and writes small files that a page
 // can load one by one: public/data and public/models. Git ignores both. Another folder can be given in NEMWER_BUILD.
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const LEVELS = ['foundations', 'core', 'advanced', 'expert'];
 const isReady = (card) => card.state === 'ready';
@@ -76,11 +78,17 @@ function levelOf(unit) {
   return LEVELS.reduce((best, level) => (often(level) > often(best) ? level : best));
 }
 
+/** Its pictures, once somebody has made them. Until then the pages do with its name and its story. */
+const figureOf = (index, unit) => {
+  const figure = index.models[unit.animal.model]?.figure;
+  return figure ? { figure } : {};
+};
+
 const chapterCard = (index, unit) => ({
   id: unit.id,
   title: unit.title,
   level: levelOf(unit),
-  animal: { model: unit.animal.model, name: unit.animal.name, called: called(unit.animal.name) },
+  animal: { model: unit.animal.model, name: unit.animal.name, called: called(unit.animal.name), ...figureOf(index, unit) },
   lessons: unit.lessons.map((lesson) => card(index, lesson)),
   ...(unit.checkpoint ? { checkpoint: card(index, unit.checkpoint, true) } : {}),
 });
@@ -136,7 +144,7 @@ export function chapterFile(index, subject, id) {
     ...unit,
     subject,
     level: levelOf(unit),
-    animal: { ...unit.animal, called: called(unit.animal.name) },
+    animal: { ...unit.animal, called: called(unit.animal.name), ...figureOf(index, unit) },
     lessons: unit.lessons.map(details),
     ...(unit.checkpoint ? { checkpoint: { ...unit.checkpoint, after: firstFor(index, unit.checkpoint, true), builds_on: [], leads_to: [] } } : {}),
   };
@@ -221,8 +229,26 @@ export function typeset(value, key = '') {
   return value;
 }
 
-/** A lesson with its drawings inside, and the names of all other files it needs. */
-export function prepareLesson(lesson, read) {
+/** Where the files of a model go. The mark in the name changes with them, so that browsers can keep them for good. */
+export function folderOf(name, contents) {
+  const mark = createHash('sha256');
+  for (const content of contents) mark.update(createHash('sha256').update(content).digest());
+  return `models/${name}-${mark.digest('hex').slice(0, 8)}`;
+}
+
+const IN_A_ROW = 6;
+/** The places of the pictures on stages.webp, from raw stone to the last polished part (docs/format.md). */
+export function cuts(width, height, parts) {
+  const rows = Math.ceil((parts + 1) / IN_A_ROW);
+  const size = { width: width / IN_A_ROW, height: height / rows };
+  if (Math.abs(size.width / size.height - 4 / 5) > 0.01) throw new Error(`A sheet for ${parts} parts needs ${rows} rows of six pictures, each 4 wide and 5 high.`);
+  return Array.from({ length: parts + 1 }, (_, n) => ({ left: (n % IN_A_ROW) * size.width, top: Math.floor(n / IN_A_ROW) * size.height, ...size }));
+}
+
+/**
+ * A lesson with its drawings inside, and the names of all other files it needs. `folders` says where each model goes.
+ */
+export function prepareLesson(lesson, read, folders = {}) {
   const files = new Set();
   const visit = (value) => {
     if (Array.isArray(value)) return value.map(visit);
@@ -236,7 +262,8 @@ export function prepareLesson(lesson, read) {
       for (const key of ['file', 'poster', 'alive', 'alive_turn']) {
         if (typeof made[key] !== 'string') continue;
         files.add(made[key]);
-        made[key] = made[key].startsWith('models/') ? `/${made[key]}` : `/data/${made[key]}`;
+        const [place, model, name] = made[key].split('/');
+        made[key] = place === 'models' ? `/${folders[model] ?? `models/${model}`}/${name}` : `/data/${made[key]}`;
       }
     }
     return made;
@@ -259,7 +286,36 @@ export function works(lessons) {
 
 const ICONS = ['favicon/favicon.ico', 'favicon/favicon.svg', ...['apple-touch-icon', 'app-icon-192', 'app-icon-512', 'app-icon-maskable-512'].map((name) => `app-icon/${name}.png`)];
 
-function run() {
+/** Small pictures of an animal: one for each stage, because a page shows one or two of them, and the living one. */
+async function animalPictures(files, parts, to) {
+  const { data, info } = await sharp(files['stages.webp']).raw().toBuffer({ resolveWithObject: true });
+  const save = (picture, name) => picture.webp({ quality: 82, effort: 5 }).toFile(join(to, name)); // 6 takes a hundred times longer
+  await Promise.all(cuts(info.width, info.height, parts).map((place, n) => save(sharp(data, { raw: info }).extract(place), `stage-${n}.webp`)));
+  await save(sharp(files['alive.webp']).resize({ width: 600 }), 'alive-small.webp');
+  for (const name of ['alive.webp', 'alive-turn.webp']) if (files[name]) copyFileSync(files[name], join(to, name));
+}
+
+/** Writes the 3D library. What is there already stays, because the name of a folder changes with its files. */
+async function writeModels(index, folders, filesOf, inLessons, out) {
+  const wanted = new Set();
+  for (const [name, model] of Object.entries(index.models)) {
+    if (!model.figure && !inLessons.has(name)) continue;
+    const to = join(out, folders[name]);
+    wanted.add(to);
+    if (existsSync(to)) continue;
+    const files = filesOf(name);
+    const half = `${to}.half`;
+    rmSync(half, { recursive: true, force: true });
+    mkdirSync(half, { recursive: true });
+    if (inLessons.has(name)) for (const file of ['model.glb', 'poster.webp']) copyFileSync(files[file], join(half, file));
+    if (model.figure) await animalPictures(files, model.figure.parts, half);
+    renameSync(half, to);
+  }
+  const all = join(out, 'models');
+  if (existsSync(all)) for (const name of readdirSync(all)) if (!wanted.has(join(all, name))) rmSync(join(all, name), { recursive: true });
+}
+
+async function run() {
   const web = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const from = resolve(process.env.NEMWER_BUILD ?? join(web, '..', 'build', 'app'));
   if (!existsSync(join(from, 'index.json'))) {
@@ -276,19 +332,38 @@ function run() {
     mkdirSync(dirname(join(out, to)), { recursive: true });
     copyFileSync(join(from, name), join(out, to));
   };
-  for (const folder of ['data', 'models', 'icons']) rmSync(join(out, folder), { recursive: true, force: true });
+  for (const folder of ['data', 'icons']) rmSync(join(out, folder), { recursive: true, force: true });
   mkdirSync(join(out, 'icons'), { recursive: true });
   for (const name of ICONS) copyFileSync(join(web, '..', 'design', 'logo', name), join(out, 'icons', name.split('/').at(-1)));
 
   const index = typeset(JSON.parse(read('index.json')));
+  const filesOf = (name) => {
+    const places = [join(web, '..', 'assets', 'models', name), join(from, 'models', name)].filter(existsSync);
+    return Object.fromEntries(places.flatMap((place) => readdirSync(place).filter((file) => /\.(webp|glb)$/.test(file)).map((file) => [file, join(place, file)])));
+  };
+  const animals = new Set(index.subjects.flatMap(({ units }) => units.map(({ animal }) => animal.model)));
+  const folders = {};
+  for (const [name, model] of Object.entries(index.models)) {
+    const files = filesOf(name);
+    folders[name] = folderOf(name, Object.keys(files).sort().map((file) => readFileSync(files[file])));
+    if (animals.has(name) && files['stages.webp'] && files['alive.webp']) {
+      model.figure = { folder: `/${folders[name]}`, parts: model.polish.length, ...(files['alive-turn.webp'] ? { turn: true } : {}) };
+    }
+  }
+
+  const inLessons = new Set();
   const ready = index.subjects.flatMap((subject) => subject.units.flatMap(sunsOf)).filter(isReady);
   const lessons = ready.map(({ id }) => {
-    const { lesson, files } = prepareLesson(typeset(JSON.parse(read(`lessons/${id}.json`))), read);
+    const { lesson, files } = prepareLesson(typeset(JSON.parse(read(`lessons/${id}.json`))), read, folders);
     write(`data/lessons/${id}.json`, placeLesson(index, lesson));
-    for (const file of files) copy(file, file.startsWith('models/') ? file : `data/${file}`);
+    for (const file of files) {
+      if (file.startsWith('models/')) inLessons.add(file.split('/')[1]);
+      else copy(file, `data/${file}`);
+    }
     return lesson;
   });
 
+  await writeModels(index, folders, filesOf, inLessons, out);
   write('data/shelf.json', shelf(index));
   write('data/search.json', searchEntries(index));
   write('data/works.json', works(lessons));
@@ -299,4 +374,4 @@ function run() {
   console.log(`${index.subjects.length} subjects, ${lessons.length} ${lessons.length === 1 ? 'lesson' : 'lessons'}`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) run();
+if (process.argv[1] === fileURLToPath(import.meta.url)) await run();

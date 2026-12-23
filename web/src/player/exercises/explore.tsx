@@ -2,11 +2,9 @@ import { evaluate, parse } from '../../../../tools/runtime/expr.js';
 import { exploreValues } from '../../../../tools/runtime/mark.js';
 import { show } from '../../../../tools/player/graph.js';
 import type { Control, Explore } from '../../lib/content';
+import { withUnit } from '../../lib/text';
 import { Curves } from '../visual';
 import { isOver, type Props } from './common';
-
-/** No space stands between a number and % or °, but one does before any other unit. */
-export const withUnit = (value: string, unit: string | undefined): string => (unit ? `${value}${/^[%°]/.test(unit) ? '' : '\u00a0'}${unit}` : value);
 
 export function ExploreParts({ exercise, now, put }: Props<Explore>) {
   const controls = now.draft as Record<string, number>;

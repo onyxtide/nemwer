@@ -9,7 +9,7 @@ import { isReady, LEVEL_NAMES, LEVELS, subjectOf, sunsOf } from '../lib/content'
 import { chapter as numbersOf, lessonState, nextLesson } from '../lib/learn';
 import { to } from '../lib/routes';
 import { count } from '../lib/text';
-import { Animal, hasFigure } from '../parts/animal';
+import { Animal } from '../parts/animal';
 import { ChapterPicture } from '../parts/chapter-map';
 import { Icon } from '../parts/icon';
 import { Sheet } from '../parts/sheet';
@@ -204,7 +204,7 @@ export default function MapPage({ data: { subject, chapter }, params }: { data: 
           </div>
           <div class="map-side">
             <div class="map-animal wait">
-              {hasFigure(chapter.animal.model) && <Animal model={chapter.animal.model} name={chapter.animal.name} known={now.known} total={now.total} awake={now.awake} />}
+              <Animal animal={chapter.animal} now={now} />
               <div>
                 <p>
                   <strong>{known}</strong> <span class="soft">{coming}</span>

@@ -284,9 +284,17 @@ export interface Unit {
   id: string;
   title: string;
   level: Level;
-  animal: Pick<Animal, 'model' | 'name' | 'called'>;
+  animal: Pick<Animal, 'model' | 'name' | 'called' | 'figure'>;
   lessons: LessonCard[];
   checkpoint?: LessonCard;
+}
+
+/** The pictures of an animal: stage-0.webp of raw stone, one more for every polished part, and the living one. */
+export interface Figure {
+  folder: string;
+  parts: number;
+  /** Whether alive-turn.webp shows the living one from 24 sides. */
+  turn?: boolean;
 }
 
 export interface Animal {
@@ -294,6 +302,8 @@ export interface Animal {
   name: string;
   /** The name in the middle of a sentence: “the cat”. */
   called: string;
+  /** Where its pictures are, once somebody has made them. */
+  figure?: Figure;
   story: string;
   where?: string;
   link?: string;

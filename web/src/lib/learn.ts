@@ -238,7 +238,8 @@ export interface Due {
   memory: Memory;
 }
 
-const KEPT = 'kept:';
+/** Stands before the id of a saved thing in the key of a review. */
+export const KEPT = 'kept:';
 
 /** Everything that comes back, with the ones that wait the longest first. */
 export function coming(state: State): Due[] {

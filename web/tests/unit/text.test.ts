@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { count, list, plain, small } from '../../src/lib/text';
+import { count, list, plain, small, withUnit } from '../../src/lib/text';
 import type { Blocks } from '../../src/lib/content';
 
 describe('words', () => {
@@ -15,6 +15,13 @@ describe('words', () => {
     expect(count(3, 'idea')).toBe('3 ideas');
     expect(count(2, 'step', 'steps')).toBe('2 steps');
     expect(count(1234, 'day')).toBe('1,234 days');
+  });
+
+  it('puts a unit behind a number, with a space where one belongs', () => {
+    expect(withUnit('36', '%')).toBe('36%');
+    expect(withUnit('90', '°')).toBe('90°');
+    expect(withUnit('5', 'm')).toBe('5\u00a0m');
+    expect(withUnit('5', undefined)).toBe('5');
   });
 
   it('joins a list as a person would say it', () => {
