@@ -163,6 +163,17 @@ def test_a_complete_map_is_compared_with_a_textbook(small):
     assert problem.path == "curriculum/physics/map.yaml" and "Heat is missing." in problem.message
 
 
+def test_reviews_of_a_map_that_can_not_be_read_are_never_written_over(small):
+    filled = {**form(small), "units": {"falling": {"verdict": "ok"}}}
+    record_map(repo(small), "physics", filled, by="ai", on="2026-12-22")
+    file = small.root / "curriculum/physics/review.yaml"
+    broken = file.read_text().replace("by: ai", "by: nobody", 1)
+    file.write_text(broken)
+    with pytest.raises(RecordError, match=r"review\.yaml.*line \d+"):
+        record_map(repo(small), "physics", filled, by="ai", on="2026-12-22")
+    assert file.read_text() == broken
+
+
 def test_a_sheet_that_can_not_be_recorded(small):
     old = form(small)
     old["units"] = {"falling": {"verdict": "ok"}}

@@ -24,6 +24,7 @@ from .formulas import ToolMissing
 from .problems import ERROR, FLAG, TODO, WARNING, Problem
 from .published import check_published, is_commit, shared
 from .repo import Repo, closest
+from .yamlfile import write_text
 
 STATES = ("planned", "draft", "checked", "reviewed", "ready")
 _FEW = 8  # lessons: with more than this, several are checked at the same time
@@ -256,7 +257,7 @@ def _new(repo: Repo, args: argparse.Namespace) -> int:
     checkpoint = entry is unit.checkpoint
     teaches = [concept.id for concept in unit.concepts] if checkpoint else entry.teaches
     facts = {"id": entry.id, "goal": entry.goal, "teaches": ", ".join(teaches), "level": level_of(unit, entry)}
-    title = yaml.safe_dump(entry.title, allow_unicode=True, width=1000).splitlines()[0]
+    title = write_text(entry.title).splitlines()[0]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(_NEW.format(**facts, title=title, kind="kind: checkpoint\n" if checkpoint else ""), encoding="utf-8")
     print(f"Started {path.relative_to(repo.root).as_posix()}")

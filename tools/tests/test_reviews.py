@@ -533,6 +533,24 @@ def test_answers_to_an_old_sheet_are_refused(small):
         record(repo(small), REF, old, by="ai", on="2026-12-22")
 
 
+def test_a_seal_that_looks_like_a_number_can_be_read_again(small, monkeypatch):
+    monkeypatch.setattr(reviews, "seal", lambda *parts: "0329e6418738")
+    record(repo(small), REF, answers(small), by="ai", on="2026-12-22")
+    assert not repo(small).review(REF).problems
+    assert "review/questions" not in rules(small, "todo")
+
+
+def test_reviews_that_can_not_be_read_are_never_written_over(small):
+    """Otherwise one slip in the file would throw away the work of every reader."""
+    review_everything(small)
+    file = small.root / "lessons" / REF / "review.yaml"
+    broken = file.read_text().replace("by: ai", "by: nobody", 1)
+    file.write_text(broken)
+    with pytest.raises(RecordError, match=r"review\.yaml.*line \d+"):
+        record(repo(small), REF, answers(small), by="ai", on="2026-12-22")
+    assert file.read_text() == broken
+
+
 def test_unknown_names_in_a_filled_sheet(small):
     filled = answers(small)
     filled["answers"]["how-fart"] = 3
