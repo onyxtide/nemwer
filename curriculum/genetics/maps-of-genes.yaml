@@ -1,0 +1,100 @@
+format: unit/1
+id: maps-of-genes
+title: Maps of genes
+question: How can you map a chromosome without seeing a single gene?
+summary: How new combinations among the young place genes in order on a chromosome, and what such a map leaves out.
+
+animal:
+  model: fruit-fly
+  name: Fruit fly
+  story: >-
+    Late in 1911, the student Alfred Sturtevant went home, neglected his homework and spent most
+    of the night drawing the first map of a chromosome. It placed five genes of the fruit fly in
+    a row.
+  source: sturtevant-linear-arrangement-factors
+  where: Introduction to the reprint, page 2
+  link: http://www.esp.org/foundations/genetics/classical/holdings/s/ahs-13.pdf
+
+concepts:
+  - id: linkage
+    title: Linked genes
+    summary: Genes close together on one chromosome are usually inherited together, which breaks the rule of independent assortment.
+    level: core
+    needs: [independent-assortment, crossing-over]
+    aliases: [genetic-linkage]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: recombination-frequency
+    title: Recombination frequency
+    summary: The share of young with new combinations grows with the distance between two genes, up to one half.
+    level: core
+    needs: [linkage]
+    sources: [nickle-online-open-genetics, kimball-biology]
+  - id: genetic-map
+    title: Genetic maps
+    summary: Recombination frequencies place genes in order along a line. One map unit stands for one new combination among a hundred young.
+    level: core
+    needs: [recombination-frequency]
+    aliases: [map-unit, centimorgan, linkage-map]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: three-point-cross
+    title: Three genes at once
+    summary: One cross with three linked genes gives their order, because the rarest young come from two crossovers at once.
+    level: core
+    needs: [genetic-map]
+    aliases: [trihybrid-cross]
+    sources: [nickle-online-open-genetics]
+  - id: crossover-interference
+    title: Crossover interference
+    summary: In most species, one crossover makes another one close by less likely, so double crossovers are rarer than chance predicts.
+    level: advanced
+    needs: [three-point-cross]
+    sources: [zickler-meiosis]
+  - id: recombination-hotspot
+    title: Recombination hotspots
+    summary: Crossovers aren't spread evenly. In people and many other species, most fall into short hotspots, so genetic distance and length in letters don't match.
+    level: advanced
+    needs: [genetic-map]
+    aliases: [prdm9]
+    sources: [nickle-online-open-genetics, kimball-biology, zickler-meiosis]
+  - id: genetic-marker
+    title: Genetic markers
+    summary: A place in the genome where individuals differ and that can be tested. It shows which stretch of a chromosome was passed on.
+    level: core
+    needs: [genetic-map]
+    aliases: [snp, molecular-marker]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: lod-score
+    title: LOD scores
+    summary: A LOD score tells how much better family data fit if two places are linked. A score of 3 means a thousand times better.
+    level: advanced
+    needs: [genetic-marker, pedigree, mathematics/logarithms]
+    aliases: [linkage-analysis]
+    sources: [nhgri-genetics-glossary]
+
+lessons:
+  - id: genes-that-travel-together
+    title: Genes that travel together
+    short: Genes that travel together
+    goal: Why some traits come as a pair, and what the exceptions reveal.
+    teaches: [linkage, recombination-frequency]
+  - id: a-map-in-one-night
+    title: A map in one night
+    short: A map in one night
+    goal: How to put genes in order with nothing but counts of flies.
+    teaches: [genetic-map, three-point-cross]
+  - id: where-crossovers-fall
+    title: Where crossovers fall
+    short: Where crossovers fall
+    goal: Why chromosomes don't swap pieces just anywhere.
+    teaches: [crossover-interference, recombination-hotspot]
+  - id: signposts-in-the-genome
+    title: Signposts in the genome
+    short: Signposts in the genome
+    goal: How a harmless difference in DNA leads researchers to a gene nearby.
+    teaches: [genetic-marker, lod-score]
+
+checkpoint:
+  id: maps-of-genes-checkpoint
+  title: Draw the map
+  short: Checkpoint
+  goal: Turn the counts of a cross into a map, and find its weak spots.

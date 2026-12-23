@@ -1,0 +1,90 @@
+format: unit/1
+id: genes-build-bodies
+title: Genes build bodies
+question: How can one changed gene give a fly legs in place of antennae?
+summary: How genes lay out the body of an embryo, one layer of switches after the other, and how changed switches make new shapes.
+
+animal:
+  model: stickleback
+  name: Stickleback
+  story: >-
+    Sticklebacks of the sea have spines at the pelvis. Several populations in fresh water lost
+    them, because the same switch of one gene was deleted again and again. The gene itself is
+    still whole.
+  source: chan-stickleback-pitx1-enhancer
+  where: Abstract and the section that follows it
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3109066/
+
+concepts:
+  - id: maternal-effect-gene
+    title: Messages from the mother
+    summary: The mother puts RNA and proteins into the egg. In a fruit fly, they decide where the head will be, whatever the embryo's own genes.
+    level: advanced
+    needs: [gene-regulation, translation]
+    related: [cell-biology/morphogen]
+    aliases: [bicoid]
+    sources: [kimball-biology]
+  - id: segmentation-genes
+    title: How a fly gets its stripes
+    summary: In the embryo of a fly, one layer of genes switches on the next. Stripes of activity then divide the body into segments.
+    level: advanced
+    needs: [maternal-effect-gene, gene-regulatory-network]
+    aliases: [gap-gene, pair-rule-gene]
+    sources: [kimball-biology]
+  - id: hox-genes
+    title: Hox genes
+    summary: Hox genes tell regions along the body what to become. Most animals have them, often lined up in the order of the regions they shape.
+    level: advanced
+    needs: [segmentation-genes]
+    aliases: [homeotic-gene, homeobox]
+    sources: [kimball-biology]
+  - id: master-gene
+    title: Master genes
+    summary: Some transcription factors can start a whole programme. Switched on in the wrong place, one of them gives flies an eye on a leg.
+    level: advanced
+    needs: [transcription-factor]
+    aliases: [pax6, eyeless, selector-gene]
+    sources: [kimball-biology]
+  - id: modular-enhancers
+    title: One gene, many switches
+    summary: A gene that builds the body often has several enhancers, one for each place. Changing one of them can alter a single body part.
+    level: advanced
+    needs: [enhancer, hox-genes]
+    related: [biology/regulatory-evolution, biology/genetic-toolkit]
+    sources: [grosveld-enhancers]
+  - id: genetic-mosaic
+    title: Which cell needs the gene?
+    summary: Researchers make animals in which only some cells lack a gene. This shows in which cells the gene is needed.
+    level: advanced
+    needs: [mosaicism, model-organism]
+    related: [cell-biology/cell-signalling]
+    aliases: [clonal-analysis, conditional-knockout]
+    sources: [kimball-biology]
+
+lessons:
+  - id: a-message-from-the-mother
+    title: A message from the mother
+    short: A message from the mother
+    goal: How an egg already knows front from back.
+    teaches: [maternal-effect-gene, segmentation-genes]
+  - id: legs-where-antennae-belong
+    title: Legs where antennae belong
+    short: Legs where antennae belong
+    goal: How a few genes tell each part of a body what to become.
+    teaches: [hox-genes, master-gene]
+  - id: one-gene-many-switches
+    title: One gene, many switches
+    short: One gene, many switches
+    goal: How evolution can change a fin and leave the rest of the fish alone.
+    teaches: [modular-enhancers]
+  - id: which-cell-needs-the-gene
+    title: Which cell needs the gene?
+    short: Which cell needs the gene?
+    goal: How patchwork animals show where a gene does its work.
+    teaches: [genetic-mosaic]
+
+checkpoint:
+  id: genes-build-bodies-checkpoint
+  title: Build a fly
+  short: Checkpoint
+  goal: Predict what an embryo looks like when one of its switches changes.

@@ -1,0 +1,101 @@
+format: unit/1
+id: from-association-to-cause
+title: From association to cause
+question: Which of a thousand linked changes is the one that matters?
+summary: How to get from a signal in a large study to the variant, the gene and the cause behind it.
+
+animal:
+  model: pig
+  name: Pig
+  story: >-
+    Some pigs build more muscle because of one changed letter. It lies in an intron of the gene
+    IGF2, not in the part that codes for protein, and seems to stop a protein from holding the
+    gene down.
+  source: van-laere-igf2-pig
+  where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/14574411/
+
+concepts:
+  - id: population-stratification
+    title: Hidden groups
+    summary: Groups of people differ in allele frequencies, and also in how they live. A study that ignores this finds links that have no genetic cause.
+    level: expert
+    needs: [genome-wide-association, population-structure, mathematics/confounding]
+    sources: [coop-population-genetics-notes]
+  - id: fine-mapping
+    title: Fine-mapping
+    summary: Variants close together are inherited together, so many look equally guilty. Statistics narrow them down to a small set that probably holds the cause.
+    level: expert
+    needs: [genome-wide-association, linkage-disequilibrium]
+    aliases: [credible-set, causal-variant]
+  - id: expression-qtl
+    title: From a place to a gene
+    summary: Some variants go along with more or less RNA from a gene. That can link a signal from a large study to a gene.
+    level: expert
+    needs: [fine-mapping, enhancer, qtl-mapping]
+    aliases: [eqtl, colocalisation]
+  - id: deep-mutational-scanning
+    title: Testing every change
+    summary: Thousands of versions of one gene are tested at once, usually in cells, to measure what each change does.
+    level: expert
+    needs: [point-mutation, genetic-screen, dna-sequencing]
+    aliases: [mave, multiplexed-assay]
+  - id: variant-effect-prediction
+    title: Predicting harm
+    summary: Computer models estimate whether a change does harm, for example from what evolution kept. Their answers need checking against experiments.
+    level: expert
+    needs: [conserved-sequence, deep-mutational-scanning]
+    aliases: [pathogenicity-prediction]
+    sources: [gudmundsson-variant-interpretation-gnomad]
+  - id: mendelian-randomisation
+    title: A trial by nature
+    summary: Alleles are dealt out by chance, almost as in a trial. This can test whether one trait causes another, if certain assumptions hold.
+    level: expert
+    needs: [population-stratification, segregation, mathematics/confounding]
+    aliases: [mendelian-randomization]
+    sources: [bowden-meta-analysis-mendelian-randomization]
+  - id: missing-heritability
+    title: Missing heritability
+    summary: The variants found in large studies explain less than family studies suggest. Rare variants, tiny effects and flawed estimates are likely reasons.
+    level: expert
+    needs: [heritability, genome-wide-association]
+    sources: [coop-population-genetics-notes]
+  - id: omnigenic-model
+    title: Does every gene count?
+    summary: The omnigenic model says that almost every gene active in the right cells adds a little to a trait, through networks. It is still debated.
+    level: expert
+    needs: [missing-heritability, gene-regulatory-network]
+    aliases: [infinitesimal-model]
+
+lessons:
+  - id: guilty-by-association
+    title: Guilty by association
+    short: Guilty by association
+    goal: How to tell a true signal from a hidden difference between groups.
+    teaches: [population-stratification, fine-mapping]
+  - id: from-a-place-to-a-gene
+    title: From a place to a gene
+    short: From a place to a gene
+    goal: How to find the gene behind a variant that lies in none.
+    teaches: [expression-qtl]
+  - id: testing-every-change
+    title: Testing every change
+    short: Testing every change
+    goal: How to measure thousands of mutations at once, and let a computer learn from them.
+    teaches: [deep-mutational-scanning, variant-effect-prediction]
+  - id: a-trial-by-nature
+    title: A trial by nature
+    short: A trial by nature
+    goal: How the luck of inheritance can separate cause from coincidence.
+    teaches: [mendelian-randomisation]
+  - id: where-is-the-rest
+    title: Where is the rest?
+    short: Where is the rest?
+    goal: Why known variants don't add up, and what that says about traits.
+    teaches: [missing-heritability, omnigenic-model]
+
+checkpoint:
+  id: from-association-to-cause-checkpoint
+  title: Find the cause
+  short: Checkpoint
+  goal: Follow a signal from a large study, and say how sure you can be of its cause.

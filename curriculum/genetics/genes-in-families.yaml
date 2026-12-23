@@ -1,0 +1,99 @@
+format: unit/1
+id: genes-in-families
+title: Genes in families
+question: How can a condition appear in a family out of nowhere?
+summary: How to read a family tree, how to work out chances, and why the same allele doesn't show in everybody.
+
+animal:
+  model: dachshund
+  name: Dachshund
+  story: >-
+    Dachshunds, corgis and basset hounds owe their short legs to an extra copy of a growth gene.
+    It probably arose only once. Researchers found it in 19 breeds that look very different
+    otherwise.
+  source: parker-fgf4-retrogene-dogs
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC2748762/
+
+concepts:
+  - id: pedigree
+    title: Family trees
+    summary: A family tree in standard symbols shows who has a trait. It can rule out some ways of inheritance and support others.
+    level: core
+    needs: [dominance]
+    aliases: [pedigrees]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: inheritance-patterns
+    title: Patterns in a family
+    summary: Dominant, recessive and X-linked traits leave different marks in a family tree, such as skipped generations or sons who are affected more often.
+    level: core
+    needs: [pedigree, x-linked-inheritance]
+    aliases: [autosomal-dominant, autosomal-recessive]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: carrier
+    title: Carriers
+    summary: A carrier has one copy of a recessive allele and usually doesn't show it. On average, one in four children of two carriers does.
+    level: core
+    needs: [inheritance-patterns, mathematics/conditional-probability]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: penetrance
+    title: Penetrance
+    summary: Not everybody with a certain genotype shows the trait that goes with it. Penetrance is the share of those who do.
+    level: core
+    needs: [genotype-and-phenotype, pedigree]
+    aliases: [expressivity]
+    sources: [nickle-online-open-genetics]
+  - id: repeat-expansion
+    title: Repeats that grow
+    summary: Some genes hold a short word over and over. Its number can grow from parent to child, and beyond a certain length cause a condition.
+    level: core
+    needs: [inheritance-patterns, mutation]
+    aliases: [anticipation, trinucleotide-repeat]
+    sources: [nhgri-genetics-glossary, kimball-biology]
+  - id: new-mutation
+    title: New mutations
+    summary: Every child starts life with dozens of small new changes in its DNA. Through one of them, a trait can appear in a family anew.
+    level: core
+    needs: [mutation, meiosis]
+    aliases: [de-novo-mutation]
+    sources: [kimball-biology]
+  - id: mosaicism
+    title: Mosaics
+    summary: A change in one cell of an early embryo is found only in the cells that come from it, so one body holds two genotypes.
+    level: core
+    needs: [new-mutation]
+    aliases: [somatic-mutation, mosaic]
+    sources: [nhgri-genetics-glossary]
+
+lessons:
+  - id: reading-a-family-tree
+    title: Reading a family tree
+    short: Reading a family tree
+    goal: How circles, squares and lines reveal the way a trait is passed on.
+    teaches: [pedigree, inheritance-patterns]
+  - id: one-copy-no-sign
+    title: One copy, no sign
+    short: One copy, no sign
+    goal: How likely it is that somebody carries an allele that nobody can see.
+    teaches: [carrier]
+  - id: not-everyone-shows-it
+    title: Not everyone shows it
+    short: Not everyone shows it
+    goal: Why the same allele can show in one person and not in another.
+    teaches: [penetrance]
+  - id: a-stutter-that-grows
+    title: A stutter that grows
+    short: A stutter that grows
+    goal: How a repeated word in a gene can get longer from parent to child.
+    teaches: [repeat-expansion]
+  - id: first-in-the-family
+    title: First in the family
+    short: First in the family
+    goal: Where a trait comes from when neither parent has it or carries it.
+    teaches: [new-mutation, mosaicism]
+
+checkpoint:
+  id: genes-in-families-checkpoint
+  title: The family album
+  short: Checkpoint
+  goal: Read family trees that are new to you, and work out who carries what.

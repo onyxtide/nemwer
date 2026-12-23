@@ -1,0 +1,82 @@
+format: unit/1
+id: inheritance-and-sex
+title: Inheritance and sex
+question: Why are nearly all tortoiseshell cats female?
+summary: How sex chromosomes work, why some traits show up mostly in sons, and what comes only from the mother.
+
+animal:
+  model: mealworm-beetle
+  name: Mealworm beetle
+  story: >-
+    In 1905, Nettie Stevens counted the chromosomes of the mealworm beetle. Females had 20 large
+    ones, males 19 large ones and a small one. Sperm with the small one, she concluded, give
+    males.
+  source: stevens-studies-in-spermatogenesis
+  where: The section on Tenebrio molitor
+  link: https://www.gutenberg.org/ebooks/31545
+
+concepts:
+  - id: sex-chromosomes
+    title: Sex chromosomes
+    summary: In many animals, one pair of chromosomes differs between the sexes. Female mammals are usually XX and males XY, while female birds are ZW.
+    level: core
+    needs: [meiosis]
+    aliases: [x-chromosome, y-chromosome]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: x-linked-inheritance
+    title: Genes on the X
+    summary: Genes on the X follow a pattern of their own. With a single X, a male shows a recessive allele that a female could hide.
+    level: core
+    needs: [sex-chromosomes, punnett-square]
+    aliases: [x-linked, sex-linked, hemizygous]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: sex-determination
+    title: What decides the sex
+    summary: What makes an embryo male or female differs between species. Most mammals use a gene on the Y, many reptiles the warmth of the nest.
+    level: core
+    needs: [sex-chromosomes]
+    aliases: [sry]
+    sources: [kimball-biology, nickle-online-open-genetics, kitano-fish-sex-determination]
+  - id: x-inactivation
+    title: A silenced X
+    summary: In most female mammals, each cell of the early embryo shuts down most of one X. Its descendants keep that choice, which makes a patchwork.
+    level: core
+    needs: [x-linked-inheritance]
+    aliases: [dosage-compensation, lyonisation]
+    sources: [nickle-online-open-genetics, kimball-biology]
+  - id: mitochondrial-inheritance
+    title: DNA from the mother
+    summary: Mitochondria have a small genome of their own. In most animals, it comes only from the mother.
+    level: core
+    needs: [genome, cell-biology/mitochondrion]
+    related: [cell-biology/endosymbiosis]
+    aliases: [mitochondrial-dna, maternal-inheritance, cytoplasmic-inheritance]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+
+lessons:
+  - id: the-unequal-pair
+    title: The unequal pair
+    short: The unequal pair
+    goal: How an X and a Y are shared out, and why sons show some traits more often than daughters.
+    teaches: [sex-chromosomes, x-linked-inheritance]
+  - id: what-starts-a-male-or-a-female
+    title: What starts a male or a female
+    short: A male or a female?
+    goal: Why the answer is a gene in mice and the warmth of the nest in many turtles.
+    teaches: [sex-determination]
+  - id: the-patchwork-cat
+    title: The patchwork cat
+    short: The patchwork cat
+    goal: Why tortoiseshell cats are nearly always female.
+    teaches: [x-inactivation]
+  - id: dna-from-the-mother
+    title: DNA from the mother
+    short: DNA from the mother
+    goal: How a small second genome lets you follow a family from mother to mother.
+    teaches: [mitochondrial-inheritance]
+
+checkpoint:
+  id: inheritance-and-sex-checkpoint
+  title: Sons and daughters
+  short: Checkpoint
+  goal: Follow genes on the X, on the Y and in mitochondria through families that are new to you.
