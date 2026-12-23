@@ -2,6 +2,8 @@
 
 import pytest
 
+from nemwer.checks.figures import DARK, ROLES
+
 
 def figure(small, old, new):
     from conftest import FIGURE
@@ -50,6 +52,13 @@ def test_slips_in_a_drawing(small, old, new, rule):
 def test_more_than_six_labels(small):
     text = '<text x="120" y="30" fill="var(--nw-ink)">Bridge</text>'
     assert figure(small, text, text * 7) == ["figure/labels"]
+
+
+def test_a_white_mouse_stays_white_in_dark_mode(small):
+    """It came out navy, because every light colour turned dark. The lines on it stay dark."""
+    assert figure(small, 'fill="var(--nw-blue, #2F7FD6)"', 'fill="var(--nw-white, #FFFFFF)"') == []
+    assert min(bytes.fromhex(DARK["white"][1:])) > 0xE0
+    assert DARK["on-gold"] == ROLES["on-gold"]
 
 
 def test_none_and_transparent_are_not_colours(small):
