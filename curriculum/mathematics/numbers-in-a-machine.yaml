@@ -1,0 +1,108 @@
+format: unit/1
+id: numbers-in-a-machine
+title: Numbers in a machine
+question: Why does a computer say that 0.1 + 0.2 isn't 0.3?
+summary: >-
+  Computers round almost every number, and replace smooth curves by small steps. Good methods keep the
+  errors under control.
+
+concepts:
+  - id: floating-point-numbers
+    title: Floating-point numbers
+    summary: >-
+      A computer keeps a fixed number of digits and an exponent, so it must round most numbers. In
+      binary, even 0.1 has no end.
+    level: core
+    needs: [number-bases, scientific-notation]
+    aliases: [rounding-error]
+  - id: condition-number
+    title: How errors grow
+    summary: >-
+      Some problems magnify small errors in what you put in. The condition number says how much,
+      whatever method you use.
+    level: core
+    needs: [floating-point-numbers, linear-approximation, linear-systems]
+    aliases: [conditioning, numerical-stability]
+  - id: root-finding
+    title: Newton's method
+    summary: >-
+      Newton's method slides down the tangent to a better guess. Near a solution, it usually doubles the
+      number of correct digits with each step.
+    level: core
+    needs: [linear-approximation, continuity]
+    related: [mandelbrot-set]
+    aliases: [newtons-method, bisection]
+  - id: interpolation
+    title: Curves through points
+    summary: >-
+      One polynomial can pass through all the given points, but it may swing wildly in between. Splines
+      join short, smooth pieces instead.
+    level: core
+    needs: [polynomials, linear-systems]
+    aliases: [splines]
+  - id: numerical-integration
+    title: Areas in steps
+    summary: >-
+      Replace a curve by short lines or arcs of parabolas, whose areas are known. For smooth curves,
+      halving the step shrinks the error much more.
+    level: core
+    needs: [integral, interpolation]
+    related: [monte-carlo-method]
+    aliases: [trapezoidal-rule, simpsons-rule]
+  - id: numerical-differential-equations
+    title: Following change in steps
+    summary: >-
+      Walk along a direction field in small steps. Methods that look ahead within each step, like those
+      of Runge and Kutta, are usually more exact.
+    level: core
+    needs: [direction-fields, taylor-series]
+    aliases: [eulers-method, runge-kutta-methods, finite-differences]
+  - id: iterative-methods
+    title: Improving a guess
+    summary: >-
+      For millions of linear equations, start from a guess and improve it again and again, using nothing
+      but products with the matrix.
+    level: advanced
+    needs: [condition-number, quadratic-forms, matrix-powers]
+    aliases: [krylov-methods, conjugate-gradient-method]
+  - id: finite-element-method
+    title: Finite elements
+    summary: >-
+      Cut a body into many small pieces, and look for the best answer that is simple on each. Bridges
+      and wings are calculated this way.
+    level: advanced
+    needs: [laplace-equation, interpolation, integration-by-parts]
+    aliases: [finite-elements]
+
+lessons:
+  - id: why-computers-round
+    title: Why computers round
+    short: Why computers round
+    goal: Find out what a computer does to 0.1, and when small errors grow large.
+    teaches: [floating-point-numbers, condition-number]
+  - id: better-and-better-guesses
+    title: Better and better guesses
+    short: Better and better guesses
+    goal: Solve equations for which there is no formula.
+    teaches: [root-finding]
+  - id: joining-the-dots
+    title: Joining the dots
+    short: Joining the dots
+    goal: Draw smooth curves through points, and measure the area beneath them.
+    teaches: [interpolation, numerical-integration]
+  - id: small-steps-into-the-future
+    title: Small steps into the future
+    short: Small steps into the future
+    goal: Follow a law of change in steps, and keep the error small.
+    teaches: [numerical-differential-equations]
+  - id: a-million-unknowns
+    title: A million unknowns
+    short: A million unknowns
+    goal: See how engineers solve equations that are too many to write down.
+    teaches: [iterative-methods, finite-element-method]
+
+checkpoint:
+  id: numbers-in-a-machine-checkpoint
+  title: Can you trust the machine?
+  short: Checkpoint
+  goal: Choose a method, and judge how far its answer can be trusted.

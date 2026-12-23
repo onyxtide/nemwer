@@ -1,0 +1,119 @@
+format: unit/1
+id: circles-and-waves
+title: Circles and waves
+question: What does a turning wheel have in common with a wave?
+summary: >-
+  Sine and cosine begin in triangles with a right angle, carry on around the circle, and end as waves that
+  never stop.
+
+animal:
+  model: glass-knifefish
+  name: Glass knifefish
+  story: >-
+    The glass knifefish makes a weak electric signal that swings back and forth in nearly a sine wave,
+    about 200 to 700 times a second. In laboratory tanks, two fish whose frequencies are too close shift
+    them apart.
+  source: fortune-cave-surface-electric-fishes
+  where: >-
+    Introduction, fourth paragraph ("We looked for differences between surface and cavefish populations");
+    the laboratory tanks are in the abstract
+  link: https://www.frontiersin.org/articles/10.3389/fnint.2020.561524/full
+
+concepts:
+  - id: sine-and-cosine
+    title: Sine and cosine
+    summary: >-
+      In a triangle with a right angle, one more angle fixes all ratios of sides. Sine and cosine
+      compare the short sides with the longest.
+    level: foundations
+    needs: [similarity, pythagorean-theorem]
+    aliases: [trigonometry, sine, cosine]
+  - id: tangent-function
+    title: Tangent
+    summary: >-
+      The tangent of an angle is the opposite side over the adjacent one. It gives the slope of a line
+      that rises at this angle.
+    level: foundations
+    needs: [sine-and-cosine, slope]
+    aliases: [tangent]
+  - id: law-of-cosines
+    title: Solving any triangle
+    summary: >-
+      Two rules work without a right angle. The law of cosines extends Pythagoras, and the law of sines
+      compares sides with the angles opposite.
+    level: foundations
+    needs: [sine-and-cosine]
+    aliases: [law-of-sines, cosine-rule, sine-rule]
+  - id: radians
+    title: Radians
+    summary: >-
+      An angle in radians is the length of the arc that it cuts from a circle of radius 1. A full turn
+      is two pi.
+    level: foundations
+    needs: [circles]
+    aliases: [radian]
+  - id: unit-circle
+    title: The unit circle
+    summary: >-
+      A point goes around a circle of radius 1. The cosine of its angle says how far across it is, the
+      sine how high.
+    level: foundations
+    needs: [sine-and-cosine, radians, coordinates]
+    related: [complex-exponential]
+    aliases: [trigonometric-functions]
+  - id: sine-waves
+    title: Sine waves
+    summary: >-
+      Plot the height of a point that goes around steadily, and you get a sine wave. Amplitude, period
+      and phase describe it completely.
+    level: foundations
+    needs: [unit-circle, transforming-graphs]
+    aliases: [sine-wave, amplitude, period, phase]
+  - id: trigonometric-identities
+    title: Trigonometric identities
+    summary: >-
+      Some equations between sine and cosine hold for every angle. Their squares always add up to 1, and
+      other rules handle sums of angles.
+    level: foundations
+    needs: [unit-circle]
+    aliases: [angle-addition-formulas]
+  - id: polar-coordinates
+    title: Polar coordinates
+    summary: >-
+      A point can also be given by its distance from a centre and its direction. Circles and spirals
+      then become short rules.
+    level: foundations
+    needs: [unit-circle, tangent-function]
+
+lessons:
+  - id: what-an-angle-gives-away
+    title: What an angle gives away
+    short: What an angle gives away
+    goal: Find heights and slopes from an angle and one length.
+    teaches: [sine-and-cosine, tangent-function]
+  - id: no-right-angle
+    title: Triangles without a right angle
+    short: Without a right angle
+    goal: Find the missing sides and angles of any triangle.
+    teaches: [law-of-cosines]
+  - id: once-around-the-circle
+    title: Once around the circle
+    short: Once around the circle
+    goal: Measure angles by the length of an arc, and carry sine and cosine all the way round.
+    teaches: [radians, unit-circle]
+  - id: from-wheel-to-wave
+    title: From the wheel to the wave
+    short: From the wheel to the wave
+    goal: Shape a wave by its size, rhythm and start, and find out what happens when angles add up.
+    teaches: [sine-waves, trigonometric-identities]
+  - id: how-far-and-which-way
+    title: How far, and which way?
+    short: How far, and which way?
+    goal: Describe places by distance and direction, and draw spirals with a short rule.
+    teaches: [polar-coordinates]
+
+checkpoint:
+  id: circles-and-waves-checkpoint
+  title: The big wheel
+  short: Checkpoint
+  goal: Describe a ride on a big wheel with angles, triangles and waves.

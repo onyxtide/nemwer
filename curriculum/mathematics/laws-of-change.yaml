@@ -1,0 +1,95 @@
+format: unit/1
+id: laws-of-change
+title: Laws of change
+question: Can you know the future of something when you only know how it changes?
+summary: >-
+  A differential equation says how something changes from moment to moment. Together with a starting point,
+  it usually fixes the whole story.
+
+animal:
+  model: pacific-halibut
+  name: Pacific halibut
+  story: >-
+    In 1954 Milner Schaefer assumed that a stock of Pacific halibut grows at a rate set by its size alone.
+    From this rule and catch records he estimated the largest catch that could go on year after year.
+  source: schaefer-dynamics-fish-populations
+  where: Pages 28-29 (the law of growth, equations 1 and 2), 33-36 (the halibut, Table 1 and Figure 2) and 51
+  link: https://www.iattc.org/GetAttachment/62d510ee-13d0-40f2-847b-0fde415476b8/Vol-1-No-2-1954-SCHAEFER,-MILNER-B-_Some-aspects-of-the-dynamics-of-populations-important-to-the-management-of-the-commercial-marine-fisheries.pdf
+
+concepts:
+  - id: differential-equation
+    title: Differential equations
+    summary: >-
+      A differential equation ties an unknown function to its derivatives. Its solutions are functions,
+      not numbers.
+    level: core
+    needs: [antiderivatives]
+    aliases: [differential-equations, ordinary-differential-equations]
+  - id: direction-fields
+    title: Direction fields
+    summary: >-
+      Draw at each point the slope that the equation asks for. Solutions are the curves that follow
+      these small marks.
+    level: core
+    needs: [differential-equation]
+    aliases: [slope-fields]
+  - id: separable-equations
+    title: Separating the variables
+    summary: >-
+      If everything with y fits on one side and everything with x on the other, integrating both sides
+      solves the equation.
+    level: core
+    needs: [differential-equation, integration-by-substitution]
+  - id: logistic-equation
+    title: Growth with a limit
+    summary: >-
+      In the logistic equation, growth slows down as a limit comes near. A small start leads to a
+      stretched S, which many populations roughly follow.
+    level: core
+    needs: [separable-equations]
+    related: [logistic-map]
+    aliases: [logistic-growth]
+  - id: first-order-linear-equations
+    title: The integrating factor
+    summary: >-
+      Multiply a linear equation of first order by a well-chosen factor, and one side becomes the
+      derivative of a product. Then one integral solves it.
+    level: core
+    needs: [separable-equations]
+    aliases: [integrating-factor]
+  - id: existence-and-uniqueness
+    title: One start, one solution
+    summary: >-
+      If the rule of change is smooth enough, exactly one solution starts from each point, at least for
+      a while. So solution curves can't cross.
+    level: core
+    needs: [direction-fields, separable-equations, continuity]
+    aliases: [picard-iteration]
+
+lessons:
+  - id: following-the-arrows
+    title: Following the arrows
+    short: Following the arrows
+    goal: Read a law of change, and sketch where it leads without solving it.
+    teaches: [differential-equation, direction-fields]
+  - id: until-the-lake-is-full
+    title: Until the lake is full
+    short: Until the lake is full
+    goal: Solve your first equations of change, from free growth to growth with a limit.
+    teaches: [separable-equations, logistic-equation]
+  - id: the-clever-factor
+    title: The clever factor
+    short: The clever factor
+    goal: Solve equations in which something flows in while something else drains away.
+    teaches: [first-order-linear-equations]
+  - id: one-start-one-future
+    title: One start, one future
+    short: One start, one future
+    goal: See when a law of change leaves no choice, and when it does.
+    teaches: [existence-and-uniqueness]
+
+checkpoint:
+  id: laws-of-change-checkpoint
+  title: The cooling cup
+  short: Checkpoint
+  goal: Turn a story about change into an equation, and solve or sketch it.

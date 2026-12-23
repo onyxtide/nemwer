@@ -1,0 +1,95 @@
+format: unit/1
+id: endless-sums
+title: Endless sums
+question: Can you add up infinitely many numbers and finish?
+summary: >-
+  When an endless sum has a value, how to tell, and how such sums rebuild functions like sine from plain
+  powers.
+
+animal:
+  model: housefly
+  name: Housefly
+  story: >-
+    In a famous puzzle, a fly shuttles between two cyclists who ride towards each other. Its endlessly
+    many trips add up to just 15 miles. The story goes that John von Neumann summed the infinite series in
+    an instant.
+  source: halmos-legend-von-neumann
+  where: Last paragraph of page 386, continued at the top of page 387
+  link: https://gwern.net/doc/math/1973-halmos.pdf
+
+concepts:
+  - id: infinite-series
+    title: Infinite series
+    summary: >-
+      An endless sum has a value when its partial sums settle down to one number. A half, a quarter, an
+      eighth and so on: 1.
+    level: core
+    needs: [geometric-series, limits]
+    aliases: [convergence]
+  - id: harmonic-series
+    title: The harmonic series
+    summary: >-
+      One, a half, a third, a quarter and so on: the terms shrink to zero, and yet their sum slowly
+      grows beyond every bound.
+    level: core
+    needs: [infinite-series]
+  - id: convergence-tests
+    title: Tests for convergence
+    summary: >-
+      Compare a series with one you know, or look at the ratio of neighbouring terms. This can show that
+      it settles, without telling its value.
+    level: core
+    needs: [harmonic-series, improper-integrals]
+    aliases: [ratio-test, absolute-convergence]
+  - id: power-series
+    title: Power series
+    summary: >-
+      A power series is like a polynomial that never ends. It converges inside some radius around its
+      centre, possibly zero or infinite, and diverges outside.
+    level: core
+    needs: [convergence-tests]
+    aliases: [radius-of-convergence]
+  - id: taylor-series
+    title: Taylor series
+    summary: >-
+      The derivatives of a function at one point build a power series. For sine, cosine and the
+      exponential function, it gives the function everywhere.
+    level: core
+    needs: [power-series, linear-approximation, second-derivative]
+    aliases: [taylor-polynomials, maclaurin-series]
+  - id: asymptotic-expansion
+    title: Series that help without converging
+    summary: >-
+      Some series never settle, and yet their first few terms give very good estimates for large values.
+      Stirling's series for factorials is one.
+    level: advanced
+    needs: [taylor-series]
+    aliases: [asymptotic-expansions, stirlings-formula]
+
+lessons:
+  - id: halfway-and-halfway-again
+    title: Halfway, and halfway again
+    short: Halfway, and halfway again
+    goal: Tell an endless sum that settles from one that creeps to infinity.
+    teaches: [infinite-series, harmonic-series]
+  - id: does-it-settle-down
+    title: Does it settle down?
+    short: Does it settle down?
+    goal: Choose a test that decides whether a series converges.
+    teaches: [convergence-tests]
+  - id: sine-made-of-powers
+    title: Sine made of powers
+    short: Sine made of powers
+    goal: Rebuild a function from its derivatives at a single point.
+    teaches: [power-series, taylor-series]
+  - id: useful-without-settling
+    title: Useful, though it never settles
+    short: Useful without settling
+    goal: Use the first terms of a series that diverges, and know when to stop.
+    teaches: [asymptotic-expansion]
+
+checkpoint:
+  id: endless-sums-checkpoint
+  title: To infinity, with care
+  short: Checkpoint
+  goal: Decide what an endless sum is worth, and how many terms are enough.

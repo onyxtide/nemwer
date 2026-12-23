@@ -1,0 +1,98 @@
+format: unit/1
+id: imaginary-numbers
+title: Imaginary numbers
+question: Is there a number whose square is minus one?
+summary: >-
+  A new kind of number, long mistrusted, fills a whole plane. In this plane, multiplying means turning and
+  stretching.
+
+animal:
+  model: seahorse
+  name: Seahorse
+  story: >-
+    The Mandelbrot set comes from one simple rule, repeated with complex numbers. Part of its edge is
+    called the Valley of the Seahorses. In 1991 the student Dave Boll counted the rule's steps there and
+    found the digits of pi.
+  source: moler-gpu-obsession-fractals
+  where: >-
+    Section "Inside the Mandelbrot Set" (the rule), section "On the Fringe" with Figure 2 (the valley) and
+    section "Buried π" (Dave Boll)
+  link: https://www.mathworks.com/company/technical-articles/gpu-enables-obsession-with-fractals.html
+
+concepts:
+  - id: complex-numbers
+    title: Complex numbers
+    summary: >-
+      The imaginary unit i has the square minus 1. Numbers such as 3 + 2i can be added and multiplied by
+      the usual rules.
+    level: foundations
+    needs: [quadratic-equations]
+    aliases: [complex-number, imaginary-unit]
+  - id: complex-plane
+    title: The complex plane
+    summary: >-
+      Each complex number is a point in a plane. Multiplying by it turns and stretches the whole plane
+      around zero.
+    level: foundations
+    needs: [complex-numbers, polar-coordinates]
+    related: [holomorphic-functions]
+    aliases: [argand-diagram, modulus, complex-conjugate]
+  - id: complex-exponential
+    title: Euler's formula
+    summary: >-
+      Raising e to an imaginary power moves a point around the unit circle. So sine and cosine are
+      hidden inside the exponential function.
+    level: core
+    needs: [complex-plane, number-e, trigonometric-identities]
+    aliases: [eulers-formula, polar-form]
+  - id: roots-of-unity
+    title: Roots of unity
+    summary: >-
+      Exactly n complex numbers have the n-th power 1. From n = 3 on, they are corners of a regular
+      polygon on the unit circle.
+    level: core
+    needs: [complex-exponential]
+  - id: fundamental-theorem-of-algebra
+    title: The fundamental theorem of algebra
+    summary: >-
+      A polynomial whose highest power is n has exactly n complex zeros, if each repeated zero is
+      counted as often as it occurs.
+    level: core
+    needs: [complex-plane, polynomials]
+  - id: mandelbrot-set
+    title: The Mandelbrot set
+    summary: >-
+      Start at zero, square, add c, and repeat. The Mandelbrot set holds every complex c for which this
+      never runs off to infinity.
+    level: core
+    needs: [complex-plane, composite-functions]
+    related: [fractal-dimension, chaos]
+    aliases: [julia-sets]
+
+lessons:
+  - id: a-number-off-the-line
+    title: A number off the line
+    short: A number off the line
+    goal: Leave the number line, and see multiplication as a turn.
+    teaches: [complex-numbers, complex-plane]
+  - id: the-circle-in-the-exponent
+    title: The circle in the exponent
+    short: The circle in the exponent
+    goal: Understand Euler's formula, and cut the circle into equal parts with it.
+    teaches: [complex-exponential, roots-of-unity]
+  - id: no-zero-gets-lost
+    title: No zero gets lost
+    short: No zero gets lost
+    goal: See why complex numbers are enough to solve every polynomial equation.
+    teaches: [fundamental-theorem-of-algebra]
+  - id: square-add-repeat
+    title: Square, add, repeat
+    short: Square, add, repeat
+    goal: Grow an endlessly rich picture from one short rule.
+    teaches: [mandelbrot-set]
+
+checkpoint:
+  id: imaginary-numbers-checkpoint
+  title: Turning the plane
+  short: Checkpoint
+  goal: Calculate with complex numbers as points, arrows and turns.

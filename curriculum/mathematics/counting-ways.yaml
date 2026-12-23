@@ -1,0 +1,96 @@
+format: unit/1
+id: counting-ways
+title: Counting without counting
+question: How many ways are there to shuffle a pack of cards?
+summary: >-
+  Counting orders and choices without listing them all, and what follows from having more things than
+  places.
+
+animal:
+  model: pigeon
+  name: Pigeon
+  story: >-
+    When there are more pigeons than holes, at least two must share one. A French book of 1624 used this
+    idea to show that two people in the world must have equally many hairs, and two birds equally many
+    feathers.
+  source: rittaud-pigeonhole-principle
+  where: >-
+    Authors' copy, page 1 (first paragraph) for the principle; pages 2 and 3 for the book of 1624, with
+    the birds in the long quotation on page 3
+  link: https://biblio.ugent.be/publication/4115264/file/4115265.pdf
+
+concepts:
+  - id: counting-principle
+    title: The counting principle
+    summary: >-
+      If one choice has m options, and each leaves n for the next, there are m times n. Three shirts and
+      four hats: twelve outfits.
+    level: foundations
+    needs: [multiplication]
+    aliases: [multiplication-principle]
+  - id: permutations
+    title: Permutations and factorials
+    summary: >-
+      The number of orders for n things is n factorial: n times every smaller whole number down to 1. It
+      outgrows every exponential function.
+    level: foundations
+    needs: [counting-principle]
+    aliases: [factorial, factorials]
+  - id: combinations
+    title: Combinations
+    summary: >-
+      When order doesn't matter, count the ordered choices, and divide by the number of orders of the
+      chosen things.
+    level: foundations
+    needs: [permutations]
+    aliases: [binomial-coefficients, binomial-coefficient]
+  - id: binomial-theorem
+    title: Pascal's triangle and the binomial theorem
+    summary: >-
+      Multiply out a power of a sum, and the numbers in front count choices. They are the rows of
+      Pascal's triangle.
+    level: foundations
+    needs: [combinations, distributive-law]
+    aliases: [pascals-triangle]
+  - id: inclusion-exclusion
+    title: Inclusion and exclusion
+    summary: >-
+      To count what lies in at least one of several groups, add the groups, subtract the overlaps of
+      pairs, add those of triples, and continue.
+    level: foundations
+    needs: [counting-principle]
+  - id: pigeonhole-principle
+    title: The pigeonhole principle
+    summary: >-
+      With more pigeons than holes, some hole holds at least two. This plain fact proves that things
+      exist, without finding them.
+    level: foundations
+    needs: [division]
+
+lessons:
+  - id: fifty-two-cards-in-a-row
+    title: Fifty-two cards in a row
+    short: Fifty-two cards in a row
+    goal: Count orders without listing them, and get a feeling for a huge number.
+    teaches: [counting-principle, permutations]
+  - id: choosing-a-team
+    title: Choosing a team
+    short: Choosing a team
+    goal: Count choices in which order doesn't matter, and find them in Pascal's triangle.
+    teaches: [combinations, binomial-theorem]
+  - id: who-was-counted-twice
+    title: Who was counted twice?
+    short: Who was counted twice?
+    goal: Count the members of overlapping groups so that everybody counts once.
+    teaches: [inclusion-exclusion]
+  - id: too-many-pigeons
+    title: Too many pigeons
+    short: Too many pigeons
+    goal: Prove that something must exist without pointing to it.
+    teaches: [pigeonhole-principle]
+
+checkpoint:
+  id: counting-ways-checkpoint
+  title: How many ways?
+  short: Checkpoint
+  goal: Choose the right way to count before you count.

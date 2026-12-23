@@ -1,0 +1,100 @@
+format: unit/1
+id: music-of-the-primes
+title: The music of the primes
+question: Is there a pattern in the prime numbers?
+summary: >-
+  Primes look scattered, and yet on a large scale they follow a smooth law. How closely they follow it is
+  one of the great open questions.
+
+animal:
+  model: rattlesnake
+  name: Rattlesnake
+  story: >-
+    In 1932 the rattlesnake expert Laurence Klauber arranged the whole numbers in a triangle, row by row.
+    Primes follow no regular, repeating pattern, yet in his triangle some of them line up in clear
+    vertical streaks.
+  source: brockmann-prime-time
+  where: The first paragraph, and the part headed "The Klauber Triangle"
+  link: https://www.complexity-explorables.org/explorables/prime-time/
+
+concepts:
+  - id: prime-number-theorem
+    title: The prime number theorem
+    summary: >-
+      Near a large number x, about one number in every log x is prime, with the natural logarithm. So
+      primes thin out, but only slowly.
+    level: advanced
+    needs: [prime-numbers, logarithms, integral]
+    aliases: [distribution-of-primes]
+  - id: riemann-zeta-function
+    title: The zeta function
+    summary: >-
+      Add up one over n to the power s for all whole n. For s above 1, a product over all primes gives
+      the same.
+    level: advanced
+    needs: [analytic-continuation]
+    aliases: [euler-product, basel-problem, zeta-function]
+  - id: primes-in-progressions
+    title: Primes in equal steps
+    summary: >-
+      The list 3, 7, 11, 15 goes up in steps of 4. If start and step share no factor, such lists hold
+      endlessly many primes.
+    level: advanced
+    needs: [riemann-zeta-function, modular-arithmetic, roots-of-unity]
+    aliases: [dirichlets-theorem]
+  - id: random-matrices
+    title: Eigenvalues that keep apart
+    summary: >-
+      The eigenvalues of large random matrices keep their distance from each other. Similar spacings
+      appear in heavy atomic nuclei and in the zeros of zeta.
+    level: advanced
+    needs: [hermitian-matrix, joint-distribution]
+    aliases: [random-matrix-theory, wigner-semicircle-law]
+  - id: riemann-hypothesis
+    title: The Riemann hypothesis
+    summary: >-
+      Do all zeros of the zeta function that matter for primes lie on one line? If so, primes follow
+      their law very closely. Nobody knows.
+    level: expert
+    needs: [riemann-zeta-function, prime-number-theorem, random-matrices]
+  - id: prime-gaps
+    title: Gaps between primes
+    summary: >-
+      Do pairs of primes such as 11 and 13 go on for ever? Nobody knows. But some gap of at most 246
+      occurs endlessly often.
+    level: expert
+    needs: [prime-number-theorem, primes-in-progressions]
+    aliases: [twin-prime-conjecture, goldbach-conjecture]
+
+lessons:
+  - id: how-many-primes-are-there
+    title: How many primes are there?
+    short: How many primes are there?
+    goal: Estimate how many primes lie below a million, and see why they thin out.
+    teaches: [prime-number-theorem]
+  - id: one-sum-all-primes
+    title: One sum, all primes
+    short: One sum, all primes
+    goal: See how one endless sum knows every prime number.
+    teaches: [riemann-zeta-function, primes-in-progressions]
+  - id: keeping-their-distance
+    title: Keeping their distance
+    short: Keeping their distance
+    goal: Meet a pattern shared by atomic nuclei and zeros of the zeta function.
+    teaches: [random-matrices]
+  - id: all-on-one-line
+    title: All on one line?
+    short: All on one line?
+    goal: Understand what the Riemann hypothesis says, and what hangs on it.
+    teaches: [riemann-hypothesis]
+  - id: neighbours-among-the-primes
+    title: Neighbours among the primes
+    short: Neighbours among the primes
+    goal: Follow the hunt for primes that stand close together.
+    teaches: [prime-gaps]
+
+checkpoint:
+  id: music-of-the-primes-checkpoint
+  title: Pattern or accident?
+  short: Checkpoint
+  goal: Tell what is proved about the primes from what has only been observed.

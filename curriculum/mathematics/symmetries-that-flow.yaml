@@ -1,0 +1,110 @@
+format: unit/1
+id: symmetries-that-flow
+title: Symmetries that flow
+question: What happens when you turn something two ways, in a different order?
+summary: >-
+  Turns can be as small as you like. The mathematics of such smooth symmetries reaches from turning a phone
+  to the theory of particles.
+
+animal:
+  model: sandfish
+  name: Sandfish
+  story: >-
+    A car can't roll sideways, but it parks by driving and turning in the right order. The sandfish lizard
+    swims in sand by bending in a set order: after each round its body is bent as before, but further on.
+  source: rieser-geometric-phase-undulating
+  where: >-
+    Introduction and Fig. 1 (p. 2) for the cycle of shapes; the paragraph on "parallel parking" and the
+    section "Locomotion with Continuous Environmental Contact" (p. 6) for the car and the sandfish
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC11181092/
+
+concepts:
+  - id: rotations-in-space
+    title: Turning in space
+    summary: >-
+      Every turn of a body around a fixed point is a turn about one axis. Swap the order of two turns,
+      and results usually change.
+    level: core
+    needs: [unitary-matrix, eigenvalues]
+    aliases: [quaternions, euler-angles, rotation-matrix, rotation-matrices]
+  - id: lie-group
+    title: Lie groups
+    summary: >-
+      A Lie group is a group and a smooth space at once, like all rotations together. You can move
+      through it in tiny steps.
+    level: advanced
+    needs: [group, manifolds, rotations-in-space]
+    aliases: [lie-groups, matrix-groups]
+  - id: lie-algebra
+    title: Lie algebras
+    summary: >-
+      The tiny steps away from doing nothing form a vector space. A product on it, the bracket, measures
+      how much the order of steps matters.
+    level: advanced
+    needs: [lie-group, tangent-spaces, systems-of-differential-equations]
+    aliases: [lie-algebras, exponential-map]
+  - id: group-representation
+    title: Representations
+    summary: >-
+      A representation lets each member of a group act as a matrix. Questions about symmetry then become
+      questions of linear algebra.
+    level: advanced
+    needs: [group-homomorphisms, change-of-basis, unitary-matrix]
+    aliases: [group-representations, representation-theory, irreducible-representations]
+  - id: group-characters
+    title: Characters
+    summary: >-
+      Add up the diagonal of each matrix of a representation: this is its character. For finite groups
+      and complex numbers, it tells all representations apart.
+    level: advanced
+    needs: [group-representation]
+    aliases: [characters, character-tables, character-table]
+  - id: harmonic-analysis-on-groups
+    title: Waves on a group
+    summary: >-
+      On a compact group, functions can be built from pieces that belong to its representations. Fourier
+      series are the case of the circle.
+    level: expert
+    needs: [group-characters, lie-group, fourier-series, measure]
+    aliases: [peter-weyl-theorem, haar-measure]
+  - id: roots-and-weights
+    title: The arrows behind symmetry
+    summary: >-
+      Over the complex numbers, every simple Lie algebra has a pattern of arrows behind it. There are
+      four endless families of them, and five exceptions.
+    level: expert
+    needs: [lie-algebra, group-representation]
+    aliases: [dynkin-diagrams, semisimple-lie-algebras]
+
+lessons:
+  - id: turn-a-book-twice
+    title: Turn a book twice
+    short: Turn a book twice
+    goal: Feel why the order of two turns matters, and how computers describe a turn.
+    teaches: [rotations-in-space]
+  - id: tiny-turns
+    title: Tiny turns
+    short: Tiny turns
+    goal: Build every rotation from tiny ones, and measure how far they fail to swap.
+    teaches: [lie-group, lie-algebra]
+  - id: groups-dressed-as-matrices
+    title: Groups dressed as matrices
+    short: Groups dressed as matrices
+    goal: Turn symmetry into matrices, and tell them apart by a short list of numbers.
+    teaches: [group-representation, group-characters]
+  - id: from-the-circle-to-any-group
+    title: From the circle to any group
+    short: From the circle to any group
+    goal: See Fourier series as the first case of a much larger idea.
+    teaches: [harmonic-analysis-on-groups]
+  - id: four-families-five-exceptions
+    title: Four families, five exceptions
+    short: Families and exceptions
+    goal: Draw the patterns of arrows that sort the simple Lie algebras.
+    teaches: [roots-and-weights]
+
+checkpoint:
+  id: symmetries-that-flow-checkpoint
+  title: Does the order matter?
+  short: Checkpoint
+  goal: Use a group, its tiny steps and its matrices on a problem with symmetry.

@@ -1,0 +1,118 @@
+format: unit/1
+id: equations-of-nature
+title: Equations of nature
+question: How did the leopard get its spots?
+summary: >-
+  Heat, waves and patterns obey equations in space and time. A handful of methods solves the simplest ones,
+  and shows what the others may do.
+
+animal:
+  model: leopard
+  name: Leopard
+  story: >-
+    How the leopard gets its spots may be a matter of two chemicals that react and spread at different
+    speeds. James Murray's equations for this say that spotted animals can have striped tails, but not the
+    other way round.
+  source: murray-vignettes-mathematical-biology
+  where: >-
+    Section 4, "How the leopard gets its spots": first paragraph, the paragraph that begins "The concept
+    behind the model", and the caption of Figure 1. For the two chemicals, Section 3, the paragraph that
+    begins "The basic concept"
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3363032/
+
+concepts:
+  - id: partial-differential-equation
+    title: Partial differential equations
+    summary: >-
+      A partial differential equation links changes in several variables, such as space and time. To
+      pick one solution, you also need the start or edges.
+    level: core
+    needs: [partial-derivative, differential-equation]
+    aliases: [partial-differential-equations, boundary-conditions]
+  - id: heat-equation
+    title: The heat equation
+    summary: >-
+      Heat flows from hot to cold, so bumps in temperature flatten out. The same equation describes ink
+      that spreads in still water.
+    level: core
+    needs: [partial-differential-equation, laplacian]
+    aliases: [diffusion-equation]
+  - id: wave-equation
+    title: The wave equation
+    summary: >-
+      Pluck an ideal string, and its shape splits in two, one half for each direction. Both travel on
+      without changing.
+    level: core
+    needs: [partial-differential-equation]
+  - id: separation-of-variables
+    title: Separation of variables
+    summary: >-
+      Look for solutions that are a product, with one factor for space and one for time. Sums of them
+      can match almost any start.
+    level: core
+    needs: [heat-equation, wave-equation, fourier-series]
+  - id: laplace-equation
+    title: Laplace's equation
+    summary: >-
+      In balance, every value is the average of the values around it. So there is no peak and no valley
+      inside, only at the edge.
+    level: core
+    needs: [separation-of-variables]
+    aliases: [harmonic-functions, poisson-equation]
+  - id: greens-function
+    title: Green's functions
+    summary: >-
+      Find the answer to a push at a single point. If the equation is linear, adding up such answers
+      gives the answer to any push.
+    level: advanced
+    needs: [laplace-equation, convolution]
+    aliases: [greens-functions, fundamental-solution]
+  - id: method-of-characteristics
+    title: Characteristics and shocks
+    summary: >-
+      Some equations carry values along curves, like cars on a road. Where fast ones catch up with slow
+      ones, a sudden jump forms, a shock.
+    level: advanced
+    needs: [wave-equation, gradient]
+    aliases: [conservation-laws, shocks]
+  - id: reaction-diffusion
+    title: Patterns from spreading
+    summary: >-
+      Two substances that react, and spread at different speeds, can turn an even mixture into spots or
+      stripes. Alan Turing showed this mathematically in 1952.
+    level: advanced
+    needs: [heat-equation, stability]
+    aliases: [turing-patterns]
+
+lessons:
+  - id: why-bumps-flatten-out
+    title: Why bumps flatten out
+    short: Why bumps flatten out
+    goal: Read an equation for space and time, and watch heat even out.
+    teaches: [partial-differential-equation, heat-equation]
+  - id: the-plucked-string
+    title: The plucked string
+    short: The plucked string
+    goal: Send shapes along a string, and build every motion from standing waves.
+    teaches: [wave-equation, separation-of-variables]
+  - id: when-nothing-changes-any-more
+    title: When nothing changes any more
+    short: When all is in balance
+    goal: Describe a state of balance, and build answers from one point at a time.
+    teaches: [laplace-equation, greens-function]
+  - id: how-a-traffic-jam-is-born
+    title: How a traffic jam is born
+    short: How a traffic jam is born
+    goal: Follow values along curves until they collide.
+    teaches: [method-of-characteristics]
+  - id: spots-and-stripes
+    title: Spots and stripes
+    short: Spots and stripes
+    goal: See how spreading, which usually smooths things out, can create a pattern.
+    teaches: [reaction-diffusion]
+
+checkpoint:
+  id: equations-of-nature-checkpoint
+  title: What will the pattern do?
+  short: Checkpoint
+  goal: Match equations with what they do in space and time.

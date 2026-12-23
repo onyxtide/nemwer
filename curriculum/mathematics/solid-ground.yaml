@@ -1,0 +1,116 @@
+format: unit/1
+id: solid-ground
+title: Solid ground under calculus
+question: What does closer and closer really mean?
+summary: >-
+  Calculus worked long before anybody could say exactly why. Here are the ideas that put it on solid ground.
+
+animal:
+  model: hermanns-tortoise
+  name: Tortoise
+  story: >-
+    Around 450 BC Zeno argued that Achilles never catches a slower runner: whenever he gets to where it
+    was, it has moved on. Aristotle's report names no animal, but a cup from Zeno's time shows a hero
+    outrunning a tortoise.
+  source: palmer-zeno-of-elea
+  where: >-
+    Section 2.2.2 "The Achilles", first paragraph (the argument, Aristotle and Simplicius), and section 1
+    "Life and Writings", the paragraph on Zeno's life (the cup)
+  link: https://plato.stanford.edu/archives/win2026/entries/zeno-elea/
+
+concepts:
+  - id: completeness
+    title: A line without gaps
+    summary: >-
+      The real numbers have no gaps: numbers that all stay below some bound have a smallest such bound.
+      The fractions alone don't have this property.
+    level: core
+    needs: [irrational-numbers, sets, quantifiers]
+    aliases: [supremum, least-upper-bound]
+  - id: epsilon-delta
+    title: Tolerances
+    summary: >-
+      Name any tolerance for the output, however small. A function has a limit if some closeness of the
+      input always keeps to it.
+    level: core
+    needs: [limits, quantifiers, inequalities]
+    aliases: [rigorous-limits]
+  - id: cauchy-sequences
+    title: Closer to each other
+    summary: >-
+      If the terms of a sequence of real numbers crowd together as closely as you like, it has a limit,
+      even one you don't know.
+    level: core
+    needs: [completeness, epsilon-delta]
+  - id: compactness
+    title: Compactness
+    summary: >-
+      On a closed and bounded range, a continuous function reaches a highest and a lowest value.
+      Compactness is the property behind this.
+    level: advanced
+    needs: [cauchy-sequences, continuity]
+    aliases: [heine-borel-theorem, bolzano-weierstrass-theorem]
+  - id: uniform-convergence
+    title: Converging at the same pace
+    summary: >-
+      If continuous functions approach their limit at the same pace everywhere, the limit is continuous
+      too. Convergence at each point alone isn't enough.
+    level: advanced
+    needs: [epsilon-delta, power-series]
+  - id: metric-spaces
+    title: Distance is enough
+    summary: >-
+      For limits, all you need is a distance that obeys a few rules. Then points, words, shapes or
+      functions can come close to each other.
+    level: advanced
+    needs: [compactness]
+    aliases: [metric-space]
+  - id: contraction-mapping-theorem
+    title: Maps that shrink distances
+    summary: >-
+      If a map of a complete space shrinks all distances by a fixed factor, exactly one point stays put.
+      Repeating the map leads there.
+    level: advanced
+    needs: [metric-spaces, existence-and-uniqueness]
+    aliases: [banach-fixed-point-theorem]
+  - id: inverse-function-theorem
+    title: Undone, at least nearby
+    summary: >-
+      If the derivative of a smooth map can be undone at a point, then so can the map itself, at least
+      close to that point.
+    level: advanced
+    needs: [contraction-mapping-theorem, change-of-variables]
+    aliases: [implicit-function-theorem]
+
+lessons:
+  - id: the-game-of-tolerances
+    title: The game of tolerances
+    short: The game of tolerances
+    goal: Say exactly what a limit is, and what the fractions lack.
+    teaches: [completeness, epsilon-delta]
+  - id: closer-to-each-other
+    title: Closer to each other
+    short: Closer to each other
+    goal: Prove that something converges without knowing where it goes.
+    teaches: [cauchy-sequences, compactness]
+  - id: at-the-same-pace
+    title: At the same pace
+    short: At the same pace
+    goal: See when the limit of functions keeps their good sides.
+    teaches: [uniform-convergence]
+  - id: distance-is-all-you-need
+    title: Distance is all you need
+    short: Distance is all you need
+    goal: Do calculus with nothing but a distance, and find the point that stays put.
+    teaches: [metric-spaces, contraction-mapping-theorem]
+  - id: undone-at-least-nearby
+    title: Undone, at least nearby
+    short: Undone, at least nearby
+    goal: Tell from a matrix whether a curved map can be reversed.
+    teaches: [inverse-function-theorem]
+
+checkpoint:
+  id: solid-ground-checkpoint
+  title: Find the gap in the proof
+  short: Checkpoint
+  goal: Use exact definitions to repair arguments that only sound right.

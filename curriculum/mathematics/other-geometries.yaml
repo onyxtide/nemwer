@@ -1,0 +1,93 @@
+format: unit/1
+id: other-geometries
+title: Other geometries
+question: Can parallel lines meet?
+summary: >-
+  Change one of Euclid's rules, and new worlds open: the sphere, the hyperbolic plane, and the geometry of
+  perspective.
+
+animal:
+  model: lettuce-sea-slug
+  name: Lettuce sea slug
+  story: >-
+    For more than a century mathematicians searched for a real surface that breaks Euclid's rule about
+    parallel lines. In 1997 Daina Taimina crocheted one, adding stitches in every row. Sea slugs had been
+    showing this kind of geometry all along.
+  source: wertheim-crocheting-hyperbolic-plane
+  where: >-
+    The introduction (the long search, and 1997), the answer on the parallel postulate, Taimina's answer
+    on how she came to crochet the model, and the question that begins "For a long time people thought"
+  link: https://www.cabinetmagazine.org/issues/16/wertheim_henderson_taimina.php
+
+concepts:
+  - id: parallel-postulate
+    title: The parallel postulate
+    summary: >-
+      Through a point beside a line runs exactly one parallel. Euclid had to assume a rule like this,
+      because it doesn't follow from his others.
+    level: core
+    needs: [triangles, logical-statements]
+    aliases: [euclidean-geometry]
+  - id: isometries
+    title: Moves that keep distances
+    summary: >-
+      In the plane, there are only four kinds of move that keep all distances: shifts, turns, mirror
+      flips, and glides, which flip and shift.
+    level: core
+    needs: [symmetry, linear-maps]
+    aliases: [rigid-motions]
+  - id: spherical-geometry
+    title: Geometry on a sphere
+    summary: >-
+      On a sphere, the straightest lines are great circles, and any two of them meet. The angles of a
+      triangle exceed 180 degrees in total.
+    level: core
+    needs: [parallel-postulate, circles]
+    aliases: [great-circles]
+  - id: hyperbolic-geometry
+    title: Hyperbolic geometry
+    summary: >-
+      In the hyperbolic plane, many lines through a point miss a given line. Triangles have less than
+      180 degrees, and circles more room than usual.
+    level: advanced
+    needs: [parallel-postulate, isometries, conformal-maps]
+    aliases: [poincare-disc]
+  - id: projective-geometry
+    title: The geometry of perspective
+    summary: >-
+      Add a horizon on which parallel lines meet, as painters do. Then any two different lines in a
+      plane meet in one point.
+    level: advanced
+    needs: [linear-maps]
+    aliases: [perspective, homogeneous-coordinates]
+  - id: erlangen-programme
+    title: One idea for all geometries
+    summary: >-
+      A geometry studies what stays the same under a group of moves. This idea of Felix Klein joins
+      Euclidean, hyperbolic and projective geometry in one.
+    level: advanced
+    needs: [group-actions, hyperbolic-geometry, projective-geometry]
+    aliases: [klein-geometries]
+
+lessons:
+  - id: one-parallel-or-none
+    title: One parallel, or none
+    short: One parallel, or none
+    goal: Question a rule that looked certain, and walk straight ahead on a ball.
+    teaches: [parallel-postulate, spherical-geometry]
+  - id: more-room-the-further-you-go
+    title: More room the further you go
+    short: More room the further you go
+    goal: Explore a plane that ruffles like the edge of a lettuce leaf.
+    teaches: [isometries, hyperbolic-geometry]
+  - id: the-painters-horizon
+    title: The painter's horizon
+    short: The painter's horizon
+    goal: Make parallels meet, and see what all these geometries have in common.
+    teaches: [projective-geometry, erlangen-programme]
+
+checkpoint:
+  id: other-geometries-checkpoint
+  title: Which world is this?
+  short: Checkpoint
+  goal: Find out from lines, angles and triangles which geometry you are in.

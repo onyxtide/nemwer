@@ -1,0 +1,106 @@
+format: unit/1
+id: categories
+title: Only the arrows count
+question: What stays when you forget what things are made of?
+summary: >-
+  Category theory looks only at the arrows between things. The same few patterns then turn up in algebra,
+  geometry, logic and programming.
+
+animal:
+  model: spider
+  name: Spider
+  story: >-
+    In pictures from category theory, a many-legged dot is called a spider. Connected spiders fuse into
+    one, and only their loose legs stay. One paper quotes an Ethiopian proverb: when spider webs unite,
+    they can tie up a lion.
+  source: coecke-categorical-quantum-mechanics-2
+  where: >-
+    Page 5, the first line of Section 3 (the proverb), and Section 3.1, pages 6-7 (Definition 3.1 and
+    spider fusion)
+  link: https://arxiv.org/pdf/1605.08617
+
+concepts:
+  - id: categories
+    title: Categories
+    summary: >-
+      A category has objects, and arrows between them that can be joined tip to tail. Sets with
+      functions are one example, groups with homomorphisms another.
+    level: advanced
+    needs: [group-homomorphisms, linear-maps]
+    aliases: [category-theory, category]
+  - id: functors
+    title: Functors
+    summary: >-
+      A functor carries the objects and arrows of one category over to another. Arrows that were joined
+      stay joined.
+    level: advanced
+    needs: [categories, fundamental-group]
+    aliases: [functor]
+  - id: natural-transformations
+    title: Natural transformations
+    summary: >-
+      A natural transformation leads from one functor to another. It uses one arrow for each object, and
+      all of them fit together without arbitrary choices.
+    level: advanced
+    needs: [functors, dual-space]
+    aliases: [natural-transformation]
+  - id: universal-properties
+    title: Defined by its role
+    summary: >-
+      A product can be defined by its role: every pair of arrows to its factors goes through it in
+      exactly one way. This determines it.
+    level: advanced
+    needs: [categories, tensor-product]
+    aliases: [products-and-coproducts]
+  - id: adjunctions
+    title: Adjoint functors
+    summary: >-
+      Two functors are adjoint when arrows on one side naturally match arrows on the other. Building
+      freely and forgetting are the best known pair.
+    level: expert
+    needs: [natural-transformations, universal-properties]
+    aliases: [adjoint-functors, monads]
+  - id: yoneda-lemma
+    title: Known by its connections
+    summary: >-
+      The arrows into an object, from everywhere, determine it completely, apart from relabelling. This
+      follows from the Yoneda lemma.
+    level: expert
+    needs: [natural-transformations]
+    aliases: [representable-functors]
+  - id: monoidal-categories
+    title: Pictures that calculate
+    summary: >-
+      In a monoidal category, things can also stand side by side. Calculations become drawings of boxes
+      and wires, which can slide without changing the result.
+    level: expert
+    needs: [natural-transformations, tensor-product]
+    aliases: [string-diagrams]
+
+lessons:
+  - id: describe-it-by-arrows
+    title: Describe it by arrows
+    short: Describe it by arrows
+    goal: Describe many kinds of mathematics in one language.
+    teaches: [categories, functors]
+  - id: without-arbitrary-choices
+    title: Without arbitrary choices
+    short: Without arbitrary choices
+    goal: Say what natural means, and define things by what they do.
+    teaches: [natural-transformations, universal-properties]
+  - id: known-by-its-connections
+    title: Known by its connections
+    short: Known by its connections
+    goal: Learn everything about an object from the arrows around it.
+    teaches: [adjunctions, yoneda-lemma]
+  - id: calculating-with-wires
+    title: Calculating with wires
+    short: Calculating with wires
+    goal: Replace formulas by drawings that you can pull into shape.
+    teaches: [monoidal-categories]
+
+checkpoint:
+  id: categories-checkpoint
+  title: The same pattern again
+  short: Checkpoint
+  goal: Recognise one pattern in sets, groups, spaces and programs.

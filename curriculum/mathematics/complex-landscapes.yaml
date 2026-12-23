@@ -1,0 +1,117 @@
+format: unit/1
+id: complex-landscapes
+title: Complex landscapes
+question: How can a trip around one point tell you everything about a function?
+summary: >-
+  Functions of a complex number that have a derivative are astonishingly rigid. Their values on a loop fix
+  everything inside it.
+
+animal:
+  model: orthoceras
+  name: Orthoceras
+  story: >-
+    In 1917 D'Arcy Thompson described a map of the plane that keeps angles but winds straight lines into
+    spirals around one point. It turns the straight shell of the fossil Orthoceras into the coiled shell
+    of a nautilus.
+  source: thompson-growth-and-form
+  where: Chapter XVII, page 735 and Fig. 361. Page 548 calls Orthoceras a fossil.
+  link: https://www.gutenberg.org/cache/epub/55264/pg55264-images.html#p735
+
+concepts:
+  - id: holomorphic-functions
+    title: Holomorphic functions
+    summary: >-
+      Close to a point, a function with a complex derivative turns and stretches. Having one derivative
+      everywhere in a region means having all of them.
+    level: advanced
+    needs: [complex-exponential, partial-derivative]
+    aliases: [cauchy-riemann-equations, complex-differentiation]
+  - id: contour-integral
+    title: Integrals along loops
+    summary: >-
+      If a function is holomorphic on a loop and everywhere inside it, its integral once around the loop
+      is zero.
+    level: advanced
+    needs: [holomorphic-functions, stokes-theorem]
+    aliases: [contour-integration, cauchys-theorem, cauchys-integral-formula]
+  - id: laurent-series
+    title: Series around a bad point
+    summary: >-
+      Around a single point where a function breaks down, negative powers may join the series. How many
+      are needed tells how bad the point is.
+    level: advanced
+    needs: [contour-integral, power-series]
+    aliases: [poles]
+  - id: residue-theorem
+    title: The residue theorem
+    summary: >-
+      An integral around a loop depends only on the bad points inside. Each of them adds one number, its
+      residue, times two pi i.
+    level: advanced
+    needs: [laurent-series]
+    aliases: [residues]
+  - id: conformal-maps
+    title: Maps that keep angles
+    summary: >-
+      A holomorphic map keeps angles wherever its derivative isn't zero. So a difficult region can be
+      traded for a disc, while Laplace's equation stays valid.
+    level: advanced
+    needs: [holomorphic-functions, laplace-equation]
+    aliases: [moebius-transformations, riemann-mapping-theorem]
+  - id: analytic-continuation
+    title: Beyond the formula
+    summary: >-
+      If two holomorphic functions agree on a small piece of a connected region, they agree on all of
+      it. So functions can outgrow their formulas.
+    level: advanced
+    needs: [holomorphic-functions, power-series]
+    aliases: [branch-cuts]
+  - id: riemann-surfaces
+    title: Riemann surfaces
+    summary: >-
+      The square root has two values for each number but zero. Spread out over a surface with two
+      sheets, it becomes an ordinary function.
+    level: expert
+    needs: [analytic-continuation, conformal-maps]
+    related: [classification-of-surfaces]
+  - id: several-complex-variables
+    title: Several complex variables
+    summary: >-
+      With two or more complex variables, a small hole inside a region fills itself: a function that is
+      holomorphic around it extends into it.
+    level: expert
+    needs: [contour-integral, analytic-continuation]
+    aliases: [hartogs-theorem]
+
+lessons:
+  - id: turn-and-stretch
+    title: Turn, stretch, and nothing is lost
+    short: Turn and stretch
+    goal: See what a complex derivative demands, and why many loops give zero.
+    teaches: [holomorphic-functions, contour-integral]
+  - id: where-functions-break
+    title: Where functions break
+    short: Where functions break
+    goal: Solve hard integrals by visiting a few bad points.
+    teaches: [laurent-series, residue-theorem]
+  - id: keeping-the-angles
+    title: Keeping the angles
+    short: Keeping the angles
+    goal: Bend the plane without changing its angles, and follow the air around a wing.
+    teaches: [conformal-maps]
+  - id: further-than-the-formula
+    title: Further than the formula
+    short: Further than the formula
+    goal: Follow a function beyond the place where its formula works.
+    teaches: [analytic-continuation, riemann-surfaces]
+  - id: holes-that-fill-themselves
+    title: Holes that fill themselves
+    short: Holes that fill themselves
+    goal: Find out what changes when a second complex variable joins.
+    teaches: [several-complex-variables]
+
+checkpoint:
+  id: complex-landscapes-checkpoint
+  title: The round trip
+  short: Checkpoint
+  goal: Use loops, series and angles to learn about a function from afar.

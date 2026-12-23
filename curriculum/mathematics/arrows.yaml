@@ -1,0 +1,84 @@
+format: unit/1
+id: arrows
+title: Arrows in space
+question: How do you find the straight way home after a winding walk?
+summary: >-
+  An arrow has a length and a direction. Arrows can be added, taken apart and multiplied, and they describe
+  lines and planes in space.
+
+animal:
+  model: desert-ant
+  name: Desert ant
+  story: >-
+    After a winding search for food, a desert ant goes straight home. In 1988 Martin Müller and Rüdiger
+    Wehner found that it doesn't add up every stretch exactly, as human navigators do, but uses a simpler
+    rule with small errors.
+  source: muller-path-integration-desert-ants
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC281735/
+
+concepts:
+  - id: vectors
+    title: Vectors
+    summary: >-
+      Think of a vector as an arrow with a length and a direction, like a step. To add two, put them tip
+      to tail.
+    level: foundations
+    needs: [coordinates]
+    related: [vector-space]
+    aliases: [vector]
+  - id: vector-components
+    title: Components of a vector
+    summary: >-
+      Every arrow in the plane splits into a part across and a part up. To add arrows, add these
+      numbers. Pythagoras gives the length.
+    level: foundations
+    needs: [vectors, sine-and-cosine]
+    aliases: [unit-vectors, vector-length]
+  - id: dot-product
+    title: The dot product
+    summary: >-
+      Multiply matching components and add up. The result tells how far two arrows point the same way,
+      and is zero at a right angle.
+    level: foundations
+    needs: [vector-components, law-of-cosines]
+    aliases: [scalar-product]
+  - id: cross-product
+    title: The cross product
+    summary: >-
+      Two arrows in space span a slanted rectangle. Their cross product stands at right angles to both,
+      and its length is the rectangle's area.
+    level: core
+    needs: [dot-product, area]
+    related: [determinant]
+    aliases: [vector-product]
+  - id: lines-and-planes
+    title: Lines and planes in space
+    summary: >-
+      A point and a direction fix a line in space. A point and an arrow at right angles to a plane fix
+      the plane.
+    level: core
+    needs: [cross-product, parametric-curves]
+
+lessons:
+  - id: the-straight-way-home
+    title: The straight way home
+    short: The straight way home
+    goal: Add up a winding walk, and find the one arrow that leads back.
+    teaches: [vectors, vector-components]
+  - id: do-the-arrows-agree
+    title: How far do two arrows agree?
+    short: Do the arrows agree?
+    goal: Measure with one number how far two directions agree.
+    teaches: [dot-product]
+  - id: out-of-the-plane
+    title: Out of the plane
+    short: Out of the plane
+    goal: Build a direction at right angles to two others, and describe lines and planes with it.
+    teaches: [cross-product, lines-and-planes]
+
+checkpoint:
+  id: arrows-checkpoint
+  title: The kite's route
+  short: Checkpoint
+  goal: Find your way through space with sums, lengths, angles and planes.

@@ -1,0 +1,98 @@
+format: unit/1
+id: chance
+title: Chance
+question: How can you calculate something you can't predict?
+summary: >-
+  Nobody knows the next throw of a die, but the share of sixes in many throws is no mystery. What you learn
+  on the way can change the odds.
+
+animal:
+  model: goat
+  name: Goat
+  story: >-
+    One of three doors hides a prize, the others goats. You choose one, and the host opens another that
+    hides a goat. In 1990 Marilyn vos Savant explained that switching then doubles your chance, but most
+    of 10,000 letters disagreed.
+  source: herbranson-pigeons-monty-hall
+  where: >-
+    Introduction, sixth and seventh paragraphs ("One particularly compelling example"); General
+    Discussion, fourth paragraph ("We propose that the curious difference") for the letters
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3086893/
+
+concepts:
+  - id: probability
+    title: Probability
+    summary: >-
+      A probability is a number from 0 to 1 that says how likely something is. With equally likely
+      cases, divide the wanted ones by all.
+    level: foundations
+    needs: [percentages]
+    related: [probability-spaces]
+    aliases: [probabilities]
+  - id: independent-events
+    title: Independent events
+    summary: >-
+      Two events are independent when one says nothing about the other. The probability that both happen
+      is then the product of the two.
+    level: foundations
+    needs: [probability, fraction-arithmetic]
+    aliases: [independence]
+  - id: conditional-probability
+    title: Conditional probability
+    summary: >-
+      New information can change the odds. The probability of A given B looks only at the cases in which
+      B happens.
+    level: foundations
+    needs: [probability]
+  - id: bayes-theorem
+    title: Bayes' theorem
+    summary: >-
+      Bayes' theorem turns a conditional probability around. When something is rare, a good test for it
+      can still be wrong in most of its alarms.
+    level: foundations
+    needs: [conditional-probability]
+    aliases: [base-rate, sensitivity-and-specificity]
+  - id: expected-value
+    title: Expected value
+    summary: >-
+      The expected value is the average of all outcomes, weighted by their probabilities. It may never
+      come up itself, like 3.5 for a die.
+    level: foundations
+    needs: [probability]
+    aliases: [expectation, expected-values]
+  - id: law-of-large-numbers
+    title: The law of large numbers
+    summary: >-
+      Over many independent tries, the average settles near the expected value. Bad luck isn't paid
+      back: it is swamped by all that follows.
+    level: foundations
+    needs: [expected-value, independent-events]
+    aliases: [gamblers-fallacy]
+
+lessons:
+  - id: two-dice-and-a-coin
+    title: Two dice and a coin
+    short: Two dice and a coin
+    goal: Count cases to find a probability, and multiply when events don't touch each other.
+    teaches: [probability, independent-events]
+  - id: behind-three-doors
+    title: Behind three doors
+    short: Behind three doors
+    goal: Let new information change the odds, and solve the puzzle of the car and the goats.
+    teaches: [conditional-probability]
+  - id: a-good-test-mostly-wrong
+    title: When a good test is mostly wrong
+    short: A good test, mostly wrong
+    goal: Find out what an alarm really tells you when the thing it looks for is rare.
+    teaches: [bayes-theorem]
+  - id: in-the-long-run
+    title: In the long run
+    short: In the long run
+    goal: Work out what a game is worth, and why luck keeps no accounts.
+    teaches: [expected-value, law-of-large-numbers]
+
+checkpoint:
+  id: chance-checkpoint
+  title: At the fair
+  short: Checkpoint
+  goal: Judge games and clues with probabilities instead of gut feeling.

@@ -1,0 +1,95 @@
+format: unit/1
+id: directions-that-stay
+title: Directions that stay
+question: What stays the same when everything is stretched and turned?
+summary: >-
+  Some directions survive a linear map and are only stretched. They tell what happens when the map is
+  applied again and again.
+
+animal:
+  model: spotted-owl
+  name: Spotted owl
+  story: >-
+    In 1990 US scientists sorted northern spotted owls into juveniles, subadults and adults, and wrote
+    their yearly births and survival as a matrix. Its leading eigenvalue, above or below 1, suggested
+    whether the population was growing or shrinking.
+  source: thomas-northern-spotted-owl-strategy
+  where: Appendix L, pages 231 and 232 (PDF pages 234 and 235), and Appendix M, page 251 (PDF page 254)
+  link: https://www.fws.gov/sites/default/files/documents/ConservationStrategyForTheNorthernSpottedOw_May1990.pdf
+
+concepts:
+  - id: eigenvalues
+    title: Eigenvalues and eigenvectors
+    summary: >-
+      An eigenvector stays on its own line under a matrix and is only scaled. The factor is its
+      eigenvalue, which can be negative or complex.
+    level: core
+    needs: [linear-maps, determinant]
+    aliases: [eigenvalue, eigenvectors, eigenvector]
+  - id: diagonalisation
+    title: Diagonalisation
+    summary: >-
+      In a basis of eigenvectors, a matrix only scales along each axis, so all other entries are zero.
+      Not every matrix has such a basis.
+    level: core
+    needs: [eigenvalues, change-of-basis]
+  - id: matrix-powers
+    title: A matrix again and again
+    summary: >-
+      Apply a matrix many times, and its eigenvalue of largest size usually takes over. So models of
+      animal numbers often settle into steady age groups.
+    level: core
+    needs: [diagonalisation]
+    aliases: [power-iteration, population-matrices]
+  - id: markov-chains
+    title: Markov chains
+    summary: >-
+      In a Markov chain, the next state depends only on the present one. In the long run, the chances
+      often forget where it started.
+    level: core
+    needs: [matrix-powers, conditional-probability]
+    aliases: [markov-chain, transition-matrix, pagerank]
+  - id: perron-frobenius-theorem
+    title: Why positive matrices settle
+    summary: >-
+      A square matrix of positive numbers has a positive eigenvalue larger in size than all others. Its
+      positive eigenvector can, for example, rank web pages.
+    level: advanced
+    needs: [markov-chains]
+    aliases: [dominant-eigenvalue]
+  - id: jordan-normal-form
+    title: Jordan normal form
+    summary: >-
+      Over the complex numbers, every square matrix is almost diagonal in a good basis. What remains is
+      a few ones just beside the diagonal.
+    level: advanced
+    needs: [diagonalisation, kernel-and-image]
+    aliases: [jordan-form]
+
+lessons:
+  - id: the-arrow-that-keeps-its-way
+    title: The arrow that keeps its way
+    short: The arrow that keeps its way
+    goal: Find the directions that a matrix only stretches.
+    teaches: [eigenvalues]
+  - id: again-and-again
+    title: The same step, again and again
+    short: Again and again
+    goal: Predict what a matrix does after a hundred steps.
+    teaches: [diagonalisation, matrix-powers]
+  - id: where-will-it-end-up
+    title: Where will it end up?
+    short: Where will it end up?
+    goal: Follow chances from state to state until they settle.
+    teaches: [markov-chains, perron-frobenius-theorem]
+  - id: when-eigenvectors-run-out
+    title: When eigenvectors run out
+    short: When eigenvectors run out
+    goal: Bring a matrix that can't be made diagonal as close to it as possible.
+    teaches: [jordan-normal-form]
+
+checkpoint:
+  id: directions-that-stay-checkpoint
+  title: The forest in fifty years
+  short: Checkpoint
+  goal: Use eigenvalues to see where repeated steps lead.

@@ -1,0 +1,106 @@
+format: unit/1
+id: shapes-from-equations
+title: Shapes from equations
+question: What shapes can an equation draw?
+summary: >-
+  Polynomial equations describe curves, surfaces and their sharp corners. Algebra and geometry become two
+  languages for the same thing.
+
+animal:
+  model: swallowtail
+  name: Swallowtail
+  story: >-
+    René Thom found seven basic shapes of sudden change, each with its own equation. One is the butterfly,
+    and one the swallowtail, because it looks somewhat like one. Bernard Morin, a French mathematician who
+    was blind, suggested that name.
+  source: zeeman-catastrophe-theory
+  where: >-
+    Page 79, first column (the names); page 78, the table with the seven shapes and their formulas; page
+    65 on Thom
+  link: https://imechanica.egr.uh.edu/sites/default/files/1976%20zeeman%20catastrophe%20theory.pdf
+
+concepts:
+  - id: algebraic-varieties
+    title: Varieties
+    summary: >-
+      The points where some polynomials are all zero form a variety. Over the complex numbers, each
+      belongs to exactly one ideal of a certain kind.
+    level: advanced
+    needs: [ideals, conic-sections]
+    aliases: [algebraic-variety, nullstellensatz]
+  - id: groebner-bases
+    title: Gröbner bases
+    summary: >-
+      A Gröbner basis rewrites polynomial equations so that unknowns can be removed one after the other,
+      as elimination does for linear equations.
+    level: advanced
+    needs: [algebraic-varieties, gaussian-elimination]
+    aliases: [groebner-basis, buchbergers-algorithm]
+  - id: projective-varieties
+    title: No crossing gets lost
+    summary: >-
+      With points at infinity and complex numbers, curves of degree m and n without a common part meet
+      exactly m times n times, counted properly.
+    level: expert
+    needs: [algebraic-varieties, projective-geometry]
+    aliases: [bezouts-theorem]
+  - id: singularities
+    title: Corners, cusps and crossings
+    summary: >-
+      At a corner, a cusp or a crossing, a variety isn't smooth. Over the complex numbers, all these can
+      be smoothed out in known steps.
+    level: expert
+    needs: [algebraic-varieties, inverse-function-theorem]
+    aliases: [catastrophe-theory, resolution-of-singularities]
+  - id: sheaves
+    title: Sheaves
+    summary: >-
+      A sheaf keeps track of data on small regions, and of how they fit together. Its cohomology
+      measures what keeps them from forming a whole.
+    level: expert
+    needs: [functors, analytic-continuation]
+    aliases: [sheaf]
+  - id: schemes
+    title: Schemes
+    summary: >-
+      Schemes turn every ring with commuting products into a space. So whole numbers and curves can be
+      studied with the same geometry.
+    level: expert
+    needs: [sheaves, projective-varieties]
+    aliases: [scheme]
+  - id: moduli-spaces
+    title: Spaces of shapes
+    summary: >-
+      In a moduli space, each point stands for a whole shape of one kind. Points that are close together
+      stand for shapes that are alike.
+    level: expert
+    needs: [projective-varieties, elliptic-curves]
+    aliases: [moduli-space]
+
+lessons:
+  - id: where-polynomials-vanish
+    title: Where polynomials vanish
+    short: Where polynomials vanish
+    goal: Draw shapes with equations, and find where several of them meet.
+    teaches: [algebraic-varieties, groebner-bases]
+  - id: count-every-crossing
+    title: Count every crossing
+    short: Count every crossing
+    goal: Count crossings exactly, and look closely at sharp corners.
+    teaches: [projective-varieties, singularities]
+  - id: from-local-to-global
+    title: From local to global
+    short: From local to global
+    goal: Glue small pieces into a whole, and turn rings into spaces.
+    teaches: [sheaves, schemes]
+  - id: a-map-of-all-shapes
+    title: A map of all shapes
+    short: A map of all shapes
+    goal: Treat a whole family of shapes as the points of one space.
+    teaches: [moduli-spaces]
+
+checkpoint:
+  id: shapes-from-equations-checkpoint
+  title: Equation or picture?
+  short: Checkpoint
+  goal: Go back and forth between what equations say and what shapes show.
