@@ -1,6 +1,6 @@
 # The data for the app and the website
 
-`uv run nemwer build` turns the finished lessons into plain JSON. The apps for iOS and Android and the website all read the same files, and never the YAML. Nothing is left for them to look up or to work out: texts are split into pieces, formulas are drawn and spelled out, sources are numbered.
+`uv run nemwer build` turns the finished lessons into plain JSON. The Android app and the website read the same files, and never the YAML. Nothing is left for them to look up or to work out: texts are split into pieces, formulas are drawn and spelled out, sources are numbered.
 
 ```sh
 uv run nemwer build                     # finished lessons only, into build/app
@@ -12,7 +12,7 @@ uv run nemwer build --drafts --out build/try   # also lessons that still wait fo
 | `index.json` | every subject, unit, lesson, concept and 3D model, for all screens outside a lesson |
 | `lessons/<subject>/<lesson>.json` | one lesson with everything in it |
 | `lessons/<subject>/<lesson>/` | its drawings and photos |
-| `models/<model>/` | the 3D library: `model.glb` and `poster.webp`, and for the animal of a unit also `alive.webp` and `alive-turn.webp` |
+| `models/<model>/` | the 3D library: `model.glb` and `poster.webp`, and for the animal of a unit also `alive.webp`, and often `alive-turn.webp` and `stages.webp` |
 
 Addresses of files inside the JSON start at the folder of `index.json`.
 
@@ -31,11 +31,12 @@ Ids are `subject/lesson` and `subject/concept`. They never change, so progress c
 
 The `animal` of a unit has a `name`, a true `story`, the `source` of the story with `where` and often a `link`, and the id of its `model`. The model may not be in `models` yet. Then show the name and the story without a figure.
 
-Such a model has the `kind` `animal` and three more fields:
+Such a model has the `kind` `animal` and up to four more fields:
 
 - `polish`: the names of its parts inside the file, in the order in which they are polished, the eyes last.
 - `alive`: the picture of the living animal.
 - `alive_turn`: the living animal from 24 sides on one sheet, six across and four down. It is missing when there is no such sheet.
+- `stages`: small pictures for lists and maps, 400 × 500 each, six in a row on one sheet. The first is the raw stone, the next has one polished part, and the last has them all. It is missing when there is no such sheet.
 
 The app paints the raw stone itself: dark blue `#1E2C49`, rough and without shine, with its lines in dull bronze `#4A4534`. When somebody has learned some of the concepts of the unit, polish the same share of the parts, rounded down. With 5 concepts and 9 parts, that is 1, 3, 5, 7 and then all 9 parts. With the last concept the eyes open, and the living animal takes the place of the stone.
 
