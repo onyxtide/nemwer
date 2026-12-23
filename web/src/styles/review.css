@@ -1,0 +1,516 @@
+/* --- the sky of the reviews --- */
+
+.review-sky {
+  --zero: 392px;
+  --unit: 61px;
+  padding-top: 92px;
+}
+.review-sky.waits {
+  visibility: hidden;
+}
+.review-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 68px;
+  padding-top: 12px;
+}
+.review-top h1 {
+  flex: 1 1 320px;
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+}
+.review-count {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.review-top .round {
+  margin-inline: -8px;
+}
+/* the ground covers the lower half of a sun, so suns lie below it and their names above */
+.review-sky > .above {
+  z-index: auto;
+}
+.review-ground {
+  position: absolute;
+  z-index: 2;
+  inset: auto -4% -60px;
+  height: 102px;
+  border-radius: 50% 50% 0 0 / 34px 34px 0 0;
+  background: var(--nw-ground);
+  pointer-events: none;
+}
+.sky-field {
+  position: relative;
+  height: 428px;
+}
+.sky-line {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--zero) - var(--unit) * var(--climb));
+  border-top: 2px dotted var(--nw-line);
+  color: var(--nw-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+.sky-line span {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+}
+.sky-left {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--nw-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+
+.sky-sun {
+  --size: 30px;
+  position: absolute;
+  top: calc(var(--zero) + 1px * var(--sag) - var(--unit) * var(--climb));
+  width: 0;
+  height: 0;
+  transition: top 0.9s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+.sky-sun[data-low='true'] {
+  --size: 42px;
+}
+.sky-sun i {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--nw-gold);
+  box-shadow: 0 0 0 4px var(--nw-sky);
+  transition: width 0.9s, height 0.9s, left 0.9s, top 0.9s;
+}
+.sky-sun[data-on='true'] i {
+  box-shadow: 0 0 0 4px var(--nw-sky), 0 0 0 8px var(--nw-action);
+}
+/* the part of a sinking sun that is below the horizon */
+.sky-sun b {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border: 2.6px solid var(--nw-edge);
+  border-radius: 50%;
+  clip-path: inset(56% 0 0 0);
+}
+.sky-name {
+  position: absolute;
+  z-index: 3;
+  left: -70px;
+  top: 20px;
+  width: 140px;
+  font-size: 0.9375rem;
+  line-height: 1.1875rem;
+  font-weight: 500;
+  text-align: center;
+  text-wrap: balance;
+}
+.sky-sun[data-low='true'] .sky-name {
+  top: auto;
+  bottom: 27px;
+}
+.sky-sun[data-on='true'] .sky-name {
+  font-weight: 700;
+}
+.sky-sun[data-on='true'][data-low='true'] .sky-name {
+  bottom: 33px;
+}
+
+/* --- below the sky --- */
+
+.review-below {
+  position: relative;
+  z-index: 3;
+  padding-block: 16px 44px;
+}
+.recall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px clamp(30px, 6vw, 84px);
+}
+.recall-words {
+  flex: 1.2 1 380px;
+  min-width: 0;
+}
+.recall-words > .soft {
+  display: none;
+}
+.recall h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.9375rem);
+  line-height: 1.24;
+}
+.recall h2:focus,
+.recall-answer:focus {
+  outline: none;
+}
+.recall-answer {
+  margin-top: 14px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.recall-answer > * + p,
+.recall-answer .dots {
+  margin-top: 10px;
+}
+.recall-works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 2px !important;
+}
+.recall-works .link {
+  font-size: 1rem;
+}
+.recall-note {
+  padding: 12px 16px;
+  border-radius: var(--nw-round-small);
+  background: var(--nw-sky);
+  font-size: 1.0625rem;
+}
+.recall-note strong {
+  display: block;
+  font-size: 0.9375rem;
+}
+.recall .visual {
+  max-width: 460px;
+  margin-top: 16px;
+}
+.recall-do {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+.recall-do > .soft {
+  margin: 3px 0 18px;
+  font-size: 1.1875rem;
+  line-height: 1.75rem;
+}
+
+.grades > p {
+  margin-bottom: 4px;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+.grades > div {
+  display: flex;
+}
+.grade {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 8px;
+  border: 0;
+  background: none;
+  transition: opacity 0.25s;
+}
+.grade[data-off='true'] {
+  opacity: 0.4;
+}
+.grade-sky {
+  display: block;
+  height: 44px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid var(--nw-ink);
+}
+.grade-sky svg {
+  width: 100%;
+  height: 60px;
+}
+.grade-ring {
+  fill: none;
+  stroke: var(--nw-edge);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.grade strong,
+.grade .soft {
+  display: block;
+}
+.grade strong {
+  font-size: 1.1875rem;
+  line-height: 1.5rem;
+  font-weight: 650;
+}
+.grade .soft {
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+@media (hover: hover) {
+  .grade:not([data-off='true']):hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+.review-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 60px;
+}
+.review-end > p {
+  flex: 1 1 380px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.review-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+/* --- on a phone --- */
+
+@media (max-width: 759px) {
+  .review-sky {
+    --zero: 378px;
+    --unit: 57.6px;
+    padding-top: calc(28px + env(safe-area-inset-top));
+  }
+  .review-top {
+    min-height: 0;
+    padding-top: 12px;
+  }
+  .review-top h1 {
+    font-size: clamp(1.625rem, 7.4vw, 1.875rem);
+    line-height: 1.15;
+  }
+  .sky-field {
+    height: 402px;
+  }
+  .review-ground {
+    inset-inline: -70px;
+    bottom: -76px;
+  }
+  /* the lines of the sky follow the horizon */
+  .sky-line {
+    inset-inline: calc(-70px - var(--nw-side));
+    height: 34px;
+    border: 1.5px dashed var(--nw-line);
+    border-width: 1.5px 0 0;
+    border-radius: 50% 50% 0 0 / 34px 34px 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+  .sky-line span {
+    left: 82px;
+    bottom: 26px;
+  }
+  .sky-sun {
+    --size: 28px;
+  }
+  .sky-sun[data-low='true'] {
+    --size: 36px;
+  }
+  .sky-sun[data-on='true'] i {
+    box-shadow: 0 0 0 4px var(--nw-sky), 0 0 0 7px var(--nw-action);
+  }
+  .sky-sun button {
+    position: absolute;
+    left: -24px;
+    top: -24px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+  }
+  .sky-sun button i {
+    left: calc(24px - var(--size) / 2);
+    top: calc(24px - var(--size) / 2);
+  }
+
+  .review-below {
+    padding-block: 14px calc(104px + env(safe-area-inset-bottom));
+  }
+  .review-below > p > strong,
+  .review-below > p > .soft {
+    display: block;
+    line-height: 1.5625rem;
+  }
+  .review-below > .small {
+    margin: 14px 0 18px;
+    line-height: 1.4375rem;
+  }
+  .review-below .button {
+    width: 100%;
+  }
+  .review-ways {
+    width: 100%;
+  }
+
+  @media (max-height: 719px) {
+    .review-sky {
+      --zero: 290px;
+      --unit: 43px;
+    }
+    .sky-field {
+      height: 314px;
+    }
+    .review-below {
+      display: flex;
+      flex-direction: column;
+    }
+    .review-below > .button,
+    .review-below > .review-ways {
+      order: 1;
+      margin-top: 14px;
+    }
+    .review-below > .small {
+      order: 2;
+      margin-bottom: 0;
+    }
+  }
+
+  /* the questions have a screen of their own, and one big sun */
+  .cards {
+    --ground-top: clamp(150px, 32dvh, 270px);
+    --sun: calc(var(--ground-top) * 0.444);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  .cards-sky {
+    position: relative;
+    flex: none;
+    height: calc(var(--ground-top) * 1.29);
+    background: linear-gradient(var(--nw-sky) 0 calc(var(--ground-top) + 60px), var(--nw-ground) 0);
+  }
+  .cards-sky .review-ground {
+    top: var(--ground-top);
+    bottom: -40px;
+    height: auto;
+    border-radius: 50% 50% 0 0 / 56px 56px 0 0;
+  }
+  .cards-sun,
+  .cards-ring {
+    position: absolute;
+    left: calc(50% - var(--sun) / 2);
+    top: calc(var(--ground-top) * var(--at, 0.793));
+    width: var(--sun);
+    height: var(--sun);
+    border-radius: 50%;
+    transition: top 0.8s cubic-bezier(0.3, 1.2, 0.4, 1), clip-path 0.8s cubic-bezier(0.3, 1.2, 0.4, 1);
+  }
+  .cards-sun {
+    z-index: 1;
+    background: var(--nw-gold);
+  }
+  .cards-ring {
+    z-index: 3;
+    border: 3px solid var(--nw-line);
+    clip-path: inset(calc(var(--ground-top) * (1.011 - var(--at, 0.793))) 0 0 0);
+  }
+  .cards[data-grade='forgot'] {
+    --at: 0.87;
+  }
+  .cards[data-grade='hard'] {
+    --at: 0.763;
+  }
+  .cards[data-grade='good'] {
+    --at: 0.52;
+  }
+  .cards[data-grade='easy'] {
+    --at: 0.4;
+  }
+  .cards-top {
+    position: absolute;
+    z-index: 4;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(14px + env(safe-area-inset-top)) 12px 0;
+  }
+  .cards-top-end {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .cards .recall,
+  .cards .review-end {
+    position: relative;
+    z-index: 4;
+    flex: 1;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 24px calc(26px + env(safe-area-inset-bottom));
+  }
+  .cards .recall-words {
+    flex: none;
+  }
+  .cards .recall-words > .soft {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1rem;
+    line-height: 1.375rem;
+  }
+  .cards .recall h2 {
+    font-size: 1.625rem;
+    line-height: 2rem;
+  }
+  .cards .recall-do {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 14px;
+  }
+  .cards .recall-do > .soft {
+    flex: 1;
+    margin: 0 0 18px;
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
+  }
+  .grades > p {
+    margin-bottom: 6px;
+    font-size: 1rem;
+  }
+  .grade strong {
+    font-size: 1.0625rem;
+    line-height: 1.3125rem;
+  }
+  .grade .soft {
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+  .cards .review-end h2 {
+    font-size: 1.75rem;
+    line-height: 2.125rem;
+  }
+  .cards .review-end ul {
+    margin-top: 14px;
+  }
+  .cards .review-end li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: 1.0625rem;
+  }
+  .cards .review-end > p {
+    flex: 1;
+    margin: 12px 0 18px;
+    font-size: 1rem;
+    line-height: 1.4375rem;
+  }
+  .cards .button {
+    width: 100%;
+  }
+}
