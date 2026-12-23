@@ -8,10 +8,10 @@ import re
 import pytest
 import yaml
 
-from nemwer import reviews
+from nemwer import reviews, schema
 from nemwer.checks import check_lesson, state
 from nemwer.repo import Repo
-from nemwer.reviews import RecordError, record, sheet
+from nemwer.reviews import KINDS, RecordError, lesson_seal, record, seal, seals, sheet, written
 
 from conftest import write_yaml
 from test_docs import with_all_types
@@ -151,6 +151,13 @@ def test_the_question_sheet_says_which_formulas_a_learner_does_not_see(small):
     assert "Only for you, because learners see just the results: d = 10*t^2/2" in page
 
 
+def test_the_question_sheet_shows_the_words_under_a_picture(small):
+    """A learner reads them as well, and an exercise can need them."""
+    small.step("look-down")["visual"]["caption"] = "The stone lands after 2 seconds.[@fall]"
+    page = sheet(repo(small), REF, "questions")
+    assert "The stone lands after 2 seconds.\n" in page
+
+
 def test_the_source_sheet_puts_claims_next_to_what_the_source_says(small):
     page = sheet(repo(small), REF, "sources")
     assert "https://example.org/open-book" in page
@@ -225,10 +232,34 @@ def test_the_source_sheet_shows_which_words_belong_to_another_source(small):
     assert "which is checked on its own" in page
 
 
-def test_the_source_sheet_says_when_a_claim_goes_too_far(small):
+@pytest.mark.parametrize(
+    "words",
+    [
+        "One word that is too strong is enough",
+        "a place that is wrong or that doesn't cover our whole summary",
+        "Questions, guesses and everyday pictures are not claims",
+        "A general rule may be applied to the case in the lesson",
+        "behind the last mark",
+        "or has been before",
+        "The first link",
+    ],
+)
+def test_the_source_sheet_says_how_to_judge(small, words):
+    """Readers asked all of this, so that two of them come to the same verdict."""
+    assert words in sheet(repo(small), REF, "sources")
+
+
+def test_the_source_sheet_shows_what_a_caption_belongs_to(small):
+    """The mark behind a caption covers the picture or the table above it, so the reader has to see that as well."""
+    step = small.step("look-down")
+    step["visual"]["caption"] = "It falls faster and faster.[@fall]"
     page = sheet(repo(small), REF, "sources")
-    assert "One word that is too strong is enough" in page
-    assert "Questions, guesses and everyday pictures are not claims" in page
+    assert f"- `look-down`, visual\n  Picture: {step['visual']['alt']}\n  > It falls faster and faster. **(here)**" in page
+    step["visual"] = {"type": "table", "columns": ["Stone", "Time"], "rows": [["Big", "2 s.[@fall]"], ["Small", "2 s"]], "caption": "Both land together.[@fall]"}
+    page = sheet(repo(small), REF, "sources")
+    table = "Table: Stone | Time; Big | 2 s.; Small | 2 s"
+    assert f"- `look-down`, visual\n  {table}\n  > Both land together. **(here)**" in page
+    assert f"- `look-down`, visual\n  {table}\n  > 2 s. **(here)**" in page
 
 
 @pytest.mark.parametrize("kind", ["sources", "reading"])
@@ -400,17 +431,56 @@ def test_a_step_that_the_reader_wants_fixed(small):
     [
         (lambda s: s.exercise("how-far").update(ask="How far does it fall in 2 seconds?"), ["review/questions", "review/reading"]),
         (lambda s: s.exercise("how-far").update(right="That is it."), ["review/reading"]),
+        (lambda s: s.step("how-far").update(uncited="It follows from the rule."), ["review/reading"]),
         (lambda s: s.lesson["evidence"][0].update(says="Without air all things fall alike."), ["review/sources"]),
         (lambda s: s.lesson["recap"].pop(), ["review/reading", "review/sources"]),
         (lambda s: s.lesson["recap"].__setitem__(0, "Free fall is falling freely.[@fall]"), ["review/reading", "review/sources"]),
         (lambda s: s.figure("bridge.svg", (s.lesson_dir / "figures/bridge.svg").read_text().replace("150", "160")), ["review/reading"]),
+        # the caption cites a source for what the table says
+        (lambda s: s.step("the-rule")["visual"]["rows"].__setitem__(0, ["Big", "3 s"]), ["review/questions", "review/reading", "review/sources"]),
     ],
 )
 def test_what_a_change_makes_old(small, change, again):
     small.lesson["recap"].append("Stones fall faster and faster.[@fall]")
+    small.step("the-rule")["visual"] = {"type": "table", "columns": ["Stone", "Time"], "rows": [["Big", "2 s"]], "caption": "It lands.[@fall]"}
     review_everything(small)
     change(small)
     assert rules(small, "todo") == again
+
+
+def test_what_no_reader_sees_makes_no_review_old(small):
+    review_everything(small)
+    assert small.exercise("how-far")["check"] != "19.6"
+    small.exercise("how-far")["check"] = "19.6"
+    assert rules(small, "todo") == []
+
+
+def test_a_new_field_of_the_format_makes_no_review_old():
+    """A field that nobody has filled in says nothing, so it is not in the seal."""
+
+    class NewTable(schema.Table):
+        footnotes: list[str] = []
+        wide: bool = False
+
+    table = {"type": "table", "columns": ["Stone", "Time"], "rows": [["Big", "2 s"]]}
+    assert written(NewTable(**table)) == written(schema.Table(**table)) == table
+
+
+def test_seals_stay_the_same(small):
+    """All reviews of all lessons hang on these values. A new value means that everything has to be read again.
+
+    So change one only when the old reviews really miss something, and never because of other words on a sheet.
+    """
+    small.step("look-down")["visual"]["caption"] = "It falls faster and faster.[@fall]"
+    small.exercise("which-first")["options"][0]["say"] = "Yes. Weight makes no difference.[@fall]"
+    full = repo(small)
+    lesson = full.lesson(REF).model
+    assert {kind: seal(seals(full, REF, lesson, kind)) for kind in KINDS} == {
+        "questions": "179c7ab5a227",
+        "sources": "05a88f068cff",
+        "reading": "e3699e4d1ed8",
+    }
+    assert lesson_seal(full, REF) == "136f3284e557"
 
 
 def test_only_the_changed_exercise_is_asked_again(small):

@@ -41,7 +41,7 @@ Go unit by unit, with one pull request for each. The lessons of a unit can be wr
 2. **Start** the file with `uv run nemwer new <subject>/<lesson>`.
 3. **Write** the steps. The next section says what makes them good.
 4. **Check** with `uv run nemwer check <subject>/<lesson>`, and repair until it only asks for reviews.
-5. **Play** it with `uv run nemwer preview <subject>/<lesson> --pictures`. Look at every picture, in light and in dark. Without a browser, leave out `--pictures`.
+5. **Play** it with `uv run nemwer preview <subject>/<lesson> --pictures`. Look at every picture, in light and in dark. Without a browser, leave out `--pictures`. The page is one file that works on its own, so you can also show it to somebody who doesn't have this repository.
 6. **Hand it to [three independent readers](#independent-readers)**, and repair what they find.
 7. **Check the references** with the skill `claude-science:citation-check`: does each one exist, is it the work you mean, and has it been retracted?
 8. **Finish** when `uv run nemwer check <subject>/<lesson> --require reviewed` finds nothing.
@@ -96,9 +96,9 @@ Then record what comes back:
 uv run nemwer record <subject>/<lesson> build/sheets/<lesson>/questions.yaml --by ai
 ```
 
-For the map, write `<subject>` in place of `<subject>/<lesson>`.
+For the map, write `<subject>` in place of `<subject>/<lesson>` and of `<lesson>`, and `map` in place of `questions`.
 
-A wrong answer is a finding about the lesson. Improve the exercise, not the reader. After a change, a new sheet asks only for the parts that changed, and it goes to a new reader.
+Hand out all sheets at the same time, and wait for every reader before you change anything, because each change needs another look. A wrong answer is a finding about the lesson. Improve the exercise, not the reader. After a change, a new sheet asks only for the parts that changed, and it goes to a new reader.
 
 Medicine and pharmacology also need a person who is qualified in the field. `uv run nemwer sheet <subject>/<lesson> expert` prints what they need, and an agent can't sign it. Until then the lesson can be merged, but the app leaves it out.
 

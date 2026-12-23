@@ -7,15 +7,17 @@ next to the map, and a seal ties each verdict to exactly what was read.
 from __future__ import annotations
 
 from collections.abc import Iterator
-from typing import Any
 
 from . import schema
 from .problems import ERROR, TODO, Problem
 from .repo import File, Repo, closest
-from .reviews import BLOCKED, COPY, RecordError, form, given_parts, make, save_review, seal, source_lines
+from .reviews import BLOCKED, COPY, RecordError, form, given_parts, make, save_review, seal, source_lines, work, written
 
 # the review of the list as a whole. No unit can have this id, because map.yaml is taken
 WHOLE = "map"
+
+# what the reader of a map doesn't judge
+_ASIDE = {"format", "id", "short", "aliases", "related", "sources", "model"}
 
 
 def _units(repo: Repo, subject: str) -> dict[str, tuple[File, schema.Unit]]:
@@ -30,7 +32,7 @@ def _is_complete(repo: Repo, subject: str) -> bool:
 def seals(repo: Repo, subject: str) -> dict[str, str]:
     """The parts of a map that a reader looks at, each with its seal."""
     units = [unit for _, unit in repo.unit_models(subject)]
-    found = {unit.id: seal(_unit(repo, unit)) for unit in units}
+    found = {unit.id: seal(written(unit, without=_ASIDE), work(repo.source(unit.animal.source))) for unit in units}
     if _is_complete(repo, subject):
         found[WHOLE] = seal([[unit.id, [concept.id for concept in unit.concepts]] for unit in units])
     return found
@@ -74,7 +76,8 @@ _WHO = """\
 You are the test reader of this map. Somebody else wrote it, and a whole course will be built on it. Read it as a \
 teacher of {subject} who has the standard textbooks at hand. For each unit, ask:
 
-- Is every summary true, and still true for somebody who knows more?
+- Is every summary true, and still true for somebody who knows more? Look a summary up when you have a doubt, and name \
+the source in your note. The lessons cite their own.
 - Is each concept one idea that can be explained, practised and repeated on its own?
 - Is its level right? `foundations` needs no training, `core` is for the first years of university, `advanced` for \
 the later years, and `expert` for graduates and specialists.
@@ -102,9 +105,9 @@ some-unit:
 ```
 
 - `ok`: true, clear and at its place. Small remarks and ideas for better words go into the note, also when something \
-true could say more.
-- `fix`: something is wrong, missing or not in the source, a concept holds two ideas that need exercises of their own, or \
-the source could not be opened. Say what."""
+true could say more, or when one more need would help.
+- `fix`: something is wrong, or not in the source, or missing, so that a learner could not follow. A concept holds two \
+ideas that need exercises of their own. Or the source of the story could not be opened. Say what."""
 
 
 def map_sheet(repo: Repo, subject: str, everything: bool = False) -> str:
@@ -134,18 +137,14 @@ def map_sheet(repo: Repo, subject: str, everything: bool = False) -> str:
     return "\n\n".join([*page, "## Your answers", _HOW, f"```yaml\n{blank}```\n"])
 
 
-def _unit(repo: Repo, unit: schema.Unit) -> list[Any]:
-    """Everything about a unit that the reader sees and judges."""
-    return _shown(repo, unit) + [unit.title]
-
-
 def _shown(repo: Repo, unit: schema.Unit) -> list[str]:
     concepts = [
-        f"- **{concept.title}** ({concept.level}, needs {', '.join(concept.needs) or 'nothing'}): {concept.summary}" for concept in unit.concepts
+        f"- **{concept.title}** (`{concept.id}`, {concept.level}, needs {', '.join(concept.needs) or 'nothing'}): {concept.summary}"
+        for concept in unit.concepts
     ]
     lessons = [f"- **{lesson.title}** teaches {', '.join(lesson.teaches)}. Goal: {lesson.goal}" for lesson in unit.lessons]
     if unit.checkpoint:
-        lessons.append(f"- Checkpoint, **{unit.checkpoint.title}**. Goal: {unit.checkpoint.goal}")
+        lessons.append(f"- Checkpoint, **{unit.checkpoint.title}**, asks about every concept of the unit. Goal: {unit.checkpoint.goal}")
     animal = unit.animal
     return [
         f"Question: {unit.question}",

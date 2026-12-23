@@ -7,7 +7,7 @@ import pytest
 import yaml
 
 from nemwer.checks import check_maps
-from nemwer.map_reviews import check_map_reviews, map_sheet, record_map
+from nemwer.map_reviews import check_map_reviews, map_sheet, record_map, seals
 from nemwer.problems import TODO
 from nemwer.repo import Repo
 from nemwer.reviews import RecordError
@@ -73,6 +73,29 @@ def test_the_sheet_says_what_a_reader_could_get_stuck_on(small):
     assert "another subject" not in page
     small.unit["concepts"][0]["needs"] = ["mathematics/powers"]
     assert "`mathematics/powers`" in map_sheet(repo(small), "physics").split("another subject")[0]
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        # needs and lessons name a concept by its id
+        "- **Free fall** (`free-fall`, foundations, needs speed): Falling with nothing in the way.",
+        "- Checkpoint, **Everything falls**, asks about every concept of the unit. Goal:",
+        # what to open, and what not
+        "Look a summary up when you have a doubt",
+        # a missing need is an error only when it stops somebody
+        "missing, so that a learner could not follow",
+        "one more need would help",
+    ],
+)
+def test_the_sheet_says_how_to_judge(small, words):
+    """Readers had to guess all of this."""
+    assert words in map_sheet(repo(small), "physics")
+
+
+def test_the_seal_of_a_unit_stays_the_same(small):
+    """All reviews of all maps hang on it, see `test_seals_stay_the_same`."""
+    assert seals(repo(small), "physics") == {"falling": "35d37a3d2bc3"}
 
 
 def test_a_reviewed_map_has_nothing_left_to_do(small):
