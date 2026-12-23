@@ -16,12 +16,14 @@ How maps and lessons are made is in [docs/subject-guide.md](../docs/subject-guid
 - **The independent reading of the map.** On 2026-12-23 seven readers were started, and a usage limit stopped all of them before they filled in a form. There are no verdicts, so there is no `curriculum/biology/review.yaml`. Until there is one, the check of the pull request fails, because it runs with `--require reviewed`.
 - **All 138 lessons and 45 checkpoints.** There are no drafts of them.
 - **The 3D animals.** The map only names them.
-- **Not run on this branch:** `uv run pytest` (no tool was changed) and `uv run nemwer online` (links and retractions).
-- **Points a reader should look at closely:**
-  - `lystrosaurus`: “Few of them lived long, so it helped that they could probably breed young” rests on the abstract of the paper.
-  - `tardigrade`, `komodo-dragon`, `hippopotamus`, `vampire-bat`, `pied-flycatcher` and `cicada`: my notes name the abstract as what I read.
-  - `griffin-history-human-land-use`: the pages are from the PDF, but I could not confirm the year 2004 anywhere else.
-  - `born-stop-fooling-yourself-diagnosing`: publisher and PubMed Central name different licences. The record has the stricter one, CC BY-NC-SA.
+- **Not run on this branch:** `uv run pytest` (no tool was changed). `python3 sources/build.py retractions` found zero retracted papers; all 37 biology DOIs were checked against Crossref with no title/year mismatches. `uv run nemwer online --since origin/main` still hits the known 403 warning on `usfs-gopher-tortoise-burrow` (`handoff/lesson-format.md`).
+- **Pre-reader items checked and repaired on 2026-12-23:**
+  - `what-selection-acts-on`: replaced broken link `cell-biology/cell-junction` with `cell-biology/anchoring-junction` (matching `cell-biology`'s `holding-together.yaml` and Ros-Rocher et al. 2021).
+  - `lystrosaurus` (`great-dyings`), `hippopotamus` (`reading-the-tree`), `vampire-bat` (`cooperation-and-conflict`), `cicada` (`on-the-border-of-life`), `komodo-dragon` (`making-more`): verified against full texts (PMC4820772, PMC17876, PMC3574350, PMC4547289, and Watts et al. 2006 *Nature* pp. 1021–1022); tightened wording on `komodo-dragon` (fertile eggs rather than hatched young for both females; p. 1021) and `vampire-bat` (partner-specific reciprocity per Sections 3(b)–(c) and 4(a)), updated `where` fields to exact sections/pages, and switched `cicada` link to freely readable `PMC4547289`.
+  - `tardigrade` (`what-is-alive`) and `pied-flycatcher` (`warming-world`): verified against Tsujimoto et al. (2016) abstract and Results text (changed `recovered` to `revived` to fit SB-2) and Both et al. (2006) abstract plus Supplementary Table 1A (90% decline in early-peak Dutch sites).
+  - `griffin-history-human-land-use` (`populations`): confirmed publication year 2004 on the Alaska Anthropological Association Vol. 2(1–2) issue page, and fixed `populations.yaml` page citation from page 84 to page 85 (`Physical Description`).
+  - `born-stop-fooling-yourself-diagnosing`: opened page 1 of the publisher's own PDF on eNeuro (`ENEURO.0415-24.2024.full.pdf`) and eNeuro's copyright policy; both state CC BY 4.0 (matching PMC11495861; only Crossref's deposit still lists a delayed CC BY-NC-SA 4.0 entry), so updated record to `CC-BY-4.0` (`use: "adapt"`, `checked_how: "own-site"`).
+  - `communities` (`gopher-tortoise`): updated `where` to name the exact USFS headings.
 
 ## Next steps, in order
 
@@ -59,7 +61,7 @@ These were made between the authors of the maps. They hold as long as nobody cha
 
 They are in [handoff/biology/](biology/). None of them is needed to go on, and the folder can go once the map is merged.
 
-- `map-generator/`: the scripts that wrote the map. `python3 run.py` in that folder writes the committed files again, exactly. It overwrites everything in `curriculum/biology/` but `review.yaml`, so stop using it as soon as you edit a unit file by hand.
+- `map-generator/`: historical scripts that wrote the initial map. Unit files in `curriculum/biology/` have since been edited directly, so do not run `run.py` again (it would overwrite those edits).
 - `notes/animal-stories.md`: what each source says about its animal, with some candidates that were not used. The licences in the records count, not those in the notes.
 - `tools/split_map.py`: splits the sheet of a map among several readers.
 - `tools/`, the rest: small scripts to find and read sources (`epmc.py`, `pmc.py`, `web.py`, `cr.py`, `crshow.py`, `toc.py`, `show.py`) and the one that wrote the records (`records.py`, needs the Crossref answers that `cr.py` fetches). Downloads go to `build/`, which is not committed.
