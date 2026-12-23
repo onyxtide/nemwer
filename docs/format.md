@@ -374,3 +374,4 @@ made_with: Blender
 - `poster.webp` is upright here, 1000 × 1250, and shows the polished animal.
 - `alive.webp` shows the living animal, also 1000 × 1250 with a transparent background and at most 300 kB. Both pictures and the model share one camera and one place to stand, so that the living animal appears exactly where the stone was.
 - `alive-turn.webp` is optional and lets the living animal turn. It holds 24 views on one transparent sheet, six across and four down, at most 1 MB.
+- `stages.webp` is optional and shows how far the stone is polished, so that a list or a map needs no 3D file. It holds small pictures of 400 × 500 on one transparent sheet, six in a row, at most 500 kB. The first is the raw stone, and each of the others has one part more polished, in the order of `polish`.

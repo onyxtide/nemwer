@@ -213,7 +213,8 @@ def test_everything_in_the_data_is_explained(small):
     small.save()
     animal = small.root / "assets" / "models" / "blue-ibis"
     write_yaml(animal / "model.yaml", {**MODEL, **ANIMAL, "not_to_scale": "A real one is 60 cm tall."})
-    (animal / "alive-turn.webp").write_bytes(b"")
+    for name in ("alive-turn.webp", "stages.webp"):
+        (animal / name).write_bytes(b"")
     repo = Repo(small.root)
     lesson, index = lesson_json(repo, REF), index_json(repo, {REF: "ready"})
     facts = keys_of([{key: value for key, value in source.items() if key != "evidence"} for source in lesson["sources"]])
