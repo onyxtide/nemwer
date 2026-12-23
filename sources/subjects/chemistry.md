@@ -107,7 +107,7 @@ Don't adapt these until the owner has said yes or the licence is clear.
 
 | Source | Licence | Notes |
 | --- | --- | --- |
-| [Chemistry 2e](https://openstax.org/details/books/chemistry-2e)<br>Paul Flowers and others, current edition, 2019<br>[`openstax-chemistry-current`](../records/openstax-chemistry-current.yaml) | [CC BY-NC-SA 4.0](https://openstax.org/details/books/chemistry-2e) | **Ask before any AI use.** Current OpenStax edition. OpenStax asks for written permission before its text goes into AI tools: https://openstax.org/r/content-reuse-request |
+| [Chemistry 2e](https://openstax.org/details/books/chemistry-2e)<br>Paul Flowers and others, current edition, 2019<br>[`openstax-chemistry-current`](../records/openstax-chemistry-current.yaml) | [CC BY-NC-SA 4.0](https://openstax.org/details/books/chemistry-2e) | **Needs permission for AI use.** Current OpenStax edition. We asked on 23 December 2026 whether our agents may adapt it. OpenStax allows AI tools for noncommercial teaching, but wants to be asked about AI products and large-scale use: https://help.openstax.org/s/article/Using-OpenStax-Content-with-AI-Tools |
 
 ## Link only
 
