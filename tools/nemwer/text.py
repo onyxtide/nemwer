@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 ID = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 
 _TOKEN = re.compile(
-    rf"""
+    r"""
       \\(?P<escaped>[$*\[\]\\`_#<>-])
     | \$(?P<maths>(?:\\.|[^$\\])+)\$
     | \[@(?P<cite>[^\]]*)\]

@@ -93,9 +93,17 @@ of two standard textbooks of {subject}, one for beginners and one for later year
 units at the top and below. Is something important missing? Is something in the wrong place? Name the books in your note."""
 
 _HOW = """\
-Copy this form into a file. Give each part a verdict, and say in the note what you checked and what you found.
+Copy this form into a file. Write `ok` or `fix` behind each `verdict:`, and under `note: >-` what you checked and what \
+you found, like this:
 
-- `ok`: true, clear and at its place. Small remarks can go into the note.
+```yaml
+some-unit:
+  verdict: fix
+  note: >-
+    The story says that the ibis was painted. The source only says that it was drawn.
+```
+
+- `ok`: true, clear and at its place. Small remarks and ideas for better words can go into the note.
 - `fix`: something is wrong, missing or not in the source, or the source could not be opened. Say what."""
 
 
