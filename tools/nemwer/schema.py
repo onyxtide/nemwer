@@ -72,6 +72,7 @@ Level = Literal["foundations", "core", "advanced", "expert"]
 class Credit(Part):
     source: Id
     changes: Words
+    credit_line: Words | None = None
 
 
 class Picture(Part):
@@ -428,6 +429,7 @@ class Adapted(Part):
     source: Id
     parts: Words
     changes: Words
+    credit_line: Words | None = None
     TEXTS = {"parts": NOTE, "changes": NOTE}
 
 
@@ -509,8 +511,19 @@ class Checkpoint(Part):
     title: Title
     short: Short
     goal: Words
-    reward: Id
     TEXTS = {"title": LABEL, "short": LABEL, "goal": LINE}
+
+
+class Animal(Part):
+    """It stands on the page of its unit as raw stone, and each concept that is learned polishes a part of it."""
+
+    model: Id
+    name: Title
+    story: Words
+    source: Id
+    where: Words
+    link: Annotated[str, StringConstraints(pattern=r"^https?://\S+$")] | None = None
+    TEXTS = {"name": LABEL, "story": ABOUT, "where": NOTE}
 
 
 class Unit(Part):
@@ -519,6 +532,7 @@ class Unit(Part):
     title: Title
     question: Words
     summary: Words
+    animal: Animal
     concepts: list[Concept] = Field(min_length=1)
     lessons: list[MapLesson] = Field(min_length=1)
     checkpoint: Checkpoint | None = None
@@ -532,8 +546,9 @@ class ModelFile(Part):
     format: Literal["model/1"]
     id: Id
     title: Title
-    kind: Literal["character", "everyday", "scientific"]
+    kind: Literal["character", "everyday", "scientific", "animal"]
     alt: Words
+    polish: list[Words] = []
     parts: dict[Words, Words] = {}
     animations: dict[Words, Words] = {}
     licence: Literal["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0"]
@@ -594,6 +609,12 @@ class Review(Part):
     expert: list[ExpertReview] = []
 
 
+class MapReview(Part):
+    format: Literal["map-review/1"]
+    subject: Id
+    units: list[ReadingReview] = []
+
+
 # --- a record of the source catalogue, owned by sources/ ------------------------------------------
 
 
@@ -611,10 +632,12 @@ class Source(BaseModel):
     use: Literal["adapt", "adapt-nc", "ask-first", "cite-only"]
     ai_terms: Literal["none-seen", "allowed-noncommercial", "not-checked", "unclear", "ask-first", "forbidden"]
     checked_on: str
+    checked_how: str | None = None
     year: int | None = None
     doi: str | None = None
     journal: str | None = None
     institution: str | None = None
+    licence_note: str | None = None
     notes: str | None = None
 
 

@@ -25,6 +25,11 @@ MODEL = {
 }
 
 
+# what the animal of a unit has besides: its parts, in the order in which they are polished
+POLISH = ["feet", "legs", "tail", "back", "wings", "belly", "neck", "beak", "eyes"]
+ANIMAL = {"kind": "animal", "polish": POLISH, "parts": {}, "animations": {}}
+
+
 def png(width: int, height: int) -> bytes:
     def chunk(name: bytes, data: bytes) -> bytes:
         return struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
@@ -33,9 +38,9 @@ def png(width: int, height: int) -> bytes:
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", head) + chunk(b"IEND", b"")
 
 
-def webp(width: int, height: int) -> bytes:
+def webp(width: int, height: int, transparent: bool = True, padding: int = 0) -> bytes:
     size = (width - 1).to_bytes(3, "little") + (height - 1).to_bytes(3, "little")
-    body = b"WEBPVP8X" + struct.pack("<I", 10) + b"\x10\0\0\0" + size
+    body = b"WEBPVP8X" + struct.pack("<I", 10) + (b"\x10\0\0\0" if transparent else b"\0\0\0\0") + size + b"\0" * padding
     return b"RIFF" + struct.pack("<I", len(body)) + body
 
 
@@ -44,7 +49,7 @@ def glb(nodes=("bird", "beak"), animations=("nod",), triangles=100, texture=512,
     image = png(texture, texture)
     content = {
         "asset": {"version": "2.0"},
-        "nodes": [{"name": name, "mesh": 0} for name in nodes],
+        "nodes": [{"name": node, "mesh": 0} if isinstance(node, str) else node for node in nodes],
         "meshes": [{"primitives": [{"attributes": {"POSITION": 0}, "indices": 1}]}],
         "accessors": [{"count": 3 * triangles, "type": "VEC3"}, {"count": 3 * triangles, "type": "SCALAR"}],
         "animations": [{"name": name} for name in animations],
@@ -120,7 +125,7 @@ def test_triangles_count_for_every_copy_of_a_mesh(library):
     assert library.rules() == ["model/triangles"]
 
 
-@pytest.mark.parametrize("poster", [webp(700, 560), b"not a picture"])
+@pytest.mark.parametrize("poster", [webp(700, 560), webp(1400, 1120, transparent=False), b"not a picture"])
 def test_the_poster(library, poster):
     library(poster=poster)
     assert library.rules() == ["model/poster"]
@@ -159,3 +164,102 @@ def test_a_lesson_shows_a_model(library, small):
 def test_slips_when_a_lesson_shows_a_model(library, small, change, rule):
     small.step("in-order")["visual"] = {"type": "model", "model": "blue-ibis", **change}
     assert small.rules() == [rule]
+
+
+# --- the animal of a unit ---
+
+
+@pytest.fixture
+def animal(library):
+    """The ibis as the animal of a unit: it is polished part by part, and comes alive at the end."""
+
+    def save(model=None, file=None, poster=None, **pictures):
+        library(model={**ANIMAL, **(model or {})}, file=file or glb(nodes=POLISH, animations=()), poster=poster or webp(1000, 1250))
+        for name, content in {"alive.webp": webp(1000, 1250), **{f"{name}.webp": content for name, content in pictures.items()}}.items():
+            (library.folder / name).write_bytes(content)
+
+    save.rules = library.rules
+    save.folder = library.folder
+    save()
+    return save
+
+
+def test_an_animal_without_problems(animal):
+    assert animal.rules() == []
+
+
+def test_an_animal_needs_its_living_picture(animal):
+    (animal.folder / "alive.webp").unlink()
+    assert animal.rules() == ["model/missing-file"]
+
+
+@pytest.mark.parametrize(
+    ("poster", "alive"),
+    [
+        (webp(1400, 1120), webp(1000, 1250)),
+        (webp(1000, 1250), webp(1400, 1120)),
+        (webp(1000, 1250), webp(1000, 1250, transparent=False)),
+        (webp(1000, 1250), b"not a picture"),
+    ],
+)
+def test_stone_and_animal_stand_in_the_same_picture(animal, poster, alive):
+    """The living animal appears exactly where the stone was, in front of any background."""
+    animal(poster=poster, alive=alive)
+    assert animal.rules() == ["model/poster"]
+
+
+def test_the_living_animal_can_turn(animal):
+    turn = {"alive-turn": webp(2400, 2000)}
+    animal(**turn)
+    assert animal.rules() == []
+    for wrong, rule in [
+        (webp(2000, 2400), "model/poster"),
+        (webp(2400, 2000, transparent=False), "model/poster"),
+        (webp(2400, 2000, padding=1_000_000), "model/heavy"),
+    ]:
+        animal(**{"alive-turn": wrong})
+        assert animal.rules() == [rule]
+
+
+@pytest.mark.parametrize(
+    ("polish", "words"),
+    [
+        (POLISH[1:], "at least 9"),
+        ([*POLISH, "legs"], "“legs” is in the list twice"),
+        ([], "at least 9"),
+    ],
+)
+def test_the_list_of_parts_to_polish(animal, small, polish, words):
+    animal(model={"polish": polish})
+    small.save()
+    found = [p for p in check_models(Repo(small.root)) if p.level == "error"]
+    assert [p.rule for p in found] == ["model/polish"] and words in found[0].message
+
+
+def test_only_an_animal_is_polished(library):
+    library(model={"polish": ["bird"]})
+    assert library.rules() == ["model/polish"]
+
+
+@pytest.mark.parametrize(
+    ("nodes", "rule"),
+    [
+        # there is no such part
+        (POLISH[:-1], "model/no-such-part"),
+        # two parts have this name
+        ([*POLISH, "eyes"], "model/polish"),
+        # the part is an empty place, where nothing can shine
+        ([*POLISH[:-1], {"name": "eyes"}], "model/polish"),
+        # one part lies inside another, so both would shine at once
+        ([*POLISH[:-1], {"name": "eyes", "mesh": 0, "children": [0]}], "model/polish"),
+    ],
+)
+def test_each_part_to_polish_is_a_part_of_its_own(animal, nodes, rule):
+    animal(file=glb(nodes=nodes, animations=()))
+    assert animal.rules() == [rule]
+
+
+def test_a_part_can_be_made_of_several_pieces(animal):
+    pieces = [*POLISH[:-1], {"name": "eyes", "children": [9, 10]}, {"name": "left", "mesh": 0}, {"name": "right", "mesh": 0}]
+    animal(file=glb(nodes=pieces, animations=()))
+    assert animal.rules() == []

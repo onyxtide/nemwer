@@ -8,6 +8,7 @@ from nemwer.checks import check_maps
 from nemwer.repo import Repo
 
 from conftest import SmallRepo, write_yaml
+from test_models import ANIMAL, MODEL
 
 
 def problems(small: SmallRepo, level="error"):
@@ -19,7 +20,7 @@ def rules(small, level="error"):
     return [p.rule for p in problems(small, level)]
 
 
-def biology(small, *concepts, complete=False):
+def biology(small, *concepts, complete=False, animal="green-frog"):
     write_yaml(
         small.root / "curriculum" / "biology" / "map.yaml",
         {"format": "map/1", "subject": "biology", "complete": complete, "units": ["cells"]},
@@ -30,6 +31,7 @@ def biology(small, *concepts, complete=False):
         {"id": "a-cell", "title": "A cell", "short": "A cell", "goal": "Meet a cell.", "teaches": [c["id"] for c in concepts][:3]}
     ]
     unit["checkpoint"]["id"] = "cells-checkpoint"
+    unit["animal"]["model"] = animal
     write_yaml(small.root / "curriculum" / "biology" / "cells.yaml", unit)
 
 
@@ -173,3 +175,59 @@ def test_a_lesson_folder_that_no_map_lists(small):
     small.save()
     write_yaml(small.root / "lessons" / "physics" / "stray" / "lesson.yaml", {**small.lesson, "id": "stray"})
     assert "lesson/not-on-map" in [p.rule for p in check_maps(Repo(small.root))]
+
+
+# --- the animal of a unit ---
+
+
+def ibis(small, **change):
+    """Puts the ibis into the 3D library."""
+    write_yaml(small.root / "assets" / "models" / "blue-ibis" / "model.yaml", {**MODEL, **ANIMAL, **change})
+
+
+def test_every_unit_has_an_animal(small):
+    del small.unit["animal"]
+    found = problems(small)
+    assert [p.rule for p in found] == ["format/missing"] and "“animal”" in found[0].message
+
+
+def test_an_animal_can_be_chosen_long_before_somebody_models_it(small):
+    assert rules(small, None) == []
+    ibis(small)
+    assert rules(small, None) == []
+
+
+def test_two_units_never_share_an_animal(small):
+    biology(small, CELL, animal="blue-ibis")
+    found = problems(small)
+    assert [(p.path, p.rule) for p in found] == [("curriculum/physics/falling.yaml", "map/same-animal")]
+    assert "“Cells” in biology" in found[0].message
+
+
+def test_the_story_of_an_animal_has_a_source_and_is_plain_words(small):
+    small.unit["animal"].update(source="no-such-book", story="It falls at $g$.")
+    assert rules(small) == ["text/plain", "source/unknown"]
+
+
+def test_a_slip_in_the_name_of_an_animal(small):
+    ibis(small)
+    small.unit["animal"]["model"] = "blue-ibex"
+    found = problems(small, "warning")
+    assert [p.rule for p in found] == ["map/unknown-animal"] and "Did you mean “blue-ibis”?" in found[0].message
+
+
+def test_a_figure_that_can_not_be_polished_is_no_animal(small):
+    ibis(small, kind="character", polish=[])
+    assert rules(small) == ["map/not-an-animal"]
+
+
+def test_every_concept_polishes_a_part_of_the_animal(small):
+    ibis(small)
+    extra = [{**small.unit["concepts"][0], "id": f"extra-{n}", "title": f"Extra {n}"} for n in range(8)]
+    small.unit["concepts"] += extra[:7]  # with the two that are there, as many as the ibis has parts
+    small.unit["lessons"] += [{**small.unit["lessons"][0], "id": f"more-{c['id']}", "teaches": [c["id"]]} for c in extra[:7]]
+    assert rules(small) == []
+    small.unit["concepts"].append(extra[7])
+    small.unit["lessons"].append({**small.unit["lessons"][0], "id": "one-more", "teaches": ["extra-7"]})
+    found = problems(small)
+    assert [p.rule for p in found] == ["map/animal-parts"] and "10 concepts" in found[0].message

@@ -6,7 +6,7 @@ import re
 from collections.abc import Iterator
 
 from .. import schema
-from ..problems import Problem
+from ..problems import WARNING, Problem
 from ..repo import File, Repo, closest
 
 OPEN = "CC-BY-SA-4.0"
@@ -15,6 +15,9 @@ NONCOMMERCIAL = "CC-BY-NC-SA-4.0"
 _FREE = re.compile(r"(CC0-1\.0|CC-BY(-[1-4]\.\d)?|LicenseRef-public-domain|PDDL-1\.0|OGL-UK-\d\.0|MIT|BSD-[23]-Clause|Apache-2\.0)")
 _SHARE_ALIKE = re.compile(r"CC-BY-SA(-[2-4]\.\d)?")
 _NONCOMMERCIAL = re.compile(r"CC-BY-NC(-SA)?(-[1-4]\.\d)?")
+
+# how the notes of a record say that the owner wants to be credited in set words
+_SET_WORDS = re.compile(r"\bcredit (line|text|format|to|it as)\b|\bset line\b", re.IGNORECASE)
 
 
 def kind(source: schema.Source) -> str:
@@ -28,6 +31,11 @@ def kind(source: schema.Source) -> str:
     if _NONCOMMERCIAL.fullmatch(source.licence):
         return "noncommercial"
     return "closed"
+
+
+def wants_credit_line(source: schema.Source) -> bool:
+    """Whether the owner asks for a credit in set words, as OpenStax does for every book made from its older text."""
+    return source.ai_terms == "unclear" or bool(_SET_WORDS.search(f"{source.licence_note} {source.notes}"))
 
 
 def adapted_sources(lesson: schema.Lesson) -> list[tuple[str, tuple]]:
@@ -62,11 +70,28 @@ def check_licence(repo: Repo, file: File, lesson: schema.Lesson) -> Iterator[Pro
         if source.ai_terms in ("ask-first", "forbidden"):
             message = f"“{name}” does not allow AI tools to use its text without permission. Use another source."
             yield file.problem(where, "source/ai-terms", message)
+        elif source.ai_terms == "unclear":
+            message = (
+                f"What “{name}” says about AI is unclear. Adapt it only when nothing else covers the topic, "
+                "and only pages that show the open licence themselves. sources/README.md has the rules."
+            )
+            yield file.problem(where, "source/ai-terms", message, WARNING)
+        if source.checked_how == "index-only":
+            message = f"Nobody has read the licence of “{name}” on its own pages yet. Read it there and correct its record, or adapt another source."
+            yield file.problem(where, "licence/not-read", message)
         effect = kind(source)
         kinds.setdefault(effect, []).append(name)
         if effect == "closed":
             message = f"“{name}” ({source.licence}, {source.use}) can be cited but not adapted. Say it in your own words and move it to `evidence`."
             yield file.problem(where, "licence/not-open", message)
+
+    credits = [(item, ("adapted_from", n)) for n, item in enumerate(lesson.adapted_from)]
+    credits += [(part.credit, (*where, "credit")) for part, where in _pictures(lesson)]
+    for credit, where in credits:
+        source = repo.source(credit.source)
+        if source and not credit.credit_line and wants_credit_line(source):
+            message = f"“{credit.source}” asks for a credit in its own words. Copy them exactly into `credit_line`. Its record says more."
+            yield file.problem(where, "licence/credit-line", message)
 
     if "noncommercial" in kinds and "share-alike" in kinds:
         message = (

@@ -1,21 +1,6 @@
 /* A plain page for authors and reviewers. The design of the app and the website lives in design/. */
 
 :root {
-  color-scheme: light;
-  --nw-ink: #0b1730;
-  --nw-ink-soft: #4a5872;
-  --nw-line: #c3d0e0;
-  --nw-ground: #ffffff;
-  --nw-wash: #e3eefa;
-  --nw-blue: #2f7fd6;
-  --nw-gold: #e0a02c;
-  --nw-on-gold: #0b1730;
-  --nw-ember: #c2452d;
-  --nw-leaf: #0f8a73;
-  --nw-violet: #7656c9;
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
   --nw-ink: #f3ebdd;
   --nw-ink-soft: #a9b6cc;
@@ -24,25 +9,24 @@
   --nw-wash: #14264a;
   --nw-blue: #4f9ae8;
   --nw-gold: #e9b44c;
+  --nw-on-gold: #0b1730;
   --nw-ember: #e0664c;
   --nw-leaf: #2ba58c;
   --nw-violet: #9c80e6;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --nw-ink: #f3ebdd;
-    --nw-ink-soft: #a9b6cc;
-    --nw-line: #2f4470;
-    --nw-ground: #0b1730;
-    --nw-wash: #14264a;
-    --nw-blue: #4f9ae8;
-    --nw-gold: #e9b44c;
-    --nw-ember: #e0664c;
-    --nw-leaf: #2ba58c;
-    --nw-violet: #9c80e6;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --nw-ink: #0b1730;
+  --nw-ink-soft: #4a5872;
+  --nw-line: #c3d0e0;
+  --nw-ground: #ffffff;
+  --nw-wash: #e3eefa;
+  --nw-blue: #2f7fd6;
+  --nw-gold: #e0a02c;
+  --nw-ember: #c2452d;
+  --nw-leaf: #0f8a73;
+  --nw-violet: #7656c9;
 }
 
 * { box-sizing: border-box; }
@@ -69,6 +53,7 @@ figure > svg, figure > img, .live svg { display: block; width: 100%; height: aut
 .model { aspect-ratio: 5 / 4; }
 .model > * { display: block; width: 100%; height: 100%; }
 figcaption, .note { color: var(--nw-ink-soft); font-size: 0.9375rem; margin-top: 0.5rem; }
+.credit { color: var(--nw-ink-soft); font-size: 0.8125rem; margin: 0.5rem 0; overflow-wrap: anywhere; }
 .waiting { border: 1px dashed var(--nw-ink-soft); border-radius: 0.75rem; padding: 1rem; }
 
 /* controls: at least 44 pixels high, with a visible focus */

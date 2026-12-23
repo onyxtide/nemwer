@@ -39,6 +39,13 @@ UNIT = {
     "title": "Falling things",
     "question": "Why do things fall together?",
     "summary": "Speed, time and distance for things that fall.",
+    "animal": {
+        "model": "blue-ibis",
+        "name": "Ibis",
+        "story": "An ibis folds its wings and falls, and it lands on its feet without counting.",
+        "source": "open-book",
+        "where": "Chapter 1",
+    },
     "concepts": [
         {"id": "speed", "title": "Speed", "summary": "Distance per time.", "level": "foundations", "sources": ["open-book"]},
         {
@@ -64,7 +71,6 @@ UNIT = {
         "title": "Everything falls",
         "short": "Checkpoint",
         "goal": "Use speed and free fall together.",
-        "reward": "blue-ibis",
     },
 }
 

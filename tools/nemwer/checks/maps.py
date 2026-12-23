@@ -68,6 +68,7 @@ def check_maps(repo: Repo) -> list[Problem]:
             found += _check_unit(repo, file, unit)
         found += _check_needs(repo, subject, places, names)
         found += _check_order(repo, subject, places, names)
+    found += _check_animals(repo)
     found += _check_circles(places, names)
     found += _check_twins(places)
     found += _check_lesson_folders(repo)
@@ -147,6 +148,32 @@ def _check_unit(repo: Repo, file: File, unit: schema.Unit) -> Iterator[Problem]:
             if source not in repo.source_files:
                 message = f"There is no record sources/records/{source}.yaml.{closest(source, repo.source_files)}"
                 yield file.problem(("concepts", n, "sources", i), "source/unknown", message)
+
+
+def _check_animals(repo: Repo) -> Iterator[Problem]:
+    """Each unit has an animal of its own with a true story. The model can come later, from somebody else."""
+    first: dict[str, str] = {}
+    for subject in repo.maps:
+        for file, unit in repo.unit_models(subject):
+            animal = unit.animal
+            other = first.setdefault(animal.model, f"“{unit.title}” in {subject}")
+            if other != f"“{unit.title}” in {subject}":
+                message = f"“{animal.model}” is already the animal of {other}. Choose another one, because learners collect them."
+                yield file.problem(("animal", "model"), "map/same-animal", message)
+            if animal.source not in repo.source_files:
+                message = f"There is no record sources/records/{animal.source}.yaml.{closest(animal.source, repo.source_files)}"
+                yield file.problem(("animal", "source"), "source/unknown", message)
+            known = repo.model_files.get(animal.model)
+            if known is None:
+                if meant := closest(animal.model, repo.model_files):
+                    message = f"The library has no model “{animal.model}”.{meant} If not, all is well: it can be made later."
+                    yield file.problem(("animal", "model"), "map/unknown-animal", message, WARNING)
+            elif known.model and known.model.kind != "animal":
+                message = f"“{animal.model}” is a model of the kind “{known.model.kind}”, which can't be polished. Choose one of the kind “animal”, or an id that is free."
+                yield file.problem(("animal", "model"), "map/not-an-animal", message)
+            elif known.model and len(unit.concepts) > len(known.model.polish) > 0:
+                message = f"This unit has {len(unit.concepts)} concepts, but “{animal.model}” has only {len(known.model.polish)} parts to polish. Split the unit."
+                yield file.problem(("concepts",), "map/animal-parts", message)
 
 
 def _check_needs(repo: Repo, subject: str, places: dict[str, Place], names: dict[str, str]) -> Iterator[Problem]:

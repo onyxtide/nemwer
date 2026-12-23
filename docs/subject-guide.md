@@ -5,7 +5,8 @@ You look after one subject of Nemwer. This page leads from an empty folder to le
 ## What is yours
 
 - You write in `curriculum/<subject>/` and `lessons/<subject>/`.
-- You can add new files to `sources/records/` and `assets/models/`. Files that are already there belong to everybody, so leave them as they are.
+- You can add new files to `sources/records/` and `assets/models/`. Files that are already there belong to everybody, so leave them as they are. There is one exception: when you have read the licence of a source again on its own page, you can bring its record up to date.
+- Leave the other files in `sources/` alone. They are rebuilt after merging.
 - Everything else is shared. If a check is wrong or the format can't do what you need, don't work around it. Say so in your pull request, so that it is fixed once for all subjects.
 - Work on a branch of your own, and start each new branch from the latest `main`. Other subjects are merged all the time.
 
@@ -27,19 +28,21 @@ The map comes before any lesson, because other subjects link to it.
 2. List the concepts, from the first thing a beginner needs to what specialists still argue about. The tables of contents of two or three good textbooks are a safe start. A concept is one idea that can be explained, practised and repeated on its own.
 3. Search before you add one, with `uv run nemwer find entropy`. If another subject teaches it, link to it with `needs` or `related`.
 4. Group the concepts into units. Each unit answers one question that makes somebody curious, and builds on the units before it.
-5. Write the list of units in `curriculum/<subject>/map.yaml`, and each unit in a file of its own beside it. [The format](format.md#the-map) shows both.
-6. Run `uv run nemwer check <subject>`, and open a pull request with the map alone. Set `complete: true` when it covers all four levels.
+5. Choose an animal for each unit. It starts as raw stone, each concept polishes a part of it, and at the end it comes alive. Take the real animal from the history of the idea, like Schrödinger's cat, or one that shows the idea with a true fact, like the water strider that is held up by surface tension. The story needs a source. If you find none, take another animal. You only choose it, because all animals are made with one recipe.
+6. Write the list of units in `curriculum/<subject>/map.yaml`, and each unit in a file of its own beside it. [The format](format.md#the-map) shows both. Set `complete: true` when the map covers all four levels.
+7. Run `uv run nemwer check <subject>`, and give the map to [an independent reader](#independent-readers).
+8. Open a pull request with the map alone.
 
 ## Then the lessons
 
 Go unit by unit, with one pull request for each. The lessons of a unit can be written at the same time by several agents, because each lesson has its own folder.
 
-1. **Collect.** Open the sources and write down under `evidence` what they say and where, before you write anything else. What you remember is not a source.
+1. **Collect.** Read the record of each source first. Its `notes` and `licence_note` say what the owner asks for, such as a credit in set words, and [`sources/`](../sources/) has the rules for NASA, PhET and older OpenStax text. Then open the source and write down under `evidence` what it says and where, before you write anything else. What you remember is not a source.
 2. **Start** the file with `uv run nemwer new <subject>/<lesson>`.
 3. **Write** the steps. The next section says what makes them good.
 4. **Check** with `uv run nemwer check <subject>/<lesson>`, and repair until it only asks for reviews.
 5. **Play** it with `uv run nemwer preview <subject>/<lesson> --pictures`. Look at every picture, in light and in dark. Without a browser, leave out `--pictures`.
-6. **Hand it to [three independent readers](#three-independent-readers)**, and repair what they find.
+6. **Hand it to [three independent readers](#independent-readers)**, and repair what they find.
 7. **Check the references** with the skill `claude-science:citation-check`: does each one exist, is it the work you mean, and has it been retracted?
 8. **Finish** when `uv run nemwer check <subject>/<lesson> --require reviewed` finds nothing.
 
@@ -51,6 +54,7 @@ Go unit by unit, with one pull request for each. The lessons of a unit can be wr
 - **It is as deep as its level.** Foundations need no training. Advanced and expert lessons have real derivations, real data and open questions, in the same friendly voice.
 - **It uses 3D and characters where they help** somebody to see or remember, like the cat for Schrödinger. Look for a model with `nemwer find` before you make one.
 - **It varies.** Take three to five types of exercise, each because it fits. The last step can be a harder challenge.
+- **It helps before it tells.** Hints lead towards the answer without giving it away, and each wrong answer gets a reply of its own. When a learner takes one idea for another, name that idea with [`mixes_up`](exercises.md#what-makes-an-exercise-good), so that the app can bring back both.
 - **It works for everybody.** Describe every picture, never rely on colour, and explain each new word.
 - **It respects the learner.** Speak to "you" in short sentences and British spelling. Leave out praise, pressure and words like "simply". Points and rewards come from the app.
 
@@ -66,30 +70,33 @@ Nemwer explains how things work and never tells anybody what to do.
 
 The checks mark sentences that look like this. They read words and not meaning, so what they miss is still yours to find.
 
-## Three independent readers
+## Independent readers
 
-Somebody who knows the answers can't tell whether a lesson teaches them. So each sheet goes to a fresh agent that has never seen the lesson.
+Somebody who knows the answers can't tell whether a lesson teaches them. So each sheet goes to a fresh agent that has never seen the lesson or the map.
 
 | Sheet | What the reader does |
 | --- | --- |
-| `questions` | answers every exercise without seeing the answers |
-| `sources` | opens every source and compares it with the claims that cite it |
-| `reading` | reads every step as a learner, looks for mistakes, and for anything that should stay out |
+| `<subject>/<lesson> questions` | answers every exercise without seeing the answers |
+| `<subject>/<lesson> sources` | opens every source and compares it with the claims that cite it |
+| `<subject>/<lesson> reading` | reads every step as a learner, looks for mistakes, and for anything that should stay out |
+| `<subject> map` | reads the map: is it true and in a good order, does the story of each animal hold, and is anything missing? |
 
 ```sh
-mkdir -p build/sheets
-uv run nemwer sheet <subject>/<lesson> questions > build/sheets/questions.md
+mkdir -p build/sheets/<lesson>
+uv run nemwer sheet <subject>/<lesson> questions > build/sheets/<lesson>/questions.md
 ```
 
 Give the agent this and nothing more:
 
-> Follow the instructions in `build/sheets/questions.md`. Don't open any other file of this repository, except pictures that the sheet names. Write the filled form to `build/sheets/questions.yaml`, and tell me what was unclear.
+> Follow the instructions in `build/sheets/<lesson>/questions.md`. Don't open any other file of this repository, except pictures that the sheet names. Write the filled form to `build/sheets/<lesson>/questions.yaml`, and tell me what was unclear.
 
 Then record what comes back:
 
 ```sh
-uv run nemwer record <subject>/<lesson> build/sheets/questions.yaml --by ai
+uv run nemwer record <subject>/<lesson> build/sheets/<lesson>/questions.yaml --by ai
 ```
+
+For the map, write `<subject>` in place of `<subject>/<lesson>`.
 
 A wrong answer is a finding about the lesson. Improve the exercise, not the reader. After a change, a new sheet asks only for the parts that changed, and it goes to a new reader.
 
@@ -131,7 +138,7 @@ The skills ask public databases, and many cloud machines block those. Then read 
 
 ## Before you open the pull request
 
-- `uv run nemwer check <subject> --require reviewed` finds nothing.
+- `uv run nemwer check <subject> --require reviewed` finds nothing, and neither does `python3 sources/build.py check`.
 - You looked at the pictures of every new lesson.
 - It holds only your subject, new source records and new models, and no keys or personal data.
 - The description names what is new, and anything you weren't sure about.

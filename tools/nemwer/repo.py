@@ -15,6 +15,10 @@ from .problems import Problem
 from .yamlfile import Document, read_file
 
 
+# the files next to the units of a subject
+NO_UNIT = ("map.yaml", "review.yaml")
+
+
 @dataclass
 class File:
     """A file after reading: its shape is right when `model` is set."""
@@ -72,10 +76,14 @@ class Repo:
         """The unit files of each subject, by file name."""
         result: dict[str, dict[str, File]] = {}
         for path in sorted((self.root / "curriculum").glob("*/*.yaml")):
-            if path.name != "map.yaml":
+            if path.name not in NO_UNIT:
                 units = result.setdefault(path.parent.name, {})
                 units[path.stem] = load(path, self.root, schema.Unit)
         return result
+
+    def map_review(self, subject: str) -> File | None:
+        path = self.root / "curriculum" / subject / "review.yaml"
+        return load(path, self.root, schema.MapReview) if path.exists() else None
 
     def unit_models(self, subject: str) -> list[tuple[File, schema.Unit]]:
         """The readable units of a subject, in the order of its map."""
@@ -107,6 +115,9 @@ class Repo:
     def model_files(self) -> dict[str, File]:
         found = sorted((self.root / "assets" / "models").glob("*/model.yaml"))
         return {path.parent.name: load(path, self.root, schema.ModelFile) for path in found}
+
+    def model_folder(self, name: str) -> Path:
+        return self.root / "assets" / "models" / name
 
     # --- lessons ---
 

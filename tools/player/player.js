@@ -32,7 +32,7 @@ function drawn(markup) {
   return box.firstElementChild;
 }
 
-function mixed(list, sorted) {
+function shuffled(list, sorted) {
   const places = list.map((_, n) => n);
   do {
     for (let i = places.length - 1; i > 0; i--) {
@@ -123,8 +123,15 @@ function caption(item) {
   return item.caption ? h("figcaption", {}, inline(item.caption)) : null;
 }
 
+/** The credit of a picture, with the words that its owner asks for left exactly as they are. */
+function credit(item) {
+  if (!item.credit) return null;
+  const source = lesson.sources.find((one) => one.number === item.credit.source);
+  return h("p", { class: "credit" }, [`${source.title}.`, item.credit.changes, item.credit.credit_line].filter(Boolean).join(" "));
+}
+
 function visual(item) {
-  if (item.type === "image") return h("figure", {}, picture(item), caption(item));
+  if (item.type === "image") return h("figure", {}, picture(item), caption(item), credit(item));
   if (item.type === "graph") return h("figure", {}, drawn(graph(item)), caption(item));
   if (item.type === "table") {
     const head = h("tr", {}, item.columns.map((cell) => h("th", { scope: "col" }, cell)));
@@ -172,7 +179,7 @@ function analogy(item) {
 const TYPES = {
   choice(exercise) {
     const many = exercise.pick === "many";
-    const order = exercise.keep_order ? exercise.options.map((_, n) => n) : mixed(exercise.options);
+    const order = exercise.keep_order ? exercise.options.map((_, n) => n) : shuffled(exercise.options);
     const inputs = [];
     const rows = order.map((n) => {
       const option = exercise.options[n];
@@ -255,7 +262,7 @@ const TYPES = {
   },
 
   order(exercise) {
-    const places = mixed(exercise.items, false);
+    const places = shuffled(exercise.items, false);
     let touched = false;
     const list = h("ol", { class: "order" });
     const move = (from, to) => {
@@ -278,7 +285,7 @@ const TYPES = {
 
   sort(exercise) {
     const items = exercise.groups.flatMap((group, g) => group.items.map((item) => ({ ...item, group: g })));
-    const order = mixed(items);
+    const order = shuffled(items);
     const rows = [];
     for (const n of order) {
       rows[n] = h("fieldset", { class: "row" }, h("legend", {}, inline(items[n].text)), h("div", { class: "switch" }, exercise.groups.map((group, g) => h("label", {}, h("input", { type: "radio", name: `item-${n}`, value: g }), h("span", {}, plain(group.name))))));
@@ -443,7 +450,8 @@ function go(n, focus = true) {
   const last = at === lesson.steps.length;
   const back = h("button", { type: "button", class: "quiet", disabled: at === 0, onclick: () => go(at - 1) }, "Back");
   const next = h("button", { type: "button", class: "main", disabled: last, onclick: () => go(at + 1) }, "Continue");
-  page.replaceChildren(last ? ending() : step(lesson.steps[at]), h("nav", { class: "buttons", "aria-label": "Steps" }, back, next));
+  const credits = lesson.credit_lines.map((line) => h("p", { class: "credit" }, line));
+  page.replaceChildren(last ? ending() : step(lesson.steps[at]), ...credits, h("nav", { class: "buttons", "aria-label": "Steps" }, back, next));
   history.replaceState(null, "", `#${last ? "end" : lesson.steps[at].id}`);
   progress();
   if (focus) {
@@ -466,8 +474,8 @@ function sources() {
 
 sources();
 document.getElementById("theme").addEventListener("click", () => {
-  const dark = getComputedStyle(document.documentElement).colorScheme === "dark";
-  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  const { dataset } = document.documentElement;
+  dataset.theme = dataset.theme === "light" ? "dark" : "light";
 });
 window.addEventListener("hashchange", () => {
   const n = lesson.steps.findIndex((item) => `#${item.id}` === location.hash);

@@ -83,7 +83,7 @@ def test_a_3d_model_opens_in_the_browser(small, tmp_path):
 
 
 def ask_the_page(small, tmp_path, question: str) -> object:
-    """Opens the lesson on a dark phone and returns what a piece of JavaScript finds there."""
+    """Opens the lesson on a phone in light mode and returns what a piece of JavaScript finds there."""
     small.save()
     page = tmp_path / "page.html"
     page.write_text(preview(Repo(small.root), "physics/drop-a-stone"), encoding="utf-8")
@@ -91,7 +91,7 @@ def ask_the_page(small, tmp_path, question: str) -> object:
     const { chromium } = require("playwright");
     (async () => {
       const browser = await chromium.launch();
-      const page = await browser.newPage({ viewport: { width: 390, height: 800 }, colorScheme: "dark" });
+      const page = await browser.newPage({ viewport: { width: 390, height: 800 }, colorScheme: "light" });
       await page.goto(`file://${process.argv[1]}`);
       console.log(JSON.stringify(await page.evaluate(process.argv[2])));
       await browser.close();
@@ -99,6 +99,38 @@ def ask_the_page(small, tmp_path, question: str) -> object:
     """
     done = subprocess.run(["node", "-e", script, str(page), question], capture_output=True, text=True, check=True)
     return json.loads(done.stdout)
+
+
+def test_the_page_opens_dark_and_light_is_one_tap_away(small, tmp_path):
+    question = """(() => {
+      const ground = () => getComputedStyle(document.body).backgroundColor;
+      const seen = [ground()];
+      for (let n = 0; n < 2; n++) {
+        document.getElementById("theme").click();
+        seen.push(ground());
+      }
+      return seen;
+    })()"""
+    dark, light = "rgb(11, 23, 48)", "rgb(255, 255, 255)"
+    assert ask_the_page(small, tmp_path, question) == [dark, light, dark]
+
+
+def test_credit_lines_stay_word_for_word_on_every_screen(small, tmp_path):
+    line = "Download for free at https://example.org/open-book"
+    small.lesson["adapted_from"][0]["credit_line"] = line
+    small.step("look-down")["visual"]["credit"] = {
+        "source": "share-alike-course",
+        "changes": "Redrawn in our colours.",
+        "credit_line": "Sky Pictures / A. Watcher",
+    }
+    question = """[...document.querySelectorAll("#steps button")].map((button) => {
+      button.click();
+      return [...document.querySelectorAll("main .credit")].map((one) => one.textContent);
+    })"""
+    screens = ask_the_page(small, tmp_path, question)
+    assert len(screens) == len(small.lesson["steps"]) + 1
+    assert screens[0] == ["Share Alike Course. Redrawn in our colours. Sky Pictures / A. Watcher", line]
+    assert all(screen == [line] for screen in screens[1:])
 
 
 def test_the_words_in_a_drawing_keep_their_own_colour_and_size(small, tmp_path):

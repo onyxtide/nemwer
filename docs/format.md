@@ -10,7 +10,8 @@ You don't have to learn this by heart. `uv run nemwer check` names the line, say
 | --- | --- | --- |
 | `curriculum/subjects.yaml` | [the list of subjects](#subjects) | nobody without asking |
 | `curriculum/<subject>/map.yaml` | [the units of a subject](#the-map), in order | the thread of that subject |
-| `curriculum/<subject>/<unit>.yaml` | [one unit](#a-unit): its concepts and its lessons | the thread of that subject |
+| `curriculum/<subject>/<unit>.yaml` | [one unit](#a-unit): its animal, its concepts and its lessons | the thread of that subject |
+| `curriculum/<subject>/review.yaml` | what the readers of the map found | `nemwer record`, never by hand |
 | `lessons/<subject>/<lesson>/lesson.yaml` | [one lesson](#a-lesson) | the thread of that subject |
 | `lessons/<subject>/<lesson>/figures/` | [its drawings](#drawings) | the thread of that subject |
 | `lessons/<subject>/<lesson>/review.yaml` | what the reviewers found | `nemwer record`, never by hand |
@@ -81,6 +82,16 @@ title: What plants need
 question: Where does a tree get its wood from?
 summary: Water, light and air, and how a plant turns them into itself.
 
+animal:
+  model: mouse
+  name: Mouse
+  story: >-
+    Joseph Priestley grew a sprig of mint in a jar for months. He expected it to spoil the air, as
+    animals do, but a mouse that he put in there was quite at ease.
+  source: priestley-kinds-of-air
+  where: Section 2, first paragraph
+  link: https://www.gutenberg.org/files/29734/29734-h/29734-h.htm
+
 concepts:
   - id: water-in-plants
     title: Water in plants
@@ -103,8 +114,16 @@ checkpoint:
   title: Keep it alive
   short: Checkpoint
   goal: Use water, light and air together.
-  reward: schrodinger-cat
 ```
+
+Every unit has an animal. It stands on the page of the unit as raw stone, each concept that is learned polishes a part of it, and with the last one it comes alive.
+
+| Field of the `animal` | What it means |
+| --- | --- |
+| `model` | the id of its [3D model](#the-animal-of-a-unit). It can wait until somebody makes it. No two units have the same animal |
+| `name` | what it is |
+| `story` | why it belongs to this unit, in at most 40 words. The story is true |
+| `source`, `where`, `link` | where somebody can check it, as in [the evidence of a lesson](#sources-of-a-lesson). `link` is optional |
 
 | Field of a concept | What it means |
 | --- | --- |
@@ -119,8 +138,6 @@ checkpoint:
 | `title`, `short` | its name, and a version of at most 28 characters for the path in the app |
 | `goal` | what the learner gets out of it, shown before the lesson starts |
 | `teaches` | one to three concepts of this unit. Each concept is taught by exactly one lesson |
-
-The `reward` of a checkpoint is a model from [the 3D library](#3d-models).
 
 The level of a lesson is that of its hardest concept. The checks follow `needs` through all subjects. They refuse circles, a concept that needs something harder than itself, and a lesson that comes before what it needs. A concept that another map doesn't have yet is only a warning until that map is complete.
 
@@ -177,7 +194,7 @@ visual:
   caption: Inside a leaf.
 ```
 
-A drawing or photo from an open source also needs `credit: {source: <source id>, changes: <what was changed>}`. The checks then treat that source as adapted.
+A drawing or photo from an open source also needs `credit: {source: <source id>, changes: <what was changed>}`. The checks then treat that source as [adapted](#sources-of-a-lesson).
 
 ### A graph
 
@@ -249,7 +266,12 @@ adapted_from:
   - source: open-plant-book
     parts: the example with the paper towel in chapter 3
     changes: Shortened, rewritten as an exercise, and moved into a kitchen.
+    credit_line: Download for free at https://example.org/open-plant-book
 ```
+
+- `credit_line` is for sources whose owner asks for a credit in set words. The `notes` and the `licence_note` of the record say so. Copy the words exactly. The app shows them at the foot of every screen of the lesson.
+- A picture from such a source has its own `credit_line` under `credit`, which the app shows right below the picture.
+- A source with `checked_how: index-only` can be cited but not adapted, because nobody has read its licence on its own pages yet.
 
 ## A checkpoint
 
@@ -323,9 +345,30 @@ made_by: Nemwer
 made_with: Blender
 ```
 
-- `kind` is `character` for figures that tell a story, `everyday` for things from an analogy, and `scientific` for true structures. A scientific model names the `sources` it was built from, such as the entry of a protein in a database.
+- `kind` is `character` for figures that tell a story, `everyday` for things from an analogy, `scientific` for true structures, and `animal` for [the animal of a unit](#the-animal-of-a-unit). A scientific model names the `sources` it was built from, such as the entry of a protein in a database.
 - `parts` and `animations` use the names of the nodes and animations inside `model.glb`.
 - `licence` is `CC0-1.0`, `CC-BY-4.0` or `CC-BY-SA-4.0`, `made_by` is the credit, `made_with` names the tool, and `link` leads to the original when it comes from elsewhere.
 - `not_to_scale` says what is wrong about the proportions. Nearly every picture of an atom or a cell needs it.
 
 Characters are friendly and drawn with care, never silly. They may be sleepy, curious or surprised, but they are not hurt and don't suffer.
+
+### The animal of a unit
+
+It starts as raw stone and ends alive, so it needs more than other models. All these animals are made with one recipe, so that they look like a family. Subject threads choose the animals and don't make them.
+
+```yaml
+format: model/1
+id: mouse
+title: A mouse
+kind: animal
+alt: A small mouse sitting up, with its front paws together.
+polish: [tail, left-foot, right-foot, belly, back, paws, head, ears, eyes]
+licence: CC-BY-SA-4.0
+made_by: Nemwer
+made_with: Blender
+```
+
+- `polish` names at least 9 parts of `model.glb`, in the order in which they are polished. The eyes come last. Each part has a name of its own, and none lies inside another. `model.glb` shows the polished animal, and the app itself makes a part look like raw stone.
+- `poster.webp` is upright here, 1000 × 1250, and shows the polished animal.
+- `alive.webp` shows the living animal, also 1000 × 1250 with a transparent background and at most 300 kB. Both pictures and the model share one camera and one place to stand, so that the living animal appears exactly where the stone was.
+- `alive-turn.webp` is optional and lets the living animal turn. It holds 24 views on one transparent sheet, six across and four down, at most 1 MB.

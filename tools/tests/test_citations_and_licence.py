@@ -108,6 +108,60 @@ def test_a_picture_taken_from_a_source_counts_as_adapting_it(small):
     assert small.problems("error")[0].message.count("nc-course") == 1
 
 
+def test_a_licence_that_nobody_has_read_yet(small):
+    small.source("only-listed", use="adapt", licence="CC-BY-4.0", ai_terms="not-checked", kind="textbook", checked_how="index-only")
+    small.lesson["evidence"][0]["source"] = "only-listed"
+    assert small.rules() == []
+    small.lesson["adapted_from"][0]["source"] = "only-listed"
+    assert small.rules() == ["licence/not-read"]
+
+
+@pytest.mark.parametrize(
+    "facts",
+    [
+        {"notes": "Telescope pictures. Keep the credit line shown next to each item."},
+        {"notes": "Newer versions are closed. Credit it as \"Based on Wants Words, CC BY 4.0\"."},
+        {"notes": "The college asks for a set line on every page that reuses its text."},
+        {"licence_note": "Keep the logo visible and use the credit text on the licence page."},
+        {"ai_terms": "unclear"},
+    ],
+)
+def test_a_source_that_wants_its_own_credit_line(small, facts):
+    small.source("wants-words", **{"use": "adapt", "licence": "CC-BY-4.0", "ai_terms": "none-seen", "kind": "textbook", **facts})
+    adapted = small.lesson["adapted_from"][0]
+    adapted["source"] = "wants-words"
+    assert small.rules() == ["licence/credit-line"]
+    adapted["credit_line"] = "Download for free at https://example.org/wants-words"
+    assert small.rules() == []
+
+
+@pytest.mark.parametrize("notes", ["Check each figure credit.", "Tutorials with named authors to credit.", "Photo credits are at the back."])
+def test_a_note_about_other_credits_asks_for_nothing(small, notes):
+    small.source("open-book", use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="textbook", notes=notes)
+    assert small.rules() == []
+
+
+def test_every_picture_from_such_a_source_needs_its_own_credit_line(small):
+    small.source("sky-pictures", use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="image", notes="Keep the credit line of each item.")
+    small.lesson["adapted_from"].append(
+        {"source": "sky-pictures", "parts": "a caption", "changes": "Shortened.", "credit_line": "Sky Pictures"}
+    )
+    credit = {"source": "sky-pictures", "changes": "Cut to the Moon."}
+    small.step("look-down")["visual"]["credit"] = credit
+    [problem] = small.problems("error")
+    assert problem.rule == "licence/credit-line"
+    assert (small.lesson_dir / "lesson.yaml").read_text().splitlines()[problem.line - 1].strip() == "credit:"
+    credit["credit_line"] = "Sky Pictures / A. Watcher"
+    assert small.rules() == []
+
+
+def test_adapting_a_source_whose_terms_on_ai_are_unclear(small):
+    small.lesson["adapted_from"][0].update(source="unclear-ai", credit_line="Download for free at https://example.org")
+    problems = small.problems()
+    assert [(p.level, p.rule) for p in problems] == [("warning", "source/ai-terms")]
+    assert "sources/README.md" in problems[0].message
+
+
 def test_an_unknown_word_and_a_word_nobody_links(small):
     small.step("how-far")["text"] = "The [distance](#distance) grows.[@fall]"
     assert small.rules() == ["text/unknown-term"]
