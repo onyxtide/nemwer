@@ -64,6 +64,45 @@
       ]
     },
     {
+      "name": "number with small and large slips",
+      "exercise": {
+        "type": "number", "ask": "What is the chance?", "answer": 36, "unit": "%", "tolerance": 0.5, "check": "0.6^2",
+        "right": "Good.", "otherwise": "Square it.",
+        "wrong": [{"answer": 0.36, "say": "Now as a percentage."}, {"answer": 60, "say": "Square it first."}, {"answer": 3600, "say": "Too often."}]
+      },
+      "cases": [
+        {"answer": 36.4, "right": true, "say": ["Good."]},
+        {"answer": 0.36, "right": false, "say": ["Now as a percentage."]},
+        {"answer": 0.6, "right": false, "say": ["Square it."]},
+        {"answer": 0.64, "right": false, "say": ["Square it."]},
+        {"answer": 60.4, "right": false, "say": ["Square it first."]},
+        {"answer": 3610, "right": false, "say": ["Too often."]}
+      ]
+    },
+    {
+      "name": "number between two slips",
+      "exercise": {
+        "type": "number", "ask": "What is the chance?", "answer": 36, "unit": "%", "tolerance": "5%", "check": "0.6^2",
+        "right": "Good.", "wrong": [{"answer": 60, "say": "Square it first."}, {"answer": 64, "say": "That is the other one."}], "otherwise": "Square it."
+      },
+      "cases": [
+        {"answer": 61.5, "right": false, "say": ["Square it first."]},
+        {"answer": 62.5, "right": false, "say": ["That is the other one."]}
+      ]
+    },
+    {
+      "name": "number around zero",
+      "exercise": {
+        "type": "number", "ask": "How far is it?", "answer": 0, "unit": "m", "tolerance": 0.5, "check": "5 - 5",
+        "right": "Good.", "wrong": [{"answer": 10, "say": "One of them pulls the other way."}], "otherwise": "Add them up."
+      },
+      "cases": [
+        {"answer": 0.4, "right": true, "say": ["Good."]},
+        {"answer": 10.4, "right": false, "say": ["One of them pulls the other way."]},
+        {"answer": 11, "right": false, "say": ["Add them up."]}
+      ]
+    },
+    {
       "name": "formula",
       "exercise": {
         "type": "formula", "ask": "Write it.", "answer": "2^(-t)", "check": "exp(-ln(2)*t)",

@@ -48,9 +48,12 @@ const MARK = {
 
   number(exercise, answer) {
     if (typeof answer !== "number" || !Number.isFinite(answer)) return { right: false, say: [exercise.otherwise] };
-    const near = (value) => Math.abs(answer - value) <= exercise.tolerance * (1 + 1e-9) || close(answer, value);
+    const far = (value) => Math.abs(answer - value);
+    // the room around a slip grows and shrinks with its size, so that 0.6 is not taken for 0.36 when 36 has a tolerance of 0.5
+    const room = (value) => exercise.tolerance * (exercise.answer ? Math.abs(value / exercise.answer) : 1);
+    const near = (value) => far(value) <= room(value) * (1 + 1e-9) || close(answer, value);
     if (near(exercise.answer)) return { right: true, say: [exercise.right] };
-    const slip = (exercise.wrong ?? []).find((wrong) => near(wrong.answer));
+    const [slip] = (exercise.wrong ?? []).filter((wrong) => near(wrong.answer)).sort((a, b) => far(a.answer) - far(b.answer));
     return { right: false, say: [slip ? slip.say : exercise.otherwise], mixes_up: mixed([slip]) };
   },
 
