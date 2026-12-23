@@ -67,8 +67,11 @@ function measure() {
   const outside = [...document.querySelectorAll("body *")].filter((node) => !node.closest("svg, .formula") && node.getBoundingClientRect().right > limit);
   const controls = document.querySelectorAll("main button, main select, main .pick, main .switch label, main input[type=text], main input[type=range]");
   const small = [...controls].filter((node) => node.getBoundingClientRect().height < 40);
-  return { sticks_out: outside.map(name), small: small.map(name) };
+  return { sticks_out: outside.map(name), small: small.map(name), changing: document.getAnimations().length };
 }
+
+/** Waits until no colour is changing any more, so that a picture shows the page as the learner sees it. */
+const rest = (page) => page.evaluate(() => Promise.allSettled(document.getAnimations().map((one) => one.finished)).then(() => {}));
 
 /** Turns a picture into its 3D model, and waits until it is there. */
 async function open3D(page) {
@@ -111,6 +114,7 @@ async function main() {
       await form.locator("button[type=submit]").click();
       found.right = (await form.locator(".result.yes").count()) === 1;
     }
+    await rest(page);
     Object.assign(found, await page.evaluate(measure));
     shots.push(await page.screenshot({ fullPage: true }));
     const height = () => page.evaluate(() => document.querySelector("main").getBoundingClientRect().height);

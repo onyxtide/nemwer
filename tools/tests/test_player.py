@@ -166,4 +166,5 @@ def test_every_type_can_be_solved_in_the_browser(small, tmp_path):
     assert [step["right"] for step in seen["steps"] if step["type"]] == [True] * 10
     assert not seen["problems"]
     assert all(not step["sticks_out"] and not step["small"] for step in seen["steps"])
+    assert [step["step"] for step in seen["steps"] if step["changing"]] == [], "a picture of a button that still changes shows the wrong colour"
     assert len(list((tmp_path / "pictures").glob("*.png"))) == len(seen["pictures"]) >= 3
