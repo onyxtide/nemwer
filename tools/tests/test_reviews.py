@@ -325,10 +325,32 @@ def test_the_reading_sheet_says_who_the_lesson_is_for(small):
     assert "It is made for students in the later years of a physics degree. Lessons before it explain: cell (biology)." in page
 
 
-@pytest.mark.parametrize("words", ["The app mixes", "`about`", "`concept`", "`mixes_up`", "`tolerance`", "top folder", "the reply to their own answer"])
+@pytest.mark.parametrize(
+    "words",
+    [
+        "The app mixes",
+        "`tolerance`",
+        "top folder",
+        "the reply to their own answer",
+        "try again",
+        "reply to each item",
+        "`about`",
+        "`concept`",
+        "one of the ideas above",
+        "`mixes_up`",
+    ],
+)
 def test_the_reading_sheet_explains_what_a_reader_can_not_know(small, words):
     """How the app shows and marks an exercise, and what the names of the fields mean. Readers had to guess all of this."""
     assert words in sheet(repo(small), REF, "reading").split("\n## ")[0]
+
+
+def test_the_reading_sheet_explains_the_marks_of_a_step_when_there_are_some(small):
+    marks = ("`(challenge)`", "`(unsettled)`", "`uncited`")
+    assert not any(mark in sheet(repo(small), REF, "reading") for mark in marks)
+    small.step("the-rule").update(challenge=True, uncited="It only uses the step before.")
+    small.step("how-far")["unsettled"] = True
+    assert all(mark in sheet(repo(small), REF, "reading").split("\n## ")[0] for mark in marks)
 
 
 def test_the_reading_sheet_says_what_belongs_to_the_part_that_is_no_step(small):
@@ -400,6 +422,12 @@ def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
     assert rules(small, "todo") == ["review/questions", "review/reading"]
 
 
+@pytest.mark.parametrize("words", ["nobody draws a wrong conclusion", "judge the one that has to change"])
+def test_the_reading_sheet_says_where_a_fix_belongs(small, words):
+    """A usual simplification, and a slip in one step that hurts another: readers had to guess what to do with them."""
+    assert words in sheet(repo(small), REF, "reading").split("## Your answers")[1]
+
+
 @pytest.mark.parametrize("words", ["connector", "another copy", "quotes the whole passage", "not-opened"])
 def test_the_source_sheet_says_what_to_do_when_a_page_is_blocked(small, words):
     """On many machines most sites are blocked, and one reader even found the connector refused."""
@@ -410,6 +438,8 @@ def test_the_source_sheet_says_what_to_do_when_a_page_is_blocked(small, words):
 def test_a_sheet_says_which_lines_of_the_form_stay_as_they_are(small, kind):
     before, _, _ = sheet(repo(small), REF, kind).rpartition("```yaml\n")
     assert "`seals`" in before.split("## Your answers")[1]
+    # everybody can read review.yaml on GitHub
+    assert "Notes are published" in before
 
 
 # --- recording ------------------------------------------------------------------------------------

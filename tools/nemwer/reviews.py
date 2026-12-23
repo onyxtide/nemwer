@@ -344,7 +344,11 @@ def _stands(lesson: schema.Lesson, kind: str, part: str, state: Standing) -> boo
 
 
 # what every reader is told, here and on the sheet of a map
-COPY = "Copy this form into a file. Leave `seals` and the lines above it as they are, because they say what you have read."
+COPY = (
+    "Copy this form into a file. Leave `seals` and the lines above it as they are, because they say what you have read. Notes "
+    "are published, so keep them short and leave out everything private."
+)
+LINKS = "All links of a source lead to the same work. The first link is the one closest to the place."
 BLOCKED = (
     "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such as its "
     "preprint. A page that quotes the whole passage will do as well. Say in your note which page you read, or which ones you "
@@ -390,7 +394,8 @@ some-step:
 
 `fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
 something should stay out. Everything else is `ok`, also when you have an idea for better words, or when the next sentence \
-puts a bold one right. Put that into the note.""",
+puts a bold one right. Put that into the note. A usual simplification is `ok` as long as nobody draws a wrong conclusion from \
+it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change.""",
 }
 _HOW_TO_CLEAR = (
     "\n\nWhen a flagged sentence is harmless, add it under `cleared` with its rule and your reason, such as\n"
@@ -643,7 +648,7 @@ def _source_sheet(repo: Repo, lesson: schema.Lesson, wanted: list[str]) -> str:
         "or to the start. Behind a caption, it covers what stands above the caption as well. The rest is only there so that "
         "you can follow. When two marks stand side by side, the sources share the claim, and it is enough when this one "
         "carries its part. Words behind the last mark have no source. Say in your note when they need one.",
-        "All links of a source lead to the same work. The first link is the one closest to the place.",
+        LINKS,
         BLOCKED,
     ]
     for item in lesson.evidence:
@@ -712,6 +717,17 @@ def _learner(repo: Repo, ref: str) -> list[str]:
     return [f"The lesson is part of “{unit.title}”. Its goal: {entry.goal}", out, "It teaches these ideas:\n\n" + "\n".join(ideas)]
 
 
+def _signs(lesson: schema.Lesson) -> list[str]:
+    """The marks that some steps carry."""
+    meaning = {
+        "challenge": "`(challenge)` marks an extra step for those who want more.",
+        "unsettled": "`(unsettled)` marks a step about an open question.",
+        "uncited": "`uncited` says why a step names no source. Learners don't see it.",
+    }
+    found = [words for name, words in meaning.items() if any(getattr(step, name) for step in lesson.steps)]
+    return [" ".join(found)] if found else []
+
+
 def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], flags: list[Problem]) -> str:
     page = [
         f"# Reading: {lesson.title}",
@@ -727,9 +743,12 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
         "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
         "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository.",
-        "Learners see only the reply to their own answer, so a reply is no place for something new that a later step needs. "
-        "`about` and `concept` name the idea that an exercise or a card trains, and `mixes_up` names the idea that a wrong "
-        "answer really belongs to. The profile of a learner counts by these names. Say so when another one fits better.",
+        "Learners see only the reply to their own answer. They can try again or go on, so a reply is no place for something new "
+        "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item.",
+        "`about` and `concept` name the idea that an exercise or a card trains, always one of the ideas above. `mixes_up` names "
+        "the idea that a wrong answer really belongs to. The profile of a learner counts by these names. Say so when another "
+        "one fits better.",
+        *_signs(lesson),
     ]
     if flags:
         page.append("Flagged by the safety check, to rewrite or to clear:\n\n" + "\n".join(f"- `{f.rule}` line {f.line}: {f.message}" for f in flags))
