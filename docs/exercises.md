@@ -21,7 +21,7 @@ There is an eleventh screen in the app, `recall`. You don't write it as an exerc
 
 - **It asks for thinking, not for remembering the sentence above it.** Use a new case, a new number or a new picture.
 - **Every wrong answer teaches something.** Collect the slips that people really make, and tell each one what went wrong. "Wrong, try again" is never enough.
-- **Each `say`, `right` and `otherwise` gives a reason.** After the answer the learner knows why, also when they guessed.
+- **Each `say`, `right` and `otherwise` gives a reason.** After the answer the learner knows why, also when they guessed. Everybody sees only the reply to their own answer, so nothing that a later step needs may stand only there.
 - **It is fair.** The steps before it, or the lessons before this one, contain everything it needs.
 - **It works without seeing, hearing or dragging.** Describe drawings and graphs in `alt`, and places in `find`. Never ask about a colour alone.
 - **It has a second road to its answer.** `check` reaches the answer again in another way, and the checks compare the two.
@@ -80,7 +80,7 @@ exercise:
 
 ## number
 
-The learner types a number. `given` holds the values with their units, `check` works the answer out from them, and the units must fit. `tolerance` is a number in the unit of the answer, or a percentage. When a source simply states the number, write `from: <evidence id>` in place of `given` and `check`.
+The learner types a number. `given` holds the values with their units, `check` works the answer out from them, and the units must fit. `tolerance` is a number in the unit of the answer, or a percentage. A number listed under `wrong` has the same room around it, in proportion to its size. When a source simply states the number, write `from: <evidence id>` in place of `given` and `check`.
 
 ```yaml
 exercise:
