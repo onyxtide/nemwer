@@ -46,6 +46,13 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
    Git needs your name and email address for this (`git config user.name` and `user.email`).
 
    [handoff/joining.md](handoff/joining.md) says what the checks find when everything is together.
+
+   On that branch you can also start the website, with Node 22.18 or newer:
+
+   ```sh
+   uv run nemwer build
+   npm ci --prefix web && cd web && npm run dev     # http://localhost:5173
+   ```
 4. Open the page of the part you will work on. Each one has its own, named in the tables below.
 
 ## Where everything stands
@@ -56,8 +63,8 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 | Lesson format, checks, build | **On `main`.** Pull request 6 is ready, and 27 holds two small additions | [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md), `handoff/lesson-format.md` in [27](https://github.com/onyxtide/nemwer/pull/27) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
 | Design of app and website | Chosen by Mario in the main lines. All 84 screens open in a browser. Draft pull request 5 | `design/screens/pages/index.html` and `handoff/design.md` in [5](https://github.com/onyxtide/nemwer/pull/5) |
-| Website | The lesson player and most pages work. Not finished and not online. nemwer.web.app shows a page that says it is being built | `web/` on its branch, `handoff/website.md` |
-| Android app | Not started. The plan is to wrap the website's code with Capacitor | `handoff/website.md` |
+| Website | Works on your own computer: today, subjects with search, the map, the lesson player with its sources, and the reviews. The home page, the profile, the settings and the small pages are only headings. **Not online.** nemwer.web.app shows a page that says it is being built | `web/` and `handoff/website.md` in [29](https://github.com/onyxtide/nemwer/pull/29) |
+| Android app | Not started. The plan is to wrap the website's code with Capacitor | `handoff/website.md` in [29](https://github.com/onyxtide/nemwer/pull/29) |
 | Curriculum maps | Drafts for most subjects. **None has passed an independent reader, and none is merged** | [The subjects](#the-subjects) |
 | Lessons | One is finished: [the cat in the box](lessons/quantum-mechanics/the-cat-in-the-box/). One more is a first draft | [docs/subject-guide.md](docs/subject-guide.md) |
 | 3D animals | The cat is finished, the rabbit exists in stone, and there is a recipe for the rest. Most units have chosen their animal. Lessons don't have to wait for the figures | `design/3d/` on the design branch, [handoff/animals.md](handoff/animals.md) |
@@ -101,7 +108,7 @@ Everything is uploaded, and nothing was merged for the handoff, because merging 
 3. **[27](https://github.com/onyxtide/nemwer/pull/27)**: small additions to the format. It builds on 6.
 4. **[5](https://github.com/onyxtide/nemwer/pull/5)**, the design, once Mario has looked at it.
 5. **[28](https://github.com/onyxtide/nemwer/pull/28)**: corrections to the source catalogue. No other pull request touches the same files, so it can also go earlier.
-6. **The website**, its own branch, when it is finished and Mario has seen it.
+6. **[29](https://github.com/onyxtide/nemwer/pull/29)**, the website, after 6 and 5. It isn't finished, but merging it puts nothing online.
 7. **The maps**, one by one, each only after an independent reader has passed it. Mathematics, chemistry, biology, genetics and cell biology first, because the others lean on them. Until then their checks stay red, which is right. Leave the working files in `handoff/<subject>/` out of the merge, or delete them afterwards.
 
 After a round of merges, run `python3 sources/build.py` on `main` once, so that the pages of the catalogue match the data.
@@ -110,7 +117,7 @@ After a round of merges, run `python3 sources/build.py` on `main` once, so that 
 
 1. **Merge pull request 6**, and look at 5 (the design).
 2. **Connect nemwer.com.** In the Firebase console, open the project `nemwer`, then Hosting, then "Add custom domain". Copy the DNS records that it shows to Cloudflare, with the cloud symbol set to grey ("DNS only"), and press Verify. Do the same for `www.nemwer.com` as a redirect. Only Mario can do this, because it needs both accounts.
-3. **Send the links for Ko-fi and PayPal**, and read the text of the Support page. The page stays off until then.
+3. **Send the links for Ko-fi and PayPal**, and read the text of the Support page. The page stays off until then. Say as well which email address visitors can write to, for the privacy page.
 4. **Say whether the bull figure stays outside the open licence**, like the name and the logo. The agents assumed so.
 5. **Decide on a search for similar names and logos.** Nobody has made one. It would send the name to outside services, so it needs a yes.
 6. **Find a qualified person** for the lessons of medicine and pharmacology, or change that rule.
@@ -129,7 +136,7 @@ When an answer comes, change the records that it affects (licence, who agreed to
 
 ## Next steps, in order
 
-1. **Website: finish the first version.** The stone animals, the profile, the home page and the small pages, then tests on phone and computer sizes with accessibility checks. Then show Mario, and publish after a yes. One finished lesson is enough for a first look.
+1. **Website: finish the first version.** The profile (Mario asked for it in particular), the home page and the small pages. They are designed, and the logic behind the profile is written and tested. Then tests on phone and computer sizes with accessibility checks, `web/firebase.json`, and a hidden first version for Mario. One finished lesson is enough for that. `handoff/website.md` in [29](https://github.com/onyxtide/nemwer/pull/29) has twelve steps.
 2. **Two false alarms in the checks.** `nemwer online` calls some right papers wrong and gives up when one page refuses robots. The page of the lesson format ([27](https://github.com/onyxtide/nemwer/pull/27)) says how to repair both. It is a small job, and it takes false red marks away from three maps.
 3. **Maps of the subjects that others lean on:** mathematics, chemistry, biology, genetics, cell biology. Repair what their pages name, give them to independent readers, and have them merged.
 4. **Turn the drafts into the final format:** physics, astrophysics, biophysics, botany, bioinformatics, space science, marine biology. Most drafts were written so that a short script can do it. Then readers, then merge.
