@@ -351,8 +351,8 @@ COPY = (
 LINKS = "All links of a source lead to the same work. The first link is the one closest to the place."
 BLOCKED = (
     "If a page is blocked where you are, read it through a web connector, or find another copy of the same work, such as its "
-    "preprint. A page that quotes the whole passage will do as well. Say in your note which page you read, or which ones you "
-    "tried when all of them were blocked."
+    "preprint or a published translation. A page that quotes the whole passage will do as well. Say in your note which page you "
+    "read, and when it didn't show the page or section number. When all of them were blocked, say which ones you tried."
 )
 
 _HOW = {

@@ -88,7 +88,9 @@ which the others stay vague?
 source, and it must have to do with the unit. Never judge this from memory.
 - Is anything medical, legal or financial advice, a dose, or an instruction for an experiment or an operation?"""
 
-_GROWS = "This map is not finished, so a unit that is still missing is no `fix`."
+_GROWS = (
+    "This map is not finished, so a unit that is still missing is no `fix`, and neither is an idea that a later unit can teach."
+)
 
 _ELSEWHERE = "Needs such as `{need}` belong to another subject. You see only their names here, so judge them by those."
 
