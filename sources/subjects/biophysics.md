@@ -5,7 +5,7 @@ The physics of living things: membranes, proteins and molecular machines, forces
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 12 | 4 | 1 | 1 | 497 |
+| 12 | 5 | 0 | 1 | 497 |
 
 **Taught in other subjects:** reactions and metabolism ([Biochemistry](biochemistry.md)); cells as a whole ([Cell biology](cell-biology.md)); general physics ([Physics](physics.md)); medical imaging in practice ([Medicine](medicine.md)); circuits of nerve cells ([Neuroscience](neuroscience.md)).
 
@@ -76,16 +76,9 @@ A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't also adap
 | --- | --- | --- |
 | [Body Physics 2.0](https://openoregon.pressbooks.pub/bodyphysics2ed/)<br>Lawrence Davis<br>[`davis-body-physics`](../records/davis-body-physics.yaml) | [CC BY-NC-SA 4.0](https://openoregon.pressbooks.pub/bodyphysics2ed/) | **AI terms unclear.** Basic physics told through the human body. The first edition, Body Physics: Motion to Metabolism (2018), has the same licence. The page "Impact Forces" is all rights reserved, so leave it out. Some passages are built on OpenStax text from when it was CC BY. Read [Older OpenStax copies](../README.md#older-openstax-copies) before you use it. |
 | [Biochemistry Online: An Approach Based on Chemical Logic](https://employees.csbsju.edu/hjakubowski/classes/ch331/bcintro/default.html)<br>Henry Jakubowski, 2017<br>[`jakubowski-biochemistry-online`](../records/jakubowski-biochemistry-online.yaml) | [CC BY-NC 4.0](https://employees.csbsju.edu/hjakubowski/classes/ch331/bcintro/default.html) | Eleven chapters: lipids, proteins, carbohydrates, DNA, binding, transport and kinetics, catalysis, oxidation and phosphorylation (with photosynthesis), signals, metabolic pathways and the origin of life. Not updated since 2017: the author now points to Fundamentals of Biochemistry, so check facts in newer sources. Leave out every figure with a web address or a journal reference next to it: it belongs to someone else. |
+| [Fundamentals of Biochemistry](https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt))<br>Henry Jakubowski and Patricia Flatt, 2025<br>[`jakubowski-fundamentals-biochemistry`](../records/jakubowski-fundamentals-biochemistry.yaml) | [CC BY-NC-SA 4.0](https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/03%3A_Unit_III-_Information_Pathway) | **AI use allowed for non-commercial work.** The deepest open biochemistry text, still being updated in 2026. On 23 December 2026 both Henry Jakubowski and Patricia Flatt agreed to non-commercial use under CC BY-NC-SA 4.0 and to AI drafting lessons as long as a person checks the work for accuracy. Every lesson built from this book must be CC BY-NC-SA 4.0 (never mixed with a CC BY-SA source) and checked for accuracy by a human, not only an AI reader. Check the origin and licence of figures drawn from other sources before reusing them. |
 | [Introduction to Systems Biology](https://www.openbookpublishers.com/books/10.11647/obp.0291)<br>Thomas Sauter and Marco Albrecht, 2023<br>[`sauter-introduction-systems-biology`](../records/sauter-introduction-systems-biology.yaml) | [CC BY-NC 4.0](https://api.crossref.org/works/10.11647/obp.0291) |  |
 | [Pulmonary Physiology for Pre-Clinical Students](https://pressbooks.lib.vt.edu/pulmonaryphysiology)<br>Andrew Binks, 2022<br>[`binks-pulmonary-physiology`](../records/binks-pulmonary-physiology.yaml) | [CC BY-NC-SA 4.0](https://pressbooks.lib.vt.edu/pulmonaryphysiology) | How breathing and gas exchange work, at medical school level. |
-
-## Ask first
-
-Don't adapt these until the owner has said yes or the licence is clear.
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [Fundamentals of Biochemistry](https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt))<br>Henry Jakubowski and Patricia Flatt, 2025<br>[`jakubowski-fundamentals-biochemistry`](../records/jakubowski-fundamentals-biochemistry.yaml) | [Unclear](https://bio.libretexts.org/Bookshelves/Biochemistry/Fundamentals_of_Biochemistry_(Jakubowski_and_Flatt)/03%3A_Unit_III-_Information_Pathway) | The deepest open biochemistry text, still being updated in 2026. One of its two authors has agreed to NonCommercial lessons, and the other's answer is still awaited. Until it comes, use the authors' earlier books (flatt-defining-life-molecular-level and jakubowski-biochemistry-online) and the nine pages in jakubowski-fundamentals-biochemistry-open-pages. |
 
 ## Link only
 
