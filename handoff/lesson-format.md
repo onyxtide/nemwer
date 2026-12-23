@@ -2,15 +2,14 @@
 
 State on 23 December 2026. This page is about the shape of maps and lessons, the `nemwer` command that checks them, the sheets for independent readers, the page where a lesson can be played, and the build for the app and the website. All of it is in `docs/`, `tools/` and `.github/`. The way of working is in [docs/subject-guide.md](../docs/subject-guide.md), and nothing here replaces it.
 
-The start page of the whole handoff is `HANDOFF.md` ([pull request 24](https://github.com/onyxtide/nemwer/pull/24)).
+The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 
 ## Where it stands
 
 | Where | What | State |
 | --- | --- | --- |
-| `main` | The format, all checks, the sheets for readers, the player, the build, the guide, and one finished lesson, [the cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/) | Merged as pull request 3 |
-| [Pull request 6](https://github.com/onyxtide/nemwer/pull/6) | Only the website and Android are named. The cat lesson explains the detector, and independent readers passed that. The sheets are clearer about what a reader has to answer | Ready to merge, all checks green |
-| [Pull request 27](https://github.com/onyxtide/nemwer/pull/27), branch `handoff/lesson-format` | Everything in 6, this page, and two small additions that other parts asked for, see below | Draft. Merge it after 6 |
+| `main` | The format, all checks, the sheets for readers, the player, the build, the guide, and one finished lesson, [the cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/). Independent readers have passed it, also the part that explains what a detector does | Merged as pull requests 3 and 6 |
+| [Pull request 27](https://github.com/onyxtide/nemwer/pull/27) | This page, and two small additions that other parts asked for, see below | Ready to merge |
 
 The two additions:
 
@@ -96,17 +95,17 @@ What we learned while doing it:
 
 ## Order of merging
 
-1. [Pull request 6](https://github.com/onyxtide/nemwer/pull/6).
-2. The start page of the handoff, [24](https://github.com/onyxtide/nemwer/pull/24).
-3. [Pull request 27](https://github.com/onyxtide/nemwer/pull/27). It contains 6, so after 6 only the two additions and this page are left. It merges cleanly, also when 6 is squashed.
-4. The design, [5](https://github.com/onyxtide/nemwer/pull/5), once Mario has looked at it. It was tried together with 6: all checks pass, and the cat lesson works with the new cat.
-5. The rest as `HANDOFF.md` lists it: the source corrections, the website, and then the maps one by one, each after a reader has passed it. `handoff/joining.md` in 24 says what the checks find when everything comes together.
+Pull request 6 and the start page (24) are merged. Then:
+
+1. [Pull request 27](https://github.com/onyxtide/nemwer/pull/27), the one with this page.
+2. The design, [5](https://github.com/onyxtide/nemwer/pull/5), once Mario has looked at it. It was tried together with the cat lesson as it is now: all checks pass, and the lesson works with the new cat.
+3. The rest as [HANDOFF.md](../HANDOFF.md#open-pull-requests) lists it: the source corrections, the website, and then the maps one by one, each after a reader has passed it. [joining.md](joining.md) says what the checks find when everything comes together.
 
 After a round of merges, run `python3 sources/build.py` on `main`, so that the pages of the catalogue match the data.
 
 ## Next steps
 
-1. Merge 6, and then 27.
+1. Merge 27.
 2. Repair the two false alarms above. Then run the checks of pull requests 9, 11 and 13 again.
 3. Add `--nw-white` to the colours of the design.
 4. Write one whole unit of lessons in one subject before going wide. The format has been proved with one lesson and no checkpoint yet, so expect to find a few gaps, and close them in `tools/` and `docs/` before many authors meet them.
