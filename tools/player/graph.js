@@ -98,5 +98,5 @@ export function graph(plot, known = {}) {
     out.push(`<circle class="point" cx="${x(at)}" cy="${y(value)}" r="6"/>`);
     if (point.label) out.push(text(x(at) + 10, y(value) - 8, point.label));
   }
-  return `<svg viewBox="0 0 350 280" role="img" aria-label="${escape(plot.alt)}">${out.join("")}</svg>`;
+  return `<svg class="graph" viewBox="0 0 350 280" role="img" aria-label="${escape(plot.alt)}">${out.join("")}</svg>`;
 }
