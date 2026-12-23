@@ -1,0 +1,98 @@
+format: unit/1
+id: cell-division
+title: One cell becomes two
+question: How does a cell share out its DNA fairly when it divides?
+summary: >-
+  How a cell grows, copies its DNA and splits, and how bacteria do it without a nucleus. The special
+  division behind eggs and sperm, meiosis, is told in genetics.
+
+animal:
+  model: potoroo
+  name: Potoroo
+  story: >-
+    Kidney cells of this small marsupial have helped to show how cells divide for half a century.
+    They are large, stay flat as they divide, and have only a few big chromosomes, so each one can
+    be followed.
+  source: udy-potoroo-transcriptome
+  where: Abstract, and the first paragraph of the introduction
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC4529305/
+
+concepts:
+  - id: cell-cycle
+    title: The cell cycle
+    summary: >-
+      The life of a cell from one division to the next: it grows, copies its DNA, gets ready and
+      splits in two.
+    level: foundations
+    needs: [cell-theory]
+    related: [genetics/dna-replication]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: mitosis
+    title: Mitosis
+    summary: >-
+      The cell packs its copied DNA into compact chromosomes, lines them up and pulls the copies
+      apart, so each new nucleus gets a full set.
+    level: foundations
+    needs: [cell-cycle, nucleus]
+    related: [genetics/chromosome, genetics/meiosis]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: mitotic-spindle
+    title: The mitotic spindle
+    summary: >-
+      A frame of hollow protein fibres, the microtubules, that lines up the chromosomes and pulls
+      their copies to opposite sides of the cell.
+    level: core
+    needs: [mitosis, cytoskeleton]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: kinetochore
+    title: The kinetochore
+    summary: >-
+      The grip that each chromosome copy has on the spindle. It holds on while the fibres in its
+      grasp grow and shrink.
+    level: core
+    needs: [mitotic-spindle]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: cytokinesis
+    title: Cytokinesis
+    summary: >-
+      Splitting the cell itself: animal cells tighten a ring of protein, while plant cells build a
+      new wall from the middle outwards.
+    level: core
+    needs: [mitosis]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: binary-fission
+    title: How bacteria divide
+    summary: >-
+      Most bacteria copy their DNA, grow longer and build a new wall across the middle, without a
+      spindle.
+    level: core
+    needs: [two-kinds-of-cell, cell-cycle]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+
+lessons:
+  - id: a-cell-and-its-copy
+    title: A cell and its copy
+    short: A cell and its copy
+    goal: What a cell does between one division and the next, and why it copies its DNA first.
+    teaches: [cell-cycle]
+  - id: the-dance-of-the-chromosomes
+    title: The dance of the chromosomes
+    short: Dance of the chromosomes
+    goal: Follow the chromosomes step by step, and see why both daughters get the same.
+    teaches: [mitosis]
+  - id: ropes-that-pull
+    title: Ropes that pull
+    short: Ropes that pull
+    goal: How fibres that fall apart can pull a chromosome through a cell.
+    teaches: [mitotic-spindle, kinetochore]
+  - id: how-a-cell-splits
+    title: How a cell splits
+    short: How a cell splits
+    goal: "Three ways to make two cells out of one: in animals, in plants and in bacteria."
+    teaches: [cytokinesis, binary-fission]
+
+checkpoint:
+  id: cell-division-checkpoint
+  title: Fair shares
+  short: Checkpoint
+  goal: Put a division in order, and find out what happens when one step fails.

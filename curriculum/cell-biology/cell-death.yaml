@@ -1,0 +1,113 @@
+format: unit/1
+id: cell-death
+title: Cells that die on purpose
+question: Why do your fingers have no webs between them?
+summary: >-
+  How cells are taken down in good order, how others burst and raise the alarm, and who clears up
+  afterwards.
+
+animal:
+  model: seba-fruit-bat
+  name: Seba's short-tailed bat
+  story: >-
+    In the unborn bat, the cells between the toes die, and the toes come apart. Between the fingers,
+    two proteins prevent this: one blocks the death signal, the other helps the tissue to stay. That
+    skin becomes the wing.
+  source: weatherbee-bat-wing-webbing
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC1622783/
+
+concepts:
+  - id: apoptosis
+    title: Apoptosis
+    summary: >-
+      An orderly death: the cell shrinks, cuts up its DNA and breaks into parcels, which other cells
+      usually eat before anything spills.
+    level: core
+    needs: [cell-signalling, nucleus]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: necrosis
+    title: Necrosis
+    summary: >-
+      A badly hurt cell swells and bursts. What spills out can harm its neighbours and cause
+      inflammation.
+    level: core
+    needs: [apoptosis]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: caspase
+    title: Caspases
+    summary: >-
+      Enzymes that wait in the cell in a sleeping form. Once woken, they cut hundreds of proteins
+      and so take the cell apart.
+    level: advanced
+    needs: [apoptosis]
+    sources: [reactome, bergtrom-cell-molecular-biology]
+  - id: death-receptor
+    title: Orders from outside
+    summary: >-
+      A signal from another cell binds a death receptor, which gathers and wakes the first caspases
+      inside.
+    level: advanced
+    needs: [caspase, signal-receptor]
+    aliases: [extrinsic-apoptosis]
+    sources: [reactome]
+  - id: mitochondrial-apoptosis
+    title: Death from within
+    summary: >-
+      Under great stress, proteins open holes in the outer membrane of mitochondria. Cytochrome c
+      gets out and helps to wake the caspases.
+    level: advanced
+    needs: [caspase, mitochondrial-membranes]
+    aliases: [bcl-2-family, cytochrome-c-release]
+    sources: [reactome, bergtrom-cell-molecular-biology]
+  - id: regulated-necrosis
+    title: Bursting as an alarm
+    summary: >-
+      Some cells burst in a controlled way, for example when a microbe has got inside. What spills
+      out alerts the immune system.
+    level: advanced
+    needs: [necrosis, caspase]
+    aliases: [necroptosis, pyroptosis, ferroptosis]
+    sources: [bertheloot-ways-to-die, reactome]
+  - id: dead-cell-clearance
+    title: How dead cells are found
+    summary: >-
+      Dying cells show a lipid on their surface that is normally kept inside. Other cells take it as
+      a sign to eat them.
+    level: advanced
+    needs: [apoptosis, phagocytosis, lipid-asymmetry]
+    aliases: [efferocytosis]
+    sources: [depierre-phagocytosis]
+
+lessons:
+  - id: an-orderly-end
+    title: An orderly end
+    short: An orderly end
+    goal: Why a body needs cells to die, and how a quiet death differs from an accident.
+    teaches: [apoptosis, necrosis]
+  - id: the-executioners
+    title: The executioners
+    short: The executioners
+    goal: How a few enzymes take a cell apart, and how another cell can give the order.
+    teaches: [caspase, death-receptor]
+  - id: death-from-within
+    title: Death from within
+    short: Death from within
+    goal: How a cell under stress decides, and what mitochondria have to do with it.
+    teaches: [mitochondrial-apoptosis]
+  - id: bursting-on-purpose
+    title: Bursting on purpose
+    short: Bursting on purpose
+    goal: When a noisy death serves the body better than a quiet one.
+    teaches: [regulated-necrosis]
+  - id: eat-me
+    title: Eat me
+    short: Eat me
+    goal: How the body finds and clears away the many cells that die every day.
+    teaches: [dead-cell-clearance]
+
+checkpoint:
+  id: cell-death-checkpoint
+  title: How did it end?
+  short: Checkpoint
+  goal: Read the traces that a dead cell leaves, and work out how it died.

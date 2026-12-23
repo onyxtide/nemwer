@@ -1,0 +1,120 @@
+format: unit/1
+id: cell-signals
+title: How cells talk
+question: How does a message get into a cell when the messenger has to stay outside?
+summary: >-
+  Signals and receptors, switches that pass a message on, and how one molecule outside can change
+  very many inside.
+
+animal:
+  model: medaka
+  name: Medaka
+  story: >-
+    When the egg of this small fish is fertilised, a wave of calcium sweeps across it, about ten
+    micrometres further every second. Calcium waves were discovered here.
+  source: jaffe-calcium-waves
+  where: Section 1, first paragraph
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC2610120/
+
+concepts:
+  - id: cell-signalling
+    title: How cells send messages
+    summary: >-
+      Cells send signal molecules to themselves, to neighbours or through the whole body. Only cells
+      with a fitting receptor can answer.
+    level: core
+    needs: [membrane-protein]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: signal-receptor
+    title: Receptors
+    summary: >-
+      A protein that fits one signal, or a few. When the signal binds, the protein changes its shape
+      and passes the news on.
+    level: core
+    needs: [cell-signalling]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: nuclear-receptor
+    title: Signals that walk in
+    summary: >-
+      Small oily signals, such as steroid hormones, can cross the membrane. Their receptors wait
+      inside and switch genes on or off.
+    level: core
+    needs: [signal-receptor, membrane-permeability, genetics/transcription]
+    aliases: [steroid-hormone-receptor]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: protein-switch
+    title: Proteins as switches
+    summary: >-
+      Many proteins are switched on or off by adding and removing a phosphate, or by holding GTP and
+      then splitting it.
+    level: core
+    needs: [signal-receptor]
+    aliases: [phosphorylation, gtpase]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: g-protein-coupled-receptor
+    title: G protein-coupled receptors
+    summary: >-
+      Receptors that cross the membrane seven times and switch on a G protein inside. Smell, sight
+      and many hormones rely on them.
+    level: core
+    needs: [signal-receptor, protein-switch]
+    aliases: [gpcr]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: second-messenger
+    title: Second messengers
+    summary: >-
+      Small molecules or ions, such as cyclic AMP, that spread a message inside the cell after a
+      receptor has been switched on.
+    level: core
+    needs: [g-protein-coupled-receptor]
+    aliases: [cyclic-amp]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: signal-amplification
+    title: A whisper becomes a shout
+    summary: >-
+      Many steps of a signal chain switch on several molecules of the next, so a few molecules
+      outside can change very many inside.
+    level: core
+    needs: [second-messenger]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: calcium-signal
+    title: Calcium as a signal
+    summary: >-
+      Cells keep free calcium very low inside. When channels open, it rushes in from outside or from
+      stores, and sets off an answer.
+    level: core
+    needs: [second-messenger, active-transport]
+    sources: [jaffe-calcium-waves, bergtrom-cell-molecular-biology]
+
+lessons:
+  - id: a-message-for-you
+    title: A message for you
+    short: A message for you
+    goal: How a cell picks out the messages that are meant for it.
+    teaches: [cell-signalling, signal-receptor]
+  - id: signals-that-walk-in
+    title: Signals that walk in
+    short: Signals that walk in
+    goal: How some hormones go straight to the genes.
+    teaches: [nuclear-receptor]
+  - id: switches-made-of-protein
+    title: Switches made of protein
+    short: Switches made of protein
+    goal: How a protein is switched on and off, and how a receptor passes a message through the membrane.
+    teaches: [protein-switch, g-protein-coupled-receptor]
+  - id: from-one-to-a-million
+    title: From one to a million
+    short: From one to a million
+    goal: How a whisper outside becomes a shout inside, and why it dies down again.
+    teaches: [second-messenger, signal-amplification]
+  - id: waves-of-calcium
+    title: Waves of calcium
+    short: Waves of calcium
+    goal: How a cell uses calcium as an alarm, and clears it away again.
+    teaches: [calcium-signal]
+
+checkpoint:
+  id: cell-signals-checkpoint
+  title: Pass it on
+  short: Checkpoint
+  goal: Follow a message from outside to its answer, and find the step that is stuck.

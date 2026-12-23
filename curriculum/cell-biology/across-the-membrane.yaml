@@ -1,0 +1,100 @@
+format: unit/1
+id: across-the-membrane
+title: Across the membrane
+question: Why does a cell spend so much of its energy on pumping salt?
+summary: >-
+  Doors, carriers and pumps, how one slope drives another, and the voltage that every living cell
+  keeps up. The signals of nerves build on this in neuroscience.
+
+animal:
+  model: cormorant
+  name: Cormorant
+  story: >-
+    When Knut Schmidt-Nielsen's team gave cormorants salt, very salty drops gathered at the tip of
+    the beak, and the birds shook them off. Glands in the head take the salt out of the blood.
+  source: gutierrez-waterbirds-salinity
+  where: Introduction, on the discovery of the salt glands
+  link: https://bioone.org/journals/ardeola/volume-61/issue-2/arla.61.2.2014.233/Living-in-Environments-with-Contrasting-Salinities--A-Review-of/10.13157/arla.61.2.2014.233.full
+
+concepts:
+  - id: passive-transport
+    title: Channels and carriers
+    summary: >-
+      Proteins let chosen molecules cross the membrane downhill, usually to where there are fewer of
+      them. The cell spends no energy on it.
+    level: core
+    needs: [membrane-protein, membrane-permeability]
+    related: [biophysics/ion-channels, chemistry/ion]
+    aliases: [facilitated-diffusion, carrier-protein]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+  - id: active-transport
+    title: Active transport
+    summary: >-
+      Moving a substance uphill, usually to where there is already more of it, costs energy. Many
+      pumps take it from ATP.
+    level: core
+    needs: [passive-transport]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+  - id: sodium-potassium-pump
+    title: The sodium-potassium pump
+    summary: >-
+      For each ATP, this pump moves three sodium ions out of an animal cell and two potassium ions
+      in.
+    level: core
+    needs: [active-transport]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+  - id: coupled-transport
+    title: Coupled transport
+    summary: >-
+      One substance moving downhill can carry another one uphill. In the gut, sodium flowing into
+      the cells brings sugar along.
+    level: core
+    needs: [sodium-potassium-pump]
+    aliases: [cotransport, secondary-active-transport]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+  - id: cell-volume
+    title: Keeping the right volume
+    summary: >-
+      An animal cell would swell, and could burst, if it stopped pumping ions out. A plant cell has
+      a wall that takes the pressure.
+    level: core
+    needs: [osmosis, active-transport]
+    aliases: [turgor]
+    sources: [faller-membrane-biology, bergtrom-cell-molecular-biology]
+  - id: membrane-potential
+    title: The membrane potential
+    summary: >-
+      The inside of a cell is nearly always electrically negative compared with the outside. Leaking
+      potassium sets most of this voltage in animal cells.
+    level: core
+    needs: [sodium-potassium-pump, biophysics/ion-channels]
+    related: [physics/voltage, biophysics/nernst-potential]
+    sources: [bergtrom-cell-molecular-biology, faller-membrane-biology]
+
+lessons:
+  - id: doors-for-molecules
+    title: Doors for molecules
+    short: Doors for molecules
+    goal: How a cell lets in sugar, salt and water without spending energy, and still chooses.
+    teaches: [passive-transport]
+  - id: uphill-costs-energy
+    title: Uphill costs energy
+    short: Uphill costs energy
+    goal: Why pumping needs energy, and what the best-known pump of animal cells does.
+    teaches: [active-transport, sodium-potassium-pump]
+  - id: riding-on-sodium
+    title: Riding on sodium
+    short: Riding on sodium
+    goal: How the sodium pump pays for sugar, and keeps a cell from bursting.
+    teaches: [coupled-transport, cell-volume]
+  - id: every-cell-is-a-battery
+    title: Every cell is a battery
+    short: Every cell is a battery
+    goal: Where the voltage across a membrane comes from, and what a cell uses it for.
+    teaches: [membrane-potential]
+
+checkpoint:
+  id: across-the-membrane-checkpoint
+  title: Keep the balance
+  short: Checkpoint
+  goal: Follow salt, sugar, water and charge through a membrane, and predict what a blocked pump does.

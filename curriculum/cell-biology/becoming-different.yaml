@@ -1,0 +1,112 @@
+format: unit/1
+id: becoming-different
+title: Becoming different
+question: Nearly all your cells carry the same DNA. Why doesn't an eye cell turn into a liver cell?
+summary: >-
+  How cells choose what to become, how they remember it, and how the choice can be undone.
+
+animal:
+  model: immortal-jellyfish
+  name: Immortal jellyfish
+  story: >-
+    When this jellyfish is hurt or old, it turns into a small lump and then back into a polyp, the
+    stage it once grew from. On the way, finished cells change into other kinds.
+  source: matsumoto-turritopsis
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6893190/
+
+concepts:
+  - id: cell-differentiation
+    title: Cell differentiation
+    summary: >-
+      As a body grows, its cells come to use different sets of genes and become different kinds,
+      mostly for good.
+    level: core
+    needs: [specialised-cell, genetics/transcription]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: master-regulator
+    title: Genes that rule
+    summary: >-
+      One protein, or a small group of them, can switch on the genes of a whole kind of cell, such
+      as muscle.
+    level: advanced
+    needs: [cell-differentiation]
+    related: [genetics/enhancer]
+    aliases: [myod, pioneer-factor]
+    sources: [wagh-transcription-factor-dynamics]
+  - id: cell-memory
+    title: How cells remember
+    summary: >-
+      Copied marks on DNA and its spools, and genes that keep themselves on, let daughter cells
+      remember what they are.
+    level: advanced
+    needs: [cell-differentiation, open-and-closed-chromatin, genetics/dna-methylation, genetics/histone-marks]
+    aliases: [epigenetic-inheritance-in-cells]
+    sources: [paro-introduction-epigenetics, talbert-histone-variants]
+  - id: lateral-inhibition
+    title: Choosing between neighbours
+    summary: >-
+      Neighbouring cells hold each other back. A small lead grows, until one takes the special job
+      and those around it don't.
+    level: advanced
+    needs: [notch-signalling, cell-differentiation]
+    sources: [reactome]
+  - id: asymmetric-division
+    title: Unequal daughters
+    summary: >-
+      Before it divides, a cell can gather some molecules on one side, so that its two daughters
+      become different.
+    level: advanced
+    needs: [cell-polarity, mitotic-spindle, cell-differentiation]
+    sources: [rose-asymmetric-division]
+  - id: cell-reprogramming
+    title: Turning back the clock
+    summary: >-
+      An egg can make the nucleus of a grown cell start again. So can four proteins, which turn
+      grown cells into stem cells.
+    level: advanced
+    needs: [master-regulator, cell-memory]
+    aliases: [induced-pluripotent-stem-cell, nuclear-transfer]
+    sources: [paro-introduction-epigenetics]
+  - id: lineage-tracing
+    title: Family trees of cells
+    summary: >-
+      A mark that is passed on to all daughters shows which cells came from which, from the egg to
+      the organ.
+    level: advanced
+    needs: [cell-differentiation, fluorescent-label]
+    aliases: [fate-map]
+    sources: [mckenna-single-cell-lineage-tracing]
+
+lessons:
+  - id: same-genes-different-jobs
+    title: Same genes, different jobs
+    short: Same genes, different jobs
+    goal: How cells with the same DNA come to differ, and why they rarely go back.
+    teaches: [cell-differentiation]
+  - id: genes-that-rule
+    title: Genes that rule
+    short: Genes that rule
+    goal: How one protein can make a muscle cell, and how its daughters stay muscle cells.
+    teaches: [master-regulator, cell-memory]
+  - id: choosing-between-neighbours
+    title: Choosing between neighbours
+    short: Choosing among neighbours
+    goal: How equal cells end up unequal, by an argument or by an unfair share.
+    teaches: [lateral-inhibition, asymmetric-division]
+  - id: turning-back-the-clock
+    title: Turning back the clock
+    short: Turning back the clock
+    goal: How frog eggs and four proteins showed that a grown cell can start again.
+    teaches: [cell-reprogramming]
+  - id: family-trees-of-cells
+    title: Family trees of cells
+    short: Family trees of cells
+    goal: How to find out where each cell of a body came from.
+    teaches: [lineage-tracing]
+
+checkpoint:
+  id: becoming-different-checkpoint
+  title: What will it become?
+  short: Checkpoint
+  goal: Predict the fate of a cell from its genes, its neighbours and its mother.

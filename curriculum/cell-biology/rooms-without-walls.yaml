@@ -1,0 +1,97 @@
+format: unit/1
+id: rooms-without-walls
+title: Rooms without walls
+question: What keeps an organelle together when it has no membrane around it?
+summary: >-
+  Droplets of protein and RNA in the cell: what holds them, what controls them, what happens when
+  they harden, and what nobody has shown yet.
+
+animal:
+  model: velvet-worm
+  name: Velvet worm
+  story: >-
+    It catches prey with squirts of slime. When the slime is pulled, tiny balls of fat and protein
+    in it join into stiff threads. In water the threads dissolve, and the balls form again.
+  source: baer-velvet-worm-slime
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5645397/
+
+concepts:
+  - id: biomolecular-condensate
+    title: Condensates
+    summary: >-
+      A crowd of proteins, often with RNA, that gathers in one place without a membrane, while its
+      molecules come and go.
+    level: expert
+    needs: [nucleolus]
+    aliases: [membraneless-organelle]
+    sources: [yoshizawa-biological-phase-separation]
+  - id: scaffold-and-client
+    title: Hosts and guests
+    summary: >-
+      A few scaffold molecules with many binding sites hold a condensate together. Client molecules
+      only visit, and it stays whole without them.
+    level: expert
+    needs: [biomolecular-condensate]
+    aliases: [multivalency]
+    sources: [yoshizawa-biological-phase-separation]
+  - id: stress-granule
+    title: Stress granules
+    summary: >-
+      Under stress, cells stop making many proteins. The waiting messages gather with proteins in
+      granules, which dissolve when the stress is over.
+    level: expert
+    needs: [scaffold-and-client, heat-shock-response]
+    sources: [yoshizawa-biological-phase-separation]
+  - id: condensate-control
+    title: Making and dissolving
+    summary: >-
+      Small changes, such as a phosphate, more RNA or the work of ATP-driven machines, make
+      condensates form, grow or dissolve.
+    level: expert
+    needs: [scaffold-and-client, protein-switch]
+    sources: [yoshizawa-biological-phase-separation]
+  - id: condensate-ageing
+    title: When droplets harden
+    summary: >-
+      Some condensates turn from liquid to gel or solid with time. Mutations linked to nerve
+      diseases can speed this up.
+    level: expert
+    needs: [condensate-control]
+    sources: [yoshizawa-biological-phase-separation]
+  - id: condensate-function
+    title: What are they good for?
+    summary: >-
+      Condensates may speed up reactions, store molecules or keep them apart. Showing this in living
+      cells is hard, and the debate is open.
+    level: expert
+    needs: [condensate-control, stress-granule]
+    sources: [yoshizawa-biological-phase-separation]
+
+lessons:
+  - id: droplets-in-the-cell
+    title: Droplets in the cell
+    short: Droplets in the cell
+    goal: How molecules can keep together without a wall, and how to tell a droplet from a clump.
+    teaches: [biomolecular-condensate, scaffold-and-client]
+  - id: made-in-minutes
+    title: Made in minutes
+    short: Made in minutes
+    goal: How a cell builds a room within minutes, and clears it away again.
+    teaches: [stress-granule, condensate-control]
+  - id: when-droplets-harden
+    title: When droplets harden
+    short: When droplets harden
+    goal: What changes when a droplet turns into a gel, and why that matters for nerve cells.
+    teaches: [condensate-ageing]
+  - id: what-are-they-good-for
+    title: What are they good for?
+    short: What are they good for?
+    goal: Which claims about condensates are well tested, and which still wait for proof.
+    teaches: [condensate-function]
+
+checkpoint:
+  id: rooms-without-walls-checkpoint
+  title: Droplet or not?
+  short: Checkpoint
+  goal: Judge from evidence whether a spot in a cell is a condensate, and what it does.

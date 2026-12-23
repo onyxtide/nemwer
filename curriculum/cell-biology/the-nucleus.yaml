@@ -1,0 +1,132 @@
+format: unit/1
+id: the-nucleus
+title: The nucleus
+question: How do two metres of DNA fit into a room far too small to see, and stay readable?
+summary: >-
+  The gates, the wrapping and the order of the nucleus, where a cell keeps most of its instructions.
+  How they are copied and read is told in genetics.
+
+animal:
+  model: indian-muntjac
+  name: Indian muntjac
+  story: >-
+    This small deer has the fewest chromosomes of any mammal: six in females, seven in males. Its
+    relative, Reeves' muntjac, has 46. In its ancestors, chromosomes joined together again and
+    again.
+  source: brannan-karyotype-evolution
+  where: Section 5.5
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC10815390/
+
+concepts:
+  - id: nuclear-envelope
+    title: The wall of the nucleus
+    summary: >-
+      Two membranes, joined to the ER, enclose the nucleus. In animal cells, a mesh of protein
+      threads supports them from inside.
+    level: core
+    needs: [nucleus, endomembrane-system, lipid-bilayer]
+    aliases: [nuclear-lamina]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: nuclear-pore
+    title: Nuclear pores
+    summary: >-
+      Rings of many proteins in the wall of the nucleus. Small molecules slip through, and large
+      ones usually need a pass.
+    level: core
+    needs: [nuclear-envelope]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: nucleolus
+    title: The nucleolus
+    summary: >-
+      The place in the nucleus where most of the RNA for ribosomes is made and put together with
+      proteins that come in from outside.
+    level: core
+    needs: [nucleus, ribosome]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: chromatin
+    title: Chromatin
+    summary: >-
+      DNA wound around spools of histone proteins. The winding packs it, and helps to decide how
+      easily it can be read.
+    level: core
+    needs: [nucleus]
+    related: [genetics/chromosome]
+    aliases: [nucleosome]
+    sources: [bergtrom-cell-molecular-biology, paro-introduction-epigenetics]
+  - id: nuclear-transport
+    title: Passports for the nucleus
+    summary: >-
+      Cargo with the right tag rides on carrier proteins through the pores. The switch protein Ran
+      tells them where to load and unload.
+    level: advanced
+    needs: [nuclear-pore]
+    aliases: [nuclear-localisation-signal]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: open-and-closed-chromatin
+    title: Open and closed chromatin
+    summary: >-
+      Loosely packed chromatin can be read, and tightly packed chromatin is mostly silent. Marks on
+      the histones help to keep each state.
+    level: advanced
+    needs: [chromatin]
+    related: [genetics/histone-marks]
+    aliases: [euchromatin, heterochromatin]
+    sources: [paro-introduction-epigenetics, talbert-histone-variants]
+  - id: nuclear-organisation
+    title: What lies where in the nucleus
+    summary: >-
+      Each chromosome keeps mostly to its own area. Closed stretches tend to lie at the wall of the
+      nucleus, open ones further inside.
+    level: advanced
+    needs: [open-and-closed-chromatin, nuclear-envelope]
+    related: [genetics/genome-folding]
+    aliases: [chromosome-territory, lamina-associated-domain]
+    sources: [liu-chromatin-organization, paro-introduction-epigenetics]
+  - id: smc-complexes
+    title: Rings that order DNA
+    summary: >-
+      Ring-shaped proteins pull DNA into loops. Some fold it in daily life, some pack it for
+      mitosis, and some hold the two copies together.
+    level: advanced
+    needs: [chromatin, mitosis]
+    related: [genetics/genome-folding]
+    aliases: [cohesin, condensin, loop-extrusion]
+    sources: [kim-looping-genome-smc-complexes]
+
+lessons:
+  - id: gates-in-a-double-wall
+    title: Gates in a double wall
+    short: Gates in a double wall
+    goal: What surrounds the nucleus, and how its gates tell small from large.
+    teaches: [nuclear-envelope, nuclear-pore]
+  - id: a-factory-for-factories
+    title: A factory for factories
+    short: A factory for factories
+    goal: Where ribosomes come from, and why busy cells have a large nucleolus.
+    teaches: [nucleolus]
+  - id: thread-on-spools
+    title: Thread on spools
+    short: Thread on spools
+    goal: How DNA is wound up, and why the winding matters for reading it.
+    teaches: [chromatin]
+  - id: a-passport-for-the-nucleus
+    title: A passport for the nucleus
+    short: A passport for the nucleus
+    goal: How a protein shows that it belongs in the nucleus, and how it gets out again.
+    teaches: [nuclear-transport]
+  - id: order-in-the-tangle
+    title: Order in the tangle
+    short: Order in the tangle
+    goal: How the nucleus keeps its DNA in order, and why it matters what lies where.
+    teaches: [open-and-closed-chromatin, nuclear-organisation]
+  - id: rings-and-loops
+    title: Rings and loops
+    short: Rings and loops
+    goal: How one kind of protein ring folds DNA, packs it for a division and holds its copies together.
+    teaches: [smc-complexes]
+
+checkpoint:
+  id: the-nucleus-checkpoint
+  title: Run the archive
+  short: Checkpoint
+  goal: Decide what gets into the nucleus, what stays packed and what can be read.

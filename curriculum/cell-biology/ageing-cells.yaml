@@ -1,0 +1,89 @@
+format: unit/1
+id: ageing-cells
+title: Cells and time
+question: Can a cell grow old?
+summary: >-
+  Why most of our cells can't divide for ever, what happens at the ends of chromosomes, and what
+  ageing looks like from inside a cell. Why living things age at all is told in biology.
+
+animal:
+  model: storm-petrel
+  name: Leach's storm petrel
+  story: >-
+    The ends of chromosomes usually shorten as an animal ages. In Leach's storm petrel, an extremely
+    long-lived bird, they were found to grow longer instead.
+  source: haussmann-telomeres-of-birds
+  where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/12965030/
+
+concepts:
+  - id: replicative-limit
+    title: A limit to dividing
+    summary: >-
+      Normal human cells in a dish divide only some tens of times and then stop, even when they are
+      well fed.
+    level: core
+    needs: [cell-cycle, cell-culture]
+    aliases: [hayflick-limit]
+    sources: [kimball-biology]
+  - id: telomere
+    title: Telomeres
+    summary: >-
+      Caps of repeated DNA protect the ends of chromosomes. In most dividing cells of our body, they
+      get a little shorter with each division.
+    level: core
+    needs: [replicative-limit, chromatin]
+    related: [genetics/dna-replication]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology, armanios-telomeres-human-disease]
+  - id: telomerase
+    title: Telomerase
+    summary: >-
+      An enzyme that lengthens telomeres, using its own RNA as a pattern. Most cells of our body
+      have little or none of it.
+    level: advanced
+    needs: [telomere]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: cellular-senescence
+    title: Cells that retire
+    summary: >-
+      Old or damaged cells can stop dividing for good and stay alive. Their signals help wounds to
+      heal, but can harm the tissue later.
+    level: advanced
+    needs: [replicative-limit, dna-damage-response, restriction-point]
+    sources: [zhang-cellular-senescence]
+  - id: hallmarks-of-ageing
+    title: Why cells age
+    summary: >-
+      Damaged DNA, worn telomeres, failing clean-up, blurred memory and tired stem cells: ageing
+      shows in many ways, which drive each other.
+    level: advanced
+    needs: [cellular-senescence, autophagy, cell-memory, stem-cell]
+    sources: [ma-hallmarks-of-ageing-in-single-cells]
+
+lessons:
+  - id: a-limit-to-dividing
+    title: A limit to dividing
+    short: A limit to dividing
+    goal: How Leonard Hayflick found that normal cells can't divide for ever.
+    teaches: [replicative-limit]
+  - id: caps-that-wear-down
+    title: Caps that wear down
+    short: Caps that wear down
+    goal: Why the ends of chromosomes shorten, and how some cells build them up again.
+    teaches: [telomere, telomerase]
+  - id: cells-that-retire
+    title: Cells that retire
+    short: Cells that retire
+    goal: What a cell does when it stops dividing for good, and why this can help and harm.
+    teaches: [cellular-senescence]
+  - id: why-cells-age
+    title: Why cells age
+    short: Why cells age
+    goal: Which changes add up as cells grow old, and how they push each other on.
+    teaches: [hallmarks-of-ageing]
+
+checkpoint:
+  id: ageing-cells-checkpoint
+  title: How old is this cell?
+  short: Checkpoint
+  goal: Read the signs of age in a cell, and tell causes from consequences.
