@@ -394,8 +394,8 @@ some-step:
 
 `fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
 something should stay out. Everything else is `ok`, also when you have an idea for better words, or when the next sentence \
-puts a bold one right. Put that into the note. A usual simplification is `ok` as long as nobody draws a wrong conclusion from \
-it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change.""",
+puts a bold one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
+nobody draws a wrong conclusion from it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change.""",
 }
 _HOW_TO_CLEAR = (
     "\n\nWhen a flagged sentence is harmless, add it under `cleared` with its rule and your reason, such as\n"
@@ -747,12 +747,13 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         *_learner(repo, ref),
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
         "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
-        "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository.",
+        "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository. "
+        "You see a 3D model as a still picture, and what moves in it only in words.",
         "Learners see only the reply to their own answer. They can try again or go on, so a reply is no place for something new "
         "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item.",
         "`about` and `concept` name the idea that an exercise or a card trains, always one of the ideas above. `mixes_up` names "
         "the idea that a wrong answer really belongs to. The profile of a learner counts by these names. Say so when another "
-        "one fits better.",
+        "one fits better. When none fits well, the nearest one is fine.",
         *_signs(lesson),
     ]
     if flags:
@@ -764,7 +765,7 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
             shown = _everything(step).replace("file: figures/", f"file: lessons/{ref}/figures/")
             page += [shown, *(_seen(repo, ref, step.visual) if isinstance(step.visual, schema.Model3D) else [])]
         else:
-            page += [f"## {step.id} (nothing to do, only so that you can follow)", _plain(step.text), *_analogy(step)]
+            page += [f"## {step.id} (read before, and here only so that you can follow)", _plain(step.text), *_analogy(step)]
     if REST in wanted:
         page.append(f"## {REST}")
         page.append(

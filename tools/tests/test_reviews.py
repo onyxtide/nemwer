@@ -346,7 +346,9 @@ def test_the_reading_sheet_says_who_the_lesson_is_for(small):
         "`about`",
         "`concept`",
         "one of the ideas above",
+        "the nearest one is fine",
         "`mixes_up`",
+        "still picture",
     ],
 )
 def test_the_reading_sheet_explains_what_a_reader_can_not_know(small, words):
@@ -408,7 +410,7 @@ def test_a_reader_of_a_few_parts_still_sees_the_others(small):
     review_everything(small)
     small.exercise("how-far")["right"] = "That is it."
     page = sheet(repo(small), REF, "reading")
-    assert "## how-far\n" in page
+    assert "## how-far\n" in page and "## which-first (read before, " in page
     assert "Everyday picture: A slide that gets steeper" in page and "Where the picture stops working: A slide ends" in page
     assert "Now drop a big stone and a small one together." in page
     assert "which-first" not in page.split("## Your answers")[1]
@@ -431,7 +433,7 @@ def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
     assert rules(small, "todo") == ["review/questions", "review/reading"]
 
 
-@pytest.mark.parametrize("words", ["nobody draws a wrong conclusion", "judge the one that has to change"])
+@pytest.mark.parametrize("words", ["nobody draws a wrong conclusion", "judge the one that has to change", "can stay empty"])
 def test_the_reading_sheet_says_where_a_fix_belongs(small, words):
     """A usual simplification, and a slip in one step that hurts another: readers had to guess what to do with them."""
     assert words in sheet(repo(small), REF, "reading").split("## Your answers")[1]
