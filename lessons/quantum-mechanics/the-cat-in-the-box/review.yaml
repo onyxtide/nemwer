@@ -13,11 +13,11 @@ answers:
   - 3
   - 4
   right: true
-- seal: 3a72790566e1
+- seal: 31ba35bf26bb
   by: ai
   'on': '2026-12-23'
-  note: Gap 3 rests on the earlier steps. This step only says "awake and asleep at once", and "both" would fit the
-    sentence too.
+  note: 'I did not have to guess. One thing stayed unclear: the coin step calls any check of the atom a measurement,
+    so why is the detector''s check not one?'
   step: superposition
   answer:
   - combines
@@ -30,7 +30,7 @@ answers:
   step: square-rule
   answer: 36.0
   right: true
-- seal: bb87b1d92e09
+- seal: 120654c9f18e
   by: ai
   'on': '2026-12-23'
   step: waiting
@@ -65,46 +65,50 @@ answers:
   - same
   - up
   right: true
-- seal: b95b9537796d
+- seal: 0ec7b0aa86c4
   by: ai
   'on': '2026-12-23'
+  note: 'I did not have to guess. B took a second look: the text says "no limit yet" without saying that size is
+    meant, and a quick reader could take that as the answer "no". "Like the detector, you are made of atoms" only
+    makes sense if you remember from the superposition step that things made of atoms join the superposition. "This
+    time, an atom decayed" fits the animation, but the still picture shows the cat awake.'
   step: still-open
   answer:
-  - - Can a gas hide a superposition?
-    - Can a molecule be in a superposition?
-  - - Why do you find only one result?
-    - Is there a size limit, even without air and light?
+  - - Can a molecule be in a superposition?
+    - Can a gas hide a superposition?
+  - - Is there a size limit, even without air and light?
+    - Why do you find only one result?
   right: true
-- seal: a87c05c9709b
+- seal: 609734a38fd2
   by: ai
   'on': '2026-12-23'
   step: find-the-slip
   answer: 2
   right: true
 sources:
-- seal: 557308c230bc
+- seal: b2beb93159ce
   by: ai
   'on': '2026-12-23'
-  note: 'JSTOR and Springer gave me no text, so I read two scans of the same paper: the JSTOR translation at personal.lse.ac.uk,
-    page 328, and the German original at psiquadrat.de, page 812. Summary and claims follow from both. “Ridiculous”
-    is the translator''s word, Schrödinger wrote “burleske Fälle”. “Boxes and cats are made of atoms too” is not
-    in the paper, but is common knowledge.'
+  note: JSTOR showed a bot check and Springer an error, so I read the German original in a copy on a teaching page
+    of LMU Munich (math.lmu.de). Page 812, the end of section 5, has the whole story and the warning against the
+    “verwaschenes Modell”. It calls such cases “burleske”, and “ridiculous” fits that. One half for a decay within
+    the hour follows from “ebenso wahrscheinlich” and “zu gleichen Teilen”.
   evidence: cat-story
   verdict: supported
-- seal: 3e03355e8f60
+- seal: 0ea10c5fdff4
   by: ai
   'on': '2026-12-23'
-  note: The same two scans, pages 327 and 328, and pages 811 and 812. The state of a radioactive nucleus is “presumably
-    blurred”, so that neither the instant of decay nor the direction is “well-established”. The wave function of
-    the entire system holds both cats “in equal parts”.
+  note: Read in the same copy of the German original, because both links were blocked. The sentence on the nucleus,
+    with “vermutlich”, stands at the end of page 811. The wave function with the living and the dead cat in equal
+    parts is on page 812.
   evidence: blurred-atom
   verdict: supported
-- seal: e8c6d93cabd0
+- seal: a7136a9dedba
   by: ai
   'on': '2026-12-23'
-  note: Page “Quantum information” at quantum.cloud.ibm.com, part “Quantum state vectors”. It is section 1.2 in
-    the arXiv edition. The quote is exact. The rule holds for systems with any finite set of classical states, so
-    “decayed” and “not decayed” fall under it.
+  note: IBM page “Quantum information”, under “Quantum state vectors” and its part “Examples of qubit states”. The
+    exact words are there. This page shows no section numbers. In the arXiv PDF the same headings stand in section
+    1.2.
   evidence: superposition
   verdict: supported
 - seal: b99521124e33
@@ -114,20 +118,21 @@ sources:
     with 0.6 and 0.8 is there.
   evidence: amplitude
   verdict: supported
-- seal: 21f4ae679880
+- seal: 76bcd3bc3c80
   by: ai
   'on': '2026-12-23'
-  note: Page “Quantum information” at quantum.cloud.ibm.com, parts “Quantum state vectors” and “Measuring quantum
-    states”. The quote is exact. The page says nothing about time. That the chance of “awake” falls while you wait
-    comes from the sentences before, which have their own marks.
+  note: IBM page “Quantum information”, under “Quantum state vectors” and “Measuring quantum states”. The exact
+    words are there, and the next sentence names the Born rule. The minus state is an example with a negative entry.
+    In the arXiv PDF both headings stand in section 1.2. The sums are right, 0.8 × 0.8 = 0.64 and 0.5 × 0.5 = 0.25.
   evidence: born-rule
   verdict: supported
-- seal: 600f8561c339
+- seal: 779b7dd25969
   by: ai
   'on': '2026-12-23'
-  note: Chapter page at openbooks.lib.msu.edu, parts “Half-Life” and “Section Summary”. A nucleus does not “age”,
-    and 1/2, 1/4 and 1/8 are left after one, two and three half-lives. With a half-life of 60 minutes, the formula
-    gives 0.637 after 39 minutes, so an amplitude of 0.80.
+  note: Chapter 120, the parts “Half-Life” and “Section Summary”. The page speaks of the next half-life, not of
+    any stretch of time, but it adds that a nucleus is independent of its past, so the wider wording holds. With
+    a half-life of one hour, 39 minutes give e^(-0.693 × 39/60) = 0.637, and the root of that is 0.798. One, two
+    and three hours give 1/2, 1/4 and 1/8.
   evidence: no-ageing
   verdict: supported
 - seal: 98080aeb5a75
@@ -161,12 +166,12 @@ sources:
     that scatter off “a macroscopic object”. “Extreme efficiency” is in part 4.1.2.
   evidence: decoherence
   verdict: supported
-- seal: e62aa21f216d
+- seal: b5f8b8253689
   by: ai
   'on': '2026-12-23'
-  note: Table 1 in the arXiv PDF, and in the journal version at faculty.up.edu. All numbers match. The table compares
-    only two sizes, but the introduction says in general that decoherence has “extreme efficiency, especially for
-    mesoscopic and macroscopic quantum systems”.
+  note: Read the arXiv PDF as text. Section 1 says “extreme efficiency, especially for mesoscopic and macroscopic
+    quantum systems”. Table 1 has the numbers of our summary. In one text copy its exponents had slipped by a row,
+    a second copy shows them in place. The table takes each object at a distance equal to its own size.
   evidence: dust-grain
   verdict: supported
 - seal: 1a2d69603832
@@ -177,12 +182,13 @@ sources:
     so it is there in the dark as well.
   evidence: heat-light
   verdict: supported
-- seal: 2e5edc1a2556
+- seal: dee76f9ec1e8
   by: ai
   'on': '2026-12-23'
-  note: Section 7.1 in the arXiv PDF, and in the journal version at faculty.up.edu. The problem “cannot be solved
-    by decoherence”. The source calls the evolution “linear, deterministic”. Our summary says “smooth”, which is
-    looser but not wrong.
+  note: arXiv PDF, section 7.1, “Decoherence and the measurement problem”, page 57 by the table of contents. It
+    carries the whole summary. It also says that views differ on whether the problem is a genuine difficulty. The
+    part about hiding the superposition is in the introduction rather than in this section, but `open-problem` shares
+    that claim.
   evidence: one-result
   verdict: supported
 - seal: b8b74a2f3795
@@ -225,20 +231,22 @@ reading:
     than any of the three ideas. Superposition is the nearest.
   part: one-atom
   verdict: ok
-- seal: 5e0066facf50
+- seal: 587fb14a5279
   by: ai
   'on': '2026-12-23'
-  note: 'The coin helps, and its limits are the right ones: they say what the theory knows, not what nature may
-    hide. "Until somebody checks" sounds as if it took a person, but the comparison says "any check", and later
-    air and light look as well.'
+  note: True, and easy to follow. The limits are the right ones, and "a check that gives one answer" prepares the
+    question about the detector in the next step. Two ideas for better words. "A coin with a secret side" is new
+    here, and "something that no coin can do" would be plainer. The alt text could add that the coin shows a question
+    mark, and that the hand is coming down, as the table says.
   part: spinning-coin
   verdict: ok
-- seal: 82785f43cf26
+- seal: cb0a05c76ced
   by: ai
   'on': '2026-12-23'
-  note: True, and only one answer fits. The next sentence puts the bold "awake and asleep at once" right. But "made
-    of atoms" is the only reason given for the blurred cat. Half a sentence could recall that its sleep hangs on
-    the atom, and that the detector is part of the same picture. A sharp learner may ask why it is not a check already.
+  note: 'The part about the detector is right, and it leads to the next question: I am made of atoms too, so why
+    does my look settle it? The step still-open takes that up. A few words here could point to it. "Awake and asleep
+    at once" is bolder than the theory, which only keeps a number for each line of the table, but the next sentence
+    puts that right. "A blurred picture" doesn''t say of what. "A blurred cat" would.'
   part: superposition
   verdict: ok
 - seal: 03efbb9db56e
@@ -249,11 +257,12 @@ reading:
     where it cancels "tails".'
   part: square-rule
   verdict: ok
-- seal: 4a74e59d52ff
+- seal: 5e53a0d6fad8
   by: ai
   'on': '2026-12-23'
-  note: True, and only two hours meets the goal. The readouts are enough without the graph. The exercise trains
-    halving more than squaring, but no other idea is nearer.
+  note: Only two hours meets the goal. "If you look then" has lost its hour, because another sentence stands in
+    between. "If you look after that hour" is clearer. The likely slip is an hour and a half. The reply doesn't
+    say why that is too early, but the clock then shows about 65%, and the right answer gives the reason.
   part: waiting
   verdict: ok
 - seal: db31e5f9f8f3
@@ -279,26 +288,28 @@ reading:
     nobody has to open the box for this.
   part: blurred-cat
   verdict: ok
-- seal: 92d322024adf
+- seal: 726fc8fddf5d
   by: ai
   'on': '2026-12-23'
-  note: What is settled and what is open are kept apart, and the text holds all that the sorting needs. "Is there
-    a size limit for superpositions" would be clearer. "Metal specks" may recall the radioactive speck. "Metal particles"
-    would not.
+  note: True, and each question has one right place. The caption counts you among the things made of atoms, so it
+    does not suggest that a person's look is special. Four ideas for better words. The caption could say outright
+    that the theory puts you into the superposition too, just like the detector. In "watched a gas hide them", "them"
+    could also be the molecules. Some will think that decoherence answers why you find one result, so that reply
+    could say that it does not. And "larger things could still have one" is clearer as "a limit could still show
+    up in larger things".
   part: still-open
   verdict: ok
-- seal: ccf3ff6aebf5
+- seal: d79453060677
   by: ai
   'on': '2026-12-23'
-  note: There is only one slip, and the last line is true whatever the third one says. The root may be new after
-    a lesson on powers, but the reply also says it in words. "Choose the line" would suit everybody, also those
-    who don't tap.
   part: find-the-slip
   verdict: ok
-- seal: 498d3e3321c5
+- seal: b197e5a389b0
   by: ai
   'on': '2026-12-23'
-  note: Terms, recap and cards agree with the steps. One outcome is to follow how the chance changes with time,
-    but no card asks for that. One could ask for the chance of "awake" after three hours.
+  note: Words, recap and cards fit the steps, and the numbers are right. The card why-the-cat comes back long after
+    the lesson, when "such a case" and "a blurred picture" no longer point to anything. Its answer could name the
+    cat that is awake and asleep at once. In the meaning of decoherence, "no longer shows in a test" is more exact
+    than "can no longer be seen", because no check ever shows a superposition directly.
   part: lesson
   verdict: ok

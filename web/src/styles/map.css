@@ -1,0 +1,315 @@
+/* --- the map of a subject --- */
+
+.map-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 34px;
+  padding-block: 18px;
+}
+.map-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.map-title h1 {
+  font-size: clamp(1.625rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+}
+.levels {
+  gap: 0;
+}
+.levels .pill {
+  background: none;
+  color: var(--nw-ink-soft);
+}
+.levels .pill[aria-current] {
+  background: var(--nw-ground);
+  color: var(--nw-ink);
+}
+
+.map-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr);
+  grid-template-areas: 'words side' 'map side';
+  grid-template-rows: auto 1fr;
+  column-gap: 44px;
+}
+.map-words {
+  grid-area: words;
+  position: relative;
+  z-index: 1;
+  padding-top: 4px;
+}
+.map-words h2 {
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  font-weight: 650;
+  font-variation-settings: normal;
+  letter-spacing: normal;
+}
+.map-side {
+  grid-area: side;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 40px;
+}
+.map-animal {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 18px;
+}
+.map-animal .animal {
+  flex: none;
+  width: 146px;
+  height: auto;
+  margin-inline: -17px;
+}
+.map-animal p {
+  font-size: 1.125rem;
+  line-height: 1.5625rem;
+}
+.map-animal strong {
+  font-weight: 650;
+}
+.map-animal .link {
+  min-height: 44px;
+  font-size: 1rem;
+}
+.map-card {
+  position: sticky;
+  top: 20px;
+  padding: 28px 28px 22px;
+  border-radius: 30px;
+  background: var(--nw-sky);
+  box-shadow: 0 0 0 1.5px var(--nw-line);
+}
+.map-card h2 {
+  font-size: 1.8125rem;
+  line-height: 2.125rem;
+}
+
+/* what there is to say about one idea */
+.about > .small {
+  margin-top: 6px;
+}
+.about > p:not(.small) {
+  margin: 14px 0 18px;
+}
+.about dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 16px;
+  margin-bottom: 22px;
+  font-size: 1rem;
+  line-height: 1.4375rem;
+}
+.about dt {
+  color: var(--nw-ink-soft);
+}
+.about dd a {
+  color: inherit;
+  text-decoration-color: var(--nw-edge);
+  text-underline-offset: 3px;
+}
+.about .button {
+  display: flex;
+}
+.about .button.bare {
+  margin-top: 4px;
+  min-height: 48px;
+}
+
+/* the suns */
+.map {
+  grid-area: map;
+  position: relative;
+}
+.map .horizon {
+  inset-inline: -60vw;
+  height: 4000px;
+  border-radius: 50% 50% 0 0 / 90px 90px 0 0;
+}
+.map-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--nw-edge);
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+  animation: appear 0.3s;
+}
+.map-sun {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(156px, 32%);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: clamp(0.875rem, 1.5vw, 1.0625rem);
+  line-height: 1.25;
+  font-weight: 500;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.map-label {
+  max-width: 100%;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  text-decoration: underline 3px transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+.map-sun[aria-pressed='true'] .map-label {
+  text-decoration-color: var(--nw-action);
+}
+.map-sun[data-state='later'] .map-label {
+  color: var(--nw-ink-soft);
+}
+.map-ring {
+  width: 46px;
+  height: 46px;
+  margin: 13px;
+  border: 5.5px solid var(--nw-action);
+  border-radius: 50%;
+  background: var(--nw-sky);
+}
+.map-sun[data-state='ready'],
+.map-sun[data-state='ready'] ~ .map-checkpoint[data-state='ready'],
+.map-checkpoint {
+  font-weight: 650;
+}
+.map-checkpoint {
+  width: min(280px, 90%);
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+}
+.map-checkpoint .small {
+  font-size: 0.94em;
+  font-weight: 450;
+}
+.map-horns {
+  color: var(--nw-edge);
+}
+.map-horns circle {
+  fill: var(--nw-ground);
+  stroke: var(--nw-edge);
+  stroke-width: 2.6;
+}
+.map-checkpoint[data-state='ready'] .map-horns,
+.map-checkpoint[data-state='half'] .map-horns {
+  color: var(--nw-blue);
+}
+.map-checkpoint[data-state='ready'] circle,
+.map-checkpoint[data-state='half'] circle {
+  stroke: var(--nw-action);
+}
+.map-checkpoint:is([data-state='known'], [data-state='mastered'], [data-state='sinking']) .map-horns {
+  color: var(--nw-blue);
+}
+.map-checkpoint:is([data-state='known'], [data-state='mastered'], [data-state='sinking']) circle {
+  fill: var(--nw-gold);
+  stroke: var(--nw-gold);
+}
+@media (hover: hover) {
+  .map-sun:hover .map-label {
+    text-decoration-color: var(--nw-edge);
+  }
+}
+
+.map-chapters {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0 44px;
+}
+.map-chapters .chapter-row {
+  padding: 15px 0 13px;
+}
+.map-chapters strong {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.map-chapters [aria-current] strong {
+  font-weight: 680;
+}
+
+/* the story of an animal, in a sheet */
+.story-animal {
+  height: 240px;
+  margin: 4px auto 14px;
+}
+.story-source {
+  margin-top: 12px;
+}
+
+/* a subject without any chapter */
+.nothing-yet > .wrap {
+  min-height: 460px;
+  padding-block: 10px 120px;
+}
+.nothing-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nothing-yet .button {
+  margin-top: 24px;
+}
+
+@media (max-width: 899px) {
+  .map-row {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    grid-template-areas: 'words picture' 'side picture' 'map map';
+    grid-template-rows: auto auto auto;
+    column-gap: 16px;
+  }
+  .map-side {
+    padding: 0;
+  }
+  .map-animal {
+    position: static;
+    padding: 4px 0 6px;
+  }
+  .map-animal p {
+    font-size: 1rem;
+    line-height: 1.4375rem;
+  }
+  .map-animal .animal {
+    position: absolute;
+    left: calc(100% + 16px);
+    bottom: 10px;
+    width: 110px;
+    margin-inline: -13px;
+  }
+  .map-top {
+    padding-block: 4px 10px;
+  }
+  .levels {
+    flex: 0 0 calc(100% + 2 * var(--nw-side));
+    margin-inline: calc(-1 * var(--nw-side));
+    padding-inline: calc(var(--nw-side) - 8px);
+  }
+  .levels .pill {
+    padding-inline: 14px;
+    font-size: 0.9375rem;
+  }
+  .map .horizon {
+    inset-inline: -70px;
+    border-radius: 50% 50% 0 0 / 50px 50px 0 0;
+  }
+  .map-title {
+    gap: 10px;
+  }
+  .map-title .round {
+    margin-left: -14px;
+  }
+  .map-title .sign {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
