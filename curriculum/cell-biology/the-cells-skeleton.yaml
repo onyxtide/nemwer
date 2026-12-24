@@ -3,8 +3,8 @@ id: the-cells-skeleton
 title: Beams, rails and ropes
 question: What holds a cell in shape, when its beams are falling apart all the time?
 summary: >-
-  Three kinds of protein thread, how they are built and taken apart, and what shapes they give a
-  cell.
+  Three kinds of eukaryotic protein thread, how they are built and taken apart, and the bacterial
+  relatives that shape and split simpler cells.
 
 animal:
   model: hagfish
@@ -47,10 +47,10 @@ concepts:
   - id: centrosome
     title: The centrosome
     summary: >-
-      The place from which most microtubules of many animal cells grow. It is copied before the cell
-      divides.
+      The main hub from which most microtubules grow in many animal cells, setting their direction
+      and later anchoring the dividing spindle.
     level: core
-    needs: [microtubule, cell-cycle, mitotic-spindle]
+    needs: [microtubule]
     aliases: [centriole]
     sources: [bergtrom-cell-molecular-biology, tovey-microtubule-nucleation]
   - id: filament-turnover
@@ -58,8 +58,9 @@ concepts:
     summary: >-
       Threads of actin and tubulin are built up and taken apart all the time, driven by the
       splitting of ATP or GTP.
-    level: advanced
+    level: core
     needs: [actin-filament, microtubule]
+    related: [biochemistry/atp]
     aliases: [dynamic-instability, treadmilling]
     sources: [bergtrom-cell-molecular-biology, tovey-microtubule-nucleation]
   - id: actin-network
@@ -71,6 +72,16 @@ concepts:
     needs: [filament-turnover]
     aliases: [arp2-3-complex]
     sources: [chugh-actin-cortex]
+  - id: prokaryotic-cytoskeleton
+    title: The bacterial skeleton
+    summary: >-
+      Many bacteria carry skeleton proteins related to ours: MreB helps to shape rod-like cells,
+      and FtsZ usually forms a ring that pinches dividing cells.
+    level: core
+    needs: [two-kinds-of-cell, actin-filament, microtubule]
+    related: [biology/bacterial-cell]
+    aliases: [ftsz, mreb, bacterial-cytoskeleton]
+    sources: [wang-mreb-bacterial-shape, bergtrom-cell-molecular-biology]
 
 lessons:
   - id: three-kinds-of-thread
@@ -93,6 +104,11 @@ lessons:
     short: Sheets, spikes and belts
     goal: How one protein builds many shapes.
     teaches: [actin-network]
+  - id: a-skeleton-in-bacteria
+    title: A skeleton in bacteria
+    short: A skeleton in bacteria
+    goal: How relatives of actin and tubulin shape bacterial cells and pinch them in two.
+    teaches: [prokaryotic-cytoskeleton]
 
 checkpoint:
   id: the-cells-skeleton-checkpoint

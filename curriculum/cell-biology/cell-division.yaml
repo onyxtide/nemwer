@@ -3,8 +3,8 @@ id: cell-division
 title: One cell becomes two
 question: How does a cell share out its DNA fairly when it divides?
 summary: >-
-  How a cell grows, copies its DNA and splits, and how bacteria do it without a nucleus. The special
-  division behind eggs and sperm, meiosis, is told in genetics.
+  How a cell grows, copies its DNA and splits, how meiosis halves the chromosome set on the
+  spindle, and how bacteria divide. Inheritance is told in genetics.
 
 animal:
   model: potoroo
@@ -42,7 +42,7 @@ concepts:
       A frame of hollow protein fibres, the microtubules, that lines up the chromosomes and pulls
       their copies to opposite sides of the cell.
     level: core
-    needs: [mitosis, cytoskeleton]
+    needs: [mitosis, microtubule, centrosome]
     sources: [bergtrom-cell-molecular-biology, kimball-biology]
   - id: kinetochore
     title: The kinetochore
@@ -50,7 +50,7 @@ concepts:
       The grip that each chromosome copy has on the spindle. It holds on while the fibres in its
       grasp grow and shrink.
     level: core
-    needs: [mitotic-spindle]
+    needs: [mitotic-spindle, filament-turnover]
     sources: [bergtrom-cell-molecular-biology, kimball-biology]
   - id: cytokinesis
     title: Cytokinesis
@@ -58,16 +58,25 @@ concepts:
       Splitting the cell itself: animal cells tighten a ring of protein, while plant cells build a
       new wall from the middle outwards.
     level: core
-    needs: [mitosis]
+    needs: [mitosis, actin-filament]
     sources: [bergtrom-cell-molecular-biology, kimball-biology]
   - id: binary-fission
     title: How bacteria divide
     summary: >-
       Most bacteria copy their DNA, grow longer and build a new wall across the middle, without a
-      spindle.
+      mitotic spindle.
     level: core
-    needs: [two-kinds-of-cell, cell-cycle]
+    needs: [two-kinds-of-cell, cell-cycle, prokaryotic-cytoskeleton, bacterial-envelope]
     sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: meiotic-segregation
+    title: How meiosis halves the set
+    summary: >-
+      In meiosis I, partner chromosomes pair and sister kinetochores face the same pole. Cutting
+      cohesin rings in two steps halves the chromosome set.
+    level: advanced
+    needs: [kinetochore, smc-complexes, genetics/meiosis]
+    aliases: [meiotic-spindle, synaptonemal-complex]
+    sources: [duro-splitting-chromosomes, zickler-meiosis]
 
 lessons:
   - id: a-cell-and-its-copy
@@ -90,6 +99,11 @@ lessons:
     short: How a cell splits
     goal: "Three ways to make two cells out of one: in animals, in plants and in bacteria."
     teaches: [cytokinesis, binary-fission]
+  - id: halving-the-set
+    title: Halving the set
+    short: Halving the set
+    goal: How paired chromosomes, shared kinetochore pull and two-step ring cutting separate partners first and copies second.
+    teaches: [meiotic-segregation]
 
 checkpoint:
   id: cell-division-checkpoint
