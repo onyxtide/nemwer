@@ -32,7 +32,7 @@ In the app they are the menu at the lower edge, on the website the menu at the t
 
 ## The map of a subject
 
-<img src="screens/app/map-idea.webp" alt="A sheet with the idea The cat in the box: what it is about, eight minutes, what it builds on and where it leads" width="200"> <img src="screens/app/lesson.webp" alt="The first step of a lesson: the cat sits in its open box, with a few sentences below" width="200"> <img src="screens/app/lesson-right.webp" alt="A right answer: a golden panel rises from below and gives the reason" width="200"> <img src="screens/app/lesson-not-quite.webp" alt="An answer that was not quite right, with the reason and two buttons, Try again and Move on" width="200">
+<img src="screens/app/map-idea.webp" alt="A sheet with the idea The cat in the box: what it is about, ten minutes, what it builds on and where it leads" width="200"> <img src="screens/app/lesson.webp" alt="The first step of a lesson: the cat sits in its open box, which can be turned, with a few sentences below" width="200"> <img src="screens/app/lesson-right.webp" alt="A right answer: a golden panel rises from below and gives the reason" width="200"> <img src="screens/app/lesson-not-quite.webp" alt="An answer that was not quite right, with the reason and two buttons, Try again and Move on" width="200">
 
 - Four levels: Foundations, Core, Advanced and Expert. Anybody can open any of them.
 - One chapter at a time, with its question as the title, its animal, and a line such as "You know 3 of 8 ideas. Five more and the cat wakes up."
@@ -43,7 +43,7 @@ In the app they are the menu at the lower edge, on the website the menu at the t
 
 ## A lesson
 
-- One step on each screen: a short text, one thing to look at or to move, and at most one question. One button at the lower edge leads on.
+- One step on each screen: a short text, one thing to look at or to move (such as turning the box around), and at most one question. One button at the lower edge leads on.
 - The line at the top shows how far somebody is, with a sun that moves along it. Closing a lesson keeps the place.
 - Small numbers in the text open the source of that fact. Words with a dotted line open their meaning.
 - The bookmark saves the step.

@@ -7,7 +7,7 @@ import bpy
 from nemwer3d import studio, pictures
 from nemwer3d.kit import Kit
 from figures import cat, cat_in_box as B
-OUT=Path(__file__).parent/'pictures'; quick='--quick' in sys.argv; what=sys.argv[1]
+OUT=Path(__file__).resolve().parents[2]/'screens/pages/img'; quick='--quick' in sys.argv; what=sys.argv[1]
 def scene(asleep,lid_at,hide):
     studio.empty_scene(); kit=Kit(None,(),None)
     B.tray(kit); kit.group('box'); B.lid(kit); lid=kit.group('lid',**lid_at)
