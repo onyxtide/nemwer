@@ -1,34 +1,37 @@
 # Handoff: genetics
 
-State on 23 December 2026. Branch `claude/project-thread-fopr9z`, [pull request 7](https://github.com/onyxtide/nemwer/pull/7), a draft that hasn't been merged. Start with [docs/subject-guide.md](../docs/subject-guide.md), which holds the whole way of working.
+State on 24 December 2026. Branch `claude/project-thread-fopr9z`, [pull request 7](https://github.com/onyxtide/nemwer/pull/7), ready for the repository owner to merge. Start with [docs/subject-guide.md](../docs/subject-guide.md), which holds the whole way of working.
 
 ## Done
 
 - **The curriculum map** in `curriculum/genetics/`: 25 units, 188 concepts, 119 lessons and 25 checkpoints, from traits and alleles to genes that cheat. Every unit has an animal with a true story and a source record.
-- **One independent reading of the whole map**, recorded in `curriculum/genetics/review.yaml`. All 25 stories follow from their sources. 20 units passed, 5 parts needed a fix.
-- **Everything the reader found has been changed**, in one go, together with the small remarks that clearly helped:
+- **All 26/26 parts passed independent AI reading** (25 units + `map`), recorded in `curriculum/genetics/review.yaml`. `uv run --no-sync nemwer check genetics --require reviewed` exits `0` with no errors (`59 to think about`: 54 `map/waiting` warnings and 5 `style/long` warnings).
+- **Changes after the earliest reading** (`e0fb7d3`, prior to the swarm rounds below):
   - new concepts `end-joining`, `testing-a-ratio` (chi-squared test), `rna-sequencing` and `genetic-privacy`, the last three with a lesson of their own;
   - genomic imprinting no longer says "always", and names tissues;
   - heritability in the broad and the narrow sense, and the narrow one in the breeder's equation;
-  - the elephant's story no longer claims that large animals don't get cancer more often, because two studies of 2025 found that they do (doi 10.1158/2159-8290.CD-24-0573 and 10.1073/pnas.2422861122).
+  - the elephant's story no longer claims that large animals don't get cancer more often, because two studies of 2025 found that they do (doi `10.1158/2159-8290.CD-24-0573` and `10.1073/pnas.2422861122`).
+- **Independent review rounds and conversation IDs** (audit Finding 11; also posted on PR #7):
+  - **First reader** (`5fc6327`, 23 December 2026): `reader-genetics` (`b6bcababc4184fc0cdd59d27f3b856f3`) — checked the 19 changed/unsealed parts (18 units + `map`); 9 `ok` (including `map`) and 10 `fix` (leaving 16 `ok` and 10 `fix` overall).
+  - **Repair author** (`86a5149`, 23 December 2026): `author-genetics` (`ee5489e429f5d8291cc8ca0e67329e74`) — repaired all 10 `fix` units (`shuffling-the-deck`, `beyond-simple-ratios`, `reading-a-gene`, `errors-and-repairs`, `genes-on-the-move`, `tools-of-genetics`, `selection-and-chance`, `many-genes-one-trait`, `cancer-genetics`, `rewriting-genes`) and 2 source records (`kyrou-gene-drive-doublesex.yaml`, `sutton-chromosome-group-brachystola.yaml`).
+  - **Second reader** (`f0405d2`, 24 December 2026): `reader-genetics-2` (`ed30e12a5b4d30e79e5a007298122515`) — re-read all 10 repaired units; 10/10 `ok` (26/26 `ok` overall).
 
 ## Unfinished or unchecked
 
-- **The changed units haven't been read again.** These 18 and the map as a whole need a new independent reader: shuffling-the-deck, beyond-simple-ratios, inheritance-and-sex, genes-in-families, reading-a-gene, errors-and-repairs, genes-on-the-move, tools-of-genetics, what-your-dna-says, memory-of-cells, selection-and-chance, many-genes-one-trait, whole-genomes, cancer-genetics, rewriting-genes, histories-in-genomes, from-association-to-cause, genes-that-cheat.
-- **The check on pull request 7 is red, and only for that reason.** It runs `nemwer check --require reviewed`. Without `--require reviewed` there is nothing to fix.
-- Eleven summaries are one to five words longer than the 25 that the style asks for. That is a warning, not an error. Shorten them before the new reading, because each change needs another one.
-- 17 concepts, nearly all advanced or expert, have no `sources` yet: base-editing, fine-mapping, expression-qtl, deep-mutational-scanning, omnigenic-model, fluctuation-test, functional-dna, de-novo-gene, driver-mutation, clonal-evolution, mutational-signature, genetic-conflict, transposon-silencing, b-chromosome, programmed-dna-elimination, supergene, sex-chromosome-evolution. The reader found their summaries true. Find a source before writing their lessons. Open reviews that may help are listed below.
-- **No lesson is written.** For unit 1 there are the evidence, a plan for four lessons and the checkpoint, and the five pictures of the first lesson, all in [genetics/unit-1-plan.md](genetics/unit-1-plan.md). Neither plan nor pictures have been checked by anybody else.
-- Five new source records are in `sources/records/`: `lowe-transcriptomics-technologies` and `edge-genetic-privacy-genealogy-uploads` for the map, `abbott-mendel-plant-hybrids`, `yokoyama-tyrosinase-albino-mice` and `goel-abo-blood-group` for unit 1.
+- **17 concepts have empty `sources`** (mostly advanced or expert): `base-editing`, `fine-mapping`, `expression-qtl`, `deep-mutational-scanning`, `omnigenic-model`, `fluctuation-test`, `functional-dna`, `de-novo-gene`, `driver-mutation`, `clonal-evolution`, `mutational-signature`, `genetic-conflict`, `transposon-silencing`, `b-chromosome`, `programmed-dna-elimination`, `supergene`, `sex-chromosome-evolution`. The readers found their summaries true, so per the 24 December 2026 audit they do not block merging PR #7, but sources must be added before writing their lessons. Open reviews that may help are listed below.
+- **5 `style/long` warnings remain** (26–30 words, down from 11 noted in the earlier handoff: `from-association-to-cause.yaml:21`, `genes-that-cheat.yaml:59`, `inheritance-and-sex.yaml:21`, `inheritance-and-sex.yaml:49`, `memory-of-cells.yaml:50`), plus **54 `map/waiting` warnings** for links to concepts in maps not yet merged. Do **not** edit the map now: shortening summaries or applying the audit's plain-language refinements (Finding 6) would invalidate the approved review seals. Apply both when writing the lessons.
+- **Optional human spot-check** (audit Finding 11): `review.yaml` records `by: ai` without individual reader names. Reading 3 random units with `uv run nemwer sheet genetics map --everything` is recommended as a spot-check.
+- **No lesson is written.** For unit 1 there are the evidence, a plan for four lessons and the checkpoint, and the five pictures of the first lesson, all in [genetics/unit-1-plan.md](genetics/unit-1-plan.md). Neither plan nor pictures have been checked by anybody else. **Keep `handoff/genetics/`** — do not delete its files when merging PR #7.
+- Five new source records are in `sources/records/`: `lowe-transcriptomics-technologies` and `edge-genetic-privacy-genealogy-uploads` for the map, `abbott-mendel-plant-hybrids`, `yokoyama-tyrosinase-albino-mice` and `goel-abo-blood-group` for unit 1 (plus updates to `kyrou-gene-drive-doublesex` and `sutton-chromosome-group-brachystola` in `86a5149`).
 
 ## Next steps, in order
 
-1. Shorten the long summaries, if you want to change anything in the map at all.
-2. `uv run nemwer sheet genetics map > build/sheets/genetics/map.md`, and give it to a fresh agent with the brief from the guide. It asks only for the parts that changed. Record the answer with `uv run nemwer record genetics build/sheets/genetics/map.yaml --by ai`. Repeat until `uv run nemwer check genetics --require reviewed` passes.
-3. Fetch main and look for animals or ids that clash with maps merged meanwhile. Then mark pull request 7 ready. The owner of the repository merges.
-4. Write unit 1 after the plan, in a pull request of its own. Take `handoff/` out of the branch when it has served its purpose.
+1. The owner reviews and merges PR #7 (optionally spot-checking 3 random units via `uv run nemwer sheet genetics map --everything`). Leave `curriculum/genetics/` untouched until merge so all 26 review seals stay valid, and **keep `handoff/genetics/`** (it holds the unit 1 plan and pictures).
+2. After merging PR #7, run `python3 sources/build.py` on `main` to regenerate the source catalogue pages.
+3. Add sources for the 17 concepts with empty `sources` before writing their lessons (see the open CC BY reviews below).
+4. Write unit 1 after [genetics/unit-1-plan.md](genetics/unit-1-plan.md), in a pull request of its own. Apply the plain-language refinements and resolve the 5 `style/long` wording lengths when writing lessons.
 5. Give each lesson three independent readers (questions, sources, reading), and check every reference.
-6. Go on unit by unit, in the order of `map.yaml`. The lessons of unit 1 can serve as the standard for the rest.
+6. Go on unit by unit, in the order of `map.yaml`. The lessons of unit 1 can serve as the standard for the rest. Take `handoff/genetics/` out only after it has served its purpose.
 
 ## Agreements with other subjects
 
