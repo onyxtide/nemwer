@@ -1,7 +1,8 @@
 // node look.js out.png scale W H file[?props] [click selectors…]   -> picture + errors + overflow report
 const {chromium}=require('playwright'),fs=require('fs');
 const path=require('path'),D=__dirname,PAGES=path.join(D,'../../screens/pages');
-(async()=>{const jobs=JSON.parse(fs.readFileSync(process.argv[2]));const b=await chromium.launch();
+const BPATH=[process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,'/opt/pw-browsers/chromium',chromium.executablePath(),'/usr/bin/google-chrome','/usr/bin/chromium'].find(x=>x&&fs.existsSync(x));
+(async()=>{const jobs=JSON.parse(fs.readFileSync(process.argv[2]));const b=await chromium.launch(BPATH&&BPATH!==chromium.executablePath()?{executablePath:BPATH}:{});
  await Promise.all(jobs.map(async j=>{const c=await b.newContext({viewport:{width:j.w,height:j.h},deviceScaleFactor:j.s||1,colorScheme:'light',reducedMotion:j.motion?'no-preference':'reduce'});const p=await c.newPage();const E=[];
  p.on('console',m=>m.type()==='error'&&E.push(m.text().slice(0,200)));p.on('pageerror',e=>E.push('ERR '+(e.stack||e).toString().slice(0,400)));
  await p.route('**/*',r=>{const u=new URL(r.request().url());if(!fs.existsSync(D+'/fonts/css.css')&&/^fonts\./.test(u.host))return r.continue();if(u.host==='fonts.googleapis.com')return r.fulfill({contentType:'text/css',body:fs.readFileSync(D+'/fonts/css.css'),headers:{'access-control-allow-origin':'*'}});

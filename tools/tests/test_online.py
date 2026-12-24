@@ -87,7 +87,15 @@ def test_a_doi_of_another_paper(ask):
 
 @pytest.mark.parametrize(
     "title",
-    ["Falling From Bridges", "Falling from <i>bridges</i>", "Falling from bridges: a study in three parts", "Falling from bridges."],
+    [
+        "Falling From Bridges",
+        "Falling from <i>bridges</i>",
+        "Falling from bridges: a study in three parts",
+        "Falling from bridges.",
+        "A dynamic survey of falling from bridges",
+        "SECTION OF MECHANICS: FALLING FROM BRIDGES",
+        "Caer desde puentes / Falling from bridges",
+    ],
 )
 def test_small_differences_in_a_title_do_not_count(ask, title):
     assert ask(Registry(crossref=(200, {"message": {**GOOD, "title": [title]}}))) == []
@@ -95,6 +103,11 @@ def test_small_differences_in_a_title_do_not_count(ask, title):
 
 def test_a_subtitle_of_our_own_does_not_count_either(ask):
     assert ask(Registry(), title="Falling from bridges: a study in three parts") == []
+
+
+def test_a_short_title_must_stand_as_whole_words(ask):
+    other = {**GOOD, "title": ["Earthquakes in history"]}
+    assert said(ask(Registry(crossref=(200, {"message": other})), title="Art")) == [("error", "source/another-paper")]
 
 
 def test_another_first_author_or_year(ask):

@@ -20,7 +20,7 @@ The look of Nemwer: the logo, the app for Android, and the website.
 | [`3d/`](3d/) | The recipe for the 3D figures: scripts that build them, take their pictures and write light files for phones |
 | [`screens/`](screens/) | Pictures of all screens |
 | [`screens/pages/`](screens/pages/) | The screens themselves, as pages that work in any browser. Download the repository and open `index.html` there |
-| [`source/`](source/) | The scripts that write these pages, an unfinished change of the lesson screens, and older work on the figures |
+| [`source/`](source/) | The scripts that write these pages, and older work on the figures |
 | [`logo/`](logo/) | The logo and the app icons |
 
 ## Logo
