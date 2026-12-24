@@ -2,7 +2,7 @@ format: unit/1
 id: signal-or-chance
 title: Signal or chance?
 question: Did the storm choose which sparrows lived?
-summary: How to plan a study so that its answer means something, and how to tell a real effect from luck.
+summary: How to plan a biological study, avoid hidden non-independence, judge effect size and sample size, and weigh real effects against chance.
 
 animal:
   model: house-sparrow
@@ -17,7 +17,7 @@ animal:
 concepts:
   - id: experimental-design
     title: Experimental design
-    summary: Chance decides who gets which treatment, and several get each. So only the treatment can explain a clear difference.
+    summary: Assign treatments at random across several independent replicates. That reduces bias and confounding, though chance variation can still produce differences.
     level: core
     needs: [fair-comparison, blinding]
     related: [mathematics/randomised-experiments, mathematics/confounding]
@@ -25,25 +25,24 @@ concepts:
 
   - id: pseudoreplication
     title: Pseudoreplication
-    summary: Ten fish from one tank are not ten tanks. Whoever counts them as ten takes chance for a discovery.
+    summary: Ten fish from one tank are not ten independent replicates. Counting them as ten mistakes shared tank effects for independent evidence.
     level: core
     needs: [experimental-design]
     sources: [fieberg-statistics-ecologists]
 
   - id: effect-size
     title: Effect size
-    summary: Ask not only whether there is a difference, but how big it is and how surely you know that.
+    summary: How large a difference or relationship is in biological terms, distinct from whether a statistical test flags it as unlikely by chance.
     level: core
-    needs: [experimental-design]
-    related: [mathematics/confidence-intervals]
+    needs: [experimental-design, mathematics/hypothesis-tests, mathematics/confidence-intervals]
     sources: [reid-statistics-life-sciences, openintro-modern-statistics]
 
   - id: sample-size
     title: Sample size
-    summary: The smaller the effect and the more the individuals differ, the more of them you must measure to see it.
+    summary: The smaller the effect and the greater the individual variation, the more independent replicates you need to detect it reliably above chance.
     level: core
     needs: [effect-size, variation]
-    related: [mathematics/statistical-power, mathematics/hypothesis-tests]
+    related: [mathematics/statistical-power]
     sources: [reid-statistics-life-sciences]
 
   - id: natural-experiment
@@ -66,13 +65,13 @@ lessons:
   - id: planning-a-fair-test
     title: Planning a fair test
     short: Planning a fair test
-    goal: Plan a study in which nothing but the treatment can explain the difference.
+    goal: Design a study that avoids confounding and pseudoreplication, so treatment effects can be judged fairly.
     teaches: [experimental-design, pseudoreplication]
 
   - id: how-big-how-sure
     title: How big, how sure?
     short: How big, how sure?
-    goal: Say how large an effect is, and how many you must measure to see it.
+    goal: Measure how large a biological effect is, and judge how many replicates you need to detect it reliably.
     teaches: [effect-size, sample-size]
 
   - id: when-you-cannot-experiment
