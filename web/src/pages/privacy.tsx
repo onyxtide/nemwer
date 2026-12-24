@@ -1,5 +1,5 @@
 /** Privacy: nothing leaves your browser, no account, no cookies, no analytics. */
-import { IN_APP, REPOSITORY } from '../app/site';
+import { CONTACT, IN_APP, REPOSITORY } from '../app/site';
 import { Icon } from '../parts/icon';
 
 export const frame = 'site';
@@ -56,19 +56,21 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        {!IN_APP && (
-          <section class="line info-section">
-            <h2 class="title">Questions</h2>
-            <p>
-              If you have a question about privacy on Nemwer, you can open an issue in the public repository.
-            </p>
+        <section class="line info-section">
+          <h2 class="title">Questions</h2>
+          <p>
+            If you have a question about privacy on Nemwer, write to{' '}
+            <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+            {!IN_APP && ' or open an issue in the public repository'}.
+          </p>
+          {!IN_APP && (
             <p>
               <a class="link" href={`${REPOSITORY}/issues/new`} target="_blank" rel="noopener">
                 Open an issue on GitHub <Icon name="open-outside" size={20} />
               </a>
             </p>
-          </section>
-        )}
+          )}
+        </section>
       </div>
     </>
   );

@@ -1,8 +1,8 @@
 """Shared pieces of the Nemwer screens. var(--name) becomes a plain colour when a screen is written, so every screen stays editable by hand."""
 import re, json, os, html, signs as SG
 from signs import T
-L=dict(sky='#E3EEFA',sky2='#D3E3F5',ground='#FFFFFF',ink='#0B1730',soft='#4A5872',line='#C3D0E0',edge='#6B7F9C',action='#1D5FB0',onaction='#FFFFFF',blue='#2F7FD6',gold='#E0A02C',sun='#E9B44C',onsun='#0B1730',ember='#B5402A',emberf='#C2452D',leaf='#0F8A73',violet='#7656C9',panel='#FFFFFF',emberwash='#F9E4DF',goldwash='#FBEFD6',scrim='rgba(11,23,48,.35)')
-D=dict(sky='#14264A',sky2='#1C3260',ground='#0B1730',ink='#F3EBDD',soft='#A9B6CC',line='#2F4470',edge='#7F93B5',action='#7DB4F0',onaction='#0B1730',blue='#4F9AE8',gold='#E9B44C',sun='#E9B44C',onsun='#0B1730',ember='#F08A6C',emberf='#E0664C',leaf='#2BA58C',violet='#9C80E6',panel='#14264A',emberwash='#3A2230',goldwash='#3A3320',scrim='rgba(4,9,20,.6)')
+L=dict(sky='#E3EEFA',sky2='#D3E3F5',ground='#FFFFFF',ink='#0B1730',soft='#4A5872',line='#C3D0E0',edge='#6B7F9C',action='#1D5FB0',onaction='#FFFFFF',blue='#2F7FD6',gold='#E0A02C',sun='#E9B44C',onsun='#0B1730',ember='#B5402A',emberf='#C2452D',leaf='#0F8A73',violet='#7656C9',white='#FFFFFF',panel='#FFFFFF',emberwash='#F9E4DF',goldwash='#FBEFD6',scrim='rgba(11,23,48,.35)')
+D=dict(sky='#14264A',sky2='#1C3260',ground='#0B1730',ink='#F3EBDD',soft='#A9B6CC',line='#2F4470',edge='#7F93B5',action='#7DB4F0',onaction='#0B1730',blue='#4F9AE8',gold='#E9B44C',sun='#E9B44C',onsun='#0B1730',ember='#F08A6C',emberf='#E0664C',leaf='#2BA58C',violet='#9C80E6',white='#F7F3EA',panel='#14264A',emberwash='#3A2230',goldwash='#3A3320',scrim='rgba(4,9,20,.6)')
 LOOKS=((D,''),(L,'Day'))   # Nemwer opens dark; the same page by day ends in Day
 FONT="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,wght@0..100,100..900&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap"
 L['goldline']='#A8741A'; D['goldline']=D['gold']   # on white and on light sky, gold alone is too pale to see for everyone
