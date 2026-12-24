@@ -21,7 +21,7 @@ So a page of the website that the app opens needs a version without the link to 
 
 ## Before the page goes live
 
-- [ ] The two addresses of Ko-fi and PayPal are still missing.
+- [x] The two addresses of Ko-fi and PayPal are in place (plain links only, no scripts or tracking pixels).
 - [ ] The lines about where the money goes, and that Nemwer is not a registered charity, are drafts. The owner has to confirm them.
 - [ ] The prices on the page are from 23 December 2026. Firebase, which hosts the website, sends out 10 GB a month for free and then asks for [0.15 US dollars per GB](https://firebase.google.com/docs/hosting/usage-quotas-pricing). Google Play asks for [25 US dollars once](https://support.google.com/googleplay/android-developer/answer/6112435).
 - [ ] The page counts 2 MB for a lesson with its 3D figure, so a gigabyte is about 500 lessons and 5 dollars carry about 16,700. The example lesson has 1.3 MB. Measure again when there are more lessons.
