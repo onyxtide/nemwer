@@ -28,7 +28,7 @@ Both `nemwer online` false alarms were repaired in PR #31 (`f6f253b`) and harden
 **Small things:**
 
 - `--nw-white` is now in `design/tokens/nemwer.css` (PR #35).
-- Ideas for the cat lesson, for when it changes anyway. In the step `still-open` the still picture shows the cat awake, while the caption says that an atom decayed. In the same step, "watched a gas hide them" can be read as if the gas hid the molecules. In `spinning-coin`, "something that no coin can do" is plainer than "something that a coin with a secret side can't do". The card `why-the-cat` is hard to understand weeks later without the lesson.
+- The ideas noted here for the cat lesson (the picture and "hide them" in `still-open`, the coin sentence and the card `why-the-cat`) are done; see [cat-lesson-sources.md](cat-lesson-sources.md).
 
 ## Run the checks and the build
 
