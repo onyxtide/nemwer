@@ -1,7 +1,7 @@
 format: unit/1
 id: evolution-on-a-tree
 title: Evolution on a tree
-question: Would evolution find the same lizards twice?
+question: When related species share a trait, how can we tell independent evolution from shared ancestry?
 summary: Related species are not independent witnesses. How to compare them fairly, and how to read speeds and ancestors from a tree.
 
 animal:
@@ -24,15 +24,15 @@ concepts:
 
   - id: independent-contrasts
     title: Independent contrasts
-    summary: Compare neighbours on the tree instead of species. Each such difference arose by itself, so it may be counted once.
+    summary: Compare sister species and sister nodes across the tree, scaling each difference by branch lengths under Brownian motion to get independent points.
     level: advanced
-    needs: [phylogenetic-non-independence]
+    needs: [phylogenetic-non-independence, brownian-trait-evolution]
     related: [mathematics/linear-regression]
     sources: [harmon-phylogenetic-comparative-methods]
 
   - id: brownian-trait-evolution
     title: Evolution as a random walk
-    summary: The plainest model lets a trait wander up and down by chance. The longer two species are apart, the more they differ.
+    summary: In the simplest model, traits wander randomly along branches. On average, the longer two species are apart, the more they tend to differ.
     level: advanced
     needs: [phylogenetic-non-independence]
     related: [mathematics/random-walks, genetics/genetic-drift]
@@ -65,14 +65,14 @@ lessons:
   - id: ten-finches-or-one
     title: Ten finches or one?
     short: Ten finches or one?
-    goal: Count how often a trait really evolved, instead of how many species have it.
-    teaches: [phylogenetic-non-independence, independent-contrasts]
+    goal: See why related species are not independent data points, and model how traits wander along a tree.
+    teaches: [phylogenetic-non-independence, brownian-trait-evolution]
 
   - id: ancestors-by-numbers
-    title: Ancestors by numbers
-    short: Ancestors by numbers
-    goal: Estimate what an ancestor was like, and how unsure the estimate is.
-    teaches: [brownian-trait-evolution, ancestral-state-reconstruction]
+    title: Contrasts and ancestors
+    short: Contrasts and ancestors
+    goal: Compare sister branches fairly using independent contrasts, and estimate ancestral traits with their uncertainty.
+    teaches: [independent-contrasts, ancestral-state-reconstruction]
 
   - id: fast-and-slow
     title: Fast and slow
