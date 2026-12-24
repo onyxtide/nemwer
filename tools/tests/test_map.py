@@ -139,6 +139,14 @@ def test_a_source_of_a_concept_must_exist(small):
     assert rules(small) == ["source/unknown"]
 
 
+def test_a_concept_without_a_source_warns(small):
+    small.unit["concepts"][0]["sources"] = []
+    assert rules(small) == []
+    found = problems(small, "warning")
+    assert [p.rule for p in found] == ["map/no-source"]
+    assert "speed" in found[0].message
+
+
 def test_a_unit_that_is_not_listed_and_a_listed_unit_without_a_file(small):
     small.save()
     write_yaml(small.root / "curriculum" / "physics" / "lost.yaml", {**small.unit, "id": "lost"})

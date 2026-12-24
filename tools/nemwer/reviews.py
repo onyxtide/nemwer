@@ -269,10 +269,31 @@ def check_reviews(repo: Repo, ref: str, file: File, lesson: schema.Lesson) -> It
             message = f"{_ASKS[kind]}: {', '.join(waiting)}. Run `nemwer sheet {ref} {kind}`."
             yield file.problem((), f"review/{kind}", message, TODO)
     subject = repo.subjects.get(ref.split("/")[0])
-    if subject and subject.expert_review:
+    from .checks.licence import adapted_sources
+
+    person_sources = sorted(
+        {
+            name
+            for name in ({item.source for item in lesson.evidence} | {name for name, _ in adapted_sources(lesson)})
+            if (source := repo.source(name)) is not None and source.person_check
+        }
+    )
+    needed = bool(subject and subject.expert_review)
+    if needed or person_sources:
         now = lesson_seal(repo, ref)
         if not any(entry.seal == now for entry in _review(repo, ref).expert):
-            message = f"A person who is qualified in {subject.title.lower()} has to read this lesson before it is published."
+            if needed and person_sources:
+                message = (
+                    f"A person who is qualified in {subject.title.lower()} has to read this lesson before it is published "
+                    f"(also required by {', '.join(person_sources)})."
+                )
+            elif needed:
+                message = f"A person who is qualified in {subject.title.lower()} has to read this lesson before it is published."
+            else:
+                message = (
+                    f"A person has to check this lesson for accuracy before it is published, "
+                    f"because it uses {', '.join(person_sources)}."
+                )
             yield file.problem((), "review/expert", message, TODO)
 
 

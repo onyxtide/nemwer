@@ -348,9 +348,22 @@ def _online(repo: Repo, args: argparse.Namespace) -> int:
             return 0
     found = online.check_sources(repo, refs, everything=args.all, records=records)
     _show(found)
-    if found and not found.answered:
+    if found.dois_total > 0 and found.dois_checked == 0:
+        raise Stop(
+            f"None of the {found.dois_total} DOIs could be checked, because no registry answered them. "
+            "GitHub runs this check on every pull request."
+        )
+    if found.dois_total == 0 and found and not found.answered:
         raise Stop("Nothing could be checked, because no registry can be reached from here. GitHub runs this check on every pull request.")
-    print("Every source is there and none has been retracted." if not found else f"{len(found)} to look at")
+    unchecked = (
+        f" ({found.dois_unchecked} of {found.dois_total} DOIs were not checked.)"
+        if found.dois_unchecked > 0
+        else ""
+    )
+    if not found:
+        print(f"Every source is there and none has been retracted.{unchecked}")
+    else:
+        print(f"{len(found)} to look at{unchecked}")
     return 1 if any(problem.level == ERROR for problem in found) else 0
 
 
