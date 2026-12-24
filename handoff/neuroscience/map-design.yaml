@@ -1,0 +1,914 @@
+# The neuroscience map as it was designed on 23 December 2026: 44 units in course order.
+# This is not the format of docs/format.md. The names, summaries, goals and stories are still to be written.
+#
+# level     holds for every concept of the unit, except those listed under `levels`
+# title     only where it differs from the id written as words ("nerve-cells" becomes "Nerve cells")
+# concepts  id: [what it needs], either an id of this subject or another-subject/id
+# related   id: [ideas of other subjects that it touches]
+# notes     what the concept should say, or be careful about
+# lessons   id: [concepts it teaches], in order. Every unit also ends with the checkpoint `<unit>-checkpoint`
+
+- unit: nerve-cells
+  level: foundations
+  question: What is your brain made of?
+  animal: giraffe
+  concepts:
+    nervous-system: []
+    neuron: [nervous-system]
+    neuron-doctrine: [neuron]
+    glia: [neuron]
+    kinds-of-neurons: [neuron]
+    reflex-arc: [kinds-of-neurons]
+  related:
+    neuron: [cell-biology/cell]
+  notes:
+    neuron-doctrine: Cajal against Golgi
+    glia: about as many as neurons, not ten times as many
+    kinds-of-neurons: sensory neurons, motor neurons and interneurons
+  lessons:
+    meet-a-nerve-cell: [nervous-system, neuron]
+    one-net-or-many-cells: [neuron-doctrine]
+    the-brains-other-cells: [glia]
+    faster-than-thought: [kinds-of-neurons, reflex-arc]
+
+- unit: nerve-impulses
+  level: foundations
+  question: How does a message run along a nerve?
+  animal: squid
+  concepts:
+    resting-potential: [neuron]
+    action-potential: [resting-potential]
+    threshold: [action-potential]
+    refractory-period: [action-potential]
+    rate-code: [threshold]
+    myelin: [action-potential, glia]
+  related:
+    resting-potential: [cell-biology/membrane-potential, biophysics/nernst-potential, physics/voltage]
+    action-potential: [biophysics/hodgkin-huxley-model]
+  lessons:
+    a-battery-in-every-cell: [resting-potential]
+    all-or-nothing: [action-potential, threshold]
+    how-a-nerve-says-louder: [refractory-period, rate-code]
+    jumping-from-gap-to-gap: [myelin]
+
+- unit: across-the-gap
+  level: foundations
+  question: How does one nerve cell reach the next?
+  animal: crayfish
+  concepts:
+    synapse: [action-potential]
+    neurotransmitter: [synapse]
+    neurotransmitter-receptor: [neurotransmitter]
+    excitation-and-inhibition: [neurotransmitter-receptor, threshold]
+    synaptic-integration: [excitation-and-inhibition]
+    clearing-transmitters: [neurotransmitter]
+    electrical-synapse: [synapse]
+  related:
+    neurotransmitter: [biophysics/diffusion, cell-biology/exocytosis]
+  notes:
+    excitation-and-inhibition: names glutamate and GABA, which are also its aliases
+  lessons:
+    soup-or-sparks: [synapse, neurotransmitter]
+    the-right-lock: [neurotransmitter-receptor]
+    a-vote-in-every-cell: [excitation-and-inhibition, synaptic-integration]
+    clearing-the-gap: [clearing-transmitters]
+    when-cells-hold-hands: [electrical-synapse]
+
+- unit: tour-of-the-brain
+  level: foundations
+  question: Which part does what?
+  animal: manatee
+  concepts:
+    brainstem: [nervous-system]
+    cerebellum: [neuron]
+    cerebral-cortex: [neuron]
+    cortical-folding: [cerebral-cortex]
+    thalamus: [cerebral-cortex]
+    localisation-of-function: [cerebral-cortex]
+    two-hemispheres: [cerebral-cortex]
+  notes:
+    cerebellum: holds most of the brain's neurons
+    two-hemispheres: there are no "left-brained" and "right-brained" people
+  lessons:
+    from-the-bottom-up: [brainstem, cerebellum]
+    a-crumpled-sheet: [cerebral-cortex, cortical-folding]
+    through-the-middle: [thalamus]
+    does-every-job-have-a-place: [localisation-of-function, two-hemispheres]
+
+- unit: how-senses-work
+  level: foundations
+  question: How does the world get into your head?
+  animal: star-nosed-mole
+  concepts:
+    sensory-transduction: [neuron, action-potential]
+    labelled-lines: [sensory-transduction]
+    sensory-adaptation: [sensory-transduction, rate-code]
+    receptive-field: [sensory-transduction]
+    sensory-maps: [receptive-field, cerebral-cortex]
+    webers-law: [sensory-transduction]
+    perception: [sensory-transduction]
+  notes:
+    sensory-adaptation: biophysics has a concept with the same id, so give this one another title, such as "Getting used to things"
+  lessons:
+    one-language-for-all-senses: [sensory-transduction, labelled-lines]
+    why-you-dont-feel-your-socks: [sensory-adaptation]
+    the-map-of-you: [receptive-field, sensory-maps]
+    how-small-a-difference: [webers-law]
+    the-best-guess: [perception]
+
+- unit: how-you-move
+  level: foundations
+  question: How does a wish become a step?
+  animal: lamprey
+  concepts:
+    neuromuscular-junction: [neurotransmitter, kinds-of-neurons]
+    motor-unit: [neuromuscular-junction, rate-code]
+    proprioception: [sensory-transduction]
+    stretch-reflex: [reflex-arc, proprioception, motor-unit]
+    central-pattern-generator: [excitation-and-inhibition, motor-unit]
+  levels:
+    central-pattern-generator: core
+  related:
+    neuromuscular-junction: [biophysics/muscle-contraction]
+  lessons:
+    where-nerve-meets-muscle: [neuromuscular-junction]
+    a-gentle-touch-a-firm-grip: [motor-unit]
+    eyes-closed-finger-on-nose: [proprioception, stretch-reflex]
+    a-rhythm-without-a-conductor: [central-pattern-generator]
+
+- unit: asleep
+  level: foundations
+  question: Why do you spend a third of your life asleep?
+  animal: frigatebird
+  concepts:
+    sleep-stages: [nervous-system]
+    dreaming: [sleep-stages]
+    circadian-rhythm: [nervous-system]
+    sleep-pressure: [nervous-system]
+    why-we-sleep: [sleep-stages]
+  lessons:
+    a-night-in-waves: [sleep-stages, dreaming]
+    two-reasons-to-feel-sleepy: [circadian-rhythm, sleep-pressure]
+    what-sleep-is-good-for: [why-we-sleep]
+
+- unit: learning-and-remembering
+  level: foundations
+  question: How does yesterday stay with you?
+  animal: scrub-jay
+  concepts:
+    kinds-of-memory: [nervous-system]
+    short-and-long-term-memory: [kinds-of-memory]
+    hippocampus: [kinds-of-memory, localisation-of-function]
+    habituation: [reflex-arc]
+    conditioning: []
+    synaptic-plasticity: [synapse]
+    reconstructive-memory: [kinds-of-memory]
+  notes:
+    hippocampus: through the patient H.M.
+  lessons:
+    ways-to-remember: [kinds-of-memory, short-and-long-term-memory]
+    the-man-who-lived-in-the-present: [hippocampus]
+    learning-without-noticing: [habituation, conditioning]
+    where-a-memory-lives: [synaptic-plasticity]
+    remembering-is-rebuilding: [reconstructive-memory]
+
+- unit: touch-and-pain
+  level: core
+  question: Why does a stubbed toe hurt twice?
+  animal: naked-mole-rat
+  concepts:
+    touch-receptors: [sensory-transduction, receptive-field]
+    somatosensory-cortex: [sensory-maps, touch-receptors]
+    temperature-sense: [sensory-transduction]
+    nociceptor: [temperature-sense, myelin]
+    pain-sensitisation: [nociceptor]
+    pain-modulation: [nociceptor, excitation-and-inhibition]
+    phantom-limb: [somatosensory-cortex, pain-modulation]
+  related:
+    temperature-sense: [biophysics/ion-channels]
+  lessons:
+    four-sensors-in-a-fingertip: [touch-receptors, somatosensory-cortex]
+    why-chilli-feels-hot: [temperature-sense]
+    the-pain-that-comes-twice: [nociceptor, pain-sensitisation]
+    turning-pain-up-and-down: [pain-modulation, phantom-limb]
+
+- unit: the-eye
+  level: core
+  question: What does your eye tell your brain?
+  animal: horseshoe-crab
+  concepts:
+    fovea: [receptive-field]
+    photoreceptors: [sensory-transduction]
+    phototransduction: [photoreceptors, resting-potential]
+    dark-adaptation: [phototransduction]
+    retinal-circuit: [photoreceptors, excitation-and-inhibition]
+    lateral-inhibition: [retinal-circuit]
+    centre-surround: [lateral-inhibition, receptive-field]
+    colour-vision: [photoreceptors]
+  related:
+    fovea: [biophysics/eye-as-a-camera]
+    phototransduction: [biophysics/single-photon-vision]
+  lessons:
+    a-sharp-spot-in-a-blur: [fovea, photoreceptors]
+    light-turns-cells-off: [phototransduction, dark-adaptation]
+    how-the-eye-finds-edges: [retinal-circuit, lateral-inhibition, centre-surround]
+    three-cones-a-million-colours: [colour-vision]
+
+- unit: seeing-with-the-brain
+  level: core
+  question: How does your brain know a face from a toaster?
+  animal: macaque
+  concepts:
+    visual-pathway: [retinal-circuit, thalamus, two-hemispheres]
+    primary-visual-cortex: [visual-pathway, centre-surround]
+    depth-perception: [primary-visual-cortex]
+    motion-perception: [primary-visual-cortex]
+    two-visual-streams: [primary-visual-cortex]
+    object-recognition: [two-visual-streams]
+    face-patches: [object-recognition, localisation-of-function]
+  lessons:
+    left-is-right: [visual-pathway]
+    cells-that-like-lines: [primary-visual-cortex]
+    why-the-world-has-depth: [depth-perception, motion-perception]
+    what-and-where: [two-visual-streams]
+    a-patch-for-faces: [object-recognition, face-patches]
+
+- unit: hearing-and-balance
+  level: core
+  question: How can you hear where a sound comes from?
+  animal: barn-owl
+  concepts:
+    hair-cells: [sensory-transduction]
+    hearing-loss: [hair-cells]
+    cochlea: [hair-cells]
+    tonotopy: [cochlea, sensory-maps]
+    sound-localisation: [cochlea, excitation-and-inhibition]
+    vestibular-system: [hair-cells]
+    vestibulo-ocular-reflex: [vestibular-system, reflex-arc]
+  related:
+    hair-cells: [biophysics/hair-cell-gating]
+    cochlea: [biophysics/place-map, physics/frequency]
+  lessons:
+    bristles-that-hear: [hair-cells, hearing-loss]
+    a-piano-rolled-up: [cochlea, tonotopy]
+    where-is-that-sound: [sound-localisation]
+    the-sense-of-balance: [vestibular-system, vestibulo-ocular-reflex]
+
+- unit: smell-and-taste
+  level: core
+  question: Why does food taste of nothing when you have a cold?
+  animal: catfish
+  concepts:
+    olfactory-receptors: [sensory-transduction, neurotransmitter-receptor]
+    combinatorial-code: [olfactory-receptors]
+    olfactory-bulb: [olfactory-receptors]
+    taste-receptors: [sensory-transduction, labelled-lines]
+    flavour: [taste-receptors, combinatorial-code]
+  related:
+    olfactory-receptors: [cell-biology/g-protein-coupled-receptor]
+  lessons:
+    letters-of-a-smell: [olfactory-receptors, combinatorial-code]
+    the-short-way-into-the-brain: [olfactory-bulb]
+    the-tongue-map-that-never-was: [taste-receptors]
+    why-a-cold-steals-your-dinner: [flavour]
+
+- unit: brain-in-charge-of-movement
+  level: core
+  question: How do you catch a ball without thinking?
+  animal: elephantnose-fish
+  concepts:
+    motor-cortex: [motor-unit, sensory-maps]
+    movement-planning: [motor-cortex]
+    posture: [brainstem, motor-unit]
+    basal-ganglia: [motor-cortex, excitation-and-inhibition]
+    cerebellar-learning: [cerebellum, synaptic-plasticity]
+    efference-copy: [motor-cortex]
+    eye-movements: [efference-copy, fovea]
+  lessons:
+    orders-from-the-top: [motor-cortex, movement-planning]
+    steady-before-you-reach: [posture]
+    choosing-one-move: [basal-ganglia]
+    practice-makes-smooth: [cerebellar-learning]
+    why-you-cant-tickle-yourself: [efference-copy, eye-movements]
+
+- unit: brain-and-body
+  level: core
+  question: How does your brain keep you alive without asking you?
+  animal: fat-tailed-dwarf-lemur
+  concepts:
+    autonomic-nervous-system: [nervous-system, brainstem]
+    hypothalamus: [brainstem, biology/homeostasis]
+    body-thermostat: [hypothalamus]
+    hunger-and-thirst: [hypothalamus]
+    pituitary-gland: [hypothalamus]
+    enteric-nervous-system: [autonomic-nervous-system]
+  related:
+    body-thermostat: [biology/body-temperature]
+  lessons:
+    ready-for-action-ready-for-rest: [autonomic-nervous-system]
+    the-thermostat-in-your-head: [hypothalamus, body-thermostat]
+    when-enough-is-enough: [hunger-and-thirst]
+    a-gland-that-takes-orders: [pituitary-gland]
+    the-brain-in-your-belly: [enteric-nervous-system]
+
+- unit: fear-and-stress
+  level: core
+  question: What happens in you when you are afraid?
+  animal: marine-iguana
+  concepts:
+    stress-response: [autonomic-nervous-system, pituitary-gland]
+    stress-feedback: [stress-response]
+    amygdala: [conditioning, stress-response]
+    fear-learning: [amygdala]
+    theories-of-emotion: [stress-response, perception]
+    emotion-regulation: [amygdala]
+    chronic-stress: [stress-feedback]
+  related:
+    stress-feedback: [biology/negative-feedback]
+  lessons:
+    the-alarm-goes-off: [stress-response, stress-feedback]
+    how-fear-is-learnt: [amygdala, fear-learning]
+    where-feelings-come-from: [theories-of-emotion, emotion-regulation]
+    when-the-alarm-never-stops: [chronic-stress]
+
+- unit: neuromodulators
+  title: Messengers that set the mood
+  level: core
+  question: How can a few cells change the whole brain?
+  animal: desert-locust
+  concepts:
+    neuromodulation: [neurotransmitter-receptor, excitation-and-inhibition]
+    neuropeptides: [neuromodulation]
+    dopamine-system: [neuromodulation, basal-ganglia]
+    serotonin-system: [neuromodulation, brainstem]
+    noradrenaline-and-arousal: [neuromodulation, brainstem]
+    acetylcholine-in-the-brain: [neuromodulation]
+  lessons:
+    same-messenger-other-effect: [neuromodulation, neuropeptides]
+    more-than-a-pleasure-chemical: [dopamine-system, serotonin-system]
+    wide-awake: [noradrenaline-and-arousal, acetylcholine-in-the-brain]
+
+- unit: reward-and-choice
+  level: core
+  question: Why is the first bite the best?
+  animal: capuchin
+  concepts:
+    reward-prediction-error: [conditioning, dopamine-system]
+    wanting-and-liking: [reward-prediction-error]
+    habits: [basal-ganglia, conditioning]
+    addiction: [wanting-and-liking, habits]
+    subjective-value: [reward-prediction-error]
+    loss-aversion: [subjective-value]
+    evidence-accumulation: [rate-code, threshold]
+  notes:
+    addiction: the mechanism only, nothing about drugs as such
+  lessons:
+    better-than-expected: [reward-prediction-error]
+    wanting-is-not-liking: [wanting-and-liking]
+    on-autopilot: [habits, addiction]
+    what-is-it-worth: [subjective-value, loss-aversion]
+    making-up-your-mind: [evidence-accumulation]
+
+- unit: social-brain
+  level: core
+  question: Why do we need each other?
+  animal: prairie-vole
+  concepts:
+    oxytocin: [hypothalamus, neuropeptides]
+    pair-bonding: [oxytocin, dopamine-system]
+    theory-of-mind: []
+    mirror-neurons: [motor-cortex]
+    sex-hormones-and-the-brain: [pituitary-gland]
+    social-isolation: [chronic-stress]
+  notes:
+    oxytocin: not a simple "love hormone"
+    mirror-neurons: what they mean for people is debated
+  lessons:
+    a-bond-for-life: [oxytocin, pair-bonding]
+    what-others-think: [theory-of-mind, mirror-neurons]
+    hormones-and-behaviour: [sex-hormones-and-the-brain]
+    alone: [social-isolation]
+
+- unit: building-a-brain
+  level: core
+  question: How does a brain build itself?
+  animal: quail
+  concepts:
+    neural-tube: [nervous-system]
+    neural-patterning: [neural-tube]
+    neural-crest: [neural-tube]
+    neurogenesis: [neural-tube]
+    neuronal-migration: [neurogenesis, cerebral-cortex]
+    axon-guidance: [neurogenesis]
+    neurotrophins: [axon-guidance]
+    synapse-elimination: [synapse, axon-guidance]
+  related:
+    neural-tube: [biology/gastrulation, biology/embryonic-induction]
+    neural-patterning: [cell-biology/morphogen, genetics/hox-genes]
+    neurogenesis: [cell-biology/stem-cell]
+    neurotrophins: [cell-biology/apoptosis]
+  lessons:
+    a-sheet-becomes-a-tube: [neural-tube, neural-patterning, neural-crest]
+    a-ladder-to-the-cortex: [neurogenesis, neuronal-migration]
+    how-nerves-find-their-way: [axon-guidance]
+    more-than-you-need: [neurotrophins, synapse-elimination]
+
+- unit: a-brain-that-changes
+  level: core
+  question: Can an old brain learn new tricks?
+  animal: white-crowned-sparrow
+  concepts:
+    critical-period: [synapse-elimination, synaptic-plasticity]
+    ocular-dominance: [critical-period, primary-visual-cortex]
+    cortical-remapping: [somatosensory-cortex, synaptic-plasticity]
+    adult-neurogenesis: [neurogenesis, hippocampus]
+    adolescent-brain: [synapse-elimination, myelin]
+    ageing-brain: [synaptic-plasticity]
+  notes:
+    cortical-remapping: how far the maps of adults change is argued over
+    adult-neurogenesis: debated in people
+  lessons:
+    a-window-for-learning: [critical-period, ocular-dominance]
+    maps-on-the-move: [cortical-remapping]
+    new-cells-in-old-brains: [adult-neurogenesis]
+    the-teenage-brain-and-after: [adolescent-brain, ageing-brain]
+
+- unit: attention-and-control
+  level: core
+  question: Why can't you do two things at once?
+  animal: chimpanzee
+  concepts:
+    selective-attention: [perception]
+    attention-networks: [selective-attention, cerebral-cortex]
+    spatial-neglect: [attention-networks, two-hemispheres]
+    working-memory: [short-and-long-term-memory]
+    prefrontal-cortex: [working-memory, localisation-of-function]
+    cognitive-control: [prefrontal-cortex, habits]
+  lessons:
+    the-gorilla-you-missed: [selective-attention]
+    who-steers-the-spotlight: [attention-networks, spatial-neglect]
+    a-notepad-in-your-head: [working-memory]
+    overruling-a-habit: [prefrontal-cortex, cognitive-control]
+
+- unit: language
+  title: Language in the brain
+  level: core
+  question: How do sounds become meaning?
+  animal: grey-seal
+  concepts:
+    speech-sounds: [tonotopy, critical-period]
+    vocal-learning: [motor-cortex]
+    language-network: [two-hemispheres, localisation-of-function]
+    aphasia: [language-network]
+    reading-in-the-brain: [object-recognition, language-network]
+  lessons:
+    where-does-a-word-begin: [speech-sounds]
+    who-can-copy-a-sound: [vocal-learning]
+    lost-for-words: [language-network, aphasia]
+    how-you-learnt-to-read-this: [reading-in-the-brain]
+
+- unit: cells-that-care
+  level: core
+  question: Who looks after your nerve cells?
+  animal: muskox
+  concepts:
+    astrocytes: [glia, clearing-transmitters]
+    microglia: [glia]
+    oligodendrocytes: [myelin]
+    cerebrospinal-fluid: [nervous-system]
+    blood-brain-barrier: [astrocytes]
+    brain-energy: [resting-potential, synapse]
+    neurovascular-coupling: [brain-energy, astrocytes]
+  related:
+    brain-energy: [cell-biology/sodium-potassium-pump]
+  lessons:
+    stars-and-guards: [astrocytes, microglia]
+    who-wraps-the-wires: [oligodendrocytes]
+    afloat-behind-a-wall: [cerebrospinal-fluid, blood-brain-barrier]
+    the-hungry-brain: [brain-energy, neurovascular-coupling]
+
+- unit: maps-in-the-memory
+  level: core
+  question: How do you know where you are?
+  animal: egyptian-fruit-bat
+  concepts:
+    place-cells: [hippocampus, receptive-field]
+    cognitive-map: [place-cells]
+    head-direction-cells: [place-cells]
+    grid-cells: [place-cells]
+    path-integration: [head-direction-cells, vestibular-system]
+    replay: [place-cells, sleep-stages]
+    systems-consolidation: [hippocampus, replay]
+  lessons:
+    a-cell-for-this-corner: [place-cells, cognitive-map]
+    compass-and-grid: [head-direction-cells, grid-cells, path-integration]
+    the-night-shift: [replay, systems-consolidation]
+
+- unit: inside-a-synapse
+  level: advanced
+  question: What happens in a thousandth of a second?
+  animal: electric-ray
+  concepts:
+    quantal-release: [neurotransmitter, neuromuscular-junction]
+    vesicle-fusion: [quantal-release]
+    vesicle-recycling: [vesicle-fusion]
+    ionotropic-receptors: [neurotransmitter-receptor, resting-potential]
+    metabotropic-receptors: [ionotropic-receptors]
+    short-term-plasticity: [vesicle-fusion]
+    dendritic-spines: [ionotropic-receptors]
+  related:
+    quantal-release: [mathematics/binomial-distribution]
+    vesicle-fusion: [cell-biology/exocytosis, cell-biology/calcium-signal]
+    vesicle-recycling: [cell-biology/endocytosis]
+    ionotropic-receptors: [biophysics/nernst-potential]
+    metabotropic-receptors: [cell-biology/g-protein-coupled-receptor, cell-biology/second-messenger]
+  lessons:
+    messages-in-packets: [quantal-release]
+    zip-and-release: [vesicle-fusion, vesicle-recycling]
+    fast-doors-slow-doors: [ionotropic-receptors, metabotropic-receptors]
+    the-second-knock: [short-term-plasticity]
+    a-thorn-for-each-message: [dendritic-spines]
+
+- unit: synapses-that-learn
+  level: advanced
+  question: What changes in you when you learn?
+  animal: sea-hare
+  concepts:
+    sensitisation: [habituation, metabotropic-receptors]
+    synaptic-consolidation: [synaptic-plasticity, sensitisation]
+    nmda-receptor: [ionotropic-receptors]
+    long-term-potentiation: [synaptic-plasticity, nmda-receptor]
+    long-term-depression: [long-term-potentiation]
+    spike-timing-dependent-plasticity: [nmda-receptor, long-term-depression]
+    homeostatic-plasticity: [long-term-potentiation]
+    engram: [long-term-potentiation, hippocampus]
+  related:
+    synaptic-consolidation: [genetics/transcription]
+  lessons:
+    lessons-from-a-sea-slug: [sensitisation, synaptic-consolidation]
+    cells-that-fire-together: [nmda-receptor, long-term-potentiation]
+    weaker-on-purpose: [long-term-depression, spike-timing-dependent-plasticity]
+    keeping-the-balance: [homeostatic-plasticity]
+    finding-a-memory: [engram]
+
+- unit: clocks-and-sleep-switches
+  level: advanced
+  question: How does a cell know what time it is?
+  animal: golden-hamster
+  concepts:
+    suprachiasmatic-nucleus: [circadian-rhythm, hypothalamus]
+    clock-genes: [suprachiasmatic-nucleus]
+    circadian-entrainment: [suprachiasmatic-nucleus, retinal-circuit]
+    melatonin: [suprachiasmatic-nucleus]
+    two-process-model: [sleep-pressure, circadian-rhythm]
+    sleep-wake-switch: [sleep-stages, noradrenaline-and-arousal, hypothalamus]
+    sleep-and-memory: [replay, sleep-stages]
+  related:
+    clock-genes: [genetics/transcription, biophysics/biological-oscillator]
+    sleep-wake-switch: [biophysics/bistable-switch]
+  notes:
+    clock-genes: not called "molecular clock", because that means the rate of mutation in biology
+    two-process-model: with adenosine and caffeine
+  lessons:
+    a-clock-in-every-cell: [suprachiasmatic-nucleus, clock-genes]
+    setting-the-clock: [circadian-entrainment, melatonin]
+    the-sleep-switch: [two-process-model, sleep-wake-switch]
+    learning-while-asleep: [sleep-and-memory]
+
+- unit: watching-and-steering-neurons
+  level: advanced
+  question: How do you listen in on a living brain?
+  animal: zebrafish
+  concepts:
+    extracellular-recording: [action-potential]
+    calcium-imaging: [action-potential]
+    genetic-targeting: [neuron]
+    optogenetics: [genetic-targeting, action-potential]
+    chemogenetics: [genetic-targeting, metabotropic-receptors]
+    circuit-tracing: [synapse]
+    correlation-and-cause: [optogenetics]
+  related:
+    extracellular-recording: [biophysics/patch-clamp]
+    calcium-imaging: [cell-biology/fluorescent-label, cell-biology/calcium-signal]
+    correlation-and-cause: [mathematics/causal-inference]
+  lessons:
+    listening-with-a-wire: [extracellular-recording]
+    cells-that-glow: [calcium-imaging]
+    a-light-switch-for-neurons: [genetic-targeting, optogenetics, chemogenetics]
+    who-talks-to-whom: [circuit-tracing]
+    is-it-the-cause: [correlation-and-cause]
+
+- unit: pictures-of-the-living-brain
+  level: advanced
+  question: What do the coloured spots really show?
+  animal: golden-retriever
+  concepts:
+    functional-mri: [neurovascular-coupling]
+    eeg-and-meg: [synaptic-integration]
+    pet-imaging: [neurotransmitter-receptor]
+    diffusion-imaging: [myelin]
+    general-linear-model: [functional-mri, mathematics/linear-regression]
+    false-spots-on-a-brain-map: [general-linear-model, mathematics/multiple-comparisons]
+    brain-decoding: [general-linear-model]
+    reverse-inference: [functional-mri, localisation-of-function]
+  related:
+    functional-mri: [quantum-mechanics/magnetic-resonance]
+    pet-imaging: [physics/radioactivity]
+    diffusion-imaging: [biophysics/diffusion]
+  lessons:
+    following-the-blood: [functional-mri]
+    when-or-where: [eeg-and-meg, pet-imaging]
+    cables-seen-by-water: [diffusion-imaging]
+    a-map-made-of-statistics: [general-linear-model, false-spots-on-a-brain-map]
+    can-a-scanner-read-your-mind: [brain-decoding, reverse-inference]
+
+- unit: models-of-neurons
+  title: Neurons in numbers
+  level: advanced
+  question: Can a few equations behave like a nerve cell?
+  animal: weevil
+  concepts:
+    integrate-and-fire: [synaptic-integration, threshold, biophysics/membrane-capacitance]
+    input-output-curve: [integrate-and-fire, rate-code]
+    spike-variability: [rate-code, mathematics/poisson-distribution]
+    dendritic-computation: [synaptic-integration, dendritic-spines]
+    motion-detector: [synaptic-integration, motion-perception]
+  related:
+    integrate-and-fire: [biophysics/hodgkin-huxley-model]
+    dendritic-computation: [biophysics/cable-equation]
+  lessons:
+    a-leaky-bucket: [integrate-and-fire, input-output-curve]
+    never-twice-the-same: [spike-variability]
+    clever-branches: [dendritic-computation]
+    a-beetle-on-a-ball: [motion-detector]
+
+- unit: the-neural-code
+  level: advanced
+  question: How does a pattern of pulses mean "red apple"?
+  animal: praying-mantis
+  concepts:
+    tuning-curve: [primary-visual-cortex, rate-code]
+    spike-triggered-average: [tuning-curve, receptive-field]
+    population-code: [tuning-curve]
+    noise-correlations: [population-code, spike-variability]
+    temporal-code: [rate-code, sound-localisation]
+    information-in-spikes: [tuning-curve, spike-variability, mathematics/information-entropy]
+    efficient-coding: [information-in-spikes, centre-surround]
+    sparse-coding: [efficient-coding]
+  lessons:
+    what-a-neuron-likes: [tuning-curve, spike-triggered-average]
+    the-wisdom-of-the-crowd: [population-code, noise-correlations]
+    when-timing-is-everything: [temporal-code]
+    how-much-does-a-pulse-say: [information-in-spikes]
+    saving-pulses: [efficient-coding, sparse-coding]
+
+- unit: circuits-and-rhythms
+  level: advanced
+  question: What can many neurons do that one can't?
+  animal: jonah-crab
+  concepts:
+    cortical-microcircuit: [cerebral-cortex, excitation-and-inhibition]
+    interneuron-types: [cortical-microcircuit]
+    excitation-inhibition-balance: [cortical-microcircuit]
+    divisive-normalisation: [lateral-inhibition, input-output-curve]
+    neural-oscillations: [excitation-inhibition-balance]
+    attractor-network: [working-memory, excitation-and-inhibition]
+    circuit-degeneracy: [central-pattern-generator, neuromodulation]
+  related:
+    attractor-network: [mathematics/stability]
+  lessons:
+    six-floors-one-plan: [cortical-microcircuit, interneuron-types]
+    gas-and-brake-together: [excitation-inhibition-balance, divisive-normalisation]
+    brain-waves: [neural-oscillations]
+    holding-on-to-a-thought: [attractor-network]
+    many-ways-to-one-rhythm: [circuit-degeneracy]
+
+- unit: learning-rules
+  level: advanced
+  question: How can cells learn without a teacher?
+  animal: meerkat
+  concepts:
+    hebbian-learning: [long-term-potentiation]
+    reinforcement-learning: [reward-prediction-error]
+    bayesian-brain: [perception, mathematics/bayes-theorem]
+    predictive-coding: [bayesian-brain, efficient-coding]
+    credit-assignment: [hebbian-learning, reinforcement-learning]
+    complementary-learning-systems: [systems-consolidation, hebbian-learning]
+  notes:
+    predictive-coding: a theory that has been tested only in part
+  lessons:
+    wired-together: [hebbian-learning]
+    learning-from-reward: [reinforcement-learning]
+    a-good-guess: [bayesian-brain, predictive-coding]
+    who-gets-the-credit: [credit-assignment]
+    fast-learner-slow-learner: [complementary-learning-systems]
+
+- unit: when-signals-go-wrong
+  level: advanced
+  question: What happens when the wiring fails?
+  animal: california-sea-lion
+  concepts:
+    epilepsy: [excitation-inhibition-balance]
+    channelopathy: [action-potential]
+    stroke: [brain-energy]
+    excitotoxicity: [nmda-receptor, stroke]
+    multiple-sclerosis: [oligodendrocytes]
+    myasthenia-gravis: [neuromuscular-junction, ionotropic-receptors]
+    migraine: [neuropeptides, nociceptor]
+    traumatic-brain-injury: [cerebrospinal-fluid]
+  related:
+    channelopathy: [genetics/mutation, biophysics/ion-channels]
+    myasthenia-gravis: [biology/antibody]
+  lessons:
+    a-storm-in-the-brain: [epilepsy, channelopathy]
+    minutes-without-blood: [stroke, excitotoxicity]
+    friendly-fire: [multiple-sclerosis, myasthenia-gravis]
+    more-than-a-headache: [migraine]
+    shaken: [traumatic-brain-injury]
+
+- unit: when-nerve-cells-die
+  level: advanced
+  question: Why do some brains lose their cells?
+  animal: turquoise-killifish
+  concepts:
+    clumped-proteins: [neuron]
+    prion-disease: [clumped-proteins]
+    alzheimers-disease: [clumped-proteins, hippocampus]
+    parkinsons-disease: [clumped-proteins, dopamine-system, basal-ganglia]
+    motor-neuron-disease: [clumped-proteins, motor-unit]
+    huntingtons-disease: [clumped-proteins, basal-ganglia]
+    neuroinflammation: [microglia, astrocytes]
+  related:
+    huntingtons-disease: [genetics/mutation]
+  lessons:
+    proteins-that-clump: [clumped-proteins, prion-disease]
+    losing-the-way-home: [alzheimers-disease]
+    when-dopamine-cells-die: [parkinsons-disease]
+    two-ways-to-lose-control: [motor-neuron-disease, huntingtons-disease]
+    helpers-that-harm: [neuroinflammation]
+
+- unit: when-the-mind-suffers
+  level: advanced
+  question: Is a mental illness a fault in the brain?
+  animal: great-tit
+  concepts:
+    dimensions-of-mental-health: []
+    roots-of-mental-illness: [dimensions-of-mental-health]
+    depression: [serotonin-system, chronic-stress]
+    anxiety-disorders: [fear-learning]
+    schizophrenia: [dopamine-system, synapse-elimination]
+    neurodevelopmental-differences: [synapse-elimination, theory-of-mind]
+  related:
+    roots-of-mental-illness: [genetics/polygenic-score, genetics/heritability]
+  notes:
+    depression: no single chemical is missing
+    neurodevelopmental-differences: autism and ADHD, described with respect, as differences and not as illnesses
+  lessons:
+    no-sharp-line: [dimensions-of-mental-health, roots-of-mental-illness]
+    more-than-sadness: [depression]
+    alarm-without-danger: [anxiety-disorders]
+    voices-no-one-else-hears: [schizophrenia]
+    brains-that-grow-differently: [neurodevelopmental-differences]
+
+- unit: mending-nerves
+  level: advanced
+  question: Why does a cut finger feel again, but a cut spinal cord doesn't?
+  animal: axolotl
+  concepts:
+    wallerian-degeneration: [neuron]
+    peripheral-regeneration: [wallerian-degeneration, oligodendrocytes]
+    limits-of-central-regeneration: [peripheral-regeneration, astrocytes]
+    remyelination: [oligodendrocytes, multiple-sclerosis]
+    recovery-by-rewiring: [cortical-remapping, stroke]
+    neural-stem-cells: [adult-neurogenesis]
+  related:
+    neural-stem-cells: [cell-biology/stem-cell, cell-biology/regeneration]
+  lessons:
+    what-happens-to-a-cut-nerve: [wallerian-degeneration, peripheral-regeneration]
+    why-the-spinal-cord-stays-cut: [limits-of-central-regeneration]
+    mending-the-wrapping: [remyelination]
+    other-ways-round: [recovery-by-rewiring]
+    new-cells-for-old: [neural-stem-cells]
+
+- unit: the-whole-brain-at-once
+  level: expert
+  question: What does a map of every connection tell us?
+  animal: marmoset
+  concepts:
+    connectome: [circuit-tracing]
+    structural-and-functional-connectivity: [diffusion-imaging, functional-mri]
+    default-mode-network: [structural-and-functional-connectivity]
+    brain-network-hubs: [structural-and-functional-connectivity]
+    neural-manifold: [population-code, mathematics/principal-component-analysis]
+    neural-dynamics: [neural-manifold, attractor-network]
+  related:
+    brain-network-hubs: [mathematics/small-world-networks]
+    neural-dynamics: [mathematics/phase-plane]
+  lessons:
+    every-last-connection: [connectome]
+    who-hums-along: [structural-and-functional-connectivity, default-mode-network]
+    airports-of-the-brain: [brain-network-hubs]
+    a-few-directions-out-of-thousands: [neural-manifold, neural-dynamics]
+
+- unit: consciousness
+  level: expert
+  question: Why does it feel like something to be you?
+  animal: magpie
+  concepts:
+    levels-of-consciousness: [sleep-wake-switch, eeg-and-meg]
+    neural-correlates-of-consciousness: [levels-of-consciousness, functional-mri]
+    blindsight: [visual-pathway, neural-correlates-of-consciousness]
+    global-workspace-theory: [neural-correlates-of-consciousness, prefrontal-cortex]
+    integrated-information-theory: [neural-correlates-of-consciousness]
+    testing-theories-of-consciousness: [global-workspace-theory, integrated-information-theory]
+    self-recognition: [theory-of-mind]
+  notes:
+    testing-theories-of-consciousness: rival theories, none of them settled, so mark the steps as unsettled
+  lessons:
+    awake-but-absent: [levels-of-consciousness]
+    seeing-without-knowing: [neural-correlates-of-consciousness, blindsight]
+    two-rival-theories: [global-workspace-theory, integrated-information-theory, testing-theories-of-consciousness]
+    who-is-that-in-the-mirror: [self-recognition]
+
+- unit: how-brains-evolved
+  level: expert
+  question: Why do we have brains at all?
+  animal: box-jellyfish
+  concepts:
+    origin-of-neurons: [neuron-doctrine, synapse]
+    centralisation: [origin-of-neurons]
+    neuron-number-scaling: [cerebral-cortex]
+    pallium-and-cortex: [neuron-number-scaling, cortical-microcircuit]
+    convergent-intelligence: [pallium-and-cortex]
+    human-brain-evolution: [neuron-number-scaling, neurogenesis]
+  related:
+    origin-of-neurons: [biology/cambrian-explosion]
+    convergent-intelligence: [biology/convergent-evolution]
+    human-brain-evolution: [biology/origin-of-our-species]
+  notes:
+    origin-of-neurons: whether nerve cells arose once or twice is debated
+  lessons:
+    a-net-before-a-brain: [origin-of-neurons, centralisation]
+    counting-neurons: [neuron-number-scaling]
+    clever-without-a-cortex: [pallium-and-cortex, convergent-intelligence]
+    what-makes-a-human-brain: [human-brain-evolution]
+
+- unit: brain-machine-interfaces
+  title: Brain meets machine
+  level: expert
+  question: Can thoughts move a robot?
+  animal: owl-monkey
+  concepts:
+    movement-decoding: [population-code, motor-cortex]
+    kalman-filter-decoding: [movement-decoding, bayesian-brain]
+    sensory-prostheses: [cochlea, tonotopy, somatosensory-cortex]
+    closed-loop-stimulation: [basal-ganglia, neural-oscillations]
+    speech-decoding: [movement-decoding, language-network]
+    neuroethics: [brain-decoding]
+  lessons:
+    reading-a-hand-that-hasnt-moved: [movement-decoding, kalman-filter-decoding]
+    a-new-way-to-hear: [sensory-prostheses]
+    devices-that-listen: [closed-loop-stimulation]
+    words-without-a-voice: [speech-decoding]
+    whose-thoughts: [neuroethics]
+
+- unit: minds-and-machines
+  level: expert
+  question: Does a computer see the way you do?
+  animal: carrion-crow
+  concepts:
+    deep-networks-as-brain-models: [object-recognition, mathematics/neural-networks]
+    representational-similarity: [deep-networks-as-brain-models, population-code]
+    texture-bias: [deep-networks-as-brain-models]
+    language-models-and-the-brain: [language-network, representational-similarity]
+    learning-without-backpropagation: [credit-assignment, mathematics/backpropagation]
+  related:
+    language-models-and-the-brain: [mathematics/attention-mechanism]
+  lessons:
+    taught-to-see: [deep-networks-as-brain-models, representational-similarity]
+    shape-or-texture: [texture-bias]
+    do-language-models-think-like-us: [language-models-and-the-brain]
+    how-the-brain-could-learn: [learning-without-backpropagation]
+
+- unit: what-nobody-knows-yet
+  level: expert
+  question: What would it take to understand a brain?
+  animal: fairy-wasp
+  concepts:
+    levels-of-explanation: [motion-detector]
+    understanding-a-known-machine: [levels-of-explanation, correlation-and-cause]
+    cell-type-census: [interneuron-types]
+    reproducibility-in-neuroscience: [false-spots-on-a-brain-map]
+    open-questions-in-neuroscience: [levels-of-explanation]
+  related:
+    cell-type-census: [cell-biology/single-cell-sequencing]
+    reproducibility-in-neuroscience: [mathematics/statistical-power]
+  notes:
+    levels-of-explanation: Marr's three levels
+    understanding-a-known-machine: the methods of neuroscience tried on a computer chip
+  lessons:
+    three-kinds-of-why: [levels-of-explanation]
+    could-a-neuroscientist-understand-a-chip: [understanding-a-known-machine]
+    a-parts-list-with-thousands-of-names: [cell-type-census]
+    the-trouble-with-small-studies: [reproducibility-in-neuroscience]
+    choosing-a-question: [open-questions-in-neuroscience]
