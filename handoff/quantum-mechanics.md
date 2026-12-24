@@ -1,14 +1,16 @@
 # Handoff: quantum mechanics
 
-State on 24 December 2026. Updated after the second independent map review (`reader-qm-2`, `ae41085`) and the surgical 9-unit repair pass (`author-qm-2`).
+State on 24 December 2026. Updated after the third independent map review (`reader-qm-3`, `ce454d9`) and the surgical 1-unit polish (`author-qm-3`).
 
 ## In short
 
 - The curriculum map is written in full: **33 units, 184 concepts, 154 lessons**, from foundations to expert, with **75 new source records** on this branch.
 - **First independent map review completed** (`qm-reader-1`, `qm-reader-2`): **12 units `ok`** (`waves-of-matter`, `the-wave-function`, `schrodingers-equation`, `from-quantum-to-classical`, `spin`, `linked-at-a-distance`, `molecules`, `light-photon-by-photon`, `quantum-tricks-of-life`, `every-way-at-once`, `quantum-meets-relativity`, `what-it-means`) and **21 units + `map` marked `fix`**.
 - **Wave 2 repairs applied** (`author-qm`) to all 21 `fix` units + `map` (plus `related:` cross-link fixes on `light-photon-by-photon` and `molecules`, keeping their `ok` seals intact).
-- **Second independent map review completed** (`reader-qm-2`, `ae41085`): **13 `ok`** (12 units + `map`: `packets-of-light`, `through-the-wall`, `the-language-of-states`, `the-quantum-swing`, `hydrogen`, `nearly-solved`, `the-fine-print-of-atoms`, `atoms-and-light`, `scattering`, `nothing-is-alone`, `quantum-fields`, `order-chaos-and-memory`, and `map`) and **9 units marked `fix`** (`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `symmetry`, `fields-and-phases`, `crowds`, `reality-checks`). Overall `review.yaml` now holds **24 units + `map` sealed `ok`**.
-- **9-unit surgical repair applied** (`author-qm-2`) to those 9 `fix` units without touching `review.yaml`, `map.yaml`, any of the 24 other units, any IDs, or concept order. **ONLY those 9 units** now await a fresh independent reader.
+- **Second independent map review completed** (`reader-qm-2`, `ae41085`): **13 `ok`** (12 units + `map`: `packets-of-light`, `through-the-wall`, `the-language-of-states`, `the-quantum-swing`, `hydrogen`, `nearly-solved`, `the-fine-print-of-atoms`, `atoms-and-light`, `scattering`, `nothing-is-alone`, `quantum-fields`, `order-chaos-and-memory`, and `map`) and **9 units marked `fix`** (`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `symmetry`, `fields-and-phases`, `crowds`, `reality-checks`).
+- **9-unit surgical repair applied** (`author-qm-2`, `47c653e`) to those 9 `fix` units without touching `review.yaml`, `map.yaml`, any of the 24 other units, any IDs, or concept order.
+- **Third independent map review completed** (`reader-qm-3`, `305873bedd590aa5bb9b719d32676679`, `ce454d9`): **8 `ok`** (`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `fields-and-phases`, `crowds`, `reality-checks`) and **1 `fix`** (`symmetry`). Overall `review.yaml` now holds **32 units + `map` sealed `ok`** (33/34 `ok`, 1 `fix`).
+- **1-unit surgical polish applied** (`author-qm-3`) to `symmetry` without touching `review.yaml`, `map.yaml`, any of the 32 other units, any IDs, or concept order. **ONLY `symmetry`** now awaits a fresh independent reader.
 - No lesson is written yet, apart from the example lesson "The cat in the box", which was already on `main`.
 
 ## Where things are
@@ -61,11 +63,21 @@ Repaired all 9 `fix` units from `reader-qm-2` (`ae41085`) while keeping `map.yam
 8. `crowds`: reworded `hartree-fock-method` to state it omits electron correlations, which can matter strongly in some bonds and materials.
 9. `reality-checks`: qualified `contextuality` for systems with three or more distinguishable states (Kochen–Specker holds for dimension ≥ 3).
 
-## Parts awaiting fresh independent re-review (9)
+## Surgical 1-unit polish (`author-qm-3`, 24 December 2026)
 
-ONLY these 9 units await a fresh independent reader (24 other units and `map` remain sealed `ok`):
+Fixed the single `fix` unit (`symmetry`) from `reader-qm-3` (`ce454d9`) while keeping `review.yaml`, `map.yaml`, all 32 other units, `periodic-potentials`, `addition-of-angular-momentum`, `wigner-eckart-theorem`, `animal` (narwhal), every ID, and concept order untouched:
 
-`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `symmetry`, `fields-and-phases`, `crowds`, and `reality-checks`.
+1. `hidden-symmetry` (blocking fix) and Lesson 6 `hydrogens-secret` goal: added the `"non-relativistic 1/r model"` qualifier (verified in `maclay-dynamical-symmetries-hydrogen`, Sections 1.1–1.2, `https://www.mdpi.com/2073-8994/12/8/1323`).
+2. `symmetry-and-conservation`: specified continuous/smooth turning or shifting (verified in `chong-quantum-mechanics-iii`, §5.1).
+3. `parity`: specified flipping all three spatial directions rather than a mirror plane (verified in `benedict-physics-atoms-molecules-photons`, Chapter 3 / Problem 3.6, `1.03: New Page`).
+4. `spinor-rotation`: clarified that the sign flip after one full turn is visible only as a relative phase in interference (verified in `klepp-fundamental-phenomena-neutron-interferometers`, Section 3.1, p. 9, `https://arxiv.org/pdf/1407.2526`).
+5. `time-reversal`: clarified Kramers degeneracy holds for half-integer total spin and gives equal-energy states in at least pairs (checked against `bradlyn-berry-phases-topology`, Section 5.1 / Exercise 13, `https://arxiv.org/html/2111.08751`).
+
+## Parts awaiting fresh independent re-review (1)
+
+ONLY this 1 unit awaits a fresh independent reader (32 other units and `map` remain sealed `ok`):
+
+`symmetry`.
 
 ## Audit trail
 
@@ -73,12 +85,14 @@ ONLY these 9 units await a fresh independent reader (24 other units and `map` re
 - `qm-reader-2` (first independent map review, part 2): `945655975bcccbe148afcc52892c3051`
 - `author-qm` (Wave 2 repairs, structural additions, cross-link and animal source fixes): `ebc4722804eaa8266351477b56d1c211`
 - `reader-qm-2` (second independent map review, `ae41085`, 13 `ok` / 9 `fix`, `map: ok`): `d767f316a5bfc9a17de87b7d0057cc38`
-- `author-qm-2` (surgical 9-unit repair pass): `29aebc2782c7bc158f3b1e9f4da802d9`
+- `author-qm-2` (surgical 9-unit repair pass, `47c653e`): `29aebc2782c7bc158f3b1e9f4da802d9`
+- `reader-qm-3` (third independent map review, `ce454d9`, 8 `ok` / 1 `fix` on `symmetry`): `305873bedd590aa5bb9b719d32676679`
+- `author-qm-3` (surgical 1-unit polish on `symmetry`): `edc2170c92891614b68dab715edca4a2`
 
 ## What is checked
 
-- `PYTHONPATH=tools /home/antigravity/onyxtide/nemwer/.venv/bin/python -m nemwer.cli check quantum-mechanics`: `quantum-mechanics/the-cat-in-the-box: ready`, 0 errors, 0 `style/long` warnings, 188 warnings (`185` `map/waiting` + `1` `map/unknown-animal` for `ant` + `2` `source/ai-terms` on `the-cat-in-the-box`), 1 `review/map` todo listing strictly the 9 repaired units above (NOT `map` and NOT any of the 24 other units).
-- `python3 sources/build.py check`: passes cleanly (815 records, 21 subjects, 12,481 lines in the paper lists; 2 pages older than the data to rebuild after merging).
+- `PYTHONPATH=tools /home/antigravity/onyxtide/nemwer/.venv/bin/python -m nemwer.cli check quantum-mechanics`: `quantum-mechanics/the-cat-in-the-box: ready`, 0 errors, 0 `style/long` warnings, `188 to think about, 1 reviews to do` (`185` `map/waiting` + `1` `map/unknown-animal` for `ant` + `2` `source/ai-terms` on `the-cat-in-the-box`), 1 `review/map` todo listing strictly `symmetry` (NOT `map` and NOT any of the 32 other units).
+- `python3 sources/build.py check`: `All good: 815 records, 21 subjects, 12,481 lines in the paper lists.` (`Pages older than the data: 2. Run python3 sources/build.py after merging to rebuild them.`)
 - All 5 new source records (`antoine-group-theory-symmetry-physics`, `casalbuoni-florentine-physics`, `dauphinee-asymmetric-wave-functions`, `gee-goldfish-temporal-discrimination`, `lasek-non-abelian-eth`) verified online against Crossref and their direct URLs.
 
 ## Weak points to look at first
@@ -107,7 +121,7 @@ The example lesson `the-cat-in-the-box` belongs to pull request 6 and wasn't cha
 
 ## Next steps, in this order
 
-1. Give the 9 repaired units (`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `symmetry`, `fields-and-phases`, `crowds`, `reality-checks`) to a fresh independent reader (`nemwer sheet quantum-mechanics map`), record the answers with `uv run nemwer record quantum-mechanics <form> --by ai`, and verify `uv run nemwer check quantum-mechanics --require reviewed` passes cleanly.
+1. Give the 1 polished unit (`symmetry`) to a fresh independent reader (`nemwer sheet quantum-mechanics map`), record the answers with `uv run nemwer record quantum-mechanics <form> --by ai`, and verify `uv run nemwer check quantum-mechanics --require reviewed` passes cleanly.
 2. Run `uv run nemwer online --since origin/main` across the full branch before merge.
 3. Merge PR #14 (owner merges), then run `python3 sources/build.py` on `main` to rebuild generated source pages.
 4. Write the lessons unit by unit, one pull request for each unit. Start with the rest of `first-look`, then `packets-of-light`. [The guide](../docs/subject-guide.md) has the steps for a lesson.
