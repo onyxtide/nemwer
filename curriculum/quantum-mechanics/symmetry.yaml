@@ -2,7 +2,7 @@ format: unit/1
 id: symmetry
 title: Symmetry
 question: What stays the same when everything turns?
-summary: Turn, shift or mirror a system. Whatever looks the same afterwards says what is conserved, which states belong together and why some share one energy.
+summary: Turn, shift or mirror a system. Whatever looks the same afterwards says what is conserved, how Bloch waves form, and which transitions or shared energies symmetry allows.
 
 animal:
   model: narwhal
@@ -13,7 +13,7 @@ animal:
     left-handed twist.
   source: kingsley-spiral-tusk-narwhal
   where: Page 236, first paragraph, and the third paragraph for "is a tooth"
-  link: https://doi.org/10.14430/arctic1723
+  link: https://journalhosting.ucalgary.ca/index.php/arctic/article/download/64777/48691/184168
 
 concepts:
   - id: symmetry-and-conservation
@@ -26,12 +26,20 @@ concepts:
     sources: [chong-quantum-mechanics-iii, landsman-foundations-quantum-theory, likharev-quantum-mechanics]
   - id: parity
     title: The world in the mirror
-    summary: If a system looks the same with all directions reversed, its states are either even or odd, and the two kinds never mix.
+    summary: In a mirror-symmetric system, every non-degenerate energy state is even or odd. Left alone, the system never mixes even and odd states.
     level: advanced
     needs: [symmetry-and-conservation]
     related: [physics/parity-violation, selection-rules]
     aliases: [inversion-symmetry]
     sources: [benedict-physics-atoms-molecules-photons, raven-atomic-physics-everyone]
+  - id: periodic-potentials
+    title: Repeating potentials and Bloch waves
+    summary: In a repeating potential, step symmetry shapes energy states into Bloch waves. Allowed energies split into bands separated by gaps.
+    level: advanced
+    needs: [symmetry-and-conservation, double-well]
+    related: [physics/bloch-theorem, physics/energy-bands]
+    aliases: [blochs-theorem, lattice-translation-symmetry]
+    sources: [akhmerov-open-solid-state-notes, likharev-quantum-mechanics]
   - id: spinor-rotation
     title: Two turns to come home
     summary: Turn a neutron once, and its state changes sign. Only two full turns bring it back, as interference experiments have shown.
@@ -42,7 +50,7 @@ concepts:
     sources: [klepp-fundamental-phenomena-neutron-interferometers, bekaert-unitary-representations-poincare-group]
   - id: time-reversal
     title: Time reversal
-    summary: Run the film backwards, and momenta and spins turn over. If this changes no law, an electron's states come in pairs of equal energy.
+    summary: Run the film backwards, and momenta and spins flip. Under time-reversal symmetry, an electron's energy eigenstates come in pairs of equal energy.
     level: advanced
     needs: [spinor-rotation, degeneracy]
     related: [physics/irreversibility]
@@ -50,12 +58,20 @@ concepts:
     sources: [bradlyn-berry-phases-topology]
   - id: addition-of-angular-momentum
     title: Adding two spins
-    summary: Two spins can add up to a triplet or cancel to a singlet. Fixed numbers say how to combine any two angular momenta.
+    summary: Two spin-half particles can pair up as a triplet or cancel to a singlet. Fixed Clebsch–Gordan numbers combine any two angular momenta.
     level: advanced
     needs: [spin, orbital-angular-momentum, entanglement, mathematics/tensor-product]
     related: [quantum-computing/bell-states, mathematics/group-representation]
     aliases: [clebsch-gordan-coefficients, singlet-and-triplet]
     sources: [rioux-quantum-tutorials, likharev-quantum-mechanics, fitzpatrick-introductory-quantum-mechanics]
+  - id: wigner-eckart-theorem
+    title: Tensor operators and Wigner–Eckart
+    summary: Operators that rotate cleanly form spherical tensors. The Wigner–Eckart theorem splits every matrix element into a Clebsch–Gordan factor and one orientation-free number.
+    level: expert
+    needs: [addition-of-angular-momentum, symmetry-and-conservation]
+    related: [selection-rules]
+    aliases: [spherical-tensor-operators, tensor-operators]
+    sources: [lasek-non-abelian-eth, antoine-group-theory-symmetry-physics]
   - id: hidden-symmetry
     title: Hydrogen's hidden symmetry
     summary: States of hydrogen with different shapes share one energy. Behind this is a second symmetry that you can't see by turning the atom.
@@ -72,10 +88,10 @@ lessons:
     goal: How to find out what is conserved, only by looking at what a system doesn't care about.
     teaches: [symmetry-and-conservation]
   - id: the-world-in-the-mirror
-    title: The world in the mirror
-    short: The world in the mirror
-    goal: What a mirror says about states, and which mixtures it forbids.
-    teaches: [parity]
+    title: Mirrors and repeating patterns
+    short: Mirrors and repeating steps
+    goal: Why non-degenerate symmetric states have definite parity, and why repeating potentials give Bloch waves and energy bands.
+    teaches: [parity, periodic-potentials]
   - id: two-turns-to-come-home
     title: Two turns to come home
     short: Two turns to come home
@@ -84,8 +100,13 @@ lessons:
   - id: adding-two-spins
     title: Adding two spins
     short: Adding two spins
-    goal: How two spins become one, and why there are three ways to agree but only one to cancel.
+    goal: How two spin-half particles form a singlet or triplet, and how any two angular momenta combine.
     teaches: [addition-of-angular-momentum]
+  - id: tensor-operators-and-selection
+    title: Tensor operators and Wigner–Eckart
+    short: Tensor operators
+    goal: How rotational symmetry splits matrix elements into geometry and dynamics, giving angular-momentum selection rules.
+    teaches: [wigner-eckart-theorem]
   - id: hydrogens-secret
     title: The secret of hydrogen
     short: The secret of hydrogen
@@ -96,4 +117,4 @@ checkpoint:
   id: symmetry-checkpoint
   title: Turn it, mirror it, run it backwards
   short: Checkpoint
-  goal: Use symmetries to predict what is conserved, which states share an energy and which never mix.
+  goal: Use symmetries to predict what is conserved, which states share an energy, how bands form and which transitions vanish.
