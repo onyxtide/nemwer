@@ -40,8 +40,8 @@ def plain(b):
 def who(a): return a[0] if len(a)==1 else ' and '.join(a) if len(a)==2 else f'{a[0]} and {NUMBER[len(a)-1]} colleagues'
 def number(on,n,label,size=13,color='var(--action)'):
     "a number behind a sentence: small to the eye, 48 px to the finger"
-    return f'<button type="button" onClick="{{{{ {on} }}}}" aria-label="{label}" data-small="1" style="border:0;background:none;padding:18px 22px 17px 20px;margin:-18px -20px -17px -19px;color:{color};font-size:{size}px;line-height:1;font-weight:700;vertical-align:super;white-space:nowrap;cursor:pointer">{n}</button>'
-def word(on,t): return f'<button type="button" onClick="{{{{ {on} }}}}" data-small="1" style="border:0;background:none;padding:11px 0;margin:-11px 0;color:inherit;font:inherit;text-decoration:underline dotted 2px var(--action);text-underline-offset:5px;cursor:pointer">{t}</button>'
+    return f'<button type="button" onClick="{{{{ {on} }}}}" aria-label="{label}" data-small="1" style="border:0;background:none;padding:10px 22px 25px 20px;margin:-10px -20px -25px -19px;color:{color};font-size:{size}px;line-height:1;font-weight:700;vertical-align:super;white-space:nowrap;cursor:pointer">{n}</button>'
+def word(on,t): return f'<button type="button" onClick="{{{{ {on} }}}}" data-small="1" style="position:relative;z-index:1;border:0;background:none;padding:11px 0;margin:-11px 0;color:inherit;font:inherit;text-decoration:underline dotted 2px var(--action);text-underline-offset:5px;cursor:pointer">{t}</button>'
 MATH="font-family:'STIX Two Text',Georgia,serif;font-size:1.06em"
 def math_(t): return ''.join(f'<i style="{MATH}">{x}</i>' if re.fullmatch(r'[a-zλ]+',x) else f'<sup style="font-size:.72em;line-height:0">{math_(x[2:-1])}</sup>' if x.startswith('^(') else f'<span style="{MATH}">{x}</span>' for x in re.split(r'(\^\([^)]*\)|[a-zλ]+)',t) if x)
 class Book:
@@ -95,7 +95,7 @@ class Book:
         cites=[dict(n=b.nums(g)[0],l=b.nums(g)[1],w=b.works(g)) for g in b.cites]; j=lambda v: json.dumps(v,ensure_ascii=False)
         return f'const TERMS = {j(terms)};\nconst CITES = {j(cites)};\n'
 # ------------------------------------------------------------ what can stand next to the words
-ROLE={'ink':'ink','ink-soft':'soft','blue':'blue','gold':'gold','on-gold':'onsun','ground':'ground','wash':'sky','line':'line','ember':'emberf','leaf':'leaf','violet':'violet'}
+ROLE={'ink':'ink','ink-soft':'soft','blue':'blue','gold':'gold','white':'white','on-gold':'onsun','ground':'ground','wash':'sky','line':'line','ember':'emberf','leaf':'leaf','violet':'violet'}
 CROP={'machine.svg':(12,24,326,252),'coin.svg':(18,-4,332,272),'squares.svg':(12,34,330,218),'dust.svg':(20,8,312,268)}   # the empty margin of a drawing is cut off
 def drawing(v,css=''):
     s=open(DIR+'the-cat-in-the-box/'+v['file'].rsplit('/',1)[1]).read(); s=re.sub(r'<!--.*?-->|<title>.*?</title>','',s,flags=re.S); s=re.sub(r'\s*\n\s*','',s); s=re.sub(r' id="[^"]*"','',s)
