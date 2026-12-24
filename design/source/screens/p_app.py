@@ -1,5 +1,9 @@
 """Phone screens: Today, Subjects, Search, Map."""
 from kit import *
+import lesson_data as LD
+_QM=next(s for s in LD.INDEX['subjects'] if s['id']=='quantum-mechanics')['units'][0]
+CAT_MIN=LD.LESSON['minutes']; CAT_GOAL=LD.curl(LD.LESSON['goal'])
+CHK_TITLE=LD.curl(_QM['checkpoint']['title']); CHK_GOAL=LD.curl(_QM['checkpoint']['goal'])
 P={}   # name -> (html, w, h)
 def add(n,html_,w=390,h=844): P[n]=(html_,w,h); open(f'../../screens/pages/{n}.dc.html','w').write(html_)
 
@@ -19,7 +23,7 @@ def today(t=L,sfx=''):
 <div style="display:flex;align-items:center;gap:14px">
 {sign('quantum-mechanics',46)}
 <div style="flex:1;min-width:0"><h2 style="margin:0;font-size:20px;line-height:25px;font-weight:650">The cat in the box</h2>
-<p style="margin:0;font-size:15px;line-height:21px;color:var(--soft)">Quantum mechanics, 8 minutes</p></div>
+<p style="margin:0;font-size:15px;line-height:21px;color:var(--soft)">Quantum mechanics, {CAT_MIN} minutes</p></div>
 </div>
 {btn('Start','Lesson'+sfx+'.dc.html')}
 <a href="Review{sfx}.dc.html" style="display:flex;align-items:center;gap:12px;min-height:52px;color:var(--ink);text-decoration:none">
@@ -84,7 +88,7 @@ NODES={ # id: x, y, state, title, minutes, builds on, leads to, goal
  'powers':(66,56,'learned','Powers',6,'Nothing. You can start here.','The cat in the box','Multiplying a number by itself, and undoing it. From Mathematics.'),
  'packets':(195,34,'learned','Light comes in packets',7,'Nothing. You can start here.','Electrons make waves','Light arrives in single packets, and one packet is enough to notice.'),
  'waves':(324,56,'fading','Electrons make waves',8,'Light comes in packets','Which slit did it take?','Things we call particles can bend around corners like waves.'),
- 'cat':(112,216,'ready','The cat in the box',8,'Powers, Light comes in packets','Measuring twice, Why big things look ordinary','What Schrödinger’s cat really says, and why no one has ever seen a blurred cat.'),
+ 'cat':(112,216,'ready','The cat in the box',CAT_MIN,'Powers, Light comes in packets','Measuring twice, Why big things look ordinary',CAT_GOAL),
  'slit':(278,216,'ready','Which slit did it take?',9,'Electrons make waves','The limit on knowing','Watching a particle changes the pattern it makes.'),
  'twice':(66,398,'new','Measuring twice',6,'The cat in the box','Checkpoint','Check the same thing again and you find the same answer.'),
  'big':(195,410,'new','Why big things look ordinary',10,'The cat in the box','Checkpoint','Air and light keep checking everything around us.'),
@@ -119,7 +123,7 @@ def map_(open_='',t=L,sfx=''):
 {horizon(238,h=440,curve=44,over=40)}
 <svg width="390" height="662" viewBox="0 0 390 662" fill="none" stroke="var(--line)" stroke-width="2" aria-hidden="true" style="position:absolute;inset:0">{edges(pos)}</svg>
 {nodes}
-<button type="button" onClick="{{{{ pick.chk }}}}" aria-label="Checkpoint: Is the box still shut? Wakes the cat." style="position:absolute;left:85px;top:532px;width:220px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;line-height:19px;font-weight:600"><svg width="66" height="60" viewBox="0 0 64 58" aria-hidden="true"><path d="{horns}" fill="var(--edge)"/><circle cx="32" cy="18" r="8.6" fill="var(--ground)" stroke="var(--edge)" stroke-width="2.6"/></svg><span>Is the box still shut?</span><span style="font-weight:450;font-size:14px;color:var(--soft)">Checkpoint, wakes the cat</span></button>
+<button type="button" onClick="{{{{ pick.chk }}}}" aria-label="Checkpoint: {CHK_TITLE} Wakes the cat." style="position:absolute;left:85px;top:532px;width:220px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;line-height:19px;font-weight:600"><svg width="66" height="60" viewBox="0 0 64 58" aria-hidden="true"><path d="{horns}" fill="var(--edge)"/><circle cx="32" cy="18" r="8.6" fill="var(--ground)" stroke="var(--edge)" stroke-width="2.6"/></svg><span>{CHK_TITLE}</span><span style="font-weight:450;font-size:14px;color:var(--soft)">Checkpoint, wakes the cat</span></button>
 </div>
 <div style="padding:26px 24px 124px;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-size:16px;font-weight:550;color:var(--soft)">After this</h2>{nxt}</div>
 </div>
@@ -133,7 +137,7 @@ def map_(open_='',t=L,sfx=''):
 {btn('I already know this',on='shut',kind='plain',extra='width:100%;min-height:48px;margin-top:4px;font-size:16px;')}
 </section></sc-if>
 </div>'''
-    pre='const N = '+json.dumps({**{k:dict(t=v[3],min=f'{v[4]} minutes',on=v[5],to=v[6],goal=v[7],st={'learned':'You know this','fading':'Sinking. You last saw it 9 days ago','ready':'Ready when you are','new':'Not started. You can still open it'}[v[2]],go={'learned':'Do it again','fading':'Refresh it','ready':'Start','new':'Start anyway'}[v[2]]) for k,v in NODES.items()},'chk':dict(t='Is the box still shut?',min='10 minutes',on='All 8 ideas of this chapter',to='Waves and chances. The cat wakes up',st='Checkpoint of this chapter',goal='Use superpositions, amplitudes and decoherence together.',go='Start anyway')},ensure_ascii=False)+';'
+    pre='const N = '+json.dumps({**{k:dict(t=v[3],min=f'{v[4]} minutes',on=v[5],to=v[6],goal=v[7],st={'learned':'You know this','fading':'Sinking. You last saw it 9 days ago','ready':'Ready when you are','new':'Not started. You can still open it'}[v[2]],go={'learned':'Do it again','fading':'Refresh it','ready':'Start','new':'Start anyway'}[v[2]]) for k,v in NODES.items()},'chk':dict(t=CHK_TITLE,min='10 minutes',on='All 8 ideas of this chapter',to='Waves and chances. The cat wakes up',st='Checkpoint of this chapter',goal=CHK_GOAL,go='Start anyway')},ensure_ascii=False)+';'
     logic='''const s = this.state, pick = {};
 Object.keys(N).forEach((k) => { pick[k] = () => this.setState({ open: k }); });
 const v = { pick, open: !!s.open, closed: !s.open, n: N[s.open] || N.cat, shut: () => this.setState({ open: '' }) };

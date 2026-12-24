@@ -5,7 +5,6 @@ To build the app or the website you don't need this folder. Take the [colours](.
 | Folder | What is in it |
 | --- | --- |
 | [`screens/`](screens/) | The scripts that write every page in [`design/screens/pages/`](../screens/pages/) |
-| [`lesson-update/`](lesson-update/) | An unfinished change, which takes the texts of the lesson screens from the lesson itself. [Its page](lesson-update/README.md) says what is done and what is missing |
 | [`figures/finished/`](figures/finished/) | The rabbit and the bull, made with [the recipe](../3d/README.md): the 3D files and their pictures. They aren't in `assets/models/` yet |
 | [`figures/first-version/`](figures/first-version/) | The first scripts for the figures, and studies of other styles: fur, glass, gems, lanterns, statues. The recipe has replaced them. Most pictures on the screens were still made with these |
 | [`figures/three-styles-shown.webp`](figures/three-styles-shown.webp) | The comparison from which the owner chose "Stone that comes alive" |
@@ -36,6 +35,7 @@ A page is one HTML file with its styles written on each element, so colours, siz
 ## Change a screen
 
 ```sh
+uv run nemwer build --drafts --out build/app   # from the root of the repository, for lesson_data.py
 cd design/source/screens
 pip install numpy pillow
 python make.py              # writes all pages again, in about 20 seconds
@@ -52,7 +52,7 @@ python make.py              # writes all pages again, in about 20 seconds
 | `p_web.py`, with `p_support.py` | The website, `Web…` |
 | `p_blocks.py` | The boards that explain the look, `Block…` |
 
-`kit.py` holds the pieces that all of them share: colours, buttons, suns, icons and menus. A screen is written once with names of colours, and `kit.py` makes the dark and the light page from it. `exkit.py` is the markup of the exercises and `engine.js` their logic. `signs.py` draws the signs of the subjects, and `build.py` holds the order and the names for the list.
+`kit.py` holds the pieces that all of them share: colours, buttons, suns, icons and menus. A screen is written once with names of colours, and `kit.py` makes the dark and the light page from it. `lesson_data.py` reads the example lesson from `build/app`, `scene.py` draws the turning and animated box, `exkit.py` is the markup of the exercises and `engine.js` their logic. `signs.py` draws the signs of the subjects, and `build.py` holds the order and the names for the list.
 
 After a change, look at the pages in both looks, then run the checks. They need Node and [Playwright](https://playwright.dev) with Chromium.
 
