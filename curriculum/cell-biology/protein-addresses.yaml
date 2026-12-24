@@ -36,13 +36,23 @@ concepts:
     needs: [protein-sorting, endomembrane-system]
     aliases: [signal-recognition-particle, translocon]
     sources: [bergtrom-cell-molecular-biology]
+  - id: molecular-chaperone
+    title: Chaperones in the cell
+    summary: >-
+      In the crowded cell, newly made protein chains can tangle before folding. Chaperones shield
+      their oily patches and help them reach the right shape.
+    level: core
+    needs: [ribosome, biochemistry/protein-folding]
+    related: [biochemistry/chaperones]
+    aliases: [chaperone, hsp70, chaperonin]
+    sources: [diaz-villanueva-protein-folding-proteostasis, bergtrom-cell-molecular-biology]
   - id: protein-folding-in-the-er
     title: Folding in the ER
     summary: >-
       Helpers fold new proteins in the ER and check them. Those that stay misfolded are mostly sent
       out and taken apart.
     level: core
-    needs: [signal-recognition]
+    needs: [signal-recognition, molecular-chaperone]
     sources: [bergtrom-cell-molecular-biology, chen-endoplasmic-reticulum-stress]
   - id: glycosylation
     title: Sugar coats
@@ -89,8 +99,8 @@ lessons:
   - id: fold-check-repeat
     title: Fold, check, repeat
     short: Fold, check, repeat
-    goal: How the ER helps proteins to fold, and what it does with those that don't.
-    teaches: [protein-folding-in-the-er]
+    goal: How chaperones help new proteins to fold in the cell fluid and the ER, and what happens when folding fails.
+    teaches: [molecular-chaperone, protein-folding-in-the-er]
   - id: sugar-coats-and-the-golgi
     title: Sugar coats and the Golgi
     short: Sugar coats and the Golgi
