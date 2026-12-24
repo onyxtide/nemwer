@@ -2,7 +2,7 @@ format: unit/1
 id: quantum-search
 title: Searching with amplitudes
 question: How can you find one marked item without looking at them all?
-summary: Grover's algorithm makes the right answer grow step by step. In a list without any order, it is faster than any ordinary search, and no quantum method can do much better.
+summary: Grover's algorithm makes a rare marked answer grow step by step up to a peak. In an unordered list, it beats any ordinary search, and no quantum method can do much better.
 
 animal:
   model: red-knot
@@ -18,7 +18,7 @@ animal:
 concepts:
   - id: grovers-algorithm
     title: Grover's algorithm
-    summary: It marks the right answer with a minus sign, then mirrors all amplitudes about their average. Round by round, the answer gets likelier.
+    summary: It marks right answers with a minus sign and mirrors amplitudes about their average. With fewer than half marked, success rises to a peak.
     level: core
     needs: [phase-kickback, hadamard-gate]
     aliases: [grover-search]
@@ -37,7 +37,7 @@ concepts:
     sources: [watrous-understanding-quantum-information-computation, de-wolf-quantum-computing]
   - id: amplitude-amplification
     title: Amplitude amplification
-    summary: The same two mirrors raise the chance of success of any quantum algorithm whose answers can be checked.
+    summary: Mirroring about a reversible quantum routine's prepared state boosts a small non-zero chance of a checkable answer. The routine cannot measure qubits midway.
     level: core
     needs: [grover-rotation]
     sources: [de-wolf-quantum-computing, montanaro-quantum-algorithms]
@@ -59,9 +59,9 @@ lessons:
     goal: How many rounds a search takes, and why nobody can beat it.
     teaches: [search-limit]
   - id: boosting-any-algorithm
-    title: Boosting any algorithm
-    short: Boosting any algorithm
-    goal: How to use the same trick far beyond searching lists.
+    title: Boosting a quantum routine
+    short: Boosting a quantum routine
+    goal: How mirroring about a prepared state boosts reversible routines beyond list search.
     teaches: [amplitude-amplification]
 
 checkpoint:
