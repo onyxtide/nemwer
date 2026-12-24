@@ -1,12 +1,14 @@
 # Handoff: quantum mechanics
 
-State on 24 December 2026. Updated after the first independent map review and the Wave 2 repair pass.
+State on 24 December 2026. Updated after the second independent map review (`reader-qm-2`, `ae41085`) and the surgical 9-unit repair pass (`author-qm-2`).
 
 ## In short
 
 - The curriculum map is written in full: **33 units, 184 concepts, 154 lessons**, from foundations to expert, with **75 new source records** on this branch.
-- **First independent map review completed** (`curriculum/quantum-mechanics/review.yaml`): **12 units `ok`** (`waves-of-matter`, `the-wave-function`, `schrodingers-equation`, `from-quantum-to-classical`, `spin`, `linked-at-a-distance`, `molecules`, `light-photon-by-photon`, `quantum-tricks-of-life`, `every-way-at-once`, `quantum-meets-relativity`, `what-it-means`) and **21 units + `map` marked `fix`**.
-- **Wave 2 repairs applied** to all 21 `fix` units + `map` (plus `related:` cross-link fixes on `light-photon-by-photon` and `molecules`, whose `ok` seals remain intact). Those **22 parts** now await a fresh independent reader.
+- **First independent map review completed** (`qm-reader-1`, `qm-reader-2`): **12 units `ok`** (`waves-of-matter`, `the-wave-function`, `schrodingers-equation`, `from-quantum-to-classical`, `spin`, `linked-at-a-distance`, `molecules`, `light-photon-by-photon`, `quantum-tricks-of-life`, `every-way-at-once`, `quantum-meets-relativity`, `what-it-means`) and **21 units + `map` marked `fix`**.
+- **Wave 2 repairs applied** (`author-qm`) to all 21 `fix` units + `map` (plus `related:` cross-link fixes on `light-photon-by-photon` and `molecules`, keeping their `ok` seals intact).
+- **Second independent map review completed** (`reader-qm-2`, `ae41085`): **13 `ok`** (12 units + `map`: `packets-of-light`, `through-the-wall`, `the-language-of-states`, `the-quantum-swing`, `hydrogen`, `nearly-solved`, `the-fine-print-of-atoms`, `atoms-and-light`, `scattering`, `nothing-is-alone`, `quantum-fields`, `order-chaos-and-memory`, and `map`) and **9 units marked `fix`** (`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `symmetry`, `fields-and-phases`, `crowds`, `reality-checks`). Overall `review.yaml` now holds **24 units + `map` sealed `ok`**.
+- **9-unit surgical repair applied** (`author-qm-2`) to those 9 `fix` units without touching `review.yaml`, `map.yaml`, any of the 24 other units, any IDs, or concept order. **ONLY those 9 units** now await a fresh independent reader.
 - No lesson is written yet, apart from the example lesson "The cat in the box", which was already on `main`.
 
 ## Where things are
@@ -45,20 +47,38 @@ The unit YAML files in `curriculum/quantum-mechanics/` are now the source of tru
 4. **Factual and plain-English fixes across all 21 `fix` units:**
    - `first-look` (`quantum-measurement` non-destructive immediate re-measurement), `packets-of-light` (ordinary light threshold, resting electron in Compton scattering, thermal wavelengths), `colours-of-atoms` (bound electrons, thin atomic gas, collisional excitation/de-excitation), `place-and-motion` (same-direction position/momentum minimum spread), `trapped` (well-bottom/kinetic-energy formulation of `zero-point-energy`), `through-the-wall` (unstable nuclei, matching double wells), `the-language-of-states` (same-direction commutator, complete commuting eigenbasis), `the-quantum-swing` (ideal vs gentle-swing harmonic oscillator), `hydrogen` ($l=0$ exception, stationary basis separation, integers), `particles-without-names` (ground-state shell filling), `symmetry` (non-degenerate parity states, Kramers energy eigenstates, two spin-half particles), `nearly-solved` (degenerate perturbation *can* split energies), `the-fine-print-of-atoms` (split `term-symbols` and `hunds-rules`), `atoms-and-light` (single-electron electric dipole rule, density of final states, red-detuned laser cooling), `scattering` (outward spherical wave in all directions, weak/fast Born regime, short-range scattering length), `fields-and-phases` (uniform field Landau levels, energy-gap adiabatic condition), `crowds` (Hartree–Fock exchange/antisymmetry, liquid helium-4 below critical speed), `nothing-is-alone` (`pointer-states` ruins *superpositions*, energy exchange in `relaxation-and-dephasing`), `quantum-fields` (3D integer/half-integer spin-statistics, loop infinities folded into measured charge and mass), `order-chaos-and-memory` (chaotic classical motion, typical mid-spectrum eigenstates in ETH), `reality-checks` (local ready-made answers in an ideal GHZ run, extreme Bell correlations up to local basis changes and unused extra parts in `self-testing`).
 
-## Parts awaiting fresh independent re-review (22)
+## Surgical 9-unit repair (`author-qm-2`, 24 December 2026)
 
-`first-look`, `packets-of-light`, `colours-of-atoms`, `place-and-motion`, `trapped`, `through-the-wall`, `the-language-of-states`, `the-quantum-swing`, `hydrogen`, `particles-without-names`, `symmetry`, `nearly-solved`, `the-fine-print-of-atoms`, `atoms-and-light`, `scattering`, `fields-and-phases`, `crowds`, `nothing-is-alone`, `quantum-fields`, `order-chaos-and-memory`, `reality-checks`, and `map`.
+Repaired all 9 `fix` units from `reader-qm-2` (`ae41085`) while keeping `map.yaml`, `review.yaml`, all 24 other units, every ID, and concept order untouched:
+
+1. `first-look`: qualified `quantum-measurement` repeatability for an ideal (projective) measurement leaving the object intact; tightened `born-rule` for a normalised state and discrete outcomes.
+2. `colours-of-atoms`: qualified `spectral-lines` as jumps between bound levels (not excluding bound-free continuum); qualified `bohr-model` as giving the right main (non-relativistic) energies for hydrogen with tiny shifts later.
+3. `place-and-motion`: reworded `wave-packet` to `"wider the spread of wavelengths"` instead of `"more wavelengths"`.
+4. `trapped`: qualified `finite-well` as a well of limited height and width; sharpened `degeneracy` to `"Independent states"`.
+5. `particles-without-names`: added `"In three dimensions"` to `bosons-and-fermions`; qualified `electron-shells` with `"usually"`; reworded the `gecko` story to `"from which the name fermions originated"` (with Franco Rasetti) per Casalbuoni et al. (2022) Section 2.1 (`https://arxiv.org/html/2207.05441v2`, 36 words).
+6. `symmetry`: qualified `periodic-potentials` bands as `"often separated by gaps"`.
+7. `fields-and-phases`: qualified `landau-levels` for non-relativistic spinless charged particles in a plane; tightened `gauge-invariance` to `"every place and time"`.
+8. `crowds`: reworded `hartree-fock-method` to state it omits electron correlations, which can matter strongly in some bonds and materials.
+9. `reality-checks`: qualified `contextuality` for systems with three or more distinguishable states (Kochen–Specker holds for dimension ≥ 3).
+
+## Parts awaiting fresh independent re-review (9)
+
+ONLY these 9 units await a fresh independent reader (24 other units and `map` remain sealed `ok`):
+
+`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `symmetry`, `fields-and-phases`, `crowds`, and `reality-checks`.
 
 ## Audit trail
 
 - `qm-reader-1` (first independent map review, part 1): `84e277ea51da2e00eb2049e030db1c52`
 - `qm-reader-2` (first independent map review, part 2): `945655975bcccbe148afcc52892c3051`
 - `author-qm` (Wave 2 repairs, structural additions, cross-link and animal source fixes): `ebc4722804eaa8266351477b56d1c211`
+- `reader-qm-2` (second independent map review, `ae41085`, 13 `ok` / 9 `fix`, `map: ok`): `d767f316a5bfc9a17de87b7d0057cc38`
+- `author-qm-2` (surgical 9-unit repair pass): `29aebc2782c7bc158f3b1e9f4da802d9`
 
 ## What is checked
 
-- `uv run --no-sync nemwer check quantum-mechanics`: 0 errors, 0 `style/long` warnings, 188 warnings (185 `map/waiting` for unmerged sibling maps, 1 `map/unknown-animal` for `ant`, 2 `source/ai-terms` on the pre-existing `the-cat-in-the-box` lesson), 1 `review/map` todo listing strictly the 22 changed parts above (all 12 `ok` units keep valid seals).
-- `python3 sources/build.py check`: passes cleanly (815 records, 21 subjects).
+- `PYTHONPATH=tools /home/antigravity/onyxtide/nemwer/.venv/bin/python -m nemwer.cli check quantum-mechanics`: `quantum-mechanics/the-cat-in-the-box: ready`, 0 errors, 0 `style/long` warnings, 188 warnings (`185` `map/waiting` + `1` `map/unknown-animal` for `ant` + `2` `source/ai-terms` on `the-cat-in-the-box`), 1 `review/map` todo listing strictly the 9 repaired units above (NOT `map` and NOT any of the 24 other units).
+- `python3 sources/build.py check`: passes cleanly (815 records, 21 subjects, 12,481 lines in the paper lists; 2 pages older than the data to rebuild after merging).
 - All 5 new source records (`antoine-group-theory-symmetry-physics`, `casalbuoni-florentine-physics`, `dauphinee-asymmetric-wave-functions`, `gee-goldfish-temporal-discrimination`, `lasek-non-abelian-eth`) verified online against Crossref and their direct URLs.
 
 ## Weak points to look at first
@@ -87,7 +107,7 @@ The example lesson `the-cat-in-the-box` belongs to pull request 6 and wasn't cha
 
 ## Next steps, in this order
 
-1. Give the 22 changed parts (`21` units + `map`) to a fresh independent reader (`nemwer sheet quantum-mechanics map`), record the answers with `uv run nemwer record quantum-mechanics <form> --by ai`, and verify `uv run nemwer check quantum-mechanics --require reviewed` passes cleanly.
+1. Give the 9 repaired units (`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `symmetry`, `fields-and-phases`, `crowds`, `reality-checks`) to a fresh independent reader (`nemwer sheet quantum-mechanics map`), record the answers with `uv run nemwer record quantum-mechanics <form> --by ai`, and verify `uv run nemwer check quantum-mechanics --require reviewed` passes cleanly.
 2. Run `uv run nemwer online --since origin/main` across the full branch before merge.
 3. Merge PR #14 (owner merges), then run `python3 sources/build.py` on `main` to rebuild generated source pages.
 4. Write the lessons unit by unit, one pull request for each unit. Start with the rest of `first-look`, then `packets-of-light`. [The guide](../docs/subject-guide.md) has the steps for a lesson.
