@@ -1,59 +1,70 @@
 # Handoff: biology
 
-State on 2026-12-23. The branch is `claude/project-thread-w0egbj`. It adds the whole map of biology and its source records. No lesson has been written yet, and no independent reader has judged the map.
+State on 2026-12-24. The branch is `claude/project-thread-w0egbj` (pull request 11). It holds the whole map of biology, its first independent reading, repairs for all 26 flagged units, two newly approved topics, a plain-language pass, and its source records. No lesson has been written yet. A fresh independent reader still needs to re-read the 28 changed parts (27 units plus `map`).
 
 How maps and lessons are made is in [docs/subject-guide.md](../docs/subject-guide.md). This page says only what is particular to biology.
 
 ## Done
 
-- **The map**, in `curriculum/biology/`: 45 units (9 foundations, 18 core, 12 advanced, 6 expert) with 249 concepts, 138 lessons and 45 checkpoints. `map.yaml` holds the order and says `complete: true`.
-- **An animal with a true story for each unit.** While writing, I compared each story with its source.
+- **The map**, in `curriculum/biology/`: 45 units (9 foundations, 18 core, 12 advanced, 6 expert) with 253 concepts, 140 lessons and 45 checkpoints. `map.yaml` holds the order and says `complete: true`.
+- **An animal with a true story for each unit.** Each primary source was opened and checked during authoring and again during the first independent reading.
 - **46 new source records** in `sources/records/`, all for those stories.
-- **Checks on the committed state:** `uv run nemwer check biology` finds no errors. It gives 120 `map/waiting` warnings, all for concepts of other subjects whose maps are not merged, and one review to do. `python3 sources/build.py check` finds nothing wrong.
+- **First independent map reading (`d22599f`).** Judged all 46 parts (45 units plus `map`): 20 `ok` (19 units plus `map`), 26 `fix`, 0 `not-opened`.
+- **Repair pass (`0df4533`).** Repaired all 26 flagged units and their citations/links.
+- **2026-12-24 pass (`author-biology-3`, Findings 6 and 10):**
+  - **Added 2 topics approved by Mario:**
+    1. **Keystone species and trophic cascades** in `communities.yaml` (`keystone-species`, `trophic-cascade`, new lesson `ripples-in-the-web`), grounded in opened `wilson-conservation-biology-sub-saharan-africa` (Chapter 4, Section 4.2.1 and Figure 4.2, CC BY 4.0) and `usfs-gopher-tortoise-burrow` (`cite-only`). Updated `ecosystem-engineer` `related` from `marine-biology/keystone-species` to `keystone-species`. Left `who-eats-whom.yaml` untouched to preserve its `ok` seal (its `related: [marine-biology/keystone-species]` can be updated later).
+    2. **Epidemic spread (`R0` and herd immunity)** in `population-models.yaml` (`sir-model`, `herd-immunity`, new lesson `how-infections-spread`), strictly covering population ecology and mathematics (no medical advice, doses or treatment recommendations), grounded in opened `best-introducing-mathematical-biology` (Chapters 4 and 5, CC BY 4.0) and `chasnov-mathematical-biology` (Sections 4.3 and 4.4, CC BY 3.0).
+  - **Delegated to Bioinformatics:** model-based / statistical phylogenetics (between `reading-the-tree` and `limits-of-trees`) is explicitly delegated to bioinformatics and was not added to biology.
+  - **Plain-language pass (Finding 6):** rewrote stiff or dense wording across all 26 units repaired in `0df4533` (including `evolution-on-a-tree`'s question: "How do you compare cousins without counting the same story twice?") into warm, short everyday British-English sentences while preserving every scientific accuracy qualifier demanded by the first reader (`<= 25` words per concept summary, `<= 40` words per animal story).
+- **Merged latest `origin/main` cleanly** (PRs 31–35).
+- **Checks on the current state:** `uv run --no-sync nemwer check biology` finds no errors and no `style/long` warnings. It gives 123 `map/waiting` warnings (all for concepts of other subjects whose maps are not merged) and 1 review to do (28 changed parts). `python3 sources/build.py check` finds nothing wrong (`786 records, 21 subjects, 12,481 lines in the paper lists`, 2 generated pages older than the data).
+
+## Audit trail (Finding 11)
+
+- `author-biology` (initial map & source records): `454f38459b4e35d0099ba28630594f99`
+- `reader-biology` (first independent map review, `d22599f`): `1cf2b163ee649aebfc9997d5bfc3b9a0`
+- `bio-reader-2` (first-round reader helper): `5af8272d2b1395f5a82f176df4e3fe7e`
+- `author-biology-2` (26-unit repair pass, `0df4533`): `a8c3a2de9d120e2054dcda40ebde9a53`
+- `author-biology-3` (2 new topics, plain-language pass, handoff update): `972c5d5aa50e43b3c82dac6c1a2c60a0`
 
 ## Not done, or not checked
 
-- **The independent reading of the map.** On 2026-12-23 seven readers were started, and a usage limit stopped all of them before they filled in a form. There are no verdicts, so there is no `curriculum/biology/review.yaml`. Until there is one, the check of the pull request fails, because it runs with `--require reviewed`.
-- **All 138 lessons and 45 checkpoints.** There are no drafts of them.
+- **Fresh independent re-reading of the 28 changed parts** (27 units plus `map`): `making-more`, `keeping-steady`, `bacteria-and-archaea`, `fungi-and-protists`, `deep-time`, `rivals-hunters-partners`, `communities`, `ecosystems-and-cycles`, `egg-to-animal`, `first-line-of-defence`, `signal-or-chance`, `cooperation-and-conflict`, `rules-of-size`, `population-models`, `games-animals-play`, `genes-that-shape-bodies`, `evolution-on-a-tree`, `why-so-many-species`, `saving-species`, `why-we-age`, `aiming-immunity`, `origin-of-life`, `what-selection-acts-on`, `would-it-happen-again`, `limits-of-trees`, `tipping-points`, `on-the-border-of-life`, and `map`. The other 18 units keep their `ok` seals from `d22599f`. Until the fresh reader records verdicts, `nemwer check biology --require reviewed` fails.
+- **15 concepts still have empty `sources`** (add catalogued sources before writing their lessons, per Finding 12): `how-biologists-know/scientific-theory`, `our-own-branch/origin-of-our-species`, `our-own-branch/ancient-mixing`, `rules-of-size/allometric-growth`, `rules-of-size/scaling-from-networks`, `rules-of-size/metabolic-theory-of-ecology`, `arms-races/geographic-mosaic`, `why-so-many-species/neutral-biodiversity-theory`, `warming-world/climate-carbon-feedback`, `what-selection-acts-on/major-transitions`, `would-it-happen-again/historical-contingency`, `would-it-happen-again/fitness-landscape`, `limits-of-trees/long-branch-attraction`, `tipping-points/ecological-network`, `on-the-border-of-life/giant-virus`.
+- **All 140 lessons and 45 checkpoints.** There are no drafts of them.
 - **The 3D animals.** The map only names them.
-- **Not run on this branch:** `uv run pytest` (no tool was changed). `python3 sources/build.py retractions` found zero retracted papers; all 37 biology DOIs were checked against Crossref with no title/year mismatches. `uv run nemwer online --since origin/main` still hits the known 403 warning on `usfs-gopher-tortoise-burrow` (`handoff/lesson-format.md`).
-- **Pre-reader items checked and repaired on 2026-12-23:**
-  - `what-selection-acts-on`: replaced broken link `cell-biology/cell-junction` with `cell-biology/anchoring-junction` (matching `cell-biology`'s `holding-together.yaml` and Ros-Rocher et al. 2021).
-  - `lystrosaurus` (`great-dyings`), `hippopotamus` (`reading-the-tree`), `vampire-bat` (`cooperation-and-conflict`), `cicada` (`on-the-border-of-life`), `komodo-dragon` (`making-more`): verified against full texts (PMC4820772, PMC17876, PMC3574350, PMC4547289, and Watts et al. 2006 *Nature* pp. 1021–1022); tightened wording on `komodo-dragon` (fertile eggs rather than hatched young for both females; p. 1021) and `vampire-bat` (partner-specific reciprocity per Sections 3(b)–(c) and 4(a)), updated `where` fields to exact sections/pages, and switched `cicada` link to freely readable `PMC4547289`.
-  - `tardigrade` (`what-is-alive`) and `pied-flycatcher` (`warming-world`): verified against Tsujimoto et al. (2016) abstract and Results text (changed `recovered` to `revived` to fit SB-2) and Both et al. (2006) abstract plus Supplementary Table 1A (90% decline in early-peak Dutch sites).
-  - `griffin-history-human-land-use` (`populations`): confirmed publication year 2004 on the Alaska Anthropological Association Vol. 2(1–2) issue page, and fixed `populations.yaml` page citation from page 84 to page 85 (`Physical Description`).
-  - `born-stop-fooling-yourself-diagnosing`: opened page 1 of the publisher's own PDF on eNeuro (`ENEURO.0415-24.2024.full.pdf`) and eNeuro's copyright policy; both state CC BY 4.0 (matching PMC11495861; only Crossref's deposit still lists a delayed CC BY-NC-SA 4.0 entry), so updated record to `CC-BY-4.0` (`use: "adapt"`, `checked_how: "own-site"`).
-  - `communities` (`gopher-tortoise`): updated `where` to name the exact USFS headings.
+- **Pre-reader checks done earlier on 2026-12-23:** repaired `cell-biology/anchoring-junction` in `what-selection-acts-on`; verified `lystrosaurus`, `hippopotamus`, `vampire-bat`, `cicada`, `komodo-dragon`, `tardigrade`, `pied-flycatcher`, `griffin-history-human-land-use` (p. 85), `born-stop-fooling-yourself-diagnosing` (CC BY 4.0 on eNeuro PDF and policy), and `gopher-tortoise` exact headings. `python3 sources/build.py retractions` found zero retracted papers and all 37 biology DOIs matched Crossref. `uv run nemwer online --since origin/main` hits the known 403 warning on `usfs-gopher-tortoise-burrow` (`handoff/lesson-format.md`).
+- **Not run in the 2026-12-24 pass:** `uv run pytest` (no tool was changed) and `uv run nemwer online --since origin/main` (no new source records were added).
 
 ## Next steps, in order
 
-1. **Have the map read.** Make the sheet, and give it to a fresh reader who sees nothing else, above all not this folder:
+1. **Have the 28 changed parts read by a fresh independent reader** who sees only the generated sheet (not this folder or `curriculum/biology/`):
 
    ```sh
    mkdir -p build/sheets/biology
    uv run nemwer sheet biology map > build/sheets/biology/map.md
-   python3 handoff/biology/tools/split_map.py build/sheets/biology/map.md build/sheets/biology 6
    ```
 
-   The last line is optional, because the sheet is long. It makes six parts with seven or eight units each, and `map-whole.md` for the map as a whole. Each part has its own form.
-2. **Record every form before you change the map**, because a form with an old seal is refused: `uv run nemwer record biology build/sheets/biology/map-1.yaml --by ai`, and so on. Parts can be recorded one after the other.
-3. **Change what is marked `fix`, all at once.** Then make a new sheet, which asks only for what changed, and give it to a new reader. Go on until `uv run nemwer check biology --require reviewed` finds nothing.
-4. **Merge the map.** Concept, lesson and unit ids can't change after that. Then run `python3 sources/build.py` on main, because it reports two generated pages that are older than the data.
-5. **Write the lessons, one unit for each pull request.** The first unit is `what-is-alive`, with the lessons `is-it-alive`, `from-cell-to-forest`, `what-keeps-life-going` and `life-on-pause`, and then `what-is-alive-checkpoint`. The pattern to follow is `lessons/quantum-mechanics/the-cat-in-the-box`.
+   Record the returned form with `uv run nemwer record biology build/sheets/biology/map.yaml --by ai`. Never hand-edit `curriculum/biology/review.yaml`.
+2. **Repair any remaining `fix` items** and re-read until `uv run nemwer check biology --require reviewed` passes with zero errors.
+3. **Merge the map.** Concept, lesson and unit ids can't change after that. Then run `python3 sources/build.py` on `main`, because it reports two generated pages that are older than the data.
+4. **Write the lessons, one unit for each pull request.** The first unit is `what-is-alive`, with the lessons `is-it-alive`, `from-cell-to-forest`, `what-keeps-life-going` and `life-on-pause`, and then `what-is-alive-checkpoint`. The pattern to follow is `lessons/quantum-mechanics/the-cat-in-the-box`.
 
 ## Agreements with other subjects
 
 These were made between the authors of the maps. They hold as long as nobody changes them.
 
-- **Biology teaches** what is alive, natural selection, speciation, family trees of species, the history and origin of life, microbes, viruses and fungi in themselves, the embryo as a whole, immunity, general ecology, conservation, population models and evolutionary games.
+- **Biology teaches** what is alive, natural selection, speciation, family trees of species (parsimony and comparative methods), the history and origin of life, microbes, viruses and fungi in themselves, the embryo as a whole, immunity, general ecology (including `keystone-species` and `trophic-cascade`), conservation, population models (including `sir-model` and `herd-immunity`, strictly mathematical/ecological) and evolutionary games.
 - **Others teach**, and biology links to them:
   - genetics: genes, mutation, meiosis, drift, gene flow, Hardy-Weinberg, the coalescent, Hox genes, horizontal gene transfer, CRISPR
+  - bioinformatics: model-based / statistical phylogenetics (explicitly delegated from biology per Finding 10)
   - cell biology: the cell and its parts, endosymbiosis, mitosis, phagocytosis, morphogens, telomeres, senescence, the minimal cell
-  - marine biology: `keystone-species`, `chemosynthesis` at vents, `coral-partners`, `biological-pump`, `environmental-dna`
+  - marine biology: `chemosynthesis` at vents, `coral-partners`, `biological-pump`, `environmental-dna` (note: `keystone-species` moved into biology on 2026-12-24; `who-eats-whom.yaml` still carries a `related: [marine-biology/keystone-species]` link to update in a later pass)
   - mathematics: all statistics as such, and the equations behind the models. Biology teaches how to design a study.
   - biophysics: `diffusion`. Physics: `radiometric-dating`. Chemistry: redox, free energy, surfactants.
-  - neuroscience: body clocks and sleep. Zoology: animals on land. Agriculture: breeding of crops and farm animals. Medicine: diseases in people.
-- **Needs that point to other maps** are only `chemistry/oxidation-and-reduction` and, in mathematics, `differential-equation`, `eigenvalues`, `logarithmic-scales` and `matrices`. All other links are `related`.
+  - neuroscience: body clocks and sleep. Zoology: animals on land. Agriculture: breeding of crops and farm animals. Medicine: diseases in people (clinical care, doses, treatments).
+- **Needs that point to other maps** are `chemistry/oxidation-and-reduction`, `genetics/gene-regulation`, and in mathematics `confidence-intervals`, `differential-equation`, `eigenvalues`, `hypothesis-tests`, `logarithmic-scales` and `matrices`. All other cross-subject links are `related`.
 - **Ids that changed after the other authors saw the first list:** `allometry` is now `allometric-growth`, and `lotka-volterra-model` is now `predator-prey-model`. `statistical-power` is taught by mathematics, and biology has `sample-size` instead. The genetics map in pull request 7 uses 15 ids of biology, and all of them exist.
 - **No two units of any subject may share an animal.** The check sees only merged maps. The 45 animals of biology are the `model` in each unit file. The beaver was given to mathematics.
 

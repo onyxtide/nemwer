@@ -2,7 +2,7 @@ format: unit/1
 id: population-models
 title: Models of populations
 question: How did five muskrats conquer Europe?
-summary: Equations for hunters and prey, for young and old, for chance and for spread, and what each of them leaves out.
+summary: Equations for hunters and prey, young and old, chance, spread and outbreaks, and what each leaves out.
 
 animal:
   model: muskrat
@@ -34,7 +34,7 @@ concepts:
 
   - id: age-structured-model
     title: Age-structured model
-    summary: Count age groups separately and give each its survival and birth rates. The model then projects how the whole population grows.
+    summary: Count each age group with its own survival and birth rates. The model then predicts how the whole population grows.
     level: advanced
     needs: [survivorship, unlimited-growth, mathematics/matrices]
     related: [mathematics/eigenvalues]
@@ -51,7 +51,7 @@ concepts:
 
   - id: spread-in-waves
     title: Spread in waves
-    summary: In the simplest model, when organisms multiply and disperse randomly at short range without Allee effects, their range edge advances at steady speed.
+    summary: In the simplest model, living things multiply and spread randomly at short range. Without Allee effects, the range edge moves steadily outwards.
     level: advanced
     needs: [unlimited-growth]
     related: [biophysics/diffusion, mathematics/reaction-diffusion]
@@ -59,10 +59,27 @@ concepts:
 
   - id: metapopulation
     title: Metapopulation
-    summary: Small local groups, each able to die out, can persist together if empty patches are recolonised fast enough to replace losses.
+    summary: Small local groups can each die out. Together they still last if empty patches fill back up fast enough.
     level: advanced
     needs: [demographic-stochasticity, habitat-and-niche]
     sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: sir-model
+    title: SIR model and R0
+    summary: In the simplest model, hosts are susceptible, infected or recovered. With everyone susceptible, outbreaks grow when average spread per case (R0) exceeds one.
+    level: advanced
+    needs: [unlimited-growth, parasitism, mathematics/differential-equation]
+    related: [infection-cycle]
+    aliases: [epidemic-model, basic-reproduction-number, r0]
+    sources: [best-introducing-mathematical-biology, chasnov-mathematical-biology]
+
+  - id: herd-immunity
+    title: Herd immunity
+    summary: When enough hosts can't catch a germ, average spread falls below one and outbreaks stall. Higher R0 usually needs a bigger protected share.
+    level: advanced
+    needs: [sir-model]
+    related: [immune-memory, vaccination]
+    sources: [best-introducing-mathematical-biology, chasnov-mathematical-biology]
 
 lessons:
   - id: cycles-and-chaos
@@ -82,6 +99,12 @@ lessons:
     short: Waves and patches
     goal: Predict how fast newcomers spread, and how scattered groups last.
     teaches: [spread-in-waves, metapopulation]
+
+  - id: how-infections-spread
+    title: How infections spread
+    short: How infections spread
+    goal: Use the SIR model and R0 to see when an outbreak grows, and how immunity can stop it.
+    teaches: [sir-model, herd-immunity]
 
 checkpoint:
   id: population-models-checkpoint

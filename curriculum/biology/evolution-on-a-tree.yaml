@@ -1,7 +1,7 @@
 format: unit/1
 id: evolution-on-a-tree
 title: Evolution on a tree
-question: When related species share a trait, how can we tell independent evolution from shared ancestry?
+question: How do you compare cousins without counting the same story twice?
 summary: Related species are not independent witnesses. How to compare them fairly, and how to read speeds and ancestors from a tree.
 
 animal:
@@ -24,7 +24,7 @@ concepts:
 
   - id: independent-contrasts
     title: Independent contrasts
-    summary: Compare sister species and sister nodes across the tree, scaling each difference by branch lengths under Brownian motion to get independent points.
+    summary: Compare sister species and sister branch points, scaled by branch length. Under a random-walk model, each difference counts as one fair point.
     level: advanced
     needs: [phylogenetic-non-independence, brownian-trait-evolution]
     related: [mathematics/linear-regression]
@@ -32,7 +32,7 @@ concepts:
 
   - id: brownian-trait-evolution
     title: Evolution as a random walk
-    summary: In the simplest model, traits wander randomly along branches. On average, the longer two species are apart, the more they tend to differ.
+    summary: In the simplest model, traits wander randomly along a tree. On average, the longer two species are apart, the more they differ.
     level: advanced
     needs: [phylogenetic-non-independence]
     related: [mathematics/random-walks, genetics/genetic-drift]
@@ -65,13 +65,13 @@ lessons:
   - id: ten-finches-or-one
     title: Ten finches or one?
     short: Ten finches or one?
-    goal: See why related species are not independent data points, and model how traits wander along a tree.
+    goal: See why cousins aren't separate clues, and let a trait wander along a tree.
     teaches: [phylogenetic-non-independence, brownian-trait-evolution]
 
   - id: ancestors-by-numbers
     title: Contrasts and ancestors
     short: Contrasts and ancestors
-    goal: Compare sister branches fairly using independent contrasts, and estimate ancestral traits with their uncertainty.
+    goal: Compare sister branches fairly, and estimate an ancestor's trait along with how unsure we are.
     teaches: [independent-contrasts, ancestral-state-reconstruction]
 
   - id: fast-and-slow

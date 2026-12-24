@@ -2,7 +2,7 @@ format: unit/1
 id: signal-or-chance
 title: Signal or chance?
 question: Did the storm choose which sparrows lived?
-summary: How to plan a biological study, avoid hidden non-independence, judge effect size and sample size, and weigh real effects against chance.
+summary: How to plan a study that makes sense, avoid hidden repeats, measure how big an effect is, and weigh it against chance.
 
 animal:
   model: house-sparrow
@@ -17,7 +17,7 @@ animal:
 concepts:
   - id: experimental-design
     title: Experimental design
-    summary: Assign treatments at random across several independent replicates. That reduces bias and confounding, though chance variation can still produce differences.
+    summary: Assign treatments by chance across separate tries. That cuts bias and mixed-up causes. Still, pure luck can make differences appear.
     level: core
     needs: [fair-comparison, blinding]
     related: [mathematics/randomised-experiments, mathematics/confounding]
@@ -25,21 +25,21 @@ concepts:
 
   - id: pseudoreplication
     title: Pseudoreplication
-    summary: Ten fish from one tank are not ten independent replicates. Counting them as ten mistakes shared tank effects for independent evidence.
+    summary: Ten fish in one tank aren't ten separate tanks. Counting them as ten mistakes a shared tank effect for strong proof.
     level: core
     needs: [experimental-design]
     sources: [fieberg-statistics-ecologists]
 
   - id: effect-size
     title: Effect size
-    summary: How large a difference or relationship is in biological terms, distinct from whether a statistical test flags it as unlikely by chance.
+    summary: How big a difference really is in nature. That is separate from whether a test says luck alone is unlikely.
     level: core
     needs: [experimental-design, mathematics/hypothesis-tests, mathematics/confidence-intervals]
     sources: [reid-statistics-life-sciences, openintro-modern-statistics]
 
   - id: sample-size
     title: Sample size
-    summary: The smaller the effect and the greater the individual variation, the more independent replicates you need to detect it reliably above chance.
+    summary: Smaller effects and noisier groups need more separate tries. That way, a real signal stands out above luck.
     level: core
     needs: [effect-size, variation]
     related: [mathematics/statistical-power]
@@ -65,13 +65,13 @@ lessons:
   - id: planning-a-fair-test
     title: Planning a fair test
     short: Planning a fair test
-    goal: Design a study that avoids confounding and pseudoreplication, so treatment effects can be judged fairly.
+    goal: Design a fair test without mixed-up causes or copied tanks, so you can judge what the treatment did.
     teaches: [experimental-design, pseudoreplication]
 
   - id: how-big-how-sure
     title: How big, how sure?
     short: How big, how sure?
-    goal: Measure how large a biological effect is, and judge how many replicates you need to detect it reliably.
+    goal: Find out how big an effect is, and how many separate tries you need to spot it above luck.
     teaches: [effect-size, sample-size]
 
   - id: when-you-cannot-experiment
