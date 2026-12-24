@@ -1,6 +1,6 @@
 # Handoff: start here
 
-This page is for whoever takes over Nemwer, whatever AI model or person that is. It says what exists, where it is, what waits, and what comes next. The state is that of 23 December 2026, when Mario, who owns the project, stopped the work here so that another model can go on. The same evening Mario merged everything except the subjects, so the lesson format, the source catalogue, the design and the website are all on `main`.
+This page is for whoever takes over Nemwer, whatever AI model or person that is. It says what exists, where it is, what waits, and what comes next. The state is that of 24 December 2026, after pull requests 31 to 35 merged into `main` (website v1, Jakubowski greenlight, contact email and donation links, design cleanup, and `nemwer online` false-alarm fixes).
 
 You need nothing but this repository. Where a page mentions something private, Mario has it in a separate file.
 
@@ -58,14 +58,14 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 
 | Part | State | Where to start |
 | --- | --- | --- |
-| Source catalogue | **On `main`.** 740 checked sources and 9,849 open papers for 21 subjects | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
-| Lesson format, checks, build | **On `main`**, and in use. Two false alarms are still to repair | [handoff/lesson-format.md](handoff/lesson-format.md), [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md) |
+| Source catalogue | **On `main`.** 740 checked sources and 9,849 open papers for 21 subjects. *Fundamentals of Biochemistry* is now open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
+| Lesson format, checks, build | **On `main`**, and in use. PR #31 fixed the two `nemwer online` false alarms; follow-up hardens DOI coverage/429 retries/short-title matching, enforces `person_check: true`, and warns on `map/no-source` | [handoff/lesson-format.md](handoff/lesson-format.md), [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
-| Design of app and website | **On `main`.** Chosen by Mario in the main lines. All 84 screens open in a browser | [handoff/design.md](handoff/design.md), and `design/screens/pages/index.html` in a browser |
-| Website | **On `main`, but not online.** Works on your own computer: today, subjects with search, the map, the lesson player with its sources, and the reviews. The home page, the profile, the settings and the small pages are only headings. nemwer.web.app shows a page that says it is being built | [handoff/website.md](handoff/website.md), code in [web/](web/) |
+| Design of app and website | **On `main`.** Chosen by Mario and cleaned up in PR #35 (`--nw-white`, donation links, lesson-data screens). All 84 screens open in a browser | [handoff/design.md](handoff/design.md), and `design/screens/pages/index.html` in a browser |
+| Website | **On `main` (PRs #32, #34), not yet published.** Home, subjects, map, lesson player, review, profile, settings, sources, licences, privacy, support and 404 are built with `web/firebase.json`, contact email and donation links. `nemwer.com` is connected and shows the being-built page hidden from search engines. Support wording and donation links were confirmed on 24 December 2026. Do not publish before the homepage hero fix merges | [handoff/website.md](handoff/website.md), code in [web/](web/) |
 | Android app | Not started. The plan is to wrap the website's code with Capacitor | [handoff/website.md](handoff/website.md#next-steps-in-order) |
-| Curriculum maps | Drafts for most subjects. **None has passed an independent reader, and none is merged** | [The subjects](#the-subjects) |
-| Lessons | One is finished: [the cat in the box](lessons/quantum-mechanics/the-cat-in-the-box/). One more is a first draft | [docs/subject-guide.md](docs/subject-guide.md) |
+| Curriculum maps | Genetics (#7) passed independent review (26/26 parts) and waits only for its handoff update and Mario's merge. Six other final-format maps are in audit repair, source-grounding or re-reading. None is merged yet | [The subjects](#the-subjects) |
+| Lessons | One is finished: [the cat in the box](lessons/quantum-mechanics/the-cat-in-the-box/). One more (`two-values-are-enough` in quantum computing) is a draft awaiting its three reviews | [docs/subject-guide.md](docs/subject-guide.md) |
 | 3D animals | The cat is finished, the rabbit exists in stone, and there is a recipe for the rest. Most units have chosen their animal. Lessons don't have to wait for the figures | [design/3d/](design/3d/), [handoff/animals.md](handoff/animals.md) |
 
 ## The subjects
@@ -74,20 +74,20 @@ Each subject has its own page `handoff/<subject>.md` on its branch, with what is
 
 | Subject | What exists | Units | Concepts | Lessons planned | First thing to do | Pull request |
 | --- | --- | ---: | ---: | ---: | --- | --- |
-| Mathematics | Map in its final format, two animals missing | 65 | 463 | 292 | Two animals, then a reader | [9](https://github.com/onyxtide/nemwer/pull/9) |
+| Mathematics | Map in its final format; 0 of 463 concepts have a source | 65 | 463 | 292 | Add sources, then first independent reader (66 parts) | [9](https://github.com/onyxtide/nemwer/pull/9) |
 | Physics | Map as a draft in plain text | 58 | 372 | 245 | Turn it into YAML | [8](https://github.com/onyxtide/nemwer/pull/8) |
-| Quantum mechanics | Map in its final format. Has the one finished lesson | 33 | 181 | 153 | A reader | [14](https://github.com/onyxtide/nemwer/pull/14) |
-| Quantum computing | Map read by one independent reader, 9 repairs open. First lesson as a draft | 25 | 130 | 125 | The 9 repairs | [10](https://github.com/onyxtide/nemwer/pull/10) |
+| Quantum mechanics | Map in its final format; 22 reader fixes open. Has the one finished lesson | 33 | 181 | 153 | 22 fixes, 6 links, 3 animal sources, then re-read | [14](https://github.com/onyxtide/nemwer/pull/14) |
+| Quantum computing | First 9 repairs done, 8 new reader fixes open. First lesson draft awaits 3 reviews | 25 | 130 | 125 | The 8 fixes, 2 animal sources, and re-read | [10](https://github.com/onyxtide/nemwer/pull/10) |
 | Astrophysics | Map as a draft in plain text | 44 | 306 | 156 | About 80 source records, then YAML | [19](https://github.com/onyxtide/nemwer/pull/19) |
 | Space science | Plan of the map, 188 source records | 56 |  |  | Write the map from the plan | [20](https://github.com/onyxtide/nemwer/pull/20) |
-| Chemistry | Map in its final format | 63 | 327 | 229 | Compare the summaries with sources, then a reader | [13](https://github.com/onyxtide/nemwer/pull/13) |
+| Chemistry | Pre-read edits done; 34 concepts lack a source | 63 | 327 | 229 | Add missing sources, then first reader (64 parts) | [13](https://github.com/onyxtide/nemwer/pull/13) |
 | Biochemistry | Map in its final format, 82 source records missing | 38 | 249 | 124 | The 82 records | [18](https://github.com/onyxtide/nemwer/pull/18) |
 | Biophysics | Map as a draft in plain text | 31 | 175 | 143 | Check the summaries, then YAML | [12](https://github.com/onyxtide/nemwer/pull/12) |
-| Biology | Map in its final format | 45 | 249 | 138 | A reader | [11](https://github.com/onyxtide/nemwer/pull/11) |
-| Cell biology | Map in its final format | 30 | 197 | 137 | A reader | [17](https://github.com/onyxtide/nemwer/pull/17) |
-| Genetics | Map read by one independent reader and repaired. Plan and pictures for unit 1 | 25 | 188 | 119 | A second reader for 18 units | [7](https://github.com/onyxtide/nemwer/pull/7) |
+| Biology | All 26 requested reader fixes done | 45 | 249 | 138 | Add keystone species and epidemic spread ($R_0$, herd immunity), plain-language pass, then re-read | [11](https://github.com/onyxtide/nemwer/pull/11) |
+| Cell biology | All 5 requested reader fixes done | 30 | 197 | 137 | Plain-language pass, then re-read 15 parts | [17](https://github.com/onyxtide/nemwer/pull/17) |
+| Genetics | All 26/26 parts passed independent AI readers. Plan and pictures for unit 1 | 25 | 188 | 119 | Handoff update, then Mario's merge (17 concepts still need sources before lessons) | [7](https://github.com/onyxtide/nemwer/pull/7) |
 | Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
-| Bioinformatics | Map as a plan in plain text, 119 source records | 32 | 221 | 147 | Confirm 19 sources, then YAML | [16](https://github.com/onyxtide/nemwer/pull/16) |
+| Bioinformatics | Map as a plan in plain text, 119 source records | 32 | 221 | 147 | Confirm 19 sources, then YAML (includes model-based / statistical phylogenetics) | [16](https://github.com/onyxtide/nemwer/pull/16) |
 | Marine biology | Units 1 to 10 as a draft, 11 to 29 as a plan, 122 source records | 29 | about 160 |  | Finish units 11 to 29 | [21](https://github.com/onyxtide/nemwer/pull/21) |
 | Botany | Map as a draft in plain text | 45 | 278 | 136 | 140 source records, then YAML | [15](https://github.com/onyxtide/nemwer/pull/15) |
 | Zoology | Not started. A page with what the next author needs |  |  |  | The map | [23](https://github.com/onyxtide/nemwer/pull/23) |
@@ -100,29 +100,27 @@ Each subject has its own page `handoff/<subject>.md` on its branch, with what is
 
 ## Open pull requests
 
-Mario merged 6, 24, 27, 5, 28 and 29 on 23 December 2026. All checks on `main` are green. **What is still open are the 19 pull requests of the subjects.** They are all marked as drafts, and none is in conflict with `main`. The [table above](#the-subjects) names them.
+Mario merged 6, 24, 27, 5, 28, 29 and 30 on 23 December 2026, and 31, 32, 33, 34 and 35 on 24 December 2026. All checks on `main` are green. **What is still open from the handoff are the 19 draft pull requests of the subjects** (plus this audit-fix PR). None is in conflict with `main`. The [table above](#the-subjects) names them.
 
-1. **The maps in their final format** can be merged one by one, each only after an independent reader has passed it: [9](https://github.com/onyxtide/nemwer/pull/9) mathematics, [13](https://github.com/onyxtide/nemwer/pull/13) chemistry, [11](https://github.com/onyxtide/nemwer/pull/11) biology, [7](https://github.com/onyxtide/nemwer/pull/7) genetics and [17](https://github.com/onyxtide/nemwer/pull/17) cell biology first, because the others lean on them. Then [14](https://github.com/onyxtide/nemwer/pull/14) quantum mechanics, [10](https://github.com/onyxtide/nemwer/pull/10) quantum computing and [18](https://github.com/onyxtide/nemwer/pull/18) biochemistry. Until then their checks stay red, which is right.
+1. **The maps in their final format** merge in order: [7](https://github.com/onyxtide/nemwer/pull/7) genetics first (all 26/26 parts passed, awaiting handoff update and Mario's merge), then [17](https://github.com/onyxtide/nemwer/pull/17) cell biology and [11](https://github.com/onyxtide/nemwer/pull/11) biology after plain-language polish and re-reading, then [10](https://github.com/onyxtide/nemwer/pull/10) quantum computing and [14](https://github.com/onyxtide/nemwer/pull/14) quantum mechanics after repairs and re-reading, then [9](https://github.com/onyxtide/nemwer/pull/9) mathematics and [13](https://github.com/onyxtide/nemwer/pull/13) chemistry after missing sources and first independent review, and [18](https://github.com/onyxtide/nemwer/pull/18) biochemistry after its 82 missing source records.
 2. **The drafts and plans** ([8](https://github.com/onyxtide/nemwer/pull/8), [12](https://github.com/onyxtide/nemwer/pull/12), [15](https://github.com/onyxtide/nemwer/pull/15), [16](https://github.com/onyxtide/nemwer/pull/16), [19](https://github.com/onyxtide/nemwer/pull/19), [20](https://github.com/onyxtide/nemwer/pull/20), [21](https://github.com/onyxtide/nemwer/pull/21), [25](https://github.com/onyxtide/nemwer/pull/25), [26](https://github.com/onyxtide/nemwer/pull/26)) have green checks, but that only means that there is no map to check yet. Turn them into the final format first.
 3. **Medicine and zoology** ([22](https://github.com/onyxtide/nemwer/pull/22), [23](https://github.com/onyxtide/nemwer/pull/23)) hold nothing but one page of notes each. They can be merged at any time.
 
-Leave the working files in `handoff/<subject>/` out of a merge, or delete them afterwards. Before the second of two maps goes in, look at [handoff/joining.md](handoff/joining.md). After a round of merges, run `python3 sources/build.py` on `main`, so that the pages of the catalogue match the data. For the merges so far that is done.
+Keep `handoff/genetics/` when merging PR #7 (it holds unit 1's plan and pictures). For other merges, leave working files in `handoff/<subject>/` out or delete them afterwards. Before the second of two maps goes in, look at [handoff/joining.md](handoff/joining.md). After a round of merges, run `python3 sources/build.py` on `main`, so that the pages of the catalogue match the data.
 
 ## What waits for Mario
 
 1. **Look at the design** when there is time: open `design/screens/pages/index.html` in a browser. It is merged, but everything in it can still change.
-2. **Connect nemwer.com.** In the Firebase console, open the project `nemwer`, then Hosting, then "Add custom domain". Copy the DNS records that it shows to Cloudflare, with the cloud symbol set to grey ("DNS only"), and press Verify. Do the same for `www.nemwer.com` as a redirect. Only Mario can do this, because it needs both accounts.
-3. **Send the links for Ko-fi and PayPal**, and read the text of the Support page. The page stays off until then. Say as well which email address visitors can write to, for the privacy page.
-4. **Say whether the bull figure stays outside the open licence**, like the name and the logo. The agents assumed so.
-5. **Decide on a search for similar names and logos.** Nobody has made one. It would send the name to outside services, so it needs a yes.
-6. **Find a qualified person** for the lessons of medicine and pharmacology, or change that rule.
-7. **See the website before it goes online**, and say yes to it.
+2. **Say whether the bull figure stays outside the open licence**, like the name and the logo. The agents assumed so.
+3. **Decide on a search for similar names and logos.** Nobody has made one. It would send the name to outside services, so it needs a yes.
+4. **Find a qualified person** for medicine and pharmacology lessons, and (when ready) choose a human accuracy reviewer for lessons using *Fundamentals of Biochemistry* (`person_check: true`).
+5. **Merge genetics (#7)** once its handoff page is updated, and **approve publishing the website** once the hero stacking fix is merged.
 
 ## What waits for others
 
 - **OpenStax** was asked on 23 December 2026 whether AI may use its books for Nemwer, and replied that the request is under review. The answer may take eight weeks or longer. 41 records depend on it and stay `ask-first` (closed for now). Until there is a yes, leave the current OpenStax editions alone, use older copies only under the [four rules](sources/README.md#older-openstax-copies), and start from other books. Good days to ask again: 20 January and 22 February 2027.
-- **Fundamentals of Biochemistry (Jakubowski and Flatt) — both authors agreed (23 December 2026).** Both Patricia Flatt and Henry Jakubowski have agreed to non-commercial use under CC BY-NC-SA 4.0 and to AI drafting lessons **as long as a person checks the work for accuracy**. The full book ([`jakubowski-fundamentals-biochemistry`](sources/records/jakubowski-fundamentals-biochemistry.yaml)) is now open under `adapt-nc`. Every lesson built from it must be CC BY-NC-SA 4.0 (never mixed with a CC BY-SA source), and a person has to check it for accuracy, not only an AI reader.
-  - [`jakubowski-fundamentals-biochemistry-open-pages`](sources/records/jakubowski-fundamentals-biochemistry-open-pages.yaml) is kept under `adapt-nc` so existing links never break; prefer `jakubowski-fundamentals-biochemistry` for new work.
+- **Fundamentals of Biochemistry (Jakubowski and Flatt) — both authors agreed (23 December 2026).** Both Patricia Flatt and Henry Jakubowski have agreed to non-commercial use under CC BY-NC-SA 4.0 and to AI drafting lessons **as long as a person checks the work for accuracy**. The full book ([`jakubowski-fundamentals-biochemistry`](sources/records/jakubowski-fundamentals-biochemistry.yaml)) is now open under `adapt-nc` with `person_check: true`. Lessons built from *Fundamentals of Biochemistry* will wait for a human sign-off (`nemwer record ... --by person`) before publication, while other open biochemistry books (`flatt-defining-life-molecular-level`, `jakubowski-biochemistry-online`, etc.) can be used without waiting.
+  - [`jakubowski-fundamentals-biochemistry-open-pages`](sources/records/jakubowski-fundamentals-biochemistry-open-pages.yaml) is kept under `adapt-nc` with `person_check: true` so existing links never break; prefer `jakubowski-fundamentals-biochemistry` for new work.
   - Two earlier books, one by each author, remain open for NonCommercial lessons as well: [`flatt-defining-life-molecular-level`](sources/records/flatt-defining-life-molecular-level.yaml) and [`jakubowski-biochemistry-online`](sources/records/jakubowski-biochemistry-online.yaml).
 - Nobody has asked the authors of *Principles of Heliophysics* yet. They could help space science in the same way.
 
@@ -130,9 +128,9 @@ When an answer comes, change the records that it affects (licence, who agreed to
 
 ## Next steps, in order
 
-1. **Website: finish the first version.** The profile (Mario asked for it in particular), the home page and the small pages. They are designed, and the logic behind the profile is written and tested. Then tests on phone and computer sizes with accessibility checks, `web/firebase.json`, and a hidden first version for Mario. One finished lesson is enough for that. [handoff/website.md](handoff/website.md#next-steps-in-order) has all the steps.
-2. **Two false alarms in the checks.** `nemwer online` calls some right papers wrong and gives up when one page refuses robots. [handoff/lesson-format.md](handoff/lesson-format.md#what-is-known-to-be-wrong) says how to repair both. It is a small job, and it takes false red marks away from three maps.
-3. **Maps of the subjects that others lean on:** mathematics, chemistry, biology, genetics, cell biology. Repair what their pages name, give them to independent readers, and have them merged. Quantum mechanics, quantum computing and biochemistry are in the final format too and can follow at once.
+1. **Merge this audit-fix PR** (homepage hero layering and mobile sun position, `nemwer online` hardening, `person_check: true` enforcement, `map/no-source` warning, and updated handoff pages), then Mario can approve publishing the website.
+2. **Merge genetics (#7)** after its handoff update (run `python3 sources/build.py` on `main` afterwards).
+3. **Repair, ground and re-read the next six maps:** cell biology (#17) and biology (#11) after plain-language polish and re-reading, quantum computing (#10) and quantum mechanics (#14) after fixes and re-reading, and mathematics (#9) and chemistry (#13) after missing sources and first independent review. Then biochemistry (#18) after its 82 missing source records.
 4. **Turn the drafts into the final format:** physics, astrophysics, biophysics, botany, bioinformatics, neuroscience, engineering, space science, marine biology. Most drafts were written so that a short script can do it. Then readers, then merge.
 5. **Start what hasn't been started:** medicine, zoology, pharmacology and agriculture. Medicine and pharmacology lean on biology, cell biology and biochemistry, so they go last.
 6. **Lessons, unit by unit.** Quantum mechanics has the example to follow, and quantum computing and genetics have plans for their first units. Finish one whole unit in one subject before you go wide, so that Mario can play it and say what to change.
@@ -177,12 +175,12 @@ A long guide on building such a platform, which Mario pasted early on, shaped so
 - **New editions get stricter:** OpenStax, PhET (since 29 March 2026), Annual Reviews (volumes of 2026), Illustrative Mathematics v.360.
 - **Generated pages** in `sources/` are rebuilt on `main` after merging, with `python3 sources/build.py`. A branch only adds record files.
 - **The check "Maps, lessons and tools" is red until a reader has passed the map or lesson.** That is meant so. Never edit `review.yaml` by hand to make it green.
-- **The check "Retracted papers and dead links" is red in 9, 11 and 13 because of two false alarms** in `nemwer online`, not because of those maps. [handoff/lesson-format.md](handoff/lesson-format.md#what-is-known-to-be-wrong) describes both and the repair. One finding in 9 is true: no registry knows the DOI 10.4404/hystrix-28.1-11504.
+- **The two `nemwer online` false alarms were fixed in PR #31** and hardened here (real registry response counts, `Retry-After` on `429`, author+year check for `<= 3`-word substring title matches). One finding in PR #9 is still true: no registry knows the DOI `10.4404/hystrix-28.1-11504`.
 - **For 283 papers and books only the publisher's registration was checked, not the work itself** (`checked_how: publisher-deposit`). Of 105 that were compared, one had a stricter licence. Read the article's own licence before a lesson adapts it.
 - **`map/waiting` warnings** are links to maps that aren't merged yet. They turn into errors when that map is merged without the id.
 - **No two units of any subject may have the same animal.** The check only sees what is in the same checkout, so look in [handoff/animals.md](handoff/animals.md) first.
-- **The repository is public.** No keys, email addresses, private letters, or files with an unknown licence.
-- **Medicine and pharmacology** lessons need a qualified person before the app shows them. An agent can't sign for one.
+- **The repository is public.** No keys, email addresses (other than the public contact email), private letters, or files with an unknown licence.
+- **Medicine, pharmacology, and `person_check: true` sources** need a human sign-off (`--by person`) before the app shows the lesson. An agent can't sign for one.
 
 ## A prompt to start with
 

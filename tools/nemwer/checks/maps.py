@@ -144,6 +144,13 @@ def _check_unit(repo: Repo, file: File, unit: schema.Unit) -> Iterator[Problem]:
         if concept.id not in taught:
             message = f"No lesson teaches “{concept.id}”. Add it to `teaches` of one lesson in this unit."
             yield file.problem(("concepts", n), "map/not-taught", message)
+        if not concept.sources:
+            yield file.problem(
+                ("concepts", n, "sources"),
+                "map/no-source",
+                f"“{concept.id}” names no source yet. Add a source from the catalogue before writing lessons.",
+                WARNING,
+            )
         for i, source in enumerate(concept.sources):
             if source not in repo.source_files:
                 message = f"There is no record sources/records/{source}.yaml.{closest(source, repo.source_files)}"

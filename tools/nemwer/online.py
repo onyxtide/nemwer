@@ -26,6 +26,7 @@ DATACITE = "https://api.datacite.org/dois/"
 # generic on purpose: it names neither a person nor an account
 _AGENT = "source-check/1.0"
 _PAUSE = 0.3  # seconds between two questions, so that nobody is flooded
+_MAX_RETRY_AFTER = 60  # cap server-requested Retry-After pauses
 _TAKEN_BACK = ("retraction", "partial_retraction", "withdrawal", "removal")
 _CORRECTED = ("correction", "corrigendum", "erratum")
 _TITLE_SAYS = re.compile(r"\W*(retracted|withdrawn|removed|retraction)\b( article| paper)?\W+", re.IGNORECASE)
@@ -35,10 +36,22 @@ Answer = tuple[int, Any]
 Fetch = Callable[..., Answer]
 
 
+def _retry_after(error: urllib.error.HTTPError) -> float | None:
+    header = error.headers.get("Retry-After") if error.headers else None
+    if header is None:
+        return None
+    try:
+        return min(float(_MAX_RETRY_AFTER), max(0.0, float(header.strip())))
+    except ValueError:
+        return None
+
+
 def fetch(address: str, want_json: bool = True) -> Answer:
     request = urllib.request.Request(address, headers={"User-Agent": _AGENT, "Accept": "application/json" if want_json else "*/*"})
+    delay = _PAUSE
+    status = 0
     for attempt in range(3):
-        time.sleep(_PAUSE + 3 * attempt)
+        time.sleep(delay)
         try:
             with urllib.request.urlopen(request, timeout=30) as answer:
                 return answer.status, json.load(answer) if want_json else None
@@ -46,19 +59,33 @@ def fetch(address: str, want_json: bool = True) -> Answer:
             status = error.code
             if status != 429 and status < 500:
                 break
+            asked_delay = _retry_after(error) if status == 429 else None
+            delay = asked_delay if asked_delay is not None else _PAUSE + 3 * (attempt + 1)
         except TimeoutError:
             status = 0
+            delay = _PAUSE + 3 * (attempt + 1)
         except (OSError, ValueError):
             return 0, None  # there is no way to this computer, or its answer makes no sense
     return status, None
 
 
 class Checked(list[Problem]):
-    """Problems found while checking sources, together with whether any server answered."""
+    """Problems found while checking sources, together with whether servers answered and DOI coverage counts."""
 
-    def __init__(self, problems: Iterable[Problem], *, answered: bool) -> None:
+    def __init__(
+        self,
+        problems: Iterable[Problem],
+        *,
+        answered: bool,
+        dois_total: int = 0,
+        dois_checked: int = 0,
+        dois_unchecked: int = 0,
+    ) -> None:
         super().__init__(problems)
         self.answered = answered
+        self.dois_total = dois_total
+        self.dois_checked = dois_checked
+        self.dois_unchecked = dois_unchecked
 
 
 def check_sources(
@@ -81,10 +108,11 @@ def check_sources(
 
     used = _used(repo, refs)
     found: list[Problem] = []
+    stats = {"dois_total": 0, "dois_checked": 0}
     for name in repo.source_files if everything else dict.fromkeys([*used, *records]):
         file = repo.source_files.get(name)
         if file and file.model:
-            found += _check_source(file, file.model, used.get(name, []), ask)
+            found += _check_source(file, file.model, used.get(name, []), ask, stats)
         elif file:
             message = f"This record can't be read, so nothing was looked up. Run `nemwer check {file.path}`."
             found.append(file.problem((), "source/not-checked", message, WARNING))
@@ -95,7 +123,15 @@ def check_sources(
                 if item.link:
                     found += _check_link(file, ("evidence", n, "link"), item.link, ask)
     answered = not asked or any(status != 0 for status, _ in asked.values())
-    return Checked(sorted(set(found), key=lambda p: (p.path, p.line, p.rule)), answered=answered)
+    dois_total = stats["dois_total"]
+    dois_checked = stats["dois_checked"]
+    return Checked(
+        sorted(set(found), key=lambda p: (p.path, p.line, p.rule)),
+        answered=answered,
+        dois_total=dois_total,
+        dois_checked=dois_checked,
+        dois_unchecked=dois_total - dois_checked,
+    )
 
 
 def _used(repo: Repo, refs: Iterable[str] | None) -> dict[str, list[str]]:
@@ -120,12 +156,18 @@ def _used(repo: Repo, refs: Iterable[str] | None) -> dict[str, list[str]]:
     return used
 
 
-def _check_source(file: File, source: schema.Source, used: list[str], ask: Fetch) -> Iterator[Problem]:
+def _check_source(
+    file: File, source: schema.Source, used: list[str], ask: Fetch, stats: dict[str, int] | None = None
+) -> Iterator[Problem]:
     if not source.doi:
         yield from _check_link(file, ("link",), source.link, ask)
         return
+    if stats is not None:
+        stats["dois_total"] += 1
     at = ("doi",)
     status, record = _registered(source.doi, ask)
+    if status in (200, 404) and stats is not None:
+        stats["dois_checked"] += 1
     if status == 404:
         yield file.problem(at, "source/unknown-doi", f"No registry knows the DOI {source.doi}. Look the source up again.", ERROR)
         return
@@ -135,13 +177,15 @@ def _check_source(file: File, source: schema.Source, used: list[str], ask: Fetch
 
     said = _TITLE_SAYS.match(record["title"])
     title = record["title"][said.end() :] if said else record["title"]
-    if not _same_title(title, source.title):
+    author_matches = _is_among(record["author"], source.authors)
+    year_matches = not (record["year"] and source.year) or abs(record["year"] - source.year) <= 1
+    if not _same_title(title, source.title, author_matches=author_matches, year_matches=year_matches):
         message = f"The DOI {source.doi} belongs to “{title}”, not to “{source.title}”."
         yield file.problem(at, "source/another-paper", message, ERROR)
         return
-    if not _is_among(record["author"], source.authors):
+    if not author_matches:
         yield file.problem(("authors",), "source/authors", f"The registry names {record['author']} as the first author.", WARNING)
-    if record["year"] and source.year and abs(record["year"] - source.year) > 1:
+    if not year_matches:
         yield file.problem(("year",), "source/year", f"The registry says {record['year']}, the record {source.year}.", WARNING)
 
     where = f" Used in: {', '.join(used)}." if used else ""
@@ -217,9 +261,14 @@ def _is_among(name: str, authors: list[str]) -> bool:
     return re.search(r"\w*".join(pieces), _plain(" ".join(authors))) is not None
 
 
-def _same_title(one: str, two: str) -> bool:
+def _same_title(one: str, two: str, *, author_matches: bool = True, year_matches: bool = True) -> bool:
     one, two = _plain(one), _plain(two)
-    # one of them may leave out a subtitle, a section heading or another language
-    if one and two and (f" {two} " in f" {one} " or f" {one} " in f" {two} "):
+    if not one or not two:
+        return False
+    if one == two or difflib.SequenceMatcher(None, one, two).ratio() >= 0.85:
         return True
-    return difflib.SequenceMatcher(None, one, two).ratio() >= 0.85
+    # one of them may leave out a subtitle, a section heading or another language; short titles need author and year too
+    shorter, longer = (one, two) if len(one) <= len(two) else (two, one)
+    if f" {shorter} " in f" {longer} ":
+        return len(shorter.split()) > 3 or (author_matches and year_matches)
+    return False

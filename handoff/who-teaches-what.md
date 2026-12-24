@@ -21,19 +21,25 @@ The exact ids are in the maps on the branches, and the promises about single ids
 
 | Subject | Teaches |
 | --- | --- |
-| Biology | What is alive, natural selection, speciation, family trees of species, the history and origin of life, microbes, viruses and fungi in themselves, the embryo as a whole, immunity, general ecology, conservation, population models, how to plan an experiment |
+| Biology | What is alive, natural selection, speciation, family trees of species, the history and origin of life, microbes, viruses and fungi in themselves, the embryo as a whole, immunity, general ecology (including keystone species and trophic cascades), conservation, population models (including epidemic spread: R0 and herd immunity, maths/ecology only), how to plan an experiment |
 | Cell biology | The cell and its parts, membranes and transport in outline, chromatin, mitosis and the cell cycle, signalling, cell death, telomeres, stem cells, organoids, cancer as a behaviour of cells |
 | Genetics | DNA as information, reading a gene, chromosomes, meiosis, mutation, drift and gene flow, Hox genes, how sequencing works, CRISPR, oncogenes as genes |
 | Biochemistry | Proteins, enzymes, lipids and sugars as molecules, ATP, metabolism, the chemistry of DNA and RNA, polymerases and ribosomes as machines |
 | Biophysics | Diffusion, ion channels, membrane potentials as physics, muscle, protein folding, motors and forces, super-resolution, crystallography, cryo-electron microscopy |
-| Bioinformatics | Files, alignment, assembly, variant calling, databases, analysis of expression data, structure prediction |
+| Bioinformatics | Files, alignment, assembly, variant calling, databases, analysis of expression data, structure prediction, model-based and statistical phylogenetics (ML/Bayesian substitution models) |
 | Neuroscience | Nerve cells and their impulse, synapses, the senses and what the brain makes of them, body clocks and sleep, learning, hormones as the brain controls them |
-| Marine biology | The animal groups of the sea, how a fish's body works, diving mammals, life at vents, coral partners, the biological pump, acidification, keystone species, environmental DNA |
+| Marine biology | The animal groups of the sea, how a fish's body works, diving mammals, life at vents, coral partners, the biological pump, acidification, marine keystone-species examples (general concept taught in biology), environmental DNA |
 | Botany | Plants: their bodies, growth, senses, partners, evolution and variety |
 | Zoology | Animals on land, and animal bodies and behaviour that biology and marine biology leave out |
 | Medicine | How the human body works and fails, diseases, genetic diseases and cancer in people |
 | Pharmacology | How medicines act, genes and drug response |
 | Agriculture | Soil and farming, breeding of crops and farm animals |
+
+## Settled by Mario (24 December 2026)
+
+- **Keystone species and trophic cascades:** taught in **biology** (general ecology). Marine biology links to it for marine examples.
+- **Epidemic spread (R0 and herd immunity):** taught in **biology**, strictly as population ecology and maths (no medical advice, doses, or treatment).
+- **Model-based / statistical phylogenetics** (maximum-likelihood and Bayesian substitution models): delegated to **bioinformatics**.
 
 ## Not settled yet
 
