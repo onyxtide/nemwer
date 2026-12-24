@@ -20,7 +20,7 @@ terms:
     means: A sudden change of an unstable atom that sends out radiation. Nobody can tell in advance when it will happen.
   - id: quantum-theory
     term: quantum theory
-    means: The physics that describes atoms and light. No test has found a size yet where it stops working.[@tests]
+    means: The physics that describes atoms and light. No test has found a size yet where superpositions stop working.[@tests]
   - id: superposition
     term: superposition
     means: A combination of possible states, with one number for each of them.
@@ -34,7 +34,7 @@ terms:
     term: decoherence
     means: >-
       What hides a superposition. Air, light or anything else around an object picks up traces of its
-      state, and then the superposition can no longer be seen.
+      state, and then a test on the object no longer shows the superposition.
   - id: measurement-problem
     term: measurement problem
     means: The open question of why a measurement ends with one single result.
@@ -46,8 +46,8 @@ steps:
       In 1935 the physicist Erwin Schrödinger imagined a cat shut in a steel box, with a machine that
       held a poison. It was a [thought experiment](#thought-experiment), made up to test an idea.[@cat-story]
 
-      Our machine holds a strong sleeping potion, so you will find our cat awake or asleep. An hour passes.
-      How is the cat? Let's look at the machine.
+      Our one change: no poison, just a potion that makes the cat nap. After an hour you find it awake or
+      asleep. How is it before you look?
     visual:
       type: model
       model: schrodinger-cat
@@ -94,7 +94,9 @@ steps:
     visual:
       type: image
       file: figures/coin.svg
-      alt: A coin spinning on its edge on a table, with curved lines that show the movement. A hand waits above it.
+      alt: >-
+        A coin spinning on its edge on a table, with a question mark on it and curved lines that show the
+        movement. A hand waits above it.
     analogy:
       picture: A coin spinning on a table
       stands_for:
@@ -106,7 +108,7 @@ steps:
           means: decayed or not decayed
       stops_working: >-
         A good film of the coin would let you work out how it will land. Quantum theory has no such film
-        of the atom. Soon you will also see something that a coin with a secret side can't do.
+        of the atom. Soon you will also see something that no ordinary coin can do.
 
   - id: superposition
     title: The word for it
@@ -150,10 +152,10 @@ steps:
     about: born-rule
     text: >-
       Each of those numbers is called an [amplitude](#amplitude).[@amplitude] Square its size, and you
-      have the chance of finding that state. An amplitude can also be negative. Its size is then the same
-      number without the minus.[@born-rule]
+      have the chance of finding that state. Amplitudes can be negative, or even complex numbers. Size
+      means distance from zero, so −0.8 has size 0.8.[@born-rule]
 
-      After 39 minutes, the theory gives "awake" an amplitude of about 0.8. The chance is 0.8 × 0.8 = 0.64,
+      After 39 minutes, the amplitude for "awake" has shrunk to about 0.8. The chance is 0.8 × 0.8 = 0.64,
       or 64%.[@no-ageing][@born-rule]
     visual:
       type: image
@@ -173,7 +175,6 @@ steps:
       wrong:
         - answer: 60
           say: That is the amplitude written as a percentage. Square it first.
-          mixes_up: superposition
         - answer: 64
           say: That is the chance of "awake". Use the amplitude for "asleep", which is 0.6.
         - answer: 0.36
@@ -190,7 +191,7 @@ steps:
     about: born-rule
     text: >-
       In the story, the chance of a decay within one hour is one half.[@cat-story] Atoms do not grow old.
-      If you look then and nothing has decayed, the next hour is a fresh 50-50.[@no-ageing]
+      If the first hour passes with no decay, the next hour is a fresh 50-50.[@no-ageing]
 
       While you wait, the amplitude for "awake" shrinks, and so does its square, the
       chance.[@no-ageing][@born-rule]
@@ -266,7 +267,7 @@ steps:
     about: superposition
     text: >-
       Perhaps the atom has secretly made up its mind. Let's test that with a [qubit](#qubit) in a quantum
-      computer. It also has two special states, which we call heads and tails.[@qubit]
+      computer.[@circuit] It also has two special states, which we call heads and tails.[@qubit]
 
       A step called H turns either one into a 50-50 coin. Quantum theory says that it makes a superposition
       of both.[@h-twice] Look what happens when it is done twice.
@@ -299,8 +300,8 @@ steps:
     title: Why nobody sees a blurred cat
     about: decoherence
     text: >-
-      So H does more than pick a side.[@h-twice] But look in between, and the second H makes the coin 50-50
-      again.[@after-a-look][@h-twice] Looking hides the superposition.
+      So H doesn't just pick a side.[@h-twice] But look in between, and the second H makes the coin 50-50
+      again: the first superposition no longer shows.[@after-a-look][@h-twice]
 
       Air and light look at the cat all the time. They bounce off differently when it sleeps, and carry away
       traces of its state. This is called [decoherence](#decoherence).[@decoherence] It is fastest for large
@@ -321,16 +322,18 @@ steps:
       items:
         - text: How often air hits the grain
           goes: down
-          say: A vacuum has almost no air in it, so there is little left to hit the grain.
+          say: A vacuum has almost no air in it, so hardly any air is left to hit the grain.
         - text: How often light hits the grain
           goes: same
-          say: Light needs no air, so it crosses a vacuum as well.
+          say: >-
+            Light needs no air, so it crosses a vacuum too. The warm walls still send infrared light to the
+            grain.[@heat-light]
         - text: How long it takes until the superposition is hidden
           goes: up
           check: {before: 10^(-31), after: 10^(-18)}
           say: >-
-            It takes longer, because less hits the grain. But the light that a warm room sends out still
-            hides it in far less than a billionth of a second.[@dust-grain]
+            It takes longer, because hardly any air hits the grain now. But the light that a warm room sends
+            out still hides the superposition in far less than a billionth of a second.[@dust-grain]
       hints:
         - What is missing in a vacuum, and what can still get through?
         - Every hit carries away a trace. Fewer hits need more time to hide the superposition.
@@ -340,17 +343,18 @@ steps:
     about: decoherence
     unsettled: true
     text: >-
-      Decoherence hides the superposition. But the theory is still left with both results, each with its
-      chance. Why you find only one of them is the [measurement problem](#measurement-problem). Physicists
-      still argue about it.[@open-problem][@one-result]
+      Decoherence hides the superposition, but the theory still holds both results, each with its chance.
+      Why you find only one is the [measurement problem](#measurement-problem). Physicists still argue
+      about it.[@open-problem][@one-result]
 
-      Experiments have put molecules into superpositions and watched a gas hide them.[@gas-test] Now they
-      reach metal specks with thousands of atoms, and have found no limit yet.[@tests]
+      Experiments show molecules in superpositions. Gas around them makes this harder to detect.[@gas-test]
+      Clumps of thousands of sodium atoms can be in superpositions too. No size limit has shown up
+      yet.[@tests]
     visual:
       type: model
       model: schrodinger-cat
       animation: fall-asleep
-      caption: Like the detector, you are made of atoms. Yet you look and find one result. This time, an atom decayed.
+      caption: "Like the detector, you are made of atoms. Yet you look and find one result: awake or asleep."
     exercise:
       type: sort
       ask: Which questions have experiments answered, and which are still open?
@@ -361,8 +365,8 @@ steps:
               say: Yes. Many experiments have shown it, even with molecules found in living things.[@tests]
             - text: Can a gas hide a superposition?
               say: >-
-                Yes. The more gas there is around the molecules, the more the signs of their superposition
-                fade, just as the theory predicts.[@gas-test]
+                Yes. The more gas there is around the molecules, the harder their superposition is to
+                detect, just as the theory predicts.[@gas-test]
         - name: Still open
           items:
             - text: Why do you find only one result?
@@ -370,7 +374,7 @@ steps:
             - text: Is there a size limit, even without air and light?
               say: >-
                 Nobody knows. In 2026 a team reported a superposition in particles of more than 7,000
-                atoms and saw no limit, but larger things could still have one.[@tests]
+                atoms. Size alone had not broken it, but a limit could still show up for larger things.[@tests]
       hints:
         - For which of these can you name an experiment that settled it?
         - Finding no limit so far is not the same as knowing that there is none.
@@ -416,8 +420,8 @@ recap:
 cards:
   - id: why-the-cat
     concept: superposition
-    ask: Why did Schrödinger tell the story of the cat in the box?
-    answer: As a warning. He called such a case ridiculous, and asked us not to take a blurred picture for the real thing.[@cat-story]
+    ask: Why did Schrödinger tell the story of a cat that could be both dead and alive?
+    answer: As a warning. He found that ridiculous, and asked us not to take a blurred picture for the real thing.[@cat-story]
   - id: what-is-a-superposition
     concept: superposition
     ask: What is a superposition?
@@ -482,13 +486,14 @@ evidence:
       superposition of them. Its entries are numbers, one for each standard state.
     quote: superposition and linear combination are essentially synonymous
   - id: amplitude
-    source: matuschak-quantum-country
-    where: The essay "Quantum computing for the very curious", Part I, the section on general states of a qubit
-    link: https://quantum.country/qcvc
+    source: crowell-light-matter
+    where: Section 34.4 on nonlocality and entanglement, page 979 with footnote 4
+    link: https://archive.org/details/lm_20220102
     says: >-
-      The numbers in a superposition are called amplitudes. In the state 0.6 |0⟩ + 0.8 |1⟩ the amplitude
-      for 0 is 0.6 and the amplitude for 1 is 0.8.
-    quote: An amplitude is the coefficient for a particular state in superposition
+      When a piece of glass leaves a photon in a superposition of going two ways, each way has a number
+      in front of it. These numbers are called amplitudes. Here both have the same absolute value, and
+      one of them may be negative.
+    quote: the amplitudes c and c′ are equal in absolute value
   - id: born-rule
     source: watrous-understanding-quantum-information-computation
     where: Lesson 1, Single systems, section 1.2 on quantum state vectors and on measuring quantum states
@@ -502,23 +507,31 @@ evidence:
       to the absolute value squared of the entry in the quantum state vector corresponding to that
       classical state
   - id: no-ageing
-    source: beceiro-novo-introductory-physics-2
-    where: Chapter "Half-Life and Activity", the section on half-life and the summary
-    link: https://openbooks.lib.msu.edu/collegephysics2/chapter/half-life-and-activity-2
+    source: crowell-light-matter
+    where: Section 33.2, page 945, and section 33.4 on exponential decay and half-life, pages 950 and 951
+    link: https://archive.org/details/lm_20220102
     says: >-
-      A nucleus does not age. One that has survived has the same chance of decaying in the next stretch
-      of time as it had before. After each half-life, half of what was left remains. After any time $t$,
-      the share that is left is $e^{-\lambda t}$, where $\lambda$ is 0.693 divided by the half-life.
+      The chance that a nucleus decays in a given stretch of time has nothing to do with how long it has
+      gone without decaying. The half-life is the time in which half of them decay, and after each
+      half-life, half of what was left remains. The chance that a nucleus has not decayed after a time
+      $t$ is 0.5 to the power of $t$ divided by the half-life.
+    quote: is also unrelated to how long it has gone without decaying
+  - id: circuit
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 3, Quantum circuits, the introduction and the section "Quantum circuits"
+    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits
+    says: >-
+      Circuits are models of computation. In the quantum circuit model, wires represent qubits, and gates
+      represent operations on them.
+    quote: In the quantum circuit model, wires represent qubits and gates represent operations on these qubits
   - id: qubit
-    source: matuschak-quantum-country
-    where: >-
-      The essay "Quantum computing for the very curious", start of Part I, and its section "Connecting qubits
-      to bits: the computational basis states"
-    link: https://quantum.country/qcvc
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2, examples of qubit states
+    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information
     says: >-
-      Quantum computers are made up of qubits, as other computers are made up of bits. Two special
-      states of a qubit correspond to the 0 and the 1 of a bit.
-    quote: quantum computers are made up of quantum bits, or qubits
+      A qubit is a quantum system whose classical states are 0 and 1. It is really just a bit, except
+      that it can be in a quantum state.
+    quote: The term qubit refers to a quantum system whose classical state set is {0, 1}
   - id: h-twice
     source: watrous-understanding-quantum-information-computation
     where: Lesson 1, Single systems, section 1.2 on quantum state vectors, and on unitary operations, the Hadamard operation
@@ -531,13 +544,13 @@ evidence:
       if we first apply a Hadamard operation and then measure, we obtain the outcome 0 with certainty if
       the original state was ∣+⟩
   - id: after-a-look
-    source: matuschak-quantum-country
-    where: The essay "Quantum computing for the very curious", Part II, the section "Measuring a qubit"
-    link: https://quantum.country/qcvc
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 3, Quantum circuits, the section "Quantum circuits", on measurement gates
+    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits
     says: >-
-      Measuring a qubit disturbs its state. When the result is 0, the qubit is in the state 0 afterwards,
-      and when the result is 1, it is in the state 1.
-    quote: A fundamental fact about this measurement process is that it disturbs the state of the quantum system
+      A standard basis measurement changes the qubit into its post-measurement state: its state has then
+      changed into 0 or 1, depending on the outcome.
+    quote: its state having changed into ∣0⟩ or ∣1⟩ depending upon the measurement outcome
   - id: decoherence
     source: schlosshauer-quantum-decoherence
     where: The start of section 2 with figure 1, section 2.1, and section 4.1 with figure 4
@@ -558,13 +571,14 @@ evidence:
       $10^{-18}$ seconds. For a large molecule, a thousand times smaller, each of these takes at least a
       trillion times longer.
   - id: heat-light
-    source: beceiro-novo-introductory-physics-2
-    where: Chapter "The Electromagnetic Spectrum", the section on infrared radiation
-    link: https://openbooks.lib.msu.edu/collegephysics2/chapter/the-electromagnetic-spectrum-2
+    source: crowell-light-matter
+    where: Section 12.4, under Radiation, and figure h, page 324
+    link: https://archive.org/details/lm_20220102
     says: >-
-      Infrared radiation lies next to visible light in the electromagnetic spectrum. Our eyes can't see
-      it, but nearly every object at ordinary temperatures sends it out, because its atoms and molecules
-      keep moving.
+      Heat is the random motion of atoms, and their charged particles send out waves as they vibrate. An
+      object near room temperature glows in infrared light that our eyes can't see. Warm skin sends out
+      quite a bit of it.
+    quote: it glows in the invisible infrared part of the spectrum
   - id: one-result
     source: schlosshauer-quantum-decoherence
     where: Section 7.1 on the measurement problem
@@ -573,30 +587,31 @@ evidence:
       When the Schrödinger equation describes the measuring device as well, object and device end up in a
       joint state. It still holds every part of the superposition, each tied to a different state of the
       device. The measurement problem asks how this linear, deterministic evolution fits with the single,
-      random results that we observe. Decoherence can't solve this problem.
+      random results that we observe. Decoherence can't solve this problem. Whether one counts this as a
+      real difficulty depends strongly on how one interprets quantum states.
   - id: open-problem
     source: hance-solve-measurement-problem
     where: Abstract, section 1, the end of section 3.1 on the Heisenberg cut, and section 5.4 on decoherence
     says: >-
-      The measurement problem is real, still needs a solution, and is still hotly debated. Decoherence
-      follows the Schrödinger equation, so it cannot produce the jump to a single result. It explains
-      why we never find a cat in a superposition of dead and alive, but not why we never find one that
-      is half dead and half alive.
+      The authors argue that the measurement problem is real and still needs a solution, and note that it
+      is still hotly debated. Decoherence follows the Schrödinger equation, so it cannot produce the jump
+      to a single result. It explains why we do not measure cats in a superposition of dead and alive,
+      but not why we do not measure cats in a 50-50 classical mixture of the two.
     quote: We argue that it is a real problem which requires a solution
   - id: gas-test
     source: schlosshauer-quantum-decoherence
     where: Section 6.2 with figure 17a
     link: https://arxiv.org/abs/1911.06282
     says: >-
-      When large molecules called fullerenes fly through an interferometer, their interference pattern
-      gets weaker as the pressure of the gas around them rises. This agrees very well with the theory of
-      decoherence.
+      Large molecules called fullerenes make an interference pattern in an interferometer, which shows
+      that each one is in a superposition of places. The pattern gets weaker as the pressure of the gas
+      around them rises. This agrees very well with the theory of decoherence.
   - id: tests
     source: pedalino-nanoparticle-interferometry
     where: Abstract, first paragraph of the main text, and Discussion
     says: >-
       The quantum wave function has passed all tests to date. Interference has been seen with complex
       molecules, including biomolecules. The new experiment saw it with sodium particles of more than
-      7,000 atoms and found no breakdown with size. Whether quantum theory needs to be extended is still
-      a matter of debate.
+      7,000 atoms and found no breakdown of the superposition principle related to mass or size alone.
+      Whether quantum theory needs to be extended is still a matter of debate.
     quote: has withstood all tests to date
