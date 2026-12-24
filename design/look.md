@@ -38,10 +38,10 @@ Nemwer opens dark for everybody. Light is one tap away, and so is "Like my phone
 | `--nw-on-action` | `#0B1730` | `#FFFFFF` | Words on a button |
 | `--nw-gold` | `#E9B44C` | `#E0A02C` | What somebody knows, and a right answer |
 | `--nw-gold-line` | none | `#A8741A` | The thin edge of a sun. On white, gold alone is too pale for some eyes |
-| `--nw-on-gold` | `#0B1730` | `#0B1730` | Words on gold |
+| `--nw-on-gold` | `#0B1730` | `#0B1730` | Words on gold, and text and lines on white in pictures |
 | `--nw-ember-text` | `#F08A6C` | `#B5402A` | "Not quite" |
 
-Pictures and models have colours of their own: `--nw-blue` is the main one and also the colour of the signs, `--nw-ember` is its opposite, and `--nw-leaf` and `--nw-violet` are for a third and a fourth thing. Don't use these four for words or buttons.
+Pictures and models have colours of their own: `--nw-blue` is the main one and also the colour of the signs, `--nw-ember` is its opposite, and `--nw-leaf` and `--nw-violet` are for a third and a fourth thing. `--nw-white` (`#F7F3EA` dark, `#FFFFFF` light) is only for things that are really white, such as snow or bone, with lines in `--nw-on-gold`. Don't use these for words or buttons.
 
 The remaining variables are for a wash behind a right or a wrong answer, the open entry of the menu, the floating menu and the shade behind a sheet. [`nemwer.json`](tokens/nemwer.json) explains each one.
 
