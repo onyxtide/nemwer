@@ -44,16 +44,20 @@ units:
     abstract (read on PubMed, because the journal''s page was blocked).'
   part: quantum-keys
   verdict: ok
-- seal: 14cf3b87612e
+- seal: 4b18aa13ae9e
   by: ai
   'on': '2026-12-24'
-  note: 'not-opened: could not open Benkman & Lindholm (1991), Nature 349:519–520 to verify the red crossbill story.
-    Tried https://doi.org/10.1038/349519a0 (blocked; not retried) and searched OpenAlex, Crossref, Europe PMC, Semantic
-    Scholar (reports paper closed and abstract elided by publisher) and web copies without finding an accessible
-    copy of the Abstract. All five foundations concepts, prerequisites, lesson goals and safety are otherwise sound
-    and well-hedged (minor: in `quantum-programs`, counts estimate outcome chances rather than showing them exactly).'
+  note: 'Accurate, well hedged (known quantum vs best known ordinary methods; no gain known for most everyday tasks),
+    appropriate foundations level, clear single-idea concepts, and no safety issues. Minor remarks: in quantum-programs,
+    note that counts of one circuit give probabilities rather than amplitudes, though relative phases can be inferred
+    using extra circuits in other bases (e.g. tomography), and modern programs can also use classical loops/mid-circuit
+    branching; in noisy-qubits, ensure the lesson treats quantum-mechanics/decoherence gently at foundations level.
+    Animal story verified against PMC3441086 (Abstract and section 1, Introduction): North American red crossbills
+    are recognised as 10 call types adapted to different conifers (mean bill sizes overlap considerably across types),
+    and in playbacks two call types were more likely to approach their own call type than heterotypics. Good analogy
+    for specialised tools.'
   part: what-quantum-computers-are-for
-  verdict: fix
+  verdict: ok
 - seal: 7899702e672c
   by: ai
   'on': '2026-12-23'
@@ -91,20 +95,19 @@ units:
     listening to locate wood-boring insect larval mines match (source says "surfaces of trees"/"deadwood" and "reverberations").'
   part: first-algorithms
   verdict: ok
-- seal: eefa7471ca9e
+- seal: 522deffec966
   by: ai
   'on': '2026-12-24'
-  note: 'Two scientific qualifiers are still needed. (1) `grovers-algorithm` says "Round by round, the answer gets
-    likelier", which fails once you pass the optimal number of rounds (as `grover-rotation` notes) and when at least
-    half of all items are marked; qualify to "up to a peak" or "at first, when marked items are rare". (2) `amplitude-amplification`
-    says "The same two mirrors raise the chance of success of any quantum algorithm whose answers can be checked":
-    it requires a reversible/unitary quantum routine without intermediate measurements (so its inverse can be run),
-    a non-zero initial success chance, and a second reflection about the routine''s prepared state rather than the
-    uniform state (Brassard et al. 2002). The unstructured-list qualifier in the unit summary and `search-limit`
-    is accurate, and the red knot story is verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC1689215/ (Piersma
-    et al. 1998, Abstract).'
+  note: 'Core concepts, levels, ordering and needs are sound; ~800 rounds for a million items matches pi/4 * sqrt(10^6)
+    ≈ 785 (for 1 marked item vs hundreds of thousands classically), and amplitude-amplification properly specifies
+    a reversible routine without mid-circuit measurement (note deferred measurement / uncomputing as context). Minor
+    remarks: in the summary, "beats any ordinary search" holds for large lists with rare marked items (not N = 2
+    or half+ marked); in grovers-algorithm, note at least 1 marked item (0 < M < N/2); in search-limit, clarify
+    that the lower bound counts oracle queries. Animal story verified against PMC1689215 (Abstract): red knots detect
+    hard-shelled prey buried beyond bill reach, and the authors argue repeated probing in wet sand builds up residual
+    pore-water pressure disturbances to detectable strength. Fits step-by-step amplification well.'
   part: quantum-search
-  verdict: fix
+  verdict: ok
 - seal: 28aefa35985e
   by: ai
   'on': '2026-12-24'
@@ -117,35 +120,39 @@ units:
     older name for the bearded vulture all match.'
   part: factoring
   verdict: ok
-- seal: 6464c9bff051
+- seal: 8e31ebf6cbff
   by: ai
   'on': '2026-12-24'
-  note: 'Splitting `fidelity` and `trace-distance` resolved granularity cleanly, but two technical issues remain.
-    (1) `channel-representations` calls Stinespring dilation "a gate on a larger system", omitting that the extra
-    system starts in a fixed state and must be discarded (traced out) afterwards—a unitary gate on a larger system
-    alone cannot describe irreversible noise or loss (Nielsen & Chuang sec. 8.2.2). (2) `quantum-channels` ("The
-    most general change that a quantum state can undergo, from perfect gates to noise, measurements and loss") omits
-    that CPTP channels assume the system starts uncorrelated with its environment (Nielsen & Chuang sec. 8.5) and
-    describe non-selective measurements rather than post-selected outcomes. Minor: `bloch-ball` applies specifically
-    to one qubit. Zebra story verified on https://doi.org/10.1371/journal.pone.0145679 (Melin et al. 2016, Abstract
-    and Discussion para. 2): matches the modeled twilight distances and grey appearance to lions.'
+  note: 'Scientifically strong and properly qualified (quantum-channels specifies initially uncorrelated surroundings
+    and measurements keeping all outcomes; bloch-ball, purification, common-noise, fidelity and trace-distance are
+    accurate at advanced level). Minor remarks: channel-representations is dense for one lesson—consider checking
+    practice load across Kraus, Choi and Stinespring, phrasing "can be written as" rather than "is", and stating
+    the CP/TP conditions in the lesson; in purification, distinguish mathematical purification from physical entanglement
+    vs classical ignorance; in common-noise, clarify "random errors of all kinds" refers to depolarising noise (equal
+    X, Y, Z mix) and note phase damping; in fidelity, note "orthogonal supports" for mixed states and pick one convention
+    (F vs sqrt(F)); in trace-distance, note equal priors for the optimal distinguishing chance. Adding monotonicity
+    under channels (data-processing inequality) would be a helpful touch. Animal story verified against https://doi.org/10.1371/journal.pone.0145679
+    (Abstract, Fig 2, and Discussion): stripes are resolvable close up (e.g. 6.4 m) and estimated to merge into
+    uniform grey for lions beyond 25–56 m at dusk (note these ranges come from visual-system modelling). Good link
+    to losing contrast/coherence.'
   part: noise
-  verdict: fix
-- seal: 7ff3496d73ce
+  verdict: ok
+- seal: fb230e49ae88
   by: ai
   'on': '2026-12-24'
-  note: 'Two concepts omit important qualifiers. (1) `holevo-bound` says "However a message is stored in qubits,
-    a measurement gets out at most one ordinary bit for each of them", which conflicts with superdense coding (2
-    ordinary bits per transmitted qubit using pre-shared entanglement, already taught earlier) unless qualified
-    to "without pre-shared entanglement" or "for each qubit measured". (2) `quantum-compression` states unconditionally
-    that "Many copies from a quantum source fit into fewer qubits"; a maximally mixed qubit source (entropy 1) cannot
-    be compressed into fewer qubits, and Schumacher''s von Neumann entropy rate holds asymptotically (nearly without
-    loss) for pure-state sources (Nielsen & Chuang sec. 12.2.2). Other concepts, levels and safety are sound. Black-capped
-    chickadee story verified via https://pubmed.ncbi.nlm.nih.gov/15976305/ (Templeton, Greene & Davis 2005, Abstract;
-    https://doi.org/10.1126/science.1108841 was blocked and not retried): calls vary with predator size and playback
-    mobbing intensity tracks predator size and threat.'
+  note: 'Strong advanced-to-expert unit; holevo-bound properly excludes pre-shared entanglement, quantum-compression
+    properly specifies pure-state qubit sources with entropy below 1 (base-2 log; mention i.i.d. copies in the lesson),
+    and quantum-channel-capacity is rightly marked expert. Minor remarks: in general-measurements, clarify that
+    finitely many extra qubits carry out finite-outcome POVMs (continuous ones need infinite-dimensional ancillas);
+    in state-discrimination, note "orthogonal supports" for mixed states and contrast minimum-error vs unambiguous
+    discrimination; in quantum-channel-capacity, clarify asymptotic rate per channel use and note entanglement-assisted
+    classical capacity is single-letter and computable. Animal story: https://doi.org/10.1126/science.1108841 was
+    blocked/paywalled, so I opened the official PubMed abstract at https://pubmed.ncbi.nlm.nih.gov/15976305/ (matching
+    Place: Abstract). It confirms acoustic features of black-capped chickadee mobbing calls vary with predator size
+    and playbacks show chickadees detect this information and adjust mobbing intensity with predator size and threat.
+    Fits information encoding well.'
   part: quantum-information
-  verdict: fix
+  verdict: ok
 - seal: 4d1facbbc6ac
   by: ai
   'on': '2026-12-24'
@@ -169,18 +176,23 @@ units:
     with performance comparable to 433-qubit Osprey matches verbatim.'
   part: building-quantum-computers
   verdict: ok
-- seal: bd98c9bba690
+- seal: 431ef9d00b7a
   by: ai
   'on': '2026-12-24'
-  note: 'not-opened: could not open Tammana Begum (2019), Natural History Museum, "Tailorbirds: The little birds
-    that stitch their nests" to verify the common tailorbird story (including the "150 to 200 such stitches" figure).
-    Tried https://www.nhm.ac.uk/discover/the-bird-that-stitches-its-home.html (blocked; not retried) and Wayback
-    Machine snapshot URL https://web.archive.org/web/20240101000000*/https://www.nhm.ac.uk/discover/the-bird-that-stitches-its-home.html
-    (also blocked), and found no verbatim copy of the NHM section elsewhere. All four advanced concepts, prerequisites,
-    lesson goals and safety are otherwise sound (minor: `qubit-control` also uses baseband voltage/flux pulses in
-    some platforms).'
+  note: 'Clear progression from compiling to pulses, decoupling and mitigation at advanced level, with no safety
+    issues or lab protocols. Minor remarks: in error-mitigation, make explicit that standard mitigation estimates
+    expectation values (averages), not individual error-free shots, and incurs sampling overhead growing steeply
+    (often exponentially) with noise and depth; in qubit-control, note exceptions to "another pulse reads the result"
+    (e.g. photon detectors in photonic qubits; charge sensing in spin qubits) and consider adding other hardware
+    concepts alongside superconducting-qubits if the lesson covers lasers/voltages; in dynamical-decoupling, note
+    it cancels slow dephasing noise but not noise faster than pulse spacing or energy relaxation (T1). Animal story
+    verified against Hume (1889) Entry 374 (Orthotomus sutorius, The Indian Tailor-bird) in https://www.gutenberg.org/cache/epub/13117/pg13117-images.html
+    (truncated in web browse before Entry 374, so fetched directly via HTTP to read Entry 374 in full): describes
+    a deep soft cup enclosed in one or more sewn leaves; Hume lists cobweb, silk from cocoons, thread, wool and
+    vegetable fibres for sewing (and quotes Jerdon mentioning cotton/cotton-thread for stitching). Fits stitch-by-stitch
+    compilation well.'
   part: from-program-to-pulse
-  verdict: fix
+  verdict: ok
 - seal: 47f7b204ee91
   by: ai
   'on': '2026-12-24'
@@ -214,20 +226,22 @@ units:
     phase all match (Abstract says "arthropods out of tree holes").'
   part: variational-algorithms
   verdict: ok
-- seal: 2e44aff3c907
+- seal: b6a2a08ddd65
   by: ai
   'on': '2026-12-24'
-  note: 'Antlion story is now verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC6452065/ (Franks et al. 2019,
-    Abstract, section 1 and section 6 para. 1: "Some antlions", conical pit lined with small slippery grains, prey
-    stepping over the lip carried by avalanches to the waiting antlion all match; minor: specifically antlion larvae).
-    Two technical issues remain. (1) `boson-sampling` (and unit summary / lesson goal) calls linear-optical interferometers
-    "a maze of mirrors" (beam splitters, not plain mirrors, are needed for path interference) and omits that the
-    photons must be indistinguishable (distinguishable photons are classically easy to sample; Aaronson & Arkhipov
-    2011). (2) `adiabatic-computing` ("If slow enough, it stays lowest") omits that the energy gap above the lowest
-    state must remain open and that finite-time evolution keeps it there with high probability. Minor: `cluster-states`
-    needs a 2D (or higher) net for universality.'
+  note: 'Accurate and appropriately hedged throughout (2D cluster states specifically, open energy gap for adiabatic
+    computing, debate over quantum annealing speed-up, "thought to be hard" for boson sampling). Minor remarks:
+    in cluster-states/summary, note that preparing a cluster state uses entangling gates even though running the
+    computation uses only measurements; in measurement-based-computing, note only non-Clifford measurements require
+    adaptive basis changes while Pauli byproducts are tracked classically; in adiabatic-computing, mention runtime
+    scales inversely with a polynomial in the minimum gap; in quantum-annealing, note real annealers are open, noisy
+    finite-temperature devices; in boson-sampling, state explicitly that it is a non-universal linear-optical sampling
+    task (not a universal gate-free computer) and that loss/noise can make it classically simulable. Animal story
+    verified against PMC6452065 (Abstract, section 1, and start of section 6): some antlions dig conical pits lined
+    with small slippery grains, and avalanches triggered at the lip carry prey straight down to the waiting antlion.
+    Good analogy for energy landscapes.'
   part: other-ways-to-compute
-  verdict: fix
+  verdict: ok
 - seal: 3dfb285e0fc5
   by: ai
   'on': '2026-12-24'
@@ -241,19 +255,21 @@ units:
     not retried): false alarm mimicry of target species and switching calls after failed theft attempts match.'
   part: algorithm-toolbox
   verdict: ok
-- seal: 879d996b23a7
+- seal: fbb6ebe87d30
   by: ai
   'on': '2026-12-24'
-  note: 'Adding `faulty-checks` strengthens the unit, and the sociable weaver story is verified on https://animals.sandiegozoo.org/animals/sociable-weaver
-    (section "About": twigs/dry grass, continual additions, >100-year occupation and up to 100 families all match).
-    Two precision issues remain in this expert unit. (1) `transversal-gates` says "Acting on each qubit of a block
-    separately keeps a single error single": for multi-block transversal gates (such as transversal CNOT), a single
-    error can spread to the matching qubit of the other block (two errors total, but at most one error per code
-    block). Also "No code allows every gate in this way" understates the Eastin–Knill theorem (2009): no error-detecting
-    quantum code allows a universal set of transversal gates. (2) `threshold-theorem` omits the required noise-model
-    assumption that errors are local or sufficiently weakly correlated (Nielsen & Chuang sec. 10.6.4).'
+  note: 'Expert-level concepts, order and caveats are sharp (threshold-theorem explicitly notes local or weakly
+    correlated noise; faulty-checks covers spreading and repeated readings; surface-code and decoding are clear).
+    Minor remarks: in transversal-gates, note Eastin–Knill assumes a nontrivial finite-dimensional code capable
+    of detecting arbitrary single-qubit errors (exact universality); in decoding, clarify that the decoder only
+    needs to find an equivalent correction (same stabiliser coset), not necessarily the exact physical error; in
+    surface-code, note its low encoding rate relative to qLDPC codes; in magic-states, cultivation can be mentioned
+    as a newer alternative to distillation if desired. Animal story verified against https://animals.sandiegozoo.org/animals/sociable-weaver
+    (section "ABOUT"): nests use twigs and dry grass, require constant maintenance by continually adding new material,
+    and some remain occupied for over 100 years by up to 100 sociable weaver families. Strong analogy for continuous
+    error correction.'
   part: fault-tolerance
-  verdict: fix
+  verdict: ok
 - seal: 12a70ea2900a
   by: ai
   'on': '2026-12-23'
@@ -276,24 +292,23 @@ units:
     where the handler looks closely all match.'
   part: limits
   verdict: ok
-- seal: 00482dd9e425
+- seal: 7cd19a08b7fb
   by: ai
   'on': '2026-12-24'
-  note: 'Adding `secret-key-distillation` and the no-leakage condition in `device-independent-keys` are good improvements,
-    but three issues remain. (1) `entanglement-distillation` says "with local gates and ordinary messages only",
-    omitting local measurements (essential for LOCC distillation—local unitary gates and classical messages alone
-    cannot increase entanglement), and omits that pairs must be distillable / sufficiently entangled (separable-threshold
-    noisy states and higher-dimensional or multipartite bound-entangled states cannot be distilled; Horodecki et
-    al. 1998). (2) `blind-quantum-computing` omits that the server still learns an upper bound on the size of the
-    computation (Broadbent, Fitzsimons & Kashefi 2009). (3) Cuttlefish story cites Place: Abstract of Shashar, Rutledge
-    & Cronin 1996 (https://doi.org/10.1242/jeb.199.9.2077 was blocked and not retried; verified full Abstract at
-    https://pubmed.ncbi.nlm.nih.gov/9319987/): the Abstract never mentions "people" or that humans cannot see the
-    pattern without a filter (only viewing Sepia officinalis through an imaging polarized light analyzer, revealing
-    a pattern on the arms, around the eyes and on the forehead). Minor: `quantum-random-numbers` (advanced) would
-    sit better before `device-independent-keys` (expert) and requires an initial private seed for Bell-test randomness
-    expansion.'
+  note: 'Very accurate and well qualified (entanglement-distillation notes distillable pairs and states that cannot
+    be distilled; secret-key-distillation includes authentication; device-independent-keys states the no-leakage
+    condition; blind-quantum-computing states only an upper bound on computation size leaks). Minor remarks: in
+    practical-key-distribution, prefer "close many known gaps" so it does not imply all future side channels are
+    ruled out; in device-independent-keys and quantum-random-numbers, note trusted local setting choices/private
+    seed, authenticated classical channel, and closing detection/locality loopholes; in quantum-repeaters, note
+    exponential photon loss in fibres and mention error-correction-based repeaters beyond distillation; in blind-quantum-computing,
+    note the client needs minimal quantum capability (e.g. preparing single qubits). Animal story verified against
+    https://pubmed.ncbi.nlm.nih.gov/9319987/ (Abstract, matching Place: Abstract): viewed through an imaging polarised-light
+    analyser, cuttlefish (Sepia officinalis) show polarised patterns on their arms, around the eyes and on the forehead,
+    and distorting mirror reflections alters their responses, suggesting intraspecific recognition and communication.
+    Good link to polarised-photon channels.'
   part: quantum-networks
-  verdict: fix
+  verdict: ok
 - seal: e534db01d894
   by: ai
   'on': '2026-12-24'
