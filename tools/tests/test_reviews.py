@@ -692,6 +692,29 @@ def test_an_expert_is_a_person(small):
         record(repo(small), REF, expert, by="ai", on="2026-12-22")
 
 
+@pytest.mark.parametrize("how", ["evidence", "adapted_from", "credit"])
+def test_a_source_with_person_check_waits_for_a_person(small, how):
+    small.source("checked-book", use="adapt", licence="CC-BY-4.0", ai_terms="allowed-noncommercial", kind="textbook", person_check=True)
+    if how == "evidence":
+        small.lesson["evidence"][0]["source"] = "checked-book"
+    elif how == "adapted_from":
+        small.lesson["adapted_from"] = [{"source": "checked-book", "parts": "Chapter 1", "changes": "Rewritten"}]
+    else:
+        small.step("look-down")["visual"]["credit"] = {"source": "checked-book", "changes": "Redrawn"}
+    review_everything(small)
+    found = [p for p in check_lesson(repo(small), REF) if p.level == "todo"]
+    assert [p.rule for p in found] == ["review/expert"]
+    assert "checked-book" in found[0].message
+    assert state(repo(small), REF) == "reviewed"
+    expert = {"sheet": "expert", "lesson": REF, "seal": reviews.lesson_seal(repo(small), REF), "name": "Dr A. Reader", "role": "Biochemist"}
+    with pytest.raises(RecordError, match="person"):
+        record(repo(small), REF, expert, by="ai", on="2026-12-24")
+    record(repo(small), REF, expert, by="person", on="2026-12-24")
+    assert state(repo(small), REF) == "ready"
+    small.lesson["recap"][0] = "Free fall is falling freely.[@fall]"
+    assert "review/expert" in rules(small, "todo")
+
+
 def test_a_lesson_with_mistakes_is_a_draft(small):
     small.exercise("how-far")["answer"] = 7
     assert state(repo(small), REF) == "draft"

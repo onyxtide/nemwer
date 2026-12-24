@@ -1,6 +1,6 @@
 # Lesson format, checks and build
 
-State on 23 December 2026. This page is about the shape of maps and lessons, the `nemwer` command that checks them, the sheets for independent readers, the page where a lesson can be played, and the build for the app and the website. All of it is in `docs/`, `tools/` and `.github/`. The way of working is in [docs/subject-guide.md](../docs/subject-guide.md), and nothing here replaces it.
+State on 24 December 2026. This page is about the shape of maps and lessons, the `nemwer` command that checks them, the sheets for independent readers, the page where a lesson can be played, and the build for the app and the website. All of it is in `docs/`, `tools/` and `.github/`. The way of working is in [docs/subject-guide.md](../docs/subject-guide.md), and nothing here replaces it.
 
 The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 
@@ -8,32 +8,26 @@ The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 
 There are the format, all checks, the sheets for readers, the player, the build, the guide, and one finished lesson, [the cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/). Independent readers have passed it, also the part that explains what a detector does.
 
-**All of it is on `main`**, merged with pull requests 3, 6 and 27. The last one brought two small additions that other parts had asked for:
+**All of it is on `main`**, merged with pull requests 3, 6, 27 and 31. PR #27 brought two small additions that other parts had asked for:
 
 - **`stages.webp` of an animal.** An optional picture with small views of the animal from raw stone to polished, so that lists and maps don't have to load the 3D model. [docs/format.md](../docs/format.md) has the size and the order. The build copies it and names it `stages` in the index, see [docs/app-data.md](../docs/app-data.md). The one of the cat is in the library.
 - **The colour role `white` for drawings** (`--nw-white`), for things that are really white, such as a polar bear or a white mouse. Lines on it and its outline use `on-gold`, which stays dark in both modes.
 
+PR #31 fixed the two `nemwer online` false alarms described below. This follow-up PR hardens `nemwer online`, enforces `person_check: true` sources (`--by person`), and adds the `map/no-source` warning.
+
 ## What is known to be wrong
 
-Nobody has started on these two. Both make the GitHub check "Retracted papers and dead links" fail for the wrong reason.
+Both `nemwer online` false alarms were repaired in PR #31 (`f6f253b`) and hardened here:
 
-1. **The right paper is called another one** (`source/another-paper`). `_same_title` in `tools/nemwer/online.py` lets one title be longer than the other only at its end. Three sources of mathematics ([pull request 9](https://github.com/onyxtide/nemwer/pull/9)) have more words in front:
-   - 10.37236/27, "Graph Labeling" and "A Dynamic Survey of Graph Labeling"
-   - 10.1111/j.2164-0947.1963.tb01464.x, "SECTION OF PLANETARY SCIENCES: THE PREDICTABILITY OF HYDRODYNAMIC FLOW"
-   - 10.21933/j.edsc.2016.09.164, a Spanish title followed by the English one
-
-   To repair it, accept a title when the shorter one stands as a whole anywhere in the longer one. Tried on these three, that rule accepts all of them and still finds a DOI of another paper. It matters for more than the red mark: a source that is taken for another paper isn't looked up for a retraction.
-
-   The same run has one true finding: no registry knows 10.4404/hystrix-28.1-11504.
-2. **"Nothing could be checked, because no registry can be reached from here"**, although everything else was checked. `_online` in `tools/nemwer/cli.py` stops with this as soon as every finding is `source/not-checked`. Some sites refuse every robot with 403 or 405, so one such page is enough when all else is fine. It happens in biology ([11](https://github.com/onyxtide/nemwer/pull/11), one page) and chemistry ([13](https://github.com/onyxtide/nemwer/pull/13), three pages). A refusal is an answer, so the network works. Stop only when nobody answered at all, and let a refused page be the warning that it already is.
-
-Add the cases to `tools/tests/test_online.py` and `tools/tests/test_cli.py` first, see them fail, and then change the code.
+1. **Short-title matching (`source/another-paper`).** PR #31 accepted a shorter title anywhere inside a longer one. Follow-up hardening requires BOTH matching first author and matching year (within 1 year when both exist) whenever a substring match has `<= 3` words, preventing false matches such as `"Genetics"` vs `"Population genetics of Drosophila"`.
+   - True finding in PR #9: no registry knows `10.4404/hystrix-28.1-11504`.
+2. **All-DOI failure vs plain-link refusal.** PR #31 allowed plain website refusals (403/405) to stay warnings, and follow-up hardening counts real DOI registry responses (`200` or `404` from Crossref/DataCite) separately: if `dois_total > 0` and `dois_checked == 0`, `nemwer online` exits `2`, and any partial unchecked DOI count is printed. `fetch()` also retries `429` responses while honoring numeric `Retry-After` headers (clamped to 60 s).
 
 **Red for a good reason:** the check "Maps, lessons and tools" fails for every map or lesson that no independent reader has passed, because GitHub runs `nemwer check --require reviewed`. Never edit `review.yaml` by hand to make it green.
 
 **Small things:**
 
-- `--nw-white` is missing among the colours of the design (`design/tokens`). Until it is there, a drawing falls back to the light value, so nothing breaks.
+- `--nw-white` is now in `design/tokens/nemwer.css` (PR #35).
 - Ideas for the cat lesson, for when it changes anyway. In the step `still-open` the still picture shows the cat awake, while the caption says that an atom decayed. In the same step, "watched a gas hide them" can be read as if the gas hid the molecules. In `spinning-coin`, "something that no coin can do" is plainer than "something that a coin with a secret side can't do". The card `why-the-cat` is hard to understand weeks later without the lesson.
 
 ## Run the checks and the build
@@ -70,7 +64,7 @@ To change the tools, write the test first. These parts belong together, and test
 
 ## How a map or a lesson gets approved
 
-The guide has [the steps](../docs/subject-guide.md#independent-readers). In short: the checks find nothing, and then fresh readers who have never seen the text fill in the sheets. A lesson needs three (questions, sources, reading), a map needs one. Medicine and pharmacology also need a qualified person. Then Mario merges.
+The guide has [the steps](../docs/subject-guide.md#independent-readers). In short: the checks find nothing, and then fresh readers who have never seen the text fill in the sheets. A lesson needs three (questions, sources, reading), a map needs one. Medicine, pharmacology, and lessons citing or adapting a `person_check: true` source also need a person (`--by person`) before `nemwer build` includes them. Then Mario merges.
 
 What we learned while doing it:
 
@@ -84,10 +78,10 @@ What we learned while doing it:
 
 ## What other parts count on
 
-- **Design:** `stages.webp` is accepted as they make it. They were asked to add `--nw-white` to the colours.
+- **Design:** `stages.webp` is accepted as they make it. `--nw-white` is now in `design/tokens/nemwer.css`.
 - **Genetics and zoology:** the role `white` is on `main` now. Draw a white animal with `var(--nw-white, #FFFFFF)`, and keep the word "white" beside it.
 - **Website:** the format of the data stays as it is, and `stages` is a new field that may be missing. Run `nemwer build` again after a merge.
-- **Sources:** the pull request of a lesson only adds source records. `matuschak-quantum-country` may be cited, but nothing may be adapted from it.
+- **Sources:** the pull request of a lesson only adds source records. `matuschak-quantum-country` may be cited, but nothing may be adapted from it. Sources with `person_check: true` require human accuracy review (`--by person`).
 - **All subjects:** they don't change `tools/` or `docs/`. What is missing there is collected and changed in a pull request of its own.
 
 ## Order of merging
@@ -98,6 +92,5 @@ After a round of merges, run `python3 sources/build.py` on `main`, so that the p
 
 ## Next steps
 
-1. Repair the two false alarms above. Then run the checks of pull requests 9, 11 and 13 again.
-2. Add `--nw-white` to the colours of the design.
-3. Write one whole unit of lessons in one subject before going wide. The format has been proved with one lesson and no checkpoint yet, so expect to find a few gaps, and close them in `tools/` and `docs/` before many authors meet them.
+1. Write one whole unit of lessons in one subject before going wide. The format has been proved with one lesson and no checkpoint yet, so expect to find a few gaps, and close them in `tools/` and `docs/` before many authors meet them.
+2. Add missing `sources` on concepts flagged by `map/no-source` (especially mathematics #9 and chemistry #13 before their first independent review).

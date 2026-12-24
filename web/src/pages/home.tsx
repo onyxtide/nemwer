@@ -138,14 +138,13 @@ export default function Home({ data: { cat } }: { data: Data }) {
     if (n === 8) wakeTimer.current = window.setTimeout(() => setAwake(true), 700);
   };
 
-  const sunBottom = 120 + sunH * 13.2;
   const sunShift = Math.pow(Math.max(0, 1 - sunH / 24), 1.3).toFixed(3);
   const stageSay = ideas === 0 ? 'Raw stone' : ideas === 8 ? 'All 8 ideas' : `${ideas} of 8 ideas`;
 
   return (
     <>
       <div class="sky first home-hero" style={{ background: colours.sky }}>
-        <div class="wrap above home-hero-grid">
+        <div class="wrap home-hero-grid">
           <div class="home-intro">
             <h1 class="home-title">Real knowledge, free for everyone</h1>
             <p class="lead">Short, playful lessons in 21 subjects, from the first steps to graduate level. Every fact shows where it comes from.</p>
@@ -215,7 +214,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
           </div>
 
           <div class="home-scene">
-            <div class="home-sun-orbit" aria-hidden="true" style={{ left: `calc(50% - ${sunShift} * min(220px, 30vw))`, bottom: `${sunBottom}px` }}>
+            <div class="home-sun-orbit" aria-hidden="true" style={{ left: `calc(50% - ${sunShift} * min(220px, 30vw))`, '--sun-h': sunH }}>
               <span class="home-ring r4" style={{ background: colours.r4 }} />
               <span class="home-ring r3" style={{ background: colours.r3 }} />
               <span class="home-ring r2" style={{ background: colours.r2 }} />
@@ -228,7 +227,10 @@ export default function Home({ data: { cat } }: { data: Data }) {
                   event.currentTarget.setPointerCapture?.(event.pointerId);
                 }}
                 onPointerMove={(event) => {
-                  if (drag.current) moveSun(drag.current.h - (event.clientY - drag.current.y) / 13.2);
+                  if (drag.current) {
+                    const scale = window.innerWidth <= 759 ? 7.2 : 13.2;
+                    moveSun(drag.current.h - (event.clientY - drag.current.y) / scale);
+                  }
                 }}
                 onPointerUp={() => (drag.current = null)}
                 onPointerCancel={() => (drag.current = null)}
