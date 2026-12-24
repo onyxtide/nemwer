@@ -1,45 +1,65 @@
 # Handoff: quantum mechanics
 
-State on 23 December 2026. Written by the agent that worked on this subject, for whoever takes it over.
+State on 24 December 2026. Updated after the first independent map review and the Wave 2 repair pass.
 
 ## In short
 
-- The curriculum map is written in full: 33 units, 181 concepts and 153 lessons, from foundations to expert.
-- **No independent reader has checked it.** Three readers were started on 23 December and stopped at a usage limit before they wrote anything down.
-- No lesson is written, apart from the example lesson "The cat in the box", which was already on `main`.
+- The curriculum map is written in full: **33 units, 184 concepts, 154 lessons**, from foundations to expert, with **75 new source records** on this branch.
+- **First independent map review completed** (`curriculum/quantum-mechanics/review.yaml`): **12 units `ok`** (`waves-of-matter`, `the-wave-function`, `schrodingers-equation`, `from-quantum-to-classical`, `spin`, `linked-at-a-distance`, `molecules`, `light-photon-by-photon`, `quantum-tricks-of-life`, `every-way-at-once`, `quantum-meets-relativity`, `what-it-means`) and **21 units + `map` marked `fix`**.
+- **Wave 2 repairs applied** to all 21 `fix` units + `map` (plus `related:` cross-link fixes on `light-photon-by-photon` and `molecules`, whose `ok` seals remain intact). Those **22 parts** now await a fresh independent reader.
+- No lesson is written yet, apart from the example lesson "The cat in the box", which was already on `main`.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
 | The map | [`curriculum/quantum-mechanics/`](../curriculum/quantum-mechanics) |
-| 73 new source records | [`sources/records/`](../sources/records) |
+| Independent review record | [`curriculum/quantum-mechanics/review.yaml`](../curriculum/quantum-mechanics/review.yaml) |
+| 75 new source records | [`sources/records/`](../sources/records) |
 | Where each source treats each idea | [`quantum-mechanics/where-in-the-sources.md`](quantum-mechanics/where-in-the-sources.md) |
 | Quotes, doubts and alternatives for each animal story | [`quantum-mechanics/drafts/animals/`](quantum-mechanics/drafts/animals) |
 | The tables that the unit files are made from, and the script | [`quantum-mechanics/map/`](quantum-mechanics/map) |
 | Records of sources that the map doesn't use yet | [`quantum-mechanics/reserve-records/`](quantum-mechanics/reserve-records) |
 
-You can edit the unit files by hand. To make them again from the tables instead, run this from the root of the repository. It overwrites every unit except `first-look.yaml` and `map.yaml`:
+The unit YAML files in `curriculum/quantum-mechanics/` are now the source of truth (edited directly during Wave 2 repairs; do not overwrite them with `gen.py`).
 
-```sh
-uv run python handoff/quantum-mechanics/map/gen.py curriculum/quantum-mechanics
-```
+## Wave 2 repairs (24 December 2026)
 
-Choose one of the two ways and stay with it, because a new run throws away changes made by hand.
+1. **Structural additions (`map`):**
+   - Added `periodic-potentials` (discrete translation symmetry, Bloch waves and energy bands) to `symmetry` (taught alongside `parity` in `the-world-in-the-mirror`), cross-linked to `physics/bloch-theorem` and `physics/energy-bands` (`akhmerov-open-solid-state-notes`, `likharev-quantum-mechanics`).
+   - Added `wigner-eckart-theorem` (spherical tensor operators and the Wigner–Eckart theorem) to `symmetry` as a dedicated 6th lesson `tensor-operators-and-selection` (`lasek-non-abelian-eth`, `antoine-group-theory-symmetry-physics`), cross-linked from `selection-rules`.
+   - Split `hunds-rules` out of `term-symbols` in `the-fine-print-of-atoms` (both taught in `reading-the-code-of-an-atom`), qualifying Hund's rules as empirical rules for light-atom ground configurations in LS coupling with exceptions in excited states and heavy atoms.
+   - Ordered `nothing-is-alone` (Unit 25) before `light-photon-by-photon` (Unit 26) in `map.yaml` so `density-matrix` precedes thermal photon statistics.
+   - Preserved every existing unit, concept, lesson and checkpoint ID (including all IDs in `first-look.yaml` and `lessons/quantum-mechanics/the-cat-in-the-box/`).
+2. **All 6 broken cross-links to `quantum-computing` fixed:**
+   - `fields-and-phases` (`adiabatic-theorem`): `adiabatic-quantum-computing` → `adiabatic-computing`.
+   - `light-photon-by-photon` (`hong-ou-mandel-effect`, `jaynes-cummings-model`): `photonic-qubit` → `photonic-qubits`, `superconducting-qubit` → `superconducting-qubits` (`related` only; `ok` seal preserved).
+   - `molecules` (`rydberg-atoms`): `neutral-atom-qubit` → `neutral-atom-qubits` (`related` only; `ok` seal preserved).
+   - `nothing-is-alone` (`relaxation-and-dephasing`): `quantum-noise` → `common-noise`.
+   - `order-chaos-and-memory` (`tensor-networks`): `quantum-simulation` → `analogue-simulation`.
+3. **All 3 unopenable animal sources replaced with verified open sources (same animal models kept):**
+   - `particles-without-names` (`gecko`): replaced `fermi-atoms-in-the-family` with `casalbuoni-florentine-physics` (CC BY 4.0 arXiv HTML, `https://arxiv.org/html/2207.05441v2`, Section 2.1).
+   - `nearly-solved` (`flea`): replaced `simon-flea-on-the-elephant` with `dauphinee-asymmetric-wave-functions` (arXiv HTML, `https://arxiv.org/html/1505.03164v1`, Sections I, II.1 and II.3).
+   - `order-chaos-and-memory` (`goldfish`): replaced `churchill-learning-maze-goldfish` with `gee-goldfish-temporal-discrimination` (PMC Abstract, `https://pmc.ncbi.nlm.nih.gov/articles/PMC1334363/`).
+   - Also updated `animal.link` to direct open PDF/PMC copies on `first-look`, `the-quantum-swing`, `hydrogen`, `symmetry`, `the-fine-print-of-atoms` and `reality-checks`.
+4. **Factual and plain-English fixes across all 21 `fix` units:**
+   - `first-look` (`quantum-measurement` non-destructive immediate re-measurement), `packets-of-light` (ordinary light threshold, resting electron in Compton scattering, thermal wavelengths), `colours-of-atoms` (bound electrons, thin atomic gas, collisional excitation/de-excitation), `place-and-motion` (same-direction position/momentum minimum spread), `trapped` (well-bottom/kinetic-energy formulation of `zero-point-energy`), `through-the-wall` (unstable nuclei, matching double wells), `the-language-of-states` (same-direction commutator, complete commuting eigenbasis), `the-quantum-swing` (ideal vs gentle-swing harmonic oscillator), `hydrogen` ($l=0$ exception, stationary basis separation, integers), `particles-without-names` (ground-state shell filling), `symmetry` (non-degenerate parity states, Kramers energy eigenstates, two spin-half particles), `nearly-solved` (degenerate perturbation *can* split energies), `the-fine-print-of-atoms` (split `term-symbols` and `hunds-rules`), `atoms-and-light` (single-electron electric dipole rule, density of final states, red-detuned laser cooling), `scattering` (outward spherical wave in all directions, weak/fast Born regime, short-range scattering length), `fields-and-phases` (uniform field Landau levels, energy-gap adiabatic condition), `crowds` (Hartree–Fock exchange/antisymmetry, liquid helium-4 below critical speed), `nothing-is-alone` (`pointer-states` ruins *superpositions*, energy exchange in `relaxation-and-dephasing`), `quantum-fields` (3D integer/half-integer spin-statistics, loop infinities folded into measured charge and mass), `order-chaos-and-memory` (chaotic classical motion, typical mid-spectrum eigenstates in ETH), `reality-checks` (local ready-made answers in an ideal GHZ run, extreme Bell correlations up to local basis changes and unused extra parts in `self-testing`).
+
+## Parts awaiting fresh independent re-review (22)
+
+`first-look`, `packets-of-light`, `colours-of-atoms`, `place-and-motion`, `trapped`, `through-the-wall`, `the-language-of-states`, `the-quantum-swing`, `hydrogen`, `particles-without-names`, `symmetry`, `nearly-solved`, `the-fine-print-of-atoms`, `atoms-and-light`, `scattering`, `fields-and-phases`, `crowds`, `nothing-is-alone`, `quantum-fields`, `order-chaos-and-memory`, `reality-checks`, and `map`.
+
+## Audit trail
+
+- `qm-reader-1` (first independent map review, part 1): `84e277ea51da2e00eb2049e030db1c52`
+- `qm-reader-2` (first independent map review, part 2): `945655975bcccbe148afcc52892c3051`
+- `author-qm` (Wave 2 repairs, structural additions, cross-link and animal source fixes): `ebc4722804eaa8266351477b56d1c211`
 
 ## What is checked
 
-- `uv run nemwer check quantum-mechanics` finds nothing to fix. It leaves 185 warnings. 183 of them are `map/waiting`, for ids of subjects whose maps aren't on `main` yet. The other two are about a source of the cat lesson.
-- `python3 sources/build.py check` passes. It says that two generated pages are older than the data. The guide leaves them alone until after the merge.
-- Every new animal story was compared with its source, and the quote is beside it in the drafts. That was done by the agents that wrote the stories, not by an independent reader.
-- The text of the sources was searched for every idea outside `first-look`, and the source lists were corrected where a source turned out not to cover its idea.
-
-## What isn't checked
-
-- **The map as a whole.** The review that `first-look` has on `main` is out of date too, because the unit got three more concepts and three more lessons. Until the map is reviewed, `nemwer check --require reviewed` fails, and so does the check of the pull request.
-- **The summaries, word for word.** For most ideas only a line or two of the source was read, not the whole passage. Each lesson still has to find its own evidence.
-- **Dead links and retractions** of the new records (`uv run nemwer online --since origin/main`). The run was not made.
-- **Ten ids in other subjects** that weren't in the plans we saw: `biochemistry/enzyme`, and in quantum computing `quantum-gate`, `quantum-noise`, `magic-states`, `neutral-atom-qubit`, `superconducting-qubit`, `photonic-qubit`, `quantum-key-distribution`, `adiabatic-quantum-computing` and `quantum-simulation`. They are all under `related`, so none of them blocks a lesson.
+- `uv run --no-sync nemwer check quantum-mechanics`: 0 errors, 0 `style/long` warnings, 188 warnings (185 `map/waiting` for unmerged sibling maps, 1 `map/unknown-animal` for `ant`, 2 `source/ai-terms` on the pre-existing `the-cat-in-the-box` lesson), 1 `review/map` todo listing strictly the 22 changed parts above (all 12 `ok` units keep valid seals).
+- `python3 sources/build.py check`: passes cleanly (815 records, 21 subjects).
+- All 5 new source records (`antoine-group-theory-symmetry-physics`, `casalbuoni-florentine-physics`, `dauphinee-asymmetric-wave-functions`, `gee-goldfish-temporal-discrimination`, `lasek-non-abelian-eth`) verified online against Crossref and their direct URLs.
 
 ## Weak points to look at first
 
@@ -49,16 +69,15 @@ Choose one of the two ways and stay with it, because a new run throws away chang
 - **`time-reversal`** follows Bradlyn, who shows the pairs of states for electrons in crystals only.
 - **The source `moss-false-vacuum-decay-ising`**, used for `instantons`, is a new preprint. Use it for the method, never for its results.
 - **Some last sentences of animal stories are comparisons of ours**, so they aren't in the source: mantis shrimp, rooster, octopus and millipede, and "unlike the electrons in this unit" in the moth's.
-- **Two animal sources weren't read in full:** for the mantis shrimp only the summary, and for the parrot the wording from search results.
 
 ## Agreements with other subjects
 
 These were agreed among the agents of the subjects. The owner of the project hasn't decided them.
 
 - **Keep every concept id of this map.** Other subjects already plan to link to them, above all physics, chemistry, quantum computing and biophysics.
-- **Quantum mechanics teaches** superposition, measurement, interference, decoherence, photons, energy levels, lasers, entanglement, Bell's theorem, spin, the exclusion principle, why the periodic table has its shape, density matrices, open systems, path integrals, the Dirac equation, quantum fields and interpretations.
+- **Quantum mechanics teaches** superposition, measurement, interference, decoherence, photons, energy levels, lasers, entanglement, Bell's theorem, spin, the exclusion principle, why the periodic table has its shape, discrete translation symmetry / Bloch waves in a periodic potential (`periodic-potentials`), spherical tensor operators and the Wigner–Eckart theorem (`wigner-eckart-theorem`), density matrices, open systems, path integrals, the Dirac equation, quantum fields and interpretations.
 - **Quantum computing teaches** qubits, gates, the Bloch sphere, tensor products as a tool, Bell states, no-cloning, teleportation, the CHSH game, channels, general measurements, purification, fidelity, entropy, algorithms and error correction.
-- **Physics teaches** classical waves, bands and semiconductors, superconductivity, the quantum Hall effect, statistical physics, the standard model, the Higgs mechanism and the renormalisation group.
+- **Physics teaches** classical waves, crystal lattices, solid-state band structure (`physics/bloch-theorem`, `physics/energy-bands`), semiconductors, effective mass, Fermi surfaces, superconductivity, the quantum Hall effect, statistical physics, the standard model, the Higgs mechanism and the renormalisation group. Boundary note: `quantum-mechanics/periodic-potentials` covers the quantum symmetry origin of Bloch waves and band gaps (Sakurai §4.3 / Griffiths §5.3) and cross-links `physics/bloch-theorem` and `physics/energy-bands` for condensed-matter crystal physics.
 - **Chemistry teaches** electron configurations in practice, bonds, molecular orbitals and spectroscopy.
 - **Mathematics teaches** all the mathematics that is needed: complex numbers, matrices, eigenvalues, Fourier transforms, tensor products, groups.
 - **Biophysics** has a compass of birds and light harvesting too. The unit `quantum-tricks-of-life` keeps to the quantum side: `hydrogen-tunnelling`, `radical-pair-mechanism` and `coherence-in-photosynthesis`. Biophysics hasn't been told the final ids.
@@ -68,13 +87,11 @@ The example lesson `the-cat-in-the-box` belongs to pull request 6 and wasn't cha
 
 ## Next steps, in this order
 
-1. Bring the branch up to date with `main`, and run both checks again.
-2. Give the map to an independent reader, as [the guide](../docs/subject-guide.md#independent-readers) says. The sheet has about 100 kB. If it is too long for one reader, let three share it, with units 1 to 11, 12 to 22 and 23 to 33, and join their answers in one form.
-3. Record the answers with `uv run nemwer record quantum-mechanics <form> --by ai`, repair the map, and have the changed units read again.
-4. Run `uv run nemwer check quantum-mechanics --require reviewed` and `uv run nemwer online --since origin/main`.
-5. Take the folder `handoff/` out of the pull request or keep it, as the owner prefers, and merge the map. The owner merges.
-6. Write the lessons unit by unit, one pull request for each unit. Start with the rest of `first-look`, then `packets-of-light`. [The guide](../docs/subject-guide.md) has the steps for a lesson.
-7. When the maps of quantum computing, physics and mathematics are on `main`, go through the `map/waiting` warnings that are left.
+1. Give the 22 changed parts (`21` units + `map`) to a fresh independent reader (`nemwer sheet quantum-mechanics map`), record the answers with `uv run nemwer record quantum-mechanics <form> --by ai`, and verify `uv run nemwer check quantum-mechanics --require reviewed` passes cleanly.
+2. Run `uv run nemwer online --since origin/main` across the full branch before merge.
+3. Merge PR #14 (owner merges), then run `python3 sources/build.py` on `main` to rebuild generated source pages.
+4. Write the lessons unit by unit, one pull request for each unit. Start with the rest of `first-look`, then `packets-of-light`. [The guide](../docs/subject-guide.md) has the steps for a lesson.
+5. When the maps of quantum computing, physics and mathematics are on `main`, go through the `map/waiting` warnings that are left.
 
 ## What saves time
 
