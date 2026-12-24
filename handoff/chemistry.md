@@ -1,29 +1,33 @@
 # Handoff: chemistry
 
-State on 23 December 2026. The work stopped here because Mario is moving the project to another model.
-Everything there is for chemistry is on this branch, `claude/project-thread-oqeico`, in a draft pull request.
+State on 24 December 2026. All 327 concepts in the chemistry map now have verified `use: "adapt"` sources, and the map is
+ready for its first independent reader. Everything there is for chemistry is on this branch, `claude/project-thread-oqeico`,
+in PR #13.
 
 ## Where it stands
 
 | Part | State |
 | --- | --- |
-| Curriculum map, `curriculum/chemistry/` | Complete draft: 63 units, 327 concepts, 229 lessons and 63 checkpoints, from atoms to open research |
-| Source records, `sources/records/` | 66 new ones, mostly for the animal stories. No record of others was changed |
-| Independent reader of the map | Not done. The map must not be merged before it |
+| Curriculum map, `curriculum/chemistry/` | Complete draft: 63 units, 327 concepts, 229 lessons and 63 checkpoints, from atoms to open research; 327/327 concepts carry verified `use: "adapt"` sources |
+| Source records, `sources/records/` | 89 new ones (66 from `author-chemistry`, 23 added by `author-chemistry-sources`). No record of others was changed |
+| Independent reader of the map | Not done. Ready for first independent reader; the map must not be merged before it |
 | Lessons | None written |
 | 3D models | None made. Each unit names its animal in `animal.model` |
 
-Checks run after pre-reader repairs (23 December 2026):
+Checks run after filling all 34 missing concept sources (24 December 2026):
 
-- `uv run --no-sync nemwer check chemistry`: 0 errors, 154 warnings (all `map/waiting` for unmerged maps; all 14 `style/long`
-  warnings resolved), 1 open review (`review/map`).
-- `python3 sources/build.py check`: all good, 806 records (10 generated pages older than the data; rebuilt after merging, not in a
-  subject pull request).
-- `python3 sources/build.py retractions`: 9,973 DOIs compared against 74,926 notices; none retracted or in doubt.
-- `uv run --no-sync nemwer online --since origin/main`: 62 of 66 new source records verified live with 0 errors (4 external hosts
-  blocked or timed out in the sandbox: `allaboutbirds.org`, `discovermagazine.com`, `montereybayaquarium.org`, `ucmp.berkeley.edu`).
-- `uv run --no-sync nemwer check chemistry --require reviewed`, which the pull request runs too, will fail only until the
-  independent map reader has reviewed the map.
+- `nemwer check chemistry`: 0 errors, 154 warnings (all `map/waiting` for unmerged maps; 0 `style/long` warnings; 0
+  `map/no-source` warnings; 0 concepts with empty `sources`), 1 open review (`review/map`).
+- `python3 sources/build.py check`: all good, 829 records, 21 subjects, 12,481 lines in the paper lists (11 generated pages
+  older than the data; rebuilt after merging, not in a subject pull request).
+- `nemwer check chemistry --require reviewed`, which the pull request runs too, will fail only until the independent map
+  reader has reviewed the map.
+
+## Audit trail
+
+- `author-chemistry`: `ca70eb84111de1029edf47bf8c40b2e2` (map draft, 66 initial source records, pre-reader repairs)
+- `author-chemistry-sources`: `00aa853b498b8937f141571c7f429198` (filled all 34 remaining concept `sources` with verified
+  `use: "adapt"` records, added 23 CC BY records, applied 3 minor summary-accuracy tweaks)
 
 ## Pre-reader repairs completed
 
@@ -65,13 +69,38 @@ Checks run after pre-reader repairs (23 December 2026):
 
 ## Remaining items to watch during lesson writing
 
-- **34 concepts still have `sources: []`** and will need open-licensed sources chosen when their lessons are written:
-  actinides, calibration, chemical-space, chemiluminescence, conformational-search, convergent-synthesis,
-  crystal-structure-prediction, detection-limit, dyes-and-pigments, electron-transfer-reaction, emulsion, filtration,
-  host-guest-chemistry, hydroxyl-radical, interlocked-molecules, internal-standard, isotopic-tracer, lanthanides,
-  line-notation, machine-learned-potential, metals-in-living-things, molecular-fingerprint, molecular-machines,
-  natural-product, origin-of-homochirality, sabatier-principle, self-assembly, self-driving-laboratory, speciation,
-  structure-property-model, superheavy-elements, systems-chemistry, turnover-number, water-treatment.
+- **All 34 previously unsourced concepts now carry verified `use: "adapt"` sources** (24 December 2026, `author-chemistry-sources`).
+  No concept in `curriculum/chemistry/` has `sources: []` or any non-`adapt` (`adapt-nc` / `ask-first`) source.
+  - **Existing `use: "adapt"` records linked:** `wikibooks-inorganic-chemistry` (Ch 5.12 f-block and Ch 8.1 catalysis) for
+    `turnover-number`, `lanthanides`, and `actinides`; `lower-chem1-general-chemistry-virtual-textbook` (Ch 17.6 and `colloids.html`)
+    for `sabatier-principle`, `emulsion`, and `dyes-and-pigments`; `openstax-chemistry-older` (Chemistry 1e Ch 21.5, CC BY 4.0;
+    not `openstax-chemistry-current`, which is `ask-first`) for `isotopic-tracer`; `jonsson-essential-chemistry-biochemists` for
+    `metals-in-living-things`; and `henin-enhanced-sampling-molecular-dynamics` for `conformational-search`.
+  - **23 new pure CC BY records added (`sources/records/*.yaml`, all `use: "adapt"`):**
+    `ardila-leal-colour-synthetic-dyes`, `ay-albrecht-qsar-thyroid-ad`, `cabello-organic-chemiluminescence`,
+    `cherewyk-internal-standard-lod`, `chua-tropospheric-hydroxyl-radical`, `david-molecular-representations`,
+    `ezugbe-membrane-wastewater-treatment`, `favilli-mercury-speciation`, `gil-ramirez-catenanes-fifty-years`,
+    `kay-rise-molecular-machines`, `khan-host-guest-complexes`, `luttens-virtual-fragment-screening`,
+    `nayal-aimnet2-crystal-structure-prediction`, `ollerton-enabling-supramolecular-chemistry`,
+    `pinheiro-molecular-ml-potentials`, `qin-inner-outer-sphere-co2rr`, `rosales-martinez-puupehenone-synthesis`,
+    `strazewski-essence-systems-chemistry`, `tobias-self-driving-laboratories`, `vitova-actinide-5f-bonding`,
+    `weller-mystery-homochirality`, `yakushev-nihonium-moscovium-chemistry`, and `ye-zinc-metalloenzymes-inhibition`.
+  - **Verify before adapting:** `pinheiro-molecular-ml-potentials` is `CC-BY-3.0` (`checked_how: "publisher-deposit"` on Crossref);
+    open the RSC publisher page before adapting wording. `gil-ramirez-catenanes-fifty-years` and `kay-rise-molecular-machines`
+    state Creative Commons Attribution on PMC without a version number (`licence: "CC-BY"`). All 23 new paper records have
+    `ai_terms: "not-checked"`.
+  - **Summary accuracy tweaks applied while checking sources:**
+    - `chemistry-as-data/line-notation`: `"A molecule written as a row of letters..."` -> `"A molecule written as a short string
+      of text for a computer. In SMILES, ethanol is CCO."` (SMILES also uses digits and punctuation.)
+    - `chemistry-as-data/molecular-fingerprint`: `"Is this group there or not?"` -> `"Is this pattern there or not?"` (accurate
+      for circular and path hashed fingerprints as well as structural keys.)
+    - `molecular-recognition/interlocked-molecules`: `"No bond joins the parts"` -> `"No covalent bond joins the parts"`
+      (mechanical bonding holds the interlocked components together.)
+- **Prior checks (`author-chemistry`, 23 December 2026):** `python3 sources/build.py retractions` checked 9,973 DOIs against 74,926
+  notices (none retracted); `nemwer online --since origin/main` verified 62 of the original 66 new records live (4 external hosts
+  blocked/timed out in sandbox: `allaboutbirds.org`, `discovermagazine.com`, `montereybayaquarium.org`, `ucmp.berkeley.edu`).
+  Europe PMC checked `isRetracted=None` for 20 of the 23 newly added records; `chua-tropospheric-hydroxyl-radical` was opened
+  directly on `acp.copernicus.org`.
 
 ## Agreements with other subjects
 
