@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import { alex, CAT } from './example.ts';
 import { expect, memory, test } from './nemwer.ts';
 
@@ -17,6 +18,62 @@ async function checkAccessibility(page: import('@playwright/test').Page) {
     result.violations.map((v) => `${v.id} (${v.impact}): ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
   ).toEqual([]);
 }
+
+async function assertHeroControlsUncovered(page: import('@playwright/test').Page, label: string) {
+  const selectors = ['.home-title', '.home-cta a >> nth=0', '.home-cta a >> nth=1', '.home-try-sources'];
+  for (const selector of selectors) {
+    const locator = page.locator(selector);
+    await locator.scrollIntoViewIfNeeded();
+    const box = await locator.boundingBox();
+    expect(box, `${label}: missing box for ${selector}`).not.toBeNull();
+    const cx = box!.x + box!.width / 2;
+    const cy = box!.y + box!.height / 2;
+    const hit = await page.evaluate(
+      ({ x, y, sel }) => {
+        const el = document.elementFromPoint(x, y);
+        const index = sel.includes('>> nth=') ? Number(sel.split('>> nth=')[1]) : 0;
+        const base = sel.split(' >> nth=')[0]!;
+        const target = document.querySelectorAll(base)[index];
+        return {
+          ok: Boolean(el && target && (el === target || target.contains(el))),
+          hitTag: el?.tagName ?? null,
+          hitClass: el?.getAttribute('class') ?? null,
+          coveredByScene: Boolean(el?.closest('.home-ring, .home-sun-disc, .home-scene')),
+        };
+      },
+      { x: cx, y: cy, sel: selector },
+    );
+    expect(hit.coveredByScene, `${label}: ${selector} covered by ${hit.hitTag}.${hit.hitClass}`).toBe(false);
+    expect(hit.ok, `${label}: ${selector} center hit ${hit.hitTag}.${hit.hitClass}`).toBe(true);
+  }
+}
+
+test('home hero text and buttons stay uncovered and mobile sun sits below sources', async ({ page }) => {
+  mkdirSync(join('build', 'e2e'), { recursive: true });
+  if (onPhone()) {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await assertHeroControlsUncovered(page, 'phone 390x844');
+    const sourcesBox = await page.locator('.home-try-sources').boundingBox();
+    const sunBox = await page.locator('.home-sun-disc').boundingBox();
+    expect(sourcesBox).not.toBeNull();
+    expect(sunBox).not.toBeNull();
+    expect(sunBox!.y, 'mobile sun disc must sit below .home-try-sources').toBeGreaterThan(sourcesBox!.y + sourcesBox!.height);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: join('build', 'e2e', 'home-hero-phone.png') });
+    return;
+  }
+
+  for (const size of [
+    { width: 1280, height: 800, file: 'home-hero-desktop1280.png' },
+    { width: 1440, height: 900, file: 'home-hero-desktop1440.png' },
+  ]) {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await assertHeroControlsUncovered(page, `desktop ${size.width}x${size.height}`);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: join('build', 'e2e', size.file) });
+  }
+});
 
 test('home page interactive demos work end to end', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });

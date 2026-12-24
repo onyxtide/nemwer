@@ -638,6 +638,7 @@ class Source(BaseModel):
     journal: str | None = None
     institution: str | None = None
     licence_note: str | None = None
+    person_check: bool = False
     notes: str | None = None
 
 

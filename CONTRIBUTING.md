@@ -40,6 +40,7 @@ Use a DOI for the link when there is one. Some owners ask for a set credit line,
 - **A source for every claim.** If no source backs it up, it doesn't go in. Before a lesson is published, `python3 sources/build.py retractions` shows whether a paper has been retracted.
 - **Explanations, not instructions.** Explain how a drug, an operation or an experiment works. Leave out doses, treatment plans and step-by-step procedures, and never give medical, legal or financial advice.
 - **An expert check for medicine.** Medicine and pharmacology lessons are reviewed by someone qualified in the field before they are published.
+- **A human check when a source asks for it.** Lessons that cite or adapt a source marked `person_check: true` in its catalogue record (such as *Fundamentals of Biochemistry*) require a human accuracy review (`nemwer record ... --by person`) before publication.
 
 ## What stays out of this repository
 

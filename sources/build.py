@@ -26,7 +26,7 @@ RECORDS, SUBJECTS, PAPERS, README = HERE / "records", HERE / "subjects", HERE / 
 
 FIELDS = ["id", "title", "edition", "authors", "et_al", "editors", "institution", "journal", "volume", "issue",
           "pages", "year", "kind", "subjects", "level", "link", "doi", "licence", "licence_note", "licence_page",
-          "checked_on", "checked_how", "ai_terms", "use", "notes"]
+          "checked_on", "checked_how", "ai_terms", "use", "person_check", "notes"]
 REQUIRED = ["id", "title", "authors", "kind", "subjects", "level", "link", "licence", "licence_page",
             "checked_on", "checked_how", "ai_terms", "use"]
 KINDS = {"textbook", "monograph", "course", "lecture-notes", "handbook", "reference", "review", "paper", "preprint",
@@ -139,7 +139,7 @@ def check_record(name, record, subjects):
         if not isinstance(record[key], list) or not record[key] or not all(isinstance(x, str) for x in record[key]):
             yield f"{key} has to be a list of texts"
             return
-    for key in ("et_al", "editors"):
+    for key in ("et_al", "editors", "person_check"):
         if key in record and record[key] is not True:
             yield f"{key} is either true or left out"
     for key, allowed in (("kind", KINDS), ("level", LEVELS), ("checked_how", CHECKED_HOW), ("ai_terms", AI_TERMS),

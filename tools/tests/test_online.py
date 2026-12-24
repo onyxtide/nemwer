@@ -191,3 +191,86 @@ def test_a_record_that_can_not_be_read_was_not_checked(ask):
     found = ask(Registry(), use="whatever")
     assert said(found) == [("warning", "source/not-checked")]
     assert "nemwer check" in found[0].message
+
+
+def test_a_short_title_substring_match_needs_author_and_year(ask):
+    other = {**GOOD, "title": ["Population genetics of Drosophila"], "author": [{"family": "Smith"}], "issued": {"date-parts": [[2019]]}}
+    assert said(ask(Registry(crossref=(200, {"message": other})), title="Genetics", authors=["Ada Muller"], year=2019)) == [
+        ("error", "source/another-paper")
+    ]
+    wrong_year = {**GOOD, "title": ["Population genetics of Drosophila"], "author": [{"family": "Muller"}], "issued": {"date-parts": [[2001]]}}
+    assert said(ask(Registry(crossref=(200, {"message": wrong_year})), title="Genetics", authors=["Ada Muller"], year=2019)) == [
+        ("error", "source/another-paper")
+    ]
+    survey = {**GOOD, "title": ["A Dynamic Survey of Graph Labeling"], "author": [{"family": "Gallian"}], "issued": {"date-parts": [[2022]]}}
+    assert ask(Registry(crossref=(200, {"message": survey})), title="Graph Labeling", authors=["Joseph Gallian"], year=2022) == []
+    # Exact short title match still reports author/year warnings rather than another-paper
+    assert said(ask(Registry(crossref=(200, {"message": {**GOOD, "title": ["Genetics"]}})), title="Genetics", authors=["Cy Twombly"], year=2019)) == [
+        ("warning", "source/authors")
+    ]
+
+
+def test_checked_tracks_real_doi_responses(ask, small):
+    found = ask(Registry(crossref=(429, None)))
+    assert (found.dois_total, found.dois_checked, found.dois_unchecked) == (1, 0, 1)
+
+    found = ask(Registry(crossref=(200, {"message": GOOD})))
+    assert (found.dois_total, found.dois_checked, found.dois_unchecked) == (1, 1, 0)
+
+    found = ask(Registry(crossref=(404, None), datacite=(404, None)))
+    assert (found.dois_total, found.dois_checked, found.dois_unchecked) == (1, 1, 0)
+
+    found = ask(Registry(crossref=(404, None), datacite=(500, None)))
+    assert (found.dois_total, found.dois_checked, found.dois_unchecked) == (1, 0, 1)
+
+    small.source("second", use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", title="Other", authors=["Ada Muller"], year=2019, doi="10.1000/second")
+    small.unit["concepts"][0]["sources"].append("second")
+    registry = Registry(crossref=(200, {"message": GOOD}))
+    registry.answers["https://api.crossref.org/works/10.1000%2Fsecond"] = (429, None)
+    found = ask(registry)
+    assert (found.dois_total, found.dois_checked, found.dois_unchecked) == (2, 1, 1)
+
+    # Plain website link (no DOI) does not increment DOI counts
+    registry = Registry()
+    registry.answers["https://example.org/open-book"] = (403, None)
+    small.unit["concepts"][0]["sources"] = ["open-book"]
+    found = ask(registry, doi=None)
+    assert (found.dois_total, found.dois_checked, found.dois_unchecked) == (0, 0, 0)
+
+
+def test_fetch_retries_on_429_and_honors_retry_after(monkeypatch):
+    import io
+    import json
+    import urllib.error
+    import urllib.request
+
+    from nemwer import online
+
+    sleeps = []
+    monkeypatch.setattr(online.time, "sleep", sleeps.append)
+    calls = 0
+
+    class Answer(io.BytesIO):
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def fake_open(request, timeout=30):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            raise urllib.error.HTTPError(request.full_url, 429, "Too Many Requests", {"Retry-After": "12"}, None)
+        if calls == 2:
+            raise urllib.error.HTTPError(request.full_url, 429, "Too Many Requests", {"Retry-After": "999"}, None)
+        return Answer(json.dumps({"ok": True}).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_open)
+    assert online.fetch("https://api.crossref.org/works/10.1000%2Ftest") == (200, {"ok": True})
+    assert calls == 3
+    assert sleeps[1] == 12
+    assert sleeps[2] == 60
+

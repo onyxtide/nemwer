@@ -164,7 +164,7 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 
 | Source | Licence | Notes |
 | --- | --- | --- |
-| [Principles of Heliophysics](https://arxiv.org/abs/1910.14022)<br>Karel Schrijver and others, version 2.1, 2024<br>[`schrijver-principles-heliophysics`](../records/schrijver-principles-heliophysics.yaml) | [None shown](https://arxiv.org/abs/1910.14022) | The only full text seen on the Sun, solar wind and space weather. Free to read. One email to the authors asking for an open licence would close the biggest gap in space science. |
+| [Principles of Heliophysics: a textbook on the universal processes behind planetary habitability](https://arxiv.org/abs/1910.14022)<br>Karel Schrijver and others, version 2.1, 2024<br>[`schrijver-principles-heliophysics`](../records/schrijver-principles-heliophysics.yaml) | [None shown](https://arxiv.org/abs/1910.14022) | The only full text seen on the Sun, solar wind and space weather. Free to read. One email to the authors asking for an open licence would close the biggest gap in space science. |
 
 ## Papers to begin with
 
