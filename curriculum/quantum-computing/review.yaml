@@ -2,38 +2,39 @@
 format: map-review/1
 subject: quantum-computing
 units:
-- seal: f63d3283e183
+- seal: 9d469ad96dad
   by: ai
-  'on': '2026-12-23'
-  note: 'Story: the page says what the story says, but it isn''t true of all fireflies. "About Fireflies" of the
-    Xerces Society names three groups: flashing fireflies, glow-worms, which glow without flashing, and daytime
-    dark fireflies, whose adults give no light and use scents. "Many fireflies" and "Each of these species" would
-    do. The concepts are true and in a good order. Small remark: "Afterwards the qubit is in the state that was
-    found" doesn''t fit a photon, which the detector usually swallows. The lessons should say so, because photons
-    come next and carry the keys later.'
+  'on': '2026-12-24'
+  note: 'All four foundations concepts, prerequisites, lesson goals and safety are sound, and `qubit-measurement`
+    properly notes destructive measurements (such as most photons). Minor remarks: specifying "a standard (0/1)
+    measurement" in `qubit-measurement` avoids tension with later basis and POVM measurements, and `bit` is the
+    smallest discrete unit of classical information. Firefly story verified on https://www.nps.gov/grsm/learn/nature/fireflies.htm
+    (sections "What are Fireflies?" and "Why do fireflies flash?"): "Many fireflies" and species-specific mate-recognition
+    flash patterns match ("at night" appears in other sections of the same NPS page).'
   part: from-bits-to-qubits
-  verdict: fix
-- seal: 804edd6f9715
+  verdict: ok
+- seal: 1d702569273e
   by: ai
-  'on': '2026-12-23'
-  note: 'All five summaries are true. The order could be better: "Paths that cancel" speaks of circuits before "Reading
-    a circuit" explains them, so I would put `quantum-circuit` straight after `quantum-gate`. Under Phase, later
-    gates show the sign between two amplitudes, but never a sign that all amplitudes share. Story: true. PMC and
-    the publisher were blocked for me, so I read the abstract on PubMed. It has the stacks, the interference and
-    the spacing, but not the stripe. A New Scientist article about the study confirms the stripe, blue at first.
-    The place should also name a page of the paper that mentions it.'
+  'on': '2026-12-24'
+  note: 'All five foundations concepts, ordering (`quantum-circuit` before `interference-in-circuits`), lesson goals
+    and safety are sound. Minor remarks: in `phase`, "differences between amplitudes" would be clearer as phase
+    differences (and standard 0/1 measurement hides phase); in `quantum-circuit`, classical wires also appear in
+    later circuits. Neon tetra story verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC3024824/ (Yoshioka et
+    al. 2011, Abstract and section 1 para. 4): stacks of thin guanine platelets in skin iridophores produce the
+    blue stripe by multilayer optical interference and changing spacing shifts colour.'
   part: gates-and-interference
   verdict: ok
-- seal: ba2e66a9b9f0
+- seal: d4edf13843cd
   by: ai
-  'on': '2026-12-23'
-  note: '"Read as 0 or 1, the two always agree" is only true if the second qubit starts at 0. I worked it out: with
-    the second qubit at 1, the same two gates give a pair that always disagrees, and with the first qubit in an
-    equal superposition they give no entanglement at all. Write "two qubits that start at 0". No-cloning would be
-    more exact with "perfectly copy", because imperfect copies are possible. The other summaries are true. Story:
-    true, in the significance statement and the abstract (read through PubMed).'
+  'on': '2026-12-24'
+  note: 'All four foundations concepts, prerequisites, lesson goals and safety are sound: `entangling-qubits` accurately
+    specifies starting from two qubits at 0, and `no-cloning` specifies no perfect copying. Minor remarks: `no-cloning`
+    assumes the CNOT target starts in 0, `cnot-gate` states the basis-state rule (linearity covers superpositions),
+    and `several-qubits` describes pure states. Plain-tailed wren story verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC8201800/
+    (Coleman et al. 2021, Significance statement and Abstract): rapid alternating duet sounding like one bird and
+    reduced HVC activity while hearing the partner match.'
   part: entangled-qubits
-  verdict: fix
+  verdict: ok
 - seal: 5ca450f4a34b
   by: ai
   'on': '2026-12-23'
@@ -43,13 +44,16 @@ units:
     abstract (read on PubMed, because the journal''s page was blocked).'
   part: quantum-keys
   verdict: ok
-- seal: 5bbe2564bab2
+- seal: 14cf3b87612e
   by: ai
-  'on': '2026-12-23'
-  note: 'True, honest about what isn''t known, and at the right level. I found nothing to correct. Story: true,
-    in the abstract on the page of Nature. The paper says "partially closed" cones.'
+  'on': '2026-12-24'
+  note: 'not-opened: could not open Benkman & Lindholm (1991), Nature 349:519–520 to verify the red crossbill story.
+    Tried https://doi.org/10.1038/349519a0 (blocked; not retried) and searched OpenAlex, Crossref, Europe PMC, Semantic
+    Scholar (reports paper closed and abstract elided by publisher) and web copies without finding an accessible
+    copy of the Abstract. All five foundations concepts, prerequisites, lesson goals and safety are otherwise sound
+    and well-hedged (minor: in `quantum-programs`, counts estimate outcome chances rather than showing them exactly).'
   part: what-quantum-computers-are-for
-  verdict: ok
+  verdict: fix
 - seal: 7899702e672c
   by: ai
   'on': '2026-12-23'
@@ -59,13 +63,15 @@ units:
     true, in the section on distinctive features.'
   part: mathematics-of-a-qubit
   verdict: ok
-- seal: 36566f8005b8
+- seal: d139f993eeb7
   by: ai
-  'on': '2026-12-23'
-  note: 'All six summaries are true. `reversible-computing` rests on ordinary logic gates such as AND and NOT, but
-    neither its needs nor any concept of this map names them. Clearing up: say that the answer is copied first,
-    otherwise running backwards clears it away as well. The lesson on gate sets should say how few gates a good
-    approximation takes (Solovay–Kitaev theorem, Wong 4.6.4). Story: true, both tests are in the results.'
+  'on': '2026-12-24'
+  note: 'All seven core concepts, prerequisites, lesson goals and safety are sound. Minor remarks: in `universal-gate-sets`,
+    Solovay–Kitaev keeps extra gate overhead small per gate in a given circuit (whereas approximating an arbitrary
+    n-qubit unitary still takes exponentially many gates); `partial-measurement` describes projective measurement
+    of a pure state. New Caledonian crow story verified via https://pmc.ncbi.nlm.nih.gov/articles/PMC6200727/ (von
+    Bayern et al. 2018, Results: Construction test 1 and Construction test 2 on Mango; https://doi.org/10.1038/s41598-018-33458-z
+    was blocked and not retried): 4 of 8 uncoached birds joined short pieces and Mango built 3- and 4-piece tools.'
   part: universal-circuits
   verdict: ok
 - seal: 6bd5086109e8
@@ -75,93 +81,118 @@ units:
     639 describes the queue in decreasing size and the rapid series of switches.'
   part: entanglement-at-work
   verdict: ok
-- seal: a9ab857670db
+- seal: c3027cc983f4
   by: ai
-  'on': '2026-12-23'
-  note: 'All five summaries are true, also "more than half of all inputs to be certain". Simon''s algorithm needs
-    one more thing: its hints are combined by solving linear equations with zeros and ones, so `mathematics/linear-systems`
-    should be among its needs. Story: true, in the abstract and the first paragraph of the introduction (read through
-    PubMed).'
+  'on': '2026-12-24'
+  note: 'All five core concepts, prerequisites, lesson goals and safety are sound, including the careful deterministic
+    qualifier ("to be certain") in `deutsch-jozsa-algorithm` and the exact bit-by-bit classical bound in `bernstein-vazirani-algorithm`.
+    Minor remark: Simon''s algorithm finds a hidden bitwise-XOR repeat period. Aye-aye story verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC5553384/
+    (Bankoff et al. 2017, Abstract and Introduction para. 1): rapid tapping with the elongated middle finger and
+    listening to locate wood-boring insect larval mines match (source says "surfaces of trees"/"deadwood" and "reverberations").'
   part: first-algorithms
   verdict: ok
-- seal: 1f5de6738ee1
+- seal: eefa7471ca9e
   by: ai
-  'on': '2026-12-23'
-  note: '"It is faster than any ordinary search" is wrong as it stands. In a sorted list, ordinary binary search
-    finds one of a million entries in about 20 steps, and Grover''s algorithm needs about 785. The gain holds when
-    nothing is known about where the item is. Wong (section 7.6) starts with exactly this difference, and Nielsen
-    and Chuang speak of an unstructured database (6.5). Neither the summary nor `search-limit` says it. Add "in
-    a list without any order", for example. The number of about 800 rounds is right. Story: true. PMC was blocked
-    for me, so I read the abstract on the publisher''s page through a web connector.'
+  'on': '2026-12-24'
+  note: 'Two scientific qualifiers are still needed. (1) `grovers-algorithm` says "Round by round, the answer gets
+    likelier", which fails once you pass the optimal number of rounds (as `grover-rotation` notes) and when at least
+    half of all items are marked; qualify to "up to a peak" or "at first, when marked items are rare". (2) `amplitude-amplification`
+    says "The same two mirrors raise the chance of success of any quantum algorithm whose answers can be checked":
+    it requires a reversible/unitary quantum routine without intermediate measurements (so its inverse can be run),
+    a non-zero initial success chance, and a second reflection about the routine''s prepared state rather than the
+    uniform state (Brassard et al. 2002). The unstructured-list qualifier in the unit summary and `search-limit`
+    is accurate, and the red knot story is verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC1689215/ (Piersma
+    et al. 1998, Abstract).'
   part: quantum-search
   verdict: fix
-- seal: a7678e1fc7f5
+- seal: 28aefa35985e
   by: ai
-  'on': '2026-12-23'
-  note: 'All six summaries are true. NIST published FIPS 203, 204 and 205 on 13 August 2024. Order finding needs
-    continued fractions to get from the measured angle to the number of steps (Nielsen and Chuang, 5.3.1 and A4.4),
-    but no need names them. The last lesson should say that codes with a shared key, such as AES, are far less at
-    risk. Story: true. The page says that the number was split in 1993–94.'
+  'on': '2026-12-24'
+  note: 'All six core concepts, prerequisites, lesson goals and safety are sound, including the 2024 NIST post-quantum
+    standards in `codes-at-risk` and "Known ordinary methods" in `shors-algorithm`. Minor remarks: in `order-finding`,
+    powers mod N repeat cleanly from 1 (and multiplication mod N is reversible) when the base and modulus share
+    no common factor; `discrete-logarithm-algorithm` relies on QFT/phase estimation rather than requiring factoring
+    itself. Bearded vulture story verified on https://en.wikipedia.org/wiki/The_Magic_Words_are_Squeamish_Ossifrage
+    (first three paragraphs): 1977 RSA-129 challenge, 1994 factorisation, decrypted phrase and "ossifrage" as an
+    older name for the bearded vulture all match.'
   part: factoring
   verdict: ok
-- seal: d4ebc65365ed
+- seal: 6464c9bff051
   by: ai
-  'on': '2026-12-23'
-  note: '"Fidelity and trace distance" holds two ideas, and its summary says so: "Two numbers". Each has its own
-    formula, its own meaning and its own exercises, and Nielsen and Chuang give each a section (9.2.1 and 9.2.2).
-    "Telling states apart" in the next unit rests on the trace distance, not on the fidelity. Please split them.
-    "Every possible change" is a full lesson too: channels and three ways to write them. The second sentence of
-    Purification is vague. Better: what you don''t know about the part comes from its entanglement with the rest.
-    The rest is true. Story: true. The paper projects that lions lose the stripes beyond 25 to 56 m at dusk, and
-    that zebras then look grey.'
+  'on': '2026-12-24'
+  note: 'Splitting `fidelity` and `trace-distance` resolved granularity cleanly, but two technical issues remain.
+    (1) `channel-representations` calls Stinespring dilation "a gate on a larger system", omitting that the extra
+    system starts in a fixed state and must be discarded (traced out) afterwards—a unitary gate on a larger system
+    alone cannot describe irreversible noise or loss (Nielsen & Chuang sec. 8.2.2). (2) `quantum-channels` ("The
+    most general change that a quantum state can undergo, from perfect gates to noise, measurements and loss") omits
+    that CPTP channels assume the system starts uncorrelated with its environment (Nielsen & Chuang sec. 8.5) and
+    describe non-selective measurements rather than post-selected outcomes. Minor: `bloch-ball` applies specifically
+    to one qubit. Zebra story verified on https://doi.org/10.1371/journal.pone.0145679 (Melin et al. 2016, Abstract
+    and Discussion para. 2): matches the modeled twilight distances and grey appearance to lions.'
   part: noise
   verdict: fix
-- seal: 777567e60bf5
+- seal: 7ff3496d73ce
   by: ai
-  'on': '2026-12-23'
-  note: 'True, and at the right level. "More answers than the system has states" can confuse, since a qubit has
-    endlessly many states. "Than it has perpendicular states" is exact. The lesson on the Holevo bound should come
-    back to superdense coding, where learners saw two bits in one sent qubit: the receiver measures two qubits.
-    Story: true, in the abstract (read on PubMed, because the journal''s page was blocked).'
+  'on': '2026-12-24'
+  note: 'Two concepts omit important qualifiers. (1) `holevo-bound` says "However a message is stored in qubits,
+    a measurement gets out at most one ordinary bit for each of them", which conflicts with superdense coding (2
+    ordinary bits per transmitted qubit using pre-shared entanglement, already taught earlier) unless qualified
+    to "without pre-shared entanglement" or "for each qubit measured". (2) `quantum-compression` states unconditionally
+    that "Many copies from a quantum source fit into fewer qubits"; a maximally mixed qubit source (entropy 1) cannot
+    be compressed into fewer qubits, and Schumacher''s von Neumann entropy rate holds asymptotically (nearly without
+    loss) for pure-state sources (Nielsen & Chuang sec. 12.2.2). Other concepts, levels and safety are sound. Black-capped
+    chickadee story verified via https://pubmed.ncbi.nlm.nih.gov/15976305/ (Templeton, Greene & Davis 2005, Abstract;
+    https://doi.org/10.1126/science.1108841 was blocked and not retried): calls vary with predator size and playback
+    mobbing intensity tracks predator size and threat.'
   part: quantum-information
-  verdict: ok
-- seal: b4d2dad0c382
+  verdict: fix
+- seal: 4d1facbbc6ac
   by: ai
-  'on': '2026-12-23'
-  note: 'All six summaries are true, and the order is good. Missing is the general condition that says which errors
-    a code can correct at all (Nielsen and Chuang, 10.3). I would add it after `error-discretisation`. Story: true,
-    in the abstract (read through PubMed).'
+  'on': '2026-12-24'
+  note: 'All eight advanced concepts (including `correctable-errors` for Knill–Laflamme and `css-codes`), prerequisites,
+    lesson goals and safety are sound. Minor remarks: `css-codes` could note the two classical linear codes must
+    be compatible (dual-containing so X and Z checks commute); in `stabiliser-codes`, logical operators also leave
+    all checks unchanged (as `code-distance` clarifies next). African giant pouched rat story verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC3120071/
+    (Poling et al. 2011, Abstract): trained rats find land mines by smell and weigh too little to activate mines
+    (note the Introduction says "most mines").'
   part: error-correction
   verdict: ok
-- seal: cac7b38db624
+- seal: 559e62d04831
   by: ai
-  'on': '2026-12-23'
-  note: 'True. "Hundreds of atoms" in the goal is behind the times: arXiv 2403.12021 reports more than 6,100 atoms
-    in one array of tweezers. Superconducting gates "typically" take tens of nanoseconds, and gates on two qubits
-    are often slower. For photons, name loss as the other great weakness. Defects in diamond are missing, though
-    quantum networks use them. Story: true. The IBM page gives the numbers and "performance comparable" to the chip
-    with 433 qubits, but doesn''t say where the name comes from. IBM''s article "Bringing agile to quantum hardware"
-    calls the chips "our birds". The story tells more about a chip than about an animal.'
+  'on': '2026-12-24'
+  note: 'All seven advanced concepts, prerequisites, lesson goals and safety are sound, including the tens-to-hundreds-of-nanoseconds
+    superconducting gate times and `diamond-defect-qubits`. Minor remarks: `trapped-ion-qubits` require oscillating
+    electric fields (or combined electric and magnetic fields) by Earnshaw''s theorem; `neutral-atom-qubits` are
+    held in 2D/3D arrays as well as rows; `diamond-defect-qubits` spin-photon optical interfaces typically require
+    cryogenic cooling even though the spin works at room temperature. Condor story verified on https://www.ibm.com/quantum/blog/quantum-roadmap-2033
+    (Jay Gambetta, Dec 2023, section "Breaking the 1,000-qubit barrier with Condor"): 1,121 superconducting qubits
+    with performance comparable to 433-qubit Osprey matches verbatim.'
   part: building-quantum-computers
   verdict: ok
-- seal: 76568df22df3
+- seal: bd98c9bba690
   by: ai
-  'on': '2026-12-23'
-  note: 'All five summaries are true. `quantum-programs` is core and needs only the first five units, but it comes
-    after the advanced hardware unit. Beginners would like to run a program much earlier. Wong teaches it in chapter
-    5, before the protocols and algorithms. Story: true, in the section named.'
+  'on': '2026-12-24'
+  note: 'not-opened: could not open Tammana Begum (2019), Natural History Museum, "Tailorbirds: The little birds
+    that stitch their nests" to verify the common tailorbird story (including the "150 to 200 such stitches" figure).
+    Tried https://www.nhm.ac.uk/discover/the-bird-that-stitches-its-home.html (blocked; not retried) and Wayback
+    Machine snapshot URL https://web.archive.org/web/20240101000000*/https://www.nhm.ac.uk/discover/the-bird-that-stitches-its-home.html
+    (also blocked), and found no verbatim copy of the NHM section elsewhere. All four advanced concepts, prerequisites,
+    lesson goals and safety are otherwise sound (minor: `qubit-control` also uses baseband voltage/flux pulses in
+    some platforms).'
   part: from-program-to-pulse
-  verdict: ok
-- seal: 9b47705cbbce
-  by: ai
-  'on': '2026-12-23'
-  note: 'The goal "How to rebuild a state that you can only look at once" promises something impossible. One copy
-    gives one outcome, and its state is lost. Tomography needs many copies that were prepared in the same way, each
-    measured once (for example Lowe and Nayak, doi 10.1145/3717450, section 1.1). The concept speaks of many measurements,
-    but never of copies, so it seems to break the rules of measurement and no-cloning. Put "many copies" into both.
-    The other three summaries are true. Story: true.'
-  part: testing-quantum-computers
   verdict: fix
+- seal: 47f7b204ee91
+  by: ai
+  'on': '2026-12-24'
+  note: 'All four advanced concepts, prerequisites, lesson goals and safety are sound: `quantum-tomography` and
+    the unit summary now clearly specify measuring many identical copies (and test runs for a gate). Minor remarks:
+    noting in `quantum-tomography` that gate/process tomography varies input states as well as measurement bases,
+    and in `randomised-benchmarking` that the decay estimates average Clifford gate error under Markovian and weakly
+    gate-dependent noise, would add precision. Canary story verified on https://www.smithsonianmag.com/smart-news/what-happened-canary-coal-mine-story-how-real-life-animal-helper-became-just-metaphor-180961570/
+    (Kat Eschner, updated by Sonja Anderson in 2024; first paragraphs and breathing paragraph): 1986 UK ban, odourless/invisible
+    carbon monoxide and earlier sensitivity all match.'
+  part: testing-quantum-computers
+  verdict: ok
 - seal: 8e8a0bfb6ec2
   by: ai
   'on': '2026-12-23'
@@ -170,44 +201,57 @@ units:
     value transformation. Story: true, in the abstract (read on PubMed, because the journal''s page was blocked).'
   part: simulating-nature
   verdict: ok
-- seal: f731f3ff6081
+- seal: ecc07beeba2a
   by: ai
-  'on': '2026-12-23'
-  note: 'True and honest about what hasn''t been shown. "Any guess gives an energy that is too high" should be "never
-    too low", because a perfect guess gives the true value, and a value from few or corrected measurements can come
-    out lower. An idea is worth adding: how the computer finds out which way to turn a knob (gradients, with the
-    parameter-shift rule). Barren plateaus are about exactly this. Story: true, in the abstract (read through PubMed).'
+  'on': '2026-12-24'
+  note: 'All six advanced concepts (including `parameter-shift-rule`), prerequisites, lesson goals and safety are
+    sound and realistically hedged on `barren-plateaus` and `quantum-machine-learning`. Minor remarks: the two-point
+    `parameter-shift-rule` specifically applies to rotation gates whose generators have two distinct eigenvalues
+    (more general gates need generalised shifts); in `variational-quantum-eigensolver`, the true expectation energy
+    of every state is at or above the ground energy (noisy sample estimates can dip below). Woodpecker finch story
+    verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC1088865/ (Tebbich et al. 2001, Abstract): twigs/cactus
+    spines, juveniles developing tool use without a model, and suggested trial-and-error learning in an early sensitive
+    phase all match (Abstract says "arthropods out of tree holes").'
   part: variational-algorithms
   verdict: ok
-- seal: cf97b48d2b12
+- seal: 2e44aff3c907
   by: ai
-  'on': '2026-12-23'
-  note: 'Story: "An antlion doesn''t chase its prey. It digs a funnel" is told as a rule, but most kinds of antlion
-    don''t dig. The introduction of "Fine sand particles enable antlions to build pitfall traps" (Journal of Experimental
-    Biology 223, jeb224626) says that the majority are not pit-builders, and the source itself speaks of a few hundred
-    species that build. Write "Some antlions dig". The abstract has the slippery grains and the avalanches, but
-    no ants, and the start of the discussion has the prey that steps over the edge (read through PubMed). The concepts
-    are true. For boson sampling, "are thought to be hard" is safer, since this isn''t proven.'
+  'on': '2026-12-24'
+  note: 'Antlion story is now verified on https://pmc.ncbi.nlm.nih.gov/articles/PMC6452065/ (Franks et al. 2019,
+    Abstract, section 1 and section 6 para. 1: "Some antlions", conical pit lined with small slippery grains, prey
+    stepping over the lip carried by avalanches to the waiting antlion all match; minor: specifically antlion larvae).
+    Two technical issues remain. (1) `boson-sampling` (and unit summary / lesson goal) calls linear-optical interferometers
+    "a maze of mirrors" (beam splitters, not plain mirrors, are needed for path interference) and omits that the
+    photons must be indistinguishable (distinguishable photons are classically easy to sample; Aaronson & Arkhipov
+    2011). (2) `adiabatic-computing` ("If slow enough, it stays lowest") omits that the energy gap above the lowest
+    state must remain open and that finite-time evolution keeps it there with high probability. Minor: `cluster-states`
+    needs a 2D (or higher) net for universality.'
   part: other-ways-to-compute
   verdict: fix
-- seal: 3d6d30e2d4e7
+- seal: 3dfb285e0fc5
   by: ai
-  'on': '2026-12-23'
-  note: 'All six summaries are true. The algorithm for systems of equations only gains under conditions: few entries
-    in each row, a small condition number, and a fast way to load the data. The last one also decides about dequantised
-    algorithms and machine learning, but no concept explains it. Story: true. The abstract says that drongos change
-    their call in repeated attempts. That they do so when a call has failed is in the paper itself (a report in
-    Science says so too), so the place should name that page.'
+  'on': '2026-12-24'
+  note: 'All seven advanced/expert concepts (including `data-loading`), prerequisites, lesson goals and safety are
+    sound, and Lesson 5''s claim that QSVT unifies search, factoring and simulation matches Martyn et al. (2021,
+    PRX Quantum 2:040203). Minor remarks: `singular-value-transformation` applies parity-constrained polynomials
+    bounded by 1 on [-1, 1] to a normalised block-encoded matrix; `linear-systems-algorithm` also requires sparse/efficiently
+    block-encoded and well-conditioned matrices; `amplitude-estimation` assumes access to the reversible quantum
+    routine. Fork-tailed drongo story verified via Ovid full text at https://www.ovid.com/journals/scie/fulltext/10.1126/science.1249723~deception-by-flexible-alarm-mimicry-in-an-african-bird
+    (Flower, Gribble & Ridley 2014, Abstract and Fig. 4; https://doi.org/10.1126/science.1249723 was blocked and
+    not retried): false alarm mimicry of target species and switching calls after failed theft attempts match.'
   part: algorithm-toolbox
   verdict: ok
-- seal: 49df4e381c62
+- seal: 879d996b23a7
   by: ai
-  'on': '2026-12-23'
-  note: 'An important idea is missing: the checks are faulty too. A wrong reading looks like an error, and a bad
-    spare qubit can spread one, so checks are built with care and repeated many times. Nielsen and Chuang give it
-    a section (10.6.3), and "Topological quantum memory" (arXiv quant-ph/0110143) builds the surface code on it.
-    Without it, the threshold and the decoding stay vague, and the question about unreliable parts is only half
-    answered. It should come before `threshold-theorem`. What is there is true. Story: true, in the section "About".'
+  'on': '2026-12-24'
+  note: 'Adding `faulty-checks` strengthens the unit, and the sociable weaver story is verified on https://animals.sandiegozoo.org/animals/sociable-weaver
+    (section "About": twigs/dry grass, continual additions, >100-year occupation and up to 100 families all match).
+    Two precision issues remain in this expert unit. (1) `transversal-gates` says "Acting on each qubit of a block
+    separately keeps a single error single": for multi-block transversal gates (such as transversal CNOT), a single
+    error can spread to the matching qubit of the other block (two errors total, but at most one error per code
+    block). Also "No code allows every gate in this way" understates the Eastin–Knill theorem (2009): no error-detecting
+    quantum code allows a universal set of transversal gates. (2) `threshold-theorem` omits the required noise-model
+    assumption that errors are local or sufficiently weakly correlated (Nielsen & Chuang sec. 10.6.4).'
   part: fault-tolerance
   verdict: fix
 - seal: 12a70ea2900a
@@ -220,39 +264,53 @@ units:
     Story: true, in the abstract.'
   part: better-protected-qubits
   verdict: ok
-- seal: 00265b37bfaa
+- seal: 1586891e2c78
   by: ai
-  'on': '2026-12-23'
-  note: 'All six summaries are true. The Gottesman–Knill theorem assumes that the qubits start at 0 or 1. With magic
-    states it fails, so say it. "Two methods, with polynomials and with adversaries" could become two concepts.
-    An answer for the lowest energy is itself a quantum state, and it takes a quantum computer to check it. Since
-    2025 there are also claims that aren''t about sampling, such as the "Quantum Echoes" experiment. Story: true,
-    in the introduction and the methods (read through PubMed). In the discussion, the dog''s handler still has to
-    look closely to find the truffle, so "easier" is safer than "easy".'
+  'on': '2026-12-24'
+  note: 'All six expert concepts, prerequisites, lesson goals and safety are sound. Minor remarks: in `gottesman-knill-theorem`,
+    clarifying "the S (phase) gate" avoids confusion with arbitrary phase rotations or the T gate; in `qma-and-local-hamiltonians`,
+    verification checks a candidate quantum witness state for a local Hamiltonian; `bqp` strictly holds bounded-error
+    decision problems. Truffle dog story verified via https://pmc.ncbi.nlm.nih.gov/articles/PMC11570189/ (Dawson
+    & Dawson 2024, Introduction, Methods and Discussion; https://doi.org/10.1002/ece3.70590 was blocked and not
+    retried): underground soil-coloured Genea truffles in Oregon, trained dog Rye locating them by scent and indicating
+    where the handler looks closely all match.'
   part: limits
   verdict: ok
-- seal: 438a51d492bc
+- seal: 00482dd9e425
   by: ai
-  'on': '2026-12-23'
-  note: 'An important idea is missing: how a raw key with errors becomes a secret one. Real lines always have some
-    errors, so the two correct them and then shorten the key until a listener knows almost nothing about it. Nielsen
-    and Chuang treat this (12.6.2) before they come to quantum keys. Without it, nobody can see why a noisy line
-    is safe, or how winning the CHSH game makes a key secret. It should come before `practical-key-distribution`,
-    together with the need to know who is at the other end. The six summaries are true. Keys from untrusted devices
-    still assume that the devices don''t send out their results. Story: true, in the abstract (read on PubMed, because
-    the journal''s page was blocked).'
+  'on': '2026-12-24'
+  note: 'Adding `secret-key-distillation` and the no-leakage condition in `device-independent-keys` are good improvements,
+    but three issues remain. (1) `entanglement-distillation` says "with local gates and ordinary messages only",
+    omitting local measurements (essential for LOCC distillation—local unitary gates and classical messages alone
+    cannot increase entanglement), and omits that pairs must be distillable / sufficiently entangled (separable-threshold
+    noisy states and higher-dimensional or multipartite bound-entangled states cannot be distilled; Horodecki et
+    al. 1998). (2) `blind-quantum-computing` omits that the server still learns an upper bound on the size of the
+    computation (Broadbent, Fitzsimons & Kashefi 2009). (3) Cuttlefish story cites Place: Abstract of Shashar, Rutledge
+    & Cronin 1996 (https://doi.org/10.1242/jeb.199.9.2077 was blocked and not retried; verified full Abstract at
+    https://pubmed.ncbi.nlm.nih.gov/9319987/): the Abstract never mentions "people" or that humans cannot see the
+    pattern without a filter (only viewing Sepia officinalis through an imaging polarized light analyzer, revealing
+    a pattern on the arms, around the eyes and on the forehead). Minor: `quantum-random-numbers` (advanced) would
+    sit better before `device-independent-keys` (expert) and requires an initial private seed for Bell-test randomness
+    expansion.'
   part: quantum-networks
   verdict: fix
-- seal: 61669c1d1ee2
+- seal: e534db01d894
   by: ai
-  'on': '2026-12-23'
-  note: 'I compared the tables of contents of Wong, "Introduction to Classical and Quantum Computing" (2022, for
-    beginners), and Nielsen and Chuang, "Quantum Computation and Quantum Information" (10th anniversary edition).
-    Nearly everything is there, and the map goes further than both. Missing: checks that fail too (N&C 10.6.3),
-    turning a raw key into a secret one (N&C 12.6.2), the condition for correcting errors (N&C 10.3), and ordinary
-    logic gates and the counting of steps, at least as needs (Wong 1.2 and 1.7, N&C 3). Smaller gaps: the cost of
-    a gate set (Wong 4.6.4), monogamy of entanglement (Wong 6.3), and loading data. Order: quantum programs could
-    come much earlier, and reading a circuit before interference. Nothing in the map is medical, legal or financial
-    advice, or an instruction for an experiment.'
+  'on': '2026-12-24'
+  note: 'Compared the 25-unit map against the tables of contents of two standard textbooks (plus a third cross-check):
+    Thomas G. Wong, Introduction to Classical and Quantum Computing (Rooted Grove, 2022, beginners; TOC opened at
+    thomaswong.net) and Michael A. Nielsen & Isaac L. Chuang, Quantum Computation and Quantum Information (10th
+    Anniversary Edition, Cambridge University Press, 2010, later years; TOC opened via Cambridge University Press
+    and front-matter PDF), cross-checked with N. David Mermin, Quantum Computer Science: An Introduction (Cambridge
+    University Press, 2007). Coverage across foundations, core, advanced and expert is comprehensive: every major
+    chapter of both books is represented (bits/qubits, gates, linear algebra, classical/reversible/universal circuits,
+    entanglement protocols, QKD with key distillation, query/QFT/Shor/Grover algorithms, noise/channels/fidelity/trace
+    distance, quantum information/entropy/capacities, QEC/Knill–Laflamme/stabiliser/CSS/fault tolerance/faulty checks,
+    hardware and complexity), alongside modern topics (compilation/pulses/error mitigation, tomography/shadows/RB,
+    quantum simulation, VQE/QAOA/parameter-shift/barren plateaus/QML, MBQC/adiabatic/annealing/boson sampling, data
+    loading/QSVT/HHL/dequantisation, surface/qLDPC/bosonic/topological codes and quantum networks). No major unit
+    is missing or misplaced. Minor suggestions: consider surfacing Schmidt decomposition, monogamy of entanglement
+    / no-signalling and continuous-time decoherence (T1/T2, Lindblad master equations) if not covered in quantum-mechanics,
+    and ordering `quantum-random-numbers` (advanced) before `device-independent-keys` (expert) within `quantum-networks`.'
   part: map
-  verdict: fix
+  verdict: ok
