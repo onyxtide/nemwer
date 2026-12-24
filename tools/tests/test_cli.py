@@ -359,6 +359,31 @@ def test_without_the_network_it_says_that_nothing_was_checked(run, registry):
     assert code == 2 and "Nothing could be checked" in said
 
 
+@pytest.mark.parametrize("status", [403, 405])
+def test_a_refusal_is_only_a_warning(run, registry, status):
+    registry["now"] = (status, None)
+    code, said = run("online")
+    assert code == 0 and "source/not-checked" in said and "Nothing could be checked" not in said
+
+
+def test_one_silent_host_does_not_fail_when_another_answered(run, small, monkeypatch):
+    from nemwer import online
+    from test_online import BRIDGES, GOOD
+
+    small.source("open-book", use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", title="Falling from bridges", authors=["Ada Müller"], year=2019, doi=BRIDGES)
+    small.source("quiet-site", use="cite-only", licence="LicenseRef-none-shown", ai_terms="none-seen", kind="web", title="Quiet site", link="https://quiet.example.org/page")
+    small.unit["concepts"][0]["sources"] = ["open-book", "quiet-site"]
+    small.save()
+    ask = online.check_sources
+    answers = {
+        "https://api.crossref.org/works/10.1000%2Fbridges.12": (200, {"message": GOOD}),
+        "https://quiet.example.org/page": (0, None),
+    }
+    monkeypatch.setattr(online, "check_sources", lambda *args, **more: ask(*args, **more, fetch=lambda url, *_: answers.get(url, (404, None))))
+    code, said = run("online")
+    assert code == 0 and "source/not-checked" in said and "Nothing could be checked" not in said
+
+
 @pytest.fixture
 def commit(small):
     def go():
