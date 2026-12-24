@@ -1,81 +1,146 @@
-"""The whole lesson "The cat in the box" (text by the lesson format thread), playable, and the screen after it."""
+"""The whole lesson "The cat in the box", built from the lesson data (`lesson_data.py`), shared by phone and website, and the screen after it."""
 from exkit import *
-import saving as SV
+import saving as SV, lesson_data as LD, scene as SC
 from p_app import add, PHONE
+
 SCROLL='overflow-y:auto;overflow-x:hidden;scrollbar-width:none;'
 def src(n): return f'<button type="button" onClick="{{{{ src.s{n} }}}}" aria-label="Source {n}" data-small="1" style="border:0;background:none;padding:18px 22px 17px 20px;margin:-18px -20px -17px -19px;color:var(--action);font-size:13px;line-height:1;font-weight:700;vertical-align:super;cursor:pointer">{n}</button>'
-def term(k,t,end=''): return f'<span style="white-space:nowrap"><button type="button" onClick="{{{{ term.{k} }}}}" data-small="1" style="border:0;background:none;padding:11px 0;margin:-11px 0;color:inherit;font:inherit;text-decoration:underline dotted 2px var(--action);text-underline-offset:5px;cursor:pointer">{t}</button>{end}</span>'
-def p(t): return f'<p style="margin:0;font-size:17px;line-height:26px;text-wrap:pretty">{t}</p>'
-def h1(t): return f'<h1 style="{H}font-size:28px;line-height:33px">{t}</h1>'
-HP="{{ true }}"; HF="{{ false }}"
-COIN=f'''<svg viewBox="0 0 342 168" width="100%" role="img" aria-label="A coin spinning on its edge on a table" style="display:block"><path d="M14 142C90 134 252 134 328 142" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><ellipse cx="171" cy="140" rx="34" ry="4" fill="var(--line)"/><ellipse cx="165" cy="80" rx="25" ry="56" fill="var(--ink)"/><ellipse cx="172" cy="80" rx="25" ry="56" fill="var(--sun)" stroke="var(--ink)" stroke-width="3"/><g transform="translate(172 80) scale(.42 1)"><path d="{T([(-26,-26),(-28,-6),(-18,12),(0,20),(18,12),(28,-6),(26,-26)],1.4,6,9,11,9,6,1.4)}" fill="var(--ink)"/><circle cx="0" cy="-10" r="10" fill="var(--ink)"/></g><path d="{T([(112,42),(97,80),(112,118)],1,4.6,1)}" fill="var(--blue)"/><path d="{T([(88,54),(77,80),(88,106)],1,4,1)}" fill="var(--blue)"/><path d="{T([(232,42),(247,80),(232,118)],1,4.6,1)}" fill="var(--blue)"/><path d="{T([(256,54),(267,80),(256,106)],1,4,1)}" fill="var(--blue)"/></svg>'''
-SQUARES='''<svg viewBox="0 0 342 176" width="100%" role="img" aria-label="Two squares. Awake: side 0.8, area 64 percent. Asleep: side 0.6, area not worked out yet." style="display:block"><g font-family="Commissioner,sans-serif" text-anchor="middle"><rect x="30" y="8" width="128" height="128" rx="6" fill="var(--blue)"/><text x="94" y="82" font-size="28" font-weight="700" fill="var(--onaction)">64%</text><text x="94" y="160" font-size="16" fill="var(--ink)">awake, side 0.8</text><rect x="212" y="40" width="96" height="96" rx="6" fill="{{ sqf }}" stroke="var(--ink)" stroke-width="{{ sqw }}" stroke-dasharray="6 6"/><text x="260" y="98" font-size="28" font-weight="700" fill="{{ sqc }}">{{ sq }}</text><text x="260" y="160" font-size="16" fill="var(--ink)">asleep, side 0.6</text></g></svg>'''
-import random; random.seed(4)
-def dust():
-    o=''
-    for k in range(11):
-        a=math.radians(360/11*k+random.uniform(-9,9)); r0=random.uniform(92,104); r1=46; cx,cy=171,78
-        x0,y0=cx+r0*1.55*math.cos(a),cy+r0*.74*math.sin(a); x1,y1=cx+r1*math.cos(a)*1.05,cy+r1*.86*math.sin(a); b=a+random.choice((-1,1))*.5
-        x2,y2=cx+(r0-6)*1.5*math.cos(b),cy+(r0-6)*.72*math.sin(b); lt=k%3==0
-        o+=f'<path d="{T([(x0,y0),(x1,y1)],1,3.2)}" fill="{"var(--gold)" if lt else "var(--blue)"}"/><path d="{T([(x1,y1),(x2,y2)],3.2,.9)}" fill="{"var(--gold)" if lt else "var(--blue)"}" opacity=".55"/>'+('' if lt else f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="4.6" fill="var(--blue)"/>')
-    return f'<svg viewBox="0 0 342 156" width="100%" role="img" aria-label="A grain of dust. Air molecules and rays of light hit it from all sides, bounce off and fly away." style="display:block">{o}<path d="M171 47C190 43 206 58 205 76C207 95 192 109 172 110C152 112 137 97 137 79C136 61 151 49 171 47Z" fill="var(--soft)"/></svg>'
-GRAPH=f'''<div style="display:flex;flex-direction:column;gap:12px"><svg viewBox="0 0 342 202" width="100%" role="img" aria-label="Awake halves every hour. Asleep climbs towards 100 percent." style="display:block"><g stroke="var(--line)" stroke-width="1.5"><path d="M40 12H334M40 52H334M40 92H334M40 132H334"/></g><path d="M40 172H334" stroke="var(--ink)" stroke-width="2"/><g font-family="Commissioner,sans-serif" font-size="13" fill="var(--soft)"><text x="34" y="17" text-anchor="end">100%</text><text x="34" y="97" text-anchor="end">50%</text><text x="34" y="176" text-anchor="end">0</text><text x="98.8" y="192" text-anchor="middle">1 h</text><text x="157.6" y="192" text-anchor="middle">2 h</text><text x="216.4" y="192" text-anchor="middle">3 h</text><text x="275.2" y="192" text-anchor="middle">4 h</text></g><path d="{{{{ x.pa }}}}" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><path d="{{{{ x.pb }}}}" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/><path d="{{{{ x.pl }}}}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 5"/><circle cx="{{{{ x.px }}}}" cy="{{{{ x.ya }}}}" r="7" fill="var(--blue)" stroke="var(--ground)" stroke-width="2.5"/><circle cx="{{{{ x.px }}}}" cy="{{{{ x.yb }}}}" r="7" fill="var(--gold)" stroke="var(--ground)" stroke-width="2.5"/><g font-family="Commissioner,sans-serif" font-size="15" font-weight="650" fill="var(--ink)"><text x="332" y="34" text-anchor="end">asleep</text><text x="332" y="160" text-anchor="end">awake</text></g></svg>
-<label style="display:block;font-size:16px;line-height:22px"><span style="display:flex;justify-content:space-between"><span>Hours since the box was shut</span><b>{{{{ x.hours }}}}</b></span><input type="range" min="0" max="5" step="0.25" value="{{{{ x.v }}}}" onInput="{{{{ x.type }}}}" style="display:block;width:100%;height:48px;margin:0;accent-color:var(--action)"></label>
+def p(t,web=False): return f'<p style="margin:0;font-size:{"clamp(17px,1.5vw,20px);line-height:1.55" if web else "17px;line-height:26px"};text-wrap:pretty">{t}</p>'
+def h1(t,web=False): return f'<h1 style="{H}font-size:{"clamp(29px,3.3vw,42px);line-height:1.13" if web else "28px;line-height:33px"}">{t}</h1>'
+
+MIX={'atom':[2,4,0,3,1],'word':['number','both','one','hides','combines'],'hidden':[1,0,2],'open':[2,0,3,1]}
+KEYS=[['t','t'],['1','1'],['2','2'],['3','3'],['⌫','del'],['xⁿ','^'],['/','/'],['(','('],[')',')'],['−','-']]
+
+_WEX=LD.STEP['wait']['exercise']
+_WCTRL=_WEX['controls'][0]
+GRAPH=f'''<div style="display:flex;flex-direction:column;gap:12px"><svg viewBox="0 0 342 202" width="100%" role="img" aria-label="{html.escape(LD.curl(_WEX['graph']['alt']))}" style="display:block"><g stroke="var(--line)" stroke-width="1.5"><path d="M40 12H334M40 52H334M40 92H334M40 132H334"/></g><path d="M40 172H334" stroke="var(--ink)" stroke-width="2"/><g font-family="Commissioner,sans-serif" font-size="13" fill="var(--soft)"><text x="34" y="17" text-anchor="end">100%</text><text x="34" y="97" text-anchor="end">50%</text><text x="34" y="176" text-anchor="end">0</text><text x="98.8" y="192" text-anchor="middle">1 h</text><text x="157.6" y="192" text-anchor="middle">2 h</text><text x="216.4" y="192" text-anchor="middle">3 h</text><text x="275.2" y="192" text-anchor="middle">4 h</text></g><path d="{{{{ x.pa }}}}" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/><path d="{{{{ x.pb }}}}" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/><path d="{{{{ x.pl }}}}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 5"/><circle cx="{{{{ x.px }}}}" cy="{{{{ x.ya }}}}" r="7" fill="var(--blue)" stroke="var(--ground)" stroke-width="2.5"/><circle cx="{{{{ x.px }}}}" cy="{{{{ x.yb }}}}" r="7" fill="var(--gold)" stroke="var(--ground)" stroke-width="2.5"/><g font-family="Commissioner,sans-serif" font-size="15" font-weight="650" fill="var(--ink)"><text x="332" y="34" text-anchor="end">asleep</text><text x="332" y="160" text-anchor="end">awake</text></g></svg>
+<label style="display:block;font-size:16px;line-height:22px"><span style="display:flex;justify-content:space-between"><span>{html.escape(LD.curl(_WCTRL['label']))}</span><b>{{{{ x.hours }}}}</b></span><input type="range" min="{_WCTRL['from']}" max="{_WCTRL['to']}" step="{_WCTRL['step']}" value="{{{{ x.v }}}}" onInput="{{{{ x.type }}}}" style="display:block;width:100%;height:48px;margin:0;accent-color:var(--action)"></label>
 <div aria-live="polite" style="display:flex;gap:26px;font-size:16px;line-height:22px"><span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:50%;background:var(--blue)"></i>Awake <b>{{{{ x.awake }}}}</b></span><span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:50%;background:var(--gold)"></i>Asleep <b>{{{{ x.asleep }}}}</b></span></div></div>'''
-def stands(rows): return '<dl style="margin:0;display:grid;grid-template-columns:auto 22px 1fr;gap:0 8px;font-size:16px;line-height:22px">'+''.join(f'<dt style="padding:9px 0;font-weight:600">{a}</dt><dd aria-hidden="true" style="margin:0;padding:19px 0 0"><span style="display:block;height:2px;background:var(--line)"></span></dd><dd style="margin:0;padding:9px 0">{b}</dd>' for a,b in rows)+'</dl>'
-SCENE=f'''<div style="position:relative;height:320px;margin:0 -24px;background:var(--sky);overflow:hidden">{horizon(214,h=400,curve=40,over=50)}
-<sc-if value="{{{{ box.shut }}}}" hint-placeholder-val="{HF}"><img src="{asset('box-closed.webp')}" alt="The closed box, dark blue, with a golden sun on the front." style="position:absolute;left:0;top:0;width:390px;height:312px"></sc-if>
-<sc-if value="{{{{ box.awake }}}}" hint-placeholder-val="{HP}"><img src="{asset('box-awake.webp')}" alt="The open box. A blue cat with a gold collar sits wide awake next to a stand with a glowing atom, a detector, a hammer and a flask." style="position:absolute;left:0;top:0;width:390px;height:312px;clip-path:inset(16.8% 0 0 0)"></sc-if>
-<sc-if value="{{{{ box.asleep }}}}" hint-placeholder-val="{HF}"><img src="{asset('box-asleep.webp')}" alt="The open box. The flask is broken and the cat is asleep." style="position:absolute;left:0;top:0;width:390px;height:312px;clip-path:inset(16.8% 0 0 0)"></sc-if>
-<button type="button" onClick="{{{{ box.tap }}}}" style="position:absolute;right:20px;top:4px;min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--ground);color:var(--action);font-size:16px;font-weight:650;cursor:pointer">{{{{ box.label }}}}</button></div>'''
-STEPS=[('meet',SCENE+h1('Meet the cat')+p(f'In 1935 the physicist Erwin Schrödinger imagined a cat shut in a steel box with a strange machine.{src(1)} It is a {term("thought","thought experiment",",")} a story that tests an idea. His machine held a poison. Ours holds a sleeping gas, so our cat is either awake or asleep.')+p('An hour passes and the box stays shut. What can you say about the cat?')),
- ('atom',h1('It starts with one atom')+p(f'The machine holds a speck of radioactive material. The speck is so small that in one hour perhaps one atom {term("decay","decays",",")} and just as likely none does.{src(1)} If one does, the machine starts to move.')+'EX:order'),
- ('coin',h1('A coin that has not landed')+p(f'Now something for the kitchen table. Spin a coin. While it spins, “heads or tails?” has no answer yet. Slap your hand on it and you get one. An atom is a bit like that. Until somebody checks it, quantum theory gives only the chances.{src(2)}')+COIN+stands([('the spinning coin','an atom that nobody has checked'),('your hand','a measurement'),('heads or tails','decayed or not decayed')])+f'<div style="padding:16px 18px;border-radius:22px;background:var(--sky)"><h2 style="margin:0 0 4px;font-size:16px;line-height:22px;font-weight:650">Where the picture stops working</h2><p style="margin:0;font-size:16px;line-height:24px">A good film of the coin would let you work out how it will land. Quantum theory has no such film of the atom. Soon you will see a test that shows the difference.</p></div>'),
- ('word',h1('The word for it')+p(f'Quantum theory describes an unchecked atom with two numbers at once, one for “decayed” and one for “not decayed”. A combination like this is called a {term("superposition","superposition","."+src(2))} In the story, the superposition spreads from the atom to the cat.{src(1)}')+'EX:fill'),
- ('square',h1('From a number to a chance')+p(f'Each of those numbers is called an {term("amplitude","amplitude",".")} Square it, and you have the chance of finding that state.{src(2)} An amplitude of 0.8 gives 0.8 × 0.8 = 0.64, which is 64%.')+SQUARES+'EX:number'),
- ('wait',h1('How long do you wait?')+p(f'In the story, the chance of a decay within one hour is one half.{src(1)} Atoms do not grow old. If nothing has decayed by then, the next hour is a fresh 50-50.{src(3)}')+'EX:explore'),
- ('halving',h1('Write it as a formula')+p(f'The chance of “awake” is 1/2 after one hour, 1/4 after two and 1/8 after three. Every hour multiplies it by 1/2.{src(3)}')+'EX:formula'),
- ('hidden',h1('Is it only hidden?')+p(f'Perhaps the atom has already made up its mind, and we just can’t see it. A quantum coin puts that to the test. A step called H turns heads into an equal superposition of heads and tails. Do H again, and you find heads every time.{src(2)}')+'EX:choice'),
- ('blurred',h1('Why nobody sees a blurred cat')+p(f'Air and light keep hitting everything around us. Each hit carries away a trace of where the thing is, and that hides its superposition. This is called {term("decoherence","decoherence","."+src(4))} For a grain of dust in ordinary air it takes about 10⁻³¹ seconds.{src(4)}')+dust()+'EX:predict'),
- ('open',f'<p style="margin:0;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;color:var(--action)">{sun("ready",24)}Scientists do not agree on this yet</p>'+h1('What is still open')+p(f'Decoherence explains why cats look ordinary. It does not explain why you then find one result and not the other. That is the {term("problem","measurement problem",",")} and it still needs a solution.{src(5)}')+'EX:sort'),
- ('slip',f'<p style="margin:0;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;color:var(--ink)">{sun("mastered",30)}A challenge, if you like</p>'+h1('Find the slip')+p('After one hour the chance of “awake” is one half. Somebody works out the amplitude, but one line goes wrong.')+'EX:spot')]
-EXS='''atom: { type: 'order', ask: 'One atom decays. Put the rest of the story in order.', items: ['The detector clicks', 'The hammer falls', 'The flask breaks', 'The gas fills the box', 'The cat falls asleep'], mix: [2, 4, 0, 3, 1], right: 'One tiny event now decides what happens to a whole cat. Schrödinger found that absurd, and that is why he told the story.', otherwise: 'Ask what each part is waiting for. The hammer, for example, waits for the detector.', hints: ['Start with the part that can notice an atom.'] },
-word: { type: 'fill', ask: 'Complete the sentences.', text: ['A superposition is a ', ' of possible states, and each state has its own ', '. Whoever checks will find ', ' of the states.'], blanks: ['combination', 'number', 'one'], tiles: ['number', 'both', 'one', 'secret', 'combination'], right: 'The theory keeps a number for every possibility, but each check finds a single one.', wrong: [['both', 'Nobody ever finds both. Every check gives one result.'], ['secret', 'Nothing is being kept from you here. The numbers are out in the open, one for each state.']], otherwise: 'Read the sentence again with your word in it. The first gap says what kind of thing a superposition is.' },
-square: { type: 'number', ask: 'The amplitude for “asleep” is 0.6. What is the chance of finding the cat asleep?', unit: '%', answer: 36, tol: 0.5, right: '0.6 × 0.6 = 0.36, which is 36%. Together with 64% for “awake” that makes 100%.', wrong: [[60, 'That is the amplitude written as a percentage. Square it first.'], [64, 'That is the chance of “awake”. Use the amplitude for “asleep”, which is 0.6.'], [0.36, 'You squared it correctly. Now write 0.36 as a percentage.'], [120, 'That is 0.6 doubled. Squaring means multiplying 0.6 by itself.']], otherwise: 'Multiply the amplitude by itself, then write the result as a percentage.', hints: ['Work out 0.6 × 0.6 first.', 'As a percentage, 0.5 is 50%. What is your result as a percentage?'] },
-wait: { type: 'explore', ask: 'Move the clock. When would you find the cat asleep in 3 boxes out of 4?', start: 1, goal: (t) => Math.abs(0.25 - Math.pow(2, -t)) < 0.01, right: 'Two hours. The first hour puts the cat to sleep in half of the boxes. The second does the same in half of the rest.', otherwise: () => 'Three boxes out of four is 75%. Move the clock until “asleep” shows that number.',
-  view: (t) => { const X = (h) => 40 + h * 58.8, Y = (c) => 172 - c * 160, line = (f) => Array.from({ length: 41 }, (_, i) => (i ? 'L' : 'M') + X(i / 8).toFixed(1) + ' ' + Y(f(i / 8)).toFixed(1)).join(''), aw = (h) => Math.pow(2, -h), pc = (c) => (c * 100).toFixed(c * 100 % 1 ? 1 : 0) + '%';
-    return { pa: line(aw), pb: line((h) => 1 - aw(h)), pl: 'M' + X(t) + ' 12V172', px: X(t), ya: Y(aw(t)), yb: Y(1 - aw(t)), hours: t + ' h', awake: pc(aw(t)), asleep: pc(1 - aw(t)) }; } },
-halving: { type: 'formula', ask: 'What is the chance that the cat is still awake after t hours?', lead: 'chance =', answer: '2^(-t)', keys: [['t', 't'], ['1', '1'], ['2', '2'], ['3', '3'], ['⌫', 'del'], ['xⁿ', '^'], ['/', '/'], ['(', '('], [')', ')'], ['−', '-']], right: 'Multiplying by 1/2 a number of times is a power, so one short formula covers any waiting time.', wrong: [['1/(2*t)', 'That works for one hour and for two, but after three hours it gives 1/6 instead of 1/8.'], ['1-2^(-t)', 'That is the chance of “asleep”. The two add up to 1.'], ['2^t', 'That grows with time, and a chance can’t be more than 1. Which power of 2 gives 1/2?']], otherwise: 'Try your formula for one, two and three hours. It should give 1/2, 1/4 and 1/8.', hints: ['Multiplying by the same number again and again is a power.'] },
-hidden: { type: 'choice', ask: 'H would turn a coin that is secretly heads, or secretly tails, into a 50-50 coin. So what does “heads every time” tell us about the coin after the first H?', options: [{ text: 'It was secretly heads all along.', say: 'Then the second H would have made it a 50-50 coin. But it comes out heads every time.' }, { text: 'It was a real combination of heads and tails.', ok: true, say: 'Yes. A coin that was secretly one or the other would have come out 50-50.' }, { text: 'It was lucky, and that can change.', say: 'Luck would run out sooner or later. Here the result is certain, however often you repeat it.' }] },
-blurred: { type: 'predict', ask: 'The grain moves from ordinary air into the best vacuum a laboratory can make. What happens to each of these?', items: [{ t: 'How often air hits the grain', ans: 'down', say: 'A vacuum has almost no air in it.', hint: 'How much air is left in a vacuum? Look at the first line again.' }, { t: 'How long a superposition lasts', ans: 'up', say: 'About 10⁻¹⁴ seconds. Far longer, but still much too short to notice.', hint: 'Fewer hits carry away fewer traces. What does that do to the second line?' }, { t: 'The size of the grain', ans: 'same', say: 'Only the surroundings change.', hint: 'Only the surroundings change here. Look at the third line again.' }], right: 'Fewer hits, so the superposition lasts longer. The grain itself stays as it was.', otherwise: 'Ask what a vacuum takes away.' },
-open: { type: 'sort', ask: 'Which of these are well tested, and which are still open?', groups: ['Well tested', 'Still open'], items: [{ t: 'The chance is the amplitude squared', ans: 0, hint: 'Quantum theory and its rule for chances have passed every test so far.' }, { t: 'A molecule can be in a superposition', ans: 0, hint: 'Many experiments have shown superpositions of molecules, even of molecules found in living things.' }, { t: 'Why you find one result and not the other', ans: 1, hint: 'Why you find one result is the measurement problem. Physicists still argue about the answer.' }, { t: 'Whether superpositions have a size limit', ans: 1, hint: 'In 2026 a team saw one in particles of more than 7,000 atoms. Whether there is a limit is still debated.' }], mix: [2, 0, 3, 1], right: 'You now know where the solid ground ends. That is where physicists work today.', otherwise: '' },
-slip: { type: 'spot', ask: 'Tap the line that is wrong.', lines: [{ text: 'The chance is the amplitude squared.', say: 'This is the square rule, and it holds. The slip comes later.' }, { text: 'So a² = 1/2.', say: 'This is the square rule with a chance of one half. It is fine.' }, { text: 'That gives a = 1/4.', ok: true, say: 'Yes. The line squares one half, but we need the number whose square is one half. That is √(1/2), about 0.71.' }, { text: 'The amplitude for “asleep” has the same size.', say: 'This is true. Both chances are one half, so both amplitudes have the same size.' }] }'''
-EXS=dict(re.findall(r'^(\w+): (\{.*?\})(?:,\n(?=\w+: \{ type)|\Z)',EXS,flags=re.S|re.M))
-TAIL='''const ORDER = ['meet', 'atom', 'coin', 'word', 'square', 'wait', 'halving', 'hidden', 'blurred', 'open', 'slip'];
-const TERMS = { thought: ['Thought experiment', 'A made-up situation that tests an idea by thinking it through. Nobody carries it out.'], decay: ['Decay', 'The change of an unstable atomic nucleus into another one. Nobody can tell in advance when it will happen.'], superposition: ['Superposition', 'A combination of possible states, with one number for each of them.'], amplitude: ['Amplitude', 'The number that quantum theory gives to a possible state. The square of its size is the chance of finding that state.'], decoherence: ['Decoherence', 'What happens to a superposition when air, light or anything else around it picks up a trace of its state.'], problem: ['Measurement problem', 'The open question of why a measurement ends with one single result.'] };
-const SRC = [['Erwin Schrödinger, 1935', 'Die gegenwärtige Situation in der Quantenmechanik. Section 5, page 812.'], ['John Watrous, 2025', 'Understanding Quantum Information and Computation. Lesson 1, single systems.'], ['Saul Beceiro-Novo and OpenStaxCollege, 2023', 'Introductory Physics for the Health and Life Sciences II. Half-life and activity.'], ['Maximilian Schlosshauer, 2019', 'Quantum decoherence. Section 2 and table 1.'], ['Jonte R. Hance and Sabine Hossenfelder, 2022', 'What does it take to solve the measurement problem?']];
-'''
-def data(keys,markup):
-    ex=',\n'.join(f'{k}: {EXS[k]}' for k in keys if k in EXS); tl=TAIL
-    terms=set(re.findall(r'term\.(\w+)',markup)); m=re.search(r"const TERMS = \{ (.*?) \};\n",tl,flags=re.S)
-    parts=[x for x in re.findall(r"(\w+: \[.*?\])(?:, (?=\w+: \[)|$)",m[1]) if x.split(':')[0] in terms]; tl=tl.replace(m[0],'const TERMS = { '+', '.join(parts)+' };\n')
-    return 'const EX = {\n'+ex+'\n};\n'+tl
+
+WAIT_FN=""", goal: (t) => Math.abs(0.25 - Math.pow(2, -t)) < 0.01, view: (t) => { const X = (h) => 40 + h * 58.8, Y = (c) => 172 - c * 160, line = (f) => Array.from({ length: 41 }, (_, i) => (i ? 'L' : 'M') + X(i / 8).toFixed(1) + ' ' + Y(f(i / 8)).toFixed(1)).join(''), aw = (h) => Math.pow(2, -h), pc = (c) => (c * 100).toFixed(c * 100 % 1 ? 1 : 0) + '%'; return { pa: line(aw), pb: line((h) => 1 - aw(h)), pl: 'M' + X(t) + ' 12V172', px: X(t), ya: Y(aw(t)), yb: Y(1 - aw(t)), hours: t + ' h', awake: pc(aw(t)), asleep: pc(1 - aw(t)) }; }"""
+
+def stands(rows,web=False):
+    sz='18px;line-height:24px' if web else '16px;line-height:22px'
+    return f'<dl style="margin:0;display:grid;grid-template-columns:auto 22px 1fr;gap:0 8px;font-size:{sz}">'+''.join(f'<dt style="padding:9px 0;font-weight:600">{a}</dt><dd aria-hidden="true" style="margin:0;padding:19px 0 0"><span style="display:block;height:2px;background:var(--line)"></span></dd><dd style="margin:0;padding:9px 0">{b}</dd>' for a,b in rows)+'</dl>'
+
+def step_parts(b,k,web=False):
+    st=LD.STEP[k]
+    label=''
+    if st.get('unsettled'): label=f'<p style="margin:0;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;color:var(--action)">{sun("ready",24)}Scientists do not agree on this yet</p>'
+    elif st.get('challenge'): label=f'<p style="margin:0;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:650;color:var(--ink)">{sun("mastered",30)}A challenge, if you like</p>'
+    title=h1(LD.curl(st['title']),web)
+    text=''.join(p(x,web) for x in b.html(st['text']))
+    model=None; visual=''
+    v=st.get('visual')
+    if v:
+        cap=b.html(v['caption'])[0] if v.get('caption') else ''
+        if v['type']=='model':
+            model=(v.get('animation') or '',html.escape(LD.curl(v['alt'])),cap)
+        elif v['type']=='image':
+            vis=LD.drawing(v)
+            visual=f'<figure style="margin:0">{vis}'+(f'<figcaption style="margin:6px 0 0;font-size:15px;line-height:21px;color:var(--soft);text-wrap:pretty">{cap}</figcaption>' if cap else '')+'</figure>'
+        elif v['type']=='table':
+            vis=LD.table(b,v,size=18 if web else 17)
+            visual=f'<figure style="margin:0">{vis}'+(f'<figcaption style="margin:8px 0 0;font-size:15px;line-height:21px;color:var(--soft);text-wrap:pretty">{cap}</figcaption>' if cap else '')+'</figure>'
+    analogy=None
+    if st.get('analogy'):
+        a=st['analogy']
+        stf=stands([(b.html(r['here'])[0],b.html(r['means'])[0]) for r in a['stands_for']],web)
+        stp=f'<div style="padding:16px 18px;border-radius:22px;background:var(--sky)"><h2 style="margin:0 0 4px;font-size:16px;line-height:22px;font-weight:650">Where the picture stops working</h2><p style="margin:0;font-size:{17 if web else 16}px;line-height:{26 if web else 24}px">{b.html(a["stops_working"])[0]}</p></div>'
+        analogy=(stf,stp)
+    ex_type=None; ex_html=''; ex_data=None
+    if st.get('exercise'):
+        ex_type=st['exercise']['type']
+        ask=ASK.replace('font-size:19px;line-height:26px','font-size:clamp(19px,1.8vw,23px);line-height:1.32') if web else ASK
+        ex_html=ask+(GRAPH if ex_type=='explore' else M[ex_type])
+        ex_data=b.exercise(k,mix=MIX.get(k),keys=KEYS if k=='halving' else None)
+    return dict(k=k,label=label,title=title,text=text,model=model,visual=visual,analogy=analogy,ex_type=ex_type,ex_html=ex_html,ex_data=ex_data)
+
+def phone_step(sp):
+    parts=[]
+    if sp['model']:
+        anim,alt,cap=sp['model']
+        if anim:
+            parts.append(f'<div style="position:relative;height:312px;margin:0 -24px;background:var(--sky);overflow:hidden">{horizon(214,h=400,curve=40,over=50)}{SC.story("position:absolute;left:0;top:0;width:390px;",alt)}</div>')
+            parts.append(f'<div style="display:flex;justify-content:center;margin-top:-8px">{SC.againbtn("background:var(--sky);")}</div>')
+        else:
+            parts.append(f'<div style="position:relative;height:282px;margin:0 -24px;background:var(--sky);overflow:hidden">{horizon(184,h=400,curve=40,over=50)}{SC.turning("position:absolute;left:0;top:-24px;width:390px;",alt)}{SC.turnbtn("position:absolute;right:18px;top:6px;")}</div>')
+        if cap: parts.append(f'<p style="margin:-6px 0 0;font-size:15px;line-height:21px;color:var(--soft);text-wrap:pretty">{cap}</p>')
+    if sp['label']: parts.append(sp['label'])
+    parts.append(sp['title'])
+    parts.append(sp['text'])
+    if sp['visual']: parts.append(sp['visual'])
+    if sp['analogy']: parts.extend(sp['analogy'])
+    if sp['ex_html']: parts.append(sp['ex_html'])
+    return ''.join(parts)
+
+def web_step(sp):
+    col=lambda flex,inner,gap=20: f'<div style="position:relative;flex:{flex};min-width:0;display:flex;flex-direction:column;gap:{gap}px">{inner}</div>'
+    if sp['k']=='meet':
+        _,alt,cap=sp['model']
+        sc=f'''<div style="position:relative;flex:1.35 1 460px;min-width:0"><div aria-hidden="true" style="position:absolute;left:-60vw;right:-60vw;top:63%;height:2600px;background:var(--ground);border-radius:50% 50% 0 0 / 90px 90px 0 0"></div><div style="position:relative;max-width:690px;margin:-34px auto 0">{SC.turning('',alt)}{SC.turnbtn('position:absolute;right:12px;top:40px;')}</div>'''+(f'<p style="position:relative;margin:4px 0 0;text-align:center;font-size:16px;line-height:23px;color:var(--soft);text-wrap:pretty">{cap}</p>' if cap else '')+'</div>'
+        return sc+col('1 1 340px',sp['title']+sp['text'])
+    if sp['analogy']:
+        stf,stp=sp['analogy']
+        return col('1 1 380px',sp['label']+sp['title']+sp['text']+stp)+col('1 1 380px',sp['visual']+stf)
+    left=sp['label']+sp['title']+sp['text']+sp['visual']
+    if sp['model']:
+        _,alt,cap=sp['model']
+        left+=f'''<figure style="margin:0"><div style="position:relative;border-radius:30px;background:var(--sky);overflow:hidden"><div aria-hidden="true" style="position:absolute;left:-8%;right:-8%;top:64%;height:60%;background:var(--sky2);border-radius:50% 50% 0 0 / 50px 50px 0 0"></div>{SC.story('width:100%;',alt)}<div style="position:relative;display:flex;justify-content:center;padding:0 0 18px">{SC.againbtn('')}</div></div>'''+(f'<figcaption style="margin:8px 0 0;font-size:15px;line-height:21px;color:var(--soft);text-wrap:pretty">{cap}</figcaption>' if cap else '')+'</figure>'
+    return col('1 1 380px',left)+col('1 1 380px',sp['ex_html'],18)
+
+def ex_js(exs):
+    parts=[]
+    for k,e in exs.items():
+        j=json.dumps(e,ensure_ascii=False)
+        if k=='wait': j=j[:-1]+WAIT_FN+' }'
+        parts.append(f'{k}: {j}')
+    return 'const EX = {\n'+',\n'.join(parts)+'\n};\n'
+
+def card_sheet(sources_href,web=False):
+    box=('position:fixed;z-index:3;right:clamp(12px,4vw,48px);bottom:clamp(12px,4vw,40px);box-sizing:border-box;width:min(460px,calc(100% - 24px));max-height:76vh;overflow-y:auto;padding:24px 26px;background:var(--panel);box-shadow:0 0 0 1.5px var(--line),0 14px 44px rgba(11,23,48,.18);border-radius:28px'
+         if web else 'position:absolute;z-index:3;left:0;right:0;bottom:0;max-height:72%;overflow-y:auto;padding:24px 24px 36px;background:var(--panel);box-shadow:0 0 0 1px var(--line),0 -10px 34px rgba(11,23,48,.16);border-radius:26px 26px 0 0')
+    hsz='24px;line-height:30px' if web else '22px;line-height:28px'
+    tsz='18px;line-height:27px' if web else '17px;line-height:25px'
+    return cond('sheet',f'''<section role="dialog" aria-label="{{{{ card.label }}}}" style="{box}">
+<div style="display:flex;align-items:flex-start;gap:12px"><h2 style="{H}flex:1;font-size:{hsz}">{{{{ card.head }}}}</h2><button type="button" onClick="{{{{ hide }}}}" aria-label="Close" style="width:48px;height:48px;margin:-10px -12px 0 0;border:0;background:none;color:var(--soft);cursor:pointer;display:flex;align-items:center;justify-content:center">{ic("close")}</button></div>
+{cond('card.isTerm',f'<p style="margin:6px 0 0;font-size:{tsz};text-wrap:pretty">'+rich('card.body')+'</p>','false')}
+{cond('card.isSrc',f'<sc-for list="{{{{ card.works }}}}" as="wk" hint-placeholder-count="1"><div style="margin-top:12px;padding-top:12px;border-top:{{{{ wk.sep }}}}"><p style="margin:0;font-size:15px;line-height:21px;color:var(--soft)">{{{{ wk.a }}}}</p><h3 style="margin:2px 0 0;font-size:18px;line-height:24px;font-weight:650;text-wrap:pretty">{{{{ wk.t }}}}</h3><sc-for list="{{{{ wk.e }}}}" as="ev" hint-placeholder-count="1"><p style="margin:8px 0 0;font-size:16px;line-height:24px;text-wrap:pretty">{words("ev.x")}</p><p style="margin:4px 0 0;font-size:14px;line-height:20px;color:var(--soft)">{{{{ ev.p }}}}</p></sc-for></div></sc-for><a href="{sources_href}" style="display:inline-flex;align-items:center;min-height:48px;margin:4px 0 -6px;font-weight:600;text-decoration:none">All sources of this lesson</a>','false')}
+</section>''','false')
+
+def lesson_logic(web=False):
+    top="k === 'meet' ? 'var(--sky)' : 'var(--ground)'" if web else "(k === 'meet' || k === 'open') ? 'var(--sky)' : 'var(--ground)'"
+    pad="" if web else "pad: (k === 'meet' || k === 'open') ? '0' : '14px', "
+    return '''const s = this.state, k = ORDER[s.i], E = EX[k], put = (p) => this.setState(p);
+const open = (i) => put({ card: { src: i } });
+const move = (d) => { const i = Math.min(ORDER.length - 1, s.i + d); put({ i, card: null, ...fresh(EX[ORDER[i]]) }); };
+const at = {}, term = {}, src = {}; ORDER.forEach((n) => { at[n] = n === k; });
+Object.keys(TERMS).forEach((n) => { term[n] = () => put({ card: { term: n } }); });
+CITES.forEach((_, i) => { src['c' + i] = () => open(i); });
+const x = draw(E, s, put, open); x.size = '18px'; x.align = 'left'; x.cols = 2;
+const card = !s.card ? { label: '', head: '', isTerm: false, isSrc: false, body: [], works: [] }
+  : s.card.term ? { label: TERMS[s.card.term][0], head: TERMS[s.card.term][0], isTerm: true, isSrc: false, body: rich(TERMS[s.card.term][1], open), works: [] }
+  : (() => { const c = CITES[s.card.src]; return { label: c.l, head: c.l, isTerm: false, isSrc: true, body: [], works: c.w.map((wk, j) => ({ a: wk.a, t: wk.t, sep: j ? '1.5px solid var(--line)' : '0', e: wk.e.map((ev) => ({ x: rich(ev.x), p: ev.p })) })) }; })();
+'''+SC.LOGIC+SV.logic('k')+f'''
+return {{ x, f: foot(E, s, put, open), sv, at, term, src, box, main: (n) => {{ this.main = n; }}, go: () => move(1), last: s.i === ORDER.length - 1, notlast: s.i < ORDER.length - 1,
+  pos: (s.i / (ORDER.length - 1)) * 100, where: 'Step ' + (s.i + 1) + ' of ' + ORDER.length, top: {top}, {pad}
+  sheet: !!s.card, card, hide: () => put({{ card: null }}) }};'''
+
 def lesson(step=0,state='',t=L,sfx='',title='The cat in the box',only=False):
-    steps=[STEPS[step]] if only else STEPS
-    types={'EX:order':'order','EX:fill':'fill','EX:number':'number','EX:explore':'explore','EX:formula':'formula','EX:choice':'choice','EX:predict':'predict','EX:sort':'sort','EX:spot':'spot'}
-    body=''
-    for k,m in steps:
-        for a,b in types.items(): m=m.replace(a,ASK+(GRAPH if b=='explore' else M[b]))
-        body+=f'<sc-if value="{{{{ at.{k} }}}}" hint-placeholder-val="{{{{ {"true" if k==STEPS[step][0] else "false"} }}}}"><div style="display:flex;flex-direction:column;gap:16px">{m}</div></sc-if>\n'
+    b=LD.Book(size=13)
+    keys=[LD.ORDER[step]] if only else LD.ORDER
+    exs={}; used=[]; body=''
+    for k in keys:
+        sp=step_parts(b,k,web=False)
+        if sp['ex_type']: used.append(sp['ex_type']); exs[k]=sp['ex_data']
+        m=phone_step(sp)
+        body+=f'<sc-if value="{{{{ at.{k} }}}}" hint-placeholder-val="{{{{ {"true" if k==LD.ORDER[step] else "false"} }}}}"><div style="display:flex;flex-direction:column;gap:16px">{m}</div></sc-if>\n'
     if only: body=re.sub(r'^<sc-if[^>]*>|</sc-if>\n$','',body)
     plain=cond('f.plain',f'<div style="padding:8px 24px 34px;background:var(--ground)">{btn("Continue",on="go",extra="width:100%;")}</div>','true')
     ft=foot('go').replace('PLAIN',plain)
     if only:
         ft=ft.replace(btn('Continue',on='go',kind='dark',extra='width:100%;'),btn('Continue','Lesson'+sfx+'.dc.html',kind='dark',extra='width:100%;')).replace(btn('Move on',on='go',kind='sky',extra='flex:none;'),btn('Move on','Lesson'+sfx+'.dc.html',kind='sky',extra='flex:none;')).replace(btn('Continue',on='go',extra='width:100%;'),btn('Continue','Lesson'+sfx+'.dc.html',extra='width:100%;'))
-        used=[b for a,b in types.items() if a in steps[0][1]]
         if not used: ft=f'<footer style="flex:none;padding:8px 24px 34px;background:var(--ground)">{btn("Continue","Lesson"+sfx+".dc.html",extra="width:100%;")}</footer>'
-    else: used=[b for b in types.values()]
-    # the last step hands over to the "lesson finished" screen
     end=btn('Finish','LessonDone'+sfx+'.dc.html',kind='dark',extra='width:100%;'); nxt=btn('Continue',on='go',kind='dark',extra='width:100%;')
     ft=ft.replace(nxt,cond('notlast',nxt)+cond('last',end,'false'))
     ft=ft.replace(btn("Move on",on='go',kind="sky",extra="flex:none;"),cond('notlast',btn("Move on",on='go',kind="sky",extra="flex:none;"))+cond('last',btn("Finish",'LessonDone'+sfx+'.dc.html',kind="sky",extra="flex:none;"),'false'))
@@ -86,30 +151,24 @@ def lesson(step=0,state='',t=L,sfx='',title='The cat in the box',only=False):
 {SV.savebtn(css='margin-right:-8px;')}<a href="Sources{sfx}.dc.html" style="flex:none;height:48px;padding:0 10px;display:flex;align-items:center;font-size:16px;font-weight:600;text-decoration:none">Sources</a>
 </header>
 <div style="flex:none;background:{{{{ top }}}}">{SV.strip('Saved'+sfx+'.dc.html')}</div>
-<main ref="{{{{ box.main }}}}" style="flex:1;min-height:0;{SCROLL}padding:{{{{ pad }}}} 24px 44px">
+<main ref="{{{{ main }}}}" style="flex:1;min-height:0;{SCROLL}padding:{{{{ pad }}}} 24px 64px">
 {body}</main>
 {ft}
-{cond('sheet',f'<section role="dialog" aria-label="{{{{ card.t }}}}" style="position:absolute;z-index:3;left:0;right:0;bottom:0;padding:24px 24px 36px;background:var(--panel);box-shadow:0 0 0 1px var(--line),0 -10px 34px rgba(11,23,48,.16);border-radius:26px 26px 0 0"><div style="display:flex;align-items:flex-start;gap:12px"><h2 style="{H}flex:1;font-size:22px;line-height:28px">{{{{ card.t }}}}</h2><button type="button" onClick="{{{{ hide }}}}" aria-label="Close" style="width:48px;height:48px;margin:-10px -12px 0 0;border:0;background:none;color:var(--soft);cursor:pointer;display:flex;align-items:center;justify-content:center">{ic("close")}</button></div><p style="margin:6px 0 0;font-size:17px;line-height:25px">{{{{ card.x }}}}</p>'+cond('card.link',f'<a href="Sources{sfx}.dc.html" style="display:inline-flex;align-items:center;min-height:48px;margin:2px 0 -6px;font-weight:600;text-decoration:none">All sources of this lesson</a>','false')+'</section>','false')}
+{card_sheet('Sources'+sfx+'.dc.html',web=False)}
 </div>'''
-    methods='''componentDidUpdate() { if (this.main && this.seen !== this.state.i) { this.seen = this.state.i; this.main.scrollTop = 0; } if (this.main && this.res !== this.state.res) { this.res = this.state.res; if (this.res) this.main.scrollTop = this.main.scrollHeight; } }'''
-    logic='''const s = this.state, k = ORDER[s.i], E = EX[k], put = (p) => this.setState(p);
-const move = (d) => { const i = Math.min(ORDER.length - 1, s.i + d); put({ i, ...fresh(EX[ORDER[i]]) }); };
-const at = {}, term = {}, src = {}; ORDER.forEach((n) => { at[n] = n === k; });
-Object.keys(TERMS).forEach((n) => { term[n] = () => put({ card: { t: TERMS[n][0], x: TERMS[n][1], link: false } }); });
-SRC.forEach((r, i) => { src['s' + (i + 1)] = () => put({ card: { t: r[0], x: r[1], link: true } }); });
-const x = draw(E, s, put); x.size = '18px'; x.align = 'left'; x.cols = 2;
-const solved = k === 'square' && s.res === 'right';
-'''+SV.logic('k')+'''
-return { x, f: foot(E, s, put), sv, at, term, src, go: () => move(1), last: s.i === ORDER.length - 1, notlast: s.i < ORDER.length - 1,
-  pos: (s.i / (ORDER.length - 1)) * 100, where: 'Step ' + (s.i + 1) + ' of ' + ORDER.length, top: k === 'meet' ? 'var(--sky)' : 'var(--ground)', pad: k === 'meet' ? '0' : '14px',
-  sheet: !!s.card, card: s.card || { t: '', x: '', link: false }, hide: () => put({ card: null }),
-  sq: solved ? '36%' : '?', sqf: solved ? 'var(--sun)' : 'transparent', sqc: solved ? 'var(--onsun)' : 'var(--ink)', sqw: solved ? 0 : 2,
-  box: { main: (n) => { this.main = n; }, shut: s.box === 'shut', awake: s.box === 'awake', asleep: s.box === 'asleep', label: s.box === 'shut' ? 'Open the box' : 'Shut the box for an hour', tap: () => put({ box: s.box === 'shut' ? (Math.random() < 0.5 ? 'awake' : 'asleep') : 'shut' }) } };'''
-    st=f"{{ i: {step}, box: 'awake', card: null, {SV.STATE}, ...fresh(EX[ORDER[{step}]]){', '+state if state else ''} }}"
-    return page(title,html_,logic,state=st,pre=(engine(*used) if used else 'const draw = () => ({}), foot = () => ({}), fresh = () => ({ res: null });\n')+data([k for k,_ in steps],html_),t=t,css=RISE,methods=methods)
+    methods=SC.METHODS+'''componentDidMount() { if (this.main && this.state.res) { this.res = this.state.res; const a = this.main.querySelector('[data-ask]'); if (a) this.main.scrollTop += a.getBoundingClientRect().top - this.main.getBoundingClientRect().top - 12; } }
+componentDidUpdate() { if (this.main && this.seen !== this.state.i) { this.seen = this.state.i; this.main.scrollTop = 0; } if (this.main && this.res !== this.state.res) { this.res = this.state.res; if (this.res) { const a = this.main.querySelector('[data-ask]'); if (a) this.main.scrollTop += a.getBoundingClientRect().top - this.main.getBoundingClientRect().top - 12; } } }'''
+    pre=b.js()+engine(*used)+ex_js(exs)+f'const ORDER = {json.dumps(LD.ORDER)};\n'
+    st=f"{{ i: {step}, {SC.STATE}, card: null, {SV.STATE}, ...fresh(EX[ORDER[{step}]]){', '+state if state else ''} }}"
+    return page(title,html_,lesson_logic(web=False),state=st,pre=pre,t=t,css=RISE+(SC.STORYCSS if 'open' in keys else ''),methods=methods)
+
+def done_ideas():
+    short={'quantum-mechanics/superposition':'A combination of possible states','quantum-mechanics/born-rule':'Square an amplitude, get a chance','quantum-mechanics/decoherence':'Air and light hide superpositions'}
+    return [(LD.curl(LD.CONCEPT[c]['title']),short[c]) for c in LD.LESSON['teaches']]
+
 def done(t=L,sfx=''):
     S=.36; W=round(640*S); H_=round(860*S)
-    new=[('Superposition','A combination of possible states'),('The Born rule','Square an amplitude, get a chance'),('From quantum to everyday','Air and light hide superpositions')]
+    new=done_ideas()
     rows=''.join(f'<li style="display:flex;align-items:center;gap:8px;min-height:48px"><span style="flex:1;min-width:0"><b style="display:block;font-size:17px;line-height:22px;font-weight:650">{a}</b><span style="display:block;font-size:15px;line-height:20px;color:var(--soft)">{b}</span></span><button type="button" onClick="{{{{ t{i} }}}}" aria-pressed="{{{{ on{i} }}}}" aria-label="Save {a}" style="flex:none;width:48px;height:48px;margin-right:-12px;padding:0;border:0;background:none;color:var(--action);cursor:pointer;display:flex;align-items:center;justify-content:center">{cond(f"on{i}",SV.FILLED,"false")}{cond(f"off{i}",ic("save"),"true")}</button></li>' for i,(a,b) in enumerate(new))
     tag='position:absolute;top:452px;text-align:center;font-size:15px;line-height:20px;color:var(--soft)'
     body=f'''<div style="{PHONE}background:var(--sky)">
@@ -126,6 +185,7 @@ def done(t=L,sfx=''):
 </main></div>'''
     logic='const s = this.state, t = (i) => () => this.setState({ [\'k\' + i]: !s[\'k\' + i] });\nreturn { '+', '.join(f"on{i}: !!s.k{i}, off{i}: !s.k{i}, t{i}: t({i})" for i in range(3))+' };'
     return page('Lesson finished',body,logic,state='{ k0: true }',t=t,css='@keyframes up{from{transform:translateY(118px)}}@keyframes gleam{from{opacity:0;filter:brightness(2.2)}60%{opacity:1;filter:brightness(1.7)}}')
+
 if __name__=='__main__':
     for t,x in LOOKS:
         k=dict(t=t,sfx=x); add('Lesson'+x,lesson(**k)); add('LessonCoin'+x,lesson(2,title='An everyday picture',only=True,**k)); add('LessonGraph'+x,lesson(5,'v: 2',title='Moving a live graph',only=True,**k))

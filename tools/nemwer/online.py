@@ -53,9 +53,17 @@ def fetch(address: str, want_json: bool = True) -> Answer:
     return status, None
 
 
+class Checked(list[Problem]):
+    """Problems found while checking sources, together with whether any server answered."""
+
+    def __init__(self, problems: Iterable[Problem], *, answered: bool) -> None:
+        super().__init__(problems)
+        self.answered = answered
+
+
 def check_sources(
     repo: Repo, refs: Iterable[str] | None = None, fetch: Fetch = fetch, everything: bool = False, records: Iterable[str] = ()
-) -> list[Problem]:
+) -> Checked:
     """Looks up the sources of some lessons, of all lessons and maps, or of the whole catalogue.
 
     `records` names sources to look up as well, whether a lesson uses them or not.
@@ -86,7 +94,8 @@ def check_sources(
             for n, item in enumerate(file.model.evidence):
                 if item.link:
                     found += _check_link(file, ("evidence", n, "link"), item.link, ask)
-    return sorted(set(found), key=lambda p: (p.path, p.line, p.rule))
+    answered = not asked or any(status != 0 for status, _ in asked.values())
+    return Checked(sorted(set(found), key=lambda p: (p.path, p.line, p.rule)), answered=answered)
 
 
 def _used(repo: Repo, refs: Iterable[str] | None) -> dict[str, list[str]]:
@@ -210,7 +219,7 @@ def _is_among(name: str, authors: list[str]) -> bool:
 
 def _same_title(one: str, two: str) -> bool:
     one, two = _plain(one), _plain(two)
-    # one of them may leave out the subtitle
-    if one and two and (one.startswith(two) or two.startswith(one)):
+    # one of them may leave out a subtitle, a section heading or another language
+    if one and two and (f" {two} " in f" {one} " or f" {one} " in f" {two} "):
         return True
     return difflib.SequenceMatcher(None, one, two).ratio() >= 0.85
