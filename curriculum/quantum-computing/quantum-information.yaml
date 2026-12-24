@@ -38,7 +38,7 @@ concepts:
     sources: [wilde-quantum-shannon-theory]
   - id: holevo-bound
     title: The Holevo bound
-    summary: However a message is stored in qubits, a measurement gets out at most one ordinary bit for each of them.
+    summary: Store a message in qubits without pre-shared entanglement. Measuring them recovers at most one ordinary bit for each qubit sent.
     level: advanced
     needs: [von-neumann-entropy, general-measurements]
     related: [superdense-coding]
@@ -46,7 +46,7 @@ concepts:
     sources: [wilde-quantum-shannon-theory, de-wolf-quantum-computing]
   - id: quantum-compression
     title: Compressing quantum data
-    summary: Many copies from a quantum source fit into fewer qubits. The entropy says how few are enough.
+    summary: Many copies from a pure-state qubit source with entropy below one fit into fewer qubits, almost without loss. Entropy sets the limiting rate.
     level: advanced
     needs: [von-neumann-entropy]
     related: [mathematics/data-compression]
@@ -79,12 +79,12 @@ lessons:
   - id: one-bit-per-qubit
     title: One bit per qubit
     short: One bit per qubit
-    goal: Why a qubit holds endless detail but gives up one bit.
+    goal: Why a qubit holds endless detail yet carries at most one ordinary bit without shared entanglement.
     teaches: [holevo-bound]
   - id: squeezing-qubits
     title: Squeezing qubits
     short: Squeezing qubits
-    goal: How to store many quantum states in fewer qubits.
+    goal: How to squeeze many pure states from a low-entropy source into fewer qubits, nearly without loss.
     teaches: [quantum-compression]
   - id: through-the-noise
     title: Through the noise

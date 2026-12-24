@@ -8,16 +8,17 @@ animal:
   model: cuttlefish
   name: Cuttlefish
   story: >-
-    Cuttlefish wear a pattern of polarised light on their arms and around their eyes. People can't
-    see it without a filter, but cuttlefish can. Experiments suggest that they use it to recognise
-    each other.
+    Through a polarised-light analyser, cuttlefish show a polarised pattern on their arms, forehead
+    and around their eyes. Distorting it in a mirror changes their responses, suggesting they use
+    it to recognise and communicate with each other.
   source: shashar-cuttlefish-polarisation
   where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/9319987/
 
 concepts:
   - id: entanglement-distillation
     title: Entanglement distillation
-    summary: Turns many weakly entangled pairs into a few strongly entangled ones, with local gates and ordinary messages only.
+    summary: Local gates, local measurements and ordinary messages turn many distillable noisy pairs into fewer strongly entangled ones. Not every entangled state can be distilled.
     level: advanced
     needs: [bell-states, von-neumann-entropy, quantum-mechanics/density-matrix]
     aliases: [entanglement-purification]
@@ -50,14 +51,14 @@ concepts:
     sources: [zapatero-device-independent-quantum-key, primaatmaja-device-independent-qkd]
   - id: quantum-random-numbers
     title: Random numbers from quantum physics
-    summary: Measuring a superposition gives numbers that nobody could know beforehand, and a Bell test can certify it.
+    summary: Measuring a superposition gives unpredictable numbers. Starting from a small private seed, a Bell test can certify fresh randomness.
     level: advanced
     needs: [chsh-game, qubit-measurement]
     aliases: [certified-randomness]
     sources: [ma-quantum-random-number-generation]
   - id: blind-quantum-computing
     title: Blind quantum computing
-    summary: A customer can use a distant quantum computer without showing it the data, the program or the result.
+    summary: Use a distant quantum computer without showing it the data, program or result. The server learns only an upper bound on the computation's size.
     level: expert
     needs: [measurement-based-computing, one-time-pad]
     sources: [fitzsimons-private-quantum-computation]
@@ -66,7 +67,7 @@ lessons:
   - id: a-few-good-pairs
     title: A few good pairs
     short: A few good pairs
-    goal: How to get strong entanglement out of weak.
+    goal: How local gates, measurements and messages distil strong entanglement from distillable noisy pairs.
     teaches: [entanglement-distillation]
   - id: stations-along-the-way
     title: Stations along the way
@@ -91,7 +92,7 @@ lessons:
   - id: working-in-the-dark
     title: Working in the dark
     short: Working in the dark
-    goal: How a computer can work without knowing on what.
+    goal: How a distant computer runs a program while learning at most an upper bound on its size.
     teaches: [blind-quantum-computing]
 
 checkpoint:

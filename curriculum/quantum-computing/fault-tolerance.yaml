@@ -17,7 +17,7 @@ animal:
 concepts:
   - id: transversal-gates
     title: Gates that don't spread errors
-    summary: Acting on each qubit of a block separately keeps a single error single. No code allows every gate in this way.
+    summary: Acting on matching qubits limits one fault to at most one error per code block. No error-detecting code allows a universal set this way.
     level: expert
     needs: [css-codes, universal-gate-sets]
     aliases: [eastin-knill-theorem]
@@ -38,7 +38,7 @@ concepts:
     sources: [spencer-quantum-error-correction, girvin-quantum-error-correction, watrous-understanding-quantum-information-computation]
   - id: threshold-theorem
     title: The threshold theorem
-    summary: If each part fails rarely enough, larger codes make a computation as reliable as you like.
+    summary: If parts fail rarely enough, larger codes make a computation as reliable as you like. This assumes noise stays local or weakly correlated.
     level: expert
     needs: [code-distance, transversal-gates, faulty-checks]
     sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
@@ -60,12 +60,12 @@ lessons:
   - id: keeping-errors-apart
     title: Keeping errors apart
     short: Keeping errors apart
-    goal: How to compute on protected qubits without spreading errors.
+    goal: How to compute on protected qubits while keeping any single fault to one error per block.
     teaches: [transversal-gates]
   - id: a-pinch-of-magic
     title: A pinch of magic
     short: A pinch of magic
-    goal: How to get the one gate that a code doesn't allow.
+    goal: How to supply the extra gate needed for a universal set.
     teaches: [magic-states]
   - id: checking-with-faulty-tools
     title: Checking with faulty tools

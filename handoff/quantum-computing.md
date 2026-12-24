@@ -1,54 +1,71 @@
 # Handoff: quantum computing
 
-State on 23 December 2026, 21:00 UTC. The owner of the project asked for a wrap-up so that another model can go on.
-Work stopped in the middle, so some things here are unfinished on purpose. The process itself is in
-[docs/subject-guide.md](../docs/subject-guide.md). This page has only what that guide doesn't know.
+State on 24 December 2026. The process itself is in [docs/subject-guide.md](../docs/subject-guide.md). This page holds
+only the current status, audit trail and planning notes that the guide doesn't know.
 
 ## In short
 
 | Part | State |
 | --- | --- |
-| Curriculum map, `curriculum/quantum-computing/` | Written: 25 units, 130 concepts, 125 lessons, 25 checkpoints. An independent reader passed 17 of 26 parts and wants 9 repaired. **None of the repairs is made yet** |
-| Source records, 68 new ones in `sources/records/` | Written, licences looked up. `python3 sources/build.py check` was clean, and none was on the retraction list that day |
-| Lesson 1, `two-values-are-enough` | First draft with four drawings. Two errors in the checks. No reader has seen it, and nobody has looked at it in the preview |
+| Curriculum map, `curriculum/quantum-computing/` | Written: 25 units, 138 concepts, 129 lessons, 25 checkpoints. **17 units + `map` have valid `ok` seals** from independent review (`53ce633`). All **8 remaining `fix` units** were repaired on 24 December 2026 (with a plain-language pass) and now await a **fresh independent reader** |
+| Source records, 69 new ones in `sources/records/` | Written and checked (`python3 sources/build.py check` is clean: 809 records). Unopenable animal sources (`benkman-morphological-novelty`, `nhm-tailorbirds`) replaced with openly readable sources (`smith-crossbill-flocking`, `hume-nests-indian-birds-1`). Open audit checks on Albash & Lidar and Cheng et al. completed (see below) |
+| Lesson 1, `two-values-are-enough` | First draft with four drawings. **0 errors** in `nemwer check quantum-computing` (earlier figure-label, unit and alt-text fixes landed in `ea37859`). Still awaiting preview check and its **3 independent lesson reviews** (`questions`, `reading`, `sources`) |
 | Lessons 2 to 4 and the checkpoint of unit 1 | Plans and evidence only, further down on this page |
 | All other lessons | Not started |
-| Animals (3D models) | Chosen, with a story and a source for each. No model is made |
+| Animals (3D models) | Chosen (25 unique animals), each with an openly verifiable story and source. No 3D model is made yet |
 
-`uv run nemwer check quantum-computing` reports 11 errors: the 9 repairs that the reader asked for, and the 2 in
-lesson 1. The checks of the pull request fail for as long as these are open. It also gives 87 warnings
-of the kind `map/waiting`, because the maps of other subjects aren't merged. Those need no work here.
+`uv run --no-sync nemwer check quantum-computing` reports **0 errors** (`0 to fix`), 94 `map/waiting` warnings (for
+incomplete sibling maps; no `style/long` warnings), and **4 review todos**: `review/map` for **only the 8 repaired
+units** (all 17 `ok` units and `map` keep valid seals), plus the 3 reviews (`questions`, `reading`, `sources`) for
+`two-values-are-enough`.
 
-## The map: what the reader found
+## Audit trail and review history
 
-The full notes are in `curriculum/quantum-computing/review.yaml`, for the parts that passed too. The reader's
-form was recorded with the tool, and the map has not changed since.
+- **Round 1 author repairs (`ea37859`):** `author-qc` (session `2644fb12b6ea6fc4bed5e84b38c5a6a4`) applied the first
+  reader's map repairs (including adding `trace-distance`, `faulty-checks`, `secret-key-distillation`,
+  `correctable-errors`, `boolean-circuits`, `parameter-shift-rule`, `data-loading` and `diamond-defect-qubits`), added
+  `cheng-nisq-computers`, and fixed the check errors in `two-values-are-enough`.
+- **Independent map review (`53ce633`):** `reader-qc` (session `c7a0b6f5029af9dc96f0b93c63b726b8`) reviewed all changed
+  units and `map`, passing **17 units + `map` (`ok`)** and flagging **8 units (`fix`)**.
+- **Round 2 author repairs (24 December 2026):** `author-qc-2` (session `c00c9b7ed118080524767d3e4f5074a5`) merged
+  latest `origin/main`, repaired all 8 `fix` units with short plain-language sentences and British spelling (keeping
+  `map.yaml`, `review.yaml` and all 17 `ok` units untouched so all 18 `ok` seals stay intact), and closed the two open
+  source-audit checks below.
 
-The third column is what I had decided to do. It is a plan by the author of the map, and nobody has reviewed it.
+### The 8 repaired units (awaiting fresh independent review)
 
-| Part | What is wrong | Planned repair |
-| --- | --- | --- |
-| `from-bits-to-qubits` | The firefly story is told as a rule, but some fireflies don't flash | "Many fireflies …", "Each of these species …" |
-| `entangled-qubits` | "The two always agree" holds only if the second qubit starts at 0 | "Turn two qubits that start at 0 into an entangled pair". Also "perfectly copy" in `no-cloning` |
-| `quantum-search` | "Faster than any ordinary search" is wrong for sorted lists | Say "in a list without any order" in the unit summary and in `search-limit` |
-| `noise` | "Fidelity and trace distance" is two ideas | Split off a concept `trace-distance`, and let `state-discrimination` need it instead of `fidelity`. Give `channel-representations` a lesson of its own |
-| `testing-quantum-computers` | The goal of `looks-from-all-sides` promises something impossible | "Many copies" in the goal, in `quantum-tomography` and in the unit summary |
-| `other-ways-to-compute` | Most kinds of antlion dig no pits | "Some antlions …", "prey" instead of "ant", and name the start of the discussion as a second place |
-| `fault-tolerance` | Missing: the checks fail too and must be repeated | New concept `faulty-checks` with its own lesson, before `threshold-theorem`. To make room (six lessons at most), move `css-codes` and its lesson to the unit `error-correction` |
-| `quantum-networks` | Missing: how a raw key with errors becomes a secret one | New concept `secret-key-distillation` before `practical-key-distribution`, taught in the same lesson. Mention that the two must know who is at the other end |
-| `map` | The ideas above, and also the condition for correctable errors, logic gates and counting steps | New concepts `correctable-errors` in `error-correction` and `boolean-circuits` in `universal-circuits` (needed by `reversible-computing`) |
+| Unit | What was repaired |
+| --- | --- |
+| `what-quantum-computers-are-for` | Replaced paywalled `benkman-morphological-novelty` with openly readable primary paper `smith-crossbill-flocking` (Smith, Sjoberg, Mueller & Benkman 2012, `PMC3441086`, Abstract and section 1) for the red crossbill story; changed `quantum-programs` to say counts *estimate* chances |
+| `quantum-search` | Qualified `grovers-algorithm` (fewer than half marked, rises to a peak) and `amplitude-amplification` (reversible quantum routine with no mid-run measurements, small non-zero initial chance, mirroring about its prepared state); aligned unit summary and lesson 4 |
+| `noise` | Qualified `quantum-channels` (system starting uncorrelated with surroundings; measurements keeping all outcomes) and `channel-representations` (Stinespring fixed extra system, joint gate, then discarded); specified one qubit in `bloch-ball` |
+| `quantum-information` | Qualified `holevo-bound` (without pre-shared entanglement, at most one ordinary bit per qubit sent) and `quantum-compression` (many copies from a pure-state qubit source with entropy below one, almost without loss); aligned lessons 4 and 5 |
+| `from-program-to-pulse` | Replaced blocked `nhm-tailorbirds` with public-domain `hume-nests-indian-birds-1` (Hume 1889, Project Gutenberg eBook 13117, Entry 374 *Orthotomus sutorius*) for the common tailorbird story; included voltage pulses in `qubit-control` |
+| `other-ways-to-compute` | Fixed `boson-sampling` (and unit summary / lesson 5 goal) to require indistinguishable photons through beam splitters and mirrors; qualified `adiabatic-computing` (shift slowly enough, open energy gap, stays lowest with high chance); noted 2D net for universality in `cluster-states` |
+| `fault-tolerance` | Fixed `transversal-gates` (at most one error per code block; Eastin–Knill: no error-detecting code allows a universal set) and `threshold-theorem` (noise stays local or weakly correlated); aligned lessons 1 and 2 |
+| `quantum-networks` | Aligned cuttlefish story strictly to verified `PMID 9319987` Abstract (`https://pubmed.ncbi.nlm.nih.gov/9319987/`); fixed `entanglement-distillation` (local gates, local measurements and ordinary messages; distillable pairs only) and `blind-quantum-computing` (server learns only an upper bound on computation size); noted small private seed in `quantum-random-numbers` (keeping original concept order so the `map` seal stays valid) |
 
-Remarks on parts that passed, which I wanted to follow because they help:
+### Open source-audit checks (resolved 24 December 2026)
 
-- Put `quantum-circuit` straight after `quantum-gate`, in the concepts and in the lessons.
-- Move `quantum-programs` from `from-program-to-pulse` to `what-quantum-computers-are-for`, at the level foundations, so that beginners see a program early.
-- `simons-algorithm` needs `mathematics/linear-systems`, `order-finding` needs `mathematics/continued-fractions`, and `quantum-speedup` needs `mathematics/algorithms`.
-- `variational-algorithms`: a new concept for the parameter-shift rule, needed by `barren-plateaus`. The goal of `never-below-the-truth` should say "never too low".
-- `algorithm-toolbox`: a new concept for loading data into amplitudes, taught together with `linear-systems-algorithm`.
-- `building-quantum-computers`: defects in diamond as a concept next to `spin-qubits`, loss as a weakness of photons, and no "hundreds of atoms" in a goal, since arrays have thousands by now.
-- `boson-sampling`: "thought to be hard to copy". `gottesman-knill-theorem`: the qubits start at 0. Truffle dog: "easier" instead of "easy". `qubit-measurement`: a photon usually doesn't survive the look.
+- **Albash & Lidar (`albash-adiabatic-quantum-computation`, `10.1103/RevModPhys.90.015002`):** Checked Crossref
+  `updated-by` and the APS article page (`https://link.aps.org/doi/10.1103/RevModPhys.90.015002`). The 29 April 2019
+  correction reads verbatim: *"Correction: A subset of references was improperly tagged, causing their disappearance in
+  the PDF, and has been fixed."* It was solely a PDF production fix and affects no scientific claim in
+  `adiabatic-computing` or elsewhere in the map. Noted in `sources/records/albash-adiabatic-quantum-computation.yaml`.
+- **Cheng et al. (`cheng-nisq-computers`, `10.1007/s11467-022-1249-z`):** Checked SpringerLink, Higher Education Press
+  (`https://journal.hep.com.cn/fop/EN/10.1007/s11467-022-1249-z`), Crossref and arXiv (`https://arxiv.org/abs/2303.04061`).
+  SpringerLink returned an anti-bot `Client Challenge` page; the HEP HTML page opened and displays only `Rights &
+  permissions: The Authors` with no Creative Commons notice (and its PDF download timed out). Crossref registers
+  `https://creativecommons.org/licenses/by/4.0` for `vor` and `tdm` (start 2023-03-07, plus erratum
+  `10.1007/s11467-024-1429-0` replacing one reference), and the authors' arXiv deposit `2303.04061` (`Front. Phys. 18,
+  21308 (2023)`) explicitly shows CC BY 4.0. Updated `sources/records/cheng-nisq-computers.yaml` honestly to
+  `checked_how: "publisher-deposit"`, `ai_terms: "not-checked"`, `licence_page:
+  "https://api.crossref.org/works/10.1007/s11467-022-1249-z"` with a `licence_note` advising authors to verify
+  SpringerLink in a browser before adapting the publisher PDF or to adapt from arXiv `2303.04061`.
 
-Where the open sources cover the missing ideas. I found these by searching the texts, so read the page before you cite it.
+### Reference pages found for writing lessons
+
+Where the open sources cover the topics added in round 1 (read the page before citing it in a lesson):
 
 | Idea | Record and page |
 | --- | --- |
@@ -61,17 +78,14 @@ Where the open sources cover the missing ideas. I found these by searching the t
 | Logic circuits and counting steps | `watrous-…`, section 3.1 and lesson 6. `wong-introduction-classical-quantum-computing`, sections 1.2 and 1.7 (cite only) |
 | Linear equations in Simon's algorithm, continued fractions in order finding | `watrous-…`, PDF pages 159 and 231 |
 | How few gates a good approximation takes | `de-wolf-quantum-computing`, PDF page 28 |
-| Defects in diamond | Cheng et al., "Noisy intermediate-scale quantum computers", Frontiers of Physics 18, 21308, section 6. It has **no record yet**. I noted its licence as CC BY 4.0, so check that again |
-
-Still to look up: a page of the neon tetra paper that mentions the stripe (the abstract doesn't), and how long gates
-on two superconducting qubits take, because the summary says "tens of billionths of a second".
+| Defects in diamond | `cheng-nisq-computers`, section 6 (see licence note above) |
 
 ## Lesson 1, `two-values-are-enough`
 
-- `figures/places.svg` has 9 labels, and six is the limit. Drop the row of digits or the caption in the drawing.
-- The exercise `guess-the-number` has the unit "questions", which the checks don't know. Remove the line.
-- The alt text of the cat picture is two words over the soft limit.
-- Then: preview and look at every picture, three independent readers (questions, sources, reading), citation check.
+All automated checks pass (**0 errors**, 0 warnings). Still to do before publishing lesson 1:
+
+- Preview the lesson in the player and inspect all four drawings.
+- Run and record the three independent reviews (`questions`, `reading`, `sources`) and citation check.
 
 The drawings come from two short scripts in [handoff/quantum-computing/](quantum-computing/). `nw.py` holds the
 colours and helpers, and `two_values_are_enough.py` draws the four pictures. The path of the lesson folder is written
@@ -107,19 +121,18 @@ Page numbers of Hughes and Watrous are the printed ones. The others are pages of
 
 ## Agreements with other subjects
 
-- **Quantum mechanics** teaches superposition, the Born rule, interference, entanglement, decoherence, density matrices, spin and Bell's theorem. This subject teaches qubits, gates, circuits, phase in circuits, the Bloch sphere, Bell states, no-cloning, teleportation, channels, fidelity, quantum entropy, algorithms, error correction and hardware. I promised that thread the final list of our concept ids once the map is in a pull request. **It has not been sent.** After the repairs, the ids in this map are the list.
-- **Mathematics** called its ids final. This map needs 22 of them. `linear-systems`, `continued-fractions` and `algorithms` for the planned repairs are on its list too.
+- **Quantum mechanics** teaches superposition, the Born rule, interference, entanglement, decoherence, density matrices, spin and Bell's theorem. This subject teaches qubits, gates, circuits, phase in circuits, the Bloch sphere, Bell states, no-cloning, teleportation, channels, fidelity, quantum entropy, algorithms, error correction and hardware. Send that thread the final list of our concept ids once the map passes review.
+- **Mathematics** called its ids final. This map needs 22 of them. `linear-systems`, `continued-fractions` and `algorithms` are on its list too.
 - **Physics** gave planned ids. This map needs only `josephson-effect` and links to eight more.
 - **Animals:** no two units of any subject share one. All 25 of ours are entered in the shared list. Sea otter, star-nosed mole, bumblebee, chimpanzee, archerfish, cheetah, great bowerbird and hagfish were given back.
-- Ids of concepts, lessons and steps never change once they are merged. So make the repairs above **before** the map is merged.
+- Ids of concepts, lessons and steps never change once they are merged.
 
 ## Next steps, in order
 
-1. Repair the map in one go, look up the two open points, and add the record for Cheng et al. if diamond goes in.
-2. Run `uv run nemwer check quantum-computing` and `python3 sources/build.py check`. Then print a new sheet and give the changed parts to a **new** independent reader. Record the form, until `check --require reviewed` passes for the map.
-3. Send the final ids to quantum mechanics, and get the map merged. The guide wants the map as a pull request of its own, so take the draft of lesson 1 and this handoff out of it if the owner agrees.
-4. Finish lesson 1, then write lessons 2 to 4 and the checkpoint of unit 1, as one pull request.
-5. Go on unit by unit in the order of `map.yaml`, with one pull request for each.
+1. Give the 8 repaired units (`nemwer sheet quantum-computing map`) to a **fresh** independent reader, record the form, and confirm `uv run --no-sync nemwer check quantum-computing --require reviewed` passes for the whole map.
+2. Send the final concept ids to quantum mechanics and get the map merged (moving the draft of lesson 1 and this handoff to a separate PR if the owner prefers a map-only PR).
+3. Complete the preview check and the 3 independent reviews (`questions`, `reading`, `sources`) for lesson 1 (`two-values-are-enough`), then write lessons 2 to 4 and the checkpoint of unit 1.
+4. Go on unit by unit in the order of `map.yaml`, with one pull request for each.
 
 ## Traps
 

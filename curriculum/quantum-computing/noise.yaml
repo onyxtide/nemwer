@@ -17,7 +17,7 @@ animal:
 concepts:
   - id: bloch-ball
     title: Inside the Bloch sphere
-    summary: Mixed states are points inside the sphere. The nearer to the centre, the less you know, and the centre is pure chance.
+    summary: One qubit's mixed states sit inside the sphere. Nearer the centre means less certainty, and the centre is pure chance.
     level: advanced
     needs: [bloch-sphere, quantum-mechanics/density-matrix]
     sources: [watrous-understanding-quantum-information-computation]
@@ -29,14 +29,14 @@ concepts:
     sources: [watrous-understanding-quantum-information-computation]
   - id: quantum-channels
     title: Quantum channels
-    summary: The most general change that a quantum state can undergo, from perfect gates to noise, measurements and loss.
+    summary: The most general change to a system starting uncorrelated with its surroundings. It covers gates, noise, loss and measurements that keep all outcomes.
     level: advanced
     needs: [unitary-matrices, quantum-mechanics/density-matrix, quantum-mechanics/reduced-state]
     aliases: [quantum-operation]
     sources: [watrous-understanding-quantum-information-computation]
   - id: channel-representations
     title: Three ways to write a channel
-    summary: The same channel can be a gate on a larger system, a list of Kraus matrices, or a single Choi matrix.
+    summary: A channel is Kraus matrices or a Choi matrix. Or add a fixed extra system, apply a joint gate and discard the extra system.
     level: advanced
     needs: [quantum-channels, purification]
     aliases: [kraus-operators, choi-matrix, stinespring-dilation]
@@ -77,12 +77,12 @@ lessons:
   - id: every-possible-change
     title: Every possible change
     short: Every possible change
-    goal: How to describe any change that can happen to a qubit, from gates to noise.
+    goal: How to describe any change to an uncorrelated qubit, from gates to noise and loss.
     teaches: [quantum-channels]
   - id: three-ways-to-write-a-channel
     title: Three ways to write a channel
     short: Ways to write a channel
-    goal: How to write the same channel with a larger system, Kraus matrices or a Choi matrix.
+    goal: How to write a channel using an extra discarded system, Kraus matrices or a Choi matrix.
     teaches: [channel-representations]
   - id: how-qubits-go-wrong
     title: How qubits go wrong
