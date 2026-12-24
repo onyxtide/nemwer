@@ -2,8 +2,8 @@
 from exkit import *
 from p_app import add, PHONE
 from p_lesson import h1, p, src, SCROLL
-import math
-import saving as SV
+import math, datetime
+import saving as SV, lesson_data as LD
 # ---------------------------------------------------------------- review: the sky of what you know
 KNOW=[('The cat in the box','Quantum mechanics',74,0),('Electrons make waves','Quantum mechanics',195,0),('Vectors','Mathematics',316,0),
  ('Slopes','Mathematics',128,1),('Cell membranes','Cell biology',262,1),('Light comes in packets','Quantum mechanics',52,4),('How leaves catch light','Botany',172,6),('Atoms and elements','Chemistry',300,5),
@@ -35,14 +35,15 @@ def rate(i):
     if i==0: s='<path d="M27 46A11 11 0 0 0 49 46" fill="none" stroke="var(--edge)" stroke-width="2.6" stroke-linecap="round"/>'
     if i==1: s='<path d="M27 42A11 11 0 0 1 49 42Z" fill="var(--gold)"/>'
     return f'<svg viewBox="0 0 76 60" width="100%" height="60" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="display:block">{s}</svg>'
-CARDS='''const CARDS = [
-['What is a superposition?', 'A combination of possible states, with one amplitude for each.', 'The cat in the box'],
-['An amplitude is 0.5. What is the chance of finding that state?', '25%. Square the amplitude, 0.5 × 0.5 = 0.25.', 'The cat in the box'],
-['Electrons go through two slits, one at a time. What builds up on the screen?', 'Bright and dark stripes, the pattern that waves make.', 'Electrons make waves'],
-['Why does nobody ever see a cat in a superposition?', 'Air and light keep hitting it and carry away traces of its state. This is decoherence.', 'The cat in the box'],
-['An arrow goes 3 to the right and 4 up. How long is it?', '5. Square both, add them and take the root: 9 + 16 = 25.', 'Vectors']];
-const RATE = [['Forgot', '10 minutes'], ['Hard', 'tomorrow'], ['Good', '2 days'], ['Easy', '8 days']];
-'''
+def _lcard(k): c=LD.CARD[k]; return [LD.plain(c['ask']),LD.plain(c['answer']),LD.curl(LD.LESSON['title'])]
+CARDS_LIST=[
+    _lcard('what-is-a-superposition'),
+    _lcard('amplitude-to-chance'),
+    ['Electrons go through two slits, one at a time. What builds up on the screen?','Bright and dark stripes, the pattern that waves make.','Electrons make waves'],
+    _lcard('no-blurred-cats'),
+    ['An arrow goes 3 to the right and 4 up. How long is it?','5. Square both, add them and take the root: 9 + 16 = 25.','Vectors'],
+]
+CARDS='const CARDS = '+json.dumps(CARDS_LIST,ensure_ascii=False)+";\nconst RATE = [['Forgot', '10 minutes'], ['Hard', 'tomorrow'], ['Good', '2 days'], ['Easy', '8 days']];\n"
 def card(shown=False,t=L,sfx=''):
     rates=''.join(f'<button type="button" onClick="{{{{ r{i} }}}}" style="flex:1;min-width:0;padding:0 0 8px;border:0;background:none;color:var(--ink);cursor:pointer;position:relative"><span style="display:block;border-bottom:2.5px solid var(--ink);margin-bottom:19px;height:44px;overflow:visible">{rate(i)}</span><span style="display:block;font-size:17px;line-height:21px;font-weight:650">{n}</span><span style="display:block;font-size:13px;line-height:18px;color:var(--soft)">{d}</span></button>' for i,(n,d) in enumerate((('Forgot','10 minutes'),('Hard','tomorrow'),('Good','2 days'),('Easy','8 days'))))
     fin=''.join(f'<li style="display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px">{sun("learned",30)}<span>{n}</span></li>' for n in('The cat in the box','Electrons make waves','Vectors'))
@@ -68,27 +69,41 @@ const top = over ? 100 : s.r === null ? 214 : tops[s.r];
 return { q: c[0], a: c[1], idea: c[2], sv, count: over ? '' : 'Card ' + (s.i + 1) + ' of 5', going: !over, over, shown: s.shown, hidden: !s.shown, show: () => this.setState({ shown: true }),
   sunTop: top, cut: Math.max(0, 273 - top), hollow: top > 152 ? 1 : 0, r0: rate(0), r1: rate(1), r2: rate(2), r3: rate(3) };'''
     return page('Review card',body,logic,state=f"{{ i: 1, r: null, shown: {'true' if shown else 'false'}, {SV.STATE} }}",pre=CARDS,t=t,methods=methods)
-# ---------------------------------------------------------------- sources
-SOURCES=[('Erwin Schrödinger','Die gegenwärtige Situation in der Quantenmechanik','Die Naturwissenschaften, 1935','Not open, so we only cite it','The story of the cat, and why he told it.','Section 5, page 812','https://doi.org/10.1007/BF01491891'),
- ('John Watrous','Understanding Quantum Information and Computation','IBM Quantum, 2025','CC BY-SA 4.0, open','What a superposition is, how an amplitude becomes a chance, and the test with H.','Lesson 1, Single systems','https://arxiv.org/abs/2507.11536'),
- ('Saul Beceiro-Novo and OpenStaxCollege','Introductory Physics for the Health and Life Sciences II','Michigan State University Libraries, 2023','CC BY 4.0, open','A nucleus does not grow old. After each half-life, half of what was left remains.','Half-life and activity','https://openbooks.lib.msu.edu/collegephysics2/'),
- ('Maximilian Schlosshauer','Quantum decoherence','Physics Reports, 2019','Not open, so we only cite it','Air and light carry away traces. The times for a grain of dust.','Section 2 and table 1','https://doi.org/10.1016/j.physrep.2019.10.001'),
- ('Jonte R. Hance and Sabine Hossenfelder','What does it take to solve the measurement problem?','Journal of Physics Communications, 2022','CC BY 4.0, open','The measurement problem is real and still needs a solution.','Abstract and section 3','https://doi.org/10.1088/2399-6528/ac96cf'),
- ('Sebastian Pedalino and five colleagues','Probing quantum mechanics with nanoparticle matter-wave interferometry','Nature, 2026','CC BY 4.0, open','Quantum theory has passed every test so far, now with particles of more than 7,000 atoms.','Abstract and conclusion','https://doi.org/10.1038/s41586-025-09917-9')]
+# ---------------------------------------------------------------- sources (read from lesson data)
+def _date(iso): d=datetime.date.fromisoformat(iso); return f'{d.day} {d.strftime("%B %Y")}'
+def _lic(code):
+    if code=='LicenseRef-none-shown': return 'Not open, so we only cite it'
+    name=code.replace('-',' ').replace('BY SA','BY-SA').replace('BY NC SA','BY-NC-SA').replace('BY NC','BY-NC')
+    return f'{name}, only cited here' if 'NC' in code else f'{name}, open'
+def _pub(w):
+    p=w.get('journal') or w.get('institution'); return f'{p}, {w["year"]}' if p else str(w['year'])
+def sources_data():
+    b=LD.Book(); works=[]
+    for w in LD.LESSON['sources']:
+        evs=[dict(id=e['id'],html=b.html(e['says'])[0],say=b.say(e['says']),where=LD.curl(e['where']),link=e.get('link') or w['link']) for e in w['evidence']]
+        works.append(dict(number=w['number'],who=LD.who(w['authors']),title=LD.curl(w['title']),where=_pub(w),lic=_lic(w['licence']),checked=_date(w['checked_on']),link=w['link'],adapted=w.get('adapted'),evs=evs))
+    latest=_date(max(w['checked_on'] for w in LD.LESSON['sources']))
+    adapted=[w for w in works if w['adapted']]
+    changed=' '.join(f'Adapted from {w["who"]} ({LD.curl(w["adapted"]["parts"])}). {LD.curl(w["adapted"]["changes"])}' for w in adapted)
+    by={'ai':'Drafted by AI. No expert has checked it yet.','person':'Written by a person.','both':'Written by a person and AI.'}[LD.LESSON['written_by']]
+    lic=LD.LESSON['licence'].replace('-',' ').replace('BY SA','BY-SA').replace('BY NC SA','BY-NC-SA')
+    who_made=f'{by} You may copy, change and share it, with credit, under {lic}.'
+    return works,latest,changed,who_made
 def sources(t=L,sfx=''):
-    li=''
-    for i,(who,title,where,lic,say,place,link) in enumerate(SOURCES):
-        li+=f'''<li style="border-top:1.5px solid var(--line)"><button type="button" onClick="{{{{ t{i} }}}}" aria-expanded="{{{{ o{i} }}}}" style="display:flex;gap:14px;width:100%;min-height:64px;padding:13px 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer"><span style="flex:none;width:16px;font-size:17px;line-height:23px;font-weight:700;color:var(--action)">{i+1}</span><span style="flex:1"><span style="display:block;font-size:17px;line-height:23px;font-weight:600;text-wrap:pretty">{title}</span><span style="display:block;font-size:15px;line-height:21px;color:var(--soft)">{who}. {where}.</span></span></button>
-<sc-if value="{{{{ o{i} }}}}" hint-placeholder-val="{{{{ {"true" if i==0 else "false"} }}}}"><div style="padding:0 0 16px 30px"><p style="margin:0;font-size:17px;line-height:25px;text-wrap:pretty">{say}</p><dl style="margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px;line-height:21px"><dt style="color:var(--soft)">Where</dt><dd style="margin:0">{place}</dd><dt style="color:var(--soft)">Licence</dt><dd style="margin:0">{lic}</dd></dl><div style="display:flex;align-items:center;gap:22px;margin-bottom:-12px"><a href="{link}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:7px;min-height:48px;font-size:16px;font-weight:600;text-decoration:none">Open the original {ic('out',19)}</a><button type="button" onClick="{{{{ k{i} }}}}" aria-pressed="{{{{ on{i} }}}}" style="display:flex;align-items:center;gap:5px;min-height:48px;margin:0;padding:0;border:0;background:none;color:var(--action);font-size:16px;font-weight:600;cursor:pointer">{cond(f"on{i}",ic("save",20,2.4,"fill:currentColor")+"Saved","false")}{cond(f"off{i}",ic("save",20)+"Save","true")}</button></div></div></sc-if></li>'''
+    works,latest,changed,who_made=sources_data(); li=''
+    for i,w in enumerate(works):
+        evs=''.join(f'<div style="{"margin-top:12px;padding-top:12px;border-top:1px solid var(--line)" if j else ""}"><p style="margin:0;font-size:17px;line-height:25px;text-wrap:pretty">{e["html"]}</p><p style="margin:4px 0 0;font-size:15px;line-height:21px;color:var(--soft)">{e["where"]}</p></div>' for j,e in enumerate(w['evs']))
+        li+=f'''<li style="border-top:1.5px solid var(--line)"><button type="button" onClick="{{{{ t{i} }}}}" aria-expanded="{{{{ o{i} }}}}" style="display:flex;gap:14px;width:100%;min-height:64px;padding:13px 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer"><span style="flex:none;width:16px;font-size:17px;line-height:23px;font-weight:700;color:var(--action)">{w['number']}</span><span style="flex:1"><span style="display:block;font-size:17px;line-height:23px;font-weight:600;text-wrap:pretty">{w['title']}</span><span style="display:block;font-size:15px;line-height:21px;color:var(--soft)">{w['who']}. {w['where']}.</span></span></button>
+<sc-if value="{{{{ o{i} }}}}" hint-placeholder-val="{{{{ {"true" if i==0 else "false"} }}}}"><div style="padding:0 0 16px 30px">{evs}<dl style="margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px;line-height:21px"><dt style="color:var(--soft)">Licence</dt><dd style="margin:0">{w['lic']}</dd><dt style="color:var(--soft)">Checked</dt><dd style="margin:0">{w['checked']}</dd></dl><div style="display:flex;align-items:center;gap:22px;margin-bottom:-12px"><a href="{w['link']}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:7px;min-height:48px;font-size:16px;font-weight:600;text-decoration:none">Open the original {ic('out',19)}</a><button type="button" onClick="{{{{ k{i} }}}}" aria-pressed="{{{{ on{i} }}}}" style="display:flex;align-items:center;gap:5px;min-height:48px;margin:0;padding:0;border:0;background:none;color:var(--action);font-size:16px;font-weight:600;cursor:pointer">{cond(f"on{i}",ic("save",20,2.4,"fill:currentColor")+"Saved","false")}{cond(f"off{i}",ic("save",20)+"Save","true")}</button></div></div></sc-if></li>'''
     body=f'''<div style="{PHONE}background:var(--ground)"><div style="position:absolute;inset:0;{SCROLL}">
-<header style="background:var(--sky);padding:52px 24px 64px 24px"><a href="Lesson{sfx}.dc.html" aria-label="Back to the lesson" style="width:48px;height:48px;margin-left:-12px;display:flex;align-items:center;justify-content:center;color:var(--ink)">{ic('back')}</a><h1 style="{H}font-size:30px;line-height:35px;margin-top:2px">What this lesson stands on</h1><p style="margin:8px 0 0;font-size:16px;line-height:23px;color:var(--soft)">The cat in the box. Every fact in it comes from one of these six works, checked on 22 December 2026.</p></header>
+<header style="background:var(--sky);padding:52px 24px 64px 24px"><a href="Lesson{sfx}.dc.html" aria-label="Back to the lesson" style="width:48px;height:48px;margin-left:-12px;display:flex;align-items:center;justify-content:center;color:var(--ink)">{ic('back')}</a><h1 style="{H}font-size:30px;line-height:35px;margin-top:2px">What this lesson stands on</h1><p style="margin:8px 0 0;font-size:16px;line-height:23px;color:var(--soft)">{LD.curl(LD.LESSON['title'])}. Every fact in it comes from one of these {LD.NUMBER[len(works)]} works, checked on {latest}.</p></header>
 <main style="position:relative;margin-top:-34px;padding:26px 24px 48px;background:var(--ground);border-radius:50% 50% 0 0 / 30px 30px 0 0">
 <ol style="margin:0;padding:0;list-style:none;border-bottom:1.5px solid var(--line)">{li}</ol>
-<h2 style="margin:28px 0 6px;font-size:20px;line-height:26px;font-weight:650">What we changed</h2><p style="margin:0;font-size:17px;line-height:25px;text-wrap:pretty">We rewrote the course by John Watrous in everyday words, with a cat and a coin in place of qubits and vectors. The numbers and the exercises are new.</p>
-<h2 style="margin:26px 0 6px;font-size:20px;line-height:26px;font-weight:650">Who made it</h2><p style="margin:0;font-size:17px;line-height:25px;text-wrap:pretty">Drafted by AI. No expert has checked it yet. You may copy, change and share it, with credit, under CC BY-SA 4.0.</p>
+<h2 style="margin:28px 0 6px;font-size:20px;line-height:26px;font-weight:650">What we changed</h2><p style="margin:0;font-size:17px;line-height:25px;text-wrap:pretty">{changed}</p>
+<h2 style="margin:26px 0 6px;font-size:20px;line-height:26px;font-weight:650">Who made it</h2><p style="margin:0;font-size:17px;line-height:25px;text-wrap:pretty">{who_made}</p>
 <div style="margin-top:18px">{btn('Report a mistake',on='report',kind='quiet',extra='width:100%;')}</div><p role="status" style="margin:12px 0 0;min-height:24px;font-size:16px;color:var(--soft)">{{{{ thanks }}}}</p>
 </main></div></div>'''
-    logic='const s = this.state, t = (i) => () => this.setState({ open: s.open === i ? -1 : i });\nreturn { '+', '.join(f"o{i}: s.open === {i}, t{i}: t({i}), on{i}: !!s.kept[{i}], off{i}: !s.kept[{i}], k{i}: () => this.setState({{ kept: {{ ...s.kept, [{i}]: !s.kept[{i}] }} }})" for i in range(6))+", report: () => this.setState({ thanks: 'This would open a short form for the step you came from.' }), thanks: s.thanks };"
+    logic='const s = this.state, t = (i) => () => this.setState({ open: s.open === i ? -1 : i });\nreturn { '+', '.join(f"o{i}: s.open === {i}, t{i}: t({i}), on{i}: !!s.kept[{i}], off{i}: !s.kept[{i}], k{i}: () => this.setState({{ kept: {{ ...s.kept, [{i}]: !s.kept[{i}] }} }})" for i in range(len(works)))+", report: () => this.setState({ thanks: 'This would open a short form for the step you came from.' }), thanks: s.thanks };"
     return page('Sources of a lesson',body,logic,state="{ open: 0, thanks: '', kept: {} }",t=t)
 # ---------------------------------------------------------------- collection
 WAIT=[('physics','The frog that floats','Magnets and matter'),('cell-biology','The salamander','How a cell divides'),('genetics','The fruit fly','Genes on a chromosome'),('astrophysics','Two pigeons','The oldest light'),('botany','The hawk moth','How flowers find a partner'),('chemistry','The snake in a ring','Rings of carbon')]

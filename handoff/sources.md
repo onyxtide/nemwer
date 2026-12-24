@@ -5,7 +5,7 @@ State on 23 December 2026. This page is for whoever looks after [`sources/`](../
 ## In short
 
 - The catalogue is finished as a first version and in use: **740 records and 9,849 papers in 21 subjects**. Every record says where its licence was read and what a lesson may do with the source.
-- **Three owners were asked for permission. One has agreed, two haven't answered yet.** 41 records wait for OpenStax, and the deepest biochemistry book waits for the second of its two authors.
+- **Three owners were asked for permission. Both co-authors of *Fundamentals of Biochemistry* have now agreed; OpenStax replied that the request is under review.** 41 records still wait for OpenStax (`ask-first` / `ai_terms: unclear`).
 - **The licence of 283 papers and books rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
 - The papers were picked by title, journal and number of citations, **not by reading them**. So read a paper before you build on it.
 - The subjects' open pull requests add 896 more records. Nearly all of them fit together. [Three don't](#three-clashes-between-open-pull-requests).
@@ -27,23 +27,23 @@ The letters and the replies are private, so they aren't in this repository. The 
 
 | Source | Owner | State | What it means for lessons |
 | --- | --- | --- | --- |
-| *Fundamentals of Biochemistry*, [`jakubowski-fundamentals-biochemistry`](../sources/records/jakubowski-fundamentals-biochemistry.yaml) | Patricia Flatt, co-author | **Agreed** on 23 December 2026, on three conditions: non-commercial, CC BY-NC-SA 4.0, and someone has checked the lesson for accuracy. AI may draft lessons and activities | Not enough on its own. Both authors worked on most chapters, so their parts can't be told apart |
-| The same book | Henry Jakubowski, co-author | **Awaited.** Asked on 23 December 2026 | The book stays `ask-first`. Don't adapt it yet |
-| 41 records with text from OpenStax: 9 current books or books built on them (`ask-first`), and 32 older copies and adaptations (`ai_terms: unclear`) | OpenStax | **Awaited.** Asked on 23 December 2026 whether AI may draft lessons from its text. The review can take eight weeks or longer. OpenStax also knows about the donations | Leave the current editions alone. Older copies only under the [four rules](../sources/README.md#older-openstax-copies), and only when nothing else covers the topic |
+| *Fundamentals of Biochemistry*, [`jakubowski-fundamentals-biochemistry`](../sources/records/jakubowski-fundamentals-biochemistry.yaml) | Patricia Flatt, co-author | **Agreed** on 23 December 2026, on three conditions: non-commercial, CC BY-NC-SA 4.0, and someone has checked the lesson for accuracy. AI may draft lessons and activities | Combined with Henry Jakubowski's agreement, the full book is now open under `adapt-nc` |
+| The same book | Henry Jakubowski, co-author | **Agreed** on 23 December 2026, on the same conditions: non-commercial use under CC BY-NC-SA 4.0, and AI drafting lessons as long as a person checks the work for accuracy | Full book is now `adapt-nc` (CC BY-NC-SA 4.0); every lesson built from it must be checked for accuracy by a human, not only an AI reader |
+| 41 records with text from OpenStax: 9 current books or books built on them (`ask-first`), and 32 older copies and adaptations (`ai_terms: unclear`) | OpenStax | **Under review.** Asked on 23 December 2026 whether AI may draft lessons from its text; OpenStax replied that the request is under review (can take eight weeks or longer). OpenStax also knows about the donations | Leave the current editions alone (`ask-first`). Older copies only under the [four rules](../sources/README.md#older-openstax-copies), and only when nothing else covers the topic |
 | *Principles of Heliophysics*, [`schrijver-principles-heliophysics`](../sources/records/schrijver-principles-heliophysics.yaml) | its authors | **Not asked yet** | It could help space science, which is thin on the Sun |
 
-Look for answers around 20 January 2027 (biochemistry) and 22 February 2027 (OpenStax), and ask again if there are none.
+Look for an answer from OpenStax around 20 January and 22 February 2027, and ask again if there is none.
 
 ### What biochemistry can use today
 
 - **For CC BY-SA lessons:** the "Understanding Biochemistry" articles and the other open sources on the [subject's page](../sources/subjects/biochemistry.md). There is no complete textbook among them.
-- **For NonCommercial lessons:** *Biochemistry: Free For All* (`ahern-biochemistry`) and two earlier books, one by each of the same authors, which are new in the catalogue: `flatt-defining-life-molecular-level` and `jakubowski-biochemistry-online`. Their own pages show the licence, so they don't depend on the open answer. Their records say what to leave out.
-- **From *Fundamentals of Biochemistry* itself:** only the nine pages labelled CC BY 4.0, and only in NonCommercial lessons (`jakubowski-fundamentals-biochemistry-open-pages`). Five pages that this record used to allow are labelled CC BY-SA 4.0. That label and a non-commercial condition can't both be met in one lesson, so those pages wait too.
-- **The accuracy check.** Patricia Flatt's agreement doesn't say who has to check. The safe reading is a person who knows biochemistry. The reviews by independent AI readers in `docs/subject-guide.md` don't replace that.
+- **For NonCommercial lessons:** the full *Fundamentals of Biochemistry* (`jakubowski-fundamentals-biochemistry`) is now open under `adapt-nc` (CC BY-NC-SA 4.0), alongside *Biochemistry: Free For All* (`ahern-biochemistry`) and the two earlier books, one by each of the same authors (`flatt-defining-life-molecular-level` and `jakubowski-biochemistry-online`). Check the origin and licence of figures drawn from other sources; the earlier books' records say what to leave out.
+- **Legacy record:** `jakubowski-fundamentals-biochemistry-open-pages` (which originally covered the nine pages labelled CC BY 4.0) is kept under `adapt-nc` so existing links never break; prefer `jakubowski-fundamentals-biochemistry` for new work.
+- **The accuracy check.** Both authors' agreement requires a person to check every lesson built from *Fundamentals of Biochemistry* for accuracy. The safe reading is a person who knows biochemistry. The reviews by independent AI readers in `docs/subject-guide.md` don't replace that.
 
 ### Money
 
-Nemwer will have no adverts and no paid plans, only voluntary donations through Ko-fi and PayPal. 71 records are NonCommercial and stay usable only while a donation unlocks nothing, every lesson is free for everyone, and the donation button sits outside the lessons. The reasons are in [`sources/README.md`](../sources/README.md#four-kinds-of-source). Ask the owners again before that ever changes.
+Nemwer will have no adverts and no paid plans, only voluntary donations through Ko-fi and PayPal. 72 records are NonCommercial and stay usable only while a donation unlocks nothing, every lesson is free for everyone, and the donation button sits outside the lessons. The reasons are in [`sources/README.md`](../sources/README.md#four-kinds-of-source). Ask the owners again before that ever changes.
 
 ## What came with this page
 
@@ -108,9 +108,8 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 ## Next steps, in order
 
 1. Settle the three clashes above, then merge the subjects' pull requests as they become ready. After that, run `python3 sources/build.py` once.
-2. Ask Henry Jakubowski for the same agreement, with four points: non-commercial lessons under CC BY-NC-SA 4.0, AI drafting with an accuracy check, which figures come from elsewhere, and the voluntary donations, which the first letter didn't mention. The project owner sends all letters personally.
-3. Find a person who can check biochemistry lessons for accuracy, before the first one from these books is published.
-4. Read the licences of the 14 manuscripts and the 2 unclear papers at their publishers. Then do the rest subject by subject, always before a lesson adapts the paper.
-5. When OpenStax answers, update its 41 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
-7. Ask the authors of *Principles of Heliophysics*.
-8. An idea for the tools: let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.
+2. Find a person who can check biochemistry lessons for accuracy, before the first one from *Fundamentals of Biochemistry* (or Flatt's earlier book) is published.
+3. Read the licences of the 14 manuscripts and the 2 unclear papers at their publishers. Then do the rest subject by subject, always before a lesson adapts the paper.
+4. When OpenStax answers, update its 41 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
+5. Ask the authors of *Principles of Heliophysics*.
+6. An idea for the tools: let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.
