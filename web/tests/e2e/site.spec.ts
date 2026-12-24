@@ -126,12 +126,46 @@ test('small pages render real content and 404 search works', async ({ page, open
   await page.goto('/privacy', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy');
   await expect(page.getByText('Nothing you learn leaves your device.')).toBeVisible();
+  const contact = page.getByRole('link', { name: 'contact@mariokade.com' });
+  await expect(contact).toBeVisible();
+  await expect(contact).toHaveAttribute('href', 'mailto:contact@mariokade.com');
+  await expect(page.locator('footer').getByRole('link', { name: 'Support Nemwer' })).toHaveAttribute('href', '/support');
 
   expect((await page.request.get('/does-not-exist')).status()).toBe(404);
   await open('/does-not-exist');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('There is nothing at this address');
   await page.locator('#lost-search').fill('quantum');
   await expect(page.getByText(/result/)).toBeVisible();
+});
+
+test('support page shows plain donation links and interactive gift slider', async ({ page }) => {
+  await page.goto('/support', { waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nemwer is free. Help it stay that way.');
+
+  const kofi = page.getByRole('link', { name: /Give on Ko-fi/ });
+  await expect(kofi).toBeVisible();
+  await expect(kofi).toHaveAttribute('href', 'https://ko-fi.com/mariokade');
+  await expect(kofi).toHaveAttribute('target', '_blank');
+  await expect(kofi).toHaveAttribute('rel', 'noopener');
+
+  const paypal = page.getByRole('link', { name: /Give with PayPal/ });
+  await expect(paypal).toBeVisible();
+  await expect(paypal).toHaveAttribute('href', 'https://www.paypal.com/donate/?hosted_button_id=WET87U6YLULZG');
+  await expect(paypal).toHaveAttribute('target', '_blank');
+  await expect(paypal).toHaveAttribute('rel', 'noopener');
+
+  // Never embed Ko-fi scripts or PayPal tracking pixels
+  await expect(page.locator('script[src*="ko-fi"], img[src*="paypal"]')).toHaveCount(0);
+
+  // Interactive gift slider updates dollar label and lesson estimate
+  await expect(page.getByText('Try it: a gift of 5 US dollars')).toBeVisible();
+  await expect(page.getByText('16,700 lessons')).toBeVisible();
+  await page.locator('#support-gift').fill('1');
+  await expect(page.getByText('Try it: a gift of 1 US dollar')).toBeVisible();
+  await expect(page.getByText('3,300 lessons')).toBeVisible();
+  await page.locator('#support-gift').fill('10');
+  await expect(page.getByText('Try it: a gift of 10 US dollars')).toBeVisible();
+  await expect(page.getByText('33,300 lessons')).toBeVisible();
 });
 
 test('3D box viewer loads cleanly under the page security policy', async ({ page }) => {
@@ -168,6 +202,7 @@ const AUDIT_PATHS = [
   '/sources',
   '/licences',
   '/privacy',
+  '/support',
 ];
 
 test.describe('axe-core accessibility audit', () => {
