@@ -1,4 +1,5 @@
 /** What somebody has put together so far, and what the marking says about it. The marking itself is shared with the checks. */
+import { otherReplies, replies } from '../../../tools/player/replies.js';
 import { mark } from '../../../tools/runtime/mark.js';
 import { evaluate, names, parse } from '../../../tools/runtime/expr.js';
 import type { Blocks, Exercise, Sort, Way } from './content';
@@ -17,8 +18,10 @@ export interface Result {
   missing?: boolean;
   /** Which parts of the answer are right. */
   parts?: boolean[];
-  /** What to read about the whole answer. */
+  /** What to read about the answer. When it is about one part of several, the name of that part comes first. */
   say: Blocks[];
+  /** After the right answer: why the others are wrong. */
+  others: Blocks[];
   /** What to read next to each item, in the order of the lesson. */
   items: Blocks[];
   /** Other ideas that a wrong answer belongs to. */
@@ -121,10 +124,12 @@ export function answerOf(exercise: Exercise, draft: Draft): unknown {
 }
 
 export function check(exercise: Exercise, draft: Draft): Result {
-  const { right, say, parts, missing, mixes_up } = mark(exercise, answerOf(exercise, draft));
-  const texts: Blocks[] = say.filter(Boolean);
+  const answer = answerOf(exercise, draft);
+  const found = mark(exercise, answer);
+  const { right, parts, missing, mixes_up } = found;
+  const texts: Blocks[] = replies(exercise, answer, found);
   const each = exercise.type === 'predict' || exercise.type === 'sort';
-  return { right, missing, parts, say: each ? [] : texts, items: each ? texts : [], mixes: mixes_up };
+  return { right, missing, parts, say: each ? [] : texts, items: each ? texts : [], others: right ? otherReplies(exercise, answer) : [], mixes: mixes_up };
 }
 
 /** After "Not quite" the pieces that are right stay, and the others go back. */

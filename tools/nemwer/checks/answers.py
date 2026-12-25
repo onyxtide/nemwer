@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import itertools
+import math
 import re
 from collections.abc import Iterator
 
@@ -133,10 +134,25 @@ def _number(file: File, exercise: schema.Number, here: tuple) -> Iterator[Proble
     else:
         yield from _check_number(file, exercise, here)
     for n, slip in enumerate(exercise.wrong):
-        if marking.number_is_right(exercise, slip.answer):
+        limits = [value for value in (slip.answer, slip.above, slip.below) if value is not None]
+        if len(limits) != 1:
+            message = "Say which answers this is a reply to: one number with `answer`, or all of them `above` or `below` a limit."
+            yield file.problem((*here, "wrong", n), "answer/no-reply", message)
+        elif slip.answer is not None and marking.number_is_right(exercise, slip.answer):
             message = f"{slip.answer:g} is listed as a mistake, but the tolerance accepts it as right."
             yield file.problem((*here, "wrong", n), "answer/wrong-is-right", message)
-    yield from _twice(file, [(repr(slip.answer), (*here, "wrong", n)) for n, slip in enumerate(exercise.wrong)], "mistakes")
+        elif (slip.above is not None and slip.above < exercise.answer) or (slip.below is not None and slip.below > exercise.answer):
+            message = f"The right answer, {exercise.answer:g}, lies in this range as well. Move the limit to the other side of it."
+            yield file.problem((*here, "wrong", n), "answer/wrong-is-right", message)
+    exact = [(repr(slip.answer), (*here, "wrong", n)) for n, slip in enumerate(exercise.wrong) if slip.answer is not None]
+    yield from _twice(file, exact, "mistakes")
+    yield from _enough_slips(file, exercise, here)
+
+
+def _enough_slips(file: File, exercise: schema.Number | schema.FormulaExercise, here: tuple) -> Iterator[Problem]:
+    if len(exercise.wrong) < 2:
+        message = "Think of two slips that people really make, and answer each under `wrong`. `otherwise` is only for the ones nobody expects."
+        yield file.problem((*here, "wrong") if exercise.wrong else here, "answer/no-reply", message)
 
 
 def _check_number(file: File, exercise: schema.Number, here: tuple) -> Iterator[Problem]:
@@ -209,6 +225,7 @@ def _formula(file: File, exercise: schema.FormulaExercise, here: tuple) -> Itera
         if same:
             message = f"{slip.answer} is listed as a mistake, but it equals the right answer."
             yield file.problem((*here, "wrong", n), "answer/wrong-is-right", message)
+    yield from _enough_slips(file, exercise, here)
 
 
 def _only_known(tree: tuple, known: set[str], names=expr.names) -> None:
@@ -243,15 +260,36 @@ def _fill(file: File, exercise: schema.Fill, here: tuple) -> Iterator[Problem]:
     yield from _twice(file, words, "tiles")
     if not exercise.extra and len(set(gaps)) < 3:
         yield file.problem(here, "answer/no-choice", "Add one or two wrong tiles under `extra`, so there is something to decide.")
+    tiles = [*gaps, *exercise.extra]
     for n, slip in enumerate(exercise.wrong):
-        if slip.tile not in [*gaps, *exercise.extra]:
-            message = f"“{slip.tile}” is not one of the tiles.{closest(slip.tile, [*gaps, *exercise.extra])}"
-            yield file.problem((*here, "wrong", n), "answer/unknown-tile", message)
+        if not slip.tile and not slip.gap:
+            message = "Say which words this is a reply to, with a `tile`, a `gap` or both."
+            yield file.problem((*here, "wrong", n), "answer/no-reply", message)
+        for word, known, what in ((slip.tile, tiles, "one of the tiles"), (slip.gap, gaps, "a word in double brackets")):
+            if word and word not in known:
+                message = f"“{word}” is not {what}.{closest(word, known)}"
+                yield file.problem((*here, "wrong", n), "answer/unknown-tile", message)
+    for gap in dict.fromkeys(gaps):
+        silent = [tile for tile in dict.fromkeys(tiles) if tile != gap and not _answers(exercise, gap, tile)]
+        if silent:
+            message = (
+                f"Nobody hears why “{silent[0]}” is wrong in the gap for “{gap}”. Add a reply under `wrong` with this `tile`, "
+                f"or one with `gap: {gap}` for every word that has none of its own."
+            )
+            yield file.problem((*here, "wrong") if exercise.wrong else here, "answer/no-reply", message)
+
+
+def _answers(exercise: schema.Fill, gap: str, tile: str) -> bool:
+    return any(slip.tile in (None, tile) and slip.gap in (None, gap) for slip in exercise.wrong if slip.tile or slip.gap)
 
 
 def _order(file: File, exercise: schema.Order, here: tuple) -> Iterator[Problem]:
     items = [item if isinstance(item, schema.OrderItem) else schema.OrderItem(text=item) for item in exercise.items]
     yield from _twice(file, [(item.text, (*here, "items", n)) for n, item in enumerate(items)], "items")
+    for n, item in enumerate(items[1:], 1):
+        if not item.say:
+            message = "Add a `say`: why does this come after the one before it? Learners read it when they put the two the wrong way round."
+            yield file.problem((*here, "items", n), "answer/no-reply", message)
     values = [item.value for item in items]
     if not any(values):
         return
@@ -286,6 +324,9 @@ def _label(file: File, exercise: schema.Label, here: tuple) -> Iterator[Problem]
         if re.search(rf"\b{re.escape(place.name)}\b", place.find, re.IGNORECASE):
             message = f"“find” says the name “{place.name}”. Describe where the place is instead, for somebody who can't see the drawing."
             yield file.problem((*here, "places", n, "find"), "answer/given-away", message)
+        if not place.say:
+            message = "Add a `say` for a learner who gave this place another name: what is there to notice, without saying its name?"
+            yield file.problem((*here, "places", n), "answer/no-reply", message)
 
 
 def _spot(file: File, exercise: schema.Spot, here: tuple) -> Iterator[Problem]:
@@ -351,6 +392,39 @@ def _explore(file: File, exercise: schema.Explore, here: tuple) -> Iterator[Prob
     if share > 0.25:
         message = f"{share:.0%} of all positions meet the goal, so guessing works. Make it more exact."
         yield file.problem((*here, "goal"), "answer/goal-loose", message, WARNING)
+    yield from _replies_while_moving(file, exercise, here, known)
+
+
+def _replies_while_moving(file: File, exercise: schema.Explore, here: tuple, known: set[str]) -> Iterator[Problem]:
+    """Wherever the controls stand, a learner who checks too early reads something that fits this place."""
+    if len(exercise.wrong) < 2:
+        message = "Reply to at least two wrong places under `wrong`, each with a condition such as `when: reach < 5`: too little and too much, for example."
+        yield file.problem((*here, "wrong") if exercise.wrong else here, "answer/no-reply", message)
+        return
+    trees = [expr.parse(slip.when) for slip in exercise.wrong]
+    for n, tree in enumerate(trees):
+        _only_defined(tree, known)
+        if tree[0] not in expr.COMPARISONS:
+            message = f"“{exercise.wrong[n].when}” is not a condition. Compare two sides, such as reach < 5."
+            yield file.problem((*here, "wrong", n), "answer/goal", message)
+            return
+    used = set()
+    silent = None
+    for spot in _spots(exercise):
+        if marking.is_right(exercise, spot):
+            continue
+        values = marking.explore_values(exercise, spot)
+        hit = next((n for n, tree in enumerate(trees) if expr.evaluate(tree, values) is True), None)
+        used.add(hit)
+        if hit is None and silent is None:
+            silent = ", ".join(f"{name} = {value:g}" for name, value in spot.items())
+    if silent:
+        message = f"Nobody hears why {silent} is wrong. Widen a condition under `wrong`, or add one."
+        yield file.problem((*here, "wrong"), "answer/no-reply", message)
+    for n, slip in enumerate(exercise.wrong):
+        if n not in used:
+            message = f"No learner ever reads the reply for “{slip.when}”: an earlier one always comes first, or it never happens."
+            yield file.problem((*here, "wrong", n), "answer/unused-reply", message)
 
 
 def _only_defined(tree: tuple, known: set[str]) -> None:
@@ -367,18 +441,18 @@ def _reaches(control: schema.Control, value: float) -> bool:
     return abs(steps - round(steps)) < 1e-6
 
 
-def _share_that_works(exercise: schema.Explore) -> float:
+def _spots(exercise: schema.Explore) -> Iterator[dict[str, float]]:
+    """Where the controls can stand: every place, or many of them when there are too many."""
     positions = [marking.settings(control) for control in exercise.controls]
-    total = 1
-    for places in positions:
-        total *= len(places)
-    every = max(1, total // _POSITIONS)
+    every = max(1, math.prod(len(places) for places in positions) // _POSITIONS)
     names = [control.id for control in exercise.controls]
-    tried = met = 0
     for spot in itertools.islice(itertools.product(*positions), 0, None, every):
-        tried += 1
-        met += marking.is_right(exercise, dict(zip(names, spot, strict=True)))
-    return met / tried
+        yield dict(zip(names, spot, strict=True))
+
+
+def _share_that_works(exercise: schema.Explore) -> float:
+    met = [marking.is_right(exercise, spot) for spot in _spots(exercise)]
+    return sum(met) / len(met)
 
 
 def check_plot(file: File, plot: schema.Plot, where: tuple, known: set[str] = frozenset()) -> Iterator[Problem]:

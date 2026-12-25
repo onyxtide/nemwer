@@ -154,7 +154,7 @@ CLOCK = {
     "goal": "abs(d - 45) < 1",
     "solution": {"t": 3},
     "right": "Three seconds.",
-    "otherwise": "Watch the distance.",
+    "wrong": [{"when": "t < 3", "say": "Not long enough."}, {"when": "t > 3", "say": "Too long."}],
 }
 
 
@@ -194,6 +194,11 @@ def test_a_graph_in_percent_is_described_as_it_is_drawn(small):
     small.step("look-down")["visual"] = {**CLOCK["graph"], "type": "graph", "y": chance, "curves": [{"label": "Stone", "y": "x/10"}], "points": points}
     page = sheet(repo(small), REF, "questions")
     assert "Chance from 0% to 100%." in page and "Points: (1, 50%)." in page
+
+
+@pytest.mark.parametrize(("value", "drawn"), [(3.75e-33, "0%"), (0.00754, "0.8%"), (0.8213, "82.1%"), (1, "100%")])
+def test_a_percentage_in_a_sheet_is_the_one_a_learner_sees(value, drawn):
+    assert reviews._amount(value, "percent") == drawn
 
 
 def test_the_question_sheet_shows_the_words_under_a_picture(small):
@@ -510,7 +515,7 @@ def test_a_lesson_starts_with_everything_still_to_do(small):
 
 def test_a_full_review_makes_a_lesson_ready(small):
     review_everything(small)
-    assert [str(p) for p in check_lesson(repo(small), REF)] == []
+    assert [str(p) for p in check_lesson(repo(small), REF) if p.level != "warning"] == []
     assert state(repo(small), REF) == "ready"
 
 
@@ -598,11 +603,11 @@ def test_seals_stay_the_same(small):
     full = repo(small)
     lesson = full.lesson(REF).model
     assert {kind: seal(seals(full, REF, lesson, kind)) for kind in KINDS} == {
-        "questions": "179c7ab5a227",
+        "questions": "2e8bcd9b941c",
         "sources": "05a88f068cff",
-        "reading": "e3699e4d1ed8",
+        "reading": "78e7ac656a65",
     }
-    assert lesson_seal(full, REF) == "136f3284e557"
+    assert lesson_seal(full, REF) == "d6cb6859f9dd"
 
 
 def test_only_the_changed_exercise_is_asked_again(small):

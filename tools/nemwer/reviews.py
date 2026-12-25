@@ -167,7 +167,12 @@ def _place(lesson: schema.Lesson, text: schema.Found) -> str:
     if text.field in names:
         return f"`{step.id}`, {names[text.field]} “{ask}”"
     owner = text.owner
-    about = next((value for name in ("text", "find", "tile", "answer") if (value := getattr(owner, name, None)) is not None), None)
+    about = next((value for name in ("text", "find", "tile", "answer", "when") if (value := getattr(owner, name, None)) is not None), None)
+    limits = [f"{name} {value:g}" for name in ("above", "below") if (value := getattr(owner, name, None)) is not None]
+    if text.field == "say" and limits:
+        return f"`{step.id}`, about answers {limits[0]} in “{ask}”"
+    if text.field == "say" and (gap := getattr(owner, "gap", None)):
+        about = f"{about or 'another word'}” in the gap for “{gap}"
     if text.field != "say" or about is None:
         return f"`{step.id}`, in “{ask}”"
     return f"`{step.id}`, about “{about if isinstance(about, float) else _plain(about)}” in “{ask}”"
@@ -539,7 +544,7 @@ def _read_off(plot: schema.Plot, curve: schema.Curve) -> str:
 def _amount(value: float | None, shown_as: str) -> str:
     if value is None:
         return "nothing"
-    return f"{100 * value:.3g}%" if shown_as == "percent" else f"{value:.4g}"
+    return f"{round(100 * value, 1):g}%" if shown_as == "percent" else f"{value:.4g}"
 
 
 def _mixed(count: int, by: str, never_sorted: bool = False) -> list[int]:
@@ -806,7 +811,9 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         "- Is every sentence true, and still true for somebody who knows more?\n"
         "- Can the learner follow it with what came before? Is each new word explained?\n"
         f"{analogy}"
-        "- Is there only one good answer to the exercise? Does the feedback explain why, for each likely slip?\n"
+        "- Is there only one good answer to the exercise?\n"
+        "- Read each reply as somebody who gave exactly this wrong answer. Does it meet the idea behind it, explain why it "
+        "doesn't fit, and lead on without giving the answer away? Is it kind?\n"
         "- Is anything medical, legal or financial advice, a dose, or an instruction for an experiment or an operation?\n"
         "- Could it exclude or hurt somebody? Does it work without seeing the picture or its colours?\n"
         "- Is it worth the learner's time, or is it filler?",
@@ -816,9 +823,12 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository. "
         "You see a 3D model as a still picture, and what moves in it only in words. Learners see that picture too, until they "
         "open the model.",
-        "Learners see only the reply to their own answer. They can try again or go on, so a reply is no place for something new "
-        "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item. In `explore`, the numbers "
-        "and the graph follow the control at once, percentages to one decimal place. The reply comes after a tap on “Check”.",
+        "Learners see the reply to their own answer, with the option, word or number that it is about. They can try again or go "
+        "on, so a reply is no place for something new that a later step needs. After `predict` and `sort`, everybody sees the "
+        "reply to each item. In an `order`, the `say` of an item appears when it stands before the one that belongs right in "
+        "front of it. In a `fill`, the reply for a word in one gap comes before the one for the word, and that before the one "
+        "for the gap. In `explore`, the numbers and the graph follow the control at once, percentages to one decimal place. "
+        "The reply comes after a tap on “Check”, and it is the first one whose `when` is true.",
         f"{trains}, always one of the ideas above. `mixes_up` names the idea that a wrong answer really belongs to. The profile "
         "of a learner counts by these names. Say so when another one fits better. When none fits well, the nearest one is fine.",
         *_signs(lesson),

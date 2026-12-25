@@ -68,6 +68,6 @@ def test_marking(javascript, n):
     found = javascript["marking"][n]
     assert found["right"] is case["right"]
     assert found["say"] == case["say"]
-    for name in ("parts", "missing", "mixes_up"):
+    for name in ("parts", "missing", "mixes_up", "at", "test"):
         if name in case:
-            assert found[name] == case[name]
+            assert found.get(name) == case[name]

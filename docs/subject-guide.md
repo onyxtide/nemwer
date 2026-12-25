@@ -52,11 +52,13 @@ Go unit by unit, with one pull request for each. The lessons of a unit can be wr
 - **Each step holds one idea**, and at least every third step asks for something.
 - **It starts from everyday life.** Compare new ideas with kitchens, queues, bicycles or the weather, in a way that works anywhere in the world. Always say where the comparison stops working.
 - **It is as deep as its level.** Foundations need no training. Advanced and expert lessons have real derivations, real data and open questions, in the same friendly voice.
-- **It uses 3D and characters where they help** somebody to see or remember, like the cat for Schrödinger. Look for a model with `nemwer find` before you make one.
-- **It varies.** Take three to five types of exercise, each because it fits. The last step can be a harder challenge.
-- **It helps before it tells.** Hints lead towards the answer without giving it away, and each wrong answer gets a reply of its own. When a learner takes one idea for another, name that idea with [`mixes_up`](exercises.md#what-makes-an-exercise-good), so that the app can bring back both.
+- **It can be touched.** For each idea, first look for something that a learner can move, try out or turn: an `explore`, a 3D model, a puzzle. Take a drawing, a graph or a photo when that isn't possible or would take too long, or when a still picture explains it better. The checks remind you when nothing in a lesson moves.
+- **It uses characters where they help** somebody to see or remember, like the cat for Schrödinger. Look for a model with `nemwer find` before you make one.
+- **It varies.** Spread the [types of exercise](exercises.md) evenly, so that nobody can guess what comes next. The last step can be a harder challenge.
+- **It explains every wrong answer.** Each one gets [a reply of its own](exercises.md#replies-to-wrong-answers), which starts from the idea behind it, says why it doesn't fit, and leads on. This is where most people read theory, so put it there. When a learner takes one idea for another, name that idea with [`mixes_up`](exercises.md#hints-and-mix-ups), so that the app can bring back both.
 - **It works for everybody.** Describe every picture, never rely on colour, and explain each new word.
-- **It respects the learner.** Speak to "you" in short sentences and British spelling. Leave out praise, pressure and words like "simply". Points and rewards come from the app.
+- **It helps before it tells.** Hints lead towards the answer without giving it away.
+- **It respects the learner.** Speak to "you" in short sentences and British spelling. Leave out empty praise, pressure and words like "simply". Points and rewards come from the app.
 
 ## What stays out
 

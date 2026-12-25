@@ -33,7 +33,7 @@ def preview(repo: Repo, ref: str) -> str:
         "style": (PLAYER / "player.css").read_text(encoding="utf-8"),
         "data": data.replace("</", "<\\/"),
         "viewer": _viewer() if has_model else "",
-        "script": _script("runtime/expr.js", "runtime/mark.js", "player/graph.js", "player/solid.js", "player/player.js"),
+        "script": _script("runtime/expr.js", "runtime/mark.js", "player/graph.js", "player/replies.js", "player/solid.js", "player/player.js"),
     }
     page = (PLAYER / "page.html").read_text(encoding="utf-8")
     return re.sub(r"\{\{(\w+)\}\}", lambda found: parts[found[1]], page)

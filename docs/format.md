@@ -171,7 +171,7 @@ The level of a lesson is that of its hardest concept. The checks follow `needs` 
 | `unsettled` | `true` when the step is about an open question. Only such a step can cite a preprint |
 | `uncited` | why a step needs no source. Each step has a citation or this |
 
-A lesson needs at least four exercises of three types besides the challenge, and at least one for each concept it teaches. A lesson at the levels foundations and core needs an analogy.
+A lesson needs at least four exercises of three types besides the challenge, and at least one for each concept it teaches. [How to spread the types](exercises.md) has its own rules, which the checks count: at most a quarter of one type, never the same twice in a row, and five types with a word puzzle from eight exercises on. A lesson at the levels foundations and core needs an analogy.
 
 ### An analogy
 

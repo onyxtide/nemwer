@@ -83,7 +83,7 @@ describe('the answer to an exercise', () => {
     ['predict', make({ type: 'predict', change: say('Hotter.'), items: [{ text: say('Speed'), goes: 'up', say: say('1') }, { text: say('Mass'), goes: 'same', say: say('2') }] }), 'Speed goes up, Mass stays the same'],
     ['number', make({ type: 'number', answer: 9.81, unit: 'm/s²', tolerance: 0 }), '9.81 m/s²'],
     ['fill', make({ type: 'fill', text: [{ type: 'paragraph', content: [{ type: 'text', text: 'The ' }, { type: 'gap', index: 1 }, { type: 'text', text: ' eats the ' }, { type: 'gap', index: 0 }, { type: 'text', text: '.' }] }], gaps: ['mouse', 'cat'], tiles: [], right: say('Always.') }), 'The cat eats the mouse. Always.'],
-    ['order', make({ type: 'order', items: [say('First'), say('Second')] }), 'First, Second'],
+    ['order', make({ type: 'order', items: [{ text: say('First') }, { text: say('Second'), say: say('Why.') }] }), 'First, Second'],
     ['sort', make({ type: 'sort', groups: [{ name: 'Fish', items: [{ key: 'a', text: say('Shark') }, { key: 'b', text: say('Eel') }] }, { name: 'Other', items: [{ key: 'c', text: say('Whale') }] }] }), 'Fish: Shark, Eel, Other: Whale'],
     ['label', make({ type: 'label', figure: { alt: '' }, places: [{ part: 'a', name: 'Root', find: 'below the ground' }] }), 'Root: below the ground'],
     ['spot a line', make({ type: 'spot', lines: [{ text: say('Fine'), correct: false, say: say('x') }, { text: say('Wrong sign'), correct: true, say: say('It is minus.') }] }), 'Wrong sign. It is minus.'],

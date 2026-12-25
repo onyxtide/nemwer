@@ -1,6 +1,12 @@
 # The ten exercises
 
-A normal lesson uses three to five of these types, each where it fits. "The cat in the box" uses nine on purpose, to show them.
+Spread them. In every lesson and every checkpoint:
+
+- No type fills more than a quarter of the exercises. Two of a type are always fine, so eight exercises have at most two `choice`, and twelve at most three.
+- The same type never comes twice in a row.
+- With eight exercises or more there are at least five types, and at least one puzzle with words: `fill`, `order` or `label`.
+
+A learner who doesn't know what comes next stays awake, and an idea that was sorted, moved and put into a sentence stays longer than one that was picked from a list three times. The checks count this for you. `choice` is the easiest to write, so ask of each one whether it could be a puzzle: a list of true and false statements is a `sort`, a chain of causes is an `order`, a definition is a `fill`, and a wrong piece of reasoning is a `spot`.
 
 | Type | Use it when the learner should | Avoid it when |
 | --- | --- | --- |
@@ -20,11 +26,38 @@ There is an eleventh screen in the app, `recall`. You don't write it as an exerc
 ## What makes an exercise good
 
 - **It asks for thinking, not for remembering the sentence above it.** Use a new case, a new number or a new picture.
-- **Every wrong answer teaches something.** Collect the slips that people really make, and tell each one what went wrong. "Wrong, try again" is never enough.
-- **Each `say`, `right` and `otherwise` gives a reason.** After the answer the learner knows why, also when they guessed. Everybody sees only the reply to their own answer, so nothing that a later step needs may stand only there.
+- **Every wrong answer gets [its own reply](#replies-to-wrong-answers).** "Wrong, try again" is never enough.
+- **Each `say`, `right` and `otherwise` gives a reason.** After the answer the learner knows why, also when they guessed. The reply to a wrong answer is read only by those who gave it, so nothing that a later step needs may stand only there.
 - **It is fair.** The steps before it, or the lessons before this one, contain everything it needs.
 - **It works without seeing, hearing or dragging.** Describe drawings and graphs in `alt`, and places in `find`. Never ask about a colour alone. Write "choose" and "put in order", not "tap", "click" or "drag".
 - **It has a second road to its answer.** `check` reaches the answer again in another way, and the checks compare the two.
+
+### Replies to wrong answers
+
+A wrong answer is the moment when somebody wants to know why. Few people read a page of theory, and nearly everybody reads two sentences about their own answer, so this is where much of the theory of a lesson belongs. Write each reply in this order:
+
+1. **Start from their idea.** Say what is right or understandable about it: "I see why, it works like that for a ball." "Half of this is true." "Good thinking, and it would fit if the two were alike."
+2. **Turn.** Say what doesn't fit, with the reason: a fact, a number, or what would follow if the answer were right.
+3. **Lead on.** End with another way to look at it, a small case to try or a question: "Try to think of it as…" "What would happen with only one of them?" Don't give the answer away, because the learner tries again.
+
+Two or three short sentences are enough. Vary the first words, so that it never sounds like a machine, and never scold or make fun. When you can't think of anything understandable about an option, nobody will choose it, and a better one is missing.
+
+Each type has a place for these replies, and the checks make sure that no wrong answer goes without one:
+
+| Type | What each reply is about | Where you write it |
+| --- | --- | --- |
+| `choice`, `spot` | the option, line or place that was chosen | its `say` |
+| `predict`, `sort` | the item that went the wrong way or into the wrong group | its `say` |
+| `number` | a slip and its result, or all numbers `above` or `below` a limit | `wrong`, at least two, and `otherwise` |
+| `formula` | a slip and its formula. The app also tries out any other wrong formula and shows a place where it fails | `wrong`, at least two, and `otherwise` |
+| `fill` | the wrong word, the gap it is in, or both together | `wrong` |
+| `order` | two neighbours that are the wrong way round | `say` of the later one |
+| `label` | the place that got another name | its `say` |
+| `explore` | where the controls stand | `wrong`, each with a condition |
+
+After the right answer, `choice`, `spot`, `number` and `formula` offer "Why not the others?", so that somebody who was right at once can read these replies too.
+
+### Hints and mix-ups
 
 `ask` is the task, and `hints` holds one or two hints. Every exercise has both. The first hint points somebody in the right direction, and the second leads closer without giving the answer.
 
@@ -47,10 +80,10 @@ exercise:
       say: Yes. It is about 0.67, and three fifths is only 0.6.
     - text: $\frac{3}{5}$
       check: 3/5 > 2/3
-      say: Three fifths is 0.6. One of the others is a little more.
+      say: You may have looked for the largest numbers, and 3 and 5 are. A fraction is about how they compare. As a decimal this one is 0.6. Is one of the others more?
     - text: $\frac{1}{2}$
       check: 1/2 > 3/5
-      say: One half is 0.5, the smallest of the three.
+      say: It is true that halves are bigger pieces than thirds and fifths. But here you get only one of them, and more pieces of the others.
 ```
 
 ## predict
@@ -80,7 +113,9 @@ exercise:
 
 ## number
 
-The learner types a number. `given` holds the values with their units, `check` works the answer out from them, and the units must fit. `tolerance` is a number in the unit of the answer, or a percentage. A number listed under `wrong` has the same room around it, in proportion to its size. When a source simply states the number, write `from: <evidence id>` in place of `given` and `check`.
+The learner types a number. `given` holds the values with their units, `check` works the answer out from them, and the units must fit. `tolerance` is a number in the unit of the answer, or a percentage.
+
+Under `wrong`, list at least two slips that people really make, each with the number it leads to. A number there has the same room around it, in proportion to its size. An entry can also hold for all numbers `above` or `below` a limit: a reply such as "more than the whole jug" fits all of them. The exact numbers come first, then the limits in your order, and `otherwise` is for what is left. When a source simply states the number, write `from: <evidence id>` in place of `given` and `check`.
 
 ```yaml
 exercise:
@@ -94,9 +129,11 @@ exercise:
   right: 900 g is fifty times 18 g, so there are 50 moles.
   wrong:
     - answer: 0.02
-      say: That is 18 divided by 900. Ask how many times 18 g fits into 900 g.
+      say: The right two numbers, but the other way round. You divided 18 by 900. Ask instead how many times 18 g fits into 900 g.
     - answer: 16200
-      say: That is 900 times 18. Heavier moles would then give more of them, so it can't be right.
+      say: You multiplied, and that would mean the heavier a mole is, the more moles fit into the jug. Can that be?
+    - below: 1
+      say: Compare the two weights. The jug holds far more than the 18 g of a single mole, so there must be more than one.
   otherwise: Find out how many times 18 g fits into 900 g.
   hints:
     - How many moles would 36 g be?
@@ -117,9 +154,9 @@ exercise:
   right: Each factor takes a turn. One is derived while the other waits, and the two results are added.
   wrong:
     - answer: 2*x*cos(x)
-      say: You derived both factors and multiplied them. In a product, only one factor is derived at a time.
+      say: Both derivatives are right, and for a sum you would be done. In a product only one factor changes at a time, while the other waits.
     - answer: 2*x*sin(x) - x^2*cos(x)
-      say: Almost. The derivative of the sine is the cosine, without a minus.
+      say: Nearly there, the product rule is right. The minus belongs to the derivative of the cosine. What does the sine turn into?
   otherwise: Use the product rule. Derive the first factor and keep the second, then the other way round.
   hints:
     - It is a product of two functions.
@@ -130,7 +167,9 @@ Learners can use `+ - * / ^`, brackets, `sqrt`, `cbrt`, `exp`, `ln`, `log10`, `l
 
 ## fill
 
-The words in double brackets become gaps, and also the tiles to fill them with. Add tempting tiles under `extra`, and say what is wrong with them under `wrong`.
+The words in double brackets become gaps, and also the tiles to fill them with. Add tempting tiles under `extra`.
+
+Every wrong word in every gap needs a reply under `wrong`. With `tile` alone it holds for this word wherever it is wrong, with `gap` alone for every other word in this gap, and with both only for this word in this gap. The closest one is shown. One entry for each gap and one for each extra tile are usually enough.
 
 ```yaml
 exercise:
@@ -145,15 +184,22 @@ exercise:
   right: The sugar feeds the plant, and we breathe the oxygen that is left over.
   wrong:
     - tile: nitrogen
-      say: Most of the air is nitrogen, but photosynthesis doesn't use it.
+      say: Good thinking, most of the air is nitrogen. But photosynthesis passes it by and uses a much rarer gas.
     - tile: soil
-      say: People believed this for centuries. The bulk of a plant comes from air and water.
-  otherwise: Think of what a plant needs from the air, and what it gives back to us.
+      say: People believed this for centuries, until somebody weighed the pot. The bulk of a plant comes from air and water.
+    - gap: carbon dioxide
+      say: This gap is for something that goes into the leaf. Which gas do we breathe out, so that a plant can have it?
+    - gap: sugar
+      say: This one stays in the plant. It is what the plant lives on, so look for something that you could eat.
+    - gap: oxygen
+      say: This one leaves the leaf. Without plants, we would run out of it.
 ```
 
 ## order
 
 Write the items in the right order. The app mixes them. `ends` names both ends of the scale, and `value` lets the checks compare sizes. Leave `value` out for a process.
+
+Every item but the first needs a `say` with the reason why it comes after the one before it. Learners read it when they have these two the wrong way round, so let it work without the rest.
 
 ```yaml
 exercise:
@@ -164,11 +210,16 @@ exercise:
   ends: {first: Smallest, last: Largest}
   items:
     - {text: A water molecule, value: 3*10^(-10)}
-    - {text: A flu virus, value: 10^(-7)}
-    - {text: A red blood cell, value: 8*10^(-6)}
-    - {text: A grain of sand, value: 5*10^(-4)}
+    - text: A flu virus
+      value: 10^(-7)
+      say: A virus is tiny, but it is still a thing with parts, and those are built from molecules. So a molecule has to be smaller.
+    - text: A red blood cell
+      value: 8*10^(-6)
+      say: Think of how a virus makes us ill. It gets into our cells, so it has to fit inside one.
+    - text: A grain of sand
+      value: 5*10^(-4)
+      say: You can see and feel a grain of sand. Has anybody ever seen a single blood cell without a microscope?
   right: Each step is at least fifty times larger than the one before.
-  otherwise: A virus is small enough to get into a cell, and still made of millions of atoms.
 ```
 
 ## sort
@@ -194,7 +245,7 @@ exercise:
 
 ## label
 
-Numbers appear on parts of a drawing, and the learner gives each a name. `part` is the `id` of that part in the SVG file. `find` tells somebody who can't see the drawing which part is meant, without saying its name. The names must not be printed in the drawing.
+Numbers appear on parts of a drawing, and the learner gives each a name. `part` is the `id` of that part in the SVG file. `find` tells somebody who can't see the drawing which part is meant, without saying its name. The names must not be printed in the drawing. `say` is the reply to somebody who gave this place another name. It tells what there is to notice about it, without its name.
 
 ```yaml
 exercise:
@@ -206,13 +257,24 @@ exercise:
     file: figures/plant.svg
     alt: A whole plant, with one part under the ground and three above it.
   places:
-    - {part: roots, name: Roots, find: The thin branching lines under the ground}
-    - {part: stem, name: Stem, find: The long upright part that carries everything else}
-    - {part: leaf, name: Leaf, find: The flat green part that grows out at the side}
-    - {part: flower, name: Flower, find: The round part at the very top}
+    - part: roots
+      name: Roots
+      find: The thin branching lines under the ground
+      say: This part never sees the light. It holds the plant in the ground and drinks for it.
+    - part: stem
+      name: Stem
+      find: The long upright part that carries everything else
+      say: Everything else hangs on this part. Think of it as a pipe and a pole in one.
+    - part: leaf
+      name: Leaf
+      find: The flat green part that grows out at the side
+      say: Flat and green is a good shape for catching light. Which part of a plant lives on that?
+    - part: flower
+      name: Flower
+      find: The round part at the very top
+      say: This part has a colour of its own, so that insects find it. The green parts don't need to be found.
   extra: [Seed]
   right: Water comes in at the roots and travels up the stem to the leaf and the flower.
-  otherwise: Follow the water. It starts under the ground and goes up.
 ```
 
 ```svg
@@ -260,6 +322,8 @@ exercise:
 
 The learner moves one to three controls and watches a graph and up to four numbers until they reach a goal. `values` are worked out from the controls, in this order. Name one `solution`. The checks make sure that it works, that the start doesn't already meet the goal, and that guessing doesn't pay.
 
+Under `wrong`, answer at least two kinds of wrong place, such as too little and too much. `when` is a condition with the controls and values, and the first one that holds is shown. Together they have to cover every place where somebody can stop.
+
 ```yaml
 exercise:
   type: explore
@@ -284,7 +348,11 @@ exercise:
   goal: reach > 10.2
   solution: {angle: 45}
   right: A flat throw lands too soon and a steep one goes nowhere. Halfway between them is best.
-  otherwise: Watch the distance while you move the angle. Does it only ever grow?
+  wrong:
+    - when: angle < 45
+      say: A flat throw is fast along the ground, that part is right. But the ball lands before it can use its speed. Give it more time in the air.
+    - when: angle > 45
+      say: Now the ball stays up for long, but most of its speed goes into climbing. Watch the distance while you lower the angle a little.
 ```
 
 ## Recall cards

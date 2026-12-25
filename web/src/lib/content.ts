@@ -105,7 +105,6 @@ interface Asked {
   ask: Blocks;
   hints?: Blocks[];
   right?: Blocks;
-  otherwise?: Blocks;
 }
 interface Reply {
   say: Blocks;
@@ -129,24 +128,27 @@ export interface NumberAnswer extends Asked {
   answer: number;
   unit?: string;
   tolerance: number;
-  wrong?: (Reply & { answer: number })[];
+  wrong?: (Reply & { answer?: number; above?: number; below?: number })[];
+  otherwise?: Blocks;
 }
 export interface Formula extends Asked {
   type: 'formula';
   answer: string;
   symbols: Record<string, { means: string; from: number; to: number }>;
   wrong?: (Reply & { answer: string })[];
+  otherwise?: Blocks;
 }
 export interface Fill extends Asked {
   type: 'fill';
   text: Blocks;
   gaps: string[];
   tiles: string[];
-  wrong?: (Reply & { tile: string })[];
+  wrong?: (Reply & { tile?: string; gap?: string })[];
 }
 export interface Order extends Asked {
   type: 'order';
-  items: Blocks[];
+  /** In the right order. All but the first say why they come after the one before. */
+  items: { text: Blocks; say?: Blocks }[];
   ends?: { first: string; last: string };
 }
 export interface Sort extends Asked {
@@ -156,7 +158,7 @@ export interface Sort extends Asked {
 export interface Label extends Asked {
   type: 'label';
   figure: Picture;
-  places: { part: string; name: string; find: string }[];
+  places: { part: string; name: string; find: string; say?: Blocks }[];
   extra?: string[];
 }
 export interface Spot extends Asked {
@@ -181,6 +183,7 @@ export interface Explore extends Asked {
   graph?: Plot;
   readouts: { label: string; value: string; as?: 'number' | 'percent'; unit?: string }[];
   goal: string[];
+  wrong?: (Reply & { when: string })[];
   solution?: Record<string, number>;
 }
 

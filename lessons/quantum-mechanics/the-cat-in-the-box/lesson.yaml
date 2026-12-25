@@ -72,15 +72,20 @@ steps:
       type: order
       ask: One atom decays. Put the rest of the story in order.
       items:
-        - The detector clicks
-        - The hammer falls
-        - The flask breaks
-        - Sleepy fumes fill the box
-        - The cat falls asleep
+        - text: The detector clicks
+        - text: The hammer falls
+          say: A hammer can't notice an atom. It waits for a signal, and only the detector can give one.
+        - text: The flask breaks
+          say: Glass doesn't break on its own. Look at what hangs over the flask in the picture.
+        - text: Sleepy fumes fill the box
+          say: The potion is shut up in the flask. As long as the glass is whole, no fumes can get out.
+        - text: The cat falls asleep
+          say: >-
+            Cats do nap whenever they like, but not in this story. This one is wide awake until something in the air
+            makes it sleepy.
       right: >-
         Each part sets off the next, so one tiny event decides what happens to a whole cat.[@cat-story]
         Keep that in mind when we look closer at the atom.
-      otherwise: Ask what each part is waiting for. The hammer, for example, waits for the detector.
       hints:
         - Start with the part that can notice an atom.
         - The cat comes last. What has to break before the fumes can reach it?
@@ -137,12 +142,25 @@ steps:
       right: The theory keeps a number for every possibility, but each check finds a single state.[@born-rule]
       wrong:
         - tile: both
-          say: Nobody ever finds both. Every check gives one result.
-        - tile: hides
+          gap: one
           say: >-
-            A superposition doesn't mean that the atom is secretly in one of the two states. Further on, a
-            test shows the difference.
-      otherwise: Read the sentence again with your word in it. The first gap says what a superposition does with the states.
+            The theory does hold both states, so I see why. But nobody ever finds both. When your hand comes down on the
+            coin, how many sides do you see?
+        - tile: hides
+          gap: combines
+          say: >-
+            It is a natural thought that the atom has picked a state in secret, and only hides it. But a superposition
+            is more than a hidden choice. Further on, a test shows the difference.
+        - gap: combines
+          say: >-
+            This gap says what a superposition does with the possible states. Does the theory pick one of them, or does
+            it put them together?
+        - gap: number
+          say: >-
+            Each state comes with something of its own that says how much it counts. In the next step, you turn it into
+            a chance.
+        - gap: one
+          say: Here somebody checks. The theory keeps every possibility, but a check gives a single result.
       hints:
         - The unchecked atom has two of them, one for "decayed" and one for "not decayed". That fills the second gap.
         - When your hand comes down on the spinning coin, how many sides do you see?
@@ -174,14 +192,26 @@ steps:
       right: 0.6 × 0.6 = 0.36, which is 36%. Together with 64% for "awake" that makes 100%.
       wrong:
         - answer: 60
-          say: That is the amplitude written as a percentage. Square it first.
+          say: >-
+            An amplitude does look like a percentage in disguise. But in the picture it is only the side of the square.
+            The chance is the area.
         - answer: 64
-          say: That is the chance of "awake". Use the amplitude for "asleep", which is 0.6.
+          say: >-
+            That is the other square, the one for "awake". The two belong together, so they are easy to mix up. Take the
+            side for "asleep" this time, which is 0.6.
         - answer: 0.36
-          say: You squared it correctly. Now write 0.36 as a percentage.
+          say: You squared it correctly, and only the form is missing. As a percentage, 0.5 is 50%. What is 0.36?
         - answer: 120
-          say: That is 0.6 doubled. Squaring means multiplying 0.6 by itself.
-      otherwise: Multiply the amplitude by itself, then write the result as a percentage.
+          say: >-
+            You doubled 0.6. Squaring sounds similar, but it means 0.6 times itself. And here is a test for any answer:
+            a chance is never more than 100%.
+        - above: 100
+          say: >-
+            No chance is larger than 100%, not even with a very sleepy cat. Multiply 0.6 by itself. Is the result larger
+            than 0.6, or smaller?
+      otherwise: >-
+        Take it in two steps. Multiply the amplitude by itself, which gives the area of the square. Then write the
+        result as a percentage.
       hints:
         - Work out 0.6 × 0.6 first.
         - As a percentage, 0.5 is 50%. What is your result as a percentage?
@@ -229,7 +259,19 @@ steps:
       right: >-
         Two hours. After the first, you would find the cat asleep in half of the boxes. The second adds
         half of the rest.
-      otherwise: Three out of four is 75%. Move the clock until "asleep" shows that number.
+      wrong:
+        - when: t < 1
+          say: >-
+            The cats need more time. In less than an hour, fewer than half of the atoms decay, so most cats are still
+            awake. Let the clock run.
+        - when: t < 2
+          say: >-
+            You are on the way. The first hour sends half of the cats to sleep. The next one takes half of those that
+            are still awake. How many is that?
+        - when: t > 2
+          say: >-
+            You may expect every hour to add another half. But each one adds only half of the cats that are still awake,
+            so it goes ever more slowly. Turn back until "Asleep" shows three out of four.
       hints:
         - After one hour you would find half of the cats asleep. What does the next hour add?
         - Three out of four is the same as 75%.
@@ -250,14 +292,26 @@ steps:
       right: Multiplying by 1/2 a number of times is a power, so one short formula covers any waiting time.
       wrong:
         - answer: 1/(2*t)
-          say: That works for one hour and for two, but after three hours it gives 1/6 instead of 1/8.
+          say: >-
+            Good observation: it works for one hour, 1/2, and for two, 1/4. But after three hours it gives 1/6 instead
+            of 1/8. What happens to the number below the line every hour?
         - answer: t/2
-          say: That is 1/2 times the hours, and it grows. Each hour multiplies the chance by 1/2 once more.
+          say: >-
+            The 1/2 and the hours are both in there. But this adds 1/2 for every hour, so the chance grows. Here, each
+            hour multiplies it by 1/2 once more.
         - answer: 1 - 2^(-t)
-          say: That is the chance of "asleep". The two add up to 1.
+          say: >-
+            This is a fine formula for the other half of the story, the chance of "asleep". The two add up to 1. Which
+            part of yours belongs to "awake"?
         - answer: 2^t
-          say: That grows with time, and a chance can't be more than 1. Which power of 2 gives 1/2?
-      otherwise: Try your formula for one, two and three hours. It should give 1/2, 1/4 and 1/8.
+          say: >-
+            A power of 2 is the right idea. But yours doubles every hour, and a chance can't be more than 1. Which power
+            of 2 gives 1/2?
+        - answer: 1/2
+          say: >-
+            That is what one hour does, and after one hour it is right. But the cat waits longer, and every hour
+            multiplies by 1/2 again. Where does $t$ come in?
+      otherwise: Try your formula for one, two and three hours. It should give 1/2, 1/4 and 1/8. Where does it first go wrong?
       hints:
         - Multiplying by the same number again and again is a power.
         - After three hours it is 1/2 × 1/2 × 1/2. How many halves are there after $t$ hours?
@@ -291,9 +345,13 @@ steps:
             just pick a side. It combined both into a new state.[@h-twice] Quantum theory says the same of
             our atom.[@superposition][@blurred-atom]
         - text: Heads every time
-          say: That is what you really find. But a coin with a secret side is heads or tails, and H turns either one into a 50-50 coin.
+          say: >-
+            That is what you really find, as the table says. But the question is about a coin with a secret side. Such a
+            coin is heads or tails, and H turns either one into a 50-50 coin.
         - text: Tails every time
-          say: Look again at what H does. It turns heads into a 50-50 coin, and tails as well.
+          say: >-
+            Twice the same step, so the coin is turned over? H does something else. It turns heads into a 50-50 coin,
+            and tails as well. What is left after two of those?
       hints:
         - Take a coin that is secretly heads, and then one that is secretly tails.
         - What does H make of heads? And what does it make of tails?
@@ -394,9 +452,13 @@ steps:
       ask: Choose the line that is wrong.
       lines:
         - text: The chance is the size of the amplitude, squared.
-          say: This is the square rule, and it holds. The slip comes later.
+          say: >-
+            This line is the square rule itself, and it holds. Think of the two squares in the picture, with the side
+            and the area. The slip comes later.
         - text: Call the size $a$. Then $a^2 = \frac{1}{2}$.
-          say: This is the square rule with a chance of one half. It is fine.
+          say: >-
+            Letters can look suspicious. But this only writes down the rule for a chance of one half, and it is fine.
+            What happens in the next step?
         - text: That gives $a = \frac{1}{4}$.
           correct: true
           check: (1/4)^2 == 1/2
@@ -404,7 +466,9 @@ steps:
             Yes. We need the size whose square is one half. That is $\sqrt{\frac{1}{2}}$, about 0.71. The
             square of 1/4 is only 1/16.
         - text: The amplitude for "asleep" has the same size.
-          say: This is true. Both chances are one half, so both amplitudes have the same size.
+          say: >-
+            It looks like a guess, but it is true. Both chances are one half, so both amplitudes have the same size. The
+            slip comes before this line.
       hints:
         - Put the result back into the rule. Do you get one half again?
         - What is 1/4 squared?

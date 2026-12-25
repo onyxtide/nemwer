@@ -4,20 +4,21 @@ import type { Exercise } from '../../src/lib/content';
 import { answerOf, blank, check, isReady, keepRight, mixed, problem, readNumber } from '../../src/lib/exercise';
 
 const say = (text: string) => [{ type: 'paragraph', content: [{ type: 'text', text }] }];
-const words = (blocks: any) => blocks.map((all: any) => all.map((block: any) => block.content.map((piece: any) => piece.text).join('')).join(' '));
-const make = (value: object): Exercise => ({ ask: say('?'), right: say('Right.'), otherwise: say('Otherwise.'), ...value }) as unknown as Exercise;
+const read = (piece: any): string => piece.text ?? piece.content.map(read).join('');
+const words = (blocks: any) => blocks.map((all: any) => all.map((block: any) => block.content.map(read).join('')).join(' '));
+const make = (value: object): Exercise => ({ ask: say('?'), right: say('Right.'), ...value }) as unknown as Exercise;
 
 const choice = make({ type: 'choice', pick: 'one', options: [{ text: say('A'), correct: false, say: say('No.') }, { text: say('B'), correct: true, say: say('Yes.') }, { text: say('C'), correct: false, say: say('Nor this.'), mixes_up: ['x/y'] }] });
-const many = make({ type: 'choice', pick: 'many', options: [{ correct: true, say: say('A fits.') }, { correct: false, say: say('B does not.') }, { correct: true, say: say('C fits.') }] });
+const many = make({ type: 'choice', pick: 'many', options: [{ text: say('A'), correct: true, say: say('It fits.') }, { text: say('B.'), correct: false, say: say('It does not.') }, { text: say('C'), correct: true, say: say('It fits too.') }] });
 const predict = make({ type: 'predict', change: say('Hotter.'), items: [{ text: say('one'), goes: 'up', say: say('1') }, { text: say('two'), goes: 'down', say: say('2') }] });
 const number = make({ type: 'number', answer: 36, unit: '%', tolerance: 0.5, wrong: [{ answer: 60, say: say('Square it.') }] });
 const formula = make({ type: 'formula', answer: '2^(-t)', symbols: { t: { means: 'hours', from: 0, to: 10 } }, wrong: [{ answer: '2^t', say: say('It grows.') }] });
-const fill = make({ type: 'fill', text: [], gaps: ['a', 'b'], tiles: ['a', 'b', 'c'], wrong: [{ tile: 'c', say: say('Not c.') }] });
-const order = make({ type: 'order', items: [say('1'), say('2'), say('3'), say('4')] });
+const fill = make({ type: 'fill', text: [], gaps: ['a', 'b'], tiles: ['a', 'b', 'c'], wrong: [{ tile: 'c', say: say('Not c.') }, { gap: 'a', say: say('This gap is for a.') }] });
+const order = make({ type: 'order', items: ['1', '2', '3', '4'].map((n) => ({ text: say(n), say: say(`Why ${n} comes next.`) })) });
 const sort = make({ type: 'sort', groups: [{ name: 'Fish', items: [{ key: 'shark', text: say('Shark'), say: say('Cartilage.') }] }, { name: 'Not fish', items: [{ key: 'whale', text: say('Whale'), say: say('Milk.') }, { key: 'squid', text: say('Squid'), say: say('No bones.') }] }] });
-const label = make({ type: 'label', figure: { alt: '' }, places: [{ part: 'r', name: 'Roots', find: '' }, { part: 's', name: 'Stem', find: '' }], extra: ['Seed'] });
+const label = make({ type: 'label', figure: { alt: '' }, places: [{ part: 'r', name: 'Roots', find: '', say: say('It is dark here.') }, { part: 's', name: 'Stem', find: '', say: say('A pipe and a pole.') }], extra: ['Seed'] });
 const spot = make({ type: 'spot', lines: [{ text: say('1'), correct: false, say: say('Fine.') }, { text: say('2'), correct: true, say: say('Here.') }] });
-const explore = make({ type: 'explore', controls: [{ id: 't', label: 'Hours', from: 0, to: 5, step: 0.25, start: 1 }], values: [{ name: 'asleep', formula: '1 - 2^(-t)' }], readouts: [], goal: ['abs(asleep - 0.75) < 0.01'] });
+const explore = make({ type: 'explore', controls: [{ id: 't', label: 'Hours', from: 0, to: 5, step: 0.25, start: 1 }], values: [{ name: 'asleep', formula: '1 - 2^(-t)' }], readouts: [], goal: ['abs(asleep - 0.75) < 0.01'], wrong: [{ when: 't < 2', say: say('Too early.') }, { when: 't > 2', say: say('Too late.') }] });
 
 describe('an exercise before the answer', () => {
   it.each([
@@ -44,16 +45,18 @@ describe('checking', () => {
     [number, '36 %', true, ['Right.']],
     [number, '60', false, ['Square it.']],
     [formula, '1/2^t', true, ['Right.']],
-    [formula, '2^t', false, ['It grows.']],
+    [formula, '2^t', false, ['It grows.', 'Try it with t = 1. Your formula gives 2, and it should be 0.5.']],
     [fill, [0, 1], true, ['Right.']],
-    [fill, [0, 2], false, ['Not c.']],
+    [fill, [0, 2], false, ['c: Not c.']],
+    [fill, [1, 0], false, ['b: This gap is for a.']],
     [order, [0, 1, 2, 3], true, ['Right.']],
-    [order, [1, 0, 2, 3], false, ['Otherwise.']],
+    [order, [1, 0, 2, 3], false, ['“2” before “1”: Why 2 comes next.']],
     [sort, { shark: 0, whale: 1, squid: 1 }, true, []],
     [label, ['Roots', 'Stem'], true, ['Right.']],
+    [label, ['Roots', 'Seed'], false, ['Point 2: A pipe and a pole.']],
     [spot, 1, true, ['Here.']],
     [explore, { t: 2 }, true, ['Right.']],
-    [explore, { t: 1 }, false, ['Otherwise.']],
+    [explore, { t: 1 }, false, ['Too early.']],
   ] as [Exercise, any, boolean, string[]][])('%#', (exercise, draft, right, texts) => {
     const result = check(exercise, draft);
     expect(result.right).toBe(right);
@@ -64,6 +67,16 @@ describe('checking', () => {
     expect(words(check(predict, ['down', 'down']).items)).toEqual(['1', '2']);
     expect(check(predict, ['down', 'down']).parts).toEqual([false, true]);
     expect(words(check(sort, { shark: 0, whale: 0, squid: 1 }).items)).toEqual(['Cartilage.', 'Milk.', 'No bones.']);
+  });
+  it('names what each reply is about when there are several', () => {
+    expect(words(check(many, [1, 0]).say)).toEqual(['A: It fits.', 'B. It does not.']);
+  });
+  it('tells after the right answer why the others are wrong', () => {
+    expect(words(check(choice, [1]).others)).toEqual(['A: No.', 'C: Nor this.']);
+    expect(words(check(number, '36').others)).toEqual(['60%: Square it.']);
+    expect(words(check(formula, '2^(-t)').others)).toEqual(['2^t: It grows.']);
+    expect(check(choice, [2]).others).toEqual([]);
+    expect(check(fill, [0, 1]).others).toEqual([]);
   });
   it('says when nothing is wrong but something is missing', () => {
     const result = check(many, [0]);
@@ -110,7 +123,7 @@ describe('the order of the pieces', () => {
     for (const seed of seeds) expect(mixed({ ...choice, keep_order: true } as Exercise, seed)).toEqual([0, 1, 2]);
   });
   it('leaves two pieces in one order at least', () => {
-    expect(mixed(make({ type: 'order', items: [say('1'), say('2')] }), 3)).toEqual([1, 0]);
+    expect(mixed(make({ type: 'order', items: [{ text: say('1') }, { text: say('2') }] }), 3)).toEqual([1, 0]);
   });
 });
 

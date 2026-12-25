@@ -151,8 +151,8 @@ class _Lesson:
                 out["gaps"] = parse(exercise.text, gaps=True).gaps
                 out["tiles"] = marking.tiles(exercise)
             case schema.Order():
-                texts = [item.text if isinstance(item, schema.OrderItem) else item for item in exercise.items]
-                out["items"] = [self.blocks(text, count=False) for text in texts]
+                items = [item if isinstance(item, schema.OrderItem) else schema.OrderItem(text=item) for item in exercise.items]
+                out["items"] = [self.part(item, without=("value",)) for item in items]
             case schema.Sort():
                 # an answer names the items by their text, and the text itself has become blocks
                 for made, group in zip(out["groups"], exercise.groups, strict=True):

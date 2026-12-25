@@ -110,7 +110,6 @@ def test_a_fill_text_brings_its_tiles(small):
         "text": "It falls [[faster]] and [[faster]] until it [[lands]].",
         "extra": ["slower"],
         "right": "Yes.",
-        "otherwise": "Read it aloud.",
     }
     exercise = step(built(small), "in-order")["exercise"]
     assert exercise["gaps"] == ["faster", "faster", "lands"]
@@ -128,7 +127,7 @@ def test_values_keep_their_order(small):
         "goal": "abs(d - 45) < 1",
         "solution": {"t": 3},
         "right": "Yes.",
-        "otherwise": "No.",
+        "wrong": [{"when": "t < 3", "say": "No."}],
     }
     exercise = step(built(small), "in-order")["exercise"]
     assert exercise["values"] == [{"name": "s", "formula": "t^2"}, {"name": "d", "formula": "10*s/2"}]
@@ -160,12 +159,13 @@ def test_the_only_concept_of_a_lesson_is_filled_in(small):
     assert "about" not in step(lesson, "look-down")
 
 
-def test_an_order_is_a_plain_list(small):
+def test_an_order_keeps_its_replies_and_leaves_out_the_values(small):
     small.exercise("in-order")["items"][0] = {"text": "Top mark", "value": 1}
-    small.exercise("in-order")["items"][1] = {"text": "Middle mark", "value": 2}
+    small.exercise("in-order")["items"][1] = {"text": "Middle mark", "value": 2, "say": "Later."}
     small.exercise("in-order")["items"][2] = {"text": "Bottom mark", "value": 3}
     items = step(built(small), "in-order")["exercise"]["items"]
-    assert [item[0]["content"][0]["text"] for item in items] == ["Top mark", "Middle mark", "Bottom mark"]
+    assert [item["text"][0]["content"][0]["text"] for item in items] == ["Top mark", "Middle mark", "Bottom mark"]
+    assert items[1]["say"][0]["content"][0]["text"] == "Later." and set(items[0]) == {"text"}
 
 
 def test_the_folder_for_the_app(small, tmp_path):
