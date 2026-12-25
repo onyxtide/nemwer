@@ -1,0 +1,82 @@
+format: unit/1
+id: what-quantum-computers-are-for
+title: What quantum computers are good for
+question: Is a quantum computer just a faster computer?
+summary: Why trying everything at once is not the trick, how a quantum program runs, which problems are known to gain, and why noise makes the machines so hard to build.
+
+animal:
+  model: red-crossbill
+  name: Red crossbill
+  story: >-
+    North American red crossbills form ten call types with bill sizes specialised for different
+    conifer cones. In field playbacks, two types were more likely to approach their own call type.
+    A special tool suits special jobs.
+  source: smith-crossbill-flocking
+  where: Abstract and section 1 (Introduction)
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3441086/
+
+concepts:
+  - id: one-answer-per-run
+    title: Not all answers at once
+    summary: A circuit can work on a superposition of all inputs, but a measurement gives one result. Interference must first make the right one likely.
+    level: foundations
+    needs: [several-qubits, interference-in-circuits, quantum-circuit]
+    aliases: [quantum-parallelism]
+    sources: [de-wolf-quantum-computing, green-wang-quantum-computer]
+  - id: quantum-programs
+    title: Quantum programs
+    summary: A program builds a circuit, runs it many times and counts the results. The counts estimate the chances, never the amplitudes themselves.
+    level: foundations
+    needs: [quantum-circuit, one-answer-per-run]
+    sources: [ibm-quantum-learning]
+  - id: quantum-speedup
+    title: Quantum speed-up
+    summary: For some problems, known quantum methods need far fewer steps than the best known ordinary ones. For most everyday tasks, no gain is known.
+    level: foundations
+    needs: [one-answer-per-run, mathematics/algorithms]
+    sources: [montanaro-quantum-algorithms, de-wolf-quantum-computing]
+  - id: simulating-quantum-systems
+    title: Nature as a quantum problem
+    summary: Molecules and materials follow quantum rules, so describing them exactly soon overwhelms ordinary computers. Quantum computers could follow the same rules.
+    level: foundations
+    needs: [several-qubits]
+    sources: [fauseweh-quantum-many-body-simulations, au-yeung-quantum-algorithms-scientific-computing]
+  - id: noisy-qubits
+    title: Noise
+    summary: Heat, stray fields and imperfect gates disturb qubits, so errors pile up in long circuits. Correcting them takes many extra qubits.
+    level: foundations
+    needs: [quantum-circuit, quantum-mechanics/decoherence]
+    sources: [lau-nisq-computing, chae-qubits-quantum-computing]
+
+lessons:
+  - id: not-all-answers-at-once
+    title: Not all answers at once
+    short: Not all answers at once
+    goal: Why a quantum computer can't just try every answer and read out the best.
+    teaches: [one-answer-per-run]
+  - id: a-program-for-qubits
+    title: A program for qubits
+    short: A program for qubits
+    goal: How a quantum program runs, and what it can tell you.
+    teaches: [quantum-programs]
+  - id: where-the-speed-comes-from
+    title: Where the speed comes from
+    short: Where the speed comes from
+    goal: For which problems quantum computers are known to be faster, and for which they aren't.
+    teaches: [quantum-speedup]
+  - id: nature-is-quantum
+    title: Nature is quantum
+    short: Nature is quantum
+    goal: Why molecules are hard for ordinary computers, and why qubits may help.
+    teaches: [simulating-quantum-systems]
+  - id: why-qubits-forget
+    title: Why qubits forget
+    short: Why qubits forget
+    goal: What disturbs a qubit, and why that limits today's machines.
+    teaches: [noisy-qubits]
+
+checkpoint:
+  id: what-quantum-computers-are-for-checkpoint
+  title: The right tool for the job
+  short: Checkpoint
+  goal: Decide which claims about quantum computers hold, and which jobs suit them.
