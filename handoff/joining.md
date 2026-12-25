@@ -1,6 +1,6 @@
 # What happens when all branches come together
 
-On 23 December 2026, after Mario had merged the lesson format, the sources, the design and the website, the 19 branches of the subjects were joined with `main` on one computer, with `sh handoff/join-branches.sh`, and checked. On GitHub they are all still open. The points below don't show up in any single pull request, because each branch only sees itself and `main`.
+On 23 December 2026, after Mario had merged the lesson format, the sources, the design and the website, the 19 branches of the subjects were joined with `main` on one computer, with `sh handoff/join-branches.sh`, and checked. On 25 December the maps of genetics, cell biology, biology, quantum computing and quantum mechanics were merged, without a broken link between them. The points below don't show up in any single pull request, because each branch only sees itself and `main`.
 
 - All branches fit together. Only one file was written differently on two branches, see below.
 - `uv run nemwer check` found 165 errors, of three kinds. 131 are source records that aren't written yet, all of them named in the map of biochemistry (82 records). 11 are the repairs that a reader asked for and two slips in a first draft, all in quantum computing. The rest are listed below.
