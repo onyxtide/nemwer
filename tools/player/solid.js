@@ -13,16 +13,21 @@ export function howReady({ deviceMemory = 8, hardwareConcurrency = 8, connection
   return deviceMemory >= 4 && hardwareConcurrency >= 4 ? "all" : "files"; // drawing it once can stop a slow phone for a second
 }
 
+let draws;
+/** Whether this browser can draw in 3D. Some can't, for example with an old graphics chip. */
+export const canDraw = () => (draws ??= Boolean(document.createElement("canvas").getContext("webgl2")));
+
 const frame = () => new Promise((done) => requestAnimationFrame(done));
 
 /**
  * `place` is an empty element that covers the picture. `library` loads <model-viewer>, and `view` is where the picture
- * was taken from (docs/app-data.md). `change` hears what there is to see: "flat", "loading", "solid" or "failed".
+ * was taken from (docs/app-data.md). `change` hears what there is to see: "flat", "loading", "solid", "failed",
+ * or "never" in a browser that can't draw in 3D.
  * An `animation` runs once when the figure is shown. With a `moment`, in seconds, the figure stands at that moment
  * of the animation instead, and only moves when `move` says so.
- * @param {{ place: HTMLElement, file: string, alt: string, room?: string, view?: { orbit: number[], target: number[], field: number }, animation?: string, moment?: number, still?: boolean, library: () => Promise<unknown>, change?: (state: any) => void, patience?: number }} options
+ * @param {{ place: HTMLElement, file: string, alt: string, room?: string, view?: { orbit: number[], target: number[], field: number }, animation?: string, moment?: number, still?: boolean, library: () => Promise<unknown>, change?: (state: any) => void, can?: () => boolean, patience?: number }} options
  */
-export function solidFigure({ place, file, alt, room, view, animation, moment, still = false, library, change = () => {}, patience = 30_000 }) {
+export function solidFigure({ place, file, alt, room, view, animation, moment, still = false, library, change = () => {}, can = canDraw, patience = 30_000 }) {
   let state = "flat";
   let viewer = null;
   let making = null;
@@ -86,10 +91,15 @@ export function solidFigure({ place, file, alt, room, view, animation, moment, s
     }));
 
   return {
-    /** Gets it ready behind the picture. When that fails nobody has asked for it yet, so nothing is said. */
-    prepare: () => ready().catch(() => {}),
+    /** Gets it ready behind the picture, or only its files (howReady). When that fails nobody has asked for it yet, so nothing is said. */
+    async prepare(much = "all") {
+      if (closed || much === "nothing") return;
+      if (!can()) return turn("never");
+      await (much === "all" ? ready() : Promise.all([library(), fetch(file)])).catch(() => {});
+    },
     async show() {
       if (closed || state === "solid" || state === "loading") return;
+      if (!can()) return turn("never");
       turn("loading");
       place.scrollIntoView({ block: "nearest" }); // the button can be in view while the figure above it is not
       try {

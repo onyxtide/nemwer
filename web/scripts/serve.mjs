@@ -36,7 +36,7 @@ createServer((request, response) => {
   const wanted = join(dist, app && !extname(path) ? 'index.html' : path);
   const found = [wanted, `${wanted}.html`, join(wanted, 'index.html')].find((file) => file.startsWith(dist) && isFile(file));
   const file = found ?? join(dist, app ? 'index.html' : '404.html');
-  const lasting = path.startsWith('/assets/');
+  const lasting = /^\/(assets|models)\//.test(path);
   response.writeHead(found ? 200 : 404, {
     'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
     'cache-control': lasting ? 'public, max-age=31536000, immutable' : 'no-cache',

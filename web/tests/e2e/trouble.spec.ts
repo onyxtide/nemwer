@@ -93,6 +93,28 @@ test('an explanation closes with the Escape key and gives the focus back', async
   await expect(term).toBeFocused();
 });
 
+test('a browser that cannot draw in 3D shows the pictures, offers no more than that, and loads nothing in vain', async ({ page }) => {
+  await page.addInitScript(() => {
+    const own = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...more: unknown[]) {
+      return kind.startsWith('webgl') ? null : own.call(this, kind as '2d', ...(more as []));
+    } as typeof own;
+  });
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(request.url()));
+  await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
+  await expect(page.getByRole('button', { name: 'Turn it in 3D' })).toHaveCount(0);
+  await page.getByRole('button', { name: /Shut the box/ }).click();
+  await expect(page.getByRole('img', { name: /The closed box/ })).toBeVisible();
+  expect(asked.filter((address) => /model-viewer|\.glb/.test(address))).toEqual([]);
+
+  // On the home page nothing is loaded early, so the button is there until somebody asks.
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Turn it in 3D' }).click();
+  await expect(page.getByText('This browser can’t show figures in 3D')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Turn it in 3D' })).toHaveCount(0);
+});
+
 test('a full storage stops nobody, and says so at the end', async ({ page }) => {
   await page.addInitScript(() => {
     Storage.prototype.setItem = () => {

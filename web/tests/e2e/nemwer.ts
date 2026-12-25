@@ -6,8 +6,8 @@ interface Tools {
   open(path: string, state?: object): Promise<void>;
 }
 
-/** Notes of the 3D viewer and of the drawing chip about themselves. They change nothing on the page. */
-const HARMLESS = /GL Driver Message|RGBELoader has been deprecated|rAF timed out in updateSource/;
+/** Notes of the 3D viewer and of the drawing chip about themselves. They change nothing on the page. The last one is Firefox when we ask whether it can draw in 3D, and it can't. */
+const HARMLESS = /GL Driver Message|RGBELoader has been deprecated|rAF timed out in updateSource|^\[JavaScript Warning: "Failed to create WebGL context/;
 
 /** Every test here also fails when the browser reports an error, or when a page is wider than its window. */
 export const test = base.extend<Tools>({

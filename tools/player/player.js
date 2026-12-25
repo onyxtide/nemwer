@@ -150,7 +150,8 @@ function model(item) {
   const button = h("button", { type: "button", class: "quiet" });
   const words = { flat: "Turn it in 3D", loading: "One moment…", solid: "Back to the picture", failed: "Try again" };
   const change = (state) => {
-    button.textContent = words[state];
+    button.hidden = state === "never"; // the picture shows the same
+    button.textContent = words[state] ?? "";
     flat.classList.toggle("away", state === "solid");
   };
   let figure;
