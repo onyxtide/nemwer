@@ -1,0 +1,113 @@
+format: unit/1
+id: cells-on-the-move
+title: Cells on the move
+question: How does a cell without legs, eyes or a brain find its way to a wound?
+summary: >-
+  Proteins that walk, hairs that beat, and cells that crawl after a scent. How muscles pull and how
+  large the forces are is told in biophysics.
+
+animal:
+  model: black-molly
+  name: Black molly
+  story: >-
+    Skin cells from the scales of this fish glide along while they keep their shape, speed and
+    direction for many minutes. Researchers watch two of them approach each other to learn what one
+    cell feels of another.
+  source: palmieri-pairs-of-keratocytes
+  where: Introduction, first three paragraphs, and "Cell culture"
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6396918/
+
+concepts:
+  - id: motor-protein
+    title: Motor proteins
+    summary: >-
+      Proteins that take steps along a thread of the skeleton, driven by ATP. They carry loads or
+      slide threads past each other.
+    level: core
+    needs: [actin-filament, microtubule, biochemistry/atp]
+    related: [biophysics/muscle-contraction]
+    aliases: [kinesin, dynein, myosin]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: intracellular-transport
+    title: Traffic along the rails
+    summary: >-
+      Motors carry vesicles and organelles along microtubules. In most animal cells, most kinesins
+      walk towards the edge and dynein walks towards the centre.
+    level: core
+    needs: [motor-protein, transport-vesicle]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: cilium
+    title: Eukaryotic cilia and flagella
+    summary: >-
+      In eukaryotes, these hair-like strands contain microtubules. Motors bend beating ones to swim
+      or sweep fluid. Bacterial and archaeal flagella spin instead.
+    level: core
+    needs: [motor-protein]
+    aliases: [flagellum, eukaryotic-flagellum]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology, kaiser-microbiology]
+  - id: primary-cilium
+    title: The aerial of the cell
+    summary: >-
+      Most kinds of cell in our body can grow one still cilium. It gathers receptors and picks up
+      signals from outside.
+    level: advanced
+    needs: [cilium, membrane-protein]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: cell-cortex
+    title: The cell cortex
+    summary: >-
+      A thin layer of actin and myosin below the membrane. Its tension rounds a cell up, and can
+      push out blebs.
+    level: advanced
+    needs: [motor-protein, actin-network]
+    sources: [chugh-actin-cortex]
+  - id: cell-crawling
+    title: How a cell crawls
+    summary: >-
+      Many crawling cells push out their front with growing actin, hold on to the ground, and pull
+      their rear along.
+    level: advanced
+    needs: [actin-network, cell-cortex]
+    aliases: [cell-migration, lamellipodium]
+    sources: [bergtrom-cell-molecular-biology, chugh-actin-cortex]
+  - id: chemotaxis
+    title: Following a scent
+    summary: >-
+      A crawling cell compares how much of a substance reaches its two sides, and moves towards more
+      of it, or away.
+    level: advanced
+    needs: [cell-crawling]
+    sources: [depierre-phagocytosis]
+
+lessons:
+  - id: walking-machines
+    title: Walking machines
+    short: Walking machines
+    goal: How proteins walk, and which of them carries what through the cell.
+    teaches: [motor-protein, intracellular-transport]
+  - id: hairs-that-beat
+    title: Hairs that beat
+    short: Hairs that beat
+    goal: How a sperm cell swims, and how your airways keep themselves clean.
+    teaches: [cilium]
+  - id: one-quiet-hair
+    title: One quiet hair
+    short: One quiet hair
+    goal: Why so many cells have a hair that doesn't move.
+    teaches: [primary-cilium]
+  - id: how-a-cell-crawls
+    title: How a cell crawls
+    short: How a cell crawls
+    goal: How a cell pushes, grips and pulls itself along without legs.
+    teaches: [cell-cortex, cell-crawling]
+  - id: following-a-scent
+    title: Following a scent
+    short: Following a scent
+    goal: How a cell finds out where a signal comes from, and steers towards it.
+    teaches: [chemotaxis]
+
+checkpoint:
+  id: cells-on-the-move-checkpoint
+  title: Race to the wound
+  short: Checkpoint
+  goal: Send a white blood cell to an infection, and find out what each part of its machinery is needed for.
