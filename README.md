@@ -10,7 +10,7 @@
 Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established knowledge into interactive lessons that can go as deep as a university course. It will be free for everyone, as an app and as a website, and every lesson will credit the sources it was built from.
 
 > [!NOTE]
-> Work started in December 2026. The [source catalogue](sources/), the [design](design/), the [lesson format](docs/format.md), the first [example lesson](lessons/quantum-mechanics/the-cat-in-the-box/) and the first version of the [website](web/) are ready locally, while curriculum maps and lessons are being reviewed.
+> Work started in December 2026. The first lessons can be played at [nemwer.com](https://nemwer.com): a whole unit of quantum mechanics and the start of quantum computing. The [source catalogue](sources/), the [design](design/) and the [lesson format](docs/format.md) are ready, and the maps and lessons of the other subjects are being written.
 >
 > Taking over the work, or wondering what is on the way? [HANDOFF.md](HANDOFF.md) says where everything stands.
 
@@ -40,9 +40,9 @@ Each stage builds on the one before it.
 | --- | --- | --- | --- |
 | 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | First version ready |
 | 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | First version ready |
-| 3. Curriculum | What each subject teaches, and in what order | [`curriculum/`](curriculum/) | Format ready, maps under review |
-| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | [`lessons/`](lessons/) | [Format](docs/format.md) and checks ready, with one [example](lessons/quantum-mechanics/the-cat-in-the-box/) |
-| 5. Website and app | The website (and later the Android app built from the same code) | [`web/`](web/) | First version ready locally, not launched yet |
+| 3. Curriculum | What each subject teaches, and in what order | [`curriculum/`](curriculum/) | Five maps ready, the others are being written |
+| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | [`lessons/`](lessons/) | Six ready, among them the first [whole unit](lessons/quantum-mechanics/) |
+| 5. Website and app | The website (and later the Android app built from the same code) | [`web/`](web/) | The website is online at [nemwer.com](https://nemwer.com), the app comes next |
 
 ## What Nemwer leaves out
 
