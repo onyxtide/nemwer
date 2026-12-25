@@ -1,0 +1,102 @@
+format: unit/1
+id: noise
+title: Noise and mixed states
+question: What is left of a qubit after its surroundings have touched it?
+summary: How to describe a qubit that you know only partly, how every kind of noise can be written down, and how to say how far two states are apart.
+
+animal:
+  model: zebra
+  name: Zebra
+  story: >-
+    Close up, a zebra is striped black and white. At dusk and from some distance, a lion can no
+    longer see the stripes, and the zebra looks plain grey. A qubit that has lost its pattern looks
+    grey as well.
+  source: melin-zebra-stripes
+  where: Abstract, and the discussion of what lions see at twilight
+
+concepts:
+  - id: bloch-ball
+    title: Inside the Bloch sphere
+    summary: One qubit's mixed states sit inside the sphere. Nearer the centre means less certainty, and the centre is pure chance.
+    level: advanced
+    needs: [bloch-sphere, quantum-mechanics/density-matrix]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: purification
+    title: Purification
+    summary: Every mixed state can be part of a larger, pure state. What you don't know about it comes from its entanglement with the rest.
+    level: advanced
+    needs: [tensor-products, quantum-mechanics/reduced-state]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: quantum-channels
+    title: Quantum channels
+    summary: The most general change to a system starting uncorrelated with its surroundings. It covers gates, noise, loss and measurements that keep all outcomes.
+    level: advanced
+    needs: [unitary-matrices, quantum-mechanics/density-matrix, quantum-mechanics/reduced-state]
+    aliases: [quantum-operation]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: channel-representations
+    title: Three ways to write a channel
+    summary: A channel is Kraus matrices or a Choi matrix. Or add a fixed extra system, apply a joint gate and discard the extra system.
+    level: advanced
+    needs: [quantum-channels, purification]
+    aliases: [kraus-operators, choi-matrix, stinespring-dilation]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: common-noise
+    title: The usual kinds of noise
+    summary: Bit flips, phase flips, random errors of all kinds, and loss of energy. Each shrinks or shifts the Bloch ball in its own way.
+    level: advanced
+    needs: [quantum-channels, bloch-ball, pauli-gates]
+    related: [quantum-mechanics/relaxation-and-dephasing]
+    aliases: [depolarising-channel, amplitude-damping]
+    sources: [hashim-benchmarking-quantum-computers, silva-randomized-benchmarking]
+  - id: fidelity
+    title: Fidelity
+    summary: Measures how closely two quantum states overlap, from 0 for perpendicular states to 1 for the same state.
+    level: advanced
+    needs: [purification, quantum-mechanics/density-matrix]
+    sources: [watrous-understanding-quantum-information-computation, hashim-benchmarking-quantum-computers]
+  - id: trace-distance
+    title: Trace distance
+    summary: Measures how far apart two quantum states are, and sets the best chance that any measurement can tell them apart.
+    level: advanced
+    needs: [bloch-ball, quantum-mechanics/density-matrix]
+    related: [fidelity]
+    sources: [watrous-understanding-quantum-information-computation, hashim-benchmarking-quantum-computers]
+
+lessons:
+  - id: inside-the-ball
+    title: Inside the ball
+    short: Inside the ball
+    goal: What it means for a state to lie inside the Bloch sphere.
+    teaches: [bloch-ball]
+  - id: part-of-something-larger
+    title: Part of something larger
+    short: Part of something larger
+    goal: Why every uncertain state can be part of a certain one.
+    teaches: [purification]
+  - id: every-possible-change
+    title: Every possible change
+    short: Every possible change
+    goal: How to describe any change to an uncorrelated qubit, from gates to noise and loss.
+    teaches: [quantum-channels]
+  - id: three-ways-to-write-a-channel
+    title: Three ways to write a channel
+    short: Ways to write a channel
+    goal: How to write a channel using an extra discarded system, Kraus matrices or a Choi matrix.
+    teaches: [channel-representations]
+  - id: how-qubits-go-wrong
+    title: How qubits go wrong
+    short: How qubits go wrong
+    goal: What the usual kinds of noise do to the Bloch ball.
+    teaches: [common-noise]
+  - id: how-close-is-close
+    title: How close is close?
+    short: How close is close?
+    goal: Two ways to put a number on how similar or distinguishable two states are.
+    teaches: [fidelity, trace-distance]
+
+checkpoint:
+  id: noise-checkpoint
+  title: Grey or striped?
+  short: Checkpoint
+  goal: Recognise noise by what it does to a state, and say how much is left.

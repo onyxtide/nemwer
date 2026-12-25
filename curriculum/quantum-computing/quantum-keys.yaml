@@ -1,0 +1,71 @@
+format: unit/1
+id: quantum-keys
+title: Keys that reveal a listener
+question: How can two people notice that somebody is listening in?
+summary: A code that can't be broken needs a secret key. Single qubits can carry one, and anybody who reads them on the way leaves errors behind.
+
+animal:
+  model: superb-fairy-wren
+  name: Superb fairy-wren
+  story: >-
+    Superb fairy-wren mothers call to their eggs. After hatching, the chicks' begging calls hold a
+    piece of that call, like a password. Chicks that don't know it, such as cuckoos, can give
+    themselves away.
+  source: colombelli-negrel-vocal-passwords
+  where: Summary
+
+concepts:
+  - id: one-time-pad
+    title: The one-time pad
+    summary: A random key, as long as the message and used only once, makes a code that can't be broken. The hard part is sharing it.
+    level: foundations
+    needs: [bit]
+    sources: [hughes-quantum-computing-curious, de-wolf-quantum-computing]
+  - id: measurement-basis
+    title: Asking in another basis
+    summary: A qubit can be measured in more than one way. A state that is certain for one way can be pure chance for another.
+    level: foundations
+    needs: [qubit-measurement, hadamard-gate]
+    related: [quantum-mechanics/change-of-basis]
+    sources: [hughes-quantum-computing-curious, watrous-understanding-quantum-information-computation]
+  - id: bb84
+    title: Sharing a key with qubits
+    summary: One side sends random bits in random bases, and the other measures in random bases. They keep the bits where their bases matched.
+    level: foundations
+    needs: [one-time-pad, measurement-basis]
+    aliases: [quantum-key-distribution]
+    sources: [hughes-quantum-computing-curious, diamanti-quantum-key-distribution]
+  - id: detecting-an-eavesdropper
+    title: Catching a listener
+    summary: Somebody who measures the qubits on their way can't copy them, and disturbs some. Comparing a sample of bits reveals the errors.
+    level: foundations
+    needs: [bb84, no-cloning]
+    sources: [hughes-quantum-computing-curious, diamanti-quantum-key-distribution]
+
+lessons:
+  - id: a-code-that-cannot-be-broken
+    title: The code nobody can break
+    short: The code nobody can break
+    goal: Why a truly random key makes a perfect code, and why it is so hard to use.
+    teaches: [one-time-pad]
+  - id: the-right-question
+    title: The right question
+    short: The right question
+    goal: How the way you measure decides whether the answer is certain or random.
+    teaches: [measurement-basis]
+  - id: a-key-from-single-photons
+    title: A key from single photons
+    short: A key from single photons
+    goal: How two people get the same secret key out of random choices.
+    teaches: [bb84]
+  - id: somebody-is-listening
+    title: Somebody is listening
+    short: Somebody is listening
+    goal: Why reading the key on its way leaves errors that the two can find.
+    teaches: [detecting-an-eavesdropper]
+
+checkpoint:
+  id: quantum-keys-checkpoint
+  title: What is the password?
+  short: Checkpoint
+  goal: Share keys, compare samples and decide whether somebody was listening.

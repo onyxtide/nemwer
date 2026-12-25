@@ -1,0 +1,95 @@
+format: unit/1
+id: fault-tolerance
+title: Computing with faulty parts
+question: How can a computer made of unreliable parts give reliable answers?
+summary: Codes whose checks fit on a chip, gates and checks that don't spread errors, and the threshold below which bigger means better.
+
+animal:
+  model: sociable-weaver
+  name: Sociable weaver
+  story: >-
+    A nest of sociable weavers is made of twigs and dry grass, which don't last. The birds keep
+    adding new material, and so some nests have been lived in for over 100 years, by up to 100
+    families.
+  source: san-diego-zoo-sociable-weaver
+  where: Section "About"
+
+concepts:
+  - id: transversal-gates
+    title: Gates that don't spread errors
+    summary: Acting on matching qubits limits one fault to at most one error per code block. No error-detecting code allows a universal set this way.
+    level: expert
+    needs: [css-codes, universal-gate-sets]
+    aliases: [eastin-knill-theorem]
+    sources: [watrous-understanding-quantum-information-computation, spencer-quantum-error-correction]
+  - id: magic-states
+    title: Magic states
+    summary: Specially prepared qubits that supply the missing gate. Many noisy ones are distilled into a few good ones.
+    level: expert
+    needs: [transversal-gates]
+    aliases: [magic-state-distillation]
+    sources: [watrous-understanding-quantum-information-computation, litinski-game-of-surface-codes]
+  - id: faulty-checks
+    title: When the checks fail too
+    summary: Syndrome measurements and their spare qubits can fail and spread errors. Fault-tolerant checks use careful circuits and repeat the readings to spot mistakes.
+    level: expert
+    needs: [error-syndrome, transversal-gates]
+    aliases: [fault-tolerant-syndrome-extraction]
+    sources: [spencer-quantum-error-correction, girvin-quantum-error-correction, watrous-understanding-quantum-information-computation]
+  - id: threshold-theorem
+    title: The threshold theorem
+    summary: If parts fail rarely enough, larger codes make a computation as reliable as you like. This assumes noise stays local or weakly correlated.
+    level: expert
+    needs: [code-distance, transversal-gates, faulty-checks]
+    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+  - id: surface-code
+    title: The surface code
+    summary: Qubits on a flat grid, checked only with their neighbours. It tolerates more noise than most codes and suits real chips.
+    level: expert
+    needs: [css-codes, code-distance]
+    aliases: [toric-code]
+    sources: [cleland-introduction-surface-code, watrous-understanding-quantum-information-computation]
+  - id: decoding
+    title: Decoding
+    summary: An ordinary computer must guess the errors from the checks, faster than new ones arrive.
+    level: expert
+    needs: [surface-code, error-syndrome, faulty-checks]
+    sources: [demarti-decoding-surface-codes]
+
+lessons:
+  - id: keeping-errors-apart
+    title: Keeping errors apart
+    short: Keeping errors apart
+    goal: How to compute on protected qubits while keeping any single fault to one error per block.
+    teaches: [transversal-gates]
+  - id: a-pinch-of-magic
+    title: A pinch of magic
+    short: A pinch of magic
+    goal: How to supply the extra gate needed for a universal set.
+    teaches: [magic-states]
+  - id: checking-with-faulty-tools
+    title: Checking with faulty tools
+    short: Checking with faulty tools
+    goal: Why error checks can fail and spread errors, and how repeating them carefully keeps them safe.
+    teaches: [faulty-checks]
+  - id: below-the-threshold
+    title: Below the threshold
+    short: Below the threshold
+    goal: Why more parts can mean fewer errors, but only below a limit.
+    teaches: [threshold-theorem]
+  - id: a-chessboard-of-checks
+    title: A chessboard of checks
+    short: A chessboard of checks
+    goal: How a flat grid of qubits guards a single one.
+    teaches: [surface-code]
+  - id: guessing-the-error
+    title: Guessing the error
+    short: Guessing the error
+    goal: How a computer works out in time what went wrong.
+    teaches: [decoding]
+
+checkpoint:
+  id: fault-tolerance-checkpoint
+  title: Keep the nest standing
+  short: Checkpoint
+  goal: Protect a computation from start to end, and tell when it pays to add qubits.

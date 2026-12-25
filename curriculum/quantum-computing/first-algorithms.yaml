@@ -1,0 +1,83 @@
+format: unit/1
+id: first-algorithms
+title: The first quantum algorithms
+question: What can you learn about a closed box by asking it once?
+summary: How a question to a closed box can be asked in superposition, how the answer hides in a phase, and how interference brings it out.
+
+animal:
+  model: aye-aye
+  name: Aye-aye
+  story: >-
+    An aye-aye taps a branch quickly with its long middle finger and listens. From the echoes it
+    finds the tunnels of insect larvae inside, without opening the wood.
+  source: bankoff-aye-aye
+  where: Abstract, and the first paragraph of the introduction
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5553384/
+
+concepts:
+  - id: query-model
+    title: Questions to a closed box
+    summary: "A way to count how hard a problem is: how many times must you ask a box that computes an unknown function?"
+    level: core
+    needs: [reversible-computing]
+    related: [mathematics/computational-complexity]
+    aliases: [oracle, quantum-oracle]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: phase-kickback
+    title: Phase kickback
+    summary: With a special state on the answer qubit, the box writes its answer as a sign on the question instead.
+    level: core
+    needs: [controlled-gates, query-model]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: deutsch-jozsa-algorithm
+    title: The Deutsch–Jozsa algorithm
+    summary: One quantum question tells a constant function from a balanced one. An ordinary computer may need more than half of all inputs to be certain.
+    level: core
+    needs: [phase-kickback, interference-in-circuits]
+    aliases: [deutschs-algorithm]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: bernstein-vazirani-algorithm
+    title: The Bernstein–Vazirani algorithm
+    summary: Finds a hidden row of bits with one question. An ordinary computer needs one question for each bit.
+    level: core
+    needs: [deutsch-jozsa-algorithm]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: simons-algorithm
+    title: Simon's algorithm
+    summary: Finds the hidden pattern by which a function repeats. The number of questions grows gently, while for ordinary computers it explodes.
+    level: core
+    needs: [bernstein-vazirani-algorithm, mathematics/linear-systems]
+    sources: [watrous-understanding-quantum-information-computation]
+
+lessons:
+  - id: questions-to-a-closed-box
+    title: Questions to a closed box
+    short: Questions to a closed box
+    goal: How to compare computers by the number of questions they ask.
+    teaches: [query-model]
+  - id: the-answer-in-the-phase
+    title: The answer in the phase
+    short: The answer in the phase
+    goal: How a box can leave its answer on the question itself.
+    teaches: [phase-kickback]
+  - id: one-question-is-enough
+    title: One question is enough
+    short: One question is enough
+    goal: How one question sorts out what ordinary computers need many for.
+    teaches: [deutsch-jozsa-algorithm]
+  - id: a-secret-in-one-go
+    title: A secret in one go
+    short: A secret in one go
+    goal: How to read a hidden row of bits with one question.
+    teaches: [bernstein-vazirani-algorithm]
+  - id: a-hidden-repeat
+    title: A hidden repeat
+    short: A hidden repeat
+    goal: How many small hints reveal the pattern by which a function repeats.
+    teaches: [simons-algorithm]
+
+checkpoint:
+  id: first-algorithms-checkpoint
+  title: Tap and listen
+  short: Checkpoint
+  goal: Follow a question through the box, and decide which algorithm finds the answer.

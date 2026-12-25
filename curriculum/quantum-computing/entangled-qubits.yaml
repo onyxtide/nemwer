@@ -1,0 +1,71 @@
+format: unit/1
+id: entangled-qubits
+title: Two qubits, one state
+question: What happens when two qubits meet?
+summary: How the list of amplitudes grows with every qubit, how one qubit can steer another, and why an unknown state can't be copied.
+
+animal:
+  model: plain-tailed-wren
+  name: Plain-tailed wren
+  story: >-
+    A female and a male plain-tailed wren take turns so quickly that their duet sounds like one
+    bird. While one sings, the song centre in the other's brain goes quieter. Two singers, one song.
+  source: coleman-duet-singing
+  where: Significance statement and abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC8201800/
+
+concepts:
+  - id: several-qubits
+    title: Several qubits at once
+    summary: The state of several qubits has one amplitude for each row of zeros and ones. Each extra qubit doubles their number.
+    level: foundations
+    needs: [qubit, mathematics/powers]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: cnot-gate
+    title: The controlled NOT gate
+    summary: It flips the second qubit when the first one is 1, and leaves it alone when the first one is 0.
+    level: foundations
+    needs: [several-qubits, quantum-gate]
+    aliases: [cx-gate, controlled-not]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: entangling-qubits
+    title: Making entanglement
+    summary: Hadamard and controlled NOT gates turn two qubits starting at 0 into an entangled pair. Read as 0 or 1, the two always agree.
+    level: foundations
+    needs: [cnot-gate, hadamard-gate, quantum-mechanics/entanglement]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: no-cloning
+    title: The no-cloning theorem
+    summary: No machine can perfectly copy an unknown quantum state. A controlled NOT gate copies zeros and ones, but turns a superposition into entanglement.
+    level: foundations
+    needs: [entangling-qubits]
+    related: [quantum-mechanics/no-signalling]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+
+lessons:
+  - id: a-list-that-doubles
+    title: A list that doubles
+    short: A list that doubles
+    goal: Why every extra qubit doubles the list of amplitudes, and how fast that list grows.
+    teaches: [several-qubits]
+  - id: one-qubit-steers-another
+    title: One qubit steers another
+    short: One qubit steers another
+    goal: How one qubit decides what happens to a second one.
+    teaches: [cnot-gate]
+  - id: making-an-entangled-pair
+    title: Making an entangled pair
+    short: Making an entangled pair
+    goal: How two gates tie two qubits together.
+    teaches: [entangling-qubits]
+  - id: the-copier-that-fails
+    title: The copier that fails
+    short: The copier that fails
+    goal: Why an unknown quantum state can't be perfectly copied, and what happens when you try.
+    teaches: [no-cloning]
+
+checkpoint:
+  id: entangled-qubits-checkpoint
+  title: Two singers, one song
+  short: Checkpoint
+  goal: Follow two or more qubits through circuits that steer, entangle and fail to copy.
