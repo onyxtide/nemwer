@@ -5,7 +5,7 @@ Soil and water, crops and plant breeding, seeds, farm animals, pests, food, fore
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 16 | 5 | 0 | 0 | 414 |
+| 16 | 5 | 0 | 1 | 414 |
 
 **Taught in other subjects:** how plants work ([Botany](botany.md)); animals in the wild ([Zoology](zoology.md)); human diet and health ([Medicine](medicine.md)); genetics itself ([Genetics](genetics.md)).
 
@@ -88,6 +88,14 @@ A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't also adap
 | [Plant Breeding Methods](https://iastate.pressbooks.pub/plantbreedingmethods/)<br>Walter Fehr and Walter Suza, 2024<br>[`fehr-plant-breeding-methods`](../records/fehr-plant-breeding-methods.yaml) | [CC BY-NC 4.0](https://iastate.pressbooks.pub/plantbreedingmethods/) | The Open Textbook Library wrongly lists it as CC BY-SA. |
 | [Crop Genetics](https://iastate.pressbooks.pub/cropgenetics/)<br>edited by Walter Suza and Kendall Lamkey, 2023<br>[`suza-crop-genetics`](../records/suza-crop-genetics.yaml) | [CC BY-NC 4.0](https://iastate.pressbooks.pub/cropgenetics/) | First of a connected graduate series from Iowa State University, with Crop Improvement, Quantitative Genetics for Plant Breeding, and Molecular Plant Breeding. Check the licence on each. |
 
+## Link only
+
+State the facts in our own words and cite them. Reuse no text or pictures.
+
+| Source | Licence | Notes |
+| --- | --- | --- |
+| [A regulatory mutation in IGF2 causes a major QTL effect on muscle growth in the pig](https://doi.org/10.1038/nature02064)<br>Anne-Sophie Van Laere and others, 2003, *Nature*<br>[`van-laere-igf2-pig`](../records/van-laere-igf2-pig.yaml) | [All rights reserved](https://www.nature.com/articles/nature02064) | The abstract is free to read. |
+
 ## Papers to begin with
 
 Chosen by title, journal and number of citations. Nobody has read them in full yet, so read a paper before you build on it.
@@ -110,6 +118,7 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 | [The Human Creation and Use of Reactive Nitrogen: A Global and Regional Perspective](https://doi.org/10.1146/annurev-environ-012420-045120)<br>James N. Galloway, Albert Bleeker and Jan Willem Erisman, 2021, *Annual Review of Environment and Resources*<br>[`galloway-reactive-nitrogen`](../records/galloway-reactive-nitrogen.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-012420-045120) |  |
 | [The role of cover crops in improving soil fertility and plant nutritional status in temperate climates. A review](https://doi.org/10.1007/s13593-022-00825-0)<br>Aurelio Scavo and others, 2022, *Agronomy for Sustainable Development*<br>[`scavo-cover-crops`](../records/scavo-cover-crops.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1007/s13593-022-00825-0) |  |
 | [The State of the World's Arable Land](https://doi.org/10.1146/annurev-environ-112320-113741)<br>Lennart Olsson and others, 2023, *Annual Review of Environment and Resources*<br>[`olsson-worlds-arable-land`](../records/olsson-worlds-arable-land.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-112320-113741) |  |
+| [Loss of Sterol Biosynthesis in Economically Important Plant Pests and Pathogens: A Review of a Potential Target for Pest Control](https://doi.org/10.3390/biom14111435)<br>Paul Dahlin and Andrea Caroline Ruthes, 2024, *Biomolecules*<br>[`dahlin-loss-of-sterol-synthesis`](../records/dahlin-loss-of-sterol-synthesis.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3390/biom14111435) | Which living things can make sterols and which have lost it, with early experiments on hide beetles. |
 | [Perspectives on improving photosynthesis to increase crop yield](https://doi.org/10.1093/plcell/koae132)<br>Roberta Croce and others, 2024, *The Plant Cell*<br>[`croce-improving-photosynthesis`](../records/croce-improving-photosynthesis.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC11449117) |  |
 
 ## More papers
