@@ -1,0 +1,97 @@
+format: unit/1
+id: from-quantum-to-classical
+title: From quantum to classical
+question: Where do the everyday laws of motion come from?
+summary: Balls and planets are made of quantum things. Averages, short wavelengths and another way to write time show how Newton's laws come out.
+
+animal:
+  model: parrot
+  name: Parrot
+  story: >-
+    Paul Ehrenfest, whose theorem you meet in this unit, had a parrot. He taught it to say in
+    German: "But gentlemen, that is not physics!" In 1926 he proposed it as chairman for debates
+    on quantum mechanics.
+  source: tamm-yakov-frenkel
+  where: Frenkel's letter from Göttingen, 30 May 1926, last paragraph
+  link: https://ufn.ru/en/articles/1962/2/a/
+
+concepts:
+  - id: unitary-evolution
+    title: Turning without shrinking
+    summary: The state of a closed system turns with time without changing its length. So all chances keep adding up to one, and nothing gets lost.
+    level: advanced
+    needs: [schrodinger-equation, state-vector, normalisation, mathematics/unitary-matrix]
+    related: [quantum-computing/quantum-gate]
+    aliases: [time-evolution-operator]
+    sources: [watrous-understanding-quantum-information-computation, szankowski-open-quantum-systems, likharev-quantum-mechanics]
+  - id: heisenberg-picture
+    title: The Heisenberg picture
+    summary: Let the state stand still and the operators change with time instead. Every prediction stays the same.
+    level: advanced
+    needs: [unitary-evolution, observable, expectation-value]
+    aliases: [heisenberg-equation]
+    sources: [chong-quantum-mechanics-iii, likharev-quantum-mechanics]
+  - id: canonical-quantisation
+    title: From brackets to commutators
+    summary: Replace Poisson brackets with commutators, and a classical theory becomes a quantum one. Where the order of factors matters, there is more than one way.
+    level: advanced
+    needs: [heisenberg-picture, commutator, physics/poisson-bracket]
+    related: [field-quantisation]
+    aliases: [correspondence-principle]
+    sources: [landsman-foundations-quantum-theory]
+  - id: ehrenfest-theorem
+    title: Averages that obey Newton
+    summary: The averages of place and momentum follow equations that look like Newton's. For a narrow packet in a smooth force field, both nearly agree.
+    level: advanced
+    needs: [heisenberg-picture, wave-packet, physics/newtons-second-law]
+    related: [classical-limit]
+    sources: [likharev-quantum-mechanics, fitzpatrick-introductory-quantum-mechanics]
+  - id: wkb-approximation
+    title: Waves in gentle hills
+    summary: Where the potential changes little over one wavelength, the wave is easy to write down, even inside a barrier.
+    level: advanced
+    needs: [tunnelling, stationary-state]
+    related: [instantons]
+    aliases: [semiclassical-approximation]
+    sources: [likharev-quantum-mechanics, fitzpatrick-introductory-quantum-mechanics]
+  - id: wigner-function
+    title: A map with negative spots
+    summary: The Wigner function draws a state on a map of place and momentum. It can be negative, which no ordinary probability can.
+    level: advanced
+    needs: [momentum-space, coherent-states]
+    related: [physics/phase-space]
+    aliases: [quasiprobability]
+    sources: [rioux-quantum-tutorials, likharev-quantum-mechanics]
+
+lessons:
+  - id: turning-without-shrinking
+    title: Turning without shrinking
+    short: Turning without shrinking
+    goal: Why quantum theory never loses a chance on the way, and why a closed system could run backwards.
+    teaches: [unitary-evolution]
+  - id: moving-the-questions
+    title: Moving the questions
+    short: Moving the questions
+    goal: How to let the questions change instead of the state, and what this shares with classical mechanics.
+    teaches: [heisenberg-picture, canonical-quantisation]
+  - id: averages-that-obey-newton
+    title: Averages that obey Newton
+    short: Averages that obey Newton
+    goal: When a quantum particle follows Newton's laws, and when it stops doing so.
+    teaches: [ehrenfest-theorem]
+  - id: waves-in-gentle-hills
+    title: Waves in gentle hills
+    short: Waves in gentle hills
+    goal: How to get good answers for potentials that nobody can solve exactly.
+    teaches: [wkb-approximation]
+  - id: a-map-with-negative-spots
+    title: A map with negative spots
+    short: A map with negative spots
+    goal: How to draw a quantum state as a map, and what a negative spot tells you.
+    teaches: [wigner-function]
+
+checkpoint:
+  id: from-quantum-to-classical-checkpoint
+  title: Back to Newton
+  short: Checkpoint
+  goal: Decide when classical laws are good enough, and use the tools that lead from one theory to the other.

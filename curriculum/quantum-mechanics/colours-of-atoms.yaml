@@ -1,0 +1,84 @@
+format: unit/1
+id: colours-of-atoms
+title: The colours of atoms
+question: Why does every element glow in its own colours?
+summary: An atom's bound electrons can hold only certain energies. When an atom drops between levels, it can give out light of one colour, showing what stars are made of.
+
+animal:
+  model: arctic-fox
+  name: Arctic fox
+  story: >-
+    Finns call the northern lights fox fires. In one tale, sparks fly when an arctic fox's tail
+    touches the mountains. In truth, the colours come from different gases in the air, mainly
+    nitrogen and oxygen.
+  source: royal-geographical-society-northern-lights
+  where: Section "Revontulet", and the paragraph that starts "The red, green, blue and violet"
+  link: https://discoveringthearctic.org.uk/science-and-research/research/the-northern-lights/
+
+concepts:
+  - id: spectral-lines
+    title: Spectral lines
+    summary: Jumps between bound levels give each element's thin gas sharp emission and absorption wavelengths. These lines act like a fingerprint, even in starlight.
+    level: foundations
+    needs: [physics/wavelength]
+    related: [physics/electromagnetic-spectrum]
+    aliases: [atomic-spectrum]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone]
+  - id: energy-levels
+    title: Energy levels
+    summary: An electron bound in an atom can't have just any energy. It has certain steps to choose from, like the rungs of a ladder.
+    level: foundations
+    needs: [physics/energy]
+    related: [stationary-state]
+    aliases: [quantised-energy]
+    sources: [raven-atomic-physics-everyone, weideman-physics-9d]
+  - id: emission-and-absorption
+    title: Emission and absorption
+    summary: An atom climbs to a higher level by absorbing a matching photon, or in a collision. Dropping down can emit a matching photon.
+    level: foundations
+    needs: [energy-levels, spectral-lines, planck-constant]
+    related: [spontaneous-emission]
+    sources: [raven-atomic-physics-everyone, weideman-physics-9d]
+  - id: bohr-model
+    title: Bohr's atom
+    summary: Bohr allowed only certain electron orbits. His picture is wrong, yet it gives the right main (non-relativistic) energies for hydrogen; tiny shifts come later.
+    level: foundations
+    needs: [emission-and-absorption, matter-waves]
+    related: [hydrogen-atom, physics/centripetal-force]
+    sources: [weideman-physics-9d, rioux-quantum-tutorials, benedict-physics-atoms-molecules-photons]
+  - id: stimulated-emission
+    title: Stimulated emission and lasers
+    summary: A passing photon can make an excited atom give out a second photon just like it. A laser builds its beam from such copies.
+    level: foundations
+    needs: [emission-and-absorption]
+    related: [physics/coherence, physics/gaussian-beam]
+    aliases: [laser]
+    sources: [fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+
+lessons:
+  - id: fingerprints-of-light
+    title: Fingerprints of light
+    short: Fingerprints of light
+    goal: How a few coloured lines tell which elements a lamp or a star contains.
+    teaches: [spectral-lines]
+  - id: a-ladder-inside-the-atom
+    title: A ladder inside the atom
+    short: A ladder inside the atom
+    goal: Why atoms swallow and give out only their own colours.
+    teaches: [energy-levels, emission-and-absorption]
+  - id: bohrs-lucky-orbits
+    title: Bohr's lucky orbits
+    short: Bohr's lucky orbits
+    goal: How Bohr found the energies of hydrogen, and where his picture goes wrong.
+    teaches: [bohr-model]
+  - id: how-a-laser-makes-copies
+    title: How a laser makes copies
+    short: How a laser makes copies
+    goal: How one photon becomes a beam of photons that are all alike.
+    teaches: [stimulated-emission]
+
+checkpoint:
+  id: colours-of-atoms-checkpoint
+  title: Read the light
+  short: Checkpoint
+  goal: Use levels, lines and photons together to read what light tells about atoms.

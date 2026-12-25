@@ -1,0 +1,105 @@
+format: unit/1
+id: schrodingers-equation
+title: Schrödinger's equation
+question: What tells a quantum wave what to do next?
+summary: One equation moves every wave function. It turns the energy of a system into the way its state changes, and explains why some states never seem to change.
+
+animal:
+  model: millipede
+  name: Millipede
+  story: >-
+    Waves run along the legs of a walking millipede, from back to front. In a computer model
+    they appear with nobody in charge: each leg follows a small rule of its own. This unit has
+    the rule for quantum waves.
+  source: ambe-multi-legged-wave-gaits
+  where: Abstract, and the first paragraph of the introduction
+  link: https://doi.org/10.3389/fncir.2021.706064
+
+concepts:
+  - id: momentum-operator
+    title: Momentum as an instruction
+    summary: The shorter the wavelength, the faster the phase of the wave turns from place to place. A derivative reads off this turning as momentum.
+    level: core
+    needs: [plane-wave, mathematics/derivative]
+    related: [observable]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons]
+  - id: hamiltonian
+    title: The Hamiltonian
+    summary: The Hamiltonian is the operator for the total energy. One part stands for motion, the other for where the particle is.
+    level: core
+    needs: [momentum-operator, physics/kinetic-energy, physics/potential-energy]
+    related: [physics/hamiltonian-mechanics]
+    aliases: [energy-operator]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons]
+  - id: schrodinger-equation
+    title: The Schrödinger equation
+    summary: The Schrödinger equation says how a wave function changes from moment to moment. The Hamiltonian is what drives the change.
+    level: core
+    needs: [hamiltonian, mathematics/partial-differential-equation]
+    related: [physics/wave-equation, unitary-evolution]
+    aliases: [time-dependent-schrodinger-equation]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons]
+  - id: stationary-state
+    title: States that stand still
+    summary: In a state with one exact energy only the phase turns with time. Nothing you can measure changes.
+    level: core
+    needs: [schrodinger-equation, energy-levels]
+    related: [physics/standing-wave]
+    aliases: [energy-eigenstate, time-independent-schrodinger-equation]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons]
+  - id: quantum-beats
+    title: Quantum beats
+    summary: Mix two states of different energy, and the chances swing to and fro. The larger the energy gap, the faster they swing.
+    level: core
+    needs: [stationary-state, quantum-interference]
+    related: [physics/beats, physics/neutrino-oscillation]
+    aliases: [two-state-oscillation]
+    sources: [rioux-quantum-tutorials, likharev-quantum-mechanics]
+  - id: probability-current
+    title: The flow of probability
+    summary: Chance flows like water. Whatever disappears from one region has crossed its border, and the total stays the same.
+    level: core
+    needs: [schrodinger-equation, normalisation]
+    related: [physics/continuity-equation]
+    aliases: [probability-flux]
+    sources: [sindelka-introduction-scattering-theory, likharev-quantum-mechanics, fitzpatrick-introductory-quantum-mechanics]
+  - id: wave-packet-spreading
+    title: Spreading packets
+    summary: A free wave packet gets wider with time, because its momenta travel at different speeds. The narrower it starts, the faster it spreads.
+    level: core
+    needs: [wave-packet, uncertainty-principle, schrodinger-equation]
+    related: [physics/wave-dispersion]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+
+lessons:
+  - id: energy-as-an-instruction
+    title: Energy as an instruction
+    short: Energy as an instruction
+    goal: How momentum and energy turn into things you do to a wave.
+    teaches: [momentum-operator, hamiltonian]
+  - id: the-rule-that-moves-the-wave
+    title: The rule that moves the wave
+    short: The rule that moves the wave
+    goal: What each part of Schrödinger's equation says, in plain words and in symbols.
+    teaches: [schrodinger-equation]
+  - id: states-that-stand-still
+    title: States that stand still
+    short: States that stand still
+    goal: Why an atom can keep its shape for ever though its wave never stops turning.
+    teaches: [stationary-state]
+  - id: when-two-energies-mix
+    title: When two energies mix
+    short: When two energies mix
+    goal: How a mixture of two still states makes something move.
+    teaches: [quantum-beats]
+  - id: chance-flows-like-water
+    title: Chance flows like water
+    short: Chance flows like water
+    goal: How to follow the flow of probability, and why a packet left alone grows wider.
+    teaches: [probability-current, wave-packet-spreading]
+
+checkpoint:
+  id: schrodingers-equation-checkpoint
+  title: What happens next?
+  short: Checkpoint
+  goal: Predict how states change with time, from one that stands still to one that swings or spreads.
