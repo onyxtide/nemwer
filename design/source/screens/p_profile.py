@@ -27,7 +27,7 @@ def profile(t=L,sfx=''):
 <a href="Collection{sfx}.dc.html" aria-label="Your animals: the Nemwer bull, Schrödinger’s cat, and a rabbit of stone that is half polished" style="position:absolute;left:0;right:0;top:204px;height:226px">
 <img src="{asset('stone-bull.webp')}" alt="" style="position:absolute;left:-16px;bottom:14px;width:168px"><img src="{asset('stone-rabbit-half.webp')}" alt="" style="position:absolute;right:-6px;bottom:6px;width:136px"><img src="{asset('cat-live.webp')}" alt="" style="position:absolute;left:73px;bottom:-8px;width:238px"></a>
 <main style="position:absolute;left:24px;right:20px;top:444px"><ul style="margin:0;padding:0;list-style:none">
-{row('Progress','rise','Progress','32 ideas in 9 subjects',sfx)}{row('Hints','lamp','Hints','Two ideas you mix up, and 3 to retry',sfx)}{row('Saved','save','Saved','8 things, 3 of them to remember',sfx)}{row('Collection','flag','Animals','The cat is awake, the rabbit halfway',sfx)}
+{row('Progress','rise','Progress','32 ideas in 9 subjects',sfx)}{row('Hints','lamp','Hints','Two ideas you mix up, and 3 to retry',sfx)}{row('Saved','save','Saved','8 things, 3 of them to remember',sfx)}{row('Collection','flag','Animals','The cat is complete, the rabbit halfway',sfx)}
 </ul></main>{tabbar('profile',sfx)}</div>'''
     return page('Profile',body,t=t)
 # ---------------------------------------------------------------- progress

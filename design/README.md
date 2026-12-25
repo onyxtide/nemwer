@@ -8,7 +8,7 @@ The look of Nemwer: the logo, the app for Android, and the website.
 | --- | --- |
 | [The look](look.md) | Colours, type, suns, signs, icons, movement and words |
 | [The screens](screens.md) | Every screen of the app and the website, and the rules behind it |
-| [The figures](figures.md) | The stone animals that come alive, and the story of each one |
+| [The figures](figures.md) | The stone animals that begin to shine, and the story of each one |
 | [Donations](donations.md) | Ko-fi and PayPal, and what Google Play allows |
 
 | Folder | What is in it |

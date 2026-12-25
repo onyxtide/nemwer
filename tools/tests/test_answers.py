@@ -150,7 +150,7 @@ FILL = {
     "extra": ["slower"],
     "right": "Falling speeds it up.",
     "wrong": [
-        {"tile": "slower", "say": "Gravity speeds it up."},
+        {"tile": "slower", "gap": "faster", "say": "Gravity speeds it up."},
         {"gap": "faster", "say": "Landing comes at the end."},
         {"gap": "lands", "say": "This gap is where the fall ends."},
     ],
@@ -167,7 +167,7 @@ def test_a_fill_text(small):
     [
         ({"text": "A stone falls faster."}, "answer/no-gap"),
         ({"extra": ["Lands"]}, "answer/twice"),
-        ({"wrong": [{"tile": "sideways", "say": "No."}]}, "answer/unknown-tile"),
+        ({"wrong": [{"tile": "sideways", "gap": "lands", "say": "No."}]}, "answer/unknown-tile"),
     ],
 )
 def test_slips_in_a_fill_text(small, change, rule):
@@ -275,14 +275,19 @@ def test_every_wrong_word_in_every_gap_gets_a_reply(small):
     small.step("in-order")["exercise"] = {**FILL, "wrong": FILL["wrong"][:2]}
     assert small.rules() == ["answer/no-reply"]
     small.exercise("in-order")["wrong"].append({"tile": "faster", "gap": "lands", "say": "This gap is where the fall ends."})
+    assert small.rules() == ["answer/no-reply"], "nobody hears why slower is wrong there"
+    small.exercise("in-order")["wrong"].append({"tile": "slower", "gap": "lands", "say": "This gap is where the fall ends."})
     assert small.rules() == []
     small.exercise("in-order")["wrong"].append({"tile": "lands", "gap": "stops", "say": "There is no such gap."})
     assert small.rules() == ["answer/unknown-tile"]
 
 
-def test_a_reply_in_a_fill_text_names_a_tile_or_a_gap(small):
-    small.step("in-order")["exercise"] = {**FILL, "wrong": [*FILL["wrong"], {"say": "Wrong."}]}
-    assert small.rules() == ["answer/no-reply"]
+@pytest.mark.parametrize("slip", [{"say": "Wrong."}, {"tile": "slower", "say": "Gravity speeds it up."}])
+def test_a_reply_in_a_fill_text_names_its_gap(small, slip):
+    """Without the gap, the reply to a word also turned up in gaps where it made no sense. Readers found four of these."""
+    small.step("in-order")["exercise"] = {**FILL, "wrong": [*FILL["wrong"], slip]}
+    (problem,) = small.problems()
+    assert (problem.rule, "“gap”" in problem.message) == ("format/missing", True)
 
 
 def test_every_wrong_place_of_the_controls_gets_a_reply(small):

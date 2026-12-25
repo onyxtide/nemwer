@@ -1,16 +1,17 @@
 # The figures
 
-<img src="screens/boards/stages.webp" alt="A cat of raw stone that is polished part by part and then comes alive, and other figures in the same style" width="800">
+<img src="screens/boards/stages.webp" alt="A cat of raw stone that is polished part by part until it is a figurine of blue glass and gold, and other figures in the same style" width="800">
 
-## Stone that comes alive
+## Stone that begins to shine
 
-Every chapter has an animal with a true story from the history of its subject. It starts as raw, dark stone. Each idea that somebody learns polishes a part of it, from the feet up, until blue facets shine between fine gold lines. With the last idea its eyes open, and the living animal takes the place of the stone.
+Every chapter has an animal with a true story from the history of its subject. It starts as raw, dark stone. Each idea that somebody learns polishes a part of it, from the feet up, until blue facets shine between fine gold lines. With the checkpoint at the end its eyes light up, and the figurine of blue glass and gold is complete.
+
+It stays a figurine. No animal with fur, feathers or skin takes its place. The owner decided this on 25 December 2026, because it is simpler and keeps all figures in one family.
 
 | Stage | Where it is used |
 | --- | --- |
 | **Raw or half polished** | On the map, at the end of a lesson and in the profile. One look says how far somebody is in the chapter |
-| **Fully polished** | In lessons. The shapes are clear and light enough to turn on a simple phone |
-| **Alive**, with real fur, feathers or skin | Only in the profile, and only when somebody knows the whole chapter, because it is the reward. The home page of the website shows one to explain it |
+| **Fully polished** | In lessons, because the shapes are clear and light enough to turn on a simple phone. And as the reward for a whole chapter: in the profile it can be turned round, with a soft golden glow behind it |
 
 Three rules keep the figures in one family:
 
@@ -18,16 +19,16 @@ Three rules keep the figures in one family:
 - **Animals may have a character, science may not.** A cell, a molecule or a planet is cut from the same stone, but it keeps its true structure, uses the colours for pictures from [the look](look.md#colours), and never has a face.
 - **Friendly, never silly.** Animals can be sleepy, curious or surprised. They are not hurt and don't suffer. Schrödinger's cat falls asleep.
 
-The Nemwer bull is always polished stone. It carries the sun of the day and never comes alive.
+The Nemwer bull is always polished stone. It carries the sun of the day.
 
 [The recipe](3d/README.md) makes all of them with scripts, and explains how to add the next animal.
 
 ## How many parts are polished
 
-Share the parts out over the ideas of the chapter and round down. With 5 ideas and 9 parts, that is 1, 3, 5, 7 and then all 9. The eyes come last. Each part must be visible from the front, so that every idea shows.
+Share the parts out over the ideas of the chapter and round down. Only the eyes, which come last, wait for the checkpoint. With 5 ideas and 9 parts, that is 1, 3, 5, 7 and 8, and all 9 after the checkpoint. Each part must be visible from the front, so that every idea shows.
 
 ```js
-const polished = Math.floor((known * parts) / ideas);
+const polished = Math.min(Math.floor((known * parts) / ideas), whole ? parts : parts - 1);
 ```
 
 ## Pictures
@@ -39,14 +40,11 @@ All pictures in [`figures/`](figures/) have a transparent background and work on
 | `bull-front.webp` and `sun.webp` | The bull without its sun, and the sun alone, for the goal of the day |
 | `bull-side.webp` | The bull with its sun, for the profile |
 | `cat-raw.webp`, `cat-1-of-8.webp` to `cat-7-of-8.webp`, `cat-polished.webp` | The stages of Schrödinger's cat in a chapter of eight ideas, all in one frame, so that one can fade into the next |
-| `cat-alive.webp`, `cat-alive-turn.webp` | The living cat, and the same cat from 24 sides on one sheet of six by four |
 | `rabbit-5-of-10.webp`, `rabbit-polished.webp` | Fibonacci's rabbit |
 | `box-awake.webp`, `box-asleep.webp`, `box-closed.webp` | The cat in its box, for the lesson |
 | `cell.webp` | An animal cell, cut open |
 
 **The sun of the day.** Lay `bull-front.webp` over `sun.webp`. When the bull is 640 wide and 860 high, the sun is 260 wide and stands 190 from the left. Its top edge is at 197 when nothing is done today and at 24 when the goal is reached. The bull hides whatever is still below its forehead. With a goal of three ideas, the two steps between are 111 and 71.
-
-**Stone that becomes alive.** In a box of 800 by 940 filled by `cat-alive.webp`, the stone cat stands at 11.1% from the left and 3.5% above the top edge, and is 79.6% wide.
 
 ## The animals of the subjects
 

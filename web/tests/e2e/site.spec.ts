@@ -93,7 +93,7 @@ test('home page interactive demos work end to end', async ({ page }) => {
   await page.getByRole('button', { name: 'Source 2' }).click();
   await expect(page.getByText('What does it take to solve the measurement problem?')).toBeVisible();
 
-  // Slide the 8 ideas to polish and wake the cat
+  // Slide the 8 ideas to polish the cat
   await page.locator('#home-ideas').fill('8');
   await expect(page.getByText('All 8 ideas.')).toBeVisible();
 });

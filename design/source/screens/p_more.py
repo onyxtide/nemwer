@@ -112,9 +112,9 @@ def collection(t=L,sfx=''):
     cap=lambda x,w,a,b:f'<span style="position:absolute;left:{x}px;width:{w}px;top:0;text-align:center"><span style="display:block;font-size:17px;line-height:22px;font-weight:650">{a}</span><span style="display:block;font-size:15px;line-height:20px;color:var(--soft)">{b}</span></span>'
     body=f'''<div style="{PHONE}background:var(--ground)"><div style="position:absolute;inset:0;{SCROLL}">
 <div style="position:relative;height:536px;background:var(--sky);overflow:hidden">
-<header style="padding:52px 24px 0"><a href="Profile{sfx}.dc.html" aria-label="Back to your profile" style="width:48px;height:48px;margin-left:-12px;display:flex;align-items:center;justify-content:center;color:var(--ink)">{ic('back')}</a><h1 style="{H}font-size:30px;line-height:35px;margin-top:-2px">Your animals</h1><p style="margin:6px 0 0;font-size:16px;line-height:23px;color:var(--soft);text-wrap:pretty">Every chapter has one, of raw stone. Each idea you learn polishes a part. With the last one, it wakes up.</p></header>
+<header style="padding:52px 24px 0"><a href="Profile{sfx}.dc.html" aria-label="Back to your profile" style="width:48px;height:48px;margin-left:-12px;display:flex;align-items:center;justify-content:center;color:var(--ink)">{ic('back')}</a><h1 style="{H}font-size:30px;line-height:35px;margin-top:-2px">Your animals</h1><p style="margin:6px 0 0;font-size:16px;line-height:23px;color:var(--soft);text-wrap:pretty">Every chapter has one, of raw stone. Each idea you learn polishes a part. With the checkpoint, its eyes light up.</p></header>
 {horizon(424,h=300,curve=44)}
-<a href="Figure{sfx}.dc.html" aria-label="Schrödinger’s cat, awake. See it from all sides." style="position:absolute;left:0;top:206px;width:226px;height:330px;color:var(--ink);text-decoration:none"><img src="{asset('cat-live.webp')}" alt="" style="position:absolute;left:-6px;top:0;width:226px"><span style="position:absolute;left:0;top:272px;width:226px">{cap(0,226,'Schrödinger’s cat','Awake since 14 January')}</span></a>
+<a href="Figure{sfx}.dc.html" aria-label="Schrödinger’s cat, complete. See it from all sides." style="position:absolute;left:0;top:206px;width:226px;height:330px;color:var(--ink);text-decoration:none"><img src="{asset('cat-live.webp')}" alt="" style="position:absolute;left:-6px;top:0;width:226px"><span style="position:absolute;left:0;top:272px;width:226px">{cap(0,226,'Schrödinger’s cat','Complete since 14 January')}</span></a>
 <a href="Map{sfx}.dc.html" aria-label="Fibonacci’s rabbit, half polished. Go to its chapter." style="position:absolute;left:226px;top:246px;width:156px;height:290px;color:var(--ink);text-decoration:none"><img src="{asset('stone-rabbit-half.webp')}" alt="" style="position:absolute;left:16px;top:0;width:124px"><span style="position:absolute;left:0;top:232px;width:156px">{cap(0,156,'Fibonacci’s rabbit','5 of 10 ideas')}</span></a>
 </div>
 <main style="padding:10px 24px 120px"><h2 style="margin:0 0 6px;font-size:20px;line-height:26px;font-weight:650">Still raw stone</h2>
@@ -131,7 +131,7 @@ def figure(t=L,sfx=''):
 <label style="display:flex;align-items:center;gap:12px;font-size:15px;color:var(--soft)"><span>Turn</span><input type="range" min="0" max="23" step="1" value="{{{{ f }}}}" onInput="{{{{ turn }}}}" style="flex:1;height:48px;margin:0;accent-color:var(--action)"></label>
 <h1 style="{H}font-size:30px;line-height:35px;margin-top:0">Schrödinger’s cat</h1>
 <p style="margin:8px 0 0;font-size:17px;line-height:25px;text-wrap:pretty">Erwin Schrödinger made this cat up in 1935, to show how absurd quantum theory sounds when it decides over an everyday animal. No real cat was ever put in the box.</p>
-<p style="margin:10px 0 16px;font-size:15px;line-height:21px;color:var(--soft)">Awake since 14 January, 8 of 8 ideas</p>
+<p style="margin:10px 0 16px;font-size:15px;line-height:21px;color:var(--soft)">Complete since 14 January, 8 of 8 ideas</p>
 {btn('Open the box again','Lesson'+sfx+'.dc.html',kind='quiet',extra='width:100%;')}
 </main></div>'''
     logic='''const f = this.state.f, set = (n) => this.setState({ f: ((n % 24) + 24) % 24 });

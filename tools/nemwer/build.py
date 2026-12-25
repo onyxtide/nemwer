@@ -289,7 +289,7 @@ def model_json(repo: Repo, model: schema.ModelFile) -> dict:
     if model.not_to_scale:
         out["not_to_scale"] = model.not_to_scale
     if model.kind == "animal":
-        out.update(polish=model.polish, alive=f"{folder}/alive.webp")
+        out["polish"] = model.polish
     return out
 
 
@@ -307,9 +307,8 @@ def _models(repo: Repo) -> dict[str, dict]:
     for name, file in repo.model_files.items():
         if file.model:
             found[name] = model_json(repo, file.model)
-            for key, picture in (("alive_turn", "alive-turn.webp"), ("stages", "stages.webp")):
-                if (repo.model_folder(name) / picture).is_file():
-                    found[name][key] = f"models/{name}/{picture}"
+            if (repo.model_folder(name) / "stages.webp").is_file():
+                found[name]["stages"] = f"models/{name}/stages.webp"
     return found
 
 
@@ -399,7 +398,7 @@ def build(repo: Repo, out: Path, drafts: bool = False) -> list[str]:
                 shutil.copyfile(repo.lesson_folder(ref) / name, target)
             made.append(ref)
     for name in repo.model_files:
-        for file in ("model.glb", "poster.webp", "alive.webp", "alive-turn.webp", "stages.webp"):
+        for file in ("model.glb", "poster.webp", "stages.webp"):
             source = repo.model_folder(name) / file
             if source.is_file():
                 target = out / "models" / name / file

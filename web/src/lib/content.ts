@@ -141,7 +141,7 @@ export interface Fill extends Asked {
   text: Blocks;
   gaps: string[];
   tiles: string[];
-  wrong?: (Reply & { tile?: string; gap?: string })[];
+  wrong?: (Reply & { gap: string; tile?: string })[];
 }
 export interface Order extends Asked {
   type: 'order';

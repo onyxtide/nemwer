@@ -35,7 +35,7 @@ In the app they are the menu at the lower edge, on the website the menu at the t
 <img src="screens/app/map-idea.webp" alt="A sheet with the idea The cat in the box: what it is about, ten minutes, what it builds on and where it leads" width="200"> <img src="screens/app/lesson.webp" alt="The first step of a lesson: the cat sits in its open box, which can be turned, with a few sentences below" width="200"> <img src="screens/app/lesson-right.webp" alt="A right answer: a golden panel rises from below and gives the reason" width="200"> <img src="screens/app/lesson-not-quite.webp" alt="An answer that was not quite right, with the reason and two buttons, Try again and Move on" width="200">
 
 - Four levels: Foundations, Core, Advanced and Expert. Anybody can open any of them.
-- One chapter at a time, with its question as the title, its animal, and a line such as "You know 3 of 8 ideas. Five more and the cat wakes up."
+- One chapter at a time, with its question as the title, its animal, and a line such as "You know 3 of 8 ideas. Five more and the cat is complete."
 - Each idea is a sun, and lines lead to it from what it builds on. Known ideas stand in the sky. Those that can be started now sit on the horizon in blue. The rest waits below.
 - The last sun of a chapter is a checkpoint, which mixes everything from the chapter.
 - A tap on an idea shows what it is about, how long it takes, what it builds on and where it leads. On a phone this is a sheet, on the website it stands next to the map.
@@ -86,12 +86,12 @@ In the app they are the menu at the lower edge, on the website the menu at the t
 
 ## Profile
 
-<img src="screens/app/profile.webp" alt="The profile: all suns in one sky above the bull, the living cat and a half polished rabbit" width="200"> <img src="screens/app/profile-progress.webp" alt="Progress: a calendar of suns, the share of right reviews and every subject" width="200"> <img src="screens/app/profile-hints.webp" alt="Hints: two ideas that somebody mixes up, and questions to try again" width="200"> <img src="screens/app/profile-saved.webp" alt="Saved: pictures, formulas, words, questions and notes" width="200">
+<img src="screens/app/profile.webp" alt="The profile: all suns in one sky above the bull, the finished cat and a half polished rabbit" width="200"> <img src="screens/app/profile-progress.webp" alt="Progress: a calendar of suns, the share of right reviews and every subject" width="200"> <img src="screens/app/profile-hints.webp" alt="Hints: two ideas that somebody mixes up, and questions to try again" width="200"> <img src="screens/app/profile-saved.webp" alt="Saved: pictures, formulas, words, questions and notes" width="200">
 
 - **Progress.** A calendar with a whole sun for a day when the goal was reached and half a sun for a day with less. Then the share of right reviews, the time on a usual day, and every subject with a dot for each idea of the current chapter.
 - **Hints.** Made only from the learner's own answers: ideas that they mix up, with one minute of practice that shows the difference, what they forget faster than the rest, and the questions where they opened a hint.
 - **Saved.** Pictures, formulas, words, questions, notes and sources. A sun on a card means "remember this", and then it comes back in the reviews.
-- **Animals.** The living ones first, then the ones in progress, then the raw stones. Each can be turned around and tells its story.
+- **Animals.** The finished ones first, then the ones in progress, then the raw stones. Each tells its story, and a finished one can be turned round.
 - **Settings.** The goal, a reminder (off until somebody turns it on), the look, the size of the text in lessons, reading aloud, less movement, and the learner's own data.
 - Everything is stored on the device, without an account. Somebody who wants the same progress on several devices can turn that on. All data can be downloaded and deleted.
 
