@@ -420,8 +420,8 @@ some-step:
 ```
 
 `fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
-something should stay out. Everything else is `ok`, also when you have an idea for better words, or when the next sentence \
-puts a bold one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
+something should stay out, and for a reply that says the right answer outright. Everything else is `ok`, also when you have \
+an idea for better words, when a hint is a strong one, or when the next sentence puts a daring one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
 nobody draws a wrong conclusion from it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change. \
 When that one has no line in the form, write `fix` for the part where the slip shows up, and name the other in the note.""",
 }
@@ -820,13 +820,14 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         *_learner(repo, ref),
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
         "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
-        "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository. "
+        "`tolerance`, and any way of writing a formula counts. The same room, in proportion to its size, goes for each number "
+        "under `wrong`, and the closest one counts. The paths of pictures start at the top folder of the repository. "
         "You see a 3D model as a still picture, and what moves in it only in words. Learners see that picture too, until they "
         "open the model.",
         "Learners see the reply to their own answer, with the option, word or number that it is about. They can try again or go "
         "on, so a reply is no place for something new that a later step needs. After `predict` and `sort`, everybody sees the "
         "reply to each item. In an `order`, the `say` of an item appears when it stands before the one that belongs right in "
-        "front of it. In a `fill`, the reply for a word in one gap comes before the one for the word, and that before the one "
+        "front of it. With `pick: many`, somebody who finds only some of the right options reads that something is missing. In a `fill`, the reply for a word in one gap comes before the one for the word, and that before the one "
         "for the gap. In `explore`, the numbers and the graph follow the control at once, percentages to one decimal place. "
         "The reply comes after a tap on “Check”, and it is the first one whose `when` is true.",
         f"{trains}, always one of the ideas above. `mixes_up` names the idea that a wrong answer really belongs to. The profile "

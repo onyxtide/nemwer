@@ -32,7 +32,7 @@ def javascript(tmp_path_factory):
     small.save()
     lesson = _Lesson(Repo(small.root), "physics/drop-a-stone")
     task = {
-        "expressions": EXPRESSIONS["values"],
+        "expressions": [*EXPRESSIONS["values"], *EXPRESSIONS["nothing_left"], *EXPRESSIONS["still_something"]],
         "refused": EXPRESSIONS["refused"],
         "same": EXPRESSIONS["same"],
         "marking": [{"exercise": lesson.exercise(exercise(source)), "answer": case["answer"]} for _, source, case in CASES],
@@ -49,6 +49,14 @@ def test_values(javascript, n):
         assert found is expected
     else:
         assert found == pytest.approx(expected, rel=1e-12, abs=1e-12)
+
+
+def test_what_cancels_leaves_nothing(javascript):
+    first = len(EXPRESSIONS["values"])
+    last = first + len(EXPRESSIONS["nothing_left"])
+    assert javascript["expressions"][first:last] == [0] * (last - first)
+    tiny = [case["value"] for case in EXPRESSIONS["still_something"]]
+    assert javascript["expressions"][last:] == pytest.approx(tiny, rel=1e-4, abs=0)
 
 
 @pytest.mark.parametrize("n", range(len(EXPRESSIONS["refused"])), ids=[repr(source)[:30] for source in EXPRESSIONS["refused"]])

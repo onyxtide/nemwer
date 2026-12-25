@@ -158,8 +158,8 @@ export interface Chapter {
   sinking: number;
   total: number;
   begun: boolean;
-  /** Every idea is known, and the checkpoint is passed if there is one. That wakes the animal. */
-  awake: boolean;
+  /** Every idea is known, and the checkpoint is passed if there is one. Then the figure of the animal is complete. */
+  whole: boolean;
 }
 
 /** A chapter in numbers. Its checkpoint is not counted, because it teaches nothing new. */
@@ -172,12 +172,13 @@ export function chapter(state: State, unit: Pick<Unit, 'lessons' | 'checkpoint'>
     sinking: states.filter((one) => one === 'sinking').length,
     total: states.length,
     begun: unit.lessons.some((lesson) => state.lessons[lesson.id]),
-    awake: known > 0 && known === states.length && (!unit.checkpoint || isLearned(state, unit.checkpoint.id)),
+    whole: known > 0 && known === states.length && (!unit.checkpoint || isLearned(state, unit.checkpoint.id)),
   };
 }
 
-/** How many of the parts of a stone are polished: the same share as the ideas that are known, rounded down. */
-export const polished = (known: number, total: number, parts: number): number => (total ? Math.floor((known / total) * parts + 1e-9) : 0);
+/** How many of the parts of a stone are polished: the same share as the ideas that are known, rounded down. The last part, the eyes, waits for the checkpoint. */
+export const polished = ({ known, total, whole }: Pick<Chapter, 'known' | 'total' | 'whole'>, parts: number): number =>
+  total ? Math.min(Math.floor((known / total) * parts + 1e-9), whole ? parts : parts - 1) : 0;
 
 // --- today ---
 

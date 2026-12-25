@@ -28,11 +28,16 @@ answers:
   answer:
     n: 5.0
   right: true
-- seal: 7198855d205d
+- seal: 9b2bd8f7adb7
   by: ai
   'on': '2026-12-25'
+  note: Clear, no guessing. The last gap needs two more doublings from 64, through 128 for seven lamps, and the
+    tile 128 catches a reader who stops one early.
   step: why-it-doubles
-  answer: 256.0
+  answer:
+  - doubles
+  - '64'
+  - '256'
   right: true
 - seal: 65efe54324cc
   by: ai
@@ -49,9 +54,11 @@ answers:
   answer:
   - 0
   right: true
-- seal: c1a49abb7411
+- seal: 004371882bf1
   by: ai
   'on': '2026-12-25'
+  note: Clear, no guessing. The text says row by row from the top, but not that each row is read from left to right.
+    It makes no difference here, because every row is symmetric.
   step: reading-a-picture
   answer: 2
   right: true
@@ -136,11 +143,9 @@ sources:
   evidence: letters
   verdict: supported
 reading:
-- seal: 31f399d2de44
+- seal: 260c13fb94ef
   by: ai
   'on': '2026-12-25'
-  note: '"We can build everything else from it" promises a lot in a course that goes on to qubits. "Numbers, words
-    and pictures" would be exact.'
   part: a-lamp-across-the-valley
   verdict: ok
 - seal: 8b72a99ce361
@@ -148,42 +153,43 @@ reading:
   'on': '2026-12-25'
   part: what-a-bit-is
   verdict: ok
-- seal: 38bff174eb1d
+- seal: efcc23d2fb90
   by: ai
   'on': '2026-12-25'
-  note: The point never lands on the line of the letters. It jumps from 16 to 32. "Reach or pass" in the second
-    hint would be more exact.
   part: more-lamps
   verdict: ok
-- seal: 6d59a3e6ba18
+- seal: 489fbb159191
   by: ai
   'on': '2026-12-25'
+  note: 'Wording only: in the reply to 34, "How many are that?" should be "How many is that?" or "How many patterns
+    does that make?".'
   part: why-it-doubles
   verdict: ok
-- seal: e89923d9921f
+- seal: 71225893b55c
   by: ai
   'on': '2026-12-25'
-  note: The picture shows lamps, not the digits 0110. That a lit lamp is a 1 was said three steps earlier, so a
-    short reminder here could help.
   part: reading-a-number
   verdict: ok
-- seal: e2666d69cd04
+- seal: f1e062916e02
   by: ai
   'on': '2026-12-25'
-  note: The "usual list" has no name here, so a curious learner can't look it up. For ACT, the reply could add that
-    A ends in 01, because the reply names only the ending of the byte that arrived.
+  note: The reply to ACT says that the first byte ends in 11 and asks for its letter. In the table, C and O both
+    end in 11. It still works, because the reply says that the letters A, C and T are right, but "ends in 0011"
+    would leave only C.
   part: reading-a-word
   verdict: ok
-- seal: 75aa129ae9ab
+- seal: 8cbbe5a87d77
   by: ai
   'on': '2026-12-25'
-  note: The text says "row by row from the top", but only a hint says "from left to right". It does no harm here,
-    because every row is the same in both directions.
+  note: The reply to row 4 sends the learner to the row above, which is the answer. "Look for a row with holes",
+    as in the reply to row 2, would leave more to find.
   part: reading-a-picture
   verdict: ok
-- seal: 57c538896fcc
+- seal: 72c69314b44f
   by: ai
   'on': '2026-12-25'
+  note: 'Somebody who works out 9.97 and types it gets "You need fewer questions than that", which is the wrong
+    direction. With "below: 10" in place of "below: 9", the reply would fit. The reply to 11 all but names ten.'
   part: guess-the-number
   verdict: ok
 - seal: 48a72b6de0b6

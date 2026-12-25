@@ -203,6 +203,10 @@ steps:
           say: >-
             You found the right digits. But the size of an amplitude is never larger than 1. Write 64% as 0.64 first,
             and then look for the number behind it.
+        - below: 0
+          say: >-
+            An amplitude can be negative, and its square would be the same. But the question asks only for the size, and
+            a size has no sign.
         - above: 1
           say: >-
             An amplitude larger than 1 would mean a chance of more than 100%. Turn the count into a part of 1,000 first.
@@ -310,12 +314,12 @@ steps:
             light arrives upright. Turn it only part of the way.
         - when: turn < 45
           say: >-
-            You get some light through, so you are on the right track. Most photons pass the middle filter, but it
-            leaves them nearly upright, and the flat one stops most of those. Turn a little further.
+            You are on the right track. Most photons pass the middle filter, but behind it they are still closer to
+            upright than to flat. So the last one stops too many. Turn a little further.
         - when: turn > 45
           say: >-
-            The last filter lets most of the light pass now, because it arrives nearly flat. But fewer photons get
-            through the middle filter. Turn it back a little, and watch the number at the end.
+            The last filter lets most of the light pass now, because it arrives closer to flat than to upright. But fewer
+            photons get through the middle filter. Turn it back a little, and watch the number at the end.
       hints:
         - Close to 0° the last filter stops nearly everything. Close to 90° the middle one does.
         - Which angle is just as far from upright as from flat?
@@ -390,7 +394,9 @@ steps:
                 Square the size of the amplitude. This rule gives the right chances, whatever somebody thinks about the
                 jump.
             - text: Whether an immediate repeat gives the same answer
-              say: It does. The rule itself says so, and polarising filters show it.
+              say: >-
+                It does, as long as the photon is still there and nothing turns it in between. Polarising filters show
+                it.[@same-again]
         - name: Still argued about
           items:
             - text: Whether the jump is a real event
@@ -399,8 +405,8 @@ steps:
                 what it says about the world.[@still-argued]
             - text: Whether there is a jump at all
               say: >-
-                Some descriptions do without it, such as the one with many worlds. Others object that they need
-                something else in its place.[@no-jump]
+                Some descriptions are said to do without it, such as the one with many worlds. Others object that they
+                need something else in its place.[@no-jump]
       hints:
         - Two of these you have already used to predict what filters do.
 
@@ -439,7 +445,7 @@ steps:
           say: You worked it out, and only the form is missing. As a percentage, 0.5 is 50%. What is your number?
         - above: 75
           say: >-
-            The first filter already lets only 75% through, and the next two can't bring any photon back. So it has to
+            The first of the three already lets only 75% through, and the next two can't bring any photon back. So it has to
             be less than that.
       otherwise: >-
         Follow 100 photons. The first of the three filters lets 75 of them through. Take 75% of these, and then 75%

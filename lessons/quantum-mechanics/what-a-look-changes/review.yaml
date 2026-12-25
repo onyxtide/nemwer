@@ -53,21 +53,28 @@ answers:
   answer:
     turn: 45.0
   right: true
-- seal: ebbe9f7415a5
+- seal: d479de10347c
   by: ai
   'on': '2026-12-25'
-  note: The question was clear. I was not sure if the square brackets in "such as [X]" belong to the answer, so
-    I kept them.
+  note: Clear, no guessing. Only "turn" fits the grammar of gap 2, so that gap gives itself away.
   step: when-to-trust
   answer:
-  - 0
+  - nothing
+  - turn
+  - replaces
+  - swallows
   right: true
-- seal: 825b27b34b25
+- seal: 9902c87ad563
   by: ai
   'on': '2026-12-25'
+  note: No guessing, but this step never says what is settled. I took B and C from earlier steps (the square of
+    the amplitude, the second filter). C holds only if nothing happens in between and the photon is still there.
   step: the-jump
   answer:
-  - 0
+  - - How to work out the chance of an answer
+    - Whether an immediate repeat gives the same answer
+  - - Whether the jump is a real event
+    - Whether there is a jump at all
   right: true
 - seal: 772583a9d20c
   by: ai
@@ -107,15 +114,13 @@ sources:
     The exact words are there.
   evidence: yes-or-no
   verdict: supported
-- seal: f37fde1be8a5
+- seal: 0d057c1fdc94
   by: ai
   'on': '2026-12-25'
-  note: 'Opened the LibreTexts page of section 7.12. Under “Quantum Mechanical Analysis” the first definite outcome
-    gives a probability of one (cos² 0 = 1), and the exact words stand there. A remark: this place speaks only of
-    vertical filters, while some claims say “turned the same way”, or turn the filters to 30° and 60°. That follows,
-    because only the angle between photon and filter counts. The page also says it for any direction, but above
-    the named place, under “Three Polarizer ‘Paradox’”: “If two polarizing films are aligned in the same direction
-    light from the first polarizer passes through the second.”'
+  note: 'Opened section 7.12 on LibreTexts. The exact words and the probability of one stand at the named place.
+    Remark: that sentence is only about vertical filters, while the lesson says “turned the same way” for any direction.
+    The cos² rule in the same section gives this too (cos² 0° = 1). The source says it outright just before the
+    named place, under “Three Polarizer Paradox”: films “aligned in the same direction”.'
   evidence: same-again
   verdict: supported
 - seal: c1dcbc9b2ef7
@@ -209,27 +214,30 @@ sources:
     in so many words that there is a superposition before the measurement, but it follows from axioms 1, 2 and 4.
   evidence: collapse-rule
   verdict: supported
-- seal: d9ad49ecb511
+- seal: b663cb62319c
   by: ai
   'on': '2026-12-25'
-  note: Opened the article at IOP, section 5.3. The summary and the exact words are right. The introduction also
-    calls the measurement problem “still hotly debated”.
+  note: Opened the article on iopscience.iop.org, section 5.3. The exact words are there. The source calls the update
+    of knowledge one side of an argument, and says that the two sides “haven’t much advanced since the debate between
+    Einstein and Bohr”. It also says that the open problems stay however one interprets the collapse, which fits
+    “use the rule and still wonder”.
   evidence: still-argued
   verdict: supported
-- seal: ccb83b5708a5
+- seal: d39c48440e71
   by: ai
   'on': '2026-12-25'
-  note: Opened the article at IOP, section 5.5. The summary and the exact words are right. The authors themselves
-    reject the idea that many worlds does without the Collapse Postulate or something equivalent, but the lesson
-    only asks a question.
+  note: 'Opened the article on iopscience.iop.org, section 5.5. The place, the exact words and our summary are right.
+    One claim in `the-jump` is too certain: “Some descriptions do without it, such as the one with many worlds.”
+    The source only says that this is “often claimed”, and answers that “many worlds does not do away with the Collapse
+    Postulate”. Something like “are said to do without it”, as in our summary, would fit. The other claims follow.'
   evidence: no-jump
-  verdict: supported
+  verdict: partly
 reading:
-- seal: e03bdd51d591
+- seal: c825e29eeba7
   by: ai
   'on': '2026-12-25'
-  note: The opening question, whether the answer is there already, is not taken up again in so many words. The later
-    steps on one look and on the jump come close to it.
+  note: The reply to "weaker" nearly gives the answer away with "each of them whole". It could stop after "half
+    of the people get in" and ask what that means for one person.
   part: ask-a-photon
   verdict: ok
 - seal: 182ce77d94a6
@@ -241,19 +249,27 @@ reading:
     and the alt text says the same.'
   part: tea-or-coffee
   verdict: ok
-- seal: 07912e7ab8fd
+- seal: 73217761c06c
   by: ai
   'on': '2026-12-25'
+  note: 'This step has no picture of a turned filter, and nothing says how it is turned: in its own plane, like
+    a steering wheel, not like a door. Half a sentence would do. In the first reply, "swing direction" would be
+    safer than "the direction of the photon", which can sound like the way it flies.'
   part: turn-the-filter
   verdict: ok
-- seal: 882405aa9887
+- seal: 78a1ddeb054d
   by: ai
   'on': '2026-12-25'
+  note: The reply to 0% calls it "the one value that you can rule out", which also tells that the other three are
+    right. The most likely slip is to pick only 100% ("it got through, so it was certain"). Only the second hint
+    speaks to that idea.
   part: one-look
   verdict: ok
-- seal: 612b107b4ab2
+- seal: 74bf879c7b3d
   by: ai
   'on': '2026-12-25'
+  note: Somebody who types -0.8 gets the general reply, although only the word "size" was missed. A reply of its
+    own would be kinder.
   part: many-photons
   verdict: ok
 - seal: e2e9264bb3ec
@@ -261,28 +277,37 @@ reading:
   'on': '2026-12-25'
   part: another-question
   verdict: ok
-- seal: e03dd9a91032
+- seal: 52e3119a2fcb
   by: ai
   'on': '2026-12-25'
+  note: Only 45° reaches the goal. The replies for "below 45°" and "above 45°" say "nearly upright" and "nearly
+    flat", which doesn't fit 40° and 50°. "Still closer to upright" and "closer to flat" would always be true.
   part: light-from-nowhere
   verdict: ok
-- seal: a595d082245a
+- seal: 98af54de128d
   by: ai
   'on': '2026-12-25'
-  note: '"Only if nothing happens in between" is a little strict. A plain window pane would do no harm. "Nothing
-    happens to the photon in between" would be exact.'
+  note: '"Swallows the old answer" is a fair way to put it after "wipes out the old answer" one step before. The
+    reply for that gap then agrees with the learner and doesn''t say why the word doesn''t fit. A reply for this
+    tile could point to the last gap, which needs it more.'
   part: when-to-trust
   verdict: ok
-- seal: 3b57a7dc80e1
+- seal: b553a187976c
   by: ai
   'on': '2026-12-25'
+  note: 'The reply on the immediate repeat says "It does. The rule itself says so." The only rule named so far is
+    the one for the chance, and squaring an amplitude says nothing about a repeat. What says so is the update to
+    the state that fits the answer, which is the very jump that this step calls disputed. So the learner gets a
+    wrong reason, or wonders how the repeat can be settled. "It does" also drops the condition from the step before,
+    that the photon is still there and left alone. Better: it does if the photon is left alone, all sides of the
+    argument expect this, and filters show it.'
   part: the-jump
-  verdict: ok
-- seal: dbd8a956af52
+  verdict: fix
+- seal: 0c685494b400
   by: ai
   'on': '2026-12-25'
-  note: The question allows whole numbers, so the slip with two filters will often be typed as 56, not 56.25. The
-    reply should come up for that too.
+  note: In the reply for more than 75%, "the first filter" can be taken for the upright one. "The first of the three"
+    is clear, as in the other replies.
   part: small-turns
   verdict: ok
 - seal: f270b023cec0
