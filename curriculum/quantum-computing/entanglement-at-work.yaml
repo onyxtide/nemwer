@@ -1,0 +1,84 @@
+format: unit/1
+id: entanglement-at-work
+title: Entanglement at work
+question: What can two people do with a shared pair of qubits?
+summary: How a shared pair moves a state, packs two bits into one qubit, links strangers, and wins a game more often than any ordinary plan.
+
+animal:
+  model: hermit-crab
+  name: Hermit crab
+  story: >-
+    When an empty shell turns up, hermit crabs may queue from large to small. As soon as the largest
+    moves in, the others follow in quick succession, each into the shell just left. Shells are
+    passed on, never copied.
+  source: rotjan-shell-acquisition
+  where: Page 639, on synchronous vacancy chains, and the first pages of the article
+  link: https://www.bennington.edu/sites/default/files/sources/docs/Social%20context%20of%20shell%20acquisition%20in%20Coenobita%20clypeatus%20hermit%20crabs.pdf
+
+concepts:
+  - id: bell-states
+    title: The four Bell states
+    summary: Four fully entangled states of two qubits. A gate on one of the two turns any of them into any other.
+    level: core
+    needs: [entangling-qubits, tensor-products, pauli-gates]
+    aliases: [bell-pair, epr-pair]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: teleportation
+    title: Quantum teleportation
+    summary: An entangled pair and two ordinary bits move an unknown state from one qubit to another. The original is lost on the way.
+    level: core
+    needs: [bell-states, partial-measurement, no-cloning]
+    related: [quantum-mechanics/no-signalling]
+    aliases: [quantum-teleportation]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: superdense-coding
+    title: Superdense coding
+    summary: With a shared pair, sending one qubit carries two ordinary bits. The sender picks one of four gates, and the receiver reads the Bell state.
+    level: core
+    needs: [bell-states]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: entanglement-swapping
+    title: Entanglement swapping
+    summary: Two qubits that never met become entangled when their partners are measured together and the result is passed on.
+    level: core
+    needs: [teleportation]
+    sources: [covey-quantum-networks-neutral-atoms, azuma-quantum-repeaters]
+  - id: chsh-game
+    title: The CHSH game
+    summary: Players who can't talk win at most three rounds in four on average. With an entangled pair, they can win about 85 in 100.
+    level: core
+    needs: [bell-states, measuring-in-any-basis, quantum-mechanics/bells-theorem]
+    sources: [watrous-understanding-quantum-information-computation]
+
+lessons:
+  - id: four-entangled-pairs
+    title: Four entangled pairs
+    short: Four entangled pairs
+    goal: How to make the four Bell states, and how to tell them apart.
+    teaches: [bell-states]
+  - id: moving-a-state
+    title: Moving a state
+    short: Moving a state
+    goal: How teleportation works, and why nothing travels faster than light.
+    teaches: [teleportation]
+  - id: two-bits-in-one-qubit
+    title: Two bits in one qubit
+    short: Two bits in one qubit
+    goal: How a pair that was shared beforehand doubles what one qubit carries.
+    teaches: [superdense-coding]
+  - id: linking-strangers
+    title: Linking strangers
+    short: Linking strangers
+    goal: How to entangle two qubits that have never met.
+    teaches: [entanglement-swapping]
+  - id: a-game-without-talking
+    title: A game without talking
+    short: A game without talking
+    goal: How entanglement beats every ordinary plan in a small game.
+    teaches: [chsh-game]
+
+checkpoint:
+  id: entanglement-at-work-checkpoint
+  title: Share a pair
+  short: Checkpoint
+  goal: Choose the right use of a shared pair, and work out what each side sees.
