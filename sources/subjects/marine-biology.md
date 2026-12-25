@@ -5,7 +5,7 @@ The ocean and the life in it: currents and chemistry, plankton, fish, whales and
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 9 | 3 | 0 | 0 | 469 |
+| 9 | 3 | 0 | 5 | 469 |
 
 **Taught in other subjects:** animals on land ([Zoology](zoology.md)); microbes in general ([Biology](biology.md)); physics of fluids ([Physics](physics.md)).
 
@@ -76,6 +76,18 @@ A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't also adap
 | [Sustainable Marine Futures](https://deakin.pressbooks.pub/sustainablemarinefutures/)<br>Patricia Corbett and others, 2026<br>[`corbett-sustainable-marine-futures`](../records/corbett-sustainable-marine-futures.yaml) | [CC BY-NC 4.0](https://deakin.pressbooks.pub/sustainablemarinefutures/) |  |
 | [Introduction to Physical Oceanography](https://github.com/introocean/introocean-en)<br>Robert Stewart, 2008<br>[`stewart-introduction-physical-oceanography`](../records/stewart-introduction-physical-oceanography.yaml) | [CC BY-NC-SA 4.0](https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)) | A classic text; its satellite data sections are dated. Licence read on the LibreTexts edition. |
 
+## Link only
+
+State the facts in our own words and cite them. Reuse no text or pictures.
+
+| Source | Licence | Notes |
+| --- | --- | --- |
+| [Polarization Vision in Cuttlefish – A Concealed Communication Channel?](https://doi.org/10.1242/jeb.199.9.2077)<br>Nadav Shashar, Phillip S. Rutledge and Thomas W. Cronin, 1996, *Journal of Experimental Biology*<br>[`shashar-cuttlefish-polarisation`](../records/shashar-cuttlefish-polarisation.yaml) | [None shown](https://api.crossref.org/works/10.1242/jeb.199.9.2077) | Cuttlefish show and see patterns of polarised light. |
+| [To knot or not? Novel feeding behaviours in moray eels](https://doi.org/10.1007/s12526-015-0404-y)<br>Shanta C. Barley and others, 2016, *Marine Biodiversity*<br>[`barley-moray-knots`](../records/barley-moray-knots.yaml) | [None shown](https://api.crossref.org/works/10.1007/s12526-015-0404-y) | A fimbriated moray was filmed tying a knot in its tail to pull food out of a bag. |
+| [Comprehensive analysis of genes contributing to euryhalinity in the bull shark, Carcharhinus leucas; Na+-Cl− co-transporter is one of the key renal factors up-regulated in acclimation to low-salinity environment in bull sharks, but not in houndsharks, Triakis scyllium](https://doi.org/10.1242/jeb.201780)<br>Itaru Imaseki and others, 2019, *Journal of Experimental Biology*<br>[`imaseki-bull-shark-kidney`](../records/imaseki-bull-shark-kidney.yaml) | [None shown](https://api.crossref.org/works/10.1242/jeb.201780) | How the kidneys of bull sharks cope with sea water and fresh water. |
+| [Living in Environments with Contrasting Salinities: A Review of Physiological and Behavioural Responses in Waterbirds](https://doi.org/10.13157/arla.61.2.2014.233)<br>Jorge S. Gutiérrez, 2014, *Ardeola*<br>[`gutierrez-waterbirds-salinity`](../records/gutierrez-waterbirds-salinity.yaml) | [None shown](https://api.crossref.org/works/10.13157/arla.61.2.2014.233) | Salt glands of birds, with the history of their discovery in cormorants. |
+| [Widespread transmission of independent cancer lineages within multiple bivalve species](https://doi.org/10.1038/nature18599)<br>Michael J. Metzger and others, 2016, *Nature*<br>[`metzger-contagious-cancer-bivalves`](../records/metzger-contagious-cancer-bivalves.yaml) | [None shown](https://api.crossref.org/works/10.1038/nature18599) | Cancer cells that pass from one mussel, cockle or clam to another. |
+
 ## Papers to begin with
 
 Chosen by title, journal and number of citations. Nobody has read them in full yet, so read a paper before you build on it.
@@ -99,6 +111,10 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 | [Rhythms and Clocks in Marine Organisms](https://doi.org/10.1146/annurev-marine-030422-113038)<br>N. Sören Häfker and others, 2023, *Annual Review of Marine Science*<br>[`hafker-rhythms-clocks-marine-organisms`](../records/hafker-rhythms-clocks-marine-organisms.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-marine-030422-113038) |  |
 | [The Ocean Carbon Cycle](https://doi.org/10.1146/annurev-environ-120920-111307)<br>Tim DeVries, 2022, *Annual Review of Environment and Resources*<br>[`devries-ocean-carbon-cycle`](../records/devries-ocean-carbon-cycle.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-120920-111307) |  |
 | [Biologging and Biotelemetry: Tools for Understanding the Lives and Environments of Marine Animals](https://doi.org/10.1146/annurev-animal-050322-073657)<br>Yuuki Y. Watanabe and Yannis P. Papastamatiou, 2023, *Annual Review of Animal Biosciences*<br>[`watanabe-biologging-biotelemetry`](../records/watanabe-biologging-biotelemetry.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-animal-050322-073657) |  |
+| [Blue angels have devil hands: Predatory behavior using cerata in Glaucus atlanticus](https://doi.org/10.1002/ecy.70062)<br>Gaku Yamamoto and others, 2025, *Ecology*<br>[`yamamoto-glaucus-hunting`](../records/yamamoto-glaucus-hunting.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1002/ecy.70062) | How the blue dragon, a sea slug, hunts, and how it keeps the stinging organelles of its prey. |
+| [Possible Mechanisms of Stiffness Changes Induced by Stiffeners and Softeners in Catch Connective Tissue of Echinoderms](https://doi.org/10.3390/md21030140)<br>Masaki Tamori and Akira Yamada, 2023, *Marine Drugs*<br>[`tamori-catch-connective-tissue`](../records/tamori-catch-connective-tissue.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3390/md21030140) | How sea cucumbers and their relatives make their skin stiff or soft. |
+| [The Hagfish Gland Thread Cell: A Fiber-Producing Cell Involved in Predator Defense](https://doi.org/10.3390/cells5020025)<br>Douglas Fudge and Sarah Schorno, 2016, *Cells*<br>[`fudge-hagfish-thread-cell`](../records/fudge-hagfish-thread-cell.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3390/cells5020025) | How single cells of the hagfish make the long threads in its slime. |
+| [Transcriptome Characterization of Reverse Development in Turritopsis dohrnii (Hydrozoa, Cnidaria)](https://doi.org/10.1534/g3.119.400487)<br>Yui Matsumoto, Stefano Piraino and Maria Pia Miglietta, 2019, *G3 Genes\|Genomes\|Genetics*<br>[`matsumoto-turritopsis`](../records/matsumoto-turritopsis.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC6893190/) | Which genes are active while the immortal jellyfish turns back into a polyp. |
 
 ## More papers
 
