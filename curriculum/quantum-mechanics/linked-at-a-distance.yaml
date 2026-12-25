@@ -1,0 +1,73 @@
+format: unit/1
+id: linked-at-a-distance
+title: Linked at a distance
+question: Can two particles agree without talking?
+summary: Two particles can share one state. Their results then agree in a way that no plan made beforehand can explain, and yet no message passes between them.
+
+animal:
+  model: garden-snail
+  name: Snail
+  story: >-
+    In 1850 a Paris newspaper announced a telegraph made of snails. Snails that had once
+    touched, it said, stayed linked at any distance. In the test, the inventor ran between the
+    machines, yet letters still came out wrong.
+  source: baring-gould-historic-oddities
+  where: Chapter "The Snail-Telegraph", the article of 1850 and the trial of October 2nd
+  link: https://www.gutenberg.org/ebooks/44245
+
+concepts:
+  - id: entanglement
+    title: Entanglement
+    summary: Two things can share one state. Each alone gives random results, yet the results of both fit together, however far apart they are.
+    level: foundations
+    needs: [superposition, quantum-measurement]
+    related: [quantum-computing/bell-states]
+    aliases: [entangled-state]
+    sources: [hughes-quantum-computing-curious, watrous-understanding-quantum-information-computation, benedict-physics-atoms-molecules-photons]
+  - id: no-signalling
+    title: No message faster than light
+    summary: Entanglement can't send a message. Each side sees only chance, and the pattern appears when the two lists of results are compared.
+    level: foundations
+    needs: [entanglement]
+    related: [physics/constant-speed-of-light, quantum-computing/teleportation]
+    aliases: [no-communication-theorem]
+    sources: [chong-quantum-mechanics-iii, watrous-understanding-quantum-information-computation]
+  - id: hidden-variables
+    title: Hidden plans
+    summary: Perhaps each particle carries its answers with it from the start. Einstein, Podolsky and Rosen argued that quantum theory leaves something out.
+    level: core
+    needs: [entanglement, no-signalling]
+    related: [pilot-wave-theory]
+    aliases: [epr-paradox, local-realism]
+    sources: [chong-quantum-mechanics-iii, benedict-physics-atoms-molecules-photons, rioux-quantum-tutorials]
+  - id: bells-theorem
+    title: Bell's theorem
+    summary: If the answers were fixed beforehand and nothing acted from afar, their agreement would have a limit. Quantum theory breaks it, and so do experiments.
+    level: core
+    needs: [hidden-variables, mathematics/probability]
+    related: [quantum-computing/chsh-game]
+    aliases: [bell-inequality]
+    sources: [chong-quantum-mechanics-iii, benedict-physics-atoms-molecules-photons, rioux-quantum-tutorials]
+
+lessons:
+  - id: two-coins-that-agree
+    title: Two coins that agree
+    short: Two coins that agree
+    goal: What it means that two particles share one state, and how this differs from a pair of gloves.
+    teaches: [entanglement]
+  - id: the-telegraph-that-cant-work
+    title: The telegraph that can't work
+    short: A telegraph that can't work
+    goal: Why nobody can use entangled particles to send news faster than light.
+    teaches: [no-signalling]
+  - id: were-the-answers-there
+    title: Were the answers there all along?
+    short: Were the answers there?
+    goal: How one clever game shows that no hidden plan can explain what entangled particles do.
+    teaches: [hidden-variables, bells-theorem]
+
+checkpoint:
+  id: linked-at-a-distance-checkpoint
+  title: Plan or no plan?
+  short: Checkpoint
+  goal: Tell shared states from shared plans, and work out what two separate observers can and can't learn.
