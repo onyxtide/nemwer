@@ -5,7 +5,7 @@ import { isLight } from '../app/frame';
 import { shelf } from '../app/router';
 import { IN_APP, REPOSITORY, SUPPORT_IS_OPEN } from '../app/site';
 import { ready } from '../app/store';
-import type { Subject } from '../lib/content';
+import type { Model, Subject } from '../lib/content';
 import { to } from '../lib/routes';
 import { Animal } from '../parts/animal';
 import { bull } from '../parts/figures';
@@ -15,17 +15,14 @@ import { Box } from '../player/box';
 
 interface Data {
   cat: Subject['units'][number]['animal'] | null;
+  box: Model | null;
 }
 
 export const frame = 'site';
 
 export async function load({ get }: { get: Get }): Promise<Data> {
-  try {
-    const qm = await get<Subject>('subjects/quantum-mechanics');
-    return { cat: qm.units[0]?.animal ?? null };
-  } catch {
-    return { cat: null };
-  }
+  const [qm, box] = await Promise.all([get<Subject>('subjects/quantum-mechanics').catch(() => null), get<Model | null>('box').catch(() => null)]);
+  return { cat: qm?.units[0]?.animal ?? null, box };
 }
 
 export const head = () => ({
@@ -102,7 +99,7 @@ const DEPTH = [
   { name: 'Expert', text: 'For a grain of dust in ordinary air, a superposition is gone after about 10⁻³¹ seconds. The best vacuum stretches that to 10⁻¹⁴.' },
 ];
 
-export default function Home({ data: { cat } }: { data: Data }) {
+export default function Home({ data: { cat, box } }: { data: Data }) {
   const [sunH, setSunH] = useState(24);
   const [asked, setAsked] = useState(false);
   const [pick, setPick] = useState<number | null>(null);
@@ -247,7 +244,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
       <section id="lesson" class="wrap home-section home-split">
         <div class="home-box-card">
           <div class="home-box-stage">
-            <Box />
+            <Box model={box ?? undefined} early={false} />
           </div>
         </div>
         <div class="home-split-words">

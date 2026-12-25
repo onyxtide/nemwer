@@ -364,6 +364,9 @@ async function run() {
   });
 
   await writeModels(index, folders, filesOf, inLessons, out);
+  // the box of the cat, which stands on the home page too
+  const box = index.models['schrodinger-cat'];
+  write('data/box.json', box && inLessons.has('schrodinger-cat') ? { type: 'model', model: 'schrodinger-cat', file: `/${folders['schrodinger-cat']}/model.glb`, view: box.view } : null);
   write('data/shelf.json', shelf(index));
   write('data/search.json', searchEntries(index));
   write('data/works.json', works(lessons));

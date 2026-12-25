@@ -408,22 +408,24 @@ def test_a_refusal_from_a_plain_link_is_only_a_warning(run, small, monkeypatch, 
     assert code == 0 and "source/not-checked" in said and "Nothing could be checked" not in said
 
 
-def test_partial_doi_failure_reports_unchecked_count(run, small, monkeypatch):
+@pytest.mark.parametrize(("quiet", "code", "words"), [(1, 0, "1 of 10 DOIs were not checked"), (2, 2, "Only 8 of 10 DOIs could be checked")])
+def test_when_too_many_dois_were_not_checked_online_stops(run, small, monkeypatch, quiet, code, words):
     from nemwer import online
-    from test_online import BRIDGES, GOOD
+    from test_online import GOOD
 
-    small.source("open-book", use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", title="Falling from bridges", authors=["Ada Müller"], year=2019, doi=BRIDGES)
-    small.source("rate-limited", use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", title="Second paper", authors=["Ada Müller"], year=2019, doi="10.1000/limited")
-    small.unit["concepts"][0]["sources"] = ["open-book", "rate-limited"]
+    names = [f"paper-{n}" for n in range(10)]
+    for name in names:
+        small.source(name, use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", title="Falling from bridges", authors=["Ada Müller"], year=2019, doi=f"10.1000/{name}")
+    small.unit["concepts"][0]["sources"] = names
     small.save()
     ask = online.check_sources
-    answers = {
-        "https://api.crossref.org/works/10.1000%2Fbridges.12": (200, {"message": GOOD}),
-        "https://api.crossref.org/works/10.1000%2Flimited": (429, None),
-    }
-    monkeypatch.setattr(online, "check_sources", lambda *args, **more: ask(*args, **more, fetch=lambda url, *_: answers.get(url, (404, None))))
-    code, said = run("online")
-    assert code == 0 and "1 of 2 DOIs were not checked" in said
+
+    def answer(url, *_):
+        return (429, None) if any(url.endswith(name) for name in names[:quiet]) else (200, {"message": GOOD})
+
+    monkeypatch.setattr(online, "check_sources", lambda *args, **more: ask(*args, **more, fetch=answer))
+    ended, said = run("online")
+    assert ended == code and words in said
 
 
 def test_one_silent_host_does_not_fail_when_another_answered(run, small, monkeypatch):

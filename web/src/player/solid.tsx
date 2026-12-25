@@ -13,8 +13,22 @@ const library = () => import('@google/model-viewer');
 /** Once the page has nothing else to do. Safari doesn't tell when that is. */
 const later = (work: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(work, { timeout: 4000 }) : setTimeout(work, 1200));
 
-/** `picture` is what stands there first. The figure takes its place, and `actions` are only for the picture. They keep their place, so that nothing on the page jumps. */
-export function Turnable({ model, picture, actions }: { model: Model; picture: ComponentChildren; actions?: ComponentChildren }) {
+/** The words of a button that says different things in turn. All of them take up their place, so that the button never changes its size. */
+export const InTurn = ({ all, now }: { all: string[]; now: string }) => (
+  <span class="in-turn">
+    {all.map((words) => (
+      <span key={words} aria-hidden={words !== now}>
+        {words}
+      </span>
+    ))}
+  </span>
+);
+
+/** From one moment of an animation to another, in seconds. */
+export type Move = readonly [from: number, to: number];
+
+/** `picture` is what stands there first, and the figure takes its place. `actions` are buttons for both, and `move` is how the figure follows them. `early` loads it before anybody asks. */
+export function Turnable({ model, picture, actions, move, early = true }: { model: Model; picture: ComponentChildren; actions?: ComponentChildren; move?: Move; early?: boolean }) {
   const [state, set] = useState<State>('flat');
   const place = useRef<HTMLDivElement>(null);
   const figure = useRef<ReturnType<typeof solidFigure> | null>(null);
@@ -22,23 +36,26 @@ export function Turnable({ model, picture, actions }: { model: Model; picture: C
 
   useEffect(() => {
     if (!file || !place.current) return;
-    const own = solidFigure({ place: place.current, file, alt: alt ?? '', room, view, animation, still: calm(), library, change: (next: State) => set(next) });
+    const own = solidFigure({ place: place.current, file, alt: alt ?? '', room, view, animation, moment: move?.[1], still: calm(), library, change: (next: State) => set(next) });
     figure.current = own;
+    return () => own.close();
+  }, [file]);
+  useEffect(() => {
     const much = howReady(navigator);
+    if (!file || !early || much === 'nothing') return;
     let open = true;
-    if (much !== 'nothing') {
-      later(() => {
-        if (!open) return;
-        if (much === 'all') return void own.prepare();
-        library().catch(() => {});
-        fetch(file).catch(() => {});
-      });
-    }
+    later(() => {
+      if (!open) return;
+      if (much === 'all') return void figure.current?.prepare();
+      library().catch(() => {});
+      fetch(file).catch(() => {});
+    });
     return () => {
       open = false;
-      own.close();
     };
-  }, [file]);
+  }, [file, early]);
+  useEffect(() => move && figure.current?.move(...move), [move]);
+  useEffect(() => figure.current?.describe(alt ?? ''), [alt]);
 
   const solid = state === 'solid';
   return (
@@ -53,10 +70,10 @@ export function Turnable({ model, picture, actions }: { model: Model; picture: C
         </p>
       </div>
       <div class="box-actions">
-        {actions && <span data-away={solid}>{actions}</span>}
+        {actions}
         {file && (
           <button type="button" class="button quiet box-button" onClick={() => (solid || state === 'loading' ? figure.current?.hide() : figure.current?.show())}>
-            {solid ? 'Show the picture' : state === 'loading' ? 'One moment…' : 'Turn it in 3D'}
+            <InTurn all={['Turn it in 3D', 'One moment…', 'Show the picture']} now={solid ? 'Show the picture' : state === 'loading' ? 'One moment…' : 'Turn it in 3D'} />
           </button>
         )}
       </div>

@@ -2,7 +2,7 @@
 import type { Ref } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { day, loadBegun, next as nextUp } from '../app/learner';
-import { clock, state } from '../app/store';
+import { clock, keeps, state } from '../app/store';
 import type { Lesson } from '../lib/content';
 import { chapter, daysLeft } from '../lib/learn';
 import { to } from '../lib/routes';
@@ -84,6 +84,7 @@ export function Done({ lesson, before, heading, onAgain }: Props) {
               {plural(ideasOf.length || 2, 'It comes', 'They come')} back {when(days)} for a short review, before {plural(ideasOf.length || 2, 'it starts', 'they start')} to sink.
             </p>
           )}
+          {!keeps.value && <p class="done-note">This browser does not let Nemwer save your progress. Its storage may be full or switched off.</p>}
           {!next && <p class="done-note soft">That was the last lesson for now. More of them are being written.</p>}
           <p class="done-buttons">
             {next ? (

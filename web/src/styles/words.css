@@ -189,11 +189,6 @@ math {
 .box img[data-on='true'] {
   opacity: 1;
 }
-/* the open box is drawn with a part of its lid above, which the design leaves out */
-.box-awake,
-.box-asleep {
-  clip-path: inset(16.8% 0 0);
-}
 /* the figure lies on its picture, seen from the same place, so that one can fade into the other */
 .solid-picture,
 .solid-figure {
@@ -223,6 +218,17 @@ math {
 .solid[data-state='solid'] .solid-figure {
   opacity: 1;
 }
+/* a button that says different things in turn is always as wide as the longest of them, so that nothing round it moves */
+.in-turn {
+  display: inline-grid;
+  justify-items: center;
+}
+.in-turn > * {
+  grid-area: 1 / 1;
+}
+.in-turn > [aria-hidden='true'] {
+  visibility: hidden;
+}
 .solid-hint {
   position: absolute;
   inset: auto 0 0;
@@ -230,10 +236,4 @@ math {
   font-size: 1rem;
   text-align: center;
   pointer-events: none;
-}
-.box-actions > span {
-  display: contents;
-}
-.box-actions > [data-away='true'] {
-  visibility: hidden;
 }

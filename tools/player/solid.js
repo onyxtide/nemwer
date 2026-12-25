@@ -18,13 +18,23 @@ const frame = () => new Promise((done) => requestAnimationFrame(done));
 /**
  * `place` is an empty element that covers the picture. `library` loads <model-viewer>, and `view` is where the picture
  * was taken from (docs/app-data.md). `change` hears what there is to see: "flat", "loading", "solid" or "failed".
- * @param {{ place: HTMLElement, file: string, alt: string, room?: string, view?: { orbit: number[], target: number[], field: number }, animation?: string, still?: boolean, library: () => Promise<unknown>, change?: (state: any) => void, patience?: number }} options
+ * An `animation` runs once when the figure is shown. With a `moment`, in seconds, the figure stands at that moment
+ * of the animation instead, and only moves when `move` says so.
+ * @param {{ place: HTMLElement, file: string, alt: string, room?: string, view?: { orbit: number[], target: number[], field: number }, animation?: string, moment?: number, still?: boolean, library: () => Promise<unknown>, change?: (state: any) => void, patience?: number }} options
  */
-export function solidFigure({ place, file, alt, room, view, animation, still = false, library, change = () => {}, patience = 30_000 }) {
+export function solidFigure({ place, file, alt, room, view, animation, moment, still = false, library, change = () => {}, patience = 30_000 }) {
   let state = "flat";
   let viewer = null;
   let making = null;
   let closed = false;
+  let at = moment; // where in the animation it stands
+  let goal = moment; // and where it is going
+  let moving = 0;
+
+  const stand = (time) => {
+    at = time;
+    if (viewer) viewer.currentTime = time;
+  };
 
   const turn = (next) => {
     if (closed) return;
@@ -63,6 +73,7 @@ export function solidFigure({ place, file, alt, room, view, animation, still = f
     });
     place.append(viewer);
     await loaded;
+    if (at !== undefined) stand(at);
     await frame(); // the first frame is by far the slowest, so it is drawn behind the picture
     await frame();
   };
@@ -89,13 +100,15 @@ export function solidFigure({ place, file, alt, room, view, animation, still = f
       }
       if (closed || state !== "loading") return; // somebody went back in the meantime
       turn("solid");
-      if (!animation || still) return;
+      if (!animation || still || moment !== undefined) return;
       viewer.currentTime = 0;
       viewer.play({ repetitions: 1 });
     },
     hide() {
       if (!viewer) return turn("flat");
-      viewer.pause();
+      cancelAnimationFrame(moving);
+      if (goal === undefined) viewer.pause();
+      else stand(goal);
       turn("flat");
       if (!view) return;
       const again = viewer.getAttribute("camera-orbit"); // next time it starts from the picture again
@@ -103,8 +116,31 @@ export function solidFigure({ place, file, alt, room, view, animation, still = f
       viewer.cameraOrbit = again;
       viewer.fieldOfView = viewer.getAttribute("field-of-view");
     },
+    /** Goes from one moment of the animation to another, backwards too. If it is already between them, it goes on from there. */
+    move(from, to) {
+      cancelAnimationFrame(moving);
+      goal = to;
+      if (still || state !== "solid") return stand(to);
+      if (at <= Math.min(from, to) || at >= Math.max(from, to)) stand(from);
+      const way = Math.sign(to - from);
+      let last = performance.now();
+      const step = (now) => {
+        const next = at + (way * Math.max(0, now - last)) / 1000;
+        last = now;
+        if ((to - next) * way <= 0) return stand(to);
+        stand(next);
+        moving = requestAnimationFrame(step);
+      };
+      moving = requestAnimationFrame(step);
+    },
+    /** What there is to see now, for those who can't see it. */
+    describe(words) {
+      alt = words;
+      viewer?.setAttribute("alt", words);
+    },
     close() {
       closed = true;
+      cancelAnimationFrame(moving);
       viewer?.remove();
       viewer = null;
     },

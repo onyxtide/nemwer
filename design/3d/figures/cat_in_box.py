@@ -19,7 +19,6 @@ from . import cat
 ID = "schrodinger-cat"
 SIZE = WIDE
 CAMERA = Camera((-0.155, 0.628, 1.24), 12.4, -17, 14, 80)
-IN_FRONT = Camera((0, -0.05, 1.20), 11.2, -16, 15, 80)
 LOOK = dict(scale=1.2, exposure=-0.05)
 LAMPS = [
     ((-4.2, 3.8, 3.6), (0, 0, 1.2), 560, 1.8, (0.55, 0.75, 1)),
@@ -39,7 +38,7 @@ SHARDS = [  # where its splinters lie, seen from its foot
     [(-0.64, -0.10, 0), (-0.53, -0.18, 0.02), (-0.55, -0.05, 0)],
 ]
 AWAKE, ASLEEP = dict(at=(-0.70, 0.04, 0.10), size=0.80, turned=(0, 0, 8)), dict(at=(-0.56, 0.10, 0.10), size=0.80, turned=(0, 0, 0))
-LID_BEHIND, LID_ABOVE = dict(at=(-0.37, 2.30, 0)), dict(at=(-0.30, 0.42, 2.90), turned=(-5, -8, 4))
+LID_BEHIND = dict(at=(-0.37, 2.30, 0))
 FACETS = 0.8  # fewer on the cat than when it sits alone
 
 
@@ -235,11 +234,11 @@ def closed(kit):
     kit.group("lid", (0, 0, 0.02))
 
 
+# all from the same place and at the moments where the 3D file stands still, so that one can fade into the other
 SHOTS = dict(
     poster=dict(build=lambda kit: box(kit, False, LID_BEHIND)),
-    awake=dict(camera=IN_FRONT, build=lambda kit: box(kit, False, LID_ABOVE)),
-    asleep=dict(camera=IN_FRONT, build=lambda kit: box(kit, True, LID_ABOVE)),
-    closed=dict(camera=IN_FRONT, build=closed),
+    asleep=dict(build=lambda kit: box(kit, True, LID_BEHIND)),
+    closed=dict(build=closed),
 )
 
 

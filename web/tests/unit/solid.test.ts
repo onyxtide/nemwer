@@ -79,6 +79,65 @@ describe('a figure that takes the place of its picture', () => {
     expect(await run(true)).not.toHaveBeenCalled();
   });
 
+  describe('that somebody else leads through its animation', () => {
+    const led = async (more: object = {}) => {
+      const figure = make({ animation: 'fall-asleep', moment: 2, ...more });
+      void figure.show();
+      await settle();
+      const one = born();
+      one.dispatchEvent(new Event('load'));
+      await settle();
+      return { figure, one };
+    };
+
+    it('stands at its moment, and does not start to move by itself', async () => {
+      const { one } = await led();
+      expect(one.currentTime).toBe(2);
+      expect(one.play).not.toHaveBeenCalled();
+    });
+
+    it('moves from one moment to another, backwards too', async () => {
+      const { figure, one } = await led();
+      figure.move(2, 1.9);
+      expect(one.currentTime).toBeGreaterThan(1.9);
+      await vi.waitFor(() => expect(one.currentTime).toBe(1.9));
+      figure.move(3.5, 3.55);
+      await vi.waitFor(() => expect(one.currentTime).toBe(3.55));
+    });
+
+    it('goes on from where it is when somebody changes their mind', async () => {
+      const { figure, one } = await led();
+      figure.move(2, 0);
+      await new Promise((done) => setTimeout(done, 60));
+      const middle = one.currentTime;
+      expect(middle).toBeLessThan(2);
+      figure.move(0, 2);
+      expect(one.currentTime).toBe(middle);
+    });
+
+    it('is there at once behind the picture, and for those who want it still', async () => {
+      const { figure, one } = await led({ still: true });
+      figure.move(2, 0);
+      expect(one.currentTime).toBe(0);
+      figure.hide();
+      figure.move(0, 5.2);
+      expect(one.currentTime).toBe(5.2);
+    });
+
+    it('has the right moment even when it was moved before it was made', async () => {
+      const figure = make({ animation: 'fall-asleep', moment: 2 });
+      figure.move(3.5, 5.2);
+      figure.describe('A sleeping cat');
+      void figure.show();
+      await settle();
+      const one = born();
+      one.dispatchEvent(new Event('load'));
+      await settle();
+      expect(one.currentTime).toBe(5.2);
+      expect(one.getAttribute('alt')).toBe('A sleeping cat');
+    });
+  });
+
   it('says so when it cannot be loaded, and can be tried again', async () => {
     library = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
     const figure = make();
