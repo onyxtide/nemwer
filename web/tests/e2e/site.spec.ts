@@ -226,6 +226,7 @@ test('support page shows plain donation links and interactive gift slider', asyn
 
 test('3D box viewer loads cleanly under the page security policy', async ({ page }) => {
   await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
+  test.skip(!(await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2')))), 'this browser has no 3D on this computer, as Firefox on GitHub');
   const picture = await page.locator('.box').boundingBox();
   await page.getByRole('button', { name: 'Turn it in 3D' }).click();
   await expect(page.getByRole('button', { name: 'Show the picture' })).toBeVisible({ timeout: 25_000 });

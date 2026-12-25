@@ -6,7 +6,7 @@ import { howReady, solidFigure } from '../../../tools/player/solid.js';
 import { settings } from '../app/store';
 import type { Model } from '../lib/content';
 
-type State = 'flat' | 'loading' | 'solid' | 'failed';
+type State = 'flat' | 'loading' | 'solid' | 'failed' | 'never';
 
 const calm = () => settings.peek().still || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const library = () => import('@google/model-viewer');
@@ -30,6 +30,7 @@ export type Move = readonly [from: number, to: number];
 /** `picture` is what stands there first, and the figure takes its place. `actions` are buttons for both, and `move` is how the figure follows them. `early` loads it before anybody asks. */
 export function Turnable({ model, picture, actions, move, early = true }: { model: Model; picture: ComponentChildren; actions?: ComponentChildren; move?: Move; early?: boolean }) {
   const [state, set] = useState<State>('flat');
+  const [asked, ask] = useState(false);
   const place = useRef<HTMLDivElement>(null);
   const figure = useRef<ReturnType<typeof solidFigure> | null>(null);
   const { file, alt, view, animation } = model;
@@ -41,15 +42,9 @@ export function Turnable({ model, picture, actions, move, early = true }: { mode
     return () => own.close();
   }, [file]);
   useEffect(() => {
-    const much = howReady(navigator);
-    if (!file || !early || much === 'nothing') return;
+    if (!file || !early) return;
     let open = true;
-    later(() => {
-      if (!open) return;
-      if (much === 'all') return void figure.current?.prepare();
-      library().catch(() => {});
-      fetch(file).catch(() => {});
-    });
+    later(() => open && void figure.current?.prepare(howReady(navigator)));
     return () => {
       open = false;
     };
@@ -58,6 +53,11 @@ export function Turnable({ model, picture, actions, move, early = true }: { mode
   useEffect(() => figure.current?.describe(alt ?? ''), [alt]);
 
   const solid = state === 'solid';
+  const tap = () => {
+    ask(true);
+    if (solid || state === 'loading') figure.current?.hide();
+    else void figure.current?.show();
+  };
   return (
     <>
       <div class="solid" data-state={state}>
@@ -71,13 +71,14 @@ export function Turnable({ model, picture, actions, move, early = true }: { mode
       </div>
       <div class="box-actions">
         {actions}
-        {file && (
-          <button type="button" class="button quiet box-button" onClick={() => (solid || state === 'loading' ? figure.current?.hide() : figure.current?.show())}>
+        {file && state !== 'never' && (
+          <button type="button" class="button quiet box-button" onClick={tap}>
             <InTurn all={['Turn it in 3D', 'One moment…', 'Show the picture']} now={solid ? 'Show the picture' : state === 'loading' ? 'One moment…' : 'Turn it in 3D'} />
           </button>
         )}
       </div>
       {state === 'failed' && <p role="alert">The figure could not be loaded. Please try again.</p>}
+      {state === 'never' && asked && <p role="alert">This browser can’t show figures in 3D. The picture shows you the same.</p>}
     </>
   );
 }

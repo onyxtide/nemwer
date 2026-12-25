@@ -10,7 +10,7 @@ const settle = async () => {
   for (let n = 0; n < 5; n++) await new Promise((done) => setTimeout(done, 20));
 };
 const viewer = () => place.querySelector('model-viewer') as HTMLElement & Record<string, any>;
-const make = (more: object = {}) => solidFigure({ place, file: '/cat.glb', alt: 'A cat', room: '/room.hdr', view, library: () => library(), change: (next: string) => states.push(next), ...more });
+const make = (more: object = {}) => solidFigure({ place, file: '/cat.glb', alt: 'A cat', room: '/room.hdr', view, library: () => library(), can: () => true, change: (next: string) => states.push(next), ...more });
 
 /** What <model-viewer> does, without drawing. */
 const born = () => {
@@ -152,10 +152,20 @@ describe('a figure that takes the place of its picture', () => {
     expect(viewer()).toBeNull();
   });
 
-  it('does not wait forever, for example without a graphics chip', async () => {
+  it('does not wait forever', async () => {
     const figure = make({ patience: 30 });
     await figure.show();
     expect(states).toEqual(['loading', 'failed']);
+  });
+
+  it('loads nothing in a browser that cannot draw in 3D, and says that at once', async () => {
+    const figure = make({ can: () => false });
+    await figure.prepare();
+    expect(states).toEqual(['never']);
+    await figure.show();
+    expect(states).toEqual(['never', 'never']);
+    expect(library).not.toHaveBeenCalled();
+    expect(viewer()).toBeNull();
   });
 
   it('leaves nothing behind when the step is closed', async () => {
@@ -171,6 +181,17 @@ describe('a figure that takes the place of its picture', () => {
 });
 
 describe('what is made ready before anybody asks', () => {
+  it('is everything, only the files, or nothing', async () => {
+    const get = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response());
+    await make().prepare('nothing');
+    expect(library).not.toHaveBeenCalled();
+    await make().prepare('files');
+    expect(library).toHaveBeenCalledTimes(1);
+    expect(get).toHaveBeenCalledWith('/cat.glb');
+    expect(viewer()).toBeNull();
+    get.mockRestore();
+  });
+
   it('depends on the device and on what it costs', () => {
     expect(howReady({ deviceMemory: 8, hardwareConcurrency: 8 })).toBe('all');
     expect(howReady({ hardwareConcurrency: 8 })).toBe('all'); // Safari and Firefox don't tell their memory

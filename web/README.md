@@ -31,4 +31,6 @@ npm run e2e -- --trace off   # browser and accessibility tests (Playwright + axe
 
 ## Publishing
 
+GitHub publishes to https://nemwer.com after every merge into `main` whose tests pass ([`web.yml`](../.github/workflows/web.yml)). [How it is set up](../handoff/website.md#hosting-publishing-and-the-domain) is in the handoff. `node scripts/live.mjs https://nemwer.com` compares the published website with the one in `dist`.
+
 Builds keep search engines out (`robots.txt` disallows crawling and pages include `noindex`) until `NEMWER_LAUNCHED=1` is set for `npm run build`. Firebase Hosting configuration lives in [`firebase.json`](firebase.json).
