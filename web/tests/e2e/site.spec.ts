@@ -227,11 +227,22 @@ test('support page shows plain donation links and interactive gift slider', asyn
 
 test('3D box viewer loads cleanly under the page security policy', async ({ page }) => {
   await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
+  const picture = await page.locator('.box').boundingBox();
   await page.getByRole('button', { name: 'Turn it in 3D' }).click();
+  await expect(page.getByRole('button', { name: 'Show the picture' })).toBeVisible({ timeout: 25_000 });
   await expect(page.locator('model-viewer')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Back to the pictures' })).toBeVisible();
-  await page.getByRole('button', { name: 'Back to the pictures' }).click();
+  // the figure stands exactly where its picture was, and nothing on the page jumps
+  expect(await page.locator('model-viewer').boundingBox()).toEqual(picture);
+  await page.getByRole('button', { name: 'Show the picture' }).click();
   await expect(page.getByRole('button', { name: 'Shut the box for an hour' })).toBeVisible();
+  await expect(page.locator('model-viewer'), 'it is kept for the next time').toHaveCount(1);
+});
+
+test('the dots under a term with two words have no gap', async ({ page }) => {
+  await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
+  const term = page.locator('.term', { hasText: 'thought experiment' }).first();
+  await expect(term).toBeVisible();
+  expect(await term.evaluate((one) => getComputedStyle(one).textDecorationSkipInk)).toBe('none');
 });
 
 test('narrow desktop header at 760px keeps today counter on one line with no overflow', async ({ page }) => {

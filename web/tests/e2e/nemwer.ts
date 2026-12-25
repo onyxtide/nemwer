@@ -6,13 +6,16 @@ interface Tools {
   open(path: string, state?: object): Promise<void>;
 }
 
+/** Notes of the 3D viewer and of the drawing chip about themselves. They change nothing on the page. */
+const HARMLESS = /GL Driver Message|RGBELoader has been deprecated|rAF timed out in updateSource/;
+
 /** Every test here also fails when the browser reports an error, or when a page is wider than its window. */
 export const test = base.extend<Tools>({
   page: async ({ page }, use) => {
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(String(error)));
     page.on('console', (message) => {
-      if (['error', 'warning'].includes(message.type()) && !message.text().includes('GL Driver Message')) problems.push(message.text());
+      if (['error', 'warning'].includes(message.type()) && !HARMLESS.test(message.text())) problems.push(message.text());
     });
     await page.route('**/data/**', (route) => {
       const name = new URL(route.request().url()).pathname.replace(/^\/data\/|\.json$/g, '');

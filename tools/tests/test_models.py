@@ -7,6 +7,7 @@ import zlib
 import pytest
 
 from nemwer.checks import check_models
+from nemwer.checks.models import Scene
 from nemwer.repo import Repo
 
 from conftest import write_yaml
@@ -284,3 +285,31 @@ def test_a_part_can_be_made_of_several_pieces(animal):
     pieces = [*POLISH[:-1], {"name": "eyes", "children": [9, 10]}, {"name": "left", "mesh": 0}, {"name": "right", "mesh": 0}]
     animal(file=glb(nodes=pieces, animations=()))
     assert animal.rules() == []
+
+
+def seen_from(place, turn, angle=0.6, name="poster") -> bytes:
+    """Two pieces between 0 and 2, and the camera that took the poster."""
+    data = glb(nodes=("bird", {"name": "far", "children": [2], "translation": [1, 0, 0]}, {"name": "beak", "mesh": 0, "translation": [0, 1, 1]}, {"name": name, "camera": 0, "translation": place, "rotation": turn}))
+    size = struct.unpack_from("<I", data, 12)[0]
+    content = json.loads(data[20 : 20 + size])
+    content["cameras"] = [{"type": "perspective", "name": name, "perspective": {"yfov": angle, "aspectRatio": 1.25}}]
+    content["accessors"][0] |= {"min": [0, 0, 0], "max": [1, 1, 1]}
+    text = json.dumps(content).encode()
+    text += b" " * (-len(text) % 4)
+    body = struct.pack("<I4s", len(text), b"JSON") + text + data[20 + size :]
+    return struct.pack("<4sII", b"glTF", 2, 12 + len(body)) + body
+
+
+def test_the_view_of_the_poster_comes_from_the_file():
+    # straight in front of the middle, 10 away, a little to the side of it
+    assert Scene(seen_from([1.2, 1, 11], [0, 0, 0, 1])).view() == {"orbit": [0, 90, 10], "target": [1.2, 1, 1], "field": 34.38}
+    # from the right, with the camera turned towards it by 90 degrees
+    assert Scene(seen_from([9, 1, 1], [0, 0.5**0.5, 0, 0.5**0.5])).view() == {"orbit": [90, 90, 8], "target": [1, 1, 1], "field": 34.38}
+    # from above at 45 degrees: the camera looks down
+    from_above = Scene(seen_from([1, 6, 6], [-0.3826834, 0, 0, 0.9238795])).view()
+    assert from_above == {"orbit": [0, 45, 7.071], "target": [1, 1, 1], "field": 34.38}
+
+
+def test_a_file_without_that_camera_has_no_view():
+    assert Scene(glb()).view() is None
+    assert Scene(seen_from([0, 0, 9], [0, 0, 0, 1], name="other")).view() is None

@@ -8,7 +8,7 @@ from nemwer.build import build, index_json, lesson_json
 from nemwer.repo import Repo
 
 from conftest import write_yaml
-from test_models import ANIMAL, MODEL, POLISH
+from test_models import ANIMAL, MODEL, POLISH, seen_from
 
 
 def built(small) -> dict:
@@ -200,12 +200,14 @@ def test_an_animal_comes_with_everything_it_needs_to_come_alive(small, tmp_path)
     small.save()
     folder = small.root / "assets" / "models" / "blue-ibis"
     write_yaml(folder / "model.yaml", {**MODEL, **ANIMAL})
-    for name in ("model.glb", "poster.webp", "alive.webp"):
+    for name in ("poster.webp", "alive.webp"):
         (folder / name).write_bytes(b"x")
+    (folder / "model.glb").write_bytes(seen_from([1.2, 1, 11], [0, 0, 0, 1]))
     out = tmp_path / "out"
     build(Repo(small.root), out)
     model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
     assert (model["kind"], model["polish"]) == ("animal", POLISH)
+    assert model["view"] == {"orbit": [0, 90, 10], "target": [1.2, 1, 1], "field": 34.38}
     assert model["alive"] == "models/blue-ibis/alive.webp" and not {"alive_turn", "stages"} & set(model)
     for name in ("alive-turn.webp", "stages.webp"):
         (folder / name).write_bytes(b"x")
