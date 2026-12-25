@@ -1,0 +1,91 @@
+format: unit/1
+id: cancer-cells
+title: Cells that break the rules
+question: What has to go wrong before a cell stops working for the body?
+summary: >-
+  How a cell escapes the rules of the body, step by step, and how evolution goes on among its
+  descendants. Cancer as an illness of people is told in medicine.
+
+animal:
+  model: cockle
+  name: Common cockle
+  story: >-
+    In some cockles on the coast of Galicia, the cancer cells are not the animal's own. They descend
+    from the cells of another cockle and have spread from one animal to the next.
+  source: metzger-contagious-cancer-bivalves
+  where: Abstract, and the paragraphs on Cerastoderma edule
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC4939143/
+
+concepts:
+  - id: cancer-cell
+    title: What makes a cancer cell
+    summary: >-
+      A cell that, after several changes in its genes, divides without orders, ignores stop signals
+      and escapes its own death.
+    level: advanced
+    needs: [cell-cycle-checkpoint, apoptosis, genetics/oncogene, genetics/tumour-suppressor]
+    aliases: [hallmarks-of-cancer]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: cell-immortality
+    title: Beyond the limit
+    summary: >-
+      Most cancers find a way to keep their telomeres long enough, usually by switching telomerase
+      on again.
+    level: advanced
+    needs: [cancer-cell, telomerase]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: tumour-evolution
+    title: Evolution in one body
+    summary: >-
+      The cells of a tumour keep changing. Those that survive and divide best leave more
+      descendants, also when a treatment kills the others.
+    level: advanced
+    needs: [cancer-cell]
+    related: [biology/natural-selection]
+    aliases: [clonal-evolution]
+    sources: [metzger-contagious-cancer-bivalves]
+  - id: cell-invasion
+    title: Breaking out
+    summary: >-
+      Some cancer cells let go of their neighbours, cut through the matrix, travel in blood or
+      lymph, and settle somewhere else.
+    level: advanced
+    needs: [cancer-cell, cell-crawling, anchoring-junction, extracellular-matrix]
+    aliases: [metastasis]
+    sources: [fares-metastasis, cruz-walma-extracellular-matrix-development]
+  - id: tumour-microenvironment
+    title: The neighbours of a tumour
+    summary: >-
+      Blood vessels, connective tissue and immune cells around a tumour can hold it back, or be made
+      to help it.
+    level: advanced
+    needs: [cancer-cell, extracellular-matrix]
+    sources: [cruz-walma-extracellular-matrix-development]
+
+lessons:
+  - id: a-cell-that-stops-listening
+    title: A cell that stops listening
+    short: A cell that stops listening
+    goal: Which rules a cell has to break before it becomes a cancer cell, and why one change is rarely enough.
+    teaches: [cancer-cell]
+  - id: beyond-the-limit
+    title: Beyond the limit
+    short: Beyond the limit
+    goal: How cancer cells get round the limit to dividing.
+    teaches: [cell-immortality]
+  - id: evolution-in-one-body
+    title: Evolution in one body
+    short: Evolution in one body
+    goal: Why a tumour is not one kind of cell, and why it can come back changed.
+    teaches: [tumour-evolution]
+  - id: breaking-out
+    title: Breaking out
+    short: Breaking out
+    goal: How cells leave a tumour, why few of them succeed, and what the neighbours have to do with it.
+    teaches: [cell-invasion, tumour-microenvironment]
+
+checkpoint:
+  id: cancer-cells-checkpoint
+  title: Which rule was broken?
+  short: Checkpoint
+  goal: Trace how a cell line changed step by step, and what each change allowed it to do.

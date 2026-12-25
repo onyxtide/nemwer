@@ -1,0 +1,88 @@
+format: unit/1
+id: the-cell-as-a-system
+title: The cell as a system
+question: If you knew every part of a cell, could you say what it does next?
+summary: >-
+  Chance, rhythm and decisions in single cells, and computer models that try to hold a whole cell.
+
+animal:
+  model: marbled-crayfish
+  name: Marbled crayfish
+  story: >-
+    These crayfish are clones with the same genes. Raised side by side under the same conditions,
+    each still gets a pattern of its own, and they differ in size, behaviour and length of life.
+  source: vogt-marbled-crayfish
+  where: Abstract
+  link: https://doi.org/10.1242/jeb.008755
+
+concepts:
+  - id: cell-to-cell-variation
+    title: Clones that differ
+    summary: >-
+      Cells with the same genes in the same dish still differ, because chance matters when molecules
+      are few, and because their histories differ.
+    level: expert
+    needs: [cell-differentiation, single-cell-sequencing]
+    sources: [wagh-transcription-factor-dynamics]
+  - id: signalling-dynamics
+    title: Messages in rhythm
+    summary: >-
+      Cells read not only how strong a signal is, but also how long it lasts and in which rhythm it
+      comes.
+    level: expert
+    needs: [signalling-feedback, live-imaging]
+    sources: [ram-decoding-erk-dynamics]
+  - id: cell-cycle-switch
+    title: Decisions that aren't taken back
+    summary: >-
+      Feedback turns a slow rise of a signal into a sudden jump. The jump isn't undone when the
+      signal falls back a little.
+    level: expert
+    needs: [anaphase-promoting-complex, signalling-feedback]
+    aliases: [hysteresis]
+    sources: [verdugo-bistable-switches, pintard-mitotic-entry]
+  - id: cell-fate-landscape
+    title: Landscapes of fate
+    summary: >-
+      Picture a ball that rolls through branching valleys. Newer versions work out the valleys from
+      measured genes, and their meaning is debated.
+    level: expert
+    needs: [master-regulator, cell-to-cell-variation]
+    aliases: [waddington-landscape]
+    sources: [saez-landscapes-of-cell-fate]
+  - id: whole-cell-model
+    title: A cell in a computer
+    summary: >-
+      Computer models of a whole bacterium follow its genes, proteins and metabolism through a cell
+      cycle. Where they go wrong shows what we don't know.
+    level: expert
+    needs: [minimal-cell, signalling-dynamics]
+    sources: [ahn-horst-whole-cell-model]
+
+lessons:
+  - id: clones-that-differ
+    title: Clones that differ
+    short: Clones that differ
+    goal: Why cells with the same genes behave differently, and when that is useful.
+    teaches: [cell-to-cell-variation]
+  - id: messages-in-rhythm
+    title: Messages in rhythm
+    short: Messages in rhythm
+    goal: How the timing of a signal can carry a message of its own.
+    teaches: [signalling-dynamics]
+  - id: decisions-that-stick
+    title: Decisions that stick
+    short: Decisions that stick
+    goal: How loops make a choice final, and what a landscape of valleys can and can't say.
+    teaches: [cell-cycle-switch, cell-fate-landscape]
+  - id: a-cell-in-a-computer
+    title: A cell in a computer
+    short: A cell in a computer
+    goal: What it takes to simulate a whole cell, and what we learn when it fails.
+    teaches: [whole-cell-model]
+
+checkpoint:
+  id: the-cell-as-a-system-checkpoint
+  title: Can you predict it?
+  short: Checkpoint
+  goal: Use real data to judge how far a cell can be predicted.

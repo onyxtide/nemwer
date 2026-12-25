@@ -1,0 +1,101 @@
+format: unit/1
+id: measuring-cells
+title: Measuring cells one by one
+question: How do you take stock of a million cells, when each one is different?
+summary: >-
+  What laboratories can find out from cells: in a dish, taken apart, in a stream, gene by gene, and
+  with genes switched off.
+
+animal:
+  model: mouse-lemur
+  name: Mouse lemur
+  story: >-
+    Mouse lemurs are the smallest primates. Researchers read the active genes of 226,000 of their
+    cells, from 27 organs, and sorted them into more than 750 kinds.
+  source: tabula-microcebus-atlas
+  where: Abstract
+  link: https://www.nature.com/articles/s41586-025-09113-9
+
+concepts:
+  - id: cell-culture
+    title: Cells in a dish
+    summary: >-
+      Cells can live and divide outside the body. They are easy to watch there, but they don't
+      behave quite as at home.
+    level: core
+    needs: [specialised-cell]
+    aliases: [cell-line]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: cell-fractionation
+    title: Taking a cell apart
+    summary: >-
+      A fast-spinning tube sorts the parts of broken cells by size and density, so that each kind
+      can be studied alone.
+    level: core
+    needs: [organelle]
+    aliases: [centrifugation]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: flow-cytometry
+    title: Cells in single file
+    summary: >-
+      Cells flow past a laser one at a time. Scattered light and glowing labels help to tell what
+      each one is.
+    level: core
+    needs: [fluorescent-label]
+    aliases: [cell-sorter]
+    sources: [mattaini-encyclopedia-biological-methods]
+  - id: single-cell-sequencing
+    title: Reading single cells
+    summary: >-
+      Copies of active genes are caught from each cell and given its barcode, so that thousands of
+      cells can be read together.
+    level: advanced
+    needs: [flow-cytometry, genetics/transcription]
+    aliases: [single-cell-rna-sequencing]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor, galaxy-training-network]
+  - id: cell-atlas
+    title: An atlas of cells
+    summary: >-
+      Maps of the kinds of cell in a body, the genes each kind uses and, more and more, where in the
+      tissue it sits.
+    level: advanced
+    needs: [single-cell-sequencing]
+    aliases: [spatial-transcriptomics]
+    sources: [tabula-microcebus-atlas, amezquita-orchestrating-single-cell-analysis-bioconductor]
+  - id: perturbation-screen
+    title: Switch off and see
+    summary: >-
+      Thousands of genes are switched off, one in each cell. Which cells thrive, fail or change
+      hints at what the genes do.
+    level: advanced
+    needs: [cell-culture, genetics/crispr-cas9]
+    aliases: [crispr-screen]
+    sources: [mattaini-encyclopedia-biological-methods]
+
+lessons:
+  - id: life-in-a-dish
+    title: Life in a dish
+    short: Life in a dish
+    goal: What we learn from cells outside the body and from their parts, and what gets lost.
+    teaches: [cell-culture, cell-fractionation]
+  - id: single-file-please
+    title: Single file, please
+    short: Single file, please
+    goal: How a stream, a laser and a few labels tell thousands of cells apart each second.
+    teaches: [flow-cytometry]
+  - id: reading-single-cells
+    title: Reading single cells
+    short: Reading single cells
+    goal: How to read which genes each of many cells uses, and how a map grows out of it.
+    teaches: [single-cell-sequencing, cell-atlas]
+  - id: switch-off-and-see
+    title: Switch off and see
+    short: Switch off and see
+    goal: How breaking genes one by one shows what they are for, and where this can mislead.
+    teaches: [perturbation-screen]
+
+checkpoint:
+  id: measuring-cells-checkpoint
+  title: Which method answers this?
+  short: Checkpoint
+  goal: Match a question to a method, and read its result with care.

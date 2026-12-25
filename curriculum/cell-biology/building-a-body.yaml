@@ -1,0 +1,118 @@
+format: unit/1
+id: building-a-body
+title: Cells that build a body
+question: How does a ball of nearly equal cells build a body, without a plan to look at?
+summary: >-
+  Signals, clocks and moving sheets of cells: how tissues find their pattern and their shape. The
+  embryo as a whole is told in biology.
+
+animal:
+  model: corn-snake
+  name: Corn snake
+  story: >-
+    In its embryo a clock marks off a new pair of segments every 100 minutes, until there are about
+    315. A mouse embryo stops at 65, a chicken at 55.
+  source: gomez-segment-number
+  where: Page 335, and the paragraph on the pace at which segments form
+  link: https://doi.org/10.1038/nature07020
+
+concepts:
+  - id: morphogen
+    title: Morphogens
+    summary: >-
+      A signal that spreads from its source and thins out. Cells read how much of it there is, and
+      so find out where they are.
+    level: advanced
+    needs: [cell-signalling, cell-differentiation, biophysics/diffusion]
+    aliases: [morphogen-gradient]
+    sources: [kicheva-morphogens, bolt-regulatory-landscapes-developmental-genes]
+  - id: segmentation-clock
+    title: A clock for the backbone
+    summary: >-
+      In the embryo of a vertebrate, genes switch on and off in a steady beat. Each beat marks off a
+      new pair of segments.
+    level: advanced
+    needs: [signalling-feedback, notch-signalling]
+    aliases: [somite]
+    sources: [francois-segmentation-clock, gomez-segment-number]
+  - id: turing-pattern
+    title: Stripes from nothing
+    summary: >-
+      An activator that stays near and an inhibitor that spreads far can turn small chance
+      differences into even spots or stripes.
+    level: advanced
+    needs: [morphogen]
+    aliases: [reaction-diffusion-in-tissues]
+    sources: [milinkovitch-reaction-diffusion-skin-patterns]
+  - id: cell-sorting
+    title: How cells sort themselves
+    summary: >-
+      Cells that hold on to each other more or less tightly, or differ in tension, can separate by
+      themselves, much like oil and water.
+    level: advanced
+    needs: [anchoring-junction, cell-cortex]
+    aliases: [differential-adhesion]
+    sources: [chugh-actin-cortex]
+  - id: tissue-folding
+    title: How a sheet folds
+    summary: >-
+      When cells in a sheet tighten their tops, the sheet bends. This helps to form the tube of the
+      spinal cord.
+    level: advanced
+    needs: [epithelium, cell-cortex, anchoring-junction]
+    aliases: [apical-constriction]
+    sources: [wu-tissue-morphogenesis, chugh-actin-cortex]
+  - id: collective-migration
+    title: Travelling together
+    summary: >-
+      Groups of cells move as one, often with leaders at the front, while they hold on to each
+      other.
+    level: advanced
+    needs: [cell-crawling, anchoring-junction, chemotaxis]
+    sources: [bruckner-models-of-cell-migration]
+  - id: left-right-asymmetry
+    title: Left is not right
+    summary: >-
+      In embryos of mice, fish and some other vertebrates, beating cilia drive a flow to the left,
+      which helps to place heart and liver.
+    level: advanced
+    needs: [cilium, cell-signalling]
+    sources: [babu-cilia-in-the-node, kuroda-left-right-asymmetry]
+
+lessons:
+  - id: reading-a-slope
+    title: Reading a slope
+    short: Reading a slope
+    goal: How a cell can tell where it is from how much of a signal reaches it.
+    teaches: [morphogen]
+  - id: a-clock-for-the-backbone
+    title: A clock for the backbone
+    short: A clock for the backbone
+    goal: How a beat in time becomes a pattern in space, and why snakes have so many vertebrae.
+    teaches: [segmentation-clock]
+  - id: stripes-from-nothing
+    title: Stripes from nothing
+    short: Stripes from nothing
+    goal: How two substances can draw stripes without any drawing to copy.
+    teaches: [turing-pattern]
+  - id: sheets-that-fold
+    title: Sheets that fold
+    short: Sheets that fold
+    goal: How small changes in single cells sort a crowd and bend a sheet.
+    teaches: [cell-sorting, tissue-folding]
+  - id: travelling-together
+    title: Travelling together
+    short: Travelling together
+    goal: How a group of cells keeps together on its way, and who leads.
+    teaches: [collective-migration]
+  - id: left-is-not-right
+    title: Left is not right
+    short: Left is not right
+    goal: How tiny hairs help to put your heart on the left.
+    teaches: [left-right-asymmetry]
+
+checkpoint:
+  id: building-a-body-checkpoint
+  title: Build a pattern
+  short: Checkpoint
+  goal: Predict what a tissue looks like when a signal, a clock or a grip is changed.

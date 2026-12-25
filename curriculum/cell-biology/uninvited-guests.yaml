@@ -1,0 +1,90 @@
+format: unit/1
+id: uninvited-guests
+title: Uninvited guests
+question: How do microbes get into a cell that is built to keep them out?
+summary: >-
+  How some bacteria and viruses enter cells, hide in them and ride on their machines, and how a cell
+  defends itself. The immune system is told in biology.
+
+animal:
+  model: pill-bug
+  name: Pill bug
+  story: >-
+    Bacteria called Wolbachia live inside the cells of many pill bugs. Mothers pass them on, and
+    young that would be males turn into females. That helps the bacteria to spread.
+  source: cordaux-wolbachia-pill-bug
+  where: Sections 1 and 2
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5541319/
+
+concepts:
+  - id: host-cell-entry
+    title: Ways in
+    summary: >-
+      Some bacteria make cells swallow them, with proteins that reshape the actin. Viruses bind to a
+      receptor and slip in.
+    level: advanced
+    needs: [endocytosis, phagocytosis, actin-network]
+    related: [biology/virus-structure]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: escape-from-the-vacuole
+    title: Where intruders hide
+    summary: >-
+      Once inside, some microbes break out of their bubble, and others turn it into a home that
+      never meets the lysosome.
+    level: advanced
+    needs: [host-cell-entry, endosome]
+    sources: [depierre-phagocytosis]
+  - id: actin-tail
+    title: Riding on actin
+    summary: >-
+      Listeria bacteria make the cell build a tail of actin behind them. It pushes them through the
+      cell and into the next.
+    level: advanced
+    needs: [escape-from-the-vacuole, actin-network]
+    aliases: [listeria]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: hijacked-traffic
+    title: Viruses on the cell's rails
+    summary: >-
+      Many viruses ride motor proteins to the place where they multiply, and leave by the paths that
+      the cell uses for its own parcels.
+    level: advanced
+    needs: [host-cell-entry, intracellular-transport, exocytosis]
+    sources: [simpson-influenza-and-microtubules]
+  - id: cell-autonomous-immunity
+    title: How a cell defends itself
+    summary: >-
+      Even without immune cells, an infected cell can wrap up microbes, starve them, or burst and
+      raise the alarm.
+    level: advanced
+    needs: [autophagy, regulated-necrosis, host-cell-entry]
+    aliases: [xenophagy]
+    sources: [ganley-mitophagy-pathways]
+
+lessons:
+  - id: ways-in
+    title: Ways in
+    short: Ways in
+    goal: How a cell can be made to open its door to a microbe.
+    teaches: [host-cell-entry]
+  - id: hiding-and-riding
+    title: Hiding and riding
+    short: Hiding and riding
+    goal: Where bacteria hide inside a cell, and how some of them travel without legs or engines.
+    teaches: [escape-from-the-vacuole, actin-tail]
+  - id: on-borrowed-rails
+    title: On borrowed rails
+    short: On borrowed rails
+    goal: How a virus that can't move by itself crosses a cell and gets out again.
+    teaches: [hijacked-traffic]
+  - id: a-cell-defends-itself
+    title: A cell defends itself
+    short: A cell defends itself
+    goal: What a cell can do against a microbe on its own.
+    teaches: [cell-autonomous-immunity]
+
+checkpoint:
+  id: uninvited-guests-checkpoint
+  title: Who has moved in?
+  short: Checkpoint
+  goal: Work out from the traces in a cell which intruder is there, and how the cell answers.
