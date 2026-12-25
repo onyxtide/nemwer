@@ -13,7 +13,7 @@ animal:
     picture for reality.
   source: schrodinger-present-situation
   where: Section 5, page 812. Page 328 in the English translation by J. D. Trimmer (1980).
-  link: https://www.jstor.org/stable/986572
+  link: https://personal.lse.ac.uk/robert49/teaching/partiii/pdf/SchroedingerPresentSituation1935(1980trans).pdf
 
 concepts:
   - id: superposition
@@ -24,7 +24,7 @@ concepts:
     sources: [watrous-understanding-quantum-information-computation]
   - id: born-rule
     title: The Born rule
-    summary: The chance of each result is the square of the size of its amplitude. When that size changes with time, so does the chance.
+    summary: For a normalised state, each discrete outcome's chance is the square of its amplitude's size. When that size changes with time, so does the chance.
     level: foundations
     needs: [superposition, mathematics/powers]
     aliases: [square-rule]
@@ -35,6 +35,27 @@ concepts:
     level: foundations
     needs: [superposition, born-rule]
     sources: [schlosshauer-quantum-decoherence, hance-solve-measurement-problem]
+  - id: quantum-interference
+    title: Interference of amplitudes
+    summary: When a result can come about in several ways that can't be told apart, their amplitudes add before squaring. So they can cancel out.
+    level: foundations
+    needs: [superposition, born-rule]
+    related: [physics/wave-interference]
+    sources: [hughes-quantum-computing-curious, watrous-understanding-quantum-information-computation, rioux-quantum-tutorials]
+  - id: quantum-measurement
+    title: Measuring a quantum object
+    summary: A measurement gives one definite, often unpredictable result. For an ideal (projective) measurement leaving the object intact, asking again right away gives the same answer.
+    level: foundations
+    needs: [superposition, born-rule]
+    related: [measurement-problem]
+    aliases: [wave-function-collapse]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: interaction-free-measurement
+    title: Seeing without touching
+    summary: Where two ways cancel, something that blocks one of them can give itself away even though no photon ever hits it.
+    level: foundations
+    needs: [quantum-interference, quantum-measurement]
+    sources: [rioux-quantum-tutorials]
 
 lessons:
   - id: the-cat-in-the-box
@@ -42,9 +63,24 @@ lessons:
     short: The cat in the box
     goal: What Schrödinger's cat really says, and why no one has ever seen a blurred cat.
     teaches: [superposition, born-rule, decoherence]
+  - id: two-ways-that-cancel-out
+    title: Two ways that cancel out
+    short: Two ways that cancel
+    goal: Why a single photon always takes the same exit, though each mirror on its way is a toss-up.
+    teaches: [quantum-interference]
+  - id: what-a-look-changes
+    title: What a look changes
+    short: What a look changes
+    goal: What you can know before and after a measurement, and when an immediate repeat gives the same answer.
+    teaches: [quantum-measurement]
+  - id: seeing-without-touching
+    title: Seeing without touching
+    short: Seeing without touching
+    goal: How light can reveal a thing that it never touched.
+    teaches: [interaction-free-measurement]
 
 checkpoint:
   id: first-look-checkpoint
   title: What is in the box?
   short: Checkpoint
-  goal: Use superpositions, amplitudes, chances and decoherence together, in situations that are new to you.
+  goal: Use superpositions, amplitudes, interference, measurements and decoherence together, in situations that are new to you.

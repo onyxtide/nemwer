@@ -1,0 +1,91 @@
+format: unit/1
+id: every-way-at-once
+title: Every way at once
+question: Which path does a particle take?
+summary: "Richard Feynman's answer was: all of them. Add one arrow for every possible path, and out come quantum waves, flying balls and even tunnelling."
+
+animal:
+  model: ant
+  name: Ant
+  story: >-
+    The first ant to find food wanders about. The ants that follow smooth out the corners, until
+    the trail is straight. Richard Feynman explained this in much the same way as light, which
+    takes every possible path.
+  source: stewart-ant-trails
+  where: Paragraphs 2 to 4 of the article
+  link: https://www.newscientist.com/article/mg13818793-400-science-mathematicians-learn-how-to-read-the-ant-trails/
+
+concepts:
+  - id: propagator
+    title: From here to there
+    summary: The propagator is the amplitude to get from one place and time to another. It carries any wave function forward.
+    level: advanced
+    needs: [unitary-evolution, overlap]
+    related: [mathematics/greens-function, feynman-diagrams]
+    aliases: [transition-amplitude]
+    sources: [likharev-quantum-mechanics, chong-quantum-mechanics-iii]
+  - id: path-integral
+    title: Every path counts
+    summary: Give every possible path an arrow that turns with its action, and add up all the arrows. The sum is the propagator.
+    level: expert
+    needs: [propagator, quantum-interference, physics/principle-of-least-action]
+    related: [physics/lagrangian]
+    aliases: [sum-over-histories]
+    sources: [salasnich-coherent-state-path-integrals, likharev-quantum-mechanics, szankowski-open-quantum-systems]
+  - id: classical-limit
+    title: Why balls fly in curves
+    summary: Around the path of least action, the arrows of neighbouring paths agree. Everywhere else they cancel, so a ball follows that one path.
+    level: expert
+    needs: [path-integral]
+    related: [ehrenfest-theorem, wkb-approximation]
+    aliases: [stationary-phase]
+    sources: [likharev-quantum-mechanics]
+  - id: imaginary-time
+    title: A necklace in imaginary time
+    summary: With imaginary time, a quantum particle at some temperature turns into a ring of beads on springs. Computers can simulate such rings.
+    level: expert
+    needs: [path-integral, density-matrix, physics/boltzmann-distribution]
+    related: [physics/partition-function, physics/monte-carlo-simulation]
+    aliases: [ring-polymer, euclidean-time]
+    sources: [carrascoza-molecular-dynamics-supercooled-water, salasnich-coherent-state-path-integrals]
+  - id: instantons
+    title: The shortest way through a wall
+    summary: In imaginary time, tunnelling has a best path as well. The action of this path sets how often the tunnelling happens.
+    level: expert
+    needs: [imaginary-time, tunnelling, classical-limit]
+    related: [double-well]
+    aliases: [false-vacuum-decay]
+    sources: [likharev-quantum-mechanics, moss-false-vacuum-decay-ising]
+
+lessons:
+  - id: from-here-to-there
+    title: From here to there
+    short: From here to there
+    goal: How one amplitude carries every wave into the future.
+    teaches: [propagator]
+  - id: every-path-counts
+    title: Every path counts
+    short: Every path counts
+    goal: How to add up all the ways a particle could go, even the silly ones.
+    teaches: [path-integral]
+  - id: why-balls-fly-in-curves
+    title: Why balls fly in curves
+    short: Why balls fly in curves
+    goal: How one path wins when all paths count.
+    teaches: [classical-limit]
+  - id: a-necklace-in-imaginary-time
+    title: A necklace in imaginary time
+    short: A necklace of beads
+    goal: How to turn a quantum problem into a string of beads that a computer can shake.
+    teaches: [imaginary-time]
+  - id: the-shortest-way-through-a-wall
+    title: The shortest way through a wall
+    short: Shortest way through a wall
+    goal: How a path that can't exist tells how long tunnelling takes.
+    teaches: [instantons]
+
+checkpoint:
+  id: every-way-at-once-checkpoint
+  title: Add up the arrows
+  short: Checkpoint
+  goal: Use paths, arrows and imaginary time to explain motion, warmth and tunnelling.

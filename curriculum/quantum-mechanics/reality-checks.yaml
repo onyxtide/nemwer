@@ -1,0 +1,104 @@
+format: unit/1
+id: reality-checks
+title: Reality checks
+question: Does a measurement show what was already there?
+summary: Clever arguments have turned questions about reality into numbers that a laboratory can test. Some answers that seem natural are ruled out for good.
+
+animal:
+  model: chameleon
+  name: Chameleon
+  story: >-
+    What colour is a panther chameleon? That depends on whom it meets. When a male meets a
+    rival, tiny crystals in its skin move further apart, and within minutes its green turns to
+    yellow or orange.
+  source: teyssier-photonic-crystals-chameleons
+  where: Page 2, Results, sections 1 (colour-change abilities) and 2 (skin structure)
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC4366488/
+
+concepts:
+  - id: contextuality
+    title: Answers that depend on the question
+    summary: In systems with three or more distinguishable states, no ready-made answers fit quantum theory if answers ignore which other questions are asked alongside.
+    level: expert
+    needs: [compatible-observables, hidden-variables, pauli-matrices]
+    related: [quantum-computing/magic-states]
+    aliases: [kochen-specker-theorem]
+    sources: [landsman-foundations-quantum-theory, rioux-quantum-tutorials]
+  - id: ghz-argument
+    title: Three friends, one contradiction
+    summary: With three entangled particles, an ideal single run can tell local ready-made answers from quantum theory. No averages are needed.
+    level: advanced
+    needs: [bells-theorem, pauli-matrices]
+    related: [quantum-computing/bell-states]
+    aliases: [ghz-state]
+    sources: [rioux-quantum-tutorials, landsman-foundations-quantum-theory]
+  - id: leggett-garg-inequality
+    title: Is it there when nobody looks?
+    summary: If a thing always is in one definite state, and a gentle look leaves it alone, then its results at different times obey a limit.
+    level: expert
+    needs: [bells-theorem, rabi-oscillations]
+    related: [large-particle-interference]
+    aliases: [macrorealism]
+    sources: [batell-leggett-garg-muon, schmid-macroscopic-realism]
+  - id: pbr-theorem
+    title: Knowledge or reality?
+    summary: Could two different states describe the same reality, because a state is only knowledge? Under a few reasonable assumptions the answer is no.
+    level: expert
+    needs: [overlap, hidden-variables, mathematics/tensor-product]
+    related: [states-as-knowledge]
+    aliases: [pusey-barrett-rudolph-theorem]
+    sources: [leifer-is-quantum-state-real]
+  - id: wigners-friend
+    title: The friend in the laboratory
+    summary: A friend in a closed laboratory sees a result. For Wigner outside, friend and laboratory are in superposition. Can both be right?
+    level: expert
+    needs: [quantum-measurement, entanglement, unitary-evolution]
+    related: [measurement-problem, many-worlds]
+    aliases: [frauchiger-renner-argument]
+    sources: [frauchiger-quantum-theory-use-of-itself]
+  - id: self-testing
+    title: Trust the numbers, not the box
+    summary: Certain extreme Bell correlations identify the state and measurements inside closed boxes. This holds up to local basis changes and unused extra parts.
+    level: expert
+    needs: [bells-theorem, reduced-state]
+    related: [quantum-computing/quantum-key-distribution]
+    aliases: [device-independence]
+    sources: [supic-self-testing]
+
+lessons:
+  - id: answers-that-depend-on-the-question
+    title: Answers that depend on the question
+    short: Answers need questions
+    goal: Why nobody can fill in the answers of quantum theory in advance.
+    teaches: [contextuality]
+  - id: three-friends-one-contradiction
+    title: Three friends, one contradiction
+    short: Three friends contradict
+    goal: How three particles can rule out local ready-made answers in one ideal run, without averages.
+    teaches: [ghz-argument]
+  - id: is-it-there-when-nobody-looks
+    title: Is it there when nobody looks?
+    short: There when nobody looks?
+    goal: How to test whether something has a definite state between two looks.
+    teaches: [leggett-garg-inequality]
+  - id: knowledge-or-reality
+    title: Knowledge or reality?
+    short: Knowledge or reality?
+    goal: What a theorem can and can't say about whether the quantum state is real.
+    teaches: [pbr-theorem]
+  - id: the-friend-in-the-laboratory
+    title: The friend in the laboratory
+    short: The friend in the lab
+    goal: What goes wrong when quantum theory describes people who use quantum theory.
+    teaches: [wigners-friend]
+  - id: trust-the-numbers-not-the-box
+    title: Trust the numbers, not the box
+    short: Trust the numbers
+    goal: How to check a quantum device without opening it.
+    teaches: [self-testing]
+
+checkpoint:
+  id: reality-checks-checkpoint
+  title: Rule it out
+  short: Checkpoint
+  goal: Use tests and theorems to decide which pictures of reality can still be true.

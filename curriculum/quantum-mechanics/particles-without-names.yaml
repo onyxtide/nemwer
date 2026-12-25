@@ -1,0 +1,85 @@
+format: unit/1
+id: particles-without-names
+title: Particles without names
+question: Why don't all the electrons of an atom sit on the lowest step?
+summary: Two electrons can't be told apart, not even in principle. From this follow the shape of the periodic table, the variety of the elements and stars that refuse to shrink.
+
+animal:
+  model: gecko
+  name: Gecko
+  story: >-
+    In Florence, Enrico Fermi and Franco Rasetti spent hours hunting harmless geckos with a glass
+    rod and silk noose. In 1926 Fermi applied Pauli's exclusion principle to derive Fermi–Dirac
+    statistics, from which the name fermions originated.
+  source: casalbuoni-florentine-physics
+  where: Section 2.1, the paragraph quoting Laura Fermi on hunting geckos and the following two paragraphs on Fermi-Dirac statistics
+  link: https://arxiv.org/html/2207.05441v2
+
+concepts:
+  - id: identical-particles
+    title: Identical particles
+    summary: Two electrons can't be told apart, not even in principle. Swapping them changes nothing that can be measured.
+    level: core
+    needs: [state-vector, entanglement]
+    related: [quantum-field]
+    aliases: [indistinguishable-particles]
+    sources: [chong-quantum-mechanics-iii, weideman-physics-9d, benedict-physics-atoms-molecules-photons]
+  - id: bosons-and-fermions
+    title: Bosons and fermions
+    summary: In three dimensions, swapping two identical bosons keeps their shared state unchanged. Swapping two identical fermions, such as electrons, flips its sign.
+    level: core
+    needs: [identical-particles, spin]
+    related: [spin-statistics, anyons]
+    aliases: [boson, fermion]
+    sources: [chong-quantum-mechanics-iii, weideman-physics-9d, raven-atomic-physics-everyone]
+  - id: exclusion-principle
+    title: The exclusion principle
+    summary: Two identical fermions can never be in the same state. So each electron in an atom needs a state of its own.
+    level: core
+    needs: [bosons-and-fermions]
+    aliases: [pauli-exclusion-principle]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone, chong-quantum-mechanics-iii, rioux-quantum-tutorials]
+  - id: electron-shells
+    title: Shells of electrons
+    summary: In an atom's ground state, electrons usually fill the lowest free states first. These shells give the periodic table its rows and columns.
+    level: core
+    needs: [exclusion-principle, atomic-orbitals]
+    related: [hartree-fock-method]
+    aliases: [electron-configuration, aufbau-principle]
+    sources: [raven-atomic-physics-everyone, benedict-physics-atoms-molecules-photons]
+  - id: degeneracy-pressure
+    title: Pressure without heat
+    summary: Crowded electrons must take states of higher and higher momentum. The push they give holds up white dwarf stars, even when these are cold.
+    level: core
+    needs: [exclusion-principle, particle-in-a-box, physics/pressure]
+    related: [physics/fermi-gas]
+    aliases: [fermi-pressure]
+    sources: [low-chandrasekhar-limit-simplified, fitzpatrick-introductory-quantum-mechanics]
+
+lessons:
+  - id: two-of-a-kind
+    title: Two of a kind
+    short: Two of a kind
+    goal: What changes in physics when two things are truly the same.
+    teaches: [identical-particles, bosons-and-fermions]
+  - id: one-seat-each
+    title: One seat each
+    short: One seat each
+    goal: Why electrons never share a state, and how a minus sign makes sure of it.
+    teaches: [exclusion-principle]
+  - id: building-the-periodic-table
+    title: Building the periodic table
+    short: Building the periodic table
+    goal: How filling states one by one gives the elements their places and their habits.
+    teaches: [electron-shells]
+  - id: pressure-without-heat
+    title: Pressure without heat
+    short: Pressure without heat
+    goal: What keeps a burnt-out star from falling in on itself.
+    teaches: [degeneracy-pressure]
+
+checkpoint:
+  id: particles-without-names-checkpoint
+  title: Find each one a seat
+  short: Checkpoint
+  goal: Fill atoms and stars with electrons, and predict what crowding does.
