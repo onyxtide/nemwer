@@ -16,9 +16,9 @@ The state is that of 25 December 2026. All code is in [`web/`](../web/). Its fir
 
 ## In short
 
-Started on your own computer, the whole first version of the website works: home page, subjects with search, map, lesson player with sources, reviews, profile with progress/hints/saved items/animals, settings, sources, licences, privacy, support and the 404 page. It fits phones and computers, and progress stays in the browser.
+The whole first version of the website works: home page, subjects with search, map, lesson player with sources, reviews, profile with progress/hints/saved items/animals, settings, sources, licences, privacy, support and the 404 page. It fits phones and computers, and progress stays in the browser.
 
-**The full website is not published yet.** `nemwer.com` is connected and shows the small being-built page (`website/being-built/`), hidden from search engines. Mario has seen the first unit, likes it, and wants the website online. It goes there, still hidden from search engines, as soon as Mario has run [one script](#hosting-publishing-and-the-domain).
+**It is online at https://nemwer.com since 25 December 2026,** and open to search engines since Mario's yes on the same day (PR #44). Every merge into `main` [publishes it by itself](#hosting-publishing-and-the-domain).
 
 ## Run, test and build it
 
@@ -42,7 +42,7 @@ Run `uv run nemwer build` again after a lesson, a map or a 3D model has changed.
 | Check | Command, in `web/` | Result on 25 December |
 | --- | --- | --- |
 | Types | `npm run check` | clean |
-| Logic | `npm test` | 379 tests passed, in three seconds |
+| Logic | `npm test` | 400 tests passed, in three seconds |
 | Build | `npm run build` | 206 pages |
 | Browser and accessibility | `npm run e2e -- --trace off`, after a build | passed, on a phone and on a computer, in both looks, with the `axe-core` checks for WCAG 2.1 AA |
 | Lessons and tools, from the main folder | `uv run nemwer check`, `uv run pytest` | passed |
@@ -177,9 +177,9 @@ Fixed in PR #32 and tested automatically in `web/tests/e2e/site.spec.ts`: the na
 | Host | Firebase Hosting, project `nemwer`, site `nemwer`, in Mario's Google account |
 | Address | https://nemwer.web.app and https://nemwer.com |
 | Plan | Free: 10 GB of storage and [10 GB of downloads a month](https://firebase.google.com/docs/hosting/usage-quotas-pricing). Beyond that the site is soon switched off until the next month, so pages have to stay light |
-| Domain | `nemwer.com`, connected and showing the being-built page hidden from search engines |
+| Domain | `nemwer.com`, online and open to search engines. `www.nemwer.com` leads to it |
 
-The small page that is online now is in [`website/being-built/`](website/being-built/), in case you ever need it again.
+The small page that was there before is in [`website/being-built/`](website/being-built/), in case you ever need it again.
 
 `web/firebase.json` is on `main` (added in PR #32). It uses `cleanUrls: true`, `trailingSlash: false`, `no-cache` headers by default, and one-year immutable caching for `/assets/**` and `/models/**`.
 
@@ -187,7 +187,7 @@ Files in `/assets` and `/models` can stay in a browser for a year, because their
 
 **Publishing goes by itself.** After every merge into `main` that touches the website or its lessons, the workflow [`web.yml`](../.github/workflows/web.yml) runs all tests, and then publishes exactly the files that passed them. If a test fails, the old website stays. At the end, [`web/scripts/live.mjs`](../web/scripts/live.mjs) reads every page at nemwer.com and compares it with the one that was built.
 
-No password and no key is stored anywhere. GitHub proves with every run who it is, and Google lets in only this repository, this branch and this workflow. Google calls this Workload Identity Federation. The account it uses may publish to Hosting, and change nothing else. **Mario sets this up once:**
+No password and no key is stored anywhere. GitHub proves with every run who it is, and Google lets in only this repository, this branch and this workflow. Google calls this Workload Identity Federation. The account it uses may publish to Hosting, and change nothing else. **Mario set this up on 25 December with the script below.** It is only needed again if the workflow file gets another name (change it in the script too), or if somebody took the permission back:
 
 1. Open the [Google Cloud Shell](https://shell.cloud.google.com/?project=nemwer&show=terminal), signed in with the account that owns the Firebase project. It is a terminal in the browser, so there is nothing to install.
 2. Paste this line, press Enter, and click "Authorize" if it asks:
@@ -198,38 +198,37 @@ No password and no key is stored anywhere. GitHub proves with every run who it i
 
 3. After about a minute it says "Done". A publishing that failed before can now be started again on the [page of the workflow](https://github.com/onyxtide/nemwer/actions/workflows/web.yml).
 
-[The script](../web/scripts/allow-publishing.sh) says at its top what it does and how to take the permission back. If you rename the workflow file, run it again with the new name.
+[The script](../web/scripts/allow-publishing.sh) says at its top what it does and how to take the permission back.
 
 **To publish by hand**, for example to show something before it is merged, with the [Firebase tools](https://firebase.google.com/docs/cli):
 
 ```sh
 uv run nemwer build                                                # from the main folder
-cd web && npm run build
+cd web && NEMWER_LAUNCHED=1 npm run build
 firebase login                                                     # opens a browser, where Mario signs in
 firebase hosting:channel:deploy try --project nemwer               # a separate address, to show it first
 firebase deploy --only hosting --project nemwer                    # the real one, after Mario's yes
 ```
 
-**Search engines** stay out of every build until you set `NEMWER_LAUNCHED=1` for it. With it, `npm run build` writes canonical addresses for nemwer.com, a sitemap, and an open `robots.txt`.
+**Search engines** stay out of every build that you make by hand, unless you set `NEMWER_LAUNCHED=1` for it. With it, `npm run build` writes canonical addresses for nemwer.com, a sitemap, and an open `robots.txt`. A subject or a chapter without a finished lesson stays out of the sitemap and keeps its `noindex`, because whoever comes for it would find only a plan. It is listed by itself with its first finished lesson.
 
-The launch is the line `NEMWER_LAUNCHED: ""` in `web.yml`. With `"1"` there, the next published website is open to search engines. Do that in a pull request of its own, after Mario's yes.
+What gets published is decided by the line `NEMWER_LAUNCHED: "1"` in `web.yml`. With `""` there, the next published website asks search engines to leave again, which can take them weeks. If you ever publish by hand, set it for the build too, or the website disappears from the search.
 
 **Before many people come,** look at the downloads. On a phone the home page takes 0.7 MB the first time, a lesson 0.3 MB, and a model in 3D 0.5 to 1 MB. So the free 10 GB are used up by roughly 4,000 to 10,000 new visitors in a month, and then the site is off until the next month. Two ways out: the [Blaze plan](https://firebase.google.com/docs/hosting/usage-quotas-pricing) with a budget alert ($0.15 for each further GB), or Cloudflare as a cache in front of it. Also set a limit for [old releases](https://firebase.google.com/docs/hosting/manage-hosting-resources#release-storage-settings), for example 20, because each keeps its 20 MB.
 
 ## What waits for Mario
 
-1. Run the script for publishing, once (above).
-2. Look at the website, still hidden, and say yes before search engines may list it.
-3. Decide how to pay for downloads before many people come (above).
-4. Open an account for the Play Store, once the app is ready to be tried.
+1. Decide how to pay for downloads before many people come (above).
+2. Tell Google about the website in the [Search Console](https://search.google.com/search-console), if it should be found sooner: add the domain `nemwer.com`, put the line that Google shows into the DNS settings at Cloudflare, and hand in `https://nemwer.com/sitemap.xml`.
+3. Open an account for the Play Store, once the app is ready to be tried.
 
 ## Next steps, in order
 
 1. **Done (PRs #32, #34):** lesson browser tests, profile (`progress`, `hints`, `saved`, `animals`, `settings`), home page, small pages (`sources`, `licences`, `privacy`, `support`, 404), confirmed Support wording and donation links (`design/donations.md`), `web/firebase.json`, `.github/workflows/web.yml`, `web/README.md`, main `README.md`, `axe-core` audit, and `model-viewer` CSP check.
 2. **Done (PR #36):** the title and the buttons of the home page stay uncovered, on phone and desktop.
 3. **Done (PR #43):** a reply to every wrong answer, the box and the finished figurines in 3D without a freeze, the dotted line under terms, names of curves above a graph, tests with the keyboard alone and in Firefox and the iPhone's browser, pictures without a 3D button in browsers that can't draw in 3D, the build for the app, and publishing from GitHub.
-4. **Publish it, still hidden from search engines,** and show Mario. Everything is ready for it, except the script that Mario runs once.
-5. **Launch**: `NEMWER_LAUNCHED: "1"` in `web.yml`, once Mario says yes.
+4. **Done (25 December):** published at nemwer.com, first hidden from search engines. All 219 addresses were compared with the build.
+5. **Done (PR #44):** the launch. Search engines may list every page with a finished lesson, and the general pages.
 6. **Android**: put [Capacitor](https://capacitorjs.com/) around `dist-app`. [One code base](#one-code-base-for-the-website-and-the-app) says what is ready, and [`design/screens.md`](../design/screens.md#on-android) what differs there.
 
 ## For the other parts of the project
