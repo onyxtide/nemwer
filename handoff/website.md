@@ -17,7 +17,7 @@ The state is that of 24 December 2026. All code is in [`web/`](../web/) on `main
 
 Started on your own computer, the whole first version of the website works: home page, subjects with search, map, lesson player with sources, reviews, profile with progress/hints/saved items/animals, settings, sources, licences, privacy, support and the 404 page. It fits phones and computers, and progress stays in the browser.
 
-**The full website is not published yet.** `nemwer.com` is connected and shows the small being-built page (`website/being-built/`), hidden from search engines. Support page wording and donation links were confirmed on 24 December 2026. Do not publish the site until the homepage hero stacking fix is merged.
+**The full website is not published yet.** `nemwer.com` is connected and shows the small being-built page (`website/being-built/`), hidden from search engines. Support page wording and donation links were confirmed on 24 December 2026. The fix of the home page is merged, so publishing only waits for Mario's yes.
 
 ## Run, test and build it
 
@@ -177,16 +177,16 @@ firebase deploy --only hosting --project nemwer                    # the real on
 
 ## What waits for Mario
 
-1. Look at the website after the homepage hero stacking fix merges, and say yes before publishing.
+1. Look at the website, and say yes before publishing.
 2. Later, run the script for automatic publishing.
 
 ## Next steps, in order
 
 1. **Done (PRs #32, #34):** lesson browser tests, profile (`progress`, `hints`, `saved`, `animals`, `settings`), home page, small pages (`sources`, `licences`, `privacy`, `support`, 404), confirmed Support wording and donation links (`design/donations.md`), `web/firebase.json`, `.github/workflows/web.yml`, `web/README.md`, main `README.md`, `axe-core` audit, and `model-viewer` CSP check.
-2. **Merge the homepage hero layering and mobile sun position fix** (this PR), and verify hero screenshots on phone and desktop.
+2. **Done (PR #36):** the title and the buttons of the home page stay uncovered, on phone and desktop.
 3. **Show the new 3D box** in the lesson (currently still uses pictures in `box.tsx`).
 4. **Manual checks:** keyboard only, screen reader, Firefox and Safari, and load speed on a slow phone.
-5. **Publish it, still hidden from search engines,** and show Mario. One finished lesson is enough for a first look.
+5. **Publish it, still hidden from search engines,** and show Mario. The two finished lessons are enough for a first look.
 6. **Launch** with `NEMWER_LAUNCHED=1`, once Mario says yes.
 7. **Android**: wrap the same code with [Capacitor](https://capacitorjs.com/), built with `VITE_APP=1`, starting at `/today`. [`design/screens.md`](../design/screens.md#on-android) says what differs there.
 
