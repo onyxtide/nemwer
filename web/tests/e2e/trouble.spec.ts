@@ -3,7 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { CAT, learner } from './example.ts';
 import { expect, memory, onPhone, test } from './nemwer.ts';
 
-/** Goes to it with the tab key, as somebody without a mouse does. The focus has to be visible there. */
+/** Goes to it with the tab key, as somebody without a mouse does, or back with shift and tab. The focus has to be visible there. */
 async function reach(page: Page, goal: Locator) {
   await expect(goal).toBeVisible();
   for (let n = 0; n < 60; n++) {
@@ -15,7 +15,8 @@ async function reach(page: Page, goal: Locator) {
       expect(seen, 'the focus can be seen').toBe(true);
       return;
     }
-    await page.keyboard.press('Tab');
+    const back = await goal.evaluate((one) => document.activeElement !== document.body && Boolean(one.compareDocumentPosition(document.activeElement!) & Node.DOCUMENT_POSITION_FOLLOWING));
+    await page.keyboard.press(back ? 'Shift+Tab' : 'Tab');
   }
   throw new Error(`The tab key never reaches ${goal}`);
 }
@@ -35,7 +36,10 @@ test('the cat lesson can be played with the keyboard alone', async ({ page }) =>
     await forward();
   };
   const tiles = async (words: string[]) => {
-    for (const text of words) await press(page.locator('.tiles .tile', { hasText: text }));
+    for (const text of words) {
+      await press(page.locator('.tiles .tile', { hasText: text }));
+      await expect(page.locator('.tiles .tile:focus, .step-foot .main:focus'), 'the focus goes on to the next tile, or to the button below').toHaveCount(1);
+    }
   };
 
   await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
