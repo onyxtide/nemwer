@@ -1,23 +1,21 @@
 # Handoff: quantum computing
 
-State on 24 December 2026. The process itself is in [docs/subject-guide.md](../docs/subject-guide.md). This page holds
+State on 25 December 2026. The process itself is in [docs/subject-guide.md](../docs/subject-guide.md). This page holds
 only the current status, audit trail and planning notes that the guide doesn't know.
 
 ## In short
 
 | Part | State |
 | --- | --- |
-| Curriculum map, `curriculum/quantum-computing/` | Written: 25 units, 138 concepts, 129 lessons, 25 checkpoints. **17 units + `map` have valid `ok` seals** from independent review (`53ce633`). All **8 remaining `fix` units** were repaired on 24 December 2026 (with a plain-language pass) and now await a **fresh independent reader** |
+| Curriculum map, `curriculum/quantum-computing/` | Written: 25 units, 138 concepts, 129 lessons, 25 checkpoints. All of it has passed independent review, and it is in `main` (pull request 10) |
 | Source records, 69 new ones in `sources/records/` | Written and checked (`python3 sources/build.py check` is clean: 809 records). Unopenable animal sources (`benkman-morphological-novelty`, `nhm-tailorbirds`) replaced with openly readable sources (`smith-crossbill-flocking`, `hume-nests-indian-birds-1`). Open audit checks on Albash & Lidar and Cheng et al. completed (see below) |
-| Lesson 1, `two-values-are-enough` | First draft with four drawings. **0 errors** in `nemwer check quantum-computing` (earlier figure-label, unit and alt-text fixes landed in `ea37859`). Still awaiting preview check and its **3 independent lesson reviews** (`questions`, `reading`, `sources`) |
+| Lesson 1, `two-values-are-enough` | Ready: previewed, and passed all three independent reviews on 25 December 2026, after one round of fixes (see below) |
 | Lessons 2 to 4 and the checkpoint of unit 1 | Plans and evidence only, further down on this page |
 | All other lessons | Not started |
 | Animals (3D models) | Chosen (25 unique animals), each with an openly verifiable story and source. No 3D model is made yet |
 
-`uv run --no-sync nemwer check quantum-computing` reports **0 errors** (`0 to fix`), 94 `map/waiting` warnings (for
-incomplete sibling maps; no `style/long` warnings), and **4 review todos**: `review/map` for **only the 8 repaired
-units** (all 17 `ok` units and `map` keep valid seals), plus the 3 reviews (`questions`, `reading`, `sources`) for
-`two-values-are-enough`.
+`uv run nemwer check quantum-computing --require reviewed` reports nothing to fix and no missing review. What is left are
+`map/waiting` warnings, for maps of other subjects that aren't finished.
 
 ## Audit trail and review history
 
@@ -32,7 +30,7 @@ units** (all 17 `ok` units and `map` keep valid seals), plus the 3 reviews (`que
   `map.yaml`, `review.yaml` and all 17 `ok` units untouched so all 18 `ok` seals stay intact), and closed the two open
   source-audit checks below.
 
-### The 8 repaired units (awaiting fresh independent review)
+### The 8 repaired units (passed since)
 
 | Unit | What was repaired |
 | --- | --- |
@@ -82,10 +80,21 @@ Where the open sources cover the topics added in round 1 (read the page before c
 
 ## Lesson 1, `two-values-are-enough`
 
-All automated checks pass (**0 errors**, 0 warnings). Still to do before publishing lesson 1:
+The lesson is ready. Three fresh readers went through it on 25 December 2026, and three new ones read what had changed:
 
-- Preview the lesson in the player and inspect all four drawings.
-- Run and record the three independent reviews (`questions`, `reading`, `sources`) and citation check.
+- **Questions:** every exercise was answered right in both rounds, without seeing the solutions.
+- **Reading, 3 fixes:** the text spoke of current and the analogy of voltage, so both say voltage now. "Every capital
+  letter" is now "from A to Z", with a sentence on why a byte has eight bits. The text for the cat picture now names the
+  empty squares, so the exercise can be solved without seeing the picture.
+- **Sources, 3 fixes:** "by agreement" had no source. It is now "people chose", with Watrous, pages 161 and 162. The recap
+  no longer claims pictures, and the summary of `binary` says positive whole numbers.
+
+Small ideas of the last readers, for the next time that somebody changes the lesson. None of them is an error:
+
+- `guess-the-number`: ask "how many questions do you need", because "how many" could mean numbers for a moment.
+- Card `read-1101`: say "the binary number 1101", because a card is seen weeks later without the lesson.
+- `reading-a-number`: remind the learner that a lit lamp is a 1.
+- `reading-a-word`: "these" in the last sentence means the 26 capital letters.
 
 The drawings come from two short scripts in [handoff/quantum-computing/](quantum-computing/). `nw.py` holds the
 colours and helpers, and `two_values_are_enough.py` draws the four pictures. The path of the lesson folder is written
@@ -121,7 +130,7 @@ Page numbers of Hughes and Watrous are the printed ones. The others are pages of
 
 ## Agreements with other subjects
 
-- **Quantum mechanics** teaches superposition, the Born rule, interference, entanglement, decoherence, density matrices, spin and Bell's theorem. This subject teaches qubits, gates, circuits, phase in circuits, the Bloch sphere, Bell states, no-cloning, teleportation, channels, fidelity, quantum entropy, algorithms, error correction and hardware. Send that thread the final list of our concept ids once the map passes review.
+- **Quantum mechanics** teaches superposition, the Born rule, interference, entanglement, decoherence, density matrices, spin and Bell's theorem. This subject teaches qubits, gates, circuits, phase in circuits, the Bloch sphere, Bell states, no-cloning, teleportation, channels, fidelity, quantum entropy, algorithms, error correction and hardware. Both maps are in `main`, so the ids of our concepts are final.
 - **Mathematics** called its ids final. This map needs 22 of them. `linear-systems`, `continued-fractions` and `algorithms` are on its list too.
 - **Physics** gave planned ids. This map needs only `josephson-effect` and links to eight more.
 - **Animals:** no two units of any subject share one. All 25 of ours are entered in the shared list. Sea otter, star-nosed mole, bumblebee, chimpanzee, archerfish, cheetah, great bowerbird and hagfish were given back.
@@ -129,10 +138,8 @@ Page numbers of Hughes and Watrous are the printed ones. The others are pages of
 
 ## Next steps, in order
 
-1. Give the 8 repaired units (`nemwer sheet quantum-computing map`) to a **fresh** independent reader, record the form, and confirm `uv run --no-sync nemwer check quantum-computing --require reviewed` passes for the whole map.
-2. Send the final concept ids to quantum mechanics and get the map merged (moving the draft of lesson 1 and this handoff to a separate PR if the owner prefers a map-only PR).
-3. Complete the preview check and the 3 independent reviews (`questions`, `reading`, `sources`) for lesson 1 (`two-values-are-enough`), then write lessons 2 to 4 and the checkpoint of unit 1.
-4. Go on unit by unit in the order of `map.yaml`, with one pull request for each.
+1. Write lessons 2 to 4 and the checkpoint of unit 1, from the plans above.
+2. Go on unit by unit in the order of `map.yaml`, with one pull request for each.
 
 ## Traps
 
