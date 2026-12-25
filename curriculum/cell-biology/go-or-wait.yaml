@@ -1,0 +1,120 @@
+format: unit/1
+id: go-or-wait
+title: Divide, wait or stop
+question: What stops a cell from dividing before its DNA is copied and safe?
+summary: >-
+  The clock that drives cell division, the points at which it waits, and the alarm that goes off
+  when DNA is damaged.
+
+animal:
+  model: sea-urchin
+  name: Sea urchin
+  story: >-
+    In dividing sea urchin eggs, Tim Hunt and his colleagues found a protein that is destroyed every
+    time the cells divide. They named such proteins cyclins.
+  source: evans-cyclin
+  where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/6134587/
+
+concepts:
+  - id: cell-cycle-checkpoint
+    title: Checkpoints of the cell cycle
+    summary: >-
+      At certain points a cell waits until it is large enough, its DNA is copied and whole, and
+      every chromosome is attached.
+    level: core
+    needs: [cell-cycle, mitosis]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: cyclin-dependent-kinase
+    title: Cyclins and their kinases
+    summary: >-
+      Different cyclins pile up and are destroyed in turn. Each switches on a kinase that starts the
+      next part of the cycle.
+    level: core
+    needs: [cell-cycle, protein-switch]
+    aliases: [cyclin]
+    sources: [bergtrom-cell-molecular-biology, evans-cyclin]
+  - id: quiescence
+    title: Cells at rest
+    summary: >-
+      Most cells of a grown body aren't dividing. Some rest and can start again when they are
+      called, others have stopped for good.
+    level: core
+    needs: [cell-cycle]
+    aliases: [g0-phase]
+    sources: [bergtrom-cell-molecular-biology, ozguldez-dormancy-quiescence-diapause]
+  - id: restriction-point
+    title: The point of no return
+    summary: >-
+      Growth signals build up until the brake protein Rb lets go. From then on, a cell usually goes
+      on to divide even without them.
+    level: advanced
+    needs: [cyclin-dependent-kinase, cell-signalling]
+    aliases: [retinoblastoma-protein]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: replication-licensing
+    title: Copy once, and only once
+    summary: >-
+      Each starting point for copying DNA is loaded once, before copying begins. It can't be loaded
+      again until the cell divides.
+    level: advanced
+    needs: [cyclin-dependent-kinase]
+    related: [genetics/dna-replication]
+    aliases: [origin-licensing]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: anaphase-promoting-complex
+    title: The signal to separate
+    summary: >-
+      An enzyme marks key proteins for the shredder, so that the chromosome copies come apart and
+      mitosis can end.
+    level: advanced
+    needs: [cyclin-dependent-kinase, kinetochore, ubiquitin-proteasome-system, smc-complexes]
+    aliases: [separase]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: spindle-checkpoint
+    title: Waiting for the last chromosome
+    summary: >-
+      A chromosome that isn't attached to the spindle yet sends out a stop signal, which keeps all
+      the copies together.
+    level: advanced
+    needs: [anaphase-promoting-complex]
+    aliases: [spindle-assembly-checkpoint]
+    sources: [bergtrom-cell-molecular-biology]
+  - id: dna-damage-response
+    title: When DNA breaks
+    summary: >-
+      Damaged DNA sets off an alarm. The protein p53 can then stop the cell cycle for repairs, or
+      lead the cell to its death.
+    level: advanced
+    needs: [cell-cycle-checkpoint, cyclin-dependent-kinase]
+    related: [genetics/dna-repair]
+    aliases: [p53]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+
+lessons:
+  - id: a-clock-that-checks
+    title: A clock that checks
+    short: A clock that checks
+    goal: What drives a cell from one phase to the next, and what makes it wait or rest.
+    teaches: [cell-cycle-checkpoint, cyclin-dependent-kinase, quiescence]
+  - id: the-point-of-no-return
+    title: The point of no return
+    short: The point of no return
+    goal: When a cell makes up its mind to divide, and how it copies its DNA only once.
+    teaches: [restriction-point, replication-licensing]
+  - id: waiting-for-the-last-one
+    title: Waiting for the last one
+    short: Waiting for the last one
+    goal: How one loose chromosome holds up a whole division, and what gives the signal to go.
+    teaches: [anaphase-promoting-complex, spindle-checkpoint]
+  - id: when-dna-breaks
+    title: When DNA breaks
+    short: When DNA breaks
+    goal: How a cell notices broken DNA, and chooses between waiting, repair and death.
+    teaches: [dna-damage-response]
+
+checkpoint:
+  id: go-or-wait-checkpoint
+  title: Go or wait?
+  short: Checkpoint
+  goal: Read the state of a cell, and decide whether it goes on, waits or gives up.

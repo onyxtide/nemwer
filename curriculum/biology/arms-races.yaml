@@ -1,0 +1,77 @@
+format: unit/1
+id: arms-races
+title: Arms races
+question: Why does a reed warbler feed a giant that isn't its own?
+summary: Two species that shape each other's evolution can never rest. Out of this come mimicry, trickery and ever better defences.
+
+animal:
+  model: cuckoo
+  name: Common cuckoo
+  story: >-
+    A cuckoo chick sits alone in a reed warbler's nest, and its single open beak asks for too little. It makes
+    up for that with exaggerated calls, and is fed as well as a whole brood of warblers.
+  source: kilner-signals-need-parentoffspring-communication
+  where: Abstract
+  link: https://doi.org/10.1038/17746
+
+concepts:
+  - id: coevolution
+    title: Coevolution
+    summary: "Two species shape each other's evolution: every step of one puts new pressure on the other."
+    level: advanced
+    needs: [natural-selection, parasitism]
+    sources: [kilner-signals-need-parentoffspring-communication]
+
+  - id: mimicry
+    title: Mimicry
+    summary: A harmless species copies the warning of a dangerous one, or several dangerous ones share the same warning.
+    level: advanced
+    needs: [coevolution, honest-signal]
+    sources: [kimball-biology]
+
+  - id: red-queen
+    title: Red Queen
+    summary: Hosts and parasites must keep changing only to stay even, like Alice, who has to run in order to stay in the same place.
+    level: advanced
+    needs: [coevolution, sexual-reproduction]
+    aliases: [red-queen-hypothesis]
+    sources: [coop-population-genetics-notes]
+
+  - id: geographic-mosaic
+    title: Geographic mosaic
+    summary: The same two species can be bitter enemies in one valley and hardly matter to each other in the next.
+    level: advanced
+    needs: [coevolution]
+    related: [genetics/gene-flow]
+
+  - id: virulence-trade-off
+    title: How harmful a parasite becomes
+    summary: A parasite that kills its host too soon may die with it. That can keep harm in check, but it doesn't always.
+    level: advanced
+    needs: [parasitism, trade-offs]
+    sources: [best-introducing-mathematical-biology]
+
+lessons:
+  - id: cheats-and-hosts
+    title: Cheats and hosts
+    short: Cheats and hosts
+    goal: Trace how each step of a cheat calls for a counter-step of its host.
+    teaches: [coevolution, mimicry]
+
+  - id: running-to-stand-still
+    title: Running to stand still
+    short: Running to stand still
+    goal: Find out why both sides can improve all the time without either getting ahead.
+    teaches: [red-queen, geographic-mosaic]
+
+  - id: how-much-harm-pays
+    title: How much harm pays?
+    short: How much harm pays?
+    goal: Weigh what a parasite gains from its host against what it loses when the host dies.
+    teaches: [virulence-trade-off]
+
+checkpoint:
+  id: arms-races-checkpoint
+  title: One move ahead
+  short: Checkpoint
+  goal: Predict the next step in a race between two species.

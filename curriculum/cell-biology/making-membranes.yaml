@@ -1,0 +1,109 @@
+format: unit/1
+id: making-membranes
+title: Where membranes come from
+question: A growing cell needs new membrane all the time. Where does it come from?
+summary: >-
+  How cells make, move and sort their fats, store them for later, and keep the right mix in each
+  membrane.
+
+animal:
+  model: hide-beetle
+  name: Hide beetle
+  story: >-
+    This beetle can't make cholesterol, even when it is fed the substances that other animals build
+    it from. Like other insects, it has to eat what its membranes need.
+  source: dahlin-loss-of-sterol-synthesis
+  where: Section 3, on the experiments with beetles (there called Dermestes vulpinus), and section 4.1
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC11591786/
+
+concepts:
+  - id: smooth-er
+    title: The smooth ER
+    summary: >-
+      The part of the ER without ribosomes. It makes lipids for new membranes, and in the liver it
+      breaks down many foreign substances.
+    level: core
+    needs: [endomembrane-system, lipid-bilayer]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: lipid-droplet
+    title: Fat droplets
+    summary: >-
+      A drop of stored fat with a skin of only one layer of lipids. It grows out of the ER.
+    level: core
+    needs: [smooth-er]
+    sources: [bergtrom-cell-molecular-biology, klemm-lipid-droplets]
+  - id: peroxisome
+    title: Peroxisomes
+    summary: >-
+      A small room where very long fats are shortened and hydrogen peroxide is taken apart. New ones
+      come from old ones or from the ER.
+    level: core
+    needs: [organelle]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: membrane-contact-site
+    title: Where organelles touch
+    summary: >-
+      At some places the membranes of two organelles are held a few tens of nanometres apart,
+      without joining.
+    level: advanced
+    needs: [smooth-er, mitochondrial-membranes]
+    sources: [scorrano-membrane-contact-sites, reinisch-membrane-contact-sites]
+  - id: lipid-transfer
+    title: How lipids travel
+    summary: >-
+      Lipids hardly dissolve in water. Proteins carry them one by one, or work as bridges, from one
+      membrane to the next.
+    level: advanced
+    needs: [membrane-contact-site]
+    sources: [reinisch-membrane-contact-sites, scorrano-membrane-contact-sites]
+  - id: lipid-asymmetry
+    title: Two different faces
+    summary: >-
+      The two layers of a membrane hold different lipids. Enzymes keep it so, and a lipid on the
+      wrong side can be a signal.
+    level: advanced
+    needs: [smooth-er]
+    aliases: [flippase]
+    sources: [watson-biological-membranes, faller-membrane-biology]
+  - id: cholesterol-sensing
+    title: How cells sense cholesterol
+    summary: >-
+      When the ER runs low in cholesterol, a protein travels to the Golgi, is cut free there, and
+      switches on genes for more.
+    level: advanced
+    needs: [smooth-er, golgi-apparatus, endocytosis, genetics/transcription]
+    aliases: [srebp, ldl-receptor]
+    sources: [faller-membrane-biology]
+
+lessons:
+  - id: the-membrane-factory
+    title: The membrane factory
+    short: The membrane factory
+    goal: Where new lipids are made, and how a cell keeps fat for later.
+    teaches: [smooth-er, lipid-droplet]
+  - id: small-rooms-for-tough-jobs
+    title: Small rooms for tough jobs
+    short: Small rooms for tough jobs
+    goal: Why some reactions get a room of their own, and what goes on in it.
+    teaches: [peroxisome]
+  - id: where-organelles-touch
+    title: Where organelles touch
+    short: Where organelles touch
+    goal: How organelles pass on lipids and signals without joining.
+    teaches: [membrane-contact-site, lipid-transfer]
+  - id: two-sides-of-one-skin
+    title: Two sides of one skin
+    short: Two sides of one skin
+    goal: Why the two faces of a membrane differ, and what it means when they mix.
+    teaches: [lipid-asymmetry]
+  - id: a-thermostat-for-cholesterol
+    title: A thermostat for cholesterol
+    short: A thermostat for cholesterol
+    goal: How a cell notices that it has too little or too much cholesterol, and what it does then.
+    teaches: [cholesterol-sensing]
+
+checkpoint:
+  id: making-membranes-checkpoint
+  title: Keep the mix right
+  short: Checkpoint
+  goal: Follow a lipid from where it is made to where it is needed, and predict what a missing step does.
