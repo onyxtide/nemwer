@@ -3,7 +3,7 @@
  * subjects, and people who have learned something already. The tests of the pages use it, and so can you to look at a
  * page:  node tests/e2e/example.ts some/folder  writes all of it there.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chapterFile, placeLesson, prepareLesson, searchEntries, shelf, subjectFile, typeset } from '../../scripts/content.mjs';
@@ -88,7 +88,9 @@ const CARDS: Record<string, [string, string]> = {
   'Electrons make waves': ['Electrons go through two slits, one at a time. What builds up on the screen?', 'Bright and dark stripes, the pattern that waves make.'],
   Vectors: ['An arrow goes 3 to the right and 4 up. How long is it?', '5. Square both, add them and take the root: 9 + 16 = 25.'],
 };
-const full = prepareLesson(typeset(read(`../build/app/lessons/${CAT}.json`)), (name: string) => readFileSync(join(web, '..', 'build', 'app', name), 'utf8')).lesson;
+const models = join(web, 'public', 'models'); // the build puts them there, with a mark in each name
+const folders = Object.fromEntries((existsSync(models) ? readdirSync(models) : []).map((name) => [name.replace(/-[0-9a-f]{8}$/, ''), `models/${name}`]));
+const full = prepareLesson(typeset(read(`../build/app/lessons/${CAT}.json`)), (name: string) => readFileSync(join(web, '..', 'build', 'app', name), 'utf8'), folders).lesson;
 const written = ({ id, title, teaches }: any) => {
   const [ask, answer] = CARDS[title] ?? [`What do you know about ${title}?`, 'That it is part of this example.'];
   const unit = index.subjects.flatMap(({ units }: any) => units).find(({ lessons }: any) => lessons.some((one: any) => one.id === id)).id;
