@@ -1,0 +1,514 @@
+format: lesson/1
+id: seeing-without-touching
+title: Seeing without touching
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Explain how a photon can reveal a thing that it never hit
+  - Say what each possible result tells you, and what it leaves open
+  - Work out how often the trick succeeds, and how many small steps improve it
+  - Say in which sense this is seeing "without touching", and in which it isn't
+
+terms:
+  - id: interaction-free-measurement
+    term: interaction-free measurement
+    means: Finding out that something is there with light that never hit it.
+  - id: swing-direction
+    term: swing direction
+    means: The direction in which light swings, straight across its path. Physicists call it polarisation.
+
+steps:
+  - id: a-light-sleeper
+    title: A very light sleeper
+    text: >-
+      How do you find something in the dark, without any light touching it?
+
+      Perhaps a cat is asleep in a dark box. A single photon would wake it. You want to know whether it is there, and let it
+      sleep. Two physicists, Elitzur and Vaidman, first told such a story. Theirs held
+      something far more dangerous.[@first-story]
+    visual:
+      type: model
+      model: schrodinger-cat
+      animation: fall-asleep
+      caption: The same cat as in the first lesson. This time you want it to stay asleep.
+    exercise:
+      type: choice
+      ask: You shine a torch into the box, and you see the cat. What has happened to it?
+      options:
+        - text: Photons have hit it, so it is awake now
+          correct: true
+          say: Yes. You see a thing in torchlight because light bounces off it.[@ordinary-seeing] So ordinary seeing always wakes this cat.
+        - text: Nothing, because light is far too weak to disturb anything
+          say: For most things that is true. This cat, however, wakes from a single photon.
+        - text: Nothing, because the light only flew past it
+          say: Light that flies past the cat never comes back to your eyes. What you see has bounced off the cat.
+      hints:
+        - How does the light get from the cat to your eyes?
+
+  - id: into-the-lower-way
+    title: A box in the lower way
+    text: >-
+      Remember the two half-silvered mirrors. With both ways open, every photon leaves by Exit A, and Exit B stays
+      dark.[@empty-box]
+
+      Now put the box into the lower way. Light flies straight through an empty box. But if the cat is in it, the lower
+      way is blocked.
+    visual:
+      type: image
+      file: figures/cat-in-the-way.svg
+      alt: >-
+        The setup with two half-silvered mirrors. The upper way is open. In the lower way stands a box with a cat
+        asleep in it, and the light on this way ends at the box. Exit A lies to the right, Exit B below.
+      caption: Two ways lead to the exits, and one of them goes through the box.
+    exercise:
+      type: predict
+      ask: You send in one photon. How do these chances change?
+      change: Before, the box was empty. Now the cat sleeps in it.
+      items:
+        - text: The photon leaves by Exit A
+          goes: down
+          check: {before: (0.5 + 0.5)^2, after: 0.5^2}
+          say: It falls from 100% to 25%.[@cat-in-the-box] Only the upper way still brings an amplitude, 0.5, and 0.5 × 0.5 = 0.25.
+        - text: The photon leaves by Exit B
+          goes: up
+          check: {before: (0.5 - 0.5)^2, after: 0.5^2}
+          say: It rises from 0% to 25%.[@cat-in-the-box] Nothing is left to cancel the upper way.
+        - text: The photon hits the cat and wakes it
+          goes: up
+          check: {before: 0, after: 0.5}
+          say: It rises from 0% to 50%.[@cat-in-the-box] Now there is a cat to hit, and the first mirror sends half of the photons its way.
+      hints:
+        - Think of the black card at the end of "Two ways that cancel out".
+        - Which amplitudes are left at each exit when the lower way is blocked?
+
+  - id: what-a-click-tells
+    title: One photon, three results
+    text: >-
+      With the cat in the box, each photon has three possible fates. The table shows them next to those for an empty
+      box.[@empty-box][@cat-in-the-box]
+
+      Exit B clicks only when the cat is there. And the photon that clicks can't have hit it, because a hit swallows the
+      photon or throws it off its path. This is called an
+      [interaction-free measurement](#interaction-free-measurement).[@click-means-there]
+    visual:
+      type: table
+      columns: [What happens, Empty box, Cat in the box]
+      rows:
+        - [Exit A clicks, "100%", "25%"]
+        - [Exit B clicks, "0%", "25%"]
+        - [The cat wakes up, "0%", "50%"]
+      caption: The chances for a single photon.[@empty-box][@cat-in-the-box]
+    exercise:
+      type: sort
+      ask: You don't know whether a cat is in the box. What do you know after each of these results?
+      groups:
+        - name: A cat is there, asleep
+          items:
+            - text: Exit B clicks
+              say: With an empty box this never happens. And a photon that hits the cat reaches no exit, so this one missed it.[@click-means-there]
+        - name: A cat was there, now awake
+          items:
+            - text: No exit clicks, and you hear a miaow
+              say: The photon hit the cat. You found it, but you woke it up.[@cat-in-the-box]
+        - name: You can't be sure
+          items:
+            - text: Exit A clicks
+              say: This happens with an empty box, and also in 25% of the cases with a cat.[@a-says-little]
+            - text: Exit A clicks five times in a row
+              say: >-
+                Now a cat is very unlikely, because each click had only a 25% chance with it. But it is still
+                possible.
+      hints:
+        - Read the table line by line. Can this result happen with an empty box? And with a cat?
+
+  - id: when-silence-ends
+    title: When the silence ends
+    text: >-
+      Two loudspeakers play sounds that cancel each other out. You hear nothing. Then you do hear a sound, and you know
+      that one of them has stopped. You didn't have to go near it.
+
+      Exit B works the same way. The cat takes away one of two amplitudes that cancelled out, and the silence
+      ends.[@cat-in-the-box]
+    visual:
+      type: image
+      file: figures/loudspeakers.svg
+      alt: >-
+        Two loudspeakers, one above the other. The upper one is playing, shown by curved lines. The lower one is
+        unplugged. A cat sits in front of them and listens.
+      caption: The sound comes from the upper one. It tells you about the lower one.
+    analogy:
+      picture: Two loudspeakers that cancel each other out
+      stands_for:
+        - here: the two loudspeakers
+          means: the two ways to Exit B
+        - here: pulling the plug of one
+          means: the cat blocking the lower way
+        - here: hearing the other one
+          means: a click at Exit B
+      stops_working: >-
+        When a loudspeaker stops, you hear it every time. A photon gives you one click at most, and half of the time it
+        wakes the cat instead.
+    exercise:
+      type: spot
+      ask: You send in one photon, and Exit B clicks. Somebody explains what that means. Choose the line that is wrong.
+      lines:
+        - text: With an empty box, Exit B never clicks.
+          say: This is right. The two ways cancel out there.
+        - text: So the box isn't empty.
+          say: This is right. Something in the lower way has ended the cancelling.
+        - text: The photon must have bounced off the cat.
+          correct: true
+          say: Yes, this is the slip. A photon that hits the cat never reaches an exit, and it would have woken the cat.
+        - text: The cat is still asleep.
+          say: This is right. The only photon arrived at Exit B, so none hit the cat.
+      hints:
+        - What becomes of a photon that hits the cat?
+        - How many photons were sent in?
+
+  - id: a-ghost-in-the-box
+    title: Is it really without touching?
+    text: >-
+      The photon that clicked never hit the cat. In that sense nothing touched it. But the trick needs a cat that could
+      have stopped the photon. Physicists who built such a setup stress this: the chance of a hit has to
+      exist.[@must-be-possible]
+    exercise:
+      type: choice
+      ask: >-
+        A ghost sits in the box instead of the cat. Light flies through it as if nothing were there. What do you see
+        at Exit B?
+      options:
+        - text: It stays dark
+          correct: true
+          say: Yes. The ghost never changes what light does, so both ways still cancel out. You can't find it with this trick.
+        - text: It clicks in 25% of the cases
+          say: That happens when the lower way is blocked. The ghost blocks nothing.
+        - text: It clicks every time
+          say: Even the cat gives a click at Exit B only in 25% of the cases. And the ghost blocks nothing at all.
+      hints:
+        - Does the ghost take away one of the two amplitudes?
+
+  - id: try-again
+    title: Send another photon
+    text: >-
+      Each photon finds the sleeping cat in 25% of the cases and wakes it in 50%. In the other 25% Exit A clicks, and
+      the cat sleeps on.[@cat-in-the-box] Then you can send another photon, and another, until Exit B clicks or the cat
+      wakes.[@one-in-three]
+    exercise:
+      type: number
+      ask: You go on like this with a cat in the box. How likely are you to find it without waking it? A whole number is enough.
+      answer: 33.3
+      unit: "%"
+      tolerance: 0.5
+      check: sum(0.25*0.25^(n - 1), n, 1, 60)
+      right: >-
+        One in three. Each photon is twice as likely to wake the cat as to find it asleep. So of three cats, two wake
+        up.[@one-in-three]
+      wrong:
+        - answer: 25
+          say: That is the chance with the first photon. After a click at Exit A you get another try.
+        - answer: 50
+          say: The two endings aren't equally likely. Waking has a chance of 50% with each photon, finding only 25%.
+        - answer: 31.25
+          say: That counts the first two photons, 25% + 6.25%. You may send even more.
+        - answer: 66.7
+          say: That is the chance that the cat wakes up. The rest is what you want.
+      otherwise: Forget the clicks at Exit A, because they only mean "try again". Compare the two endings, 25% and 50%.
+      hints:
+        - It always ends in one of two ways. Either you find the cat asleep, or it wakes up.
+        - How many cats wake up for each one that you find asleep?
+
+  - id: one-small-turn
+    title: A small turn is a small risk
+    text: >-
+      Take an upright photon and turn its [swing direction](#swing-direction) by 15°. Now it is in a superposition, mostly
+      "upright" and a little "flat".[@one-turn]
+
+      A special mirror sends the upright part past the box, and the flat part through it. If a cat sits there and the photon
+      doesn't hit it, the photon is upright again.[@one-turn]
+    visual:
+      type: image
+      file: figures/one-small-turn.svg
+      alt: >-
+        A photon turned by 15° meets a mirror that splits its way. The upright part, with the amplitude 0.97, goes past
+        the box. The flat part, with the amplitude 0.26, goes into the box, where a cat sleeps.
+      caption: The amplitude for "flat" is small, because the turn is small.[@one-turn]
+    exercise:
+      type: number
+      ask: A cat sleeps in the box. How likely is this photon to hit it? A whole number of percent is enough.
+      answer: 6.7
+      unit: "%"
+      tolerance: 0.5
+      check: sin(pi/12)^2
+      right: >-
+        0.26 × 0.26 is about 0.07, so 7%. At a half-silvered mirror it was 50%. The smaller the turn, the smaller the risk
+        for the cat.
+      wrong:
+        - answer: 26
+          say: That is the amplitude for "flat" as a percentage. Square it to get the chance.
+        - answer: 93.3
+          say: That is the chance that the photon goes past the box.
+        - answer: 50
+          say: A half-silvered mirror would do that. This mirror sorts by swing direction, and only a small part is flat.
+        - answer: 0.067
+          say: That's the right size. Now write it as a percentage.
+      otherwise: Only the flat part goes to the cat. Take its amplitude from the picture and square it.
+      hints:
+        - Which of the two parts goes into the box?
+        - Its amplitude is 0.26. How do you get from an amplitude to a chance?
+
+  - id: many-small-turns
+    title: Many small turns
+    text: >-
+      One small turn tells you little. So a better setup sends the photon round many times, with a small turn each
+      time.[@rounds]
+
+      With an empty box, both parts meet again, and the turns add up until it swings flat. With a cat, only the
+      upright part comes back each time. So the photon stays upright, or the cat wakes.[@rounds]
+    visual:
+      type: image
+      file: figures/small-turns.svg
+      alt: >-
+        Two rows of double arrows for six rounds. In the row "Empty box" the arrow turns by 15° each round, from upright
+        to flat. In the row "Cat in the box" it is upright after every round.
+      caption: The swing direction after each round. At the end, flat means an empty box, and upright means a cat.
+    exercise:
+      type: explore
+      ask: What is the smallest number of rounds that finds at least 90% of the sleeping cats without waking them?
+      controls:
+        - id: rounds
+          label: Rounds
+          from: 2
+          to: 60
+          step: 2
+          start: 2
+      values:
+        turn: 90/rounds
+        found: cos(pi/(2*rounds))^(2*rounds)
+        woken: 1 - found
+      graph:
+        alt: >-
+          The chance of finding the cat asleep rises with the number of rounds, steeply at first and then ever more
+          slowly, towards 100%.
+        x: {label: Rounds, from: 2, to: 60}
+        y: {label: Chance, from: 0, to: 1, as: percent}
+        curves:
+          - {label: Found asleep, y: cos(pi/(2*x))^(2*x), colour: blue}
+        points:
+          - {x: rounds, y: found}
+      readouts:
+        - {label: Turn in each round, value: turn, unit: °}
+        - {label: Found asleep, value: found, as: percent}
+        - {label: Woken up, value: woken, as: percent}
+      goal: abs(rounds - 24) < 1
+      solution: {rounds: 24}
+      right: >-
+        24 rounds. With twice as many rounds, each turn is half as big and has only a quarter of the risk. That halves the
+        whole risk. In a perfect setup it can get as small as you like.
+      otherwise: More rounds help, but you want no more than you need. Watch "Found asleep", and stop when it first reaches 90%.
+      hints:
+        - Six rounds find 66% of the cats, and twelve rounds 81%.
+        - Where does the curve cross the height of 90%?
+
+  - id: done-for-real
+    title: Done for real
+    text: >-
+      This is more than a story. It has been done with photons, neutrons and single atoms.[@done-with]
+
+      Real setups lose some light. Of the photons that weren't lost in an experiment from 1999, about two of three found the
+      object without a hit.[@two-of-three] A year earlier, some of the same physicists scanned a human hair, with less light swallowed
+      than usual.[@hair]
+    exercise:
+      type: order
+      ask: How likely is each of these to find a sleeping cat without waking it, if no light gets lost? Put them in order.
+      ends: {first: Least likely, last: Most likely}
+      items:
+        - {text: "A torch", value: 0}
+        - {text: "Two half-silvered mirrors, one photon", value: 0.25}
+        - {text: "Two half-silvered mirrors, as many photons as needed", value: 1/3}
+        - {text: "Six rounds with small turns", value: cos(pi/12)^12}
+        - {text: "Thirty rounds with small turns", value: cos(pi/60)^60}
+      right: From never[@ordinary-seeing] to 25%, 33%, 66% and 92%.[@cat-in-the-box][@one-in-three][@rounds]
+      otherwise: The torch always wakes the cat. After that, more photons help a little, and more rounds help a lot.
+      hints:
+        - Which of them wakes the cat every time?
+        - Your slider in the last step also shows six rounds and thirty rounds.
+
+  - id: what-exit-a-says
+    title: What does Exit A say?
+    challenge: true
+    uncited: It uses only the chances from the table in "One photon, three results".
+    text: >-
+      You have 80 dark boxes in a row. In 40 of them a cat is asleep, and the other 40 are empty. You put each box into the
+      lower way and send in one photon.
+    exercise:
+      type: number
+      ask: At one box, Exit A clicks. How likely is it that a cat sleeps in this box?
+      answer: 20
+      unit: "%"
+      tolerance: 0.5
+      check: (0.5*0.25)/(0.5*0.25 + 0.5*1)
+      right: >-
+        All 40 empty boxes make Exit A click, and so do about 10 of the 40 with a cat. That is 10 of 50, or 20%. So a click at
+        Exit A does tell you something, but nothing certain.
+      wrong:
+        - answer: 25
+          say: That is how likely Exit A clicks when a cat is there. The question goes the other way round.
+        - answer: 50
+          say: That was right before the photon. An empty box makes Exit A click more often, so the click changes the odds.
+        - answer: 12.5
+          say: That is 10 of all 80 boxes. But you only look at the boxes where Exit A clicked.
+        - answer: 80
+          say: That is the chance that the box is empty.
+      otherwise: Count how many of the 80 boxes make Exit A click, and in how many of these a cat is asleep.
+      hints:
+        - How many of the 40 empty boxes make Exit A click? And how many of the 40 with a cat?
+        - Then look only at the boxes with a click at Exit A.
+
+recap:
+  - Where two ways cancel out, an exit stays dark. Something that blocks one way ends that, and can give itself away.[@click-means-there]
+  - The photon that clicks at the dark exit never hit the thing that it reveals.[@click-means-there]
+  - One photon finds the cat asleep in 25% of the cases and wakes it in 50%.[@cat-in-the-box]
+  - Many small turns make a hit unlikely. In a perfect setup, thirty rounds find 92% of the sleeping cats.[@rounds]
+  - Physicists who built such a setup stress that a hit has to be possible, even if it gets very unlikely.[@must-be-possible]
+
+cards:
+  - id: why-the-dark-exit-clicks
+    concept: interaction-free-measurement
+    ask: >-
+      Two ways cancel out, so an exit is always dark. Now something blocks one of the ways. Why can this exit click?
+    answer: Only one amplitude is left there. Nothing cancels it any more.[@cat-in-the-box]
+  - id: how-it-stays-asleep
+    concept: interaction-free-measurement
+    ask: >-
+      A single photon clicks at an exit that is dark unless something blocks one of the ways. How do you know that it
+      didn't hit the thing in the way?
+    answer: A photon that hits it is swallowed or thrown off its path. Either way it reaches no exit.[@click-means-there]
+  - id: chances-with-one-photon
+    concept: interaction-free-measurement
+    ask: >-
+      Two ways lead from one half-silvered mirror to a second, and something blocks one of them. What can happen to a single
+      photon, and how likely is each case?
+    answer: Each of the two exits clicks in 25% of the cases. In 50% the photon hits the thing.[@cat-in-the-box]
+  - id: better-with-small-steps
+    concept: interaction-free-measurement
+    ask: How can you find a thing with light, and make a hit very unlikely?
+    answer: Send a photon round many times, and turn its swing direction a tiny bit each time. In a perfect setup, thirty rounds succeed in 92% of the cases.[@rounds]
+  - id: could-have-stopped-it
+    concept: interaction-free-measurement
+    ask: Which things can't be found by an interaction-free measurement?
+    answer: Things that light passes through unchanged. A hit has to be possible, even if it is very unlikely.[@must-be-possible]
+
+adapted_from:
+  - source: rioux-quantum-tutorials
+    parts: the setup with an obstruction in one way, its chances, and the version with many small turns
+    changes: Told with a sleeping cat instead of a pebble, without matrices, with new drawings and exercises.
+
+evidence:
+  - id: first-story
+    source: robens-atomic-bomb-testing
+    where: Section I, page 1, last paragraph, and section II, second paragraph, page 2
+    link: https://arxiv.org/abs/1609.06218
+    says: >-
+      Elitzur and Vaidman proposed a device that can pick out live "bombs" from a collection that also holds duds,
+      without triggering them. Such a "live bomb" is triggered by a single photon.
+    quote: a “live bomb” triggered by a single photon
+  - id: ordinary-seeing
+    source: robens-atomic-bomb-testing
+    where: Section I, first paragraph, page 1
+    link: https://arxiv.org/abs/1609.06218
+    says: >-
+      Scattering photons off an object lets one detect that it is there. This also disturbs it a little.
+    quote: scattering photons off an object allows one to detect its presence in a given region of space
+  - id: empty-box
+    source: rioux-quantum-tutorials
+    where: Section 7.19, Interaction Free Measurement - Seeing in the Dark, the first part, up to the probability at D1
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.19%3A_Interaction_Free_Measurement_-_Seeing_in_the_Dark
+    says: >-
+      With both arms open and equally long, the photon is always registered at the same detector. At the other one the
+      two paths cancel out.
+    quote: the output photon is always registered at
+  - id: cat-in-the-box
+    source: rioux-quantum-tutorials
+    where: Section 7.19, Interaction Free Measurement - Seeing in the Dark, from the first figure to the words "without an interaction"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.19%3A_Interaction_Free_Measurement_-_Seeing_in_the_Dark
+    says: >-
+      With an obstruction in one arm, 50% of the photons are absorbed by it. 25% are detected at each of the two
+      detectors. So the detector that used to stay dark goes from zero to 25%. The page blocks the upper arm and the
+      lesson the lower one, which gives the same chances.
+    quote: the mere presence of the obstruction causes the probability of detection at D2 to go from zero to 25%
+  - id: click-means-there
+    source: robens-atomic-bomb-testing
+    where: Section II, second and third paragraphs, page 2, with figure 1
+    link: https://arxiv.org/abs/1609.06218
+    says: >-
+      A photon that hits the object is blocked and never reaches the detectors. A click at the detector that is
+      otherwise dark shows with certainty that the object is there. The photon could not have reached it if it had
+      touched the object, so the object is found without being touched. The scheme is called interaction-free.
+    quote: Since the photon could not reach the detector if it had touched the object
+  - id: a-says-little
+    source: robens-atomic-bomb-testing
+    where: Section II, third paragraph, page 2, and figure 1(b) for the 25%
+    link: https://arxiv.org/abs/1609.06218
+    says: >-
+      A click at the other detector is not enough to conclude whether the object is there, because it also happens
+      without an object.
+    quote: insufficient knowledge is gained to conclude on whether the object is present
+  - id: must-be-possible
+    source: kwiat-quantum-interrogation
+    where: Page 1, first column, the sentences on the term "interaction-free"
+    link: https://arxiv.org/abs/quant-ph/9909083
+    says: >-
+      The authors stress that the term "interaction-free" only makes sense for objects that block the beam completely. In any
+      case light and object are coupled. In their own setup with many rounds it is even crucial that an interaction is possible,
+      so that it becomes unlikely to happen.
+  - id: one-in-three
+    source: robens-atomic-bomb-testing
+    where: Section II, the paragraph that starts in the second column of page 2 and ends on page 3
+    link: https://arxiv.org/abs/1609.06218
+    says: >-
+      The measurement can be repeated as long as the bomb has not exploded. With 50:50 beam splitters this raises the
+      share of bombs that are found intact from 25% to 1/3.
+    quote: can be straightforwardly increased to 1/3 for 50:50 beam splitters
+  - id: one-turn
+    source: rioux-quantum-tutorials
+    where: Section 7.20, Quantum Seeing in the Dark - A Matrix-Tensor Analysis, from "First consider the case" to the state after one cycle, and the matrix PBS' for the pebble
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.20%3A_Quantum_Seeing_in_the_Dark_-_A_Matrix-Tensor_Analysis
+    says: >-
+      Turning the polarization by 15° gives a superposition of flat and upright with the amplitudes 0.966 and 0.259. A
+      polarizing beam splitter sends the two parts on different paths. With a pebble in one path, only the part on the other
+      path is left, so the photon is polarized as at the start. The tutorial starts with a flat photon. The lesson swaps flat
+      and upright.
+  - id: rounds
+    source: rioux-quantum-tutorials
+    where: Section 7.20, Quantum Seeing in the Dark - A Matrix-Tensor Analysis, from "First consider the case" to the end
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.20%3A_Quantum_Seeing_in_the_Dark_-_A_Matrix-Tensor_Analysis
+    says: >-
+      Each cycle turns the polarization by 15°, and then sends the flat and the upright part on different paths and back
+      together. With nothing in the way, six cycles turn the photon by 90°. A pebble in one path absorbs that part each
+      time. The photon then comes out as it started in 66% of the cases, and in 34% it is absorbed. Thirty cycles of 3°
+      give 92%. The tutorial starts with a flat photon. The lesson swaps flat and upright.
+  - id: done-with
+    source: robens-atomic-bomb-testing
+    where: Abstract, and the end of section I, pages 1 and 2
+    link: https://arxiv.org/abs/1609.06218
+    says: >-
+      The first experiments of this kind used photons and neutrons. This one used single atoms, held in a lattice of
+      light.
+  - id: two-of-three
+    source: kwiat-quantum-interrogation
+    where: Page 3, right column, the sentences on the raw efficiency of 62.9%, and left column with figure 3 for the losses. Page 1, second column, for what efficiency means
+    link: https://arxiv.org/abs/quant-ph/9909083
+    says: >-
+      The efficiency is the share of photons that reveal the object, out of those that either reveal it or are absorbed or
+      scattered by it. With the object in place, about two thirds of the photons made an interaction-free measurement, and about
+      one third did not. Photons that got lost in the setup are left out of this count. The setup lost some in each round.
+  - id: hair
+    source: white-interaction-free-imaging
+    where: Abstract, page 1, figure 4d for the hair, and page 2 for the steady beam (cw regime)
+    link: https://arxiv.org/abs/quant-ph/9803060
+    says: >-
+      Scans across a human hair, wires and cloth fibres gave their one-dimensional profiles, with less light absorbed or
+      scattered by the object than expected for ordinary imaging. The light was a steady beam, so part of it did hit the
+      objects. All four authors also wrote the paper of 1999.
