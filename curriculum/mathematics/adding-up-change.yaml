@@ -1,0 +1,124 @@
+format: unit/1
+id: adding-up-change
+title: Adding up change
+question: How do you measure something with curved edges?
+summary: >-
+  The integral adds up ever more, ever thinner pieces. A great theorem says that this undoes the finding of
+  slopes.
+
+animal:
+  model: right-whale
+  name: Southern right whale
+  story: >-
+    How heavy is a swimming whale? In 2018 researchers photographed southern right whales from a drone and
+    measured width and height along the body. Adding up infinitely many ellipses gave the volume and an
+    estimate of the weight.
+  source: christiansen-body-mass-whales
+  where: >-
+    Abstract, point 2. Section 2 (Materials and Methods), pages 3 and 4 of the copy, up to equation 1, for
+    the measurements and the integral
+  link: https://marinebioacoustics.files.wordpress.com/2019/10/christiansen-et-al.-2019.pdf
+
+concepts:
+  - id: integral
+    title: The integral
+    summary: >-
+      Cut the area under a curve into thin strips and add them up. What the sum approaches as the strips
+      get thinner is the integral.
+    level: core
+    needs: [area, sigma-notation, limits]
+    sources: [boelkins-active-calculus, lebl-basic-analysis]
+    aliases: [integrals, definite-integral, riemann-sums]
+  - id: antiderivatives
+    title: Antiderivatives
+    summary: >-
+      An antiderivative of a function has this function as its derivative. On an interval, any two of
+      them differ only by a constant.
+    level: core
+    needs: [differentiation-rules, standard-derivatives]
+    sources: [boelkins-active-calculus, zakon-mathematical-analysis-1]
+    aliases: [antiderivative, indefinite-integral]
+  - id: fundamental-theorem-of-calculus
+    title: The fundamental theorem of calculus
+    summary: >-
+      Adding up a rate of change gives the total change. So an integral is an antiderivative's value at
+      the end minus that at the start.
+    level: core
+    needs: [integral, antiderivatives]
+    related: [stokes-theorem]
+    sources: [boelkins-active-calculus, lebl-basic-analysis]
+  - id: integration-by-substitution
+    title: Integration by substitution
+    summary: >-
+      Substitution is the chain rule read backwards. A new variable can turn a tangled integral into one
+      you know.
+    level: core
+    needs: [fundamental-theorem-of-calculus, chain-rule]
+    related: [change-of-variables]
+    sources: [boelkins-active-calculus, chong-complex-methods-sciences]
+  - id: integration-by-parts
+    title: Integration by parts
+    summary: >-
+      Integration by parts is the product rule read backwards. It moves the derivative from one factor
+      to the other, which can leave an easier integral.
+    level: core
+    needs: [fundamental-theorem-of-calculus]
+    sources: [boelkins-active-calculus, chong-complex-methods-sciences]
+  - id: volumes-by-slicing
+    title: Volumes from slices
+    summary: >-
+      Cut a body into thin slices, find the area of each, and let an integral add them up. This works
+      for balls and for vases.
+    level: core
+    needs: [fundamental-theorem-of-calculus, volume]
+    sources: [boelkins-active-calculus]
+    aliases: [solids-of-revolution]
+  - id: arc-length
+    title: The length of a curve
+    summary: >-
+      Seen close up, a smooth curve is almost straight. Pythagoras gives the length of each tiny piece,
+      and an integral adds them.
+    level: core
+    needs: [fundamental-theorem-of-calculus, parametric-curves]
+    sources: [boelkins-active-calculus, shimamoto-multivariable-calculus]
+  - id: improper-integrals
+    title: Areas that never end
+    summary: >-
+      An area that stretches on for ever can still be finite. Stop at a far point, calculate, and then
+      let that point move away.
+    level: core
+    needs: [fundamental-theorem-of-calculus]
+    sources: [boelkins-active-calculus, lebl-basic-analysis]
+
+lessons:
+  - id: thin-strips
+    title: Thin strips
+    short: Thin strips
+    goal: Find an area with a curved edge by cutting it into ever thinner strips.
+    teaches: [integral]
+  - id: the-great-shortcut
+    title: The great shortcut
+    short: The great shortcut
+    goal: See why adding up and finding slopes undo each other.
+    teaches: [antiderivatives, fundamental-theorem-of-calculus]
+  - id: untangling-integrals
+    title: Untangling integrals
+    short: Untangling integrals
+    goal: Read two rules for derivatives backwards to solve harder integrals.
+    teaches: [integration-by-substitution, integration-by-parts]
+  - id: slices-of-a-vase
+    title: Slices of a vase
+    short: Slices of a vase
+    goal: Measure bodies and curves by adding up small pieces.
+    teaches: [volumes-by-slicing, arc-length]
+  - id: areas-without-end
+    title: Areas without end
+    short: Areas without end
+    goal: Decide whether an endless area is finite.
+    teaches: [improper-integrals]
+
+checkpoint:
+  id: adding-up-change-checkpoint
+  title: Measure the lake
+  short: Checkpoint
+  goal: Set up the right integral for a length, an area, a volume or a total.

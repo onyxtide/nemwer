@@ -1,0 +1,113 @@
+format: unit/1
+id: letters-for-numbers
+title: Letters for numbers
+question: How can you find a number that nobody has told you?
+summary: >-
+  A letter stands for a number that isn't known yet. Equations say what must be true of it, and a few fair
+  moves bring it into the open.
+
+animal:
+  model: pheasant
+  name: Pheasant
+  story: >-
+    A Chinese manual more than 1,500 years old puts pheasants and rabbits in one cage, with 35 heads and
+    94 legs. How many of each? Its answer: half the legs minus the heads gives twelve rabbits, so 23 are
+    pheasants.
+  source: siu-equations-in-china
+  where: Section 3, example (1), page 780 (page 4 of the PDF); the date of the manual is on page 778
+  link: https://bibnum.publimath.fr/ACF/ACF19075.pdf
+
+concepts:
+  - id: variables
+    title: Letters that stand for numbers
+    summary: >-
+      A letter can stand for a number that is unknown or that changes. A rule written with letters
+      covers every number at once.
+    level: foundations
+    needs: [order-of-operations]
+    sources: [burzynski-fundamentals-mathematics, pcc-open-resources-community-college-algebra]
+    aliases: [algebraic-expressions]
+  - id: distributive-law
+    title: The distributive law
+    summary: >-
+      Multiplying a sum is the same as multiplying each part and adding. Read backwards, this rule pulls
+      out a common factor.
+    level: foundations
+    needs: [variables]
+    sources: [burzynski-fundamentals-mathematics, pcc-open-resources-community-college-algebra]
+    aliases: [factoring, expanding-brackets]
+  - id: linear-equations
+    title: Linear equations
+    summary: >-
+      An equation is like a balance: do the same to both sides, and it stays true. Step by step, you
+      leave the unknown alone.
+    level: foundations
+    needs: [variables, negative-numbers]
+    sources: [ellis-elementary-algebra, pcc-open-resources-community-college-algebra]
+    aliases: [equations, linear-equation]
+  - id: rearranging-formulas
+    title: Rearranging formulas
+    summary: >-
+      The same moves turn a formula around. From speed as distance over time, you get time as distance
+      over speed.
+    level: foundations
+    needs: [linear-equations]
+    sources: [pcc-open-resources-community-college-algebra]
+  - id: inequalities
+    title: Inequalities
+    summary: >-
+      An inequality says that one side is smaller or larger than the other. Multiplying both sides by a
+      negative number turns the sign around.
+    level: foundations
+    needs: [linear-equations]
+    sources: [ellis-elementary-algebra, pcc-open-resources-community-college-algebra]
+  - id: simultaneous-equations
+    title: Simultaneous equations
+    summary: >-
+      Two unknowns usually need two equations. Adding or subtracting the equations, or putting one into
+      the other, removes one unknown.
+    level: foundations
+    needs: [linear-equations]
+    sources: [ellis-elementary-algebra, pcc-open-resources-community-college-algebra]
+  - id: quadratic-equations
+    title: Quadratic equations
+    summary: >-
+      An equation with the square of the unknown has two, one or no real solutions. Completing the
+      square leads to a formula for them.
+    level: foundations
+    needs: [distributive-law, linear-equations, roots]
+    sources: [ellis-elementary-algebra]
+    aliases: [quadratic-formula, completing-the-square]
+
+lessons:
+  - id: think-of-a-number
+    title: The trick behind a number trick
+    short: Think of a number
+    goal: See with letters why a guess-my-number trick always works.
+    teaches: [variables, distributive-law]
+  - id: keep-the-balance
+    title: Keep the balance level
+    short: Keep the balance level
+    goal: Free an unknown with moves that keep both sides equal.
+    teaches: [linear-equations, rearranging-formulas]
+  - id: at-least-at-most
+    title: At least, at most
+    short: At least, at most
+    goal: Describe a whole range of numbers at once, and learn what turns the sign around.
+    teaches: [inequalities]
+  - id: heads-and-feet
+    title: Heads and feet in a cage
+    short: Heads and feet in a cage
+    goal: Find two unknowns from two clues, as in a riddle from ancient China.
+    teaches: [simultaneous-equations]
+  - id: the-missing-corner
+    title: A square with a missing corner
+    short: The missing corner
+    goal: Solve an equation with a square in it by completing a picture.
+    teaches: [quadratic-equations]
+
+checkpoint:
+  id: letters-for-numbers-checkpoint
+  title: Riddles with unknowns
+  short: Checkpoint
+  goal: Turn a story into equations, solve them, and test the answer.

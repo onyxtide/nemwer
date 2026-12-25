@@ -1,0 +1,119 @@
+format: unit/1
+id: describing-data
+title: Describing data
+question: Can very different data have the same average?
+summary: >-
+  Averages, spread and pictures of data, the bell curve, and what a sample can and can't say about the
+  whole.
+
+animal:
+  model: tyrannosaurus
+  name: Datasaurus
+  story: >-
+    Alberto Cairo drew a cloud of points in the shape of a dinosaur, the Datasaurus. In 2017 two
+    researchers turned it into twelve quite different pictures. The averages, the spread and the
+    correlation stayed the same to two decimal places.
+  source: matejka-same-stats-different-graphs
+  where: >-
+    Paragraph above Figure 2 and the caption of Figure 2; paragraph above Figure 5 ("To generate the
+    Datasaurus Dozen") for the twelve shapes; Acknowledgements for Cairo's drawing
+  link: https://www.research.autodesk.com/publications/same-stats-different-graphs/
+
+concepts:
+  - id: mean-and-median
+    title: Mean and median
+    summary: >-
+      The mean shares the total out equally, and the median is the middle value. One extreme value can
+      move the mean far, the median hardly.
+    level: foundations
+    needs: [division]
+    sources: [openintro-statistics, lane-online-statistics-education]
+    aliases: [average, mean, median]
+  - id: percentiles
+    title: Percentiles and quartiles
+    summary: >-
+      About 90 per cent of the values lie below the 90th percentile. Quartiles cut sorted data into four
+      parts, and a box plot draws them.
+    level: foundations
+    needs: [mean-and-median, percentages]
+    sources: [openintro-statistics, lane-online-statistics-education, siegrist-random]
+    aliases: [quartiles, box-plots]
+  - id: standard-deviation
+    title: Standard deviation
+    summary: >-
+      The standard deviation measures how far values typically lie from their mean. It is the square
+      root of the average squared distance.
+    level: foundations
+    needs: [mean-and-median, roots]
+    sources: [openintro-statistics, keller-applied-combinatorics]
+    aliases: [spread]
+  - id: histograms
+    title: Histograms
+    summary: >-
+      A histogram counts how many values fall into each interval, and draws the counts as bars. It shows
+      a shape that averages hide.
+    level: foundations
+    needs: [mean-and-median, percentages]
+    sources: [openintro-statistics, openintro-modern-statistics, dunn-process-improvement-using-data]
+    aliases: [histogram, skewness]
+  - id: normal-distribution
+    title: The bell curve
+    summary: >-
+      Amounts that add up many small influences often nearly follow the bell curve. About 68 per cent
+      lie within one standard deviation of the mean.
+    level: foundations
+    needs: [histograms, standard-deviation]
+    sources: [openintro-statistics, lane-online-statistics-education, siegrist-random]
+    aliases: [bell-curve, gaussian-distribution, z-score]
+  - id: correlation
+    title: Correlation
+    summary: >-
+      The correlation coefficient, from minus 1 to 1, says how closely two amounts follow a straight
+      line. It doesn't show that one causes the other.
+    level: foundations
+    needs: [coordinates, standard-deviation]
+    related: [confounding]
+    sources: [openintro-statistics, pfeiffer-applied-probability, siegrist-random]
+    aliases: [scatter-plots, correlation-coefficient]
+  - id: sampling
+    title: Sampling
+    summary: >-
+      A fairly small random sample can describe a huge group well. A large sample that was picked in a
+      one-sided way can mislead.
+    level: foundations
+    needs: [mean-and-median, probability]
+    sources: [openintro-statistics, openintro-modern-statistics, lane-online-statistics-education]
+    aliases: [random-sample, sampling-bias]
+
+lessons:
+  - id: when-the-average-misleads
+    title: When the average misleads
+    short: When the average misleads
+    goal: Choose between mean and median, and place one value among all the others.
+    teaches: [mean-and-median, percentiles]
+  - id: the-shape-of-the-data
+    title: The shape of the data
+    short: The shape of the data
+    goal: Measure spread, and see the shape that a single number hides.
+    teaches: [standard-deviation, histograms]
+  - id: under-the-bell-curve
+    title: Under the bell curve
+    short: Under the bell curve
+    goal: Tell from the bell curve how unusual a value is.
+    teaches: [normal-distribution]
+  - id: moving-together
+    title: Moving together
+    short: Moving together
+    goal: Measure how closely two amounts move together, and see what this can't prove.
+    teaches: [correlation]
+  - id: a-spoonful-of-soup
+    title: A spoonful of soup
+    short: A spoonful of soup
+    goal: See why stirring matters more than the size of the spoon.
+    teaches: [sampling]
+
+checkpoint:
+  id: describing-data-checkpoint
+  title: What the numbers hide
+  short: Checkpoint
+  goal: Look behind averages, spreads and correlations before you trust them.

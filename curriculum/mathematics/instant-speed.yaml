@@ -1,0 +1,111 @@
+format: unit/1
+id: instant-speed
+title: Speed at a single moment
+question: How fast are you going at this very moment?
+summary: >-
+  Limits make exact sense of coming closer and closer. With them, the derivative gives the speed of any
+  smooth change at a single moment.
+
+animal:
+  model: cheetah
+  name: Cheetah
+  story: >-
+    Collars on five wild cheetahs in Botswana followed 367 runs, most of them hunts. At the fastest
+    moment, one did 93 kilometres an hour. Few land mammals have been measured speeding up or slowing down
+    so sharply.
+  source: wilson-locomotion-wild-cheetahs
+  where: Abstract
+  link: https://www.nature.com/articles/nature12295
+
+concepts:
+  - id: limits
+    title: Limits
+    summary: >-
+      The limit is the value that a function comes as close to as you like, once its input is close
+      enough to a point.
+    level: core
+    needs: [rational-functions]
+    sources: [boelkins-active-calculus, lebl-basic-analysis]
+    aliases: [limit]
+  - id: continuity
+    title: Continuity
+    summary: >-
+      A continuous function makes no jumps: the output changes as little as you like, if the input
+      changes little enough.
+    level: core
+    needs: [limits]
+    sources: [boelkins-active-calculus, lebl-basic-analysis]
+    aliases: [intermediate-value-theorem]
+  - id: derivative
+    title: The derivative
+    summary: >-
+      The derivative is the slope of a graph at one point. It is the limit of slopes between two points
+      that move together.
+    level: core
+    needs: [limits, slope]
+    sources: [boelkins-active-calculus, thompson-calculus-made-easy, lebl-basic-analysis]
+    aliases: [derivatives]
+  - id: differentiation-rules
+    title: Rules for derivatives
+    summary: >-
+      Rules for sums, products, quotients and powers give derivatives without going back to limits. The
+      derivative of a product isn't the product of the derivatives.
+    level: core
+    needs: [derivative]
+    sources: [boelkins-active-calculus, thompson-calculus-made-easy]
+    aliases: [product-rule, quotient-rule, power-rule]
+  - id: standard-derivatives
+    title: Derivatives of well-known functions
+    summary: >-
+      The exponential function with base e is its own derivative. The derivative of sine is cosine, with
+      angles in radians.
+    level: core
+    needs: [derivative, number-e, sine-waves]
+    sources: [boelkins-active-calculus, thompson-calculus-made-easy]
+    aliases: [derivative-of-sine, derivative-of-the-exponential]
+  - id: chain-rule
+    title: The chain rule
+    summary: >-
+      When one change drives a second and this one a third, the rates multiply, like the gears of a
+      bicycle.
+    level: core
+    needs: [differentiation-rules, composite-functions]
+    sources: [boelkins-active-calculus, lebl-basic-analysis]
+  - id: implicit-differentiation
+    title: Slopes without a formula for y
+    summary: >-
+      A curve given by an equation has slopes, even when you can't solve for y. Differentiate both
+      sides, and solve for the slope.
+    level: core
+    needs: [chain-rule]
+    related: [inverse-function-theorem]
+    sources: [boelkins-active-calculus]
+    aliases: [related-rates]
+
+lessons:
+  - id: closer-and-closer
+    title: Closer and closer
+    short: Closer and closer
+    goal: Say where a function is heading, even at a point where it has no value.
+    teaches: [limits, continuity]
+  - id: the-speed-of-now
+    title: The speed of now
+    short: The speed of now
+    goal: Find the speed at one moment by shrinking the time between two.
+    teaches: [derivative]
+  - id: rules-instead-of-limits
+    title: Rules instead of limits
+    short: Rules instead of limits
+    goal: Find derivatives quickly, and see where the rules come from.
+    teaches: [differentiation-rules, standard-derivatives]
+  - id: gears-that-turn-gears
+    title: Gears that turn gears
+    short: Gears that turn gears
+    goal: Multiply rates of change, and find slopes on curves that aren't functions.
+    teaches: [chain-rule, implicit-differentiation]
+
+checkpoint:
+  id: instant-speed-checkpoint
+  title: The speedometer
+  short: Checkpoint
+  goal: Find and read rates of change in graphs, formulas and stories.

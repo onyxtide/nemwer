@@ -1,0 +1,110 @@
+format: unit/1
+id: building-blocks
+title: The building blocks of numbers
+question: Which numbers can't be made by multiplying smaller ones?
+summary: >-
+  How numbers are made by multiplying: factors, primes and powers. Roots undo powers, and lead to numbers
+  that no fraction can write.
+
+animal:
+  model: centipede
+  name: Centipede
+  story: >-
+    Despite its name, no centipede seems to have exactly a hundred legs. Centipedes have an odd number of
+    leg pairs, and a hundred legs would take fifty, which is even. One species from northern European
+    beaches often has 98.
+  source: roberts-99-thump
+  where: Last paragraph (the one that begins "The description of the S. maritima genome")
+  link: https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002006
+
+concepts:
+  - id: divisibility
+    title: Factors and multiples
+    summary: >-
+      One number divides another when nothing is left over. The digits often show it: even numbers end
+      in 0, 2, 4, 6 or 8.
+    level: foundations
+    needs: [division]
+    related: [modular-arithmetic]
+    sources: [burzynski-fundamentals-mathematics, raji-elementary-number-theory]
+    aliases: [factors, multiples]
+  - id: prime-numbers
+    title: Prime numbers
+    summary: >-
+      A prime is a whole number greater than 1 that can be divided only by 1 and itself. There are
+      endlessly many of them.
+    level: foundations
+    needs: [divisibility]
+    sources: [raji-elementary-number-theory, poritz-yet-another-introductory-number-theory]
+    aliases: [primes]
+  - id: prime-factorisation
+    title: Prime factorisation
+    summary: >-
+      Every whole number greater than 1 is a prime or a product of primes. Apart from their order, there
+      is only one way.
+    level: foundations
+    needs: [prime-numbers]
+    sources: [burzynski-fundamentals-mathematics, raji-elementary-number-theory]
+    aliases: [fundamental-theorem-of-arithmetic]
+  - id: powers
+    title: Powers
+    summary: >-
+      A power repeats multiplication: 2 to the power of 5 is five twos multiplied together. Multiplying
+      powers of the same number adds the exponents.
+    level: foundations
+    needs: [multiplication]
+    sources: [burzynski-fundamentals-mathematics, ellis-elementary-algebra]
+    aliases: [exponents, indices]
+  - id: scientific-notation
+    title: Scientific notation
+    summary: >-
+      A number of at least 1 and below 10, times a power of ten, can write any size from atoms to
+      galaxies.
+    level: foundations
+    needs: [powers, decimals, negative-numbers]
+    sources: [ellis-elementary-algebra, illustrative-mathematics-k-12-math]
+    aliases: [powers-of-ten, standard-form]
+  - id: roots
+    title: Roots
+    summary: A root undoes a power. The square root of 49 is 7, because 7 times 7 is 49.
+    level: foundations
+    needs: [powers]
+    sources: [burzynski-fundamentals-mathematics, ellis-elementary-algebra]
+    aliases: [square-roots, square-root]
+  - id: irrational-numbers
+    title: Irrational numbers
+    summary: >-
+      Some lengths, like the diagonal of a square with side 1, can't be written as fractions. Their
+      decimals never end and never start repeating.
+    level: foundations
+    needs: [roots, fractions, prime-factorisation]
+    sources: [illustrative-mathematics-k-12-math, zakon-mathematical-analysis-1, moser-introduction-theory-numbers]
+    aliases: [real-numbers]
+
+lessons:
+  - id: tiles-without-a-rectangle
+    title: Numbers that won't form a rectangle
+    short: Numbers without rectangles
+    goal: Find primes by laying out tiles, and see why they never run out.
+    teaches: [divisibility, prime-numbers]
+  - id: every-number-has-a-recipe
+    title: Every number has its recipe
+    short: Every number has its recipe
+    goal: Take numbers apart into primes, and use this to compare them.
+    teaches: [prime-factorisation]
+  - id: from-atoms-to-galaxies
+    title: From atoms to galaxies
+    short: From atoms to galaxies
+    goal: Write and compare sizes far beyond everyday life with powers.
+    teaches: [powers, scientific-notation]
+  - id: the-number-that-is-no-fraction
+    title: The number that is no fraction
+    short: No fraction will do
+    goal: Meet the square root of 2, and an old argument that no fraction equals it.
+    teaches: [roots, irrational-numbers]
+
+checkpoint:
+  id: building-blocks-checkpoint
+  title: Take it apart
+  short: Checkpoint
+  goal: Use primes, powers and roots to say what a number is made of.

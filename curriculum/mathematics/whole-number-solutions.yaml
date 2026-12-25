@@ -1,0 +1,126 @@
+format: unit/1
+id: whole-number-solutions
+title: Solutions in whole numbers
+question: When does an equation have a solution in whole numbers?
+summary: >-
+  Old questions about whole numbers need new numbers, curves and symmetries. The path leads from the cattle
+  of the Sun to Fermat's last theorem.
+
+animal:
+  model: bull
+  name: Bull
+  story: >-
+    A Greek poem credited to Archimedes asks how many bulls and cows the Sun god keeps, in four colours.
+    The smallest whole-number answer that fits all its rules has 206,545 digits, which fill forty-seven
+    pages of computer printout.
+  source: lenstra-solving-pell-equation
+  where: Section 2, The cattle problem, pages 3-6
+  link: https://library.slmath.org/books/Book44/files/01lenstra.pdf
+
+concepts:
+  - id: continued-fractions
+    title: Continued fractions
+    summary: >-
+      Take off the whole part of a number, turn the rest upside down, and repeat. Stop early for the
+      best fractions of their size.
+    level: core
+    needs: [euclidean-algorithm, irrational-numbers, limits]
+    sources: [raji-elementary-number-theory]
+    aliases: [golden-ratio]
+  - id: pells-equation
+    title: Pell's equation
+    summary: >-
+      When is a square 1 more than d times another? If d is no square, endlessly often, but even the
+      first case can be huge.
+    level: advanced
+    needs: [continued-fractions, modular-arithmetic]
+    sources: [coppola-power-values-power-sums]
+    aliases: [diophantine-equations]
+  - id: quadratic-reciprocity
+    title: Quadratic reciprocity
+    summary: >-
+      Is one odd prime a square in the clock arithmetic of another? The answer settles the same question
+      with the two primes swapped.
+    level: advanced
+    needs: [fermats-little-theorem, finite-fields]
+    sources: [raji-elementary-number-theory, grinberg-rings-and-fields]
+    aliases: [quadratic-residues]
+  - id: elliptic-curves
+    title: Elliptic curves
+    summary: >-
+      A line through two points of an elliptic curve meets it in a third, if you count carefully. So
+      points can be added like numbers.
+    level: advanced
+    needs: [projective-geometry, discrete-logarithm, finite-fields]
+    related: [rsa]
+    sources: [raji-elementary-number-theory]
+    aliases: [elliptic-curve, elliptic-curve-cryptography]
+  - id: algebraic-integers
+    title: Algebraic integers
+    summary: >-
+      These are the roots of whole-number polynomials that start with coefficient 1. They may split into
+      primes in several ways, which a class number measures.
+    level: expert
+    needs: [unique-factorisation, field-extensions, pells-equation]
+    sources: [coppola-power-values-power-sums]
+    aliases: [number-fields, class-number]
+  - id: p-adic-numbers
+    title: Numbers with another distance
+    summary: >-
+      Call two whole numbers close when a high power of a prime p divides their difference. Fill the
+      gaps, and a new number system appears.
+    level: expert
+    needs: [metric-spaces, quadratic-reciprocity]
+    sources: [jacinto-padic-l-functions]
+    aliases: [p-adic-number, local-global-principle]
+  - id: modular-forms
+    title: Modular forms
+    summary: >-
+      Modular forms are functions with an extraordinary amount of symmetry. The coefficients of their
+      series often count something in the world of whole numbers.
+    level: expert
+    needs: [conformal-maps, group-actions]
+    sources: [dhoker-modular-forms-strings]
+    aliases: [modular-form]
+  - id: fermats-last-theorem
+    title: Fermat's last theorem
+    summary: >-
+      No cube is the sum of two positive cubes, and the same holds for all higher powers. The proof came
+      more than 350 years later.
+    level: expert
+    needs: [elliptic-curves, modular-forms, algebraic-integers]
+    sources: [coppola-power-values-power-sums]
+    aliases: [modularity-theorem]
+
+lessons:
+  - id: the-cattle-of-the-sun
+    title: The cattle of the Sun
+    short: The cattle of the Sun
+    goal: Approximate numbers by fractions, and solve a riddle ascribed to Archimedes.
+    teaches: [continued-fractions, pells-equation]
+  - id: squares-on-a-clock
+    title: Squares on a clock
+    short: Squares on a clock
+    goal: Discover a law that links two primes, and use it to find squares.
+    teaches: [quadratic-reciprocity]
+  - id: adding-points-on-a-curve
+    title: Adding points on a curve
+    short: Adding points on a curve
+    goal: Turn a curve into a group, and see why messages are locked with it.
+    teaches: [elliptic-curves]
+  - id: new-numbers-new-distances
+    title: New numbers, new distances
+    short: New numbers, new distances
+    goal: Meet numbers in which primes split, and a distance made from divisibility.
+    teaches: [algebraic-integers, p-adic-numbers]
+  - id: the-margin-was-too-small
+    title: The margin was too small
+    short: The margin was too small
+    goal: Follow the ideas that closed a question after 350 years.
+    teaches: [modular-forms, fermats-last-theorem]
+
+checkpoint:
+  id: whole-number-solutions-checkpoint
+  title: Whole, or not at all
+  short: Checkpoint
+  goal: Decide whether an equation has whole solutions, and say what shows it.

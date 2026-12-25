@@ -1,0 +1,128 @@
+format: unit/1
+id: infinite-dimensions
+title: Infinitely many dimensions
+question: Can a function be a point in space?
+summary: >-
+  Functions become points in spaces with endlessly many directions. Lengths, angles and matrices still work
+  there, with a few surprises.
+
+animal:
+  model: goose
+  name: Goose
+  story: >-
+    In 1936 Stanisław Mazur offered a live goose for a problem that turned out to be about
+    infinite-dimensional spaces. In 1972, walking with his baby daughter, Per Enflo found the missing
+    idea. That December he got the goose in Warsaw.
+  source: enflo-autobiography
+  where: >-
+    "Personal Notes - In My Own Words", paragraphs on April-May 1972 in Berkeley and December 1972 in
+    Warsaw (search for "stroller" and "goose"). Infinite-dimensional problems appear under his
+    "philosophy" (January 1967).
+  link: https://perenflo.com/autobiography
+
+concepts:
+  - id: banach-space
+    title: Banach spaces
+    summary: >-
+      A Banach space is a vector space with lengths and without gaps. Its points can be functions or
+      endless lists of numbers.
+    level: advanced
+    needs: [lp-spaces]
+    sources: [seifert-evolutionary-equations, siegrist-random]
+    aliases: [banach-spaces, normed-spaces]
+  - id: hilbert-space
+    title: Hilbert spaces
+    summary: >-
+      A Hilbert space has lengths, angles and no gaps. So a point outside a closed subspace has exactly
+      one nearest point inside it.
+    level: advanced
+    needs: [banach-space, fourier-series]
+    sources: [baraniuk-signals-systems, seifert-evolutionary-equations, siegrist-random]
+    aliases: [hilbert-spaces]
+  - id: linear-operators
+    title: Operators
+    summary: >-
+      An operator is a linear map between such spaces. It is continuous exactly when it stretches no
+      vector by more than some fixed factor.
+    level: advanced
+    needs: [banach-space]
+    sources: [seifert-evolutionary-equations]
+    aliases: [bounded-operators, operator-norm]
+  - id: dual-space
+    title: Dual spaces
+    summary: >-
+      The dual space holds all continuous linear ways to turn a vector into a number. There are always
+      enough to tell any two vectors apart.
+    level: advanced
+    needs: [linear-operators, hilbert-space]
+    sources: [axler-measure-integration-real-analysis]
+    aliases: [dual-spaces, linear-functionals, hahn-banach-theorem]
+  - id: spectral-theory
+    title: The spectrum of an operator
+    summary: >-
+      The spectrum takes the place of the eigenvalues when there are endlessly many dimensions. It can
+      fill whole intervals, even without a single eigenvector.
+    level: advanced
+    needs: [linear-operators, hilbert-space]
+    sources: [axler-measure-integration-real-analysis]
+    aliases: [compact-operators, self-adjoint-operators]
+  - id: generalised-functions
+    title: Generalised functions
+    summary: >-
+      A generalised function is known by what it does to smooth test functions. In this way, even a jump
+      or a spike has a derivative.
+    level: advanced
+    needs: [dual-space, delta-function, integration-by-parts]
+    sources: [ma-pseudodifferential-operators]
+    aliases: [schwartz-distributions, weak-derivatives]
+  - id: sobolev-spaces
+    title: Sobolev spaces
+    summary: >-
+      Sobolev spaces hold functions whose generalised derivatives have a finite size. Many equations of
+      nature are solved there first, and shown to be smooth later.
+    level: expert
+    needs: [generalised-functions, laplace-equation]
+    sources: [seifert-evolutionary-equations]
+    aliases: [weak-solutions]
+  - id: navier-stokes-problem
+    title: The open question about flowing water
+    summary: >-
+      Does a smooth flow in space always stay smooth? For the standard equations of fluids, nobody has
+      proved it or found a counterexample.
+    level: expert
+    needs: [sobolev-spaces]
+    sources: [barba-cfd-python-navier-stokes, drivas-euler-singularity-formation]
+    aliases: [navier-stokes-equations]
+
+lessons:
+  - id: a-function-is-a-point
+    title: A function is a point
+    short: A function is a point
+    goal: Give functions lengths and angles, and find the nearest one.
+    teaches: [banach-space, hilbert-space]
+  - id: matrices-without-end
+    title: Matrices without end
+    short: Matrices without end
+    goal: Carry matrices over to spaces with endlessly many directions.
+    teaches: [linear-operators, dual-space]
+  - id: more-than-eigenvalues
+    title: More than eigenvalues
+    short: More than eigenvalues
+    goal: See what becomes of eigenvalues when the dimensions never end.
+    teaches: [spectral-theory]
+  - id: the-derivative-of-a-jump
+    title: The derivative of a jump
+    short: The derivative of a jump
+    goal: Find derivatives where there are corners and jumps, and solve equations with them.
+    teaches: [generalised-functions, sobolev-spaces]
+  - id: will-the-water-stay-smooth
+    title: Will the water stay smooth?
+    short: Will the water stay smooth?
+    goal: Understand a famous open question about flowing water, and what is known so far.
+    teaches: [navier-stokes-problem]
+
+checkpoint:
+  id: infinite-dimensions-checkpoint
+  title: Worth a goose
+  short: Checkpoint
+  goal: Tell which habits from ordinary space survive in endlessly many dimensions.

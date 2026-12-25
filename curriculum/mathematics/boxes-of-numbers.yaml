@@ -1,0 +1,99 @@
+format: unit/1
+id: boxes-of-numbers
+title: Boxes of numbers
+question: How do you solve a hundred equations at once?
+summary: >-
+  Many linear equations fit into one box of numbers, a matrix. Clearing it row by row solves them, and one
+  number tells whether there is exactly one solution.
+
+animal:
+  model: swallow
+  name: Swallow
+  story: >-
+    A Chinese book about 2,000 years old weighs five sparrows against six swallows, one jin in all. With
+    one of each swapped, the sides balance. How heavy is each bird? Counting rods laid out in columns gave
+    the answer.
+  source: tian-mechanical-knowledge-jiuzhang
+  where: >-
+    Chapter 5, Section 2.2, page 61 for the problem and page 62 for the columns (pages 69 and 70 of the
+    file). Page 56 for the age of the book.
+  link: https://www.mpiwg-berlin.mpg.de/sites/default/files/Preprints/P313.pdf
+
+concepts:
+  - id: linear-systems
+    title: Systems of linear equations
+    summary: >-
+      Several linear equations with real numbers have one solution, none, or endlessly many, like planes
+      that meet in a point, nowhere, or along a line.
+    level: core
+    needs: [simultaneous-equations, lines-and-planes]
+    sources: [austin-understanding-linear-algebra, hefferon-linear-algebra, kuttler-first-course-linear-algebra]
+    aliases: [systems-of-linear-equations]
+  - id: gaussian-elimination
+    title: Gaussian elimination
+    summary: >-
+      Subtract multiples of one equation from the others until they form a staircase. Then read off the
+      unknowns, one after the other.
+    level: core
+    needs: [linear-systems]
+    sources: [austin-understanding-linear-algebra, hefferon-linear-algebra, kuttler-first-course-linear-algebra]
+    aliases: [row-reduction, lu-decomposition]
+  - id: matrices
+    title: Matrices
+    summary: >-
+      A matrix is a rectangle of numbers in rows and columns. Matrices of the same shape are added entry
+      by entry.
+    level: core
+    needs: [linear-systems]
+    sources: [kuttler-first-course-linear-algebra, hefferon-linear-algebra]
+    aliases: [matrix]
+  - id: matrix-multiplication
+    title: Matrix multiplication
+    summary: >-
+      Each entry of the product comes from a row of the first matrix and a column of the second.
+      Swapping them usually changes the result.
+    level: core
+    needs: [matrices]
+    sources: [kuttler-first-course-linear-algebra, hefferon-linear-algebra, shimamoto-multivariable-calculus]
+    aliases: [matrix-product]
+  - id: inverse-matrix
+    title: The inverse of a matrix
+    summary: >-
+      The inverse of a square matrix undoes it, as one fifth undoes 5. It exists exactly when the
+      equations always have one solution.
+    level: core
+    needs: [matrix-multiplication, gaussian-elimination]
+    sources: [austin-understanding-linear-algebra, kuttler-first-course-linear-algebra, hefferon-linear-algebra]
+    aliases: [matrix-inverse]
+  - id: determinant
+    title: Determinants
+    summary: >-
+      The size of the determinant tells how a square matrix scales areas or volumes. A negative sign
+      means a mirror flip, zero means no inverse.
+    level: core
+    needs: [inverse-matrix]
+    sources: [austin-understanding-linear-algebra, kuttler-first-course-linear-algebra, hefferon-linear-algebra]
+    aliases: [determinants]
+
+lessons:
+  - id: a-staircase-of-equations
+    title: A staircase of equations
+    short: A staircase of equations
+    goal: Solve many equations by clearing one unknown after the other.
+    teaches: [linear-systems, gaussian-elimination]
+  - id: rows-times-columns
+    title: Rows times columns
+    short: Rows times columns
+    goal: Pack numbers into matrices, and see what their product means.
+    teaches: [matrices, matrix-multiplication]
+  - id: can-it-be-undone
+    title: Can it be undone?
+    short: Can it be undone?
+    goal: Find the inverse of a matrix, and tell from one number whether there is one.
+    teaches: [inverse-matrix, determinant]
+
+checkpoint:
+  id: boxes-of-numbers-checkpoint
+  title: Sparrows and swallows
+  short: Checkpoint
+  goal: Set up, solve and judge systems of linear equations.

@@ -1,0 +1,88 @@
+format: unit/1
+id: using-derivatives
+title: Putting derivatives to work
+question: How do you find the best point without trying them all?
+summary: >-
+  Where the slope is zero, a curve may turn. Derivatives find peaks and valleys, show how curves bend, and
+  give quick estimates.
+
+animal:
+  model: corgi
+  name: Corgi
+  story: >-
+    When the mathematician Timothy Pennings threw a ball into Lake Michigan, his corgi Elvis ran along the
+    beach before he swam. In most of 35 measured throws, he plunged in close to the spot that calculus
+    gives as the quickest.
+  source: pennings-do-dogs-know-calculus
+  where: Page 178 for the game, page 180 for the 35 measurements, page 181 (below Figure 3) for the result
+  link: https://pages.ucsd.edu/~mckenzie/Do%20Dogs%20Know%20Calculus.pdf
+
+concepts:
+  - id: extrema
+    title: Peaks and valleys of functions
+    summary: >-
+      At a peak or valley inside its range, a smooth function has slope zero. The ends of the range can
+      still be higher or lower.
+    level: core
+    needs: [derivative, continuity]
+    related: [convexity]
+    sources: [boelkins-active-calculus, lebl-basic-analysis]
+    aliases: [optimisation, critical-points, maxima-and-minima]
+  - id: second-derivative
+    title: The second derivative
+    summary: >-
+      The second derivative says how the slope changes. Where it is positive, a graph bends upwards like
+      a bowl, and where it is negative, downwards.
+    level: core
+    needs: [differentiation-rules, extrema]
+    sources: [boelkins-active-calculus]
+    aliases: [concavity, inflection-points]
+  - id: mean-value-theorem
+    title: The mean value theorem
+    summary: >-
+      If you averaged 80 kilometres an hour, then at some moment your speed was exactly 80. The theorem
+      says the same for every smooth function.
+    level: core
+    needs: [extrema]
+    sources: [lebl-basic-analysis, shimamoto-multivariable-calculus]
+    aliases: [rolles-theorem]
+  - id: linear-approximation
+    title: Curves that look straight
+    summary: >-
+      Close to a point, a smooth curve is almost its tangent line. So the slope alone is enough to
+      estimate small changes.
+    level: core
+    needs: [derivative]
+    sources: [boelkins-active-calculus]
+    aliases: [tangent-line, error-propagation]
+  - id: lhopitals-rule
+    title: L'Hôpital's rule
+    summary: >-
+      When both parts of a fraction head for zero, the limit is often found from their derivatives:
+      divide one derivative by the other instead.
+    level: core
+    needs: [linear-approximation]
+    sources: [boelkins-active-calculus, zakon-mathematical-analysis-1]
+
+lessons:
+  - id: peaks-and-valleys
+    title: Peaks and valleys
+    short: Peaks and valleys
+    goal: Find the best value of a function, and tell a peak from a valley.
+    teaches: [extrema, second-derivative]
+  - id: caught-by-the-average
+    title: Caught by the average
+    short: Caught by the average
+    goal: Learn what an average speed proves about a single moment.
+    teaches: [mean-value-theorem]
+  - id: zoom-in-until-straight
+    title: Zoom in until it is straight
+    short: Zoom in until it is straight
+    goal: Replace curves by lines, to estimate values and to settle zero over zero.
+    teaches: [linear-approximation, lhopitals-rule]
+
+checkpoint:
+  id: using-derivatives-checkpoint
+  title: The best shape for a box
+  short: Checkpoint
+  goal: Use slopes to find, test and estimate the best choice.

@@ -1,0 +1,124 @@
+format: unit/1
+id: logic-and-infinity
+title: Logic and infinity
+question: Can everything that is true be proved?
+summary: >-
+  Mathematics looks at itself: what a proof is, which sets can exist, and where every strong system of rules
+  meets its limits.
+
+animal:
+  model: hydra
+  name: Hydra
+  story: >-
+    In a game that Laurie Kirby and Jeff Paris described in 1982, a hydra sprouts new heads when Hercules
+    removes one. However he plays, he always wins: that is true, but the axioms of Peano arithmetic can't
+    prove it.
+  source: kirby-accessible-independence-results
+  where: Page 286 (the hydra and the battle) and page 287, Theorem 2
+  link: https://www.cs.tau.ac.il/~nachumd/term/Kirbyparis.pdf
+
+concepts:
+  - id: first-order-logic
+    title: A language for mathematics
+    summary: >-
+      First-order logic is an exact language with words such as and, not, for all. What holds wherever
+      the axioms hold can be proved from them.
+    level: advanced
+    needs: [quantifiers, mathematical-induction]
+    sources: [open-logic-text]
+    aliases: [predicate-logic]
+  - id: model-theory
+    title: Models
+    summary: >-
+      A model is a world in which given axioms hold. Those of arithmetic also hold in strange worlds,
+      with numbers larger than all ordinary ones.
+    level: advanced
+    needs: [first-order-logic, group]
+    sources: [open-logic-text]
+    aliases: [nonstandard-numbers]
+  - id: axiomatic-set-theory
+    title: The set that can't exist
+    summary: >-
+      There can't be a set of all sets that don't contain themselves. Careful axioms avoid this trap and
+      carry nearly all of mathematics.
+    level: advanced
+    needs: [first-order-logic, cardinality]
+    sources: [open-logic-text]
+    aliases: [zfc, russells-paradox]
+  - id: axiom-of-choice
+    title: The axiom of choice
+    summary: >-
+      You may pick one member from each of endlessly many sets, even without a rule for picking. That
+      sounds harmless, but has very strange consequences.
+    level: advanced
+    needs: [axiomatic-set-theory, non-measurable-sets]
+    sources: [open-logic-text]
+    aliases: [zorns-lemma]
+  - id: ordinals
+    title: Counting past infinity
+    summary: >-
+      Ordinals go on counting: after all whole numbers comes a next number, and then another. But no way
+      down from an ordinal is endless.
+    level: advanced
+    needs: [axiomatic-set-theory]
+    sources: [open-logic-text, homotopy-type-theory]
+    aliases: [ordinal-numbers, transfinite-induction]
+  - id: incompleteness-theorems
+    title: Gödel's incompleteness theorems
+    summary: >-
+      Consistent rules that a machine can check, and that cover arithmetic, always leave some true
+      statement unproved. Nor can they prove that they are consistent.
+    level: advanced
+    needs: [first-order-logic, halting-problem]
+    sources: [open-logic-text]
+    aliases: [goedels-theorems, goedels-incompleteness-theorems]
+  - id: continuum-hypothesis
+    title: The continuum hypothesis
+    summary: >-
+      Is there an infinity between that of the whole numbers and that of the real numbers? The usual
+      axioms, if consistent, can't decide it.
+    level: expert
+    needs: [axiom-of-choice, ordinals, model-theory]
+    sources: [open-logic-text]
+    aliases: [forcing, independence-proofs]
+  - id: proof-assistants
+    title: Proofs checked by computer
+    summary: >-
+      A proof assistant is a program that checks every step of a proof. Large theorems have been checked
+      this way, among them the four-colour theorem.
+    level: expert
+    needs: [incompleteness-theorems]
+    aliases: [type-theory, formal-proof, homotopy-type-theory]
+
+lessons:
+  - id: a-language-for-proofs
+    title: A language for proofs
+    short: A language for proofs
+    goal: Write mathematics so that a machine could check it, and visit strange number worlds.
+    teaches: [first-order-logic, model-theory]
+  - id: the-set-of-all-sets
+    title: A paradox and its cure
+    short: A paradox and its cure
+    goal: Meet a set that can't exist, the axioms that avoid it, and one that caused quarrels.
+    teaches: [axiomatic-set-theory, axiom-of-choice]
+  - id: after-all-the-numbers
+    title: After all the numbers
+    short: After all the numbers
+    goal: Go on counting after all whole numbers, and beat the hydra with it.
+    teaches: [ordinals]
+  - id: true-but-not-provable
+    title: True, but not provable
+    short: True, but not provable
+    goal: Follow Kurt Gödel to a sentence that speaks about itself.
+    teaches: [incompleteness-theorems]
+  - id: beyond-the-axioms
+    title: Beyond the axioms
+    short: Beyond the axioms
+    goal: See what the usual axioms leave open, and how computers check proofs.
+    teaches: [continuum-hypothesis, proof-assistants]
+
+checkpoint:
+  id: logic-and-infinity-checkpoint
+  title: The hydra's last head
+  short: Checkpoint
+  goal: Say what can be proved, from which axioms, and what can't.

@@ -1,0 +1,91 @@
+format: unit/1
+id: sizes
+title: Area, volume and size
+question: How much heavier is a giant who is twice as tall?
+summary: >-
+  How much a surface covers and a body holds, what pi has to do with circles, and why area and volume grow
+  at different speeds.
+
+animal:
+  model: basilisk-lizard
+  name: Basilisk lizard
+  story: >-
+    Basilisk lizards run on water. A small one of 2 grams can push up more than twice as hard as it needs,
+    two scientists worked out in 1996. At 200 grams it barely stays up, because weight has outgrown push.
+  source: glasheen-water-running-basilisk
+  where: Abstract, last three sentences
+  link: https://journals.biologists.com/jeb/article-abstract/199/12/2611/7144/Size-Dependence-of-Water-Running-Ability-in
+
+concepts:
+  - id: area
+    title: Area
+    summary: >-
+      Area counts how many unit squares cover a flat shape. A triangle covers half of a rectangle with
+      the same base and height.
+    level: foundations
+    needs: [triangles]
+    sources: [burzynski-fundamentals-mathematics, illustrative-mathematics-k-12-math, petrunin-euclidean-plane-relatives]
+    aliases: [perimeter]
+  - id: circles
+    title: Circles and pi
+    summary: >-
+      The way around a circle is pi times the way across. Its area is pi times the square of the radius.
+      Pi is about 3.14.
+    level: foundations
+    needs: [area, irrational-numbers]
+    sources: [burzynski-fundamentals-mathematics, illustrative-mathematics-k-12-math, lippman-precalculus-investigation-functions]
+    aliases: [pi, circumference]
+  - id: volume
+    title: Volume
+    summary: >-
+      Volume counts how many unit cubes fill a body. A cylinder holds its base times its height, and a
+      cone a third of that.
+    level: foundations
+    needs: [area]
+    sources: [burzynski-fundamentals-mathematics, illustrative-mathematics-k-12-math]
+  - id: surface-area
+    title: Surface area
+    summary: >-
+      Surface area is the total area of a body's outside. Many bodies can be unfolded into a flat
+      pattern, but a ball can't.
+    level: foundations
+    needs: [volume]
+    related: [gaussian-curvature]
+    sources: [illustrative-mathematics-k-12-math]
+  - id: scaling-laws
+    title: How sizes scale
+    summary: >-
+      Make a body twice as long in every direction: its area grows four times, its volume eight times.
+      So large bodies have relatively little surface.
+    level: foundations
+    needs: [surface-area, powers, similarity]
+    sources: [illustrative-mathematics-k-12-math]
+    aliases: [square-cube-law, surface-to-volume-ratio, power-laws, allometry]
+
+lessons:
+  - id: covering-a-floor
+    title: Covering a floor
+    short: Covering a floor
+    goal: Work out areas by cutting shapes and moving the pieces.
+    teaches: [area]
+  - id: once-around-the-wheel
+    title: Once around the wheel
+    short: Once around the wheel
+    goal: Meet pi by rolling a wheel, and cut a circle into something close to a rectangle.
+    teaches: [circles]
+  - id: filling-and-wrapping
+    title: Filling and wrapping
+    short: Filling and wrapping
+    goal: Tell how much a body holds, and how much paper it takes to wrap it.
+    teaches: [volume, surface-area]
+  - id: the-trouble-with-giants
+    title: The trouble with giants
+    short: The trouble with giants
+    goal: See why no animal could be enlarged like a photo.
+    teaches: [scaling-laws]
+
+checkpoint:
+  id: sizes-checkpoint
+  title: Pack, paint, fill
+  short: Checkpoint
+  goal: Choose between length, area and volume, and predict what growing does to each.

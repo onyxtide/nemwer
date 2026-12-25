@@ -1,0 +1,116 @@
+format: unit/1
+id: fields-and-flows
+title: Fields and flows
+question: How do you describe a wind that is different everywhere?
+summary: >-
+  An arrow at every point makes a field. Two great theorems tie what spreads and spins inside a region to
+  what happens at its edge.
+
+animal:
+  model: loggerhead-turtle
+  name: Loggerhead turtle
+  story: >-
+    Earth's magnetic field varies in strength and tilt across the globe. A 2001 study copied the field of
+    three Atlantic places. Each time, loggerhead hatchlings straight from the nest swam in a direction
+    that would help them circle the ocean.
+  source: lohmann-magnetic-maps-animal-navigation
+  where: >-
+    Page 46, first paragraph of "Inherited magnetic maps in hatchling sea turtles"; for the first
+    sentence, page 42, "Positional information in Earth's magnetic field", and Fig. 1
+  link: https://link.springer.com/article/10.1007/s00359-021-01529-8#Sec12
+
+concepts:
+  - id: vector-fields
+    title: Vector fields
+    summary: A vector field puts an arrow at every point, like a map of winds or of a planet's pull.
+    level: core
+    needs: [functions-of-several-variables, vector-components]
+    sources: [shimamoto-multivariable-calculus, lebl-notes-diffy-qs]
+    aliases: [vector-field]
+  - id: line-integrals
+    title: Integrals along a path
+    summary: >-
+      A line integral adds up how much a field helps or hinders along a path. For some fields, only the
+      start and the end count.
+    level: core
+    needs: [vector-fields, gradient, parametric-curves, integral]
+    sources: [shimamoto-multivariable-calculus, lebl-basic-analysis]
+    aliases: [line-integral, conservative-fields]
+  - id: divergence
+    title: Divergence
+    summary: >-
+      The divergence says how much more flows out of a tiny region than into it. It is positive at
+      springs and negative at drains.
+    level: core
+    needs: [vector-fields, partial-derivative]
+    sources: [shimamoto-multivariable-calculus]
+  - id: curl
+    title: Curl
+    summary: >-
+      The curl tells how fast, and around which axis, a tiny paddle wheel would turn if it floated in
+      the flow.
+    level: core
+    needs: [vector-fields, partial-derivative, cross-product]
+    sources: [shimamoto-multivariable-calculus]
+  - id: laplacian
+    title: The Laplacian
+    summary: >-
+      The Laplacian compares the value at a point with the average around it. It is the divergence of
+      the gradient.
+    level: core
+    needs: [gradient, divergence]
+    sources: [lebl-notes-diffy-qs]
+    aliases: [laplace-operator]
+  - id: surface-integrals
+    title: Flux through a surface
+    summary: >-
+      The flux adds up how much of a field passes through a surface, piece by piece, like water through
+      a net.
+    level: core
+    needs: [vector-fields, change-of-variables]
+    sources: [shimamoto-multivariable-calculus]
+    aliases: [surface-integral, flux]
+  - id: divergence-theorem
+    title: The divergence theorem
+    summary: What flows out through a closed surface equals all the divergence inside it, added up.
+    level: core
+    needs: [divergence, surface-integrals]
+    sources: [shimamoto-multivariable-calculus]
+    aliases: [gauss-theorem]
+  - id: stokes-theorem
+    title: Stokes' theorem
+    summary: >-
+      Follow a field once around the edge of a surface: the sum equals the flux of the curl through it.
+      Whirls inside cancel each other.
+    level: core
+    needs: [curl, line-integrals, surface-integrals]
+    sources: [shimamoto-multivariable-calculus]
+    aliases: [greens-theorem]
+
+lessons:
+  - id: a-map-of-winds
+    title: A map of winds
+    short: A map of winds
+    goal: Read a field, and add up its help along a journey.
+    teaches: [vector-fields, line-integrals]
+  - id: springs-drains-and-whirls
+    title: Springs, drains and whirls
+    short: Springs, drains and whirls
+    goal: Measure how a flow spreads, spins and evens out at one point.
+    teaches: [divergence, curl, laplacian]
+  - id: water-through-a-net
+    title: Water through a net
+    short: Water through a net
+    goal: Work out how much passes through a surface that bends.
+    teaches: [surface-integrals]
+  - id: what-the-edge-knows
+    title: What the edge knows
+    short: What the edge knows
+    goal: Swap a sum over the inside for one over its edge.
+    teaches: [divergence-theorem, stokes-theorem]
+
+checkpoint:
+  id: fields-and-flows-checkpoint
+  title: In the current
+  short: Checkpoint
+  goal: Describe a flow, and choose the theorem that saves the most work.

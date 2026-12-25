@@ -1,0 +1,104 @@
+format: unit/1
+id: swings-and-cycles
+title: Swings and cycles
+question: Why do some things swing back and forth again and again?
+summary: >-
+  Springs, bridges, hunters and their prey follow related equations. They tell whether a system swings,
+  settles down or runs away.
+
+animal:
+  model: spiny-dogfish
+  name: Spiny dogfish
+  story: >-
+    With hardly any fishing in the First World War, sharks and rays gained ground in the Adriatic. Umberto
+    D'Ancona asked Vito Volterra why. Two equations, for eaters and eaten, gave the answer, and made both
+    swing up and down.
+  source: volterra-fluctuations-animal-species
+  where: >-
+    Pages 4-6 and their footnotes (D'Ancona's question and statistics). Page 9 gives the two equations,
+    and pages 20-21 give the periodic cycle and the effect of fishing.
+  link: https://jxshix.people.wm.edu/2009-harbin-course/classic/Volterra-1928.pdf
+
+concepts:
+  - id: second-order-linear-equations
+    title: Swinging and slowing down
+    summary: >-
+      A pull back towards rest makes things swing, and friction lets the swings die away. The roots of a
+      quadratic equation tell which wins.
+    level: core
+    needs: [first-order-linear-equations, complex-exponential]
+    sources: [lebl-notes-diffy-qs, chong-complex-methods-sciences]
+    aliases: [damped-oscillations]
+  - id: forced-oscillations
+    title: Resonance
+    summary: >-
+      Push a swing in its own rhythm, and small pushes add up to large swings. Far from this rhythm,
+      they mostly cancel.
+    level: core
+    needs: [second-order-linear-equations]
+    sources: [lebl-notes-diffy-qs]
+    aliases: [resonance]
+  - id: systems-of-differential-equations
+    title: Quantities that drive each other
+    summary: >-
+      Quantities that change each other form a system. If it is linear with constant numbers,
+      eigenvalues and eigenvectors give its solutions.
+    level: core
+    needs: [second-order-linear-equations, diagonalisation]
+    sources: [lebl-notes-diffy-qs]
+    aliases: [matrix-exponential]
+  - id: phase-plane
+    title: The phase plane
+    summary: >-
+      Plot two changing quantities against each other, and time becomes a path. Closed loops are cycles,
+      as in simple models of predators and prey.
+    level: core
+    needs: [systems-of-differential-equations, direction-fields]
+    sources: [lebl-notes-diffy-qs, best-introducing-mathematical-biology]
+    aliases: [lotka-volterra-equations, limit-cycles]
+  - id: stability
+    title: Stability
+    summary: >-
+      A state of rest is stable if small pushes have only small effects. Close to it, a linear version
+      of the equations usually tells.
+    level: core
+    needs: [phase-plane, partial-derivative]
+    sources: [lebl-notes-diffy-qs, wiggins-ordinary-differential-equations, best-introducing-mathematical-biology]
+    aliases: [linearisation, equilibrium-points]
+  - id: laplace-transform
+    title: The Laplace transform
+    summary: >-
+      The Laplace transform turns derivatives into multiplications, and so calculus into algebra. Solve
+      the easier equation, and then transform back.
+    level: core
+    needs: [second-order-linear-equations, improper-integrals]
+    sources: [lebl-notes-diffy-qs, baraniuk-signals-systems, cox-matrix-analysis]
+    aliases: [transfer-function]
+
+lessons:
+  - id: springs-and-brakes
+    title: Springs and brakes
+    short: Springs and brakes
+    goal: Find out when something swings, and when it only creeps back.
+    teaches: [second-order-linear-equations]
+  - id: pushing-the-swing
+    title: Pushing the swing
+    short: Pushing the swing
+    goal: See how small pushes at the right moment build up.
+    teaches: [forced-oscillations]
+  - id: hunters-and-hunted
+    title: Hunters and hunted
+    short: Hunters and hunted
+    goal: Follow two quantities that drive each other round and round.
+    teaches: [systems-of-differential-equations, phase-plane, stability]
+  - id: calculus-turned-into-algebra
+    title: Calculus turned into algebra
+    short: Calculus turned into algebra
+    goal: Solve equations of change by translating them into algebra and back.
+    teaches: [laplace-transform]
+
+checkpoint:
+  id: swings-and-cycles-checkpoint
+  title: Will it settle down?
+  short: Checkpoint
+  goal: Tell from the equations whether a system rests, swings or runs away.

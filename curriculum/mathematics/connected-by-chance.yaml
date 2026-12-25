@@ -1,0 +1,126 @@
+format: unit/1
+id: connected-by-chance
+title: Connected by chance
+question: When does a rumour reach everybody?
+summary: >-
+  Networks that arise by chance change suddenly once they have enough links. And sums of many small amounts
+  hardly ever stray far from what is expected.
+
+animal:
+  model: great-gerbil
+  name: Great gerbil
+  story: >-
+    In 2008 researchers treated the burrows of great gerbils in Kazakhstan as dots in a network. While few
+    are lived in, an infection carried by fleas stays among neighbours. Once about a third are, it can
+    suddenly travel far.
+  source: davis-plague-percolation
+  where: >-
+    Page 634, abstract and the part on percolation theory; pages 635-636, the network model and its
+    threshold
+  link: https://dspace.library.uu.nl/bitstreams/990c989e-57c6-4238-826e-e10d9d4f271c/download
+
+concepts:
+  - id: branching-processes
+    title: Chains that branch
+    summary: >-
+      If each case leads to more than one new case on average, the chain may go on for ever. Below one,
+      it surely ends.
+    level: advanced
+    needs: [generating-functions, expected-value]
+    sources: [siegrist-random, le-gall-random-trees-applications]
+    aliases: [galton-watson-process]
+  - id: random-graphs
+    title: Random networks
+    summary: >-
+      Join dots at random. Once each has more than one link on average, a single giant cluster holds a
+      large share of all dots.
+    level: advanced
+    needs: [networks, branching-processes, binomial-distribution]
+    sources: [curien-random-walk-random-graphs]
+    aliases: [giant-component]
+  - id: small-world-networks
+    title: Small worlds
+    summary: >-
+      A few long shortcuts make a large network small. Two strangers are often linked by a chain of only
+      a few acquaintances.
+    level: advanced
+    needs: [random-graphs, shortest-paths]
+    sources: [alchalabi-small-world-networks-survey]
+    aliases: [six-degrees-of-separation]
+  - id: percolation
+    title: Percolation
+    summary: >-
+      Open the links of an endless grid at random. If too few are open, all clusters are finite. Beyond
+      a sharp threshold, one never ends.
+    level: advanced
+    needs: [random-graphs]
+    sources: [haggstrom-percolation-uniqueness, beffara-planar-percolation-sle]
+    aliases: [critical-phenomena]
+  - id: graph-laplacian
+    title: The Laplacian of a network
+    summary: >-
+      This matrix compares every dot of a network with its neighbours. Its eigenvalues count the pieces,
+      and show how well the network holds together.
+    level: advanced
+    needs: [trees, hermitian-matrix, laplacian]
+    sources: [kurasov-spectral-geometry-graphs]
+    aliases: [spectral-graph-theory]
+  - id: concentration-inequalities
+    title: Hardly ever far off
+    summary: >-
+      A sum of many independent bounded amounts rarely strays far from its expected value. The chance
+      falls exponentially with the square of the distance.
+    level: advanced
+    needs: [central-limit-theorem]
+    sources: [prezza-algorithms-massive-data]
+    aliases: [chernoff-bound, hoeffdings-inequality]
+  - id: large-deviations
+    title: How rare things happen
+    summary: >-
+      The probability that a long average misses its target usually shrinks exponentially. If it happens
+      all the same, it happens in the least unlikely way.
+    level: advanced
+    needs: [concentration-inequalities, relative-entropy, convexity]
+    sources: [guionnet-large-deviations-stochastic-calculus]
+  - id: schramm-loewner-evolution
+    title: Curves at the threshold
+    summary: >-
+      Exactly at a threshold, the edges of clusters in the plane look alike at every scale. One family
+      of random curves describes many of them.
+    level: expert
+    needs: [percolation, conformal-maps, stochastic-calculus]
+    sources: [beffara-planar-percolation-sle]
+    aliases: [conformal-invariance]
+
+lessons:
+  - id: one-more-on-average
+    title: One more on average
+    short: One more on average
+    goal: Find the point at which a chain or a network takes off.
+    teaches: [branching-processes, random-graphs]
+  - id: six-handshakes
+    title: Six handshakes
+    short: Six handshakes
+    goal: See how a few shortcuts shrink a world.
+    teaches: [small-world-networks]
+  - id: will-the-water-get-through
+    title: Will the water get through?
+    short: Will the water get through?
+    goal: Meet a sharp threshold, and the strange curves that live exactly on it.
+    teaches: [percolation, schramm-loewner-evolution]
+  - id: the-sound-of-a-network
+    title: The sound of a network
+    short: The sound of a network
+    goal: Read the shape of a network from the eigenvalues of a matrix.
+    teaches: [graph-laplacian]
+  - id: how-unlikely-is-it
+    title: How unlikely is it?
+    short: How unlikely is it?
+    goal: Put a number on the chance that an average ends up far from its target.
+    teaches: [concentration-inequalities, large-deviations]
+
+checkpoint:
+  id: connected-by-chance-checkpoint
+  title: The burrows in the desert
+  short: Checkpoint
+  goal: Decide from averages and links whether something spreads, falls apart or holds.

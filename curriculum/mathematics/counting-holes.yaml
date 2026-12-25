@@ -1,0 +1,125 @@
+format: unit/1
+id: counting-holes
+title: Counting holes
+question: How can algebra count the holes in a shape?
+summary: >-
+  Shapes are turned into groups and vector spaces, where calculating is easier. This finds holes in any
+  dimension, even in clouds of data.
+
+animal:
+  model: fire-salamander
+  name: Fire salamander
+  story: >-
+    In a paper of 2012, George Bergman drew a salamander that winds through six stations of a homology
+    diagram. He named his rule the Salamander Lemma, to match the Snake Lemma, a standard result that
+    follows from it easily.
+  source: bergman-diagram-chasing
+  where: >-
+    Page 5, the drawing in the middle of figure (9) and Lemma 1.7; page 4, last line, on the name; page 1,
+    introduction
+  link: https://arxiv.org/pdf/1108.0958
+
+concepts:
+  - id: homology
+    title: Homology
+    summary: >-
+      Build a shape from triangles, and look for closed chains that aren't the edge of anything. They
+      count the holes in each dimension.
+    level: advanced
+    needs: [euler-characteristic, fundamental-group, kernel-and-image, quotient-groups]
+    sources: [kemme-persistent-homology-introduction, strickland-introduction-category-spectra]
+    aliases: [betti-numbers, simplicial-complexes]
+  - id: persistent-homology
+    title: Holes in data
+    summary: >-
+      Let balls grow around data points, and watch holes appear and close. Those that last long are more
+      likely to be real than short-lived ones.
+    level: advanced
+    needs: [homology]
+    sources: [kemme-persistent-homology-introduction]
+    aliases: [topological-data-analysis]
+  - id: morse-theory
+    title: Flooding a landscape
+    summary: >-
+      Flood a landscape slowly, and the flooded part changes its type only at valleys, passes and peaks.
+      So their number limits the number of holes.
+    level: advanced
+    needs: [homology, hessian, manifolds]
+  - id: exact-sequences
+    title: Exact sequences
+    summary: >-
+      In an exact sequence, what each map reaches is just what the next sends to zero. Knowing some of
+      the groups often reveals the others.
+    level: expert
+    needs: [homology, modules]
+    sources: [homotopy-type-theory, strickland-introduction-category-spectra]
+    aliases: [exact-sequence]
+  - id: cohomology
+    title: Cohomology
+    summary: >-
+      Cohomology gives numbers to the chains of homology. Its classes can also be multiplied, which
+      tells apart some spaces with the same homology.
+    level: expert
+    needs: [exact-sequences, differential-forms]
+    sources: [strickland-introduction-category-spectra, suciu-formality-rational-homotopy]
+    aliases: [de-rham-cohomology, cup-product]
+  - id: homotopy-groups
+    title: Wrapping spheres
+    summary: >-
+      Homotopy groups record the ways to wrap spheres around a space. Even for wrapping spheres around
+      spheres, no general rule for all cases is known.
+    level: expert
+    needs: [exact-sequences]
+    sources: [homotopy-type-theory, strickland-introduction-category-spectra]
+    aliases: [hopf-fibration]
+  - id: vector-bundles
+    title: Vector bundles
+    summary: >-
+      A vector bundle attaches a vector space to each point, like the plane of directions at each point
+      of a sphere. Characteristic classes measure twists.
+    level: expert
+    needs: [cohomology, hairy-ball-theorem]
+    sources: [sergeev-topological-insulators-vector-bundles]
+    aliases: [fibre-bundles, characteristic-classes]
+  - id: four-manifolds
+    title: The riddle of dimension four
+    summary: >-
+      Ordinary space of dimension four has uncountably many smooth versions, in other dimensions only
+      one. Whether the four-dimensional sphere has a second one is open.
+    level: expert
+    needs: [cohomology, ricci-flow]
+    sources: [kasprowski-counterexamples-4-manifold-topology]
+    aliases: [exotic-spheres]
+
+lessons:
+  - id: chains-without-an-edge
+    title: Chains without an edge
+    short: Chains without an edge
+    goal: Count holes with linear algebra.
+    teaches: [homology]
+  - id: holes-in-a-cloud-of-data
+    title: Holes in a cloud of data
+    short: Holes in a cloud of data
+    goal: Watch a shape grow, and note when its holes are born and filled.
+    teaches: [persistent-homology, morse-theory]
+  - id: what-is-lost-what-arrives
+    title: What is lost, what arrives
+    short: What is lost, what arrives
+    goal: Work out unknown groups from known ones, and multiply classes.
+    teaches: [exact-sequences, cohomology]
+  - id: spheres-around-spheres
+    title: Spheres around spheres
+    short: Spheres around spheres
+    goal: Wrap spheres around spheres, and measure the twist of a bundle.
+    teaches: [homotopy-groups, vector-bundles]
+  - id: the-strangest-dimension
+    title: The strangest dimension
+    short: The strangest dimension
+    goal: Meet the dimension in which smooth shapes are understood least.
+    teaches: [four-manifolds]
+
+checkpoint:
+  id: counting-holes-checkpoint
+  title: How many holes?
+  short: Checkpoint
+  goal: Compute and compare the holes of shapes and of data.

@@ -1,0 +1,120 @@
+format: unit/1
+id: patterns-of-symmetry
+title: Patterns of symmetry
+question: What do a snowflake and a shuffled pack of cards have in common?
+summary: >-
+  All the moves that leave something unchanged form a group. Groups can be taken apart, much as whole
+  numbers are into primes.
+
+animal:
+  model: mule-deer
+  name: Mule deer
+  story: >-
+    When a deer pronks, all four feet hit the ground at once. However you shuffle the four legs, the
+    rhythm stays the same, so Martin Golubitsky and Ian Stewart call the pronk the most symmetric gait of
+    all.
+  source: golubitsky-symmetry-methods-mathematical-biology
+  where: Section 7, "Animal Locomotion", pages 22 and 23
+  link: https://www.asc.ohio-state.edu/golubitsky.4/reprintweb-0.5/output/papers/Symmetry_methods_math_bio.pdf
+
+concepts:
+  - id: group
+    title: Groups
+    summary: >-
+      A group is a collection of moves that can be combined and undone, like the turns of a cube. Two in
+      a row make another.
+    level: core
+    needs: [symmetry, composite-functions, modular-arithmetic]
+    sources: [vallance-symmetry, ernst-inquiry-based-approach-abstract-algebra]
+    aliases: [groups, group-theory]
+  - id: permutation-groups
+    title: Groups of rearrangements
+    summary: >-
+      All ways to rearrange n things form a group. Every group can be seen as a group of rearrangements
+      of something.
+    level: core
+    needs: [group, permutations]
+    sources: [keller-applied-combinatorics, grinberg-algebraic-combinatorics, ernst-inquiry-based-approach-abstract-algebra]
+    aliases: [symmetric-group]
+  - id: subgroups-and-cosets
+    title: Subgroups
+    summary: >-
+      A subgroup is a smaller group inside a group. In a finite group, its size divides the whole's,
+      because shifted copies of it fill everything.
+    level: core
+    needs: [group, equivalence-relations, divisibility]
+    sources: [ernst-inquiry-based-approach-abstract-algebra]
+    aliases: [subgroups, cosets, lagranges-theorem]
+  - id: group-homomorphisms
+    title: Comparing groups
+    summary: >-
+      A homomorphism is a map between groups that respects how moves combine. If it also pairs the
+      members off, the groups have the same structure.
+    level: advanced
+    needs: [subgroups-and-cosets]
+    sources: [ernst-inquiry-based-approach-abstract-algebra]
+    aliases: [isomorphisms]
+  - id: quotient-groups
+    title: Quotient groups
+    summary: >-
+      Treat all members of a suitable subgroup as doing nothing, and another group remains. Ignore whole
+      days, for example, and the time of day remains.
+    level: advanced
+    needs: [group-homomorphisms]
+    sources: [ernst-inquiry-based-approach-abstract-algebra]
+    aliases: [normal-subgroups]
+  - id: group-actions
+    title: Groups that move things
+    summary: >-
+      A group moves things. In a finite group, the places a thing can reach, times the moves that fix
+      it, give the group's size.
+    level: advanced
+    needs: [permutation-groups, subgroups-and-cosets]
+    sources: [keller-applied-combinatorics]
+    aliases: [orbits-and-stabilisers, burnsides-lemma, sylow-theorems]
+  - id: wallpaper-groups
+    title: The seventeen wallpapers
+    summary: >-
+      Flat patterns that repeat in two directions have exactly 17 kinds of symmetry, however different
+      they look.
+    level: advanced
+    needs: [group-actions]
+    related: [tilings]
+    aliases: [frieze-patterns, symmetry-groups-of-the-plane]
+  - id: simple-groups
+    title: Simple groups
+    summary: >-
+      Every finite group is built from simple groups, which have no smaller quotients of their own.
+      Finding all of them took mathematicians decades.
+    level: advanced
+    needs: [quotient-groups, permutation-groups]
+    sources: [bekaert-unitary-representations-poincare-group]
+    aliases: [classification-of-finite-simple-groups, monster-group]
+
+lessons:
+  - id: moves-that-change-nothing
+    title: Moves that change nothing
+    short: Moves that change nothing
+    goal: Combine and undo moves, from turning a cube to shuffling cards.
+    teaches: [group, permutation-groups]
+  - id: groups-within-groups
+    title: Groups within groups
+    short: Groups within groups
+    goal: Find smaller groups inside larger ones, and compare groups by their structure.
+    teaches: [subgroups-and-cosets, group-homomorphisms]
+  - id: taking-a-group-apart
+    title: Taking a group apart
+    short: Taking a group apart
+    goal: Divide a group by a part of itself, down to pieces that can't be divided.
+    teaches: [quotient-groups, simple-groups]
+  - id: seventeen-wallpapers
+    title: Seventeen wallpapers
+    short: Seventeen wallpapers
+    goal: Let a group move things, and sort every pattern that repeats.
+    teaches: [group-actions, wallpaper-groups]
+
+checkpoint:
+  id: patterns-of-symmetry-checkpoint
+  title: The gaits of animals
+  short: Checkpoint
+  goal: Find the group behind a pattern, and use it.

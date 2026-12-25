@@ -1,0 +1,121 @@
+format: unit/1
+id: growth
+title: Growing and shrinking
+question: How can something small become enormous so quickly?
+summary: >-
+  Sequences, sums, and the exponential function, which multiplies by the same factor again and again.
+  Logarithms turn this around and tame huge numbers.
+
+animal:
+  model: rabbit
+  name: Rabbit
+  story: >-
+    In 1202 Fibonacci asked how many pairs of rabbits come from one pair in a year, if every pair has a
+    new pair each month from its second month on. His answer: 377. Four years would give over 12 billion.
+  source: beebe-fibonacci-liber-abaci
+  where: >-
+    Section "Fibonacci's rapidly-reproducing rabbits" (the later years) and section "Problem solving in
+    the Middle Ages" (the problem and its answer, from pages 404-405 of Sigler's translation)
+  link: https://www.math.utah.edu/~beebe/software/java/fibonacci/liber-abaci.html
+
+concepts:
+  - id: sequences
+    title: Sequences
+    summary: >-
+      A sequence is a list of numbers in a fixed order, often with a rule that leads from each one to
+      the next.
+    level: foundations
+    needs: [variables]
+    sources: [levin-discrete-mathematics-3e, lebl-basic-analysis]
+    aliases: [arithmetic-sequences, fibonacci-numbers]
+  - id: sigma-notation
+    title: Sums in short
+    summary: >-
+      The Greek letter sigma is short for adding up. It says which terms to add, from the first to the
+      last.
+    level: foundations
+    needs: [sequences]
+    sources: [boelkins-active-calculus]
+    aliases: [summation-notation]
+  - id: geometric-series
+    title: Geometric series
+    summary: >-
+      When each term is the same multiple of the one before, the sum has a short formula. With shrinking
+      terms, even endless sums stay finite.
+    level: foundations
+    needs: [sigma-notation, powers]
+    sources: [levin-discrete-mathematics-3e, boelkins-active-calculus]
+    aliases: [geometric-sequences]
+  - id: exponential-function
+    title: Exponential growth and decay
+    summary: >-
+      An exponential function multiplies by the same factor in equal steps. Above 1, it grows and
+      finally beats every power. Below 1, it shrinks.
+    level: foundations
+    needs: [functions, powers]
+    related: [separable-equations]
+    sources: [lippman-precalculus-investigation-functions, boelkins-active-calculus]
+    aliases: [exponential-functions, exponential-growth, exponential-decay]
+  - id: doubling-time
+    title: Doubling time and half-life
+    summary: >-
+      Exponential growth always takes the same time to double, whatever the size. Exponential decay has
+      a half-life in the same way.
+    level: foundations
+    needs: [exponential-function]
+    sources: [lippman-precalculus-investigation-functions, chasnov-mathematical-biology]
+    aliases: [half-life]
+  - id: number-e
+    title: The number e
+    summary: >-
+      Grow by 100 per cent in one step, and you double. Split the growth into ever smaller steps, and
+      you approach e, about 2.718.
+    level: foundations
+    needs: [exponential-function]
+    sources: [boelkins-active-calculus, lebl-basic-analysis]
+    aliases: [eulers-number]
+  - id: logarithms
+    title: Logarithms
+    summary: >-
+      A logarithm asks for the exponent: which power of 10 gives 1000? It turns multiplying into adding.
+    level: foundations
+    needs: [exponential-function, inverse-functions]
+    sources: [lippman-precalculus-investigation-functions, boelkins-active-calculus]
+    aliases: [logarithm, natural-logarithm]
+  - id: logarithmic-scales
+    title: Logarithmic scales
+    summary: >-
+      On a logarithmic scale, each step multiplies instead of adding. The tiny and the huge fit into one
+      picture, and exponential growth becomes straight.
+    level: foundations
+    needs: [logarithms, scientific-notation]
+    sources: [lippman-precalculus-investigation-functions]
+    aliases: [log-plots, log-log-plots]
+
+lessons:
+  - id: rice-on-a-chessboard
+    title: Rice on a chessboard
+    short: Rice on a chessboard
+    goal: Add up a list that keeps doubling, and see when an endless sum stays finite.
+    teaches: [sequences, sigma-notation, geometric-series]
+  - id: when-does-it-double
+    title: When does it double?
+    short: When does it double?
+    goal: Tell steady growth from runaway growth, and find doubling times and half-lives.
+    teaches: [exponential-function, doubling-time]
+  - id: growth-without-pauses
+    title: Growth without pauses
+    short: Growth without pauses
+    goal: Discover the number e by splitting growth into smaller and smaller steps.
+    teaches: [number-e]
+  - id: asking-for-the-exponent
+    title: Asking for the exponent
+    short: Asking for the exponent
+    goal: Undo powers with logarithms, and read scales on which each step multiplies.
+    teaches: [logarithms, logarithmic-scales]
+
+checkpoint:
+  id: growth-checkpoint
+  title: The pond is half full
+  short: Checkpoint
+  goal: Decide how something grows, and when it reaches a given size.

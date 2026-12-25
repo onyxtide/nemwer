@@ -1,0 +1,126 @@
+format: unit/1
+id: counting-further
+title: The art of counting
+question: How much order is hidden in every mess?
+summary: >-
+  Rules that build a sequence step by step, power series that do the counting, and patterns that no disorder
+  can avoid.
+
+animal:
+  model: lobster
+  name: Lobster
+  story: >-
+    In graph theory, a lobster is a tree that becomes a caterpillar when its end points are removed. In
+    1979 Bermond guessed that all lobsters can be numbered gracefully. In 2026 a survey of over 4,000
+    papers still says unknown.
+  source: gallian-graph-labeling
+  where: >-
+    29th edition (6 November 2026), section 2.1, pages 11 and 12 (Bermond's conjecture), and table 4 on
+    page 81 (still unknown). The caterpillar is explained on page 9, the word graceful on page 5, the
+    number of papers on page 1
+  link: https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS6/pdf
+
+concepts:
+  - id: recurrence-relations
+    title: Recurrences
+    summary: >-
+      A recurrence gives each number from earlier ones, as for Fibonacci's rabbits. If it is linear with
+      constant factors, powers solve it.
+    level: core
+    needs: [mathematical-induction, quadratic-equations]
+    related: [dynamic-programming]
+    sources: [levin-discrete-mathematics-3e, keller-applied-combinatorics, grinberg-algebraic-combinatorics]
+    aliases: [recursion]
+  - id: latin-squares
+    title: Latin squares
+    summary: >-
+      In a Latin square, each sign stands once in every row and every column, as in a sudoku. Such
+      squares help to plan fair experiments.
+    level: core
+    needs: [permutations, modular-arithmetic]
+    sources: [davis-latin-squares-transversals]
+    aliases: [sudoku]
+  - id: generating-functions
+    title: Generating functions
+    summary: >-
+      Hang the numbers of a sequence on the powers of x, and one function holds them all. Multiplying
+      such functions counts combinations.
+    level: advanced
+    needs: [recurrence-relations, power-series, combinations]
+    sources: [levin-discrete-mathematics-3e, keller-applied-combinatorics, grinberg-algebraic-combinatorics]
+    aliases: [generating-function]
+  - id: catalan-numbers
+    title: Catalan numbers
+    summary: >-
+      The numbers 1, 2, 5, 14, 42 count the ways to pair brackets, to cut a polygon into triangles, and
+      much more.
+    level: advanced
+    needs: [generating-functions, trees]
+    sources: [grinberg-algebraic-combinatorics]
+  - id: integer-partitions
+    title: Partitions of a number
+    summary: >-
+      In how many ways can a number be split into a sum, whatever the order? The answers grow fast and
+      hide patterns that Ramanujan found.
+    level: advanced
+    needs: [generating-functions]
+    sources: [keller-applied-combinatorics, grinberg-algebraic-combinatorics, moser-introduction-theory-numbers]
+    aliases: [young-diagrams]
+  - id: ramsey-theory
+    title: Ramsey theory
+    summary: >-
+      Complete disorder is impossible. Among any six people, three all know each other, or three are all
+      strangers to each other.
+    level: advanced
+    needs: [graph-colouring, pigeonhole-principle]
+    sources: [keller-applied-combinatorics]
+  - id: probabilistic-method
+    title: Proof by chance
+    summary: >-
+      To show that something exists, pick at random, and show that the chance of success isn't zero.
+      Paul Erdős made this idea famous.
+    level: advanced
+    needs: [ramsey-theory, expected-value]
+    sources: [keller-applied-combinatorics]
+  - id: graceful-labelling
+    title: Graceful trees
+    summary: >-
+      Can the n dots of every tree be numbered from 1 to n so that no two lines have the same
+      difference? Nobody knows.
+    level: expert
+    needs: [trees, permutations]
+    sources: [antony-graceful-coloring-hard]
+    aliases: [graceful-tree-conjecture]
+
+lessons:
+  - id: each-one-from-the-last
+    title: Each one from the last
+    short: Each one from the last
+    goal: Turn a rule for the next step into a formula for every step.
+    teaches: [recurrence-relations]
+  - id: once-in-every-row
+    title: Once in every row
+    short: Once in every row
+    goal: Fill squares so that nothing repeats, and see what they are good for.
+    teaches: [latin-squares]
+  - id: a-washing-line-for-numbers
+    title: A washing line for numbers
+    short: A washing line for numbers
+    goal: Let power series do the counting.
+    teaches: [generating-functions, catalan-numbers, integer-partitions]
+  - id: disorder-is-impossible
+    title: Disorder is impossible
+    short: Disorder is impossible
+    goal: Find order that has to be there, and let chance prove that something exists.
+    teaches: [ramsey-theory, probabilistic-method]
+  - id: numbering-a-tree-gracefully
+    title: Numbering a tree gracefully
+    short: Numbering a tree gracefully
+    goal: Try out an open problem that fits on a sheet of paper.
+    teaches: [graceful-labelling]
+
+checkpoint:
+  id: counting-further-checkpoint
+  title: Patterns you can't avoid
+  short: Checkpoint
+  goal: Count, build and prove in problems that you haven't met before.

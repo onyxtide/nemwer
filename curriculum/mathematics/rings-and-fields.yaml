@@ -1,0 +1,118 @@
+format: unit/1
+id: rings-and-fields
+title: Rings and fields
+question: Why is there no formula for every equation?
+summary: >-
+  Number systems of many kinds, even one with only two numbers. Symmetry shows why equations of degree five
+  resist every formula made of roots.
+
+animal:
+  model: tuna
+  name: Tuna
+  story: >-
+    At Bletchley Park a German cipher was named after a fish: Tunny, or tuna. It added a secret key using
+    only zero and one. There one plus one is zero, so adding the key twice brings the message back.
+  source: tutte-fish-and-i
+  where: >-
+    Page 1 (the fish names, zero and one), page 3, section 2 (additive ciphers) and page 5 (Tunny adds mod
+    2)
+  link: https://uwaterloo.ca/combinatorics-and-optimization/sites/default/files/uploads/documents/corr98-39.pdf
+
+concepts:
+  - id: rings
+    title: Rings
+    summary: >-
+      In a ring you can add, subtract and multiply, as with whole numbers or polynomials. Dividing may
+      be impossible.
+    level: advanced
+    needs: [group, polynomials]
+    sources: [grinberg-rings-and-fields, janssen-rings-with-inquiry, ernst-inquiry-based-approach-abstract-algebra]
+    aliases: [ring, integral-domains]
+  - id: ideals
+    title: Ideals
+    summary: >-
+      An ideal swallows products, like the multiples of 6: multiply a member by anything, and you stay
+      inside. Setting ideals to zero makes new rings.
+    level: advanced
+    needs: [rings, quotient-groups]
+    sources: [grinberg-rings-and-fields, janssen-rings-with-inquiry, ernst-inquiry-based-approach-abstract-algebra]
+    aliases: [quotient-rings, prime-ideals]
+  - id: unique-factorisation
+    title: When factoring is unique
+    summary: >-
+      Whole numbers split into primes in only one way, apart from order and sign. In some other rings, a
+      number can split in two ways.
+    level: advanced
+    needs: [ideals, prime-factorisation, euclidean-algorithm]
+    sources: [grinberg-rings-and-fields, janssen-rings-with-inquiry]
+    aliases: [euclidean-domains, principal-ideal-domains]
+  - id: field-extensions
+    title: Adding a missing number
+    summary: >-
+      Add a missing root to a number system, and calculate on. Counting dimensions then shows that ruler
+      and compass can't double a cube.
+    level: advanced
+    needs: [ideals, vector-space]
+    sources: [grinberg-rings-and-fields]
+    aliases: [algebraic-numbers, impossible-constructions]
+  - id: finite-fields
+    title: Fields with few numbers
+    summary: >-
+      In a field you can divide by everything but zero. One with exactly q members exists only when q is
+      a power of a prime.
+    level: advanced
+    needs: [field-extensions]
+    related: [error-correcting-codes]
+    sources: [grinberg-rings-and-fields]
+    aliases: [finite-field, galois-fields]
+  - id: galois-theory
+    title: Galois theory
+    summary: >-
+      The symmetries of an equation shuffle its roots. A formula built from roots exists exactly when
+      their group is of a kind called solvable.
+    level: advanced
+    needs: [field-extensions, simple-groups]
+    sources: [morris-introduction-arithmetic-groups]
+    aliases: [quintic-equation]
+  - id: modules
+    title: Modules
+    summary: >-
+      A module is like a vector space whose scalars come from a ring. Since you can't always divide, it
+      may have no basis.
+    level: advanced
+    needs: [ideals, vector-space]
+    sources: [grinberg-rings-and-fields]
+    aliases: [module]
+
+lessons:
+  - id: numbers-of-another-kind
+    title: Numbers of another kind
+    short: Numbers of another kind
+    goal: Calculate in new number systems, and set whole parts of them to zero.
+    teaches: [rings, ideals]
+  - id: when-factoring-goes-wrong
+    title: When factoring goes wrong
+    short: When factoring goes wrong
+    goal: Meet numbers that split into primes in two different ways.
+    teaches: [unique-factorisation]
+  - id: a-puzzle-from-ancient-greece
+    title: A puzzle from ancient Greece
+    short: A puzzle from ancient Greece
+    goal: Enlarge a field by a root, build fields with few numbers, and settle an old puzzle.
+    teaches: [field-extensions, finite-fields]
+  - id: no-formula-for-degree-five
+    title: The equation without a formula
+    short: No formula for degree five
+    goal: See how the symmetry of its roots decides whether an equation can be solved.
+    teaches: [galois-theory]
+  - id: when-you-cant-divide
+    title: When you can't divide
+    short: When you can't divide
+    goal: Rebuild linear algebra without division, and see what goes missing.
+    teaches: [modules]
+
+checkpoint:
+  id: rings-and-fields-checkpoint
+  title: Zero, one and beyond
+  short: Checkpoint
+  goal: Calculate in rings and fields, and use them to show what can't be done.

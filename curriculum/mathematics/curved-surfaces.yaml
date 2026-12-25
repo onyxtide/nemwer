@@ -1,0 +1,102 @@
+format: unit/1
+id: curved-surfaces
+title: Curved surfaces
+question: How can you tell that the Earth is round without leaving it?
+summary: >-
+  Curvature, shortest paths, and a theorem that links curvature to the number of holes. Even flat creatures
+  could find out that their world is curved.
+
+animal:
+  model: polar-bear
+  name: Polar bear
+  story: >-
+    In a classic puzzle you walk south, west and north, ten kilometres each, and are back at camp: what
+    colour is the bear? White, at the North Pole. But a flat Earth with a pole would allow that walk too.
+  source: ruiz-zepeda-bear-hunter-problem
+  where: >-
+    "The Problem" (third formulation), "The Classical Solution", and "Some general consequences of the
+    proof" for the flat plane
+  link: https://www.redalyc.org/journal/4576/457645340004/html/
+
+concepts:
+  - id: curvature
+    title: How a curve bends
+    summary: >-
+      At each point of a smooth curve, one circle fits best. The curvature is one over its radius, and
+      zero where the curve is straight.
+    level: core
+    needs: [arc-length, second-derivative]
+    sources: [petrunin-differential-geometry, boelkins-active-calculus, shimamoto-multivariable-calculus]
+    aliases: [osculating-circle]
+  - id: gaussian-curvature
+    title: How a surface bends
+    summary: >-
+      Multiply the largest and the smallest bend at a point, with their signs. Gauss showed that
+      measuring inside the surface is enough to find this.
+    level: advanced
+    needs: [curvature, hessian]
+    sources: [petrunin-differential-geometry, hitchman-geometry-introduction-cosmic-topology]
+    aliases: [theorema-egregium, principal-curvatures]
+  - id: geodesics
+    title: Straightest paths
+    summary: >-
+      A geodesic is as straight as its surface allows. On a smooth surface, a shortest path between two
+      points is one, like a taut string.
+    level: advanced
+    needs: [curvature, calculus-of-variations, spherical-geometry]
+    sources: [petrunin-differential-geometry]
+    aliases: [geodesic]
+  - id: parallel-transport
+    title: Carrying an arrow around
+    summary: >-
+      Carry an arrow around a loop without turning it. On a curved surface, it usually comes back
+      pointing another way.
+    level: advanced
+    needs: [geodesics, gaussian-curvature]
+    sources: [petrunin-differential-geometry, bradlyn-berry-phases-topology]
+    aliases: [holonomy]
+  - id: gauss-bonnet-theorem
+    title: Curvature and holes
+    summary: >-
+      Add up the curvature over a whole closed surface. The result is always two pi times its Euler
+      number, however the surface is dented.
+    level: advanced
+    needs: [parallel-transport, surface-integrals, euler-characteristic]
+    sources: [petrunin-differential-geometry]
+  - id: minimal-surfaces
+    title: Surfaces of soap films
+    summary: >-
+      A soap film in a frame makes its area as small as it can nearby. At each point it bends equally in
+      two opposite ways.
+    level: advanced
+    needs: [gaussian-curvature, calculus-of-variations]
+    sources: [li-sharp-isoperimetric-minimal-surfaces]
+    aliases: [soap-films, mean-curvature]
+
+lessons:
+  - id: how-curved-is-it
+    title: How curved is an orange peel?
+    short: How curved is it?
+    goal: Measure how curves and surfaces bend, and why every flat map of the Earth distorts it.
+    teaches: [curvature, gaussian-curvature]
+  - id: straight-ahead-on-a-ball
+    title: Straight ahead on a ball
+    short: Straight ahead on a ball
+    goal: Walk straight on a curved surface, and notice that you have turned.
+    teaches: [geodesics, parallel-transport]
+  - id: curvature-counts-holes
+    title: Curvature counts holes
+    short: Curvature counts holes
+    goal: Link bending, which belongs to a point, with holes, which belong to the whole.
+    teaches: [gauss-bonnet-theorem]
+  - id: what-soap-films-know
+    title: What soap films know
+    short: What soap films know
+    goal: Find surfaces that save area, as soap films do by themselves.
+    teaches: [minimal-surfaces]
+
+checkpoint:
+  id: curved-surfaces-checkpoint
+  title: What colour was the bear?
+  short: Checkpoint
+  goal: Find out from measurements on a surface what shape it has.

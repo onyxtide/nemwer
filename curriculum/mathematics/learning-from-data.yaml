@@ -1,0 +1,121 @@
+format: unit/1
+id: learning-from-data
+title: Learning from data
+question: When does one thing really cause another?
+summary: >-
+  Lines and curves that fit data, the trap of fitting too well, and what it takes to get from moving
+  together to causing.
+
+animal:
+  model: white-stork
+  name: White stork
+  story: >-
+    In 2000 Robert Matthews compared 17 European countries. Where more white storks nested, more babies
+    tended to be born. Storks still bring no babies: a hidden third factor, perhaps the size of the
+    country, probably raises both numbers.
+  source: matthews-storks-deliver-babies
+  where: Pages 37 and 38, sections "Testing the stork-birth relationship" and "Analysis", with table 1
+  link: https://gwern.net/doc/statistics/causality/2000-matthews.pdf
+
+concepts:
+  - id: linear-regression
+    title: Linear regression
+    summary: >-
+      A regression line predicts one amount from others with the smallest squared errors. It tells what
+      goes together, not what causes what.
+    level: core
+    needs: [correlation, least-squares, confidence-intervals]
+    sources: [openintro-statistics, openintro-modern-statistics, lu-rigorous-introduction-linear-models]
+    aliases: [regression, residuals]
+  - id: confounding
+    title: Hidden third factors
+    summary: >-
+      A third factor can make two things move together, or even turn a trend around inside each group.
+      Comparing like with like can reveal it.
+    level: core
+    needs: [linear-regression, randomised-experiments]
+    sources: [navarro-learning-statistics-r, pearl-causal-inference-statistics]
+    aliases: [simpsons-paradox]
+  - id: logistic-regression
+    title: Predicting yes or no
+    summary: >-
+      For outcomes that are yes or no, an S-shaped curve turns a weighted sum into a probability. Each
+      weight changes the logarithm of the odds.
+    level: core
+    needs: [linear-regression, maximum-likelihood]
+    sources: [openintro-statistics, openintro-modern-statistics, lu-rigorous-introduction-linear-models]
+    aliases: [odds-ratio]
+  - id: overfitting
+    title: Overfitting
+    summary: >-
+      A model with too much freedom learns the noise along with the pattern. Tests on data it has never
+      seen show how good it is.
+    level: core
+    needs: [linear-regression]
+    sources: [zhang-dive-into-deep-learning, arlot-cross-validation]
+    aliases: [cross-validation, regularisation, bias-variance-trade-off]
+  - id: survival-analysis
+    title: Time until an event
+    summary: >-
+      How long until something happens, if you stopped watching some cases before it did? These still
+      count for as long as they were seen.
+    level: core
+    needs: [exponential-distribution, conditional-probability, confidence-intervals]
+    sources: [kalbfleisch-fifty-years-cox-model]
+    aliases: [kaplan-meier-curve, hazard-rate]
+  - id: hierarchical-models
+    title: Borrowing strength
+    summary: >-
+      Groups with little data can borrow from the others. Their estimates are pulled towards the common
+      average, and most of all where data are few.
+    level: advanced
+    needs: [linear-regression, bayesian-inference]
+    sources: [zhang-bayescog-hierarchical-bayesian]
+    aliases: [mixed-models, shrinkage]
+  - id: causal-inference
+    title: Diagrams of cause
+    summary: >-
+      A diagram of what causes what shows which comparisons are fair. If the diagram is right, effects
+      can sometimes be found without an experiment.
+    level: advanced
+    needs: [confounding, conditional-probability, networks]
+    sources: [pearl-causal-inference-statistics]
+    aliases: [causal-diagrams]
+
+lessons:
+  - id: a-line-through-a-cloud
+    title: The best line through a cloud
+    short: A line through a cloud
+    goal: Predict numbers and chances from data, and read what a model says.
+    teaches: [linear-regression, logistic-regression]
+  - id: the-hidden-third
+    title: The hidden third
+    short: The hidden third
+    goal: Find out how a trend can turn around when the groups are looked at one by one.
+    teaches: [confounding]
+  - id: learning-the-noise
+    title: Learning the noise
+    short: Learning the noise
+    goal: See why the model that fits best may predict worst.
+    teaches: [overfitting]
+  - id: when-the-story-isnt-over
+    title: When the story isn't over
+    short: When the story isn't over
+    goal: Learn from cases whose end nobody has seen yet.
+    teaches: [survival-analysis]
+  - id: help-from-the-neighbours
+    title: Help from the neighbours
+    short: Help from the neighbours
+    goal: Estimate many small groups together, better than one by one.
+    teaches: [hierarchical-models]
+  - id: arrows-of-cause
+    title: Arrows of cause
+    short: Arrows of cause
+    goal: Draw what causes what, and find the fair comparison.
+    teaches: [causal-inference]
+
+checkpoint:
+  id: learning-from-data-checkpoint
+  title: Cause or coincidence?
+  short: Checkpoint
+  goal: Tell prediction from cause, and say which data would settle it.

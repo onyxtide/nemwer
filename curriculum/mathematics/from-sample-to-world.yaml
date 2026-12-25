@@ -1,0 +1,104 @@
+format: unit/1
+id: from-sample-to-world
+title: From a sample to the world
+question: How do you count fish that you can't see?
+summary: >-
+  What a sample says about everything it was taken from, how sure you can be, and which explanation fits the
+  data best.
+
+animal:
+  model: plaice
+  name: Plaice
+  story: >-
+    In 1895 some 80,000 plaice were moved into part of a Danish fjord, about every seventh marked in a
+    fin. Later, every fifth one caught was marked. Very strange, wrote Johannes Petersen, but proof that
+    no others lived there.
+  source: petersen-immigration-young-plaice
+  where: >-
+    Page 4, "Analytical Index" (page 10 of the PDF file), and pages 12 and 13 (pages 18 and 19 of the PDF
+    file)
+  link: https://archive.org/details/reportofdanishbi06dans
+
+concepts:
+  - id: standard-error
+    title: The standard error
+    summary: >-
+      Another sample would give another average. The standard error says how much such averages vary. It
+      shrinks with the square root of the sample size.
+    level: core
+    needs: [sampling, variance]
+    sources: [openintro-statistics, lane-online-statistics-education]
+    aliases: [sampling-distribution]
+  - id: confidence-intervals
+    title: Confidence intervals
+    summary: >-
+      A method with 95 per cent confidence gives intervals that hold the true value in about 95 of 100
+      studies. It doesn't say which studies.
+    level: core
+    needs: [standard-error, central-limit-theorem]
+    sources: [openintro-statistics, openintro-modern-statistics, lane-online-statistics-education]
+    aliases: [confidence-interval, margin-of-error]
+  - id: bootstrap
+    title: The bootstrap
+    summary: >-
+      Draw new samples from your own sample, putting each value back, and watch how much the result
+      varies. This estimates its error without a formula.
+    level: core
+    needs: [confidence-intervals]
+    sources: [openintro-modern-statistics]
+    aliases: [resampling]
+  - id: maximum-likelihood
+    title: Maximum likelihood
+    summary: >-
+      Choose the value under which the data you saw would be most probable. That isn't the same as the
+      most probable value.
+    level: core
+    needs: [binomial-distribution, probability-density, extrema, logarithms]
+    sources: [siegrist-random]
+    aliases: [likelihood]
+  - id: bayesian-inference
+    title: Bayesian inference
+    summary: >-
+      Say how probable each value was before, multiply by how well it explains the data, and rescale.
+      That is how probable each value is now.
+    level: core
+    needs: [bayes-theorem, maximum-likelihood]
+    sources: [siegrist-random, lu-rigorous-introduction-linear-models]
+    aliases: [prior-and-posterior, credible-intervals]
+  - id: fisher-information
+    title: How much data can tell
+    summary: >-
+      The sharper the peak of the likelihood, the more the data tell. Under mild conditions, this sets a
+      limit that no unbiased estimate can beat.
+    level: advanced
+    needs: [maximum-likelihood, second-derivative]
+    sources: [siegrist-random]
+    aliases: [cramer-rao-bound]
+
+lessons:
+  - id: another-sample-another-answer
+    title: Another sample, another answer
+    short: Another sample
+    goal: Say how sure an estimate is, and read an interval correctly.
+    teaches: [standard-error, confidence-intervals]
+  - id: pulled-up-by-your-bootstraps
+    title: Pulled up by your bootstraps
+    short: Pulled up by your bootstraps
+    goal: Measure uncertainty with nothing but your own sample and a computer.
+    teaches: [bootstrap]
+  - id: the-least-surprising-value
+    title: The least surprising value
+    short: The least surprising value
+    goal: Estimate an unknown number, and see how much the data can tell about it.
+    teaches: [maximum-likelihood, fisher-information]
+  - id: before-and-after-the-evidence
+    title: Before and after the evidence
+    short: Before and after evidence
+    goal: Combine what was known before with what has been seen.
+    teaches: [bayesian-inference]
+
+checkpoint:
+  id: from-sample-to-world-checkpoint
+  title: The fish in the lake
+  short: Checkpoint
+  goal: Estimate a total from marked fish, and say how sure you are.

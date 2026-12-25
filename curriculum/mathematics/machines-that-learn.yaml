@@ -1,0 +1,121 @@
+format: unit/1
+id: machines-that-learn
+title: Machines that learn
+question: What does a neural network learn when it learns?
+summary: >-
+  From a line between two kinds of points to networks with billions of weights. Every step they take is
+  known, but why they work so well is only partly understood.
+
+animal:
+  model: tench
+  name: Tench
+  story: >-
+    In 2019 Wieland Brendel and Matthias Bethge showed how their neural networks often recognised a tench:
+    by fingers on a greenish background. The photos typically showed the fish held up like a trophy, so
+    fingers were a good clue.
+  source: brendel-bag-of-local-features
+  where: Section 4.2 "Explaining decisions", page 5, with figure 3 on page 4
+  link: https://arxiv.org/pdf/1904.00760
+
+concepts:
+  - id: classification
+    title: Sorting into kinds
+    summary: >-
+      A classifier sorts things into kinds by their measurements. One of the simplest draws a straight
+      border, and asks on which side a point lies.
+    level: core
+    needs: [logistic-regression]
+    sources: [zhang-dive-into-deep-learning, mhaskar-approximation-theory-ml]
+    aliases: [decision-boundary, perceptron]
+  - id: neural-networks
+    title: Neural networks
+    summary: >-
+      A neural network passes numbers through layers. Each mixes them with weights and then bends the
+      result, so borders of almost any shape can form.
+    level: advanced
+    needs: [classification, matrix-multiplication]
+    sources: [zhang-dive-into-deep-learning, bartlett-deep-learning-statistical-viewpoint]
+    aliases: [neural-network, deep-learning]
+  - id: backpropagation
+    title: Backpropagation
+    summary: >-
+      The chain rule, worked from the output back to the input, tells in one sweep how each weight
+      affects the error.
+    level: advanced
+    needs: [neural-networks, gradient-descent]
+    sources: [zhang-dive-into-deep-learning]
+    aliases: [automatic-differentiation]
+  - id: universal-approximation
+    title: What a network can express
+    summary: >-
+      One hidden layer, if wide enough, can come as close as you like to any continuous function on a
+      bounded range. Training is another matter.
+    level: advanced
+    needs: [neural-networks]
+    sources: [mhaskar-approximation-theory-ml]
+  - id: kernel-methods
+    title: Kernels
+    summary: >-
+      Points that no straight border can separate may be separable in a higher space. A kernel lets you
+      calculate there without ever going.
+    level: advanced
+    needs: [classification]
+    related: [hilbert-space]
+    sources: [lu-rigorous-introduction-linear-models, mhaskar-approximation-theory-ml]
+    aliases: [support-vector-machines, gaussian-processes]
+  - id: attention-mechanism
+    title: Attention
+    summary: >-
+      Each word looks at others and takes in most from those that fit best. This step is at the heart of
+      most modern language models.
+    level: advanced
+    needs: [neural-networks]
+    sources: [zhang-dive-into-deep-learning, mhaskar-approximation-theory-ml]
+    aliases: [transformers, language-models, word-embeddings]
+  - id: generalisation-puzzle
+    title: The riddle of large networks
+    summary: >-
+      Networks with more weights than examples could learn every example by heart. Yet they often do
+      well on new ones, and why isn't fully understood.
+    level: expert
+    needs: [backpropagation, overfitting]
+    sources: [bartlett-deep-learning-statistical-viewpoint]
+    aliases: [double-descent]
+
+lessons:
+  - id: drawing-the-border
+    title: Drawing the border
+    short: Drawing the border
+    goal: Teach a machine to tell two kinds of things apart.
+    teaches: [classification]
+  - id: layers-that-bend
+    title: Layers that bend
+    short: Layers that bend
+    goal: Build a small network by hand, and see how much such a network can express.
+    teaches: [neural-networks, universal-approximation]
+  - id: the-blame-runs-backwards
+    title: The blame runs backwards
+    short: The blame runs backwards
+    goal: Find out how each weight gets its share of an error.
+    teaches: [backpropagation]
+  - id: seen-from-a-higher-space
+    title: Seen from a higher space
+    short: Seen from a higher space
+    goal: Separate what looks tangled by a change of view.
+    teaches: [kernel-methods]
+  - id: which-words-belong-together
+    title: Which words belong together?
+    short: Which words belong together?
+    goal: Follow a sentence through the heart of a language model.
+    teaches: [attention-mechanism]
+  - id: why-does-it-work-so-well
+    title: Why does it work so well?
+    short: Why does it work so well?
+    goal: Look at an open question, and at the answers proposed so far.
+    teaches: [generalisation-puzzle]
+
+checkpoint:
+  id: machines-that-learn-checkpoint
+  title: What did it learn?
+  short: Checkpoint
+  goal: Explain what a network does, and spot what it learned by mistake.

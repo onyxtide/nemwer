@@ -1,0 +1,118 @@
+format: unit/1
+id: games
+title: Games and decisions
+question: What should you do when it depends on what others do?
+summary: >-
+  In a game, your best move depends on the moves of others. That holds for cards, for animals that compete,
+  and for elections.
+
+animal:
+  model: dove
+  name: Dove
+  story: >-
+    Yield or fight? It depends on what the others do. John Maynard Smith and George Price made this a game
+    of hawks and doves, but Price had religious objections to the word dove, so their 1973 paper says
+    mouse.
+  source: frank-george-price-contributions
+  where: >-
+    Pages 381 and 382, section "Game Theory and Evolutionarily Stable Strategies (ESS)", above all its
+    last paragraph
+  link: https://stevefrank.org/reprints-pdf/95JTB-Price.pdf
+
+concepts:
+  - id: zero-sum-games
+    title: What one wins, the other loses
+    summary: >-
+      In a zero-sum game, one side wins what the other loses. A careful player picks the move whose
+      worst case is best.
+    level: core
+    needs: [expected-value]
+    related: [optimisation-duality]
+    sources: [nordstrom-introduction-game-theory]
+    aliases: [payoff-matrix, minimax]
+  - id: mixed-strategies
+    title: Choosing at random
+    summary: >-
+      Sometimes the best plan is to let chance choose, with the right odds, as in rock, paper, scissors.
+      Every finite zero-sum game has one.
+    level: core
+    needs: [zero-sum-games, simultaneous-equations]
+    sources: [nordstrom-introduction-game-theory]
+    aliases: [minimax-theorem]
+  - id: nash-equilibrium
+    title: Nash equilibrium
+    summary: >-
+      In a Nash equilibrium, nobody gains by being the only one to change plans. Every finite game has
+      one, if random choices are allowed.
+    level: core
+    needs: [mixed-strategies]
+    sources: [nordstrom-introduction-game-theory]
+  - id: prisoners-dilemma
+    title: The prisoner's dilemma
+    summary: >-
+      Whatever the other does, each player does better by letting the other down. So both end up worse
+      off than if both had kept faith.
+    level: core
+    needs: [nash-equilibrium]
+    sources: [nordstrom-introduction-game-theory]
+    aliases: [repeated-games, tit-for-tat]
+  - id: evolutionary-games
+    title: Games without thinking
+    summary: >-
+      Here nobody has to think: behaviours that do well become more common. A mixture is stable when
+      rare newcomers can't do better.
+    level: core
+    needs: [nash-equilibrium, differential-equation]
+    sources: [izquierdo-agent-based-evolutionary-game-dynamics]
+    aliases: [hawk-dove-game, evolutionarily-stable-strategy, replicator-equation]
+  - id: combinatorial-games
+    title: Nim and its relatives
+    summary: >-
+      In games like Nim, without luck, secrets or draws, one side can always force a win. Binary numbers
+      tell which side.
+    level: core
+    needs: [number-bases, mathematical-induction]
+    sources: [beideman-sprague-grundy-games]
+    aliases: [nim]
+  - id: voting-paradoxes
+    title: Paradoxes of voting
+    summary: >-
+      Majorities can prefer A to B, B to C and C to A. With three or more options, no ranking satisfies
+      every fair demand.
+    level: core
+    needs: [quantifiers]
+    sources: [lippman-math-in-society]
+    aliases: [arrows-theorem, condorcet-paradox]
+
+lessons:
+  - id: win-or-lose
+    title: What one wins, the other loses
+    short: Win or lose
+    goal: Read a table of payoffs, and find out when random play is best.
+    teaches: [zero-sum-games, mixed-strategies]
+  - id: nobody-moves-first
+    title: Nobody wants to move first
+    short: Nobody wants to move first
+    goal: Find plans that hold each other in place, even when everybody loses by them.
+    teaches: [nash-equilibrium, prisoners-dilemma]
+  - id: hawks-and-doves
+    title: Hawks and doves
+    short: Hawks and doves
+    goal: Let behaviours compete without anybody thinking.
+    teaches: [evolutionary-games]
+  - id: who-takes-the-last-match
+    title: Who takes the last match?
+    short: Who takes the last match?
+    goal: Win at Nim with the help of binary numbers.
+    teaches: [combinatorial-games]
+  - id: when-votes-go-in-a-circle
+    title: When votes go in a circle
+    short: When votes go in a circle
+    goal: See why a fair vote is harder than it looks.
+    teaches: [voting-paradoxes]
+
+checkpoint:
+  id: games-checkpoint
+  title: Your move
+  short: Checkpoint
+  goal: Find out what kind of game is being played, and what follows.

@@ -1,0 +1,122 @@
+format: unit/1
+id: chance-in-numbers
+title: Chance in numbers
+question: Why does the same curve appear everywhere?
+summary: >-
+  Numbers that depend on chance, the patterns they follow, and why the sum of many of them ends up under the
+  bell curve.
+
+animal:
+  model: crested-macaque
+  name: Crested macaque
+  story: >-
+    A familiar idea says that endless monkeys, with endless time at typewriters, would write all of
+    Shakespeare. In 2002 six Sulawesi crested macaques at Paignton Zoo typed on a computer. They filled
+    five pages, mostly with the letter S.
+  source: elmo-notes-complete-works-shakespeare
+  where: Cover, pages 4 to 8 (the typed text) and page 14, "About the project"
+  link: https://archive.org/details/NotesTowardsTheCompleteWorksOfShakespeare
+
+concepts:
+  - id: random-variables
+    title: Random variables
+    summary: >-
+      A random variable gives each outcome a number. Its distribution says how likely each value or
+      range of values is.
+    level: core
+    needs: [expected-value, functions]
+    sources: [pfeiffer-applied-probability, siegrist-random, keller-applied-combinatorics]
+    aliases: [random-variable, probability-distribution]
+  - id: variance
+    title: Variance
+    summary: >-
+      The variance is the expected squared distance from the expected value. For independent variables,
+      variances add up, while standard deviations don't.
+    level: core
+    needs: [random-variables, standard-deviation]
+    sources: [pfeiffer-applied-probability, siegrist-random]
+  - id: binomial-distribution
+    title: The binomial distribution
+    summary: >-
+      How many successes come from n independent tries with the same chance? The binomial distribution
+      gives the probability of each number.
+    level: core
+    needs: [variance, combinations, independent-events]
+    sources: [openintro-statistics, siegrist-random, lane-online-statistics-education]
+    aliases: [bernoulli-trials]
+  - id: poisson-distribution
+    title: The Poisson distribution
+    summary: >-
+      When events happen independently at a steady rate, the number in a given time follows the Poisson
+      distribution. Its variance equals its mean.
+    level: core
+    needs: [binomial-distribution, number-e, limits]
+    sources: [siegrist-random, dunn-process-improvement-using-data]
+  - id: probability-density
+    title: Probability density
+    summary: >-
+      Where any value in a range is possible, a single one has probability zero. Areas under the density
+      curve give the probabilities of ranges.
+    level: core
+    needs: [random-variables, histograms, fundamental-theorem-of-calculus]
+    sources: [pfeiffer-applied-probability, siegrist-random]
+    aliases: [continuous-distributions, cumulative-distribution]
+  - id: exponential-distribution
+    title: Waiting without memory
+    summary: >-
+      When events come independently at a steady rate, the waiting time is exponential. However long you
+      have waited, the expected wait stays the same.
+    level: core
+    needs: [probability-density, improper-integrals]
+    sources: [siegrist-random]
+    aliases: [memorylessness]
+  - id: joint-distribution
+    title: Two random amounts together
+    summary: >-
+      A joint distribution gives the probabilities of pairs of values. The covariance tells whether the
+      two amounts tend to rise and fall together.
+    level: core
+    needs: [random-variables, conditional-probability, correlation]
+    sources: [pfeiffer-applied-probability, siegrist-random]
+    aliases: [covariance, marginal-distribution]
+  - id: central-limit-theorem
+    title: The central limit theorem
+    summary: >-
+      Add up many independent random amounts of the same kind and with finite variance. The sum nearly
+      follows a bell curve, whatever their own shape.
+    level: core
+    needs: [variance, probability-density, normal-distribution]
+    sources: [openintro-statistics, pfeiffer-applied-probability, siegrist-random]
+
+lessons:
+  - id: when-chance-becomes-a-number
+    title: When chance becomes a number
+    short: When chance becomes a number
+    goal: Describe a random number by its distribution, its centre and its spread.
+    teaches: [random-variables, variance]
+  - id: how-many-times
+    title: How many times will it happen?
+    short: How many times?
+    goal: Choose a model for counts, from coin tosses to rare events.
+    teaches: [binomial-distribution, poisson-distribution]
+  - id: how-long-until-the-next
+    title: How long until the next one?
+    short: How long until the next one?
+    goal: Find probabilities for times and lengths, and meet waiting that has no memory.
+    teaches: [probability-density, exponential-distribution]
+  - id: two-at-a-time
+    title: Two at a time
+    short: Two at a time
+    goal: Describe two random numbers that may depend on each other.
+    teaches: [joint-distribution]
+  - id: why-the-bell-appears
+    title: Why the bell appears
+    short: Why the bell appears
+    goal: Add up random numbers until the bell curve shows itself.
+    teaches: [central-limit-theorem]
+
+checkpoint:
+  id: chance-in-numbers-checkpoint
+  title: Random typing
+  short: Checkpoint
+  goal: Pick the right distribution for a story, and calculate with it.
