@@ -74,6 +74,18 @@ test('home hero text and buttons stay uncovered and mobile sun sits below source
   }
 });
 
+test('the home page promises the lessons that are there', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const { subjects } = (await (await page.request.get('/data/shelf.json')).json()) as { subjects: { title: string; ready: number }[] };
+  const begun = subjects.filter((one) => one.ready);
+  const lessons = begun.reduce((sum, one) => sum + one.ready, 0);
+  await expect(page.locator('.home-intro .lead')).toContainText(`The first ${lessons} are ready.`);
+  await expect(page.locator('.home-subject')).toHaveCount(subjects.length);
+  for (const one of begun) await expect(page.locator('.home-subject', { hasText: one.title })).toContainText(`${one.ready} lesson`);
+  await expect(page.locator('.home-subject.later')).toHaveCount(subjects.length - begun.length);
+  await expect(page.getByText(`of ${subjects.length} subjects have lessons so far. The others are being written.`)).toBeVisible();
+});
+
 test('home page interactive demos work end to end', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Real knowledge, free for everyone');
@@ -233,6 +245,8 @@ test('3D box viewer loads cleanly under the page security policy', async ({ page
   await expect(page.locator('model-viewer')).toBeVisible();
   // the figure stands exactly where its picture was, and nothing on the page jumps
   expect(await page.locator('model-viewer').boundingBox()).toEqual(picture);
+  const [hint, buttons] = await Promise.all([page.getByText('Drag it to turn it').boundingBox(), page.locator('.box-actions').boundingBox()]);
+  expect(hint!.y + hint!.height <= buttons!.y || buttons!.y + buttons!.height <= hint!.y, 'the buttons lie on the words under the figure').toBe(true);
   // the lid follows the button in 3D too
   const moment = () => page.locator('model-viewer').evaluate((one) => (one as HTMLElement & { currentTime: number }).currentTime);
   expect(await moment()).toBe(0);
