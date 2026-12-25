@@ -62,7 +62,7 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 | Lesson format, checks, build | **On `main`**, and in use. Since PR #43 every wrong answer needs a reply of its own, and the checks look after the variety of the exercises | [handoff/lesson-format.md](handoff/lesson-format.md), [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
 | Design of app and website | **On `main`.** Chosen by Mario and cleaned up in PR #35 (`--nw-white`, donation links, lesson-data screens). All 84 screens open in a browser | [handoff/design.md](handoff/design.md), and `design/screens/pages/index.html` in a browser |
-| Website | **Online at https://nemwer.com** since 25 December 2026, and every merge into `main` publishes it. Still hidden from search engines until Mario says yes | [handoff/website.md](handoff/website.md), code in [web/](web/) |
+| Website | **Online at https://nemwer.com** since 25 December 2026, and open to search engines. Every merge into `main` publishes it | [handoff/website.md](handoff/website.md), code in [web/](web/) |
 | Android app | Grows with the website, from the same code. `npm run app` builds its pages, and GitHub tests them. The shell around them is still missing | [One code base](handoff/website.md#one-code-base-for-the-website-and-the-app) |
 | Curriculum maps | **Five are on `main`:** genetics, cell biology, biology, quantum computing and quantum mechanics. Chemistry and mathematics are in their final format and come next | [The subjects](#the-subjects) |
 | Lessons | **The first whole unit is finished:** `first-look` in [quantum mechanics](lessons/quantum-mechanics/), four lessons and a checkpoint. Quantum computing has its first lesson, [two values are enough](lessons/quantum-computing/two-values-are-enough/) | [docs/subject-guide.md](docs/subject-guide.md) |
@@ -114,7 +114,7 @@ Leave working files in `handoff/<subject>/` out when a map merges, or delete the
 2. **Say whether the bull figure stays outside the open licence**, like the name and the logo. The agents assumed so.
 3. **Decide on a search for similar names and logos.** Nobody has made one. It would send the name to outside services, so it needs a yes.
 4. **Find a qualified person** for medicine and pharmacology lessons, and (when ready) choose a human accuracy reviewer for lessons using *Fundamentals of Biochemistry* (`person_check: true`).
-5. **Look at https://nemwer.com** and say yes before search engines may list it. [handoff/website.md](handoff/website.md#next-steps-in-order) says what is left before the launch.
+5. **Decide how to pay for downloads** of nemwer.com before many people come. [handoff/website.md](handoff/website.md#what-waits-for-mario) has the ways.
 6. **Protect `main`** in the [rules of the repository](https://github.com/onyxtide/nemwer/settings/rules): require "Maps, lessons and tools" and "Retracted papers and dead links" before a merge. Leave "Website build and tests" out, because it doesn't start for every pull request, and a required check that never starts blocks the merge. Twice a lesson was merged before its reviews, and `main` failed afterwards.
 
 ## What waits for others
@@ -131,7 +131,7 @@ When an answer comes, change the records that it affects (licence, who agreed to
 
 Mario has confirmed the first step. The others are what the review of 25 December 2026 suggests.
 
-1. **Launch the website.** It is online at nemwer.com since 25 December. What is left is one line that lets search engines in, once Mario says yes.
+1. **Done:** the website is launched at nemwer.com.
 2. **Chemistry (#13):** the 19 fixes, then a new reader for those parts.
 3. **Mathematics (#9):** replace the sources that don't teach their concept, then the first independent reader. A source should be a textbook, a course or a review. An empty entry is better than a wrong one, because the check still shows the gap.
 4. **Biochemistry (#18):** its 82 missing source records, then a reader.

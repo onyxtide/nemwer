@@ -86,6 +86,31 @@ test('the home page promises the lessons that are there', async ({ page }) => {
   await expect(page.getByText(`of ${subjects.length} subjects have lessons so far. The others are being written.`)).toBeVisible();
 });
 
+test('search engines get every page with something to learn or to read, or nothing at all', async ({ page }) => {
+  const hidden = (html: string) => html.includes('<meta name="robots" content="noindex" />');
+  const read = async (path: string) => (await page.request.get(path)).text();
+  // the pages that belong to one person, and a subject that has no lesson yet
+  const { subjects } = JSON.parse(await read('/data/shelf.json')) as { subjects: { id: string; ready: number }[] };
+  const plans = subjects.filter((one) => !one.ready).map((one) => `/subjects/${one.id}`);
+  for (const path of ['/today', '/review', '/profile', '/settings', ...plans]) expect(hidden(await read(path)), path).toBe(true);
+
+  const robots = await read('/robots.txt');
+  if (robots.includes('Disallow: /')) {
+    expect(hidden(await read('/'))).toBe(true);
+    return;
+  }
+  expect(robots).toContain('Sitemap: https://nemwer.com/sitemap.xml');
+  const listed = [...(await read('/sitemap.xml')).matchAll(/<loc>https:\/\/nemwer\.com(.*?)<\/loc>/g)].map(([, path]) => path!);
+  expect(listed).toEqual(expect.arrayContaining(['/', '/subjects', `/learn/${CAT}`]));
+  for (const path of listed) {
+    const answer = await page.request.get(path);
+    expect(answer.status(), path).toBe(200);
+    const html = await answer.text();
+    expect(hidden(html), path).toBe(false);
+    expect(html, path).toContain(`<link rel="canonical" href="https://nemwer.com${path}" />`);
+  }
+});
+
 test('home page interactive demos work end to end', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Real knowledge, free for everyone');
