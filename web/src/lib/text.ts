@@ -9,6 +9,13 @@ export const thousands = (n: number): string => String(n).replace(/\B(?=(\d{3})+
 export const plural = (n: number, one: string, many = `${one}s`): string => (n === 1 ? one : many);
 export const count = (n: number, one: string, many?: string): string => `${thousands(n)} ${plural(n, one, many)}`;
 
+/** How much of Nemwer is there, and nothing once every subject has lessons. */
+export function soFar(subjects: { ready: number }[]): string {
+  const ready = subjects.filter((one) => one.ready).length;
+  if (ready === subjects.length) return '';
+  return `${capital(small(ready))} of ${subjects.length} subjects ${ready === 1 ? 'has' : 'have'} lessons so far. The others are being written.`;
+}
+
 /** No space stands between a number and % or °, but one does before any other unit. */
 export const withUnit = (value: string, unit: string | undefined): string => (unit ? `${value}${/^[%°]/.test(unit) ? '' : '\u00a0'}${unit}` : value);
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { count, list, plain, small, withUnit } from '../../src/lib/text';
+import { count, list, plain, small, soFar, withUnit } from '../../src/lib/text';
 import type { Blocks } from '../../src/lib/content';
 
 describe('words', () => {
@@ -15,6 +15,13 @@ describe('words', () => {
     expect(count(3, 'idea')).toBe('3 ideas');
     expect(count(2, 'step', 'steps')).toBe('2 steps');
     expect(count(1234, 'day')).toBe('1,234 days');
+  });
+
+  it('says how many subjects have lessons', () => {
+    const subjects = (...ready: number[]) => ready.map((lessons) => ({ ready: lessons }));
+    expect(soFar(subjects(5, 0, 1))).toBe('Two of 3 subjects have lessons so far. The others are being written.');
+    expect(soFar(subjects(5, 0, 0))).toBe('One of 3 subjects has lessons so far. The others are being written.');
+    expect(soFar(subjects(5, 1, 1))).toBe('');
   });
 
   it('puts a unit behind a number, with a space where one belongs', () => {
