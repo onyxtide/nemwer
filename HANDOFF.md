@@ -65,7 +65,7 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 | Website | **On `main` (PRs #32, #34), not yet published.** Home, subjects, map, lesson player, review, profile, settings, sources, licences, privacy, support and 404 are built with `web/firebase.json`, contact email and donation links. `nemwer.com` is connected and shows the being-built page hidden from search engines. The fix of the home page is merged (PR #36), so publishing only waits for Mario's yes | [handoff/website.md](handoff/website.md), code in [web/](web/) |
 | Android app | Not started. The plan is to wrap the website's code with Capacitor | [handoff/website.md](handoff/website.md#next-steps-in-order) |
 | Curriculum maps | **Five are on `main`:** genetics, cell biology, biology, quantum computing and quantum mechanics. Chemistry and mathematics are in their final format and come next | [The subjects](#the-subjects) |
-| Lessons | Two are finished: [the cat in the box](lessons/quantum-mechanics/the-cat-in-the-box/) in quantum mechanics and [two values are enough](lessons/quantum-computing/two-values-are-enough/) in quantum computing | [docs/subject-guide.md](docs/subject-guide.md) |
+| Lessons | **The first whole unit is finished:** `first-look` in [quantum mechanics](lessons/quantum-mechanics/), four lessons and a checkpoint. Quantum computing has its first lesson, [two values are enough](lessons/quantum-computing/two-values-are-enough/) | [docs/subject-guide.md](docs/subject-guide.md) |
 | 3D animals | The cat is finished, the rabbit exists in stone, and there is a recipe for the rest. Most units have chosen their animal. Lessons don't have to wait for the figures | [design/3d/](design/3d/), [handoff/animals.md](handoff/animals.md) |
 
 ## The subjects
@@ -76,7 +76,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | Mathematics | Map in its final format. 439 of 463 concepts have a source, but some of those sources don't teach the concept | 65 | 463 | 292 | Replace the unsuitable sources, then first independent reader (66 parts) | [9](https://github.com/onyxtide/nemwer/pull/9) |
 | Physics | Map as a draft in plain text | 58 | 372 | 245 | Turn it into YAML | [8](https://github.com/onyxtide/nemwer/pull/8) |
-| Quantum mechanics | **Map merged.** One finished lesson | 33 | 184 | 154 | The other lessons of the unit `first-look`, starting with "Two ways that cancel out" | [14](https://github.com/onyxtide/nemwer/pull/14), merged |
+| Quantum mechanics | **Map merged.** The first unit has all its lessons | 33 | 184 | 154 | What Mario wants changed in `first-look`, then the unit `packets-of-light` | [14](https://github.com/onyxtide/nemwer/pull/14), merged |
 | Quantum computing | **Map merged.** One finished lesson | 25 | 138 | 129 | Lessons 2 to 4 of unit 1, from the plans on its page | [10](https://github.com/onyxtide/nemwer/pull/10), merged |
 | Astrophysics | Map as a draft in plain text | 44 | 306 | 156 | About 80 source records, then YAML | [19](https://github.com/onyxtide/nemwer/pull/19) |
 | Space science | Plan of the map, 188 source records | 56 |  |  | Write the map from the plan | [20](https://github.com/onyxtide/nemwer/pull/20) |
@@ -114,8 +114,9 @@ Leave working files in `handoff/<subject>/` out when a map merges, or delete the
 2. **Say whether the bull figure stays outside the open licence**, like the name and the logo. The agents assumed so.
 3. **Decide on a search for similar names and logos.** Nobody has made one. It would send the name to outside services, so it needs a yes.
 4. **Find a qualified person** for medicine and pharmacology lessons, and (when ready) choose a human accuracy reviewer for lessons using *Fundamentals of Biochemistry* (`person_check: true`).
-5. **Say yes to publishing the website,** hidden from search engines at first. [handoff/website.md](handoff/website.md#next-steps-in-order) says what is left before the launch.
-6. **Protect `main`** in the [rules of the repository](https://github.com/onyxtide/nemwer/settings/rules): require "Maps, lessons and tools" and "Retracted papers and dead links" before a merge. Leave "Website build and tests" out, because it doesn't start for every pull request, and a required check that never starts blocks the merge. Twice a lesson was merged before its reviews, and `main` failed afterwards.
+5. **Play the first whole unit,** `first-look` in quantum mechanics, and say what to change.
+6. **Say yes to publishing the website,** hidden from search engines at first. [handoff/website.md](handoff/website.md#next-steps-in-order) says what is left before the launch.
+7. **Protect `main`** in the [rules of the repository](https://github.com/onyxtide/nemwer/settings/rules): require "Maps, lessons and tools" and "Retracted papers and dead links" before a merge. Leave "Website build and tests" out, because it doesn't start for every pull request, and a required check that never starts blocks the merge. Twice a lesson was merged before its reviews, and `main` failed afterwards.
 
 ## What waits for others
 
@@ -129,9 +130,9 @@ When an answer comes, change the records that it affects (licence, who agreed to
 
 ## Next steps, in order
 
-This is the order that the review of 25 December 2026 suggests. Mario hasn't confirmed it yet.
+This is the order that the review of 25 December 2026 suggests. Mario confirmed the first step on the same day, and it is done: one whole unit, `first-look` in quantum mechanics. The others aren't confirmed yet.
 
-1. **Finish one whole unit:** `first-look` in quantum mechanics, so that Mario can play it and say what to change before other subjects follow. "Two ways that cancel out" comes first, because it explains the test that the cat lesson only shows.
+1. **Mario plays the unit `first-look`** and says what to change, before other subjects follow its example.
 2. **Chemistry (#13):** the 19 fixes, then a new reader for those parts.
 3. **Mathematics (#9):** replace the sources that don't teach their concept, then the first independent reader. A source should be a textbook, a course or a review. An empty entry is better than a wrong one, because the check still shows the gap.
 4. **Biochemistry (#18):** its 82 missing source records, then a reader.
