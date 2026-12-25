@@ -28,7 +28,7 @@ The times are for a computer with four cores and no graphics card. A picture of 
 | --- | --- | --- |
 | [`cat`](figures/cat.py) | 11 | |
 | [`rabbit`](figures/rabbit.py) | 10 | |
-| [`cat_in_box`](figures/cat_in_box.py), the scene of a lesson | It moves | `awake`, `asleep`, `closed` |
+| [`cat_in_box`](figures/cat_in_box.py), the scene of a lesson | It moves | `asleep`, `closed` |
 | [`cell`](figures/cell.py), an animal cell | They carry the names of what they show | |
 | [`bull`](figures/bull.py), the Nemwer bull | 12 | `front` and `sun`, for the goal of the day |
 

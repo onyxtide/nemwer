@@ -2,11 +2,10 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { alex, CAT } from './example.ts';
-import { expect, memory, test } from './nemwer.ts';
+import { expect, memory, onPhone, test } from './nemwer.ts';
 
 const require = createRequire(import.meta.url);
 const AXE_SOURCE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const onPhone = () => test.info().project.name === 'phone';
 
 async function checkAccessibility(page: import('@playwright/test').Page) {
   await page.addScriptTag({ content: AXE_SOURCE });
@@ -233,6 +232,13 @@ test('3D box viewer loads cleanly under the page security policy', async ({ page
   await expect(page.locator('model-viewer')).toBeVisible();
   // the figure stands exactly where its picture was, and nothing on the page jumps
   expect(await page.locator('model-viewer').boundingBox()).toEqual(picture);
+  // the lid follows the button in 3D too
+  const moment = () => page.locator('model-viewer').evaluate((one) => (one as HTMLElement & { currentTime: number }).currentTime);
+  expect(await moment()).toBe(0);
+  await page.getByRole('button', { name: 'Shut the box for an hour' }).click();
+  await expect.poll(moment, { timeout: 25_000 }).toBeCloseTo(2.1);
+  await page.getByRole('button', { name: 'Open the box' }).click();
+  await expect.poll(async () => ['0.0', '5.2'].includes((await moment()).toFixed(1)), { timeout: 25_000 }).toBe(true); // awake or asleep
   await page.getByRole('button', { name: 'Show the picture' }).click();
   await expect(page.getByRole('button', { name: 'Shut the box for an hour' })).toBeVisible();
   await expect(page.locator('model-viewer'), 'it is kept for the next time').toHaveCount(1);

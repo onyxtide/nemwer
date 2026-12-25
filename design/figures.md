@@ -41,7 +41,7 @@ All pictures in [`figures/`](figures/) have a transparent background and work on
 | `bull-side.webp` | The bull with its sun, for the profile |
 | `cat-raw.webp`, `cat-1-of-8.webp` to `cat-7-of-8.webp`, `cat-polished.webp` | The stages of Schrödinger's cat in a chapter of eight ideas, all in one frame, so that one can fade into the next |
 | `rabbit-5-of-10.webp`, `rabbit-polished.webp` | Fibonacci's rabbit |
-| `box-awake.webp`, `box-asleep.webp`, `box-closed.webp` | The cat in its box, for the lesson |
+| `box-awake.webp`, `box-asleep.webp`, `box-closed.webp` | The cat in its box, for the lesson. All three are seen from the place where the 3D figure starts, so that one can fade into the other |
 | `cell.webp` | An animal cell, cut open |
 
 **The sun of the day.** Lay `bull-front.webp` over `sun.webp`. When the bull is 640 wide and 860 high, the sun is 260 wide and stands 190 from the left. Its top edge is at 197 when nothing is done today and at 24 when the goal is reached. The bull hides whatever is still below its forehead. With a goal of three ideas, the two steps between are 111 and 71.

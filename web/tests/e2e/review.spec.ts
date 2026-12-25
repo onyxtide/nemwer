@@ -1,8 +1,7 @@
 import { alex, learner } from './example.ts';
-import { expect, memory, test } from './nemwer.ts';
+import { expect, memory, onPhone, test } from './nemwer.ts';
 
 const DAY = 86_400_000;
-const onPhone = () => test.info().project.name === 'phone';
 
 test('a round lifts the ideas that are sinking', async ({ page, open }) => {
   await open('/review', alex());

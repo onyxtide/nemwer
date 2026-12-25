@@ -16,7 +16,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 *Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts those that fit NonCommercial lessons only. All the papers listed are open.
 
 <!-- built by build.py: start -->
-1033 records and 9,849 papers, in 21 subjects.
+1037 records and 9,849 papers, in 21 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |

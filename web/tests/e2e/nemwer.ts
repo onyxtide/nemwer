@@ -42,5 +42,7 @@ export const test = base.extend<Tools>({
 });
 export { expect };
 
+export const onPhone = () => /phone/.test(test.info().project.name);
+
 /** What the browser remembers about the person who learns. */
 export const memory = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('nemwer')!).state);

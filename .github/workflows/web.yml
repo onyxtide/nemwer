@@ -56,7 +56,9 @@ jobs:
         run: npm --prefix web test
       - name: Build the website
         run: npm --prefix web run build
-      - name: Install Chromium for browser tests
-        run: npx --prefix web playwright install --with-deps chromium
+      - name: Install the browsers for the tests
+        run: npx --prefix web playwright install --with-deps chromium firefox webkit
       - name: Run browser and accessibility tests
+        env:
+          ALL_BROWSERS: 1
         run: npm --prefix web run e2e -- --trace off

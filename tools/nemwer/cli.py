@@ -364,7 +364,14 @@ def _online(repo: Repo, args: argparse.Namespace) -> int:
         print(f"Every source is there and none has been retracted.{unchecked}")
     else:
         print(f"{len(found)} to look at{unchecked}")
-    return 1 if any(problem.level == ERROR for problem in found) else 0
+    if any(problem.level == ERROR for problem in found):
+        return 1
+    if found.dois_checked < online.ENOUGH * found.dois_total:
+        raise Stop(
+            f"Only {found.dois_checked} of {found.dois_total} DOIs could be checked, which is too few to call the sources checked. "
+            "Try again later, or run the check on GitHub again."
+        )
+    return 0
 
 
 def _changed(repo: Repo, since: str) -> list[str]:
