@@ -1,0 +1,102 @@
+format: unit/1
+id: alleles-in-populations
+title: Alleles in a population
+question: Why do small populations lose their variety?
+summary: How to count alleles in a whole population, and how chance, newcomers and relatedness change their numbers.
+
+animal:
+  model: florida-panther
+  name: Florida panther
+  story: >-
+    In 1995, eight female pumas from Texas were released among the last Florida panthers, which
+    showed signs of inbreeding. The panthers then grew threefold in number, and their genetic
+    variety doubled.
+  source: johnson-florida-panther-restoration
+  where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/20929847/
+
+concepts:
+  - id: allele-frequency
+    title: Allele frequencies
+    summary: The frequency of an allele is its share among all copies of the gene in a population. When such shares change, the population evolves.
+    level: core
+    needs: [allele]
+    related: [biology/evolution]
+    aliases: [gene-pool]
+    sources: [nickle-online-open-genetics, kimball-biology, coop-population-genetics-notes]
+  - id: hardy-weinberg
+    title: The Hardy-Weinberg rule
+    summary: If parents pair at random and nothing else acts, the shares of the alleles determine those of the genotypes. Both then stay the same.
+    level: core
+    needs: [allele-frequency, punnett-square, mathematics/independent-events]
+    aliases: [hardy-weinberg-equilibrium]
+    sources: [nickle-online-open-genetics, kimball-biology, coop-population-genetics-notes]
+  - id: genetic-drift
+    title: Genetic drift
+    summary: By chance, some individuals leave more young than others, so alleles become rarer, spread or vanish. This works faster in small populations.
+    level: core
+    needs: [allele-frequency]
+    aliases: [founder-effect, bottleneck]
+    sources: [kimball-biology, coop-population-genetics-notes, nhgri-genetics-glossary]
+  - id: effective-population-size
+    title: Effective population size
+    summary: The effective size is that of an ideal population that loses variety as fast as the real one. Usually, it lies below the head count.
+    level: advanced
+    needs: [genetic-drift]
+    sources: [coop-population-genetics-notes]
+  - id: gene-flow
+    title: Gene flow
+    summary: Individuals that move and breed elsewhere bring their alleles along. That makes populations more alike, and can bring back variety that was lost.
+    level: core
+    needs: [allele-frequency]
+    aliases: [migration]
+    sources: [kimball-biology, coop-population-genetics-notes, nhgri-genetics-glossary]
+  - id: population-structure
+    title: Divided populations
+    summary: Populations that mix little drift apart. The measure FST tells how much of the genetic variety lies between them.
+    level: advanced
+    needs: [gene-flow, genetic-drift, hardy-weinberg]
+    aliases: [fst, wahlund-effect]
+    sources: [coop-population-genetics-notes, hohenlohe-population-genomics-wildlife]
+  - id: inbreeding
+    title: Inbreeding
+    summary: Young of related parents often get the same allele twice, from one shared ancestor. Harmful recessive alleles then show more often.
+    level: core
+    needs: [hardy-weinberg]
+    aliases: [inbreeding-depression, inbreeding-coefficient]
+    sources: [kimball-biology, coop-population-genetics-notes]
+  - id: genetic-rescue
+    title: Genetic rescue
+    summary: New arrivals can bring variety back to a small, inbred population, so that more of its young survive. The gain may fade with time.
+    level: advanced
+    needs: [inbreeding, gene-flow]
+    related: [biology/small-population-trap]
+    sources: [hohenlohe-population-genomics-wildlife]
+
+lessons:
+  - id: counting-alleles
+    title: Counting alleles
+    short: Counting alleles
+    goal: How to work out how many carriers there are, when only a few individuals show a trait.
+    teaches: [allele-frequency, hardy-weinberg]
+  - id: the-luck-of-the-draw
+    title: The luck of the draw
+    short: The luck of the draw
+    goal: How alleles can take over or vanish without any reason but chance.
+    teaches: [genetic-drift, effective-population-size]
+  - id: newcomers
+    title: Newcomers
+    short: Newcomers
+    goal: How a few travellers keep populations alike.
+    teaches: [gene-flow, population-structure]
+  - id: eight-pumas-from-texas
+    title: Eight pumas from Texas
+    short: Eight pumas from Texas
+    goal: Why relatives make risky parents, and how newcomers helped a small population.
+    teaches: [inbreeding, genetic-rescue]
+
+checkpoint:
+  id: alleles-in-populations-checkpoint
+  title: Keep the panthers going
+  short: Checkpoint
+  goal: Use counts of alleles to tell how a population is doing, and what could help.
