@@ -1,0 +1,91 @@
+format: unit/1
+id: cancer-genetics
+title: The genetics of cancer
+question: Why don't elephants get cancer far more often than we do?
+summary: How changes in a few genes let cells multiply, how tumours evolve, and which traces damage leaves in their DNA.
+
+animal:
+  model: elephant
+  name: African elephant
+  story: >-
+    An African elephant has far more cells than we do, giving cancer-causing mutations more
+    chances to arise. One possible defence is TP53, a gene that halts or kills damaged cells:
+    its genome carries one standard copy plus 19 retrogenes.
+  source: sulak-elephant-tp53-copies
+  where: Abstract and eLife digest
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5061548/
+
+concepts:
+  - id: oncogene
+    title: Oncogenes
+    summary: An oncogene pushes cells to divide or avoid dying. It arises when a normal gene changes or is amplified. One changed copy is usually enough.
+    level: advanced
+    needs: [loss-and-gain-of-function, cell-biology/cell-cycle]
+    related: [cell-biology/cancer-cell]
+    aliases: [proto-oncogene]
+    sources: [kimball-biology, nhgri-genetics-glossary]
+  - id: tumour-suppressor
+    title: Tumour suppressors
+    summary: These genes slow cell division, mend DNA or let damaged cells die. Their loss can help a cancer to start.
+    level: advanced
+    needs: [loss-and-gain-of-function, cell-biology/cell-cycle]
+    aliases: [tumor-suppressor, tp53]
+    sources: [kimball-biology, nhgri-genetics-glossary]
+  - id: two-hit-hypothesis
+    title: Two hits
+    summary: Often, both copies of a tumour suppressor must fail. People born with one broken copy need one hit fewer, and tend to get cancer earlier.
+    level: advanced
+    needs: [tumour-suppressor]
+    aliases: [knudson-hypothesis, retinoblastoma, loss-of-heterozygosity]
+    sources: [kimball-biology]
+  - id: driver-mutation
+    title: Drivers and passengers
+    summary: Of the many mutations in a tumour, only a few drive its growth. The rest came along by chance.
+    level: advanced
+    needs: [oncogene, tumour-suppressor]
+    aliases: [passenger-mutation]
+  - id: clonal-evolution
+    title: A tumour evolves
+    summary: A tumour evolves. Cells with a helpful mutation outgrow the others, and a treatment can select those that resist it.
+    level: advanced
+    needs: [driver-mutation, biology/natural-selection]
+  - id: genome-instability
+    title: Unstable genomes
+    summary: Many cancers lose the power to mend DNA, or to share out chromosomes properly, so further changes pile up faster.
+    level: advanced
+    needs: [dna-repair, aneuploidy, tumour-suppressor]
+    aliases: [chromosomal-instability]
+    sources: [kimball-biology]
+  - id: mutational-signature
+    title: Fingerprints of damage
+    summary: Causes of mutations leave their own patterns in the DNA. In tumours, such patterns can point to sunlight, tobacco smoke or failed repair.
+    level: advanced
+    needs: [dna-damage, driver-mutation]
+
+lessons:
+  - id: stuck-on-go
+    title: Stuck on go
+    short: Stuck on go
+    goal: How a useful gene turns into one that never stops.
+    teaches: [oncogene]
+  - id: two-brakes
+    title: Two brakes
+    short: Two brakes
+    goal: Why most cells need to lose both copies of a gene before they get out of control.
+    teaches: [tumour-suppressor, two-hit-hypothesis]
+  - id: a-tumour-evolves
+    title: A tumour evolves
+    short: A tumour evolves
+    goal: Why a tumour isn't one enemy but a changing crowd.
+    teaches: [driver-mutation, clonal-evolution]
+  - id: fingerprints-of-damage
+    title: Fingerprints of damage
+    short: Fingerprints of damage
+    goal: How the DNA of a tumour tells what once went wrong.
+    teaches: [genome-instability, mutational-signature]
+
+checkpoint:
+  id: cancer-genetics-checkpoint
+  title: Read a tumour
+  short: Checkpoint
+  goal: Find out from its DNA how a tumour arose and changed.

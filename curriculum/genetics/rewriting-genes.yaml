@@ -1,0 +1,97 @@
+format: unit/1
+id: rewriting-genes
+title: Rewriting genes
+question: Can we rewrite genes, and should we?
+summary: How genes are added, switched off and edited, what this can mend in people, and where the open questions lie.
+
+animal:
+  model: mosquito
+  name: Malaria mosquito
+  story: >-
+    In 2018, caged malaria mosquitoes received an engineered gene drive that copies itself and
+    leaves females with two copies sterile. Within 7 to 11 generations every mosquito carried
+    it, and both caged populations collapsed in the next generation.
+  source: kyrou-gene-drive-doublesex
+  where: Abstract and Results (Fig. 5)
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6871539/
+
+concepts:
+  - id: transgenic-organism
+    title: Genes from elsewhere
+    summary: A gene from one species can be built into another, which then makes its product. Engineered bacteria, for example, make precursors for human insulin.
+    level: advanced
+    needs: [recombinant-dna, enhancer]
+    aliases: [transgene, gmo]
+    sources: [nickle-online-open-genetics, kimball-biology]
+  - id: gene-knockout
+    title: Switching a gene off
+    summary: Switching off one gene in an animal, plant or cell shows what goes wrong without it. That hints at what the gene does.
+    level: advanced
+    needs: [loss-and-gain-of-function, transgenic-organism]
+    aliases: [knockout-mouse, reverse-genetics]
+    sources: [kimball-biology, nhgri-genetics-glossary]
+  - id: crispr-cas9
+    title: Gene scissors
+    summary: A guide RNA leads Cas9, a protein that cuts DNA, to a matching stretch. When the cell mends the cut, the gene can change.
+    level: advanced
+    needs: [crispr-immunity, end-joining, homologous-recombination]
+    aliases: [genome-editing, cas9]
+    sources: [nhgri-genetics-glossary, kimball-biology]
+  - id: base-editing
+    title: Changing single letters
+    summary: Base editors swap single DNA letters without cutting both strands. That avoids some unwanted changes, though not all.
+    level: advanced
+    needs: [crispr-cas9]
+  - id: gene-therapy
+    title: Gene therapy
+    summary: Gene therapy treats a disease by bringing a working gene into a person's cells, or by changing a gene there. Often, a virus carries it.
+    level: advanced
+    needs: [transgenic-organism, crispr-cas9]
+    sources: [bulcha-viral-vectors-gene-therapy, nhgri-genetics-glossary]
+  - id: germline-editing
+    title: Edits that are passed on
+    summary: Changes in eggs, sperm or early embryos would pass on to later generations. Many countries forbid this in people, and the debate goes on.
+    level: advanced
+    needs: [crispr-cas9]
+    aliases: [heritable-genome-editing]
+    sources: [nhgri-genetics-glossary]
+  - id: gene-drive
+    title: Gene drives
+    summary: Most engineered gene drives copy themselves onto the partner chromosome, so nearly all the young get them. They can spread even when they do harm.
+    level: advanced
+    needs: [crispr-cas9, segregation, allele-frequency]
+    aliases: [homing-drive]
+    sources: [nhgri-genetics-glossary]
+
+lessons:
+  - id: adding-and-silencing
+    title: Adding and silencing
+    short: Adding and silencing
+    goal: How to give a cell a gene it never had, or take one away.
+    teaches: [transgenic-organism, gene-knockout]
+  - id: a-guide-and-a-pair-of-scissors
+    title: A guide and a pair of scissors
+    short: A guide and scissors
+    goal: How a weapon of bacteria became the best-known tool of genetics.
+    teaches: [crispr-cas9]
+  - id: one-letter-at-a-time
+    title: One letter at a time
+    short: One letter at a time
+    goal: How to correct a letter without cutting the page.
+    teaches: [base-editing]
+  - id: mending-a-gene-in-people
+    title: Mending a gene in people
+    short: Mending a gene in people
+    goal: What gene therapy can do, and why edits that are passed on are another matter.
+    teaches: [gene-therapy, germline-editing]
+  - id: a-gene-that-copies-itself
+    title: A gene that copies itself
+    short: A gene that copies itself
+    goal: How a gene can beat the rule of one in two, and why that calls for caution.
+    teaches: [gene-drive]
+
+checkpoint:
+  id: rewriting-genes-checkpoint
+  title: Edit with care
+  short: Checkpoint
+  goal: Choose a tool for a change, and weigh what could go wrong.

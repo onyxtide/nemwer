@@ -1,0 +1,106 @@
+format: unit/1
+id: switching-genes
+title: Switching genes on and off
+question: If almost all your cells hold the same genes, why do they differ?
+summary: How cells choose which genes to read, with proteins, with RNA and with the folding of the DNA itself.
+
+animal:
+  model: sheep
+  name: Sheep
+  story: >-
+    In 1997, researchers reported a lamb that had grown from the nucleus of an adult sheep's
+    udder cell, placed in an egg cell. So the udder cell still held all the genes that a whole
+    animal needs.
+  source: wilmut-viable-offspring-mammalian-cells
+  where: Abstract
+  link: https://www.nature.com/articles/385810a0
+
+concepts:
+  - id: gene-regulation
+    title: Gene regulation
+    summary: Each cell reads only some of its genes at a time. Which ones depends on the type of cell and on signals from outside.
+    level: core
+    needs: [transcription]
+    related: [cell-biology/cell-differentiation]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: operon
+    title: Operons
+    summary: In bacteria, neighbouring genes for one task often share one switch. E. coli, for example, reads its milk-sugar genes mainly when it needs them.
+    level: core
+    needs: [gene-regulation, biology/bacterium]
+    aliases: [lac-operon, trp-operon]
+    sources: [nickle-online-open-genetics, kimball-biology, bergtrom-cell-molecular-biology]
+  - id: transcription-factor
+    title: Transcription factors
+    summary: These proteins bind to certain short stretches of DNA, and help or hinder the reading of genes. Usually, several of them decide together.
+    level: core
+    needs: [gene-regulation]
+    aliases: [activator, repressor]
+    sources: [nickle-online-open-genetics, kimball-biology, bergtrom-cell-molecular-biology, wagh-transcription-factor-dynamics]
+  - id: enhancer
+    title: Enhancers
+    summary: An enhancer is a stretch of DNA that raises the reading of a gene, often only in certain tissues. It can lie far away.
+    level: core
+    needs: [transcription-factor]
+    aliases: [silencer, cis-regulatory-element]
+    sources: [nickle-online-open-genetics, kimball-biology, grosveld-enhancers]
+  - id: riboswitch
+    title: Riboswitches
+    summary: Some messenger RNAs, mostly in bacteria, change shape when a small molecule binds to them. That turns the making of a protein up or down.
+    level: core
+    needs: [operon, translation]
+    sources: [kimball-biology]
+  - id: rna-interference
+    title: RNA interference
+    summary: Short RNAs guide proteins to matching messenger RNAs, which are then cut or read less. Cells use this against viruses and to adjust their genes.
+    level: core
+    needs: [noncoding-rna, gene-regulation]
+    aliases: [rnai, microrna-silencing]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology, billi-rnai-pathways-c-elegans]
+  - id: genome-folding
+    title: Folded DNA
+    summary: DNA is folded into loops and neighbourhoods in the nucleus. This can help an enhancer to meet its gene, and keep others away.
+    level: advanced
+    needs: [enhancer, cell-biology/chromatin]
+    aliases: [tad, chromatin-loops, cohesin]
+    sources: [kim-looping-genome-smc-complexes, liu-chromatin-organization, grosveld-enhancers]
+  - id: gene-regulatory-network
+    title: Circuits of genes
+    summary: Genes that switch each other form circuits. Some circuits hold a choice, some keep time, and some ignore short-lived signals.
+    level: advanced
+    needs: [transcription-factor]
+    aliases: [genetic-circuit, feedback-loop]
+    sources: [garner-principles-synthetic-biology]
+
+lessons:
+  - id: when-a-bacterium-finds-milk-sugar
+    title: When a bacterium finds milk sugar
+    short: Milk sugar for a bacterium
+    goal: How a cell avoids making tools that it doesn't need.
+    teaches: [gene-regulation, operon]
+  - id: switches-far-away
+    title: Switches far away
+    short: Switches far away
+    goal: How proteins on distant DNA decide which genes a cell reads.
+    teaches: [transcription-factor, enhancer]
+  - id: switching-with-rna
+    title: Switching with RNA
+    short: Switching with RNA
+    goal: How RNA itself can turn a gene down.
+    teaches: [riboswitch, rna-interference]
+  - id: folded-to-meet
+    title: Folded to meet
+    short: Folded to meet
+    goal: How the folding of DNA brings a switch to its gene.
+    teaches: [genome-folding]
+  - id: circuits-of-genes
+    title: Circuits of genes
+    short: Circuits of genes
+    goal: How a few genes can remember, count time and ignore noise.
+    teaches: [gene-regulatory-network]
+
+checkpoint:
+  id: switching-genes-checkpoint
+  title: Flip the right switch
+  short: Checkpoint
+  goal: Predict which genes a cell reads when its switches change.

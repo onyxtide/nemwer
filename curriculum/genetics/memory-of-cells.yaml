@@ -1,0 +1,101 @@
+format: unit/1
+id: memory-of-cells
+title: The memory of cells
+question: How can two animals with the same DNA look different?
+summary: How cells mark their DNA and its packing, keep these marks when they divide, and what parents pass on with them.
+
+animal:
+  model: calico-cat
+  name: Calico cat
+  story: >-
+    In 2002, researchers reported that they had cloned a cat. The kitten grew from the nucleus
+    of a cell of another cat, and yet the pattern of its coat isn't a copy of that cat's.
+  source: shin-cat-cloned
+  where: Title, abstract and the line above it
+  link: https://www.nature.com/articles/nature723
+
+concepts:
+  - id: epigenetics
+    title: Epigenetics
+    summary: Cells can hand down which genes are on or off without changing a letter of DNA. Marks on DNA and its proteins help.
+    level: advanced
+    needs: [gene-regulation]
+    related: [cell-biology/cell-memory]
+    aliases: [epigenome, epigenetic]
+    sources: [nickle-online-open-genetics, paro-introduction-epigenetics, nhgri-genetics-glossary]
+  - id: dna-methylation
+    title: DNA methylation
+    summary: Small chemical groups on the letter C can keep genes silent. When DNA is copied, enzymes renew the marks on the new strand.
+    level: advanced
+    needs: [epigenetics, dna-replication]
+    aliases: [cpg-island, methylation]
+    sources: [paro-introduction-epigenetics, nickle-online-open-genetics, kimball-biology]
+  - id: histone-marks
+    title: Marks on histones
+    summary: Chemical groups on the proteins that DNA winds around can open a stretch for reading, or help to close it.
+    level: advanced
+    needs: [epigenetics, cell-biology/chromatin]
+    aliases: [histone-modification, histone-code, histone-acetylation]
+    sources: [paro-introduction-epigenetics, nickle-online-open-genetics, kimball-biology]
+  - id: chromatin-silencing
+    title: Lasting silence
+    summary: Whole stretches of DNA can stay packed and silent through many cell divisions. Proteins of the Polycomb group, for example, keep genes off this way.
+    level: advanced
+    needs: [histone-marks]
+    related: [cell-biology/cell-memory]
+    aliases: [polycomb, heterochromatin]
+    sources: [paro-introduction-epigenetics]
+  - id: genomic-imprinting
+    title: Genomic imprinting
+    summary: For a few genes in mammals and flowering plants, only the copy from one parent is read, often just in some tissues. Which parent depends on the gene.
+    level: advanced
+    needs: [dna-methylation]
+    aliases: [imprinting]
+    sources: [paro-introduction-epigenetics, nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: epigenetic-reprogramming
+    title: Marks wiped and written anew
+    summary: In mammals, most methyl marks are wiped away twice, after fertilisation and in the cells that will become eggs or sperm, and then set anew.
+    level: advanced
+    needs: [genomic-imprinting]
+    related: [cell-biology/cell-reprogramming]
+    sources: [paro-introduction-epigenetics]
+  - id: transgenerational-inheritance
+    title: Marks across generations
+    summary: In plants and worms, some changes in gene activity last for generations without a change in DNA. In mammals and people, this is disputed.
+    level: expert
+    needs: [epigenetic-reprogramming]
+    aliases: [epigenetic-inheritance]
+    sources: [paro-introduction-epigenetics]
+
+lessons:
+  - id: same-letters-different-use
+    title: Same letters, different use
+    short: Same letters, different use
+    goal: How a liver cell stays a liver cell, although it holds the whole genome.
+    teaches: [epigenetics, dna-methylation]
+  - id: marks-on-the-spools
+    title: Marks on the spools
+    short: Marks on the spools
+    goal: How the packing of DNA is labelled, and how silence lasts.
+    teaches: [histone-marks, chromatin-silencing]
+  - id: whose-copy-speaks
+    title: Whose copy speaks?
+    short: Whose copy speaks?
+    goal: Why it can matter whether an allele came from the mother or the father.
+    teaches: [genomic-imprinting]
+  - id: wiped-and-written-anew
+    title: Wiped and written anew
+    short: Wiped and written anew
+    goal: How an embryo clears the memory of its parents' cells.
+    teaches: [epigenetic-reprogramming]
+  - id: do-experiences-pass-on
+    title: Do experiences pass on?
+    short: Do experiences pass on?
+    goal: What is known, what is claimed, and how to tell the two apart.
+    teaches: [transgenerational-inheritance]
+
+checkpoint:
+  id: memory-of-cells-checkpoint
+  title: On, off or forgotten
+  short: Checkpoint
+  goal: Tell which marks a cell keeps, copies and wipes, and what follows.

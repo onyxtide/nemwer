@@ -1,0 +1,109 @@
+format: unit/1
+id: selection-and-chance
+title: Selection or luck?
+question: How can you tell selection from luck?
+summary: How strongly selection acts on an allele, when chance wins all the same, and which traces both leave in DNA.
+
+animal:
+  model: rock-pocket-mouse
+  name: Rock pocket mouse
+  story: >-
+    Most rock pocket mice are light, but on dark lava many are dark, which hides them from
+    predators. On one lava flow, four mutations in one gene seem responsible, on another
+    different genes.
+  source: nachman-pocket-mice-melanism
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC154334/
+
+concepts:
+  - id: selection-coefficient
+    title: How strong is selection?
+    summary: The selection coefficient s says by what share a genotype leaves more or fewer young than another, on average.
+    level: advanced
+    needs: [allele-frequency, biology/natural-selection]
+    related: [biology/fitness]
+    aliases: [relative-fitness]
+    sources: [coop-population-genetics-notes]
+  - id: heterozygote-advantage
+    title: When two kinds beat one
+    summary: When individuals with two different alleles do best, selection tends to keep both alleles, even if one is harmful in pairs, unless drift overwhelms it.
+    level: advanced
+    needs: [selection-coefficient, hardy-weinberg]
+    related: [biology/balancing-selection]
+    aliases: [overdominance]
+    sources: [coop-population-genetics-notes, kimball-biology]
+  - id: mutation-selection-balance
+    title: Mutation against selection
+    summary: Selection removes harmful alleles while mutation makes new ones. In large enough populations, the two balance so such alleles stay rare rather than vanishing.
+    level: advanced
+    needs: [selection-coefficient, mutation-rate]
+    sources: [coop-population-genetics-notes]
+  - id: fixation-probability
+    title: Most newcomers are lost
+    summary: Even a helpful new allele is usually lost. In a large ideal population, a small single-copy advantage s gives about a 2s chance of fixing.
+    level: advanced
+    needs: [selection-coefficient, genetic-drift]
+    aliases: [fixation, haldanes-rule-of-2s]
+    sources: [coop-population-genetics-notes]
+  - id: neutral-theory
+    title: The neutral theory
+    summary: This theory says that most differences in DNA between species spread by chance, not because they helped. They gather at the rate of neutral mutations.
+    level: advanced
+    needs: [fixation-probability, mutation-rate]
+    related: [biology/molecular-clock]
+    aliases: [nearly-neutral-theory]
+    sources: [coop-population-genetics-notes]
+  - id: linkage-disequilibrium
+    title: Alleles that keep company
+    summary: Alleles at two places in the genome can occur together more or less often than chance predicts, often because they lie close together.
+    level: advanced
+    needs: [linkage, allele-frequency]
+    aliases: [haplotype, haplotype-block]
+    sources: [coop-population-genetics-notes, nhgri-genetics-glossary]
+  - id: selective-sweep
+    title: Selective sweeps
+    summary: When a helpful allele spreads fast, it drags its neighbours along. The variety around it drops, which leaves a trace in the genome.
+    level: advanced
+    needs: [linkage-disequilibrium, selection-coefficient]
+    aliases: [hitchhiking]
+    sources: [coop-population-genetics-notes]
+  - id: dn-ds-ratio
+    title: Silent changes as a yardstick
+    summary: The dN/dS ratio compares rates per available site of protein-altering and silent substitutions. A value below one suggests selection protects the protein.
+    level: advanced
+    needs: [neutral-theory, point-mutation]
+    aliases: [ka-ks-ratio, mcdonald-kreitman-test]
+    sources: [coop-population-genetics-notes]
+
+lessons:
+  - id: how-strong-is-selection
+    title: How strong is selection?
+    short: How strong is selection?
+    goal: How a small advantage adds up over many generations.
+    teaches: [selection-coefficient]
+  - id: kept-in-balance
+    title: Kept in balance
+    short: Kept in balance
+    goal: Why selection doesn't get rid of every harmful allele.
+    teaches: [heterozygote-advantage, mutation-selection-balance]
+  - id: most-newcomers-are-lost
+    title: Most newcomers are lost
+    short: Most newcomers are lost
+    goal: Why even useful alleles need luck, and why most changes may not matter.
+    teaches: [fixation-probability, neutral-theory]
+  - id: hitchhiking-dna
+    title: Hitchhiking DNA
+    short: Hitchhiking DNA
+    goal: How a fast rise of one allele leaves a quiet zone around it.
+    teaches: [linkage-disequilibrium, selective-sweep]
+  - id: silent-changes-as-a-yardstick
+    title: Silent changes as a yardstick
+    short: Silent changes as yardstick
+    goal: How changes without effect help to spot the ones that count.
+    teaches: [dn-ds-ratio]
+
+checkpoint:
+  id: selection-and-chance-checkpoint
+  title: Selection or luck?
+  short: Checkpoint
+  goal: Read the traces in DNA, and decide whether selection or chance was at work.

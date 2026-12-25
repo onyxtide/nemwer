@@ -1,0 +1,101 @@
+format: unit/1
+id: histories-in-genomes
+title: Histories in genomes
+question: How can a few genomes tell the history of a whole population?
+summary: How to read the past of populations from patterns of variants, shared ancestors and very old DNA.
+
+animal:
+  model: woolly-mammoth
+  name: Woolly mammoth
+  story: >-
+    The last mammoths lived on Wrangel Island for about 6,000 years. Their genomes show that very
+    few were left at the start, and that the group soon grew. Still, mildly harmful mutations
+    kept piling up.
+  source: dehasque-woolly-mammoth-genomes
+  where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/38942016/
+
+concepts:
+  - id: coalescent
+    title: The coalescent
+    summary: Looking back in time, the copies of a gene in a sample merge step by step into one ancestor. In small populations, that happens sooner.
+    level: expert
+    needs: [genetic-drift, effective-population-size, mathematics/probability]
+    aliases: [common-ancestor]
+    sources: [coop-population-genetics-notes]
+  - id: site-frequency-spectrum
+    title: Rare and common variants
+    summary: The counts of rare, medium and common variants in a sample form a pattern. A population that has grown fast has more rare ones.
+    level: expert
+    needs: [coalescent, neutral-theory]
+    aliases: [allele-frequency-spectrum, tajimas-d]
+    sources: [coop-population-genetics-notes]
+  - id: demographic-inference
+    title: Reading a population's past
+    summary: Models of past sizes, splits and mixing are compared with real genomes. Different histories can leave the same pattern, so answers stay uncertain.
+    level: expert
+    needs: [site-frequency-spectrum, population-structure]
+    aliases: [population-history]
+    sources: [dutheil-statistical-population-genomics]
+  - id: ancestral-recombination-graph
+    title: Ancestral recombination graphs
+    summary: Because of crossovers, neighbouring stretches of DNA have different family trees. One network holds them all, and it can be estimated from genomes.
+    level: expert
+    needs: [coalescent, crossing-over]
+    aliases: [arg, tree-sequence]
+    sources: [dutheil-statistical-population-genomics, hibbins-introgression-phylogenomics]
+  - id: background-selection
+    title: The cost of harmful neighbours
+    summary: Selection against harmful mutations also removes harmless variants next to them. So stretches with few crossovers hold less variety.
+    level: expert
+    needs: [selective-sweep, mutation-selection-balance]
+    aliases: [linked-selection]
+    sources: [coop-population-genetics-notes]
+  - id: ancient-dna
+    title: Ancient DNA
+    summary: After death, DNA breaks into short pieces and some letters change. In the cold, a little can stay readable for more than a million years.
+    level: advanced
+    needs: [dna-sequencing, dna-damage]
+    aliases: [palaeogenomics, paleogenomics]
+    sources: [fleskes-paleogenomics-ethics]
+  - id: introgression
+    title: Genes from another lineage
+    summary: When species or old lineages mix, pieces of their DNA can stay. Most people today carry a little DNA from Neanderthals.
+    level: expert
+    needs: [gene-flow, ancient-dna]
+    related: [biology/hybrid-zone]
+    aliases: [admixture, neanderthal-dna]
+    sources: [hibbins-introgression-phylogenomics, moran-genomic-consequences-hybridization, coop-population-genetics-notes]
+
+lessons:
+  - id: back-to-one-ancestor
+    title: Back to one ancestor
+    short: Back to one ancestor
+    goal: Why every gene in a population leads back to a single copy, and how long ago.
+    teaches: [coalescent]
+  - id: rare-and-common
+    title: Rare and common
+    short: Rare and common
+    goal: How a count of rare variants reveals whether a population grew or shrank.
+    teaches: [site-frequency-spectrum, demographic-inference]
+  - id: a-tree-for-every-stretch
+    title: A tree for every stretch
+    short: A tree for every stretch
+    goal: Why your genome doesn't have one family tree but many thousands.
+    teaches: [ancestral-recombination-graph]
+  - id: the-cost-of-harmful-neighbours
+    title: The cost of harmful neighbours
+    short: Harmful neighbours
+    goal: Why some stretches of the genome are poor in variety without any sweep.
+    teaches: [background-selection]
+  - id: dna-from-the-ice
+    title: DNA from the ice
+    short: DNA from the ice
+    goal: How very old DNA is read, and what it says about lost relatives.
+    teaches: [ancient-dna, introgression]
+
+checkpoint:
+  id: histories-in-genomes-checkpoint
+  title: Tell the story
+  short: Checkpoint
+  goal: Work out from the patterns in a few genomes what a population went through.
