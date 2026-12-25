@@ -24,11 +24,9 @@ answers:
   - number
   - one
   right: true
-- seal: acf1d563daba
+- seal: f839a86269b4
   by: ai
-  'on': '2026-12-24'
-  note: The question is clear. "39 minutes" and "has shrunk" come before the lesson says that amplitudes change
-    with time. 36% also follows from 100 minus 64, without squaring.
+  'on': '2026-12-25'
   step: square-rule
   answer: 36.0
   right: true
@@ -49,16 +47,18 @@ answers:
   step: halving
   answer: (1/2)^t
   right: true
-- seal: 1e27e6ea4bf1
+- seal: 76b5d8be77db
   by: ai
-  'on': '2026-12-24'
+  'on': '2026-12-25'
+  note: Clear. The question does not say whether you start with heads or tails, but the answer is the same for both.
   step: only-hidden
   answer:
   - 0
   right: true
-- seal: 20d914cadfa5
+- seal: 6cbefce6c499
   by: ai
-  'on': '2026-12-24'
+  'on': '2026-12-25'
+  note: Clear enough. I read "up" on the last line as "it takes longer".
   step: blurred-cat
   answer:
   - down
@@ -84,13 +84,14 @@ answers:
   answer: 2
   right: true
 sources:
-- seal: b2beb93159ce
+- seal: 5f1cd1fd5806
   by: ai
-  'on': '2026-12-23'
-  note: JSTOR showed a bot check and Springer an error, so I read the German original in a copy on a teaching page
-    of LMU Munich (math.lmu.de). Page 812, the end of section 5, has the whole story and the warning against the
-    “verwaschenes Modell”. It calls such cases “burleske”, and “ridiculous” fits that. One half for a decay within
-    the hour follows from “ebenso wahrscheinlich” and “zu gleichen Teilen”.
+  'on': '2026-12-25'
+  note: JSTOR and Springer were blocked. Read Trimmer's translation in a scan of the journal pages at unicamp.br,
+    which shows the page numbers. The cat is on page 328, in section 5, with “quite ridiculous cases”, “with equal
+    probability, perhaps none”, “in equal parts” and the warning against “so naively accepting as valid a ‘blurred
+    model’ for representing reality”. Did not open the German original. Three hours give 1/2 × 1/2 × 1/2 = 1/8 =
+    12.5%.
   evidence: cat-story
   verdict: supported
 - seal: 0ea10c5fdff4
@@ -109,116 +110,123 @@ sources:
     1.2.
   evidence: superposition
   verdict: supported
-- seal: b99521124e33
+- seal: 3c0888d5bec8
   by: ai
-  'on': '2026-12-23'
-  note: Essay at quantum.country/qcvc, Part I, “General states of a qubit”. The quote is exact, and the example
-    with 0.6 and 0.8 is there.
+  'on': '2026-12-25'
+  note: PDF from archive.org, page 979. The exact words are there. The photon is in a superposition of two wave
+    patterns with the amplitudes c and c′ in front, and footnote 4 gives 1/√2 and −1/√2 as a possible pair.
   evidence: amplitude
   verdict: supported
-- seal: 76bcd3bc3c80
+- seal: 79d8cc4b0abd
   by: ai
-  'on': '2026-12-23'
-  note: IBM page “Quantum information”, under “Quantum state vectors” and “Measuring quantum states”. The exact
-    words are there, and the next sentence names the Born rule. The minus state is an example with a negative entry.
-    In the arXiv PDF both headings stand in section 1.2. The sums are right, 0.8 × 0.8 = 0.64 and 0.5 × 0.5 = 0.25.
+  'on': '2026-12-25'
+  note: IBM course page, and pages 12 to 14, 17 and 18 of the arXiv PDF. The exact words are on page 17. Page 12
+    says that the entries are complex numbers and need not be nonnegative. Page 17 also says that an observer sees
+    a classical state, not the state vector. 0.8 × 0.8 = 0.64 and 0.5 × 0.5 = 0.25 are right.
   evidence: born-rule
   verdict: supported
-- seal: 779b7dd25969
+- seal: 3d44680b1343
   by: ai
-  'on': '2026-12-23'
-  note: Chapter 120, the parts “Half-Life” and “Section Summary”. The page speaks of the next half-life, not of
-    any stretch of time, but it adds that a nucleus is independent of its past, so the wider wording holds. With
-    a half-life of one hour, 39 minutes give e^(-0.693 × 39/60) = 0.637, and the root of that is 0.798. One, two
-    and three hours give 1/2, 1/4 and 1/8.
+  'on': '2026-12-25'
+  note: PDF from archive.org, pages 945, 950 and 951. The exact words are on page 945, the half-life and the formula
+    on page 951. With a half-life of one hour, the chance after 39 minutes is 0.5^0.65 = 0.637, and its square root
+    is 0.798. So about 0.8 and 64% are right, and so are 1/2, 1/4 and 1/8.
   evidence: no-ageing
   verdict: supported
-- seal: 98080aeb5a75
+- seal: 77a7194b1a72
   by: ai
-  'on': '2026-12-23'
-  note: 'Essay at quantum.country/qcvc, start of Part I and “Connecting qubits to bits: the computational basis
-    states”. The quote is exact. The essay speaks of “two special quantum states which correspond to the 0 and 1
-    states of a classical bit”.'
+  'on': '2026-12-25'
+  note: arXiv PDF, pages 63, 67, 155, 156, 177 and 179. The exact words are on page 67. The introduction on page
+    63 speaks of the “quantum circuit model of computation”. The general sentence that circuits are models of computation
+    stands just below it, at the start of section 3.1 on the same page. Pages 156 and 177 cover classical computations
+    on quantum computers.
+  evidence: circuit
+  verdict: supported
+- seal: efb9606f4b72
+  by: ai
+  'on': '2026-12-25'
+  note: IBM course page, and page 13 of the arXiv PDF, under “Examples of qubit states”. The exact words are there,
+    followed by “a qubit is really just a bit” that “can be in a quantum state”.
   evidence: qubit
   verdict: supported
-- seal: 39ff1bb64aba
+- seal: 54639c2d2ae0
   by: ai
-  'on': '2026-12-23'
-  note: Page “Quantum information” at quantum.cloud.ibm.com, parts “Quantum state vectors” and “Unitary operations”.
-    The quote is exact. H turns 0 into plus, 1 into minus and plus back into 0. Measuring plus or minus gives 0
-    and 1 with probability 1/2 each.
+  'on': '2026-12-25'
+  note: 'IBM course page, and pages 14, 17, 20 and 21 of the arXiv PDF. The exact words are on page 21, with H|0⟩
+    = |+⟩, H|1⟩ = |−⟩, H|+⟩ = |0⟩ and H|−⟩ = |1⟩. The equal chances of 1/2 are repeated there too. The course does
+    not discuss a side picked in secret, but the argument follows: H on either side gives 50-50, while H twice gives
+    the start back with certainty.'
   evidence: h-twice
   verdict: supported
-- seal: ab2e2ad91632
+- seal: 183ccfe8211b
   by: ai
-  'on': '2026-12-23'
-  note: Essay at quantum.country/qcvc, Part II, “Measuring a qubit”. The quote is exact. After the measurement the
-    qubit is in the state that was found, and H turns either one into 50-50.
+  'on': '2026-12-25'
+  note: IBM course page on circuits, and page 71 of the arXiv PDF. The exact words are there. After a look the state
+    is |0⟩ or |1⟩, so with h-twice the second H gives 50-50 again.
   evidence: after-a-look
   verdict: supported
-- seal: 1dd8c70deae4
+- seal: 3f8f8b758811
   by: ai
-  'on': '2026-12-23'
-  note: arXiv PDF, and the journal version at faculty.up.edu. I read the captions of figures 1 and 4, not the pictures.
-    The source speaks of “continuous monitoring of the system by the environment”, and of “photons or air molecules”
-    that scatter off “a macroscopic object”. “Extreme efficiency” is in part 4.1.2.
+  'on': '2026-12-25'
+  note: arXiv version, pages 4 to 7 and 24 to 27. Figure 4 shows photons or gas molecules that carry away which-path
+    information. Section 2 speaks of “continuous monitoring”, and section 4.1 applies this to macroscopic objects
+    hit by photons or air molecules, “an ubiquitous process in nature”. The “extreme efficiency” is in section 4.1.2.
+    The source treats positions. Awake and asleep fall under the general rule in section 2.1.
   evidence: decoherence
   verdict: supported
-- seal: b5f8b8253689
+- seal: 48d41f01cf08
   by: ai
-  'on': '2026-12-23'
-  note: Read the arXiv PDF as text. Section 1 says “extreme efficiency, especially for mesoscopic and macroscopic
-    quantum systems”. Table 1 has the numbers of our summary. In one text copy its exponents had slipped by a row,
-    a second copy shows them in place. The table takes each object at a distance equal to its own size.
+  'on': '2026-12-25'
+  note: 'arXiv version, page 3 and table 1 on page 27. All values match: 10^-31, 10^-14 and 10^-18 seconds for the
+    dust grain, 10^-19, 10^-2 and 10^6 seconds for the large molecule. The smallest ratio is 10^12, a trillion.
+    In the table, the distance between the two places grows with the object too, so size alone does not make the
+    whole difference. Page 3 does say “especially for mesoscopic and macroscopic quantum systems”.'
   evidence: dust-grain
   verdict: supported
-- seal: 1a2d69603832
+- seal: c52228809a42
   by: ai
-  'on': '2026-12-23'
-  note: Chapter page at openbooks.lib.msu.edu, “Infrared Radiation”. It is “invisible to the human eye”, and “nearly
-    every object at ordinary temperatures emits it”. It comes mainly from the thermal motion of atoms and molecules,
-    so it is there in the dark as well.
+  'on': '2026-12-25'
+  note: PDF from archive.org, page 324, with the caption of figure h. The exact words are there. The page does not
+    say outright that light crosses a vacuum, but its first example is the glow of the sun, and this is common knowledge.
   evidence: heat-light
   verdict: supported
-- seal: dee76f9ec1e8
+- seal: 44bbee870550
   by: ai
-  'on': '2026-12-23'
-  note: arXiv PDF, section 7.1, “Decoherence and the measurement problem”, page 57 by the table of contents. It
-    carries the whole summary. It also says that views differ on whether the problem is a genuine difficulty. The
-    part about hiding the superposition is in the introduction rather than in this section, but `open-problem` shares
-    that claim.
+  'on': '2026-12-25'
+  note: arXiv version, section 7.1 on pages 57 and 58. System and apparatus end up entangled, “with all terms of
+    the original superposition still present”. The problem “cannot be solved by decoherence”, and whether it is
+    a genuine difficulty “depends strongly on one's interpretation of quantum states”.
   evidence: one-result
   verdict: supported
-- seal: b8b74a2f3795
+- seal: 0c300254bcd8
   by: ai
-  'on': '2026-12-23'
-  note: 'Article at iopscience.iop.org: abstract and sections 1, 3.1 and 5.4. The quote is exact. The paper names
-    several aspects of the measurement problem. Section 5.4 has the one that the claims use: decoherence doesn''t
-    explain the single result.'
+  'on': '2026-12-25'
+  note: Article page at IOPscience. The exact words are in the abstract, and “still hotly debated” is in section
+    1. The end of section 3.1 says that decoherence cannot give rise to the measurement update. Section 5.4 has
+    the cats that are 50% dead and 50% alive, “a classical mixture”.
   evidence: open-problem
   verdict: supported
-- seal: 99f34018da8f
+- seal: 0e4c37c1ed4d
   by: ai
-  'on': '2026-12-23'
-  note: Section 6.2 in the arXiv PDF, and in the journal version at faculty.up.edu. I read the caption of figure
-    17, not the plot. The fringes get weaker as the gas pressure rises, “in excellent agreement with theoretical
-    models”.
+  'on': '2026-12-25'
+  note: arXiv version, pages 45 to 48 and 57. Page 47 describes the fringes, the coherence between two places one
+    micrometer apart, and the visibility that falls as the gas pressure rises, “in excellent agreement” with theory.
+    Figure 17a shows it for C70. The last paragraph of section 6.6 says “spatial superpositions”.
   evidence: gas-test
   verdict: supported
-- seal: 6236f295fdbd
+- seal: 53414ea75fd9
   by: ai
-  'on': '2026-12-23'
-  note: 'Article at nature.com: abstract, first paragraph of “Main”, and “Discussion”. The quote is exact. The paper
-    found “no breakdown of the quantum superposition principle related to mass or size alone”. Its reference for
-    “biomolecules” is a study of vitamins, so “molecules found in living things” fits.'
+  'on': '2026-12-25'
+  note: The Nature page was blocked. Read the published article in PubMed Central (PMC12823444) through a web connector.
+    The exact words are in the first paragraph of the main text, with the biomolecules and the debate about extending
+    quantum theory. The Discussion reports “no breakdown of the quantum superposition principle related to mass
+    or size alone”. Particles of more than 7,000 atoms are in the abstract.
   evidence: tests
   verdict: supported
 reading:
-- seal: bcdd24d77474
+- seal: 4900df0ca2e7
   by: ai
-  'on': '2026-12-24'
-  note: Clear and gentle. "How is it before you look?" reads a little oddly; "What is it like before you look?"
-    may be easier.
+  'on': '2026-12-25'
   part: meet-the-cat
   verdict: ok
 - seal: 6ba59786293e
@@ -244,12 +252,11 @@ reading:
     puts that right. "A blurred picture" doesn''t say of what. "A blurred cat" would.'
   part: superposition
   verdict: ok
-- seal: 913fc2393871
+- seal: 67cd92d3efc2
   by: ai
-  'on': '2026-12-24'
-  note: Text, picture and numbers agree. "Complex numbers" is not explained for this reader, but nothing needs it.
-    36% also follows from 100 - 64, which is sound too. If wrong replies use the tolerance, typing 0.6 would get
-    the reply meant for 0.36; worth checking.
+  'on': '2026-12-25'
+  note: The numbers fit the story. "Has shrunk to about 0.8" never says from what. "From 1 at the start" would help,
+    because the reason for the shrinking comes only in the step "waiting".
   part: square-rule
   verdict: ok
 - seal: 7f1bb485a8c5
@@ -267,20 +274,19 @@ reading:
     trains `powers` more than born-rule. If `about` can name an idea of an earlier lesson, `powers` fits better.'
   part: halving
   verdict: ok
-- seal: f883a8d27a1f
+- seal: 16d5c3b58e7f
   by: ai
-  'on': '2026-12-24'
-  note: One right answer, and each slip gets a reason. The qubit stands in for the atom, and only the right reply
-    says that the claim about the atom rests on theory. Nothing says that H twice turns tails back into tails, so
-    a learner may think that H turns any 50-50 coin into heads.
+  'on': '2026-12-25'
+  note: 'The argument holds, and "only picked a side" is worded with the right care. The reply to "Heads every time"
+    could finish the thought: so you would find heads only half of the time.'
   part: only-hidden
   verdict: ok
-- seal: ee5ea143f089
+- seal: 8d7763bd33db
   by: ai
-  'on': '2026-12-24'
-  note: Follows well from H twice. "Air and light look" could suggest that they pick the result; the next step puts
-    that right. The learner has to infer that the traces hide the cat's superposition, so saying it outright would
-    help. "Fastest for large things" is a fair simplification.
+  'on': '2026-12-25'
+  note: The three directions are clear, and the last reply rightly says that a vacuum does not save the superposition.
+    "Infrared" appears only in a reply and is not explained there. "Light that our eyes can't see", as in the caption,
+    would do.
   part: blurred-cat
   verdict: ok
 - seal: 5fa2958e7d3b
@@ -295,11 +301,11 @@ reading:
   'on': '2026-12-23'
   part: find-the-slip
   verdict: ok
-- seal: c9896a4d1b08
+- seal: 1ebdd99e2092
   by: ai
-  'on': '2026-12-24'
-  note: '"Dead and alive" first turns up on a card, while the lesson says awake and asleep. The meaning of "quantum
-    theory" uses "superpositions" before they are taught. The lesson would end better on the open questions than
-    on find-the-slip.'
+  'on': '2026-12-25'
+  note: Two ideas for better words. The recap says "It is not one of them in secret". With "just", as in the card
+    not-just-hidden, it would claim no more than the test shows. The meaning of "quantum theory" names only atoms
+    and light, but in this lesson the theory also covers the detector and the cat.
   part: lesson
   verdict: ok

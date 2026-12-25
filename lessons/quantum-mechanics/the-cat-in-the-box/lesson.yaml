@@ -20,7 +20,7 @@ terms:
     means: A sudden change of an unstable atom that sends out radiation. Nobody can tell in advance when it will happen.
   - id: quantum-theory
     term: quantum theory
-    means: The physics that describes atoms and light. No test has found a size yet where superpositions stop working.[@tests]
+    means: The physics that describes atoms and light.
   - id: superposition
     term: superposition
     means: A combination of possible states, with one number for each of them.
@@ -44,10 +44,10 @@ steps:
     title: Meet the cat
     text: >-
       In 1935 the physicist Erwin Schrödinger imagined a cat shut in a steel box, with a machine that
-      held a poison. It was a [thought experiment](#thought-experiment), made up to test an idea.[@cat-story]
+      held a deadly poison. It was a [thought experiment](#thought-experiment), made up to test an idea.[@cat-story]
 
-      Our one change: no poison, just a potion that makes the cat nap. After an hour you find it awake or
-      asleep. How is it before you look?
+      Our one change: a potion that only makes the cat nap. After an hour you find it awake or asleep.
+      What is it like before you look?
     visual:
       type: model
       model: schrodinger-cat
@@ -152,8 +152,8 @@ steps:
     about: born-rule
     text: >-
       Each of those numbers is called an [amplitude](#amplitude).[@amplitude] Square its size, and you
-      have the chance of finding that state. Amplitudes can be negative, or even complex numbers. Size
-      means distance from zero, so −0.8 has size 0.8.[@born-rule]
+      have the chance of finding that state. Amplitudes can be negative. Size means absolute value, the
+      distance from zero, so −0.8 has size 0.8.[@born-rule]
 
       After 39 minutes, the amplitude for "awake" has shrunk to about 0.8. The chance is 0.8 × 0.8 = 0.64,
       or 64%.[@no-ageing][@born-rule]
@@ -277,7 +277,9 @@ steps:
       rows:
         - [H once, heads half of the time]
         - [H twice, heads every time]
-      caption: What a perfect quantum computer shows when nobody looks in between.[@h-twice]
+      caption: >-
+        What a perfect quantum computer shows when nobody looks in between. If you start with tails, H twice
+        gives tails.[@h-twice]
     exercise:
       type: choice
       ask: Suppose the first H had only picked a side in secret. What would you find after the second H?
@@ -303,14 +305,14 @@ steps:
       So H doesn't just pick a side.[@h-twice] But look in between, and the second H makes the coin 50-50
       again: the first superposition no longer shows.[@after-a-look][@h-twice]
 
-      Air and light look at the cat all the time. They bounce off differently when it sleeps, and carry away
-      traces of its state. This is called [decoherence](#decoherence).[@decoherence] It is fastest for large
-      things.[@dust-grain]
+      Air and light keep looking at the cat. They bounce off differently when it sleeps, and the traces
+      they carry away hide its superposition. This is called [decoherence](#decoherence).[@decoherence] It
+      is fastest for large things.[@dust-grain]
     visual:
       type: image
       file: figures/dust.svg
       alt: A grain of dust in the middle. Air molecules and rays of light come in from all sides, bounce off and fly away.
-      caption: Even in the dark, nearly everything around us sends out light that our eyes can't see.[@heat-light][@decoherence]
+      caption: Even in the dark, things at room temperature send out light that our eyes can't see.[@heat-light]
     exercise:
       type: predict
       ask: >-
@@ -514,15 +516,18 @@ evidence:
       The chance that a nucleus decays in a given stretch of time has nothing to do with how long it has
       gone without decaying. The half-life is the time in which half of them decay, and after each
       half-life, half of what was left remains. The chance that a nucleus has not decayed after a time
-      $t$ is 0.5 to the power of $t$ divided by the half-life.
+      $t$ is $0.5^{t/t_{1/2}}$, where $t_{1/2}$ is the half-life.
     quote: is also unrelated to how long it has gone without decaying
   - id: circuit
     source: watrous-understanding-quantum-information-computation
-    where: Lesson 3, Quantum circuits, the introduction and the section "Quantum circuits"
-    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits
+    where: >-
+      Lesson 3, Quantum circuits, the introduction and the section "Quantum circuits", page 67. Lesson 6, the
+      introduction on page 156 and section 6.3, Classical computations on quantum computers, page 177.
+    link: https://arxiv.org/pdf/2507.11536
     says: >-
       Circuits are models of computation. In the quantum circuit model, wires represent qubits, and gates
-      represent operations on them.
+      represent operations on them. Lesson 6 shows how to run classical computations on a quantum computer,
+      by turning them into quantum circuits.
     quote: In the quantum circuit model, wires represent qubits and gates represent operations on these qubits
   - id: qubit
     source: watrous-understanding-quantum-information-computation
@@ -539,7 +544,8 @@ evidence:
     says: >-
       The Hadamard operation H turns the state 0 into the plus state and the state 1 into the minus
       state. Both are superpositions of 0 and 1, and each gives 0 or 1 with equal probability when it is
-      measured. H turns the plus state back into 0, so a measurement then gives 0 with certainty.
+      measured. H turns the plus state back into 0 and the minus state back into 1, so a measurement
+      then gives with certainty what you started with.
     quote: >-
       if we first apply a Hadamard operation and then measure, we obtain the outcome 0 with certainty if
       the original state was ∣+⟩
@@ -600,12 +606,13 @@ evidence:
     quote: We argue that it is a real problem which requires a solution
   - id: gas-test
     source: schlosshauer-quantum-decoherence
-    where: Section 6.2 with figure 17a
+    where: Section 6.2 with figure 17a, and the last paragraph of section 6.6
     link: https://arxiv.org/abs/1911.06282
     says: >-
       Large molecules called fullerenes make an interference pattern in an interferometer, which shows
-      that each one is in a superposition of places. The pattern gets weaker as the pressure of the gas
-      around them rises. This agrees very well with the theory of decoherence.
+      that each one is in a superposition of places. Section 6.6 calls these spatial superpositions. The
+      pattern gets weaker as the pressure of the gas around them rises. This agrees very well with the
+      theory of decoherence.
   - id: tests
     source: pedalino-nanoparticle-interferometry
     where: Abstract, first paragraph of the main text, and Discussion
