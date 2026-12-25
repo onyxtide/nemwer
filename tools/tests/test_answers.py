@@ -5,7 +5,7 @@ import pytest
 
 def test_an_answer_that_differs_from_its_check(small):
     small.exercise("how-far")["answer"] = 39.2
-    small.exercise("how-far")["wrong"] = []
+    small.exercise("how-far")["wrong"][0]["answer"] = 19.6
     problems = small.problems("error")
     assert [p.rule for p in problems] == ["answer/check"]
     assert "19.6" in problems[0].message
@@ -19,13 +19,13 @@ def test_a_check_with_the_wrong_kind_of_unit(small):
 
 def test_units_are_converted(small):
     exercise = small.exercise("how-far")
-    exercise.update(answer=1960, unit="cm", tolerance=1, wrong=[])
+    exercise.update(answer=1960, unit="cm", tolerance=1)
     assert small.rules() == []
 
 
 def test_a_percentage(small):
     exercise = small.exercise("how-far")
-    exercise.update(answer=36, unit="%", tolerance=0.5, check="0.6^2", given={}, wrong=[{"answer": 60, "say": "Square it."}])
+    exercise.update(answer=36, unit="%", tolerance=0.5, check="0.6^2", given={}, wrong=[{"answer": 60, "say": "Square it."}, {"answer": 0.36, "say": "That is not yet in percent."}])
     assert small.rules() == []
     exercise["check"] = "0.7^2"
     assert small.rules() == ["answer/check"]
@@ -134,8 +134,8 @@ def test_a_prediction_against_its_numbers(small):
 def test_an_order_against_its_values(small):
     small.exercise("in-order")["items"] = [
         {"text": "Top mark", "value": 1},
-        {"text": "Middle mark", "value": 2},
-        {"text": "Bottom mark", "value": 1.5},
+        {"text": "Middle mark", "value": 2, "say": "Later than the top."},
+        {"text": "Bottom mark", "value": 1.5, "say": "Later than the middle."},
     ]
     assert small.rules() == ["answer/order"]
     small.exercise("in-order")["items"][2]["value"] = 3
@@ -149,8 +149,11 @@ FILL = {
     "text": "A stone falls [[faster]] and [[faster]] until it [[lands]].",
     "extra": ["slower"],
     "right": "Falling speeds it up.",
-    "wrong": [{"tile": "slower", "say": "Gravity speeds it up."}],
-    "otherwise": "Read it aloud.",
+    "wrong": [
+        {"tile": "slower", "gap": "faster", "say": "Gravity speeds it up."},
+        {"gap": "faster", "say": "Landing comes at the end."},
+        {"gap": "lands", "say": "This gap is where the fall ends."},
+    ],
 }
 
 
@@ -164,7 +167,7 @@ def test_a_fill_text(small):
     [
         ({"text": "A stone falls faster."}, "answer/no-gap"),
         ({"extra": ["Lands"]}, "answer/twice"),
-        ({"wrong": [{"tile": "sideways", "say": "No."}]}, "answer/unknown-tile"),
+        ({"wrong": [{"tile": "sideways", "gap": "lands", "say": "No."}]}, "answer/unknown-tile"),
     ],
 )
 def test_slips_in_a_fill_text(small, change, rule):
@@ -220,7 +223,7 @@ EXPLORE = {
     "goal": "abs(d - 45) < 1",
     "solution": {"t": 3},
     "right": "Three seconds.",
-    "otherwise": "Watch the distance.",
+    "wrong": [{"when": "t < 3", "say": "Not long enough."}, {"when": "t > 3", "say": "Too long."}],
 }
 
 
@@ -258,3 +261,58 @@ def test_a_goal_must_be_a_condition(small):
 
 def test_values_can_use_earlier_values(small):
     assert explore(small, values={"s": "t^2", "d": "10*s/2"}) == []
+
+
+# --- a reply for each wrong answer ---
+
+
+def test_every_item_of_an_order_says_why_it_comes_after_the_one_before(small):
+    del small.exercise("in-order")["items"][2]["say"]
+    assert small.rules() == ["answer/no-reply"]
+
+
+def test_every_wrong_word_in_every_gap_gets_a_reply(small):
+    small.step("in-order")["exercise"] = {**FILL, "wrong": FILL["wrong"][:2]}
+    assert small.rules() == ["answer/no-reply"]
+    small.exercise("in-order")["wrong"].append({"tile": "faster", "gap": "lands", "say": "This gap is where the fall ends."})
+    assert small.rules() == ["answer/no-reply"], "nobody hears why slower is wrong there"
+    small.exercise("in-order")["wrong"].append({"tile": "slower", "gap": "lands", "say": "This gap is where the fall ends."})
+    assert small.rules() == []
+    small.exercise("in-order")["wrong"].append({"tile": "lands", "gap": "stops", "say": "There is no such gap."})
+    assert small.rules() == ["answer/unknown-tile"]
+
+
+@pytest.mark.parametrize("slip", [{"say": "Wrong."}, {"tile": "slower", "say": "Gravity speeds it up."}])
+def test_a_reply_in_a_fill_text_names_its_gap(small, slip):
+    """Without the gap, the reply to a word also turned up in gaps where it made no sense. Readers found four of these."""
+    small.step("in-order")["exercise"] = {**FILL, "wrong": [*FILL["wrong"], slip]}
+    (problem,) = small.problems()
+    assert (problem.rule, "“gap”" in problem.message) == ("format/missing", True)
+
+
+def test_every_wrong_place_of_the_controls_gets_a_reply(small):
+    assert explore(small, wrong=[{"when": "t < 3", "say": "Too short."}, {"when": "t > 4", "say": "Too long."}]) == ["answer/no-reply"]
+    assert explore(small, wrong=[{"when": "t != 3", "say": "Look again."}]) == ["answer/no-reply"], "the same words everywhere"
+    assert explore(small, wrong=[*EXPLORE["wrong"], {"when": "d > 1000", "say": "Never."}]) == ["answer/unused-reply"]
+    assert explore(small, wrong=[{"when": "t + 1", "say": "What?"}, *EXPLORE["wrong"]]) == ["answer/goal"]
+
+
+def test_a_number_has_replies_to_at_least_two_slips(small):
+    slips = small.exercise("how-far")["wrong"]
+    small.exercise("how-far")["wrong"] = slips[:1]
+    assert small.rules() == ["answer/no-reply"]
+    small.exercise("how-far")["wrong"] = [slips[0], {"above": 100, "say": "It would have to fall for much longer."}]
+    assert small.rules() == []
+
+
+def test_a_slip_is_a_number_or_a_limit(small):
+    slips = small.exercise("how-far")["wrong"]
+    small.exercise("how-far")["wrong"] = [*slips, {"say": "No."}]
+    assert small.rules() == ["answer/no-reply"]
+    small.exercise("how-far")["wrong"] = [*slips, {"above": 10, "say": "Too far."}]
+    assert small.rules() == ["answer/wrong-is-right"]
+
+
+def test_a_formula_has_replies_to_at_least_two_slips(small):
+    small.exercise("the-rule")["wrong"].pop()
+    assert small.rules() == ["answer/no-reply"]

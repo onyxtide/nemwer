@@ -53,21 +53,28 @@ answers:
   answer:
     turn: 45.0
   right: true
-- seal: ebbe9f7415a5
+- seal: d479de10347c
   by: ai
   'on': '2026-12-25'
-  note: The question was clear. I was not sure if the square brackets in "such as [X]" belong to the answer, so
-    I kept them.
+  note: Clear, no guessing. Only "turn" fits the grammar of gap 2, so that gap gives itself away.
   step: when-to-trust
   answer:
-  - 0
+  - nothing
+  - turn
+  - replaces
+  - swallows
   right: true
-- seal: 825b27b34b25
+- seal: 9902c87ad563
   by: ai
   'on': '2026-12-25'
+  note: No guessing, but this step never says what is settled. I took B and C from earlier steps (the square of
+    the amplitude, the second filter). C holds only if nothing happens in between and the photon is still there.
   step: the-jump
   answer:
-  - 0
+  - - How to work out the chance of an answer
+    - Whether an immediate repeat gives the same answer
+  - - Whether the jump is a real event
+    - Whether there is a jump at all
   right: true
 - seal: 772583a9d20c
   by: ai
@@ -107,15 +114,16 @@ sources:
     The exact words are there.
   evidence: yes-or-no
   verdict: supported
-- seal: f37fde1be8a5
+- seal: c234cee771dc
   by: ai
   'on': '2026-12-25'
-  note: 'Opened the LibreTexts page of section 7.12. Under “Quantum Mechanical Analysis” the first definite outcome
-    gives a probability of one (cos² 0 = 1), and the exact words stand there. A remark: this place speaks only of
-    vertical filters, while some claims say “turned the same way”, or turn the filters to 30° and 60°. That follows,
-    because only the angle between photon and filter counts. The page also says it for any direction, but above
-    the named place, under “Three Polarizer ‘Paradox’”: “If two polarizing films are aligned in the same direction
-    light from the first polarizer passes through the second.”'
+  note: Opened section 7.12 on LibreTexts. The exact words stand under "Quantum Mechanical Analysis", right after
+    "The probability that vertically polarized photons will pass a second filter that is also vertically polarized
+    is one" (cos² 0 = 1). The place speaks only of vertical filters, while some claims mean any two filters turned
+    the same way, such as both at 30° to 60°. That follows, because which direction is called vertical is free.
+    The section "Three Polarizer Paradox" on the same page also says it for any two films "aligned in the same direction".
+    The place gives a calculation, not a measurement, so "Polarising filters show it" holds as an example, not as
+    a report of an experiment.
   evidence: same-again
   verdict: supported
 - seal: c1dcbc9b2ef7
@@ -209,27 +217,30 @@ sources:
     in so many words that there is a superposition before the measurement, but it follows from axioms 1, 2 and 4.
   evidence: collapse-rule
   verdict: supported
-- seal: d9ad49ecb511
+- seal: b663cb62319c
   by: ai
   'on': '2026-12-25'
-  note: Opened the article at IOP, section 5.3. The summary and the exact words are right. The introduction also
-    calls the measurement problem “still hotly debated”.
+  note: Opened the article on iopscience.iop.org, section 5.3. The exact words are there. The source calls the update
+    of knowledge one side of an argument, and says that the two sides “haven’t much advanced since the debate between
+    Einstein and Bohr”. It also says that the open problems stay however one interprets the collapse, which fits
+    “use the rule and still wonder”.
   evidence: still-argued
   verdict: supported
-- seal: ccb83b5708a5
+- seal: 6b22203d13a9
   by: ai
   'on': '2026-12-25'
-  note: Opened the article at IOP, section 5.5. The summary and the exact words are right. The authors themselves
-    reject the idea that many worlds does without the Collapse Postulate or something equivalent, but the lesson
-    only asks a question.
+  note: 'The article on the IOP site, section 5.5. The exact words are there. The authors object that one has to
+    replace the postulate with assumptions that achieve the same, and add that this is “not to say that many world
+    approaches are wrong”. Both claims follow. A remark: the source says that branching “allegedly” explains what
+    we observe, and the critics in the claim are the authors themselves.'
   evidence: no-jump
   verdict: supported
 reading:
-- seal: e03bdd51d591
+- seal: c825e29eeba7
   by: ai
   'on': '2026-12-25'
-  note: The opening question, whether the answer is there already, is not taken up again in so many words. The later
-    steps on one look and on the jump come close to it.
+  note: The reply to "weaker" nearly gives the answer away with "each of them whole". It could stop after "half
+    of the people get in" and ask what that means for one person.
   part: ask-a-photon
   verdict: ok
 - seal: 182ce77d94a6
@@ -241,19 +252,28 @@ reading:
     and the alt text says the same.'
   part: tea-or-coffee
   verdict: ok
-- seal: 07912e7ab8fd
+- seal: 73217761c06c
   by: ai
   'on': '2026-12-25'
+  note: 'This step has no picture of a turned filter, and nothing says how it is turned: in its own plane, like
+    a steering wheel, not like a door. Half a sentence would do. In the first reply, "swing direction" would be
+    safer than "the direction of the photon", which can sound like the way it flies.'
   part: turn-the-filter
   verdict: ok
-- seal: 882405aa9887
+- seal: 78a1ddeb054d
   by: ai
   'on': '2026-12-25'
+  note: The reply to 0% calls it "the one value that you can rule out", which also tells that the other three are
+    right. The most likely slip is to pick only 100% ("it got through, so it was certain"). Only the second hint
+    speaks to that idea.
   part: one-look
   verdict: ok
-- seal: 612b107b4ab2
+- seal: 621e3e363e41
   by: ai
   'on': '2026-12-25'
+  note: 'Numbers and replies check out. Idea: "You found the right digits" (reply to 80), together with "never larger
+    than 1", comes close to giving 0.8 away. The question treats 640 of 1,000 as the exact chance, and only the
+    last sentence of the right reply calls it an estimate. "About what size" in the question would be cleaner.'
   part: many-photons
   verdict: ok
 - seal: e2e9264bb3ec
@@ -261,28 +281,38 @@ reading:
   'on': '2026-12-25'
   part: another-question
   verdict: ok
-- seal: e03dd9a91032
+- seal: 5336b3f1cb0a
   by: ai
   'on': '2026-12-25'
+  note: 'Only 45° meets the goal, and every reply is true over its whole range. Ideas: "flat filter" can sound like
+    a flat object, so "a filter with flat lines" would help those who don''t see the picture. The readout "At the
+    end" could say that it counts the photons that got through the first filter, which so far only the graph''s
+    alt text and the right reply do.'
   part: light-from-nowhere
   verdict: ok
-- seal: a595d082245a
+- seal: 98af54de128d
   by: ai
   'on': '2026-12-25'
-  note: '"Only if nothing happens in between" is a little strict. A plain window pane would do no harm. "Nothing
-    happens to the photon in between" would be exact.'
+  note: '"Swallows the old answer" is a fair way to put it after "wipes out the old answer" one step before. The
+    reply for that gap then agrees with the learner and doesn''t say why the word doesn''t fit. A reply for this
+    tile could point to the last gap, which needs it more.'
   part: when-to-trust
   verdict: ok
-- seal: 3b57a7dc80e1
+- seal: 5812ff6e16fb
   by: ai
   'on': '2026-12-25'
+  note: 'Each item has one good place, and the replies are fair to both sides of the argument. The repeat is tied
+    to its conditions, as it should be. One idea: this is the first step of the lesson that says "state" and "superposition".
+    A few words that remind the learner of the earlier lesson would help somebody who comes back after a break.'
   part: the-jump
   verdict: ok
-- seal: dbd8a956af52
+- seal: 34a18d77de42
   by: ai
   'on': '2026-12-25'
-  note: The question allows whole numbers, so the slip with two filters will often be typed as 56, not 56.25. The
-    reply should come up for that too.
+  note: 0.75 × 0.75 × 0.75 is 42.19%, so 42 counts as right, and the replies fit their numbers. Two ideas. 25 may
+    also come from the step before, where 25% was the most that got through. The question at the end of the reply
+    still helps then. And 31.6 is what you get if you count the first, upright filter too. A reply of its own could
+    say that this photon is already through it.
   part: small-turns
   verdict: ok
 - seal: f270b023cec0

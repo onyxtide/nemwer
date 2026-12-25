@@ -45,6 +45,25 @@ function scale(axis, low, high) {
   return (value) => low + ((at(value) - at(axis.from)) / span) * (high - low);
 }
 
+const DASHES = ["", "7 5", "2 5", "10 4 2 4"];
+/** A second sign besides the colour: every curve has its own dashes. */
+const look = (curve, n) => `stroke="var(--nw-${curve.colour ?? "blue"})" stroke-dasharray="${DASHES[n]}"`;
+
+const ROW = 22;
+/** The names of the curves above the graph, each with a piece of its line. There they never lie on a curve, wherever a control moves it. */
+function legend(curves) {
+  const PIECE = 30;
+  let [left, y] = [8, 16];
+  let drawn = "";
+  curves.forEach((curve, n) => {
+    const wide = PIECE + 8 + curve.label.length * 7.7;
+    if (left > 8 && left + wide > BOX.right + 6) [left, y] = [8, y + ROW];
+    drawn += `<path class="curve piece" d="M${left} ${y - 5}h${PIECE}" ${look(curve, n)}/>${text(left + PIECE + 8, y, curve.label, 'class="name"')}`;
+    left += wide + 16;
+  });
+  return { drawn, height: curves.length ? y - 16 + ROW : 0 };
+}
+
 /** `known` holds the values of the controls, for a graph inside an explore exercise. */
 export function graph(plot, known = {}) {
   const x = scale(plot.x, BOX.left, BOX.right);
@@ -62,14 +81,11 @@ export function graph(plot, known = {}) {
   out.push(`<path class="axis" d="M${BOX.left} ${BOX.top}V${BOX.bottom}H${BOX.right}"/>`);
   out.push(text(BOX.right, BOX.bottom + 38, plot.x.label, 'text-anchor="end"'));
 
-  const dashes = ["", "7 5", "2 5", "10 4 2 4"];
-  const labels = [];
   (plot.curves ?? []).forEach((curve, n) => {
     const tree = parse(curve.y);
     const log = plot.x.scale === "log";
     let path = "";
     let drawing = false;
-    let end = null;
     for (let i = 0; i <= 160; i++) {
       const share = i / 160;
       const at = log ? plot.x.from * (plot.x.to / plot.x.from) ** share : plot.x.from + (plot.x.to - plot.x.from) * share;
@@ -77,18 +93,9 @@ export function graph(plot, known = {}) {
       if (inside(value)) {
         path += `${drawing ? "L" : "M"}${x(at).toFixed(1)} ${y(value).toFixed(1)}`;
         drawing = true;
-        end = [x(at), y(value)];
       } else drawing = false;
     }
-    // a second sign besides the colour: every curve has its own dashes and its name at the end
-    out.push(`<path class="curve" d="${path}" stroke="var(--nw-${curve.colour ?? "blue"})" stroke-dasharray="${dashes[n]}"/>`);
-    if (end) labels.push({ words: curve.label, y: end[1] });
-  });
-  labels.sort((a, b) => a.y - b.y);
-  labels.forEach((label, n) => {
-    const above = label.y > BOX.top + 24 ? label.y - 8 : label.y + 20;
-    label.at = n && above - labels[n - 1].at < 17 ? labels[n - 1].at + 17 : above;
-    out.push(text(BOX.right - 4, label.at, label.words, 'class="name" text-anchor="end"'));
+    out.push(`<path class="curve" d="${path}" ${look(curve, n)}/>`);
   });
 
   for (const point of plot.points ?? []) {
@@ -96,7 +103,9 @@ export function graph(plot, known = {}) {
     const value = evaluate(parse(point.y), known);
     if (at === null || !inside(value) || at < plot.x.from || at > plot.x.to) continue;
     out.push(`<circle class="point" cx="${x(at)}" cy="${y(value)}" r="6"/>`);
-    if (point.label) out.push(text(x(at) + 10, y(value) - 8, point.label));
+    const left = x(at) > (BOX.left + BOX.right) / 2; // its name goes to the side with more room
+    if (point.label) out.push(text(x(at) + (left ? -10 : 10), y(value) - 8, point.label, left ? 'text-anchor="end"' : ""));
   }
-  return `<svg class="graph" viewBox="0 0 350 280" role="img" aria-label="${escape(plot.alt)}">${out.join("")}</svg>`;
+  const names = legend(plot.curves ?? []);
+  return `<svg class="graph" viewBox="0 0 350 ${280 + names.height}" role="img" aria-label="${escape(plot.alt)}">${names.drawn}<g transform="translate(0 ${names.height})">${out.join("")}</g></svg>`;
 }

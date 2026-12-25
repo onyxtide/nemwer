@@ -49,7 +49,7 @@ export function Foot({ exercise, now, last, challenge, onHint, onAgain, onNext, 
   }
 
   if (now.result) {
-    const { right, missing, say } = now.result;
+    const { right, missing, say, others } = now.result;
     const words = summary(now);
     const buttons: ComponentChildren = right ? (
       <button type="button" class="button wide main" ref={main} aria-describedby="answer" onClick={onNext}>
@@ -75,6 +75,18 @@ export function Foot({ exercise, now, last, challenge, onHint, onAgain, onNext, 
             {say.map((blocks) => (
               <Words blocks={blocks} />
             ))}
+            {others.length > 0 && (
+              <details class="others">
+                <summary>Why not the others?</summary>
+                <ul>
+                  {others.map((blocks) => (
+                    <li>
+                      <Words blocks={blocks} />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
           <div class="foot-buttons">{buttons}</div>
         </div>

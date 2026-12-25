@@ -1,7 +1,6 @@
-"""Materials: stone, gold, glass and the eyes of living animals."""
+"""Materials: stone, gold and glass."""
 
 import bpy
-from mathutils import Vector
 
 # colours for facets, each from the shade to the light
 LAPIS = ("#0A2360", "#14459F", "#2A78D2", "#6DB3F7")
@@ -86,84 +85,4 @@ def gem(name, rough=0.10, metal=0.12, glass=0.0, glow=0.0):
     if glow:
         nodes.links.new(a.outputs["Color"], b.inputs["Emission Color"])
         b.inputs["Emission Strength"].default_value = glow
-    return m
-
-
-def living_eye(
-    name, centre, towards, iris=0.150, pupil=(0.084, 0.108), colours=("#FFD873", "#E9A02A", "#C97A14", "#8A4A0B"), white="#F6F1E6"
-):
-    """an iris with fibres, a dark ring and a tall pupil, painted round the line of sight"""
-    m, nodes, b = new(name)
-    N, link = nodes.nodes, nodes.links.new
-
-    def maths(op, x, y=None):
-        n = N.new("ShaderNodeMath")
-        n.operation = op
-        for i, v in enumerate((x, y)):
-            if isinstance(v, (int, float)):
-                n.inputs[i].default_value = v
-            elif v is not None:
-                link(v, n.inputs[i])
-        return n.outputs[0]
-
-    def along(v):
-        n = N.new("ShaderNodeVectorMath")
-        n.operation = "DOT_PRODUCT"
-        n.inputs[1].default_value = v
-        link(here.outputs[0], n.inputs[0])
-        return n.outputs["Value"]
-
-    def blend(value, start, end, inside, outside):
-        """one colour below start, another one above end"""
-        r = N.new("ShaderNodeMapRange")
-        r.inputs[1].default_value = start
-        r.inputs[2].default_value = end
-        link(value, r.inputs[0])
-        n = N.new("ShaderNodeMix")
-        n.data_type = "RGBA"
-        link(r.outputs[0], n.inputs[0])
-        for socket, colour in ((n.inputs[6], inside), (n.inputs[7], outside)):
-            if isinstance(colour, tuple):
-                socket.default_value = (*colour, 1)
-            else:
-                link(colour, socket)
-        return n.outputs[2]
-
-    where = N.new("ShaderNodeNewGeometry")
-    here = N.new("ShaderNodeVectorMath")
-    here.operation = "SUBTRACT"
-    here.inputs[1].default_value = centre
-    link(where.outputs["Position"], here.inputs[0])
-    ahead = Vector(towards).normalized()
-    right = ahead.cross(Vector((0, 0, 1))).normalized()
-    x, y = along(right), along(right.cross(ahead).normalized())
-    radius = maths("SQRT", maths("ADD", maths("MULTIPLY", x, x), maths("MULTIPLY", y, y)))
-
-    fibres = N.new("ShaderNodeTexNoise")
-    fibres.inputs["Scale"].default_value = 1.6
-    fibres.inputs["Detail"].default_value = 5
-    round_and_out = N.new("ShaderNodeCombineXYZ")
-    link(maths("MULTIPLY", maths("ARCTAN2", y, x), 9.0), round_and_out.inputs[0])
-    link(maths("MULTIPLY", radius, 6.0), round_and_out.inputs[1])
-    link(round_and_out.outputs[0], fibres.inputs["Vector"])
-    ramp = N.new("ShaderNodeValToRGB")
-    stops = ramp.color_ramp.elements
-    while len(stops) < len(colours):
-        stops.new(0.5)
-    for stop, at, colour in zip(stops, (0.0, 0.45, 0.86, 1.0), colours):
-        stop.position = at
-        stop.color = (*linear(colour), 1)
-    link(maths("ADD", maths("DIVIDE", radius, iris), maths("MULTIPLY", maths("SUBTRACT", fibres.outputs[0], 0.5), 0.55)), ramp.inputs[0])
-
-    colour = blend(radius, iris * 0.93, iris * 1.02, ramp.outputs[0], linear("#0B1220"))
-    colour = blend(radius, iris * 1.07, iris * 1.14, colour, linear(white))
-    tall = maths("SQRT", maths("ADD", maths("POWER", maths("DIVIDE", x, pupil[0]), 2), maths("POWER", maths("DIVIDE", y, pupil[1]), 2)))
-    colour = blend(tall, 0.94, 1.06, (0.001, 0.0012, 0.002), colour)
-    link(colour, b.inputs["Base Color"])
-    link(colour, b.inputs["Emission Color"])
-    b.inputs["Emission Strength"].default_value = 0.16
-    b.inputs["Roughness"].default_value = 0.32
-    b.inputs["Coat Weight"].default_value = 1
-    b.inputs["Coat Roughness"].default_value = 0
-    b.inputs["Coat IOR"].default_value = 1.5
     return m

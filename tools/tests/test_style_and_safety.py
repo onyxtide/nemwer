@@ -128,6 +128,39 @@ def test_a_lesson_needs_four_exercises_of_three_kinds(small):
     assert small.rules() == ["style/few-kinds"]
 
 
+def test_no_type_fills_more_than_a_quarter_and_none_comes_twice_in_a_row(small):
+    choice = small.exercise("which-first")
+    small.step("in-order")["exercise"] = choice
+    assert small.rules() == ["style/same-again"]
+    small.step("the-rule")["exercise"] = choice
+    assert small.rules() == ["style/one-kind", "style/same-again"]
+
+
+def test_a_long_lesson_has_five_types_and_a_puzzle_with_words(small):
+    """Eight exercises: twice the same four types, none of them with words."""
+    first = small.lesson["steps"].index(small.step("how-far"))
+    four = [step for step in small.lesson["steps"][first:] if step["exercise"]["type"] != "order"]
+    small.lesson["steps"][first:] = [{**step, "id": f"{step['id']}-{n}"} for n in range(2) for step in four]
+    assert small.rules() == ["style/few-kinds", "style/no-words"]
+
+
+def test_something_in_a_lesson_should_move(small):
+    assert [p.level for p in small.problems(rule="style/nothing-to-move")] == ["warning"]
+    small.step("in-order")["exercise"] = {
+        "type": "explore",
+        "ask": "Move the clock until the stone has fallen 45 metres.",
+        "hints": ["Move the clock and watch the number."],
+        "controls": [{"id": "t", "label": "Time", "unit": "s", "from": 0, "to": 5, "step": 0.5, "start": 1}],
+        "values": {"d": "10*t^2/2"},
+        "readouts": [{"label": "Distance", "value": "d", "unit": "m"}],
+        "goal": "abs(d - 45) < 1",
+        "solution": {"t": 3},
+        "right": "Three seconds.",
+        "wrong": [{"when": "t < 3", "say": "Not long enough."}, {"when": "t > 3", "say": "Too long."}],
+    }
+    assert small.problems() == [] == small.problems(rule="style/nothing-to-move")
+
+
 def test_an_optional_challenge_does_not_count_as_one_of_the_four(small):
     small.step("the-rule")["challenge"] = True
     assert small.rules() == []

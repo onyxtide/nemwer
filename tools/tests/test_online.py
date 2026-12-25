@@ -274,3 +274,24 @@ def test_fetch_retries_on_429_and_honors_retry_after(monkeypatch):
     assert sleeps[1] == 12
     assert sleeps[2] == 60
 
+
+def test_fetch_asks_again_when_the_line_breaks(monkeypatch):
+    import io
+    import urllib.error
+    import urllib.request
+
+    from nemwer import online
+
+    monkeypatch.setattr(online.time, "sleep", lambda _: None)
+    lines = [urllib.error.URLError("reset by peer"), ConnectionResetError()]
+
+    class Answer(io.BytesIO):
+        status = 200
+
+    def fake_open(request, timeout=30):
+        if lines:
+            raise lines.pop()
+        return Answer(b"{}")
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake_open)
+    assert online.fetch("https://api.crossref.org/works/10.1000%2Ftest") == (200, {})

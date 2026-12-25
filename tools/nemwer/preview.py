@@ -13,15 +13,18 @@ from .formulas import RUNTIME, install
 from .repo import Repo
 
 PLAYER = RUNTIME.parent / "player"
-_TYPES = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".glb": "model/gltf-binary"}
+ROOM = RUNTIME.parent.parent / "design" / "3d" / "web" / "room.hdr"  # the light that a 3D model mirrors
+_TYPES = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".glb": "model/gltf-binary", ".hdr": "image/vnd.radiance"}
 _WRITERS = {"ai": "an AI and checked by others", "person": "a person", "both": "a person with the help of an AI"}
 
 
 def preview(repo: Repo, ref: str) -> str:
     lesson = lesson_json(repo, ref)
     files = {name: _content(path) for name, path in _files(repo, ref, lesson).items() if path.is_file()}
-    data = json.dumps({"lesson": lesson, "files": files}, ensure_ascii=False)
     has_model = any(name.endswith(".glb") for name in files)
+    if has_model:
+        files["room.hdr"] = _content(ROOM)
+    data = json.dumps({"lesson": lesson, "files": files}, ensure_ascii=False)
     parts = {
         "language": lesson["language"],
         "title": html.escape(lesson["title"]),
@@ -30,7 +33,7 @@ def preview(repo: Repo, ref: str) -> str:
         "style": (PLAYER / "player.css").read_text(encoding="utf-8"),
         "data": data.replace("</", "<\\/"),
         "viewer": _viewer() if has_model else "",
-        "script": _script("runtime/expr.js", "runtime/mark.js", "player/graph.js", "player/player.js"),
+        "script": _script("runtime/expr.js", "runtime/mark.js", "player/graph.js", "player/replies.js", "player/solid.js", "player/player.js"),
     }
     page = (PLAYER / "page.html").read_text(encoding="utf-8")
     return re.sub(r"\{\{(\w+)\}\}", lambda found: parts[found[1]], page)

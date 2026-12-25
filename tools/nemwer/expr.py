@@ -17,6 +17,7 @@ from collections.abc import Mapping
 MAX_LENGTH = 2000
 MAX_DEPTH = 60
 CLOSE = 1e-9
+REST = 1e-14  # of the larger part: what rounding can leave behind when two parts cancel
 
 CONSTANTS = {"pi": math.pi, "e": math.e}
 
@@ -35,6 +36,16 @@ def _choose(n: float, k: float) -> float:
     return float(math.comb(_whole(n), _whole(k)))
 
 
+def _exact(function):
+    """sin(pi) is 0, and not 1.2e-16, because pi has only 16 digits here."""
+
+    def exact(angle: float) -> float:
+        value = function(angle)
+        return 0.0 if abs(value) <= REST * abs(angle) else value
+
+    return exact
+
+
 # name: (function, fewest arguments, most arguments)
 FUNCTIONS = {
     "sqrt": (math.sqrt, 1, 1),
@@ -43,9 +54,9 @@ FUNCTIONS = {
     "ln": (math.log, 1, 1),
     "log10": (math.log10, 1, 1),
     "log2": (math.log2, 1, 1),
-    "sin": (math.sin, 1, 1),
-    "cos": (math.cos, 1, 1),
-    "tan": (math.tan, 1, 1),
+    "sin": (_exact(math.sin), 1, 1),
+    "cos": (_exact(math.cos), 1, 1),
+    "tan": (_exact(math.tan), 1, 1),
     "asin": (math.asin, 1, 1),
     "acos": (math.acos, 1, 1),
     "atan": (math.atan, 1, 1),
@@ -264,10 +275,9 @@ def _value(tree: tuple, where: Mapping[str, float]) -> float | bool:
     left, right = _value(tree[1], where), _value(tree[2], where)
     if not (math.isfinite(left) and math.isfinite(right)):
         raise ValueError
-    if kind == "+":
-        return left + right
-    if kind == "-":
-        return left - right
+    if kind in "+-":
+        value = left + right if kind == "+" else left - right
+        return 0.0 if abs(value) <= REST * max(abs(left), abs(right)) else value
     if kind == "*":
         return left * right
     if kind == "/":

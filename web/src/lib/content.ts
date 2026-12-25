@@ -78,6 +78,8 @@ export interface ModelFacts {
   alt: string;
   file: string;
   poster: string;
+  /** Where the poster was taken from: degrees round and down from the top, and metres. */
+  view?: { orbit: [number, number, number]; target: [number, number, number]; field: number };
   parts: Record<string, string>;
   animations: Record<string, string>;
   made_by: string;
@@ -85,8 +87,6 @@ export interface ModelFacts {
   not_to_scale?: string;
   /** Only for the animals of the chapters. */
   polish?: string[];
-  alive?: string;
-  alive_turn?: string;
 }
 export interface Model extends Partial<Omit<ModelFacts, 'model'>> {
   type: 'model';
@@ -103,7 +103,6 @@ interface Asked {
   ask: Blocks;
   hints?: Blocks[];
   right?: Blocks;
-  otherwise?: Blocks;
 }
 interface Reply {
   say: Blocks;
@@ -127,24 +126,27 @@ export interface NumberAnswer extends Asked {
   answer: number;
   unit?: string;
   tolerance: number;
-  wrong?: (Reply & { answer: number })[];
+  wrong?: (Reply & { answer?: number; above?: number; below?: number })[];
+  otherwise?: Blocks;
 }
 export interface Formula extends Asked {
   type: 'formula';
   answer: string;
   symbols: Record<string, { means: string; from: number; to: number }>;
   wrong?: (Reply & { answer: string })[];
+  otherwise?: Blocks;
 }
 export interface Fill extends Asked {
   type: 'fill';
   text: Blocks;
   gaps: string[];
   tiles: string[];
-  wrong?: (Reply & { tile: string })[];
+  wrong?: (Reply & { gap: string; tile?: string })[];
 }
 export interface Order extends Asked {
   type: 'order';
-  items: Blocks[];
+  /** In the right order. All but the first say why they come after the one before. */
+  items: { text: Blocks; say?: Blocks }[];
   ends?: { first: string; last: string };
 }
 export interface Sort extends Asked {
@@ -154,7 +156,7 @@ export interface Sort extends Asked {
 export interface Label extends Asked {
   type: 'label';
   figure: Picture;
-  places: { part: string; name: string; find: string }[];
+  places: { part: string; name: string; find: string; say?: Blocks }[];
   extra?: string[];
 }
 export interface Spot extends Asked {
@@ -179,6 +181,7 @@ export interface Explore extends Asked {
   graph?: Plot;
   readouts: { label: string; value: string; as?: 'number' | 'percent'; unit?: string }[];
   goal: string[];
+  wrong?: (Reply & { when: string })[];
   solution?: Record<string, number>;
 }
 
@@ -289,12 +292,12 @@ export interface Unit {
   checkpoint?: LessonCard;
 }
 
-/** The pictures of an animal: stage-0.webp of raw stone, one more for every polished part, and the living one. */
+/** What there is of an animal: stage-0.webp of raw stone, one picture more for every polished part, and model.glb to turn once it is complete. */
 export interface Figure {
   folder: string;
   parts: number;
-  /** Whether alive-turn.webp shows the living one from 24 sides. */
-  turn?: boolean;
+  /** Where the pictures were taken from. */
+  view?: ModelFacts['view'];
 }
 
 export interface Animal {

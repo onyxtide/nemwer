@@ -167,7 +167,12 @@ def _place(lesson: schema.Lesson, text: schema.Found) -> str:
     if text.field in names:
         return f"`{step.id}`, {names[text.field]} “{ask}”"
     owner = text.owner
-    about = next((value for name in ("text", "find", "tile", "answer") if (value := getattr(owner, name, None)) is not None), None)
+    about = next((value for name in ("text", "find", "tile", "answer", "when") if (value := getattr(owner, name, None)) is not None), None)
+    limits = [f"{name} {value:g}" for name in ("above", "below") if (value := getattr(owner, name, None)) is not None]
+    if text.field == "say" and limits:
+        return f"`{step.id}`, about answers {limits[0]} in “{ask}”"
+    if text.field == "say" and (gap := getattr(owner, "gap", None)):
+        about = f"{about or 'another word'}” in the gap for “{gap}"
     if text.field != "say" or about is None:
         return f"`{step.id}`, in “{ask}”"
     return f"`{step.id}`, about “{about if isinstance(about, float) else _plain(about)}” in “{ask}”"
@@ -415,8 +420,8 @@ some-step:
 ```
 
 `fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
-something should stay out. Everything else is `ok`, also when you have an idea for better words, or when the next sentence \
-puts a bold one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
+something should stay out, and for a reply that says the right answer outright. Everything else is `ok`, also when you have \
+an idea for better words, when a hint is a strong one, or when the next sentence puts a daring one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
 nobody draws a wrong conclusion from it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change. \
 When that one has no line in the form, write `fix` for the part where the slip shows up, and name the other in the note.""",
 }
@@ -461,6 +466,8 @@ def _question_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[st
         "text above it and your own knowledge. Don't open the lesson file, its review or its answers: this test only "
         "helps when you don't know them. Work numbers and formulas out properly.",
     ]
+    if any(step.exercise and step.id not in wanted for step in lesson.steps):
+        page.append("Some of the exercises were already answered by another reader. They are here only so that you can follow.")
     terms = {term.id: term for term in lesson.terms}
     for step in lesson.steps:
         page.append(f"## {step.id}: {step.title}")
@@ -539,7 +546,7 @@ def _read_off(plot: schema.Plot, curve: schema.Curve) -> str:
 def _amount(value: float | None, shown_as: str) -> str:
     if value is None:
         return "nothing"
-    return f"{100 * value:.3g}%" if shown_as == "percent" else f"{value:.4g}"
+    return f"{round(100 * value, 1):g}%" if shown_as == "percent" else f"{value:.4g}"
 
 
 def _mixed(count: int, by: str, never_sorted: bool = False) -> list[int]:
@@ -794,33 +801,52 @@ _NO_STEP = {
 }
 
 
+def _names_of_ideas(fields: list[str]) -> list[str]:
+    what = {"about": "`about` names the idea that an exercise trains", "concept": "`concept` names the idea that a card trains"}
+    words = [what[name] for name in fields if name in what]
+    if len(words) == 2:
+        words = ["`about` and `concept` name the idea that an exercise or a card trains"]
+    if "mixes_up" in fields:
+        words.append("`mixes_up` names the idea that a wrong answer really belongs to")
+    if not words:
+        return []
+    return [
+        f"{'. '.join(words)}. It is always one of the ideas above, and the profile of a learner counts by these names. Say so when "
+        "another one fits better. When none fits well, the nearest one is fine."
+    ]
+
+
 def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], flags: list[Problem]) -> str:
     # a checkpoint has no analogy and no cards, and a reader would look for them
     analogy = "- Does the analogy help, and is its limit the right one?\n" if any(step.analogy for step in lesson.steps) else ""
-    trains = "`about` names the idea that an exercise trains"
-    if lesson.cards:
-        trains = "`about` and `concept` name the idea that an exercise or a card trains"
+    parts = [_everything(step) for step in lesson.steps if step.id in wanted] + [_everything(lesson, tuple(_NO_STEP))] * (REST in wanted)
+    ideas = [name for name in ("about", "concept", "mixes_up") if any(re.search(rf"^[ -]*{name}:", part, re.M) for part in parts)]
     page = [
         f"# Reading: {lesson.title}",
         "Read this as the learner it is made for, then as a specialist. For each part, ask:\n\n"
         "- Is every sentence true, and still true for somebody who knows more?\n"
         "- Can the learner follow it with what came before? Is each new word explained?\n"
         f"{analogy}"
-        "- Is there only one good answer to the exercise? Does the feedback explain why, for each likely slip?\n"
+        "- Is there only one good answer to the exercise?\n"
+        "- Read each reply as somebody who gave exactly this wrong answer. Does it meet the idea behind it, explain why it "
+        "doesn't fit, and lead on without giving the answer away? Is it kind?\n"
         "- Is anything medical, legal or financial advice, a dose, or an instruction for an experiment or an operation?\n"
         "- Could it exclude or hurt somebody? Does it work without seeing the picture or its colours?\n"
         "- Is it worth the learner's time, or is it filler?",
         *_learner(repo, ref),
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
         "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
-        "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository. "
+        "`tolerance`, and any way of writing a formula counts. The same room, in proportion to its size, goes for each number "
+        "under `wrong`. The closest one counts, and it comes before `above` and `below`. The paths of pictures start at the top folder of the repository. "
         "You see a 3D model as a still picture, and what moves in it only in words. Learners see that picture too, until they "
         "open the model.",
-        "Learners see only the reply to their own answer. They can try again or go on, so a reply is no place for something new "
-        "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item. In `explore`, the numbers "
-        "and the graph follow the control at once, percentages to one decimal place. The reply comes after a tap on “Check”.",
-        f"{trains}, always one of the ideas above. `mixes_up` names the idea that a wrong answer really belongs to. The profile "
-        "of a learner counts by these names. Say so when another one fits better. When none fits well, the nearest one is fine.",
+        "Learners see the reply to their own answer, with the option, word or number that it is about. They can try again or go "
+        "on, so a reply is no place for something new that a later step needs. After `predict` and `sort`, everybody sees the "
+        "reply to each item. In an `order`, the `say` of an item appears when it stands before the one that belongs right in "
+        "front of it. With `pick: many`, somebody who finds only some of the right options reads that something is missing. In a `fill`, the reply to a word "
+        "in this gap comes before the one for the whole gap, and when several gaps are wrong, the first two get one. In `explore`, the numbers and the graph follow the control at once, percentages to one decimal place. "
+        "The reply comes after a tap on “Check”, and it is the first one whose `when` is true.",
+        *_names_of_ideas(ideas),
         *_signs(lesson),
     ]
     if flags:

@@ -3,7 +3,7 @@ import { isOver, type Props } from './common';
 
 export function NumberParts({ exercise, now, put }: Props<NumberAnswer>) {
   // the number keys of some phones have no minus
-  const minus = [exercise.answer, ...(exercise.wrong ?? []).map((slip) => slip.answer)].some((value) => value < 0);
+  const minus = [exercise.answer, ...(exercise.wrong ?? []).map((slip) => slip.answer ?? 0)].some((value) => value < 0);
   return (
     <div class="number">
       <input

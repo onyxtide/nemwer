@@ -281,7 +281,7 @@
   display: flex;
   flex-direction: column;
 }
-.step:not(.step-meet) .box {
+.step:not(.step-meet) .solid {
   width: min(100%, 370px);
 }
 .step:not(.step-meet) .box-actions {
@@ -475,6 +475,23 @@
 }
 .wrong .answer-title {
   color: var(--nw-ember-text);
+}
+/* why the other answers are wrong, for those who want to know */
+.others summary {
+  width: fit-content;
+  min-height: 48px;
+  padding-block: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.others ul {
+  display: grid;
+  gap: 10px;
+  max-height: 38vh;
+  margin: 0;
+  padding: 0 4px 6px 0;
+  overflow-y: auto;
+  list-style: none;
 }
 .right {
   background: var(--nw-gold);
@@ -1150,7 +1167,7 @@
 .done-buttons .button {
   flex: 1 1 100%;
 }
-.done-woke {
+.done-whole {
   margin-top: 14px;
 }
 

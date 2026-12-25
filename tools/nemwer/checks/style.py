@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import itertools
+import math
 import re
 from collections.abc import Iterator
 
@@ -9,6 +11,10 @@ from .. import schema
 from ..problems import ERROR, WARNING, Problem
 from ..repo import File
 from ..text import parse
+
+# puzzles that put an idea into words
+WITH_WORDS = {"fill", "order", "label"}
+MANY = 8  # from here on, a lesson has room for five types
 
 STEPS = {"lesson": (6, 12), "checkpoint": (8, 20)}
 _OTHERS = re.compile(r"\b(all|none|both|neither) of (the above|these|them|the others)\b", re.IGNORECASE)
@@ -40,6 +46,8 @@ def check_style(file: File, lesson: schema.Lesson, level: str | None) -> Iterato
     elif len(kinds) < 3:
         message = f"Use at least three kinds of exercise. This lesson has only: {', '.join(sorted(kinds))}."
         yield file.problem(("steps",), "style/few-kinds", message)
+    else:
+        yield from _check_variety(file, lesson, [exercise.type for exercise in graded])
 
     if lesson.kind == "lesson":
         yield from _check_lesson_only(file, lesson, level)
@@ -54,6 +62,28 @@ def check_style(file: File, lesson: schema.Lesson, level: str | None) -> Iterato
             yield file.problem(("steps", n, "exercise"), "style/no-hint", message)
         if isinstance(step.exercise, schema.Choice):
             yield from _check_options(file, step.exercise, ("steps", n, "exercise", "options"))
+
+
+def _check_variety(file: File, lesson: schema.Lesson, kinds: list[str]) -> Iterator[Problem]:
+    """What comes next is a surprise, and no type wears out."""
+    most = max(2, math.ceil(len(kinds) / 4))
+    for kind in dict.fromkeys(kinds):
+        if kinds.count(kind) > most:
+            message = f"{kinds.count(kind)} of {len(kinds)} exercises are `{kind}`, and {most} are enough. Turn the others into another type."
+            yield file.problem(("steps",), "style/one-kind", message)
+    if len(kinds) >= MANY and len(set(kinds)) < 5:
+        message = f"Use at least five types for {len(kinds)} exercises. These are only: {', '.join(sorted(set(kinds)))}."
+        yield file.problem(("steps",), "style/few-kinds", message)
+    if len(kinds) >= MANY and not WITH_WORDS & set(kinds):
+        yield file.problem(("steps",), "style/no-words", "Add a puzzle with words: a `fill`, an `order` or a `label`.")
+    asking = [(n, step.exercise.type) for n, step in enumerate(lesson.steps) if step.exercise]
+    for (_, before), (n, kind) in itertools.pairwise(asking):
+        if kind == before:
+            message = f"The exercise before this one is a `{kind}` too. Change one of them, or put another in between."
+            yield file.problem(("steps", n, "exercise"), "style/same-again", message)
+    if not any(isinstance(step.exercise, schema.Explore) or isinstance(step.visual, schema.Model3D) for step in lesson.steps):
+        message = "Nothing in here can be moved. Is there an idea that a learner could try out, with an `explore` or a 3D `model`?"
+        yield file.problem(("steps",), "style/nothing-to-move", message, WARNING)
 
 
 def _check_lesson_only(file: File, lesson: schema.Lesson, level: str | None) -> Iterator[Problem]:

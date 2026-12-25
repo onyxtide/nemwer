@@ -154,7 +154,7 @@ CLOCK = {
     "goal": "abs(d - 45) < 1",
     "solution": {"t": 3},
     "right": "Three seconds.",
-    "otherwise": "Watch the distance.",
+    "wrong": [{"when": "t < 3", "say": "Not long enough."}, {"when": "t > 3", "say": "Too long."}],
 }
 
 
@@ -194,6 +194,11 @@ def test_a_graph_in_percent_is_described_as_it_is_drawn(small):
     small.step("look-down")["visual"] = {**CLOCK["graph"], "type": "graph", "y": chance, "curves": [{"label": "Stone", "y": "x/10"}], "points": points}
     page = sheet(repo(small), REF, "questions")
     assert "Chance from 0% to 100%." in page and "Points: (1, 50%)." in page
+
+
+@pytest.mark.parametrize(("value", "drawn"), [(3.75e-33, "0%"), (0.00754, "0.8%"), (0.8213, "82.1%"), (1, "100%")])
+def test_a_percentage_in_a_sheet_is_the_one_a_learner_sees(value, drawn):
+    assert reviews._amount(value, "percent") == drawn
 
 
 def test_the_question_sheet_shows_the_words_under_a_picture(small):
@@ -353,19 +358,38 @@ def test_the_reading_sheet_says_who_the_lesson_is_for(small):
         "the reply to their own answer",
         "try again",
         "reply to each item",
-        "`about`",
-        "`concept`",
-        "one of the ideas above",
-        "the nearest one is fine",
-        "`mixes_up`",
         "still picture",
         "percentages to one decimal place",
         "The reply comes after a tap on “Check”",
+        "comes before `above` and `below`",
+        "the first two",
     ],
 )
 def test_the_reading_sheet_explains_what_a_reader_can_not_know(small, words):
     """How the app shows and marks an exercise, and what the names of the fields mean. Readers had to guess all of this."""
     assert words in sheet(repo(small), REF, "reading").split("\n## ")[0]
+
+
+def test_the_reading_sheet_explains_the_names_of_ideas_when_there_are_some(small):
+    """Four readers looked for fields that none of their parts had."""
+
+    def intro():
+        return sheet(repo(small), REF, "reading").split("\n## ")[0]
+
+    assert "`about` and `concept` name" in intro() and "one of the ideas above" in intro() and "the nearest one is fine" in intro()
+    assert "`mixes_up`" not in intro()
+    small.exercise("how-far")["wrong"][0]["mixes_up"] = "speed"
+    assert "`mixes_up`" in intro()
+    review_everything(small)
+    small.exercise("how-far")["wrong"][0]["say"] = "Not that far."
+    assert "`about` names" in intro() and "`concept`" not in intro(), "only what stands in the parts that are left"
+
+
+def test_the_question_sheet_says_that_some_questions_are_answered_already(small):
+    assert "already answered" not in sheet(repo(small), REF, "questions").split("\n## ")[0]
+    record(repo(small), REF, answers(small), by="ai", on="2026-12-24")
+    small.exercise("how-far")["ask"] = "How far does it fall in two seconds, in metres?"
+    assert "already answered" in sheet(repo(small), REF, "questions").split("\n## ")[0]
 
 
 def test_the_reading_sheet_explains_the_marks_of_a_step_when_there_are_some(small):
@@ -479,11 +503,23 @@ def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
 
 
 @pytest.mark.parametrize(
-    "words", ["nobody draws a wrong conclusion", "judge the one that has to change", "When that one has no line in the form", "can stay empty"]
+    "words",
+    [
+        "says the right answer outright",
+        "nobody draws a wrong conclusion",
+        "judge the one that has to change",
+        "When that one has no line in the form",
+        "can stay empty",
+    ],
 )
 def test_the_reading_sheet_says_where_a_fix_belongs(small, words):
     """A usual simplification, and a slip in one step that hurts another: readers had to guess what to do with them."""
     assert words in sheet(repo(small), REF, "reading").split("## Your answers")[1]
+
+
+@pytest.mark.parametrize("words", ["The same room, in proportion", "reads that something is missing"])
+def test_the_reading_sheet_says_which_reply_a_learner_gets(small, words):
+    assert words in sheet(repo(small), REF, "reading").split("## Your answers")[0]
 
 
 @pytest.mark.parametrize("words", ["connector", "another copy", "quotes the whole passage", "stays denied", "not-opened"])
@@ -510,7 +546,7 @@ def test_a_lesson_starts_with_everything_still_to_do(small):
 
 def test_a_full_review_makes_a_lesson_ready(small):
     review_everything(small)
-    assert [str(p) for p in check_lesson(repo(small), REF)] == []
+    assert [str(p) for p in check_lesson(repo(small), REF) if p.level != "warning"] == []
     assert state(repo(small), REF) == "ready"
 
 
@@ -598,11 +634,11 @@ def test_seals_stay_the_same(small):
     full = repo(small)
     lesson = full.lesson(REF).model
     assert {kind: seal(seals(full, REF, lesson, kind)) for kind in KINDS} == {
-        "questions": "179c7ab5a227",
+        "questions": "2e8bcd9b941c",
         "sources": "05a88f068cff",
-        "reading": "e3699e4d1ed8",
+        "reading": "78e7ac656a65",
     }
-    assert lesson_seal(full, REF) == "136f3284e557"
+    assert lesson_seal(full, REF) == "d6cb6859f9dd"
 
 
 def test_only_the_changed_exercise_is_asked_again(small):

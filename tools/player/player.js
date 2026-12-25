@@ -4,6 +4,8 @@
 import { exploreValues, mark } from "../runtime/mark.js";
 import { evaluate, parse } from "../runtime/expr.js";
 import { graph, show } from "./graph.js";
+import { otherReplies, replies } from "./replies.js";
+import { howReady, solidFigure } from "./solid.js";
 
 const DATA = JSON.parse(document.getElementById("lesson").textContent);
 const lesson = DATA.lesson;
@@ -144,31 +146,38 @@ function visual(item) {
 function model(item) {
   if (!item.poster || !FILES[item.poster]) return h("figure", { class: "waiting" }, h("p", {}, `The 3D model “${item.model}” is not in the library yet.`), caption(item));
   const flat = h("img", { src: FILES[item.poster], alt: item.alt });
-  const box = h("div", { class: "model" }, flat);
-  let solid;
-  const swap = (event) => {
-    solid ??= viewer(item);
-    const open = box.firstChild === flat;
-    box.replaceChildren(open ? solid : flat);
-    box.scrollIntoView({ block: "nearest" }); // a model outside of the screen would wait and not load
-    event.currentTarget.textContent = open ? "Back to the picture" : "Turn it in 3D";
+  const place = h("div", { class: "solid" });
+  const button = h("button", { type: "button", class: "quiet" });
+  const words = { flat: "Turn it in 3D", loading: "One moment…", solid: "Back to the picture", failed: "Try again" };
+  const change = (state) => {
+    button.hidden = state === "never"; // the picture shows the same
+    button.textContent = words[state] ?? "";
+    flat.classList.toggle("away", state === "solid");
   };
+  let figure;
+  const made = () =>
+    (figure ??= solidFigure({
+      place,
+      file: address(FILES[item.file]),
+      room: `${address(FILES["room.hdr"])}#.hdr`, // the viewer goes by the end of the name
+      alt: item.alt,
+      view: item.view,
+      animation: item.animation,
+      still: matchMedia("(prefers-reduced-motion: reduce)").matches,
+      library: () => customElements.whenDefined("model-viewer"),
+      change,
+    }));
+  button.addEventListener("click", () => (button.textContent === words.solid ? made().hide() : made().show()));
+  change("flat");
+  if (howReady(navigator) === "all") setTimeout(() => place.isConnected && made().prepare(), 800);
   const note = item.not_to_scale ? h("p", { class: "note" }, item.not_to_scale) : null;
-  return h("figure", {}, box, h("button", { type: "button", class: "quiet", onclick: swap }, "Turn it in 3D"), note, caption(item));
+  return h("figure", {}, h("div", { class: "model" }, flat, place), button, note, caption(item));
 }
 
 /** A file as a blob: address. Some sites that show this page don't let a script load data: addresses. */
 function address(file) {
   const [, type, content] = file.match(/^data:([^;]+);base64,(.*)$/);
   return URL.createObjectURL(new Blob([Uint8Array.from(atob(content), (sign) => sign.charCodeAt(0))], { type }));
-}
-
-function viewer(item) {
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const props = { src: address(FILES[item.file]), poster: FILES[item.poster], alt: item.alt, "camera-controls": true, "touch-action": "pan-y", "shadow-intensity": "0.6", "interaction-prompt": "none" };
-  if (!calm) props["auto-rotate"] = true;
-  if (item.animation) Object.assign(props, { "animation-name": item.animation, autoplay: !calm });
-  return h("model-viewer", props);
 }
 
 function analogy(item) {
@@ -281,7 +290,7 @@ const TYPES = {
     const update = () =>
       list.replaceChildren(
         ...places.map((n, place) =>
-          h("li", { "data-item": n }, h("span", {}, inline(exercise.items[n])), h("button", { type: "button", "data-way": "up", "aria-label": "Move up", disabled: place === 0, onclick: () => move(place, place - 1) }, "↑"), h("button", { type: "button", "data-way": "down", "aria-label": "Move down", disabled: place === places.length - 1, onclick: () => move(place, place + 1) }, "↓")),
+          h("li", { "data-item": n }, h("span", {}, inline(exercise.items[n].text)), h("button", { type: "button", "data-way": "up", "aria-label": "Move up", disabled: place === 0, onclick: () => move(place, place - 1) }, "↑"), h("button", { type: "button", "data-way": "down", "aria-label": "Move down", disabled: place === places.length - 1, onclick: () => move(place, place + 1) }, "↓")),
         ),
       );
     update();
@@ -398,7 +407,12 @@ function exercise(step) {
         type.parts?.(found.parts ?? [], found.say);
         const title = found.right ? "Right" : found.missing ? "Right so far, but something is missing" : "Not yet";
         result.className = `result ${found.right ? "yes" : "no"}`;
-        result.replaceChildren(h("strong", {}, title), ...(type.own ? [] : found.say.flatMap((words) => blocks(words))));
+        const rest = found.right ? otherReplies(item, answer) : [];
+        result.replaceChildren(
+          h("strong", {}, title),
+          ...(type.own ? [] : replies(item, answer, found).flatMap((words) => blocks(words))),
+          ...(rest.length ? [h("details", {}, h("summary", {}, "Why not the others?"), h("ul", {}, rest.map((words) => h("li", {}, blocks(words)))))] : []),
+        );
         progress();
       },
       // `change` for buttons and pickers, `input` for typing

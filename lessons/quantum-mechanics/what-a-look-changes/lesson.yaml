@@ -53,9 +53,13 @@ steps:
           correct: true
           say: Yes. There is no such thing as part of a photon.[@no-fraction] So half of the light means about half of the photons.[@half-of-the-light]
         - text: Half of the photon gets through
-          say: There are no half photons. A photon is the smallest portion of light, so the filter gives a yes or a no.
+          say: >-
+            I see why: half of the light gets through, so why not half of each photon? But a photon is the smallest
+            portion of light, and nobody ever finds part of one. What else could be halved?
         - text: It gets through, but weaker
-          say: The light behind the filter is weaker because fewer photons arrive, not because each one is weaker.
+          say: >-
+            The light behind the filter really is weaker, so that is a fair guess. But weaker light means fewer photons.
+            Picture a crowd at a gate: half of the people get in, each of them whole.
       hints:
         - A photon is the smallest portion of light. Can there be half of one?
 
@@ -114,14 +118,18 @@ steps:
         - text: The chance that a photon gets through the second filter
           goes: down
           check: {before: cos(pi/6)^2, after: cos(pi/3)^2}
-          say: It falls from 75% to 25%.
+          say: >-
+            It falls from 75% to 25%. The further the filter is turned away from the direction of the photon, the harder
+            it is to get through.
         - text: The amplitude for getting through the second filter
           goes: down
           check: {before: cos(pi/6), after: cos(pi/3)}
           say: The chance is the square of the amplitude. When the chance falls, the size of the amplitude has fallen too.
         - text: The chance at the third filter, for photons that got through the second
           goes: same
-          say: It stays at 100%. These photons are lined up with the second filter, and the third asks the same question.[@same-again]
+          say: >-
+            One more filter sounds like one more hurdle. But these photons are lined up with the second filter, and the
+            third asks the same question. So it stays at 100%.[@same-again]
       hints:
         - Read the lines for 30° and 60° in the table.
         - The third filter asks the same question as the second, right after it.
@@ -151,7 +159,9 @@ steps:
           say: This fits too. Unlikely things happen now and then.
         - text: "0%"
           check: 0 > 0
-          say: Then it would never have got through. That is the one thing you can rule out.
+          say: >-
+            One photon tells you little, but not nothing. This one got through, and a chance of 0% means that it never
+            could. So this is the one value that you can rule out.
       hints:
         - Which chances allow the photon to get through at all?
         - Even something unlikely can happen once.
@@ -174,16 +184,36 @@ steps:
       right: 640 of 1,000 is 0.64, and 0.8 × 0.8 = 0.64. More photons would make the estimate better.
       wrong:
         - answer: 0.64
-          say: That is the chance. Which number, multiplied by itself, gives 0.64?
+          say: >-
+            Right so far, that is the chance. The amplitude lies one step behind it, because the chance is its square.
+            Which number, multiplied by itself, gives 0.64?
         - answer: 0.32
-          say: That is half of the chance. You are looking for the number that gives 0.64 when multiplied by itself.
+          say: >-
+            You halved the chance. But the chance is a number times itself, not a number doubled. 0.32 × 0.32 is only
+            about 0.1, so try a larger one.
         - answer: 0.41
-          say: You squared the chance. Go the other way. Which number gives 0.64 when it is squared?
+          say: >-
+            You squared, so you know how the two belong together. Only the direction is off: 0.64 already is a square.
+            Which number was squared to get it?
         - answer: 640
-          say: That is the count. First turn it into a chance, as a part of 1,000.
+          say: >-
+            That is what you counted, and it is where you start. An amplitude belongs to a chance, and a chance is a
+            part of the whole. What part of 1,000 is 640?
         - answer: 80
-          say: You have the right digits. An amplitude is never larger than 1.
-      otherwise: Turn the count into a chance first. Then look for the number whose square is that chance.
+          say: >-
+            You found the right digits. But the size of an amplitude is never larger than 1. Write 64% as 0.64 first,
+            and then look for the number behind it.
+        - below: 0
+          say: >-
+            An amplitude can be negative, and its square would be the same. But the question asks only for the size, and
+            a size has no sign.
+        - above: 1
+          say: >-
+            An amplitude larger than 1 would mean a chance of more than 100%. Turn the count into a part of 1,000 first.
+            Which number, multiplied by itself, gives that part?
+      otherwise: >-
+        Not there yet, but you can feel your way. Turn the count into a chance first, which gives 0.64. Then try
+        numbers. Is 0.7 × 0.7 too small? Is 0.9 × 0.9 too large?
       hints:
         - 640 of 1,000 is a chance of 0.64.
         - Try 0.7 × 0.7 and 0.9 × 0.9.
@@ -273,7 +303,23 @@ steps:
       right: >-
         Halfway, at 45°. Half of the photons from the first filter get through the middle one, and half of these through
         the last. So 25% of them come out at the end.
-      otherwise: Watch the last number. At 0° and at 90° it is zero, so look somewhere in between.
+      wrong:
+        - when: turn < 2
+          say: >-
+            Now the middle filter asks the same question as the first, so it changes nothing. The light reaches the last
+            one upright, and a flat filter stops all of it. What if the middle one asked something new?
+        - when: turn > 88
+          say: >-
+            Flat like the last one, that sounds helpful. But now the middle filter itself stops everything, because the
+            light arrives upright. Turn it only part of the way.
+        - when: turn < 45
+          say: >-
+            You are on the right track. Most photons pass the middle filter, but behind it they are still closer to
+            upright than to flat. So the last one stops too many. Turn a little further.
+        - when: turn > 45
+          say: >-
+            The last filter lets most of the light pass now, because it arrives closer to flat than to upright. But fewer
+            photons get through the middle filter. Turn it back a little, and watch the number at the end.
       hints:
         - Close to 0° the last filter stops nearly everything. Close to 90° the middle one does.
         - Which angle is just as far from upright as from flat?
@@ -287,20 +333,46 @@ steps:
       And the photon still has to be there. A solid can swallow it: one of its electrons takes up the
       photon.[@swallowed] Then there is nobody left to ask.
     exercise:
-      type: choice
-      ask: A photon got through an upright filter. In which case is it sure to get through a second upright filter?
-      options:
-        - text: The second filter stands right behind the first
-          correct: true
-          say: Yes. The same question, asked right away, with nothing in between.
-        - text: A crystal plate between them turns the photon's swing direction by 30°
-          say: Then the photon is no longer lined up with the filter. Its chance is 75%.
-        - text: A filter turned by 45° stands between them
-          say: This filter asks a different question. It stops half of the photons, and for the rest "Upright?" is a toss-up again.
-        - text: A sheet of black card stands between them
-          say: The card swallows the photon, so nothing arrives at the second filter.
+      type: fill
+      ask: When is a repeat safe? Complete the rules.
+      text: >-
+        A photon got through an upright filter. It is sure to get through a second upright filter right behind it if
+        [[nothing]] happens in between. A crystal plate can [[turn]] its swing direction. A slanted filter [[replaces]]
+        the old answer, and a sheet of black card [[swallows]] the photon.
+      extra: [repeats, splits]
+      right: >-
+        The same question gives the same answer only if the photon is left alone. Whatever turns it, asks it something
+        else or swallows it ends that certainty.
+      wrong:
+        - tile: repeats
+          gap: replaces
+          say: >-
+            A filter does repeat the old answer when it asks the same question. But this one is slanted, so it asks
+            something new. What becomes of the old answer then?
+        - tile: splits
+          gap: swallows
+          say: >-
+            Half of it stays, half of it goes on? That can't happen, because a photon is the smallest portion of light.
+            So the card can only take it whole.
+        - gap: nothing
+          say: >-
+            This gap says when you can trust a repeat. Think of the friend with the tea. When are you sure to hear the
+            same answer again?
+        - gap: turn
+          say: >-
+            The photon comes out of the crystal whole, but it no longer swings upright. So what can the plate do with a
+            direction?
+        - gap: replaces
+          say: >-
+            A slanted filter asks a question of its own. Behind it, the photon is lined up with that filter. Does
+            "upright" still hold then?
+        - gap: swallows
+          say: >-
+            Behind black card it stays dark. The photon has not been turned, and nobody has asked it anything. Where has
+            it gone?
       hints:
-        - In which case does nothing happen between the two filters?
+        - Ask for each sentence whether the photon is still there, and how it swings.
+        - What did the slanted filter do to the answer "upright" two steps ago?
 
   - id: the-jump
     title: What happens in that moment?
@@ -312,16 +384,29 @@ steps:
       Physicists still argue about it. Does something really happen to the photon? Do we only update what we
       know?[@still-argued] Or is there no jump at all?[@no-jump]
     exercise:
-      type: choice
-      ask: Which of these questions is still argued about?
-      options:
-        - text: Whether the jump is a real event
-          correct: true
-          say: Yes. You can use the rule and still wonder what it says about the world.
-        - text: How to work out the chance of an answer
-          say: That is settled. Square the size of the amplitude.
-        - text: Whether an immediate repeat gives the same answer
-          say: That is settled. The rule itself says so, and polarising filters show it.
+      type: sort
+      ask: What is settled, and what is still argued about?
+      groups:
+        - name: Settled
+          items:
+            - text: How to work out the chance of an answer
+              say: >-
+                Square the size of the amplitude. This rule gives the right chances, whatever somebody thinks about the
+                jump.
+            - text: Whether an immediate repeat gives the same answer
+              say: >-
+                It does, as long as the photon is still there and nothing turns it in between. Polarising filters show
+                it.[@same-again]
+        - name: Still argued about
+          items:
+            - text: Whether the jump is a real event
+              say: >-
+                Some say that it isn't one, and that only our knowledge changes. You can use the rule and still wonder
+                what it says about the world.[@still-argued]
+            - text: Whether there is a jump at all
+              say: >-
+                Some descriptions are said to do without it. In the one with "many worlds", for example, the state branches
+                instead. Critics say that such descriptions need other assumptions in its place.[@no-jump]
       hints:
         - Two of these you have already used to predict what filters do.
 
@@ -343,16 +428,28 @@ steps:
         come through! The lesson "Seeing without touching" uses this trick.
       wrong:
         - answer: 0
-          say: A single turn by 90° stops every photon. Here each filter lines the photon up anew, and the next is only 30° away.
+          say: >-
+            With a single flat filter you would be right, because a turn by 90° stops every photon. But each small turn
+            lines the photon up anew, and the next filter is only 30° away.
         - answer: 25
-          say: You took away 25 three times. But each filter takes away only a quarter of the photons that still arrive.
+          say: >-
+            Perhaps you took away 25 three times, as if each filter stopped a quarter of all 100 photons. But the second
+            filter meets only the 75 that are left. What is 75% of those?
         - answer: 75
-          say: That is only the first of the three. Two more follow, and each lets 75% of the rest through.
+          say: >-
+            That is right for the first of the three. The photons that are left meet two more filters, and each lets
+            through 75% of what arrives.
         - answer: 56.25
-          say: That is two filters. One more is still to come.
+          say: Two filters done, and both done right. One more is still to come. What is 75% of 56.25%?
         - answer: 0.42
-          say: You worked it out. Now write 0.42 as a percentage.
-      otherwise: Of 100 photons, 75 get through the first of the three. Take 75% of these, and then 75% again.
+          say: You worked it out, and only the form is missing. As a percentage, 0.5 is 50%. What is your number?
+        - above: 75
+          say: >-
+            The first of the three already lets only 75% through, and the next two can't bring any photon back. So it has to
+            be less than that.
+      otherwise: >-
+        Follow 100 photons. The first of the three filters lets 75 of them through. Take 75% of these, and then 75%
+        again.
       hints:
         - Each filter only cares about the one before it.
         - Start with 100 photons. How many are left after each filter?

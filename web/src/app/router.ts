@@ -4,6 +4,7 @@ import type { Shelf } from '../lib/content';
 import { match, type Route } from '../lib/routes';
 import { Missing, source, type Get } from './data';
 import { pages, type Page } from './pages';
+import { IN_APP } from './site';
 
 export interface View {
   route: Route;
@@ -22,7 +23,7 @@ export const query = signal('');
 export const busy = signal(false);
 
 export async function prepare(path: string, get: Get = source.get): Promise<View> {
-  const route = match(path);
+  const route = match(IN_APP && path === '/' ? '/today' : path); // the home page introduces Nemwer to those who don't have the app
   const [page, all] = await Promise.all([pages[route.name](), get<Shelf>('shelf')]);
   try {
     return { route, page, data: await page.load?.({ params: route.params, get }), shelf: all };
@@ -58,8 +59,9 @@ function arrive(next: View, url: URL, top: number | null): void {
     const goal = place.value && next.route.name !== 'lesson' ? document.getElementById(place.value) : null;
     if (top === null && goal) goal.scrollIntoView();
     else scrollTo(0, top ?? 0);
-    // a screen reader starts to read the new page
-    document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true });
+    // a screen reader starts to read the new page, unless somebody quick is in it already
+    const main = document.querySelector<HTMLElement>('main');
+    if (!main?.contains(document.activeElement)) main?.focus({ preventScroll: true });
   });
 }
 

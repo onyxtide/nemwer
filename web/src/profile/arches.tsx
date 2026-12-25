@@ -59,19 +59,19 @@ export interface HerdAnimal {
   now: ReturnType<typeof chapter>;
 }
 
-/** Collects begun chapters with figures, awake animals first. */
+/** Collects begun chapters with figures, complete animals first. */
 export function herdOf(state: State, subjects: Subject[], nowAt: number): HerdAnimal[] {
   return subjects
     .flatMap((subject) => subject.units.map((unit) => ({ subject, unit, now: chapter(state, unit, nowAt) })))
     .filter(({ unit, now }) => now.begun && unit.animal.figure)
-    .sort((a, b) => Number(b.now.awake) - Number(a.now.awake) || b.now.known / (b.now.total || 1) - a.now.known / (a.now.total || 1));
+    .sort((a, b) => Number(b.now.whole) - Number(a.now.whole) || b.now.known / (b.now.total || 1) - a.now.known / (a.now.total || 1));
 }
 
 /** The Nemwer bull and up to two of the learner's animals standing on the horizon. */
 export function Herd({ animals }: { animals: HerdAnimal[] }) {
   const first = animals[0];
   const second = animals[1];
-  const names = ['the Nemwer bull', ...animals.slice(0, 2).map(({ unit, now }) => `${unit.animal.name} (${now.awake ? 'awake' : 'in progress'})`)];
+  const names = ['the Nemwer bull', ...animals.slice(0, 2).map(({ unit, now }) => `${unit.animal.name} (${now.whole ? 'complete' : 'in progress'})`)];
   return (
     <a class="profile-herd" href={to.profile('animals')} aria-label={`Your animals: ${names.join(', ')}`}>
       <img class="herd-bull" src={bullSide} alt="" width="640" height="860" />

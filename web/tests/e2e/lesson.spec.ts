@@ -138,6 +138,24 @@ test('plays the whole cat lesson with wrong and right answers, hints and saving'
   expect(saved.kept.length).toBe(1);
 });
 
+test('after a wrong answer somebody quick can type at once, even when the device is slow', async ({ page }) => {
+  await page.addInitScript(() => {
+    const own = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (work) => own(() => setTimeout(() => work(performance.now()), 150));
+  });
+  await page.goto(`/learn/${CAT}#square-rule`, { waitUntil: 'networkidle' });
+  const field = page.locator('.field');
+  await field.fill('60');
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await field.click();
+  await field.press('ControlOrMeta+a');
+  await field.pressSequentially('36', { delay: 120 });
+  await expect(field).toHaveValue('36');
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  await expect(page.locator('.answer-title')).toHaveText('Right');
+});
+
 test('picks up a lesson where somebody left off', async ({ page }) => {
   await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
   await page.locator('.step-foot .main').click();

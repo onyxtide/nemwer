@@ -2,11 +2,10 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { alex, CAT } from './example.ts';
-import { expect, memory, test } from './nemwer.ts';
+import { expect, memory, onPhone, test } from './nemwer.ts';
 
 const require = createRequire(import.meta.url);
 const AXE_SOURCE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const onPhone = () => test.info().project.name === 'phone';
 
 async function checkAccessibility(page: import('@playwright/test').Page) {
   await page.addScriptTag({ content: AXE_SOURCE });
@@ -93,7 +92,7 @@ test('home page interactive demos work end to end', async ({ page }) => {
   await page.getByRole('button', { name: 'Source 2' }).click();
   await expect(page.getByText('What does it take to solve the measurement problem?')).toBeVisible();
 
-  // Slide the 8 ideas to polish and wake the cat
+  // Slide the 8 ideas to polish the cat
   await page.locator('#home-ideas').fill('8');
   await expect(page.getByText('All 8 ideas.')).toBeVisible();
 });
@@ -227,11 +226,30 @@ test('support page shows plain donation links and interactive gift slider', asyn
 
 test('3D box viewer loads cleanly under the page security policy', async ({ page }) => {
   await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
+  test.skip(!(await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2')))), 'this browser has no 3D on this computer, as Firefox on GitHub');
+  const picture = await page.locator('.box').boundingBox();
   await page.getByRole('button', { name: 'Turn it in 3D' }).click();
+  await expect(page.getByRole('button', { name: 'Show the picture' })).toBeVisible({ timeout: 25_000 });
   await expect(page.locator('model-viewer')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Back to the pictures' })).toBeVisible();
-  await page.getByRole('button', { name: 'Back to the pictures' }).click();
+  // the figure stands exactly where its picture was, and nothing on the page jumps
+  expect(await page.locator('model-viewer').boundingBox()).toEqual(picture);
+  // the lid follows the button in 3D too
+  const moment = () => page.locator('model-viewer').evaluate((one) => (one as HTMLElement & { currentTime: number }).currentTime);
+  expect(await moment()).toBe(0);
+  await page.getByRole('button', { name: 'Shut the box for an hour' }).click();
+  await expect.poll(moment, { timeout: 25_000 }).toBeCloseTo(2.1);
+  await page.getByRole('button', { name: 'Open the box' }).click();
+  await expect.poll(async () => ['0.0', '5.2'].includes((await moment()).toFixed(1)), { timeout: 25_000 }).toBe(true); // awake or asleep
+  await page.getByRole('button', { name: 'Show the picture' }).click();
   await expect(page.getByRole('button', { name: 'Shut the box for an hour' })).toBeVisible();
+  await expect(page.locator('model-viewer'), 'it is kept for the next time').toHaveCount(1);
+});
+
+test('the dots under a term with two words have no gap', async ({ page }) => {
+  await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
+  const term = page.locator('.term', { hasText: 'thought experiment' }).first();
+  await expect(term).toBeVisible();
+  expect(await term.evaluate((one) => getComputedStyle(one).textDecorationSkipInk)).toBe('none');
 });
 
 test('narrow desktop header at 760px keeps today counter on one line with no overflow', async ({ page }) => {

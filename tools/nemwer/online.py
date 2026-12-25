@@ -26,6 +26,7 @@ DATACITE = "https://api.datacite.org/dois/"
 # generic on purpose: it names neither a person nor an account
 _AGENT = "source-check/1.0"
 _PAUSE = 0.3  # seconds between two questions, so that nobody is flooded
+ENOUGH = 0.9  # the share of DOIs that a registry must have answered before we call the sources checked
 _MAX_RETRY_AFTER = 60  # cap server-requested Retry-After pauses
 _TAKEN_BACK = ("retraction", "partial_retraction", "withdrawal", "removal")
 _CORRECTED = ("correction", "corrigendum", "erratum")
@@ -61,11 +62,11 @@ def fetch(address: str, want_json: bool = True) -> Answer:
                 break
             asked_delay = _retry_after(error) if status == 429 else None
             delay = asked_delay if asked_delay is not None else _PAUSE + 3 * (attempt + 1)
-        except TimeoutError:
+        except ValueError:
+            return 0, None  # its answer makes no sense
+        except OSError:  # it took too long, the line broke, or there is no way to this computer
             status = 0
             delay = _PAUSE + 3 * (attempt + 1)
-        except (OSError, ValueError):
-            return 0, None  # there is no way to this computer, or its answer makes no sense
     return status, None
 
 

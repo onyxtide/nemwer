@@ -116,14 +116,14 @@ def map_(open_='',t=L,sfx=''):
 <div style="position:relative;background:var(--sky);height:526px;overflow:hidden">
 <header style="padding:52px 12px 0;display:flex;align-items:center;gap:4px"><a href="Subjects{sfx}.dc.html" aria-label="Back to all subjects" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--ink)">{ic('back')}</a>{sign('quantum-mechanics',38)}<h1 style="{H}font-size:24px;line-height:30px;margin-left:8px">Quantum mechanics</h1></header>
 <div role="group" aria-label="Level" style="display:flex;gap:0;padding:4px 16px 0">{levels}</div>
-<div style="padding:14px 104px 0 24px"><h2 style="margin:0;font-size:19px;line-height:24px;font-weight:650">A first look at the quantum world</h2><p style="margin:4px 0 0;font-size:15px;line-height:21px;color:var(--soft);text-wrap:pretty">You know 3 of 8 ideas. Five more and the cat wakes up.</p></div>
+<div style="padding:14px 104px 0 24px"><h2 style="margin:0;font-size:19px;line-height:24px;font-weight:650">A first look at the quantum world</h2><p style="margin:4px 0 0;font-size:15px;line-height:21px;color:var(--soft);text-wrap:pretty">You know 3 of 8 ideas. Five more and the cat is complete.</p></div>
 <img src="{asset('cat-stone-375.webp')}" alt="The cat of this chapter. Three eighths of the raw stone are polished." style="position:absolute;right:20px;top:158px;width:70px">
 </div>
 <div style="position:relative;height:662px;margin-top:-264px">
 {horizon(238,h=440,curve=44,over=40)}
 <svg width="390" height="662" viewBox="0 0 390 662" fill="none" stroke="var(--line)" stroke-width="2" aria-hidden="true" style="position:absolute;inset:0">{edges(pos)}</svg>
 {nodes}
-<button type="button" onClick="{{{{ pick.chk }}}}" aria-label="Checkpoint: {CHK_TITLE} Wakes the cat." style="position:absolute;left:85px;top:532px;width:220px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;line-height:19px;font-weight:600"><svg width="66" height="60" viewBox="0 0 64 58" aria-hidden="true"><path d="{horns}" fill="var(--edge)"/><circle cx="32" cy="18" r="8.6" fill="var(--ground)" stroke="var(--edge)" stroke-width="2.6"/></svg><span>{CHK_TITLE}</span><span style="font-weight:450;font-size:14px;color:var(--soft)">Checkpoint, wakes the cat</span></button>
+<button type="button" onClick="{{{{ pick.chk }}}}" aria-label="Checkpoint: {CHK_TITLE} Completes the cat." style="position:absolute;left:85px;top:532px;width:220px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;line-height:19px;font-weight:600"><svg width="66" height="60" viewBox="0 0 64 58" aria-hidden="true"><path d="{horns}" fill="var(--edge)"/><circle cx="32" cy="18" r="8.6" fill="var(--ground)" stroke="var(--edge)" stroke-width="2.6"/></svg><span>{CHK_TITLE}</span><span style="font-weight:450;font-size:14px;color:var(--soft)">Checkpoint, completes the cat</span></button>
 </div>
 <div style="padding:26px 24px 124px;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-size:16px;font-weight:550;color:var(--soft)">After this</h2>{nxt}</div>
 </div>
@@ -137,7 +137,7 @@ def map_(open_='',t=L,sfx=''):
 {btn('I already know this',on='shut',kind='plain',extra='width:100%;min-height:48px;margin-top:4px;font-size:16px;')}
 </section></sc-if>
 </div>'''
-    pre='const N = '+json.dumps({**{k:dict(t=v[3],min=f'{v[4]} minutes',on=v[5],to=v[6],goal=v[7],st={'learned':'You know this','fading':'Sinking. You last saw it 9 days ago','ready':'Ready when you are','new':'Not started. You can still open it'}[v[2]],go={'learned':'Do it again','fading':'Refresh it','ready':'Start','new':'Start anyway'}[v[2]]) for k,v in NODES.items()},'chk':dict(t=CHK_TITLE,min='10 minutes',on='All 8 ideas of this chapter',to='Waves and chances. The cat wakes up',st='Checkpoint of this chapter',goal=CHK_GOAL,go='Start anyway')},ensure_ascii=False)+';'
+    pre='const N = '+json.dumps({**{k:dict(t=v[3],min=f'{v[4]} minutes',on=v[5],to=v[6],goal=v[7],st={'learned':'You know this','fading':'Sinking. You last saw it 9 days ago','ready':'Ready when you are','new':'Not started. You can still open it'}[v[2]],go={'learned':'Do it again','fading':'Refresh it','ready':'Start','new':'Start anyway'}[v[2]]) for k,v in NODES.items()},'chk':dict(t=CHK_TITLE,min='10 minutes',on='All 8 ideas of this chapter',to='Waves and chances. The cat is complete',st='Checkpoint of this chapter',goal=CHK_GOAL,go='Start anyway')},ensure_ascii=False)+';'
     logic='''const s = this.state, pick = {};
 Object.keys(N).forEach((k) => { pick[k] = () => this.setState({ open: k }); });
 const v = { pick, open: !!s.open, closed: !s.open, n: N[s.open] || N.cat, shut: () => this.setState({ open: '' }) };

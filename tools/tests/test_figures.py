@@ -71,12 +71,11 @@ LABEL = {
     "hints": ["Which part stands still?"],
     "figure": {"file": "figures/bridge.svg", "alt": "A stone falls next to a bridge."},
     "places": [
-        {"part": "stone", "name": "Stone", "find": "The round thing on the right"},
-        {"part": "bridge", "name": "Bridge deck", "find": "The long bar at the top left"},
+        {"part": "stone", "name": "Stone", "find": "The round thing on the right", "say": "It is in the air."},
+        {"part": "bridge", "name": "Bridge deck", "find": "The long bar at the top left", "say": "It carries the road."},
     ],
     "extra": ["River"],
     "right": "All in place.",
-    "otherwise": "Look for the round one first.",
 }
 
 
@@ -87,6 +86,11 @@ def label(small, **change):
 
 def test_a_label_exercise(small):
     assert label(small) == []
+
+
+def test_every_place_has_a_reply_to_a_wrong_name(small):
+    places = [LABEL["places"][0], {name: value for name, value in LABEL["places"][1].items() if name != "say"}]
+    assert label(small, places=places) == ["answer/no-reply"]
 
 
 def test_a_part_that_is_not_in_the_drawing(small):

@@ -22,6 +22,17 @@ def test_values_shared_with_the_app(case):
         assert value == pytest.approx(case["value"], rel=1e-12, abs=1e-12)
 
 
+@pytest.mark.parametrize("case", VECTORS["nothing_left"], ids=lambda c: c["source"])
+def test_what_cancels_leaves_nothing(case):
+    """Otherwise a learner reads “6.1 × 10⁻¹⁷” in the very place where two waves cancel."""
+    assert evaluate(parse(case["source"]), case.get("where", {})) == 0
+
+
+@pytest.mark.parametrize("case", VECTORS["still_something"], ids=lambda c: c["source"])
+def test_a_small_number_is_not_nothing(case):
+    assert evaluate(parse(case["source"]), case.get("where", {})) == pytest.approx(case["value"], rel=1e-4, abs=0)
+
+
 @pytest.mark.parametrize("source", VECTORS["refused"])
 def test_sources_refused_here_and_in_the_app(source):
     with pytest.raises(ExpressionError):
