@@ -1,0 +1,111 @@
+format: unit/1
+id: following-electrons
+title: Following the electrons
+question: How do you follow a reaction with a pencil?
+summary: >-
+  Thousands of reactions turn out to be a few simple moves. Curved arrows show where the electrons
+  go.
+
+animal:
+  model: brown-headed-cowbird
+  name: Brown-headed cowbird
+  story: >-
+    A cowbird lays its egg in the nest of another bird, and in about one nest out of three it takes
+    out one of the eggs already there. In a substitution too, one group comes in and another leaves.
+  source: sealy-cowbird-egg-removal
+  where: >-
+    Abstract
+
+concepts:
+  - id: nucleophile-and-electrophile
+    title: Givers and takers of electron pairs
+    summary: >-
+      A nucleophile has a pair of electrons to give, and an electrophile lacks one. Most reactions
+      of carbon begin when they meet.
+    level: core
+    needs: [lewis-structure, polar-bond, functional-group]
+    aliases: [nucleophile, electrophile, lewis-acid]
+    sources: [morsch-organic-chemistry, landskron-inorganic-coordination-chemistry]
+
+  - id: curved-arrows
+    title: Curved arrows
+    summary: >-
+      An arrow shows where electrons go, never where an atom goes. With arrows, you can draw a
+      reaction move by move.
+    level: core
+    needs: [nucleophile-and-electrophile, formal-charge]
+    aliases: [reaction-mechanism-drawing]
+    sources: [morsch-organic-chemistry]
+
+  - id: leaving-group
+    title: Leaving groups
+    summary: >-
+      The part that goes away and takes the pair of electrons along. The more stable it is on its
+      own, the better it leaves.
+    level: core
+    needs: [curved-arrows, acid-strength]
+    sources: [morsch-organic-chemistry]
+
+  - id: sn2-reaction
+    title: In and out in one move
+    summary: >-
+      One group comes in from behind while the other leaves in front. The molecule turns inside out,
+      like an umbrella in the wind.
+    level: core
+    needs: [leaving-group, rate-law, chirality]
+    sources: [morsch-organic-chemistry]
+
+  - id: sn1-reaction
+    title: First out, then in
+    summary: >-
+      One group leaves before the other comes. In between, a carbon atom with a positive charge has
+      to hold out.
+    level: core
+    needs: [leaving-group, rate-law, chirality]
+    aliases: [carbocation]
+    sources: [morsch-organic-chemistry]
+
+  - id: elimination-reaction
+    title: Elimination
+    summary: >-
+      A hydrogen atom and a leaving group depart from two neighbours, and a double bond stays
+      behind. It competes with substitution.
+    level: core
+    needs: [leaving-group, multiple-bond]
+    sources: [morsch-organic-chemistry]
+
+lessons:
+  - id: arrows-for-electrons
+    title: Arrows for electrons
+    short: Arrows for electrons
+    goal: >-
+      How to show with a few arrows what thousands of reactions have in common.
+    teaches: [nucleophile-and-electrophile, curved-arrows]
+
+  - id: in-through-the-back-door
+    title: In through the back door
+    short: In through the back door
+    goal: >-
+      How one group pushes another out, and why a left hand becomes a right one.
+    teaches: [leaving-group, sn2-reaction]
+
+  - id: first-out-then-in
+    title: First out, then in
+    short: First out, then in
+    goal: >-
+      What happens when a group leaves before its successor is there.
+    teaches: [sn1-reaction]
+
+  - id: out-in-pairs
+    title: Out in pairs
+    short: Out in pairs
+    goal: >-
+      When a molecule loses something instead of swapping it.
+    teaches: [elimination-reaction]
+
+checkpoint:
+  id: following-electrons-checkpoint
+  title: Which way will it go?
+  short: Checkpoint
+  goal: >-
+    Draw the arrows for new reactions, and choose the most likely way.

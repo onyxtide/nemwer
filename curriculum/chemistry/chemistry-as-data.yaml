@@ -1,0 +1,99 @@
+format: unit/1
+id: chemistry-as-data
+title: Chemistry as data
+question: How do you find one molecule among a hundred million?
+summary: >-
+  Written as words and numbers, molecules can be searched, compared and guessed at.
+
+animal:
+  model: clarks-nutcracker
+  name: Clark's nutcracker
+  story: >-
+    In autumn, a nutcracker hides more than 20,000 seeds in some 5,000 places. Many months later it
+    still finds them, with the help of large landmarks. A good search also starts from a few clear
+    marks.
+  source: bednekoff-nutcracker-memory
+  where: >-
+    Introduction
+
+concepts:
+  - id: line-notation
+    title: A molecule in one line
+    summary: >-
+      A molecule written as a short string of text for a computer. In SMILES, ethanol is CCO.
+    level: core
+    needs: [skeletal-formula]
+    aliases: [smiles]
+    sources: [david-molecular-representations]
+
+  - id: molecular-fingerprint
+    title: A row of yes and no
+    summary: >-
+      Is this pattern there or not? A long row of such answers makes similar molecules quick to find.
+    level: advanced
+    needs: [line-notation, functional-group]
+    sources: [david-molecular-representations]
+
+  - id: structure-property-model
+    title: Guessing from relatives
+    summary: >-
+      Learn from known molecules how structure tracks a property, then guess it for new ones. Far
+      from known examples, the guess is worth little.
+    level: advanced
+    needs: [molecular-fingerprint, mathematics/linear-regression, mathematics/overfitting]
+    aliases: [qsar]
+    sources: [david-molecular-representations, ay-albrecht-qsar-thyroid-ad]
+
+  - id: chemical-space
+    title: All possible molecules
+    summary: >-
+      All the molecules that could exist. There are far more of them than anybody could ever make or
+      list.
+    level: advanced
+    needs: [structural-isomer, line-notation]
+    sources: [luttens-virtual-fragment-screening]
+
+  - id: self-driving-laboratory
+    title: A laboratory that decides
+    summary: >-
+      Robots run an experiment, and a program reads the result and picks the next one. How far this
+      can go is an open question.
+    level: expert
+    needs: [structure-property-model, selectivity]
+    sources: [tobias-self-driving-laboratories]
+
+lessons:
+  - id: a-molecule-in-one-line
+    title: A molecule in one line
+    short: A molecule in one line
+    goal: >-
+      How to write a molecule so that a computer can search for it.
+    teaches: [line-notation, molecular-fingerprint]
+
+  - id: guessing-from-relatives
+    title: Guessing from relatives
+    short: Guessing from relatives
+    goal: >-
+      How to guess what a molecule is like before anybody has made it.
+    teaches: [structure-property-model]
+
+  - id: all-possible-molecules
+    title: All possible molecules
+    short: All possible molecules
+    goal: >-
+      How many molecules there could be, and how to find your way among them.
+    teaches: [chemical-space]
+
+  - id: a-laboratory-that-decides
+    title: A laboratory that decides
+    short: A laboratory that decides
+    goal: >-
+      What happens when a program plans the experiments.
+    teaches: [self-driving-laboratory]
+
+checkpoint:
+  id: chemistry-as-data-checkpoint
+  title: Search and guess
+  short: Checkpoint
+  goal: >-
+    Find molecules in a large collection, and judge a guess about them.

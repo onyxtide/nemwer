@@ -1,0 +1,111 @@
+format: unit/1
+id: heat-of-reactions
+title: Heat from reactions
+question: Where does the heat of a flame come from?
+summary: >-
+  Reactions give out heat or take it in. How much can be measured, added up and even predicted.
+
+animal:
+  model: guinea-pig
+  name: Guinea pig
+  story: >-
+    Lavoisier and Laplace kept a guinea pig in a box packed with ice. In ten hours, its warmth
+    melted about 13 ounces. They concluded that breathing is a very slow combustion, just like that
+    of charcoal.
+  source: lavoisier-oeuvres-2
+  where: >-
+    Mémoire sur la chaleur, with Laplace. The melted ice is on pages 306 and 307, the conclusion on
+    page 331.
+
+concepts:
+  - id: exothermic-and-endothermic
+    title: Reactions that warm or cool
+    summary: >-
+      Some reactions give out heat, and we call them exothermic. Others take heat in, and we call
+      them endothermic.
+    level: foundations
+    needs: [chemical-reaction, physics/heat]
+    sources: [young-introductory-chemistry-online, hutchinson-concept-development-studies-chemistry]
+
+  - id: enthalpy
+    title: Enthalpy
+    summary: >-
+      A store of energy. At constant pressure, as in an open pan, its change is the heat that a
+      reaction takes in or gives out.
+    level: core
+    needs: [exothermic-and-endothermic]
+    related: [physics/internal-energy, physics/first-law-of-thermodynamics]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, peverati-live-textbook-physical-chemistry, eames-general-chemistry-supplement]
+
+  - id: calorimetry
+    title: Calorimetry
+    summary: >-
+      Measuring the heat of a reaction by what it does to something you know, such as the water
+      around it.
+    level: core
+    needs: [enthalpy, physics/heat-capacity]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry, devoe-thermodynamics-chemistry]
+
+  - id: bond-energy
+    title: Bond energy
+    summary: >-
+      The energy it takes to break a bond. Breaking always costs energy and forming always gives it
+      back. A flame lives on the difference.
+    level: core
+    needs: [enthalpy, covalent-bond]
+    aliases: [bond-enthalpy]
+    sources: [hutchinson-concept-development-studies-chemistry, lower-chem1-general-chemistry-virtual-textbook, morsch-organic-chemistry]
+
+  - id: hess-law
+    title: Hess's law
+    summary: >-
+      The heat of a reaction doesn't depend on the route taken. So you can add known steps to find
+      an unknown one.
+    level: core
+    needs: [enthalpy, chemical-equation]
+    sources: [hutchinson-concept-development-studies-chemistry, peverati-live-textbook-physical-chemistry, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: enthalpy-of-formation
+    title: Enthalpy of formation
+    summary: >-
+      The heat of making one mole of a compound from its elements. A table of these values gives the
+      heat of any reaction in it.
+    level: core
+    needs: [hess-law, mole]
+    sources: [peverati-live-textbook-physical-chemistry, hutchinson-concept-development-studies-chemistry, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: reactions-that-warm-or-cool
+    title: Reactions that warm or cool
+    short: Warming and cooling
+    goal: >-
+      Why some packs warm your hands and others cool a bruise.
+    teaches: [exothermic-and-endothermic, enthalpy]
+
+  - id: catching-the-heat
+    title: Catching the heat
+    short: Catching the heat
+    goal: >-
+      How a cup of water can measure the heat of a reaction.
+    teaches: [calorimetry]
+
+  - id: breaking-costs-energy
+    title: Breaking costs energy
+    short: Breaking costs energy
+    goal: >-
+      Why no bond ever gives off energy by breaking, whatever you may have heard.
+    teaches: [bond-energy]
+
+  - id: every-way-costs-the-same
+    title: Every way costs the same
+    short: Every way costs the same
+    goal: >-
+      How to find the heat of a reaction that nobody can measure.
+    teaches: [hess-law, enthalpy-of-formation]
+
+checkpoint:
+  id: heat-of-reactions-checkpoint
+  title: What does the flame bring?
+  short: Checkpoint
+  goal: >-
+    Work out the heat of new reactions in more than one way.

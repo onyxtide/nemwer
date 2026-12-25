@@ -1,0 +1,111 @@
+format: unit/1
+id: counting-states
+title: From one molecule to a gram
+question: Can a swarm have a temperature?
+summary: >-
+  Count the states that a single molecule can be in, and out come the heat, the entropy and the
+  balance of a whole flask.
+
+animal:
+  model: midge
+  name: Midge
+  story: >-
+    Physicists described swarms of midges as they would a gas, by pressure, volume and temperature.
+    One equation of state fitted the swarms, even while light led them through a cycle of changes.
+  source: sinhuber-insect-swarm-equation
+  where: >-
+    Abstract
+
+concepts:
+  - id: real-gas
+    title: Real gases
+    summary: >-
+      Molecules take up room and attract each other. So real gases stray from the simple law, most
+      of all when they are cold and squeezed.
+    level: core
+    needs: [ideal-gas-law, dispersion-force]
+    aliases: [van-der-waals-equation]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry, peverati-live-textbook-physical-chemistry]
+
+  - id: molecular-energy-levels
+    title: The energy ladders of a molecule
+    summary: >-
+      A molecule can fly, turn, vibrate and rearrange its electrons. Each has a ladder of energies,
+      with narrow or wide steps.
+    level: advanced
+    needs: [bond-length, quantum-mechanics/energy-levels, quantum-mechanics/quantum-harmonic-oscillator]
+    sources: [crittenden-statistical-thermodynamics, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: molecular-partition-function
+    title: How many states can it reach?
+    summary: >-
+      Roughly how many states a molecule can reach at a certain temperature. Flying, turning and
+      vibrating multiply each other.
+    level: advanced
+    needs: [molecular-energy-levels, physics/partition-function]
+    sources: [crittenden-statistical-thermodynamics, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: heat-capacity-of-molecules
+    title: Vibrations that sleep
+    summary: >-
+      In a cool gas, molecules fly and turn while vibrations stay frozen. As vibrations wake up,
+      the gas takes more heat for each degree.
+    level: advanced
+    needs: [molecular-partition-function, physics/heat-capacity]
+    related: [physics/equipartition-theorem]
+    sources: [crittenden-statistical-thermodynamics, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: absolute-entropy
+    title: Counting entropy from zero
+    summary: >-
+      A perfect crystal at absolute zero has no entropy. From there, the entropy of any substance
+      can be added up.
+    level: advanced
+    needs: [entropy]
+    aliases: [third-law-of-thermodynamics]
+    sources: [peverati-live-textbook-physical-chemistry, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: equilibrium-from-levels
+    title: A balance from ladders
+    summary: >-
+      An equilibrium constant, worked out from nothing but the energy levels of the molecules that
+      take part.
+    level: advanced
+    needs: [molecular-partition-function, equilibrium-constant]
+    sources: [crittenden-statistical-thermodynamics, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: gases-that-misbehave
+    title: Gases that misbehave
+    short: Gases that misbehave
+    goal: >-
+      What the simple gas law leaves out, and when it matters.
+    teaches: [real-gas]
+
+  - id: ladders-of-energy
+    title: Ladders of energy
+    short: Ladders of energy
+    goal: >-
+      How to count the states that a molecule can be in.
+    teaches: [molecular-energy-levels, molecular-partition-function]
+
+  - id: vibrations-that-sleep
+    title: Vibrations that sleep
+    short: Vibrations that sleep
+    goal: >-
+      Why gases warm up less easily when they are hot.
+    teaches: [heat-capacity-of-molecules, absolute-entropy]
+
+  - id: a-balance-from-ladders
+    title: A balance from ladders
+    short: A balance from ladders
+    goal: >-
+      How to predict where a reaction rests before anybody has run it.
+    teaches: [equilibrium-from-levels]
+
+checkpoint:
+  id: counting-states-checkpoint
+  title: From one to many
+  short: Checkpoint
+  goal: >-
+    Go from the ladder of one molecule to what a thermometer shows.

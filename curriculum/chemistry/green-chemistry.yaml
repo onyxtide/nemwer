@@ -1,0 +1,99 @@
+format: unit/1
+id: green-chemistry
+title: Chemistry without waste
+question: Can chemistry make things without making waste?
+summary: >-
+  The best waste is the kind that is never made. How to count it, avoid it and start from something
+  that grows.
+
+animal:
+  model: gribble
+  name: Gribble
+  story: >-
+    The gribble, a small sea animal, lives on wood. Most animals that eat wood need microbes in
+    their gut to help them. The gribble makes the enzymes itself, and turns wood into sugar.
+  source: king-gribble-wood-digestion
+  where: >-
+    Abstract
+
+concepts:
+  - id: atom-economy
+    title: Atom economy
+    summary: >-
+      How much of what goes into a reaction ends up in the product you want, counted atom by atom.
+    level: core
+    needs: [stoichiometry, percentage-yield]
+    sources: [lucia-key-elements-green-chemistry]
+
+  - id: e-factor
+    title: Kilograms of waste
+    summary: >-
+      Kilograms of waste for each kilogram of product. It also counts the solvents and leftovers
+      that no equation shows.
+    level: core
+    needs: [atom-economy]
+    sources: [lucia-key-elements-green-chemistry]
+
+  - id: green-solvent
+    title: What to dissolve it in
+    summary: >-
+      Most of the waste is often solvent. Water, carbon dioxide under pressure, or no solvent at all
+      can take its place.
+    level: advanced
+    needs: [solubility, supercritical-fluid, e-factor]
+    sources: [lucia-key-elements-green-chemistry, cortes-clerget-water-reaction-medium]
+
+  - id: renewable-feedstock
+    title: From oil to wood
+    summary: >-
+      Starting from plants or waste instead of oil. Plants are full of oxygen and oil has hardly
+      any, so the chemistry is a different one.
+    level: advanced
+    needs: [functional-group, hydrocarbon]
+    aliases: [biomass]
+    sources: [lucia-key-elements-green-chemistry]
+
+  - id: life-cycle-assessment
+    title: From cradle to bin
+    summary: >-
+      Adding up what a product costs the planet, from the raw material to the rubbish. The largest
+      part often hides where nobody looked.
+    level: core
+    needs: [e-factor]
+    sources: [lucia-key-elements-green-chemistry]
+
+lessons:
+  - id: counting-the-waste
+    title: Counting the waste
+    short: Counting the waste
+    goal: >-
+      How to tell a clean reaction from a dirty one, even if both yield a hundred per cent.
+    teaches: [atom-economy, e-factor]
+
+  - id: what-to-dissolve-it-in
+    title: What to dissolve it in
+    short: What to dissolve it in
+    goal: >-
+      Why the liquid around a reaction can matter more than the reaction.
+    teaches: [green-solvent]
+
+  - id: from-oil-to-wood
+    title: From oil to wood
+    short: From oil to wood
+    goal: >-
+      What changes when chemistry starts from plants.
+    teaches: [renewable-feedstock]
+
+  - id: from-cradle-to-bin
+    title: From cradle to bin
+    short: From cradle to bin
+    goal: >-
+      How to compare a paper bag and a plastic bag fairly.
+    teaches: [life-cycle-assessment]
+
+checkpoint:
+  id: green-chemistry-checkpoint
+  title: The cleaner way
+  short: Checkpoint
+  goal: >-
+    Compare ways to make the same thing, and choose with good reasons.

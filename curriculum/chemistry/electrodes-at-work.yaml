@@ -1,0 +1,115 @@
+format: unit/1
+id: electrodes-at-work
+title: Electrodes at work
+question: How do you stop a ship's copper from dissolving?
+summary: >-
+  What really happens where metal meets liquid, in batteries, in fuel cells and on the hull of a
+  ship.
+
+animal:
+  model: shipworm
+  name: Shipworm
+  story: >-
+    Shipworms eat wooden ships, so the navy covered its hulls with copper. Then sea water ate the
+    copper. In 1824, Humphry Davy protected it with small pieces of zinc or iron, which dissolved in
+    its place.
+  source: davy-copper-sheeting
+  where: >-
+    Pages 151 to 158. On the shipworm and copper hulls, see DOI 10.1177/0843871417725487.
+
+concepts:
+  - id: nernst-equation
+    title: Voltage and concentration
+    summary: >-
+      How the voltage of a cell changes with the concentrations. When the reaction has come to
+      equilibrium, the cell is flat.
+    level: core
+    needs: [electrode-potential, free-energy-and-equilibrium, reaction-quotient, mathematics/logarithms]
+    related: [biophysics/nernst-potential]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: electrical-double-layer
+    title: The thin layer in front
+    summary: >-
+      Ions line up in front of a charged electrode, in a layer only a few molecules thick. It stores
+      charge like a capacitor.
+    level: advanced
+    needs: [galvanic-cell, electrolyte, physics/capacitance]
+    related: [biophysics/charge-screening]
+    aliases: [supercapacitor]
+    sources: [haverkort-electrolysers-fuel-cells-batteries, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: overpotential
+    title: The extra push
+    summary: >-
+      The extra voltage it takes to make an electrode work at a useful speed. A good catalyst keeps
+      it small.
+    level: advanced
+    needs: [nernst-equation, electrolysis, activation-energy]
+    aliases: [butler-volmer-equation]
+    sources: [haverkort-electrolysers-fuel-cells-batteries]
+
+  - id: lithium-ion-battery
+    title: In and out again
+    summary: >-
+      Lithium ions move out of one solid and into another, and back again. The electrons go round
+      outside and do the work.
+    level: advanced
+    needs: [galvanic-cell, electrode-potential, unit-cell]
+    aliases: [intercalation]
+    sources: [manthiram-lithium-ion-cathodes, haverkort-electrolysers-fuel-cells-batteries]
+
+  - id: water-splitting
+    title: Taking water apart
+    summary: >-
+      Electricity takes water apart into hydrogen and oxygen. A fuel cell runs the same reaction the
+      other way.
+    level: advanced
+    needs: [electrolysis, overpotential]
+    aliases: [fuel-cell]
+    sources: [haverkort-electrolysers-fuel-cells-batteries]
+
+  - id: organic-electrosynthesis
+    title: Electrons as a tool
+    summary: >-
+      Making molecules with electrons from a wire instead of a chemical. Steering them to the right
+      place is still an art.
+    level: expert
+    needs: [overpotential, radical, selectivity]
+    sources: [heard-organic-electrochemistry-electrodes]
+
+lessons:
+  - id: a-voltage-from-concentrations
+    title: A voltage from concentrations
+    short: Voltage and concentration
+    goal: >-
+      Why a battery slowly fades, and what "flat" really means.
+    teaches: [nernst-equation]
+
+  - id: the-thin-layer-in-front
+    title: The thin layer in front
+    short: The thin layer in front
+    goal: >-
+      What happens in the last billionth of a metre before the metal.
+    teaches: [electrical-double-layer, overpotential]
+
+  - id: in-and-out-again
+    title: In and out again
+    short: In and out again
+    goal: >-
+      How a phone stores electricity, and how water can do it too.
+    teaches: [lithium-ion-battery, water-splitting]
+
+  - id: electrons-as-a-tool
+    title: Electrons as a tool
+    short: Electrons as a tool
+    goal: >-
+      What a wire can do in place of a bottle of chemicals.
+    teaches: [organic-electrosynthesis]
+
+checkpoint:
+  id: electrodes-at-work-checkpoint
+  title: Charge and discharge
+  short: Checkpoint
+  goal: >-
+    Work out what new cells do, and what holds them back.

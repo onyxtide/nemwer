@@ -1,0 +1,87 @@
+format: unit/1
+id: molecular-orbitals
+title: Orbitals for the whole molecule
+question: Why does liquid oxygen stick to a magnet?
+summary: >-
+  Lines and dots can't explain oxygen. Waves that spread over the whole molecule can.
+
+animal:
+  model: japanese-tree-frog
+  name: Japanese tree frog
+  story: >-
+    Two Japanese tree frogs that sit close to each other take turns, so that their calls hardly ever
+    fall together. In step or out of step also matters to electron waves. It decides whether atoms
+    hold together.
+  source: aihara-frog-choruses
+  where: >-
+    Abstract
+
+concepts:
+  - id: molecular-orbital
+    title: Molecular orbitals
+    summary: >-
+      An orbital that belongs to the whole molecule. When the waves of two atoms add up, electrons
+      gather between the nuclei.
+    level: core
+    needs: [covalent-bond, quantum-mechanics/atomic-orbitals]
+    related: [physics/wave-interference]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, eames-general-chemistry-supplement, landskron-inorganic-coordination-chemistry]
+
+  - id: antibonding-orbital
+    title: Antibonding orbitals
+    summary: >-
+      Two waves can also cancel out between the nuclei. Electrons in such an orbital push the atoms
+      apart.
+    level: core
+    needs: [molecular-orbital]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, eames-general-chemistry-supplement, landskron-inorganic-coordination-chemistry]
+
+  - id: bond-order
+    title: Counting bonds with orbitals
+    summary: >-
+      Bonding electrons minus antibonding ones, divided by two. It is three for nitrogen, two for
+      oxygen and zero for a pair of helium atoms.
+    level: core
+    needs: [antibonding-orbital, multiple-bond, electron-configuration]
+    related: [physics/paramagnetism]
+    aliases: [molecular-orbital-diagram]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, eames-general-chemistry-supplement]
+
+  - id: frontier-orbitals
+    title: Frontier orbitals
+    summary: >-
+      The highest filled and the lowest empty orbital. In many reactions, one partner brings the
+      first and the other partner the second.
+    level: advanced
+    needs: [antibonding-orbital, nucleophile-and-electrophile]
+    aliases: [homo-and-lumo]
+    sources: [eames-general-chemistry-supplement, morsch-organic-chemistry, landskron-inorganic-coordination-chemistry]
+
+lessons:
+  - id: waves-that-join
+    title: Waves that join
+    short: Waves that join
+    goal: >-
+      How the waves of two atoms can hold them together or drive them apart.
+    teaches: [molecular-orbital, antibonding-orbital]
+
+  - id: why-oxygen-is-magnetic
+    title: Why oxygen is magnetic
+    short: Why oxygen is magnetic
+    goal: >-
+      How two lonely electrons betray themselves to a magnet.
+    teaches: [bond-order]
+
+  - id: where-molecules-meet
+    title: Where molecules meet
+    short: Where molecules meet
+    goal: >-
+      Why only two of all the orbitals decide most reactions.
+    teaches: [frontier-orbitals]
+
+checkpoint:
+  id: molecular-orbitals-checkpoint
+  title: Bond or no bond?
+  short: Checkpoint
+  goal: >-
+    Fill the orbitals of new molecules, and say whether they hold together.

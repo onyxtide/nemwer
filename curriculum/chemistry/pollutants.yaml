@@ -1,0 +1,94 @@
+format: unit/1
+id: pollutants
+title: Where chemicals end up
+question: What becomes of a chemical after we have finished with it?
+summary: >-
+  Nothing is thrown away for good. How chemicals travel, change, gather in living things and are
+  taken out again.
+
+animal:
+  model: coho-salmon
+  name: Coho salmon
+  story: >-
+    After heavy rain, coho salmon died in city streams before they could spawn. The cause was a
+    substance from car tyres. It forms when a compound in the rubber meets ozone.
+  source: tian-tire-chemical-coho
+  where: >-
+    Abstract and main text
+
+concepts:
+  - id: persistence
+    title: How long does it last?
+    summary: >-
+      Some substances are gone from soil and water in days. Others are still there after decades.
+    level: core
+    needs: [first-order-reaction]
+    aliases: [environmental-half-life]
+    sources: [van-gestel-environmental-toxicology]
+
+  - id: transformation-product
+    title: What it turns into
+    summary: >-
+      Light, microbes and oxygen change a chemical outdoors. What comes out can be more harmful than
+      what went in.
+    level: advanced
+    needs: [persistence, oxidation-and-reduction]
+    sources: [van-gestel-environmental-toxicology]
+
+  - id: octanol-water-partition
+    title: Fat or water?
+    summary: >-
+      How much better a substance dissolves in the oily alcohol octanol than in water. It hints at
+      where the substance will end up.
+    level: advanced
+    needs: [partition-between-phases, mathematics/logarithms]
+    aliases: [kow]
+    sources: [van-gestel-environmental-toxicology]
+
+  - id: bioaccumulation
+    title: Building up in living things
+    summary: >-
+      A living thing takes in a substance faster than it gets rid of it. So the substance builds up,
+      mostly in fat.
+    level: advanced
+    needs: [octanol-water-partition, persistence]
+    related: [biology/biomagnification]
+    sources: [van-gestel-environmental-toxicology]
+
+  - id: water-treatment
+    title: Cleaning used water
+    summary: >-
+      Solids settle, microbes eat what is dissolved, and charcoal or ozone takes out much of the
+      rest.
+    level: core
+    needs: [filtration, adsorption, precipitation]
+    sources: [ezugbe-membrane-wastewater-treatment, ardila-leal-colour-synthetic-dyes]
+
+lessons:
+  - id: how-long-does-it-last
+    title: How long does it last?
+    short: How long does it last?
+    goal: >-
+      Why some chemicals are gone in days, and what the others turn into.
+    teaches: [persistence, transformation-product]
+
+  - id: fat-or-water
+    title: Fat or water?
+    short: Fat or water?
+    goal: >-
+      How one number helps to tell whether a substance will build up in a fish.
+    teaches: [octanol-water-partition, bioaccumulation]
+
+  - id: cleaning-used-water
+    title: Cleaning used water
+    short: Cleaning used water
+    goal: >-
+      What happens to water between your sink and the river.
+    teaches: [water-treatment]
+
+checkpoint:
+  id: pollutants-checkpoint
+  title: Trace the leak
+  short: Checkpoint
+  goal: >-
+    Predict where a new chemical will go, and what it will become.

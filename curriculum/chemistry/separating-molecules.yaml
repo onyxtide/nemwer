@@ -1,0 +1,95 @@
+format: unit/1
+id: separating-molecules
+title: Separating molecules
+question: What is in the smell of popcorn?
+summary: >-
+  A smell can be hundreds of substances at once. How chemists let them race, and name each at the
+  finish.
+
+animal:
+  model: binturong
+  name: Binturong
+  story: >-
+    Binturongs smell of popcorn. Chemists separated the scents in the urine of 33 animals. Only one
+    of the 29 compounds was in all of them: 2-acetyl-1-pyrroline, which popcorn smells of too.
+  source: greene-binturong-popcorn
+  where: >-
+    Abstract and results
+
+concepts:
+  - id: partition-between-phases
+    title: Shared between two liquids
+    summary: >-
+      Shake a substance with oil and water, and it settles at a fixed ratio between the two.
+    level: core
+    needs: [equilibrium-constant, solubility]
+    aliases: [extraction]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: retention-time
+    title: How long it takes
+    summary: >-
+      How long a substance needs to get through a column. The more it likes to stay behind, the
+      later it comes out.
+    level: advanced
+    needs: [chromatography, partition-between-phases]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: chromatographic-resolution
+    title: Two peaks or one?
+    summary: >-
+      How clearly two substances come out one after the other. Longer columns, finer grains and the
+      right liquid all help.
+    level: advanced
+    needs: [retention-time]
+    related: [mathematics/normal-distribution]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: gas-chromatography
+    title: A race in a gas
+    summary: >-
+      A gas carries vapours through a long, thin tube. With a mass spectrometer at the end, you can
+      name what is in a smell.
+    level: advanced
+    needs: [retention-time, mass-spectrum, vapour-pressure]
+    aliases: [gc-ms]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: liquid-chromatography
+    title: A race in a liquid
+    summary: >-
+      A pump presses a liquid through a column of fine grains. This separates even what can't be
+      turned into vapour.
+    level: advanced
+    needs: [retention-time]
+    aliases: [hplc]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+lessons:
+  - id: shared-between-two-liquids
+    title: Shared between two liquids
+    short: Shared between two
+    goal: >-
+      How to pull a flavour out of water with a little oil.
+    teaches: [partition-between-phases]
+
+  - id: a-race-through-a-column
+    title: A race through a column
+    short: A race through a column
+    goal: >-
+      Why some molecules arrive early and others late, and how to keep them apart.
+    teaches: [retention-time, chromatographic-resolution]
+
+  - id: smells-by-name
+    title: Smells by name
+    short: Smells by name
+    goal: >-
+      How to take a smell apart, and say what each part is.
+    teaches: [gas-chromatography, liquid-chromatography]
+
+checkpoint:
+  id: separating-molecules-checkpoint
+  title: Who comes first?
+  short: Checkpoint
+  goal: >-
+    Predict the order of a race, and read its result.

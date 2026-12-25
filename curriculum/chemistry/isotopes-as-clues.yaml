@@ -1,0 +1,103 @@
+format: unit/1
+id: isotopes-as-clues
+title: Atoms with a past
+question: How can an atom tell where it has been?
+summary: >-
+  Isotopes are almost alike, but not quite. The small differences keep a record of places, times and
+  paths.
+
+animal:
+  model: california-condor
+  name: California condor
+  story: >-
+    Lead poisoning keeps the California condor from recovering. The isotopes in the birds' blood and
+    feathers show where most of the lead comes from: the ammunition left in shot animals, which they
+    swallow.
+  source: finkelstein-condor-lead-isotopes
+  where: >-
+    Abstract
+
+concepts:
+  - id: isotope-ratio
+    title: Isotope ratios
+    summary: >-
+      How much of a rare isotope there is for each common one. The differences are often a few parts
+      in a thousand.
+    level: core
+    needs: [isotope, mathematics/ratios, calibration]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: isotope-fractionation
+    title: Light ones go first
+    summary: >-
+      Light molecules evaporate and react a little more easily than heavy ones. So rain, ice and
+      leaves differ in their isotopes.
+    level: core
+    needs: [isotope-ratio, reaction-rate, phase-change]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: isotopic-fingerprint
+    title: Isotopic fingerprints
+    summary: >-
+      The isotope mix that a place or source leaves in everything made from it. It can tell where
+      water, lead or honey came from.
+    level: core
+    needs: [isotope-fractionation]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: radiocarbon-dating
+    title: Radiocarbon dating
+    summary: >-
+      Living things take in carbon-14 from the air. When they die the supply ends, and what is left
+      tells the years.
+    level: core
+    needs: [isotope-ratio, physics/half-life]
+    related: [physics/radiometric-dating]
+    aliases: [carbon-14]
+    sources: [young-introductory-chemistry-online]
+
+  - id: isotopic-tracer
+    title: Marked atoms
+    summary: >-
+      An atom that can be told apart by its mass or its radiation. Follow it through a reaction, and
+      you see where it ends up.
+    level: core
+    needs: [isotope, chemical-equation]
+    aliases: [isotopic-labelling]
+    sources: [openstax-chemistry-older]
+
+lessons:
+  - id: the-weight-of-rain
+    title: The weight of rain
+    short: The weight of rain
+    goal: >-
+      Why rain gets lighter as the clouds move inland.
+    teaches: [isotope-ratio, isotope-fractionation]
+
+  - id: where-did-it-come-from
+    title: Where did it come from?
+    short: Where did it come from?
+    goal: >-
+      How a trace of metal or a drop of honey gives away its home.
+    teaches: [isotopic-fingerprint]
+
+  - id: a-clock-in-charcoal
+    title: A clock in charcoal
+    short: A clock in charcoal
+    goal: >-
+      How the remains of a fire tell when it burned.
+    teaches: [radiocarbon-dating]
+
+  - id: marked-atoms
+    title: Marked atoms
+    short: Marked atoms
+    goal: >-
+      How to find out where the oxygen we breathe comes from.
+    teaches: [isotopic-tracer]
+
+checkpoint:
+  id: isotopes-as-clues-checkpoint
+  title: The witness
+  short: Checkpoint
+  goal: >-
+    Use isotopes to settle where, when and how something happened.

@@ -1,0 +1,103 @@
+format: unit/1
+id: searching-the-landscape
+title: Searching the landscape
+question: How does a computer find the best shape of a molecule?
+summary: >-
+  A molecule has more shapes than anyone can try. How computers go downhill, jump, and learn as they
+  go.
+
+animal:
+  model: argentine-ant
+  name: Argentine ant
+  story: >-
+    Scientists turned a puzzle, the Towers of Hanoi, into a maze. Every way of solving it became a
+    path. Argentine ants found their way through, and found a new one when parts of the maze were
+    closed.
+  source: reid-argentine-ants-hanoi
+  where: >-
+    Abstract
+
+concepts:
+  - id: geometry-optimisation
+    title: Downhill to the shape
+    summary: >-
+      The computer moves the atoms downhill in energy, step by step, until no force is left on them.
+    level: advanced
+    needs: [potential-energy-surface, mathematics/gradient-descent]
+    sources: [maeda-ab-initio-reaction-discovery]
+
+  - id: conformational-search
+    title: The deepest valley
+    summary: >-
+      There are many valleys, and only one is the deepest. A little chance helps the search to get
+      out of the others.
+    level: advanced
+    needs: [geometry-optimisation, conformation, mathematics/monte-carlo-method]
+    related: [physics/monte-carlo-simulation]
+    aliases: [global-optimisation]
+    sources: [nayal-aimnet2-crystal-structure-prediction, henin-enhanced-sampling-molecular-dynamics]
+
+  - id: reaction-path
+    title: The lowest way over
+    summary: >-
+      The way from one valley to the next over the lowest pass. At its highest point lies the
+      transition state.
+    level: advanced
+    needs: [geometry-optimisation, transition-state-theory]
+    sources: [maeda-ab-initio-reaction-discovery]
+
+  - id: machine-learned-potential
+    title: Learning the landscape
+    summary: >-
+      A computer learns from many quantum calculations, and then guesses new energies far faster.
+      How far such guesses can be trusted is still being tested.
+    level: expert
+    needs: [potential-energy-surface, density-functional-theory, mathematics/linear-regression]
+    related: [biophysics/force-field, biophysics/molecular-dynamics]
+    aliases: [neural-network-potential]
+    sources: [pinheiro-molecular-ml-potentials]
+
+  - id: crystal-structure-prediction
+    title: Which crystal will it be?
+    summary: >-
+      Telling from a molecule alone how it will stack in a crystal. Many ways of stacking are almost
+      equally good, so this is still hard.
+    level: expert
+    needs: [conformational-search, polymorphism]
+    sources: [nayal-aimnet2-crystal-structure-prediction]
+
+lessons:
+  - id: downhill-to-the-shape
+    title: Downhill to the shape
+    short: Downhill to the shape
+    goal: >-
+      How a computer lets a molecule relax.
+    teaches: [geometry-optimisation]
+
+  - id: the-deepest-valley
+    title: The deepest valley
+    short: The deepest valley
+    goal: >-
+      Why going downhill isn't enough, and how a little chance helps.
+    teaches: [conformational-search]
+
+  - id: the-lowest-way-over
+    title: The lowest way over
+    short: The lowest way over
+    goal: >-
+      How to find a pass that no experiment can hold on to.
+    teaches: [reaction-path]
+
+  - id: learning-the-landscape
+    title: Learning the landscape
+    short: Learning the landscape
+    goal: >-
+      What computers can learn about molecules, and where they still fail.
+    teaches: [machine-learned-potential, crystal-structure-prediction]
+
+checkpoint:
+  id: searching-the-landscape-checkpoint
+  title: Lost in the hills
+  short: Checkpoint
+  goal: >-
+    Choose the right way to search a new landscape.

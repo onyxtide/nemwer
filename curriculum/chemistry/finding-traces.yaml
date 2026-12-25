@@ -1,0 +1,112 @@
+format: unit/1
+id: finding-traces
+title: Finding traces
+question: How little of something can you still find?
+summary: >-
+  From a drop of water to one atom in a billion: how chemists measure what is hardly there, and how
+  sure they can be.
+
+animal:
+  model: turkey-vulture
+  name: Turkey vulture
+  story: >-
+    Natural gas has no smell, so a little ethyl mercaptan is added. An oil company noticed that
+    turkey vultures circled wherever a pipeline leaked. They find dead animals by the same smell.
+  source: eaton-turkey-vulture-smell
+  where: >-
+    The passage on ethyl mercaptan and gas pipelines
+
+concepts:
+  - id: calibration-curve
+    title: From known to unknown
+    summary: >-
+      Measure samples that you know, and draw a line through them. From the line, read off the one
+      you don't know.
+    level: core
+    needs: [calibration, beer-lambert-law, mathematics/linear-regression]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: detection-limit
+    title: The least you can find
+    summary: >-
+      The smallest amount that you can tell from nothing at all. Below it, a signal could just as
+      well be noise.
+    level: advanced
+    needs: [calibration-curve, mathematics/standard-deviation]
+    related: [mathematics/hypothesis-tests]
+    sources: [cherewyk-internal-standard-lod]
+
+  - id: sample-interference
+    title: When the sample interferes
+    summary: >-
+      Something else in the sample can make a signal larger or smaller. Then the answer is wrong,
+      however carefully you measure.
+    level: advanced
+    needs: [calibration-curve]
+    aliases: [matrix-effect]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: internal-standard
+    title: A companion for the sample
+    summary: >-
+      Add a known amount of a similar substance to every sample. What happens to it also happens to
+      the one you want to measure.
+    level: advanced
+    needs: [sample-interference]
+    aliases: [standard-addition]
+    sources: [cherewyk-internal-standard-lod]
+
+  - id: atomic-spectroscopy
+    title: Elements in a flame
+    summary: >-
+      A flame or a hotter plasma tears the sample into atoms. Each element shows by the light it
+      takes up or gives off.
+    level: advanced
+    needs: [calibration-curve, quantum-mechanics/spectral-lines]
+    aliases: [icp-ms, atomic-absorption]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+  - id: speciation
+    title: Which form is it?
+    summary: >-
+      Which chemical form an element takes matters, not just how much is there. Some forms of
+      mercury are far more poisonous than others.
+    level: advanced
+    needs: [atomic-spectroscopy, oxidation-number]
+    sources: [favilli-mercury-speciation]
+
+lessons:
+  - id: from-known-to-unknown
+    title: From known to unknown
+    short: From known to unknown
+    goal: >-
+      How to turn a signal into an amount, and where the art ends.
+    teaches: [calibration-curve, detection-limit]
+
+  - id: when-the-sample-interferes
+    title: When the sample interferes
+    short: The sample interferes
+    goal: >-
+      Why sea water is harder to measure than tap water, and what to do about it.
+    teaches: [sample-interference, internal-standard]
+
+  - id: elements-in-a-flame
+    title: Elements in a flame
+    short: Elements in a flame
+    goal: >-
+      How a flame can count the atoms of one metal among all others.
+    teaches: [atomic-spectroscopy]
+
+  - id: which-form-is-it
+    title: Which form is it?
+    short: Which form is it?
+    goal: >-
+      Why it isn't enough to know how much mercury a fish holds.
+    teaches: [speciation]
+
+checkpoint:
+  id: finding-traces-checkpoint
+  title: Can you sign this result?
+  short: Checkpoint
+  goal: >-
+    Judge new measurements of traces, and find what went wrong.

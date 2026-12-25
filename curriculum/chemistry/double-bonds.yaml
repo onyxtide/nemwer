@@ -1,0 +1,94 @@
+format: unit/1
+id: double-bonds
+title: Double bonds
+question: Can the same atoms, joined in the same order, make two different molecules?
+summary: >-
+  A double bond holds a molecule stiff and offers its electrons to others. Oils, scents and plastics
+  depend on it.
+
+animal:
+  model: european-corn-borer
+  name: European corn borer
+  story: >-
+    A male corn borer hardly notices the pure scent of the female. He comes when a little of a
+    second form is mixed in: the same atoms in the same order, but bent the other way at a double
+    bond.
+  source: klun-corn-borer-pheromone
+  where: >-
+    Abstract
+
+concepts:
+  - id: pi-bond
+    title: The second half of a double bond
+    summary: >-
+      Electrons above and below the line between two atoms. This bond is weaker than the first one,
+      and it stops free twisting.
+    level: core
+    needs: [hybridisation, multiple-bond]
+    sources: [morsch-organic-chemistry, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: e-and-z-isomers
+    title: Same side or opposite sides
+    summary: >-
+      Two molecules that differ only in how the groups stand at a double bond. Neither can twist
+      freely into the other.
+    level: core
+    needs: [pi-bond, conformation, structural-isomer]
+    aliases: [cis-trans-isomers]
+    sources: [morsch-organic-chemistry]
+
+  - id: electrophilic-addition
+    title: Adding to a double bond
+    summary: >-
+      The double bond gives its spare pair to something that lacks electrons. Two new single bonds
+      take its place.
+    level: core
+    needs: [pi-bond, curved-arrows]
+    sources: [morsch-organic-chemistry]
+
+  - id: markovnikovs-rule
+    title: Which end gets the hydrogen?
+    summary: >-
+      Hydrogen goes to the carbon atom that has more of it already, because the positive charge is
+      then better off on the other one.
+    level: core
+    needs: [electrophilic-addition, sn1-reaction]
+    sources: [morsch-organic-chemistry]
+
+  - id: hydrogenation
+    title: Adding hydrogen
+    summary: >-
+      On the surface of a metal, hydrogen adds to a double bond. This turns liquid oil into firm
+      fat.
+    level: core
+    needs: [pi-bond, active-site]
+    sources: [morsch-organic-chemistry]
+
+lessons:
+  - id: a-bond-that-cannot-twist
+    title: A bond that cannot twist
+    short: A bond that cannot twist
+    goal: >-
+      Why some molecules are stuck with their shape, and why a moth cares.
+    teaches: [pi-bond, e-and-z-isomers]
+
+  - id: double-bonds-give-electrons
+    title: Double bonds give electrons
+    short: Giving electrons away
+    goal: >-
+      How a double bond reacts, and how to tell which end gets what.
+    teaches: [electrophilic-addition, markovnikovs-rule]
+
+  - id: from-oil-to-fat
+    title: From oil to fat
+    short: From oil to fat
+    goal: >-
+      How a few double bonds decide whether fat runs or stands.
+    teaches: [hydrogenation]
+
+checkpoint:
+  id: double-bonds-checkpoint
+  title: Bent, straight or saturated
+  short: Checkpoint
+  goal: >-
+    Work out the shapes and the reactions of new molecules with double bonds.

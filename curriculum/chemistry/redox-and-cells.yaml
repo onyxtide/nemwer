@@ -1,0 +1,110 @@
+format: unit/1
+id: redox-and-cells
+title: Electrons on the move
+question: What do rust and a battery have in common?
+summary: >-
+  When electrons change hands, metals rust, batteries run and aluminium is made.
+
+animal:
+  model: edible-frog
+  name: Frog
+  story: >-
+    Luigi Galvani hung the legs of a frog by bronze hooks on an iron grating, and the muscles
+    twitched. With one metal alone it hardly worked. Alessandro Volta took the hint, and built the
+    first battery.
+  source: bechtel-galvani-electrophysiology
+  where: >-
+    Section on Galvani's finding of animal electricity
+
+concepts:
+  - id: oxidation-and-reduction
+    title: Oxidation and reduction
+    summary: >-
+      One partner loses electrons, which is oxidation. The other gains them, which is reduction.
+      Neither happens without the other.
+    level: foundations
+    needs: [ion, chemical-reaction]
+    aliases: [redox]
+    sources: [young-introductory-chemistry-online, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: oxidation-number
+    title: Oxidation numbers
+    summary: >-
+      A way to keep count of electrons, as if each bond belonged wholly to the atom that pulls
+      harder.
+    level: core
+    needs: [oxidation-and-reduction, electronegativity]
+    aliases: [oxidation-state]
+    sources: [barron-chemistry-main-group-elements, lower-chem1-general-chemistry-virtual-textbook, young-introductory-chemistry-online]
+
+  - id: galvanic-cell
+    title: Galvanic cells
+    summary: >-
+      Oxidation in one place and reduction in another. The electrons have to take the wire between
+      them, and that is a current.
+    level: core
+    needs: [oxidation-and-reduction, electrolyte, physics/electric-current]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: electrode-potential
+    title: Electrode potential
+    summary: >-
+      How strongly a substance pulls on electrons, in volts, compared with hydrogen. The difference
+      of two gives the voltage of a cell.
+    level: core
+    needs: [galvanic-cell, physics/voltage]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: corrosion
+    title: Corrosion
+    summary: >-
+      Iron gives its electrons to oxygen through a film of water, and rust is left. The metal is on
+      its way back to ore.
+    level: core
+    needs: [galvanic-cell]
+    aliases: [rust]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: electrolysis
+    title: Electrolysis
+    summary: >-
+      A current forces a reaction to run backwards. This is how aluminium and chlorine are made.
+    level: core
+    needs: [electrode-potential]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium, haverkort-electrolysers-fuel-cells-batteries]
+
+lessons:
+  - id: who-takes-the-electrons
+    title: Who takes the electrons?
+    short: Who takes the electrons?
+    goal: >-
+      How to follow electrons through a reaction in which nobody sees them.
+    teaches: [oxidation-and-reduction, oxidation-number]
+
+  - id: electrons-through-a-wire
+    title: Electrons through a wire
+    short: Electrons through a wire
+    goal: >-
+      How two metals and a lemon can light a small lamp.
+    teaches: [galvanic-cell, electrode-potential]
+
+  - id: why-iron-rusts
+    title: Why iron rusts
+    short: Why iron rusts
+    goal: >-
+      Why salt water eats a bicycle, and zinc saves it.
+    teaches: [corrosion]
+
+  - id: running-it-backwards
+    title: Running it backwards
+    short: Running it backwards
+    goal: >-
+      How a current makes what nature would undo.
+    teaches: [electrolysis]
+
+checkpoint:
+  id: redox-and-cells-checkpoint
+  title: Follow the electrons
+  short: Checkpoint
+  goal: >-
+    Find out who gives and who takes in new cells and reactions.
