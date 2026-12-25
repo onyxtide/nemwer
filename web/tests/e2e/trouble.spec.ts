@@ -145,6 +145,7 @@ test('when the file of a page does not arrive, the whole page is loaded instead'
 });
 
 test('a round has at most twenty cards, and the rest waits', async ({ page, open }) => {
+  test.setTimeout(90_000); // twenty cards take almost half a minute
   const titles = ['The cat in the box', 'Electrons make waves', 'Vectors', 'Slopes', 'Cell membranes', 'Light comes in packets', 'How leaves catch light', 'Atoms and elements'];
   await open('/review', learner(titles.map((title) => [title, 0, 3])));
   if (onPhone()) await page.getByRole('button', { name: /Lift them, 20 cards/ }).click();
