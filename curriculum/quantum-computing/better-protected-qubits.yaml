@@ -1,0 +1,94 @@
+format: unit/1
+id: better-protected-qubits
+title: New ways to protect a qubit
+question: Can a qubit be protected with fewer spare parts?
+summary: How protected qubits compute on a chip, codes that need fewer qubits, qubits that protect themselves, and what experiments have shown so far.
+
+animal:
+  model: moray-eel
+  name: Moray eel
+  story: >-
+    A fimbriated moray was filmed tying a knot in its own tail, to pull food out of a bag. A small
+    push can't undo a knot, and some qubits are meant to be protected in the same way.
+  source: barley-moray-knots
+  where: Abstract
+
+concepts:
+  - id: lattice-surgery
+    title: Lattice surgery
+    summary: Two protected qubits compute by merging and splitting the edges of their patches on the chip.
+    level: expert
+    needs: [surface-code]
+    sources: [litinski-game-of-surface-codes]
+  - id: low-density-codes
+    title: Codes with fewer spare qubits
+    summary: Some codes store many protected qubits in one block with few checks for each, but they need connections across the chip.
+    level: expert
+    needs: [surface-code]
+    aliases: [qldpc-codes]
+    sources: [breuckmann-quantum-ldpc-codes]
+  - id: bosonic-codes
+    title: Protection inside one oscillator
+    summary: Cat and grid states spread a qubit over many energy levels of a single oscillator, so that common errors can be noticed.
+    level: expert
+    needs: [stabiliser-codes, quantum-mechanics/quantum-harmonic-oscillator]
+    aliases: [cat-qubits, gkp-code]
+    sources: [guillaud-cat-qubits, cai-bosonic-quantum-error-correction]
+  - id: topological-qubits
+    title: Topological qubits
+    summary: Would store information in how particles are braided, which small disturbances can't change. Whether they have been built is still debated.
+    level: expert
+    needs: [surface-code]
+    related: [physics/majorana-zero-modes]
+    aliases: [anyons]
+    sources: [das-sarma-majorana-zero-modes]
+  - id: resource-estimation
+    title: How many qubits it takes
+    summary: "Estimates of what breaking a common RSA key takes keep falling: from 20 million noisy qubits in 2019 to under a million in 2025."
+    level: expert
+    needs: [surface-code, magic-states, shors-algorithm]
+    sources: [gidney-factor-rsa-integers, gidney-rsa-million-noisy-qubits]
+  - id: logical-qubit-experiments
+    title: Protected qubits in the laboratory
+    summary: In an experiment reported in 2024, each larger surface code on a chip made about half as many errors as the one before.
+    level: expert
+    needs: [threshold-theorem, surface-code]
+    sources: [acharya-surface-code-threshold]
+
+lessons:
+  - id: merge-and-split
+    title: Merge and split
+    short: Merge and split
+    goal: How protected qubits compute without leaving their patch.
+    teaches: [lattice-surgery]
+  - id: more-qubits-in-one-block
+    title: More qubits in one block
+    short: More qubits in one block
+    goal: How to save spare qubits, and what it costs.
+    teaches: [low-density-codes]
+  - id: a-qubit-in-an-oscillator
+    title: A qubit in an oscillator
+    short: A qubit in an oscillator
+    goal: How one oscillator can protect a qubit.
+    teaches: [bosonic-codes]
+  - id: tied-in-a-knot
+    title: Tied in a knot
+    short: Tied in a knot
+    goal: How braids could protect a qubit, and why experts still argue.
+    teaches: [topological-qubits]
+  - id: the-bill-for-a-big-job
+    title: The bill for a big job
+    short: The bill for a big job
+    goal: How to estimate what a useful quantum computation needs.
+    teaches: [resource-estimation]
+  - id: what-the-laboratory-shows
+    title: What the laboratory shows
+    short: What the laboratory shows
+    goal: What experiments with protected qubits have reached so far.
+    teaches: [logical-qubit-experiments]
+
+checkpoint:
+  id: better-protected-qubits-checkpoint
+  title: Will the knot hold?
+  short: Checkpoint
+  goal: Compare ways to protect a qubit, and weigh what has been shown.

@@ -1,0 +1,101 @@
+format: unit/1
+id: universal-circuits
+title: Circuits that can do anything
+question: How few kinds of gates are enough for every quantum computation?
+summary: How to write down many qubits, measure only some of them, turn ordinary logic into reversible circuits, and build every circuit from a small box of parts.
+
+animal:
+  model: new-caledonian-crow
+  name: New Caledonian crow
+  story: >-
+    New Caledonian crows were given food out of reach and only short pieces that fit together.
+    Without being shown how, four of eight birds joined pieces into a longer tool. One bird even
+    built tools from three and four parts.
+  source: von-bayern-compound-tools
+  where: "Results: the first construction test, and the last test with the bird called Mango"
+
+concepts:
+  - id: tensor-products
+    title: Tensor products of qubits
+    summary: Separate qubits combine into one long column. Its entries are all the products of their amplitudes, and entangled states can't be split this way.
+    level: core
+    needs: [ket-notation, several-qubits, mathematics/tensor-product]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: partial-measurement
+    title: Measuring some of the qubits
+    summary: Reading one qubit of several keeps only the amplitudes that fit the result. The rest is scaled so that the chances add up to one.
+    level: core
+    needs: [tensor-products, qubit-measurement]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: controlled-gates
+    title: Controlled gates
+    summary: Any gate can be made to act only when another qubit is 1. If that qubit is in a superposition, the two can become entangled.
+    level: core
+    needs: [tensor-products, cnot-gate, unitary-matrices]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: boolean-circuits
+    title: Ordinary logic circuits
+    summary: Ordinary computers build every calculation from simple gates such as AND, OR and NOT. Counting gates measures how much work a task takes.
+    level: core
+    needs: [bit, mathematics/algorithms]
+    aliases: [logic-gates, classical-circuits]
+    sources: [watrous-understanding-quantum-information-computation, wong-introduction-classical-quantum-computing]
+  - id: reversible-computing
+    title: Computing without forgetting
+    summary: Any ordinary calculation can be rewritten so that every step can be undone, with Toffoli gates and some spare qubits.
+    level: core
+    needs: [boolean-circuits, controlled-gates]
+    related: [physics/landauers-principle]
+    aliases: [toffoli-gate]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: uncomputing
+    title: Clearing up
+    summary: Leftover results stay entangled with the answer and spoil interference. Copying the answer out first lets you run the steps backwards to clear them.
+    level: core
+    needs: [reversible-computing, interference-in-circuits, entangling-qubits]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: universal-gate-sets
+    title: Universal gate sets
+    summary: A few gates, such as Hadamard, T and controlled NOT, approximate any circuit as closely as you like without needing too many extra gates.
+    level: core
+    needs: [controlled-gates, rotation-gates]
+    aliases: [solovay-kitaev-theorem]
+    sources: [watrous-understanding-quantum-information-computation, de-wolf-quantum-computing]
+
+lessons:
+  - id: side-by-side
+    title: Side by side
+    short: Side by side
+    goal: How to write down two qubits together, and tell whether they are entangled.
+    teaches: [tensor-products]
+  - id: looking-at-one-of-two
+    title: Looking at one of two
+    short: Looking at one of two
+    goal: What is left of a pair when you measure only one qubit.
+    teaches: [partial-measurement]
+  - id: if-this-then-that
+    title: If this, then that
+    short: If this, then that
+    goal: How one qubit can switch any gate on for another.
+    teaches: [controlled-gates]
+  - id: ordinary-logic-gates
+    title: Ordinary logic gates
+    short: Ordinary logic gates
+    goal: How AND, OR and NOT build any ordinary calculation, and how we count the steps.
+    teaches: [boolean-circuits]
+  - id: computing-without-forgetting
+    title: Computing without forgetting
+    short: Computing without forgetting
+    goal: How to run an ordinary calculation on qubits, and why the leftovers must go.
+    teaches: [reversible-computing, uncomputing]
+  - id: a-small-box-of-parts
+    title: A small box of parts
+    short: A small box of parts
+    goal: Why three kinds of gates are enough for every circuit, and how few gates a good fit takes.
+    teaches: [universal-gate-sets]
+
+checkpoint:
+  id: universal-circuits-checkpoint
+  title: Build it from parts
+  short: Checkpoint
+  goal: Build and check circuits for several qubits from a few kinds of gates.

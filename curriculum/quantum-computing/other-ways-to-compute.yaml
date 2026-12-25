@@ -1,0 +1,84 @@
+format: unit/1
+id: other-ways-to-compute
+title: Other ways to compute
+question: Can a quantum computer work without gates?
+summary: Computing by measuring an entangled net, by changing a system slowly, and by sending indistinguishable photons through beam splitters and mirrors.
+
+animal:
+  model: antlion
+  name: Antlion
+  story: >-
+    Some antlions dig a conical pit and line it with small, slippery grains. When prey steps over
+    the edge, it sets off avalanches that carry it straight down to the waiting antlion at the
+    bottom.
+  source: franks-antlions
+  where: Abstract, section 1 (Introduction), and the start of section 6 (Discussion)
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6452065/
+
+concepts:
+  - id: cluster-states
+    title: Cluster states
+    summary: Many qubits entangled with their neighbours in a grid. A 2D net can be built ahead of time for any universal computation.
+    level: advanced
+    needs: [controlled-gates, stabiliser-codes]
+    aliases: [graph-states]
+    sources: [wei-quantum-spin-models]
+  - id: measurement-based-computing
+    title: Computing by measuring
+    summary: The whole computation is done by measuring the net one qubit at a time. Each result decides how to measure the next.
+    level: advanced
+    needs: [cluster-states, partial-measurement, teleportation, universal-gate-sets]
+    aliases: [one-way-quantum-computer]
+    sources: [wei-quantum-spin-models, fitzsimons-private-quantum-computation]
+  - id: adiabatic-computing
+    title: Computing by slow change
+    summary: Start in an easy lowest state and shift slowly enough to a hard problem. With an open energy gap, it stays lowest with high chance.
+    level: advanced
+    needs: [quantum-mechanics/adiabatic-theorem, quantum-mechanics/hamiltonian]
+    sources: [albash-adiabatic-quantum-computation, yarkoni-quantum-annealing]
+  - id: quantum-annealing
+    title: Quantum annealing
+    summary: Machines that use slow change to look for good answers to optimisation puzzles. Whether they beat ordinary computers is still argued.
+    level: advanced
+    needs: [adiabatic-computing]
+    related: [physics/ising-model]
+    sources: [yarkoni-quantum-annealing]
+  - id: boson-sampling
+    title: Boson sampling
+    summary: Indistinguishable photons sent through beam splitters and mirrors interfere. Their output patterns are thought to be hard for ordinary computers to imitate.
+    level: advanced
+    needs: [photonic-qubits, quantum-mechanics/identical-particles]
+    sources: [brod-photonic-boson-sampling]
+
+lessons:
+  - id: a-net-of-qubits
+    title: A net of qubits
+    short: A net of qubits
+    goal: How to weave qubits into a state that is ready for any computation.
+    teaches: [cluster-states]
+  - id: computing-by-measuring
+    title: Computing by measuring
+    short: Computing by measuring
+    goal: How measurements alone can run an algorithm.
+    teaches: [measurement-based-computing]
+  - id: slowly-does-it
+    title: Slowly does it
+    short: Slowly does it
+    goal: How slow change can carry a system to the answer, and where it fails.
+    teaches: [adiabatic-computing]
+  - id: machines-that-anneal
+    title: Machines that anneal
+    short: Machines that anneal
+    goal: What quantum annealers do, and what is still unclear.
+    teaches: [quantum-annealing]
+  - id: photons-in-a-maze
+    title: Photons in a maze
+    short: Photons in a maze
+    goal: Why indistinguishable photons passing through beam splitters and mirrors are thought to be hard to imitate.
+    teaches: [boson-sampling]
+
+checkpoint:
+  id: other-ways-to-compute-checkpoint
+  title: Let it slide
+  short: Checkpoint
+  goal: Match problems with ways to compute, and follow a computation without gates.

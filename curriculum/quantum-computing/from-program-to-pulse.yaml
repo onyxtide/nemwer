@@ -1,0 +1,72 @@
+format: unit/1
+id: from-program-to-pulse
+title: From program to pulse
+question: How does a line of code turn into a nudge for a qubit?
+summary: How a quantum program is translated into the gates of a real machine, sent to the qubits as pulses, and cleaned up afterwards.
+
+animal:
+  model: common-tailorbird
+  name: Common tailorbird
+  story: >-
+    A common tailorbird builds its nest stitch by stitch. It draws one or more leaves together and
+    sews their edges with cobweb, cocoon silk, cotton or plant fibres. Inside that leafy pocket
+    sits its soft cup.
+  source: hume-nests-indian-birds-1
+  where: Entry 374, Orthotomus sutorius (The Indian Tailor-bird)
+  link: https://www.gutenberg.org/cache/epub/13117/pg13117-images.html
+
+concepts:
+  - id: compiling-circuits
+    title: Compiling a circuit
+    summary: Rewrites a circuit with the gates and connections that a real machine has, and tries to keep it short.
+    level: advanced
+    needs: [quantum-programs, universal-gate-sets]
+    aliases: [transpiling]
+    sources: [karuppasamy-quantum-circuit-optimization, ibm-quantum-learning]
+  - id: qubit-control
+    title: Control and readout
+    summary: Shaped pulses of microwaves, laser light or voltage carry out the gates. Another pulse reads the result.
+    level: advanced
+    needs: [rotation-gates, superconducting-qubits, quantum-mechanics/rabi-oscillations]
+    sources: [gao-superconducting-quantum-devices, rasmussen-superconducting-circuit-companion]
+  - id: dynamical-decoupling
+    title: Echoes against noise
+    summary: Flipping a waiting qubit at the right moments makes slow noise cancel itself out.
+    level: advanced
+    needs: [qubit-control, quantum-mechanics/relaxation-and-dephasing]
+    sources: [gao-superconducting-quantum-devices, ibm-quantum-learning]
+  - id: error-mitigation
+    title: Error mitigation
+    summary: Runs noisy circuits many times and works out what a better machine would have given. It costs extra runs and corrects nothing on the way.
+    level: advanced
+    needs: [common-noise, quantum-programs]
+    related: [error-syndrome]
+    sources: [cai-quantum-error-mitigation, ibm-quantum-learning]
+
+lessons:
+  - id: translated-for-the-machine
+    title: Translated for the machine
+    short: Translated for the machine
+    goal: How a circuit is fitted to a chip with few connections.
+    teaches: [compiling-circuits]
+  - id: a-gate-is-a-pulse
+    title: A gate is a pulse
+    short: A gate is a pulse
+    goal: How microwave, laser and voltage pulses carry out gates and read the results.
+    teaches: [qubit-control]
+  - id: an-echo-against-noise
+    title: An echo against noise
+    short: An echo against noise
+    goal: How well-timed flips cancel slow noise.
+    teaches: [dynamical-decoupling]
+  - id: better-answers-from-noise
+    title: Better answers from noise
+    short: Better answers from noise
+    goal: How to estimate a clean result from noisy runs, and what it costs.
+    teaches: [error-mitigation]
+
+checkpoint:
+  id: from-program-to-pulse-checkpoint
+  title: Stitch by stitch
+  short: Checkpoint
+  goal: Take a small program all the way to pulses, and judge its results.
