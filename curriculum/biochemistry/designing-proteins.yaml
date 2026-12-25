@@ -1,0 +1,81 @@
+format: unit/1
+id: designing-proteins
+title: Designing proteins
+question: Can you invent a protein that nature never made?
+summary: From family trees of proteins to new ones made with evolution and computers, and what still can't be done.
+
+animal:
+  model: monocled-cobra
+  name: Monocled cobra
+  story: >-
+    Researchers let a computer design completely new proteins that grip the nerve poison of the monocled
+    cobra. The designs blocked the poison and protected mice from it.
+  source: vazquez-torres-snake-toxin-binders
+  where: Abstract, and the results on α-cobratoxin from Naja kaouthia
+  link: https://doi.org/10.1038/s41586-024-08393-x
+
+concepts:
+  - id: protein-families
+    title: Family resemblance
+    summary: Proteins with a common ancestor often keep a similar shape for a very long time, even when most of their amino acids have changed.
+    level: advanced
+    needs: [tertiary-structure]
+    related: [biology/homology]
+    aliases: [protein-superfamily]
+    sources: [morris-protein-function]
+  - id: shape-prediction
+    title: From sequence to shape
+    summary: Computers now predict the shape of many proteins from their sequence, often almost as well as an experiment. They learnt it from known structures.
+    level: advanced
+    needs: [protein-families]
+    aliases: [alphafold, protein-structure-prediction]
+    sources: [jumper-alphafold]
+  - id: directed-evolution
+    title: Evolution in a test tube
+    summary: Scientists change a gene at random, pick the best of many variants and repeat. Round by round, an enzyme gets better at a new job.
+    level: advanced
+    needs: [protein-families, catalytic-efficiency]
+    related: [genetics/mutation]
+    sources: [selles-vidal-directed-evolution-primer]
+  - id: de-novo-design
+    title: Proteins from scratch
+    summary: A designer can begin with a shape and look for a sequence that folds into it. Such proteins needn't resemble any in nature.
+    level: expert
+    needs: [shape-prediction]
+    aliases: [protein-design]
+    sources: [pan-de-novo-protein-design]
+  - id: new-to-nature-enzymes
+    title: Reactions that life never tried
+    summary: Enzymes can learn reactions that no living thing is known to use. One evolved protein, for example, ties carbon to silicon.
+    level: expert
+    needs: [directed-evolution, cytochrome-p450]
+    sources: [kan-carbon-silicon-bonds]
+  - id: limits-of-design
+    title: What we can't design yet
+    summary: New proteins that hold on to a target often work by now. New enzymes are harder, and most are slower than those that evolved.
+    level: expert
+    needs: [de-novo-design, electrostatic-preorganisation]
+    sources: [pan-de-novo-protein-design]
+
+lessons:
+  - id: family-resemblance
+    title: Family resemblance
+    short: Family resemblance
+    goal: How shapes outlive their sequences, and how a computer learnt to use that.
+    teaches: [protein-families, shape-prediction]
+  - id: evolution-in-a-test-tube
+    title: Evolution in a test tube
+    short: Test-tube evolution
+    goal: How to breed an enzyme, and why you needn't understand it first.
+    teaches: [directed-evolution]
+  - id: proteins-from-scratch
+    title: Proteins from scratch
+    short: Proteins from scratch
+    goal: Begin with a shape nobody has seen, and find out where the art still ends.
+    teaches: [de-novo-design, new-to-nature-enzymes, limits-of-design]
+
+checkpoint:
+  id: designing-proteins-checkpoint
+  title: Your own protein
+  short: Checkpoint
+  goal: Choose a way to make a protein for a job that nature never set.

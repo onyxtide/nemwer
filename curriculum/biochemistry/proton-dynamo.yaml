@@ -1,0 +1,101 @@
+format: unit/1
+id: proton-dynamo
+title: The proton dynamo
+question: What does your body do with the oxygen you breathe in?
+summary: How mitochondria turn electrons into a dam of protons, and the dam into ATP or heat.
+
+animal:
+  model: thirteen-lined-ground-squirrel
+  name: Thirteen-lined ground squirrel
+  story: >-
+    While it hibernates, this ground squirrel lets its body go cold and warms up again from time to time.
+    Its brown fat does the heating. A protein called UCP1 lets energy escape there as heat.
+  source: ballinger-hibernator-brown-fat
+  where: Abstract, first two sentences
+
+concepts:
+  - id: respiratory-chain
+    title: The respiratory chain
+    summary: Large protein complexes in the inner membrane of mitochondria pass electrons from NADH and FAD along. At the end, oxygen takes them and becomes water.
+    level: core
+    needs: [harvest-of-the-cycle, falling-electrons]
+    related: [cell-biology/mitochondrion]
+    aliases: [electron-transport-chain]
+    sources: [ahern-biochemistry, judge-metabolism]
+  - id: proton-gradient
+    title: A dam of protons
+    summary: With the energy of the electrons, three complexes pump protons out of the matrix. Like water behind a dam, these can then do work.
+    level: core
+    needs: [respiratory-chain]
+    related: [biophysics/electrochemical-gradient]
+    aliases: [chemiosmosis, proton-motive-force]
+    sources: [ahern-biochemistry, judge-metabolism]
+  - id: atp-synthase
+    title: ATP synthase
+    summary: Protons flow back through ATP synthase and turn part of it like a wheel. This changes the shape of three sites, and these make ATP.
+    level: core
+    needs: [proton-gradient, quaternary-structure]
+    related: [biophysics/rotary-motors]
+    aliases: [oxidative-phosphorylation]
+    sources: [ahern-biochemistry, johnson-photosynthesis]
+  - id: uncoupling
+    title: Heat in place of ATP
+    summary: When protons leak back past ATP synthase, their energy becomes heat. Brown fat does this on purpose and warms newborns and hibernating animals.
+    level: core
+    needs: [atp-synthase]
+    aliases: [uncoupling-protein, thermogenesis]
+    sources: [ahern-biochemistry]
+  - id: blocking-the-chain
+    title: What stops the chain
+    summary: Cyanide and carbon monoxide block the last complex. Electrons then no longer reach oxygen, the pumps stop, and the cell soon lacks ATP.
+    level: core
+    needs: [respiratory-chain, proton-gradient]
+    sources: [ahern-biochemistry]
+  - id: electron-shuttles
+    title: Shuttles for electrons
+    summary: NADH from glycolysis can't enter the mitochondrion. Shuttles carry only its electrons inside, and one of them loses some energy on the way.
+    level: core
+    needs: [respiratory-chain, glycolysis-earning]
+    aliases: [malate-aspartate-shuttle, glycerol-phosphate-shuttle]
+    sources: [ahern-biochemistry]
+  - id: atp-yield
+    title: Counting the ATP
+    summary: One glucose yields about 30 ATP. The number isn't fixed, because the protons also pay for transport, and some of them leak.
+    level: core
+    needs: [atp-synthase, harvest-of-the-cycle, electron-shuttles]
+    sources: [ahern-biochemistry, judge-metabolism]
+  - id: q-cycle
+    title: The Q cycle
+    summary: Complex III sends the two electrons of ubiquinol different ways and lets one go round again. This moves more protons for each electron.
+    level: advanced
+    needs: [proton-gradient]
+    aliases: [complex-iii]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: electrons-meet-oxygen
+    title: Electrons meet oxygen
+    short: Electrons meet oxygen
+    goal: Follow electrons down to oxygen, and see what their fall builds up.
+    teaches: [respiratory-chain, proton-gradient]
+  - id: a-wheel-in-every-cell
+    title: A wheel in every cell
+    short: A wheel in every cell
+    goal: How a turning protein makes ATP, how it can be bypassed, and what stops it.
+    teaches: [atp-synthase, uncoupling, blocking-the-chain]
+  - id: counting-the-atp
+    title: Counting the ATP
+    short: Counting the ATP
+    goal: Keep the accounts for one glucose, and learn why books disagree about the result.
+    teaches: [electron-shuttles, atp-yield]
+  - id: twice-through-complex-three
+    title: Twice through complex III
+    short: Twice through complex III
+    goal: Trace two electrons on different ways and count the protons they move.
+    teaches: [q-cycle]
+
+checkpoint:
+  id: proton-dynamo-checkpoint
+  title: Power cut
+  short: Checkpoint
+  goal: Find out what has gone wrong in a mitochondrion from the traces it leaves.

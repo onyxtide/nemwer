@@ -1,0 +1,95 @@
+format: unit/1
+id: how-fast-enzymes-work
+title: How fast enzymes work
+question: What sets the top speed of an enzyme?
+summary: Curves and numbers that show how good an enzyme is, and three ways to slow it down.
+
+animal:
+  model: barracuda
+  name: Barracuda
+  story: >-
+    Six species of barracuda live in seas of different warmth. At its own temperature, each one's enzyme
+    LDH grips its substrate about equally well, thanks to a few exchanged amino acids outside the active
+    site.
+  source: holland-barracuda-ldh
+  where: Abstract, sentences 1 to 5
+
+concepts:
+  - id: transition-state-binding
+    title: Holding the moment of change
+    summary: Enzymes grip the transition state, the fleeting form between substrate and product, more tightly than the substrate. This lowers the barrier.
+    level: core
+    needs: [lower-barrier, chemistry/activation-energy]
+    related: [chemistry/transition-state-theory]
+    aliases: [transition-state-stabilisation]
+    sources: [robinson-enzymes]
+  - id: saturation-curve
+    title: The Michaelis–Menten curve
+    summary: With more substrate, many enzymes work faster, but only up to a limit. Then almost every active site is busy.
+    level: core
+    needs: [enzyme-pocket, reversible-binding]
+    aliases: [michaelis-menten-equation, enzyme-kinetics]
+    sources: [robinson-enzymes]
+  - id: km-and-kcat
+    title: Reading the curve
+    summary: Km is the substrate concentration that gives half the top speed. kcat says how many molecules one busy active site turns over in a second.
+    level: core
+    needs: [saturation-curve]
+    related: [chemistry/turnover-number]
+    aliases: [michaelis-constant, vmax]
+    sources: [robinson-enzymes]
+  - id: catalytic-efficiency
+    title: How good can an enzyme get?
+    summary: The ratio of kcat to Km shows how well an enzyme uses scarce substrate. For the best ones, only diffusion sets the limit.
+    level: core
+    needs: [km-and-kcat]
+    related: [biophysics/diffusion]
+    aliases: [diffusion-limit]
+    sources: [robinson-enzymes]
+  - id: competitive-inhibition
+    title: Blocking the pocket
+    summary: A competitive inhibitor keeps the substrate out of the active site. Plenty of substrate can push it aside, so the top speed stays the same.
+    level: core
+    needs: [km-and-kcat]
+    sources: [robinson-enzymes]
+  - id: other-reversible-inhibition
+    title: Slowing down from elsewhere
+    summary: Other inhibitors can also bind when the substrate is already there. They lower the top speed, and more substrate can't undo that.
+    level: core
+    needs: [competitive-inhibition]
+    aliases: [uncompetitive-inhibition, noncompetitive-inhibition, mixed-inhibition]
+    sources: [robinson-enzymes]
+  - id: irreversible-inhibition
+    title: Blocking for good
+    summary: Some molecules tie themselves to an enzyme, often by a covalent bond, and don't let go. Aspirin and penicillin work like this.
+    level: core
+    needs: [enzyme-pocket, chemistry/covalent-bond]
+    sources: [robinson-enzymes]
+
+lessons:
+  - id: the-moment-of-change
+    title: The moment of change
+    short: The moment of change
+    goal: Why an enzyme that loved its substrate too much would be a bad enzyme.
+    teaches: [transition-state-binding]
+  - id: a-curve-with-a-ceiling
+    title: A curve with a ceiling
+    short: A curve with a ceiling
+    goal: Read from one curve how fast an enzyme is and how much substrate it needs.
+    teaches: [saturation-curve, km-and-kcat]
+  - id: nearly-perfect-enzymes
+    title: Nearly perfect enzymes
+    short: Nearly perfect enzymes
+    goal: How to compare enzymes, and what stops the fastest from getting any faster.
+    teaches: [catalytic-efficiency]
+  - id: three-ways-to-block-an-enzyme
+    title: Three ways to block an enzyme
+    short: Three ways to block
+    goal: Tell from a curve how an enzyme is being held up.
+    teaches: [competitive-inhibition, other-reversible-inhibition, irreversible-inhibition]
+
+checkpoint:
+  id: how-fast-enzymes-work-checkpoint
+  title: Curves tell stories
+  short: Checkpoint
+  goal: Read the curves of unknown enzymes and find out what is going on.

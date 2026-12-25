@@ -1,0 +1,93 @@
+format: unit/1
+id: switching-enzymes
+title: Switching enzymes on and off
+question: How does a cell know when it has made enough?
+summary: Brakes, switches and sleeping enzymes that keep thousands of reactions in step.
+
+animal:
+  model: medicinal-leech
+  name: Medicinal leech
+  story: >-
+    Blood must not clot while a leech is feeding. The saliva of the medicinal leech contains hirudin, a
+    strong inhibitor of thrombin, the enzyme that makes blood clot.
+  source: eldor-leech-medical-therapeutics
+  where: Abstract, third and fourth sentences
+
+concepts:
+  - id: feedback-inhibition
+    title: The product says stop
+    summary: When enough of an end product has built up, it often slows down an enzyme near the start of its own pathway.
+    level: core
+    needs: [metabolic-pathway, enzyme-pocket]
+    related: [biology/negative-feedback]
+    sources: [robinson-enzymes, ahern-biochemistry]
+  - id: allosteric-enzyme
+    title: Enzymes with a second site
+    summary: An allosteric enzyme has places for regulators away from its active site. A regulator that binds there makes the enzyme faster or slower.
+    level: core
+    needs: [feedback-inhibition, cooperativity]
+    aliases: [allostery, allosteric-regulation]
+    sources: [robinson-enzymes, morris-protein-function]
+  - id: phosphorylation-switch
+    title: A phosphate as a switch
+    summary: Kinases attach a phosphate group to a protein, and phosphatases take it off. This can turn an enzyme on or off within seconds.
+    level: core
+    needs: [atp, shape-and-function, side-chains]
+    aliases: [protein-kinase, protein-phosphatase]
+    sources: [ahern-biochemistry, morris-protein-function]
+  - id: isoenzymes
+    title: Same job, different enzyme
+    summary: Different tissues can use different versions of an enzyme for the same reaction. Each version suits its own place.
+    level: core
+    needs: [km-and-kcat]
+    sources: [ahern-biochemistry]
+  - id: zymogens
+    title: Enzymes that wait
+    summary: Some enzymes are made in an inactive form, called a zymogen. They wake up when a certain part of their chain is cut.
+    level: core
+    needs: [digestive-enzymes, peptide-chain]
+    aliases: [proenzyme]
+    sources: [ahern-biochemistry]
+  - id: clotting-cascade
+    title: The cascade that closes a wound
+    summary: Clotting enzymes wake each other, so a small injury soon sets off a large reaction. In the end, thrombin makes fibrin, the net of a clot.
+    level: core
+    needs: [zymogens]
+    aliases: [blood-clotting, thrombin, fibrin]
+    sources: [ahern-biochemistry]
+  - id: allosteric-models
+    title: Two models of allostery
+    summary: In the concerted model, all parts of a protein switch together. In the sequential model, they follow each other. Many proteins lie between.
+    level: advanced
+    needs: [allosteric-enzyme]
+    related: [biophysics/two-state-molecule]
+    aliases: [monod-wyman-changeux-model, koshland-nemethy-filmer-model]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: when-enough-is-enough
+    title: When enough is enough
+    short: Enough is enough
+    goal: How a pathway slows itself down when nobody needs more.
+    teaches: [feedback-inhibition, allosteric-enzyme]
+  - id: switches-within-seconds
+    title: Switches within seconds
+    short: Switches within seconds
+    goal: How a small phosphate group, or a different version of an enzyme, changes the pace.
+    teaches: [phosphorylation-switch, isoenzymes]
+  - id: a-net-in-the-blood
+    title: A net in the blood
+    short: A net in the blood
+    goal: How sleeping enzymes wake each other and close a wound.
+    teaches: [zymogens, clotting-cascade]
+  - id: all-together-or-one-by-one
+    title: All together or one by one
+    short: Together or one by one
+    goal: Compare two models of allostery with what real proteins do.
+    teaches: [allosteric-models]
+
+checkpoint:
+  id: switching-enzymes-checkpoint
+  title: Who holds the switch?
+  short: Checkpoint
+  goal: Work out how enzymes are controlled in situations that are new to you.

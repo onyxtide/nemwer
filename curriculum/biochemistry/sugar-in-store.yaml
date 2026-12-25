@@ -1,0 +1,85 @@
+format: unit/1
+id: sugar-in-store
+title: Sugar in store
+question: Where does your blood sugar come from while you sleep?
+summary: How the body fills its sugar store, empties it, makes new sugar and takes a side road.
+
+animal:
+  model: spring-peeper
+  name: Spring peeper
+  story: >-
+    The spring peeper, a small frog of eastern Canada, can survive for up to two weeks with ice in its body.
+    High levels of glucose protect it while it is frozen.
+  source: storey-freeze-tolerance-frogs
+  where: Abstract, last two sentences. The frog is called Hyla crucifer there.
+
+concepts:
+  - id: activated-sugars
+    title: Sugars made ready
+    summary: Before a cell adds glucose to a chain, it usually ties the sugar to a nucleotide such as UDP. This pays for the new bond.
+    level: core
+    needs: [nucleotides, starch-and-glycogen, paying-with-atp]
+    aliases: [udp-glucose, sugar-nucleotide]
+    sources: [ahern-biochemistry]
+  - id: filling-the-glycogen-store
+    title: Filling the store
+    summary: Glycogen synthase adds glucose units one by one to the ends of a chain. Another enzyme makes the branches.
+    level: core
+    needs: [activated-sugars]
+    aliases: [glycogen-synthesis, glycogen-synthase]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: emptying-the-glycogen-store
+    title: Emptying the store
+    summary: Glycogen phosphorylase splits off glucose units with phosphate. Muscles use them on the spot, while the liver can send glucose into the blood.
+    level: core
+    needs: [starch-and-glycogen, phosphorylation-switch]
+    aliases: [glycogen-breakdown, glycogen-phosphorylase, glycogenolysis]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: gluconeogenesis
+    title: Making new sugar
+    summary: Mainly the liver makes new glucose, from lactate, amino acids and glycerol. Other enzymes lead it around the one-way steps of glycolysis.
+    level: core
+    needs: [control-of-glycolysis]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: cori-cycle
+    title: Muscle and liver share the work
+    summary: Hard-working muscles send lactate to the liver, which turns it back into glucose. The round trip costs more ATP than the muscle gained.
+    level: core
+    needs: [gluconeogenesis, fermentation]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: burning-or-making-sugar
+    title: Burn it or make it, not both
+    summary: In the liver, the signal molecule fructose 2,6-bisphosphate speeds up glycolysis and slows down the making of glucose. Hormones set its level.
+    level: core
+    needs: [gluconeogenesis, phosphorylation-switch]
+    aliases: [fructose-2-6-bisphosphate, reciprocal-regulation]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: pentose-phosphate-pathway
+    title: A side road for sugar
+    summary: The pentose phosphate pathway turns off near the start of glycolysis. It makes NADPH for building and defence, and ribose for nucleotides.
+    level: core
+    needs: [glycolysis-spending, nad-and-fad, nucleotides]
+    sources: [judge-metabolism, ahern-biochemistry]
+
+lessons:
+  - id: a-pantry-made-of-sugar
+    title: A pantry made of sugar
+    short: A pantry of sugar
+    goal: How glycogen is put away in minutes and taken out in seconds.
+    teaches: [activated-sugars, filling-the-glycogen-store, emptying-the-glycogen-store]
+  - id: sugar-from-scratch
+    title: Sugar from scratch
+    short: Sugar from scratch
+    goal: How your liver feeds your brain while you sleep.
+    teaches: [gluconeogenesis, cori-cycle]
+  - id: which-road-for-glucose
+    title: Which road for glucose?
+    short: Which road for glucose?
+    goal: How a cell chooses between burning, making and turning off to the side.
+    teaches: [burning-or-making-sugar, pentose-phosphate-pathway]
+
+checkpoint:
+  id: sugar-in-store-checkpoint
+  title: A night in the liver
+  short: Checkpoint
+  goal: Decide which road glucose takes at dinner, at midnight and in a race.

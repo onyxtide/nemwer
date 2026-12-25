@@ -1,0 +1,74 @@
+format: unit/1
+id: proteins-take-shape
+title: Proteins take shape
+question: Why does an egg turn solid when you cook it?
+summary: How a chain of amino acids folds, what its shape is good for, and what happens when it gets lost.
+
+animal:
+  model: tungara-frog
+  name: Túngara frog
+  story: >-
+    The túngara frog lays its eggs in a nest of foam that is rich in six proteins. One of them foams like
+    a detergent, and still it does the eggs no harm.
+  source: fleming-tungara-foam-nest
+  where: Abstract, sentences 2 to 4
+  link: https://doi.org/10.1098/rspb.2008.1939
+
+concepts:
+  - id: peptide-chain
+    title: Chains of amino acids
+    summary: A peptide bond links one amino acid to the next. A protein consists of one or more such chains, often hundreds of links long.
+    level: foundations
+    needs: [amino-acid]
+    aliases: [peptide-bond, polypeptide, primary-structure]
+    sources: [stollar-protein-structure]
+  - id: protein-folding
+    title: Folding
+    summary: In water, a chain folds so that many oily side chains end up inside. The order of the amino acids largely decides the shape.
+    level: foundations
+    needs: [peptide-chain, water-loving-and-water-fearing, weak-bonds-together]
+    related: [biophysics/folding-funnel]
+    aliases: [native-state]
+    sources: [stollar-protein-structure]
+  - id: denaturation
+    title: Losing shape
+    summary: Heat, acid or alcohol can unfold a protein, and then it usually stops working. In a cooked egg, unfolded proteins have tangled into a solid.
+    level: foundations
+    needs: [protein-folding]
+    sources: [stollar-protein-structure]
+  - id: shape-and-function
+    title: Shape makes the job
+    summary: A protein works by holding on to other molecules. Its shape and the groups on its surface decide which ones fit.
+    level: foundations
+    needs: [protein-folding]
+    aliases: [molecular-recognition]
+    sources: [morris-protein-function, stollar-protein-structure]
+  - id: jobs-of-proteins
+    title: What proteins do
+    summary: Proteins speed up reactions, carry, move, support, defend and pass on messages. They do most of the work in a cell.
+    level: foundations
+    needs: [shape-and-function]
+    sources: [morris-protein-function]
+
+lessons:
+  - id: from-chain-to-shape
+    title: From chain to shape
+    short: From chain to shape
+    goal: How a string of amino acids finds its shape without any plan from outside.
+    teaches: [peptide-chain, protein-folding]
+  - id: cooking-an-egg
+    title: What cooking does to an egg
+    short: Cooking an egg
+    goal: Why a cooked egg never turns raw again.
+    teaches: [denaturation]
+  - id: a-shape-for-every-job
+    title: A shape for every job
+    short: A shape for every job
+    goal: How shape lets a protein pick out its partner, and what proteins do all day.
+    teaches: [shape-and-function, jobs-of-proteins]
+
+checkpoint:
+  id: proteins-take-shape-checkpoint
+  title: Fold, hold, unfold
+  short: Checkpoint
+  goal: Explain what happens to proteins in milk, muscle and a hot pan.

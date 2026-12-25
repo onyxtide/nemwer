@@ -1,0 +1,80 @@
+format: unit/1
+id: wheel-at-the-centre
+title: The wheel at the centre
+question: Where does the carbon dioxide in your breath come from?
+summary: The citric acid cycle, where the roads from sugar, fat and protein meet.
+
+animal:
+  model: shingleback
+  name: Shingleback
+  story: >-
+    Fluoroacetate becomes harmful when the body turns it into fluorocitrate. The shingleback, a lizard with
+    a slow metabolism, makes little of it and tolerates about a hundred times more than a rat.
+  source: leong-fluoroacetate
+  where: Section "Fluoroacetate tolerance", the sentences on Tiliqua rugosa
+  link: https://doi.org/10.1186/s40104-017-0180-6
+
+concepts:
+  - id: pyruvate-dehydrogenase
+    title: The gate to the cycle
+    summary: A giant enzyme complex turns pyruvate into acetyl-CoA, carbon dioxide and NADH. Animals have no way back from there to sugar.
+    level: core
+    needs: [glycolysis-earning, coenzyme-a, quaternary-structure]
+    aliases: [pyruvate-dehydrogenase-complex]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: citric-acid-cycle
+    title: The citric acid cycle
+    summary: Acetyl-CoA joins a molecule with four carbon atoms. Over eight steps, two carbons leave as carbon dioxide, and the four-carbon molecule is back.
+    level: core
+    needs: [pyruvate-dehydrogenase]
+    related: [cell-biology/mitochondrion]
+    aliases: [krebs-cycle, tca-cycle]
+    sources: [judge-metabolism, martinez-reyes-tca-cycle-metabolites]
+  - id: harvest-of-the-cycle
+    title: What one turn brings
+    summary: One turn loads three NADH and one FAD with electrons and makes one ATP or GTP. Most of the energy still sits in those electrons.
+    level: core
+    needs: [citric-acid-cycle, nad-and-fad, substrate-level-phosphorylation]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: control-of-the-cycle
+    title: Faster or slower?
+    summary: Plenty of NADH and ATP slows down the gate and the cycle. ADP, and in many tissues calcium, speeds them up.
+    level: core
+    needs: [harvest-of-the-cycle, allosteric-enzyme, energy-charge]
+    sources: [judge-metabolism, ahern-biochemistry]
+  - id: refilling-the-cycle
+    title: Refilling the cycle
+    summary: Cells also take molecules out of the cycle to build glucose, haem and amino acids. Other reactions make up for what is taken.
+    level: core
+    needs: [citric-acid-cycle]
+    aliases: [anaplerosis, cataplerosis]
+    sources: [ahern-biochemistry, martinez-reyes-tca-cycle-metabolites]
+  - id: glyoxylate-cycle
+    title: The shortcut of the seeds
+    summary: Plants, fungi and many bacteria can skip the steps that lose carbon dioxide. So a sprouting seed can turn fat into sugar, which we can't.
+    level: core
+    needs: [citric-acid-cycle, gluconeogenesis]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: once-round-the-wheel
+    title: Once round the wheel
+    short: Once round the wheel
+    goal: Follow two carbon atoms through the gate and round the cycle.
+    teaches: [pyruvate-dehydrogenase, citric-acid-cycle]
+  - id: what-one-turn-brings
+    title: What one turn brings
+    short: What one turn brings
+    goal: Count the harvest of a turn, and see who sets the pace.
+    teaches: [harvest-of-the-cycle, control-of-the-cycle]
+  - id: ways-in-and-out
+    title: Ways in and out
+    short: Ways in and out
+    goal: Why the wheel is also a quarry for building stones, and what a seed can do with it.
+    teaches: [refilling-the-cycle, glyoxylate-cycle]
+
+checkpoint:
+  id: wheel-at-the-centre-checkpoint
+  title: Keep the wheel turning
+  short: Checkpoint
+  goal: Work out what happens when something jams, drains or speeds up the cycle.

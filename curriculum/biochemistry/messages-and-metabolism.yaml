@@ -1,0 +1,77 @@
+format: unit/1
+id: messages-and-metabolism
+title: Messages that steer metabolism
+question: How does one hormone reach into millions of cells?
+summary: How hormones and other messages turn the taps of metabolism from far away or from next door.
+
+animal:
+  model: mexican-cavefish
+  name: Mexican cavefish
+  story: >-
+    The cave forms of this fish have a changed insulin receptor and high blood sugar. In people, the same
+    change causes a severe illness. Yet the cavefish live about as long as their relatives in the river.
+  source: riddle-cavefish-insulin-resistance
+  where: Abstract, the sentences on the insulin receptor, on humans and on lifespan
+
+concepts:
+  - id: hormone-types
+    title: Inside or outside?
+    summary: Hormones that like water, such as insulin, bind to receptors on the outside of a cell. Oily ones, such as oestrogen, slip in.
+    level: core
+    needs: [water-loving-and-water-fearing, lipids, reversible-binding]
+    related: [cell-biology/cell-signalling]
+    aliases: [hormone, receptor]
+    sources: [lai-biochemistry-hormones, ahern-biochemistry]
+  - id: nuclear-receptors
+    title: Receptors that settle on DNA
+    summary: Steroid and thyroid hormones find their receptors inside the cell. Together they sit on DNA and turn certain genes up or down.
+    level: core
+    needs: [hormone-types, reading-the-grooves, what-cholesterol-becomes]
+    aliases: [steroid-receptor]
+    sources: [lai-biochemistry-hormones, ahern-biochemistry]
+  - id: camp-cascade
+    title: An avalanche of sugar
+    summary: One molecule of adrenaline outside leads to many of the messenger cAMP inside. Enzymes then wake more enzymes, and glycogen turns into sugar.
+    level: core
+    needs: [hormone-types, phosphorylation-switch, emptying-the-glycogen-store]
+    related: [cell-biology/second-messenger, cell-biology/g-protein-coupled-receptor]
+    aliases: [protein-kinase-a, adrenaline, signal-amplification]
+    sources: [ahern-biochemistry]
+  - id: insulin-signalling
+    title: What insulin does
+    summary: Insulin makes muscle and fat cells move more glucose doors to their surface. It also tells the body to store sugar and fat.
+    level: core
+    needs: [hormone-types, phosphorylation-switch, glucose-transporters]
+    related: [cell-biology/receptor-tyrosine-kinase]
+    aliases: [glut4]
+    sources: [van-gerwen-insulin-signalling-glut4, ahern-biochemistry]
+  - id: eicosanoids
+    title: Messages for the neighbours
+    summary: Cells turn some fatty acids into short-lived messages for their neighbours. These take part in fever and pain. Aspirin blocks an enzyme that makes them.
+    level: core
+    needs: [essential-fatty-acids, irreversible-inhibition]
+    aliases: [prostaglandin, cyclooxygenase]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: inside-or-outside
+    title: Inside or outside?
+    short: Inside or outside?
+    goal: Why some messages knock on the door and others walk straight in.
+    teaches: [hormone-types, nuclear-receptors]
+  - id: an-avalanche-of-sugar
+    title: An avalanche of sugar
+    short: An avalanche of sugar
+    goal: How a fright releases sugar, and how a meal puts it away again.
+    teaches: [camp-cascade, insulin-signalling]
+  - id: messages-for-the-neighbours
+    title: Messages for the neighbours
+    short: For the neighbours
+    goal: How a cell calls for help next door, and what an old medicine does to that call.
+    teaches: [eicosanoids]
+
+checkpoint:
+  id: messages-and-metabolism-checkpoint
+  title: Who sent this message?
+  short: Checkpoint
+  goal: Work out from a cell's reaction which message it has received.

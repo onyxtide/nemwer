@@ -1,0 +1,83 @@
+format: unit/1
+id: when-folding-goes-wrong
+title: When folding goes wrong
+question: Can a protein be infectious?
+summary: Helpers that keep proteins in shape, and fibres that spread, do harm or do a job.
+
+animal:
+  model: green-lacewing
+  name: Green lacewing
+  story: >-
+    The green lacewing hangs its eggs on stalks of silk. The protein strands in this silk lie across the
+    thread, a rare pattern. It makes the stalks stiff, and so keeps the eggs away from enemies.
+  source: weisman-lacewing-silk
+  where: Abstract, first and last two sentences
+
+concepts:
+  - id: chaperones
+    title: Helpers for folding
+    summary: Chaperones hold the oily parts of unfinished proteins, so that these don't clump. Many spend ATP to let go at the right moment.
+    level: advanced
+    needs: [protein-folding, tertiary-structure, paying-with-atp]
+    aliases: [hsp70, chaperonin, heat-shock-protein]
+    sources: [kuzu-protein-folding-proteostasis]
+  - id: protein-quality-control
+    title: Mend it or scrap it
+    summary: Cells keep checking their proteins. Chaperones give badly folded ones a second try, and what can't be saved is taken apart.
+    level: advanced
+    needs: [chaperones, proteasome]
+    related: [cell-biology/unfolded-protein-response, cell-biology/autophagy]
+    aliases: [proteostasis]
+    sources: [kuzu-protein-folding-proteostasis]
+  - id: amyloid
+    title: Proteins that stack into fibres
+    summary: Many different proteins can stack into long, tough fibres called amyloid. Their strands lie across the fibre, like the rungs of a ladder.
+    level: advanced
+    needs: [beta-sheet, denaturation]
+    aliases: [amyloid-fibril, cross-beta]
+    sources: [gallardo-amyloid-structures]
+  - id: prions
+    title: A shape that spreads
+    summary: Prions are wrongly folded proteins that make normal copies fold in the same way. They can pass on a disease without any genes.
+    level: advanced
+    needs: [amyloid]
+    sources: [manka-prion-strains-cryo-em]
+  - id: useful-amyloid
+    title: Fibres with a job
+    summary: Not all such fibres do harm. Some bacteria use them to hold their slime together, and our pigment cells build pigment on them.
+    level: advanced
+    needs: [amyloid]
+    related: [biology/biofilm]
+    aliases: [functional-amyloid, curli]
+    sources: [buchanan-functional-amyloids]
+  - id: amyloid-polymorphs
+    title: One protein, many fibres
+    summary: The brain protein tau folds differently in the fibres of different diseases. This may help to explain why these diseases differ.
+    level: expert
+    needs: [amyloid, prions]
+    related: [biophysics/cryo-em]
+    aliases: [tau-protein]
+    sources: [shi-tau-filament-folds, gallardo-amyloid-structures]
+
+lessons:
+  - id: folding-with-help
+    title: Folding with help
+    short: Folding with help
+    goal: How a crowded cell keeps millions of proteins in shape.
+    teaches: [chaperones, protein-quality-control]
+  - id: a-shape-that-spreads
+    title: A shape that spreads
+    short: A shape that spreads
+    goal: How a wrong fold can copy itself without a single gene.
+    teaches: [amyloid, prions]
+  - id: useful-and-varied
+    title: Useful and varied fibres
+    short: Useful and varied
+    goal: Where life builds amyloid on purpose, and what fibres from the brain have shown.
+    teaches: [useful-amyloid, amyloid-polymorphs]
+
+checkpoint:
+  id: when-folding-goes-wrong-checkpoint
+  title: Fold, mend or scrap?
+  short: Checkpoint
+  goal: Decide what a cell does with proteins that have lost their shape.

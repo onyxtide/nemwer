@@ -1,0 +1,103 @@
+format: unit/1
+id: copying-and-mending-dna
+title: Copying and mending DNA
+question: How does a cell copy billions of letters with so few mistakes?
+summary: The machine that copies DNA, the checks it makes, and the crews that repair damage every day.
+
+animal:
+  model: somali-cavefish
+  name: Somali cavefish
+  story: >-
+    Many living things can mend DNA with the help of light. The blind Somali cavefish has evolved in
+    darkness for millions of years and has lost this skill. Placental mammals, such as us, lack it too.
+  source: zhao-cavefish-dna-repair
+  where: Abstract, the sentences on photoreactivation in Phreatichthys andruzzii and in placental mammals
+
+concepts:
+  - id: dna-polymerase
+    title: DNA polymerase
+    summary: DNA polymerase adds matching letters to a strand, only at its 3′ end. It can't start from nothing, so it needs a short starting piece.
+    level: core
+    needs: [dna-backbone, genetics/dna-replication]
+    aliases: [primer]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: replication-fork
+    title: The machine at the fork
+    summary: One enzyme opens the helix, and polymerases copy both strands. One new strand grows in one go, the other in short pieces.
+    level: core
+    needs: [dna-polymerase]
+    aliases: [okazaki-fragments, helicase, replisome]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: topoisomerases
+    title: Untwisting DNA
+    summary: Opening the helix winds the DNA ahead of it tighter. Topoisomerases cut the DNA, let it relax and close it again.
+    level: core
+    needs: [replication-fork]
+    related: [biophysics/dna-supercoiling]
+    sources: [ahern-biochemistry]
+  - id: proofreading
+    title: Checking each letter
+    summary: Many polymerases cut out a wrong letter as soon as they have added it. A second system finds most of the mistakes that are left.
+    level: core
+    needs: [dna-polymerase]
+    aliases: [mismatch-repair]
+    sources: [ahern-biochemistry]
+  - id: attacks-on-dna
+    title: What water, oxygen and light do
+    summary: Water knocks bases off DNA and turns C into U. Oxygen changes G. Ultraviolet light ties two neighbouring letters together.
+    level: core
+    needs: [dna-backbone]
+    related: [genetics/dna-damage, biophysics/radical-damage]
+    aliases: [deamination, depurination, thymine-dimer]
+    sources: [ahern-biochemistry]
+  - id: excision-repair
+    title: Snip out one letter, or a stretch
+    summary: One repair crew takes out a single faulty base. Another looks for bulges and cuts out a whole stretch. A polymerase fills the gap.
+    level: core
+    needs: [attacks-on-dna, dna-polymerase]
+    related: [genetics/dna-repair]
+    aliases: [base-excision-repair, nucleotide-excision-repair, dna-glycosylase]
+    sources: [ahern-biochemistry]
+  - id: photolyase
+    title: Repair by light
+    summary: The enzyme photolyase uses blue light to undo damage from ultraviolet light. Plants, bacteria and many animals have it, but humans don't.
+    level: core
+    needs: [attacks-on-dna]
+    aliases: [photoreactivation]
+    sources: [ahern-biochemistry]
+  - id: joining-broken-ends
+    title: When both strands break
+    summary: Cells can glue the broken ends together and may lose letters. Or proteins search a matching DNA molecule and copy the missing part from it.
+    level: core
+    needs: [excision-repair]
+    related: [genetics/homologous-recombination]
+    aliases: [double-strand-break-repair, end-joining]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: the-copying-machine
+    title: The copying machine
+    short: The copying machine
+    goal: Put the parts of the fork in place, and see why one strand is made in pieces.
+    teaches: [dna-polymerase, replication-fork, topoisomerases]
+  - id: checking-every-letter
+    title: Checking every letter
+    short: Checking every letter
+    goal: How a cell gets down to about one mistake in a billion letters.
+    teaches: [proofreading]
+  - id: mending-one-strand
+    title: Mending one strand
+    short: Mending one strand
+    goal: What damages DNA every day, and how the other strand saves the message.
+    teaches: [attacks-on-dna, excision-repair, photolyase]
+  - id: when-both-strands-break
+    title: When both strands break
+    short: Both strands broken
+    goal: Two ways out of the worst damage, one fast and one careful.
+    teaches: [joining-broken-ends]
+
+checkpoint:
+  id: copying-and-mending-dna-checkpoint
+  title: Repair shop
+  short: Checkpoint
+  goal: Choose the right tool for every kind of mistake and damage.
