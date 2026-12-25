@@ -52,4 +52,5 @@ def test_a_model_and_its_viewer_come_along_only_when_needed(small):
     small.step("in-order")["visual"] = {"type": "model", "model": "blue-ibis"}
     page = made(small)
     assert "customElements" in page
+    assert "data:image/vnd.radiance;base64," in page
     assert "data:model/gltf-binary;base64," in page and "data:image/webp;base64," in page

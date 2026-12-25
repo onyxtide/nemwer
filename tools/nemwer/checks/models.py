@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import itertools
 import json
+import math
 import re
 import struct
 from collections.abc import Iterator
@@ -219,6 +221,56 @@ class Scene:
                     found.add(n)
         return found
 
+    def view(self) -> dict | None:
+        """Where the poster was taken from, so that the model can take its place without a jump.
+
+        `orbit` is how far round and how far down from the top the camera stands, in degrees, and its distance.
+        `target` is the point it looks at, the one that is closest to the middle of the model.
+        """
+        cameras = self.content.get("cameras", [])
+        places = self._places()
+        found = [(n, cameras[node["camera"]]) for n, node in enumerate(self.nodes) if node.get("name") == "poster" and "camera" in node]
+        if not found or found[0][0] not in places or "perspective" not in found[0][1]:
+            return None
+        here = places[found[0][0]]
+        eye = [row[3] for row in here[:3]]
+        ahead = [-row[2] for row in here[:3]]
+        length = math.hypot(*ahead)
+        ahead = [part / length for part in ahead]
+        middle = self._middle(places)
+        far = sum(way * (there - own) for way, there, own in zip(ahead, middle, eye, strict=True))
+        if far <= 0:
+            return None
+        orbit = [math.degrees(math.atan2(-ahead[0], -ahead[2])), math.degrees(math.acos(max(-1, min(1, -ahead[1])))), far]
+        return {
+            "orbit": [_short(orbit[0], 2), _short(orbit[1], 2), _short(orbit[2], 3)],
+            "target": [_short(own + way * far, 3) for own, way in zip(eye, ahead, strict=True)],
+            "field": _short(math.degrees(found[0][1]["perspective"]["yfov"]), 2),
+        }
+
+    def _places(self) -> dict[int, list[list[float]]]:
+        """Where each node of the scene stands, as a matrix of four rows."""
+        children = {child for node in self.nodes for child in node.get("children", [])}
+        still = [[float(row == column) for column in range(4)] for row in range(4)]
+        waiting = [(n, still) for n in range(len(self.nodes)) if n not in children]
+        found: dict[int, list[list[float]]] = {}
+        while waiting:
+            n, above = waiting.pop()
+            if n not in found:
+                found[n] = _times(above, _matrix(self.nodes[n]))
+                waiting += [(child, found[n]) for child in self.nodes[n].get("children", [])]
+        return found
+
+    def _middle(self, places: dict[int, list[list[float]]]) -> list[float]:
+        """The middle of the box that the model fits in, before anything in it moves."""
+        corners = []
+        for n, place in places.items():
+            for part in self.content["meshes"][self.nodes[n]["mesh"]]["primitives"] if "mesh" in self.nodes[n] else []:
+                shape = self.content["accessors"][part["attributes"]["POSITION"]]
+                for corner in itertools.product(*zip(shape["min"], shape["max"], strict=True)):
+                    corners.append([sum(a * b for a, b in zip(row, (*corner, 1), strict=True)) for row in place[:3]])
+        return [(min(side) + max(side)) / 2 for side in zip(*corners, strict=True)] if corners else [0, 0, 0]
+
     def _triangles(self, mesh: int) -> int:
         total = 0
         for part in self.content["meshes"][mesh]["primitives"]:
@@ -232,6 +284,28 @@ class Scene:
         view = self.content["bufferViews"][number]
         start = view.get("byteOffset", 0)
         return self.binary[start : start + view["byteLength"]]
+
+
+def _short(value: float, digits: int) -> float:
+    return round(value, digits) + 0.0  # never -0.0
+
+
+def _times(one: list[list[float]], other: list[list[float]]) -> list[list[float]]:
+    return [[sum(row[k] * other[k][column] for k in range(4)) for column in range(4)] for row in one]
+
+
+def _matrix(node: dict) -> list[list[float]]:
+    """How a node of a GLB file is moved, turned and stretched, as a matrix of four rows."""
+    if "matrix" in node:
+        return [node["matrix"][row::4] for row in range(4)]
+    (x, y, z, w), scale = node.get("rotation", (0, 0, 0, 1)), node.get("scale", (1, 1, 1))
+    turn = [
+        [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+        [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+        [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+    ]
+    rows = [[part * size for part, size in zip(row, scale, strict=True)] for row in turn]
+    return [[*row, move] for row, move in zip(rows, node.get("translation", (0, 0, 0)), strict=True)] + [[0, 0, 0, 1]]
 
 
 def image_size(data: bytes) -> tuple[int, int] | None:

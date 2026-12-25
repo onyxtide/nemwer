@@ -78,6 +78,8 @@ export interface ModelFacts {
   alt: string;
   file: string;
   poster: string;
+  /** Where the poster was taken from: degrees round and down from the top, and metres. */
+  view?: { orbit: [number, number, number]; target: [number, number, number]; field: number };
   parts: Record<string, string>;
   animations: Record<string, string>;
   made_by: string;

@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import math
 import shutil
+import struct
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ from . import formulas, marking, schema
 from .checks import check_lesson, state
 from .checks.licence import adapted_sources
 from .checks.maps import aliases, concepts, full
+from .checks.models import Scene
 from .checks.style import level_of
 from .repo import Repo
 from .text import Text, parse
@@ -131,7 +133,7 @@ class _Lesson:
         if isinstance(visual, schema.Model3D):
             file = self.repo.model_files.get(visual.model)
             if file and file.model:
-                out.update(model_json(file.model))
+                out.update(model_json(self.repo, file.model))
         return out
 
     def exercise(self, exercise: Any) -> dict:
@@ -268,7 +270,7 @@ def facts_on_map(repo: Repo, subject: str, unit: schema.Unit, entry: Any) -> tup
     return level_of(unit, entry), [name(ref) for ref in _connections(repo, subject, unit, entry)["needs"]]
 
 
-def model_json(model: schema.ModelFile) -> dict:
+def model_json(repo: Repo, model: schema.ModelFile) -> dict:
     folder = f"models/{model.id}"
     out = {
         "model": model.id,
@@ -282,6 +284,8 @@ def model_json(model: schema.ModelFile) -> dict:
         "made_by": model.made_by,
         "licence": model.licence,
     }
+    if view := _view(repo.model_folder(model.id) / "model.glb"):
+        out["view"] = view
     if model.not_to_scale:
         out["not_to_scale"] = model.not_to_scale
     if model.kind == "animal":
@@ -289,12 +293,20 @@ def model_json(model: schema.ModelFile) -> dict:
     return out
 
 
+def _view(file: Path) -> dict | None:
+    """The place of the poster's camera. A file that is broken has none, and `nemwer check` says what is wrong with it."""
+    try:
+        return Scene(file.read_bytes()).view() if file.is_file() else None
+    except (ValueError, KeyError, IndexError, TypeError, struct.error):
+        return None
+
+
 def _models(repo: Repo) -> dict[str, dict]:
     """The 3D library, by id."""
     found = {}
     for name, file in repo.model_files.items():
         if file.model:
-            found[name] = model_json(file.model)
+            found[name] = model_json(repo, file.model)
             for key, picture in (("alive_turn", "alive-turn.webp"), ("stages", "stages.webp")):
                 if (repo.model_folder(name) / picture).is_file():
                     found[name][key] = f"models/{name}/{picture}"
