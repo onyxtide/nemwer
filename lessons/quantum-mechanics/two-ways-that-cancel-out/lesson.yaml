@@ -47,9 +47,13 @@ steps:
           correct: true
           say: Yes. Every photon arrives whole, in one detector or the other. Only a long run shows the 50-50.
         - text: 100 clicks each, but only half as strong
-          say: A photon doesn't split, so no detector ever gets half of one.
+          say: >-
+            The light really is shared out, so half of this idea is right. But a photon can't be cut in two. Each one
+            sets off a single detector, at full strength. How do 100 whole photons share themselves out?
         - text: One click here, the next one there, always taking turns
-          say: Then you could predict the next click. Each photon is a new toss-up, and the ones before don't matter.
+          say: >-
+            Half each, that part is right. But taking turns would mean that each photon knows what the last one did.
+            Think of a coin: after heads, is tails due? No, every toss starts afresh.
       hints:
         - Think of tossing a coin 100 times.
         - Can one photon set off both detectors?
@@ -81,12 +85,24 @@ steps:
         each way.
       wrong:
         - answer: 50
-          say: Those are only the photons from one of the ways. The other way sends as many.
+          say: >-
+            You followed one way to the end, and that part is right. But a second way leads to Exit B, and it brings
+            photons as well.
         - answer: 200
-          say: Then none would be left for Exit A. A toss-up sends half of the photons to each side.
+          say: >-
+            That would be every photon, with none left for Exit A. The second mirror is a toss-up like the first. How
+            many does it send each way?
         - answer: 0
-          say: A toss-up sends half of the photons to each side, so Exit B would get its share.
-      otherwise: Follow the 100 photons on the upper way first. How many of them leave by Exit B?
+          say: >-
+            Perhaps you already smell a trick. But here we suppose that the second mirror is a fresh toss-up. Then Exit
+            B gets its share. How large is it?
+        - above: 200
+          say: >-
+            Only 200 photons go in, so no more than 200 can come out, at both exits together. Follow the 100 on the
+            upper way first.
+      otherwise: >-
+        Take one group at a time. About 100 photons take the upper way. How many of them does the second mirror send to
+        Exit B? Then do the same for the lower way.
       hints:
         - About 100 photons take the upper way, and 100 the lower.
         - Each group is split in half at the second mirror.
@@ -107,18 +123,26 @@ steps:
         - [B, about 100, "0"]
       caption: What becomes of 200 photons in a perfect setup.[@always-one-exit]
     exercise:
-      type: choice
-      ask: Which idea does the dark exit rule out?
-      options:
-        - text: Each photon takes one way, and the other way doesn't matter
+      type: spot
+      ask: Somebody tries to explain the dark exit in four lines. Choose the line that can't be true.
+      lines:
+        - text: A detector finds a whole photon or none.
+          say: >-
+            This line holds, although the story sounds strange. All 200 photons arrive whole. The surprise is only that
+            they all arrive at Exit A.
+        - text: On its own, a half-silvered mirror is a toss-up.
+          say: >-
+            You may doubt it by now, but with one mirror alone it is still true. The odd result only shows when two ways
+            meet again.
+        - text: The photons don't have to meet each other.
+          say: >-
+            It would be a handy explanation if they pushed each other aside. But the exit stays dark even with only one
+            photon inside at any time, so this line is true.[@one-at-a-time]
+        - text: Each photon takes one way, and the other way doesn't matter.
           correct: true
           say: Yes. Then half of the photons would leave by Exit B. Both ways matter, even to a single photon.
-        - text: A detector finds a whole photon or none
-          say: That still holds. All 200 photons arrive whole. They just all arrive at Exit A.
-        - text: A single half-silvered mirror is a toss-up
-          say: On its own it still is. The odd result only shows when two ways meet again.
       hints:
-        - Which of these ideas gave you the wrong number of photons at Exit B?
+        - Which of these lines made you expect about 100 photons at Exit B?
 
   - id: headphones
     title: Two sounds that make silence
@@ -166,7 +190,23 @@ steps:
       goal: height < 0.1
       solution: {shift: 0.5}
       right: Half a wave. Each hill of one now meets a valley of the other, and nothing is left of either.
-      otherwise: Each hill of one wave has to meet a valley of the other. Watch the height while you move the shift.
+      wrong:
+        - when: shift < 0.02
+          say: >-
+            Without a shift, hill meets hill, and both waves push at the same moment. That is twice as high as one
+            alone. What should a hill meet instead?
+        - when: shift > 0.98
+          say: >-
+            A whole wave is a big shift, but look where it leads. The next hill now stands where the first one was, so
+            nothing has changed.
+        - when: shift < 0.5
+          say: >-
+            This is the right direction, and the two together are already lower. But the hills still overlap. Go on
+            until each hill meets a valley.
+        - when: shift > 0.5
+          say: >-
+            You have gone past the quietest place. The next hill is coming closer, and the two begin to help each other
+            again. Go back a little.
       hints:
         - With no shift, the hills meet and the sum is twice as high. What should a hill meet instead?
         - Going from a hill to the next valley is less than a whole wave.
@@ -198,18 +238,30 @@ steps:
       right: 0.5 − 0.3 = 0.2, and 0.2 × 0.2 = 0.04, which is 4%. The two ways almost cancel out.
       wrong:
         - answer: 34
-          say: That is 25% + 9%, so you squared first. Add the amplitudes first, and square the sum.
+          say: >-
+            Both squares are right, 25% and 9%. But you squared too early. The amplitudes meet while they still have
+            their signs. What is their sum, and what is its square?
         - answer: 16
-          say: That is 25% − 9%, so you squared first. Add the amplitudes first, and square the sum.
+          say: >-
+            You minded the minus sign, and that is the heart of it. Only the order is off, because this is 25% − 9%. Add
+            the amplitudes before you square. What is 0.5 − 0.3?
         - answer: 64
-          say: That is 0.8 squared. The minus sign counts, so 0.5 and −0.3 don't make 0.8.
+          say: >-
+            First add, then square: the order is perfect. But 0.5 and −0.3 don't make 0.8. The minus sign means that the
+            second way works against the first.
         - answer: 20
-          say: That is the sum of the amplitudes written as a percentage. Now square it.
+          say: >-
+            The sum is right, 0.2. But that is still an amplitude, written as a percentage. One step is missing on the
+            way to a chance.
         - answer: 0
-          say: The signs are opposite, but 0.5 is larger than 0.3. So something is left over.
+          say: >-
+            Opposite signs do work against each other, so the idea is good. But two ways cancel out completely only when
+            they are equally strong. What is left of 0.5 when you take away 0.3?
         - answer: 0.04
-          say: You added and squared correctly. Now write 0.04 as a percentage.
-      otherwise: Add the two amplitudes, minding the sign. Square the result and write it as a percentage.
+          say: You added and squared correctly. Only the form is missing. As a percentage, 0.5 is 50%. What is 0.04?
+      otherwise: >-
+        Two steps, in this order. Add the two amplitudes, minding the sign. Then multiply the sum by itself, and write
+        it as a percentage.
       hints:
         - First add 0.5 and −0.3.
         - Then multiply the sum by itself.
@@ -275,10 +327,24 @@ steps:
       right: H twice and two half-silvered mirrors follow the same rule. In both, two ways lead to each result.
       wrong:
         - tile: take turns
-          say: Nothing changes from one try to the next here. Look at the two amplitudes and add them.
+          say: >-
+            Like two people in a queue, first one and then the other? Nothing changes from one try to the next here.
+            Each time, both amplitudes count. What do they add up to?
         - tile: never
-          say: Without a record that would be right. But a record stops the two ways to tails from cancelling.
-      otherwise: Add 0.5 and −0.5 for tails. Then think of what a trace did to Exit B.
+          gap: half of the time
+          say: >-
+            Without a record you would be right, because tails never comes up then. But a record keeps the two ways from
+            cancelling. What did a trace do to the dark Exit B?
+        - gap: cancel out
+          say: >-
+            Look at the two amplitudes for tails, 0.5 and −0.5. They have the same size and opposite signs. What happens
+            when they meet?
+        - gap: add up
+          say: The sentence goes on with "to 1". At heads, both ways have the same sign, so they help each other.
+        - gap: half of the time
+          say: >-
+            A record in between works like the trace on the lower way. Then nothing cancels any more. What does a coin
+            do after a single H?
       hints:
         - What is 0.5 − 0.5?
         - A record in between works like the trace on the lower way.
@@ -303,13 +369,19 @@ steps:
           say: Yes. 0.4 − 0.4 = 0, so nobody ever finds this answer.
         - text: "0"
           check: (0.4 + 0)^2 == 0
-          say: Then the first way is left alone, and 0.4 × 0.4 gives a chance of 16%.
+          say: >-
+            Zero sounds as if nothing could happen. But it only means that the second way adds nothing. The first way is
+            left alone, and 0.4 × 0.4 still gives 16%. You need something that works against it.
         - text: "0.4 as well"
           check: (0.4 + 0.4)^2 == 0
-          say: Both have the same sign, so they strengthen each other. 0.8 × 0.8 gives a chance of 64%.
+          say: >-
+            Equally strong is a good idea. But with the same sign, the two ways help each other. 0.8 × 0.8 gives the
+            wrong answer a chance of 64%. What has to be different?
         - text: "0.6"
           check: (0.4 + 0.6)^2 == 0
-          say: Together they make 1. That makes the wrong answer certain.
+          say: >-
+            You filled it up to 1, as you would do with chances. But a sum of 1 makes the wrong answer certain, and you
+            want the opposite. Which sum makes it impossible?
       hints:
         - Which number do you add to 0.4 to get 0?
 
@@ -331,14 +403,24 @@ steps:
         lesson "Seeing without touching" makes good use of this.
       wrong:
         - answer: 0
-          say: Exit B was dark because two ways cancelled out. Now one of them is gone, so there is nothing to cancel with.
+          say: >-
+            It was dark, so it should stay dark? Exit B was dark because two ways cancelled out. Now one of them is
+            gone. What is left to cancel the other?
         - answer: 50
-          say: That is the chance that the card doesn't swallow the photon. Those photons can still leave by either exit.
+          say: >-
+            Half of the photons do miss the card, that is right. But then they come to the second mirror, and from there
+            they can still leave by either exit.
         - answer: 100
-          say: Some photons hit the card, and some leave by Exit A.
+          say: >-
+            Nothing works against the open way any more, that is true. But half of the photons hit the card, and some of
+            the others leave by Exit A.
         - answer: 0.25
-          say: That's the right size. Now write 0.25 as a percentage.
-      otherwise: Only one way is left to Exit B. Square the size of its amplitude.
+          say: The square is right, and only the form is missing. As a percentage, 0.5 is 50%. What is 0.25?
+        - above: 50
+          say: Half of the photons already end at the card. So the two exits have to share the other half.
+      otherwise: >-
+        Only one way is left to Exit B, so there is nothing to add. Take its amplitude, 0.5, and go straight to the
+        square.
       hints:
         - How many ways lead to Exit B now?
         - With only one way, there is nothing to add. Go straight to the square.

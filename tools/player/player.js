@@ -4,6 +4,7 @@
 import { exploreValues, mark } from "../runtime/mark.js";
 import { evaluate, parse } from "../runtime/expr.js";
 import { graph, show } from "./graph.js";
+import { otherReplies, replies } from "./replies.js";
 import { howReady, solidFigure } from "./solid.js";
 
 const DATA = JSON.parse(document.getElementById("lesson").textContent);
@@ -288,7 +289,7 @@ const TYPES = {
     const update = () =>
       list.replaceChildren(
         ...places.map((n, place) =>
-          h("li", { "data-item": n }, h("span", {}, inline(exercise.items[n])), h("button", { type: "button", "data-way": "up", "aria-label": "Move up", disabled: place === 0, onclick: () => move(place, place - 1) }, "↑"), h("button", { type: "button", "data-way": "down", "aria-label": "Move down", disabled: place === places.length - 1, onclick: () => move(place, place + 1) }, "↓")),
+          h("li", { "data-item": n }, h("span", {}, inline(exercise.items[n].text)), h("button", { type: "button", "data-way": "up", "aria-label": "Move up", disabled: place === 0, onclick: () => move(place, place - 1) }, "↑"), h("button", { type: "button", "data-way": "down", "aria-label": "Move down", disabled: place === places.length - 1, onclick: () => move(place, place + 1) }, "↓")),
         ),
       );
     update();
@@ -405,7 +406,12 @@ function exercise(step) {
         type.parts?.(found.parts ?? [], found.say);
         const title = found.right ? "Right" : found.missing ? "Right so far, but something is missing" : "Not yet";
         result.className = `result ${found.right ? "yes" : "no"}`;
-        result.replaceChildren(h("strong", {}, title), ...(type.own ? [] : found.say.flatMap((words) => blocks(words))));
+        const rest = found.right ? otherReplies(item, answer) : [];
+        result.replaceChildren(
+          h("strong", {}, title),
+          ...(type.own ? [] : replies(item, answer, found).flatMap((words) => blocks(words))),
+          ...(rest.length ? [h("details", {}, h("summary", {}, "Why not the others?"), h("ul", {}, rest.map((words) => h("li", {}, blocks(words)))))] : []),
+        );
         progress();
       },
       // `change` for buttons and pickers, `input` for typing

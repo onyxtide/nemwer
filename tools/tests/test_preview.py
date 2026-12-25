@@ -43,7 +43,7 @@ def test_a_text_cannot_end_the_data_early(small):
 
 
 def test_a_model_and_its_viewer_come_along_only_when_needed(small):
-    assert "customElements" not in made(small)
+    assert "customElements.define" not in made(small)
     folder = small.root / "assets" / "models" / "blue-ibis"
     folder.mkdir(parents=True)
     (folder / "model.yaml").write_text(json.dumps(MODEL))
@@ -51,6 +51,6 @@ def test_a_model_and_its_viewer_come_along_only_when_needed(small):
     (folder / "poster.webp").write_bytes(webp(1400, 1120))
     small.step("in-order")["visual"] = {"type": "model", "model": "blue-ibis"}
     page = made(small)
-    assert "customElements" in page
+    assert "customElements.define" in page
     assert "data:image/vnd.radiance;base64," in page
     assert "data:model/gltf-binary;base64," in page and "data:image/webp;base64," in page

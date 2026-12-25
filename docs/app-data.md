@@ -87,7 +87,7 @@ The fields are those from [the exercises](exercises.md), without `check`, `given
 | --- | --- |
 | `number` | `tolerance` is always a number in the unit of the answer |
 | `fill` | `gaps` holds the right tiles in order, and `tiles` all tiles to choose from |
-| `order` | `items` are in the right order |
+| `order` | `items` are in the right order, each with `text`, and all but the first with `say` |
 | `sort` | each item has a `key`, which names it in an answer |
 | `explore` | `values` is a list of `name` and `formula`, to be worked out in this order, and `goal` is always a list |
 
@@ -99,14 +99,18 @@ Shuffle options, tiles, items and names before you show them, unless `keep_order
 
 ```js
 import { mark } from "./mark.js";
-mark(step.exercise, answer); // { right, say, parts, missing, mixes_up }
+mark(step.exercise, answer); // { right, say, at, parts, missing, mixes_up, test }
 ```
 
 - `right`: whether the whole answer is right.
-- `say`: the texts to show. For `predict` and `sort` there is one for each item, to be shown next to it.
+- `say`: the texts to show. For `predict` and `sort` there is one for each item, to be shown next to it. For `fill`, `order` and `label` there are at most two at a time, and the next try brings the others.
+- `at`: for `choice` with several picks, `fill`, `order` and `label`, what each of these texts is about: the number of the option, gap, item or place, counted from 0. Show its name in front of the text.
 - `parts`: which parts are right, for exercises that have several.
 - `missing`: with `pick: many`, that nothing is wrong yet but something is still missing.
 - `mixes_up`: a list of other concepts that this answer really belongs to, such as `["physics/weight"]`. It is empty when the answer is right or only a slip.
+- `test`: for a wrong formula, a place where anybody can see that it fails, such as `{ at: { t: 1 }, yours: 2, right: 0.5 }`.
+
+`others(step.exercise, answer)` from the same file returns the replies to all the other wrong answers of a `choice`, `spot`, `number` or `formula`, each with `what` and `say`. Offer them after the right answer, closed at first.
 
 | Type | An answer looks like | |
 | --- | --- | --- |
