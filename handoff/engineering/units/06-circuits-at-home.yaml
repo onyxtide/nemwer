@@ -1,0 +1,70 @@
+format: unit/1
+id: circuits-at-home
+title: Circuits at home
+question: Why does one dead lamp not switch off the whole house?
+summary: How currents split and voltages add up, and what happens when a current finds a shortcut.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: series-and-parallel
+    title: Series and parallel
+    summary: Parts in a row carry the same current and share the voltage. Parts side by side get the same voltage and share the current.
+    level: foundations
+    needs: [physics/electric-circuit, physics/voltage, physics/electrical-resistance]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: kirchhoffs-current-law
+    title: Kirchhoff's current law
+    summary: As much current flows out of a junction as flows into it.
+    level: foundations
+    needs: [series-and-parallel, physics/electric-current]
+    aliases: [kirchhoffs-rules, junction-rule]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: kirchhoffs-voltage-law
+    title: Kirchhoff's voltage law
+    summary: Go once round any loop of a circuit, and the rises and falls in voltage cancel out.
+    level: foundations
+    needs: [series-and-parallel]
+    related: [physics/faradays-law]
+    aliases: [loop-rule]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: voltage-divider
+    title: Voltage dividers
+    summary: Two resistors in a row split a voltage in the ratio of their resistances. Many sensors are read this way.
+    level: foundations
+    needs: [kirchhoffs-voltage-law, mathematics/ratios]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: short-circuit
+    title: Short circuits and fuses
+    summary: A path with almost no resistance lets a huge current flow. A fuse or breaker cuts it off before the wires get too hot.
+    level: foundations
+    needs: [series-and-parallel, physics/electric-power]
+    sources: [kuphaldt-modular-electronics-learning-project]
+
+lessons:
+  - id: side-by-side
+    title: Side by side
+    short: Side by side
+    goal: Why the lamps in a house don't hang in one long row.
+    teaches: [series-and-parallel]
+  - id: the-books-must-balance
+    title: The books must balance
+    short: Two rules for circuits
+    goal: Two simple rules that solve any circuit.
+    teaches: [kirchhoffs-current-law, kirchhoffs-voltage-law]
+  - id: splitting-a-voltage
+    title: Splitting a voltage
+    short: Splitting a voltage
+    goal: How two resistors turn light or heat into something you can read.
+    teaches: [voltage-divider]
+  - id: a-shortcut-for-the-current
+    title: A shortcut for the current
+    short: A dangerous shortcut
+    goal: What a fuse knows, and why it gives its life.
+    teaches: [short-circuit]
+
+checkpoint:
+  id: circuits-at-home-checkpoint
+  title: Light the house
+  short: Checkpoint
+  goal: Find out what works, what goes dark and why, in circuits you haven't seen before.

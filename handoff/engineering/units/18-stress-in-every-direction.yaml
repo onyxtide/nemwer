@@ -1,0 +1,61 @@
+format: unit/1
+id: stress-in-every-direction
+title: Stress in every direction
+question: Why do sausages split lengthways?
+summary: Real parts are pulled and pushed from several sides at once. There is a way to see the worst direction.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: pressure-vessel
+    title: Thin walls under pressure
+    summary: In a thin, round tube under pressure, the stress around the wall is twice the stress along it.
+    level: core
+    needs: [stress, physics/pressure]
+    related: [biophysics/wall-tension]
+    aliases: [hoop-stress]
+    sources: [venkataraman-essential-mechanics]
+  - id: stress-transformation
+    title: Turning the cut
+    summary: The same stress looks different on a slanted cut. Pure shear in one direction is pull and push in another.
+    level: core
+    needs: [shear-stress, mathematics/sine-and-cosine]
+    aliases: [mohrs-circle]
+    sources: [venkataraman-essential-mechanics]
+  - id: principal-stress
+    title: Principal stresses
+    summary: Some cuts feel only pull or push and no shear. Brittle things tend to crack across the strongest pull.
+    level: core
+    needs: [stress-transformation]
+    related: [mathematics/eigenvalues]
+    sources: [venkataraman-essential-mechanics]
+  - id: yield-criterion
+    title: When does a metal yield?
+    summary: A rule turns stresses in several directions into one number to compare with the yield strength. Von Mises' rule suits many metals.
+    level: core
+    needs: [principal-stress, yielding]
+    aliases: [von-mises-stress]
+    sources: [venkataraman-essential-mechanics]
+
+lessons:
+  - id: why-sausages-split
+    title: Why sausages split
+    short: Why sausages split
+    goal: Find out why the wall of a tube is stretched more around than along.
+    teaches: [pressure-vessel]
+  - id: turning-the-cut
+    title: Turning the cut
+    short: Turning the cut
+    goal: Twist a piece of chalk and see why it breaks in a spiral.
+    teaches: [stress-transformation, principal-stress]
+  - id: one-number-for-danger
+    title: One number for danger
+    short: One number for danger
+    goal: How engineers decide whether a part under mixed loads will hold.
+    teaches: [yield-criterion]
+
+checkpoint:
+  id: stress-in-every-direction-checkpoint
+  title: Find the worst direction
+  short: Checkpoint
+  goal: Judge parts that are pulled, twisted and squeezed at once.

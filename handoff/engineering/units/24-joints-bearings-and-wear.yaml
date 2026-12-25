@@ -1,0 +1,70 @@
+format: unit/1
+id: joints-bearings-and-wear
+title: Joints, bearings and wear
+question: Why does a ball bearing hardly slow you down?
+summary: "What happens where two parts touch: they clamp, roll, float on oil or slowly wear away."
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: bolted-joint
+    title: Bolted joints
+    summary: A tightened bolt is a stretched spring that clamps parts together. While the clamp holds, the bolt feels little of a changing load.
+    level: core
+    needs: [screw, youngs-modulus]
+    aliases: [preload]
+    sources: []
+  - id: rolling-bearing
+    title: Rolling bearings
+    summary: Balls or rollers between two rings replace sliding with rolling, which takes much less force.
+    level: core
+    needs: [physics/friction]
+    sources: [moore-mechanics-map]
+  - id: contact-stress
+    title: Contact stress
+    summary: Where a ball touches a flat surface, the whole load sits on a tiny spot, so the stress there is very high.
+    level: advanced
+    needs: [stress, youngs-modulus]
+    aliases: [hertzian-contact]
+    sources: [popov-handbook-contact-mechanics]
+  - id: lubrication
+    title: Lubrication
+    summary: At enough speed, a film of oil lifts two surfaces apart, and only the oil itself resists.
+    level: core
+    needs: [physics/friction, physics/viscosity]
+    aliases: [stribeck-curve]
+    sources: [meng-tribology]
+  - id: wear
+    title: Wear
+    summary: Sliding surfaces lose material bit by bit. The loss often grows with load and distance, and is smaller for harder surfaces.
+    level: core
+    needs: [physics/friction]
+    sources: [meng-tribology, popov-handbook-contact-mechanics]
+
+lessons:
+  - id: clamped-like-a-spring
+    title: Clamped like a spring
+    short: Clamped like a spring
+    goal: Why a bolt has to be tight, and not only in place.
+    teaches: [bolted-joint]
+  - id: rolling-not-sliding
+    title: Rolling, not sliding
+    short: Rolling, not sliding
+    goal: How a few steel balls carry a truck on spots smaller than a match head.
+    teaches: [rolling-bearing, contact-stress]
+  - id: floating-on-oil
+    title: Floating on oil
+    short: Floating on oil
+    goal: How surfaces that never touch can slide for years.
+    teaches: [lubrication]
+  - id: worn-away
+    title: Worn away
+    short: Worn away
+    goal: Where the rubber of old tyres has gone.
+    teaches: [wear]
+
+checkpoint:
+  id: joints-bearings-and-wear-checkpoint
+  title: Keep it running
+  short: Checkpoint
+  goal: Find out why a machine squeaks, slips or wears out.

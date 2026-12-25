@@ -1,0 +1,76 @@
+format: unit/1
+id: taming-noise
+title: Taming noise
+question: How do you keep a train quiet?
+summary: Stop noise where it starts, block it on its way, soak it up, or cancel it with more sound.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: noise-at-the-source
+    title: Quiet from the start
+    summary: Noise is easiest to stop before it starts, with smoother shapes, slower air and softer contacts.
+    level: core
+    needs: [physics/sound]
+    sources: [garrett-understanding-acoustics]
+  - id: sound-insulation
+    title: Heavy walls
+    summary: Sound has to move a wall to get through, and a heavy wall moves less. Twice the mass blocks up to about six decibels more.
+    level: core
+    needs: [physics/sound-level, physics/newtons-second-law]
+    aliases: [mass-law, transmission-loss]
+    sources: [garrett-understanding-acoustics]
+  - id: sound-absorption
+    title: Sound absorbers
+    summary: Soft, porous materials let air move in and out of their pores, and friction there turns sound into a little heat.
+    level: core
+    needs: [physics/sound, physics/friction]
+    sources: [garrett-understanding-acoustics]
+  - id: reverberation-time
+    title: Reverberation time
+    summary: How long a sound takes to fade in a room. It grows with the size of the room and falls with what absorbs the sound.
+    level: core
+    needs: [sound-absorption, physics/sound-level]
+    sources: [garrett-understanding-acoustics]
+  - id: silencer
+    title: Silencers
+    summary: Chambers and side pipes send part of the sound back towards the engine, so that less gets out.
+    level: core
+    needs: [physics/wave-interference, physics/wave-impedance]
+    aliases: [muffler]
+    sources: [garrett-understanding-acoustics]
+  - id: active-noise-control
+    title: Noise against noise
+    summary: A loudspeaker adds the mirror image of a noise, and the two cancel out. It works best for low, steady sounds.
+    level: advanced
+    needs: [physics/wave-interference, sensor]
+    aliases: [noise-cancelling]
+    sources: [garrett-understanding-acoustics]
+
+lessons:
+  - id: where-noise-begins
+    title: Where noise begins
+    short: Where noise begins
+    goal: Find what makes the noise, and stop it there.
+    teaches: [noise-at-the-source, silencer]
+  - id: heavy-or-soft
+    title: Heavy or soft?
+    short: Heavy or soft?
+    goal: Why egg boxes on a wall don't stop your neighbour's music.
+    teaches: [sound-insulation, sound-absorption]
+  - id: how-long-a-clap-lasts
+    title: How long a clap lasts
+    short: How long a clap lasts
+    goal: What makes a church echo and a bedroom sound dull.
+    teaches: [reverberation-time]
+  - id: silence-from-a-loudspeaker
+    title: Silence from a loudspeaker
+    short: Silence by loudspeaker
+    goal: How headphones make noise to make quiet.
+    teaches: [active-noise-control]
+
+checkpoint:
+  id: taming-noise-checkpoint
+  title: Quiet, please
+  short: Checkpoint
+  goal: Choose the right cure for each noise.

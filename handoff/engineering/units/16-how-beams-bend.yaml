@@ -1,0 +1,69 @@
+format: unit/1
+id: how-beams-bend
+title: How beams bend
+question: Why are steel beams shaped like the letter I?
+summary: Where a beam feels the load, why shape beats weight, and how far it will sag.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: shear-and-moment-diagram
+    title: Shear and moment diagrams
+    summary: Cut a beam in thought, and ask what holds the halves together. The diagram shows it for every place along the beam.
+    level: core
+    needs: [support-reaction, bending]
+    aliases: [bending-moment]
+    sources: [moore-mechanics-map, venkataraman-essential-mechanics]
+  - id: second-moment-of-area
+    title: Second moment of area
+    summary: Material far from the middle of a beam resists bending best. This number adds up area times distance squared.
+    level: core
+    needs: [bending, mathematics/integral]
+    related: [physics/moment-of-inertia]
+    sources: [moore-mechanics-map, venkataraman-essential-mechanics]
+  - id: bending-stress
+    title: Bending stress
+    summary: In an elastic beam, the stress is zero at the middle layer and grows evenly to its peak at the outer edges.
+    level: core
+    needs: [shear-and-moment-diagram, second-moment-of-area, stress]
+    sources: [venkataraman-essential-mechanics]
+  - id: beam-deflection
+    title: Deflection of beams
+    summary: How far a beam sags. With the same load in the middle, twice the span means eight times the sag.
+    level: core
+    needs: [bending-stress, youngs-modulus, mathematics/differential-equation]
+    sources: [venkataraman-essential-mechanics]
+  - id: sandwich-beam
+    title: Sandwich beams
+    summary: Two stiff skins with light foam or honeycomb between them bend very little for their weight.
+    level: core
+    needs: [second-moment-of-area, bending-stress]
+    sources: []
+
+lessons:
+  - id: cut-the-beam
+    title: Cut the beam
+    short: Cut the beam
+    goal: Find the place where a loaded beam suffers most.
+    teaches: [shear-and-moment-diagram]
+  - id: the-secret-of-the-i-beam
+    title: The secret of the I-beam
+    short: The I-beam
+    goal: Why the same steel carries far more in the right shape.
+    teaches: [second-moment-of-area, bending-stress]
+  - id: how-far-will-it-sag
+    title: How far will it sag?
+    short: How far will it sag?
+    goal: Why a long shelf droops and a short one doesn't.
+    teaches: [beam-deflection]
+  - id: stiff-and-light
+    title: Stiff and light
+    short: Stiff and light
+    goal: What aircraft floors, skis and cardboard have in common.
+    teaches: [sandwich-beam]
+
+checkpoint:
+  id: how-beams-bend-checkpoint
+  title: A shelf for your books
+  short: Checkpoint
+  goal: Design a shelf that neither breaks nor sags.

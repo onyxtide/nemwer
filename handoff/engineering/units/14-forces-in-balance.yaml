@@ -1,0 +1,77 @@
+format: unit/1
+id: forces-in-balance
+title: Forces in balance
+question: How much does each leg of a table carry?
+summary: If nothing moves, all forces and moments cancel out. This one idea finds the load in every leg, bar and rope.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: support-reaction
+    title: Support forces
+    summary: Supports push back just enough to keep a structure still. Balancing forces and moments shows how much each one carries.
+    level: core
+    needs: [loads, physics/static-equilibrium, physics/free-body-diagram]
+    sources: [moore-mechanics-map, venkataraman-essential-mechanics]
+  - id: distributed-load
+    title: Spread-out loads
+    summary: To find the support forces, a load spread along a beam can be replaced by one force at its centre.
+    level: core
+    needs: [support-reaction, physics/centre-of-mass]
+    sources: [moore-mechanics-map, venkataraman-essential-mechanics]
+  - id: method-of-joints
+    title: Forces in a truss
+    summary: At every joint of a truss, the forces balance. Going from joint to joint gives the force in each bar.
+    level: core
+    needs: [truss, support-reaction, mathematics/vector-components]
+    aliases: [method-of-sections]
+    sources: [moore-mechanics-map, venkataraman-essential-mechanics]
+  - id: static-determinacy
+    title: One support too many
+    summary: With more supports than balance equations, the stiffness of the parts decides which one carries how much.
+    level: core
+    needs: [support-reaction, youngs-modulus]
+    aliases: [statically-indeterminate]
+    sources: [venkataraman-essential-mechanics]
+  - id: belt-friction
+    title: Ropes round a post
+    summary: Each turn of a rope round a post multiplies the load that a small pull can hold.
+    level: core
+    needs: [physics/static-and-kinetic-friction, mathematics/exponential-function]
+    aliases: [capstan-equation]
+    sources: [moore-mechanics-map]
+  - id: ship-stability
+    title: Why ships stay upright
+    summary: When a well-loaded ship tilts, the push of the water moves to the low side and turns the ship back.
+    level: core
+    needs: [physics/buoyancy, physics/torque, physics/centre-of-mass]
+    aliases: [metacentre]
+    sources: []
+
+lessons:
+  - id: who-carries-the-table
+    title: Who carries the table?
+    short: Who carries the table?
+    goal: Work out what each leg feels when you put a heavy pot off centre.
+    teaches: [support-reaction, distributed-load]
+  - id: inside-the-arm-of-a-crane
+    title: Inside the arm of a crane
+    short: Inside a crane
+    goal: Find which bars are pulled, which are pushed and which do nothing.
+    teaches: [method-of-joints]
+  - id: why-four-legs-wobble
+    title: Why four legs wobble
+    short: Why four legs wobble
+    goal: What changes when there is one leg more than balance needs.
+    teaches: [static-determinacy]
+  - id: ropes-and-ships
+    title: Ropes and ships
+    short: Ropes and ships
+    goal: How one person holds a ship with a rope, and what keeps the ship upright.
+    teaches: [belt-friction, ship-stability]
+
+checkpoint:
+  id: forces-in-balance-checkpoint
+  title: Load the crane
+  short: Checkpoint
+  goal: Check a crane from the hook to its feet.

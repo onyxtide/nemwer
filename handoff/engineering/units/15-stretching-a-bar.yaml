@@ -1,0 +1,71 @@
+format: unit/1
+id: stretching-a-bar
+title: Stretching a bar
+question: What does a steel bar go through before it breaks?
+summary: Pull on a bar until it breaks, and one curve tells nearly everything about its material.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: stress-strain-curve
+    title: The stress-strain curve
+    summary: Pull a bar until it breaks and plot stress against strain. The curve shows stiffness, strength and toughness at once.
+    level: core
+    needs: [youngs-modulus, strength, toughness, mathematics/functions]
+    aliases: [tensile-test]
+    sources: [venkataraman-essential-mechanics]
+  - id: yielding
+    title: Yielding
+    summary: Up to the yield strength, a metal springs back. Beyond it, part of the stretch stays.
+    level: core
+    needs: [stress-strain-curve]
+    aliases: [yield-strength, plastic-deformation]
+    sources: [venkataraman-essential-mechanics]
+  - id: ductility
+    title: Ductility
+    summary: How far a material can be drawn out before it breaks. Ductile parts bend and warn you, brittle ones don't.
+    level: core
+    needs: [yielding]
+    sources: [venkataraman-essential-mechanics]
+  - id: poissons-ratio
+    title: Poisson's ratio
+    summary: Most materials get thinner when they are stretched. Poisson's ratio compares the two strains.
+    level: core
+    needs: [strain, youngs-modulus]
+    sources: [venkataraman-essential-mechanics]
+  - id: shear-stress
+    title: Shear stress
+    summary: Stress from forces that try to slide one layer over the next, as in scissors, bolts and glue.
+    level: core
+    needs: [stress]
+    aliases: [shear]
+    sources: [venkataraman-essential-mechanics]
+  - id: thermal-stress
+    title: Thermal stress
+    summary: Most materials grow when they get warm. If something holds them tight, stress builds up instead.
+    level: core
+    needs: [youngs-modulus, physics/temperature]
+    sources: [venkataraman-essential-mechanics, weideman-physics-9b]
+
+lessons:
+  - id: pull-until-it-breaks
+    title: Pull until it breaks
+    short: Pull until it breaks
+    goal: Read the life of a bar from one curve.
+    teaches: [stress-strain-curve, yielding, ductility]
+  - id: thinner-and-sideways
+    title: Thinner and sideways
+    short: Thinner and sideways
+    goal: What a pull does across the bar, and what scissors do to paper.
+    teaches: [poissons-ratio, shear-stress]
+  - id: rails-in-the-sun
+    title: Rails in the sun
+    short: Rails in the sun
+    goal: Why bridges have gaps and rails can bend on a hot day.
+    teaches: [thermal-stress]
+
+checkpoint:
+  id: stretching-a-bar-checkpoint
+  title: Read the curve
+  short: Checkpoint
+  goal: Tell materials apart by their curves, and predict what they do.

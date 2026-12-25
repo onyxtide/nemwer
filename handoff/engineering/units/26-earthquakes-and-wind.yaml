@@ -1,0 +1,62 @@
+format: unit/1
+id: earthquakes-and-wind
+title: Earthquakes and wind
+question: How do you save a museum from an earthquake?
+summary: Buildings that slide, sway and bend on purpose, so that the people inside stay safe.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: seismic-load
+    title: Earthquake loads
+    summary: The ground moves, and the mass of the building wants to stay behind. So the force grows with mass and with the shaking.
+    level: advanced
+    needs: [loads, natural-frequency, physics/newtons-second-law]
+    sources: []
+  - id: response-spectrum
+    title: Response spectra
+    summary: One curve shows how hard an earthquake shakes buildings, from quick, stiff ones to slow, tall ones.
+    level: advanced
+    needs: [seismic-load, physics/driven-oscillation]
+    sources: []
+  - id: base-isolation
+    title: Base isolation
+    summary: Soft bearings under a building let it sway slowly, so that most of the quick shaking doesn't reach it.
+    level: advanced
+    needs: [response-spectrum, vibration-isolation]
+    sources: []
+  - id: ductile-design
+    title: Bending on purpose
+    summary: Chosen parts of a building may bend and take up energy, so that its columns stay standing.
+    level: advanced
+    needs: [seismic-load, ductility]
+    sources: []
+  - id: wind-load
+    title: Wind on tall buildings
+    summary: Wind pushes harder higher up. Gusts and whirls can make slender towers sway, even when they are strong enough.
+    level: advanced
+    needs: [loads, natural-frequency]
+    sources: []
+
+lessons:
+  - id: shaken-from-below
+    title: Shaken from below
+    short: Shaken from below
+    goal: Why the same earthquake fells one house and spares its neighbour.
+    teaches: [seismic-load, response-spectrum]
+  - id: a-house-on-soft-feet
+    title: A house on soft feet
+    short: A house on soft feet
+    goal: "Two ways to survive: let the ground slide by, or bend in the right place."
+    teaches: [base-isolation, ductile-design]
+  - id: towers-in-the-wind
+    title: Towers in the wind
+    short: Towers in the wind
+    goal: Why the top floor of a tall tower moves on a windy day.
+    teaches: [wind-load]
+
+checkpoint:
+  id: earthquakes-and-wind-checkpoint
+  title: Will it stand?
+  short: Checkpoint
+  goal: Choose how to protect a school, a tower and a museum.
