@@ -18,7 +18,7 @@ The state is that of 25 December 2026. All code is in [`web/`](../web/). Its fir
 
 The whole first version of the website works: home page, subjects with search, map, lesson player with sources, reviews, profile with progress/hints/saved items/animals, settings, sources, licences, privacy, support and the 404 page. It fits phones and computers, and progress stays in the browser.
 
-**It is online at https://nemwer.com since 25 December 2026, still hidden from search engines.** Every merge into `main` [publishes it by itself](#hosting-publishing-and-the-domain). Mario decides when search engines may list it.
+**It is online at https://nemwer.com since 25 December 2026,** and open to search engines since Mario's yes on the same day (PR #44). Every merge into `main` [publishes it by itself](#hosting-publishing-and-the-domain).
 
 ## Run, test and build it
 
@@ -177,7 +177,7 @@ Fixed in PR #32 and tested automatically in `web/tests/e2e/site.spec.ts`: the na
 | Host | Firebase Hosting, project `nemwer`, site `nemwer`, in Mario's Google account |
 | Address | https://nemwer.web.app and https://nemwer.com |
 | Plan | Free: 10 GB of storage and [10 GB of downloads a month](https://firebase.google.com/docs/hosting/usage-quotas-pricing). Beyond that the site is soon switched off until the next month, so pages have to stay light |
-| Domain | `nemwer.com`, online and hidden from search engines. `www.nemwer.com` leads to it |
+| Domain | `nemwer.com`, online and open to search engines. `www.nemwer.com` leads to it |
 
 The small page that was there before is in [`website/being-built/`](website/being-built/), in case you ever need it again.
 
@@ -204,22 +204,22 @@ No password and no key is stored anywhere. GitHub proves with every run who it i
 
 ```sh
 uv run nemwer build                                                # from the main folder
-cd web && npm run build
+cd web && NEMWER_LAUNCHED=1 npm run build
 firebase login                                                     # opens a browser, where Mario signs in
 firebase hosting:channel:deploy try --project nemwer               # a separate address, to show it first
 firebase deploy --only hosting --project nemwer                    # the real one, after Mario's yes
 ```
 
-**Search engines** stay out of every build until you set `NEMWER_LAUNCHED=1` for it. With it, `npm run build` writes canonical addresses for nemwer.com, a sitemap, and an open `robots.txt`. A subject or a chapter without a finished lesson stays out of the sitemap and keeps its `noindex`, because whoever comes for it would find only a plan. It is listed by itself with its first finished lesson.
+**Search engines** stay out of every build that you make by hand, unless you set `NEMWER_LAUNCHED=1` for it. With it, `npm run build` writes canonical addresses for nemwer.com, a sitemap, and an open `robots.txt`. A subject or a chapter without a finished lesson stays out of the sitemap and keeps its `noindex`, because whoever comes for it would find only a plan. It is listed by itself with its first finished lesson.
 
-The launch is the line `NEMWER_LAUNCHED: ""` in `web.yml`. With `"1"` there, the next published website is open to search engines. Do that in a pull request of its own, after Mario's yes.
+What gets published is decided by the line `NEMWER_LAUNCHED: "1"` in `web.yml`. With `""` there, the next published website asks search engines to leave again, which can take them weeks. If you ever publish by hand, set it for the build too, or the website disappears from the search.
 
 **Before many people come,** look at the downloads. On a phone the home page takes 0.7 MB the first time, a lesson 0.3 MB, and a model in 3D 0.5 to 1 MB. So the free 10 GB are used up by roughly 4,000 to 10,000 new visitors in a month, and then the site is off until the next month. Two ways out: the [Blaze plan](https://firebase.google.com/docs/hosting/usage-quotas-pricing) with a budget alert ($0.15 for each further GB), or Cloudflare as a cache in front of it. Also set a limit for [old releases](https://firebase.google.com/docs/hosting/manage-hosting-resources#release-storage-settings), for example 20, because each keeps its 20 MB.
 
 ## What waits for Mario
 
-1. Look at https://nemwer.com, still hidden, and say yes before search engines may list it.
-2. Decide how to pay for downloads before many people come (above).
+1. Decide how to pay for downloads before many people come (above).
+2. Tell Google about the website in the [Search Console](https://search.google.com/search-console), if it should be found sooner: add the domain `nemwer.com`, put the line that Google shows into the DNS settings at Cloudflare, and hand in `https://nemwer.com/sitemap.xml`.
 3. Open an account for the Play Store, once the app is ready to be tried.
 
 ## Next steps, in order
@@ -227,8 +227,8 @@ The launch is the line `NEMWER_LAUNCHED: ""` in `web.yml`. With `"1"` there, the
 1. **Done (PRs #32, #34):** lesson browser tests, profile (`progress`, `hints`, `saved`, `animals`, `settings`), home page, small pages (`sources`, `licences`, `privacy`, `support`, 404), confirmed Support wording and donation links (`design/donations.md`), `web/firebase.json`, `.github/workflows/web.yml`, `web/README.md`, main `README.md`, `axe-core` audit, and `model-viewer` CSP check.
 2. **Done (PR #36):** the title and the buttons of the home page stay uncovered, on phone and desktop.
 3. **Done (PR #43):** a reply to every wrong answer, the box and the finished figurines in 3D without a freeze, the dotted line under terms, names of curves above a graph, tests with the keyboard alone and in Firefox and the iPhone's browser, pictures without a 3D button in browsers that can't draw in 3D, the build for the app, and publishing from GitHub.
-4. **Done (25 December):** published at nemwer.com, still hidden from search engines. All 219 addresses were compared with the build.
-5. **Launch**: `NEMWER_LAUNCHED: "1"` in `web.yml`, once Mario says yes.
+4. **Done (25 December):** published at nemwer.com, first hidden from search engines. All 219 addresses were compared with the build.
+5. **Done (PR #44):** the launch. Search engines may list every page with a finished lesson, and the general pages.
 6. **Android**: put [Capacitor](https://capacitorjs.com/) around `dist-app`. [One code base](#one-code-base-for-the-website-and-the-app) says what is ready, and [`design/screens.md`](../design/screens.md#on-android) what differs there.
 
 ## For the other parts of the project
