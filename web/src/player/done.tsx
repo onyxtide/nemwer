@@ -24,9 +24,9 @@ export interface Before {
 
 const when = (days: number) => (days <= 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`);
 
-function titleOf(lesson: Lesson, before: Before | null, up: boolean, woke: boolean, animal: string): string {
+function titleOf(lesson: Lesson, before: Before | null, up: boolean, whole: boolean, animal: string): string {
   if (before && !before.first) return 'Once more around. Now it sits deeper.';
-  if (lesson.kind === 'checkpoint') return woke ? `${capital(animal)} is awake` : 'You passed the checkpoint';
+  if (lesson.kind === 'checkpoint') return whole ? `${capital(animal)} is complete` : 'You passed the checkpoint';
   const idea = 'One more idea is yours.';
   if (before?.skipped) return `You knew it already. ${idea}`;
   return up ? `The sun is up. ${idea}` : idea;
@@ -54,7 +54,7 @@ export function Done({ lesson, before, heading, onAgain }: Props) {
   }, []);
 
   const { animal } = lesson.chapter;
-  const woke = now.awake && before?.first === true;
+  const whole = now.whole && before?.first === true;
   const days = daysLeft(state.value, lesson.id, clock.value);
   const next = nextUp.value;
 
@@ -63,9 +63,9 @@ export function Done({ lesson, before, heading, onAgain }: Props) {
       <div class="wrap done-row">
         <div class="done-words">
           <h1 class="page-title" ref={heading} tabIndex={-1}>
-            {titleOf(lesson, before, up, woke, animal.called)}
+            {titleOf(lesson, before, up, whole, animal.called)}
           </h1>
-          {woke && lesson.kind !== 'checkpoint' && <p class="done-woke">With this one, {animal.called} wakes up. You will find it in your profile.</p>}
+          {whole && lesson.kind !== 'checkpoint' && <p class="done-whole">With this one, {animal.called} is complete. You will find it in your profile.</p>}
           {ideasOf.length > 0 && lesson.kind !== 'checkpoint' && (
             <ul class="done-ideas">
               {ideasOf.map(({ id, title, summary }) => (
@@ -116,7 +116,7 @@ export function Done({ lesson, before, heading, onAgain }: Props) {
           {animal.figure && (
             <div class="done-animal">
               <div class="done-stages">
-                {before && before.known !== now.known && <Animal animal={animal} now={{ known: before.known, total: now.total, awake: false }} class="done-old" />}
+                {before && before.known !== now.known && <Animal animal={animal} now={{ known: before.known, total: now.total, whole: false }} class="done-old" />}
                 <Animal animal={animal} now={now} class={before && before.known !== now.known ? 'done-new' : ''} />
               </div>
               <p>

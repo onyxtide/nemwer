@@ -87,8 +87,6 @@ export interface ModelFacts {
   not_to_scale?: string;
   /** Only for the animals of the chapters. */
   polish?: string[];
-  alive?: string;
-  alive_turn?: string;
 }
 export interface Model extends Partial<Omit<ModelFacts, 'model'>> {
   type: 'model';
@@ -294,12 +292,12 @@ export interface Unit {
   checkpoint?: LessonCard;
 }
 
-/** The pictures of an animal: stage-0.webp of raw stone, one more for every polished part, and the living one. */
+/** What there is of an animal: stage-0.webp of raw stone, one picture more for every polished part, and model.glb to turn once it is complete. */
 export interface Figure {
   folder: string;
   parts: number;
-  /** Whether alive-turn.webp shows the living one from 24 sides. */
-  turn?: boolean;
+  /** Where the pictures were taken from. */
+  view?: ModelFacts['view'];
 }
 
 export interface Animal {

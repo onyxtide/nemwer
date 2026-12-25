@@ -1,5 +1,5 @@
 {
-  "about": "Shared by the Python checks and the JavaScript runtime. A value of null means: no value (undefined or too large).",
+  "about": "Shared by the Python checks and the JavaScript runtime. A value of null means: no value (undefined or too large). Under `nothing_left`, everything cancels: the value is exactly 0, without a rest from rounding that somebody could see.",
   "values": [
     {"source": "1 + 2*3", "value": 7},
     {"source": "2^3^2", "value": 512},
@@ -44,6 +44,22 @@
     {"source": "0^(-1)", "value": null},
     {"source": "factorial(2.5)", "value": null},
     {"source": "1/0 < 3", "value": null}
+  ],
+  "nothing_left": [
+    {"source": "cos(turn*pi/180)^2", "where": {"turn": 90}},
+    {"source": "sin(pi)"},
+    {"source": "tan(2*pi)"},
+    {"source": "cos(pi/2)"},
+    {"source": "0.5 - 0.2 + third", "where": {"third": -0.3}},
+    {"source": "0.1 + 0.2 - 0.3"},
+    {"source": "1 + cos(2*pi*x)", "where": {"x": 0.5}},
+    {"source": "sin(1)^2 + cos(1)^2 - 1"}
+  ],
+  "still_something": [
+    {"source": "sin(x)", "where": {"x": 1e-19}, "value": 1e-19},
+    {"source": "1.6e-19 - 1.5e-19", "value": 1e-20},
+    {"source": "cos(pi/2 - x)", "where": {"x": 1e-9}, "value": 1e-9},
+    {"source": "1 - 0.99999999999", "value": 1e-11}
   ],
   "refused": [
     "",

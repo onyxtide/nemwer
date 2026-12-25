@@ -1,4 +1,4 @@
-/** The home page: explain Nemwer by letting people try it — lower the sun, shut the box, check a source, wake the cat. */
+/** The home page: explain Nemwer by letting people try it — lower the sun, shut the box, check a source, polish the cat. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Get } from '../app/data';
 import { isLight } from '../app/frame';
@@ -92,7 +92,7 @@ const STAGE_NOTES = [
   'Five parts are polished.',
   'Six parts are polished.',
   'Only the ears and the eyes are left.',
-  'The eyes open, and it wakes up.',
+  'Its eyes light up. The cat is complete.',
 ];
 
 const DEPTH = [
@@ -108,13 +108,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
   const [pick, setPick] = useState<number | null>(null);
   const [srcIndex, setSrcIndex] = useState(0);
   const [ideas, setIdeas] = useState(3);
-  const [awake, setAwake] = useState(false);
-  const wakeTimer = useRef<number | null>(null);
   const drag = useRef<{ y: number; h: number } | null>(null);
-
-  useEffect(() => () => {
-    if (wakeTimer.current !== null) clearTimeout(wakeTimer.current);
-  }, []);
 
   const light = ready.value && isLight();
   const colours = paintSky(sunH, light);
@@ -129,13 +123,6 @@ export default function Home({ data: { cat } }: { data: Data }) {
     const clamped = Math.max(0, Math.min(30, next));
     setSunH(clamped);
     if (clamped <= 0.5) setAsked(true);
-  };
-
-  const setStage = (n: number) => {
-    if (wakeTimer.current !== null) clearTimeout(wakeTimer.current);
-    setIdeas(n);
-    setAwake(false);
-    if (n === 8) wakeTimer.current = window.setTimeout(() => setAwake(true), 700);
   };
 
   const sunShift = Math.pow(Math.max(0, 1 - sunH / 24), 1.3).toFixed(3);
@@ -327,8 +314,8 @@ export default function Home({ data: { cat } }: { data: Data }) {
       {cat && (
         <section class="wrap home-section home-split">
           <div class="home-split-words">
-            <h2 class="home-h2">Learn, and the stone comes alive</h2>
-            <p class="lead">Every chapter has an animal of raw stone, each with a true story. Every idea you learn polishes a part. With the last one, it wakes up.</p>
+            <h2 class="home-h2">Learn, and the stone begins to shine</h2>
+            <p class="lead">Every chapter has an animal of raw stone, each with a true story. Every idea you learn polishes a part, until a figurine of blue glass and gold stands in your profile.</p>
             <div class="home-stages-control">
               <label class="home-try-label" for="home-ideas">
                 Try it: learn eight ideas
@@ -348,7 +335,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
                   step="1"
                   value={ideas}
                   aria-valuetext={stageSay}
-                  onInput={(event) => setStage(Number(event.currentTarget.value))}
+                  onInput={(event) => setIdeas(Number(event.currentTarget.value))}
                 />
               </label>
               <p aria-live="polite" class="home-stage-note">
@@ -358,7 +345,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
           </div>
           <div class="home-cat-stage">
             <div class="home-cat-shadow" aria-hidden="true" />
-            <Animal animal={cat} now={{ known: ideas, total: 8, awake }} class="home-cat-figure" />
+            <Animal animal={cat} now={{ known: ideas, total: 8, whole: ideas === 8 }} class="home-cat-figure" />
           </div>
         </section>
       )}

@@ -15,11 +15,14 @@ answers:
   step: a-chance-of-49
   answer: 0.7
   right: true
-- seal: 67ef2de577e8
+- seal: 6179b35e19d8
   by: ai
   'on': '2026-12-25'
+  note: The task was clear, and I did not guess. At -0.3 the sheet shows the sum as -5.551e-17 where a reader expects
+    0.
   step: three-ways
-  answer: -0.3
+  answer:
+    third: -0.3
   right: true
 - seal: 9e714bcad37f
   by: ai
@@ -40,11 +43,16 @@ answers:
   - 3
   - 4
   right: true
-- seal: 84ec9752bc9c
+- seal: dafe75f67128
   by: ai
   'on': '2026-12-25'
+  note: I did not guess. This step does not explain what "traces" of the place are, so a reader has to know that
+    from before. The other tiles do not fit the first gap, though.
   step: air-gets-in
-  answer: 36.0
+  answer:
+  - traces
+  - superposition
+  - 36%
   right: true
 - seal: 2d7974d6bb41
   by: ai
@@ -165,12 +173,15 @@ sources:
     part puts a photon behind a 45° filter in the 45° state, so the claim holds for other directions as well.
   evidence: lined-up
   verdict: supported
-- seal: ec1daa6d24be
+- seal: e34f47e497c3
   by: ai
   'on': '2026-12-25'
-  note: Section 7.12 on LibreTexts, “Quantum Mechanical Analysis”. It gives cos θ, cos² θ and the values for 0°,
-    45° and 90°. The values for 30° (3/4) and 60° (1/4) are not on the page, but they are worked out correctly.
-    All three claims follow.
+  note: 'Section 7.12 on LibreTexts, under "Quantum Mechanical Analysis". The projection onto the vertical is cos
+    Θ, and the probability of passing is cos² Θ. The page works out 1 for 0°, 1/2 for 45° and 0 for 90°. It doesn''t
+    give 30° and 60°, but the sums are right: 3/4 and 1/4. It also says that a vertically polarized photon certainly
+    won''t pass a horizontal filter, that a photon is in the 45° state behind a 45° filter, and that it then passes
+    the next filter with probability 1/2. The page starts with vertical photons and the log book with a flat one,
+    but the rule only depends on the angle between them. Remark: the page says "projection", not "amplitude".'
   evidence: angle-rule
   verdict: supported
 - seal: b0d3c62a538f
@@ -214,12 +225,15 @@ sources:
     in opposite ways, and equations 1 and 2 on page 4 have + cos Δχ and − cos Δχ.
   evidence: swinging
   verdict: supported
-- seal: 047918c7ec49
+- seal: 649b2ebfddef
   by: ai
   'on': '2026-12-25'
-  note: 'Page 10 with figure 2 and page 20 below equation 48 of the arXiv PDF. 0.6 × 0.6 = 0.36. Remark: the claim
-    leaves out the condition “in the absence of dissipation”. For large objects that is fine, because section 2.6,
-    pages 14 and 15, calls dissipation typically negligible over the time that decoherence takes.'
+  note: 'arXiv PDF, version 1, page 10 with figures 2 and 3, and page 20 below equation 48. Decoherence shrinks
+    the off-diagonal terms, while the probabilities of the positions stay unchanged "in the absence of dissipation".
+    0.6 × 0.6 = 0.36 is right. The last sentence of the claim, behind the mark, fits page 10 too: the interference
+    is damped. Remarks: the claim leaves out the condition about energy loss, which our summary has. The grain in
+    air falls under the rule, because page 25 treats a macroscopic object hit by air molecules as decoherence without
+    dissipation. That a chance is the square of an amplitude is not said at this place.'
   evidence: chances-stay
   verdict: supported
 - seal: 708fb045c9a0
@@ -254,38 +268,44 @@ sources:
   evidence: click-means-there
   verdict: supported
 reading:
-- seal: 5ef82ec5e94c
+- seal: 9f32b482a561
   by: ai
   'on': '2026-12-25'
-  note: Whoever opens each box twice slips on what a second look does. This option could carry mixes_up quantum-measurement.
+  note: The step relies on H from an earlier lesson. The word list doesn't name it, so a few words such as "the
+    step H, which you know from the coin" could help.
   part: two-boxes
   verdict: ok
-- seal: 15349687906b
+- seal: 9befa2f1a8a8
   by: ai
   'on': '2026-12-25'
+  note: The wrong answers 0.24 and 0.245 are only 0.005 apart, which is the tolerance. If the tolerance counts for
+    them too, make sure that 0.245 gets its own reply. Somebody who types −0.7 gets the general reply, which doesn't
+    say that only the sign is too much.
   part: a-chance-of-49
   verdict: ok
-- seal: 8f84ceffcbf9
+- seal: aca793565ab2
   by: ai
   'on': '2026-12-25'
   part: three-ways
   verdict: ok
-- seal: 280637bbca71
+- seal: 5a2183a2027d
   by: ai
   'on': '2026-12-25'
+  note: The alt text says that the first filter "lies flat". It is the lines on the filter that are flat, slanted
+    or upright, and the alt text could say so.
   part: log-book
   verdict: ok
-- seal: 8914bdbd044f
+- seal: 9543b5c0f81a
   by: ai
   'on': '2026-12-25'
   part: five-boxes
   verdict: ok
-- seal: 56917dfbfe58
+- seal: 9d7f7f5af4c1
   by: ai
   'on': '2026-12-25'
-  note: The wrong answers 0 and 0.36 lie close together. Please check that a typed 0.36 gets its own reply, and
-    that 0.6 isn't called the right size. In the title, a breath of air could also blow the grain away, which is
-    not what is meant.
+  note: Only two tiles are words, and the text above already says that air "hides the superposition". So only the
+    third gap needs thinking. One more word, such as "amplitude", would help. The reply about paw prints on the
+    lower way needs the memory of an earlier lesson, as nothing in this one mentions them.
   part: air-gets-in
   verdict: ok
 - seal: fa172d7ca4f3
@@ -293,15 +313,18 @@ reading:
   'on': '2026-12-25'
   part: hidden-plates
   verdict: ok
-- seal: 04eab9fc642f
+- seal: 049c5fad15bd
   by: ai
   'on': '2026-12-25'
-  note: '"Photographic film" would be clearer for those who only know films from the cinema.'
+  note: 'The replies to 10 and 20 say that a click at Exit A "tells you nothing". That is not true. Exit A clicks
+    for all 20 empty boxes and for about 5 films, so after such a click the chance of a film drops from 50% to 20%.
+    It only doesn''t settle the matter. The reply to 25 says it well: it doesn''t prove that a film is there.'
   part: forty-films
-  verdict: ok
-- seal: f64f546ab6fe
+  verdict: fix
+- seal: 23f2100fce8d
   by: ai
   'on': '2026-12-25'
+  note: The text doesn't say where the plate is. Only the label of the control names the upper way.
   part: between-the-two
   verdict: ok
 - seal: 659f363933d0
@@ -313,14 +336,16 @@ reading:
     a laboratory has watched, so "notes from other laboratories" promises a little too much for it.
   part: which-idea
   verdict: ok
-- seal: 51c1b05b25f3
+- seal: 88480ad4a105
   by: ai
   'on': '2026-12-25'
   part: find-the-cat
   verdict: ok
-- seal: ce31664600ca
+- seal: 6a849fc5e6da
   by: ai
   'on': '2026-12-25'
+  note: 12.5 can also come from taking the 25% of a blocked way for the 50 recorded photons. The reply could add
+    that the guard only notes the way and stops no photon. The title says "who" for the guard, the text says "it".
   part: sleepy-guard
   verdict: ok
 - seal: fb8949bdb781

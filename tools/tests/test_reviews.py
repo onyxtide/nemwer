@@ -484,11 +484,23 @@ def test_where_a_range_starts_is_part_of_what_was_reviewed(small):
 
 
 @pytest.mark.parametrize(
-    "words", ["nobody draws a wrong conclusion", "judge the one that has to change", "When that one has no line in the form", "can stay empty"]
+    "words",
+    [
+        "says the right answer outright",
+        "nobody draws a wrong conclusion",
+        "judge the one that has to change",
+        "When that one has no line in the form",
+        "can stay empty",
+    ],
 )
 def test_the_reading_sheet_says_where_a_fix_belongs(small, words):
     """A usual simplification, and a slip in one step that hurts another: readers had to guess what to do with them."""
     assert words in sheet(repo(small), REF, "reading").split("## Your answers")[1]
+
+
+@pytest.mark.parametrize("words", ["The same room, in proportion", "reads that something is missing"])
+def test_the_reading_sheet_says_which_reply_a_learner_gets(small, words):
+    assert words in sheet(repo(small), REF, "reading").split("## Your answers")[0]
 
 
 @pytest.mark.parametrize("words", ["connector", "another copy", "quotes the whole passage", "stays denied", "not-opened"])

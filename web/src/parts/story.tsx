@@ -1,12 +1,11 @@
 /** The animal of a chapter with its true story, and where to check it. */
 import type { ChapterMap } from '../lib/content';
-import type { Chapter } from '../lib/learn';
 import { byline, published } from '../lib/works';
-import { Animal } from './animal';
+import { Animal, type Now } from './animal';
 import { Icon } from './icon';
 import { Sheet } from './sheet';
 
-export function Story({ chapter: { animal }, now, onClose }: { chapter: Pick<ChapterMap, 'animal'>; now: Pick<Chapter, 'known' | 'total' | 'awake'>; onClose(): void }) {
+export function Story({ chapter: { animal }, now, onClose }: { chapter: Pick<ChapterMap, 'animal'>; now: Now; onClose(): void }) {
   const link = animal.link ?? animal.source.link;
   return (
     <Sheet title={animal.name} onClose={onClose}>

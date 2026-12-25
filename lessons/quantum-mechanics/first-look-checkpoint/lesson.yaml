@@ -92,6 +92,10 @@ steps:
           say: >-
             That is what is left for tails, 100% minus 49%. The question stays with heads, and asks for the amplitude
             behind its chance.
+        - below: 0
+          say: >-
+            The sign can well be a minus, because the square is the same. But the question asks only for the size, and a
+            size has no sign.
         - above: 1
           say: >-
             An amplitude larger than 1 would mean a chance of more than 100%. Write 49% as a decimal number first. Then
@@ -180,8 +184,8 @@ steps:
       type: image
       file: figures/log-book.svg
       alt: >-
-        A photon flies towards five round filters in a row. The first one lies flat, the second is slanted, the third stands
-        upright, and the fourth and fifth lie flat.
+        A photon flies towards five round filters in a row. The lines on them are flat on the first, slanted on the
+        second, upright on the third, and flat on the fourth and the fifth.
       caption: The five filters from the log.
     exercise:
       type: spot
@@ -270,11 +274,15 @@ steps:
       text: >-
         Air came in and carried away [[traces]] of the place. That hid the [[superposition]]. But the chance of finding the
         grain on the left is still [[36%]].
-      extra: [50%, 60%, 64%]
+      extra: [amplitude, 50%, 60%, 64%]
       right: >-
         0.6 × 0.6 = 0.36. Picking up traces doesn't change these chances.[@chances-stay] What gets lost is that "left" and
         "right" can still add up or cancel out.
       wrong:
+        - tile: amplitude
+          say: >-
+            An amplitude is a number that belongs to one place. The air leaves these numbers as they are. What did the
+            box hold as long as both places counted together?
         - tile: 50%
           gap: 36%
           say: >-
@@ -361,12 +369,12 @@ steps:
       wrong:
         - answer: 10
           say: >-
-            Ten films do stay unspoiled, that is right. But for some of them the photon left by Exit A, and that tells
-            you nothing. Only a click at Exit B finds a film.
+            Ten films do stay unspoiled, that is right. But for half of these the photon leaves by Exit A, as it does for
+            every empty box. So you can't be sure. Which click makes you sure?
         - answer: 20
           say: >-
-            That would be every film, and the shop would be happy. But half of the 20 photons hit the film, and some
-            leave by Exit A, which tells you nothing.
+            That would be every film, and the shop would be happy. But half of the 20 photons hit the film. And some
+            leave by Exit A, just like the photons from the empty boxes.
         - answer: 25
           say: >-
             You counted the clicks at Exit A, and you counted them correctly. But it clicks for every empty box too, so
@@ -547,8 +555,8 @@ steps:
             photons to the exits.
         - answer: 12.5
           say: >-
-            You have the right groups, but you halved once too often. The 50 recorded photons are a toss-up between the
-            two exits, and that is all.
+            You have the right groups. But a quarter at Exit B belongs to a way that is blocked. The guard only takes
+            notes and stops no photon, so all 50 recorded ones reach an exit.
         - answer: 75
           say: You worked out Exit A, and worked it out correctly. What is left for Exit B?
         - above: 50
