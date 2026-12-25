@@ -1,0 +1,101 @@
+format: unit/1
+id: deep-time
+title: Deep time
+question: What did life look like before there were animals?
+summary: "Four billion years in the rocks: how we date them, and how life went from single cells to forests."
+
+animal:
+  model: hallucigenia
+  name: Hallucigenia
+  story: >-
+    The first thorough study of this small fossil, in 1977, showed an animal that walked on its spines. In the
+    1990s it was turned over: the spines were on its back, and the head was at the other end.
+  source: rom-hallucigenia-sparsa
+  where: Brief history of research
+  link: https://burgess-shale.rom.on.ca/fossils/hallucigenia-sparsa/
+
+concepts:
+  - id: deep-time
+    title: Deep time
+    summary: Earth is about 4.5 billion years old. Layers show what came first, and radioactive atoms in the rock tell the years.
+    level: core
+    needs: []
+    related: [physics/radiometric-dating]
+    aliases: [geologic-time]
+    sources: [kimball-biology, quarles-astrobiology]
+
+  - id: fossil
+    title: Fossil
+    summary: A trace of past life in rock. Hard parts buried quickly in mud last best, so the record has gaps.
+    level: core
+    needs: [deep-time]
+    sources: [kimball-biology]
+
+  - id: oldest-life
+    title: The oldest traces of life
+    summary: Layered rocks that microbes built are up to about 3.5 billion years old. For most of Earth's history, life was microbes only.
+    level: core
+    needs: [fossil, bacterium]
+    aliases: [stromatolite]
+    sources: [quarles-astrobiology, astrobiology-primer-3]
+
+  - id: first-oxygen
+    title: The first oxygen
+    summary: Blue-green bacteria gave off oxygen. About 2.4 billion years ago it began to build up in the air.
+    level: core
+    needs: [oldest-life, energy-for-life]
+    aliases: [great-oxidation-event]
+    sources: [quarles-astrobiology, kirk-microbiology-earth-scientists]
+
+  - id: multicellularity
+    title: Many-celled life
+    summary: Cells stay together and share out the work. This started separately in animals, plants, fungi, some algae and even some bacteria.
+    level: core
+    needs: [levels-of-life, eukaryote-supergroups]
+    related: [cell-biology/endosymbiosis]
+    sources: [ros-rocher-origin-animals]
+
+  - id: cambrian-explosion
+    title: Cambrian explosion
+    summary: A little over 500 million years ago, most main groups of animals appear in the rocks within a few tens of millions of years.
+    level: core
+    needs: [multicellularity, fossil]
+    sources: [kimball-biology, rom-hallucigenia-sparsa]
+
+  - id: life-on-land
+    title: Life on land
+    summary: Microbes reached land first. Plants and fungi came next, then animals. Out of water, large bodies needed to save water and support themselves.
+    level: core
+    needs: [cambrian-explosion, fungal-body]
+    sources: [kimball-biology, benton-angiosperm-terrestrial-revolution]
+
+lessons:
+  - id: reading-the-rocks
+    title: Reading the rocks
+    short: Reading the rocks
+    goal: Put rocks and fossils in order, and say how old they are.
+    teaches: [deep-time, fossil]
+
+  - id: a-world-of-microbes
+    title: A world of microbes
+    short: A world of microbes
+    goal: Find out who lived on Earth for most of its history, and how they changed the air.
+    teaches: [oldest-life, first-oxygen]
+
+  - id: bodies-appear
+    title: Bodies appear
+    short: Bodies appear
+    goal: See how cells teamed up, and what the rocks show when animals arrive.
+    teaches: [multicellularity, cambrian-explosion]
+
+  - id: out-of-the-water
+    title: Out of the water
+    short: Out of the water
+    goal: List what a body needs on land that it didn't need in water.
+    teaches: [life-on-land]
+
+checkpoint:
+  id: deep-time-checkpoint
+  title: Put it in order
+  short: Checkpoint
+  goal: Place the great steps of life on one long line, and give the evidence for each.

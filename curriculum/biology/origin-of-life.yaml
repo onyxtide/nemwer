@@ -1,0 +1,88 @@
+format: unit/1
+id: origin-of-life
+title: The origin of life
+question: Can life come from something that isn't alive?
+summary: Flies don't come from meat. So where did the first life come from? What is known, what is likely, and what is still open.
+
+animal:
+  model: blowfly
+  name: Blowfly
+  story: >-
+    Francesco Redi put snake, fish, eels and veal into flasks, some of them sealed and some open. Worms appeared
+    only in the open ones, where flies went in and out. The meat hadn't made them. The flies had.
+  source: redi-experiments-generation-insects
+  where: Pages 32 to 34 of the English edition
+  link: https://archive.org/details/experimentsongen00redi
+
+concepts:
+  - id: spontaneous-generation
+    title: Spontaneous generation
+    summary: The old belief that worms come from meat and microbes from broth. Gauze jars and Pasteur's open swan-neck flasks ended it.
+    level: core
+    needs: [fair-comparison, germ-theory]
+    sources: [redi-experiments-generation-insects, kimball-biology]
+
+  - id: prebiotic-chemistry
+    title: Prebiotic chemistry
+    summary: Building blocks of life can form without life, for example through sparks in a flask, and some fall from space in meteorites.
+    level: expert
+    needs: [spontaneous-generation]
+    related: [chemistry/functional-group]
+    sources: [harrison-life-guide-origins, camprubi-emergence-life, kimball-biology]
+
+  - id: rna-world
+    title: RNA world
+    summary: RNA can store information and also speed up reactions. Perhaps it did both jobs before there were DNA and proteins.
+    level: expert
+    needs: [prebiotic-chemistry, instructions-for-life]
+    related: [genetics/transcription]
+    sources: [harrison-life-guide-origins, kimball-biology]
+
+  - id: energy-at-the-origin
+    title: Energy at the origin
+    summary: Life needs a steady push of energy. Hot springs on the sea floor and pools on land are the best-known candidates.
+    level: expert
+    needs: [prebiotic-chemistry, redox-ladder]
+    related: [chemistry/coupled-reactions, marine-biology/chemosynthesis]
+    sources: [camprubi-emergence-life, harrison-life-guide-origins]
+
+  - id: protocell
+    title: Protocell
+    summary: Fatty molecules close up into bubbles by themselves. With molecules inside that copy themselves, such bubbles might grow and divide.
+    level: expert
+    needs: [rna-world]
+    related: [cell-biology/lipid-bilayer, chemistry/surfactant]
+    sources: [harrison-life-guide-origins, camprubi-emergence-life]
+
+  - id: last-universal-common-ancestor
+    title: Last universal common ancestor
+    summary: What bacteria, archaea and we have in common comes from cells that lived perhaps four billion years ago. They weren't the first cells.
+    level: expert
+    needs: [three-domains, molecular-clock, protocell]
+    aliases: [luca]
+    sources: [harrison-life-guide-origins, quarles-astrobiology]
+
+lessons:
+  - id: flies-and-flasks
+    title: Flies and flasks
+    short: Flies and flasks
+    goal: Tell what the tests with flasks proved, and what they left open about the very first life.
+    teaches: [spontaneous-generation, prebiotic-chemistry]
+
+  - id: which-came-first
+    title: Which came first?
+    short: Which came first?
+    goal: "Weigh two starting points against each other: copying molecules and a flow of energy."
+    teaches: [rna-world, energy-at-the-origin]
+
+  - id: the-first-cells
+    title: The first cells
+    short: The first cells
+    goal: Follow the way from bubbles to cells, and draw a portrait of the ancestor of all life today.
+    teaches: [protocell, last-universal-common-ancestor]
+
+checkpoint:
+  id: origin-of-life-checkpoint
+  title: Known, likely or open?
+  short: Checkpoint
+  goal: Sort claims about the origin of life by how well they are supported.

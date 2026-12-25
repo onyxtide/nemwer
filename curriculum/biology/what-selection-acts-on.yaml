@@ -1,0 +1,82 @@
+format: unit/1
+id: what-selection-acts-on
+title: What selection acts on
+question: "Who gains: the gene, the body or the group?"
+summary: Cells became bodies, and insects became colonies. Each time selection had to favour the whole over its parts.
+
+animal:
+  model: sponge
+  name: Sponge
+  story: >-
+    In 1907 the zoologist H. V. Wilson described how he had teased a living sponge apart into cells and small
+    clumps. They began to join up at once, and within half an hour large lumps had formed again.
+  source: wilson-new-method-which-sponges
+  where: Pages 914 and 915
+  link: https://archive.org/details/jstor-1631997
+
+concepts:
+  - id: origin-of-multicellularity
+    title: How cells became bodies
+    summary: For cells to build complex bodies, they must share work and curb cheats. Living single-celled relatives of animals show early steps.
+    level: expert
+    needs: [multicellularity, kin-selection]
+    related: [cell-biology/anchoring-junction]
+    sources: [ros-rocher-origin-animals]
+
+  - id: major-transitions
+    title: Major transitions
+    summary: Genes joined into chromosomes, cells into bodies, insects into colonies. What once lived alone became part of a new whole.
+    level: expert
+    needs: [origin-of-multicellularity, eusociality]
+    related: [cell-biology/endosymbiosis]
+
+  - id: levels-of-selection
+    title: Levels of selection
+    summary: Selection can act on genes, bodies and groups at once, and not always in the same direction. The Price equation keeps the accounts.
+    level: expert
+    needs: [kin-selection, major-transitions]
+    related: [mathematics/covariance]
+    aliases: [price-equation, group-selection]
+    sources: [coop-population-genetics-notes]
+
+  - id: genetic-conflict
+    title: Genetic conflict
+    summary: Some genes get into more than their fair share of the young, and spread even if they harm the body that carries them.
+    level: expert
+    needs: [levels-of-selection]
+    related: [genetics/transposable-element, genetics/gene-drive]
+    aliases: [selfish-genetic-element]
+    sources: [coop-population-genetics-notes, kimball-biology]
+
+  - id: cheater-control
+    title: Keeping cheats in check
+    summary: Most animal bodies start again from one cell, so genes nearly match. Many insect colonies also police workers to keep cheats rare.
+    level: expert
+    needs: [genetic-conflict, growth-from-one-cell]
+    related: [cell-biology/cancer-cell, cell-biology/apoptosis]
+    sources: [ros-rocher-origin-animals]
+
+lessons:
+  - id: from-cells-to-a-body
+    title: From cells to a body
+    short: From cells to a body
+    goal: List what single cells must give up, and what they gain, when they become a body.
+    teaches: [origin-of-multicellularity, major-transitions]
+
+  - id: genes-bodies-groups
+    title: Genes, bodies, groups
+    short: Genes, bodies, groups
+    goal: Split the effect of selection into one part within groups and one between them.
+    teaches: [levels-of-selection, genetic-conflict]
+
+  - id: cheats-within
+    title: Cheats within
+    short: Cheats within
+    goal: Compare how a body, a hive and a genome keep their own cheats in check.
+    teaches: [cheater-control]
+
+checkpoint:
+  id: what-selection-acts-on-checkpoint
+  title: Whose advantage?
+  short: Checkpoint
+  goal: Decide for a puzzling trait which level of selection explains it.

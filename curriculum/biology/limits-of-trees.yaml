@@ -1,0 +1,79 @@
+format: unit/1
+id: limits-of-trees
+title: Where trees reach their limits
+question: Which animals branched off first, sponges or comb jellies?
+summary: Genes can have other family trees than the species that carry them. Why good data can mislead, and what can't be known.
+
+animal:
+  model: comb-jelly
+  name: Comb jelly
+  story: >-
+    Which animals went their own way first, the sponges or the comb jellies? Biologists long couldn't agree. In
+    2023 a study of which genes sit together on chromosomes came out in favour of the comb jellies.
+  source: schultz-ancient-gene-linkages-support
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC10232365/
+
+concepts:
+  - id: incomplete-lineage-sorting
+    title: Incomplete lineage sorting
+    summary: Old variants of a gene can outlive a split between species. So in some genes we are closer to gorillas than to chimpanzees.
+    level: expert
+    needs: [tree-of-life, variation, human-chimp-ancestor]
+    related: [genetics/coalescent]
+    sources: [coop-population-genetics-notes, harmon-phylogenetic-comparative-methods]
+
+  - id: reticulate-evolution
+    title: Networks instead of trees
+    summary: Hybrids and genes that jump between species join branches together again. Then a net tells the history better than a tree.
+    level: expert
+    needs: [hybrid-zone, ancient-mixing]
+    related: [genetics/horizontal-gene-transfer]
+    aliases: [reticulation]
+    sources: [meier-ancient-hybridization-fuels-rapid]
+
+  - id: phylogenomics
+    title: Phylogenomics
+    summary: Many genes together can settle what one can't. But with a wrong model, more data only makes a wrong answer look more certain.
+    level: expert
+    needs: [parsimony, molecular-clock]
+    related: [mathematics/maximum-likelihood]
+    sources: [burki-tree-eukaryotes, schultz-ancient-gene-linkages-support]
+
+  - id: long-branch-attraction
+    title: Long-branch attraction
+    summary: Two lines that change fast can look related, because they hit on the same changes by chance.
+    level: expert
+    needs: [parsimony, phylogenomics]
+
+  - id: diversification-identifiability
+    title: What trees of the living can't tell
+    summary: Infinitely many birth-and-death histories give the exact same likelihood for a living-species tree. More living species alone can't tell them apart.
+    level: expert
+    needs: [birth-death-model]
+    sources: [morlon-phylogenetic-insights-diversification, harmon-phylogenetic-comparative-methods]
+
+lessons:
+  - id: when-genes-disagree
+    title: When genes disagree
+    short: When genes disagree
+    goal: Explain why different genes of the same animals can tell different family histories.
+    teaches: [incomplete-lineage-sorting, reticulate-evolution]
+
+  - id: confident-and-wrong
+    title: Confident and wrong
+    short: Confident and wrong
+    goal: Find out how thousands of genes can agree on the wrong tree.
+    teaches: [phylogenomics, long-branch-attraction]
+
+  - id: what-cannot-be-known
+    title: What can't be known
+    short: What can't be known
+    goal: Tell a question that needs more data from one that no data of this kind can answer.
+    teaches: [diversification-identifiability]
+
+checkpoint:
+  id: limits-of-trees-checkpoint
+  title: Trust the tree?
+  short: Checkpoint
+  goal: Judge how far a published family tree can be trusted, and what would change your mind.
