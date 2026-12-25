@@ -39,12 +39,16 @@ steps:
       ask: You take one quick look. How many different messages are possible?
       options:
         - text: One
-          say: You are thinking of "on". But a dark window says something too, because you agreed on what it means.
+          say: >-
+            You are thinking of "on", and that is a message. But a dark window speaks too, because the two of you agreed
+            on what it means.
         - text: Two
           correct: true
           say: '"On" is one message and "off" is the other. Two is little, but we can build everything else from it.'
         - text: As many as you like
-          say: For that the lamp would have to blink, and you would have to watch for longer. In one quick look it is on or off.
+          say: >-
+            With enough time you could say anything, by blinking. But you take one quick look, and in that moment the
+            lamp is on or off.
       hints:
         - What can you see when you look at the window? List everything.
         - Darkness is not nothing here. You agreed on a meaning for it.
@@ -131,7 +135,15 @@ steps:
       right: >-
         Five lamps show 32 patterns. Every letter gets its own, and six are left over. Four lamps show
         only 16, which is too few.
-      otherwise: You need at least 26 patterns, but no more lamps than necessary. Too few patterns? Add a lamp. Would one lamp less still do? Take it away.
+      wrong:
+        - when: n < 5
+          say: >-
+            With so few patterns, some letters would have to share one, and your friend's words would turn into riddles.
+            What does one more lamp do to the number of patterns?
+        - when: n > 5
+          say: >-
+            Every letter gets its own pattern now, so this would work. But many patterns are left over. Would one lamp
+            less still be enough for 26 letters?
       hints:
         - Add lamps one by one and watch the number of patterns.
         - The point has to reach the line of the letters for the first time.
@@ -149,27 +161,42 @@ steps:
       alt: On the left, the four patterns of two lamps. Lines lead from each of them to two patterns of three lamps on the right, eight in all.
       caption: The new lamp is the one on the right.
     exercise:
-      type: number
-      ask: How many patterns can one byte show?
-      answer: 256
-      tolerance: 0
-      check: 2^8
+      type: fill
+      ask: Go from five lamps to a whole byte. Complete the sentences.
+      text: >-
+        Each new lamp [[doubles]] the number of patterns. Five lamps showed 32 patterns, so six lamps show [[64]]. With
+        eight bits, a byte can show [[256]].
+      extra: [adds 2 to, "34", "128"]
       right: Start with 2 for one bit and double seven times. That gives 2, 4, 8, 16, 32, 64, 128 and 256.
       wrong:
-        - answer: 16
-          say: That is 8 times 2. The number doubles with every bit, so multiply by 2 again and again.
-        - answer: 64
-          say: That is 8 times 8, or what six bits can show. Go on doubling for two more bits.
-        - answer: 128
-          say: That is right for seven bits. One bit is still missing.
-        - answer: 255
-          say: Very close. The pattern with all lamps off counts too.
-        - answer: 512
-          say: That is one doubling too many. It would take nine bits.
-      otherwise: Begin with 2 patterns for one bit and double the number for each further bit, up to the eighth.
+        - tile: adds 2 to
+          gap: doubles
+          say: >-
+            A lamp has two states, so adding 2 sounds right. But look at the picture. Each of the four old patterns
+            turned into two new ones. Did that add 2?
+        - tile: "34"
+          gap: "64"
+          say: >-
+            You added the two states of the new lamp to the 32 patterns. But each of the 32 can now come with the new
+            lamp off, and also with the new lamp on. How many patterns does that make?
+        - tile: "128"
+          gap: "256"
+          say: >-
+            You doubled, so you have the idea. But this number belongs to seven lamps. Count the steps from 32 once
+            more, one for each new lamp.
+        - gap: doubles
+          say: >-
+            This gap says what a new lamp does to the number of patterns. In the picture, two lines lead away from every
+            old pattern.
+        - gap: "64"
+          say: >-
+            Six lamps are one more than five. Take the 32 patterns with the new lamp off, and then the same 32 with the
+            new lamp on.
+        - gap: "256"
+          say: From six lamps to eight there are two more steps. Each of them does the same thing to the number of patterns.
       hints:
-        - Five lamps showed 32 patterns. How many lamps are missing?
-        - Double 32 for the sixth bit, then once more for the seventh and once more for the eighth.
+        - What did the third lamp do to the four patterns in the picture?
+        - Go one lamp at a time, from five to six, to seven, to eight.
 
   - id: reading-a-number
     title: A number in the window
@@ -191,18 +218,28 @@ steps:
       right: The places worth 8, 2 and 1 are lit, and 8 + 2 + 1 = 11.
       wrong:
         - answer: 6
-          say: That is the number in the picture. The question is about 1011.
+          say: You read the number in the picture, and you read it correctly. But the window has changed. Now it shows 1011.
         - answer: 13
-          say: You read it from the wrong end. The place on the far right is worth 1.
+          say: >-
+            You added up the places, but you began at the wrong end. That is easy to do, because we read words from the
+            left. Here, the place on the far right is worth 1.
         - answer: 3
-          say: You counted the lit lamps. Each place has its own worth, so add those up instead.
+          say: >-
+            Three lamps are lit, that is true. But a lit lamp on the left is worth more than one on the right. Give each
+            its own worth, and add those up.
         - answer: 1011
-          say: That is how you would read an everyday number, with places worth 1,000, 100, 10 and 1. Here they are worth 8, 4, 2 and 1.
+          say: >-
+            That is how you read an everyday number, with places worth 1,000, 100, 10 and 1. The idea here is the same,
+            only the places are worth 8, 4, 2 and 1.
         - answer: 15
-          say: That would be 1111. In 1011 one place is dark. Leave it out.
+          say: >-
+            You know the places, because 8 + 4 + 2 + 1 is 15. But that would be 1111. One lamp in 1011 is dark, and a
+            dark place adds nothing.
         - answer: 7
-          say: That would be 0111. Look again at the lamp on the far left.
-      otherwise: Write 8, 4, 2 and 1 under the four digits, and add up only those below a 1.
+          say: That would be 0111, with the lamp on the far left dark. Look at it again. It is the one that is worth the most.
+        - above: 15
+          say: Four lamps can't show such a large number. Even with all of them lit, they only make 8 + 4 + 2 + 1 = 15.
+      otherwise: Write 8, 4, 2 and 1 under the four digits. Then add up only those that stand below a 1.
       hints:
         - Look at the digits of 1011. Which of the four places show a 1?
         - In 1011, only the place worth 4 is dark.
@@ -233,11 +270,17 @@ steps:
           correct: true
           say: C, A, T. Your phone turns bits into text in the same way.[@letters]
         - text: COT
-          say: The first and the last letter are right. But O ends in 1111, and the byte in the middle doesn't.
+          say: >-
+            The first and the last letter are right. O and A look alike at the start, so compare their ends. O ends in
+            1111. How does the byte in the middle end?
         - text: CAR
-          say: The first two letters are right. Compare the last byte with T and with R once more.
+          say: >-
+            The first two letters are right, and T and R are easy to mix up. Compare the last three bits. R ends in 010.
+            And the last byte here?
         - text: ACT
-          say: These are the right letters in the wrong order. The first byte ends in 11.
+          say: >-
+            You found the right letters. But bytes are read one after the other, like the letters of a word. The first
+            one ends in 0011. Which letter is that?
       hints:
         - Go byte by byte. Which letter in the table matches the first one?
         - All five bytes begin with 010, so compare the last few bits.
@@ -259,21 +302,31 @@ steps:
       caption: Seven squares wide, six squares high.
     exercise:
       type: spot
-      ask: Someone wrote the picture down as bits. Tap the row with the mistake.
+      ask: Someone wrote the picture down as bits. Choose the row with the mistake.
       lines:
         - text: "Row 1: 1000001"
-          say: This row is right. The two ears stand at the ends, with empty squares in between.
+          say: >-
+            It looks bare, but it is right. The two ears stand at the ends, with empty squares in between. Which row lower
+            down has gaps in the wrong places?
         - text: "Row 2: 1111111"
-          say: This row is right. All seven squares are blue.
+          say: >-
+            Seven ones in a row may look like a slip of the pen, but all seven squares are blue. Look for the mistake in
+            a row with holes.
         - text: "Row 3: 1101011"
           correct: true
           say: Yes. The eyes are the second square and the sixth, so the row should be 1011101.
         - text: "Row 4: 1111111"
-          say: This row is right. All seven squares are blue.
+          say: >-
+            Seven ones again, and that is no copying mistake, because rows 2 and 4 look the same. Look for the mistake in
+            a row with holes.
         - text: "Row 5: 1110111"
-          say: This row is right. The gap in the middle is the nose.
+          say: >-
+            You noticed the gap in the middle, and it belongs there. It is the nose. Which other row has gaps, and are
+            they in the right places?
         - text: "Row 6: 0111110"
-          say: This row is right. The chin is narrower, so both ends are empty.
+          say: >-
+            One blue square fewer at each end, and that is right. The chin is narrower than the rest of the face. Look
+            further up.
       hints:
         - Compare one row at a time, from left to right.
         - Look closely at the eyes.
@@ -298,16 +351,32 @@ steps:
         questions there would be only 512 patterns, so some numbers would have to share one.
       wrong:
         - answer: 9
-          say: Nine answers have only 512 patterns. That can't tell 1,000 numbers apart.
+          say: >-
+            So close! Nine answers have 512 patterns, and that sounds like a lot. But with 1,000 numbers, some of them
+            would have to share a pattern.
         - answer: 500
-          say: That is how many numbers are left after the first question. The next question halves them again.
+          say: >-
+            That is how many numbers are left after the first question. But you don't have to ask for them one by one.
+            The next question halves them again.
         - answer: 999
-          say: That is what it takes to ask for each number in turn. Halving gets you there much sooner.
+          say: >-
+            You would get there, by asking for each number in turn. But such a question drops only one number. A good
+            one drops half of them.
         - answer: 1000
-          say: That is how many numbers there are. You don't have to ask for each one, because every good question halves them.
+          say: >-
+            There are 1,000 numbers, but not each of them needs its own question. One good question gets rid of half of
+            them. How often can you do that?
         - answer: 11
-          say: Eleven would work, but you can do it with one less.
-      otherwise: Count how often you have to double 1 until you reach at least 1,000.
+          say: >-
+            Eleven would work, and you would never be short of one. But is each of them needed? Work out how many patterns
+            you have with one answer less.
+        - below: 10
+          say: >-
+            Halving is fast, but not that fast. Each answer doubles the number of patterns, and one answer has 2. When
+            do you reach 1,000?
+      otherwise: >-
+        You need fewer questions than that. Count how often you have to double 1 until you reach at least 1,000. Each
+        doubling stands for one answer.
       hints:
         - Each answer is a bit. How many patterns do you need?
         - One bit has 2 patterns, two bits have 4. Go on doubling until you pass 1,000.

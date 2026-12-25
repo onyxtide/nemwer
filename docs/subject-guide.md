@@ -28,7 +28,7 @@ The map comes before any lesson, because other subjects link to it.
 2. List the concepts, from the first thing a beginner needs to what specialists still argue about. The tables of contents of two or three good textbooks are a safe start. A concept is one idea that can be explained, practised and repeated on its own.
 3. Search before you add one, with `uv run nemwer find entropy`. If another subject teaches it, link to it with `needs` or `related`.
 4. Group the concepts into units. Each unit answers one question that makes somebody curious, and builds on the units before it.
-5. Choose an animal for each unit. It starts as raw stone, each concept polishes a part of it, and at the end it comes alive. Take the real animal from the history of the idea, like Schrödinger's cat, or one that shows the idea with a true fact, like the water strider that is held up by surface tension. The story needs a source. If you find none, take another animal. You only choose it, because all animals are made with one recipe.
+5. Choose an animal for each unit. It starts as raw stone, each concept polishes a part of it, and at the end it is a figurine of blue glass and gold. Take the real animal from the history of the idea, like Schrödinger's cat, or one that shows the idea with a true fact, like the water strider that is held up by surface tension. The story needs a source. If you find none, take another animal. You only choose it, because all animals are made with one recipe.
 6. Write the list of units in `curriculum/<subject>/map.yaml`, and each unit in a file of its own beside it. [The format](format.md#the-map) shows both. Set `complete: true` when the map covers all four levels.
 7. Run `uv run nemwer check <subject>`, and give the map to [an independent reader](#independent-readers).
 8. Open a pull request with the map alone.
@@ -52,11 +52,13 @@ Go unit by unit, with one pull request for each. The lessons of a unit can be wr
 - **Each step holds one idea**, and at least every third step asks for something.
 - **It starts from everyday life.** Compare new ideas with kitchens, queues, bicycles or the weather, in a way that works anywhere in the world. Always say where the comparison stops working.
 - **It is as deep as its level.** Foundations need no training. Advanced and expert lessons have real derivations, real data and open questions, in the same friendly voice.
-- **It uses 3D and characters where they help** somebody to see or remember, like the cat for Schrödinger. Look for a model with `nemwer find` before you make one.
-- **It varies.** Take three to five types of exercise, each because it fits. The last step can be a harder challenge.
-- **It helps before it tells.** Hints lead towards the answer without giving it away, and each wrong answer gets a reply of its own. When a learner takes one idea for another, name that idea with [`mixes_up`](exercises.md#what-makes-an-exercise-good), so that the app can bring back both.
+- **It can be touched.** For each idea, first look for something that a learner can move, try out or turn: an `explore`, a 3D model, a puzzle. Take a drawing, a graph or a photo when that isn't possible or would take too long, or when a still picture explains it better. The checks remind you when nothing in a lesson moves.
+- **It uses characters where they help** somebody to see or remember, like the cat for Schrödinger. Look for a model with `nemwer find` before you make one.
+- **It varies.** Spread the [types of exercise](exercises.md) evenly, so that nobody can guess what comes next. The last step can be a harder challenge.
+- **It explains every wrong answer.** Each one gets [a reply of its own](exercises.md#replies-to-wrong-answers), which starts from the idea behind it, says why it doesn't fit, and leads on. This is where most people read theory, so put it there. When a learner takes one idea for another, name that idea with [`mixes_up`](exercises.md#hints-and-mix-ups), so that the app can bring back both.
 - **It works for everybody.** Describe every picture, never rely on colour, and explain each new word.
-- **It respects the learner.** Speak to "you" in short sentences and British spelling. Leave out praise, pressure and words like "simply". Points and rewards come from the app.
+- **It helps before it tells.** Hints lead towards the answer without giving it away.
+- **It respects the learner.** Speak to "you" in short sentences and British spelling. Leave out empty praise, pressure and words like "simply". Points and rewards come from the app.
 
 ## What stays out
 

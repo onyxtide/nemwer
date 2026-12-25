@@ -1,4 +1,5 @@
 # Checks the website: types, unit tests, production build and browser tests (including accessibility).
+# On main, the website that passed is then published to https://nemwer.com. handoff/website.md says how that is set up.
 name: Website
 
 on:
@@ -9,6 +10,7 @@ on:
       - "tools/**"
       - "curriculum/**"
       - "lessons/**"
+      - "sources/**"
       - "assets/models/**"
       - ".github/workflows/web.yml"
   push:
@@ -19,6 +21,7 @@ on:
       - "tools/**"
       - "curriculum/**"
       - "lessons/**"
+      - "sources/**"
       - "assets/models/**"
       - ".github/workflows/web.yml"
   workflow_dispatch:
@@ -55,8 +58,57 @@ jobs:
       - name: Run website unit tests
         run: npm --prefix web test
       - name: Build the website
+        env:
+          NEMWER_LAUNCHED: "" # "1" lets search engines in. Only Mario decides that.
         run: npm --prefix web run build
-      - name: Install Chromium for browser tests
-        run: npx --prefix web playwright install --with-deps chromium
+      - name: Build the same pages for the Android app
+        run: npm --prefix web run app
+      - name: Install the browsers for the tests
+        run: npx --prefix web playwright install --with-deps chromium firefox webkit
       - name: Run browser and accessibility tests
+        env:
+          ALL_BROWSERS: 1
         run: npm --prefix web run e2e -- --trace off
+      - name: Keep the website that passed
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: website
+          path: web/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish to nemwer.com
+    needs: website
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # to prove to Google who we are. There is no key.
+    environment:
+      name: nemwer.com
+      url: https://nemwer.com
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: website
+          path: web/dist
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: nemwer
+          workload_identity_provider: projects/909161158699/locations/global/workloadIdentityPools/github/providers/website
+          service_account: website-publisher@nemwer.iam.gserviceaccount.com
+      - name: Publish
+        working-directory: web
+        run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project nemwer --non-interactive --message "${GITHUB_SHA::7}"
+      - name: Look whether it is online
+        working-directory: web
+        run: node scripts/live.mjs https://nemwer.com

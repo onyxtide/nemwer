@@ -6,6 +6,7 @@ const repository = new URL('..', import.meta.url).pathname;
 export default defineConfig({
   server: { fs: { allow: [repository] } },
   build: {
+    outDir: process.env.VITE_APP === '1' ? 'dist-app' : 'dist',
     target: 'es2022',
     assetsInlineLimit: 0, // the page's security policy allows files of our own, but no data: scripts or fonts
     emptyOutDir: true,

@@ -27,7 +27,7 @@ The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 By the owner:
 
 - Blue and gold. The dark look for everybody at the first visit, light one tap away.
-- The figures are **stone that comes alive**. Smooth, balloon-like 3D models were turned down as not engaging enough. Figures made by ourselves or with a generator such as Meshy are both fine. So far all are made by our own scripts.
+- The figures are **stone that begins to shine**: raw at first, then polished part by part into a figurine of blue glass and gold. It stays one, and no living animal steps out (decided on 25 December 2026, before that it did). Smooth, balloon-like 3D models were turned down as not engaging enough. Figures made by ourselves or with a generator such as Meshy are both fine. So far all are made by our own scripts.
 - A profile with progress, hints and saved things. The small quizzes and the way sources are shown stay as they are.
 - The logo is the bull with the sun, and stays minimal.
 - Android and the website. iOS is postponed, and nothing may mention it.
@@ -38,7 +38,7 @@ By us, and seen by the owner, who can still change it:
 
 - **The horizon.** Every idea learned is a small sun that rises, sinks and is lifted again by a review. Gold only for what somebody knows, for a right answer and for the one thing of a step. Blue for everything to tap. Ember for "Not quite".
 - No lives, no leagues, no lost streaks, no reminder that nobody asked for. Everything works without an account.
-- Stone is polished in lessons and raw or half polished to show progress. The living animal is only the reward for a whole chapter.
+- Stone is polished in lessons and raw or half polished to show progress. The finished figurine, which can be turned round, is the reward for a whole chapter.
 - The Nemwer bull always stays stone. We assumed that its figure, like the name and the logo, is not under an open licence, and the owner can still decide that. Other signs, figures and pictures are CC BY-SA 4.0, and the scripts Apache 2.0.
 - The app has no donation button and no link to one, because of the rules of Google Play. A donation unlocks nothing.
 - The numbers behind all this (sizes, corners, type, contrast) are in [look.md](../design/look.md).
@@ -48,13 +48,11 @@ By us, and seen by the owner, who can still change it:
 | What | Where it stands |
 | --- | --- |
 | **The lesson screens show an older wording** of The cat in the box, and an older box | The final wording is in [the lesson](../lessons/quantum-mechanics/the-cat-in-the-box/). The change is half done in [design/source/lesson-update](../design/source/lesson-update/README.md), with a list of what is missing. Until then the lesson in the repository is right, and the screens are right about everything but its words |
-| **The colour `white` for drawings** | Lessons can use it for things that are really white, such as a polar bear. `--nw-white` is missing in `design/tokens`: `#FFFFFF` in the light look, `#F7F3EA` in the dark one, with lines on it in `on-gold`. The rule for it is in [docs/format.md](../docs/format.md) |
-| **Newer pictures of the figures** | The screens and `design/figures/` show the first version of the figures. The newer ones look almost the same, so this can wait |
-| **The rabbit isn't alive yet** | Its stone version is finished, in `design/source/figures/finished/rabbit/`. It needs `figures/rabbit_alive.py`, like `cat_alive.py`. Then it can go into the library for the chapter about Fibonacci in mathematics |
-| **All other animals** | The maps have chosen 729 of them, listed in [animals.md](animals.md). Only the cat is complete. Feathers, scales, shells and wet skin still need a module each, like `nemwer3d/fur.py` for fur. **Lessons don't have to wait for them:** the format allows a chapter without its figure, and the app then shows the name and the story alone |
+| **Newer pictures of the figures** | The screens show the first version of the figures, and the box of the cat without its lid behind it. The website uses the newer ones, so this can wait |
+| **The rabbit** | It is finished, in `design/source/figures/finished/rabbit/`, and can go into the library for the chapter about Fibonacci in mathematics |
+| **All other animals** | The maps have chosen 729 of them, listed in [animals.md](animals.md). Only the cat is in the library. Since the figures stay glass, each new one needs its shape and its parts, but no fur, feathers or scales. **Lessons don't have to wait for them:** the format allows a chapter without its figure, and the app then shows the name and the story alone |
 | **Two bulls** | Mathematics has chosen a `bull` (Archimedes) and astrophysics the bull of the sun god. Our figure can't be used for either, because it is part of the brand. Each needs a figure of its own that looks different, or another animal |
 | **The animals named in `design/figures.md`** | Chosen before the maps were written. Several have moved to another chapter or subject. The maps win |
-| **The page "Support Nemwer"** | The two addresses of Ko-fi and PayPal are missing, in `p_web.py`. The owner has to confirm two drafts: the lines about where the money goes, and that Nemwer is not a registered charity. [donations.md](../design/donations.md) has the list |
 | **The website** | Its code is in [`web/`](../web/), and [website.md](website.md) says what works and what is missing. It takes the design straight from these folders |
 | **The Android app** | Not started. The plan is to wrap the code of the website, see [website.md](website.md#next-steps-in-order). What differs from the website is in [screens.md](../design/screens.md#on-android) |
 
@@ -86,7 +84,7 @@ python make.py cat poster --quick      # a first small picture
 python make.py cat all                 # everything a figure has
 ```
 
-The figures are `cat`, `rabbit`, `cat_in_box`, `cell` and `bull`. On four cores a 3D file takes seconds, a picture of stone a minute, a living animal 8 minutes and its 24 sides 25 minutes. The same input gives the same file. [design/3d/README.md](../design/3d/README.md) explains step by step how to add an animal.
+The figures are `cat`, `rabbit`, `cat_in_box`, `cell` and `bull`. On four cores a 3D file takes seconds, a picture a minute. The same input gives the same file. [design/3d/README.md](../design/3d/README.md) explains step by step how to add an animal.
 
 Whoever makes figures or screens has to **look at the pictures**. The checks find a file that is too big or a missing part, but not an animal that looks like another one, or sad, or cut off.
 
@@ -94,14 +92,14 @@ Whoever makes figures or screens has to **look at the pictures**. The checks fin
 
 1. Add `--nw-white` to `design/tokens`.
 2. Finish `design/source/lesson-update`, following its page, and write pages and pictures again.
-3. Bring the living rabbit, and put the rabbit into the library.
-4. Make the animals of the first chapters that get lessons, a few at a time. Show the owner the first ones of each kind of skin, before making many.
+3. Put the rabbit into the library.
+4. Make the animals of the first chapters that get lessons, a few at a time. Show the owner the first ones before making many.
 5. Put the addresses into the support page when the owner has them.
 6. The Android app, after the website.
 
 ## Agreements with other parts
 
-- **Lesson format.** `docs/` and `tools/` belong to it. An animal in the library needs `model.glb`, `poster.webp`, `alive.webp` and at least 9 parts to polish. `stages.webp` is optional, see [docs/format.md](../docs/format.md).
+- **Lesson format.** `docs/` and `tools/` belong to it. An animal in the library needs `model.glb`, `poster.webp` and at least 9 parts to polish. `stages.webp` is optional, see [docs/format.md](../docs/format.md).
 - **Subjects** choose their animals and find the sources of the stories. They don't make figures.
 - **Website.** Its code takes `design/tokens/nemwer.css`, the logo, the signs, the icons and several pictures of `design/figures/` straight from these folders. Don't rename or move them.
 - **Logo.** Its files are final. How they were drawn is in [design/logo/source](../design/logo/source/).

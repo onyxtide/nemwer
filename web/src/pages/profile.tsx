@@ -20,7 +20,7 @@ const TITLES: Record<string, [string, string]> = {
   progress: ['Your progress - Nemwer', 'Your calendar of suns, review score, and progress in every subject.'],
   hints: ['Hints for you - Nemwer', 'Ideas you mix up and questions to try again, made from your own answers.'],
   saved: ['Saved - Nemwer', 'Pictures, formulas, words, questions, notes, and sources you kept.'],
-  animals: ['Your animals - Nemwer', 'Every chapter has an animal of raw stone that comes alive as you learn.'],
+  animals: ['Your animals - Nemwer', 'Every chapter has an animal of raw stone that you polish as you learn.'],
 };
 
 export const head = (_: unknown, params: Record<string, string>) => {
@@ -118,9 +118,9 @@ export default function Profile({ params }: { params: Record<string, string> }) 
     ? `${count(totalIdeas, 'idea')} in your sky${low ? `, ${low} ${low === 1 ? 'is' : 'are'} sinking` : ''}`
     : 'Your sky is still empty. Every lesson adds a sun.';
 
-  const awakeCount = animals.filter((item) => item.now.awake).length;
-  const animalsLine = awakeCount
-    ? `${capital(small(awakeCount))} awake${animals.length > awakeCount ? `, ${animals.length - awakeCount} in progress` : ''}`
+  const complete = animals.filter((item) => item.now.whole).length;
+  const animalsLine = complete
+    ? `${capital(small(complete))} complete${animals.length > complete ? `, ${animals.length - complete} in progress` : ''}`
     : animals.length
       ? `${capital(small(animals.length))} in progress`
       : 'Waiting in raw stone';

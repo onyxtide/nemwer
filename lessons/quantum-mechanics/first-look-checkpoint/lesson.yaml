@@ -45,9 +45,13 @@ steps:
             Yes. H brings every coin of the second kind back to heads. A coin that already is heads or tails gives a toss-up,
             so with the first kind you would find about 50 heads.[@h-twice]
         - text: Open the boxes, and count the heads
-          say: Both kinds give you about 50 heads. Counting alone can't tell them apart.
+          say: >-
+            Counting is a good habit, and often it settles things. But here both kinds give you about 50 heads. You need
+            a test where the two kinds behave differently.
         - text: Open each box twice, one look right after the other
-          say: The second look repeats the first one, whichever kind of box it is.
+          say: >-
+            Looking twice sounds careful. But the second look only repeats the first one, whichever kind of box it is.
+            What could you do to the coin before you look?
       hints:
         - The test has to give a different result for each kind of box.
         - What did H do to a coin that had already been through H once?
@@ -56,7 +60,7 @@ steps:
     title: Read the label
     about: born-rule
     text: >-
-      The label on the next box says that you will find its coin on heads with a chance of 49%.
+      The coin in the next box is in a superposition. The label says that you will find it on heads with a chance of 49%.
 
       The label doesn't give the amplitude for heads. But you know how amplitudes and chances belong
       together.[@born-rule]
@@ -69,16 +73,36 @@ steps:
       right: 0.7 × 0.7 = 0.49. The label can't tell you the sign, because −0.7 gives the same chance.
       wrong:
         - answer: 0.49
-          say: That is the chance itself. Which number, multiplied by itself, gives 0.49?
+          say: >-
+            You read the label correctly, and that is the chance. The amplitude is what you square to get it. Which
+            number, multiplied by itself, gives 0.49?
         - answer: 0.24
-          say: You squared the chance. The chance already is a square, so go the other way.
+          say: >-
+            You squared, so you remember the rule. But the chance already is the square. Go back one step: what was
+            squared to get 0.49?
         - answer: 0.245
-          say: You took half of the chance. Look for a number that gives 0.49 when you multiply it by itself.
+          say: >-
+            You took half of the chance. That would fit if the chance were twice the amplitude, but it is the amplitude
+            times itself. How much is 0.245 × 0.245?
         - answer: 7
-          say: That fits 49, but 49% is 0.49. So the amplitude is ten times smaller.
+          say: >-
+            7 × 7 is 49, so you have found the key. Now mind the decimal point. 49% is 0.49, and no amplitude has a size
+            of more than 1.
         - answer: 0.51
-          say: That is the chance of tails. The question is about the amplitude for heads.
-      otherwise: The chance is the square of the size. So find the number that gives 0.49 when multiplied by itself.
+          say: >-
+            That is what is left for tails, 100% minus 49%. The question stays with heads, and asks for the amplitude
+            behind its chance.
+        - below: 0
+          say: >-
+            The sign can well be a minus, because the square is the same. But the question asks only for the size, and a
+            size has no sign.
+        - above: 1
+          say: >-
+            An amplitude larger than 1 would mean a chance of more than 100%. Write 49% as a decimal number first. Then
+            look for the number behind it.
+      otherwise: >-
+        The chance is the square of the size. So look for the number that gives 0.49 when you multiply it by itself. Try
+        one, see if it is too large, and come closer.
       hints:
         - Write 49% as a decimal number first.
         - What times itself makes 49? Then mind the decimal point.
@@ -99,22 +123,51 @@ steps:
         middle one −0.2, and the lower one has a question mark.
       caption: Two of the three amplitudes are known.
     exercise:
-      type: number
-      ask: Which amplitude does the third way bring?
-      answer: -0.3
-      tolerance: 0.005
-      check: 0 - (0.5 - 0.2)
+      type: explore
+      ask: Set the amplitude of the third way so that the box stays empty.
+      controls:
+        - id: third
+          label: Amplitude of the third way
+          from: -0.8
+          to: 0.6
+          step: 0.1
+          start: 0.2
+      values:
+        sum: 0.5 - 0.2 + third
+        chance: sum^2
+      graph:
+        alt: >-
+          The chance that a photon arrives in the box, for each amplitude of the third way. The curve falls to zero at one
+          place on the negative side, and climbs on both sides of it.
+        x: {label: Amplitude of the third way, from: -0.8, to: 0.6}
+        y: {label: Chance, from: 0, to: 1, as: percent}
+        curves:
+          - {label: In the box, y: (0.3 + x)^2, colour: blue}
+        points:
+          - {x: third, y: chance}
+      readouts:
+        - {label: Sum of all three, value: sum}
+        - {label: A photon arrives in the box, value: chance, as: percent}
+      goal: abs(sum) < 0.01
+      solution: {third: -0.3}
       right: The first two add up to 0.3. Only −0.3 brings the sum to 0, and then the chance is 0 as well.
       wrong:
-        - answer: 0.3
-          say: Then the three add up to 0.6, and 36% of the photons would arrive. Which sign do you need?
-        - answer: -0.7
-          say: The second amplitude has a minus sign, so the first two add up to 0.3 and not to 0.7.
-        - answer: 0
-          say: Then 0.3 would be left over, and 9% of the photons would arrive.
-        - answer: -0.5
-          say: That cancels the first way, but then the −0.2 of the second one is left over.
-      otherwise: The box stays empty when all three amplitudes add up to 0.
+        - when: third > 0.05
+          say: >-
+            A third way sounds like more photons, and with this sign it brings them. All that is positive adds to the
+            sum. Which sign takes something away?
+        - when: third > -0.05
+          say: >-
+            Without a third amplitude, the first two are left alone. They add up to 0.3, and squared that is 9%. So some
+            photons would still arrive.
+        - when: third > -0.25
+          say: >-
+            The sign is right, and fewer photons arrive. But the first two ways are still a little stronger. How much is
+            left of the sum?
+        - when: third < -0.35
+          say: >-
+            Now the third way is too strong. The sum has dropped below 0, and its square is positive again. So photons
+            arrive once more. Go back a little.
       hints:
         - Add the two amplitudes that you know.
         - What do you have to add to get to 0?
@@ -131,28 +184,36 @@ steps:
       type: image
       file: figures/log-book.svg
       alt: >-
-        A photon flies towards five round filters in a row. The first one lies flat, the second is slanted, the third stands
-        upright, and the fourth and fifth lie flat.
+        A photon flies towards five round filters in a row. The lines on them are flat on the first, slanted on the
+        second, upright on the third, and flat on the fourth and the fifth.
       caption: The five filters from the log.
     exercise:
       type: spot
       ask: Choose the first line that can't have happened.
       lines:
         - text: "Filter 1 is flat. The photon passes."
-          say: This can happen. Nothing is known about the photon before this filter.
+          say: >-
+            This can happen, because nothing is known about the photon before this filter. Start from here: now it
+            swings flat. Can it pass the next one?
         - text: "Filter 2 is slanted by 45°. The photon passes."
           check: cos(pi/4)^2 > 0.01
-          say: This can happen. A flat photon passes a filter slanted by 45° in half of the cases.[@angle-rule]
+          say: >-
+            A flat photon at a slanted filter, that looks like trouble. But at 45° it passes in half of the
+            cases.[@angle-rule] Behind the filter it is slanted.
         - text: "Filter 3 is upright. The photon passes."
           check: cos(pi/4)^2 > 0.01
-          say: This can happen. The photon was flat once, but filter 2 has made it slanted since.[@angle-rule]
+          say: >-
+            The photon was flat once, and a flat photon never passes an upright filter. But filter 2 has made it slanted
+            since, so this can happen.[@angle-rule]
         - text: "Filter 4 is flat. The photon passes."
           correct: true
           check: cos(pi/2)^2 > 0.01
           say: Yes. Behind filter 3 the photon is upright, and an upright photon never passes a flat filter.[@angle-rule]
         - text: "Filter 5 is flat, too. The photon passes."
           check: cos(0)^2 > 0.01
-          say: If a photon has passed one flat filter, it always passes a second one. The line that can't be true comes earlier.
+          say: >-
+            You are close. This filter stands right behind another flat one. A photon that has just passed a flat filter
+            always passes the next one, if it is flat, too. The line that can't be true comes earlier.
       hints:
         - For each line, ask how the photon swings when it arrives. Flat, slanted or upright?
         - Only the last filter that it passed counts. The ones before no longer matter.
@@ -180,13 +241,21 @@ steps:
       ask: Put the boxes in order, from the least likely place to the most likely one.
       ends: {first: Least likely, last: Most likely}
       items:
-        - {text: Box D, value: 0.1^2}
-        - {text: Box A, value: 0.3^2}
-        - {text: Box E, value: 0.4^2}
-        - {text: Box C, value: 0.5^2}
-        - {text: Box B, value: 0.7^2}
+        - text: Box D
+          value: 0.1^2
+        - text: Box A
+          value: 0.3^2
+          say: Both numbers look small. But squared they are 0.01 and 0.09, so Box A is nine times as likely as Box D.
+        - text: Box E
+          value: 0.4^2
+          say: As a plain number, −0.4 comes before 0.3. But squaring removes the minus sign, and 0.16 is more than 0.09.
+        - text: Box C
+          value: 0.5^2
+          say: Only the size counts for a chance, not the sign. The size 0.5 is larger than the size 0.4, and so is its square.
+        - text: Box B
+          value: 0.7^2
+          say: As a plain number, −0.7 is the lowest of all. But it has the largest size, and 0.7 × 0.7 is nearly one half.
       right: The chances are 1%, 9%, 16%, 25% and 49%. Together they make 100%, because the photon has to be somewhere.
-      otherwise: Only the size counts here, because a square is never negative. So −0.7 gives a larger chance than 0.5.
       hints:
         - Square each amplitude. What happens to a minus sign?
         - Try Box B and Box C first. Which one gives the larger square?
@@ -196,32 +265,48 @@ steps:
     about: decoherence
     text: >-
       This box holds a grain of dust in a superposition of two places. The amplitude for "left" is 0.6, and the one for
-      "right" is 0.8. Then air gets in and hides the superposition almost at once.[@dust-grain]
+      "right" is 0.8. Then air gets in, and in far less than a second it has done its work.[@dust-grain]
 
       After that, you open the box.
     exercise:
-      type: number
-      ask: How likely are you to find the grain on the left?
-      answer: 36
-      unit: "%"
-      tolerance: 0.5
-      check: 0.6^2
+      type: fill
+      ask: Complete the report for the case files.
+      text: >-
+        Air came in and carried away [[traces]] of the place. That hid the [[superposition]]. But the chance of finding the
+        grain on the left is still [[36%]].
+      extra: [amplitude, 50%, 60%, 64%]
       right: >-
-        0.6 × 0.6 = 0.36. Picking up traces doesn't change these chances.[@chances-stay] What gets lost is that "left" and "right" can
-        still add up or cancel out.
+        0.6 × 0.6 = 0.36. Picking up traces doesn't change these chances.[@chances-stay] What gets lost is that "left" and
+        "right" can still add up or cancel out.
       wrong:
-        - answer: 50
-          say: Air doesn't make both places equally likely. It picks up traces of the place, and the chances stay as they were.
-        - answer: 60
-          say: That is the amplitude. Square it to get the chance.
-        - answer: 64
-          say: That is the chance of finding the grain on the right.
-        - answer: 0
-          say: The two places don't cancel out, because "left" and "right" are different results.
-          mixes_up: quantum-interference
-        - answer: 0.36
-          say: That's the right size. Now write 0.36 as a percentage.
-      otherwise: The air hides the superposition, but it leaves the chances alone. Square the amplitude for "left".
+        - tile: amplitude
+          gap: superposition
+          say: >-
+            An amplitude is a number that belongs to one place. The air leaves these numbers as they are. What did the
+            box hold as long as both places counted together?
+        - tile: 50%
+          gap: 36%
+          say: >-
+            Two places, so half and half? Air doesn't make them equally likely. It only picks up traces of the place,
+            and the chances stay as they were.
+        - tile: 60%
+          gap: 36%
+          say: >-
+            That is the amplitude for "left", written as a percentage. One step is missing on the way from an amplitude
+            to a chance.
+        - tile: 64%
+          gap: 36%
+          say: You squared, and you squared correctly. But this is the chance for "right", and the report is about the left.
+        - gap: traces
+          say: >-
+            What can air take along when it bounces off a grain? Not the grain itself. Think of the paw prints on the
+            lower way.
+        - gap: superposition
+          say: >-
+            This was there before the air came in, and afterwards nobody can notice it any more. It held "left" and
+            "right", each with an amplitude.
+        - gap: 36%
+          say: This gap is for a chance, so look for a percentage. How likely would "left" be without any air?
       hints:
         - What does air pick up from the grain, and what does it leave as it is?
         - Without any air, how likely would "left" be?
@@ -280,20 +365,32 @@ steps:
       tolerance: 0.1
       check: 20*0.5^2 + 20*(0.5 - 0.5)^2
       right: >-
-        Only a click at Exit B tells you that a film is there and unspoiled. Each of the 20 films gives one with a chance
-        of 25%, and an empty box never does.
+        Only a click at Exit B tells you that a film is there and unspoiled. An empty box never gives one. Each of the 20
+        films does with a chance of 25%, and 25% of 20 is 5.
       wrong:
         - answer: 10
           say: >-
-            Ten films do stay unspoiled. But for some of them the photon left by Exit A, and that tells you nothing. Only a
-            click at Exit B finds a film.
+            Ten films do stay unspoiled, that is right. But for half of these the photon leaves by Exit A, as it does for
+            every empty box. So you can't be sure. Which click makes you sure?
         - answer: 20
-          say: That would be every film. But half of the 20 photons hit the film, and some leave by Exit A, which tells you nothing.
+          say: >-
+            That would be every film, and the shop would be happy. But half of the 20 photons hit the film. And some
+            leave by Exit A, just like the photons from the empty boxes.
         - answer: 25
-          say: That is how often Exit A clicks. It clicks for every empty box, so it doesn't prove that a film is there.
+          say: >-
+            Did you mean the 25% for a click at Exit B? Then take it of the 20 films. Or did you count the clicks at Exit
+            A? It clicks for every empty box too, so it proves nothing.
         - answer: 0
-          say: Exit B stays dark only for the empty boxes. A film blocks one way, so nothing cancels the other.
-      otherwise: Look at the 20 boxes with a film. A quarter of their photons leave by Exit B.
+          say: >-
+            Exit B stays dark, but only for the empty boxes. A film blocks one of the two ways, so nothing cancels the
+            other. How many photons then arrive there?
+        - above: 20
+          say: >-
+            There are only 20 films in the shop, so you can't find more. Look at the photons that meet a film. Which
+            exit gives the film away?
+      otherwise: >-
+        Look only at the 20 boxes with a film. Some photons hit it, some leave by Exit A, and some by Exit B. Which
+        group finds a film, and how large is it?
       hints:
         - Which click can never come from an empty box?
         - What happens to 20 photons when a film blocks the lower way?
@@ -340,7 +437,17 @@ steps:
       right: >-
         A quarter of a wave does it, and so do three quarters. The two ways neither fully add up nor fully cancel out, so
         each photon is a toss-up.
-      otherwise: Watch both numbers. You are looking for the place where the two curves cross.
+      wrong:
+        - when: shift < 0.25
+          say: >-
+            The two ways still mostly add up at Exit A, so it gets more photons. A little more shift helps Exit B to
+            catch up.
+        - when: shift < 0.75
+          say: >-
+            Now Exit B gets more. Close to half a wave, the two ways nearly cancel out at Exit A. Look for a place where
+            the two curves cross.
+        - when: shift > 0.75
+          say: Nearly a whole wave is almost the same as no shift at all, so Exit A gets more again. Go back a little.
       hints:
         - Where do the two curves in the picture meet?
         - Look halfway between no shift and half a wave.
@@ -405,11 +512,17 @@ steps:
             Case closed! With an empty box Exit B never clicks. And a photon that reaches an exit has not hit the
             cat.[@click-means-there]
         - text: The cat is in Box 2, and the photon has woken it
-          say: The place is right. But a photon that hits the cat reaches no exit, and here every photon clicked.
+          say: >-
+            The place is right. But a photon that hits the cat reaches no exit, and here every photon clicked. So what
+            is the cat still doing?
         - text: The cat is in Box 1 or in Box 3
-          say: Exit A clicks for every empty box. Which click can't come from an empty one?
+          say: >-
+            Two clicks at Exit A look like a pattern. But Exit A clicks for every empty box. Which click can't come from
+            an empty one?
         - text: You can't know. One photon for each box is not enough
-          say: That is true for a click at Exit A. But one of these clicks can't come from an empty box.
+          say: >-
+            A good detective is careful, and for a click at Exit A you would be right. But one of these three clicks
+            can't come from an empty box.
       hints:
         - By which exit do the photons leave when the box is empty?
         - What happens to a photon that hits the cat?
@@ -431,17 +544,28 @@ steps:
       check: 50*(0.5 - 0.5)^2 + 50*(0.5^2 + 0.5^2)
       right: >-
         The 50 unrecorded photons all leave by Exit A. The 50 recorded ones split evenly, so 25 come out at Exit
-        B.[@which-way] A half-asleep guard brings back half of the toss-up.
+        B.[@which-way] That is halfway between no guard, with none at Exit B, and
+        a wide-awake one, with 50.
       wrong:
         - answer: 50
-          say: That would be right if the guard recorded every photon. What do the unrecorded ones do?
+          say: >-
+            That would be right if the guard recorded every photon. But for half of them it was asleep. Where do those
+            photons go?
         - answer: 0
-          say: That would be right if nothing kept a trace. Whether somebody reads the notes doesn't matter.
+          say: >-
+            Nobody reads the notes, so they don't count? They do, because a trace is enough. Follow the 50 recorded
+            photons to the exits.
         - answer: 12.5
-          say: You halved once too often. The 50 recorded photons are a toss-up between the two exits.
+          say: >-
+            You have the right groups. But a quarter at Exit B belongs to a way that is blocked. The guard only takes
+            notes and stops no photon, so all 50 recorded ones reach an exit.
         - answer: 75
-          say: That is how many leave by Exit A.
-      otherwise: Split the photons into two groups of 50, recorded and unrecorded. Follow each group to the exits.
+          say: You worked out Exit A, and worked it out correctly. What is left for Exit B?
+        - above: 50
+          say: The 50 photons that nobody recorded all leave by Exit A. So Exit B can't get more than the other 50.
+      otherwise: >-
+        Split the photons into two groups of 50, recorded and unrecorded. Follow each group to the exits. How many of
+        each arrive at Exit B?
       hints:
         - What do 50 photons do when nothing records their way?
         - What do 50 photons do when something does?

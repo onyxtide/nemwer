@@ -41,9 +41,13 @@ steps:
           correct: true
           say: Yes. You see a thing in torchlight because light bounces off it.[@ordinary-seeing] So ordinary seeing always wakes this cat.
         - text: Nothing, because light is far too weak to disturb anything
-          say: For most things that is true. This cat, however, wakes from a single photon.
+          say: >-
+            For most things that is true, and nobody tiptoes past a chair with a torch. This cat, however, wakes from a
+            single photon. How many must reach it before you can see it?
         - text: Nothing, because the light only flew past it
-          say: Light that flies past the cat never comes back to your eyes. What you see has bounced off the cat.
+          say: >-
+            That would be lovely, because the cat would sleep on. But light that flies past it can show you only the
+            back of the box. How did the cat itself get into your view?
       hints:
         - How does the light get from the cat to your eyes?
 
@@ -155,14 +159,20 @@ steps:
       ask: You send in one photon, and Exit B clicks. Somebody explains what that means. Choose the line that is wrong.
       lines:
         - text: With an empty box, Exit B never clicks.
-          say: This is right. The two ways cancel out there.
+          say: >-
+            This line is right, and all the others rest on it. In an empty box, the two ways cancel out at Exit B. Which
+            line says more than the click can tell?
         - text: So the box isn't empty.
-          say: This is right. Something in the lower way has ended the cancelling.
+          say: >-
+            This follows from the line before. An empty box leaves Exit B dark, so something in the lower way has ended
+            the cancelling. But how did it do that?
         - text: The photon must have bounced off the cat.
           correct: true
           say: Yes, this is the slip. A photon that hits the cat never reaches an exit, and it would have woken the cat.
         - text: The cat is still asleep.
-          say: This is right. The only photon arrived at Exit B, so none hit the cat.
+          say: >-
+            It sounds too good, but it is right. There was only one photon, and it arrived at Exit B. So none was left
+            to hit the cat.
       hints:
         - What becomes of a photon that hits the cat?
         - How many photons were sent in?
@@ -183,9 +193,13 @@ steps:
           correct: true
           say: Yes. The ghost never changes what light does, so both ways still cancel out. You can't find it with this trick.
         - text: It clicks in 25% of the cases
-          say: That happens when the lower way is blocked. The ghost blocks nothing.
+          say: >-
+            That is how it goes with the cat, because the cat blocks the lower way. The ghost blocks nothing, so the
+            light finds the same two ways as with an empty box. What does Exit B do then?
         - text: It clicks every time
-          say: Even the cat gives a click at Exit B only in 25% of the cases. And the ghost blocks nothing at all.
+          say: >-
+            That would be a fine ghost detector! But even the cat gives a click at Exit B only in 25% of the cases, and
+            only because it blocks a way. What does the ghost block?
       hints:
         - Does the ghost take away one of the two amplitudes?
 
@@ -207,14 +221,28 @@ steps:
         up.[@one-in-three]
       wrong:
         - answer: 25
-          say: That is the chance with the first photon. After a click at Exit A you get another try.
+          say: >-
+            That is right for the first photon. But the game isn't over after a click at Exit A. You send another photon
+            and get another chance. So the answer has to be a little higher.
         - answer: 50
-          say: The two endings aren't equally likely. Waking has a chance of 50% with each photon, finding only 25%.
+          say: >-
+            Two endings, so half and half? They aren't equally likely. Each photon wakes the cat in 50% of the cases,
+            and finds it in only 25%. How many cats wake up for each one that you find?
         - answer: 31.25
-          say: That counts the first two photons, 25% + 6.25%. You may send even more.
+          say: >-
+            You are close, and your way of counting works. This is 25% for the first photon and 6.25% for the second. A
+            third and a fourth would add a little more each time.
         - answer: 66.7
-          say: That is the chance that the cat wakes up. The rest is what you want.
-      otherwise: Forget the clicks at Exit A, because they only mean "try again". Compare the two endings, 25% and 50%.
+          say: You worked out the other ending. That is the chance that the cat wakes up. What is left for the good ending?
+        - above: 50
+          say: >-
+            Each photon is more likely to wake the cat than to find it asleep. So the good ending can't happen in more
+            than half of the cases.
+        - below: 25
+          say: The first photon alone already finds the cat in 25% of the cases. More photons can only add to that.
+      otherwise: >-
+        Forget the clicks at Exit A for a moment, because they only mean "try again". What counts are the two endings,
+        25% and 50% with each photon. How do they compare?
       hints:
         - It always ends in one of two ways. Either you find the cat asleep, or it wakes up.
         - How many cats wake up for each one that you find asleep?
@@ -235,25 +263,43 @@ steps:
         the box. The flat part, with the amplitude 0.26, goes into the box, where a cat sleeps.
       caption: The amplitude for "flat" is small, because the turn is small.[@one-turn]
     exercise:
-      type: number
-      ask: A cat sleeps in the box. How likely is this photon to hit it? A whole number of percent is enough.
-      answer: 6.7
-      unit: "%"
-      tolerance: 0.5
-      check: sin(pi/12)^2
+      type: fill
+      ask: How risky is this photon for the cat? Complete the sentences.
+      text: >-
+        The part that goes into the box has the amplitude 0.26. You [[square]] this number and get a risk of about
+        [[7%]] for the cat. At a half-silvered mirror, the risk was [[50%]]. So a small turn means a [[smaller]] risk.
+      extra: [26%, double, larger]
       right: >-
-        0.26 × 0.26 is about 0.07, so 7%. At a half-silvered mirror it was 50%. The smaller the turn, the smaller the risk
-        for the cat.
+        0.26 × 0.26 is about 0.07, so 7%. The upright part flies past the box and brings no risk at all. Could you make
+        the turn even smaller?
       wrong:
-        - answer: 26
-          say: That is the amplitude for "flat" as a percentage. Square it to get the chance.
-        - answer: 93.3
-          say: That is the chance that the photon goes past the box.
-        - answer: 50
-          say: A half-silvered mirror would do that. This mirror sorts by swing direction, and only a small part is flat.
-        - answer: 0.067
-          say: That's the right size. Now write it as a percentage.
-      otherwise: Only the flat part goes to the cat. Take its amplitude from the picture and square it.
+        - tile: 26%
+          gap: 7%
+          say: >-
+            That is the amplitude itself, written as a percentage. It is the right number to start from, but a chance
+            is not the amplitude. Multiply 0.26 by itself. Do you get more than 0.26, or less?
+        - tile: double
+          gap: square
+          say: >-
+            Doubling would give 0.52, and that is not the chance. Think of a tile on the floor. The amplitude is its side,
+            and the chance is its area. How do you get from the side to the area?
+        - tile: larger
+          gap: smaller
+          say: >-
+            You might fear that a trick has its price. But compare the two risks in the sentences before. Which one
+            belongs to the small turn?
+        - gap: square
+          say: >-
+            This gap is for the step from an amplitude to a chance. You took it with 0.6 in "The cat in the box", and
+            with 0.5 at the two mirrors.
+        - gap: 7%
+          say: >-
+            This is the chance that belongs to 0.26. You get it by multiplying 0.26, about a quarter, by itself. A
+            quarter of a quarter is not much.
+        - gap: 50%
+          say: Think of the half-silvered mirror as a toss-up. One of its two ways led to the cat, and both were equally likely.
+        - gap: smaller
+          say: Look at the two risks side by side, the one at the half-silvered mirror and the one here.
       hints:
         - Which of the two parts goes into the box?
         - Its amplitude is 0.26. How do you get from an amplitude to a chance?
@@ -306,7 +352,19 @@ steps:
       right: >-
         24 rounds. With twice as many rounds, each turn is half as big and has only a quarter of the risk. That halves the
         whole risk. In a perfect setup it can get as small as you like.
-      otherwise: More rounds help, but you want no more than you need. Watch "Found asleep", and stop when it first reaches 90%.
+      wrong:
+        - when: rounds < 13
+          say: >-
+            Few rounds sound safer for the cat, but they need big turns, and a big turn is a big risk. Watch "Turn in
+            each round" shrink while you add rounds.
+        - when: rounds < 24
+          say: >-
+            You are close. More than four out of five cats are found asleep, but it isn't 90% yet. Go on until it is,
+            for the first time.
+        - when: rounds > 24
+          say: >-
+            The cats sleep well here, and you find more than 90% of them. But you were looking for the smallest number
+            of rounds. How far can you go back?
       hints:
         - Six rounds find 66% of the cats, and twelve rounds 81%.
         - Where does the curve cross the height of 90%?
@@ -324,13 +382,29 @@ steps:
       ask: How likely is each of these to find a sleeping cat without waking it, if no light gets lost? Put them in order.
       ends: {first: Least likely, last: Most likely}
       items:
-        - {text: "A torch", value: 0}
-        - {text: "Two half-silvered mirrors, one photon", value: 0.25}
-        - {text: "Two half-silvered mirrors, as many photons as needed", value: 1/3}
-        - {text: "Six rounds with small turns", value: cos(pi/12)^12}
-        - {text: "Thirty rounds with small turns", value: cos(pi/60)^60}
+        - text: A torch
+          value: 0
+        - text: Two half-silvered mirrors, one photon
+          value: 0.25
+          say: >-
+            Seeing the cat in torchlight feels like the surest way. But the light has to hit it first, and that wakes it
+            every time. With the mirrors, it sleeps on in some of the cases.
+        - text: Two half-silvered mirrors, as many photons as needed
+          value: 1/3
+          say: >-
+            More photons do mean more danger for the cat, you are right. But they also add chances to find it asleep, and
+            that is the question here. With one photon it was 25%.
+        - text: Six rounds with small turns
+          value: cos(pi/12)^12
+          say: >-
+            A photon at the mirrors has a risk of 50%, and a turn of 15° only 7%. Even six of these small risks together
+            are less than one toss-up.
+        - text: Thirty rounds with small turns
+          value: cos(pi/60)^60
+          say: >-
+            Thirty risks sound worse than six. But each turn is only a fifth as big, and a fifth of the turn has about a
+            twenty-fifth of the risk.
       right: From never[@ordinary-seeing] to 25%, 33%, 66% and 92%.[@cat-in-the-box][@one-in-three][@rounds]
-      otherwise: The torch always wakes the cat. After that, more photons help a little, and more rounds help a lot.
       hints:
         - Which of them wakes the cat every time?
         - Your slider in the last step also shows six rounds and thirty rounds.
@@ -354,14 +428,26 @@ steps:
         Exit A does tell you something, but nothing certain.
       wrong:
         - answer: 25
-          say: That is how likely Exit A clicks when a cat is there. The question goes the other way round.
+          say: >-
+            You found this number in the table, but it answers another question: how often does Exit A click when a cat
+            is there? Here you know the click, and ask about the cat.
         - answer: 50
-          say: That was right before the photon. An empty box makes Exit A click more often, so the click changes the odds.
+          say: >-
+            That was right before the photon, with 40 cats in 80 boxes. But the click is news. An empty box makes Exit A
+            click more often than one with a cat. Which way does that shift the odds?
         - answer: 12.5
-          say: That is 10 of all 80 boxes. But you only look at the boxes where Exit A clicked.
+          say: >-
+            You counted the 10 boxes correctly. But then you compared them with all 80. You only look at the boxes where
+            Exit A clicked. How many are those?
         - answer: 80
-          say: That is the chance that the box is empty.
-      otherwise: Count how many of the 80 boxes make Exit A click, and in how many of these a cat is asleep.
+          say: You did the hard part. But this is the chance that the box is empty. What is left for the cat?
+        - above: 50
+          say: >-
+            Which boxes make Exit A click? The empty ones always do, and those with a cat only sometimes. So after this
+            click, a cat is less likely than before.
+      otherwise: >-
+        Count boxes instead of chances. How many of the 40 empty ones make Exit A click? And how many of the 40 with a
+        cat? Then look only at those.
       hints:
         - How many of the 40 empty boxes make Exit A click? And how many of the 40 with a cat?
         - Then look only at the boxes with a click at Exit A.

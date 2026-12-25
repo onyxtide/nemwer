@@ -197,7 +197,11 @@ class Predict(Exercise):
 
 
 class WrongNumber(Part):
-    answer: float
+    """One slip with its number, or every number above or below a limit."""
+
+    answer: float | None = None
+    above: float | None = None
+    below: float | None = None
     say: Words
     mixes_up: ConceptRef | None = None
     TEXTS = {"say": SAY}
@@ -212,7 +216,7 @@ class Number(Exercise):
     check: Formula | None = None
     from_: Id | None = Field(None, alias="from")
     right: Words
-    wrong: list[WrongNumber] = Field([], max_length=6)
+    wrong: list[WrongNumber] = Field([], max_length=8)
     otherwise: Words
     TEXTS = {"ask": ASK, "hints": HINT, "right": SAY, "otherwise": SAY}
 
@@ -237,13 +241,16 @@ class FormulaExercise(Exercise):
     symbols: dict[Name, Symbol] = Field(min_length=1, max_length=6)
     check: Formula
     right: Words
-    wrong: list[WrongFormula] = Field([], max_length=6)
+    wrong: list[WrongFormula] = Field([], max_length=8)
     otherwise: Words
     TEXTS = {"ask": ASK, "hints": HINT, "right": SAY, "otherwise": SAY}
 
 
 class WrongTile(Part):
-    tile: Words
+    """A wrong tile in this gap. Without a tile it answers for all others there."""
+
+    gap: Words
+    tile: Words | None = None
     say: Words
     mixes_up: ConceptRef | None = None
     TEXTS = {"say": SAY}
@@ -254,15 +261,15 @@ class Fill(Exercise):
     text: Words
     extra: list[Words] = Field([], max_length=5)
     right: Words
-    wrong: list[WrongTile] = Field([], max_length=6)
-    otherwise: Words
-    TEXTS = {"ask": ASK, "hints": HINT, "text": BODY, "right": SAY, "otherwise": SAY}
+    wrong: list[WrongTile] = Field([], max_length=12)
+    TEXTS = {"ask": ASK, "hints": HINT, "text": BODY, "right": SAY}
 
 
 class OrderItem(Part):
     text: Words
+    say: Words | None = None  # why it comes after the one before it
     value: Formula | None = None
-    TEXTS = {"text": ITEM}
+    TEXTS = {"text": ITEM, "say": SAY}
 
 
 class Ends(Part):
@@ -276,8 +283,7 @@ class Order(Exercise):
     items: list[Words | OrderItem] = Field(min_length=3, max_length=7)
     ends: Ends | None = None
     right: Words
-    otherwise: Words
-    TEXTS = {"ask": ASK, "hints": HINT, "items": ITEM, "right": SAY, "otherwise": SAY}
+    TEXTS = {"ask": ASK, "hints": HINT, "items": ITEM, "right": SAY}
 
 
 class SortItem(Part):
@@ -303,7 +309,8 @@ class LabelPlace(Part):
     part: Words
     name: Words
     find: Words
-    TEXTS = {"name": LABEL, "find": FIND}
+    say: Words | None = None
+    TEXTS = {"name": LABEL, "find": FIND, "say": SAY}
 
 
 class Label(Exercise):
@@ -312,8 +319,7 @@ class Label(Exercise):
     places: list[LabelPlace] = Field(min_length=2, max_length=6)
     extra: list[Words] = Field([], max_length=3)
     right: Words
-    otherwise: Words
-    TEXTS = {"ask": ASK, "hints": HINT, "extra": LABEL, "right": SAY, "otherwise": SAY}
+    TEXTS = {"ask": ASK, "hints": HINT, "extra": LABEL, "right": SAY}
 
 
 class SpotLine(Part):
@@ -361,6 +367,13 @@ class Readout(Part):
     TEXTS = {"label": LABEL}
 
 
+class WrongPosition(Part):
+    when: Formula  # a condition, such as reach < 5
+    say: Words
+    mixes_up: ConceptRef | None = None
+    TEXTS = {"say": SAY}
+
+
 class Explore(Exercise):
     type: Literal["explore"]
     controls: list[Control] = Field(min_length=1, max_length=3)
@@ -370,8 +383,8 @@ class Explore(Exercise):
     goal: Formula | list[Formula]
     solution: dict[Name, float]
     right: Words
-    otherwise: Words
-    TEXTS = {"ask": ASK, "hints": HINT, "right": SAY, "otherwise": SAY}
+    wrong: list[WrongPosition] = Field([], max_length=8)
+    TEXTS = {"ask": ASK, "hints": HINT, "right": SAY}
 
 
 AnyExercise = Annotated[

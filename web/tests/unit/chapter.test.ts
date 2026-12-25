@@ -6,24 +6,24 @@ const DAY = 86_400_000;
 const now = new Date('2026-12-23T18:30:00').getTime();
 
 describe('what stands next to the animal of a chapter', () => {
-  const words = (known: number, total: number, more: { awake?: boolean; checkpoint?: string; ready?: number } = {}) =>
-    animalWords({ known, total, awake: more.awake ?? false, ready: more.ready ?? total, checkpoint: more.checkpoint, called: 'the cat' });
+  const words = (known: number, total: number, more: { whole?: boolean; checkpoint?: string; ready?: number } = {}) =>
+    animalWords({ known, total, whole: more.whole ?? false, ready: more.ready ?? total, checkpoint: more.checkpoint, called: 'the cat' });
 
   it('says at the start what there is to win', () => {
     expect(words(0, 8)).toEqual(['8 ideas to learn.', 'Each one polishes a part of the cat.']);
     expect(words(0, 1)).toEqual(['One idea to learn.', 'It polishes the whole cat.']);
   });
-  it('counts down to the moment when it wakes up', () => {
-    expect(words(3, 8)).toEqual(['You know 3 of 8 ideas.', 'Five more and the cat wakes up.']);
-    expect(words(7, 8)).toEqual(['You know 7 of 8 ideas.', 'One more and the cat wakes up.']);
+  it('counts down to the last part', () => {
+    expect(words(3, 8)).toEqual(['You know 3 of 8 ideas.', 'Five more and the cat is complete.']);
+    expect(words(7, 8)).toEqual(['You know 7 of 8 ideas.', 'One more and the cat is complete.']);
   });
-  it('names the checkpoint when there is one, because that wakes it', () => {
-    expect(words(3, 8, { checkpoint: 'ready' })).toEqual(['You know 3 of 8 ideas.', 'Five more, and then the checkpoint wakes the cat.']);
-    expect(words(8, 8, { checkpoint: 'ready' })).toEqual(['You know all 8 ideas.', 'Now the checkpoint wakes the cat.']);
-    expect(words(1, 1, { checkpoint: 'planned' })).toEqual(['You know the idea of this chapter.', 'The checkpoint that wakes the cat is still being written.']);
+  it('names the checkpoint when there is one, because that completes it', () => {
+    expect(words(3, 8, { checkpoint: 'ready' })).toEqual(['You know 3 of 8 ideas.', 'Five more, and then the checkpoint completes the cat.']);
+    expect(words(8, 8, { checkpoint: 'ready' })).toEqual(['You know all 8 ideas.', 'Now the checkpoint completes the cat.']);
+    expect(words(1, 1, { checkpoint: 'planned' })).toEqual(['You know the idea of this chapter.', 'The checkpoint that completes the cat is still being written.']);
   });
-  it('is glad when it is awake', () => {
-    expect(words(8, 8, { awake: true, checkpoint: 'ready' })).toEqual(['You know all 8 ideas.', 'The cat is awake.']);
+  it('is glad when it is complete', () => {
+    expect(words(8, 8, { whole: true, checkpoint: 'ready' })).toEqual(['You know all 8 ideas.', 'The cat is complete.']);
   });
   it('says so when nothing can be learned yet', () => {
     expect(words(0, 5, { ready: 0, checkpoint: 'planned' })).toEqual(['5 ideas to learn.', 'The lessons are still being written.']);
