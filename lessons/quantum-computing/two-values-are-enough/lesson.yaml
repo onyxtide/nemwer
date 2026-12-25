@@ -1,0 +1,390 @@
+format: lesson/1
+id: two-values-are-enough
+title: Two values are enough
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Say what a bit is, and tell when one bit is not enough
+  - Work out how many patterns a row of bits can show
+  - Read a number, a word and a small picture from zeros and ones
+
+terms:
+  - id: bit
+    term: bit
+    means: One of two values, written 0 and 1. The word also names the thing that holds the value.
+  - id: byte
+    term: byte
+    means: A row of eight bits.
+  - id: binary
+    term: binary
+    means: Written with the digits 0 and 1 only. Each place is worth twice as much as the place to its right.
+
+steps:
+  - id: a-lamp-across-the-valley
+    title: A lamp across the valley
+    uncited: A made-up scene that needs nothing but counting.
+    text: >-
+      Your friend lives on the far side of a valley, too far away to shout. But at night you can see one
+      lamp in their window. The two of you agreed long ago what "on" means, and what "off" means.
+
+      You look across. How much can a single lamp tell you?
+    visual:
+      type: image
+      file: figures/valley.svg
+      alt: A night scene. Someone in a red cap waves from a green hill. On the hill across the valley stands a small house with one lit window.
+    exercise:
+      type: choice
+      ask: You take one quick look. How many different messages could the lamp be showing?
+      options:
+        - text: One
+          say: You are thinking of "on". But a dark window says something too, because you agreed on what it means.
+        - text: Two
+          correct: true
+          say: '"On" is one message and "off" is the other. Two is little, but we can build everything else from it.'
+        - text: As many as you like
+          say: For that the lamp would have to blink, and you would have to watch for longer. In one quick look it is on or off.
+      hints:
+        - What can you see when you look at the window? List everything.
+        - Darkness is not nothing here. You agreed on a meaning for it.
+
+  - id: what-a-bit-is
+    title: Meet the bit
+    text: >-
+      Something with exactly two states can hold one [bit](#bit). We write the states as 0 and 1.[@bit]
+      In the wires of a computer, a current stands for 1, and no current stands for 0.[@current]
+
+      Other things have more states. A die has six,[@bit] so one bit can't say which face is on top.
+    analogy:
+      picture: The lamp in your friend's window
+      stands_for:
+        - here: the lamp
+          means: whatever holds the bit, such as a wire in a computer
+        - here: off and on
+          means: 0 and 1
+        - here: what the two of you agreed on
+          means: what the bit stands for
+      stops_working: >-
+        A lamp can also glow at half strength. A bit has nothing in between. The voltage on a wire in a
+        computer is treated as one of two allowed values.[@two-voltages]
+    exercise:
+      type: sort
+      ask: What can a single bit tell you, and what needs more?
+      groups:
+        - name: One bit is enough
+          items:
+            - text: Whether a door is locked
+              say: Locked or not locked. Those are two states, so one bit will do.
+            - text: The answer to a yes-or-no question
+              say: Let 1 stand for yes and 0 for no.
+            - text: Which side of a coin on a table is up
+              say: Heads or tails. Agree on which one is 1, and one bit says it.
+        - name: One bit is not enough
+          items:
+            - text: The day of the week
+              say: There are seven days, and one bit has only two values.
+            - text: Which finger wears the ring
+              say: Even on one hand there are five fingers to choose from.
+            - text: What a die shows
+              say: A die has six faces, and one bit has only two values.
+      hints:
+        - Count the possible answers for each one.
+        - If there are more than two answers, one bit has to leave some of them out.
+
+  - id: more-lamps
+    title: More lamps in the window
+    uncited: The learner counts the patterns, and the exercise works them out.
+    text: >-
+      Your friend puts more lamps side by side. Each one can be on or off, whatever the others do.
+
+      Two lamps already make four patterns: both off, only the left one on, only the right one on, and both
+      on. You would like a pattern for each of the 26 letters of the English alphabet.
+    exercise:
+      type: explore
+      ask: Find the smallest number of lamps that gives every letter its own pattern.
+      controls:
+        - id: n
+          label: Lamps in the window
+          from: 1
+          to: 7
+          step: 1
+          start: 2
+      values:
+        patterns: 2^n
+      graph:
+        alt: The number of patterns starts at 2 for one lamp and doubles with every lamp. A level line marks the 26 letters.
+        x: {label: Lamps, from: 1, to: 7}
+        y: {label: Patterns, from: 0, to: 128}
+        curves:
+          - {label: Patterns, y: 2^x, colour: gold}
+          - {label: Letters, y: 26, colour: blue}
+        points:
+          - {x: n, y: patterns}
+      readouts:
+        - {label: Patterns, value: patterns}
+        - {label: Letters, value: 26}
+      goal:
+        - patterns >= 26
+        - 2^(n - 1) < 26
+      solution: {n: 5}
+      right: >-
+        Five lamps show 32 patterns. Every letter gets its own, and six are left over. Four lamps show
+        only 16, which is too few.
+      otherwise: You need at least 26 patterns, but no more lamps than necessary. Try one lamp more or one less.
+      hints:
+        - Add lamps one by one and watch the number of patterns.
+        - The point has to reach the line of the letters for the first time.
+
+  - id: why-it-doubles
+    title: One lamp more, twice the patterns
+    text: >-
+      Did you see it jump? A new lamp splits every old pattern in two, one with the new lamp off and one
+      with it on. So each extra bit doubles the number of patterns.
+
+      Ten bits already have 1,024.[@ten-bits] Eight bits in a row are called a [byte](#byte).[@byte]
+    visual:
+      type: image
+      file: figures/doubling.svg
+      alt: On the left, the four patterns of two lamps. Lines lead from each of them to two patterns of three lamps on the right, eight in all.
+      caption: The new lamp is the one on the right.
+    exercise:
+      type: number
+      ask: How many patterns can one byte show?
+      answer: 256
+      tolerance: 0
+      check: 2^8
+      right: Start with 2 for one bit and double seven times. That gives 2, 4, 8, 16, 32, 64, 128 and 256.
+      wrong:
+        - answer: 16
+          say: That is 8 times 2. The number doubles with every bit, so multiply by 2 again and again.
+        - answer: 64
+          say: That is 8 times 8, or what six bits can show. Go on doubling for two more bits.
+        - answer: 128
+          say: That is right for seven bits. One bit is still missing.
+        - answer: 255
+          say: Very close. The pattern with all lamps off counts too.
+        - answer: 512
+          say: That is one doubling too many. It would take nine bits.
+      otherwise: Begin with 2 patterns for one bit and double the number for each further bit, up to the eighth.
+      hints:
+        - Five lamps showed 32 patterns. How many lamps are missing?
+        - Double 32 for the sixth bit, then once more for the seventh and once more for the eighth.
+
+  - id: reading-a-number
+    title: A number in the window
+    text: >-
+      How do lamps show a number? Give each place a worth that doubles from right to left: 1, 2, 4, 8. Then
+      add up the places that show a 1. Numbers written like this are [binary](#binary).[@binary]
+
+      In the picture, 0110 stands for 4 + 2 = 6.[@six]
+    visual:
+      type: image
+      file: figures/places.svg
+      alt: Four hanging lamps in a row. The two in the middle are lit. Below them stand the worth of each place, 8, 4, 2 and 1.
+    exercise:
+      type: number
+      ask: Now the window shows 1011. Which number is that?
+      answer: 11
+      tolerance: 0
+      check: 8 + 2 + 1
+      right: The places worth 8, 2 and 1 are lit, and 8 + 2 + 1 = 11.
+      wrong:
+        - answer: 13
+          say: You read it from the wrong end. The place on the far right is worth 1.
+        - answer: 3
+          say: You counted the lit lamps. Each place has its own worth, so add those up instead.
+        - answer: 1011
+          say: That is how you would read it with ten digits. Here the places are worth 8, 4, 2 and 1.
+        - answer: 15
+          say: That would be 1111. In 1011 one place is dark. Leave it out.
+        - answer: 7
+          say: That would be 0111. Look again at the lamp on the far left.
+      otherwise: Write 8, 4, 2 and 1 under the four digits, and add up only those below a 1.
+      hints:
+        - Which of the four places are lit?
+        - The dark place is the one worth 4.
+
+  - id: reading-a-word
+    title: A word in bytes
+    text: >-
+      Letters have no worth to add up. Here people agreed on a list instead, just as you did with your
+      friend. In the usual list, every capital letter has a byte of its own. Computers and phones use it to
+      turn bits into text.[@letters]
+    visual:
+      type: table
+      columns: [Letter, Its byte]
+      rows:
+        - [A, "01000001"]
+        - [C, "01000011"]
+        - [O, "01001111"]
+        - [R, "01010010"]
+        - [T, "01010100"]
+      caption: Five letters from the list.[@letters]
+    exercise:
+      type: choice
+      ask: "Three bytes arrive: 01000011 01000001 01010100. What do they say?"
+      options:
+        - text: CAT
+          correct: true
+          say: C, A, T. Your phone does the same with every message that it shows you.[@letters]
+        - text: COT
+          say: The first and the last letter are right. But O ends in 1111, and the byte in the middle doesn't.
+        - text: CAR
+          say: The first two letters are right. Compare the last byte with T and with R once more.
+        - text: ACT
+          say: These are the right letters in the wrong order. The first byte ends in 11.
+      hints:
+        - Go byte by byte. Which letter in the table matches the first one?
+        - All five bytes begin with 010, so compare the last few bits.
+
+  - id: reading-a-picture
+    title: A cat of 42 bits
+    text: >-
+      Documents and videos are stored as zeros and ones as well.[@current] Let's do it with a small
+      picture. We agree that 1 is a blue square and 0 is an empty one, and we go row by row from the top.
+
+      Seven squares in each of six rows make 42 bits.
+    visual:
+      type: image
+      file: figures/cat.svg
+      alt: >-
+        A cat's face made of squares, seven wide and six high. The top row has only two ears. The third
+        row has two gaps for eyes, inside the outer squares. The fifth has a middle gap for the nose.
+        The bottom row has gaps at both ends.
+      caption: Seven squares wide, six squares high.
+    exercise:
+      type: spot
+      ask: Someone wrote the picture down as bits. Tap the row with the mistake.
+      lines:
+        - text: "Row 1: 1000001"
+          say: This row is right. The two ears stand at the ends, with empty squares in between.
+        - text: "Row 2: 1111111"
+          say: This row is right. All seven squares are blue.
+        - text: "Row 3: 1101011"
+          correct: true
+          say: Yes. The eyes are the second square and the sixth, so the row should be 1011101.
+        - text: "Row 4: 1111111"
+          say: This row is right. All seven squares are blue.
+        - text: "Row 5: 1110111"
+          say: This row is right. The gap in the middle is the nose.
+        - text: "Row 6: 0111110"
+          say: This row is right. The chin is narrower, so both ends are empty.
+      hints:
+        - Compare one row at a time, from left to right.
+        - Look closely at the eyes.
+
+  - id: guess-the-number
+    title: Guess the number
+    challenge: true
+    uncited: It follows from the doubling in this lesson.
+    text: >-
+      Your friend thinks of a whole number from 1 to 1,000. You may only ask questions with the answer yes
+      or no, and each answer is one bit.
+
+      A good first question is "Is it more than 500?" Whatever the answer is, half of the numbers drop out.
+    exercise:
+      type: number
+      ask: If every question is as good as this one, how many do you need to be sure of finding the number?
+      answer: 10
+      tolerance: 0
+      check: ceil(log2(1000))
+      right: >-
+        Ten answers are ten bits, and those have 1,024 patterns. That is enough for 1,000 numbers. With nine
+        questions there would be only 512 patterns, so some numbers would have to share one.
+      wrong:
+        - answer: 9
+          say: Nine answers have only 512 patterns. That can't tell 1,000 numbers apart.
+        - answer: 500
+          say: That is how many numbers are left after the first question. The next question halves them again.
+        - answer: 999
+          say: That is what it takes to ask for each number in turn. Halving gets you there much sooner.
+        - answer: 11
+          say: Eleven would work, but you can do it with one less.
+      otherwise: Count how often you have to double 1 until you reach at least 1,000.
+      hints:
+        - Each answer is a bit. How many patterns do you need?
+        - One bit has 2 patterns, two bits have 4. Go on doubling until you pass 1,000.
+
+recap:
+  - A bit is one of two values, 0 or 1.[@bit]
+  - Every extra bit doubles the number of patterns. Eight bits, a byte, have 256, and ten bits have 1,024.[@byte][@ten-bits]
+  - In a binary number each place is worth twice as much as the place to its right.[@binary]
+  - Letters, pictures and videos become bits by agreement. A list says, for example, that 01000001 is an A.[@letters][@current]
+
+cards:
+  - id: what-is-a-bit
+    concept: bit
+    ask: What is a bit?
+    answer: One of two values, written 0 and 1. A thing with exactly two states can hold one.[@bit]
+  - id: one-more-bit
+    concept: bit
+    ask: Five bits have 32 patterns. How many do six bits have?
+    answer: 64. Every pattern of the five splits in two, with the new bit 0 or 1.[@ten-bits]
+  - id: read-1101
+    concept: bit
+    ask: Which number does 1101 stand for?
+    answer: 13. The places are worth 8, 4, 2 and 1, so it is 8 + 4 + 1.[@binary]
+  - id: letters-as-bits
+    concept: bit
+    ask: How can zeros and ones stand for letters?
+    answer: By agreement. A list gives each letter its own byte. The byte 01000001, for example, is an A.[@letters]
+
+adapted_from:
+  - source: hughes-quantum-computing-curious
+    parts: Table 2.1 and question 2 in chapter 2, with the message that says CAT
+    changes: Shortened to five letters and turned into an exercise with explained answers.
+
+evidence:
+  - id: bit
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, section 1.1, "Classical states and probability vectors", page 4
+    link: https://arxiv.org/abs/2507.11536
+    says: A bit is a system that can be in one of two states, 0 and 1. A die, for comparison, has six states.
+    quote: a bit, which is a system whose classical states are 0 and 1
+  - id: current
+    source: hughes-quantum-computing-curious
+    where: Chapter 2, first paragraph, page 7
+    link: https://doi.org/10.1007/978-3-030-61601-4_2
+    says: Hardware reads a flowing current as 1 and no current as 0. Documents and videos are encoded in these ones and zeros.
+    quote: The document you read or video you watch is encoded in the computer binary language in terms of these 1’s and 0’s.
+  - id: two-voltages
+    source: hughes-quantum-computing-curious
+    where: Chapter 2, section 2.4, page 13
+    link: https://doi.org/10.1007/978-3-030-61601-4_2
+    says: In a classical computer, 0 and 1 represent the two voltages that are allowed across a wire.
+    quote: the 0- and 1-bit mathematically represent the two allowed voltages across a wire in a classical circuit
+  - id: byte
+    source: hughes-quantum-computing-curious
+    where: Chapter 2, first paragraph, page 7
+    link: https://doi.org/10.1007/978-3-030-61601-4_2
+    says: Eight bits in total are called one byte.
+    quote: write every number with 8-bits total, which is called one byte
+  - id: ten-bits
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 2, section 2.1, "Classical states via the Cartesian product", page 27
+    link: https://arxiv.org/abs/2507.11536
+    says: >-
+      The states of several bits together are all the combinations of their single states. Ten bits have
+      2 to the power of 10, which is 1,024. In the same way n bits have 2 to the power of n.
+  - id: binary
+    source: raji-elementary-number-theory
+    where: Section 1.4, "Representations of Integers in Different Bases"
+    link: https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Elementary_Number_Theory_(Raji)/01%3A_Introduction/1.04%3A_Representations_of_Integers_in_Different_Bases
+    says: >-
+      Every whole number can be written as a sum of powers of a base. With base 2 the digits are 0 and 1,
+      the places are worth 1, 2, 4, 8 and so on, and the result is called the binary representation.
+    quote: base 2 representation of integers is called binary representation
+  - id: six
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 6, section 6.2, table of binary encodings, page 161
+    link: https://arxiv.org/abs/2507.11536
+    says: The number 6 is 110 in binary. Zeros in front don't change the value.
+  - id: letters
+    source: hughes-quantum-computing-curious
+    where: Chapter 2, Table 2.1 and question 2 in section 2.6, page 14
+    link: https://doi.org/10.1007/978-3-030-61601-4_2
+    says: >-
+      The table gives one byte for each capital letter, such as 01000001 for A. Computers and phones decode
+      bits to text in this way.
+    quote: This is actually how your computer and phone decode information from bits to text.

@@ -1,0 +1,110 @@
+format: unit/1
+id: genes-on-the-move
+title: Genes on the move
+question: Can a gene jump from one species to another?
+summary: How bacteria trade DNA, how viruses carry it along, and what such trades taught us about genes.
+
+animal:
+  model: pea-aphid
+  name: Pea aphid
+  story: >-
+    Pea aphids come in red and green forms. They make their own carotenoids with genes
+    acquired from fungi; green aphids lack a key desaturase gene needed for red pigment, or
+    carry a mutated copy of it.
+  source: moran-aphid-carotenoid-genes
+  where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/20431015/
+
+concepts:
+  - id: plasmid
+    title: Plasmids
+    summary: A plasmid is DNA outside a cell's main chromosome, common in bacteria and usually a small ring, copied independently. Its genes often help cells adapt.
+    level: core
+    needs: [genome, biology/bacterium]
+    sources: [kimball-biology, nhgri-genetics-glossary]
+  - id: conjugation
+    title: Bacterial conjugation
+    summary: One bacterium passes DNA, often a plasmid, to another while the two touch. This also spreads genes for resistance to antibiotics.
+    level: core
+    needs: [plasmid]
+    aliases: [bacterial-mating]
+    sources: [kimball-biology]
+  - id: transformation
+    title: Bacterial transformation
+    summary: Some bacteria take up loose DNA from their surroundings and build it into their own. Experiments with it first showed what genes are made of.
+    level: core
+    needs: [dna-carries-genes, biology/bacterium]
+    aliases: [competence]
+    sources: [kimball-biology, nickle-online-open-genetics]
+  - id: transduction
+    title: Viral transduction
+    summary: When viruses of bacteria leave a cell, they sometimes carry some of its genes by mistake, and bring them to the next cell.
+    level: core
+    needs: [genome, biology/bacterium, biology/virus]
+    aliases: [bacteriophage]
+    sources: [kimball-biology]
+  - id: horizontal-gene-transfer
+    title: Genes from strangers
+    summary: Genes can pass between organisms that aren't parent and young, even between species. This is common in microbes and rarer in animals and plants.
+    level: core
+    needs: [conjugation, transformation, transduction]
+    aliases: [lateral-gene-transfer]
+    sources: [kimball-biology]
+  - id: crispr-immunity
+    title: A memory for viruses
+    summary: Many bacteria and archaea keep short pieces of viral DNA. RNA copies of them guide proteins that cut the same virus when it returns.
+    level: core
+    needs: [transduction]
+    aliases: [crispr]
+    sources: [kimball-biology, nhgri-genetics-glossary]
+  - id: fluctuation-test
+    title: The fluctuation test
+    summary: Luria and Delbrück showed that spontaneous resistance mutations in bacteria arise by chance during growth, before the cells ever meet the virus.
+    level: advanced
+    needs: [mutation-rate, biology/virus, mathematics/poisson-distribution]
+    aliases: [luria-delbruck-experiment]
+  - id: gene-fine-structure
+    title: Mapping inside a gene
+    summary: By crossing viruses with changes in the same gene, Seymour Benzer found that crossovers can happen inside a gene, even between neighbouring letters.
+    level: advanced
+    needs: [complementation, genetic-map, biology/virus]
+    aliases: [cistron, rii-locus]
+    sources: [kimball-biology]
+
+lessons:
+  - id: how-bacteria-trade-genes
+    title: How bacteria trade genes
+    short: How bacteria trade genes
+    goal: How a ring of DNA passes from cell to cell, and resistance with it.
+    teaches: [plasmid, conjugation]
+  - id: dna-from-loose-ends-and-viruses
+    title: DNA from loose ends and viruses
+    short: Loose ends and viruses
+    goal: Two more ways in which a bacterium gets hold of genes that weren't its mother's.
+    teaches: [transformation, transduction]
+  - id: a-gene-from-a-fungus
+    title: A gene from a fungus
+    short: A gene from a fungus
+    goal: How an insect came to make its own colour with genes from fungi.
+    teaches: [horizontal-gene-transfer]
+  - id: a-memory-for-viruses
+    title: A memory for viruses
+    short: A memory for viruses
+    goal: How bacteria remember the viruses that they survived.
+    teaches: [crispr-immunity]
+  - id: chance-before-need
+    title: Chance before need
+    short: Chance before need
+    goal: How counting colonies showed that mutations don't come on demand.
+    teaches: [fluctuation-test]
+  - id: a-map-inside-a-gene
+    title: A map inside a gene
+    short: A map inside a gene
+    goal: How viruses showed that a gene can be cut into smaller pieces.
+    teaches: [gene-fine-structure]
+
+checkpoint:
+  id: genes-on-the-move-checkpoint
+  title: Who gave what to whom?
+  short: Checkpoint
+  goal: Find out how a gene got into a cell, and what that says about genes.

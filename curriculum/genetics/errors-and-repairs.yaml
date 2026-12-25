@@ -1,0 +1,113 @@
+format: unit/1
+id: errors-and-repairs
+title: Errors and repairs
+question: What happens when DNA breaks?
+summary: How DNA changes and gets damaged, how cells mend it, and why some pieces of it move about.
+
+animal:
+  model: bdelloid-rotifer
+  name: Bdelloid rotifer
+  story: >-
+    Bdelloid rotifers can dry out at any life stage and later reproduce. Their reproduction
+    resists ionising radiation far better than that of other animals with relevant data.
+    Researchers suggest one reason for both: mending broken DNA when water returns.
+  source: gladyshev-bdelloid-radiation
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC2278216/
+
+concepts:
+  - id: point-mutation
+    title: One letter changed
+    summary: A change of one letter in a gene can swap an amino acid, cut the protein short, or do nothing to it.
+    level: core
+    needs: [mutation, translation]
+    aliases: [silent-mutation, missense-mutation, nonsense-mutation, substitution]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: frameshift
+    title: Frameshifts
+    summary: Adding or losing letters in a coding stretch shifts the reading frame, unless their number can be divided by three. What follows is read wrongly.
+    level: core
+    needs: [reading-frame, mutation]
+    aliases: [indel, insertion, deletion]
+    sources: [kimball-biology, nhgri-genetics-glossary]
+  - id: loss-and-gain-of-function
+    title: Broken or overactive
+    summary: Many mutations weaken or break a gene, usually hiding unless one copy isn't enough. Others add extra, new or misplaced activity and are usually dominant.
+    level: core
+    needs: [point-mutation, dominance]
+    aliases: [loss-of-function, gain-of-function, haploinsufficiency, dominant-negative]
+    sources: [nickle-online-open-genetics]
+  - id: dna-damage
+    title: DNA damage
+    summary: Water, oxygen, sunlight and some chemicals damage DNA all the time. Damage can become a mutation when it is copied before it is mended.
+    level: core
+    needs: [dna-replication, mutation]
+    aliases: [mutagen]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology]
+  - id: mutation-rate
+    title: How often DNA changes
+    summary: In people, about one letter in a hundred million changes from one generation to the next. Other species, and other places in the genome, differ.
+    level: core
+    needs: [new-mutation]
+    sources: [kimball-biology]
+  - id: dna-repair
+    title: DNA repair
+    summary: Most damage hits one strand only. Repair enzymes usually cut it out and fill the gap, using the other strand as a pattern.
+    level: core
+    needs: [dna-damage, double-helix]
+    aliases: [base-excision-repair, nucleotide-excision-repair, mismatch-repair]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology]
+  - id: end-joining
+    title: Gluing broken ends
+    summary: When both strands break, a cell often just joins the loose ends. That is quick, but letters can get lost, or the wrong ends joined.
+    level: core
+    needs: [dna-repair]
+    aliases: [non-homologous-end-joining, nhej]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology, nickle-online-open-genetics]
+  - id: homologous-recombination
+    title: Mending with a pattern
+    summary: A cell can also mend a double break without loss. It copies the missing part from a matching DNA molecule, often the chromosome's own copy.
+    level: core
+    needs: [end-joining, crossing-over]
+    aliases: [double-strand-break-repair]
+    sources: [kimball-biology, bergtrom-cell-molecular-biology]
+  - id: transposable-element
+    title: Jumping genes
+    summary: Some stretches of DNA can move or copy themselves to new places. They and their remains make up almost half of the human genome.
+    level: core
+    needs: [mutation, genome]
+    aliases: [transposon, retrotransposon]
+    sources: [nickle-online-open-genetics, kimball-biology, bergtrom-cell-molecular-biology]
+
+lessons:
+  - id: a-letter-too-many
+    title: A letter too many
+    short: A letter too many
+    goal: Why one extra letter can do more harm than a wrong one.
+    teaches: [point-mutation, frameshift]
+  - id: broken-or-overactive
+    title: Broken or overactive
+    short: Broken or overactive
+    goal: Why some changes hide behind a healthy copy and others show at once.
+    teaches: [loss-and-gain-of-function]
+  - id: how-often-dna-changes
+    title: How often DNA changes
+    short: How often DNA changes
+    goal: What wears DNA down, and how few changes reach the next generation.
+    teaches: [dna-damage, mutation-rate]
+  - id: how-cells-mend-dna
+    title: How cells mend DNA
+    short: How cells mend DNA
+    goal: How a cell repairs a message with the help of a second copy, and what it does without one.
+    teaches: [dna-repair, end-joining, homologous-recombination]
+  - id: jumping-genes
+    title: Jumping genes
+    short: Jumping genes
+    goal: How stretches of DNA move house, and what they leave behind.
+    teaches: [transposable-element]
+
+checkpoint:
+  id: errors-and-repairs-checkpoint
+  title: The repair shop
+  short: Checkpoint
+  goal: Tell what happened to a stretch of DNA, and whether a cell could have mended it.

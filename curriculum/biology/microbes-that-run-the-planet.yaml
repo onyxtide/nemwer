@@ -1,0 +1,87 @@
+format: unit/1
+id: microbes-that-run-the-planet
+title: Microbes that run the planet
+question: How can an animal live without a gut?
+summary: Microbes live on rock, on gas and on each other's waste, deep below ground and inside animals. They keep the great cycles going.
+
+animal:
+  model: giant-tube-worm
+  name: Giant tube worm
+  story: >-
+    This worm of the deep sea has no gut at all. Bacteria inside its body make its food from the chemistry of
+    the water. The worm supplies them, keeps their numbers in check and digests many of them.
+  source: hinzke-host-microbe-interactions-chemosynthetic
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6918071/
+
+concepts:
+  - id: redox-ladder
+    title: Redox ladder
+    summary: Where oxygen runs out, microbes breathe nitrate, then iron, then sulfate. Each step gives them less energy.
+    level: advanced
+    needs: [metabolic-diversity, chemistry/oxidation-and-reduction]
+    related: [chemistry/electrode-potential]
+    sources: [kirk-microbiology-earth-scientists]
+
+  - id: methane-cycle
+    title: Methane cycle
+    summary: In mud and in the stomachs of cows, archaea make methane. Other microbes eat much of it before it gets into the air.
+    level: advanced
+    needs: [redox-ladder, archaea, carbon-cycle]
+    sources: [kirk-microbiology-earth-scientists]
+
+  - id: syntrophy
+    title: Syntrophy
+    summary: Two microbes can live together on food that neither could use alone, because one takes away what the other gives off.
+    level: advanced
+    needs: [redox-ladder, mutualism]
+    related: [chemistry/free-energy-and-equilibrium]
+    sources: [kirk-microbiology-earth-scientists]
+
+  - id: microbial-symbiosis
+    title: Partners inside the body
+    summary: Many animals and plants house microbes that feed them. Some partners can no longer live apart.
+    level: advanced
+    needs: [mutualism, microbiome]
+    related: [marine-biology/chemosynthesis, marine-biology/coral-partners]
+    sources: [hinzke-host-microbe-interactions-chemosynthetic, parks-microbiomes]
+
+  - id: deep-biosphere
+    title: Deep biosphere
+    summary: Microbes live kilometres down in rock and sea floor. Some are so slow that they may divide only once in centuries.
+    level: advanced
+    needs: [redox-ladder, dormancy]
+    sources: [templeton-rock-hosted-biosphere, kirk-microbiology-earth-scientists]
+
+  - id: uncultured-majority
+    title: The microbes nobody can grow
+    summary: Most microbes don't grow in the laboratory. DNA from soil and sea shows whole branches that nobody has ever seen alive.
+    level: advanced
+    needs: [three-domains, metabolic-diversity]
+    related: [marine-biology/environmental-dna, genetics/dna-sequencing]
+    sources: [jaffe-habitat-transition-bacteria-archaea]
+
+lessons:
+  - id: breathing-without-oxygen
+    title: Breathing without oxygen
+    short: Breathing without oxygen
+    goal: Predict which microbes live at which depth in the mud.
+    teaches: [redox-ladder, methane-cycle]
+
+  - id: a-worm-without-a-gut
+    title: A worm without a gut
+    short: A worm without a gut
+    goal: See how two living things can manage together what neither can do alone.
+    teaches: [syntrophy, microbial-symbiosis]
+
+  - id: life-deep-down
+    title: Life deep down
+    short: Life deep down
+    goal: Find out how far down life goes, and how we know about microbes that nobody can grow.
+    teaches: [deep-biosphere, uncultured-majority]
+
+checkpoint:
+  id: microbes-that-run-the-planet-checkpoint
+  title: A living without light
+  short: Checkpoint
+  goal: Work out what can live in a dark place from the chemicals that are there.
