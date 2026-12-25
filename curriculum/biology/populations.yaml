@@ -1,0 +1,90 @@
+format: unit/1
+id: populations
+title: Populations
+question: What happened to six thousand reindeer?
+summary: How to count living things that move, why numbers rise and fall, and what puts a limit to growth.
+
+animal:
+  model: reindeer
+  name: Reindeer
+  story: >-
+    In 1944, 29 reindeer were brought to a lonely island in the Bering Sea. By 1963 there were 6,000, and they
+    had eaten much of their food. After one hard winter only 42 were left.
+  source: griffin-history-human-land-use
+  where: Page 85, under Physical Description
+  link: https://www.alaskaanthropology.org/wp-content/uploads/2017/08/Vol_2_1-2-Article-6-Griffin.pdf
+
+concepts:
+  - id: population-size
+    title: Population size
+    summary: Nobody can count every fish. Biologists count samples, or mark some animals and see how many of them turn up again.
+    level: core
+    needs: []
+    related: [mathematics/sampling]
+    aliases: [mark-and-recapture]
+    sources: [fieberg-statistics-ecologists]
+
+  - id: survivorship
+    title: Survivorship
+    summary: Do most die young, as oysters do, or old, as people do? A curve of who is still alive at each age shows it.
+    level: core
+    needs: [population-size, many-or-few-young]
+    aliases: [survivorship-curve]
+    sources: [kimball-biology]
+
+  - id: unlimited-growth
+    title: Growth without limits
+    summary: With plenty of food and room, a population grows by the same share each year, so it grows faster and faster.
+    level: core
+    needs: [population-size]
+    related: [mathematics/exponential-function]
+    aliases: [exponential-growth]
+    sources: [kimball-biology, chasnov-mathematical-biology]
+
+  - id: carrying-capacity
+    title: Carrying capacity
+    summary: The number of a species that a place can feed in the long run. Close to it, growth slows down.
+    level: core
+    needs: [unlimited-growth]
+    related: [mathematics/logistic-equation]
+    aliases: [logistic-growth]
+    sources: [kimball-biology, chasnov-mathematical-biology]
+
+  - id: density-dependence
+    title: Density dependence
+    summary: Where many live close together, food runs short and diseases spread. So crowding itself slows growth down.
+    level: core
+    needs: [carrying-capacity]
+    sources: [kimball-biology]
+
+  - id: human-population
+    title: Human population
+    summary: It took until about 1800 for people to reach one billion. Now we are over eight billion, and growth is slowing.
+    level: core
+    needs: [unlimited-growth, survivorship]
+    sources: [kimball-biology]
+
+lessons:
+  - id: counting-what-moves
+    title: Counting what moves
+    short: Counting what moves
+    goal: Estimate how many there are when you can't see them all, and find out at what age they die.
+    teaches: [population-size, survivorship]
+
+  - id: growth-and-its-brakes
+    title: Growth and its brakes
+    short: Growth and its brakes
+    goal: Predict how a population grows when there is plenty, and what slows it down.
+    teaches: [unlimited-growth, carrying-capacity, density-dependence]
+
+  - id: eight-billion-of-us
+    title: Eight billion of us
+    short: Eight billion of us
+    goal: Read the past and the likely future of our own numbers from births, deaths and ages.
+    teaches: [human-population]
+
+checkpoint:
+  id: populations-checkpoint
+  title: The herd on the island
+  short: Checkpoint
+  goal: Predict what a population will do next from its numbers and its food.

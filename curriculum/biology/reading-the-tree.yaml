@@ -1,0 +1,79 @@
+format: unit/1
+id: reading-the-tree
+title: Building the tree
+question: How do we know that whales are cousins of hippos?
+summary: How biologists work out family trees from bones and DNA, and how they put dates on the branches.
+
+animal:
+  model: hippopotamus
+  name: Hippopotamus
+  story: >-
+    The closest living relatives of the hippopotamus aren't pigs, but whales. Short pieces of DNA give it away:
+    long ago they inserted themselves into the genome of a shared ancestor, and both still carry them.
+  source: nikaido-phylogenetic-relationships-among-cetartiodactyls
+  where: 'Abstract and Results ("Hippopotamuses Are the Closest Extant Relatives of Whales")'
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC17876/
+
+concepts:
+  - id: shared-derived-character
+    title: Shared new features
+    summary: Only a feature that first appeared in a group shows who belongs to it. Older ones are found outside the group too.
+    level: core
+    needs: [tree-of-life, homology]
+    aliases: [synapomorphy]
+    sources: [harmon-phylogenetic-comparative-methods, kimball-biology]
+
+  - id: clade
+    title: Clade
+    summary: An ancestor with all its descendants. Birds are part of the dinosaurs, because they descend from them.
+    level: core
+    needs: [shared-derived-character]
+    sources: [harmon-phylogenetic-comparative-methods]
+
+  - id: parsimony
+    title: Parsimony
+    summary: Of several possible trees, the one that needs the fewest changes is a good first choice.
+    level: core
+    needs: [shared-derived-character, convergent-evolution]
+    sources: [harmon-phylogenetic-comparative-methods]
+
+  - id: rooting-a-tree
+    title: Rooting a tree
+    summary: A more distant relative, the outgroup, shows where a tree begins, and with that which changes came first.
+    level: core
+    needs: [clade]
+    aliases: [outgroup]
+    sources: [harmon-phylogenetic-comparative-methods]
+
+  - id: molecular-clock
+    title: Molecular clock
+    summary: Changes in DNA build up at a roughly steady pace. With a dated fossil, they tell when two lines parted.
+    level: core
+    needs: [rooting-a-tree, instructions-for-life]
+    related: [genetics/neutral-theory, genetics/mutation]
+    sources: [kimball-biology, coop-population-genetics-notes]
+
+lessons:
+  - id: features-that-count
+    title: Features that count
+    short: Features that count
+    goal: Pick out the features that show who belongs together.
+    teaches: [shared-derived-character, clade]
+
+  - id: drawing-the-tree
+    title: Drawing the tree
+    short: Drawing the tree
+    goal: Choose between two family trees, and find where the tree begins.
+    teaches: [parsimony, rooting-a-tree]
+
+  - id: clocks-in-genes
+    title: Clocks in genes
+    short: Clocks in genes
+    goal: Turn differences in DNA into dates, and say how far to trust them.
+    teaches: [molecular-clock]
+
+checkpoint:
+  id: reading-the-tree-checkpoint
+  title: Build a family tree
+  short: Checkpoint
+  goal: Work out a tree from a table of features, and put one date on it.

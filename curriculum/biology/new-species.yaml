@@ -1,0 +1,87 @@
+format: unit/1
+id: new-species
+title: New species
+question: How does one species become two?
+summary: How groups of one species grow apart until they no longer mix, sometimes slowly and sometimes in a burst.
+
+animal:
+  model: cichlid
+  name: Cichlid
+  story: >-
+    More than 700 species of cichlid fish evolved in and around Lake Victoria in the last 150,000 years. Long
+    ago two distant lineages had crossed, and that gave them the variety from which so many kinds could arise.
+  source: meier-ancient-hybridization-fuels-rapid
+  where: Abstract
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5309898/
+
+concepts:
+  - id: species-concepts
+    title: Species concepts
+    summary: Biologists draw the line between species by who breeds with whom, by shape, or by family tree. The lines don't always agree.
+    level: core
+    needs: [species, tree-of-life]
+    sources: [kimball-biology]
+
+  - id: reproductive-barriers
+    title: Reproductive barriers
+    summary: Species stay apart because they breed at other times or places, don't attract each other, or have weak or infertile young.
+    level: core
+    needs: [species-concepts, sexual-reproduction]
+    sources: [kimball-biology]
+
+  - id: geographic-speciation
+    title: Speciation by separation
+    summary: A river, a mountain or the sea splits a population. Each half changes in its own way until the two no longer mix.
+    level: core
+    needs: [reproductive-barriers, adaptation]
+    related: [genetics/gene-flow]
+    aliases: [allopatric-speciation]
+    sources: [kimball-biology, munoz-anolis-lizards]
+
+  - id: speciation-without-distance
+    title: Speciation without distance
+    summary: A species can also split in one place, for example when some insects move to a new food plant and mate only there.
+    level: core
+    needs: [reproductive-barriers, kinds-of-selection]
+    related: [genetics/gene-flow]
+    aliases: [sympatric-speciation]
+    sources: [kimball-biology]
+
+  - id: adaptive-radiation
+    title: Adaptive radiation
+    summary: One ancestor gives rise to many species in a short time, and each has its own way to make a living.
+    level: core
+    needs: [geographic-speciation, habitat-and-niche]
+    sources: [meier-ancient-hybridization-fuels-rapid, munoz-anolis-lizards]
+
+  - id: hybrid-zone
+    title: Hybrid zone
+    summary: Where two young species meet, they may still mix. The strip of hybrids shows how far they have grown apart.
+    level: core
+    needs: [reproductive-barriers]
+    sources: [kimball-biology]
+
+lessons:
+  - id: where-one-species-ends
+    title: Where one species ends
+    short: Where one species ends
+    goal: Compare three ways to draw a line around a species, and find what keeps species apart.
+    teaches: [species-concepts, reproductive-barriers]
+
+  - id: apart-and-together
+    title: Apart and together
+    short: Apart and together
+    goal: Follow two halves of a species until they no longer mix.
+    teaches: [geographic-speciation, speciation-without-distance]
+
+  - id: a-burst-of-fishes
+    title: A burst of fishes
+    short: A burst of fishes
+    goal: Find out what sets off a burst of new species, and what happens when they meet again.
+    teaches: [adaptive-radiation, hybrid-zone]
+
+checkpoint:
+  id: new-species-checkpoint
+  title: One species or two?
+  short: Checkpoint
+  goal: Judge from the evidence how far two populations have come on the way to becoming two species.

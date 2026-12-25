@@ -1,0 +1,78 @@
+format: unit/1
+id: how-biologists-know
+title: How biologists know
+question: How can you tell a real effect from wishful thinking?
+summary: "Testable ideas, fair comparisons and honest counting: how biology finds things out, and why it sometimes changes its mind."
+
+animal:
+  model: brown-rat
+  name: Laboratory rat
+  story: >-
+    Students were told that their rats came from a bright or a dull family. In truth, all the rats were picked
+    at random from one colony. The “bright” rats still did better, because their students believed it.
+  source: born-stop-fooling-yourself-diagnosing
+  where: Text around Figure 5, on the test by Rosenthal and Lawson
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC11495861/
+
+concepts:
+  - id: testable-idea
+    title: Testable idea
+    summary: A useful idea predicts something that could turn out to be wrong. If nothing could count against it, it explains nothing.
+    level: foundations
+    needs: []
+    aliases: [hypothesis]
+    sources: [kimball-biology]
+
+  - id: scientific-theory
+    title: Scientific theory
+    summary: A theory explains many facts at once and has passed many tests. It is far more than a guess.
+    level: foundations
+    needs: [testable-idea]
+
+  - id: fair-comparison
+    title: Fair comparison
+    summary: Compare groups that differ in one thing only. Then what differs at the end most likely comes from that one thing.
+    level: foundations
+    needs: [testable-idea]
+    related: [mathematics/correlation, mathematics/randomised-experiments]
+    aliases: [control-group]
+    sources: [reid-statistics-life-sciences, openintro-statistics]
+
+  - id: blinding
+    title: Blinding
+    summary: People tend to see what they expect. So those who measure shouldn't know which group is which.
+    level: foundations
+    needs: [fair-comparison]
+    sources: [born-stop-fooling-yourself-diagnosing]
+
+  - id: model-organism
+    title: Model organism
+    summary: Biologists know a few handy species very well, such as mice and fruit flies. Much of what they learn there also holds for others.
+    level: foundations
+    needs: [testable-idea]
+    sources: [kimball-biology]
+
+lessons:
+  - id: ideas-that-can-fail
+    title: Ideas that can fail
+    short: Ideas that can fail
+    goal: Tell a testable idea from one that no result could ever prove wrong.
+    teaches: [testable-idea, scientific-theory]
+
+  - id: a-fair-comparison
+    title: A fair comparison
+    short: A fair comparison
+    goal: Plan a comparison in which only one thing differs.
+    teaches: [fair-comparison, blinding]
+
+  - id: why-mice-and-flies
+    title: Why mice and flies?
+    short: Why mice and flies?
+    goal: Find out what a few well-known species can tell us about all the others, and what they can't.
+    teaches: [model-organism]
+
+checkpoint:
+  id: how-biologists-know-checkpoint
+  title: Spot the flaw
+  short: Checkpoint
+  goal: Find what is wrong with a study before you believe it.

@@ -1,0 +1,79 @@
+format: unit/1
+id: why-so-many-species
+title: Why so many species?
+question: Why do the birds change completely on a boat trip of two hours?
+summary: "Why some places hold far more species than others: history, area, distance, warmth and chance."
+
+animal:
+  model: cockatoo
+  name: Cockatoo
+  story: >-
+    On Bali, Alfred Russel Wallace saw a woodpecker and heard of only a few cockatoos. Across a strait you
+    can cross in two hours, Lombok had plenty of cockatoos and no woodpeckers.
+  source: wallace-malay-archipelago-volume-1
+  where: Chapter I and Chapter XIV
+  link: https://www.gutenberg.org/ebooks/2530
+
+concepts:
+  - id: biogeography
+    title: Biogeography
+    summary: Where a species lives has a history. Drifting continents, lost land bridges and deep straits still show in today's maps.
+    level: advanced
+    needs: [common-ancestry, geographic-speciation, deep-time]
+    aliases: [wallace-line]
+    sources: [wallace-malay-archipelago-volume-1]
+
+  - id: species-area-relation
+    title: Species–area relation
+    summary: Across islands, ten times the area often holds roughly twice as many species. This rough rule helps guess what habitat loss costs.
+    level: advanced
+    needs: [species-diversity, mathematics/logarithmic-scales]
+    related: [mathematics/scaling-laws]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: island-biogeography
+    title: Island biogeography
+    summary: New species arrive on an island while others die out. All else equal, big islands near the mainland tend to hold the most.
+    level: advanced
+    needs: [species-area-relation, extinction]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: latitudinal-gradient
+    title: From the poles to the tropics
+    summary: For most kinds of life, more species live near the equator, though exceptions exist. Many ideas try to explain why. None alone succeeds.
+    level: advanced
+    needs: [biomes, species-diversity]
+    aliases: [latitudinal-diversity-gradient]
+    sources: [diaz-biodiversity]
+
+  - id: neutral-biodiversity-theory
+    title: Neutral theory of biodiversity
+    summary: What if all trees were equal and only chance filled each gap? That model fits some forests surprisingly well.
+    level: advanced
+    needs: [species-diversity, niche-partitioning]
+    related: [genetics/genetic-drift, genetics/neutral-theory]
+
+lessons:
+  - id: a-line-in-the-sea
+    title: A line in the sea
+    short: A line in the sea
+    goal: Read the history of the Earth from the places where animals live.
+    teaches: [biogeography]
+
+  - id: islands-fill-and-empty
+    title: Islands fill and empty
+    short: Islands fill and empty
+    goal: Predict how many species an island holds from its size and its distance.
+    teaches: [species-area-relation, island-biogeography]
+
+  - id: why-the-tropics
+    title: Why the tropics?
+    short: Why the tropics?
+    goal: Compare the explanations for the richness of the tropics, and one that leaves almost everything to chance.
+    teaches: [latitudinal-gradient, neutral-biodiversity-theory]
+
+checkpoint:
+  id: why-so-many-species-checkpoint
+  title: How many species?
+  short: Checkpoint
+  goal: Estimate how many species a place holds, and say what the estimate rests on.
