@@ -1,6 +1,6 @@
 # Nemwer website
 
-The website of Nemwer, built with Preact, TypeScript and Vite. Every page is also written as plain HTML at build time, and the Android app will wrap this same code with Capacitor (`VITE_APP=1`).
+The website of Nemwer, built with Preact, TypeScript and Vite. Every page is also written as plain HTML at build time, and the Android app will wrap this same code with Capacitor. [One code base for the website and the app](../handoff/website.md#one-code-base-for-the-website-and-the-app) says what that asks of every change.
 
 ## Run locally
 
@@ -24,8 +24,9 @@ Run inside `web/`:
 npm run check                # TypeScript type check
 npm test                     # unit tests (Vitest)
 npm run build                # production build and prerender into web/dist
+npm run app                  # the same pages for the Android app, into web/dist-app
 node scripts/serve.mjs       # preview web/dist on http://localhost:4173
-npm run e2e -- --trace off   # browser and accessibility tests (Playwright + axe-core)
+npm run e2e -- --trace off   # browser and accessibility tests (Playwright + axe-core), of the app too once it is built
 ```
 
 ## Publishing

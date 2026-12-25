@@ -56,6 +56,8 @@ jobs:
         run: npm --prefix web test
       - name: Build the website
         run: npm --prefix web run build
+      - name: Build the same pages for the Android app
+        run: npm --prefix web run app
       - name: Install the browsers for the tests
         run: npx --prefix web playwright install --with-deps chromium firefox webkit
       - name: Run browser and accessibility tests

@@ -1,12 +1,12 @@
 # Lesson format, checks and build
 
-State on 24 December 2026. This page is about the shape of maps and lessons, the `nemwer` command that checks them, the sheets for independent readers, the page where a lesson can be played, and the build for the app and the website. All of it is in `docs/`, `tools/` and `.github/`. The way of working is in [docs/subject-guide.md](../docs/subject-guide.md), and nothing here replaces it.
+State on 25 December 2026. This page is about the shape of maps and lessons, the `nemwer` command that checks them, the sheets for independent readers, the page where a lesson can be played, and the build for the app and the website. All of it is in `docs/`, `tools/` and `.github/`. The way of working is in [docs/subject-guide.md](../docs/subject-guide.md), and nothing here replaces it.
 
 The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 
 ## Where it stands
 
-There are the format, all checks, the sheets for readers, the player, the build, the guide, and one finished lesson, [the cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/). Independent readers have passed it, also the part that explains what a detector does.
+There are the format, all checks, the sheets for readers, the player, the build, the guide, and six finished lessons that independent readers have passed. Five of them make up the unit [`first-look`](../lessons/quantum-mechanics/), which Mario has chosen as the pattern for all others.
 
 **All of it is on `main`**, merged with pull requests 3, 6, 27 and 31. PR #27 brought two small additions that other parts had asked for:
 
@@ -15,6 +15,14 @@ There are the format, all checks, the sheets for readers, the player, the build,
 
 PR #31 fixed the two `nemwer online` false alarms described below. This follow-up PR hardens `nemwer online`, enforces `person_check: true` sources (`--by person`), and adds the `map/no-source` warning.
 
+**Pull request 43 (25 December) changed the format**, after Mario had played the first unit:
+
+- **Every wrong answer has a reply of its own.** Each kind of exercise has fields for it, listed in [docs/exercises.md](../docs/exercises.md), and `nemwer check` refuses a lesson where one is missing. Every reply in a `fill` names its `gap`, because readers found replies that turned up in gaps where they made no sense. A learner sees at most two replies at a time. Which ones, `tools/player/replies.js` decides for the website, the app and the test page.
+- **Variety.** At most a quarter of the exercises of a lesson may be multiple choice, and the same kind doesn't come twice in a row. The checks warn about it, and also when nothing in a lesson can be moved or tried.
+- **What cancels is exactly zero.** Both formula languages treat a sum as zero when it is only the rounding error of its parts.
+- **Glass figurines.** No living animal takes the place of the finished one, so `alive.webp` and `alive-turn.webp` are gone from the format.
+- **Names of curves** stand above a graph and no longer on it.
+
 ## What is known to be wrong
 
 Both `nemwer online` false alarms were repaired in PR #31 (`f6f253b`) and hardened here:
@@ -22,6 +30,7 @@ Both `nemwer online` false alarms were repaired in PR #31 (`f6f253b`) and harden
 1. **Short-title matching (`source/another-paper`).** PR #31 accepted a shorter title anywhere inside a longer one. Follow-up hardening requires BOTH matching first author and matching year (within 1 year when both exist) whenever a substring match has `<= 3` words, preventing false matches such as `"Genetics"` vs `"Population genetics of Drosophila"`.
    - True finding in PR #9: no registry knows `10.4404/hystrix-28.1-11504`.
 2. **All-DOI failure vs plain-link refusal.** PR #31 allowed plain website refusals (403/405) to stay warnings, and follow-up hardening counts real DOI registry responses (`200` or `404` from Crossref/DataCite) separately: if `dois_total > 0` and `dois_checked == 0`, `nemwer online` exits `2`, and any partial unchecked DOI count is printed. `fetch()` also retries `429` responses while honoring numeric `Retry-After` headers (clamped to 60 s).
+3. **Too few answers (PR #43).** When fewer than nine of ten DOIs could be checked, `nemwer online` now exits `2`. Before, it ended green when only a few had been looked up. A line that breaks is tried again, and no longer silences a registry for the rest of the run.
 
 **Red for a good reason:** the check "Maps, lessons and tools" fails for every map or lesson that no independent reader has passed, because GitHub runs `nemwer check --require reviewed`. Never edit `review.yaml` by hand to make it green.
 

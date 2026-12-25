@@ -48,13 +48,11 @@ By us, and seen by the owner, who can still change it:
 | What | Where it stands |
 | --- | --- |
 | **The lesson screens show an older wording** of The cat in the box, and an older box | The final wording is in [the lesson](../lessons/quantum-mechanics/the-cat-in-the-box/). The change is half done in [design/source/lesson-update](../design/source/lesson-update/README.md), with a list of what is missing. Until then the lesson in the repository is right, and the screens are right about everything but its words |
-| **The colour `white` for drawings** | Lessons can use it for things that are really white, such as a polar bear. `--nw-white` is missing in `design/tokens`: `#FFFFFF` in the light look, `#F7F3EA` in the dark one, with lines on it in `on-gold`. The rule for it is in [docs/format.md](../docs/format.md) |
-| **Newer pictures of the figures** | The screens and `design/figures/` show the first version of the figures. The newer ones look almost the same, so this can wait |
+| **Newer pictures of the figures** | The screens show the first version of the figures, and the box of the cat without its lid behind it. The website uses the newer ones, so this can wait |
 | **The rabbit** | It is finished, in `design/source/figures/finished/rabbit/`, and can go into the library for the chapter about Fibonacci in mathematics |
 | **All other animals** | The maps have chosen 729 of them, listed in [animals.md](animals.md). Only the cat is in the library. Since the figures stay glass, each new one needs its shape and its parts, but no fur, feathers or scales. **Lessons don't have to wait for them:** the format allows a chapter without its figure, and the app then shows the name and the story alone |
 | **Two bulls** | Mathematics has chosen a `bull` (Archimedes) and astrophysics the bull of the sun god. Our figure can't be used for either, because it is part of the brand. Each needs a figure of its own that looks different, or another animal |
 | **The animals named in `design/figures.md`** | Chosen before the maps were written. Several have moved to another chapter or subject. The maps win |
-| **The page "Support Nemwer"** | The two addresses of Ko-fi and PayPal are missing, in `p_web.py`. The owner has to confirm two drafts: the lines about where the money goes, and that Nemwer is not a registered charity. [donations.md](../design/donations.md) has the list |
 | **The website** | Its code is in [`web/`](../web/), and [website.md](website.md) says what works and what is missing. It takes the design straight from these folders |
 | **The Android app** | Not started. The plan is to wrap the code of the website, see [website.md](website.md#next-steps-in-order). What differs from the website is in [screens.md](../design/screens.md#on-android) |
 
