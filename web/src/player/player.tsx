@@ -73,7 +73,10 @@ export function Player({ lesson, known }: { lesson: Lesson; known: boolean }) {
   }, [over, step.id]);
 
   const result = now?.result;
+  const retried = useRef(false);
   useLayoutEffect(() => {
+    if (retried.current) question.current?.focus(); // at once, or it takes the first letter from somebody who types quickly
+    retried.current = false;
     if (!result) return;
     main.current?.focus({ preventScroll: true });
     // the panel must not hide the answer that it speaks about
@@ -137,8 +140,8 @@ export function Player({ lesson, known }: { lesson: Lesson; known: boolean }) {
     if (opened.hints === exercise!.hints?.length) foot.current?.querySelector<HTMLElement>('.hints')?.focus(); // the button is gone
   };
   const retry = () => {
+    retried.current = true;
     update(again(exercise!, now!));
-    requestAnimationFrame(() => question.current?.focus({ preventScroll: false }));
   };
 
   const cards = useMemo<Cards>(
