@@ -5,7 +5,7 @@ Nerve cells and their signals, the anatomy of the brain, senses and movement, sl
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 8 | 5 | 0 | 1 | 741 |
+| 8 | 5 | 0 | 3 | 741 |
 
 **Taught in other subjects:** diagnosis and care of patients ([Medicine](medicine.md)); drugs for the brain ([Pharmacology](pharmacology.md)); physics of channels and membranes ([Biophysics](biophysics.md)).
 
@@ -84,6 +84,8 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 | Source | Licence | Notes |
 | --- | --- | --- |
 | [Neuroscience Online](https://nba.uth.tmc.edu/neuroscience/)<br>UTHealth Houston, 2026<br>[`uthealth-neuroscience-online`](../records/uthealth-neuroscience-online.yaml) | [None shown](https://nba.uth.tmc.edu/neuroscience/) | Free to read, last revised 13 January 2026. Good for fact checks and further reading. |
+| [A Nerve Growth-Stimulating Factor Isolated from Snake Venom](https://doi.org/10.1073/pnas.42.9.571)<br>Stanley Cohen and Rita Levi-Montalcini, 1956, *Proceedings of the National Academy of Sciences*<br>[`cohen-nerve-growth-snake-venom`](../records/cohen-nerve-growth-snake-venom.yaml) | [None shown](https://www.pnas.org/doi/10.1073/pnas.42.9.571) | Original discovery of nerve growth-stimulating activity in cottonmouth (Agkistrodon piscivorus) venom. |
+| [Neurophysiological coordination of duet singing](https://doi.org/10.1073/pnas.2018188118)<br>Melissa J. Coleman and others, 2021, *Proceedings of the National Academy of Sciences*<br>[`coleman-duet-singing`](../records/coleman-duet-singing.yaml) | [None shown](https://api.crossref.org/works/10.1073/pnas.2018188118) | How two wrens keep time in a duet. The song centre of one goes quieter while it hears the other. |
 
 ## Papers to begin with
 
