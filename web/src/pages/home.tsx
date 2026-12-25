@@ -7,6 +7,7 @@ import { IN_APP, REPOSITORY, SUPPORT_IS_OPEN } from '../app/site';
 import { ready } from '../app/store';
 import type { Model, Subject } from '../lib/content';
 import { to } from '../lib/routes';
+import { count, soFar } from '../lib/text';
 import { Animal } from '../parts/animal';
 import { bull } from '../parts/figures';
 import { Icon } from '../parts/icon';
@@ -27,7 +28,7 @@ export async function load({ get }: { get: Get }): Promise<Data> {
 
 export const head = () => ({
   title: 'Nemwer: real knowledge, free for everyone',
-  about: 'Short, playful lessons in 21 subjects, from the first steps to university level. Every fact shows where it comes from.',
+  about: 'Short, playful lessons in which every fact shows where it comes from. The first ones are ready. We are building 21 subjects, from the first steps to graduate level.',
 });
 
 // Kasten and Young (1989) air mass formula and Rayleigh scattering colours (design/source/screens/p_web.py)
@@ -114,6 +115,7 @@ export default function Home({ data: { cat, box } }: { data: Data }) {
   const won = Boolean(chosen?.[2]);
   const startHref = shelf.value?.start ? to.lesson(shelf.value.start.lesson.id) : '/subjects';
   const subjects = shelf.value?.subjects ?? [];
+  const lessons = subjects.reduce((sum, one) => sum + one.ready, 0);
   const work = WORKS[srcIndex]!;
 
   const moveSun = (next: number) => {
@@ -131,7 +133,9 @@ export default function Home({ data: { cat, box } }: { data: Data }) {
         <div class="wrap home-hero-grid">
           <div class="home-intro">
             <h1 class="home-title">Real knowledge, free for everyone</h1>
-            <p class="lead">Short, playful lessons in 21 subjects, from the first steps to graduate level. Every fact shows where it comes from.</p>
+            <p class="lead">
+              Short, playful lessons in which every fact shows where it comes from. The first {lessons} are ready. We are building {subjects.length} subjects, from the first steps to graduate level.
+            </p>
             <div class="home-cta">
               <a class="button wide" href={startHref}>
                 Start learning
@@ -232,13 +236,15 @@ export default function Home({ data: { cat, box } }: { data: Data }) {
         <ul class="home-subjects">
           {subjects.map((one) => (
             <li key={one.id}>
-              <a class="home-subject" href={to.map(one.id)}>
+              <a class={`home-subject ${one.ready ? '' : 'later'}`} href={to.map(one.id)}>
                 <Sign subject={one.id} size={58} />
                 <span>{one.title}</span>
+                {one.ready > 0 && <small class="soft">{count(one.ready, 'lesson')}</small>}
               </a>
             </li>
           ))}
         </ul>
+        <p class="soft subjects-note">{soFar(subjects)}</p>
       </section>
 
       <section id="lesson" class="wrap home-section home-split">

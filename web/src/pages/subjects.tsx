@@ -9,13 +9,13 @@ import type { ShelfSubject } from '../lib/content';
 import { subjectOf } from '../lib/content';
 import { to } from '../lib/routes';
 import { search, type Entry } from '../lib/search';
-import { capital, count, small } from '../lib/text';
+import { count, soFar } from '../lib/text';
 import { Icon } from '../parts/icon';
 import { Sign } from '../parts/sign';
 
 export const head = () => ({
   title: 'All subjects - Nemwer',
-  about: 'Twenty-one subjects, from mathematics and physics to medicine and marine biology. Pick one, or search for an idea.',
+  about: 'Twenty-one subjects, from mathematics and physics to medicine and marine biology. The first lessons are ready, and the others are being written.',
 });
 
 // in this order they fill the rows of a wide screen best
@@ -83,7 +83,6 @@ export default function Subjects() {
   const subjects = shelf.value?.subjects ?? [];
   const areas = [...new Set([...AREAS, ...subjects.map((one) => one.area)])].map((name) => ({ name, subjects: subjects.filter((one) => one.area === name) })).filter((one) => one.subjects.length);
   const begun = new Set(Object.keys(state.value.lessons).map(subjectOf));
-  const ready = subjects.filter((one) => one.ready).length;
   const lesson = next.value;
   const words = asked.value.trim();
 
@@ -159,11 +158,7 @@ export default function Subjects() {
                 </section>
               ))}
             </div>
-            {ready < subjects.length && (
-              <p class="soft subjects-note">
-                {capital(small(ready))} of {subjects.length} subjects {ready === 1 ? 'has' : 'have'} lessons so far. The others are being written.
-              </p>
-            )}
+            <p class="soft subjects-note">{soFar(subjects)}</p>
           </>
         )}
       </div>
