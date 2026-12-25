@@ -1,0 +1,633 @@
+format: lesson/1
+id: first-look-checkpoint
+title: What is in the box?
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+kind: checkpoint
+
+outcomes:
+  - Choose a test that tells a superposition from a secret that nobody has read yet
+  - Go from a chance to the size of an amplitude, and back
+  - Predict what two or three ways do together, and what a trace of the way changes
+  - Say what a click tells you about a box that nobody opened
+
+terms:
+  - id: photon
+    term: photon
+    means: The smallest portion of light. A detector finds a whole one or none.
+  - id: superposition
+    term: superposition
+    means: A combination of possible states, each with its own amplitude.
+
+steps:
+  - id: two-boxes
+    title: Two boxes that look alike
+    about: superposition
+    text: >-
+      The cat has twelve puzzles and needs a detective. Here is the first one.
+
+      In Box 1, a quantum coin shows heads or tails, after a fair toss in secret. In Box 2, a coin that was heads went through the
+      step H, so it is in a [superposition](#superposition). Open either box, and you find heads half of the
+      time.[@h-twice]
+    visual:
+      type: image
+      file: figures/two-boxes.svg
+      alt: Two closed boxes with a question mark on each, Box 1 and Box 2. A cat looks at them through a magnifying glass.
+      caption: From the outside, nobody can tell which box is which.
+    exercise:
+      type: choice
+      ask: You get 100 closed boxes, all of the same kind. Which test tells you the kind?
+      options:
+        - text: Do H on every coin, and then open the boxes
+          correct: true
+          say: >-
+            Yes. H brings every coin of the second kind back to heads. A coin that already is heads or tails gives a toss-up,
+            so with the first kind you would find about 50 heads.[@h-twice]
+        - text: Open the boxes, and count the heads
+          say: Both kinds give you about 50 heads. Counting alone can't tell them apart.
+        - text: Open each box twice, one look right after the other
+          say: The second look repeats the first one, whichever kind of box it is.
+      hints:
+        - The test has to give a different result for each kind of box.
+        - What did H do to a coin that had already been through H once?
+
+  - id: a-chance-of-49
+    title: Read the label
+    about: born-rule
+    text: >-
+      The label on the next box says that you will find its coin on heads with a chance of 49%.
+
+      The label doesn't give the amplitude for heads. But you know how amplitudes and chances belong
+      together.[@born-rule]
+    exercise:
+      type: number
+      ask: How large is the amplitude for heads? Give its size, without a sign.
+      answer: 0.7
+      tolerance: 0.005
+      check: sqrt(0.49)
+      right: 0.7 × 0.7 = 0.49. The label can't tell you the sign, because −0.7 gives the same chance.
+      wrong:
+        - answer: 0.49
+          say: That is the chance itself. Which number, multiplied by itself, gives 0.49?
+        - answer: 0.24
+          say: You squared the chance. The chance already is a square, so go the other way.
+        - answer: 0.245
+          say: You took half of the chance. Look for a number that gives 0.49 when you multiply it by itself.
+        - answer: 7
+          say: That fits 49, but 49% is 0.49. So the amplitude is ten times smaller.
+        - answer: 0.51
+          say: That is the chance of tails. The question is about the amplitude for heads.
+      otherwise: The chance is the square of the size. So find the number that gives 0.49 when multiplied by itself.
+      hints:
+        - Write 49% as a decimal number first.
+        - What times itself makes 49? Then mind the decimal point.
+
+  - id: three-ways
+    title: The box that stays empty
+    about: quantum-interference
+    text: >-
+      Three ways lead from the lamp to this box, and nothing records which way a [photon](#photon) takes. The first
+      two bring the amplitudes 0.5 and −0.2.
+
+      Thousands of photons were sent. Not one ever arrived in the box.[@add-first]
+    visual:
+      type: image
+      file: figures/three-ways.svg
+      alt: >-
+        A lamp on the left and a box marked "Empty" on the right. Three lines join them. The upper one is marked 0.5, the
+        middle one −0.2, and the lower one has a question mark.
+      caption: Two of the three amplitudes are known.
+    exercise:
+      type: number
+      ask: Which amplitude does the third way bring?
+      answer: -0.3
+      tolerance: 0.005
+      check: 0 - (0.5 - 0.2)
+      right: The first two add up to 0.3. Only −0.3 brings the sum to 0, and then the chance is 0 as well.
+      wrong:
+        - answer: 0.3
+          say: Then the three add up to 0.6, and 36% of the photons would arrive. Which sign do you need?
+        - answer: -0.7
+          say: The second amplitude has a minus sign, so the first two add up to 0.3 and not to 0.7.
+        - answer: 0
+          say: Then 0.3 would be left over, and 9% of the photons would arrive.
+        - answer: -0.5
+          say: That cancels the first way, but then the −0.2 of the second one is left over.
+      otherwise: The box stays empty when all three amplitudes add up to 0.
+      hints:
+        - Add the two amplitudes that you know.
+        - What do you have to add to get to 0?
+
+  - id: log-book
+    title: A log that can't be true
+    about: quantum-measurement
+    text: >-
+      Somebody sent one photon through five filters in a row, and wrote down what happened. A filter lets a photon pass or
+      stops it. Behind the filter, the photon is lined up with it.[@lined-up]
+
+      One line can't be true after the lines before it.
+    visual:
+      type: image
+      file: figures/log-book.svg
+      alt: >-
+        A photon flies towards five round filters in a row. The first one lies flat, the second is slanted, the third stands
+        upright, and the fourth and fifth lie flat.
+      caption: The five filters from the log.
+    exercise:
+      type: spot
+      ask: Choose the first line that can't have happened.
+      lines:
+        - text: "Filter 1 is flat. The photon passes."
+          say: This can happen. Nothing is known about the photon before this filter.
+        - text: "Filter 2 is slanted by 45°. The photon passes."
+          check: cos(pi/4)^2 > 0.01
+          say: This can happen. A flat photon passes a filter slanted by 45° in half of the cases.[@angle-rule]
+        - text: "Filter 3 is upright. The photon passes."
+          check: cos(pi/4)^2 > 0.01
+          say: This can happen. The photon was flat once, but filter 2 has made it slanted since.[@angle-rule]
+        - text: "Filter 4 is flat. The photon passes."
+          correct: true
+          check: cos(pi/2)^2 > 0.01
+          say: Yes. Behind filter 3 the photon is upright, and an upright photon never passes a flat filter.[@angle-rule]
+        - text: "Filter 5 is flat, too. The photon passes."
+          check: cos(0)^2 > 0.01
+          say: If a photon has passed one flat filter, it always passes a second one. The line that can't be true comes earlier.
+      hints:
+        - For each line, ask how the photon swings when it arrives. Flat, slanted or upright?
+        - Only the last filter that it passed counts. The ones before no longer matter.
+
+  - id: five-boxes
+    title: One photon, five boxes
+    about: born-rule
+    text: >-
+      This photon is in a superposition of five states, one for each box.[@many-states] The table gives you the
+      amplitudes.
+
+      Soon you will open them all and find the photon in one of them.[@born-rule]
+    visual:
+      type: table
+      columns: [Box, Amplitude]
+      rows:
+        - [A, "0.3"]
+        - [B, "−0.7"]
+        - [C, "0.5"]
+        - [D, "0.1"]
+        - [E, "−0.4"]
+      caption: The amplitudes for one photon in five boxes.
+    exercise:
+      type: order
+      ask: Put the boxes in order, from the least likely place to the most likely one.
+      ends: {first: Least likely, last: Most likely}
+      items:
+        - {text: Box D, value: 0.1^2}
+        - {text: Box A, value: 0.3^2}
+        - {text: Box E, value: 0.4^2}
+        - {text: Box C, value: 0.5^2}
+        - {text: Box B, value: 0.7^2}
+      right: The chances are 1%, 9%, 16%, 25% and 49%. Together they make 100%, because the photon has to be somewhere.
+      otherwise: Only the size counts here, because a square is never negative. So −0.7 gives a larger chance than 0.5.
+      hints:
+        - Square each amplitude. What happens to a minus sign?
+        - Try Box B and Box C first. Which one gives the larger square?
+
+  - id: air-gets-in
+    title: Dust and a breath of air
+    about: decoherence
+    text: >-
+      This box holds a grain of dust in a superposition of two places. The amplitude for "left" is 0.6, and the one for
+      "right" is 0.8. Then air gets in and hides the superposition almost at once.[@dust-grain]
+
+      After that, you open the box.
+    exercise:
+      type: number
+      ask: How likely are you to find the grain on the left?
+      answer: 36
+      unit: "%"
+      tolerance: 0.5
+      check: 0.6^2
+      right: >-
+        0.6 × 0.6 = 0.36. Picking up traces doesn't change these chances.[@chances-stay] What gets lost is that "left" and "right" can
+        still add up or cancel out.
+      wrong:
+        - answer: 50
+          say: Air doesn't make both places equally likely. It picks up traces of the place, and the chances stay as they were.
+        - answer: 60
+          say: That is the amplitude. Square it to get the chance.
+        - answer: 64
+          say: That is the chance of finding the grain on the right.
+        - answer: 0
+          say: The two places don't cancel out, because "left" and "right" are different results.
+          mixes_up: quantum-interference
+        - answer: 0.36
+          say: That's the right size. Now write 0.36 as a percentage.
+      otherwise: The air hides the superposition, but it leaves the chances alone. Square the amplitude for "left".
+      hints:
+        - What does air pick up from the grain, and what does it leave as it is?
+        - Without any air, how likely would "left" be?
+
+  - id: hidden-plates
+    title: Hidden glass plates
+    about: quantum-interference
+    text: >-
+      Here is the setup with two half-silvered mirrors again. When nothing is in the way, every photon leaves by Exit
+      A.[@always-one-exit]
+
+      Now somebody hides glass plates in it. Each plate slows the light down[@any-shift] just enough to flip the sign of
+      that way's amplitude.[@plates]
+    visual:
+      type: image
+      file: figures/plates.svg
+      alt: >-
+        The setup with two half-silvered mirrors. The upper way and the lower way each have two places where a glass plate
+        could be, drawn with dashed lines and question marks. Behind the second mirror are Exit A and Exit B.
+      caption: Each dashed place may hold a plate or be empty.
+    exercise:
+      type: sort
+      ask: By which exit does every photon leave?
+      groups:
+        - name: Exit A
+          items:
+            - text: One plate in each way
+              say: Both signs flip. −0.5 and −0.5 add up to −1, and squared that is 100%.
+            - text: Two plates in the upper way
+              say: The second plate flips the sign back again. It is as if no plate were there.
+        - name: Exit B
+          items:
+            - text: One plate in the upper way
+              say: Now the two ways cancel out at Exit A. At Exit B they have the same sign and add up.
+            - text: One plate in the lower way
+              say: It doesn't matter which of the ways has the plate. Now the two cancel out at Exit A.
+            - text: Two plates in the upper way, one in the lower
+              say: The two in the upper way undo each other. The third one flips the lower way, so Exit A goes dark.
+      hints:
+        - Without plates, both ways bring 0.5 to Exit A. Flip a sign for every plate.
+        - What do two flips in the same way do?
+
+  - id: forty-films
+    title: Films that hate light
+    about: interaction-free-measurement
+    text: >-
+      A shop has 40 closed boxes. In 20 of them is a piece of film that a single photon would spoil. The other 20 are
+      empty, and nobody knows which are which.
+
+      You put each box into the lower way of the setup, and send one photon each time. A film blocks that
+      way.[@one-way-blocked]
+    exercise:
+      type: number
+      ask: How many films do you expect to find without spoiling them?
+      answer: 5
+      tolerance: 0.1
+      check: 20*0.5^2 + 20*(0.5 - 0.5)^2
+      right: >-
+        Only a click at Exit B tells you that a film is there and unspoiled. Each of the 20 films gives one with a chance
+        of 25%, and an empty box never does.
+      wrong:
+        - answer: 10
+          say: >-
+            Ten films do stay unspoiled. But for some of them the photon left by Exit A, and that tells you nothing. Only a
+            click at Exit B finds a film.
+        - answer: 20
+          say: That would be every film. But half of the 20 photons hit the film, and some leave by Exit A, which tells you nothing.
+        - answer: 25
+          say: That is how often Exit A clicks. It clicks for every empty box, so it doesn't prove that a film is there.
+        - answer: 0
+          say: Exit B stays dark only for the empty boxes. A film blocks one way, so nothing cancels the other.
+      otherwise: Look at the 20 boxes with a film. A quarter of their photons leave by Exit B.
+      hints:
+        - Which click can never come from an empty box?
+        - What happens to 20 photons when a film blocks the lower way?
+
+  - id: between-the-two
+    title: Between "adds up" and "cancels out"
+    about: quantum-interference
+    text: >-
+      The plate that flipped a sign shifts the light by half a wave.[@plates] A thinner one shifts it by less, and a thicker one
+      by more.[@thickness] So the shift can be anything from none to a whole wave.[@any-shift]
+
+      Without a shift, only Exit A gets photons, and with half a wave only Exit B. In between, both do.[@both-exits]
+    exercise:
+      type: explore
+      ask: Set the shift so that both exits are equally likely. More than one shift does it.
+      controls:
+        - id: shift
+          label: Shift of the upper way
+          unit: of a wave
+          from: 0
+          to: 1
+          step: 0.05
+          start: 0
+      values:
+        a: cos(pi*shift)^2
+        b: 1 - a
+      graph:
+        alt: >-
+          Two curves, one for each exit. Without a shift, Exit A is at 100% and Exit B at 0%. At half a wave it is the other
+          way round, and at a whole wave everything is as at the start. A dot on each curve shows the chosen shift.
+        x: {label: Shift in waves, from: 0, to: 1}
+        y: {label: Chance, from: 0, to: 1, as: percent}
+        curves:
+          - {label: Exit A, y: cos(pi*x)^2, colour: blue}
+          - {label: Exit B, y: sin(pi*x)^2, colour: ember}
+        points:
+          - {x: shift, y: a}
+          - {x: shift, y: b}
+      readouts:
+        - {label: Exit A, value: a, as: percent}
+        - {label: Exit B, value: b, as: percent}
+      goal: abs(a - b) < 0.02
+      solution: {shift: 0.25}
+      right: >-
+        A quarter of a wave does it, and so do three quarters. The two ways neither fully add up nor fully cancel out, so
+        each photon is a toss-up.
+      otherwise: Watch both numbers. You are looking for the place where the two curves cross.
+      hints:
+        - Where do the two curves in the picture meet?
+        - Look halfway between no shift and half a wave.
+
+  - id: which-idea
+    title: Which idea explains it?
+    about: quantum-interference
+    text: >-
+      Five notes from other laboratories are on the table.[@gas-test][@swinging] Behind each of them is one of three
+      ideas from this unit.
+    exercise:
+      type: sort
+      ask: Which idea explains each note?
+      groups:
+        - name: Ways add up or cancel
+          items:
+            - text: Two equally long ways lead to a detector, and yet it never clicks
+              say: Each way alone would make it click now and then. Together their amplitudes add up to 0.[@add-first]
+            - text: Neutrons can take two ways. Turning a plate makes more leave by one exit
+              say: >-
+                The turned plate shifts one way more than the other. So the amplitudes add up differently at each
+                exit.[@swinging]
+        - name: A look gives one result
+          items:
+            - text: Tails, and at the next look straight afterwards, tails again
+              mixes_up: quantum-measurement
+              say: After a look, the state fits the result. So the same look right away gives the same answer.[@after-a-look]
+        - name: Surroundings keep traces
+          items:
+            - text: Gas gets into an experiment with molecules, and the pattern of the molecules fades
+              mixes_up: decoherence
+              say: The gas picks up traces of the way that each molecule takes. That hides the superposition.[@gas-test]
+            - text: Even with nobody looking, a dust grain's superposition is hidden almost at once
+              mixes_up: decoherence
+              say: Air and light hit the grain all the time and carry away traces of its place.[@dust-grain]
+      hints:
+        - Does a result repeat? Does something from outside get in? Or does it matter that there are two ways?
+        - Two of the notes speak of ways, and two of something that fades or gets hidden.
+
+  - id: find-the-cat
+    title: Where is the cat?
+    about: interaction-free-measurement
+    text: >-
+      This one is personal. The cat has curled up in one of three closed boxes, and a single photon would wake it.
+
+      You put each box into the lower way once, and send one photon each time.[@one-way-blocked] For Box 1 Exit A clicks, for
+      Box 2 Exit B, and for Box 3 Exit A again.
+    visual:
+      type: image
+      file: figures/three-boxes.svg
+      alt: >-
+        Three closed boxes in a row with question marks. Above each one is the exit that clicked. Exit A for Box 1, Exit B
+        for Box 2, and Exit A for Box 3.
+      caption: One photon for each box, and one click for each photon.
+    exercise:
+      type: choice
+      ask: What do you know now?
+      options:
+        - text: The cat is in Box 2, and it is still asleep
+          correct: true
+          say: >-
+            Case closed! With an empty box Exit B never clicks. And a photon that reaches an exit has not hit the
+            cat.[@click-means-there]
+        - text: The cat is in Box 2, and the photon has woken it
+          say: The place is right. But a photon that hits the cat reaches no exit, and here every photon clicked.
+        - text: The cat is in Box 1 or in Box 3
+          say: Exit A clicks for every empty box. Which click can't come from an empty one?
+        - text: You can't know. One photon for each box is not enough
+          say: That is true for a click at Exit A. But one of these clicks can't come from an empty box.
+      hints:
+        - By which exit do the photons leave when the box is empty?
+        - What happens to a photon that hits the cat?
+
+  - id: sleepy-guard
+    title: The guard who dozes off
+    about: decoherence
+    challenge: true
+    text: >-
+      A bonus for master detectives. A guard watches the setup with two equally long ways. For half of the photons it
+      records which way they go. For the other half it is asleep, and nothing records the way.
+
+      Nobody ever reads the guard's notes.[@unread-trace]
+    exercise:
+      type: number
+      ask: You send 100 photons. How many do you expect at Exit B?
+      answer: 25
+      tolerance: 0.5
+      check: 50*(0.5 - 0.5)^2 + 50*(0.5^2 + 0.5^2)
+      right: >-
+        The 50 unrecorded photons all leave by Exit A. The 50 recorded ones split evenly, so 25 come out at Exit
+        B.[@which-way] A half-asleep guard brings back half of the toss-up.
+      wrong:
+        - answer: 50
+          say: That would be right if the guard recorded every photon. What do the unrecorded ones do?
+        - answer: 0
+          say: That would be right if nothing kept a trace. Whether somebody reads the notes doesn't matter.
+        - answer: 12.5
+          say: You halved once too often. The 50 recorded photons are a toss-up between the two exits.
+        - answer: 75
+          say: That is how many leave by Exit A.
+      otherwise: Split the photons into two groups of 50, recorded and unrecorded. Follow each group to the exits.
+      hints:
+        - What do 50 photons do when nothing records their way?
+        - What do 50 photons do when something does?
+
+adapted_from:
+  - source: hughes-quantum-computing-curious
+    parts: the setup with two half-silvered mirrors, and the glass plates that flip a sign
+    changes: Turned into puzzles with new numbers and drawings. The plates can also stand twice in the same way.
+  - source: rioux-quantum-tutorials
+    parts: the amplitudes of several ways, the filters, and what a blocked or recorded way does
+    changes: Worked out with plus and minus signs, and turned into puzzles about boxes, films and a guard.
+  - source: watrous-understanding-quantum-information-computation
+    parts: the step H, and how amplitudes belong to chances
+    changes: Told with coins and boxes instead of qubits, with new numbers.
+
+evidence:
+  - id: h-twice
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2 on unitary operations, the Hadamard operation, pages 20 and 21
+    link: https://arxiv.org/pdf/2507.11536
+    says: >-
+      The Hadamard operation H turns the state 0 into the plus state, which gives 0 or 1 with equal probability when
+      it is measured. H turns the plus state back into 0, so a measurement then gives 0 with certainty.
+  - id: born-rule
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2 on quantum state vectors and on measuring quantum states
+    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information
+    says: >-
+      The entries of a state vector can be negative or complex numbers. A measurement gives one of the
+      standard states, and the probability of each is the absolute value squared of its entry. This is
+      the Born rule.
+    quote: >-
+      if a quantum state is measured, each classical state of the system appears with probability equal
+      to the absolute value squared of the entry in the quantum state vector corresponding to that
+      classical state
+  - id: many-states
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2, quantum state vectors, page 12, and quantum states of other systems, pages 15 and 16
+    link: https://arxiv.org/pdf/2507.11536
+    says: >-
+      A quantum system can have any finite number of classical states, such as the settings of a fan or the four suits
+      of a card. The state has one entry for each of them. The entries can be negative, and the squares of their sizes add up
+      to 1.
+    quote: We can consider quantum states of systems having arbitrary classical state sets.
+  - id: add-first
+    source: rioux-quantum-tutorials
+    where: Section 7.8, Illustrating the Superposition Principle with Single Photon Interference, under "Second Method"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.08%3A_Illustrating_the_Superposition_Principle_with_Single_Photon_Interference
+    says: >-
+      The path of the photon is not observed. So the probability is the square of the size of the sum of the
+      amplitudes for each path, and the two paths can strengthen each other or cancel out. At one detector they are
+      in phase. At the other they are 180° out of phase, so the photon is never found there.
+    quote: >-
+      Because the photon path is not observed the probability is calculated as the square of the absolute magnitude
+      of the sum of the probability amplitudes for each path.
+  - id: always-one-exit
+    source: hughes-quantum-computing-curious
+    where: Section 3.2, pages 21 and 22, and section 3.2.1, page 23, with figure 3.8 on page 24
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      The two ways have to be equally long, or differ by whole wavelengths. If the photon had been either
+      transmitted or reflected at the first beam splitter, the second one would be a 50/50 chance again, and both
+      detectors would go off equally often. The experiment shows something else: only one detector is triggered,
+      with 100% probability.
+    quote: only one detector is triggered with 100% probability
+  - id: which-way
+    source: rioux-quantum-tutorials
+    where: Section 1.50, Using the Mach-Zehnder Interferometer to Illustrate the Impact of Which-way Information
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/01%3A_Quantum_Fundamentals/1.50%3A_Using_the_Mach-Zehnder_Interferometer_to_Illustrate_the_Impact_of_Which-way_Information
+    says: >-
+      If the photon is observed on one of the paths after the first beam splitter, it is found at both detectors with
+      equal probability, one half each. This holds for either path.
+    quote: which leads to equal probabilities of detecting the photon at
+  - id: unread-trace
+    source: schlosshauer-quantum-decoherence
+    where: The first two paragraphs of section 2 with figure 1, and section 4.1, page 25, which names photons and air molecules
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      If we could tell from something somewhere in the world which path a particle took, its interference gets
+      weaker, and with perfect information it vanishes. No actual measurement is needed. It is enough that one could
+      be made in principle. This is what happens in decoherence, when particles in the surroundings scatter off an
+      object.
+  - id: one-way-blocked
+    source: rioux-quantum-tutorials
+    where: Section 7.1, Single-Photon Interference - First Version, the last part on blocking a path
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.01%3A_Single-Photon_Interference_-_First_Version
+    says: >-
+      If either path is blocked, there is no interference any more. The photon reaches each detector in 25% of the
+      cases, and in 50% it is absorbed by the blocker.
+    quote: If either path (upper or lower) is blocked the interference no longer occurs
+  - id: lined-up
+    source: rioux-quantum-tutorials
+    where: Section 7.12, Polarized Light and Quantum Mechanics, under "Quantum Mechanical Analysis"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.12%3A_Polarized_Light_and_Quantum_Mechanics
+    says: >-
+      The light that arrives at the first polarizer is unpolarized. The photons that pass a vertical polarizer are
+      vertically polarized.
+    quote: the photons that pass the vertical polarizer are vertically polarized
+  - id: angle-rule
+    source: rioux-quantum-tutorials
+    where: Section 7.12, Polarized Light and Quantum Mechanics, under "Quantum Mechanical Analysis"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.12%3A_Polarized_Light_and_Quantum_Mechanics
+    says: >-
+      For a photon polarized at the angle $\theta$ to a filter, the amplitude for passing is $\cos\theta$ and the
+      probability is $\cos^2\theta$. This gives 1 for 0°, 1/2 for 45° and 0 for 90°. For 30° it gives 3/4, and for
+      60° 1/4.
+  - id: plates
+    source: hughes-quantum-computing-curious
+    where: Section 9.3.2, pages 85 to 87 with figures 9.3 and 9.5
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      A piece of glass can be placed in each of the two ways of a Mach-Zehnder interferometer. It shifts a photon that passes
+      through it by half a wave (π). Which detector clicks then tells whether the two ways were changed alike or not.
+    quote: A photon passing through the glass will experience an additional phase shift of π.
+  - id: any-shift
+    source: hughes-quantum-computing-curious
+    where: Section 3.1, page 20, the last sentence on phase shifters, and section 3.2.1, page 24
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      Pieces of glass slow down the photons along chosen paths and are called phase shifters. The shift can have any value
+      between 0 and 2π, which is between no shift and a whole wave.
+    quote: we could have just as easily chosen the phase shift to have any value between 0 and 2π
+  - id: thickness
+    source: konijnenberg-bsc-optics
+    where: Section 6.6.1, Focusing of a Parallel Beam, first sentence, page 157
+    link: https://books.open.tudelft.nl/home/catalog/view/174/319/559
+    says: >-
+      A lens shifts the phase of light in proportion to its thickness at each place. So thicker glass shifts it by more.
+    quote: A lens induces a local phase change to an incident field in proportion to the local thickness of the lens.
+  - id: both-exits
+    source: rioux-quantum-tutorials
+    where: Section 7.41, A Quantum Delayed-Choice Experiment, the paragraph below "The following graph shows", the case with the second beam splitter in place
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.41%3A_A_Quantum_Delayed-Choice_Experiment
+    says: >-
+      In a Mach-Zehnder interferometer with a phase shift in one arm, the detectors depend on this shift. Without a shift only one
+      of them fires. With a shift of π, which is half a wave, only the other one does. At other shifts both fire.
+    quote: at other ϕ values both detectors fire
+  - id: swinging
+    source: klepp-fundamental-phenomena-neutron-interferometers
+    where: Section 2.1, page 2 for the comparison with light, page 3 with figure 2, and page 4 with equations 1 and 2
+    link: https://arxiv.org/abs/1407.2526
+    says: >-
+      In a neutron interferometer, which is built like a Mach-Zehnder interferometer for light, a plate shifts the phase in
+      proportion to its thickness. Turning the plate makes the shift different for the two ways. When the shift changes,
+      the counts behind the two exits swing up and down, one with 1 + cos Δχ and the other the opposite way.
+    quote: yields intensity oscillations behind the IFM
+  - id: chances-stay
+    source: schlosshauer-quantum-decoherence
+    where: Section 2.3, page 10 with figure 2, and section 3.2.2, page 20, below equation 48
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      Decoherence makes the terms shrink that stand for the superposition. The chances of finding the different places in a
+      measurement stay as they are, as long as the object doesn't lose energy to its surroundings.
+  - id: dust-grain
+    source: schlosshauer-quantum-decoherence
+    where: Section 1 on the efficiency of decoherence, section 4.1, pages 24 and 25, and table 1 with its caption in section 4.1.2
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      Decoherence is extremely efficient for large systems. Particles that hit an object, such as photons or air
+      molecules, carry away information about its place. The table gives rough estimates of how fast this hides a
+      superposition of a dust grain of 0.001 cm in two places that are as far apart as the grain is wide. Air at
+      normal pressure takes $10^{-31}$ seconds, the air left in the best laboratory vacuum $10^{-14}$ seconds, and
+      the photons in a room at normal temperature $10^{-18}$ seconds.
+  - id: gas-test
+    source: schlosshauer-quantum-decoherence
+    where: Section 6.2 with figure 17a, and the last paragraph of section 6.6
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      Large molecules called fullerenes make an interference pattern in an interferometer, which shows
+      that each one is in a superposition of places. Section 6.6 calls these spatial superpositions. The
+      pattern gets weaker as the pressure of the gas around them rises. This agrees very well with the
+      theory of decoherence.
+  - id: after-a-look
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 3, Quantum circuits, the section "Quantum circuits", on measurement gates
+    link: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits
+    says: >-
+      A standard basis measurement changes the qubit into its post-measurement state: its state has then
+      changed into 0 or 1, depending on the outcome.
+    quote: its state having changed into ∣0⟩ or ∣1⟩ depending upon the measurement outcome
+  - id: click-means-there
+    source: robens-atomic-bomb-testing
+    where: Section II, second and third paragraphs, page 2, with figure 1
+    link: https://arxiv.org/abs/1609.06218
+    says: >-
+      A photon that hits the object is blocked and never reaches the detectors. A click at the detector that is
+      otherwise dark shows with certainty that the object is there. The photon could not have reached it if it had
+      touched the object, so the object is found without being touched. The scheme is called interaction-free.
+    quote: Since the photon could not reach the detector if it had touched the object

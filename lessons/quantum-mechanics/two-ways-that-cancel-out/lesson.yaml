@@ -1,0 +1,527 @@
+format: lesson/1
+id: two-ways-that-cancel-out
+title: Two ways that cancel out
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Say what one photon does at a half-silvered mirror, and what is odd about two such mirrors in a row
+  - Work out a chance by adding amplitudes first and squaring afterwards
+  - Tell when two ways can cancel out, and when they can't
+  - Explain why doing H twice brings heads back every time
+
+terms:
+  - id: half-silvered-mirror
+    term: half-silvered mirror
+    means: A mirror that lets half of the light through and reflects the other half.
+  - id: photon
+    term: photon
+    means: The smallest portion of light. A detector finds a whole one or none.
+  - id: interference
+    term: interference
+    means: What happens when several waves, or the amplitudes of several ways, add up. They can strengthen each other or cancel out.
+
+steps:
+  - id: one-mirror
+    title: A mirror that can't decide
+    text: >-
+      Can two toss-ups in a row give a certain result? With light, they can.[@always-one-exit] Let's
+      start with one.
+
+      A [half-silvered mirror](#half-silvered-mirror) lets half of the light through and reflects the other
+      half.[@half-mirror] Now send in a single [photon](#photon). It doesn't split. One detector clicks or
+      the other, and nobody can predict which.[@one-photon]
+    visual:
+      type: image
+      file: figures/one-mirror.svg
+      alt: >-
+        A lamp on the left sends a photon, drawn as a small smiling ball, to a slanted half-silvered mirror.
+        Behind the mirror, straight ahead, waits detector 1. Below the mirror waits detector 2.
+      caption: Straight on or down? Each photon ends up in one of the two detectors.
+    exercise:
+      type: choice
+      ask: You send in 100 photons, one after the other. What do the detectors report?
+      options:
+        - text: About 50 clicks each, and never both at once
+          correct: true
+          say: Yes. Every photon arrives whole, in one detector or the other. Only a long run shows the 50-50.
+        - text: 100 clicks each, but only half as strong
+          say: A photon doesn't split, so no detector ever gets half of one.
+        - text: One click here, the next one there, always taking turns
+          say: Then you could predict the next click. Each photon is a new toss-up, and the ones before don't matter.
+      hints:
+        - Think of tossing a coin 100 times.
+        - Can one photon set off both detectors?
+
+  - id: two-mirrors
+    title: Two toss-ups in a row
+    text: >-
+      Now ordinary mirrors bring both ways together at a second half-silvered mirror. Behind it there are two
+      exits, A and B.[@two-mirrors]
+
+      Suppose for a moment that each photon takes one of the two ways, and that the other way doesn't matter.
+      Then the second mirror is a fresh toss-up.[@always-one-exit]
+    visual:
+      type: image
+      file: figures/two-mirrors.svg
+      alt: >-
+        Light from a lamp meets a half-silvered mirror. An upper way and a lower way lead round a square to a
+        second half-silvered mirror. From there, Exit A lies to the right and Exit B below, each with a
+        detector. A cat waits next to Exit B.
+      caption: The cat waits for a photon at Exit B.
+    exercise:
+      type: number
+      ask: Suppose the other way really didn't matter. How many of 200 photons would you expect at Exit B?
+      answer: 100
+      tolerance: 1
+      check: 200*(1/2*1/2 + 1/2*1/2)
+      right: >-
+        About 100. Half take each way, and the second mirror sends half of each group to Exit B. That is 50 from
+        each way.
+      wrong:
+        - answer: 50
+          say: Those are only the photons from one of the ways. The other way sends as many.
+        - answer: 200
+          say: Then none would be left for Exit A. A toss-up sends half of the photons to each side.
+        - answer: 0
+          say: A toss-up sends half of the photons to each side, so Exit B would get its share.
+      otherwise: Follow the 100 photons on the upper way first. How many of them leave by Exit B?
+      hints:
+        - About 100 photons take the upper way, and 100 the lower.
+        - Each group is split in half at the second mirror.
+
+  - id: dark-exit
+    title: The cat waits in vain
+    text: >-
+      Here is what really happens when both ways are equally long and no light gets lost. All 200 photons leave
+      by Exit A. Exit B stays dark.[@always-one-exit]
+
+      Do the photons push each other aside? No. It works even with only one photon inside at any
+      time.[@one-at-a-time]
+    visual:
+      type: table
+      columns: [Exit, If the other way didn't matter, What really happens]
+      rows:
+        - [A, about 100, "200"]
+        - [B, about 100, "0"]
+      caption: What becomes of 200 photons in a perfect setup.[@always-one-exit]
+    exercise:
+      type: choice
+      ask: Which idea does the dark exit rule out?
+      options:
+        - text: Each photon takes one way, and the other way doesn't matter
+          correct: true
+          say: Yes. Then half of the photons would leave by Exit B. Both ways matter, even to a single photon.
+        - text: A detector finds a whole photon or none
+          say: That still holds. All 200 photons arrive whole. They just all arrive at Exit A.
+        - text: A single half-silvered mirror is a toss-up
+          say: On its own it still is. The odd result only shows when two ways meet again.
+      hints:
+        - Which of these ideas gave you the wrong number of photons at Exit B?
+
+  - id: headphones
+    title: Two sounds that make silence
+    text: >-
+      Noise-cancelling headphones play a second sound, just as strong as the noise. It is shifted, so that it
+      pushes whenever the noise pulls. The two cancel out, and at best you hear nothing.[@headphones] This is called
+      [interference](#interference).
+    analogy:
+      picture: Headphones that cancel noise
+      stands_for:
+        - here: the noise
+          means: the amplitude of one way
+        - here: the sound from the headphones
+          means: the amplitude of the other way
+        - here: silence
+          means: the dark Exit B
+      stops_working: >-
+        Here two sounds from two places meet. In our setup there is only one photon. What cancels out are two
+        amplitudes, the numbers from "The cat in the box" that give the chances when you square them.
+    exercise:
+      type: explore
+      ask: Shift the second wave until the two together are silent.
+      controls:
+        - id: shift
+          label: Shift of the second wave
+          unit: of a wave
+          from: 0
+          to: 1
+          step: 0.05
+          start: 0
+      values:
+        height: abs(2*cos(pi*shift))
+      graph:
+        alt: >-
+          Two waves of the same height, and their sum. Without a shift the sum is twice as high. With a growing
+          shift it sinks to a flat line, and then grows again.
+        x: {label: Time, from: 0, to: 2}
+        y: {label: Push and pull, from: -2.2, to: 2.2}
+        curves:
+          - {label: Noise, y: cos(2*pi*x), colour: blue}
+          - {label: Headphones, y: cos(2*pi*(x - shift)), colour: gold}
+          - {label: Both together, y: cos(2*pi*x) + cos(2*pi*(x - shift)), colour: ember}
+      readouts:
+        - {label: Height of both together, value: height}
+      goal: height < 0.1
+      solution: {shift: 0.5}
+      right: Half a wave. Each hill of one now meets a valley of the other, and nothing is left of either.
+      otherwise: Each hill of one wave has to meet a valley of the other. Watch the height while you move the shift.
+      hints:
+        - With no shift, the hills meet and the sum is twice as high. What should a hill meet instead?
+        - Going from a hill to the next valley is less than a whole wave.
+
+  - id: add-then-square
+    title: Add first, then square
+    text: >-
+      When nothing records the way, quantum theory first adds both amplitudes. Then it squares the size of the
+      sum.[@add-first]
+
+      One way alone would bring 25% to each exit.[@one-way-blocked] That is 0.5 × 0.5, so its amplitude has the size
+      0.5.[@half-each] A reflection can flip the sign. At Exit B the two signs differ, and the sum is 0.[@sign-flip]
+    visual:
+      type: image
+      file: figures/sums.svg
+      alt: >-
+        Arrows above a number line from 0 to 1. For Exit A, one arrow goes from 0 to 0.5 and the next one on to 1.
+        For Exit B, one arrow goes from 0 to 0.5 and the next one back to 0.
+      caption: "Exit A: 0.5 + 0.5 = 1, so 100%. Exit B: 0.5 − 0.5 = 0, so 0%."
+    exercise:
+      type: number
+      ask: >-
+        In a setup with uneven mirrors, two ways lead to an exit. Their amplitudes are 0.5 and −0.3, and nothing
+        records the way. How likely is this exit?
+      answer: 4
+      unit: "%"
+      tolerance: 0.1
+      check: (0.5 - 0.3)^2
+      right: 0.5 − 0.3 = 0.2, and 0.2 × 0.2 = 0.04, which is 4%. The two ways almost cancel out.
+      wrong:
+        - answer: 34
+          say: That is 25% + 9%, so you squared first. Add the amplitudes first, and square the sum.
+        - answer: 16
+          say: That is 25% − 9%, so you squared first. Add the amplitudes first, and square the sum.
+        - answer: 64
+          say: That is 0.8 squared. The minus sign counts, so 0.5 and −0.3 don't make 0.8.
+        - answer: 20
+          say: That is the sum of the amplitudes written as a percentage. Now square it.
+        - answer: 0
+          say: The signs are opposite, but 0.5 is larger than 0.3. So something is left over.
+        - answer: 0.04
+          say: You added and squared correctly. Now write 0.04 as a percentage.
+      otherwise: Add the two amplitudes, minding the sign. Square the result and write it as a percentage.
+      hints:
+        - First add 0.5 and −0.3.
+        - Then multiply the sum by itself.
+
+  - id: no-traces
+    title: Only if nothing keeps a trace
+    text: >-
+      Now let something record the photon's way. Exit B lights up, and each exit gets half of the
+      photons.[@which-way] Nobody even has to read the record. It is enough that there is a trace
+      somewhere.[@unread-trace]
+
+      You know this from the lesson "The cat in the box": air and light pick up traces, and that hides
+      superpositions.[@unread-trace]
+    visual:
+      type: image
+      file: figures/trace.svg
+      alt: >-
+        The setup with two half-silvered mirrors again. Paw prints mark the lower way as a trace. Now half of the
+        photons click at Exit A and the other half at Exit B.
+      caption: A photon leaves no paw prints, of course. The trace can be as small as one changed atom.
+    exercise:
+      type: sort
+      ask: What happens at Exit B in each of these setups?
+      groups:
+        - name: It stays dark
+          items:
+            - text: Only one photon an hour is sent in, and nothing records its way
+              say: Each photon has two ways of its own that cancel out. It needs no other photons for that.[@one-at-a-time]
+            - text: Nobody is in the room, and nothing records the way
+              say: Nothing keeps a trace, so the two amplitudes add up, and at Exit B they cancel out.[@add-first]
+        - name: It lights up
+          items:
+            - text: An atom on the lower way changes when a photon passes. You check it
+              say: The atom tells you the way. Then the ways no longer cancel, and both exits get photons.[@which-way]
+            - text: An atom on the lower way changes when a photon passes. Nobody checks it
+              say: The trace is there, whether it is read or not. That is enough to stop the two ways from cancelling.[@unread-trace]
+      hints:
+        - Ask of each setup whether anything in the world could tell which way the photon went.
+        - It doesn't matter whether a person looks.
+
+  - id: heads-again
+    title: The secret of H
+    text: >-
+      In "The cat in the box", a step called H turned heads into a 50-50 coin. Doing H twice gave heads every
+      time.[@h-twice]
+
+      Now you can see why. Two ways lead from heads to tails: with heads in the middle, or with tails. Their
+      amplitudes are 0.5 and −0.5.[@h-signs]
+    visual:
+      type: image
+      file: figures/h-twice.svg
+      alt: >-
+        A coin starts as heads. H is done twice, and each time the way splits into heads and tails. The two whole ways
+        that end at tails are drawn in colour, each with its number: 0.5 with heads in the middle, −0.5 with tails.
+      caption: "Two ways lead to tails. Each number belongs to a whole way, from start to end."
+    exercise:
+      type: fill
+      ask: Complete the sentences.
+      text: >-
+        The two ways to tails [[cancel out]]. The two ways to heads [[add up]] to 1, so you find heads every
+        time. If something records the coin in between, tails comes up [[half of the time]].
+      extra: [take turns, never]
+      right: H twice and two half-silvered mirrors follow the same rule. In both, two ways lead to each result.
+      wrong:
+        - tile: take turns
+          say: Nothing changes from one try to the next here. Look at the two amplitudes and add them.
+        - tile: never
+          say: Without a record that would be right. But a record stops the two ways to tails from cancelling.
+      otherwise: Add 0.5 and −0.5 for tails. Then think of what a trace did to Exit B.
+      hints:
+        - What is 0.5 − 0.5?
+        - A record in between works like the trace on the lower way.
+
+  - id: not-only-light
+    title: Not only light
+    text: >-
+      Neutrons, which are parts of atoms, do it too. Each one interferes with itself, alone in the
+      setup.[@neutrons] So do clumps of thousands of sodium atoms.[@clumps]
+
+      Quantum computers do it on purpose. Some of their programs use interference to make a right answer very
+      likely.[@search-program]
+    exercise:
+      type: choice
+      ask: >-
+        In a small quantum program, two unrecorded ways lead to a wrong answer. One has the amplitude 0.4. Which
+        amplitude of the other way rules the wrong answer out?
+      options:
+        - text: "−0.4"
+          correct: true
+          check: (0.4 - 0.4)^2 == 0
+          say: Yes. 0.4 − 0.4 = 0, so nobody ever finds this answer.
+        - text: "0"
+          check: (0.4 + 0)^2 == 0
+          say: Then the first way is left alone, and 0.4 × 0.4 gives a chance of 16%.
+        - text: "0.4 as well"
+          check: (0.4 + 0.4)^2 == 0
+          say: Both have the same sign, so they strengthen each other. 0.8 × 0.8 gives a chance of 64%.
+        - text: "0.6"
+          check: (0.4 + 0.6)^2 == 0
+          say: Together they make 1. That makes the wrong answer certain.
+      hints:
+        - Which number do you add to 0.4 to get 0?
+
+  - id: cover-one-way
+    title: Cover one way
+    challenge: true
+    text: >-
+      Put a piece of black card into the lower way. A photon that hits the card is swallowed.[@one-way-blocked] The
+      upper way stays open, and it still brings an amplitude of size 0.5 to each exit.[@half-each]
+    exercise:
+      type: number
+      ask: You send in one photon. How likely is it now that it leaves by Exit B?
+      answer: 25
+      unit: "%"
+      tolerance: 0.5
+      check: 0.5^2
+      right: >-
+        0.5 × 0.5 = 0.25, so 25%.[@one-way-blocked] You blocked some of the light, and a dark exit lit up! The
+        lesson "Seeing without touching" makes good use of this.
+      wrong:
+        - answer: 0
+          say: Exit B was dark because two ways cancelled out. Now one of them is gone, so there is nothing to cancel with.
+        - answer: 50
+          say: That is the chance that the card doesn't swallow the photon. Those photons can still leave by either exit.
+        - answer: 100
+          say: Some photons hit the card, and some leave by Exit A.
+        - answer: 0.25
+          say: That's the right size. Now write 0.25 as a percentage.
+      otherwise: Only one way is left to Exit B. Square the size of its amplitude.
+      hints:
+        - How many ways lead to Exit B now?
+        - With only one way, there is nothing to add. Go straight to the square.
+
+recap:
+  - A single photon at a half-silvered mirror is a toss-up. It is found whole, on one side or the other.[@one-photon]
+  - With two such mirrors in a row and equally long ways, every photon leaves by the same exit.[@always-one-exit]
+  - When nothing records the way, add the amplitudes first, then square. So two ways can cancel out.[@add-first]
+  - A trace that tells the way is enough to end the cancelling, even if nobody reads it.[@which-way][@unread-trace]
+  - H twice brings heads back because the two ways to tails cancel out.[@h-signs]
+
+cards:
+  - id: one-photon-one-mirror
+    concept: quantum-interference
+    ask: A single photon meets a half-silvered mirror. One detector waits straight ahead, one to the side. What do they show?
+    answer: One of the two clicks, never both. Nobody can predict which.[@one-photon]
+  - id: why-the-exit-is-dark
+    concept: quantum-interference
+    ask: >-
+      A photon can go two equally long ways between two half-silvered mirrors. Behind the second mirror, one exit
+      stays dark. Why?
+    answer: The two ways reach it with amplitudes 0.5 and −0.5. They add up to 0.[@half-each][@sign-flip]
+  - id: add-or-square-first
+    concept: quantum-interference
+    ask: Two ways lead to the same result, and nothing records which one is taken. How do you get the chance?
+    answer: Add the two amplitudes first. Then square the size of the sum.[@add-first]
+  - id: a-small-sum
+    concept: quantum-interference
+    ask: Two unrecorded ways lead to a result, with amplitudes 0.5 and −0.4. How likely is the result?
+    answer: 1%. The sum is 0.1, and 0.1 × 0.1 = 0.01.[@add-first]
+  - id: an-unread-trace
+    concept: quantum-interference
+    ask: Two ways cancel out at an exit. Now an atom records the way, but nobody checks the atom. What happens at the exit?
+    answer: It lights up. A trace is enough to end the cancelling, read or not.[@unread-trace]
+
+adapted_from:
+  - source: hughes-quantum-computing-curious
+    parts: the steps from one half-silvered mirror to two, and the noise-cancelling headphones
+    changes: Rewritten in shorter sentences with new drawings, numbers and exercises.
+  - source: rioux-quantum-tutorials
+    parts: the amplitudes in a setup with two half-silvered mirrors, and what a blocked way does
+    changes: Worked out with plus and minus signs instead of complex numbers, and turned into exercises.
+  - source: watrous-understanding-quantum-information-computation
+    parts: the test in which H is done twice
+    changes: Told as two ways that add up or cancel out, with a coin instead of a qubit.
+
+evidence:
+  - id: half-mirror
+    source: hughes-quantum-computing-curious
+    where: Section 3.1, page 17, with figure 3.1 on page 18
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      A beam splitter acts like a partially reflective mirror that splits a beam of light into two. A 50/50 beam
+      splitter lets 50% of the light through and reflects 50%.
+    quote: acts like a partially reflective mirror that splits a beam of light into two
+  - id: one-photon
+    source: hughes-quantum-computing-curious
+    where: Section 3.1, pages 18 to 21 with figures 3.3 to 3.5
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      Weak light can be sent as a stream of single photons. Behind a 50/50 beam splitter only one detector goes
+      off at a time, so the photon has not split up. It is not possible to predict which detector will be the one.
+    quote: As only one detector goes off at a time, the photon could not have split up.
+  - id: two-mirrors
+    source: hughes-quantum-computing-curious
+    where: Section 3.2, page 21 with figure 3.6
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      In a Mach-Zehnder interferometer, mirrors redirect the photons from the first beam splitter towards a second
+      one, with two detectors behind it.
+    quote: The mirrors redirect the photons towards the second beam splitter.
+  - id: always-one-exit
+    source: hughes-quantum-computing-curious
+    where: Section 3.2, pages 21 and 22, and section 3.2.1, page 23, with figure 3.8 on page 24
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      The two ways have to be equally long, or differ by whole wavelengths. If the photon had been either
+      transmitted or reflected at the first beam splitter, the second one would be a 50/50 chance again, and both
+      detectors would go off equally often. The experiment shows something else: only one detector is triggered,
+      with 100% probability.
+    quote: only one detector is triggered with 100% probability
+  - id: one-at-a-time
+    source: rioux-quantum-tutorials
+    where: Section 7.1, Single-Photon Interference - First Version, first paragraph
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.01%3A_Single-Photon_Interference_-_First_Version
+    says: >-
+      When only one photon is in the apparatus at any time, the photon is always detected at the same detector and
+      never at the other one. There are two paths to each detector, and their amplitudes interfere.
+    quote: there is only one photon in the apparatus at any time
+  - id: headphones
+    source: hughes-quantum-computing-curious
+    where: Section 1.1, pages 1 and 2 with figure 1.1
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      Noise-cancelling headphones make sound waves with the same magnitude as the incoming sound but out of phase
+      with it. This cancels the sound, and is called destructive interference.
+    quote: thereby canceling the sound wave
+  - id: add-first
+    source: rioux-quantum-tutorials
+    where: Section 7.8, Illustrating the Superposition Principle with Single Photon Interference, under "Second Method"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.08%3A_Illustrating_the_Superposition_Principle_with_Single_Photon_Interference
+    says: >-
+      The path of the photon is not observed. So the probability is the square of the size of the sum of the
+      amplitudes for each path, and the two paths can strengthen each other or cancel out. At one detector they are
+      in phase. At the other they are 180° out of phase, so the photon is never found there.
+    quote: >-
+      Because the photon path is not observed the probability is calculated as the square of the absolute magnitude
+      of the sum of the probability amplitudes for each path.
+  - id: half-each
+    source: rioux-quantum-tutorials
+    where: Section 7.8, Illustrating the Superposition Principle with Single Photon Interference, under "Second Method"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.08%3A_Illustrating_the_Superposition_Principle_with_Single_Photon_Interference
+    says: >-
+      At a 50-50 beam splitter, the amplitude for going through has the size $1/\sqrt{2}$, and so has the one for
+      being reflected. Each path meets two beam splitters, so its amplitude at a detector is the product of two such
+      numbers, which has the size 1/2.
+  - id: sign-flip
+    source: hughes-quantum-computing-curious
+    where: Section 3.2, page 22, with figure 3.7 on page 23, and section 3.2.1, page 23, with figure 3.8 on page 24
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      Light reflected from one side of a beam splitter is shifted by half a wave (π), which turns its waves upside
+      down. Light reflected from the other side is not shifted. One way therefore arrives shifted against the other
+      at detector 2, and they cancel. At detector 1 there is no shift between them, so nothing cancels.
+    quote: The +0 and +π states at Detector 2 interfere destructively
+  - id: which-way
+    source: rioux-quantum-tutorials
+    where: Section 1.50, Using the Mach-Zehnder Interferometer to Illustrate the Impact of Which-way Information
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/01%3A_Quantum_Fundamentals/1.50%3A_Using_the_Mach-Zehnder_Interferometer_to_Illustrate_the_Impact_of_Which-way_Information
+    says: >-
+      If the photon is observed on one of the paths after the first beam splitter, it is found at both detectors with
+      equal probability, one half each. This holds for either path.
+    quote: which leads to equal probabilities of detecting the photon at
+  - id: unread-trace
+    source: schlosshauer-quantum-decoherence
+    where: The first two paragraphs of section 2 with figure 1, and section 4.1, page 25, which names photons and air molecules
+    link: https://arxiv.org/abs/1911.06282
+    says: >-
+      If we could tell from something somewhere in the world which path a particle took, its interference gets
+      weaker, and with perfect information it vanishes. No actual measurement is needed. It is enough that one could
+      be made in principle. This is what happens in decoherence, when particles in the surroundings scatter off an
+      object.
+  - id: h-twice
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2 on unitary operations, the Hadamard operation, pages 20 and 21
+    link: https://arxiv.org/pdf/2507.11536
+    says: >-
+      The Hadamard operation H turns the state 0 into the plus state, which gives 0 or 1 with equal probability when
+      it is measured. H turns the plus state back into 0, so a measurement then gives 0 with certainty.
+  - id: h-signs
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 1, Single systems, section 1.2 on unitary operations, the matrix of the Hadamard operation, pages 20 and 21
+    link: https://arxiv.org/pdf/2507.11536
+    says: >-
+      All four entries of the matrix of H have the size $1/\sqrt{2}$. Only the one that leads from 1 to 1 is
+      negative. Applying H to the plus state adds 1/2 and 1/2 for the state 0, and 1/2 and −1/2 for the state 1, which
+      gives 1 and 0.
+  - id: neutrons
+    source: klepp-fundamental-phenomena-neutron-interferometers
+    where: Section 2.1, page 2
+    link: https://arxiv.org/abs/1407.2526
+    says: >-
+      In neutron interferometers, at most one single neutron passes through at a given time, so the neutrons show
+      self-interference. The set-up corresponds to a Mach-Zehnder interferometer for light.
+    quote: neutrons exhibit self-interference
+  - id: clumps
+    source: pedalino-nanoparticle-interferometry
+    where: Abstract
+    says: >-
+      Interference was seen with nanoparticles of sodium. Each of these clusters can contain more than 7,000 atoms.
+  - id: search-program
+    source: watrous-understanding-quantum-information-computation
+    where: Lesson 8, Grover's algorithm, section 8.1 on unstructured search, page 233
+    link: https://arxiv.org/pdf/2507.11536
+    says: >-
+      Grover's algorithm for searching mixes its evaluations with operations that create interference patterns, and
+      this leads to a solution with high probability, if there is one.
+    quote: have the effect of creating interference patterns, leading to a solution with high probability (if one exists)
+  - id: one-way-blocked
+    source: rioux-quantum-tutorials
+    where: Section 7.1, Single-Photon Interference - First Version, the last part on blocking a path
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.01%3A_Single-Photon_Interference_-_First_Version
+    says: >-
+      If either path is blocked, there is no interference any more. The photon reaches each detector in 25% of the
+      cases, and in 50% it is absorbed by the blocker.
+    quote: If either path (upper or lower) is blocked the interference no longer occurs

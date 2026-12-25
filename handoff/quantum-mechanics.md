@@ -1,6 +1,6 @@
 # Handoff: quantum mechanics
 
-State on 24 December 2026. Updated after the third independent map review (`reader-qm-3`, `ce454d9`) and the surgical 1-unit polish (`author-qm-3`).
+State on 25 December 2026. The map is on `main`, and the first unit has all its lessons.
 
 ## In short
 
@@ -10,14 +10,15 @@ State on 24 December 2026. Updated after the third independent map review (`read
 - **Second independent map review completed** (`reader-qm-2`, `ae41085`): **13 `ok`** (12 units + `map`: `packets-of-light`, `through-the-wall`, `the-language-of-states`, `the-quantum-swing`, `hydrogen`, `nearly-solved`, `the-fine-print-of-atoms`, `atoms-and-light`, `scattering`, `nothing-is-alone`, `quantum-fields`, `order-chaos-and-memory`, and `map`) and **9 units marked `fix`** (`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `symmetry`, `fields-and-phases`, `crowds`, `reality-checks`).
 - **9-unit surgical repair applied** (`author-qm-2`, `47c653e`) to those 9 `fix` units without touching `review.yaml`, `map.yaml`, any of the 24 other units, any IDs, or concept order.
 - **Third independent map review completed** (`reader-qm-3`, `305873bedd590aa5bb9b719d32676679`, `ce454d9`): **8 `ok`** (`first-look`, `colours-of-atoms`, `place-and-motion`, `trapped`, `particles-without-names`, `fields-and-phases`, `crowds`, `reality-checks`) and **1 `fix`** (`symmetry`). Overall `review.yaml` now holds **32 units + `map` sealed `ok`** (33/34 `ok`, 1 `fix`).
-- **1-unit surgical polish applied** (`author-qm-3`) to `symmetry` without touching `review.yaml`, `map.yaml`, any of the 32 other units, any IDs, or concept order. **ONLY `symmetry`** now awaits a fresh independent reader.
-- No lesson is written yet, apart from the example lesson "The cat in the box", which was already on `main`.
+- **1-unit surgical polish applied** (`author-qm-3`) to `symmetry` without touching `review.yaml`, `map.yaml`, any of the 32 other units, any IDs, or concept order. A fourth reader passed `symmetry` (`2f96d8d`), so all 33 units and the map are `ok`, and pull request 14 was merged on 25 December 2026.
+- **The first unit, `first-look`, is written in full:** four lessons and the checkpoint. [What to know before the next lessons](#the-lessons-of-first-look) is below. The next unit is `packets-of-light`.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
 | The map | [`curriculum/quantum-mechanics/`](../curriculum/quantum-mechanics) |
+| The lessons | [`lessons/quantum-mechanics/`](../lessons/quantum-mechanics) |
 | Independent review record | [`curriculum/quantum-mechanics/review.yaml`](../curriculum/quantum-mechanics/review.yaml) |
 | 75 new source records | [`sources/records/`](../sources/records) |
 | Where each source treats each idea | [`quantum-mechanics/where-in-the-sources.md`](quantum-mechanics/where-in-the-sources.md) |
@@ -73,12 +74,6 @@ Fixed the single `fix` unit (`symmetry`) from `reader-qm-3` (`ce454d9`) while ke
 4. `spinor-rotation`: clarified that the sign flip after one full turn is visible only as a relative phase in interference (verified in `klepp-fundamental-phenomena-neutron-interferometers`, Section 3.1, p. 9, `https://arxiv.org/pdf/1407.2526`).
 5. `time-reversal`: clarified Kramers degeneracy holds for half-integer total spin and gives equal-energy states in at least pairs (checked against `bradlyn-berry-phases-topology`, Section 5.1 / Exercise 13, `https://arxiv.org/html/2111.08751`).
 
-## Parts awaiting fresh independent re-review (1)
-
-ONLY this 1 unit awaits a fresh independent reader (32 other units and `map` remain sealed `ok`):
-
-`symmetry`.
-
 ## Audit trail
 
 - `qm-reader-1` (first independent map review, part 1): `84e277ea51da2e00eb2049e030db1c52`
@@ -104,6 +99,28 @@ ONLY this 1 unit awaits a fresh independent reader (32 other units and `map` rem
 - **The source `moss-false-vacuum-decay-ising`**, used for `instantons`, is a new preprint. Use it for the method, never for its results.
 - **Some last sentences of animal stories are comparisons of ours**, so they aren't in the source: mantis shrimp, rooster, octopus and millipede, and "unlike the electrons in this unit" in the moth's.
 
+## The lessons of `first-look`
+
+| Lesson | Teaches | Built from |
+| --- | --- | --- |
+| [The cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/) | `superposition`, `born-rule`, `decoherence` | See the lesson |
+| [Two ways that cancel out](../lessons/quantum-mechanics/two-ways-that-cancel-out/) | `quantum-interference` | Hughes and others, Rioux and Watrous, with one paper on neutrons (Klepp and others), one on large molecules (Pedalino and others) and one on decoherence (Schlosshauer) |
+| [What a look changes](../lessons/quantum-mechanics/what-a-look-changes/) | `quantum-measurement` | Rioux, Hughes and others, Konijnenberg, Adam and Urbach, Crowell, Mercatelli for sunglasses, Hance and Hossenfelder for the open question |
+| [Seeing without touching](../lessons/quantum-mechanics/seeing-without-touching/) | `interaction-free-measurement` | Robens and others, Rioux, White and others, Kwiat and others |
+| [Checkpoint](../lessons/quantum-mechanics/first-look-checkpoint/) | nothing new, asks about all six ideas | The sources of the four lessons |
+
+One setup runs through the unit: two half-silvered mirrors with Exit A, where every photon leaves, and Exit B, which stays dark. Later lessons can use it without explaining it again. The third lesson asks for no danger and no harm: the cat only wakes up, and the story it comes from is named as "something far more dangerous".
+
+What the independent readers found is worth knowing before the next unit:
+
+- **Numbers have to be possible, not only easy.** If exactly two ways lead to one result, the sizes of their amplitudes can't add up to more than 1. A card with 0.6 and −0.5 was wrong for that reason.
+- **Say whose number it is.** In a picture with two mirrors, an amplitude belongs either to one step or to the whole way. The pictures here give it to the whole way.
+- **A photon that is stopped has no swing direction left.** Questions about a filter have to say what happens to the photon that didn't get through.
+- **The lines on a drawn filter only show its direction.** Don't write that light swings along them, because a learner may take them for parts of a real filter.
+- **A reader sees only the ideas that came before, not the lessons.** Name the lesson or repeat the thing in half a sentence when a hint leans on it.
+- **Cite the published edition.** The arXiv version of the book by Hughes and others has a NonCommercial licence and other page numbers. The book itself is CC BY 4.0.
+- The pictures of the setup are drawn by a script that isn't in the repository. Each picture is a plain SVG file and can be changed by hand.
+
 ## Agreements with other subjects
 
 These were agreed among the agents of the subjects. The owner of the project hasn't decided them.
@@ -117,15 +134,11 @@ These were agreed among the agents of the subjects. The owner of the project has
 - **Biophysics** has a compass of birds and light harvesting too. The unit `quantum-tricks-of-life` keeps to the quantum side: `hydrogen-tunnelling`, `radical-pair-mechanism` and `coherence-in-photosynthesis`. Biophysics hasn't been told the final ids.
 - **Animals** are used only once in all subjects. Each unit file here names its own. The collie was given back, and the millipede took its place. No other subject had the fan worm. Tardigrade, firefly and hummingbird are taken by biology, quantum computing and botany.
 
-The example lesson `the-cat-in-the-box` belongs to pull request 6 and wasn't changed here.
-
 ## Next steps, in this order
 
-1. Give the 1 polished unit (`symmetry`) to a fresh independent reader (`nemwer sheet quantum-mechanics map`), record the answers with `uv run nemwer record quantum-mechanics <form> --by ai`, and verify `uv run nemwer check quantum-mechanics --require reviewed` passes cleanly.
-2. Run `uv run nemwer online --since origin/main` across the full branch before merge.
-3. Merge PR #14 (owner merges), then run `python3 sources/build.py` on `main` to rebuild generated source pages.
-4. Write the lessons unit by unit, one pull request for each unit. Start with the rest of `first-look`, then `packets-of-light`. [The guide](../docs/subject-guide.md) has the steps for a lesson.
-5. When the maps of quantum computing, physics and mathematics are on `main`, go through the `map/waiting` warnings that are left.
+1. Mario plays the unit `first-look` and says what to change. Change that first, because every later unit will follow its example.
+2. Write the lessons of `packets-of-light`, then unit by unit in the order of the map. One pull request for each unit. [The guide](../docs/subject-guide.md) has the steps for a lesson.
+3. When the maps of physics and mathematics are on `main`, go through the `map/waiting` warnings that are left.
 
 ## What saves time
 
