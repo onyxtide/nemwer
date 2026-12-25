@@ -13,7 +13,7 @@ const many = make({ type: 'choice', pick: 'many', options: [{ text: say('A'), co
 const predict = make({ type: 'predict', change: say('Hotter.'), items: [{ text: say('one'), goes: 'up', say: say('1') }, { text: say('two'), goes: 'down', say: say('2') }] });
 const number = make({ type: 'number', answer: 36, unit: '%', tolerance: 0.5, wrong: [{ answer: 60, say: say('Square it.') }] });
 const formula = make({ type: 'formula', answer: '2^(-t)', symbols: { t: { means: 'hours', from: 0, to: 10 } }, wrong: [{ answer: '2^t', say: say('It grows.') }] });
-const fill = make({ type: 'fill', text: [], gaps: ['a', 'b'], tiles: ['a', 'b', 'c'], wrong: [{ tile: 'c', say: say('Not c.') }, { gap: 'a', say: say('This gap is for a.') }] });
+const fill = make({ type: 'fill', text: [], gaps: ['a', 'b'], tiles: ['a', 'b', 'c'], wrong: [{ tile: 'c', gap: 'b', say: say('Not c.') }, { gap: 'a', say: say('This gap is for a.') }] });
 const order = make({ type: 'order', items: ['1', '2', '3', '4'].map((n) => ({ text: say(n), say: say(`Why ${n} comes next.`) })) });
 const sort = make({ type: 'sort', groups: [{ name: 'Fish', items: [{ key: 'shark', text: say('Shark'), say: say('Cartilage.') }] }, { name: 'Not fish', items: [{ key: 'whale', text: say('Whale'), say: say('Milk.') }, { key: 'squid', text: say('Squid'), say: say('No bones.') }] }] });
 const label = make({ type: 'label', figure: { alt: '' }, places: [{ part: 'r', name: 'Roots', find: '', say: say('It is dark here.') }, { part: 's', name: 'Stem', find: '', say: say('A pipe and a pole.') }], extra: ['Seed'] });

@@ -198,15 +198,15 @@ steps:
         - when: shift > 0.98
           say: >-
             A whole wave is a big shift, but look where it leads. The next hill now stands where the first one was, so
-            nothing has changed.
+            nothing has changed. Which shift would put a valley there?
         - when: shift < 0.5
           say: >-
             This is the right direction, and the two together are already lower. But the hills still overlap. Go on
             until each hill meets a valley.
         - when: shift > 0.5
           say: >-
-            You have gone past the quietest place. The next hill comes closer with every step, and the two help each other
-            again. Go back until each hill meets a valley.
+            You have gone past the quietest place. The next hill comes closer with every step, and the sum grows again. Go
+            back until each hill meets a valley.
       hints:
         - With no shift, the hills meet and the sum is twice as high. What should a hill meet instead?
         - Going from a hill to the next valley is less than a whole wave.
@@ -327,6 +327,7 @@ steps:
       right: H twice and two half-silvered mirrors follow the same rule. In both, two ways lead to each result.
       wrong:
         - tile: take turns
+          gap: cancel out
           say: >-
             Like two people in a queue, first one and then the other? Nothing changes from one try to the next here.
             Both ways count together, each time. Look at the signs of their amplitudes.
@@ -340,7 +341,9 @@ steps:
             Look at the two amplitudes for tails, 0.5 and −0.5. They have the same size and opposite signs. What happens
             when they meet?
         - gap: add up
-          say: The sentence goes on with "to 1". At heads, both ways have the same sign, so they help each other.
+          say: >-
+            The sentence goes on with "to 1". At heads, both ways have the same sign, 0.5 and 0.5.[@h-signs] So what do they
+            do there?
         - gap: half of the time
           say: >-
             A record in between works like the trace on the lower way. Then nothing cancels any more. What does a coin

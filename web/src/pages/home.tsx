@@ -1,5 +1,5 @@
 /** The home page: explain Nemwer by letting people try it — lower the sun, shut the box, check a source, polish the cat. */
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import type { Get } from '../app/data';
 import { isLight } from '../app/frame';
 import { shelf } from '../app/router';

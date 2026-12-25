@@ -7,7 +7,7 @@ To build the app or the website you don't need this folder. Take the [colours](.
 | [`screens/`](screens/) | The scripts that write every page in [`design/screens/pages/`](../screens/pages/) |
 | [`figures/finished/`](figures/finished/) | The rabbit and the bull, made with [the recipe](../3d/README.md): the 3D files and their pictures. They aren't in `assets/models/` yet |
 | [`figures/first-version/`](figures/first-version/) | The first scripts for the figures, and studies of other styles: fur, glass, gems, lanterns, statues. The recipe has replaced them. Most pictures on the screens were still made with these |
-| [`figures/three-styles-shown.webp`](figures/three-styles-shown.webp) | The comparison from which the owner chose "Stone that comes alive" |
+| [`figures/three-styles-shown.webp`](figures/three-styles-shown.webp) | The comparison from which the owner chose the style on 23 December 2026. Since 25 December the animal stays a figurine at the end |
 | [`figures/checks/`](figures/checks/) | Three small tools that look at a 3D file. The first line of each says how to call it |
 
 ## Look at the screens

@@ -23,8 +23,6 @@ LARGEST_POSTER = 300_000
 # the animal of a unit
 ANIMAL_POSTER = (1000, 1250)
 FEWEST_PARTS = 9  # with the eyes, so that each concept of a unit polishes at least one
-VIEWS = (6, 4)  # across and down, on the sheet that lets the living animal turn
-LARGEST_TURN = 1_000_000
 STAGE = (400, 500)  # one small picture on the sheet that shows how far the stone is polished
 STAGES_ACROSS = 6
 LARGEST_STAGES = 500_000
@@ -64,12 +62,8 @@ def _check_model(repo: Repo, name: str, file: File, model: schema.ModelFile) -> 
     animal = model.kind == "animal"
     size = ANIMAL_POSTER if animal else POSTER
     yield from _check_picture(file, folder / "poster.webp", size, "The app shows it until the model is loaded.")
-    if animal:
-        yield from _check_picture(file, folder / "alive.webp", size, "It shows the living animal, which steps out at the end.")
-        if (folder / "alive-turn.webp").is_file():
-            yield from _check_turn(file, folder / "alive-turn.webp")
-        if (folder / "stages.webp").is_file():
-            yield from _check_stages(file, len(model.polish), folder / "stages.webp")
+    if animal and (folder / "stages.webp").is_file():
+        yield from _check_stages(file, len(model.polish), folder / "stages.webp")
     yield from _check_list_to_polish(file, model)
 
 
@@ -84,18 +78,6 @@ def _check_picture(file: File, path: Path, size: tuple[int, int], why: str) -> I
         yield file.problem(here, "model/poster", message)
     elif len(data) > LARGEST_POSTER:
         yield file.problem(here, "model/heavy", f"{path.name} must stay under {LARGEST_POSTER // 1000} kB.")
-
-
-def _check_turn(file: File, path: Path) -> Iterator[Problem]:
-    """All views of the living animal on one sheet, each in the shape of its poster."""
-    data = path.read_bytes()
-    (across, down), (wide, high) = VIEWS, image_size(data) or (0, 0)
-    fits = wide and wide % across == 0 and high % down == 0 and wide * down * ANIMAL_POSTER[1] == high * across * ANIMAL_POSTER[0]
-    if not fits or not is_transparent(data):
-        message = f"alive-turn.webp must be a transparent WebP picture with {across * down} views, {across} across and {down} down, each in the shape of the poster."
-        yield file.problem(("id",), "model/poster", message)
-    elif len(data) > LARGEST_TURN:
-        yield file.problem(("id",), "model/heavy", f"alive-turn.webp must stay under {LARGEST_TURN / 1e6:g} MB.")
 
 
 def _check_stages(file: File, parts: int, path: Path) -> Iterator[Problem]:

@@ -12,7 +12,7 @@ uv run nemwer build --drafts --out build/try   # also lessons that still wait fo
 | `index.json` | every subject, unit, lesson, concept and 3D model, for all screens outside a lesson |
 | `lessons/<subject>/<lesson>.json` | one lesson with everything in it |
 | `lessons/<subject>/<lesson>/` | its drawings and photos |
-| `models/<model>/` | the 3D library: `model.glb` and `poster.webp`, and for the animal of a unit also `alive.webp`, and often `alive-turn.webp` and `stages.webp` |
+| `models/<model>/` | the 3D library: `model.glb` and `poster.webp`, and for the animal of a unit often `stages.webp` |
 
 Addresses of files inside the JSON start at the folder of `index.json`.
 
@@ -23,7 +23,7 @@ Addresses of files inside the JSON start at the folder of `index.json`.
 - `subjects`: each with `id`, `title`, `area`, `line` and its `units`. A unit has `id`, `title`, `question`, `summary`, its [`animal`](#the-animal-of-a-unit), `lessons`, and often a `checkpoint`.
 - Each lesson and checkpoint has `id`, `title`, `short`, `goal`, `level`, `state`, `teaches` and `needs`, and `minutes` once it can be played. Only a lesson whose `state` is `ready` has a file, unless the build was made with `--drafts`. All others are still being written, and the app can show them as coming later.
 - `concepts`: each with `title`, `summary`, `level`, `needs` and `related`. Together they are the map that connects all subjects. `aliases` holds the ids that a concept had before.
-- `models`: each with `kind`, `title`, `alt`, `file`, `poster`, `parts`, `animations`, `made_by` and `licence`, and some with `not_to_scale`.
+- `models`: each with `kind`, `title`, `alt`, `file`, `poster`, `parts`, `animations`, `made_by` and `licence`, and some with `not_to_scale` and a `view`, which is [the camera of the picture](#the-animal-of-a-unit).
 
 Ids are `subject/lesson` and `subject/concept`. They never change, so progress can be stored under them.
 
@@ -31,14 +31,14 @@ Ids are `subject/lesson` and `subject/concept`. They never change, so progress c
 
 The `animal` of a unit has a `name`, a true `story`, the `source` of the story with `where` and often a `link`, and the id of its `model`. The model may not be in `models` yet. Then show the name and the story without a figure.
 
-Such a model has the `kind` `animal` and up to four more fields:
+Such a model has the `kind` `animal` and up to two more fields:
 
 - `polish`: the names of its parts inside the file, in the order in which they are polished, the eyes last.
-- `alive`: the picture of the living animal.
-- `alive_turn`: the living animal from 24 sides on one sheet, six across and four down. It is missing when there is no such sheet.
 - `stages`: small pictures for lists and maps, 400 × 500 each, six in a row on one sheet. The first is the raw stone, the next has one polished part, and the last has them all. It is missing when there is no such sheet.
 
-The app paints the raw stone itself: dark blue `#1E2C49`, rough and without shine, with its lines in dull bronze `#4A4534`. When somebody has learned some of the concepts of the unit, polish the same share of the parts, rounded down. With 5 concepts and 9 parts, that is 1, 3, 5, 7 and then all 9 parts. With the last concept the eyes open, and the living animal takes the place of the stone.
+The app paints the raw stone itself: dark blue `#1E2C49`, rough and without shine, with its lines in dull bronze `#4A4534`. Polish the same share of the parts as the share of the unit's lessons that somebody has learned, rounded down. Only the last part, the eyes, waits for the checkpoint. With 5 lessons and 9 parts, that is 1, 3, 5, 7 and 8 parts, and all 9 after the checkpoint. In a unit without a checkpoint the last lesson polishes them all.
+
+The finished animal stays a figurine of blue glass and gold, and it never turns into a living one. This is the only one to show in 3D: start with `poster.webp` and let `model.glb` take its place when somebody wants to turn it. `view` holds the camera of the picture, so that nothing jumps: `orbit` with the degrees round it, the degrees from the top and the distance in metres, the `target` it looks at, and its `field` of view in degrees.
 
 What counts as learned is up to the app. The index has everything it needs for that: each lesson names what it `teaches`, and each exercise says what it is `about`.
 

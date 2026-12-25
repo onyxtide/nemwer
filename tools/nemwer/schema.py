@@ -247,10 +247,10 @@ class FormulaExercise(Exercise):
 
 
 class WrongTile(Part):
-    """A tile, in every gap or only in the `gap` that is meant for another word. Without a tile it answers for all others there."""
+    """A wrong tile in this gap. Without a tile it answers for all others there."""
 
+    gap: Words
     tile: Words | None = None
-    gap: Words | None = None
     say: Words
     mixes_up: ConceptRef | None = None
     TEXTS = {"say": SAY}

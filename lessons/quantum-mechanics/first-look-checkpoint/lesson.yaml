@@ -60,7 +60,7 @@ steps:
     title: Read the label
     about: born-rule
     text: >-
-      The label on the next box says that you will find its coin on heads with a chance of 49%.
+      The coin in the next box is in a superposition. The label says that you will find it on heads with a chance of 49%.
 
       The label doesn't give the amplitude for heads. But you know how amplitudes and chances belong
       together.[@born-rule]
@@ -212,8 +212,8 @@ steps:
         - text: "Filter 5 is flat, too. The photon passes."
           check: cos(0)^2 > 0.01
           say: >-
-            You are close. If a photon has passed one flat filter, it always passes a second one. So this line follows
-            from the one before. The line that can't be true comes earlier.
+            You are close. This filter stands right behind another flat one. A photon that has just passed a flat filter
+            always passes the next one, if it is flat, too. The line that can't be true comes earlier.
       hints:
         - For each line, ask how the photon swings when it arrives. Flat, slanted or upright?
         - Only the last filter that it passed counts. The ones before no longer matter.
@@ -265,7 +265,7 @@ steps:
     about: decoherence
     text: >-
       This box holds a grain of dust in a superposition of two places. The amplitude for "left" is 0.6, and the one for
-      "right" is 0.8. Then air gets in and hides the superposition almost at once.[@dust-grain]
+      "right" is 0.8. Then air gets in, and in far less than a second it has done its work.[@dust-grain]
 
       After that, you open the box.
     exercise:
@@ -280,6 +280,7 @@ steps:
         "right" can still add up or cancel out.
       wrong:
         - tile: amplitude
+          gap: superposition
           say: >-
             An amplitude is a number that belongs to one place. The air leaves these numbers as they are. What did the
             box hold as long as both places counted together?
@@ -364,8 +365,8 @@ steps:
       tolerance: 0.1
       check: 20*0.5^2 + 20*(0.5 - 0.5)^2
       right: >-
-        Only a click at Exit B tells you that a film is there and unspoiled. Each of the 20 films gives one with a chance
-        of 25%, and an empty box never does.
+        Only a click at Exit B tells you that a film is there and unspoiled. An empty box never gives one. Each of the 20
+        films does with a chance of 25%, and 25% of 20 is 5.
       wrong:
         - answer: 10
           say: >-
@@ -377,8 +378,8 @@ steps:
             leave by Exit A, just like the photons from the empty boxes.
         - answer: 25
           say: >-
-            You counted the clicks at Exit A, and you counted them correctly. But it clicks for every empty box too, so
-            it doesn't prove that a film is there.
+            Did you mean the 25% for a click at Exit B? Then take it of the 20 films. Or did you count the clicks at Exit
+            A? It clicks for every empty box too, so it proves nothing.
         - answer: 0
           say: >-
             Exit B stays dark, but only for the empty boxes. A film blocks one of the two ways, so nothing cancels the
@@ -543,7 +544,8 @@ steps:
       check: 50*(0.5 - 0.5)^2 + 50*(0.5^2 + 0.5^2)
       right: >-
         The 50 unrecorded photons all leave by Exit A. The 50 recorded ones split evenly, so 25 come out at Exit
-        B.[@which-way] A half-asleep guard brings back half of the toss-up.
+        B.[@which-way] That is halfway between no guard, with none at Exit B, and
+        a wide-awake one, with 50.
       wrong:
         - answer: 50
           say: >-

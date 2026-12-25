@@ -50,7 +50,7 @@ Each type has a place for these replies, and the checks make sure that no wrong 
 | `predict`, `sort` | the item that went the wrong way or into the wrong group | its `say` |
 | `number` | a slip and its result, or all numbers `above` or `below` a limit | `wrong`, at least two, and `otherwise` |
 | `formula` | a slip and its formula. The app also tries out any other wrong formula and shows a place where it fails | `wrong`, at least two, and `otherwise` |
-| `fill` | the wrong word, the gap it is in, or both together | `wrong` |
+| `fill` | the gap, or a wrong word in this gap | `wrong` |
 | `order` | two neighbours that are the wrong way round | `say` of the later one |
 | `label` | the place that got another name | its `say` |
 | `explore` | where the controls stand | `wrong`, each with a condition |
@@ -169,7 +169,7 @@ Learners can use `+ - * / ^`, brackets, `sqrt`, `cbrt`, `exp`, `ln`, `log10`, `l
 
 The words in double brackets become gaps, and also the tiles to fill them with. Add tempting tiles under `extra`.
 
-Every wrong word in every gap needs a reply under `wrong`. With `tile` alone it holds for this word wherever it is wrong, with `gap` alone for every other word in this gap, and with both only for this word in this gap. The closest one is shown. One entry for each gap and one for each extra tile are usually enough.
+Every wrong word in every gap needs a reply under `wrong`. Each reply names its `gap`. With a `tile` it holds for this word in this gap, and without one for every word that has no reply of its own there. One entry for each gap and one for each extra tile are usually enough. A tempting tile may be wrong in one gap for one reason and in the next for another, so give it a reply in each gap where somebody could mean it.
 
 ```yaml
 exercise:
@@ -184,8 +184,10 @@ exercise:
   right: The sugar feeds the plant, and we breathe the oxygen that is left over.
   wrong:
     - tile: nitrogen
+      gap: carbon dioxide
       say: Good thinking, most of the air is nitrogen. But photosynthesis passes it by and uses a much rarer gas.
     - tile: soil
+      gap: carbon dioxide
       say: People believed this for centuries, until somebody weighed the pot. The bulk of a plant comes from air and water.
     - gap: carbon dioxide
       say: This gap is for something that goes into the leaf. Which gas do we breathe out, so that a plant can have it?

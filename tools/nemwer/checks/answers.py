@@ -262,25 +262,19 @@ def _fill(file: File, exercise: schema.Fill, here: tuple) -> Iterator[Problem]:
         yield file.problem(here, "answer/no-choice", "Add one or two wrong tiles under `extra`, so there is something to decide.")
     tiles = [*gaps, *exercise.extra]
     for n, slip in enumerate(exercise.wrong):
-        if not slip.tile and not slip.gap:
-            message = "Say which words this is a reply to, with a `tile`, a `gap` or both."
-            yield file.problem((*here, "wrong", n), "answer/no-reply", message)
         for word, known, what in ((slip.tile, tiles, "one of the tiles"), (slip.gap, gaps, "a word in double brackets")):
             if word and word not in known:
                 message = f"“{word}” is not {what}.{closest(word, known)}"
                 yield file.problem((*here, "wrong", n), "answer/unknown-tile", message)
     for gap in dict.fromkeys(gaps):
-        silent = [tile for tile in dict.fromkeys(tiles) if tile != gap and not _answers(exercise, gap, tile)]
+        answered = {slip.tile for slip in exercise.wrong if slip.gap == gap}
+        silent = [tile for tile in dict.fromkeys(tiles) if tile != gap and not answered & {tile, None}]
         if silent:
             message = (
-                f"Nobody hears why “{silent[0]}” is wrong in the gap for “{gap}”. Add a reply under `wrong` with this `tile`, "
-                f"or one with `gap: {gap}` for every word that has none of its own."
+                f"Nobody hears why “{silent[0]}” is wrong in the gap for “{gap}”. Add a reply under `wrong` with `gap: {gap}`. "
+                "With a `tile` it holds for this word, and without one for every word that has no reply of its own there."
             )
             yield file.problem((*here, "wrong") if exercise.wrong else here, "answer/no-reply", message)
-
-
-def _answers(exercise: schema.Fill, gap: str, tile: str) -> bool:
-    return any(slip.tile in (None, tile) and slip.gap in (None, gap) for slip in exercise.wrong if slip.tile or slip.gap)
 
 
 def _order(file: File, exercise: schema.Order, here: tuple) -> Iterator[Problem]:

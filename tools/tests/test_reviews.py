@@ -358,19 +358,38 @@ def test_the_reading_sheet_says_who_the_lesson_is_for(small):
         "the reply to their own answer",
         "try again",
         "reply to each item",
-        "`about`",
-        "`concept`",
-        "one of the ideas above",
-        "the nearest one is fine",
-        "`mixes_up`",
         "still picture",
         "percentages to one decimal place",
         "The reply comes after a tap on “Check”",
+        "comes before `above` and `below`",
+        "the first two",
     ],
 )
 def test_the_reading_sheet_explains_what_a_reader_can_not_know(small, words):
     """How the app shows and marks an exercise, and what the names of the fields mean. Readers had to guess all of this."""
     assert words in sheet(repo(small), REF, "reading").split("\n## ")[0]
+
+
+def test_the_reading_sheet_explains_the_names_of_ideas_when_there_are_some(small):
+    """Four readers looked for fields that none of their parts had."""
+
+    def intro():
+        return sheet(repo(small), REF, "reading").split("\n## ")[0]
+
+    assert "`about` and `concept` name" in intro() and "one of the ideas above" in intro() and "the nearest one is fine" in intro()
+    assert "`mixes_up`" not in intro()
+    small.exercise("how-far")["wrong"][0]["mixes_up"] = "speed"
+    assert "`mixes_up`" in intro()
+    review_everything(small)
+    small.exercise("how-far")["wrong"][0]["say"] = "Not that far."
+    assert "`about` names" in intro() and "`concept`" not in intro(), "only what stands in the parts that are left"
+
+
+def test_the_question_sheet_says_that_some_questions_are_answered_already(small):
+    assert "already answered" not in sheet(repo(small), REF, "questions").split("\n## ")[0]
+    record(repo(small), REF, answers(small), by="ai", on="2026-12-24")
+    small.exercise("how-far")["ask"] = "How far does it fall in two seconds, in metres?"
+    assert "already answered" in sheet(repo(small), REF, "questions").split("\n## ")[0]
 
 
 def test_the_reading_sheet_explains_the_marks_of_a_step_when_there_are_some(small):

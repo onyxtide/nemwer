@@ -466,6 +466,8 @@ def _question_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[st
         "text above it and your own knowledge. Don't open the lesson file, its review or its answers: this test only "
         "helps when you don't know them. Work numbers and formulas out properly.",
     ]
+    if any(step.exercise and step.id not in wanted for step in lesson.steps):
+        page.append("Some of the exercises were already answered by another reader. They are here only so that you can follow.")
     terms = {term.id: term for term in lesson.terms}
     for step in lesson.steps:
         page.append(f"## {step.id}: {step.title}")
@@ -799,12 +801,26 @@ _NO_STEP = {
 }
 
 
+def _names_of_ideas(fields: list[str]) -> list[str]:
+    what = {"about": "`about` names the idea that an exercise trains", "concept": "`concept` names the idea that a card trains"}
+    words = [what[name] for name in fields if name in what]
+    if len(words) == 2:
+        words = ["`about` and `concept` name the idea that an exercise or a card trains"]
+    if "mixes_up" in fields:
+        words.append("`mixes_up` names the idea that a wrong answer really belongs to")
+    if not words:
+        return []
+    return [
+        f"{'. '.join(words)}. It is always one of the ideas above, and the profile of a learner counts by these names. Say so when "
+        "another one fits better. When none fits well, the nearest one is fine."
+    ]
+
+
 def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], flags: list[Problem]) -> str:
     # a checkpoint has no analogy and no cards, and a reader would look for them
     analogy = "- Does the analogy help, and is its limit the right one?\n" if any(step.analogy for step in lesson.steps) else ""
-    trains = "`about` names the idea that an exercise trains"
-    if lesson.cards:
-        trains = "`about` and `concept` name the idea that an exercise or a card trains"
+    parts = [_everything(step) for step in lesson.steps if step.id in wanted] + [_everything(lesson, tuple(_NO_STEP))] * (REST in wanted)
+    ideas = [name for name in ("about", "concept", "mixes_up") if any(re.search(rf"^[ -]*{name}:", part, re.M) for part in parts)]
     page = [
         f"# Reading: {lesson.title}",
         "Read this as the learner it is made for, then as a specialist. For each part, ask:\n\n"
@@ -821,17 +837,16 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
         "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
         "`tolerance`, and any way of writing a formula counts. The same room, in proportion to its size, goes for each number "
-        "under `wrong`, and the closest one counts. The paths of pictures start at the top folder of the repository. "
+        "under `wrong`. The closest one counts, and it comes before `above` and `below`. The paths of pictures start at the top folder of the repository. "
         "You see a 3D model as a still picture, and what moves in it only in words. Learners see that picture too, until they "
         "open the model.",
         "Learners see the reply to their own answer, with the option, word or number that it is about. They can try again or go "
         "on, so a reply is no place for something new that a later step needs. After `predict` and `sort`, everybody sees the "
         "reply to each item. In an `order`, the `say` of an item appears when it stands before the one that belongs right in "
-        "front of it. With `pick: many`, somebody who finds only some of the right options reads that something is missing. In a `fill`, the reply for a word in one gap comes before the one for the word, and that before the one "
-        "for the gap. In `explore`, the numbers and the graph follow the control at once, percentages to one decimal place. "
+        "front of it. With `pick: many`, somebody who finds only some of the right options reads that something is missing. In a `fill`, the reply to a word "
+        "in this gap comes before the one for the whole gap, and when several gaps are wrong, the first two get one. In `explore`, the numbers and the graph follow the control at once, percentages to one decimal place. "
         "The reply comes after a tap on “Check”, and it is the first one whose `when` is true.",
-        f"{trains}, always one of the ideas above. `mixes_up` names the idea that a wrong answer really belongs to. The profile "
-        "of a learner counts by these names. Say so when another one fits better. When none fits well, the nearest one is fine.",
+        *_names_of_ideas(ideas),
         *_signs(lesson),
     ]
     if flags:

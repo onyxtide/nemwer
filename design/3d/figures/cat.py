@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from nemwer3d.shapes import blend, almond, carve, common, cone, ellipsoid, leaf_ear, mirrored, place, sphere, spline, tube, turn, union, vec
+from nemwer3d.shapes import blend, cone, ellipsoid, leaf_ear, mirrored, place, sphere, spline, tube, turn, union, vec
 from nemwer3d.studio import Camera
 
 ID = "cat"
@@ -21,7 +21,7 @@ PARTS = [
     "cat-eyes",
 ]
 
-# --- its shape, also used by the living cat ------------------------------------------------------
+# --- its shape -----------------------------------------------------------------------------------
 
 TAIL = [
     (0.02, 0.64, 0.17),
@@ -32,12 +32,10 @@ TAIL = [
     (0.50, -0.66, 0.11),
     (0.14, -0.78, 0.105),
 ]
-EYE, EYEBALL = (0.215, -0.335, 0.045), 0.168
 
 
-def head_shape(ears, slim=0.0, lids=False, opening=(0.152, 0.100), tilt=15):
-    """skull, cheeks, muzzle, brow and ears, looking towards -y. Returns the head and the inside of the left ear.
-    lids cuts the opening of the eyes, for the living cat"""
+def head_shape(ears, slim=0.0):
+    """skull, cheeks, muzzle, brow and ears, looking towards -y. Returns the head and the inside of the left ear"""
     skull = ellipsoid((0, 0, 0.02), (0.545 - 0.10 * slim, 0.50, 0.455))
     cheeks = mirrored(ellipsoid((0.275 - 0.07 * slim, -0.17, -0.145), (0.265 - 0.05 * slim, 0.27, 0.215)))
     whisker_pads = mirrored(ellipsoid((0.105, -0.485, -0.175), (0.128, 0.105, 0.092)))
@@ -48,11 +46,6 @@ def head_shape(ears, slim=0.0, lids=False, opening=(0.152, 0.100), tilt=15):
     head = blend(0.10, blend(0.17, skull, cheeks), nose_bridge)
     head = blend(0.10, blend(0.055, head, whisker_pads, chin), brow)
     head = blend(0.06, head, mirrored(ear))
-    if lids:
-        flat = mirrored(almond(EYE[0], EYE[2], *opening, tilt))
-        head = blend(0.045, head, mirrored(sphere(EYE, EYEBALL + 0.016)))
-        head = carve(0.014, head, lambda p: np.maximum(flat(p), p[..., 1] + 0.12))
-        head = union(head, mirrored(sphere(EYE, EYEBALL - 0.02)))
     return head, inside
 
 

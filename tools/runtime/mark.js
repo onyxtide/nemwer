@@ -77,8 +77,8 @@ const MARK = {
     const wrong = exercise.wrong ?? [];
     const slips = exercise.gaps.flatMap((gap, at) => {
       if (parts[at]) return [];
-      const own = wrong.filter((slip) => slip.tile === answer[at]);
-      const slip = own.find((one) => one.gap === gap) ?? own.find((one) => !one.gap) ?? wrong.find((one) => !one.tile && one.gap === gap);
+      const here = wrong.filter((slip) => slip.gap === gap);
+      const slip = here.find((one) => one.tile === answer[at]) ?? here.find((one) => !one.tile);
       return slip ? [{ ...slip, at }] : [];
     });
     return { right: false, parts, ...first(slips), mixes_up: mixed(slips) };

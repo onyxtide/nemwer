@@ -172,12 +172,12 @@ def test_slips_when_a_lesson_shows_a_model(library, small, change, rule):
 
 @pytest.fixture
 def animal(library):
-    """The ibis as the animal of a unit: it is polished part by part, and comes alive at the end."""
+    """The ibis as the animal of a unit: it is polished part by part."""
 
     def save(model=None, file=None, poster=None, **pictures):
         library(model={**ANIMAL, **(model or {})}, file=file or glb(nodes=POLISH, animations=()), poster=poster or webp(1000, 1250))
-        for name, content in {"alive.webp": webp(1000, 1250), **{f"{name}.webp": content for name, content in pictures.items()}}.items():
-            (library.folder / name).write_bytes(content)
+        for name, content in pictures.items():
+            (library.folder / f"{name}.webp").write_bytes(content)
 
     save.rules = library.rules
     save.folder = library.folder
@@ -189,37 +189,10 @@ def test_an_animal_without_problems(animal):
     assert animal.rules() == []
 
 
-def test_an_animal_needs_its_living_picture(animal):
-    (animal.folder / "alive.webp").unlink()
-    assert animal.rules() == ["model/missing-file"]
-
-
-@pytest.mark.parametrize(
-    ("poster", "alive"),
-    [
-        (webp(1400, 1120), webp(1000, 1250)),
-        (webp(1000, 1250), webp(1400, 1120)),
-        (webp(1000, 1250), webp(1000, 1250, transparent=False)),
-        (webp(1000, 1250), b"not a picture"),
-    ],
-)
-def test_stone_and_animal_stand_in_the_same_picture(animal, poster, alive):
-    """The living animal appears exactly where the stone was, in front of any background."""
-    animal(poster=poster, alive=alive)
+@pytest.mark.parametrize("poster", [webp(1400, 1120), webp(1000, 1250, transparent=False), b"not a picture"])
+def test_an_animal_stands_upright_on_any_background(animal, poster):
+    animal(poster=poster)
     assert animal.rules() == ["model/poster"]
-
-
-def test_the_living_animal_can_turn(animal):
-    turn = {"alive-turn": webp(2400, 2000)}
-    animal(**turn)
-    assert animal.rules() == []
-    for wrong, rule in [
-        (webp(2000, 2400), "model/poster"),
-        (webp(2400, 2000, transparent=False), "model/poster"),
-        (webp(2400, 2000, padding=1_000_000), "model/heavy"),
-    ]:
-        animal(**{"alive-turn": wrong})
-        assert animal.rules() == [rule]
 
 
 def test_small_pictures_show_how_far_the_stone_is_polished(animal):

@@ -170,14 +170,17 @@ steps:
       right: Start with 2 for one bit and double seven times. That gives 2, 4, 8, 16, 32, 64, 128 and 256.
       wrong:
         - tile: adds 2 to
+          gap: doubles
           say: >-
             A lamp has two states, so adding 2 sounds right. But look at the picture. Each of the four old patterns
             turned into two new ones. Did that add 2?
         - tile: "34"
+          gap: "64"
           say: >-
             You added the two states of the new lamp to the 32 patterns. But each of the 32 can now come with the new
             lamp off, and also with the new lamp on. How many patterns does that make?
         - tile: "128"
+          gap: "256"
           say: >-
             You doubled, so you have the idea. But this number belongs to seven lamps. Count the steps from 32 once
             more, one for each new lamp.
@@ -187,7 +190,7 @@ steps:
             old pattern.
         - gap: "64"
           say: >-
-            That is one lamp more than five. Take the 32 patterns with the new lamp off, and then the same 32 with the
+            Six lamps are one more than five. Take the 32 patterns with the new lamp off, and then the same 32 with the
             new lamp on.
         - gap: "256"
           say: From six lamps to eight there are two more steps. Each of them does the same thing to the number of patterns.
@@ -302,7 +305,9 @@ steps:
       ask: Someone wrote the picture down as bits. Choose the row with the mistake.
       lines:
         - text: "Row 1: 1000001"
-          say: It looks bare, but it is right. The two ears stand at the ends, with empty squares in between.
+          say: >-
+            It looks bare, but it is right. The two ears stand at the ends, with empty squares in between. Which row lower
+            down has gaps in the wrong places?
         - text: "Row 2: 1111111"
           say: >-
             Seven ones in a row may look like a slip of the pen, but all seven squares are blue. Look for the mistake in
@@ -319,7 +324,9 @@ steps:
             You noticed the gap in the middle, and it belongs there. It is the nose. Which other row has gaps, and are
             they in the right places?
         - text: "Row 6: 0111110"
-          say: It has one square less at each end, and that is right. The chin is narrower than the rest of the face.
+          say: >-
+            One blue square fewer at each end, and that is right. The chin is narrower than the rest of the face. Look
+            further up.
       hints:
         - Compare one row at a time, from left to right.
         - Look closely at the eyes.

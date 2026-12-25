@@ -196,24 +196,22 @@ def test_the_animal_of_a_unit_brings_its_story_and_its_source(small):
     assert animal["source"]["title"] == "Open Book" and animal["source"]["licence"] == "CC-BY-4.0"
 
 
-def test_an_animal_comes_with_everything_it_needs_to_come_alive(small, tmp_path):
+def test_an_animal_comes_with_everything_it_needs_to_be_polished(small, tmp_path):
     small.save()
     folder = small.root / "assets" / "models" / "blue-ibis"
     write_yaml(folder / "model.yaml", {**MODEL, **ANIMAL})
-    for name in ("poster.webp", "alive.webp"):
-        (folder / name).write_bytes(b"x")
+    (folder / "poster.webp").write_bytes(b"x")
     (folder / "model.glb").write_bytes(seen_from([1.2, 1, 11], [0, 0, 0, 1]))
     out = tmp_path / "out"
     build(Repo(small.root), out)
     model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
     assert (model["kind"], model["polish"]) == ("animal", POLISH)
     assert model["view"] == {"orbit": [0, 90, 10], "target": [1.2, 1, 1], "field": 34.38}
-    assert model["alive"] == "models/blue-ibis/alive.webp" and not {"alive_turn", "stages"} & set(model)
-    for name in ("alive-turn.webp", "stages.webp"):
-        (folder / name).write_bytes(b"x")
+    assert "stages" not in model
+    (folder / "stages.webp").write_bytes(b"x")
     build(Repo(small.root), out)
     model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
-    for name in ("file", "poster", "alive", "alive_turn", "stages"):
+    for name in ("file", "poster", "stages"):
         assert (out / model[name]).is_file(), name
 
 
