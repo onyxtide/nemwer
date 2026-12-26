@@ -2,13 +2,17 @@
 
 Every unit of every map has one animal, and no two units share one. The check `map/same-animal` only sees the maps in the same checkout, so look here before you choose one, and add yours here.
 
-On 23 December 2026 this list was compared with all maps and drafts on the branches. It fits them, and no animal is used twice. Where a map and this list differ later, the map wins. The numbers are units. Zoology, medicine, pharmacology and agriculture have chosen no animal yet.
+On 23 December 2026 this list was compared with all maps and drafts on the branches. It fits them, and no animal is used twice. Where a map and this list differ later, the map wins. The numbers are units. Zoology, medicine, pharmacology, agriculture, computer science, AI and machine learning, earth science and robotics have chosen no animal yet.
 
 **quantum-mechanics** (33): cat (merged), toad, gazelle, tiger, lion, horseshoe-bat, gibbon, mantis-shrimp, clam, moth, arctic-fox, scorpion, gecko, garden-snail (the snail telegraph), parrot, flea, trilobite, crocodile, frog, octopus, mockingbird, ant, penguin (penguin diagrams), goldfish, chameleon, house-mouse, european-robin, narwhal, rooster, northern-cardinal, millipede (waves along its legs), red-billed-quelea, american-crow.
 
 **genetics** (25): white-mouse, salmon, lubber-grasshopper, himalayan-rabbit, mealworm-beetle, dachshund, fruit-fly, hen, bdelloid-rotifer, mule, pea-aphid, sheep (Dolly), calico-cat, florida-panther, rock-pocket-mouse, silver-fox, lungfish, stickleback, elephant, mosquito, zebra-finch, african-clawed-frog, woolly-mammoth, pig, dunnock.
 
-**biology** (45): tardigrade, brown-rat, peppered-moth, platypus, silkworm, osprey, three-toed-sloth, komodo-dragon, dromedary, peacock, cichlid, hippopotamus, bobtail-squid, koala, leafcutter-ant, hallucigenia, lystrosaurus, guineafowl (its tracks beside ours at Laetoli), reindeer, canada-lynx, gopher-tortoise, scarab, crested-newt (Mangold's), starfish (Metchnikoff's larva), cow (Jenner's), house-sparrow, vampire-bat, etruscan-shrew, muskrat, side-blotched-lizard, cuckoo, python, anole, giant-tube-worm, cockatoo, kakapo, pied-flycatcher, opossum, nurse-shark, blowfly (Redi's), sponge (Wilson's), thylacine, comb-jelly, largemouth-bass, cicada.
+**biology** (26): tardigrade, brown-rat, peppered-moth, platypus, komodo-dragon, dromedary, peacock, cichlid, hippopotamus, hallucigenia, lystrosaurus, guineafowl (its tracks beside ours at Laetoli), crested-newt (Mangold's), house-sparrow, vampire-bat, etruscan-shrew, side-blotched-lizard, cuckoo, python, anole, opossum, blowfly (Redi's), sponge (Wilson's), thylacine, comb-jelly, cicada.
+
+**ecology** (11 so far, all from biology): osprey, three-toed-sloth, reindeer, canada-lynx, gopher-tortoise, scarab, muskrat, cockatoo, kakapo, pied-flycatcher, largemouth-bass.
+
+**microbiology-and-immunology** (8 so far, all from biology): silkworm, bobtail-squid, koala, leafcutter-ant, starfish (Metchnikoff's larva), cow (Jenner's), giant-tube-worm, nurse-shark.
 
 **space-science** (56): arctic-tern, indigo-bunting, cross-spider, nautilus, bald-eagle, nine-banded-armadillo, sheepdog, grey-heron, brown-bear (Scheiner's), herring, mole, squirrel-monkey, devil-worm, elk (Tycho Brahe's), bar-tailed-godwit, dragonfly, steppe-tortoise, strelka (space dog), northern-flicker, wapiti (Monique), wombat, triceratops, fin-whale, bar-headed-goose, grunion, black-wheatear, comet-moth, beagle (Beagle 2), icefish, pink-shrimp (the sealed glass sphere), starling, great-grey-owl, click-beetle, humpback-whale, slingshot-spider, lark, sooty-shearwater, swift, flamingo, ballooning-spider, agama-lizard, white-bellbird, peregrine-falcon (Hayabusa), pink-iguana, jade-rabbit, painted-lady, malleefowl, toadfish, pompeii-worm, bottlenose-dolphin, ammonite, mariana-snailfish, lorikeet, rook, harriss-hawk, thick-toed-gecko.
 

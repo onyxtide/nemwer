@@ -110,6 +110,18 @@ def test_the_sheet_says_whether_the_map_is_finished(small):
     assert "still missing" not in map_sheet(Repo(small.root), "physics")
 
 
+def test_the_sheet_says_what_other_subjects_teach(small):
+    """A reader of biology missed cells, genes and food webs, and could not know that other subjects have them."""
+    small.unit["concepts"][0].update(needs=["biology/signs-of-life"], related=["medicine/pulse"])
+    assert "How living things work." not in map_sheet(repo(small), "physics")
+    complete(small)
+    whole = map_sheet(Repo(small.root), "physics").split("## map: the list as a whole")[1].split("## Your answers")[0]
+    assert "- Biology: How living things work. This map links to `signs-of-life`." in whole
+    assert "- Medicine: How the body works and fails. This map links to `pulse`." in whole
+    assert "How things move, push and glow." not in whole
+    assert "is no gap here" in whole
+
+
 def test_the_seal_of_a_unit_stays_the_same(small):
     """All reviews of all maps hang on it, see `test_seals_stay_the_same`."""
     assert seals(repo(small), "physics") == {"falling": "35d37a3d2bc3"}
