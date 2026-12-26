@@ -58,7 +58,7 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 
 | Part | State | Where to start |
 | --- | --- | --- |
-| Source catalogue | **On `main`.** 1,033 checked sources and 9,849 open papers for the first 21 subjects. The sources of the six new ones are being collected. *Fundamentals of Biochemistry* is now open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
+| Source catalogue | **On `main`**, for the first 21 subjects. [sources/README.md](sources/README.md) always has the newest counts. The sources of the six new subjects are being collected. *Fundamentals of Biochemistry* is now open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
 | Lesson format, checks, build | **On `main`**, and in use. Since PR #43 every wrong answer needs a reply of its own, and the checks look after the variety of the exercises | [handoff/lesson-format.md](handoff/lesson-format.md), [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
 | Design of app and website | **On `main`.** Chosen by Mario and cleaned up in PR #35 (`--nw-white`, donation links, lesson-data screens). All 84 screens open in a browser | [handoff/design.md](handoff/design.md), and `design/screens/pages/index.html` in a browser |
@@ -95,8 +95,8 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Pharmacology | Not started. [A page](handoff/pharmacology.md) with what the next author needs |  |  |  | The map, after biochemistry and cell biology | none yet |
 | Engineering | Units 1 to 27 as drafts in the final format, 28 to 66 as a plan. 6 of 66 animal stories | 66 |  |  | 60 animal stories, each with a source | [26](https://github.com/onyxtide/nemwer/pull/26) |
 | Agriculture | Not started. [A page](handoff/agriculture.md) with what the next author needs |  |  |  | The map, after botany and genetics | none yet |
-| Ecology | New. The 11 units that came from biology, `complete: false` | 11 | 66 | 35 | Its sources, then the rest of the map. [Start here](handoff/ecology.md) | none yet |
-| Microbiology and immunology | New. The 8 units that came from biology, `complete: false` | 8 | 49 | 25 | Its sources, then the rest of the map. [Start here](handoff/microbiology-and-immunology.md) | none yet |
+| Ecology | New. The 11 units that came from biology, `complete: false` | 11 | 71 | 36 | Its sources, then the rest of the map. [Start here](handoff/ecology.md) | [45](https://github.com/onyxtide/nemwer/pull/45), merged |
+| Microbiology and immunology | New. The 8 units that came from biology, `complete: false` | 8 | 50 | 25 | Its sources, then the rest of the map. [Start here](handoff/microbiology-and-immunology.md) | [45](https://github.com/onyxtide/nemwer/pull/45), merged |
 | Computer science | New. [A page](handoff/computer-science.md) with its borders |  |  |  | Its sources, then the map | none yet |
 | AI and machine learning | New. [A page](handoff/ai-and-machine-learning.md) with its borders |  |  |  | Its sources, then the map | none yet |
 | Earth science | New. [A page](handoff/earth-science.md) with its borders |  |  |  | Its sources, then the map | none yet |
@@ -106,7 +106,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 
 ## Open pull requests
 
-Mario merged 6, 24, 27, 5, 28, 29 and 30 on 23 December 2026, 31 to 36 on 24 December, and 37 to 42, 7, 17, 11, 10 and 14 on 25 December. **What is still open from the handoff are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
+Mario merged 6, 24, 27, 5, 28, 29 and 30 on 23 December 2026, 31 to 36 on 24 December, 37 to 44, 7, 17, 11, 10 and 14 on 25 December, and 45 on 26 December. **What is still open from the handoff are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
 
 1. **The maps in their final format:** [13](https://github.com/onyxtide/nemwer/pull/13) chemistry after its 19 fixes and a new reader for those parts, [9](https://github.com/onyxtide/nemwer/pull/9) mathematics after better sources and its first reader, and [18](https://github.com/onyxtide/nemwer/pull/18) biochemistry after its 82 missing source records.
 2. **The drafts and plans** ([8](https://github.com/onyxtide/nemwer/pull/8), [12](https://github.com/onyxtide/nemwer/pull/12), [15](https://github.com/onyxtide/nemwer/pull/15), [16](https://github.com/onyxtide/nemwer/pull/16), [19](https://github.com/onyxtide/nemwer/pull/19), [20](https://github.com/onyxtide/nemwer/pull/20), [21](https://github.com/onyxtide/nemwer/pull/21), [25](https://github.com/onyxtide/nemwer/pull/25), [26](https://github.com/onyxtide/nemwer/pull/26)) have green checks, but that only means that there is no map to check yet. Turn them into the final format first.
