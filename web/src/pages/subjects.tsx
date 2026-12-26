@@ -15,11 +15,12 @@ import { Sign } from '../parts/sign';
 
 export const head = () => ({
   title: 'All subjects - Nemwer',
-  about: 'Twenty-one subjects, from mathematics and physics to medicine and marine biology. The first lessons are ready, and the others are being written.',
+  about: 'Every subject, from mathematics and physics to robotics, ecology and medicine. The first lessons are ready, and the others are being written.',
 });
 
-// in this order they fill the rows of a wide screen best
-const AREAS = ['Maths and physics', 'Chemistry', 'Life sciences', 'Astronomy and space', 'Medicine', 'Applied sciences'];
+// in this order they fill a wide screen best, where a row has eight places and a large area takes two rows
+const AREAS = ['Maths and physics', 'Computing', 'Medicine', 'Life sciences', 'Chemistry', 'Earth and space', 'Applied sciences'];
+const PLACES = 8;
 const MOST = 40;
 
 // the words stay when somebody comes back from what they found
@@ -142,7 +143,12 @@ export default function Subjects() {
             </div>
             <div class="groups-of-subjects">
               {areas.map(({ name, subjects: some }) => (
-                <section class="area line" data-off={area !== '' && area !== name} style={{ '--tiles': some.length }}>
+                <section
+                  class="area line"
+                  data-off={area !== '' && area !== name}
+                  data-large={some.length > PLACES}
+                  style={{ '--tiles': some.length, '--across': some.length > PLACES ? Math.ceil(some.length / 2) : some.length }}
+                >
                   <h2>{name}</h2>
                   <ul>
                     {some.map((one) => (

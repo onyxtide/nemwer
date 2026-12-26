@@ -28,7 +28,7 @@ export async function load({ get }: { get: Get }): Promise<Data> {
 
 export const head = () => ({
   title: 'Nemwer: real knowledge, free for everyone',
-  about: 'Short, playful lessons in which every fact shows where it comes from. The first ones are ready. We are building 21 subjects, from the first steps to graduate level.',
+  about: 'Short, playful lessons in which every fact shows where it comes from. The first ones are ready. We are building courses from mathematics to robotics and medicine, each from the first steps to graduate level.',
 });
 
 // Kasten and Young (1989) air mass formula and Rayleigh scattering colours (design/source/screens/p_web.py)
