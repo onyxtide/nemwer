@@ -58,7 +58,7 @@ I also tried it with the branches of all subjects joined by [join-branches.sh](j
 | Address | What is there | State |
 | --- | --- | --- |
 | `/today` | The sun of the day between the horns, the next lesson, and how many ideas are sinking | Works |
-| `/subjects` | All 21 subjects by area, and a search through subjects, chapters, lessons and ideas | Works |
+| `/subjects` | All 27 subjects by area, and a search through subjects, chapters, lessons and ideas | Works |
 | `/subjects/<subject>`, `/subjects/<subject>/<chapter>` | The map: suns above the horizon are known, blue circles can be started | Works |
 | `/learn/<subject>/<lesson>` | The lesson: all ten kinds of exercise, a reply to every wrong answer, hints, sources, terms, bookmarks, reading aloud, 3D figures, the end with the sun and the animal | Works |
 | `/learn/<subject>/<lesson>/sources` | Every fact with the work behind it | Works |

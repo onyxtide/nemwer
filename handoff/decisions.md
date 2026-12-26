@@ -43,6 +43,9 @@ A free, game-like learning platform for everyone. It should feel as playful as b
 | 25 Dec | Every wrong answer gets a reply of its own. It says why it is wrong and leads on, and carries some of the theory. |
 | 25 Dec | The website and the Android app grow together, from one code base. |
 | 25 Dec | Next: repair the known faults of the repository, then launch the website on Firebase with nemwer.com from Cloudflare. |
+| 26 Dec | Six subjects join the list, which makes 27: computer science, AI and machine learning, earth science, ecology, microbiology and immunology, and robotics. |
+| 26 Dec | For a new subject, strong sources come first. They are catalogued and their licences checked before any lesson is made. |
+| 26 Dec | The 11 ecology chapters of biology move to ecology, and its 8 chapters on microbes and immunity to microbiology and immunology. |
 
 ## How Mario likes to work
 
