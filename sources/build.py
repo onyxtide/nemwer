@@ -261,7 +261,8 @@ def subject_page(subject, subjects, records, papers):
     mine.sort(key=lambda r: (LEVELS.index(r["level"]), r["subjects"][0] != name, r["title"].lower()))
     books = {use: [r for r in mine if r["use"] == use and not is_paper(r)] for use in USES}
     chosen = [r for r in mine if is_paper(r) and r["use"] == "adapt"]
-    link_only = books["cite-only"] + [r for r in mine if is_paper(r) and r["use"] == "cite-only"]
+    for use in USES[1:]:  # papers that aren't open follow the books with the same limits
+        books[use] += [r for r in mine if is_paper(r) and r["use"] == use]
     rows = papers[name]
     explainers = sum(row["kind"].startswith("explainer") for row in rows)
     branches = Counter(row["branch"] for row in rows if row["branch"]).most_common(12)
@@ -270,8 +271,8 @@ def subject_page(subject, subjects, records, papers):
             f"# {subject['title']}", "", subject["covers"], "",
             "| Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only "
             "| Papers |", "| --- | --- | --- | --- | --- |",
-            f"| {len(books['adapt'])} | {len(books['adapt-nc'])} | {len(books['ask-first'])} | {len(link_only)} "
-            f"| {len(rows):,} |", "",
+            f"| {len(books['adapt'])} | {len(books['adapt-nc'])} | {len(books['ask-first'])} "
+            f"| {len(books['cite-only'])} | {len(rows):,} |", "",
             "**Taught in other subjects:** " + "; ".join(
                 f"{item['topic'][0].lower() if item['topic'][1:2].islower() else item['topic'][0]}{item['topic'][1:]} "
                 f"([{subjects[item['subject']]['title']}]({item['subject']}.md))" for item in subject["leaves_to"]) + ".",
@@ -295,7 +296,8 @@ def subject_page(subject, subjects, records, papers):
             ("For NonCommercial lessons only", "A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't "
              "also adapt a CC BY-SA source.", books["adapt-nc"]),
             ("Ask first", "Don't adapt these until the owner has said yes or the licence is clear.", books["ask-first"]),
-            ("Link only", "State the facts in our own words and cite them. Reuse no text or pictures.", link_only)):
+            ("Link only", "State the facts in our own words and cite them. Reuse no text or pictures.",
+             books["cite-only"])):
         if found:
             page += [f"## {title}", "", text, ""] + source_table(found) + [""]
     page += ["## Papers to begin with", "",
@@ -318,11 +320,12 @@ def readme_table(subjects, records, papers):
     groups = {}
     for subject in subjects.values():
         groups.setdefault(subject["group"], []).append(subject)
-    for group in ("Maths and physics", "Astronomy and space", "Chemistry", "Life sciences", "Medicine",
+    for group in ("Maths and physics", "Computing", "Earth and space", "Chemistry", "Life sciences", "Medicine",
                   "Applied sciences"):
         lines.append(f"| **{group}** | | | | | |")
         for subject in groups.pop(group, []):
-            count = Counter(r["use"] for r in records.values() if subject["id"] in r["subjects"] and not is_paper(r))
+            count = Counter(r["use"] for r in records.values()
+                            if subject["id"] in r["subjects"] and (r["use"] == "adapt-nc" or not is_paper(r)))
             first = ", ".join(f"[{cell(records[source]['title'])}]({records[source]['link']})"
                               for source in subject["start_here"][:2])
             lines.append(f"| [{subject['title']}](subjects/{subject['id']}.md) | {count['adapt']} | {count['adapt-nc']} "

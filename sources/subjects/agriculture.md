@@ -5,9 +5,9 @@ Soil and water, crops and plant breeding, seeds, farm animals, pests, food, fore
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 16 | 5 | 0 | 1 | 414 |
+| 20 | 5 | 0 | 1 | 420 |
 
-**Taught in other subjects:** how plants work ([Botany](botany.md)); animals in the wild ([Zoology](zoology.md)); human diet and health ([Medicine](medicine.md)); genetics itself ([Genetics](genetics.md)).
+**Taught in other subjects:** how plants work ([Botany](botany.md)); animals in the wild ([Zoology](zoology.md)); human diet and health ([Medicine](medicine.md)); genetics itself ([Genetics](genetics.md)); how ecosystems work ([Ecology](ecology.md)).
 
 ## Gaps and cautions
 
@@ -54,6 +54,7 @@ A suggested way to split the subject, so that several agents can work at the sam
 | [Introduction to Soil Science](https://doi.org/10.31274/isudp.2025.201)<br>Amber Anderson and Rivka Fidel, 2nd ed., 2025<br>[`anderson-introduction-soil-science`](../records/anderson-introduction-soil-science.yaml) | [CC BY 4.0](https://iastate.pressbooks.pub/introsoilscience/) | Licence read on the first edition's page, which links to this one. |
 | [Quantitative Problem Solving in Natural Resources](https://iastate.pressbooks.pub/quantitativenaturalresources/)<br>Pete Moore, 2025<br>[`moore-quantitative-problem-solving-natural-resources`](../records/moore-quantitative-problem-solving-natural-resources.yaml) | [CC BY-SA 4.0](https://iastate.pressbooks.pub/quantitativenaturalresources/) |  |
 | [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson))<br>Ruth Lawson<br>[`lawson-anatomy-physiology-animals`](../records/lawson-anatomy-physiology-animals.yaml) | [CC BY-SA 3.0](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | Written for veterinary nurses, organised by body system. The text comes from Wikibooks. Leave out the title, information, glossary and author pages, which say NonCommercial. The Open Textbook Library lists an older edition as CC BY-NC-SA. |
+| [Our World in Data](https://ourworldindata.org/)<br>Our World in Data<br>[`our-world-in-data`](../records/our-world-in-data.yaml) | [CC BY 4.0](https://ourworldindata.org/faqs) | Charts and long series on climate, energy, land and living things. Their own work is CC BY 4.0. Data from others keep the terms of their source, which stands under each chart. |
 
 ### Core
 
@@ -66,13 +67,16 @@ A suggested way to split the subject, so that several agents can work at the sam
 
 | Source | Licence | Notes |
 | --- | --- | --- |
-| [Cloud-Based Remote Sensing with Google Earth Engine](https://doi.org/10.1007/978-3-031-26588-4)<br>edited by Jeffrey Cardille and others, 2024<br>[`cardille-cloud-based-remote-sensing-google`](../records/cardille-cloud-based-remote-sensing-google.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-3-031-26588-4) | Earth observation for crops, forests and coasts. |
 | [Crop Adaptation and Improvement for Drought-Prone Environments](https://newprairiepress.org/ebooks/49/)<br>edited by Ndjido Kane, Daniel Fonceka and Timothy Dalton, 2022<br>[`kane-crop-adaptation-improvement-drought-prone`](../records/kane-crop-adaptation-improvement-drought-prone.yaml) | [CC BY-SA 4.0](https://newprairiepress.org/ebooks/49/) |  |
 | [Linear Selection Indices in Modern Plant Breeding](https://doi.org/10.1007/978-3-319-91223-3)<br>J. Jesus Ceron-Rojas and Jose Crossa, 2018<br>[`ceron-rojas-linear-selection-indices-modern-plant`](../records/ceron-rojas-linear-selection-indices-modern-plant.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-3-319-91223-3) |  |
 | [Multivariate Statistical Machine Learning Methods for Genomic Prediction](https://doi.org/10.1007/978-3-030-89010-0)<br>Osval Montesinos Lopez and others, 2022<br>[`montesinos-lopez-genomic-prediction`](../records/montesinos-lopez-genomic-prediction.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-3-030-89010-0) |  |
 | [Rice Improvement: Physiological, Molecular Breeding and Genetic Perspectives](https://doi.org/10.1007/978-3-030-66530-2)<br>edited by Jauhar Ali and Shabir Wani, 2021<br>[`ali-rice-improvement`](../records/ali-rice-improvement.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-3-030-66530-2) |  |
 | [Seed Science and Technology: Biology, Production, Quality](https://doi.org/10.1007/978-981-19-5888-5)<br>edited by Malavika Dadlani and Devendra Yadava, 2023<br>[`dadlani-seed-science-technology`](../records/dadlani-seed-science-technology.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-981-19-5888-5) |  |
 | [Wheat Improvement: Food Security in a Changing Climate](https://doi.org/10.1007/978-3-030-90673-3)<br>edited by Matthew Reynolds and Hans-Joachim Braun, 2022<br>[`reynolds-wheat-improvement`](../records/reynolds-wheat-improvement.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-3-030-90673-3) |  |
+| [A Visual Atlas for Soil Micromorphologists](https://doi.org/10.1007/978-3-030-67806-7)<br>Eric P. Verrecchia and Luca Trombino, 2021<br>[`verrecchia-visual-atlas-soil`](../records/verrecchia-visual-atlas-soil.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-3-030-67806-7) |  |
+| [Cloud-Based Remote Sensing with Google Earth Engine](https://doi.org/10.1007/978-3-031-26588-4)<br>edited by Jeffrey Cardille and others, 2024<br>[`cardille-cloud-based-remote-sensing-google`](../records/cardille-cloud-based-remote-sensing-google.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-3-031-26588-4) | Earth observation for crops, forests and coasts. |
+| [Forest and Rangeland Soils of the United States Under Changing Conditions: A Comprehensive Science Synthesis](https://doi.org/10.1007/978-3-030-45216-2)<br>edited by Richard V. Pouyat and others, 2020<br>[`pouyat-forest-rangeland-soils`](../records/pouyat-forest-rangeland-soils.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-3-030-45216-2) |  |
+| [Inorganic Constituents in Soil: Basics and Visuals](https://doi.org/10.1007/978-981-13-1214-4)<br>Masami Nanzyo and Hitoshi Kanno, 2018<br>[`nanzyo-inorganic-constituents-soil`](../records/nanzyo-inorganic-constituents-soil.yaml) | [CC BY 4.0](https://doi.org/10.1007/978-981-13-1214-4) |  |
 | [Principles of Nutritional Assessment](https://nutritionalassessment.org/)<br>Rosalind S. Gibson and others, 3rd ed., 2024<br>[`gibson-principles-nutritional-assessment`](../records/gibson-principles-nutritional-assessment.yaml) | [CC BY 4.0](https://nutritionalassessment.org/) | How diet, body measurements and laboratory markers show nutritional status, nutrient by nutrient. Teach the science, not diet advice. |
 | [Topics in Aquatic Animal Health](https://iastate.pressbooks.pub/aquaticanimalhealth)<br>David Starling, 2026<br>[`starling-topics-aquatic-animal-health`](../records/starling-topics-aquatic-animal-health.yaml) | [CC BY-SA 4.0](https://iastate.pressbooks.pub/aquaticanimalhealth) |  |
 
@@ -123,6 +127,6 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/agriculture.csv`](../papers/agriculture.csv) lists 414 papers, all with a confirmed open licence. 45 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/agriculture.csv`](../papers/agriculture.csv) lists 420 papers, all with a confirmed open licence. 46 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Food Science (83), Soil Science (58), Plant Science (51), Forestry (44), Agronomy and Crop Science (42), Molecular Biology (23), Genetics (13), Small Animals (13), Animal Science and Zoology (12), Nutrition and Dietetics (11), Ecology (8), Biochemistry (medical) (3).
+Largest branches: Food Science (83), Soil Science (58), Plant Science (51), Forestry (44), Agronomy and Crop Science (42), Molecular Biology (23), Genetics (13), Small Animals (13), Animal Science and Zoology (12), Nutrition and Dietetics (11), Ecology (9), Ecology, Evolution, Behavior and Systematics (7).

@@ -58,7 +58,7 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 
 | Part | State | Where to start |
 | --- | --- | --- |
-| Source catalogue | **On `main`**, for the first 21 subjects. [sources/README.md](sources/README.md) always has the newest counts. The sources of the six new subjects are being collected. *Fundamentals of Biochemistry* is now open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
+| Source catalogue | **On `main`**, for all 27 subjects. [sources/README.md](sources/README.md) always has the newest counts. *Fundamentals of Biochemistry* is now open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
 | Lesson format, checks, build | **On `main`**, and in use. Since PR #43 every wrong answer needs a reply of its own, and the checks look after the variety of the exercises | [handoff/lesson-format.md](handoff/lesson-format.md), [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
 | Design of app and website | **On `main`.** Chosen by Mario and cleaned up in PR #35 (`--nw-white`, donation links, lesson-data screens). All 84 screens open in a browser | [handoff/design.md](handoff/design.md), and `design/screens/pages/index.html` in a browser |
@@ -83,7 +83,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Chemistry | Map in its final format. A reader passed 45 of 64 parts | 63 | 327 | 229 | The 19 fixes in [this comment](https://github.com/onyxtide/nemwer/pull/13#issuecomment-8031228679), then a new reader for those parts | [13](https://github.com/onyxtide/nemwer/pull/13) |
 | Biochemistry | Map in its final format, 82 source records missing | 38 | 249 | 124 | The 82 records | [18](https://github.com/onyxtide/nemwer/pull/18) |
 | Biophysics | Map as a draft in plain text | 31 | 175 | 143 | Check the summaries, then YAML | [12](https://github.com/onyxtide/nemwer/pull/12) |
-| Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 143 | 81 | Sources for the 15 concepts without one, before their lessons | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
+| Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 143 | 81 | Sources for the 10 concepts without one, before their lessons | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
 | Cell biology | **Map merged** | 30 | 204 | 140 | Lessons of unit 1 | [17](https://github.com/onyxtide/nemwer/pull/17), merged |
 | Genetics | **Map merged.** Plan and pictures for unit 1 | 25 | 188 | 119 | Sources for the 17 concepts without one, before their lessons | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
 | Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
@@ -95,18 +95,18 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Pharmacology | Not started. [A page](handoff/pharmacology.md) with what the next author needs |  |  |  | The map, after biochemistry and cell biology | none yet |
 | Engineering | Units 1 to 27 as drafts in the final format, 28 to 66 as a plan. 6 of 66 animal stories | 66 |  |  | 60 animal stories, each with a source | [26](https://github.com/onyxtide/nemwer/pull/26) |
 | Agriculture | Not started. [A page](handoff/agriculture.md) with what the next author needs |  |  |  | The map, after botany and genetics | none yet |
-| Ecology | New. The 11 units that came from biology, `complete: false` | 11 | 71 | 36 | Its sources, then the rest of the map. [Start here](handoff/ecology.md) | [45](https://github.com/onyxtide/nemwer/pull/45), merged |
-| Microbiology and immunology | New. The 8 units that came from biology, `complete: false` | 8 | 50 | 25 | Its sources, then the rest of the map. [Start here](handoff/microbiology-and-immunology.md) | [45](https://github.com/onyxtide/nemwer/pull/45), merged |
-| Computer science | New. [A page](handoff/computer-science.md) with its borders |  |  |  | Its sources, then the map | none yet |
-| AI and machine learning | New. [A page](handoff/ai-and-machine-learning.md) with its borders |  |  |  | Its sources, then the map | none yet |
-| Earth science | New. [A page](handoff/earth-science.md) with its borders |  |  |  | Its sources, then the map | none yet |
-| Robotics | New. [A page](handoff/robotics.md) with its borders |  |  |  | Its sources, then the map | none yet |
+| Ecology | New. The 11 units that came from biology, `complete: false` | 11 | 71 | 36 | The rest of the map, from [its sources](sources/subjects/ecology.md). [Start here](handoff/ecology.md) | [45](https://github.com/onyxtide/nemwer/pull/45), merged |
+| Microbiology and immunology | New. The 8 units that came from biology, `complete: false` | 8 | 50 | 25 | The rest of the map, from [its sources](sources/subjects/microbiology-and-immunology.md). [Start here](handoff/microbiology-and-immunology.md) | [45](https://github.com/onyxtide/nemwer/pull/45), merged |
+| Computer science | New. [A page](handoff/computer-science.md) with its borders |  |  |  | The map, from [its sources](sources/subjects/computer-science.md) | none yet |
+| AI and machine learning | New. [A page](handoff/ai-and-machine-learning.md) with its borders |  |  |  | The map, from [its sources](sources/subjects/ai-and-machine-learning.md) | none yet |
+| Earth science | New. [A page](handoff/earth-science.md) with its borders |  |  |  | The map, from [its sources](sources/subjects/earth-science.md) | none yet |
+| Robotics | New. [A page](handoff/robotics.md) with its borders |  |  |  | The map, from [its sources](sources/subjects/robotics.md) | none yet |
 
 "In its final format" means that `nemwer check` reads it. "A reader" means an [independent reader](docs/subject-guide.md#independent-readers), without whom no map can be merged. Many summaries were written from general knowledge and still have to be compared with a source. Each page says how far that went.
 
 ## Open pull requests
 
-Mario merged 6, 24, 27, 5, 28, 29 and 30 on 23 December 2026, 31 to 36 on 24 December, 37 to 44, 7, 17, 11, 10 and 14 on 25 December, and 45 on 26 December. **What is still open from the handoff are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
+Mario merged 6, 24, 27, 5, 28, 29 and 30 on 23 December 2026, 31 to 36 on 24 December, 37 to 44, 7, 17, 11, 10 and 14 on 25 December, and 45 and 46 on 26 December. **What is still open from the handoff are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
 
 1. **The maps in their final format:** [13](https://github.com/onyxtide/nemwer/pull/13) chemistry after its 19 fixes and a new reader for those parts, [9](https://github.com/onyxtide/nemwer/pull/9) mathematics after better sources and its first reader, and [18](https://github.com/onyxtide/nemwer/pull/18) biochemistry after its 82 missing source records.
 2. **The drafts and plans** ([8](https://github.com/onyxtide/nemwer/pull/8), [12](https://github.com/onyxtide/nemwer/pull/12), [15](https://github.com/onyxtide/nemwer/pull/15), [16](https://github.com/onyxtide/nemwer/pull/16), [19](https://github.com/onyxtide/nemwer/pull/19), [20](https://github.com/onyxtide/nemwer/pull/20), [21](https://github.com/onyxtide/nemwer/pull/21), [25](https://github.com/onyxtide/nemwer/pull/25), [26](https://github.com/onyxtide/nemwer/pull/26)) have green checks, but that only means that there is no map to check yet. Turn them into the final format first.
@@ -125,7 +125,7 @@ Leave working files in `handoff/<subject>/` out when a map merges, or delete the
 
 ## What waits for others
 
-- **OpenStax** was asked on 23 December 2026 whether AI may use its books for Nemwer, and replied that the request is under review. The answer may take eight weeks or longer. 41 records depend on it and stay `ask-first` (closed for now). Until there is a yes, leave the current OpenStax editions alone, use older copies only under the [four rules](sources/README.md#older-openstax-copies), and start from other books. Good days to ask again: 20 January and 22 February 2027.
+- **OpenStax** was asked on 23 December 2026 whether AI may use its books for Nemwer, and replied that the request is under review. The answer may take eight weeks or longer. 42 records depend on it: 9 are closed for now (`ask-first`), and 33 are older copies, open only under the [four rules](sources/README.md#older-openstax-copies). Until there is a yes, start from other books. Good days to ask again: 20 January and 22 February 2027.
 - **Fundamentals of Biochemistry (Jakubowski and Flatt) — both authors agreed (23 December 2026).** Both Patricia Flatt and Henry Jakubowski have agreed to non-commercial use under CC BY-NC-SA 4.0 and to AI drafting lessons **as long as a person checks the work for accuracy**. The full book ([`jakubowski-fundamentals-biochemistry`](sources/records/jakubowski-fundamentals-biochemistry.yaml)) is now open under `adapt-nc` with `person_check: true`. Lessons built from *Fundamentals of Biochemistry* will wait for a human sign-off (`nemwer record ... --by person`) before publication, while other open biochemistry books (`flatt-defining-life-molecular-level`, `jakubowski-biochemistry-online`, etc.) can be used without waiting.
   - [`jakubowski-fundamentals-biochemistry-open-pages`](sources/records/jakubowski-fundamentals-biochemistry-open-pages.yaml) is kept under `adapt-nc` with `person_check: true` so existing links never break; prefer `jakubowski-fundamentals-biochemistry` for new work.
   - Two earlier books, one by each author, remain open for NonCommercial lessons as well: [`flatt-defining-life-molecular-level`](sources/records/flatt-defining-life-molecular-level.yaml) and [`jakubowski-biochemistry-online`](sources/records/jakubowski-biochemistry-online.yaml).
@@ -143,7 +143,7 @@ Mario has confirmed the first step. The others are what the review of 25 Decembe
 4. **Biochemistry (#18):** its 82 missing source records, then a reader.
 5. **Plain language:** the summaries of the beginner units in quantum mechanics and quantum computing became exact but hard to read. Each changed unit needs one new reading.
 6. **Turn the drafts into the final format:** physics, astrophysics, biophysics, botany, bioinformatics, neuroscience, engineering, space science, marine biology. Most drafts were written so that a short script can do it. Then readers, then merge.
-7. **Start what hasn't been started:** medicine, zoology, pharmacology and agriculture. Medicine and pharmacology lean on biology, cell biology and biochemistry, so they go last.
+7. **Start what hasn't been started:** the maps of the six new subjects, whose sources are ready, and those of medicine, zoology, pharmacology and agriculture. Medicine and pharmacology lean on biology, cell biology and biochemistry, so they go last.
 8. **Lessons, unit by unit**, in the subjects whose map is merged, after the pattern of `first-look`. Quantum computing and genetics have plans for their first units.
 9. **3D animals**, in the order in which their units get lessons.
 10. **Android app**: the shell around the pages that the website and the app share.
@@ -188,7 +188,7 @@ A long guide on building such a platform, which Mario pasted early on, shaped so
 - **The check "Maps, lessons and tools" is red until a reader has passed the map or lesson.** That is meant so. Never edit `review.yaml` by hand to make it green. On your computer, `uv run nemwer check` ends without an error even when reviews are missing. Add `--require reviewed` to see what GitHub sees.
 - **What was in `main` once can't be taken out again.** The checks refuse a lesson, unit or concept that disappears. Merge a lesson only when its three reviews are in.
 - **`nemwer online` fails when too few sources could be looked up.** Then a registry didn't answer. Run it again later. One finding in PR #9 is true: no registry knows the DOI `10.4404/hystrix-28.1-11504`.
-- **For 283 papers and books only the publisher's registration was checked, not the work itself** (`checked_how: publisher-deposit`). Of 105 that were compared, one had a stricter licence. Read the article's own licence before a lesson adapts it.
+- **For 636 papers and books only the publisher's registration was checked, not the work itself** (`checked_how: publisher-deposit`). Of 114 that were compared, one had a stricter licence. Read the article's own licence before a lesson adapts it.
 - **`map/waiting` warnings** are links to maps that aren't merged yet. They turn into errors when that map is merged without the id.
 - **No two units of any subject may have the same animal.** The check only sees what is in the same checkout, so look in [handoff/animals.md](handoff/animals.md) first.
 - **The repository is public.** No keys, email addresses (other than the public contact email), private letters, or files with an unknown licence.
