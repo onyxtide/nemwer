@@ -19,7 +19,7 @@ You need nothing but this repository. Where a page mentions something private, M
 
 ## Goal in short
 
-A free, game-like learning platform for everyone, as a website and an Android app. It should feel as playful as brilliant.org and go as deep as a university course, in 21 subjects, from the first basics to highly advanced. Everything is built from textbooks and research with open licences, and every claim shows its source. No adverts, no advice, nothing dangerous.
+A free, game-like learning platform for everyone, as a website and an Android app. It should feel as playful as brilliant.org and go as deep as a university course, in 27 subjects, from the first basics to highly advanced. Everything is built from textbooks and research with open licences, and every claim shows its source. No adverts, no advice, nothing dangerous.
 
 What Mario wants and has decided, with dates, is in [handoff/decisions.md](handoff/decisions.md). Read it before you change direction on anything.
 
@@ -58,19 +58,19 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 
 | Part | State | Where to start |
 | --- | --- | --- |
-| Source catalogue | **On `main`.** 1,033 checked sources and 9,849 open papers for 21 subjects. *Fundamentals of Biochemistry* is now open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
+| Source catalogue | **On `main`.** 1,033 checked sources and 9,849 open papers for the first 21 subjects. The sources of the six new ones are being collected. *Fundamentals of Biochemistry* is now open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
 | Lesson format, checks, build | **On `main`**, and in use. Since PR #43 every wrong answer needs a reply of its own, and the checks look after the variety of the exercises | [handoff/lesson-format.md](handoff/lesson-format.md), [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
 | Design of app and website | **On `main`.** Chosen by Mario and cleaned up in PR #35 (`--nw-white`, donation links, lesson-data screens). All 84 screens open in a browser | [handoff/design.md](handoff/design.md), and `design/screens/pages/index.html` in a browser |
 | Website | **Online at https://nemwer.com** since 25 December 2026, and open to search engines. Every merge into `main` publishes it | [handoff/website.md](handoff/website.md), code in [web/](web/) |
 | Android app | Grows with the website, from the same code. `npm run app` builds its pages, and GitHub tests them. The shell around them is still missing | [One code base](handoff/website.md#one-code-base-for-the-website-and-the-app) |
-| Curriculum maps | **Five are on `main`:** genetics, cell biology, biology, quantum computing and quantum mechanics. Chemistry and mathematics are in their final format and come next | [The subjects](#the-subjects) |
+| Curriculum maps | **Five are on `main`:** genetics, cell biology, biology, quantum computing and quantum mechanics. Ecology and microbiology begin with 19 units that came from biology. Chemistry and mathematics are in their final format and come next | [The subjects](#the-subjects) |
 | Lessons | **The first whole unit is finished:** `first-look` in [quantum mechanics](lessons/quantum-mechanics/), four lessons and a checkpoint. Quantum computing has its first lesson, [two values are enough](lessons/quantum-computing/two-values-are-enough/) | [docs/subject-guide.md](docs/subject-guide.md) |
 | 3D animals | The cat is finished, the rabbit exists in stone, and there is a recipe for the rest. They stay figurines of glass. Most units have chosen their animal. Lessons don't have to wait for the figures | [design/3d/](design/3d/), [handoff/animals.md](handoff/animals.md) |
 
 ## The subjects
 
-Each subject has its own page `handoff/<subject>.md`, with what is done, what nobody has checked, what was agreed with other subjects, and the next steps in order. **Read that page before you touch the subject.** For the five merged maps, pharmacology and agriculture it is here on `main`. For the others it is on their branch, and the pull request leads there.
+Each subject has its own page `handoff/<subject>.md`, with what is done, what nobody has checked, what was agreed with other subjects, and the next steps in order. **Read that page before you touch the subject.** For the five merged maps, pharmacology, agriculture and the six new subjects it is here on `main`. For the others it is on their branch, and the pull request leads there.
 
 | Subject | What exists | Units | Concepts | Lessons planned | First thing to do | Pull request |
 | --- | --- | ---: | ---: | ---: | --- | --- |
@@ -83,7 +83,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Chemistry | Map in its final format. A reader passed 45 of 64 parts | 63 | 327 | 229 | The 19 fixes in [this comment](https://github.com/onyxtide/nemwer/pull/13#issuecomment-8031228679), then a new reader for those parts | [13](https://github.com/onyxtide/nemwer/pull/13) |
 | Biochemistry | Map in its final format, 82 source records missing | 38 | 249 | 124 | The 82 records | [18](https://github.com/onyxtide/nemwer/pull/18) |
 | Biophysics | Map as a draft in plain text | 31 | 175 | 143 | Check the summaries, then YAML | [12](https://github.com/onyxtide/nemwer/pull/12) |
-| Biology | **Map merged** | 45 | 253 | 140 | Sources for the 15 concepts without one, before their lessons | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
+| Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 143 | 81 | Sources for the 15 concepts without one, before their lessons | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
 | Cell biology | **Map merged** | 30 | 204 | 140 | Lessons of unit 1 | [17](https://github.com/onyxtide/nemwer/pull/17), merged |
 | Genetics | **Map merged.** Plan and pictures for unit 1 | 25 | 188 | 119 | Sources for the 17 concepts without one, before their lessons | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
 | Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
@@ -95,6 +95,12 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Pharmacology | Not started. [A page](handoff/pharmacology.md) with what the next author needs |  |  |  | The map, after biochemistry and cell biology | none yet |
 | Engineering | Units 1 to 27 as drafts in the final format, 28 to 66 as a plan. 6 of 66 animal stories | 66 |  |  | 60 animal stories, each with a source | [26](https://github.com/onyxtide/nemwer/pull/26) |
 | Agriculture | Not started. [A page](handoff/agriculture.md) with what the next author needs |  |  |  | The map, after botany and genetics | none yet |
+| Ecology | New. The 11 units that came from biology, `complete: false` | 11 | 66 | 35 | Its sources, then the rest of the map. [Start here](handoff/ecology.md) | none yet |
+| Microbiology and immunology | New. The 8 units that came from biology, `complete: false` | 8 | 49 | 25 | Its sources, then the rest of the map. [Start here](handoff/microbiology-and-immunology.md) | none yet |
+| Computer science | New. [A page](handoff/computer-science.md) with its borders |  |  |  | Its sources, then the map | none yet |
+| AI and machine learning | New. [A page](handoff/ai-and-machine-learning.md) with its borders |  |  |  | Its sources, then the map | none yet |
+| Earth science | New. [A page](handoff/earth-science.md) with its borders |  |  |  | Its sources, then the map | none yet |
+| Robotics | New. [A page](handoff/robotics.md) with its borders |  |  |  | Its sources, then the map | none yet |
 
 "In its final format" means that `nemwer check` reads it. "A reader" means an [independent reader](docs/subject-guide.md#independent-readers), without whom no map can be merged. Many summaries were written from general knowledge and still have to be compared with a source. Each page says how far that went.
 

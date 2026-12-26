@@ -25,12 +25,13 @@ Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established k
 
 | Area | Subjects |
 | --- | --- |
-| Maths and physics | Mathematics, physics, quantum mechanics, quantum computing |
-| Astronomy and space | Astrophysics, space science |
+| Maths and physics | Mathematics, physics, quantum mechanics |
+| Computing | Computer science, AI and machine learning, quantum computing |
+| Earth and space | Earth science, astrophysics, space science |
 | Chemistry | Chemistry, biochemistry, biophysics |
-| Life sciences | Biology, cell biology, genetics, neuroscience, bioinformatics, marine biology, botany, zoology |
+| Life sciences | Biology, cell biology, genetics, neuroscience, bioinformatics, marine biology, botany, zoology, ecology, microbiology and immunology |
 | Medicine | Medicine, pharmacology |
-| Applied sciences | Engineering, agriculture |
+| Applied sciences | Engineering, robotics, agriculture |
 
 ## Plan and progress
 

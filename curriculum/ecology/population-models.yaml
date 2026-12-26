@@ -1,14 +1,14 @@
 format: unit/1
 id: population-models
 title: Models of populations
-question: How did five muskrats conquer Europe?
+question: How fast can muskrats conquer Europe?
 summary: Equations for hunters and prey, young and old, chance, spread and outbreaks, and what each leaves out.
 
 animal:
   model: muskrat
   name: Muskrat
   story: >-
-    In 1905 five muskrats escaped from a farm near Prague. In less than thirty years muskrats had spread across
+    In 1905 five muskrats got loose near Prague. In less than thirty years muskrats lived in much of Central
     Europe. Year by year, the square root of the area they lived in grew along a straight line.
   source: du-invasion-dynamics-super-invaders
   where: Introduction, with Figure 1
@@ -21,7 +21,7 @@ concepts:
     level: advanced
     needs: [predator-prey-cycles, mathematics/differential-equation]
     related: [mathematics/phase-plane]
-    aliases: [lotka-volterra-model]
+    aliases: [biology/predator-prey-model, lotka-volterra-model]
     sources: [chasnov-mathematical-biology, best-introducing-mathematical-biology]
 
   - id: population-chaos
@@ -30,6 +30,7 @@ concepts:
     level: advanced
     needs: [density-dependence]
     related: [mathematics/logistic-map, mathematics/chaos]
+    aliases: [biology/population-chaos]
     sources: [best-introducing-mathematical-biology]
 
   - id: age-structured-model
@@ -38,7 +39,7 @@ concepts:
     level: advanced
     needs: [survivorship, unlimited-growth, mathematics/matrices]
     related: [mathematics/eigenvalues]
-    aliases: [leslie-matrix]
+    aliases: [biology/age-structured-model, leslie-matrix]
     sources: [chasnov-mathematical-biology]
 
   - id: demographic-stochasticity
@@ -47,14 +48,16 @@ concepts:
     level: advanced
     needs: [unlimited-growth]
     related: [mathematics/branching-processes]
+    aliases: [biology/demographic-stochasticity]
     sources: [chasnov-mathematical-biology, wilson-conservation-biology-sub-saharan-africa]
 
   - id: spread-in-waves
     title: Spread in waves
-    summary: In the simplest model, living things multiply and spread randomly at short range. Without Allee effects, the range edge moves steadily outwards.
+    summary: When living things multiply and wander at random over short distances, the edge of their range can move outwards at a steady speed.
     level: advanced
     needs: [unlimited-growth]
     related: [biophysics/diffusion, mathematics/reaction-diffusion]
+    aliases: [biology/spread-in-waves]
     sources: [du-invasion-dynamics-super-invaders]
 
   - id: metapopulation
@@ -62,23 +65,33 @@ concepts:
     summary: Small local groups can each die out. Together they still last if empty patches fill back up fast enough.
     level: advanced
     needs: [demographic-stochasticity, habitat-and-niche]
+    aliases: [biology/metapopulation]
     sources: [wilson-conservation-biology-sub-saharan-africa]
 
   - id: sir-model
-    title: SIR model and R0
-    summary: In the simplest model, hosts are susceptible, infected or recovered. With everyone susceptible, outbreaks grow when average spread per case (R0) exceeds one.
+    title: SIR model
+    summary: A simple model that sorts hosts into susceptible, infected and recovered. Equations say how fast they move from one group to the next.
     level: advanced
     needs: [unlimited-growth, parasitism, mathematics/differential-equation]
-    related: [infection-cycle]
-    aliases: [epidemic-model, basic-reproduction-number, r0]
+    related: [microbiology-and-immunology/infection-cycle]
+    aliases: [biology/sir-model, epidemic-model]
+    sources: [best-introducing-mathematical-biology, chasnov-mathematical-biology]
+
+  - id: basic-reproduction-number
+    title: R0
+    summary: How many others one case infects on average while everyone can still catch the germ. Outbreaks can grow above one, and fade below it.
+    level: advanced
+    needs: [sir-model]
+    aliases: [r0, biology/basic-reproduction-number]
     sources: [best-introducing-mathematical-biology, chasnov-mathematical-biology]
 
   - id: herd-immunity
     title: Herd immunity
     summary: When enough hosts can't catch a germ, average spread falls below one and outbreaks stall. Higher R0 usually needs a bigger protected share.
     level: advanced
-    needs: [sir-model]
-    related: [immune-memory, vaccination]
+    needs: [basic-reproduction-number]
+    related: [microbiology-and-immunology/immune-memory, microbiology-and-immunology/vaccination]
+    aliases: [biology/herd-immunity]
     sources: [best-introducing-mathematical-biology, chasnov-mathematical-biology]
 
 lessons:
@@ -104,7 +117,7 @@ lessons:
     title: How infections spread
     short: How infections spread
     goal: Use the SIR model and R0 to see when an outbreak grows, and how immunity can stop it.
-    teaches: [sir-model, herd-immunity]
+    teaches: [sir-model, basic-reproduction-number, herd-immunity]
 
 checkpoint:
   id: population-models-checkpoint
