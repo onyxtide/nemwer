@@ -1,6 +1,6 @@
 # Sources
 
-The open textbooks, courses, databases and papers that Nemwer lessons can be built from, sorted by subject. The first version was compiled on 22 and 23 December 2026. Every entry links to the page where its licence was read.
+The open textbooks, courses, databases and papers that Nemwer lessons can be built from, sorted by subject. The first 21 subjects were catalogued on 22 and 23 December 2026, and six more on 26 December. Every entry links to the page where its licence was read.
 
 | If you want to | Go to |
 | --- | --- |
@@ -13,40 +13,47 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 
 ## Subjects
 
-*Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts those that fit NonCommercial lessons only. All the papers listed are open.
+*Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts the sources that fit NonCommercial lessons only. *Papers* counts the lists of open papers.
 
 <!-- built by build.py: start -->
-1037 records and 9,849 papers, in 21 subjects.
+1566 records and 10,902 papers, in 27 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |
 | **Maths and physics** | | | | | |
-| [Mathematics](subjects/mathematics.md) | 95 | 9 | 596 | [IM K–12 Math (first edition)](https://im.kendallhunt.com/), [Precalculus: An Investigation of Functions](https://www.opentextbookstore.com/precalc/) | topology, measure theory |
-| [Physics](subjects/physics.md) | 70 | 9 | 891 | [Light and Matter (series)](https://www.lightandmatter.com/), [Classical Mechanics & Special Relativity for Starters](https://doi.org/10.59490/mt.273) | graduate mechanics and electrodynamics |
-| [Quantum computing](subjects/quantum-computing.md) | 17 | 3 | 117 | [Quantum Computing for the Quantum Curious](https://doi.org/10.1007/978-3-030-61601-4), [Understanding Quantum Information and Computation](https://arxiv.org/abs/2507.11536) | up-to-date hardware |
-| [Quantum mechanics](subjects/quantum-mechanics.md) | 27 | 4 | 159 | [Physics 9D: Modern Physics](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics), [Atomic Physics for Everyone](https://scholarworks.smith.edu/textbooks/9/) | a full first course |
-| **Astronomy and space** | | | | | |
+| [Mathematics](subjects/mathematics.md) | 107 | 11 | 602 | [IM K–12 Math (first edition)](https://im.kendallhunt.com/), [Precalculus: An Investigation of Functions](https://www.opentextbookstore.com/precalc/) | topology, measure theory |
+| [Physics](subjects/physics.md) | 72 | 9 | 895 | [Light and Matter (series)](https://www.lightandmatter.com/), [Classical Mechanics & Special Relativity for Starters](https://doi.org/10.59490/mt.273) | graduate mechanics and electrodynamics |
+| [Quantum mechanics](subjects/quantum-mechanics.md) | 27 | 4 | 170 | [Physics 9D: Modern Physics](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics), [Atomic Physics for Everyone](https://scholarworks.smith.edu/textbooks/9/) | a full first course |
+| **Computing** | | | | | |
+| [AI and machine learning](subjects/ai-and-machine-learning.md) | 46 | 4 | 248 | [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course), [Dive into Deep Learning](https://d2l.ai/) | search, logic and planning; fairness in depth |
+| [Computer science](subjects/computer-science.md) | 75 | 3 | 160 | [Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/), [Computer Science Field Guide](https://www.csfieldguide.org.nz/) | compilers, computer graphics |
+| [Quantum computing](subjects/quantum-computing.md) | 17 | 4 | 117 | [Quantum Computing for the Quantum Curious](https://doi.org/10.1007/978-3-030-61601-4), [Understanding Quantum Information and Computation](https://arxiv.org/abs/2507.11536) | up-to-date hardware |
+| **Earth and space** | | | | | |
 | [Astrophysics](subjects/astrophysics.md) | 18 | 9 | 345 | [Modern Astrophysics (ASTR 4410)](https://saturnaxis.github.io/ModernAstro/home.html), [Cosmology (ASTR 3220)](https://saturnaxis.github.io/Cosmology/home.html) | introductory astronomy, galaxies |
+| [Earth science](subjects/earth-science.md) | 54 | 15 | 328 | [Physical Geology](https://opentextbc.ca/physicalgeology2ed/), [Atmospheric Processes and Phenomena](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena) | minerals and weather at university level |
 | [Space science](subjects/space-science.md) | 15 | 5 | 410 | [Introduction to Planetary Science](https://ecampusontario.pressbooks.pub/ersc1p94), [Orbital Mechanics & Astrodynamics](https://orbital-mechanics.space) | the Sun and space weather for beginners |
 | **Chemistry** | | | | | |
-| [Biochemistry](subjects/biochemistry.md) | 9 | 11 | 1,101 | [Essential chemistry for biochemists](https://doi.org/10.1042/ebc20160094), [Uncovering protein function: from classification to complexes](https://doi.org/10.1042/ebc20200108) | a full textbook that isn't NonCommercial |
-| [Biophysics](subjects/biophysics.md) | 12 | 5 | 497 | [Mathematics for Biomedical Physics](https://digitalcommons.wayne.edu/cgi/viewcontent.cgi?article=1000&context=oa_textbooks), [Introducing Mathematical Biology](https://sheffield.pressbooks.pub/introducingmathematicalbiology/) | a general textbook |
-| [Chemistry](subjects/chemistry.md) | 31 | 4 | 461 | [Chem1 General Chemistry Virtual Textbook](http://www.chem1.com/acad/webtext/virtualtextbook.html), [Concept Development Studies in Chemistry](https://archive.org/details/cnx-org-col10264) | analytical chemistry |
+| [Biochemistry](subjects/biochemistry.md) | 9 | 12 | 1,127 | [Essential chemistry for biochemists](https://doi.org/10.1042/ebc20160094), [Uncovering protein function: from classification to complexes](https://doi.org/10.1042/ebc20200108) | a full textbook that isn't NonCommercial |
+| [Biophysics](subjects/biophysics.md) | 12 | 5 | 506 | [Mathematics for Biomedical Physics](https://digitalcommons.wayne.edu/cgi/viewcontent.cgi?article=1000&context=oa_textbooks), [Introducing Mathematical Biology](https://sheffield.pressbooks.pub/introducingmathematicalbiology/) | a general textbook |
+| [Chemistry](subjects/chemistry.md) | 34 | 5 | 464 | [Chem1 General Chemistry Virtual Textbook](http://www.chem1.com/acad/webtext/virtualtextbook.html), [Concept Development Studies in Chemistry](https://archive.org/details/cnx-org-col10264) | analytical chemistry |
 | **Life sciences** | | | | | |
-| [Bioinformatics](subjects/bioinformatics.md) | 22 | 3 | 337 | [Introduction to Bioinformatics](https://bio.libretexts.org/Courses/Elmhurst_University/Introduction_to_Bioinformatics_(Mehta)), [Applied Bioinformatics](https://open.oregonstate.education/appliedbioinformatics/) | one textbook for the whole field |
-| [Biology](subjects/biology.md) | 41 | 3 | 1,209 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Microbiology](https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)) | a beginner's book without OpenStax text |
-| [Botany](subjects/botany.md) | 12 | 3 | 488 | [Inanimate Life](https://milnepublishing.geneseo.edu/botany/), [Introduction to Botany](https://bio.libretexts.org/Bookshelves/Botany/Introduction_to_Botany_(Shipunov)) | how plants work, beyond the basics |
-| [Cell biology](subjects/cell-biology.md) | 18 | 7 | 721 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
-| [Genetics](subjects/genetics.md) | 22 | 6 | 556 | [Online Open Genetics](https://bio.libretexts.org/Bookshelves/Genetics/Online_Open_Genetics_(Nickle_and_Barrette-Ng)), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | human genetics, genome work since 2016 |
-| [Marine biology](subjects/marine-biology.md) | 9 | 3 | 469 | [Introduction to Oceanography](https://rwu.pressbooks.pub/webboceanography/), [Our World Ocean: Understanding the Most Important Ecosystem on Earth](https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)) | animals and their habitats |
-| [Neuroscience](subjects/neuroscience.md) | 8 | 5 | 741 | [Neuroscience: Canadian 2nd Edition Open Textbook](https://pressbooks.claremont.edu/neurosciencecdn2), [On Becoming a Neuroscientist](https://colorado.pressbooks.pub/neuroscience) | cells and molecules beyond the basics |
-| [Zoology](subjects/zoology.md) | 18 | 3 | 450 | [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/), [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | invertebrates |
+| [Bioinformatics](subjects/bioinformatics.md) | 24 | 3 | 339 | [Introduction to Bioinformatics](https://bio.libretexts.org/Courses/Elmhurst_University/Introduction_to_Bioinformatics_(Mehta)), [Applied Bioinformatics](https://open.oregonstate.education/appliedbioinformatics/) | one textbook for the whole field |
+| [Biology](subjects/biology.md) | 36 | 3 | 225 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download) | a beginner's book without OpenStax text |
+| [Botany](subjects/botany.md) | 17 | 3 | 519 | [Inanimate Life](https://milnepublishing.geneseo.edu/botany/), [Introduction to Botany](https://bio.libretexts.org/Bookshelves/Botany/Introduction_to_Botany_(Shipunov)) | how plants work, beyond the basics |
+| [Cell biology](subjects/cell-biology.md) | 19 | 8 | 767 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
+| [Ecology](subjects/ecology.md) | 46 | 5 | 462 | [Conservation Biology in Sub-Saharan Africa](https://www.openbookpublishers.com/books/10.11647/obp.0177), [BIS 2B: Introduction to Biology - Ecology and Evolution](https://bio.libretexts.org/Courses/University_of_California_Davis/BIS_2B%3A_Introduction_to_Biology_-_Ecology_and_Evolution) | a full university textbook |
+| [Genetics](subjects/genetics.md) | 23 | 8 | 566 | [Online Open Genetics](https://bio.libretexts.org/Bookshelves/Genetics/Online_Open_Genetics_(Nickle_and_Barrette-Ng)), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | human genetics, genome work since 2016 |
+| [Marine biology](subjects/marine-biology.md) | 14 | 3 | 474 | [Introduction to Oceanography](https://rwu.pressbooks.pub/webboceanography/), [Our World Ocean: Understanding the Most Important Ecosystem on Earth](https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)) | animals and their habitats |
+| [Microbiology and immunology](subjects/microbiology-and-immunology.md) | 17 | 5 | 915 | [Microbiology](https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)), [The immune system](https://doi.org/10.1042/ebc20160017) | fungi and protists for beginners |
+| [Neuroscience](subjects/neuroscience.md) | 10 | 5 | 755 | [Neuroscience: Canadian 2nd Edition Open Textbook](https://pressbooks.claremont.edu/neurosciencecdn2), [On Becoming a Neuroscientist](https://colorado.pressbooks.pub/neuroscience) | cells and molecules beyond the basics |
+| [Zoology](subjects/zoology.md) | 27 | 7 | 489 | [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/), [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | invertebrates |
 | **Medicine** | | | | | |
-| [Medicine](subjects/medicine.md) | 26 | 12 | 1,532 | [Applied Human Anatomy](https://vtechworks.lib.vt.edu/bitstream/handle/10919/112091/Applied_Human_Anatomy.pdf.pdf), [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/) | diseases by organ system |
-| [Pharmacology](subjects/pharmacology.md) | 11 | 3 | 257 | [IUPHAR/BPS Guide to PHARMACOLOGY](https://www.guidetopharmacology.org/), [ClinPGx (PharmGKB)](https://www.clinpgx.org/) | a textbook on how drugs work |
+| [Medicine](subjects/medicine.md) | 31 | 13 | 1,592 | [Applied Human Anatomy](https://vtechworks.lib.vt.edu/bitstream/handle/10919/112091/Applied_Human_Anatomy.pdf.pdf), [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/) | diseases by organ system |
+| [Pharmacology](subjects/pharmacology.md) | 11 | 3 | 311 | [IUPHAR/BPS Guide to PHARMACOLOGY](https://www.guidetopharmacology.org/), [ClinPGx (PharmGKB)](https://www.clinpgx.org/) | a textbook on how drugs work |
 | **Applied sciences** | | | | | |
-| [Agriculture](subjects/agriculture.md) | 16 | 5 | 414 | [Introduction to Soil Science](https://doi.org/10.31274/isudp.2025.201), [Introduction to Animal Science](https://bio.libretexts.org/Courses/Aurora_University/Introduction_to_Animal_Science) | food science, general crop science |
-| [Engineering](subjects/engineering.md) | 54 | 5 | 730 | [Mechanics Map (statics and dynamics)](https://www.mechanicsmap.org/), [Essential Mechanics: Statics and Strength of Materials with MATLAB and Octave](https://repository.rit.edu/ritbooks/3/) | fluid mechanics, materials science |
+| [Agriculture](subjects/agriculture.md) | 20 | 5 | 420 | [Introduction to Soil Science](https://doi.org/10.31274/isudp.2025.201), [Introduction to Animal Science](https://bio.libretexts.org/Courses/Aurora_University/Introduction_to_Animal_Science) | food science, general crop science |
+| [Engineering](subjects/engineering.md) | 59 | 5 | 739 | [Mechanics Map (statics and dynamics)](https://www.mechanicsmap.org/), [Essential Mechanics: Statics and Strength of Materials with MATLAB and Octave](https://repository.rit.edu/ritbooks/3/) | fluid mechanics, materials science |
+| [Robotics](subjects/robotics.md) | 13 | 6 | 162 | [Elements of Robotics](https://doi.org/10.1007/978-3-319-62533-1), [Robotic Systems](https://motion.cs.illinois.edu/RoboticSystems/) | walking robots, the mathematics of arms at a middle level |
 <!-- built by build.py: end -->
 
 ## Four kinds of source
@@ -77,12 +84,15 @@ Adverts, paid plans or extras for donors would put every lesson built on `adapt-
 - quantum mechanics, for the usual first course
 - physics, for graduate mechanics and electrodynamics
 - chemistry, for analytical chemistry
+- Earth science, for minerals, and for weather at university level
+- robotics, for the mathematics of arms and of planning
+- ecology, for its fullest textbook
 
 ## Sources that need care
 
 ### Older OpenStax copies
 
-Most open introductory books in biology, anatomy and astronomy are built on text from OpenStax, so this affects about 30 records.
+Most open introductory books in biology, anatomy and astronomy are built on text from OpenStax, so this affects 33 records.
 
 The current OpenStax books are CC BY-NC-SA 4.0. OpenStax [allows AI tools](https://help.openstax.org/s/article/Using-OpenStax-Content-with-AI-Tools) for noncommercial teaching, for example to write practice questions from a chapter. It [wants to be asked](https://openstax.org/r/content-reuse-request) before its books go into an AI product or are used on a large scale. Agents that draft lessons for a whole app come close to that, so we asked on 23 December 2026.
 
@@ -107,7 +117,7 @@ NASA's pictures and texts are free to use for teaching, but NASA has [its own ru
 
 ### Labels that are wrong
 
-The label in a library, the licence that a publisher registers with Crossref, or the one on a book's cover page can differ from what the pages inside say. The stricter one counts. About 185 web books in this catalogue were read page by page for that reason. A few examples:
+The label in a library, the licence that a publisher registers with Crossref, or the one on a book's cover page can differ from what the pages inside say. The stricter one counts. More than 230 web books in this catalogue were checked page by page for that reason. A few examples:
 
 | Source | The label says | The source itself says |
 | --- | --- | --- |
@@ -119,7 +129,7 @@ The label in a library, the licence that a publisher registers with Crossref, or
 
 ### New editions
 
-A new edition can be stricter than the one before it. OpenStax went from CC BY to NonCommercial. So did [Illustrative Mathematics](https://illustrativemathematics.org/licensing-information) with its newest school course, and [PhET](https://phet.colorado.edu/en/licensing/html) with the simulations it has published since 29 March 2026. Articles in the 2026 volumes of [Annual Reviews](https://www.annualreviews.org/page/authors/editorial-policies) can only be cited, while most of those from 2023 to 2025 are CC BY. Always check the exact edition or volume.
+A new edition can be stricter than the one before it. OpenStax went from CC BY to NonCommercial. So did [Illustrative Mathematics](https://illustrativemathematics.org/licensing-information) with its newest school course, and [PhET](https://phet.colorado.edu/en/licensing/html) with the simulations it has published since 29 March 2026. [Annual Reviews](https://www.annualreviews.org/page/authors/editorial-policies) opened most of its volumes from 2023 to 2025 under CC BY and announced CC BY-NC-ND for 2026, although some articles of 2026 still show CC BY on their own page. Always check the exact edition or article.
 
 ## Sharing the work
 
@@ -139,11 +149,11 @@ You need Python 3.8 or later and no extra packages.
 3. **Write the record.** For a paper in the lists, `python3 sources/build.py record <doi>` starts it for you. For anything else, copy a similar record. [records/](records/README.md) explains every field.
 4. **Run `python3 sources/build.py check`.** It names the file and the problem if something is wrong.
 
-Before lessons are published, and every few weeks after that, run `python3 sources/build.py retractions`. It compares every paper here with the [Retraction Watch list](https://gitlab.com/crossref/retraction-watch-data), which Crossref publishes and updates each working day. On 23 December 2026 the list held 74,876 notices, and none of them was about a paper in this catalogue.
+Before lessons are published, and every few weeks after that, run `python3 sources/build.py retractions`. It compares every paper here with the [Retraction Watch list](https://gitlab.com/crossref/retraction-watch-data), which Crossref publishes and updates each working day. On 26 December 2026 the list held 74,980 notices, and none of them was about a paper in this catalogue.
 
 ## What this catalogue can't promise
 
-- **It isn't complete.** It holds the best open sources found in the first search. Each subject page names the gaps, and [libraries.md](libraries.md#not-checked-yet) lists the sites that still have to be checked.
+- **It isn't complete.** It holds the best open sources found in two searches. Each subject page names the gaps, and [libraries.md](libraries.md#not-checked-yet) lists the sites that still have to be checked.
 - **It isn't legal advice.** It records what each source says about itself.
 - **It will age.** Sites change their terms, so look at the licence page again when you start a lesson, and update `checked_on`.
 - **Three books were only seen in a library catalogue** (`checked_how: index-only`). Read their own pages before you use them.

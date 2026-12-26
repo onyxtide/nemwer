@@ -5,9 +5,9 @@ How drugs act on the body and what the body does to them, the main classes of dr
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 11 | 3 | 0 | 1 | 257 |
+| 11 | 3 | 0 | 1 | 311 |
 
-**Taught in other subjects:** the diseases themselves ([Medicine](medicine.md)); making molecules ([Chemistry](chemistry.md)); proteins and enzymes ([Biochemistry](biochemistry.md)).
+**Taught in other subjects:** the diseases themselves ([Medicine](medicine.md)); making molecules ([Chemistry](chemistry.md)); proteins and enzymes ([Biochemistry](biochemistry.md)); resistance to antibiotics as evolution ([Microbiology and immunology](microbiology-and-immunology.md)).
 
 ## Gaps and cautions
 
@@ -91,6 +91,7 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 | Source | Licence | Notes |
 | --- | --- | --- |
+| [mRNA Vaccines: Using Tiny Particles to Fight Viruses](https://doi.org/10.3389/frym.2023.1100502)<br>Inbal Hazan-Halevy and others, 2023, *Frontiers for Young Minds*<br>[`hazan-halevy-mrna-vaccines`](../records/hazan-halevy-mrna-vaccines.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3389/frym.2023.1100502) | Written for young readers. How an mRNA vaccine is packed and how it works. |
 | [Structure-based drug design: aiming for a perfect fit](https://doi.org/10.1042/ebc20170052)<br>Rob L.M. van Montfort and Paul Workman, 2017, *Essays in Biochemistry*<br>[`van-montfort-structure-based-drug-design`](../records/van-montfort-structure-based-drug-design.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC5869280) | Written for students starting university: part of the journal's "Understanding Biochemistry" series. |
 | [Acetaminophen Hepatotoxicity: Paradigm for Understanding Mechanisms of Drug-Induced Liver Injury](https://doi.org/10.1146/annurev-pathmechdis-051122-094016)<br>Hartmut Jaeschke and Anup Ramachandran, 2024, *Annual Review of Pathology: Mechanisms of Disease*<br>[`jaeschke-acetaminophen-hepatotoxicity`](../records/jaeschke-acetaminophen-hepatotoxicity.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-pathmechdis-051122-094016) |  |
 | [Biased Agonism: Lessons from Studies of Opioid Receptor Agonists](https://doi.org/10.1146/annurev-pharmtox-052120-091058)<br>Eamonn Kelly, Alexandra Conibear and Graeme Henderson, 2023, *Annual Review of Pharmacology and Toxicology*<br>[`kelly-biased-agonism`](../records/kelly-biased-agonism.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-pharmtox-052120-091058) |  |
@@ -109,10 +110,11 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 | [The mechanisms of pharmacokinetic food-drug interactions – A perspective from the UNGAP group](https://doi.org/10.1016/j.ejps.2019.04.003)<br>Mirko Koziolek and others, 2019, *European Journal of Pharmaceutical Sciences*<br>[`koziolek-food-drug-interactions`](../records/koziolek-food-drug-interactions.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1016/j.ejps.2019.04.003) |  |
 | [The Nocebo Effect](https://doi.org/10.1146/annurev-pharmtox-022723-112425)<br>Luana Colloca, 2024, *Annual Review of Pharmacology and Toxicology*<br>[`colloca-nocebo-effect`](../records/colloca-nocebo-effect.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC10868531) |  |
 | [Advancing Pharmacogenomics from Single-Gene to Preemptive Testing](https://doi.org/10.1146/annurev-genom-111621-102737)<br>Cyrine E. Haidar and others, 2022, *Annual Review of Genomics and Human Genetics*<br>[`haidar-pharmacogenomics-preemptive-testing`](../records/haidar-pharmacogenomics-preemptive-testing.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-genom-111621-102737) |  |
+| [Current Developments and Challenges of mRNA Vaccines](https://doi.org/10.1146/annurev-bioeng-110220-031722)<br>Jinjin Chen, Jianzhu Chen and Qiaobing Xu, 2022, *Annual Review of Biomedical Engineering*<br>[`chen-mrna-vaccines-challenges`](../records/chen-mrna-vaccines-challenges.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-bioeng-110220-031722) | How mRNA vaccines are built. No medical advice in lessons. |
 | [The Art and Science of Molecular Docking](https://doi.org/10.1146/annurev-biochem-030222-120000)<br>Joseph M. Paggi, Ayush Pandit and Ron O. Dror, 2024, *Annual Review of Biochemistry*<br>[`paggi-molecular-docking`](../records/paggi-molecular-docking.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-biochem-030222-120000) |  |
 
 ## More papers
 
-[`papers/pharmacology.csv`](../papers/pharmacology.csv) lists 257 papers, all with a confirmed open licence. 17 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/pharmacology.csv`](../papers/pharmacology.csv) lists 311 papers, all with a confirmed open licence. 18 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Pharmacology (44), Drug Discovery (42), Pharmaceutical Science (39), Toxicology (36), Molecular Biology (23), Pharmacology (medical) (15), Cardiology and Cardiovascular Medicine (6), Health, Toxicology and Mutagenesis (6), Nutrition and Dietetics (4), Immunology (3), Pollution (3), Cellular and Molecular Neuroscience (3).
+Largest branches: Pharmacology (44), Drug Discovery (42), Pharmaceutical Science (39), Toxicology (36), Molecular Biology (25), Physiology (23), Pharmacology (medical) (15), Microbiology (11), Virology (11), Immunology (9), Cardiology and Cardiovascular Medicine (6), Health, Toxicology and Mutagenesis (6).

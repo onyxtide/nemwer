@@ -5,9 +5,9 @@ Qubits and gates, entanglement and quantum information, algorithms, error correc
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 17 | 3 | 0 | 25 | 117 |
+| 17 | 4 | 0 | 25 | 117 |
 
-**Taught in other subjects:** wave functions, atoms and field theory ([Quantum mechanics](quantum-mechanics.md)); computability and complexity in general ([Mathematics](mathematics.md)); chips and electronics ([Engineering](engineering.md)).
+**Taught in other subjects:** wave functions, atoms and field theory ([Quantum mechanics](quantum-mechanics.md)); computability and complexity in general ([Computer science](computer-science.md)); chips and electronics ([Engineering](engineering.md)).
 
 ## Gaps and cautions
 
@@ -82,6 +82,7 @@ A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't also adap
 | [Quantum Country](https://quantum.country/)<br>Andy Matuschak and Michael A. Nielsen, 2019<br>[`matuschak-quantum-country`](../records/matuschak-quantum-country.yaml) | [CC BY-NC 3.0](https://quantum.country/qcvc) | Essays with built-in spaced repetition, starting with "Quantum computing for the very curious" (https://quantum.country/qcvc). A design model for Nemwer as much as a source. |
 | [Computational advantage of quantum random sampling](https://arxiv.org/abs/2206.04079)<br>Dominik Hangleiter and Jens Eisert, 2023<br>[`hangleiter-quantum-random-sampling`](../records/hangleiter-quantum-random-sampling.yaml) | [CC BY-NC-SA 4.0](https://arxiv.org/abs/2206.04079) | The authors' version. The review appeared in Reviews of Modern Physics 95, 035001, 10.1103/RevModPhys.95.035001. |
 | [From Classical to Quantum Shannon Theory](https://arxiv.org/abs/1106.1445)<br>Mark M. Wilde, 2019<br>[`wilde-quantum-shannon-theory`](../records/wilde-quantum-shannon-theory.yaml) | [CC BY-NC-SA 4.0](https://arxiv.org/abs/1106.1445) | The free edition of Quantum Information Theory (Cambridge University Press). Covers entropy, compression and capacities. |
+| [Testing Convergent Evolution in Auditory Processing Genes between Echolocating Mammals and the Aye-Aye, a Percussive-Foraging Primate](https://doi.org/10.1093/gbe/evx140)<br>Richard J. Bankoff and others, 2017, *Genome Biology and Evolution*<br>[`bankoff-aye-aye`](../records/bankoff-aye-aye.yaml) | [CC BY-NC 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC5553384/) | On genes, but its introduction sums up how an aye-aye finds larvae by tapping wood. |
 
 ## Link only
 

@@ -18,7 +18,7 @@ How an arm reaches a point, how a robot plans a way (with A*), how it finds out 
 
 ## Next steps, in order
 
-1. **Wait for the sources.** Mario wants strong sources first, catalogued and with their licences checked, before any lesson is made. They will be in `sources/subjects/robotics.md`. If that page isn't there yet, the work hasn't reached this point.
+1. **Start from the sources.** They were catalogued on 26 December 2026, each with its licence. [The subject's page](../sources/subjects/robotics.md) names books and courses to begin with, work packages, the gaps, and what to watch out for. Read a paper itself, and its licence, before you build on it.
 2. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
 3. List the concepts for all four levels, starting from the contents of two or three of the best books in the catalogue. Search with `uv run nemwer find` before you add one.
 4. Group them into units, each with an animal that no other subject has. [animals.md](animals.md) lists those that are taken.
