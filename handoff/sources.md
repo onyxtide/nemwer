@@ -4,7 +4,7 @@ State on 26 December 2026. This page is for whoever looks after [`sources/`](../
 
 ## In short
 
-- The catalogue covers all 27 subjects: **1,564 records and 10,902 papers**. Every record says where its licence was read and what a lesson may do with the source.
+- The catalogue covers all 27 subjects: **1,566 records and 10,902 papers**. Every record says where its licence was read and what a lesson may do with the source.
 - **The six subjects that were added on 26 December have their sources, so their maps can start.** Read [what to know about them](#the-six-new-subjects) first.
 - **Three owners were asked for permission.** Both co-authors of *Fundamentals of Biochemistry* have agreed. OpenStax replied that the request is under review, and 42 records still wait for it.
 - **The licence of 636 open sources rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
@@ -24,28 +24,38 @@ State on 26 December 2026. This page is for whoever looks after [`sources/`](../
 
 ## The six new subjects
 
-Computer science, AI and machine learning, robotics, Earth science, ecology, and microbiology and immunology. They brought 524 new records and 1,053 new papers. 133 older records now name one of them, among them all those of the chapters that moved from biology.
+Computer science, AI and machine learning, robotics, Earth science, ecology, and microbiology and immunology. They brought 526 new records and 1,053 new papers. 133 older records now name one of them, among them all those of the chapters that moved from biology.
 
 - **Start at the subject's own page**, for example [ecology](../sources/subjects/ecology.md). It names books and courses to begin with, work packages, the gaps, and what to watch out for.
 - **Many founding papers can only be cited**, such as those of Turing, Shannon, Hutchinson and Kalman. The textbooks teach the same ideas.
 - **Several of the best-known textbooks aren't open either.** `watch_out` on each page says which ones, and what to use instead.
 - **Three records are exact copies from open pull requests**, so that nothing clashes later: `zhang-dive-into-deep-learning` ([9](https://github.com/onyxtide/nemwer/pull/9)), `kacar-early-microbial-life` ([20](https://github.com/onyxtide/nemwer/pull/20)) and `connell-diversity-rain-forests-coral-reefs` ([21](https://github.com/onyxtide/nemwer/pull/21)). That is why their `subjects` don't name the new subjects yet. After those merges, add `ai-and-machine-learning`, `microbiology-and-immunology` and `ecology`, in this order.
 
-### Sources for ideas that had none
+### Ideas that had no good source
 
-These ideas are on the maps of ecology and biology without a source, or with one that doesn't teach them. Every one of them now has an open source. Add it to `sources` in the map, and compare the summary with it.
+These ideas are on merged maps. Nine had no source, or one that doesn't teach them, and `fungus-farming` had only a NonCommercial one. Each summary was compared with a new source, and the maps name it now. Where the last column says "abstract", nothing else could be read, so read the whole paper before the lesson.
 
-| Idea | Source |
-| --- | --- |
-| `ecology/climate-carbon-feedback` | `schimel-carbon-cycle-climate-feedbacks`, `miralles-vegetation-climate-feedbacks` |
-| `ecology/neutral-biodiversity-theory` | `condit-thirty-years-forest-census` for trees, `behrenfeld-neutral-theory-plankton-biodiversity` for plankton |
-| `ecology/ecological-network` | `bluthgen-critical-evaluation-network-approaches`, `bascompte-plant-pollinator-networks`, `abdala-roberts-connecting-dots`, `pires-restructuring-ecological-networks` |
-| `ecology/species-diversity` | `bynum-biodiversity`, which explains richness and evenness |
-| `biology/cost-of-sex` | `roze-disentangling-benefits-sex` |
-| `biology/exaptation` | `thanukos-adaptation-got-its-start`, and `burkett-story-of-dinosaurs` for the feathers |
-| `biology/small-useful-steps` | `nilsson-evolution-eyes-visually-guided` (2009, CC BY). The newer `nilsson-eye-evolution-functional-basis` (2013) is NonCommercial |
+| Idea | Source | Where it says so |
+| --- | --- | --- |
+| `ecology/climate-carbon-feedback` | `varney-soil-carbon-turnover-warming` | abstract and introduction |
+| | `schimel-carbon-cycle-climate-feedbacks` | abstract |
+| `ecology/neutral-biodiversity-theory` | `condit-thirty-years-forest-census`, for trees | sections "Theory" and "Discussion" |
+| | `behrenfeld-neutral-theory-plankton-biodiversity`, for plankton | abstract |
+| `ecology/ecological-network` | `gaiarsa-interaction-strength-cascading-effects` | introduction and discussion |
+| | `bascompte-plant-pollinator-networks`, `bluthgen-critical-evaluation-network-approaches` | abstracts |
+| `ecology/species-diversity` | `bynum-biodiversity` | the book's first page, on richness and evenness |
+| `biology/cost-of-sex` | `roze-disentangling-benefits-sex` | Box 1 |
+| `biology/exaptation` | `thanukos-adaptation-got-its-start` | section "What is Exaptation?" |
+| | `burkett-story-of-dinosaurs`, for the feathers | the week on feathers and flight |
+| `biology/small-useful-steps` | `nilsson-evolution-eyes-visually-guided` (2009, CC BY) | section "Synthesis and outlook" |
+| `biology/giant-virus` | `queiroz-amoebae-very-large-viruses` | abstract |
+| `biology/metabolic-theory-of-ecology` | `oconnor-temperature-metabolism-ecosystems`, `vasseur-organism-size-ecosystem` | abstracts |
+| `microbiology-and-immunology/fungus-farming` | `batey-fungus-growing-ants-pathogens` | section "Introduction: farmers at war" |
+| | `branstetter-dry-habitats-agriculture-ants` | introduction and discussion |
 
-**The leafcutter ants** in microbiology: the article itself confirms that `leal-dutra-genomic-signatures-domestication` is CC BY-NC 4.0. A CC BY-SA lesson can cite it for a fact, but not adapt it. Two open papers tell the story: `branstetter-dry-habitats-agriculture-ants` (when and where ants began to farm) and `batey-fungus-growing-ants-pathogens` (the garden, its enemy, and the bacteria that help).
+[Ten ideas of biology](biology.md#what-is-missing) and 17 of genetics still have none. `uv run nemwer check` lists them.
+
+**The leafcutter ants.** Their story rests on `leal-dutra-genomic-signatures-domestication`, and the article itself confirms that it is CC BY-NC 4.0. A CC BY-SA lesson can cite it for a fact, but not adapt it. The two open papers in the table tell how the ants farm, and when and where they began.
 
 ## Permissions
 
@@ -75,7 +85,7 @@ Nemwer will have no adverts and no paid plans, only voluntary donations through 
 
 ### The licence check of papers and books
 
-The licence of 636 sources that lessons may adapt rests only on what the publisher registered, mostly at Crossref (`checked_how: publisher-deposit`). 114 others were compared with the article itself: 113 matched and one was wrong. **197 of the 636 are already named in a merged map, so begin with those.** This is what is left:
+The licence of 636 sources that lessons may adapt rests only on what the publisher registered, mostly at Crossref (`checked_how: publisher-deposit`). 114 others were compared with the article itself: 113 matched and one was wrong. **204 of the 636 are already named in a merged map, so begin with those.** This is what is left:
 
 | How many | What | Where to read the licence |
 | --- | --- | --- |
