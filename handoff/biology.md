@@ -1,5 +1,14 @@
 # Handoff: biology
 
+**Changed on 26 December 2026.** Mario moved 19 units out of biology: 11 to [ecology](ecology.md) and 8 to [microbiology and immunology](microbiology-and-immunology.md). Biology keeps 26 units with 143 concepts, 81 lessons and 26 checkpoints. What this page says below about the other 19 units is still true, but their files are now in `curriculum/ecology/` and `curriculum/microbiology-and-immunology/`.
+
+- The units that stayed still link to moved ideas by the old names, such as `food-web` in place of `ecology/food-web`. That works through `aliases`, and it keeps their reviews valid. Write the new address when a unit changes anyway.
+- `handoff/biology/map-generator/` knows nothing of the move. Never run it again.
+- A new reader of the whole map missed how new and complex parts arise, so three ideas were added the same day: `small-useful-steps` and `exaptation` in `genes-that-shape-bodies`, with the lesson `half-an-eye`, and `cost-of-sex` in `arms-races`. They name no source yet, because these pages aren't in the catalogue. What was opened to write them:
+  - Nilsson 2013, *Eye evolution and its functional basis*, https://doi.org/10.1017/S0952523813000035 (CC BY-NC-SA 3.0): the four steps from telling light from dark to a sharp picture, in the abstract.
+  - Thanukos 2009, *How the Adaptation Got its Start*, https://doi.org/10.1007/s12052-009-0170-z (CC BY 2.0 at Crossref): dinosaurs with feathers that couldn't fly, under "What is Exaptation?".
+  - Roze 2012, *Disentangling the Benefits of Sex*, https://doi.org/10.1371/journal.pbio.1001321 (CC BY 4.0 at Crossref): the twofold cost of males, in Box 1.
+
 State on 2026-12-24. The branch is `claude/project-thread-w0egbj` (pull request 11). It holds the whole map of biology, its first independent reading (`d22599f`), repairs for all 26 flagged units (`0df4533`), two newly approved topics and a plain-language pass (`4f22e33`), a second independent reading (`e429636`: 27 `ok`, 1 `fix` on `communities`), a surgical fix for `trophic-cascade` (`638ad51`), a blind 1-unit re-read of `communities` (`1fac652`: 0 `ok`, 1 `fix` on `succession`), a surgical polish for `succession`, `ecosystem-engineer` and `species-diversity` in `communities`, and its source records. No lesson has been written yet. A fresh independent reader still needs to re-read `communities` (1 unit).
 
 How maps and lessons are made is in [docs/subject-guide.md](../docs/subject-guide.md). This page says only what is particular to biology.
@@ -69,12 +78,12 @@ How maps and lessons are made is in [docs/subject-guide.md](../docs/subject-guid
 
 These were made between the authors of the maps. They hold as long as nobody changes them.
 
-- **Biology teaches** what is alive, natural selection, speciation, family trees of species (parsimony and comparative methods), the history and origin of life, microbes, viruses and fungi in themselves, the embryo as a whole, immunity, general ecology (including `keystone-species` and `trophic-cascade`), conservation, population models (including `sir-model` and `herd-immunity`, strictly mathematical/ecological) and evolutionary games.
+- **Biology teaches** what is alive, natural selection, speciation, family trees of species (parsimony and comparative methods), the history and origin of life, the embryo as a whole and evolutionary games. Until 26 December it also taught microbes, immunity, ecology, conservation and population models.
 - **Others teach**, and biology links to them:
   - genetics: genes, mutation, meiosis, drift, gene flow, Hardy-Weinberg, the coalescent, Hox genes, horizontal gene transfer, CRISPR
   - bioinformatics: model-based / statistical phylogenetics (explicitly delegated from biology per Finding 10)
   - cell biology: the cell and its parts, endosymbiosis, mitosis, phagocytosis, morphogens, telomeres, senescence, the minimal cell
-  - marine biology: `chemosynthesis` at vents, `coral-partners`, `biological-pump`, `environmental-dna` (note: `keystone-species` moved into biology on 2026-12-24; `who-eats-whom.yaml` still carries a `related: [marine-biology/keystone-species]` link to update in a later pass)
+  - marine biology: `chemosynthesis` at vents, `coral-partners`, `biological-pump`, `environmental-dna` (`keystone-species` came to biology on 2026-12-24 and is now in ecology)
   - mathematics: all statistics as such, and the equations behind the models. Biology teaches how to design a study.
   - biophysics: `diffusion`. Physics: `radiometric-dating`. Chemistry: redox, free energy, surfactants.
   - neuroscience: body clocks and sleep. Zoology: animals on land. Agriculture: breeding of crops and farm animals. Medicine: diseases in people (clinical care, doses, treatments).

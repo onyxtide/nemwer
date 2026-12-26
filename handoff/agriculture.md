@@ -33,14 +33,14 @@ Agriculture has made none of its own.
 
 | Work package | Already taught by |
 | --- | --- |
-| 1 Soil and water | `botany/minerals-from-soil`, `botany/water-for-plants`, `botany/helpers-at-the-roots`, `botany/root-nodules`, `botany/arbuscular-mycorrhiza`, `biology/nitrogen-cycle`, `biology/carbon-cycle`, `biology/decomposer`, `biochemistry/nitrogen-fixation`, `chemistry/ph-scale`, `chemistry/buffer`, `chemistry/silicates`, `cell-biology/osmosis` |
+| 1 Soil and water | `botany/minerals-from-soil`, `botany/water-for-plants`, `botany/helpers-at-the-roots`, `botany/root-nodules`, `botany/arbuscular-mycorrhiza`, `ecology/nitrogen-cycle`, `ecology/carbon-cycle`, `ecology/decomposer`, `biochemistry/nitrogen-fixation`, `chemistry/ph-scale`, `chemistry/buffer`, `chemistry/silicates`, `cell-biology/osmosis` |
 | 2 Crops and breeding | `botany/taming-plants`, `botany/drought-response`, `botany/leaf-to-yield`, `botany/carbon-pumps-for-crops`, `botany/nitrogen-fixing-cereals`, `biology/artificial-selection`, `biochemistry/photorespiration`, `biochemistry/feeding-rubisco`, `genetics/heritability`, `genetics/response-to-selection`, `genetics/polygenic-trait`, `genetics/polygenic-score`, `genetics/inbreeding`, `genetics/polyploidy`, `genetics/genetic-marker`, `genetics/crispr-cas9`, `genetics/transgenic-organism` |
 | 3 Seeds | `botany/seed-parts`, `botany/germination`, `botany/seeds-that-wait`, `botany/gardens-and-seed-banks`, `biology/dormancy` |
-| 4 Farm animals | `biology/methane-cycle`, `biology/microbiome`, `biochemistry/making-methane`, `biology/antibiotic-resistance` |
-| 5 Pests and diseases | `botany/pattern-triggered-immunity`, `botany/effector-triggered-immunity`, `botany/durable-resistance`, `botany/soils-that-protect`, `biology/fungus`, `chemistry/persistence`, `biology/biomagnification` |
+| 4 Farm animals | `microbiology-and-immunology/methane-cycle`, `microbiology-and-immunology/microbiome`, `biochemistry/making-methane`, `microbiology-and-immunology/antibiotic-resistance` |
+| 5 Pests and diseases | `botany/pattern-triggered-immunity`, `botany/effector-triggered-immunity`, `botany/durable-resistance`, `botany/soils-that-protect`, `microbiology-and-immunology/fungus`, `chemistry/persistence`, `ecology/biomagnification` |
 | 6 Food science | `biochemistry/fermentation`, `biochemistry/starch-and-glycogen`, `biochemistry/denaturation`, `biochemistry/vitamins` |
-| 7 Forests and land | `biology/primary-production`, `biology/ecological-restoration`, `biology/climate-carbon-feedback` |
-| 8 Farming, climate and people | `chemistry/haber-bosch-process`, `biology/eutrophication`, `chemistry/water-treatment` |
+| 7 Forests and land | `ecology/primary-production`, `ecology/ecological-restoration`, `ecology/climate-carbon-feedback` |
+| 8 Farming, climate and people | `chemistry/haber-bosch-process`, `ecology/eutrophication`, `chemistry/water-treatment` |
 | 9 Measuring and mapping | `biology/experimental-design`, `mathematics/randomised-experiments`, `mathematics/analysis-of-variance`, `mathematics/linear-regression`, `mathematics/sampling` |
 
 **Animals.** Agriculture has chosen none, and many farm animals are gone: cow, sheep, pig, hen, goat, turkey, goose, duck, donkey, alpaca, llama, yak, water buffalo and merino sheep all belong to another subject. The table of first animals in [design/figures.md](../design/figures.md) gives the **honeybee** to agriculture, but mathematics uses it now. Compare with [animals.md](animals.md) before you choose, and correct that table when you do.
