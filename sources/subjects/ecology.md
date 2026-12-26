@@ -5,7 +5,7 @@ Food webs, habitats and niches, populations and their models, communities, ecosy
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 46 | 5 | 0 | 14 | 462 |
+| 46 | 6 | 0 | 14 | 462 |
 
 **Taught in other subjects:** evolution and behaviour ([Biology](biology.md)); life in the sea ([Marine biology](marine-biology.md)); plants and their partners ([Botany](botany.md)); land animals one by one ([Zoology](zoology.md)); farming ([Agriculture](agriculture.md)); the climate itself ([Earth science](earth-science.md)); microbes in themselves ([Microbiology and immunology](microbiology-and-immunology.md)).
 
@@ -122,6 +122,7 @@ A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't also adap
 | [Monitoring Animal Populations and their Habitats: A Practitioner's Guide](https://bio.libretexts.org/Bookshelves/Ecology/Monitoring_Animal_Populations_and_their_Habitats%3A_A_Practitioner's_Guide)<br>Brenda McComb and others<br>[`mccomb-monitoring-animal-populations`](../records/mccomb-monitoring-animal-populations.yaml) | [CC BY-NC-SA 4.0](https://bio.libretexts.org/Bookshelves/Ecology/Monitoring_Animal_Populations_and_their_Habitats%3A_A_Practitioner's_Guide) |  |
 | [Quantitative Ecology: A New Unified Approach](https://conservancy.umn.edu/items/9be26a7b-cd23-4f4c-baf4-32ea64285b69)<br>Clarence Lehman, Shelby Loberg and Adam Clark, 2019<br>[`lehman-quantitative-ecology`](../records/lehman-quantitative-ecology.yaml) | [CC BY-NC 4.0](https://bio.libretexts.org/Bookshelves/Ecology/Book%3A_Quantitative_Ecology_-_A_New_Unified_Approach_(Lehman_Loberg_and_Clark)) | From populations to ecosystems, with models worked out in R. Licence read on the LibreTexts edition. |
 | [Transforming Conservation: A Practical Guide to Evidence and Decision Making](https://www.openbookpublishers.com/books/10.11647/obp.0321)<br>edited by William J. Sutherland, 2022<br>[`sutherland-transforming-conservation`](../records/sutherland-transforming-conservation.yaml) | [CC BY-NC 4.0](https://api.crossref.org/works/10.11647/obp.0321) | How evidence is weighed before a decision about nature. |
+| [Four Central Points About Coevolution](https://doi.org/10.1007/s12052-009-0200-x)<br>John N. Thompson, 2010, *Evolution: Education and Outreach*<br>[`thompson-four-central-points-coevolution`](../records/thompson-four-central-points-coevolution.yaml) | [CC BY-NC](https://evolution-outreach.biomedcentral.com/track/pdf/10.1007/s12052-009-0200-x) | Written for teachers by the author of the idea that coevolution is a geographic mosaic. Pages 10 and 11 explain it. The PDF and the web page disagree on the licence, so treat it as NonCommercial. |
 | [Genomic Signatures of Domestication in a Fungus Obligately Farmed by Leafcutter Ants](https://doi.org/10.1093/molbev/msae197)<br>Caio A Leal-Dutra and others, 2024, *Molecular Biology and Evolution*<br>[`leal-dutra-genomic-signatures-domestication`](../records/leal-dutra-genomic-signatures-domestication.yaml) | [CC BY-NC 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC11451569) |  |
 
 ## Link only
