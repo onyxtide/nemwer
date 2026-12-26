@@ -17,24 +17,34 @@ animal:
 concepts:
   - id: antibody
     title: Antibody
-    summary: A protein whose tips grip one particular shape. It blocks what it holds, or marks it for others to destroy.
+    summary: A protein whose tips grip one particular shape. White blood cells called B cells make it, to block a germ or mark it for others.
     level: core
     needs: [pattern-recognition]
+    aliases: [biology/antibody]
     sources: [kaiser-microbiology, nicholson-immune-system]
 
   - id: clonal-selection
     title: Clonal selection
-    summary: You already have a few cells for almost any shape. The ones that fit multiply, and thousands of copies go to work.
+    summary: You already have a few B cells for almost any shape. The ones that fit multiply, and thousands of copies make antibodies.
     level: core
     needs: [antibody]
-    aliases: [b-cell]
+    aliases: [biology/clonal-selection, b-cell]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: antigen-presentation
+    title: Showing what is inside
+    summary: Most kinds of body cell show bits of the proteins inside them on holders called MHC. That often gives a virus away.
+    level: core
+    needs: [infection-cycle]
+    aliases: [mhc, biology/antigen-presentation]
     sources: [kaiser-microbiology, kimball-biology]
 
   - id: t-cell
     title: T cell
     summary: Helper T cells direct the other defenders. Killer T cells destroy your own cells when a virus is inside them.
     level: core
-    needs: [clonal-selection, infection-cycle]
+    needs: [clonal-selection, antigen-presentation]
+    aliases: [biology/t-cell]
     sources: [kaiser-microbiology, kimball-biology]
 
   - id: self-tolerance
@@ -42,21 +52,23 @@ concepts:
     summary: Defenders that would attack your own body are weeded out or held back. When that fails, the body harms itself.
     level: core
     needs: [t-cell]
-    aliases: [autoimmunity]
+    aliases: [biology/self-tolerance, autoimmunity]
     sources: [kaiser-microbiology, nicholson-immune-system]
 
   - id: immune-memory
     title: Immune memory
-    summary: After a fight, some of the cells that fitted live on for years. The second time, the answer is faster and stronger.
+    summary: After a fight, some of the cells that fitted usually live on, often for years. The second answer is then faster and stronger.
     level: core
     needs: [clonal-selection]
+    aliases: [biology/immune-memory]
     sources: [kaiser-microbiology, kimball-biology]
 
   - id: vaccination
     title: Vaccination
-    summary: A vaccine shows the body a harmless form or part of a germ. So the memory is there before the germ is.
+    summary: A vaccine shows the body a much less harmful form, part or relative of a germ. So the memory is there before the germ is.
     level: core
     needs: [immune-memory]
+    aliases: [biology/vaccination]
     sources: [kaiser-microbiology, jenner-inquiry-into-causes-effects]
 
 lessons:
@@ -69,8 +81,8 @@ lessons:
   - id: helpers-and-killers
     title: Helpers and killers
     short: Helpers and killers
-    goal: Tell the jobs of the T cells apart, and see how your own body is spared.
-    teaches: [t-cell, self-tolerance]
+    goal: See how T cells learn what is inside a cell, tell their jobs apart, and find out how your own body is spared.
+    teaches: [antigen-presentation, t-cell, self-tolerance]
 
   - id: a-body-that-remembers
     title: The second time
