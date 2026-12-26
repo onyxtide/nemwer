@@ -8,18 +8,26 @@ animal:
   model: gopher-tortoise
   name: Gopher tortoise
   story: >-
-    The gopher tortoise digs burrows in dry, sandy ground under pines and oaks. About 350 other kinds of animals
-    use them too, to escape from bad weather, fire and hunters.
+    The gopher tortoise digs burrows in open pine woods of the south-eastern United States. About 350 other kinds
+    of animals shelter in them from bad weather, fire and hunters. Without regular fires, the woods grow dark and
+    it can't thrive.
   source: usfs-gopher-tortoise-burrow
-  where: 'Under "What it means to be a keystone species" (second paragraph), and the burrow photo caption under "On the ground"'
+  where: 'Under "What it means to be a keystone species" (second paragraph), and under "On the ground" (second paragraph, about fire)'
   link: https://www.fs.usda.gov/about-agency/features/one-burrow-time-saving-gopher-tortoise
 
 concepts:
+  - id: community
+    title: Community
+    summary: All the living things of a place, together with what they do to each other. Add soil, water and air, and you have the ecosystem.
+    level: core
+    needs: [ecosystem]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
   - id: succession
     title: Succession
     summary: How a community changes over time on bare or disturbed ground. Early colonists often give way to other species, though the path varies.
     level: core
-    needs: [competition, ecosystem]
+    needs: [competition, community]
     aliases: [biology/succession]
     sources: [kimball-biology]
 
@@ -52,7 +60,7 @@ concepts:
     title: Keystone species
     summary: A species that shapes its community far beyond its share of living weight. Removing it can remake who lives there.
     level: core
-    needs: [food-web]
+    needs: [food-web, community]
     aliases: [biology/keystone-species]
     sources: [wilson-conservation-biology-sub-saharan-africa, usfs-gopher-tortoise-burrow]
 
@@ -78,13 +86,13 @@ lessons:
   - id: after-the-fire
     title: After the fire
     short: After the fire
-    goal: Predict who comes back first and who comes last.
-    teaches: [succession, disturbance]
+    goal: See what makes a community, and predict who comes back first after a fire and who comes last.
+    teaches: [community, succession, disturbance]
 
   - id: builders-and-newcomers
     title: Builders and newcomers
     short: Builders and newcomers
-    goal: See how one species can change the life of all the others, for better or worse.
+    goal: See how one species can change the life of many others, for better or worse.
     teaches: [ecosystem-engineer, invasive-species]
 
   - id: ripples-in-the-web

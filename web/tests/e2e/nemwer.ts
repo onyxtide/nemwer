@@ -7,7 +7,16 @@ interface Tools {
 }
 
 /** Notes of the 3D viewer and of the drawing chip about themselves. They change nothing on the page. The last one is Firefox when we ask whether it can draw in 3D, and it can't. */
-const HARMLESS = /GL Driver Message|RGBELoader has been deprecated|rAF timed out in updateSource|^\[JavaScript Warning: "Failed to create WebGL context/;
+const OF_THE_DRAWING = /GL Driver Message|RGBELoader has been deprecated|rAF timed out in updateSource|^\[JavaScript Warning: "Failed to create WebGL context/;
+
+/**
+ * The iPhone's browser looks once, a few seconds after a page has loaded, for files that were asked for in advance and that nothing has used yet.
+ * When somebody opens another page at that very moment, it finds a script that the new page is about to use. Only our own scripts are let through:
+ * the build asks for them in advance only when the page that needs them is on its way.
+ */
+const ASKED_FOR_JUST_NOW = /^The resource \S+\/assets\/[\w-]+\.js was preloaded using link preload but not used .* Please make sure it wasn't preloaded for nothing\.$/;
+
+const harmless = (text: string) => OF_THE_DRAWING.test(text) || ASKED_FOR_JUST_NOW.test(text);
 
 /** Every test here also fails when the browser reports an error, or when a page is wider than its window. */
 export const test = base.extend<Tools>({
@@ -15,7 +24,7 @@ export const test = base.extend<Tools>({
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(String(error)));
     page.on('console', (message) => {
-      if (['error', 'warning'].includes(message.type()) && !HARMLESS.test(message.text())) problems.push(message.text());
+      if (['error', 'warning'].includes(message.type()) && !harmless(message.text())) problems.push(message.text());
     });
     await page.route('**/data/**', (route) => {
       const name = new URL(route.request().url()).pathname.replace(/^\/data\/|\.json$/g, '');
