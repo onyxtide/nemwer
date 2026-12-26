@@ -22,7 +22,14 @@ concepts:
     needs: []
     related: [mathematics/sampling]
     aliases: [biology/population-size, mark-and-recapture]
-    sources: [fieberg-statistics-ecologists]
+    sources: [fieberg-statistics-ecologists, wilson-conservation-biology-sub-saharan-africa]
+
+  - id: population-change
+    title: How numbers change
+    summary: Births and newcomers add to a population. Deaths and departures take away. The balance says whether it grows or shrinks.
+    level: core
+    needs: [population-size]
+    sources: [kimball-biology]
 
   - id: survivorship
     title: Survivorship
@@ -36,7 +43,7 @@ concepts:
     title: Growth without limits
     summary: With plenty of food and room, a population grows by the same share each year, so it grows faster and faster.
     level: core
-    needs: [population-size]
+    needs: [population-change]
     related: [mathematics/exponential-function]
     aliases: [biology/unlimited-growth, exponential-growth]
     sources: [kimball-biology, chasnov-mathematical-biology]
@@ -52,11 +59,11 @@ concepts:
 
   - id: density-dependence
     title: Density dependence
-    summary: Where many live close together, food runs short and diseases spread. So crowding itself slows growth down.
+    summary: Where many live close together, food can run short and diseases can spread, so growth often slows. In tiny groups, more company can help.
     level: core
     needs: [carrying-capacity]
     aliases: [biology/density-dependence]
-    sources: [kimball-biology]
+    sources: [kimball-biology, wilson-conservation-biology-sub-saharan-africa]
 
   - id: human-population
     title: Human population
@@ -70,8 +77,8 @@ lessons:
   - id: counting-what-moves
     title: Counting what moves
     short: Counting what moves
-    goal: Estimate how many there are when you can't see them all, and find out at what age they die.
-    teaches: [population-size, survivorship]
+    goal: Estimate how many there are when you can't see them all, and find out what makes the number rise or fall.
+    teaches: [population-size, population-change, survivorship]
 
   - id: growth-and-its-brakes
     title: Growth and its brakes
