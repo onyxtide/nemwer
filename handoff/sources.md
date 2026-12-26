@@ -1,14 +1,15 @@
 # Handoff: the source catalogue
 
-State on 23 December 2026. This page is for whoever looks after [`sources/`](../sources/README.md) next: what is done, who has given permission for what, what is unfinished, and what to do first.
+State on 26 December 2026. This page is for whoever looks after [`sources/`](../sources/README.md) next: what is done, who has given permission for what, what is unfinished, and what to do first.
 
 ## In short
 
-- The catalogue is finished as a first version and in use: **740 records and 9,849 papers in 21 subjects**. Every record says where its licence was read and what a lesson may do with the source.
-- **Three owners were asked for permission. Both co-authors of *Fundamentals of Biochemistry* have now agreed; OpenStax replied that the request is under review.** 41 records still wait for OpenStax (`ask-first` / `ai_terms: unclear`).
-- **The licence of 283 papers and books rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
-- The papers were picked by title, journal and number of citations, **not by reading them**. So read a paper before you build on it.
-- The subjects' open pull requests add 896 more records. Nearly all of them fit together. [Three don't](#three-clashes-between-open-pull-requests).
+- The catalogue covers all 27 subjects: **1,564 records and 10,902 papers**. Every record says where its licence was read and what a lesson may do with the source.
+- **The six subjects that were added on 26 December have their sources, so their maps can start.** Read [what to know about them](#the-six-new-subjects) first.
+- **Three owners were asked for permission.** Both co-authors of *Fundamentals of Biochemistry* have agreed. OpenStax replied that the request is under review, and 42 records still wait for it.
+- **The licence of 636 open sources rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
+- The papers were picked by title, journal and number of citations, and those on the pages of the new subjects by their abstracts too, **not by reading them in full**. So read a paper before you build on it.
+- The subjects' open pull requests add 687 more records. Nearly all of them fit together. [Five don't](#five-clashes-with-open-pull-requests).
 
 ## Where things are
 
@@ -21,6 +22,31 @@ State on 23 December 2026. This page is for whoever looks after [`sources/`](../
 | [`sources/papers/`](../sources/papers/README.md) | Lists of open papers to search, one per subject | by hand, from OpenAlex |
 | [`sources/libraries.md`](../sources/libraries.md) | Libraries of books, pictures and data, how to check a licence on each, and [sites nobody has checked yet](../sources/libraries.md#not-checked-yet) | by hand |
 
+## The six new subjects
+
+Computer science, AI and machine learning, robotics, Earth science, ecology, and microbiology and immunology. They brought 524 new records and 1,053 new papers. 133 older records now name one of them, among them all those of the chapters that moved from biology.
+
+- **Start at the subject's own page**, for example [ecology](../sources/subjects/ecology.md). It names books and courses to begin with, work packages, the gaps, and what to watch out for.
+- **Many founding papers can only be cited**, such as those of Turing, Shannon, Hutchinson and Kalman. The textbooks teach the same ideas.
+- **Several of the best-known textbooks aren't open either.** `watch_out` on each page says which ones, and what to use instead.
+- **Three records are exact copies from open pull requests**, so that nothing clashes later: `zhang-dive-into-deep-learning` ([9](https://github.com/onyxtide/nemwer/pull/9)), `kacar-early-microbial-life` ([20](https://github.com/onyxtide/nemwer/pull/20)) and `connell-diversity-rain-forests-coral-reefs` ([21](https://github.com/onyxtide/nemwer/pull/21)). That is why their `subjects` don't name the new subjects yet. After those merges, add `ai-and-machine-learning`, `microbiology-and-immunology` and `ecology`, in this order.
+
+### Sources for ideas that had none
+
+These ideas are on the maps of ecology and biology without a source, or with one that doesn't teach them. Every one of them now has an open source. Add it to `sources` in the map, and compare the summary with it.
+
+| Idea | Source |
+| --- | --- |
+| `ecology/climate-carbon-feedback` | `schimel-carbon-cycle-climate-feedbacks`, `miralles-vegetation-climate-feedbacks` |
+| `ecology/neutral-biodiversity-theory` | `condit-thirty-years-forest-census` for trees, `behrenfeld-neutral-theory-plankton-biodiversity` for plankton |
+| `ecology/ecological-network` | `bluthgen-critical-evaluation-network-approaches`, `bascompte-plant-pollinator-networks`, `abdala-roberts-connecting-dots`, `pires-restructuring-ecological-networks` |
+| `ecology/species-diversity` | `bynum-biodiversity`, which explains richness and evenness |
+| `biology/cost-of-sex` | `roze-disentangling-benefits-sex` |
+| `biology/exaptation` | `thanukos-adaptation-got-its-start`, and `burkett-story-of-dinosaurs` for the feathers |
+| `biology/small-useful-steps` | `nilsson-evolution-eyes-visually-guided` (2009, CC BY). The newer `nilsson-eye-evolution-functional-basis` (2013) is NonCommercial |
+
+**The leafcutter ants** in microbiology: the article itself confirms that `leal-dutra-genomic-signatures-domestication` is CC BY-NC 4.0. A CC BY-SA lesson can cite it for a fact, but not adapt it. Two open papers tell the story: `branstetter-dry-habitats-agriculture-ants` (when and where ants began to farm) and `batey-fungus-growing-ants-pathogens` (the garden, its enemy, and the bacteria that help).
+
 ## Permissions
 
 The letters and the replies are private, so they aren't in this repository. The project owner has them.
@@ -29,7 +55,7 @@ The letters and the replies are private, so they aren't in this repository. The 
 | --- | --- | --- | --- |
 | *Fundamentals of Biochemistry*, [`jakubowski-fundamentals-biochemistry`](../sources/records/jakubowski-fundamentals-biochemistry.yaml) | Patricia Flatt, co-author | **Agreed** on 23 December 2026, on three conditions: non-commercial, CC BY-NC-SA 4.0, and someone has checked the lesson for accuracy. AI may draft lessons and activities | Combined with Henry Jakubowski's agreement, the full book is now open under `adapt-nc` |
 | The same book | Henry Jakubowski, co-author | **Agreed** on 23 December 2026, on the same conditions: non-commercial use under CC BY-NC-SA 4.0, and AI drafting lessons as long as a person checks the work for accuracy | Full book is now `adapt-nc` (CC BY-NC-SA 4.0); every lesson built from it must be checked for accuracy by a human, not only an AI reader |
-| 41 records with text from OpenStax: 9 current books or books built on them (`ask-first`), and 32 older copies and adaptations (`ai_terms: unclear`) | OpenStax | **Under review.** Asked on 23 December 2026 whether AI may draft lessons from its text; OpenStax replied that the request is under review (can take eight weeks or longer). OpenStax also knows about the donations | Leave the current editions alone (`ask-first`). Older copies only under the [four rules](../sources/README.md#older-openstax-copies), and only when nothing else covers the topic |
+| 42 records with text from OpenStax: 9 current books or books built on them (`ask-first`), and 33 older copies and adaptations (`ai_terms: unclear`) | OpenStax | **Under review.** Asked on 23 December 2026 whether AI may draft lessons from its text; OpenStax replied that the request is under review (can take eight weeks or longer). OpenStax also knows about the donations | Leave the current editions alone (`ask-first`). Older copies only under the [four rules](../sources/README.md#older-openstax-copies), and only when nothing else covers the topic |
 | *Principles of Heliophysics*, [`schrijver-principles-heliophysics`](../sources/records/schrijver-principles-heliophysics.yaml) | its authors | **Not asked yet** | It could help space science, which is thin on the Sun |
 
 Look for an answer from OpenStax around 20 January and 22 February 2027, and ask again if there is none.
@@ -43,43 +69,50 @@ Look for an answer from OpenStax around 20 January and 22 February 2027, and ask
 
 ### Money
 
-Nemwer will have no adverts and no paid plans, only voluntary donations through Ko-fi and PayPal. 72 records are NonCommercial and stay usable only while a donation unlocks nothing, every lesson is free for everyone, and the donation button sits outside the lessons. The reasons are in [`sources/README.md`](../sources/README.md#four-kinds-of-source). Ask the owners again before that ever changes.
-
-## What came with this page
-
-- The answer of Patricia Flatt is in the records, and the two earlier books are added.
-- `stollar-protein-structure` was wrong: Crossref says CC BY, but the article says CC BY-NC-ND. It is now `cite-only`, and out of the paper lists and work packages.
-- 104 records now rest on the licence in the article itself. It was read in PubMed Central and matched each time.
+Nemwer will have no adverts and no paid plans, only voluntary donations through Ko-fi and PayPal. 107 records are NonCommercial and stay usable only while a donation unlocks nothing, every lesson is free for everyone, and the donation button sits outside the lessons. The reasons are in [`sources/README.md`](../sources/README.md#four-kinds-of-source). Ask the owners again before that ever changes.
 
 ## What is unfinished
 
-### The licence check of the papers
+### The licence check of papers and books
 
-The catalogue began with 388 records that rest only on what the publisher registered, mostly at Crossref (`checked_how: publisher-deposit`). 105 could be compared with the article itself: 104 matched and one was wrong. These 283 are left:
+The licence of 636 sources that lessons may adapt rests only on what the publisher registered, mostly at Crossref (`checked_how: publisher-deposit`). 114 others were compared with the article itself: 113 matched and one was wrong. **197 of the 636 are already named in a merged map, so begin with those.** This is what is left:
 
 | How many | What | Where to read the licence |
 | --- | --- | --- |
-| 14 | PubMed Central only has the authors' manuscript, under terms for text mining: `aroca-crevillen-neutrophils-physiology-pathology`, `bowman-alphafold-protein-folding`, `evrony-single-cell-dna-sequencing`, `haidar-pharmacogenomics-preemptive-testing`, `hemenway-plant-epigenetics`, `jaeschke-acetaminophen-hepatotoxicity`, `kelly-phosphodiesterases`, `kim-mutational-signatures`, `kubar-qm-mm-biomolecular-machines`, `liu-chromatin-organization`, `marand-cis-regulatory-elements-plants`, `paggi-molecular-docking`, `tan-genomic-analysis-admixed-populations`, `watanabe-synaptic-vesicle-recycling` | the publisher's page |
+| 17 | PubMed Central only has the authors' manuscript, under terms for text mining: `aroca-crevillen-neutrophils-physiology-pathology`, `bowman-alphafold-protein-folding`, `debray-ecology-evolution-social-microbiome`, `evrony-single-cell-dna-sequencing`, `haidar-pharmacogenomics-preemptive-testing`, `hemenway-plant-epigenetics`, `jaeschke-acetaminophen-hepatotoxicity`, `kelly-phosphodiesterases`, `kim-mutational-signatures`, `kubar-qm-mm-biomolecular-machines`, `liu-chromatin-organization`, `marand-cis-regulatory-elements-plants`, `paggi-molecular-docking`, `park-sporulate-not-sporulate`, `souque-antibiotic-resistance-scales`, `tan-genomic-analysis-admixed-populations`, `watanabe-synaptic-vesicle-recycling` | the publisher's page |
 | 2 | PubMed Central gave no licence: `lyumkis-cryo-em-single-particle` (PMC6442032), `nolan-brassinosteroids` (PMC7008487) | the article's page |
-| 267 | Not compared yet. 107 of them were searched for in PubMed Central and aren't there. The rest are mostly physics, mathematics, engineering, earth science and books | the publisher's page, or arXiv |
+| 57 | Explainers from *Frontiers for Young Minds*, a journal that is CC BY as a whole | the article's page, a quick look |
+| 109 | Papers of the six new subjects that aren't in PubMed Central. Two thirds of them are from Annual Reviews | the publisher's page |
+| 451 | Not compared yet: 401 sources of the first 21 subjects, and 50 books of the new ones | the publisher's page, PubMed Central, or arXiv |
 
-When you have read a licence, set `licence_page`, `checked_on` and `checked_how: "own-site"`. The script `lic.py` in pull request [17](https://github.com/onyxtide/nemwer/pull/17) (`handoff/cell-biology/`) shows what Crossref, Europe PMC and the article say about a record. In the open pull requests, another 573 of the 896 new records are `publisher-deposit`.
+When you have read a licence, set `licence_page`, `checked_on` and `checked_how: "own-site"`. The script [`lic.py`](cell-biology/lic.py) shows what Crossref, Europe PMC and the article say about a record. In the open pull requests, another 390 of the 687 new records are `publisher-deposit`.
 
-### Three clashes between open pull requests
+### Five clashes with open pull requests
 
-Put together on 23 December 2026, 21:05 UTC, the records of all open pull requests passed the check except for these. Nobody has changed them yet, because they belong to the subjects.
+On 26 December 2026 the records of all 14 open pull requests were compared with the catalogue and with each other. These five don't fit. Nobody has changed them yet, because they belong to the subjects.
 
-| Clash | Pull requests | What to do |
+| Clash | Pull request | What to do |
 | --- | --- | --- |
-| Both add `ahn-horst-whole-cell-model.yaml`, with different `subjects` and `notes` | [16](https://github.com/onyxtide/nemwer/pull/16) bioinformatics, [17](https://github.com/onyxtide/nemwer/pull/17) cell biology | Keep one file and name both subjects in it |
-| One paper, two ids: `kvon-snake-limb-enhancer` and `kvon-progressive-loss-function-limb` | [16](https://github.com/onyxtide/nemwer/pull/16) bioinformatics, [11](https://github.com/onyxtide/nemwer/pull/11) biology | Keep one id, and use it in both maps |
+| `casalbuoni-florentine-physics` is in `main` with other notes | [8](https://github.com/onyxtide/nemwer/pull/8) physics | Keep the file from `main`, and add `physics` to its `subjects` |
+| `bradlyn-berry-phases-topology` is in `main` with other notes | [9](https://github.com/onyxtide/nemwer/pull/9) mathematics | Keep the file from `main`, and add `mathematics` |
+| `ahn-horst-whole-cell-model` is in `main` with other notes | [16](https://github.com/onyxtide/nemwer/pull/16) bioinformatics | Keep the file from `main`, and add `biophysics` |
+| One paper, two ids: `kvon-snake-limb-enhancer`, and `kvon-progressive-loss-function-limb` in `main` | [16](https://github.com/onyxtide/nemwer/pull/16) bioinformatics | Use the id from `main` in the map, leave the other file out, and add `bioinformatics` and `genetics` |
 | One paper, two ids: `lohmann-magnetic-maps-animal-navigation` and `lohmann-magnetic-maps` | [9](https://github.com/onyxtide/nemwer/pull/9) mathematics, [21](https://github.com/onyxtide/nemwer/pull/21) marine biology | Keep one id, and use it in both maps |
 
-Settle them before the second pull request of each pair is merged, because an id in `main` never changes. Biochemistry ([18](https://github.com/onyxtide/nemwer/pull/18)) still has 82 records to write, and botany ([15](https://github.com/onyxtide/nemwer/pull/15)) and astrophysics ([19](https://github.com/onyxtide/nemwer/pull/19)) have some too.
+Settle the last one before the second of the two pull requests is merged, because an id in `main` never changes.
+
+### Records that nobody has written yet
+
+- **Biochemistry** ([18](https://github.com/onyxtide/nemwer/pull/18)): all 82 in `handoff/biochemistry-sources.csv` of that branch.
+- **Botany** ([15](https://github.com/onyxtide/nemwer/pull/15)): 129 of the 130 in `handoff/botany/sources-to-record.csv`, and ten web pages and books. `bogdziewicz-mast-seeding` is there already.
+- **Astrophysics** ([19](https://github.com/onyxtide/nemwer/pull/19)): about 80 papers, and nearly all sources of the animal stories.
 
 ### Gaps
 
-The column "Thin on" in the [table of subjects](../sources/README.md#subjects) names what each subject lacks. The widest gaps: a biochemistry textbook that isn't NonCommercial, a general biophysics textbook, invertebrates, topology and measure theory, a textbook on how drugs work, and introductory astronomy without OpenStax text.
+The column "Thin on" in the [table of subjects](../sources/README.md#subjects) names what each subject lacks. The widest gaps:
+
+- **First 21 subjects:** a biochemistry textbook that isn't NonCommercial, a general biophysics textbook, invertebrates, topology and measure theory, a textbook on how drugs work, and introductory astronomy without OpenStax text.
+- **Six new subjects:** a full university textbook of ecology, minerals and weather at university level, compilers and computer graphics, the older kind of AI (search, logic and planning), walking robots, and fungi and protists for beginners.
 
 ## How to update the catalogue
 
@@ -99,7 +132,7 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 ## Traps
 
 - **Labels can be wrong.** Crossref, OpenAlex, LibreTexts and the Open Textbook Library have all been wrong at least once. The strictest label counts. Examples are in [`sources/README.md`](../sources/README.md#labels-that-are-wrong).
-- **New editions get stricter:** OpenStax, PhET (from 29 March 2026), Annual Reviews (2026 volumes) and Illustrative Mathematics v.360.
+- **New editions get stricter:** OpenStax, PhET (from 29 March 2026), Illustrative Mathematics v.360, and Annual Reviews, which announced CC BY-NC-ND for its volumes of 2026. Some of its articles of 2026 still show CC BY, so look at the article itself.
 - **CK-12 forbids all AI use,** also for its pages inside LibreTexts books.
 - **Pictures often have their own licence.** Look at each caption.
 - **PubMed Central** is quickest to read from its open storage: `https://pmc-oa-opendata.s3.amazonaws.com/PMC<number>.1/PMC<number>.1.json` has the licence as `license_code`. "TDM" means text mining only, so that copy isn't open.
@@ -107,9 +140,10 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 
 ## Next steps, in order
 
-1. Settle the three clashes above, then merge the subjects' pull requests as they become ready. After that, run `python3 sources/build.py` once.
-2. Find a person who can check biochemistry lessons for accuracy, before the first one from *Fundamentals of Biochemistry* (or Flatt's earlier book) is published.
-3. Read the licences of the 14 manuscripts and the 2 unclear papers at their publishers. Then do the rest subject by subject, always before a lesson adapts the paper.
-4. When OpenStax answers, update its 41 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
-5. Ask the authors of *Principles of Heliophysics*.
-6. An idea for the tools: let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.
+1. **Start the maps of the new subjects** from their pages in `sources/subjects/`.
+2. **Read the licences** of the sources that merged maps already name, always before a lesson adapts one. Then do the rest, subject by subject.
+3. **When a subject's pull request is ready,** settle its clash above, merge it, and run `python3 sources/build.py` once.
+4. **Find a person who can check biochemistry lessons for accuracy**, before the first one from *Fundamentals of Biochemistry* is published.
+5. **When OpenStax answers,** update its 42 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
+6. **Ask the authors of *Principles of Heliophysics*.**
+7. **An idea for the tools:** let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.

@@ -5,7 +5,7 @@ The physics of living things: membranes, proteins and molecular machines, forces
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 12 | 5 | 0 | 4 | 497 |
+| 12 | 5 | 0 | 4 | 506 |
 
 **Taught in other subjects:** reactions and metabolism ([Biochemistry](biochemistry.md)); cells as a whole ([Cell biology](cell-biology.md)); general physics ([Physics](physics.md)); medical imaging in practice ([Medicine](medicine.md)); circuits of nerve cells ([Neuroscience](neuroscience.md)).
 
@@ -116,6 +116,7 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 | [Structure and Mechanism of Human ABC Transporters](https://doi.org/10.1146/annurev-biophys-111622-091232)<br>Amer Alam and Kaspar P. Locher, 2023, *Annual Review of Biophysics*<br>[`alam-human-abc-transporters`](../records/alam-human-abc-transporters.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-biophys-111622-091232) |  |
 | [AlphaFold and Protein Folding: Not Dead Yet! The Frontier Is Conformational Ensembles](https://doi.org/10.1146/annurev-biodatasci-102423-011435)<br>Gregory R. Bowman, 2024, *Annual Review of Biomedical Data Science*<br>[`bowman-alphafold-protein-folding`](../records/bowman-alphafold-protein-folding.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-biodatasci-102423-011435) |  |
 | [Bottom-up reconstitution of model membrane systems: a mini-review](https://doi.org/10.1042/bst20250291)<br>Hemraj Meena and others, 2026, *Biochemical Society Transactions*<br>[`meena-bottom-up-membrane-systems`](../records/meena-bottom-up-membrane-systems.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1042/bst20250291) | How membranes and proteins are put together from purified parts, and what this adds to building a cell from scratch. |
+| [Catch Bonds in Immunology](https://doi.org/10.1146/annurev-immunol-082423-035904)<br>Hyun-Kyu Choi and Cheng Zhu, 2025, *Annual Review of Immunology*<br>[`choi-catch-bonds-immunology`](../records/choi-catch-bonds-immunology.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-immunol-082423-035904) | Bonds that hold tighter when pulled. |
 | [Cryo-electron tomography: en route to the molecular anatomy of organisms and tissues](https://doi.org/10.1042/bst20240173)<br>Oda Helene Schiøtz and others, 2024, *Biochemical Society Transactions*<br>[`schiotz-cryo-electron-tomography`](../records/schiotz-cryo-electron-tomography.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1042/bst20240173) | How frozen cells and tissues are thinned and pictured from many angles, to see molecules in their place. |
 | [Enhanced Sampling Methods for Molecular Dynamics Simulations](https://doi.org/10.33011/livecoms.4.1.1583)<br>Jérôme Hénin and others, 2022, *Living Journal of Computational Molecular Science*<br>[`henin-enhanced-sampling-molecular-dynamics`](../records/henin-enhanced-sampling-molecular-dynamics.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.33011/livecoms.4.1.1583) |  |
 | [Eukaryotic cell size regulation and its implications for cellular function and dysfunction](https://doi.org/10.1152/physrev.00046.2023)<br>Yagya Chadha, Arohi Khurana and Kurt M. Schmoller, 2024, *Physiological Reviews*<br>[`chadha-cell-size`](../records/chadha-cell-size.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC11495193/) | How cells reach and keep their size, with the rival rules for it, and what size does to a cell. |
@@ -134,6 +135,6 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/biophysics.csv`](../papers/biophysics.csv) lists 497 papers, all with a confirmed open licence. 8 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/biophysics.csv`](../papers/biophysics.csv) lists 506 papers, all with a confirmed open licence. 8 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Molecular Biology (145), Biophysics (130), Structural Biology (69), Cell Biology (28), Physical and Theoretical Chemistry (16), Atomic and Molecular Physics, and Optics (16), Cardiology and Cardiovascular Medicine (14), Cellular and Molecular Neuroscience (8), Drug Discovery (7), Biomedical Engineering (6), Genetics (4), Cancer Research (3).
+Largest branches: Molecular Biology (150), Biophysics (130), Structural Biology (69), Cell Biology (31), Physical and Theoretical Chemistry (16), Atomic and Molecular Physics, and Optics (16), Cardiology and Cardiovascular Medicine (14), Cellular and Molecular Neuroscience (8), Drug Discovery (7), Biomedical Engineering (6), Genetics (4), Cancer Research (3).
