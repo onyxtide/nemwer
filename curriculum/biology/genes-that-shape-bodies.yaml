@@ -25,14 +25,14 @@ concepts:
 
   - id: modularity
     title: Modularity
-    summary: Bodies are built from semi-separate parts. Many can change on their own, so legs can vanish while the backbone stays.
+    summary: Bodies are built from semi-separate parts. Many of them can change while most of the others stay as they are.
     level: advanced
     needs: [genetic-toolkit]
     sources: [newton-ontogenetic-origins-cranial-convergence]
 
   - id: regulatory-evolution
     title: Evolution of gene switches
-    summary: Many new shapes come from switches that turn genes on, off, up or down. The protein-making part of the gene stays put.
+    summary: Many new shapes come from changes in switches that turn genes on, off, up or down. The gene's protein-making part can stay the same.
     level: advanced
     needs: [genetic-toolkit, genetics/gene-regulation]
     related: [genetics/enhancer]
@@ -42,12 +42,12 @@ concepts:
     title: Loss of parts
     summary: Parts that go unused often fade through mutation, drift or selection. Think of cave eyes, snake legs and island wings.
     level: advanced
-    needs: [regulatory-evolution, adaptation]
+    needs: [regulatory-evolution, adaptation, genetics/genetic-drift]
     sources: [kvon-progressive-loss-function-limb]
 
   - id: heterochrony
     title: Heterochrony
-    summary: A shift in timing or speed while growing can reshape a body. The axolotl breeds while still looking like a larva.
+    summary: When development evolves a new timing or speed, the body can change shape. The axolotl, for one, breeds while still looking like a larva.
     level: advanced
     needs: [allometric-growth, regulatory-evolution]
     sources: [newton-ontogenetic-origins-cranial-convergence]
@@ -59,6 +59,18 @@ concepts:
     needs: [variation, growth-from-one-cell]
     sources: [feiner-plasticity-evolutionary-convergence-locomotor]
 
+  - id: small-useful-steps
+    title: Small useful steps
+    summary: Even an eye can arise in small steps that each help. First telling light from dark, then its direction, and a sharp picture last.
+    level: advanced
+    needs: [adaptation]
+
+  - id: exaptation
+    title: Old parts, new jobs
+    summary: Evolution often gives an old part a new job. Some dinosaurs had feathers long before there were birds to fly with them.
+    level: advanced
+    needs: [adaptation, small-useful-steps]
+
 lessons:
   - id: one-kit-for-all
     title: One kit for all
@@ -69,14 +81,20 @@ lessons:
   - id: switches-not-genes
     title: Switches, not genes
     short: Switches, not genes
-    goal: Find out how a change next to a gene can change a body.
+    goal: Find out how a change outside a gene can change a body.
     teaches: [regulatory-evolution, loss-of-parts]
 
   - id: a-matter-of-timing
     title: A matter of timing
     short: A matter of timing
-    goal: See how a change of timing or of surroundings can turn the same genes into another body.
+    goal: Tell a body that evolved a new timing from one that its surroundings shaped.
     teaches: [heterochrony, phenotypic-plasticity]
+
+  - id: half-an-eye
+    title: What use is half an eye?
+    short: What use is half an eye?
+    goal: Trace how something as complex as an eye or a wing can arise without a plan.
+    teaches: [small-useful-steps, exaptation]
 
 checkpoint:
   id: genes-that-shape-bodies-checkpoint

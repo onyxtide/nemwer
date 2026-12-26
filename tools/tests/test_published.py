@@ -73,6 +73,24 @@ def test_a_concept_can_move_to_another_unit(published):
     assert gone(published) == []
 
 
+def test_a_unit_can_move_to_another_subject(published):
+    published.save()
+    for concept in published.unit["concepts"]:
+        concept["aliases"] = [f"physics/{concept['id']}"]
+    (published.root / "curriculum" / "physics" / "falling.yaml").unlink()
+    write_yaml(published.root / "curriculum" / "biology" / "falling.yaml", published.unit)
+    write_yaml(published.root / "curriculum" / "biology" / "map.yaml", {"format": "map/1", "subject": "biology", "complete": False, "units": ["falling"]})
+    assert check_published(Repo(published.root), shared(published.root)) == []
+
+
+def test_a_concept_of_the_same_name_elsewhere_does_not_take_its_place(published):
+    published.save()
+    (published.root / "curriculum" / "physics" / "falling.yaml").unlink()
+    write_yaml(published.root / "curriculum" / "biology" / "falling.yaml", published.unit)
+    write_yaml(published.root / "curriculum" / "biology" / "map.yaml", {"format": "map/1", "subject": "biology", "complete": False, "units": ["falling"]})
+    assert len(check_published(Repo(published.root), shared(published.root))) == 2
+
+
 def test_a_unit_that_was_taken_away_with_its_concepts(published):
     published.save()
     (published.root / "curriculum" / "physics" / "falling.yaml").unlink()

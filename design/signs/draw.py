@@ -217,6 +217,14 @@ def galaxy_arm(side):
     return out
 
 
+def round_leaf(start) -> str:
+    """a leaf on its stalk that bends round the middle of the sign and away from it"""
+    k = np.linspace(0, 1, 60)
+    t, r = np.radians(start + 116 * k), 18 + 11.5 * k
+    blade = 11 * np.sin(np.pi * np.clip((k - 0.2) / 0.8, 0, 1)) ** 0.8
+    return stroke(np.c_[32 + r * np.cos(t), 33 + r * np.sin(t)], *np.where(k < 0.5, np.maximum(blade, 3.2), blade), smooth=False)
+
+
 def cell_wall() -> str:
     r = lambda t, size: size + 1.6 * math.sin(3 * t + 0.4)
     wall = [
@@ -361,6 +369,53 @@ SIGNS = {
         stroke([(39.6, 36), (43.6, 47), (49.4, 59)], 2.4, 4.4, 6.4),
         stroke([(16.6, 38), (9.6, 45.4), (2.6, 51)], 2.2, 3.8, 5),
         stroke([(47.4, 38), (54.4, 45.4), (61.4, 51)], 2.2, 3.8, 5),
+    ),
+    # a NAND gate, from which every other gate can be built; the disc is the ring at its way out
+    "computer-science": (
+        (54, 32, 7),
+        outline("M18 12H26A20 20 0 0 1 26 52H18Z", 5),
+        stroke([(2.5, 23), (17, 23)], 1.6, 4.6),
+        stroke([(2.5, 41), (17, 41)], 1.6, 4.6),
+    ),
+    # three things go in, two are made of them, and one comes out
+    "ai-and-machine-learning": (
+        (53.4, 32, 8),
+        *[stroke([a, b], 2.4, 2.4) for a in ((8, 10), (8, 32), (8, 54)) for b in ((30, 20), (30, 44))],
+        *[stroke([a, b], 2.8, 2.8) for a, b in (((30, 20), (45.4, 28)), ((30, 44), (45.4, 36)))],
+        *[f'<circle cx="{x}" cy="{y}" r="4.6"/>' for x, y in ((8, 10), (8, 32), (8, 54), (30, 20), (30, 44))],
+    ),
+    # the Earth, cut open down to its core
+    "earth-science": (
+        (32, 32, 7.6),
+        arc(32, 32, 27.4, 27.4, 0, 270, 4.8, 4.8),
+        arc(32, 32, 17.4, 17.4, 0, 270, 4, 4),
+        stroke([(43, 32), (59.4, 32)], 4, 4.8),
+        stroke([(32, 21), (32, 4.6)], 4, 4.8),
+    ),
+    # three leaves that follow each other round: what dies feeds what grows
+    "ecology": (
+        (32, 33, 7.4),
+        *[round_leaf(turn) for turn in (-100, 20, 140)],
+    ),
+    # a virus that lands on bacteria
+    "microbiology-and-immunology": (
+        (32, 18.4, 6.6),
+        hexagon(32, 18.4, 15.6, 4.4, 3),
+        stroke([(32, 36), (32, 49)], 6, 6),
+        *[
+            stroke([(32 + side * a, y), (32 + side * b, z)], *widths)
+            for side in (-1, 1)
+            for a, y, b, z, *widths in ((2, 49, 15.4, 40.4, 4, 3.8), (15.4, 40.4, 25, 60.4, 3.8, 1), (1, 50, 8.6, 60.4, 4, 1))
+        ],
+    ),
+    # an arm that has picked something up
+    "robotics": (
+        (48.6, 42, 7),
+        stroke([(5, 58.6), (31, 58.6)], 5, 5),
+        stroke([(18, 56), (10.6, 29)], 7, 5),
+        stroke([(10.6, 29), (29.6, 9)], 5, 5),
+        stroke([(29.6, 9), (46.6, 20)], 5, 4.4),
+        arc(48.6, 38, 11.6, 14, 156, 384, 1.2, 4.6, 5, 4.6, 1.2),
     ),
 }
 

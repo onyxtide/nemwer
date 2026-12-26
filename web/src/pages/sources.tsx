@@ -93,7 +93,7 @@ export default function SourcesPage({ data: { works } }: { data: Data }) {
           <section class="line info-section">
             <h2 class="title">The full catalogue</h2>
             <p>
-              More than 700 checked books, courses and papers across all 21 subjects are catalogued in our public repository as new lessons are written.
+              More than 700 checked books, courses and papers across all our subjects are catalogued in our public repository as new lessons are written.
             </p>
             <p>
               <a class="link" href={`${REPOSITORY}/tree/main/sources`} target="_blank" rel="noopener">

@@ -34,11 +34,11 @@ Pharmacology has made none of its own.
 | Work package | Already taught by |
 | --- | --- |
 | 1 How drugs act | `cell-biology/signal-receptor`, `cell-biology/g-protein-coupled-receptor`, `cell-biology/second-messenger`, `cell-biology/receptor-tyrosine-kinase`, `cell-biology/nuclear-receptor`, `biochemistry/reversible-binding`, `biochemistry/saturation-curve`, `biochemistry/competitive-inhibition`, `biochemistry/other-reversible-inhibition`, `biochemistry/irreversible-inhibition`, `biochemistry/allosteric-enzyme`, `biophysics/ion-channels`, `neuroscience/neurotransmitter-receptor`, `chemistry/chirality` |
-| 2 What the body does to a drug | `cell-biology/membrane-permeability`, `cell-biology/smooth-er`, `biochemistry/cytochrome-p450`, `biochemistry/abc-transporters`, `chemistry/octanol-water-partition`, `chemistry/ph-scale`, `neuroscience/blood-brain-barrier`, `biology/microbiome`, `mathematics/doubling-time` (it covers half-life), `mathematics/differential-equation` |
-| 3 The main classes of drugs | `biochemistry/antibiotics-on-the-ribosome`, `biology/antibiotic-resistance`, `neuroscience/pain-modulation`, `neuroscience/dopamine-system`, `neuroscience/neuromodulation` |
+| 2 What the body does to a drug | `cell-biology/membrane-permeability`, `cell-biology/smooth-er`, `biochemistry/cytochrome-p450`, `biochemistry/abc-transporters`, `chemistry/octanol-water-partition`, `chemistry/ph-scale`, `neuroscience/blood-brain-barrier`, `microbiology-and-immunology/microbiome`, `mathematics/doubling-time` (it covers half-life), `mathematics/differential-equation` |
+| 3 The main classes of drugs | `biochemistry/antibiotics-on-the-ribosome`, `microbiology-and-immunology/antibiotic-resistance`, `neuroscience/pain-modulation`, `neuroscience/dopamine-system`, `neuroscience/neuromodulation` |
 | 4 Genes and drugs | `genetics/genetic-variant`, `genetics/genome-wide-association`, `genetics/genetic-testing` |
 | 5 Finding new medicines | `chemistry/natural-product`, `chemistry/polymorphism`, `biochemistry/transition-state-analogues`, `cell-biology/perturbation-screen`, `mathematics/randomised-experiments`, `mathematics/statistical-power`, `mathematics/survival-analysis`, `mathematics/meta-analysis` |
-| 6 Poisons, venoms and expectations | `biochemistry/alkaloids`, `biology/biomagnification`, `chemistry/persistence`, `mathematics/logarithmic-scales` |
+| 6 Poisons, venoms and expectations | `biochemistry/alkaloids`, `ecology/biomagnification`, `chemistry/persistence`, `mathematics/logarithmic-scales` |
 
 **Animals.** Pharmacology has chosen none. The table of first animals in [design/figures.md](../design/figures.md) suggests the **cone snail**, because its venom led to a medicine for severe pain, and names a source. No other subject uses it. The poison frog, the king cobra, the monocled cobra, the Gila monster, the cottonmouth and the viper are taken. Compare with [animals.md](animals.md) before you choose.
 

@@ -75,7 +75,7 @@ The states differ in shape and not only in colour. Next to a sun, or in its labe
 
 ## Signs
 
-<img src="screens/boards/signs.webp" alt="The signs of all 21 subjects, before and after somebody has started" width="800">
+<img src="screens/boards/signs.webp" alt="The signs of the first 21 subjects, before and after somebody has started" width="800">
 
 Every subject has a sign cut from the shapes of the logo: strokes that get thinner, leaves, and exactly one disc. The disc is hollow before somebody starts the subject and gold afterwards.
 

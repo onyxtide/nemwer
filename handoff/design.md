@@ -13,7 +13,7 @@ The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 | Where | What |
 | --- | --- |
 | `design/tokens/` | Colours, type and shapes for the website (`nemwer.css`) and the app (`nemwer.json`), with a check |
-| `design/signs/`, `design/icons/` | Signs of the 21 subjects, icons for buttons and the menu, the six states of a sun |
+| `design/signs/`, `design/icons/` | Signs of the 27 subjects, icons for buttons and the menu, the six states of a sun |
 | `design/screens/pages/` | All 84 pages: 45 screens, 33 of them in the light look too, and 6 boards |
 | `design/screens/` | The same as pictures, for a quick look and for the guides |
 | `design/source/screens/` | The scripts that write these pages |

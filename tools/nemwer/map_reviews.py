@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 from . import schema
+from .checks.maps import aliases, concepts, full
 from .problems import ERROR, TODO, Problem
 from .repo import File, Repo, closest
 from .reviews import BLOCKED, COPY, LINKS, RecordError, form, given_parts, make, refuse_unread, save_review, seal, source_lines, work, written
@@ -74,7 +75,10 @@ def _check(repo: Repo, subject: str) -> Iterator[Problem]:
 
 _WHO = """\
 You are the test reader of this map. Somebody else wrote it, and a whole course will be built on it. Read it as a \
-teacher of {subject} who has the standard textbooks at hand. For each unit, ask:
+teacher of {subject} who has the standard textbooks at hand."""
+
+_ASK = """\
+For each unit, ask:
 
 - Is every summary true, and still true for somebody who knows more? Look a summary up when you have a doubt, and name \
 the source in your note. The lessons cite their own.
@@ -97,7 +101,12 @@ _ELSEWHERE = "Needs such as `{need}` belong to another subject. You see only the
 _WHOLE = """\
 The author says that this map is complete, from the basics to what specialists argue about. Open the table of contents \
 of two standard textbooks of {subject}, one for beginners and one for later years, and compare them with the list of \
-units at the top and below. Is something important missing? Is something in the wrong place? Name the books in your note."""
+units on this sheet. Is something important missing? Is something in the wrong place? Name the books in your note."""
+
+_NEIGHBOURS = """\
+Nemwer has other subjects too, and each idea is taught in one of them only. What belongs to one of these is no gap here, \
+even when textbooks of {subject} have a chapter on it. It is a `fix` only when an idea of this map can't be followed \
+without it, and nothing here links to it:"""
 
 _HOW = f"""\
 {COPY} Write `ok` or `fix` behind each `verdict:`, and under `note: >-` what you checked and what you found, like this:
@@ -126,7 +135,10 @@ def map_sheet(repo: Repo, subject: str, everything: bool = False) -> str:
     if not wanted:
         return f"Nothing is left to do on the map of {subject}.\n"
     title = repo.subjects[subject].title if subject in repo.subjects else subject
-    page = [f"# The map of {title}", _WHO.format(subject=title.lower()), LINKS, BLOCKED]
+    page = [f"# The map of {title}", _WHO.format(subject=title.lower())]
+    if wanted != [WHOLE]:
+        page.append(_ASK.format(subject=title.lower()))
+    page += [LINKS, BLOCKED] if wanted != [WHOLE] else [BLOCKED]
     if not _is_complete(repo, subject):
         page.append(_GROWS)
     needs = [need for _, unit in repo.unit_models(subject) if unit.id in wanted for concept in unit.concepts for need in concept.needs]
@@ -140,9 +152,27 @@ def map_sheet(repo: Repo, subject: str, everything: bool = False) -> str:
         if unit.id in wanted:
             page += [f"## {unit.id}: {unit.title}", *_shown(repo, unit)]
     if WHOLE in wanted:
-        page += [f"## {WHOLE}: the list as a whole", _WHOLE.format(subject=title.lower())]
+        page += [f"## {WHOLE}: the list as a whole", _WHOLE.format(subject=title.lower()), *_neighbours(repo, subject, title)]
     blank = form({"sheet": "map", "subject": subject, "seals": {part: now[part] for part in wanted}}, "units", wanted)
     return "\n\n".join([*page, "## Your answers", _HOW, f"```yaml\n{blank}```\n"])
+
+
+def _neighbours(repo: Repo, subject: str, title: str) -> list[str]:
+    """What the other subjects teach, and which of their ideas this map already links to."""
+    renamed = aliases(concepts(repo))
+    links: dict[str, dict[str, None]] = {}
+    for _, unit in repo.unit_models(subject):
+        for concept in unit.concepts:
+            for link in (*concept.needs, *concept.related):
+                name = full(link, subject)
+                home, _, idea = renamed.get(name, name).partition("/")
+                links.setdefault(home, {})[idea] = None
+    lines = []
+    for other in repo.subjects.values():
+        if other.id != subject:
+            ideas = ", ".join(f"`{idea}`" for idea in links.get(other.id, ()))
+            lines.append(f"- {other.title}: {other.line}" + (f" This map links to {ideas}." if ideas else ""))
+    return [_NEIGHBOURS.format(subject=title.lower()), "\n".join(lines)] if lines else []
 
 
 def _shown(repo: Repo, unit: schema.Unit) -> list[str]:
