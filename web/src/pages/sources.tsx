@@ -93,7 +93,7 @@ export default function SourcesPage({ data: { works } }: { data: Data }) {
           <section class="line info-section">
             <h2 class="title">The full catalogue</h2>
             <p>
-              Before a lesson is written, its books, courses and papers are checked and listed in our public repository. More than 1,000 are there already, and the newest subjects are still being added.
+              Before a lesson is written, its books, courses and papers are checked and listed in our public repository. More than 1,500 are there already, for all 27 subjects.
             </p>
             <p>
               <a class="link" href={`${REPOSITORY}/tree/main/sources`} target="_blank" rel="noopener">

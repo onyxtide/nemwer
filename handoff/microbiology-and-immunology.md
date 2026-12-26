@@ -18,7 +18,7 @@ Bacteria, archaea, viruses, fungi and protists in themselves, how microbes live 
 
 ## What to watch
 
-- The leafcutter ant's story and `fungus-farming` rest on `leal-dutra-genomic-signatures-domestication`, which is CC BY-NC 4.0. A lesson can cite the facts in its own words. If it adapts the text or a picture, it becomes CC BY-NC-SA and can't use any CC BY-SA source.
+- The leafcutter ant's story rests on `leal-dutra-genomic-signatures-domestication`, which is CC BY-NC 4.0, as the article itself says. A lesson can cite its facts in its own words. If it adapts the text or a picture, it becomes CC BY-NC-SA and can't use any CC BY-SA source. For the lesson about `fungus-farming`, build on the two open papers instead: `batey-fungus-growing-ants-pathogens` (how the ants feed, weed and protect their garden) and `branstetter-dry-habitats-agriculture-ants` (when and where they began to farm).
 - Don't let that lesson say that ants were the first farmers. Their paper calls them the earliest known ones, but another calls some ambrosia beetles the oldest known group of farming insects (Vanderpool and others 2018, https://doi.org/10.1111/mec.14394, abstract). Beetles and termites that farm fungi need a source in the catalogue before the lesson names them.
 - Nothing about how to make a germ spread more easily, cause worse disease or resist treatment, and no instructions for growing germs, even when a source has them.
 - No medical advice. Explain why vaccination works, not who should be vaccinated or when.
@@ -26,7 +26,7 @@ Bacteria, archaea, viruses, fungi and protists in themselves, how microbes live 
 
 ## Next steps, in order
 
-1. **Wait for the sources.** Mario wants strong sources first, catalogued and with their licences checked, before any lesson is made. They will be in `sources/subjects/microbiology-and-immunology.md`. If that page isn't there yet, the work hasn't reached this point.
+1. **Start from the sources.** They were catalogued on 26 December 2026, each with its licence. [The subject's page](../sources/subjects/microbiology-and-immunology.md) names books and courses to begin with, work packages, the gaps, and what to watch out for. Read a paper itself, and its licence, before you build on it.
 2. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
 3. **Finish the map.** `map.yaml` says `complete: false`. List what is missing at all four levels, compare it with the contents of two or three of the best books in the catalogue, and search with `uv run nemwer find` before you add an idea.
 4. Put new units where they belong in the order. The ones that are there can move up and down, but the ids of units, concepts and lessons never change, because they were merged.

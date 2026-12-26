@@ -8,25 +8,19 @@ How maps and lessons are made is in [docs/subject-guide.md](../docs/subject-guid
 
 ## What is missing
 
-**15 concepts name no source yet.** Each needs one from the catalogue before its lesson is written. `uv run nemwer check biology` lists them too.
+**10 concepts name no source yet.** Each needs one from the catalogue before its lesson is written. `uv run nemwer check biology` lists them too.
 
 | Unit | Concepts without a source |
 | --- | --- |
 | `how-biologists-know` | `scientific-theory` |
 | `our-own-branch` | `origin-of-our-species`, `ancient-mixing` |
-| `rules-of-size` | `allometric-growth`, `scaling-from-networks`, `metabolic-theory-of-ecology` |
-| `arms-races` | `geographic-mosaic`, `cost-of-sex` |
-| `genes-that-shape-bodies` | `small-useful-steps`, `exaptation` |
+| `rules-of-size` | `allometric-growth`, `scaling-from-networks` |
+| `arms-races` | `geographic-mosaic` |
 | `what-selection-acts-on` | `major-transitions` |
 | `would-it-happen-again` | `historical-contingency`, `fitness-landscape` |
 | `limits-of-trees` | `long-branch-attraction` |
-| `on-the-border-of-life` | `giant-virus` |
 
-Three of them are new since 26 December, because a reader of the whole map missed how new and complex parts arise. These papers were opened to write them. They aren't in the catalogue yet, and their licences still have to be checked on their own pages:
-
-- `small-useful-steps`: Nilsson 2013, *Eye evolution and its functional basis*, https://doi.org/10.1017/S0952523813000035 (CC BY-NC-SA 3.0, so never in one lesson with a CC BY-SA source). The four steps from telling light from dark to a sharp picture are in the abstract.
-- `exaptation`: Thanukos 2009, *How the Adaptation Got its Start*, https://doi.org/10.1007/s12052-009-0170-z (CC BY 2.0 at Crossref). Dinosaurs with feathers that couldn't fly are under "What is Exaptation?".
-- `cost-of-sex`: Roze 2012, *Disentangling the Benefits of Sex*, https://doi.org/10.1371/journal.pbio.1001321 (CC BY 4.0 at Crossref). The twofold cost of males is in Box 1.
+On 26 December five others got theirs, together with the sources of the new subjects: `cost-of-sex`, `exaptation`, `small-useful-steps`, `giant-virus` and `metabolic-theory-of-ecology`. For `small-useful-steps` the map names a review from 2009 that is CC BY (`nilsson-evolution-eyes-visually-guided`). The one from 2013 by the same author (`nilsson-eye-evolution-functional-basis`) counts four steps in its abstract, but it is NonCommercial, so never use it in one lesson with a CC BY-SA source.
 
 ## Next steps, in order
 
