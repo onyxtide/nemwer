@@ -4,10 +4,10 @@ State on 26 December 2026. This page is for whoever looks after [`sources/`](../
 
 ## In short
 
-- The catalogue covers all 27 subjects: **1,566 records and 10,902 papers**. Every record says where its licence was read and what a lesson may do with the source.
+- The catalogue covers all 27 subjects: **1,586 records and 10,902 papers**. Every record says where its licence was read and what a lesson may do with the source.
 - **The six subjects that were added on 26 December have their sources, so their maps can start.** Read [what to know about them](#the-six-new-subjects) first.
 - **Three owners were asked for permission.** Both co-authors of *Fundamentals of Biochemistry* have agreed. OpenStax replied that the request is under review, and 42 records still wait for it.
-- **The licence of 636 open sources rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
+- **The licence of 639 open sources rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
 - The papers were picked by title, journal and number of citations, and those on the pages of the new subjects by their abstracts too, **not by reading them in full**. So read a paper before you build on it.
 - The subjects' open pull requests add 687 more records. Nearly all of them fit together. [Five don't](#five-clashes-with-open-pull-requests).
 
@@ -33,7 +33,7 @@ Computer science, AI and machine learning, robotics, Earth science, ecology, and
 
 ### Ideas that had no good source
 
-These ideas are on merged maps. Nine had no source, or one that doesn't teach them, and `fungus-farming` had only a NonCommercial one. Each summary was compared with a new source, and the maps name it now. Where the last column says "abstract", nothing else could be read, so read the whole paper before the lesson.
+These ideas are on merged maps. Nineteen had no source, or one that doesn't teach them, and `fungus-farming` had only a NonCommercial one. Each summary was compared with a new source, and the maps name it now. Where the last column says "abstract", nothing else could be read, so read the whole paper before the lesson.
 
 | Idea | Source | Where it says so |
 | --- | --- | --- |
@@ -50,10 +50,37 @@ These ideas are on merged maps. Nine had no source, or one that doesn't teach th
 | `biology/small-useful-steps` | `nilsson-evolution-eyes-visually-guided` (2009, CC BY) | section "Synthesis and outlook" |
 | `biology/giant-virus` | `queiroz-amoebae-very-large-viruses` | abstract |
 | `biology/metabolic-theory-of-ecology` | `oconnor-temperature-metabolism-ecosystems`, `vasseur-organism-size-ecosystem` | abstracts |
+| `biology/scientific-theory` | `nelson-nature-of-science-evolution` | "Instructional example 1", topic 3, and "Instructional example 3", group 2 |
+| | `bergtrom-cell-molecular-biology` | section 1.2 |
+| `biology/origin-of-our-species` | `scerri-subdivided-populations-africa` | first paragraph |
+| | `lopez-human-dispersal-out-of-africa`, for the way out of Africa | the whole review |
+| `biology/ancient-mixing` | `wolf-archaic-hominin-admixture` | introduction, and the section on how much they mixed |
+| `biology/allometric-growth` | `bogin-leg-length-body-proportion` | section 4, where it speaks of Figure 6 |
+| | `klingenberg-size-shape-form-allometry` | section on the Huxley–Jolicoeur school |
+| `biology/scaling-from-networks` | `savage-sizing-up-allometric-scaling` | introduction, "Assumption 5" and discussion |
+| | `harrison-hypometric-metabolic-scaling` | section "Efficient rates of transport through circulatory systems decline" |
+| `biology/geographic-mosaic` | `hanifin-phenotypic-mismatches-arms-race` | introduction, and section "Mismatches at the Phenotypic Interface of Coevolution" |
+| | `thompson-four-central-points-coevolution` (NonCommercial) | pages 10 and 11 |
+| `biology/major-transitions` | `okasha-major-transitions-evolution` | section 2.1 |
+| | `bourke-conflict-major-transitions` | section 1(b) |
+| | `szilagyi-origin-of-chromosomes`, for the chromosomes | introduction and discussion |
+| `biology/historical-contingency` | `quandt-citrate-metabolic-innovation`, `leon-innovation-contingent-adaptive-potential` | introductions |
+| | `card-historical-contingency-antibiotic-resistance` | discussion |
+| `biology/fitness-landscape` | `servajean-population-size-rugged-landscapes` | introduction |
+| | `catalan-adaptive-multiscapes` | section "Background" |
+| `biology/long-branch-attraction` | `philippe-more-sequences-not-enough` | section "Hurdles to Phylogenomics" and Box 2 |
+| | `philippe-heterotachy-long-branch-attraction` | first paragraph of "Background" |
 | `microbiology-and-immunology/fungus-farming` | `batey-fungus-growing-ants-pathogens` | section "Introduction: farmers at war" |
 | | `branstetter-dry-habitats-agriculture-ants` | introduction and discussion |
 
-[Ten ideas of biology](biology.md#what-is-missing) and 17 of genetics still have none. `uv run nemwer check` lists them.
+**Seventeen ideas of genetics still have none.** `uv run nemwer check genetics` lists them.
+
+**Fifteen ideas rest only on works that a lesson may cite but not adapt.** An open review would help each of them:
+
+- **Biology:** `reciprocity`, `family-conflict`, `loss-of-parts`, `genome-reduction`, `life-history-theory`, `antagonistic-pleiotropy` and `disposable-soma`
+- **Cell biology:** `tumour-evolution`, `minimal-cell` and `heat-shock-response`
+- **Ecology:** `alternative-stable-states`, `resilience` and `early-warning-signals`
+- **Quantum computing:** `bqp` and `query-lower-bounds`
 
 **The leafcutter ants.** Their story rests on `leal-dutra-genomic-signatures-domestication`, and the article itself confirms that it is CC BY-NC 4.0. A CC BY-SA lesson can cite it for a fact, but not adapt it. The two open papers in the table tell how the ants farm, and when and where they began.
 
@@ -79,18 +106,19 @@ Look for an answer from OpenStax around 20 January and 22 February 2027, and ask
 
 ### Money
 
-Nemwer will have no adverts and no paid plans, only voluntary donations through Ko-fi and PayPal. 107 records are NonCommercial and stay usable only while a donation unlocks nothing, every lesson is free for everyone, and the donation button sits outside the lessons. The reasons are in [`sources/README.md`](../sources/README.md#four-kinds-of-source). Ask the owners again before that ever changes.
+Nemwer will have no adverts and no paid plans, only voluntary donations through Ko-fi and PayPal. 108 records are NonCommercial and stay usable only while a donation unlocks nothing, every lesson is free for everyone, and the donation button sits outside the lessons. The reasons are in [`sources/README.md`](../sources/README.md#four-kinds-of-source). Ask the owners again before that ever changes.
 
 ## What is unfinished
 
 ### The licence check of papers and books
 
-The licence of 636 sources that lessons may adapt rests only on what the publisher registered, mostly at Crossref (`checked_how: publisher-deposit`). 114 others were compared with the article itself: 113 matched and one was wrong. **204 of the 636 are already named in a merged map, so begin with those.** This is what is left:
+The licence of 639 sources that lessons may adapt rests only on what the publisher registered, mostly at Crossref (`checked_how: publisher-deposit`). 114 others were compared with the article itself: 113 matched and one was wrong. **207 of the 639 are already named in a merged map, so begin with those.** This is what is left:
 
 | How many | What | Where to read the licence |
 | --- | --- | --- |
 | 17 | PubMed Central only has the authors' manuscript, under terms for text mining: `aroca-crevillen-neutrophils-physiology-pathology`, `bowman-alphafold-protein-folding`, `debray-ecology-evolution-social-microbiome`, `evrony-single-cell-dna-sequencing`, `haidar-pharmacogenomics-preemptive-testing`, `hemenway-plant-epigenetics`, `jaeschke-acetaminophen-hepatotoxicity`, `kelly-phosphodiesterases`, `kim-mutational-signatures`, `kubar-qm-mm-biomolecular-machines`, `liu-chromatin-organization`, `marand-cis-regulatory-elements-plants`, `paggi-molecular-docking`, `park-sporulate-not-sporulate`, `souque-antibiotic-resistance-scales`, `tan-genomic-analysis-admixed-populations`, `watanabe-synaptic-vesicle-recycling` | the publisher's page |
 | 2 | PubMed Central gave no licence: `lyumkis-cryo-em-single-particle` (PMC6442032), `nolan-brassinosteroids` (PMC7008487) | the article's page |
+| 3 | Named in PubMed Central's record, but the article's own words couldn't be opened: `card-historical-contingency-antibiotic-resistance`, `catalan-adaptive-multiscapes`, `servajean-population-size-rugged-landscapes` | the publisher's page |
 | 57 | Explainers from *Frontiers for Young Minds*, a journal that is CC BY as a whole | the article's page, a quick look |
 | 109 | Papers of the six new subjects that aren't in PubMed Central. Two thirds of them are from Annual Reviews | the publisher's page |
 | 451 | Not compared yet: 401 sources of the first 21 subjects, and 50 books of the new ones | the publisher's page, PubMed Central, or arXiv |
@@ -142,6 +170,7 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 ## Traps
 
 - **Labels can be wrong.** Crossref, OpenAlex, LibreTexts and the Open Textbook Library have all been wrong at least once. The strictest label counts. Examples are in [`sources/README.md`](../sources/README.md#labels-that-are-wrong).
+- **The web page and the PDF of one article can disagree.** `thompson-four-central-points-coevolution` is CC BY on its web page and NonCommercial in its PDF. `thanukos-adaptation-got-its-start` is from the same journal, and nobody has read its PDF yet. Do that before a lesson adapts it.
 - **New editions get stricter:** OpenStax, PhET (from 29 March 2026), Illustrative Mathematics v.360, and Annual Reviews, which announced CC BY-NC-ND for its volumes of 2026. Some of its articles of 2026 still show CC BY, so look at the article itself.
 - **CK-12 forbids all AI use,** also for its pages inside LibreTexts books.
 - **Pictures often have their own licence.** Look at each caption.

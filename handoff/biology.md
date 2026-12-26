@@ -1,6 +1,6 @@
 # Handoff: biology
 
-State on 26 December 2026. The map is finished, read by independent readers and merged. It has 26 units (6 foundations, 9 core, 6 advanced, 5 expert) with 143 concepts, 81 lessons and 26 checkpoints, and `map.yaml` says `complete: true`. No lesson is written yet, and no 3D animal is made.
+State on 26 December 2026. The map is finished, read by independent readers and merged. It has 26 units (6 foundations, 9 core, 6 advanced, 5 expert) with 143 concepts, 81 lessons and 26 checkpoints, and `map.yaml` says `complete: true`. Every concept names a source. No lesson is written yet, and no 3D animal is made.
 
 On that day Mario moved 19 units out of biology: 11 to [ecology](ecology.md) and 8 to [microbiology and immunology](microbiology-and-immunology.md). Whatever they need is on those two pages.
 
@@ -8,24 +8,30 @@ How maps and lessons are made is in [docs/subject-guide.md](../docs/subject-guid
 
 ## What is missing
 
-**10 concepts name no source yet.** Each needs one from the catalogue before its lesson is written. `uv run nemwer check biology` lists them too.
+**No concept waits for a source any more.** The last fifteen got theirs on 26 December 2026. [This table](sources.md#ideas-that-had-no-good-source) says where each source teaches the idea.
 
-| Unit | Concepts without a source |
+**Seven concepts rest only on papers that a lesson may cite but not adapt.** An open review for them would help. The rest of their units has open sources.
+
+| Unit | Concepts with only `cite-only` sources |
 | --- | --- |
-| `how-biologists-know` | `scientific-theory` |
-| `our-own-branch` | `origin-of-our-species`, `ancient-mixing` |
-| `rules-of-size` | `allometric-growth`, `scaling-from-networks` |
-| `arms-races` | `geographic-mosaic` |
-| `what-selection-acts-on` | `major-transitions` |
-| `would-it-happen-again` | `historical-contingency`, `fitness-landscape` |
-| `limits-of-trees` | `long-branch-attraction` |
+| `cooperation-and-conflict` | `reciprocity`, `family-conflict` |
+| `genes-that-shape-bodies` | `loss-of-parts` |
+| `on-the-border-of-life` | `genome-reduction` |
+| `why-we-age` | `life-history-theory`, `antagonistic-pleiotropy`, `disposable-soma` |
 
-On 26 December five others got theirs, together with the sources of the new subjects: `cost-of-sex`, `exaptation`, `small-useful-steps`, `giant-virus` and `metabolic-theory-of-ecology`. For `small-useful-steps` the map names a review from 2009 that is CC BY (`nilsson-evolution-eyes-visually-guided`). The one from 2013 by the same author (`nilsson-eye-evolution-functional-basis`) counts four steps in its abstract, but it is NonCommercial, so never use it in one lesson with a CC BY-SA source.
+### Where the sources need care
+
+- **`scaling-from-networks`:** both sources weigh the explanation, and neither says that it settles the question. Savage and others find it powerful, but for animals of real size it gives an exponent of 0.81, while the data say about three quarters. Harrison and others find it hard to take as a general theory, because the transport systems of animals differ so much.
+- **`origin-of-our-species`:** take the 300,000 years from `scerri-subdivided-populations-africa`. `lopez-human-dispersal-out-of-africa` is older and gives a younger age, so use it only for the way out of Africa.
+- **`long-branch-attraction`:** the trees in `philippe-more-sequences-not-enough` put the sponges first, and the study in the unit's story puts the comb jellies first. So leave the question open in the lesson.
+- **`major-transitions`:** no single source has all three steps of the summary. Okasha explains the idea, Bourke has the bodies and the colonies, and Szilágyi and others have the chromosomes, in a computer model.
+- **`geographic-mosaic`:** the clearest text, `thompson-four-central-points-coevolution`, is NonCommercial. A CC BY-SA lesson can cite it, but adapts `hanifin-phenotypic-mismatches-arms-race`.
+- **`small-useful-steps`:** the map names a review from 2009 that is CC BY (`nilsson-evolution-eyes-visually-guided`). The one from 2013 by the same author (`nilsson-eye-evolution-functional-basis`) counts four steps in its abstract, but it is NonCommercial, so never use it in one lesson with a CC BY-SA source.
 
 ## Next steps, in order
 
-1. **Add the missing sources** as records in `sources/records/`, and name them in the units. A change of `sources` needs no new reader.
-2. **Write the lessons, one unit for each pull request.** The first unit is `what-is-alive`, with the lessons `is-it-alive`, `from-cell-to-forest`, `what-keeps-life-going` and `life-on-pause`, and then `what-is-alive-checkpoint`. Follow the pattern of `first-look` in quantum mechanics.
+1. **Write the lessons, one unit for each pull request.** The first unit is `what-is-alive`, with the lessons `is-it-alive`, `from-cell-to-forest`, `what-keeps-life-going` and `life-on-pause`, and then `what-is-alive-checkpoint`. Follow the pattern of `first-look` in quantum mechanics.
+2. **Look for open sources for the seven concepts above** before their units come up. Add them as records in `sources/records/` and name them in the units. A change of `sources` needs no new reader.
 
 ## What to watch
 
