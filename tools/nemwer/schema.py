@@ -505,7 +505,7 @@ class Concept(Part):
     level: Level
     needs: list[ConceptRef] = []
     related: list[ConceptRef] = []
-    aliases: list[Id] = []
+    aliases: list[ConceptRef] = []
     sources: list[Id] = []
     TEXTS = {"title": LABEL, "summary": LINE}
 

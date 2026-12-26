@@ -72,15 +72,21 @@ def _check_concepts(repo: Repo, commit: str, subject: str, paths: list[str]) -> 
     files = repo.units.get(subject, {})
     if any(file.model is None for file in files.values()):
         return  # the concepts may be in the file that can't be read
-    known = {name for _, unit in repo.unit_models(subject) for concept in unit.concepts for name in (concept.id, *concept.aliases)}
+    known = {
+        name if "/" in name else f"{home}/{name}"
+        for home in repo.units
+        for _, unit in repo.unit_models(home)
+        for concept in unit.concepts
+        for name in (concept.id, *concept.aliases)
+    }
     for path in paths:
         file = files.get(Path(path).stem)
         for name in _ids(_before(repo, commit, path), "concepts"):
-            if name in known:
+            if f"{subject}/{name}" in known:
                 continue
             message = (
                 f"“{name}” was a concept in main, so learners may have progress under that id. Keep it, or add it to the "
-                "`aliases` of the concept that takes its place."
+                f"`aliases` of the concept that takes its place, as “{subject}/{name}” if that one is in another subject."
             )
             yield file.problem(("concepts",), "id/gone", message) if file else Problem(f"curriculum/{subject}/map.yaml", 1, "id/gone", message)
 
