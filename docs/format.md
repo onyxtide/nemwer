@@ -18,7 +18,7 @@ You don't have to learn this by heart. `uv run nemwer check` names the line, say
 | `assets/models/<model>/` | [the 3D library](#3d-models), shared by all subjects | anybody adds, nobody changes another's |
 | `sources/records/<source>.yaml` | one source with its licence, explained in [`sources/`](../sources/) | anybody adds |
 
-Ids use lower case letters, digits and hyphens, such as `the-cat-in-the-box`. Once an id is in `main` it stays, even when you rewrite everything behind it, because learners keep their progress, their saved things and their notes under it. This goes for concepts, lessons, steps, terms, cards and 3D models. A concept that needs a better id keeps the old one in its `aliases`. The checks compare each branch with `main` and tell you what is gone.
+Ids use lower case letters, digits and hyphens, such as `the-cat-in-the-box`. Once an id is in `main` it stays, even when you rewrite everything behind it, because learners keep their progress, their saved things and their notes under it. This goes for concepts, lessons, steps, terms, cards and 3D models. A concept that needs a better id, or that moves to another subject, keeps the old one in its `aliases`. The checks compare each branch with `main` and tell you what is gone.
 
 ## Writing YAML
 
@@ -130,7 +130,7 @@ Every unit has an animal. It stands on the page of the unit as raw stone, each c
 | `level` | `foundations` (for somebody without training in the subject), `core` (first years of university), `advanced` (later years), `expert` (graduate level and specialists) |
 | `needs` | what a learner must know first: concepts of this subject by their id, or `mathematics/powers` for another subject. Name only the direct ones |
 | `related` | worth a look, but not needed |
-| `aliases` | other names, so that a search finds it. An id that had to be renamed goes here too |
+| `aliases` | other names, so that a search finds it. An id that had to be renamed goes here too, and `biology/food-web` when the concept came from another subject |
 | `sources` | records of sources that cover the concept |
 
 | Field of a lesson | What it means |

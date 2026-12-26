@@ -22,7 +22,7 @@ Addresses of files inside the JSON start at the folder of `index.json`.
 
 - `subjects`: each with `id`, `title`, `area`, `line` and its `units`. A unit has `id`, `title`, `question`, `summary`, its [`animal`](#the-animal-of-a-unit), `lessons`, and often a `checkpoint`.
 - Each lesson and checkpoint has `id`, `title`, `short`, `goal`, `level`, `state`, `teaches` and `needs`, and `minutes` once it can be played. Only a lesson whose `state` is `ready` has a file, unless the build was made with `--drafts`. All others are still being written, and the app can show them as coming later.
-- `concepts`: each with `title`, `summary`, `level`, `needs` and `related`. Together they are the map that connects all subjects. `aliases` holds the ids that a concept had before.
+- `concepts`: each with `title`, `summary`, `level`, `needs` and `related`. Together they are the map that connects all subjects. `aliases` holds the ids that a concept had before, which can be from another subject.
 - `models`: each with `kind`, `title`, `alt`, `file`, `poster`, `parts`, `animations`, `made_by` and `licence`, and some with `not_to_scale` and a `view`, which is [the camera of the picture](#the-animal-of-a-unit).
 
 Ids are `subject/lesson` and `subject/concept`. They never change, so progress can be stored under them.
