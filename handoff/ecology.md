@@ -1,6 +1,6 @@
 # Handoff: ecology
 
-State on 27 December 2026. **The map is complete:** 42 units with 242 concepts, 135 lessons and 42 checkpoints, from the first walk with a notebook to rules that hold across all species. Eleven of the units came from biology, 31 are new. No lesson is written yet. The subject's sign is three leaves that follow each other round.
+State on 27 December 2026. **The map is complete and read by independent readers:** 42 units with 242 concepts, 135 lessons and 42 checkpoints, from the first walk with a notebook to rules that hold across all species. Eleven of the units came from biology, 31 are new. No lesson is written yet. The subject's sign is three leaves that follow each other round.
 
 ## The way through the map
 
@@ -24,9 +24,11 @@ State on 27 December 2026. **The map is complete:** 42 units with 242 concepts, 
 - **Greenhouse effect:** `climate-carbon-feedback` and `permafrost-carbon` need it, but no map on `main` teaches it yet. Until the Earth science map is there, the lesson has to explain it in a few steps. Then add the link.
 - **Water at 4 °C:** lakes that mix again in spring can only be understood if the lesson `a-lake-in-layers` says that water is heaviest at about 4 °C.
 - **Epidemics** (`sir-model`, `herd-immunity`, the unit `wild-diseases`) are ecology and maths only. No advice on health.
-- In `alternative-stable-states`, the example of a lake that is clear or murky has no source of its own yet. The textbook explains the idea with a ball in a valley and with clams and crabs. Name a source for the lake, or take the shallow waters of the bass's story.
+- In `alternative-stable-states`, experts argue how many shallow lakes really have two stable states. Say so in the lesson. The example of the lake has no source of its own yet. The textbook explains the idea with a ball in a valley and with clams and crabs. Name a source for the lake, or take the shallow waters of the bass's story.
+- The lesson `warning-signs` has to explain variance, and how alike one measurement is to the next, because no need names them. The first lesson of `tipping-points` should say in one sentence what a tipping point is.
 - For `climate-carbon-feedback`, don't take what Wilson and Primack say about drying wetlands (chapter 6): they say that it sets more methane free, and that point needs a second source.
 - **Smaller things the readers asked for**, which fit into lessons and need no idea of their own: how individuals are spread out (in clumps, at random, evenly) in `population-size`, hiding places for prey in `predator-prey-model`, and nitrogen that rains down from engines and farms in `nitrogen-cycle` or `eutrophication`.
+- **Two sentences that promise a little too much:** in the goal of `ninety-one-studies` the effect melts away, but it only shrinks, and in `long-term-study` only trees at least 1 cm thick are counted.
 - **Claims that are getting old:** many northern lakes have stopped turning browner (`lake-browning`), and the best-known worldwide study of insects has carried a warning from its journal since January 2026 (`insect-decline`). Look for the newest numbers before the lesson.
 - One source can only be cited, never adapted: `usfs-gopher-tortoise-burrow`, in `communities`.
 - Every concept that came from biology keeps its old address as an alias, such as `biology/food-web`. Never remove one, because other maps link to it.
