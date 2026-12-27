@@ -53,6 +53,8 @@ Two rules of Creative Commons are easy to miss:
 
 ## Papers
 
+**Maps and lessons take papers only from [our own lists](papers/README.md).** The services below help you to read a listed paper, to check its licence and to look for corrections.
+
 | Service | What it gives | Good to know |
 | --- | --- | --- |
 | [OpenAlex](https://openalex.org/) | A very large index of research, free to reuse (CC0) | A free key gives $1 of use a day, which [is enough](https://help.openalex.org/access/pricing). Its CC BY labels are sometimes wrong |

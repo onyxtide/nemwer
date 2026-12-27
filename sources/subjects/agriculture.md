@@ -5,13 +5,13 @@ Soil and water, crops and plant breeding, seeds, farm animals, pests, food, fore
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 20 | 5 | 0 | 1 | 420 |
+| 20 | 5 | 0 | 0 | 375 |
 
 **Taught in other subjects:** how plants work ([Botany](botany.md)); animals in the wild ([Zoology](zoology.md)); human diet and health ([Medicine](medicine.md)); genetics itself ([Genetics](genetics.md)); how ecosystems work ([Ecology](ecology.md)).
 
 ## Gaps and cautions
 
-- Food science: no open textbook made the list, so it rests on about 80 review papers.
+- Food science: no open textbook made the list, so it rests on about 75 review papers.
 - Breeding is well covered, general crop science less so.
 - Fehr's *Plant Breeding Methods* and Suza and Lamkey's *Crop Genetics* are NonCommercial.
 
@@ -33,14 +33,14 @@ A suggested way to split the subject, so that several agents can work at the sam
 
 | | Package | Begin with |
 | --- | --- | --- |
-| 1 | Soil and water | [Introduction to Soil Science](../records/anderson-introduction-soil-science.yaml), [Rain or Shine: An Introduction to Soil Physical Properties and Processes](../records/ochsner-rain-or-shine.yaml), [Status of the World's Soils](../records/smith-worlds-soils.yaml), [The role of cover crops in improving soil fertility and plant nutritional status in temperate climates. A review](../records/scavo-cover-crops.yaml), [Cropping systems in agriculture and their impact on soil health-A review](../records/yang-cropping-systems-soil-health.yaml), [Plant-Driven Assembly of Disease-Suppressive Soil Microbiomes](../records/spooren-disease-suppressive-soils.yaml). |
+| 1 | Soil and water | [Introduction to Soil Science](../records/anderson-introduction-soil-science.yaml), [Rain or Shine: An Introduction to Soil Physical Properties and Processes](../records/ochsner-rain-or-shine.yaml), [The role of cover crops in improving soil fertility and plant nutritional status in temperate climates. A review](../records/scavo-cover-crops.yaml), [Cropping systems in agriculture and their impact on soil health-A review](../records/yang-cropping-systems-soil-health.yaml), [Plant-Driven Assembly of Disease-Suppressive Soil Microbiomes](../records/spooren-disease-suppressive-soils.yaml). |
 | 2 | Crops and breeding | [Wheat Improvement: Food Security in a Changing Climate](../records/reynolds-wheat-improvement.yaml), [Rice Improvement: Physiological, Molecular Breeding and Genetic Perspectives](../records/ali-rice-improvement.yaml), [Crop Adaptation and Improvement for Drought-Prone Environments](../records/kane-crop-adaptation-improvement-drought-prone.yaml), [Linear Selection Indices in Modern Plant Breeding](../records/ceron-rojas-linear-selection-indices-modern-plant.yaml), [Multivariate Statistical Machine Learning Methods for Genomic Prediction](../records/montesinos-lopez-genomic-prediction.yaml), [Global maize production, consumption and trade: trends and R&D implications](../records/erenstein-global-maize.yaml), [Global systematic review with meta-analysis reveals yield advantage of legume-based rotations and its drivers](../records/zhao-legume-rotations-yield.yaml), [Drought and crop yield](../records/dietz-drought-crop-yield.yaml), [Perspectives on improving photosynthesis to increase crop yield](../records/croce-improving-photosynthesis.yaml). |
 | 3 | Seeds | [Seed Science and Technology: Biology, Production, Quality](../records/dadlani-seed-science-technology.yaml). |
-| 4 | Farm animals | [Introduction to Animal Science](../records/pawlisch-introduction-animal-science.yaml), [Anatomy and Physiology of Animals](../records/lawson-anatomy-physiology-animals.yaml), [Topics in Aquatic Animal Health](../records/starling-topics-aquatic-animal-health.yaml), [Recent Advances in Enteric Methane Mitigation and the Long Road to Sustainable Ruminant Production](../records/roques-enteric-methane.yaml), [Impacts of climate change on the livestock food supply chain; a review of the evidence](../records/godde-climate-change-livestock.yaml). |
+| 4 | Farm animals | [Introduction to Animal Science](../records/pawlisch-introduction-animal-science.yaml), [Anatomy and Physiology of Animals](../records/lawson-anatomy-physiology-animals.yaml), [Topics in Aquatic Animal Health](../records/starling-topics-aquatic-animal-health.yaml), [Impacts of climate change on the livestock food supply chain; a review of the evidence](../records/godde-climate-change-livestock.yaml). |
 | 5 | Pests and diseases | [Integrated pest management: good intentions, hard realities. A review](../records/deguine-integrated-pest-management.yaml), [Challenges to Wheat Disease Resistance and Current Global Strategies](../records/singh-wheat-disease-resistance.yaml), [Plant-Driven Assembly of Disease-Suppressive Soil Microbiomes](../records/spooren-disease-suppressive-soils.yaml). |
 | 6 | Food science | [Principles of Nutritional Assessment](../records/gibson-principles-nutritional-assessment.yaml). Filter the paper list by the branch "Food Science". |
 | 7 | Forests and land | [Forest Measurements: An Applied Approach](../records/deyoung-forest-measurements.yaml), [Forest Carbon Management: a Review of Silvicultural Practices and Management Strategies Across Boreal, Temperate and Tropical Forests](../records/ameray-forest-carbon-management.yaml), [Restoring Degraded Lands](../records/arneth-restoring-degraded-lands.yaml), [The State of the World's Arable Land](../records/olsson-worlds-arable-land.yaml). |
-| 8 | Farming, climate and people | [The Human Creation and Use of Reactive Nitrogen: A Global and Regional Perspective](../records/galloway-reactive-nitrogen.yaml), [Surveying the Evidence on Sustainable Intensification Strategies for Smallholder Agricultural Systems](../records/jain-sustainable-intensification-smallholders.yaml), [Impacts of climate change on the livestock food supply chain; a review of the evidence](../records/godde-climate-change-livestock.yaml), [Recent Advances in Enteric Methane Mitigation and the Long Road to Sustainable Ruminant Production](../records/roques-enteric-methane.yaml). |
+| 8 | Farming, climate and people | [Surveying the Evidence on Sustainable Intensification Strategies for Smallholder Agricultural Systems](../records/jain-sustainable-intensification-smallholders.yaml), [Impacts of climate change on the livestock food supply chain; a review of the evidence](../records/godde-climate-change-livestock.yaml), [Wheat Improvement: Food Security in a Changing Climate](../records/reynolds-wheat-improvement.yaml). Search the paper list for "climate" and "food security". |
 | 9 | Measuring and mapping | [Quantitative Problem Solving in Natural Resources](../records/moore-quantitative-problem-solving-natural-resources.yaml), [Cloud-Based Remote Sensing with Google Earth Engine](../records/cardille-cloud-based-remote-sensing-google.yaml), [Introduction to Biosystems Engineering](../records/holden-introduction-biosystems-engineering.yaml). |
 
 ## Everything for CC BY-SA lessons
@@ -92,14 +92,6 @@ A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't also adap
 | [Plant Breeding Methods](https://iastate.pressbooks.pub/plantbreedingmethods/)<br>Walter Fehr and Walter Suza, 2024<br>[`fehr-plant-breeding-methods`](../records/fehr-plant-breeding-methods.yaml) | [CC BY-NC 4.0](https://iastate.pressbooks.pub/plantbreedingmethods/) | The Open Textbook Library wrongly lists it as CC BY-SA. |
 | [Crop Genetics](https://iastate.pressbooks.pub/cropgenetics/)<br>edited by Walter Suza and Kendall Lamkey, 2023<br>[`suza-crop-genetics`](../records/suza-crop-genetics.yaml) | [CC BY-NC 4.0](https://iastate.pressbooks.pub/cropgenetics/) | First of a connected graduate series from Iowa State University, with Crop Improvement, Quantitative Genetics for Plant Breeding, and Molecular Plant Breeding. Check the licence on each. |
 
-## Link only
-
-State the facts in our own words and cite them. Reuse no text or pictures.
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [A regulatory mutation in IGF2 causes a major QTL effect on muscle growth in the pig](https://doi.org/10.1038/nature02064)<br>Anne-Sophie Van Laere and others, 2003, *Nature*<br>[`van-laere-igf2-pig`](../records/van-laere-igf2-pig.yaml) | [All rights reserved](https://www.nature.com/articles/nature02064) | The abstract is free to read. |
-
 ## Papers to begin with
 
 Chosen by title, journal and number of citations. Nobody has read them in full yet, so read a paper before you build on it.
@@ -115,11 +107,8 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 | [Impacts of climate change on the livestock food supply chain; a review of the evidence](https://doi.org/10.1016/j.gfs.2020.100488)<br>C.M. Godde and others, 2021, *Global Food Security*<br>[`godde-climate-change-livestock`](../records/godde-climate-change-livestock.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC7938222) |  |
 | [Integrated pest management: good intentions, hard realities. A review](https://doi.org/10.1007/s13593-021-00689-w)<br>Jean-Philippe Deguine and others, 2021, *Agronomy for Sustainable Development*<br>[`deguine-integrated-pest-management`](../records/deguine-integrated-pest-management.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1007/s13593-021-00689-w) |  |
 | [Plant-Driven Assembly of Disease-Suppressive Soil Microbiomes](https://doi.org/10.1146/annurev-phyto-021622-100127)<br>Jelle Spooren and others, 2024, *Annual Review of Phytopathology*<br>[`spooren-disease-suppressive-soils`](../records/spooren-disease-suppressive-soils.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-phyto-021622-100127) |  |
-| [Recent Advances in Enteric Methane Mitigation and the Long Road to Sustainable Ruminant Production](https://doi.org/10.1146/annurev-animal-021022-024931)<br>Simon Roques and others, 2024, *Annual Review of Animal Biosciences*<br>[`roques-enteric-methane`](../records/roques-enteric-methane.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-animal-021022-024931) |  |
 | [Restoring Degraded Lands](https://doi.org/10.1146/annurev-environ-012320-054809)<br>Almut Arneth and others, 2021, *Annual Review of Environment and Resources*<br>[`arneth-restoring-degraded-lands`](../records/arneth-restoring-degraded-lands.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-012320-054809) |  |
-| [Status of the World's Soils](https://doi.org/10.1146/annurev-environ-030323-075629)<br>Pete Smith and others, 2024, *Annual Review of Environment and Resources*<br>[`smith-worlds-soils`](../records/smith-worlds-soils.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-030323-075629) |  |
 | [Surveying the Evidence on Sustainable Intensification Strategies for Smallholder Agricultural Systems](https://doi.org/10.1146/annurev-environ-112320-093911)<br>Meha Jain and others, 2023, *Annual Review of Environment and Resources*<br>[`jain-sustainable-intensification-smallholders`](../records/jain-sustainable-intensification-smallholders.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-112320-093911) |  |
-| [The Human Creation and Use of Reactive Nitrogen: A Global and Regional Perspective](https://doi.org/10.1146/annurev-environ-012420-045120)<br>James N. Galloway, Albert Bleeker and Jan Willem Erisman, 2021, *Annual Review of Environment and Resources*<br>[`galloway-reactive-nitrogen`](../records/galloway-reactive-nitrogen.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-012420-045120) |  |
 | [The role of cover crops in improving soil fertility and plant nutritional status in temperate climates. A review](https://doi.org/10.1007/s13593-022-00825-0)<br>Aurelio Scavo and others, 2022, *Agronomy for Sustainable Development*<br>[`scavo-cover-crops`](../records/scavo-cover-crops.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1007/s13593-022-00825-0) |  |
 | [The State of the World's Arable Land](https://doi.org/10.1146/annurev-environ-112320-113741)<br>Lennart Olsson and others, 2023, *Annual Review of Environment and Resources*<br>[`olsson-worlds-arable-land`](../records/olsson-worlds-arable-land.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-112320-113741) |  |
 | [Loss of Sterol Biosynthesis in Economically Important Plant Pests and Pathogens: A Review of a Potential Target for Pest Control](https://doi.org/10.3390/biom14111435)<br>Paul Dahlin and Andrea Caroline Ruthes, 2024, *Biomolecules*<br>[`dahlin-loss-of-sterol-synthesis`](../records/dahlin-loss-of-sterol-synthesis.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3390/biom14111435) | Which living things can make sterols and which have lost it, with early experiments on hide beetles. |
@@ -127,6 +116,14 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/agriculture.csv`](../papers/agriculture.csv) lists 420 papers, all with a confirmed open licence. 46 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/agriculture.csv`](../papers/agriculture.csv) lists 375 papers, all with a confirmed open licence. 46 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Food Science (83), Soil Science (58), Plant Science (51), Forestry (44), Agronomy and Crop Science (42), Molecular Biology (23), Genetics (13), Small Animals (13), Animal Science and Zoology (12), Nutrition and Dietetics (11), Ecology (9), Ecology, Evolution, Behavior and Systematics (7).
+Largest branches: Food Science (75), Soil Science (57), Plant Science (46), Forestry (39), Agronomy and Crop Science (38), Molecular Biology (19), Small Animals (12), Nutrition and Dietetics (10), Genetics (9), Animal Science and Zoology (9), Ecology (7), Ecology, Evolution, Behavior and Systematics (6).
+
+## Not for anything new
+
+These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
+
+| Source | Licence | Notes |
+| --- | --- | --- |
+| [A regulatory mutation in IGF2 causes a major QTL effect on muscle growth in the pig](https://doi.org/10.1038/nature02064)<br>Anne-Sophie Van Laere and others, 2003, *Nature*<br>[`van-laere-igf2-pig`](../records/van-laere-igf2-pig.yaml) | [All rights reserved](https://www.nature.com/articles/nature02064) | The abstract is free to read. |
