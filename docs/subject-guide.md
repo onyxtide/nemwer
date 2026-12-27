@@ -24,7 +24,7 @@ uv run nemwer status <subject>
 
 The map comes before any lesson, because other subjects link to it.
 
-1. Read the page of your subject in [`sources/subjects/`](../sources/subjects/). It lists the books, courses and papers you can use, says which topics belong to other subjects, and splits the subject into work packages that several agents can take at the same time.
+1. Read the page of your subject in [`sources/subjects/`](../sources/subjects/). It lists the books, courses and papers you can use, says which topics belong to other subjects, and splits the subject into work packages that several agents can take at the same time. Papers come only from the [paper lists](../sources/papers/README.md), and the check refuses the record of any other paper.
 2. List the concepts, from the first thing a beginner needs to what specialists still argue about. The tables of contents of two or three good textbooks are a safe start. A concept is one idea that can be explained, practised and repeated on its own.
 3. Search before you add one, with `uv run nemwer find entropy`. If another subject teaches it, link to it with `needs` or `related`.
 4. Group the concepts into units. Each unit answers one question that makes somebody curious, and builds on the units before it.

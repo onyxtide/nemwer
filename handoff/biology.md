@@ -8,31 +8,34 @@ How maps and lessons are made is in [docs/subject-guide.md](../docs/subject-guid
 
 ## What is missing
 
-**No concept waits for a source any more.** The last fifteen got theirs on 26 December 2026. [This table](sources.md#ideas-that-had-no-good-source) says where each source teaches the idea.
+Every concept names a source, and [this table](sources.md#ideas-that-had-no-good-source) says where the last fifteen to get one are explained. But since 27 December 2026 [papers come only from our lists](../sources/papers/README.md), and **sixteen concepts name only papers outside them**. They need another source, a listed paper or a catalogued textbook, before their lessons are written.
 
-**Seven concepts rest only on papers that a lesson may cite but not adapt.** An open review for them would help. The rest of their units has open sources.
-
-| Unit | Concepts with only `cite-only` sources |
+| Unit | Concepts that need another source |
 | --- | --- |
 | `cooperation-and-conflict` | `reciprocity`, `family-conflict` |
-| `genes-that-shape-bodies` | `loss-of-parts` |
+| `deep-time` | `multicellularity` |
+| `genes-that-shape-bodies` | `loss-of-parts`, `phenotypic-plasticity`, `small-useful-steps` |
 | `on-the-border-of-life` | `genome-reduction` |
+| `our-own-branch` | `hominins`, `bipedalism` |
+| `signal-or-chance` | `natural-experiment` |
+| `what-selection-acts-on` | `origin-of-multicellularity` |
 | `why-we-age` | `life-history-theory`, `antagonistic-pleiotropy`, `disposable-soma` |
+| `would-it-happen-again` | `fitness-landscape`, `evolvability` |
 
 ### Where the sources need care
 
 - **`scaling-from-networks`:** both sources weigh the explanation, and neither says that it settles the question. Savage and others find it powerful, but for animals of real size it gives an exponent of 0.81, while the data say about three quarters. Harrison and others find it hard to take as a general theory, because the transport systems of animals differ so much.
-- **`origin-of-our-species`:** take the 300,000 years from `scerri-subdivided-populations-africa`. `lopez-human-dispersal-out-of-africa` is older and gives a younger age, so use it only for the way out of Africa.
+- **`origin-of-our-species`:** take the 300,000 years from `scerri-subdivided-populations-africa`. `lopez-human-dispersal-out-of-africa` is older and gives a younger age, so use it only for the way out of Africa. It isn't in our paper lists either, so a lesson needs another source for that part.
 - **`long-branch-attraction`:** the trees in `philippe-more-sequences-not-enough` put the sponges first, and the study in the unit's story puts the comb jellies first. So leave the question open in the lesson.
 - **`major-transitions`:** no single source has all three steps of the summary. Okasha explains the idea, Bourke has the bodies and the colonies, and Szilágyi and others have the chromosomes, in a computer model.
 - **`exaptation`:** the clearest text, `thanukos-adaptation-got-its-start`, is NonCommercial in its PDF, although its web page says CC BY. A CC BY-SA lesson can cite it, but adapts `burkett-story-of-dinosaurs`, which has only the feathers.
 - **`geographic-mosaic`:** the clearest text, `thompson-four-central-points-coevolution`, is NonCommercial. A CC BY-SA lesson can cite it, but adapts `hanifin-phenotypic-mismatches-arms-race`.
-- **`small-useful-steps`:** the map names a review from 2009 that is CC BY (`nilsson-evolution-eyes-visually-guided`). The one from 2013 by the same author (`nilsson-eye-evolution-functional-basis`) counts four steps in its abstract, but it is NonCommercial, so never use it in one lesson with a CC BY-SA source.
+- **`small-useful-steps`:** the map names a review from 2009, `nilsson-evolution-eyes-visually-guided`. It is open, but not in our paper lists.
 
 ## Next steps, in order
 
 1. **Write the lessons, one unit for each pull request.** The first unit is `what-is-alive`, with the lessons `is-it-alive`, `from-cell-to-forest`, `what-keeps-life-going` and `life-on-pause`, and then `what-is-alive-checkpoint`. Follow the pattern of `first-look` in quantum mechanics.
-2. **Look for open sources for the seven concepts above** before their units come up. Add them as records in `sources/records/` and name them in the units. A change of `sources` needs no new reader.
+2. **Find sources for the sixteen concepts above** before their units come up. Add them as records in `sources/records/` if they have none, and name them in the units. A change of `sources` needs no new reader.
 
 ## What to watch
 
