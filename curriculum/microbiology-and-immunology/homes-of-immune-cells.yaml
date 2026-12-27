@@ -2,14 +2,14 @@ format: unit/1
 id: homes-of-immune-cells
 title: Where defenders live and learn
 question: Where are your defenders when nothing is wrong?
-summary: "Bone marrow, thymus, lymph nodes and gut: the places where immune cells are born, go to school, meet and wait."
+summary: "Bone marrow, thymus, lymph nodes, spleen and gut: the places where immune cells are born, go to school, meet and wait."
 
 animal:
   model: blackface-sheep
   name: Blackface sheep
   story: >-
-    Young Peter Doherty studied sheep with a virus in the brain. He found defenders right there, making
-    antibodies on the spot. Until then nobody had shown this in an infected tissue.
+    Peter Doherty and Hugh Reid studied sheep with a virus in the brain. They found defenders right there,
+    making antibodies on the spot. Until then nobody had shown this in an infected tissue.
   source: doherty-killer-t-cells
   where: The part on early discoveries in sheep
   link: https://doi.org/10.3389/frym.2023.1145559
@@ -25,7 +25,7 @@ concepts:
 
   - id: thymus
     title: Thymus
-    summary: A school for T cells behind your breastbone. Pupils that can't read your cells or that would attack them never leave.
+    summary: A school for T cells behind your breastbone. Most pupils that can't read your cells, or that would attack them, never leave.
     level: core
     needs: [bone-marrow, t-cell]
     related: [self-tolerance, thymic-involution]
@@ -40,10 +40,17 @@ concepts:
 
   - id: lymph-node
     title: Lymph node
-    summary: A meeting place where each antigen is shown to thousands of T and B cells. It swells when the right ones multiply.
+    summary: A meeting place where each antigen is shown to thousands of T and B cells. It swells while they gather and the right ones multiply.
     level: core
     needs: [lymphatic-system, antigen-presentation]
     sources: [kaiser-microbiology, davis-transport-immune-functions-lymphatic]
+
+  - id: spleen
+    title: Spleen
+    summary: A filter for the blood. It takes out old red blood cells, and germs in the blood meet your T and B cells there.
+    level: core
+    needs: [lymph-node, phagocyte]
+    sources: [kaiser-microbiology]
 
   - id: plasma-cell
     title: Plasma cell
@@ -86,7 +93,7 @@ lessons:
     title: On patrol
     short: On patrol
     goal: Send a defender from the blood to exactly the right spot.
-    teaches: [leukocyte-homing, gut-immune-tissue]
+    teaches: [spleen, leukocyte-homing, gut-immune-tissue]
 
 checkpoint:
   id: homes-of-immune-cells-checkpoint

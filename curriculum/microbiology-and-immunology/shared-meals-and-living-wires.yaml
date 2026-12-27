@@ -8,8 +8,8 @@ animal:
   model: bristle-worm
   name: Bristle worm
   story: >-
-    Bristle worms dig through the seabed and pump water into it. That brings oxygen into mud that would have
-    none. Each burrow opens a new home for microbes.
+    Bristle worms dig through the seabed and pump water into it. That brings oxygen into places that usually
+    have none. But what do microbes breathe where no worm digs?
   source: cardona-gutierrez-secrets-seafloor-tiny
   where: The part called Masters of Bioturbation
   link: https://doi.org/10.3389/frym.2026.1663746
@@ -25,7 +25,7 @@ concepts:
 
   - id: shared-vitamins
     title: Trading vitamins
-    summary: Many microbes need vitamin B12, but only a few make it. The others depend on what these few give away.
+    summary: Many microbes need vitamin B12, but only some make it. The others depend on what these give away.
     level: advanced
     needs: [cross-feeding]
     related: [uncultured-majority]
@@ -41,7 +41,7 @@ concepts:
 
   - id: extracellular-electron-transfer
     title: Breathing outside the cell
-    summary: Where there is no oxygen, some bacteria pass their spent electrons on to metals outside. Proteins lead them through both membranes.
+    summary: Where there is no oxygen, some bacteria pass their spent electrons on to metals outside, such as the iron in rust. Proteins lead them out.
     level: advanced
     needs: [redox-ladder, outer-membrane]
     related: [cell-biology/membrane-potential]
@@ -54,13 +54,20 @@ concepts:
     needs: [extracellular-electron-transfer]
     sources: [geerlings-cable-bacteria, otte-sharing-electrons-extraordinary-friendship]
 
-  - id: nitrification-and-denitrification
-    title: Two ways to use nitrogen
-    summary: Some microbes live by turning ammonia into nitrate. Others breathe nitrate where oxygen is missing and send nitrogen back into the air.
+  - id: nitrification
+    title: A meal of ammonia
+    summary: Some microbes live by turning ammonia into nitrite and nitrate. They need oxygen for it.
     level: advanced
     needs: [redox-ladder, ecology/nitrogen-cycle]
     related: [soil-recyclers]
-    sources: [sun-interplay-carbon-nitrogen-cycling, zakem-where-do-ocean-microbes]
+    sources: [sun-interplay-carbon-nitrogen-cycling]
+
+  - id: denitrification
+    title: Breathing nitrate
+    summary: Where oxygen is missing, some microbes breathe nitrate instead. They turn it into gases and so send nitrogen back into the air.
+    level: advanced
+    needs: [nitrification]
+    sources: [zakem-where-do-ocean-microbes, sun-interplay-carbon-nitrogen-cycling]
 
   - id: methane-eaters
     title: Methane eaters
@@ -87,7 +94,7 @@ lessons:
     title: Gases in and out
     short: Gases in and out
     goal: Trace how microbes change the air by what they breathe and eat.
-    teaches: [nitrification-and-denitrification, methane-eaters]
+    teaches: [nitrification, denitrification, methane-eaters]
 
 checkpoint:
   id: shared-meals-and-living-wires-checkpoint

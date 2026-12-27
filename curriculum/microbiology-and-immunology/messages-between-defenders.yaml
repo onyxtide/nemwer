@@ -9,7 +9,7 @@ animal:
   name: Basset hound
   story: >-
     Dogs get itchy skin from allergies, just as people do. One medicine for them blocks a relay called JAK
-    inside their cells. The order to itch and swell then hardly arrives.
+    inside their cells. In a test it also left fewer of the T cells that stand behind such allergies.
   source: koh-cd8-t-cell-subsets
   where: The part on T cells in allergic skin disease, with oclacitinib
   link: https://doi.org/10.1038/s12276-023-01105-x
@@ -35,9 +35,17 @@ concepts:
     title: Interleukin 1
     summary: One of the first alarms. It opens blood vessels, calls in helpers and tells the brain to start a fever.
     level: advanced
-    needs: [cytokine, inflammation]
-    related: [fever, inflammasome]
+    needs: [cytokine, inflammation, fever]
+    related: [inflammasome]
     sources: [fields-structural-basis-il-1, kaiser-microbiology]
+
+  - id: tumour-necrosis-factor
+    title: TNF
+    summary: The main alarm of a sudden inflammation. It makes vessel walls sticky, so that defenders stop there. Too much of it harms the whole body.
+    level: advanced
+    needs: [cytokine, inflammation]
+    related: [interleukin-1]
+    sources: [kaiser-microbiology, kimball-biology, jang-role-tumor-necrosis-factor]
 
   - id: interleukin-6
     title: Interleukin 6
@@ -81,8 +89,14 @@ lessons:
   - id: from-spot-to-body
     title: From one spot to the whole body
     short: From spot to whole body
-    goal: Follow an alarm from a splinter to your brain and into the genes.
-    teaches: [interleukin-1, interleukin-6, jak-stat-pathway]
+    goal: Follow an alarm from a splinter to your brain.
+    teaches: [tumour-necrosis-factor, interleukin-1, interleukin-6]
+
+  - id: a-short-relay
+    title: A short relay
+    short: A short relay
+    goal: Pass a message from the surface of a cell to its genes in three steps.
+    teaches: [jak-stat-pathway]
 
   - id: calling-off-the-alarm
     title: Calling off the alarm

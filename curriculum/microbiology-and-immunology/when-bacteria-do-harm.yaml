@@ -23,9 +23,9 @@ concepts:
     related: [pilus]
     sources: [kaiser-microbiology]
 
-  - id: bacterial-toxin
-    title: Bacterial toxin
-    summary: A protein that a bacterium releases and that harms cells of the host. Often the poison makes you ill, not the bacterium itself.
+  - id: exotoxin
+    title: Exotoxin
+    summary: A poison, mostly a protein, that a bacterium releases and that harms its host. Often it makes you ill, not the bacterium itself.
     level: core
     needs: [pathogen]
     related: [antibody]
@@ -33,7 +33,7 @@ concepts:
 
   - id: endotoxin
     title: Endotoxin
-    summary: A part of the outer membrane of Gram-negative bacteria. Your body takes it as an alarm, and too big an alarm is itself dangerous.
+    summary: A poison built into the outer membrane of Gram-negative bacteria. Your body takes it as an alarm, and too big an alarm is dangerous.
     level: core
     needs: [outer-membrane, inflammation]
     related: [pattern-recognition]
@@ -43,13 +43,12 @@ concepts:
     title: Molecular syringe
     summary: Some bacteria push proteins straight into a host cell through a hollow needle. The needle is a relative of the flagellum.
     level: advanced
-    needs: [bacterial-toxin, outer-membrane]
-    related: [bacterial-flagellum]
+    needs: [exotoxin, outer-membrane, bacterial-flagellum]
     sources: [worrall-structural-insights-into-type, kaiser-microbiology]
 
   - id: opportunistic-pathogen
     title: Opportunist
-    summary: A microbe that lives quietly in soil, in water or on you, and makes trouble only when your defences are down.
+    summary: A microbe that lives quietly in soil, in water or on you. It makes trouble when defences are down or in the wrong place.
     level: core
     needs: [pathogen, microbiome]
     sources: [li-pseudomonas-aeruginosa-typical-biofilm, kaiser-microbiology]
@@ -58,15 +57,15 @@ concepts:
     title: Islands of harmful genes
     summary: Genes for harming a host often sit side by side and arrived together from another microbe. One delivery can change a harmless strain.
     level: advanced
-    needs: [bacterial-toxin, genetics/horizontal-gene-transfer]
+    needs: [exotoxin, genetics/horizontal-gene-transfer]
     related: [genetics/plasmid, genetics/pangenome]
     sources: [kaiser-microbiology, bhassu-microbes-pathogens-associated-shrimps]
 
   - id: virulence-on-cue
     title: Harm only on cue
-    summary: Weapons cost energy, so bacteria build them only when warmth, a lack of iron or their neighbours tell them that they are in a host.
+    summary: Weapons cost energy, so many bacteria build them mainly when warmth, a lack of iron or their neighbours signal a host.
     level: advanced
-    needs: [bacterial-toxin, genetics/gene-regulation]
+    needs: [exotoxin, genetics/gene-regulation]
     related: [quorum-sensing]
     sources: [zhou-mechanisms-virulence-reprogramming-bacterial]
 
@@ -89,7 +88,7 @@ lessons:
     title: Poison and false alarm
     short: Poison and false alarm
     goal: Tell apart the harm that a germ does from the harm that the alarm does.
-    teaches: [bacterial-toxin, endotoxin, molecular-syringe]
+    teaches: [exotoxin, endotoxin, molecular-syringe]
 
   - id: a-delivery-of-genes
     title: A delivery of genes
