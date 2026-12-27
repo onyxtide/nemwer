@@ -1,10 +1,10 @@
 # Handoff: microbiology and immunology
 
-State on 27 December 2026. The curriculum map is written in full: 39 units, 288 concepts, 130 lessons and 39 checkpoints. The first 8 units came from biology, and 31 are new. No lesson is written yet. Its sign is a virus that lands on bacteria.
+State on 27 December 2026. The curriculum map is written in full: 39 units, 289 concepts, 130 lessons and 39 checkpoints. The first 8 units came from biology, and 31 are new. No lesson is written yet. Its sign is a virus that lands on bacteria.
 
 ## What is there
 
-The map climbs from what a germ is to questions that specialists still argue about: 33 concepts are for beginners, 73 are core, 150 advanced and 32 for experts. `map.yaml` has the order.
+The map climbs from what a germ is to questions that specialists still argue about: 33 concepts are for beginners, 73 are core, 151 advanced and 32 for experts. `map.yaml` has the order.
 
 - **Microbes:** `finding-the-invisible`, `microbes-at-work`, `how-germs-travel`, `build-of-a-bacterium`, `life-at-the-limits`, `when-bacteria-do-harm`, `gut-garden`, `outsmarting-the-medicines`, `shared-meals-and-living-wires`, `insect-partners`, `bacterial-decisions`, `microbe-wars`, `bacteria-against-phages`, `microbial-worlds`.
 - **Viruses, fungi and parasites:** `how-viruses-copy-themselves`, `viruses-that-change-and-hide`, `virosphere`, `fungi-up-close`, `parasites-with-a-plan`.
