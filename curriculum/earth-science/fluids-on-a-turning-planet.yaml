@@ -17,7 +17,7 @@ animal:
 concepts:
   - id: planetary-vorticity
     title: Spin that comes from the Earth
-    summary: Everything on Earth turns with it, most strongly at the poles. Moved north or stretched, water changes its own spin, unless the two cancel out.
+    summary: The ground spins with the Earth, fastest at the poles. Moved north or stretched, water changes its own spin, unless the two cancel out.
     level: advanced
     needs: [geostrophic-wind]
     related: [physics/vorticity]
@@ -40,7 +40,7 @@ concepts:
 
   - id: atmospheric-blocking
     title: When the weather gets stuck
-    summary: Sometimes a bend in the jet stream grows very large and stops moving. Then the weather stays the same for a long time.
+    summary: Sometimes a bend in the jet stream grows very large and stops moving. Then the weather stays the same for days or weeks.
     level: advanced
     needs: [rossby-waves, mid-latitude-cyclone]
     aliases: [eddy-mean-flow]
@@ -53,11 +53,19 @@ concepts:
     needs: [pycnocline, wind-waves]
     sources: [mathur-internal-waves-nonuniformly-stratified]
 
+  - id: ocean-eddies
+    title: Rings in the sea
+    summary: Bends in great currents can pinch off and become whirls a hundred kilometres wide or more. They carry warm water into cold and the reverse.
+    level: advanced
+    needs: [ocean-gyres]
+    aliases: [mesoscale-eddy, warm-core-ring]
+    sources: [webb-introduction-oceanography]
+
   - id: submesoscale-eddies
     title: Small whirls that matter
     summary: Whirls and sharp fronts between 200 metres and 20 kilometres wide link the great currents to the smallest turbulence.
     level: advanced
-    needs: [ocean-gyres, pycnocline]
+    needs: [ocean-eddies, pycnocline]
     related: [physics/energy-cascade]
     sources: [taylor-submesoscale-dynamics-upper-ocean]
 
@@ -83,8 +91,14 @@ lessons:
   - id: under-a-calm-sea
     title: Under a calm sea
     short: Under a calm sea
-    goal: Look for waves and whirls that hardly show at the surface.
-    teaches: [internal-waves, submesoscale-eddies]
+    goal: Look for waves that hardly show at the surface, and see what they do when they break.
+    teaches: [internal-waves]
+
+  - id: a-ring-breaks-away
+    title: A ring breaks away
+    short: A ring breaks away
+    goal: Let the Gulf Stream bend until a ring breaks away, then look for the small whirls at its edge.
+    teaches: [ocean-eddies, submesoscale-eddies]
 
 checkpoint:
   id: fluids-on-a-turning-planet-checkpoint
