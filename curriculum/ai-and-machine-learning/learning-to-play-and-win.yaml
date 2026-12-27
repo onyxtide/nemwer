@@ -1,0 +1,96 @@
+format: unit/1
+id: learning-to-play-and-win
+title: Learning to play and win
+question: How does a machine teach itself a game?
+summary: Networks in place of tables, more of what worked, games played out in the head, and rivals that learn too.
+
+animal:
+  model: rough-skinned-newt
+  name: Rough-skinned newt
+  story: >-
+    Newts of the American west coast are poisonous, and the garter snakes that eat them have grown
+    resistant. In over a third of the places compared, the two don't match, and the snakes are
+    always ahead.
+  source: hanifin-phenotypic-mismatches-arms-race
+  where: Abstract
+
+concepts:
+  - id: deep-q-network
+    title: A network in place of a table
+    summary: Too many states for a table? Let a network estimate the scores. One such design learned 49 video games from the picture on the screen.
+    level: advanced
+    needs: [q-learning, convolutional-network]
+    aliases: [dqn, experience-replay]
+    sources: [simonini-deep-reinforcement-learning-class, sutton-reinforcement-learning]
+  - id: policy-gradient
+    title: Do more of what worked
+    summary: Change the policy directly. After a good result, make the actions that led there a little more likely, and after a bad one less.
+    level: advanced
+    needs: [reinforcement-learning, softmax, stochastic-gradient-descent]
+    aliases: [reinforce]
+    sources: [achiam-spinning-up-deep-rl, simonini-deep-reinforcement-learning-class]
+  - id: actor-critic
+    title: An actor and a critic
+    summary: One part chooses what to do, and another judges how good things look. The critic's opinion makes learning steadier than the final score alone.
+    level: advanced
+    needs: [policy-gradient, temporal-difference-learning]
+    sources: [sutton-reinforcement-learning, simonini-deep-reinforcement-learning-class]
+  - id: monte-carlo-tree-search
+    title: Play it out in your head
+    summary: Try moves in your head, play each game out, and look closer where it went well. With networks, this beat a world champion at Go.
+    level: advanced
+    needs: [game-tree-search, exploration-and-exploitation]
+    related: [mathematics/monte-carlo-method]
+    sources: [sutton-reinforcement-learning, poole-artificial-intelligence]
+  - id: self-play
+    title: Your best rival is you
+    summary: A program plays against copies of itself, so its rival is always about as strong. It can grow beyond anything that people could show it.
+    level: advanced
+    needs: [reinforcement-learning, game-tree-search]
+    sources: [simonini-deep-reinforcement-learning-class, sutton-reinforcement-learning]
+  - id: model-based-reinforcement-learning
+    title: Practise in a dream
+    summary: The agent learns how its world reacts, and then practises inside this model. That saves real trials, as long as the model is right.
+    level: advanced
+    needs: [temporal-difference-learning]
+    aliases: [world-model]
+    sources: [sutton-reinforcement-learning, simonini-deep-reinforcement-learning-class]
+  - id: multi-agent-learning
+    title: When others learn too
+    summary: Several learners change the world for one another, so what worked yesterday may fail today. They can compete, work together, or both.
+    level: advanced
+    needs: [self-play, mathematics/nash-equilibrium]
+    sources: [simonini-deep-reinforcement-learning-class, orr-multi-agent-deep-reinforcement-learning]
+
+lessons:
+  - id: scores-from-a-screen
+    title: Scores from a screen
+    short: Scores from a screen
+    goal: How a network learns a game from its pictures.
+    teaches: [deep-q-network]
+  - id: more-of-what-worked
+    title: More of what worked
+    short: More of what worked
+    goal: How to improve a habit directly, and why a critic helps.
+    teaches: [policy-gradient, actor-critic]
+  - id: play-it-out
+    title: Play it out
+    short: Play it out
+    goal: How a program looks ahead in a game with too many moves, and finds a good rival.
+    teaches: [monte-carlo-tree-search, self-play]
+  - id: practise-in-a-dream
+    title: Practise in a dream
+    short: Practise in a dream
+    goal: How an agent can learn from a world in its head.
+    teaches: [model-based-reinforcement-learning]
+  - id: when-others-learn-too
+    title: When others learn too
+    short: When others learn too
+    goal: What changes when you aren't the only one who learns.
+    teaches: [multi-agent-learning]
+
+checkpoint:
+  id: learning-to-play-and-win-checkpoint
+  title: Beat yourself
+  short: Checkpoint
+  goal: Choose a way to learn a game, and explain why it fits.

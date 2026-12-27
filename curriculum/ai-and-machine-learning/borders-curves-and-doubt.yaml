@@ -1,0 +1,77 @@
+format: unit/1
+id: borders-curves-and-doubt
+title: Borders, curves and doubt
+question: Can a machine learn from few examples, and know its doubt?
+summary: The widest gap between two groups, straight lines in a higher world, curves with a band of doubt, and machines that choose machines.
+
+animal:
+  model: rice-rat
+  name: Forest small rice rat
+  story: >-
+    The forest small rice rat lives in South America. A program takes the places where it was seen
+    and 14 facts about each place, such as the climate. Then it marks where else the rat may live.
+  source: scikit-learn-user-guide
+  where: Example "Species distribution modeling"
+  link: https://scikit-learn.org/stable/auto_examples/applications/plot_species_distribution_modeling.html
+
+concepts:
+  - id: maximum-margin
+    title: The widest gap
+    summary: Of all borders between two groups, take the one with the most room on both sides. Only the closest points decide where it runs.
+    level: advanced
+    needs: [classification, mathematics/dot-product, mathematics/convexity]
+    aliases: [support-vector]
+    sources: [scikit-learn-user-guide]
+  - id: kernel-methods
+    title: Straight lines in a higher world
+    summary: Points that no straight line can separate may be easy to separate with more dimensions. A kernel gets there by only comparing pairs of points.
+    level: advanced
+    needs: [maximum-margin, mathematics/inner-product]
+    related: [quantum-computing/quantum-machine-learning]
+    aliases: [mathematics/kernel-methods, support-vector-machines, kernel-trick]
+    sources: [zhang-dive-into-deep-learning, scikit-learn-user-guide]
+  - id: gaussian-process
+    title: A curve with its doubt
+    summary: Instead of one curve, keep all that fit the points. Close to the data they agree. Far away they spread out, which shows the doubt.
+    level: advanced
+    needs: [kernel-methods, mathematics/normal-distribution, mathematics/bayesian-inference]
+    related: [uncertainty-estimation]
+    aliases: [kriging]
+    sources: [scikit-learn-user-guide, zhang-dive-into-deep-learning]
+  - id: bayesian-optimisation
+    title: Where to try next
+    summary: When every trial is costly, let a model of the results suggest the next one. It weighs promising places against places that nobody has tried.
+    level: advanced
+    needs: [gaussian-process, exploration-and-exploitation, hyperparameter-tuning]
+    sources: [zhang-dive-into-deep-learning]
+  - id: automated-machine-learning
+    title: Machines that choose machines
+    summary: A program can try out models, settings and even designs of networks. People still choose the goal and the data, and check the result.
+    level: advanced
+    needs: [hyperparameter-tuning]
+    related: [bayesian-optimisation]
+    aliases: [automl, neural-architecture-search]
+    sources: [google-machine-learning-crash-course, zhang-dive-into-deep-learning]
+
+lessons:
+  - id: the-widest-gap
+    title: The widest gap
+    short: The widest gap
+    goal: How to draw the best border, even when no straight one fits.
+    teaches: [maximum-margin, kernel-methods]
+  - id: a-curve-with-its-doubt
+    title: A curve with its doubt
+    short: A curve with its doubt
+    goal: How a model can say where it knows little.
+    teaches: [gaussian-process]
+  - id: where-to-try-next
+    title: Where to try next?
+    short: Where to try next?
+    goal: How to find good settings in few trials.
+    teaches: [bayesian-optimisation, automated-machine-learning]
+
+checkpoint:
+  id: borders-curves-and-doubt-checkpoint
+  title: Few points, honest answers
+  short: Checkpoint
+  goal: Learn from a handful of points, and say how sure you are.

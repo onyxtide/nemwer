@@ -1,0 +1,99 @@
+format: unit/1
+id: from-words-to-deeds
+title: From words to deeds
+question: How far can a language model think and act?
+summary: Learning from the question itself, writing down steps, looking things up, using tools, and how to examine all of it.
+
+animal:
+  model: gorilla
+  name: Gorilla
+  story: >-
+    Some language models can use other programs as tools. One of the tests that show how well they
+    do it is called Gorilla. The more a model does on its own, the more a good test is worth.
+  source: zhao-survey-large-language-models
+  where: Section on tool manipulation and its table of test sets
+
+concepts:
+  - id: in-context-learning
+    title: Learn from the question
+    summary: Show a few solved examples in the prompt, and a large model follows their pattern. None of its weights change.
+    level: advanced
+    needs: [large-language-model, prompt]
+    related: [few-shot-learning]
+    aliases: [few-shot-prompting]
+    sources: [zhao-survey-large-language-models, chen-prompt-engineering]
+  - id: chain-of-thought
+    title: Step by step
+    summary: A large model that writes down its steps first gets more right on tasks that need several of them. Small models gain little from it.
+    level: advanced
+    needs: [in-context-learning]
+    sources: [chen-prompt-engineering, zhao-survey-large-language-models]
+  - id: reasoning-model
+    title: Trained to think longer
+    summary: Some models are trained by reward to work through many steps before they answer. That helps with hard problems, and takes more time and computing.
+    level: expert
+    needs: [chain-of-thought, learning-from-human-feedback]
+    sources: [xu-large-reasoning-models, bengio-international-ai-safety-report-2026]
+  - id: retrieval-augmented-generation
+    title: Look it up first
+    summary: The system searches a collection for texts that fit, and gives them to the model with the question. You can then check the answer there.
+    level: advanced
+    needs: [large-language-model, word-embeddings]
+    related: [computer-science/inverted-index, hallucination]
+    aliases: [rag]
+    sources: [zhao-survey-large-language-models]
+  - id: language-agent
+    title: Models that act
+    summary: A language model can plan, use a tool such as a search, read the result and go on. A simple mistake can spoil the rest.
+    level: advanced
+    needs: [large-language-model, agents-and-environments]
+    related: [automated-planning]
+    aliases: [ai-agent, tool-use]
+    sources: [wang-language-model-agents, bengio-when-ai-becomes-agent]
+  - id: prompt-injection
+    title: When a text gives orders
+    summary: An agent can mistake words hidden in a web page for your orders. So it should be allowed to do only what the task needs.
+    level: advanced
+    needs: [language-agent]
+    related: [model-safeguards]
+    sources: [bengio-international-ai-safety-report-2026]
+  - id: testing-language-models
+    title: Hard to examine
+    summary: A model may already have read the questions of a test with their answers. And a high score doesn't promise good work in real life.
+    level: advanced
+    needs: [large-language-model, data-leakage]
+    aliases: [benchmark]
+    sources: [zhao-survey-large-language-models, bengio-international-ai-safety-report-2026]
+
+lessons:
+  - id: show-dont-tell
+    title: Show, don't tell
+    short: Show, don't tell
+    goal: How examples and written steps in a prompt help a large model.
+    teaches: [in-context-learning, chain-of-thought]
+  - id: thinking-longer
+    title: Thinking longer
+    short: Thinking longer
+    goal: How models are trained to work through hard problems.
+    teaches: [reasoning-model]
+  - id: look-it-up-first
+    title: Look it up first
+    short: Look it up first
+    goal: How a model can answer from texts that you can check.
+    teaches: [retrieval-augmented-generation]
+  - id: a-model-that-acts
+    title: A model that acts
+    short: A model that acts
+    goal: What an agent can do for you, and what keeps it from obeying strangers.
+    teaches: [language-agent, prompt-injection]
+  - id: examine-the-talker
+    title: Examine the talker
+    short: Examine the talker
+    goal: Why it is hard to find out what a language model can do.
+    teaches: [testing-language-models]
+
+checkpoint:
+  id: from-words-to-deeds-checkpoint
+  title: The helpful agent
+  short: Checkpoint
+  goal: Plan a task for an agent, with the right tools, limits and checks.

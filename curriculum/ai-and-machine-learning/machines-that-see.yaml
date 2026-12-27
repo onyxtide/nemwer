@@ -1,0 +1,96 @@
+format: unit/1
+id: machines-that-see
+title: Machines that see
+question: How does a machine find a zebra in a photo?
+summary: A small window that slides over the picture, layers that build animals from edges, and boxes and colours that say what is where.
+
+animal:
+  model: grevys-zebra
+  name: Grevy's zebra
+  story: >-
+    In January 2016, people all over northern Kenya photographed Grevy's zebras. A computer
+    recognised each animal in the pictures. This gave the first full count of these endangered
+    zebras in Kenya.
+  source: tuia-machine-learning-wildlife
+  where: Box 1, on Wildbook and the Great Grevy's Rally
+
+concepts:
+  - id: convolutional-network
+    title: A small window that slides
+    summary: The same small filter looks at each part of a picture in turn. It finds its pattern anywhere, and needs far fewer weights.
+    level: core
+    needs: [forward-pass, pictures-as-numbers]
+    related: [mathematics/convolution]
+    aliases: [convolution-filter, cnn]
+    sources: [karpathy-cs231n-notes, neuromatch-deep-learning]
+  - id: pooling
+    title: Take a step back
+    summary: Shrinking the map keeps what was found and is less strict about where. The next layer then looks at a larger part of the picture.
+    level: core
+    needs: [convolutional-network]
+    aliases: [receptive-field]
+    sources: [karpathy-cs231n-notes, neuromatch-deep-learning]
+  - id: feature-hierarchy
+    title: From edges to animals
+    summary: The first layers react to edges and colours, later ones to textures, eyes and whole animals. Nobody programmed these steps.
+    level: core
+    needs: [pooling]
+    related: [saliency-map]
+    sources: [zhang-dive-into-deep-learning]
+  - id: data-augmentation
+    title: More pictures for free
+    summary: Turn a picture round, cut it or make it darker, and it still shows the same animal. Such changes teach a network what doesn't matter.
+    level: core
+    needs: [pictures-as-numbers, generalisation]
+    sources: [zhang-dive-into-deep-learning, sheppert-mitigating-overfitting]
+  - id: transfer-learning
+    title: Start from something learned
+    summary: A network trained on a million pictures already knows edges and shapes. With few pictures of your own, you can teach it a new task.
+    level: core
+    needs: [feature-hierarchy]
+    related: [instruction-tuning]
+    aliases: [fine-tuning, pre-training]
+    sources: [karpathy-cs231n-notes, zhang-dive-into-deep-learning]
+  - id: object-detection
+    title: What is where?
+    summary: The network draws a box around each thing and names it. Some networks do both in a single look, which is fast enough for video.
+    level: advanced
+    needs: [convolutional-network, softmax]
+    aliases: [bounding-box, yolo]
+    sources: [zhang-dive-into-deep-learning, hussain-yolo-object-detection]
+  - id: image-segmentation
+    title: Every pixel gets a name
+    summary: Each pixel is marked as road, sky or zebra. The network first shrinks the picture to understand it, then grows it back to full size.
+    level: advanced
+    needs: [pooling, softmax]
+    related: [object-detection]
+    aliases: [semantic-segmentation, u-net]
+    sources: [zhang-dive-into-deep-learning]
+
+lessons:
+  - id: a-window-that-slides
+    title: A window that slides
+    short: A window that slides
+    goal: How one small filter finds its pattern anywhere in a picture.
+    teaches: [convolutional-network, pooling]
+  - id: from-edges-to-animals
+    title: From edges to animals
+    short: From edges to animals
+    goal: What the layers of a network look for.
+    teaches: [feature-hierarchy]
+  - id: more-from-less
+    title: More from less
+    short: More from less
+    goal: How to train a network with only a few pictures.
+    teaches: [data-augmentation, transfer-learning]
+  - id: what-is-where
+    title: What is where?
+    short: What is where?
+    goal: How a machine finds things in a picture, and their outlines.
+    teaches: [object-detection, image-segmentation]
+
+checkpoint:
+  id: machines-that-see-checkpoint
+  title: Count the zebras
+  short: Checkpoint
+  goal: Choose the right network for a photo, and teach it with few examples.

@@ -1,0 +1,81 @@
+format: unit/1
+id: learning-from-examples
+title: Learning from examples
+question: How does a machine learn what a penguin is?
+summary: Examples with names, neighbours that vote, borders between groups, and questions that lead to an answer.
+
+animal:
+  model: adelie-penguin
+  name: Adélie penguin
+  story: >-
+    Adélie, chinstrap and gentoo penguins were measured on three islands off Antarctica. From the
+    length of a flipper and the shape of a bill, a machine can learn to name the species.
+  source: van-der-burg-introduction-deep-learning
+  where: Episode on the penguins data set, description of the data
+
+concepts:
+  - id: features-and-labels
+    title: Features and labels
+    summary: An example has features, which you can measure, and often a label, the right answer. A machine looks for the link between the two.
+    level: foundations
+    needs: [rules-or-examples]
+    aliases: [training-example]
+    sources: [google-machine-learning-crash-course]
+  - id: kinds-of-learning
+    title: Three ways to learn
+    summary: With the right answers, without them, or by reward. Which way fits depends on what your examples can tell you.
+    level: foundations
+    needs: [features-and-labels]
+    related: [reinforcement-learning]
+    aliases: [supervised-learning, unsupervised-learning]
+    sources: [royal-society-machine-learning, zhang-dive-into-deep-learning]
+  - id: nearest-neighbours
+    title: Ask the nearest neighbours
+    summary: To name something new, find the most similar examples that you know, and let them vote. A lot depends on what you count as similar.
+    level: foundations
+    needs: [features-and-labels]
+    related: [mathematics/coordinates]
+    aliases: [k-nearest-neighbours]
+    sources: [scikit-learn-user-guide, karpathy-cs231n-notes]
+  - id: classification
+    title: Sorting into groups
+    summary: The machine draws a border between groups, and each new example lands on one side. A straight border is the simplest, but often not enough.
+    level: foundations
+    needs: [features-and-labels]
+    related: [mathematics/linear-functions, mathematics/logistic-regression]
+    aliases: [mathematics/classification, decision-boundary, perceptron]
+    sources: [van-der-burg-introduction-deep-learning, carpentries-machine-learning-scikit-learn]
+  - id: decision-tree
+    title: A tree of questions
+    summary: A chain of simple questions leads to an answer, as in a guessing game. The machine picks the questions that separate the examples best.
+    level: foundations
+    needs: [classification]
+    sources: [scikit-learn-user-guide, blockeel-decision-trees]
+
+lessons:
+  - id: name-that-penguin
+    title: Name that penguin
+    short: Name that penguin
+    goal: What an example looks like to a machine, and three ways to learn from it.
+    teaches: [features-and-labels, kinds-of-learning]
+  - id: ask-the-neighbours
+    title: Ask the neighbours
+    short: Ask the neighbours
+    goal: How to name something new by looking at what is similar.
+    teaches: [nearest-neighbours]
+  - id: draw-the-border
+    title: Draw the border
+    short: Draw the border
+    goal: How a line can separate two groups, and when it can't.
+    teaches: [classification]
+  - id: twenty-questions
+    title: Twenty questions
+    short: Twenty questions
+    goal: How a few good questions lead to the answer.
+    teaches: [decision-tree]
+
+checkpoint:
+  id: learning-from-examples-checkpoint
+  title: Sort the penguins
+  short: Checkpoint
+  goal: Pick a way to learn, and name birds that nobody has named for you.

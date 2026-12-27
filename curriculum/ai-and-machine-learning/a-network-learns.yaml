@@ -1,0 +1,82 @@
+format: unit/1
+id: a-network-learns
+title: How a network learns
+question: How does every weight learn its share of the mistake?
+summary: A signal that runs forward, an error that runs back, a bend that makes depth worth it, and what can go wrong on the way.
+
+animal:
+  model: mealworm
+  name: Mealworm
+  story: >-
+    Mealworm larvae learned which branch of a maze held apple. Then they tasted apple made bitter
+    with lemon juice. Back in the maze, they avoided that branch. A bad result had changed an
+    earlier choice.
+  source: chiandetti-insect-larva-change-mind
+  where: Figures 2 and 3 and the text about them
+
+concepts:
+  - id: forward-pass
+    title: Through the layers
+    summary: Numbers enter, and each layer multiplies them by its weights and hands on the result. One run from input to output is a forward pass.
+    level: core
+    needs: [neural-networks, mathematics/matrix-multiplication]
+    aliases: [multilayer-perceptron]
+    sources: [zhang-dive-into-deep-learning, karpathy-cs231n-notes]
+  - id: activation-function
+    title: The bend that matters
+    summary: Layers that only multiply and add are no better than one. A simple bend after each, such as cutting off negative numbers, changes that.
+    level: core
+    needs: [forward-pass, mathematics/linear-functions]
+    aliases: [relu, sigmoid]
+    sources: [google-machine-learning-crash-course, karpathy-cs231n-notes]
+  - id: backpropagation
+    title: Sharing out the mistake
+    summary: The chain rule carries the error from the output back through every layer. A single run back tells every weight how to change.
+    level: core
+    needs: [forward-pass, loss-function, mathematics/chain-rule]
+    related: [learning-in-brains]
+    aliases: [mathematics/backpropagation, automatic-differentiation, computational-graph]
+    sources: [karpathy-cs231n-notes, zhang-dive-into-deep-learning]
+  - id: vanishing-gradient
+    title: When the signal fades
+    summary: On the way back through many layers, the signal is multiplied again and again. If it fades or explodes, the first layers can't learn.
+    level: core
+    needs: [backpropagation, activation-function]
+    aliases: [exploding-gradient]
+    sources: [google-machine-learning-crash-course, zhang-dive-into-deep-learning]
+  - id: universal-approximation
+    title: Any curve you like
+    summary: With enough neurons, one hidden layer can come close to any unbroken curve on a limited range. How to find the weights is another matter.
+    level: advanced
+    needs: [activation-function]
+    related: [capacity-of-a-model]
+    aliases: [mathematics/universal-approximation]
+    sources: [karpathy-cs231n-notes, devore-neural-network-approximation]
+
+lessons:
+  - id: through-the-layers
+    title: Through the layers
+    short: Through the layers
+    goal: How a signal runs through a network, and why it needs a bend.
+    teaches: [forward-pass, activation-function]
+  - id: share-out-the-mistake
+    title: Share out the mistake
+    short: Share out the mistake
+    goal: How each weight learns what it did wrong.
+    teaches: [backpropagation]
+  - id: a-fading-signal
+    title: A fading signal
+    short: A fading signal
+    goal: Why the first layers of a deep network can stop learning.
+    teaches: [vanishing-gradient]
+  - id: any-curve-you-like
+    title: Any curve you like
+    short: Any curve you like
+    goal: What a network could do in principle, and what this doesn't promise.
+    teaches: [universal-approximation]
+
+checkpoint:
+  id: a-network-learns-checkpoint
+  title: Follow the error
+  short: Checkpoint
+  goal: Trace a mistake back to the weight that caused it.

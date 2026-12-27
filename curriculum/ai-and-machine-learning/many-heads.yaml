@@ -1,0 +1,75 @@
+format: unit/1
+id: many-heads
+title: Many heads
+question: Can many weak models beat a strong one?
+summary: How a tree grows, how a forest votes, how each new tree repairs the last, and what they all looked at.
+
+animal:
+  model: eurasian-scops-owl
+  name: Eurasian scops owl
+  story: >-
+    The Eurasian scops owl is one of 17 species in a review that joined 71 studies from 13
+    countries. A single study says little. Together, they show how animals respond to a changing
+    climate.
+  source: radchuk-animal-responses-climate-change
+  where: Results, first section, and the figure that shows the species
+
+concepts:
+  - id: tree-growing
+    title: How a tree grows
+    summary: At each step, the tree takes the question that leaves the purest groups. If nobody stops it, it learns every example by heart.
+    level: core
+    needs: [decision-tree, generalisation]
+    related: [mathematics/information-entropy]
+    aliases: [information-gain, gini-impurity]
+    sources: [scikit-learn-user-guide, blockeel-decision-trees]
+  - id: random-forest
+    title: A forest that votes
+    summary: Grow many trees, each from a random sample and with random features to choose from. Their mistakes differ, so many cancel out in the vote.
+    level: core
+    needs: [tree-growing, mathematics/bootstrap]
+    aliases: [bagging, ensemble]
+    sources: [scikit-learn-user-guide, blockeel-decision-trees, carpentries-machine-learning-scikit-learn]
+  - id: boosting
+    title: Learn from the last mistake
+    summary: Small trees are added one after another, and each one works on what the others still get wrong. For data in tables, this is excellent.
+    level: core
+    needs: [tree-growing, loss-function]
+    aliases: [gradient-boosting, adaboost]
+    sources: [scikit-learn-user-guide]
+  - id: permutation-importance
+    title: What did the forest look at?
+    summary: Shuffle one feature, and see how much worse the model gets. If two features say nearly the same, one can stand in for the other.
+    level: core
+    needs: [random-forest, test-data]
+    related: [feature-attribution]
+    aliases: [feature-importance]
+    sources: [scikit-learn-user-guide]
+
+lessons:
+  - id: which-question-first
+    title: Which question first?
+    short: Which question first?
+    goal: How a tree finds its best question, and when to stop it.
+    teaches: [tree-growing]
+  - id: ask-the-forest
+    title: Ask the forest
+    short: Ask the forest
+    goal: Why many different trees together are better than one.
+    teaches: [random-forest]
+  - id: one-more-repair
+    title: One more repair
+    short: One more repair
+    goal: How small trees correct one another.
+    teaches: [boosting]
+  - id: shuffle-and-see
+    title: Shuffle and see
+    short: Shuffle and see
+    goal: How to find out what a model relies on.
+    teaches: [permutation-importance]
+
+checkpoint:
+  id: many-heads-checkpoint
+  title: Count the votes
+  short: Checkpoint
+  goal: Build a team of trees, and find out what it relies on.

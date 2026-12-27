@@ -1,0 +1,76 @@
+format: unit/1
+id: preparing-data
+title: Preparing the data
+question: What happens before a machine learns?
+summary: Numbers on one scale, names as numbers, gaps in the table, and answers that leak in by mistake.
+
+animal:
+  model: crabeater-seal
+  name: Crabeater seal
+  story: >-
+    Crabeater seals carry instruments through the polar sea. These store far more than they can send
+    by satellite, and the rest arrives only if somebody finds the instrument. Data often comes with
+    gaps.
+  source: harcourt-animal-borne-telemetry
+  where: Sections on data transfer by satellite and on recovered instruments
+
+concepts:
+  - id: feature-scaling
+    title: Everything on one scale
+    summary: An income in thousands drowns an age in years. With all features on similar scales, each of them counts, and many models learn faster.
+    level: core
+    needs: [features-and-labels, mathematics/standard-deviation]
+    aliases: [normalisation, standardisation]
+    sources: [google-machine-learning-crash-course]
+  - id: one-hot-encoding
+    title: Names as numbers
+    summary: Red, green and blue have no order, so don't call them 1, 2 and 3. Give each its own column of ones and zeros.
+    level: core
+    needs: [features-and-labels]
+    related: [word-embeddings]
+    aliases: [categorical-data]
+    sources: [google-machine-learning-crash-course]
+  - id: missing-values
+    title: Filling the gaps
+    summary: You can drop an empty cell, fill in a good guess, or mark it as empty. That it is empty can itself be a clue.
+    level: core
+    needs: [features-and-labels, mathematics/mean-and-median]
+    aliases: [imputation]
+    sources: [scikit-learn-user-guide, google-machine-learning-crash-course]
+  - id: data-leakage
+    title: When the answer leaks in
+    summary: If anything from the test slips into training, the result looks wonderful and fails in real life. Even scaling data too early can do this.
+    level: core
+    needs: [test-data, feature-scaling]
+    aliases: [leakage]
+    sources: [scikit-learn-user-guide]
+  - id: feature-selection
+    title: Less can be more
+    summary: Features that don't help can make a model worse and slower. Keep the useful ones, and choose them with the training data alone.
+    level: core
+    needs: [data-leakage, generalisation]
+    related: [permutation-importance]
+    sources: [scikit-learn-user-guide]
+
+lessons:
+  - id: one-scale-for-all
+    title: One scale for all
+    short: One scale for all
+    goal: Why a machine needs numbers of a similar size.
+    teaches: [feature-scaling]
+  - id: names-and-gaps
+    title: Names and gaps
+    short: Names and gaps
+    goal: What to do with words and with empty cells in a table.
+    teaches: [one-hot-encoding, missing-values]
+  - id: the-answer-leaked
+    title: The answer leaked
+    short: The answer leaked
+    goal: How a test can be spoiled before it starts.
+    teaches: [data-leakage, feature-selection]
+
+checkpoint:
+  id: preparing-data-checkpoint
+  title: Ready to learn
+  short: Checkpoint
+  goal: Clean a messy table without giving the answer away.
