@@ -220,18 +220,21 @@ units:
     step stretches space. The need change-of-variables covers this.'
   part: machines-that-invent
   verdict: ok
-- seal: 100ab4f9456f
+- seal: 8dcd3ac5c252
   by: ai
   'on': '2026-12-27'
-  note: '"One such design learned 49 video games" isn''t true. It was tested on 49 games. In Montezuma''s Revenge
-    it scored 0, like random play, and in four others it stayed below 10 per cent of the human score. It reached
-    75 per cent or more in 29 (tables 3 and 4 of arXiv 1509.06461, with the scores of Mnih et al., 2015). Better:
-    "One such design was tried on 49 video games and played many of them about as well as a person." The rest is
-    fine. Story read in the abstract at PLOS Biology: over one-third of the places mismatched, and the predators
-    ahead in every such case. The abstract doesn''t name the rough-skinned newt, but the tables do, beside two other
-    species.'
+  note: 'Story: opened the paper at PLOS. The abstract says that over one third of the localities were mismatched,
+    and that predators were ahead in every case; the results count ten of 28. Two small remarks. The author summary
+    says that garter snakes “in some populations” have evolved resistance, so “in many places” would be more exact.
+    And in six of the ten places the newts carried little or no poison and the snakes had only their old, low resistance,
+    so not every mismatch is a race that the snakes won. Concepts: checked in Sutton and Barto, Reinforcement Learning,
+    2nd edition. Section 16.5 gives the network on 49 Atari games 75 per cent of the human score or more on 29 of
+    46 games, and a better score than the human on 22, so “many as well as people” holds. Tree search, the win at
+    Go and the steadier learning with a critic are there too. Self-play: a program can be stronger than all people
+    and still have blind spots, as “Adversarial Policies Beat Superhuman Go AIs” (arXiv 2211.00241) shows. That
+    would suit the lesson. Needs, levels and order are fine. No advice.'
   part: learning-to-play-and-win
-  verdict: fix
+  verdict: ok
 - seal: 71f12c7d99d5
   by: ai
   'on': '2026-12-27'
@@ -240,26 +243,35 @@ units:
     the question of the unit, which asks about webs, molecules and trees.'
   part: networks-for-shapes
   verdict: ok
-- seal: 546f51257574
+- seal: ea43d3c2d1ef
   by: ai
   'on': '2026-12-27'
-  note: 'Story read in the preprint (arXiv 2501.09967v1, Figure 22), because the journal''s page was blocked. The
-    clues about the red panda are there. "You can check such reasons yourself" isn''t, and the text beside the figure
-    says nearly the opposite: with up to 10,000 clues people can''t keep track, random words work almost as well,
-    and this undermines how faithful the explanations are. Say that instead, as it suits the unit. Small remarks:
-    no concept covers models built from clues, though the first goal and the story speak of them. In the concept
-    on dividing a prediction, "Other methods divide it differently" is vague, because no method was named.'
+  note: 'Story: the publisher''s page was refused (403), so I read the authors'' preprint, arXiv 2501.09967v1. Its
+    Figure 22, on the LaBo system, shows the red panda with “thick, soft fur”, “reddish brown fur” and “ears are
+    also red”. The text beside it says that LaBo uses up to 10,000 concepts, and that humans cannot keep track of
+    so many. That part is in the text and not in the figure, so the place could name the section as well. I could
+    not check the figure number in the published version. Concepts: true as they stand. Small remarks. Shapley''s
+    rule divides the difference between a prediction and the average prediction, not the whole prediction. There
+    are often several smallest changes that lead to another answer, so a counterfactual tells you something that
+    mattered, not all of it. A stand-in can also imitate a model as a whole, not only around one case. The readable
+    models and the counterfactuals need little and could be core. No advice.'
   part: opening-the-black-box
-  verdict: fix
-- seal: eb26ce445d2a
+  verdict: ok
+- seal: 44dc58e18997
   by: ai
   'on': '2026-12-27'
-  note: '"If the cameras, the seasons or people''s habits change, it gets worse" is a rule with well-known exceptions.
-    The WILDS study (arXiv 2012.07421, section 8 and appendix F) lists real shifts that hardly hurt. "It often gets
-    worse" would do. The rest is fine. Story read in Tutorial 10, first method: the figure and the text show the
-    great white shark taken for a dugong. The tutorial''s point is that such mistakes stay similar in meaning, and
-    the dugong was the network''s second guess before. Small remark: the lesson on learning without collecting should
-    say that the changes that travel can give data away too (arXiv 1906.08935).'
+  note: 'To fix, in “What a model can''t keep to itself”: “above all unusual ones” is only half true. It holds when
+    somebody tests whether a person was in the data (“Membership Inference Attacks From First Principles”, arXiv
+    2112.03570, Figure 13). But this concept builds on large language models, and these give away above all what
+    they saw many times. In “Deduplicating Training Data Mitigates Privacy Risks in Language Models” (arXiv 2202.06539),
+    a text that was there ten times came out about 1000 times as often as a text that was there once. “Quantifying
+    Memorization Across Neural Language Models” (arXiv 2202.07646) also names repetition. Name both, unusual people
+    and repeated text. Story: true. Tutorial 10 of the course says that the great white shark becomes a dugong,
+    and its picture shows this. Each pixel changes by about 1 of 255. The link goes to the front page; the page
+    of Tutorial 10 would be closer. Small remarks. Networks that agree can still be wrong together. The changes
+    that travel in federated learning can give away something too. The noise could need computer-science/differential-privacy.
+    Proofs: “usually too much work” is safer, because a contest in 2022 had a network with 138 million parameters
+    (arXiv 2301.05815), though its authors still call large networks a challenge. No advice.'
   part: sturdy-and-discreet
   verdict: fix
 - seal: 2b123de7b6bf
@@ -313,16 +325,19 @@ units:
     and sea surface temperature as the common driver.'
   part: causes-and-discoveries
   verdict: ok
-- seal: 9e290524a2d1
+- seal: ad40f1a86255
   by: ai
   'on': '2026-12-27'
-  note: 'Compared with the contents of Russell and Norvig, Artificial Intelligence: A Modern Approach (4th edition),
-    for beginners, and of Goodfellow, Bengio and Courville, Deep Learning, for later years. Also with Dive into
-    Deep Learning and Murphy, Probabilistic Machine Learning: An Introduction. Nearly every chapter has its place
-    here or in another subject. Nothing is missing that the listed concepts can''t be followed without. For a map
-    that calls itself complete, I didn''t find: learning from demonstrations and working out a goal from behaviour
-    (Russell and Norvig 22.6), unless robotics has it; approximate inference in models with hidden causes (Goodfellow,
-    chapter 19), which would also support the variational autoencoder; probabilistic programming (Russell and Norvig,
-    chapter 15); and a short history of the field (1.3). The first two matter most.'
+  note: 'Compared with the tables of contents of Géron, Hands-On Machine Learning, 3rd edition (beginners), Russell
+    and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, and Murphy, Probabilistic Machine Learning:
+    Advanced Topics (later years). Nearly all chapters have their place here, and the order works. Missing: forecasting
+    a series of numbers over time, such as demand or temperature. Géron gives it a large part of chapter 15, and
+    Murphy has it in 18.8, 29.7 and 29.12. No name on this sheet points to it: “Words in order” is about words and
+    sound. If Mathematics teaches it, a link from there would do. Smaller gaps, worth a concept each. Learning by
+    watching somebody (imitation and inverse reinforcement learning): Russell and Norvig 22.6, Murphy 35.6.3; perhaps
+    it belongs to Robotics. Grammar and parsing: Russell and Norvig 23.2 to 23.4; no other subject on the list covers
+    language. Depth and movement from pictures: Russell and Norvig 25.3 and 25.6. Local search, such as hill climbing
+    and simulated annealing: Russell and Norvig 4.1; perhaps it is in Computer science. I judged the other units
+    by their names only.'
   part: map
-  verdict: ok
+  verdict: fix
