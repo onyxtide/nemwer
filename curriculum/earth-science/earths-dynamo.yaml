@@ -1,8 +1,8 @@
 format: unit/1
 id: earths-dynamo
 title: The Earth's dynamo
-question: Why does the Earth have a magnetic field, and how do we know that it has turned round?
-summary: Moving iron in the core, the memory of rocks, the paths of old continents, and a field that weakens, recovers and flips.
+question: Why does the Earth have a magnetic field, and how do we know that the field has flipped?
+summary: Moving iron in the core, the memory of rocks, the paths of old continents, and a field that has flipped many times.
 
 animal:
   model: eastern-bluebird
@@ -25,14 +25,22 @@ concepts:
 
   - id: palaeomagnetism
     title: Rocks with a compass inside
-    summary: Magnetic grains in cooling lava, or settling in mud, take on the direction of the field and keep it. They show where north was.
+    summary: Magnetic grains in cooling lava, or settling in mud, take on the direction of the field and often keep it. They show where north was.
     level: advanced
     needs: [magnetic-stripes, igneous-rock]
     sources: [earle-physical-geology, webb-introduction-oceanography, head-early-middle-pleistocene-boundary]
 
+  - id: magnetic-latitude
+    title: How far north was this rock?
+    summary: The field lies flat near the equator and stands steep near the poles. Its tilt in old rock can tell at which latitude the rock formed.
+    level: advanced
+    needs: [palaeomagnetism, continental-drift, latitude-and-longitude]
+    aliases: [polar-wander, magnetic-inclination]
+    sources: [earle-physical-geology]
+
   - id: magnetic-reversals
     title: When north becomes south
-    summary: The field has changed its direction many times. The last full reversal, about 774,000 years ago, now marks a border in geological time.
+    summary: The field has flipped many times. The last full reversal, about 773,000 years ago, helps to mark a border in geological time.
     level: advanced
     needs: [palaeomagnetism, geodynamo, matching-layers]
     aliases: [matuyama-brunhes-reversal]
@@ -40,10 +48,10 @@ concepts:
 
   - id: plates-that-turn
     title: Plates that turn on a ball
-    summary: Every plate turns around a point on the globe, so its parts move at different speeds. Old magnetic rocks show how continents have travelled.
+    summary: Every plate turns around a point on the globe, so its parts move at different speeds. Places far from that point usually move faster.
     level: advanced
-    needs: [palaeomagnetism, measuring-plate-motion]
-    aliases: [euler-pole, polar-wander]
+    needs: [measuring-plate-motion]
+    aliases: [euler-pole]
     sources: [earle-physical-geology]
 
   - id: cooling-core
@@ -78,8 +86,8 @@ lessons:
   - id: a-continent-on-its-way
     title: A continent on its way
     short: A continent on its way
-    goal: Turn a plate on a globe, then read from old lava how a continent has travelled.
-    teaches: [plates-that-turn]
+    goal: Read from the tilt in old lava where a continent once lay, then turn its plate on a globe.
+    teaches: [magnetic-latitude, plates-that-turn]
 
   - id: how-old-is-the-heart
     title: How old is the inner core?
