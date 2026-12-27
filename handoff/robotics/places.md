@@ -320,11 +320,11 @@ For whoever writes a lesson: the place that was read when the map was made. Open
 
 | Idea | Sources | Place |
 | --- | --- | --- |
-| `decentralised-robot-control` | `duan-animal-collective-behaviors-swarm`, `orr-multi-robot-learning` | Duan et al., centralised, distributed and hybrid control; Orr and Dutta §2–3 |
+| `decentralised-robot-control` | `duan-animal-collective-behaviors-swarm`, `orr-multi-agent-deep-reinforcement-learning` | Duan et al., centralised, distributed and hybrid control; Orr and Dutta §2–3 |
 | `robot-formation` | `schranz-swarm-robotic-behaviors-applications`, `duan-animal-collective-behaviors-swarm` | Schranz et al. §2.1.2, coordinated motion |
 | `robot-consensus` | `schranz-swarm-robotic-behaviors-applications` | Schranz et al. §2.1.3, consensus; §2.2.2, distributed consensus |
-| `robot-task-allocation` | `orr-multi-robot-learning`, `schranz-swarm-robotic-behaviors-applications` | Orr and Dutta §3.4; Schranz et al. §2.1.3 |
-| `multi-robot-coverage` | `orr-multi-robot-learning`, `chung-robotic-depths` | Orr and Dutta §3.1, Coverage and Exploration; Chung et al., abstract (teams underground) |
+| `robot-task-allocation` | `orr-multi-agent-deep-reinforcement-learning`, `schranz-swarm-robotic-behaviors-applications` | Orr and Dutta §3.4; Schranz et al. §2.1.3 |
+| `multi-robot-coverage` | `orr-multi-agent-deep-reinforcement-learning`, `chung-robotic-depths` | Orr and Dutta §3.1, Coverage and Exploration; Chung et al., abstract (teams underground) |
 
 ## `robots-on-the-road`: Robots on the road
 
