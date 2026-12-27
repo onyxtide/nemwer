@@ -1,10 +1,10 @@
 # Handoff: microbiology and immunology
 
-State on 27 December 2026. The curriculum map is written in full: 39 units, 278 concepts, 126 lessons and 39 checkpoints. The first 8 units came from biology, and 31 are new. No lesson is written yet. Its sign is a virus that lands on bacteria.
+State on 27 December 2026. The curriculum map is written in full: 39 units, 284 concepts, 129 lessons and 39 checkpoints. The first 8 units came from biology, and 31 are new. No lesson is written yet. Its sign is a virus that lands on bacteria.
 
 ## What is there
 
-The map climbs from what a germ is to questions that specialists still argue about: 32 concepts are for beginners, 72 are core, 141 advanced and 33 for experts. `map.yaml` has the order.
+The map climbs from what a germ is to questions that specialists still argue about: 32 concepts are for beginners, 73 are core, 147 advanced and 32 for experts. `map.yaml` has the order.
 
 - **Microbes:** `finding-the-invisible`, `microbes-at-work`, `how-germs-travel`, `build-of-a-bacterium`, `life-at-the-limits`, `when-bacteria-do-harm`, `gut-garden`, `outsmarting-the-medicines`, `shared-meals-and-living-wires`, `insect-partners`, `bacterial-decisions`, `microbe-wars`, `bacteria-against-phages`, `microbial-worlds`.
 - **Viruses, fungi and parasites:** `how-viruses-copy-themselves`, `viruses-that-change-and-hide`, `virosphere`, `fungi-up-close`, `parasites-with-a-plan`.
@@ -16,7 +16,7 @@ The map climbs from what a germ is to questions that specialists still argue abo
 
 Mario decided on 27 December 2026 that papers come only from the list `nemwer_stage_a6_cleaned.csv`, and that the open textbooks and courses in the catalogue stay. So every paper named in the 31 new units is on that list. The 8 older units still name some papers that aren't, and the sources thread looks after those.
 
-- 226 records are new. For most of them the licence was read in the article itself (`own-site`), and the passages that matter were compared with the summaries. Where `checked_how` says `publisher-deposit`, only the abstract and the publisher's entry could be read, so read the article before you adapt it.
+- 229 records are new. For most of them the licence was read in the article itself (`own-site`), and the passages that matter were compared with the summaries. Where `checked_how` says `publisher-deposit`, only the abstract and the publisher's entry could be read, so read the article before you adapt it.
 - `sources` says where to look first. It doesn't prove every sentence of a summary.
 - Many are reviews for specialists. For the units at the start there are 40 articles for young readers from Frontiers for Young Minds, and Kaiser's and Kimball's books.
 
@@ -24,7 +24,7 @@ Mario decided on 27 December 2026 that papers come only from the list `nemwer_st
 
 Bacteria, archaea, viruses, fungi and protists in themselves, how microbes live together and run the cycles of the planet, resistance as evolution, and how bodies defend themselves.
 
-**Leave to others:** diseases in people (medicine), medicines against germs (pharmacology), how epidemics spread (ecology), the origin and the border of life (biology), CRISPR and how genes jump between species (genetics), the immune systems of plants (botany), prions (biochemistry).
+**Leave to others:** diseases in people (medicine), medicines against germs (pharmacology), how epidemics spread and how vaccinated people shield others (ecology), cancer as an illness (medicine), the origin and the border of life (biology), CRISPR and how genes jump between species (genetics), the immune systems of plants (botany), prions (biochemistry).
 
 ## What to watch
 

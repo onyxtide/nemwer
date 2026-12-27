@@ -8,8 +8,8 @@ animal:
   model: star-ascidian
   name: Star ascidian
   story: >-
-    These small sea animals live in colonies. When two colonies meet, they grow together only if they share
-    a certain gene. They have no T or B cells, but they do have cells much like our natural killers.
+    When two colonies of this small sea animal meet, they grow together only if they share the same version
+    of a certain gene. They have no T or B cells, but they have cells much like our natural killers.
   source: chen-comprehensive-snapshots-natural-killer
   where: The part on cells like NK cells in colonial sea animals
   link: https://doi.org/10.1038/s41392-024-02005-w
@@ -25,7 +25,7 @@ concepts:
 
   - id: missing-self
     title: Missing name tag
-    summary: Some viruses hide by removing the name tags from a cell. Natural killers look for exactly that, and attack cells that show none.
+    summary: Some viruses hide by removing the name tags from a cell. Natural killers look for exactly that, and are quick to attack such cells.
     level: advanced
     needs: [natural-killer-cell, antigen-presentation]
     related: [immune-evasion]
@@ -40,7 +40,7 @@ concepts:
     sources: [pende-killer-ig-like-receptors]
 
   - id: innate-lymphoid-cell
-    title: Guards without a memory
+    title: Helpers that don't wait
     summary: They act like helper T cells but have no receptor for one certain germ. They sit in gut and skin and answer to alarm messages.
     level: advanced
     needs: [cytokine, t-cell, body-barriers]
@@ -56,10 +56,18 @@ concepts:
 
   - id: mait-cell
     title: T cells that smell microbes
-    summary: MAIT cells recognise small leftovers from the life of microbes. You have many of them, and other mammals have them too.
+    summary: MAIT cells recognise small leftovers from the life of microbes. You have many of them, and so do many other mammals.
     level: advanced
     needs: [t-cell, microbiome]
     sources: [salou-development-functions-mait-cells]
+
+  - id: tumour-watch
+    title: Watching for tumours
+    summary: Changed genes can make a tumour cell look foreign. T cells and natural killers destroy such cells, but some tumours find ways to hide.
+    level: advanced
+    needs: [natural-killer-cell, t-cell, cell-biology/cancer-cell]
+    related: [t-cell-exhaustion]
+    sources: [marraco-good-news-immunotherapy-our, kimball-biology, kaiser-microbiology]
 
 lessons:
   - id: the-missing-name-tag
@@ -73,6 +81,12 @@ lessons:
     short: Quick guards at the border
     goal: Meet the cells that stand between fast and slow defence.
     teaches: [innate-lymphoid-cell, gamma-delta-t-cell, mait-cell]
+
+  - id: cells-gone-wrong
+    title: Cells gone wrong
+    short: Cells gone wrong
+    goal: Find out how defenders notice one of your own cells that has changed, and why they can miss it.
+    teaches: [tumour-watch]
 
 checkpoint:
   id: natural-killers-checkpoint
