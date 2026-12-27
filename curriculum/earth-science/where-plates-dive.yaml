@@ -17,7 +17,7 @@ animal:
 concepts:
   - id: slab-dehydration
     title: A plate that sweats
-    summary: Minerals in the sinking plate lose their water step by step as they warm. It helps the rock above to melt, and some goes deeper.
+    summary: Minerals in the sinking plate lose their water step by step as they warm. This water helps the rock above melt, and some goes deeper.
     level: advanced
     needs: [volcanic-arc, deep-but-cool]
     aliases: [serpentine]
@@ -27,15 +27,24 @@ concepts:
     title: Bend, snap, settle
     summary: Between great earthquakes the plates are largely stuck, and the land above bends. Then it springs back, and the hot mantle gives way for years.
     level: advanced
-    needs: [elastic-rebound, subduction]
+    needs: [elastic-rebound, subduction, rock-creep]
     aliases: [megathrust]
     sources: [sagiya-geodetic-geological-deformation-island, earle-physical-geology]
+
+  - id: friction-and-speed
+    title: Friction that gives way
+    summary: On some faults friction drops as the slip gets faster, so they stick and then break away. On others it grows, and they usually creep.
+    level: advanced
+    needs: [elastic-rebound]
+    related: [physics/friction]
+    aliases: [rate-and-state-friction]
+    sources: []
 
   - id: sticky-and-slipping
     title: Where plates stick and where they slip
     summary: Mud, sunken mountains and water pressure help decide whether a plate border locks, creeps or slips in slow bursts. Near New Zealand, all three happen.
     level: advanced
-    needs: [megathrust-cycle, slab-dehydration, pore-pressure]
+    needs: [megathrust-cycle, slab-dehydration, pore-pressure, friction-and-speed]
     aliases: [coupling]
     sources: [henrys-how-subduction-margin-processes]
 
@@ -51,7 +60,7 @@ concepts:
     title: What a tsunami tells
     summary: From the heights and times of a wave you can work back to how the sea floor moved. Old writings and layers of sand help.
     level: advanced
-    needs: [tsunami, megathrust-cycle]
+    needs: [tsunami, megathrust-cycle, deep-and-shallow-water-waves]
     sources: [tanioka-recent-progress-research-source]
 
   - id: eclogite
@@ -78,8 +87,8 @@ lessons:
   - id: stuck-and-loose
     title: Stuck and loose
     short: Stuck and loose
-    goal: Lock two plates together, wait 300 years, and let go.
-    teaches: [megathrust-cycle, sticky-and-slipping]
+    goal: Lock two plates together, wait 300 years, and let go. Then change the friction, and let them creep.
+    teaches: [megathrust-cycle, friction-and-speed, sticky-and-slipping]
 
   - id: read-the-wave-backwards
     title: Read the wave backwards
