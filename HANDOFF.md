@@ -95,7 +95,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Pharmacology | Not started. [A page](handoff/pharmacology.md) with what the next author needs |  |  |  | The map, after biochemistry and cell biology | none yet |
 | Engineering | Units 1 to 27 as drafts in the final format, 28 to 66 as a plan. 6 of 66 animal stories | 66 |  |  | 60 animal stories, each with a source | [26](https://github.com/onyxtide/nemwer/pull/26) |
 | Agriculture | Not started. [A page](handoff/agriculture.md) with what the next author needs |  |  |  | The map, after botany and genetics | none yet |
-| Ecology | New. The 11 units that came from biology, `complete: false` | 11 | 71 | 36 | The rest of the map, from [its sources](sources/subjects/ecology.md). [Start here](handoff/ecology.md) | [45](https://github.com/onyxtide/nemwer/pull/45), merged |
+| Ecology | **Map complete and read.** 11 units came from biology, 31 are new | 42 | 242 | 135 | Lessons of the first unit, `reading-nature`. [Start here](handoff/ecology.md) | [52](https://github.com/onyxtide/nemwer/pull/52) |
 | Microbiology and immunology | New. The 8 units that came from biology, `complete: false` | 8 | 50 | 25 | The rest of the map, from [its sources](sources/subjects/microbiology-and-immunology.md). [Start here](handoff/microbiology-and-immunology.md) | [45](https://github.com/onyxtide/nemwer/pull/45), merged |
 | Computer science | New. [A page](handoff/computer-science.md) with its borders |  |  |  | The map, from [its sources](sources/subjects/computer-science.md) | none yet |
 | AI and machine learning | New. [A page](handoff/ai-and-machine-learning.md) with its borders |  |  |  | The map, from [its sources](sources/subjects/ai-and-machine-learning.md) | none yet |
