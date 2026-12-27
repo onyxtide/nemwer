@@ -18,7 +18,7 @@ animal:
 concepts:
   - id: metamorphic-grade
     title: How far has it changed?
-    summary: The hotter a rock gets, the more it changes. Mudrock turns to slate, then to phyllite, to schist and at last to gneiss.
+    summary: Squeezed and heated under mountains, mudrock turns to slate, then phyllite, schist and at last gneiss. The hotter a rock gets, the more it changes.
     level: core
     needs: [metamorphic-rock]
     sources: [earle-physical-geology]
@@ -42,7 +42,7 @@ concepts:
 
   - id: deep-but-cool
     title: Deep but cool
-    summary: A sinking plate takes rock down so fast that it stays cool under enormous pressure. A blue mineral grows there and makes blueschist blue.
+    summary: A sinking plate takes rock down so fast that it stays fairly cool under enormous pressure. A blue mineral grows there and makes blueschist blue.
     level: core
     needs: [index-minerals, plate-boundaries]
     aliases: [blueschist]
@@ -50,9 +50,9 @@ concepts:
 
   - id: contact-metamorphism
     title: Baked by magma
-    summary: Magma bakes the cooler rock around it. The nearer the rock lies, the more it changes.
+    summary: Magma bakes the cooler rock around it. The nearer the rock lies, the more it changes. Without squeezing, it usually gets no sheets.
     level: core
-    needs: [metamorphic-grade, intrusion]
+    needs: [metamorphic-grade, intrusion, foliation]
     aliases: [hornfels]
     sources: [earle-physical-geology]
 
@@ -62,6 +62,14 @@ concepts:
     level: core
     needs: [contact-metamorphism, groundwater]
     aliases: [hydrothermal-alteration]
+    sources: [earle-physical-geology, webb-introduction-oceanography]
+
+  - id: hydrothermal-vents
+    title: Hot springs on the sea floor
+    summary: Sea water sinks into cracks near a ridge, heats up and shoots out of hot vents. Some of it stays behind, built into new minerals.
+    level: core
+    needs: [hot-water-in-rock, seafloor-spreading]
+    aliases: [black-smoker, hydrothermal-circulation]
     sources: [earle-physical-geology, webb-introduction-oceanography]
 
 lessons:
@@ -80,8 +88,8 @@ lessons:
   - id: baked-and-steamed
     title: Baked and steamed
     short: Baked and steamed
-    goal: Put magma beside cool, wet rock, and follow the heat and the water.
-    teaches: [contact-metamorphism, hot-water-in-rock]
+    goal: Put magma beside cool, wet rock, on land and under the sea, and follow the heat and the water.
+    teaches: [contact-metamorphism, hot-water-in-rock, hydrothermal-vents]
 
 checkpoint:
   id: rocks-under-pressure-checkpoint

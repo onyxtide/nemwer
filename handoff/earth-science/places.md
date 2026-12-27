@@ -68,6 +68,9 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
 | `plate-boundaries` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
 |  | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
+| `plates-that-slide` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
+|  | `webb-introduction-oceanography` | Webb [4.7 Transform Plate Boundaries](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.07:_Transform_Plate_Boundaries>) |
+|  | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
 | `hotspot` | `earle-physical-geology` | Earle [4.1 Plate Tectonics and Volcanism](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/04:_Volcanism/4.01:_Plate_Tectonics_and_Volcanism>) |
 |  | `kious-this-dynamic-earth` | This Dynamic Earth [tectonics](<https://pubs.usgs.gov/gip/dynamic/tectonics.html>) |
 | `supercontinent` | `whitney-rise-fall-continents` | Article |
@@ -299,6 +302,8 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `contact-metamorphism` | `earle-physical-geology` | Earle [7.5 Contact Metamorphism and Hydrothermal Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/07:_Metamorphism_and_Metamorphic_Rocks/7.05:_Contact_Metamorphism_and_Hydrothermal_Processes>) |
 | `hot-water-in-rock` | `earle-physical-geology` | Earle [7.5 Contact Metamorphism and Hydrothermal Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/07:_Metamorphism_and_Metamorphic_Rocks/7.05:_Contact_Metamorphism_and_Hydrothermal_Processes>) |
 |  | `webb-introduction-oceanography` | Webb [4.11 Hydrothermal Vents](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.11:_Hydrothermal_Vents>) |
+| `hydrothermal-vents` | `earle-physical-geology` | Earle [7.3 Plate Tectonics and Metamorphism](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/07:_Metamorphism_and_Metamorphic_Rocks/7.03:_Plate_Tectonics_and_Metamorphism>) |
+|  | `webb-introduction-oceanography` | Webb [4.11 Hydrothermal Vents](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.11:_Hydrothermal_Vents>) |
 
 ## `what-sediments-remember`: What sediments remember
 
@@ -354,7 +359,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
 | `what-drives-plates` | `earle-physical-geology` | Earle [10.5 Mechanisms for Plate Motion](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.05:_Mechanisms_for_Plate_Motion>) |
 | `measuring-plate-motion` | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
-|  | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
+|  | `earle-physical-geology` | Earle [10.3 Geological Renaissance of the Mid-20th Century](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.03:_Geological_Renaissance_of_the_Mid-20th_Century>) |
 
 ## `measuring-earthquakes`: Measuring earthquakes
 
@@ -460,9 +465,10 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `ritter-physical-environment` | Ritter [6.3 Controls over wind direction and speed](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/06:_Atmospheric_and_Ocean_Circulation/6.03:_Controls_over_wind_direction_and_speed>) |
 | `hadley-cell` | `nugent-atmospheric-processes` | Nugent [10.3 Single-Cell Model](<https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/10:_General_Circulation/10.03:_Single-Cell_Model>), [10.4 Three-Cell Model](<https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/10:_General_Circulation/10.04:_Three-Cell_Model>) |
 |  | `noaa-jetstream` | JetStream [global atmospheric circulations](<https://www.noaa.gov/jetstream/global/global-atmospheric-circulations>) |
-|  | `webb-introduction-oceanography` | Webb [8.3 Winds and Climate](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/08:_Oceans_and_Climate/8.03:_Winds_and_Climate>) |
+|  | `webb-introduction-oceanography` | Webb [8.2 Winds and the Coriolis Effect](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/08:_Oceans_and_Climate/8.02:_Winds_and_the_Coriolis_Effect>) |
 | `jet-stream` | `nugent-atmospheric-processes` | Nugent [10.6 Jet streams](<https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/10:_General_Circulation/10.06:_Jet_streams>) |
 |  | `noaa-jetstream` | JetStream [jet stream](<https://www.noaa.gov/jetstream/global/jet-stream>) |
+| `winter-polar-vortex` | `nasa-earth-observatory` | NASA Earth Observatory [stratosphere influences winter weather 36972](<https://science.nasa.gov/earth/earth-observatory/stratosphere-influences-winter-weather-36972/>), [a series of rare disturbances in the stratosphere 153258](<https://science.nasa.gov/earth/earth-observatory/a-series-of-rare-disturbances-in-the-stratosphere-153258/>) |
 | `air-masses` | `nugent-atmospheric-processes` | Nugent [11.2 Air Masses](<https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/11:_Fronts_and_Airmasses/11.02:_Air_Masses>) |
 |  | `ritter-physical-environment` | Ritter [8.2 Air Masses](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/08:_Weather_Systems/8.02:_Air_Masses>) |
 | `mid-latitude-cyclone` | `nugent-atmospheric-processes` | Nugent [12.2 Mid-latitude Frontal Cyclones](<https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/12:_Extratropical_Cyclones/12.02:_Mid-latitude_Frontal_Cyclones>) |
@@ -570,6 +576,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `rock-creep` | `warren-ductile-deformation-lithospheric` | Abstract only |
 | `strength-of-plates` | `warren-ductile-deformation-lithospheric` | Abstract only |
 | `mantle-convection` | `earle-physical-geology` | Earle [9.2 The Temperature of Earths Interior](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.02:_The_Temperature_of_Earths_Interior>) |
+| `mantle-plume` | `earle-physical-geology` | Earle [4.3 Types of Volcanoes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/04:_Volcanism/4.03:_Types_of_Volcanoes>) |
 | `mantle-phase-changes` | `karato-deep-mantle-melting-global` | Abstract only |
 |  | `earle-physical-geology` | Earle [9.1 Understanding Earth Through Seismology](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.01:_Understanding_Earth_Through_Seismology>) |
 | `water-in-the-mantle` | `ohtani-role-water-dynamics-slabs` | Abstract only |
@@ -587,7 +594,6 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `head-early-middle-pleistocene-boundary` | Article |
 | `magnetic-latitude` | `earle-physical-geology` | Earle [10.3 Geological Renaissance of the Mid-20th Century](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.03:_Geological_Renaissance_of_the_Mid-20th_Century>) |
 | `magnetic-reversals` | `head-early-middle-pleistocene-boundary` | Article |
-| `plates-that-turn` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
 | `cooling-core` | `nakagawa-coupled-core-mantle-evolution` | Abstract only |
 |  | `tarduno-earths-magnetic-field-its` | Article |
 | `magnets-made-by-life` | `atekwana-role-microorganisms-shaping-earth` | Abstract only |
@@ -601,6 +607,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `megathrust-cycle` | `sagiya-geodetic-geological-deformation-island` | Abstract only |
 |  | `earle-physical-geology` | Earle [11.1 What is an Earthquake](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/11:_Earthquakes/11.01:_What_is_an_Earthquake>) |
 | `sticky-and-slipping` | `henrys-how-subduction-margin-processes` | Abstract only |
+| `first-motion` | none yet | |
 | `tsunami-sources` | `tanioka-recent-progress-research-source` | Abstract only |
 | `eclogite` | `aulbach-petrogenesis-geodynamic-significance-xenolithic` | Abstract only |
 |  | `newville-earth-recycles` | Article |
@@ -725,6 +732,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `sea-level-budget` | `siegert-why-should-we-worry` | Article |
 |  | `rodell-abrupt-decline-global-terrestrial` | Article |
 | `coastal-sea-level` | `woodworth-forcing-factors-affecting-sea` | Abstract only |
+| `ice-pulls-the-sea` | `nasa-earth-observatory` | NASA Earth Observatory [the known unknowns of sea level rise 148645](<https://science.nasa.gov/earth/earth-observatory/the-known-unknowns-of-sea-level-rise-148645/>), [seafloor features are revealed by the gravity field 87189](<https://science.nasa.gov/earth/earth-observatory/seafloor-features-are-revealed-by-the-gravity-field-87189/>), [GRACE fact sheet](<https://earthobservatory.nasa.gov/features/GRACE/page3.php>) |
 | `marine-transgression` | `hein-marine-transgression-modern-times` | Abstract only |
 | `coastal-groundwater` | `habel-hidden-threat-influence-sea` | Abstract only |
 | `living-coasts` | `temmerman-marshes-mangroves-storm-buffers` | Abstract only |
@@ -767,7 +775,6 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 
 | Idea | Source | Place |
 | --- | --- | --- |
-| `first-motion` | none yet | |
 | `fracture-energy` | `cocco-fracture-energy-breakdown-work` | Abstract only |
 |  | `kammer-earthquake-energy-dissipation-fracture` | Article |
 | `slow-slip` | `ruiz-fast-slow-subduction-earthquakes` | Abstract only |
@@ -828,6 +835,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `unseen-extremes` | `fischer-storylines-unprecedented-heatwaves-based` | Article |
 | `marine-heatwaves` | `capotondi-global-overview-marine-heatwaves` | Abstract only |
 |  | `beaudin-how-marine-heatwaves-impact` | Article |
+| `heavier-downpours` | `allan-water-cycle-climate-change` | Abstract only |
 | `storms-in-the-mud` | `donnelly-reconstructing-tropical-cyclone-activity` | Abstract only |
 | `climate-tipping-points` | `palazzo-corner-tipping-points` | Article |
 |  | `palazzo-corner-tipping-points` | Article |
