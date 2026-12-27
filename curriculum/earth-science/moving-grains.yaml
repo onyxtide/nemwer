@@ -1,0 +1,117 @@
+format: unit/1
+id: moving-grains
+title: Moving grains
+question: How does a single grain of sand decide to move?
+summary: The physics of sand and mud, from one grain to dunes, deltas and avalanches under the sea, and the layers they leave.
+
+animal:
+  model: sand-treader-camel-cricket
+  name: Sand-treader camel cricket
+  story: >-
+    This pale cricket digs in the sand with special spines. Two kinds of it live only among the white dunes of
+    White Sands in the United States, the largest field of gypsum dunes in the world.
+  source: nasa-earth-observatory
+  where: "Look Again: It's Not Snow"
+  link: https://earthobservatory.nasa.gov/images/89139/look-again-its-not-snow
+
+concepts:
+  - id: threshold-of-motion
+    title: The moment a grain moves
+    summary: A grain moves when the flow beats its weight and friction. Settled mud sticks together, so it often needs a faster flow than fine sand.
+    level: advanced
+    needs: [sediment-load, grain-size-and-sorting]
+    related: [physics/friction]
+    aliases: [hjulstrom-diagram]
+    sources: [rygel-sedimentary-geology]
+
+  - id: bedforms
+    title: Ripples and dunes under water
+    summary: Once sand moves, a flat bed usually doesn't stay flat. Ripples and dunes grow and travel with the flow, and leave slanting layers behind.
+    level: advanced
+    needs: [threshold-of-motion, sedimentary-structures]
+    sources: [earle-physical-geology]
+
+  - id: dune-dynamics
+    title: How a field of dunes is born
+    summary: In the wind, a flat bed of sand breaks up into heaps. Many wander and collide, and with enough sand, dunes cover the land.
+    level: advanced
+    needs: [what-wind-builds, bedforms]
+    related: [physics/granular-matter]
+    aliases: [barchan]
+    sources: [vriend-dynamics-sand-dunes]
+
+  - id: turbidity-current
+    title: Avalanches under the sea
+    summary: Sea water full of mud is heavier than clear water and races down the slope of the sea floor. It buries much carbon there.
+    level: advanced
+    needs: [sediment-load, shape-of-the-sea-floor]
+    related: [physics/turbulence]
+    aliases: [turbidite]
+    sources: [rygel-sedimentary-geology, talling-global-turbidity-current-pump]
+
+  - id: uplift-and-erosion
+    title: Rising and wearing away
+    summary: Where land keeps rising, rivers cut down and slopes usually stay steep. Once it stops, erosion makes them gentler, over many millions of years.
+    level: advanced
+    needs: [mountain-building, base-level, slope-stability]
+    aliases: [landscape-evolution]
+    sources: [earle-physical-geology, sklar-grain-size-landscapes]
+
+  - id: grain-size-in-landscapes
+    title: From boulder to sand
+    summary: How large the pieces from a slope are depends on its rock, its cracks and the weather. Down the river they wear smaller and mix.
+    level: advanced
+    needs: [weathering, grain-size-and-sorting]
+    sources: [sklar-grain-size-landscapes]
+
+  - id: delta-growth
+    title: Deltas between river and sea
+    summary: A delta grows if the river brings more sediment than the rising sea and the sinking ground take away. Many deltas could lose land.
+    level: advanced
+    needs: [river-delta, relative-sea-level, sediment-load]
+    sources: [nienhuis-river-deltas-sea-level]
+
+  - id: sequence-stratigraphy
+    title: Layers that follow the sea
+    summary: The shore moves to and fro as the sea rises and falls. A quick rise often leaves a surface that runs far through the layers.
+    level: advanced
+    needs: [shifting-shores, relative-sea-level, delta-growth]
+    aliases: [parasequence]
+    sources: [rygel-sedimentary-geology]
+
+lessons:
+  - id: lift-off
+    title: Lift-off
+    short: Lift-off
+    goal: Turn up the flow until the first grain moves, then until the bed begins to ripple.
+    teaches: [threshold-of-motion, bedforms]
+
+  - id: when-dunes-collide
+    title: When dunes collide
+    short: When dunes collide
+    goal: Send a small dune after a large one.
+    teaches: [dune-dynamics]
+
+  - id: a-cloud-of-mud
+    title: A cloud of mud
+    short: A cloud of mud
+    goal: Start an avalanche on the sea floor, and look at the layer it leaves.
+    teaches: [turbidity-current]
+
+  - id: from-the-peak-to-the-delta
+    title: From the peak to the delta
+    short: From peak to delta
+    goal: Raise a range of mountains, follow a boulder downstream until it is sand, and see whether the delta can keep up.
+    teaches: [uplift-and-erosion, grain-size-in-landscapes, delta-growth]
+
+  - id: the-sea-comes-and-goes
+    title: The sea comes and goes
+    short: The sea comes and goes
+    goal: Raise and lower the sea, and read the stack of layers that it leaves behind.
+    teaches: [sequence-stratigraphy]
+
+checkpoint:
+  id: moving-grains-checkpoint
+  title: The way of a grain
+  short: Checkpoint
+  goal: Follow one grain from the mountain to the deep sea.
