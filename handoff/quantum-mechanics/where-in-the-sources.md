@@ -6,7 +6,7 @@ Found by searching the text of each source for the words of the idea, with the m
 
 - **superposition**: `watrous-understanding-quantum-information-computation` (place not noted)
 - **born-rule**: `watrous-understanding-quantum-information-computation` (place not noted)
-- **decoherence**: `schlosshauer-quantum-decoherence` (place not noted); `hance-solve-measurement-problem` (place not noted)
+- **decoherence**: `hance-solve-measurement-problem` (place not noted)
 - **quantum-interference**: `hughes-quantum-computing-curious` p37, p98, p17; `watrous-understanding-quantum-information-computation` p187, p200, p239; `rioux-quantum-tutorials` “5.25: Holography Involves Single Photon Interference”, “1.52: Analysis of a Temporal Double-slit Experiment”, “1.53: An Analysis of ThreePath Interference”
 - **quantum-measurement**: `watrous-understanding-quantum-information-computation` p403, p56, p142; `hughes-quantum-computing-curious` p110, p23, p109
 - **interaction-free-measurement**: `rioux-quantum-tutorials` “7.19: Interaction Free Measurement - Seeing in the Dark”, “7.20: Quantum Seeing in the Dark - A Matrix-Tensor Analysis”, “07: Quantum Optics”
@@ -79,7 +79,7 @@ Found by searching the text of each source for the words of the idea, with the m
 - **quantum-reflection**: `weideman-physics-9d` “8.4: Tunneling”, “1.2: Doppler Effect”; `fitzpatrick-introductory-quantum-mechanics` “4.02: Square Potential Barrier”, “04: One-Dimensional Potentials”, “4.06: Square Potential Well”; `likharev-quantum-mechanics` p43, p52, p61
 - **tunnelling**: `weideman-physics-9d` “8.4: Tunneling”, “8: One-Dimensional Models”, “UCD: Physics 9D  Modern Physics”; `rioux-quantum-tutorials` “1.67: Quantum Tunneling in Coordinate Momentum and Phase Space”, “9.15: Particle in a Box with an Internal Barrier”, “1.79: The Harmonic Oscillator and the Uncertainty Principle”; `fitzpatrick-introductory-quantum-mechanics` “04: One-Dimensional Potentials”, “4.04: Cold Emission”, “4.03: WKB Approximation”
 - **alpha-decay**: `rioux-quantum-tutorials` “10.04: A Rudimentary Model for Alpha Particle Decay”, “10: Approximate Quantum  Mechanical Methods”; `fitzpatrick-introductory-quantum-mechanics` “04: One-Dimensional Potentials”, “4.05: Alpha Decay”
-- **scanning-tunnelling-microscope**: `ko-atomic-scale-manipulation-stm` p1, p10, p38; `rioux-quantum-tutorials` “2.48: How Many Bibles Can Fit on the Head of a Pin”, “1.86: Quantum Corrals - Electrons within a Ring”, “01: Quantum Fundamentals”
+- **scanning-tunnelling-microscope**: `rioux-quantum-tutorials` “2.48: How Many Bibles Can Fit on the Head of a Pin”, “1.86: Quantum Corrals - Electrons within a Ring”, “01: Quantum Fundamentals”
 - **double-well**: `rioux-quantum-tutorials` “4.05: A Symmetric Double Well Potential Illustrating Tunneling”, “04: Spectroscopy”, “8.39: A GHZ Gedanken Experiment Using Spatial Degrees of Freedom and Tensor Algebra”
 
 ## the-language-of-states
@@ -120,7 +120,7 @@ Found by searching the text of each source for the words of the idea, with the m
 - **bosons-and-fermions**: `chong-quantum-mechanics-iii` “4.03: Second Quantization”, “4.02: Symmetric and Antisymmetric States”, “4.04: Quantum Field Theory”; `weideman-physics-9d` “10.3: Fermions and Bosons”, “10: Intrinsic Angular Momentum  Spin”, “UCD: Physics 9D  Modern Physics”; `raven-atomic-physics-everyone` p175, p176, p240
 - **exclusion-principle**: `weideman-physics-9d` “10.3: Fermions and Bosons”; `raven-atomic-physics-everyone` p175; `chong-quantum-mechanics-iii` “4.02: Symmetric and Antisymmetric States”, “4.03: Second Quantization”, “5.02: Dirac's Theory of the Electron”; `rioux-quantum-tutorials` “3.16: Two Perspectives on the Bonding in Water”, “2.33: The Importance of the Pauli Principle”, “2.29: A Bohr Model for Multi-electron Atoms and Ions”
 - **electron-shells**: `raven-atomic-physics-everyone` p219, p167, p165; `benedict-physics-atoms-molecules-photons` “1.08: New Page”, “10: Atoms in Strong Fields”, “1.09: New Page”
-- **degeneracy-pressure**: `low-chandrasekhar-limit-simplified` p7, p3; `fitzpatrick-introductory-quantum-mechanics` “6.04: White Dwarf Stars”, “6.03: Degenerate Electron Gases”, “06: Three-Dimensional Quantum Mechanics”
+- **degeneracy-pressure**: `fitzpatrick-introductory-quantum-mechanics` “6.04: White Dwarf Stars”, “6.03: Degenerate Electron Gases”, “06: Three-Dimensional Quantum Mechanics”
 
 ## from-quantum-to-classical
 
@@ -138,7 +138,7 @@ Found by searching the text of each source for the words of the idea, with the m
 - **spinor-rotation**: `klepp-fundamental-phenomena-neutron-interferometers` section 3.1, p9; `bekaert-unitary-representations-poincare-group` p3, p61
 - **time-reversal**: `bradlyn-berry-phases-topology` p28, p21, p24
 - **addition-of-angular-momentum**: `rioux-quantum-tutorials` “2.36: Hund's Rule”, “2.37: Hund's Rule - Singlet-Triplet Calculations with Mathcad”, “2.35: Addition of Spin Angular Momentum- A Tensor Algebra Approach”; `likharev-quantum-mechanics` p372, p371, p263; `fitzpatrick-introductory-quantum-mechanics` “11.09: Hyperfine Structure”, “10: Addition of Angular Momentum”, “13.04: Exercises”
-- **hidden-symmetry**: `maclay-dynamical-symmetries-hydrogen` p14, p8, p7
+- **hidden-symmetry**: `antoine-group-theory-symmetry-physics` section 5.2
 
 ## nearly-solved
 
@@ -160,7 +160,7 @@ Found by searching the text of each source for the words of the idea, with the m
 ## atoms-and-light
 
 - **rabi-oscillations**: `benedict-physics-atoms-molecules-photons` “1.09: New Page”, “1.01: New Page”, “1.04: New Page”; `likharev-quantum-mechanics` p292, p396, p431
-- **ramsey-interferometry**: `rioux-quantum-tutorials` “7.23: The Ramsey Atomic Interferometer”, “07: Quantum Optics”; `kielinski-ramsey-optical-atomic-clocks` p6, p22, p1
+- **ramsey-interferometry**: `rioux-quantum-tutorials` “7.23: The Ramsey Atomic Interferometer”, “07: Quantum Optics”
 - **time-dependent-perturbation-theory**: `fitzpatrick-introductory-quantum-mechanics` “12: Time-Dependent Perturbation Theory”, “12.02: Two-State System”, “12.01: Preliminary Analysis”; `likharev-quantum-mechanics` p3, p287, p306
 - **fermis-golden-rule**: `chong-quantum-mechanics-iii` “2.05: Fermi's Golden Rule in a 1D Resonance Model”, “2.04: Fermi's Golden Rule”, “5.04: The Electron-Photon Interaction”; `likharev-quantum-mechanics` p295, p296, p425
 - **selection-rules**: `benedict-physics-atoms-molecules-photons` “1.07: New Page”; `fitzpatrick-introductory-quantum-mechanics` “11.04: Quadratic Stark Effect”, “12: Time-Dependent Perturbation Theory”, “12.10: Selection Rules (Hydrogen Atoms)”; `rioux-quantum-tutorials` “4.19: NMR - Quantum Mechanics of a Three Proton System”, “4.04: The Ammonia Inversion and the Maser”, “4.10: Another Look at the Quantum Jump”
@@ -190,7 +190,7 @@ Found by searching the text of each source for the words of the idea, with the m
 - **gauge-invariance**: `chong-quantum-mechanics-iii` “5.01: Quantization of the Lorentz Force Law”, “5.02: Dirac's Theory of the Electron”, “5.03: Quantizing The Electromagnetic Field”; `likharev-quantum-mechanics` p112, p116
 - **aharonov-bohm-effect**: `chong-quantum-mechanics-iii` “5.01: Quantization of the Lorentz Force Law”; `rioux-quantum-tutorials` “1.32: Simulating the Aharonov-Bohm Effect”, “01: Quantum Fundamentals”, “07: Quantum Optics”
 - **landau-levels**: `likharev-quantum-mechanics` p118, p120, p164; `lahtinen-topological-quantum-computation` p7, p34
-- **adiabatic-theorem**: `bradlyn-berry-phases-topology` p5, p2, p10; `ivakhnenko-landau-zener-transitions` p11, p18, p21; `duncan-taming-quantum-systems` p6, p7, p8
+- **adiabatic-theorem**: `bradlyn-berry-phases-topology` p5, p2, p10; `ivakhnenko-landau-zener-transitions` p11, p18, p21
 - **berry-phase**: `bradlyn-berry-phases-topology` p1, p2, p12; `klepp-fundamental-phenomena-neutron-interferometers` section 3.6; `likharev-quantum-mechanics` p120
 
 ## crowds
@@ -204,7 +204,7 @@ Found by searching the text of each source for the words of the idea, with the m
 ## light-photon-by-photon
 
 - **field-quantisation**: `benedict-physics-atoms-molecules-photons` “11: Photons: quantization of a single electromagnetic field mode”, “01: Chapters”; `chong-quantum-mechanics-iii` “5.03: Quantizing The Electromagnetic Field”; `likharev-quantum-mechanics` p420, p429, p431
-- **vacuum-fluctuations**: `bimonte-quantum-fluctuations-casimir` p9, p23, p8; `horsley-macroscopic-qed-vacuum-forces` p21, p25, p31
+- **vacuum-fluctuations**: `horsley-macroscopic-qed-vacuum-forces` p21, p25, p31
 - **photon-statistics**: `eisaman-single-photon-sources-detectors` p5, p6; `likharev-quantum-mechanics` p422, p423, p424
 - **hong-ou-mandel-effect**: `jaouni-hong-ou-mandel-tutorial` p10, p1, p5; `rioux-quantum-tutorials` “7.40: Another Example of a Two-photon Quantum Eraser”, “7.27: Two-particle Interference for Bosons and Fermions”, “7.33: Two Photon Interference - Matrix Mechanics Approach”
 - **squeezed-light**: `dwyer-squeezing-gravitational-wave-detectors` p8, p5, p15; `likharev-quantum-mechanics` p252, p458, p267
@@ -214,16 +214,16 @@ Found by searching the text of each source for the words of the idea, with the m
 
 - **density-matrix**: `watrous-understanding-quantum-information-computation` p268, p295, p262; `chong-quantum-mechanics-iii` “3.06: Density Operators”, “3.07: Entanglement Entropy”, “03: Quantum Entanglement”; `rioux-quantum-tutorials` “8.64: Examining the Local States of an Entangled Bipartate Superposition”, “8.53: Bell State Exercises”, “1.101: Related Analysis of the Stern-Gerlach Experiment”
 - **reduced-state**: `watrous-understanding-quantum-information-computation` p362, p285, p287; `chong-quantum-mechanics-iii` “3.06: Density Operators”, “3.07: Entanglement Entropy”, “6.04: D- Numerical Tensor Products”; `rioux-quantum-tutorials` “8.64: Examining the Local States of an Entangled Bipartate Superposition”, “8.53: Bell State Exercises”, “7.38: Analyzing Two-photon Interferometry Using Mathcad and Tensor Algebra”
-- **relaxation-and-dephasing**: `szankowski-open-quantum-systems` p29, p2, p22; `stefanini-is-lindblad-for-me` p74, p64, p70; `benedict-physics-atoms-molecules-photons` “1.09: New Page”, “1.07: New Page”, “1.03: New Page”
-- **lindblad-equation**: `stefanini-is-lindblad-for-me` p4, p13, p2; `szankowski-open-quantum-systems` p111, p112, p68; `lambert-qutip-5` p18, p26, p77
+- **relaxation-and-dephasing**: `szankowski-open-quantum-systems` p29, p2, p22; `benedict-physics-atoms-molecules-photons` “1.09: New Page”, “1.07: New Page”, “1.03: New Page”
+- **lindblad-equation**: `szankowski-open-quantum-systems` p111, p112, p68; `lambert-qutip-5` p18, p26, p77
 - **quantum-zeno-effect**: `greenfield-quantum-zeno-tutorial` p2, p9, p30
-- **pointer-states**: `korbicz-quantum-darwinism` p2, p16; `schlosshauer-quantum-decoherence` p11, p13, p35
+- **pointer-states**: `korbicz-quantum-darwinism` p2, p16
 - **quantum-darwinism**: `korbicz-quantum-darwinism` p1, p15, p2
 
 ## quantum-tricks-of-life
 
 - **hydrogen-tunnelling**: `roston-isotope-effects-enzyme-hydrogen-transfer` p9, p13, p8
-- **radical-pair-mechanism**: `zadeh-haghighi-magnetic-field-effects-biology` p20, p3, p2
+- **radical-pair-mechanism**: `aiello-quantum-sensing-proteins` sections 1, 3 and 5
 - **coherence-in-photosynthesis**: `jha-quantum-coherence-photosynthesis` p31, p24, p34
 
 ## every-way-at-once
@@ -231,7 +231,7 @@ Found by searching the text of each source for the words of the idea, with the m
 - **propagator**: `likharev-quantum-mechanics` p39, p315, p40; `chong-quantum-mechanics-iii` “1.07: The Green's Function for a Free Particle”, “1.08: Scattering Amplitudes in 3D”, “01: Scattering Theory”
 - **path-integral**: `salasnich-coherent-state-path-integrals` p1, p2, p9; `likharev-quantum-mechanics` p232, p236, p234; `szankowski-open-quantum-systems` p89, p88
 - **classical-limit**: `likharev-quantum-mechanics` p235, p335, p53
-- **imaginary-time**: `carrascoza-molecular-dynamics-supercooled-water` section on path integral molecular dynamics; `salasnich-coherent-state-path-integrals` p1, p5, p9
+- **imaginary-time**: `salasnich-coherent-state-path-integrals` p1, p5, p9
 - **instantons**: `likharev-quantum-mechanics` p237, p238, p63; `moss-false-vacuum-decay-ising` p1, p17, p13
 
 ## quantum-meets-relativity
@@ -248,7 +248,7 @@ Found by searching the text of each source for the words of the idea, with the m
 - **spin-statistics**: `date-lectures-quantum-field-theory` p79, p21, p28
 - **feynman-diagrams**: `badger-scattering-amplitudes-quantum-field-theory` p50, p45, p66; `date-lectures-quantum-field-theory` p192, p125, p136; `raven-atomic-physics-everyone` p236, p235, p243
 - **quantum-electrodynamics**: `chong-quantum-mechanics-iii` “05: Quantum Electrodynamics”, “5.03: Quantizing The Electromagnetic Field”, “4.03: Second Quantization”; `date-lectures-quantum-field-theory` p134, p135, p3; `aoyama-anomalous-magnetic-moment-electron` p2, p6, p25
-- **lamb-shift**: `maclay-history-lamb-shift` p43, p42, p45
+- **lamb-shift**: no source at the moment
 - **renormalisation**: `date-lectures-quantum-field-theory` p193, p206, p202; `altarelli-collider-physics-within-standard-model` p42, p49, p52
 - **gauge-theory**: `badger-scattering-amplitudes-quantum-field-theory` p104, p28, p64; `altarelli-collider-physics-within-standard-model` p15, p121, p2
 - **on-shell-amplitudes**: `badger-scattering-amplitudes-quantum-field-theory` p87, p83, p104
@@ -258,10 +258,10 @@ Found by searching the text of each source for the words of the idea, with the m
 - **quantum-phase-transition**: `mbeng-quantum-ising-chain-beginners` p78, p77, p3; `lami-quantum-spin-chains-beginners` p85, p92, p4
 - **area-law**: `silvi-tensor-networks-anthology` p108, p110, p4; `lami-quantum-spin-chains-beginners` p66, p103
 - **tensor-networks**: `silvi-tensor-networks-anthology` p2, p55, p10; `ran-tensor-network-contractions` p13, p7, p139; `lami-quantum-spin-chains-beginners` p65, p69, p66
-- **quantum-chaos**: `alishahiha-eigenstate-thermalization-primer` p33, p13, p14; `sierant-many-body-localization` p28, p4, p24
+- **quantum-chaos**: `alishahiha-eigenstate-thermalization-primer` p33, p13, p14
 - **eigenstate-thermalisation**: `alishahiha-eigenstate-thermalization-primer` p31, p3, p14
-- **many-body-localisation**: `sierant-many-body-localization` p74, p57, p75
-- **many-body-scars**: `chandran-quantum-many-body-scars` p12, p23, p25
+- **many-body-localisation**: `alishahiha-eigenstate-thermalization-primer` section 7
+- **many-body-scars**: `alishahiha-eigenstate-thermalization-primer` section 6.1
 - **anyons**: `lahtinen-topological-quantum-computation` p14, p23, p17
 
 ## reality-checks
@@ -277,7 +277,7 @@ Found by searching the text of each source for the words of the idea, with the m
 
 - **measurement-problem**: `hance-solve-measurement-problem` p1, p7, p8; `landsman-foundations-quantum-theory` p449, p457, p446
 - **many-worlds**: `chong-quantum-mechanics-iii` “3.08: The Many Worlds Interpretation”, “03: Quantum Entanglement”; `landsman-foundations-quantum-theory` p34, p337, p448
-- **pilot-wave-theory**: `norsen-born-rule-pilot-wave` p1, p5, p4; `landsman-foundations-quantum-theory` p461, p211, p846
+- **pilot-wave-theory**: `landsman-foundations-quantum-theory` p461, p211, p846
 - **collapse-theories**: `bassi-models-wave-function-collapse` p3, p2, p5; `landsman-foundations-quantum-theory` p28, p458, p461
-- **states-as-knowledge**: `glick-qbism-limits-scientific-realism` p9, p2, p16; `adlam-information-is-physical` p21, p10, p1; `landsman-foundations-quantum-theory` p18, p441, p17
+- **states-as-knowledge**: `glick-qbism-limits-scientific-realism` p9, p2, p16; `landsman-foundations-quantum-theory` p18, p441, p17
 - **quantum-reconstructions**: `muller-reconstructions-quantum-theory` p35, p29, p34
