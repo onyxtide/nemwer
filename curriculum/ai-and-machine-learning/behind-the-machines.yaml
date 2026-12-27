@@ -2,7 +2,7 @@ format: unit/1
 id: behind-the-machines
 title: Behind the machines
 question: What does it take to train and run a big model?
-summary: Work shared among many processors, experts that take turns, numbers with fewer digits, care after the launch, and computing with light.
+summary: Work shared among many processors, experts that are asked only when needed, numbers with fewer digits, care after the launch, and computing with light.
 
 animal:
   model: chinchilla
@@ -45,6 +45,14 @@ concepts:
     needs: [distribution-shift]
     aliases: [training-serving-skew]
     sources: [google-machine-learning-crash-course]
+  - id: catastrophic-forgetting
+    title: Learn the new, forget the old
+    summary: A network that goes on learning from new examples alone can forget what it knew before. Mixing in some old ones helps it to remember.
+    level: advanced
+    needs: [model-monitoring, stochastic-gradient-descent]
+    related: [low-rank-adaptation]
+    aliases: [continual-learning]
+    sources: [poole-artificial-intelligence, mao-lora-large-language-models]
   - id: reproducible-learning
     title: The same result again
     summary: Keep data, code, settings, the versions of all programs and the start of the random numbers. Then others can check your result.
@@ -74,8 +82,8 @@ lessons:
   - id: after-the-launch
     title: After the launch
     short: After the launch
-    goal: How to keep a model working, and its results checkable.
-    teaches: [model-monitoring, reproducible-learning]
+    goal: How to keep a model working, teach it something new, and let others check it.
+    teaches: [model-monitoring, catastrophic-forgetting, reproducible-learning]
   - id: compute-with-light
     title: Compute with light
     short: Compute with light
