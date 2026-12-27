@@ -264,32 +264,26 @@ units:
     models and the counterfactuals need little and could be core. No advice.'
   part: opening-the-black-box
   verdict: ok
-- seal: ed8b2527e3f8
+- seal: 29037d7787ea
   by: ai
   'on': '2026-12-27'
-  note: 'To fix, one sentence in adversarial-examples: “Training with such pictures makes it sturdier” has well-known
-    exceptions, and no word says so. It mostly helps against the kind of change that was trained. Tramèr and Boneh
-    (arXiv 1904.13000, abstract) write that such defences give no guarantee for other changes and at times make
-    a network more vulnerable to them. Madry et al. (arXiv 1706.06083) found no robustness against stronger attacks
-    after training with large changes from the quick one-step method. The tutorial behind the shark story also says,
-    under “Protecting against adversarial attacks”, that this training usually ends in the network swinging between
-    weak spots. “Usually makes it sturdier against similar tricks” would do. The goal of the lesson can stay.
-
-    Story: true. I opened the first link. Under “Fast Gradient Sign Method (FGSM)” the text names the great white
-    shark being a dugong. In the figures, great white shark comes first before the change and dugong comes first
-    after it. The page puts the change at about 1 of 255 steps per pixel. The story fits the unit.
-
-    The other summaries hold. I checked abstracts or passages: shift, WILDS (arXiv 2012.07421); ensembles, arXiv
-    1612.01474, and their limits, arXiv 2202.06985; poisoned data, arXiv 1712.05526; shared changes that leak, arXiv
-    2404.05403, which adds that this is much harder in practice; memorised data, arXiv 2012.07805, 2202.06539 and
-    2112.03570 (unusual examples are less private); unlearning, arXiv 2308.07061; proofs, arXiv 1702.01135.
-
-    Small remarks, no need to change: poisoned data can also just make a model worse overall, not only teach it
-    a hidden mistake. Noise during training (differential privacy) serves both federated-learning and memorised-data,
-    and could become a concept of its own. Levels, needs, order and question are fine. No advice, dose or instruction
-    found.'
+  note: 'Story: opened the first link and found it under the fast gradient sign method. The text names the great
+    white shark that becomes a dugong. The two figures agree: "great white shark" is the top answer for the unchanged
+    photo, and "dugong" for the changed one, with each pixel moved by about 1 of 255. The second link leads to the
+    same course. Summaries: looked up all eight in the abstracts, and in parts of the full text for tricky pictures
+    and proofs (arXiv 2012.07421, 1810.11953, 1612.01474, 1706.06083, 1708.06733, 1602.05629, 1906.08935, 2012.07805,
+    2206.10469, 1912.03817, 2403.01218, 1702.01135, 2412.19985). They hold. For "they can also agree and all be
+    wrong" I looked up no source of its own; it is common textbook knowledge. Levels, needs and the order of the
+    lessons fit, and nothing is advice or an instruction. Better words for memorised-data: "at a price" sounds as
+    if removing copies made the model worse. Lee et al. (arXiv 2107.06499) found the same or better accuracy with
+    fewer training steps. The known price, lower accuracy, belongs to the noise (arXiv 1905.12101). So perhaps:
+    "Removing copies can help. So can adding noise during training, but that usually costs accuracy." Ideas: the
+    noise stands for differential privacy, which has no concept of its own in the titles shown. It could be one,
+    after federated-learning or memorised-data. For adversarial-examples, the tutorial of the story is more doubtful
+    about training with such pictures than the summary, so the lesson should cite Madry et al. (arXiv 1706.06083).
+    They also show that training with only the simple one-step trick can fail against stronger ones.'
   part: sturdy-and-discreet
-  verdict: fix
+  verdict: ok
 - seal: 2b123de7b6bf
   by: ai
   'on': '2026-12-27'
