@@ -1,0 +1,106 @@
+format: unit/1
+id: when-defence-misfires
+title: When defence misfires
+question: Why would your body fight a crumb of dust?
+summary: The same tools that save you can be aimed at pollen, at a new kidney or at your own cells. This chapter explains the mistakes, not how to treat them.
+
+animal:
+  model: house-dust-mite
+  name: House dust mite
+  story: >-
+    This tiny relative of spiders lives in beds and does us no harm. But proteins from it can irritate the
+    lining of the airways, and in some people the alarm meant for worms goes off.
+  source: ogulur-type-2-immunity-allergic
+  where: The part on house dust mites and the lining of the airways
+  link: https://doi.org/10.1038/s41423-025-01261-2
+
+concepts:
+  - id: mast-cell
+    title: Mast cell
+    summary: A guard under your skin and in your gut, packed with histamine. One signal empties it, and the spot swells and itches within minutes.
+    level: advanced
+    needs: [white-blood-cell, inflammation]
+    related: [body-barriers]
+    sources: [mcdonnell-ige-ige-receptors-anti, kaiser-microbiology]
+
+  - id: ige-and-allergy
+    title: IgE and allergy
+    summary: IgE sits on mast cells like a loaded trap. In an allergy it fits something harmless, such as pollen, and the trap snaps shut.
+    level: advanced
+    needs: [mast-cell, antibody-class]
+    sources: [mcdonnell-ige-ige-receptors-anti, kaiser-microbiology]
+
+  - id: type-2-immunity
+    title: The defence against worms
+    summary: A worm is too big to eat. So this kind of defence uses slime, itching and cramps to throw it out. Allergies use them too.
+    level: advanced
+    needs: [cytokine, helper-t-cell-types]
+    related: [ige-and-allergy, parasitic-worms]
+    sources: [ogulur-type-2-immunity-allergic]
+
+  - id: helminth-regulation
+    title: Worms that calm us down
+    summary: Worms release molecules that quieten our defences. Researchers study how they do it, because it shows where the brakes are.
+    level: advanced
+    needs: [parasitic-worms, regulatory-t-cell]
+    sources: [maizels-regulation-immunity-allergy-helminth, white-regulatory-tcells-helminth-infection]
+
+  - id: autoimmune-damage
+    title: When self is the target
+    summary: Now and then T cells or antibodies aim at parts of your own body. Which part it is decides which illness follows.
+    level: advanced
+    needs: [self-tolerance, antibody]
+    related: [regulatory-t-cell]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: graft-rejection
+    title: Why a new organ is attacked
+    summary: The cells of another person wear other name tags. To your T cells they look like infected cells, and so they attack.
+    level: advanced
+    needs: [mhc-diversity, t-cell]
+    sources: [eibensteiner-superhero-immune-cellswhy-does, kimball-biology]
+
+  - id: superantigen
+    title: Superantigen
+    summary: A bacterial poison that ties T cells to other cells without a fitting piece. Far too many wake at once, and messages flood the body.
+    level: advanced
+    needs: [bacterial-toxin, co-stimulation]
+    sources: [kaiser-microbiology]
+
+  - id: natural-experiments-of-immunity
+    title: What one broken gene shows
+    summary: About 500 rare gene changes each weaken one part of our defence. Which germs then get through shows what that part is for.
+    level: advanced
+    needs: [innate-and-adaptive, genetics/mutation]
+    sources: [bender-decoding-immunobiology-through-genetic]
+
+lessons:
+  - id: a-trap-for-pollen
+    title: A trap for pollen
+    short: A trap for pollen
+    goal: Find out why a defence against worms makes us sneeze.
+    teaches: [mast-cell, ige-and-allergy, type-2-immunity]
+
+  - id: worms-and-brakes
+    title: Worms and brakes
+    short: Worms and brakes
+    goal: See what holds the immune system back, and what happens without it.
+    teaches: [helminth-regulation, autoimmune-damage]
+
+  - id: stranger-or-storm
+    title: A stranger or a storm
+    short: A stranger or a storm
+    goal: Tell apart a precise attack on a stranger and an alarm without aim.
+    teaches: [graft-rejection, superantigen]
+
+  - id: one-broken-gene
+    title: One broken gene
+    short: One broken gene
+    goal: Work out the job of a gene from what goes wrong without it.
+    teaches: [natural-experiments-of-immunity]
+
+checkpoint:
+  id: when-defence-misfires-checkpoint
+  title: What went wrong?
+  short: Checkpoint
+  goal: Name the part of the defence that made the mistake.

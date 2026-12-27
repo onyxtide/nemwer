@@ -1,0 +1,100 @@
+format: unit/1
+id: finding-the-invisible
+title: Finding the invisible
+question: How do you study a living thing that you can't see?
+summary: "Colonies, dyes, checklists and genes: how people learned to find, sort and name the microbes that no eye can see."
+
+animal:
+  model: lilfords-wall-lizard
+  name: Lilford's wall lizard
+  story: >-
+    A family of gut bacteria had no name until 2012. Then researchers compared its genes with old, unnamed
+    finds. It turned up all over the world: in people, in ostriches and in this lizard.
+  source: waters-human-gut-bacteria-christensenellaceae
+  where: Box 1 and the table of host animals
+  link: https://doi.org/10.1186/s12915-019-0699-4
+
+concepts:
+  - id: colony
+    title: Colony
+    summary: A spot of bacteria big enough to see. They pile up where a few cells landed, and different kinds often look different.
+    level: foundations
+    needs: [bacterium]
+    sources: [letek-alexander-fleming-discoverer-antibiotic, kaiser-microbiology]
+
+  - id: pure-culture
+    title: Pure culture
+    summary: Microbes of one single kind, kept apart from all others. Only then can you be sure which microbe did what.
+    level: foundations
+    needs: [colony]
+    sources: [letek-alexander-fleming-discoverer-antibiotic, kapinusova-reaching-unreachables-obstacles-successes]
+
+  - id: gram-stain
+    title: Gram stain
+    summary: A dye test that sorts most bacteria into two groups by their walls. Thick walls stay purple, and thin ones turn pink.
+    level: foundations
+    needs: [bacterium]
+    related: [cell-biology/bacterial-envelope]
+    sources: [kaiser-microbiology]
+
+  - id: microbial-strain
+    title: Strain
+    summary: Bacteria of one species still differ. One strain of E. coli can live quietly in cattle and make people ill.
+    level: foundations
+    needs: [bacterium]
+    related: [biology/variation, genetics/mutation]
+    sources: [jurburg-bacteria-soil-keep-your, kaiser-microbiology]
+
+  - id: kochs-postulates
+    title: Koch's postulates
+    summary: "A checklist for blaming a disease on a microbe: find it, grow it alone, see whether it causes the disease again. Some germs refuse."
+    level: core
+    needs: [germ-theory, pure-culture]
+    related: [biology/fair-comparison]
+    sources: [kapinusova-reaching-unreachables-obstacles-successes, moore-are-there-more-human]
+
+  - id: culture-collection
+    title: Culture collection
+    summary: A zoo for microbes. It keeps known kinds alive, so that researchers everywhere can study exactly the same one.
+    level: foundations
+    needs: [pure-culture]
+    sources: [strindberg-microbial-culture-collections-living, zaarour-who-are-keepers-microbial]
+
+  - id: ribosomal-name-tag
+    title: The gene that names microbes
+    summary: All bacteria carry one gene for the same part of the ribosome, with small differences. Reading it shows which kinds are there, without growing them.
+    level: core
+    needs: [bacterium, genetics/dna-sequencing]
+    related: [cell-biology/ribosome, bioinformatics/amplicon-sequencing]
+    sources: [vincenzo-gut-microbiota-intestinal-permeability, silva-ribosomal-rna]
+
+lessons:
+  - id: one-spot-one-kind
+    title: One spot, one kind
+    short: One spot, one kind
+    goal: Turn a crowd that nobody can see into spots that you can compare.
+    teaches: [colony, pure-culture, culture-collection]
+
+  - id: purple-or-pink
+    title: Purple or pink?
+    short: Purple or pink?
+    goal: Sort bacteria by their walls, and find out why one name can hide many kinds.
+    teaches: [gram-stain, microbial-strain]
+
+  - id: who-did-it
+    title: Who did it?
+    short: Who did it?
+    goal: Decide what counts as proof that a microbe causes a disease.
+    teaches: [kochs-postulates]
+
+  - id: reading-name-tags
+    title: Reading name tags
+    short: Reading name tags
+    goal: Name microbes that nobody has ever grown.
+    teaches: [ribosomal-name-tag]
+
+checkpoint:
+  id: finding-the-invisible-checkpoint
+  title: Find the hidden microbe
+  short: Checkpoint
+  goal: Choose the right tool for each hidden microbe.

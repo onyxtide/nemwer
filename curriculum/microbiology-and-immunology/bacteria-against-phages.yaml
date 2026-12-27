@@ -1,0 +1,110 @@
+format: unit/1
+id: bacteria-against-phages
+title: Bacteria against their viruses
+question: How does a bacterium fight a virus as fast as it is small?
+summary: Phages kill bacteria in huge numbers. Bacteria answer with marked DNA, alarms and self-sacrifice, and the phages find ways around them.
+
+animal:
+  model: whiteleg-shrimp
+  name: Whiteleg shrimp
+  story: >-
+    Vibrio bacteria can empty a shrimp farm. So some farmers add phages to the water. The phages attack only
+    the bacteria they fit and leave the shrimps alone.
+  source: pye-phage-diversity-one-health
+  where: The part on phages in fish and shrimp farming
+  link: https://doi.org/10.1042/ebc20240012
+
+concepts:
+  - id: phage-host-recognition
+    title: A key for one lock
+    summary: A phage holds on to one certain molecule on the surface of a bacterium. If that molecule is missing or changed, the phage stays outside.
+    level: advanced
+    needs: [infection-cycle, bacterial-cell]
+    related: [cell-biology/host-cell-entry, pilus]
+    sources: [stone-understanding-exploiting-phagehost-interactions, gonzalez-natural-bacteria-killers-how]
+
+  - id: endolysin
+    title: Endolysin
+    summary: The enzyme with which new phages break out. It cuts the wall of the bacterium from inside, and the pressure does the rest.
+    level: advanced
+    needs: [infection-cycle, peptidoglycan]
+    sources: [abdelrahman-phage-encoded-endolysins]
+
+  - id: marked-dna
+    title: Marking your own DNA
+    summary: Many bacteria put small chemical marks on their own DNA. Enzymes cut any DNA without the marks, and so they cut that of most phages.
+    level: advanced
+    needs: [bacterial-cell, lytic-and-lysogenic-cycle]
+    related: [genetics/dna-methylation, genetics/crispr-immunity]
+    sources: [wang-dna-phosphorothioate-modification-systems, clyne-bacteria-fight-back-viruses]
+
+  - id: abortive-infection
+    title: Stop everything
+    summary: An infected cell shuts itself down before the new phages are ready. It gives up its own life or growth, and its sisters stay healthy.
+    level: advanced
+    needs: [infection-cycle, biology/kin-selection]
+    related: [cell-biology/apoptosis]
+    sources: [song-primary-physiological-role-toxin]
+
+  - id: cyclic-nucleotide-alarm
+    title: An alarm older than us
+    summary: When a phage gets in, some bacteria make a ring-shaped signal molecule. It switches on their defence. Your own cells use a very similar alarm.
+    level: advanced
+    needs: [abortive-infection, cell-biology/second-messenger]
+    related: [cgas-sting]
+    sources: [athukoralage-cyclic-nucleotide-signaling-phage, slavik-cbass-cgas-sting-origins]
+
+  - id: phage-plasmid
+    title: Half virus, half plasmid
+    summary: Some phages rest in the cell as a ring of DNA, like a plasmid, and leave as viruses. They can carry genes between bacteria.
+    level: advanced
+    needs: [lytic-and-lysogenic-cycle, genetics/plasmid]
+    related: [genetics/transduction]
+    sources: [sayid-characteristics-phage-plasmids-their]
+
+  - id: phage-nucleus
+    title: A nucleus built by a virus
+    summary: Some huge phages wrap their DNA in a shell of protein. The defences of the bacterium can't reach it there.
+    level: expert
+    needs: [infection-cycle]
+    related: [biology/giant-virus]
+    sources: [birkholz-biology-nucleus-forming-jumbo, knipe-replication-compartments-eukaryotic-bacterial]
+
+  - id: phage-therapy
+    title: Phages as medicine
+    summary: Phages hit only the bacteria they fit, so harmless ones survive. But bacteria can become resistant to phages as well.
+    level: advanced
+    needs: [phage-host-recognition, antibiotic-resistance]
+    related: [biology/coevolution]
+    sources: [oromi-bosch-developing-phage-therapy, hill-bacteriophages]
+
+lessons:
+  - id: getting-in-getting-out
+    title: Getting in, getting out
+    short: Getting in, getting out
+    goal: Follow a phage from the first touch to the burst.
+    teaches: [phage-host-recognition, endolysin]
+
+  - id: defend-the-cell
+    title: Defend the cell
+    short: Defend the cell
+    goal: Build up the defences of a bacterium, one layer after another.
+    teaches: [marked-dna, abortive-infection, cyclic-nucleotide-alarm]
+
+  - id: tricks-of-the-phages
+    title: Tricks of the phages
+    short: Tricks of the phages
+    goal: See how phages hide, travel and smuggle genes.
+    teaches: [phage-plasmid, phage-nucleus]
+
+  - id: enemies-of-our-enemies
+    title: Enemies of our enemies
+    short: Enemies of our enemies
+    goal: Weigh what phages could do that antibiotics can't.
+    teaches: [phage-therapy]
+
+checkpoint:
+  id: bacteria-against-phages-checkpoint
+  title: The oldest arms race
+  short: Checkpoint
+  goal: Predict who wins each round, the phage or the bacterium.

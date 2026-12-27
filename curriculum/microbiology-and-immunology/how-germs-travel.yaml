@@ -1,0 +1,100 @@
+format: unit/1
+id: how-germs-travel
+title: How germs travel
+question: How does a germ get from one body to the next?
+summary: "Coughs, hands, water, ticks and bats: the paths that germs take, and the simple things that block them."
+
+animal:
+  model: kennel-tick
+  name: Kennel tick
+  story: >-
+    Pierre Latreille described this tick in 1806. Today no other tick is found in so much of the world. It
+    drinks the blood of dogs, and germs can travel with it.
+  source: ferrolho-what-makes-your-dog
+  where: The parts on the history of the kennel tick and where it lives
+  link: https://doi.org/10.3389/frym.2017.00028
+
+concepts:
+  - id: pathogen
+    title: Pathogen
+    summary: A microbe that can make its host ill, also called a germ. Only a small part of all bacteria can do that.
+    level: foundations
+    needs: [germ-theory]
+    sources: [kaiser-microbiology]
+
+  - id: infection
+    title: Infection
+    summary: "A germ has got into a body and multiplies there. That isn't yet a disease: often you never notice it."
+    level: foundations
+    needs: [pathogen]
+    sources: [kaiser-microbiology]
+
+  - id: ways-germs-travel
+    title: Ways germs travel
+    summary: Germs move by touch, on objects, in droplets, through the air, in food and in water. Each germ has its favourite ways.
+    level: foundations
+    needs: [infection]
+    sources: [bruun-exploring-respiratory-viruses-day, kaiser-microbiology]
+
+  - id: soap-and-germs
+    title: Why soap works
+    summary: Washing takes germs off your hands before they reach your mouth. Soap also breaks the fatty coat that some viruses wear.
+    level: foundations
+    needs: [ways-germs-travel, virus]
+    related: [cell-biology/cell-membrane]
+    sources: [marino-say-no-norovirus-what, stevens-covid-19-quarantine-virus]
+
+  - id: healthy-carrier
+    title: Carrier
+    summary: Someone who feels well and still passes a germ on. Many outbreaks stay hidden because of people like this.
+    level: foundations
+    needs: [infection]
+    sources: [marino-say-no-norovirus-what, kaiser-microbiology]
+
+  - id: disease-vector
+    title: Vector
+    summary: An animal that carries a germ from one host to the next, often with its bite. Ticks, fleas and mosquitoes do this.
+    level: foundations
+    needs: [ways-germs-travel]
+    sources: [sanches-fleas-amazing-jumpers-that, cabezas-cruz-be-aware-ticks]
+
+  - id: animal-reservoir
+    title: Animal reservoir
+    summary: Animals in which a germ lives on, often without harm to them. From there it can reach people again and again.
+    level: core
+    needs: [ways-germs-travel]
+    related: [virus-emergence]
+    sources: [banerjee-bats-coronaviruses, kaiser-microbiology]
+
+  - id: airborne-microbes
+    title: Microbes in the wind
+    summary: Wind lifts bacteria, viruses and spores from land and sea. Some cross whole oceans within days.
+    level: core
+    needs: [microbe]
+    related: [spores]
+    sources: [rahav-blowing-wind-microbial-transport]
+
+lessons:
+  - id: two-absent-classmates
+    title: Two absent classmates
+    short: Two absent classmates
+    goal: Trace how a cold moves through a classroom.
+    teaches: [pathogen, infection, ways-germs-travel]
+
+  - id: twenty-seconds-of-soap
+    title: Soap against germs
+    short: Soap against germs
+    goal: Find the point where a simple habit breaks the chain.
+    teaches: [soap-and-germs, healthy-carrier]
+
+  - id: hitching-a-ride
+    title: Hitching a ride
+    short: Hitching a ride
+    goal: Follow germs that travel with ticks, bats and the wind.
+    teaches: [disease-vector, animal-reservoir, airborne-microbes]
+
+checkpoint:
+  id: how-germs-travel-checkpoint
+  title: Break the chain
+  short: Checkpoint
+  goal: Find the best place to stop a germ on its way.

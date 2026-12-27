@@ -1,0 +1,108 @@
+format: unit/1
+id: kinds-of-antibodies
+title: One tool, many handles
+question: Why does your body need more than one kind of antibody?
+summary: One end of an antibody grips the germ, and the other end tells the body what to do next. Change the handle, and the same grip does another job.
+
+animal:
+  model: guanaco
+  name: Guanaco
+  story: >-
+    Guanacos are wild. Like llamas and camels, they make a second, simpler kind of antibody that has only
+    heavy chains. Its tiny tip still holds on to its target, and researchers use such tips as tools.
+  source: muyldermans-guide-generation-design-nanobodies
+  where: The part on heavy-chain-only antibodies and the animals that make them
+  link: https://doi.org/10.1111/febs.15515
+
+concepts:
+  - id: antibody-class
+    title: Classes of antibodies
+    summary: Five kinds with different handles. IgM comes first, IgG fills the blood, IgA guards wet surfaces, and IgE and IgD have special jobs.
+    level: core
+    needs: [antibody]
+    sources: [kaiser-microbiology]
+
+  - id: what-antibodies-do
+    title: What antibodies do
+    summary: They cover the parts a germ needs, clump germs together, and call in eaters and complement. They rarely kill anything on their own.
+    level: core
+    needs: [antibody-class, complement, phagocyte]
+    sources: [kaiser-microbiology]
+
+  - id: fc-receptor
+    title: Fc receptor
+    summary: A socket on defenders for the handle of an antibody. Through it, cells that can't recognise a germ themselves learn what to attack.
+    level: advanced
+    needs: [antibody-class, phagocyte]
+    related: [natural-killer-cell]
+    sources: [mkaddem-understanding-fc-receptor-involvement, kaiser-microbiology]
+
+  - id: class-switching
+    title: Changing the handle
+    summary: A B cell can cut its DNA and join its grip to a new handle. It fits the same germ, but gets a new job.
+    level: advanced
+    needs: [antibody-class, t-cell]
+    related: [affinity-maturation, genetics/dna-repair]
+    sources: [rastogi-role-b-cells-antigen, song-t-follicular-helper-cell]
+
+  - id: secretory-iga
+    title: Antibodies in slime
+    summary: Pairs of IgA are carried through the gut wall into the mucus. There they clump bacteria together, without any inflammation.
+    level: advanced
+    needs: [antibody-class, gut-mucus]
+    related: [gut-immune-tissue, colonisation-resistance]
+    sources: [hockenberry-license-clump-secretory-iga, pabst-iga-intestinal-microbiota-importance]
+
+  - id: maternal-antibodies
+    title: Antibodies from your mother
+    summary: Before birth, a receptor carries your mother's IgG across the placenta to you. It protects you in your first months and then fades.
+    level: advanced
+    needs: [antibody-class]
+    related: [immune-memory]
+    sources: [pyzik-neonatal-fc-receptor-fcrn, kaiser-microbiology]
+
+  - id: nanobody
+    title: Nanobody
+    summary: The tip of an antibody from the camel family, made on its own. It is small and tough, and it can be produced in microbes.
+    level: advanced
+    needs: [antibody-class]
+    sources: [muyldermans-guide-generation-design-nanobodies]
+
+  - id: monoclonal-antibody
+    title: A copy shop for antibodies
+    summary: One B cell makes one kind of antibody. Joined to a cell that never stops dividing, it makes endless copies, for tests and medicines.
+    level: advanced
+    needs: [antibody-class, clonal-selection]
+    related: [nanobody]
+    sources: [nicholson-immune-system, lu-development-therapeutic-antibodies-treatment]
+
+lessons:
+  - id: grip-and-handle
+    title: Grip and handle
+    short: Grip and handle
+    goal: Choose the right antibody for blood, tears and gut.
+    teaches: [antibody-class, what-antibodies-do, fc-receptor]
+
+  - id: switching-jobs
+    title: Switching jobs
+    short: Switching jobs
+    goal: Follow a B cell that gives its antibody a new handle.
+    teaches: [class-switching]
+
+  - id: borrowed-protection
+    title: Borrowed protection
+    short: Borrowed protection
+    goal: Find out who protects a baby and who guards your gut.
+    teaches: [secretory-iga, maternal-antibodies]
+
+  - id: antibodies-as-tools
+    title: Antibodies as tools
+    short: Antibodies as tools
+    goal: See how one B cell, or a tiny piece of a llama's antibody, becomes a tool for tests and medicines.
+    teaches: [monoclonal-antibody, nanobody]
+
+checkpoint:
+  id: kinds-of-antibodies-checkpoint
+  title: Pick the handle
+  short: Checkpoint
+  goal: Match each task with the right kind of antibody.

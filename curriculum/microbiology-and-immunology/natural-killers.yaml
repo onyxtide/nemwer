@@ -1,0 +1,81 @@
+format: unit/1
+id: natural-killers
+title: Defenders between fast and slow
+question: How do you find an enemy by what is missing?
+summary: Some lymphocytes don't wait to learn. They check name tags, guard your skin and gut, and act within hours.
+
+animal:
+  model: star-ascidian
+  name: Star ascidian
+  story: >-
+    These small sea animals live in colonies. When two colonies meet, they grow together only if they share
+    a certain gene. They have no T or B cells, but they do have cells much like our natural killers.
+  source: chen-comprehensive-snapshots-natural-killer
+  where: The part on cells like NK cells in colonial sea animals
+  link: https://doi.org/10.1038/s41392-024-02005-w
+
+concepts:
+  - id: natural-killer-cell
+    title: Natural killer cell
+    summary: A lymphocyte that kills infected or changed cells without having met them before. It makes holes in them and sends in deadly enzymes.
+    level: core
+    needs: [white-blood-cell]
+    related: [t-cell]
+    sources: [chen-comprehensive-snapshots-natural-killer, kaiser-microbiology]
+
+  - id: missing-self
+    title: Missing name tag
+    summary: Some viruses hide by removing the name tags from a cell. Natural killers look for exactly that, and attack cells that show none.
+    level: advanced
+    needs: [natural-killer-cell, antigen-presentation]
+    related: [immune-evasion]
+    sources: [chen-comprehensive-snapshots-natural-killer, kaiser-microbiology]
+
+  - id: killer-receptors
+    title: Brake and accelerator
+    summary: A natural killer adds up many signals. Receptors that see your name tags hold it back, and others drive it on.
+    level: advanced
+    needs: [missing-self]
+    related: [mhc-diversity]
+    sources: [pende-killer-ig-like-receptors]
+
+  - id: innate-lymphoid-cell
+    title: Guards without a memory
+    summary: They act like helper T cells but have no receptor for one certain germ. They sit in gut and skin and answer to alarm messages.
+    level: advanced
+    needs: [cytokine, t-cell, body-barriers]
+    sources: [panda-innate-lymphoid-cells-mucosal]
+
+  - id: gamma-delta-t-cell
+    title: The other T cells
+    summary: A small group of T cells with another kind of receptor. Many of them see signs of stress without needing a name tag.
+    level: advanced
+    needs: [t-cell, pattern-recognition]
+    related: [evolution-of-immunity]
+    sources: [hu-t-cells-origin-fate]
+
+  - id: mait-cell
+    title: T cells that smell microbes
+    summary: MAIT cells recognise small leftovers from the life of microbes. You have many of them, and other mammals have them too.
+    level: advanced
+    needs: [t-cell, microbiome]
+    sources: [salou-development-functions-mait-cells]
+
+lessons:
+  - id: the-missing-name-tag
+    title: The missing name tag
+    short: The missing name tag
+    goal: Decide which cell a natural killer should attack.
+    teaches: [natural-killer-cell, missing-self, killer-receptors]
+
+  - id: quick-guards
+    title: Quick guards at the border
+    short: Quick guards at the border
+    goal: Meet the cells that stand between fast and slow defence.
+    teaches: [innate-lymphoid-cell, gamma-delta-t-cell, mait-cell]
+
+checkpoint:
+  id: natural-killers-checkpoint
+  title: Kill or let go?
+  short: Checkpoint
+  goal: Weigh the signals on each cell and decide.
