@@ -1,6 +1,6 @@
 # Handoff: robotics
 
-State on 27 December 2026. The map is complete, and no lesson is written yet. The subject's sign is an arm that has picked something up.
+State on 27 December 2026. The map is complete, and the first unit has its lessons. The subject's sign is an arm that has picked something up.
 
 ## What is there
 
@@ -15,6 +15,15 @@ State on 27 December 2026. The map is complete, and no lesson is written yet. Th
 
 - [robotics/places.md](robotics/places.md) names, for every idea, the source and the place that was read. Start there when you write a lesson.
 - `curriculum/robotics/review.yaml` keeps what the independent readers wrote. Their small remarks often name what a lesson should add.
+
+## The lessons so far
+
+`what-makes-a-robot` has its four lessons and its checkpoint: `robot-or-not`, `look-choose-move`, `who-is-in-charge`, `on-land-in-water-in-the-air` and `what-makes-a-robot-checkpoint`.
+
+- **Pip** leads through the unit, a small round robot with two big eyes. The model is `assets/models/little-robot`, with parts that the app can point at: sensors, computer, motors, wheels, battery, wires and lid. It has one animation, `look-around`.
+- [robotics/little_robot.py](robotics/little_robot.py) builds the model in Blender. It needs the helpers next to the other figures, so copy it into `design/3d/figures/` to run it.
+- Robat, the robot that hears like a bat, comes from `yovel-robat`. It returns well in `robot-senses`.
+- The four explore pieces are the ball that rolls in, the rover on the Moon, the bolted arm and the weeding machine. Three of them are about the same idea, how far a robot moves blind. `robots-that-react` can build on it.
 
 ## Where the sources come from
 
@@ -61,6 +70,6 @@ One thought for a later change: `mixing-senses` could stand before `map-and-plac
 ## Next steps, in order
 
 1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-2. Write the first unit, `what-makes-a-robot`, after the pattern of `first-look` in quantum mechanics. `robots-that-react` and `finding-a-way` lend themselves best to pieces that a learner can play with: a little car with wires, a line to follow, a wave that fills a maze.
+2. Write the next unit, `robots-that-react`, after the pattern of `what-makes-a-robot`. It and `finding-a-way` lend themselves best to pieces that a learner can play with: a little car with wires, a line to follow, a wave that fills a maze.
 3. Build models of the animals in the glass style of the others.
 4. After 3 January 2027, read in full what was read only as an abstract.
