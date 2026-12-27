@@ -41,7 +41,7 @@ Each stage builds on the one before it.
 | --- | --- | --- | --- |
 | 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | First version ready |
 | 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | First version ready |
-| 3. Curriculum | What each subject teaches, and in what order | [`curriculum/`](curriculum/) | Five maps ready, the others are being written |
+| 3. Curriculum | What each subject teaches, and in what order | [`curriculum/`](curriculum/) | Eleven maps ready, the others are being written |
 | 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | [`lessons/`](lessons/) | Six ready, among them the first [whole unit](lessons/quantum-mechanics/) |
 | 5. Website and app | The website (and later the Android app built from the same code) | [`web/`](web/) | The website is online at [nemwer.com](https://nemwer.com), the app comes next |
 
