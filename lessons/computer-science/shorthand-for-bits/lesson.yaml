@@ -1,0 +1,463 @@
+format: lesson/1
+id: shorthand-for-bits
+title: A shorthand for bits
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Turn a row of bits into hexadecimal, and back again
+  - Work out which number a hexadecimal code stands for
+  - Explain why people use this shorthand, and why a computer doesn't need it
+
+terms:
+  - id: hexadecimal
+    term: hexadecimal
+    means: A way to write numbers with sixteen signs, 0 to 9 and then A to F. Each sign stands for four bits.
+
+steps:
+  - id: read-this-aloud
+    title: Read this aloud
+    text: >-
+      The gate on the farm has sent its report, all in bits. You read it to a friend over the phone, and your friend
+      writes it down. Then you compare the two sheets.
+
+      Long rows of bits soon become very hard to read.[@hard-to-read] See for yourself.
+    exercise:
+      type: spot
+      ask: In one of these lines, your friend wrote something else. Which one is it?
+      lines:
+        - text: You said 011010011101, your friend wrote 011010011101.
+          check: 1693 == 1693
+          say: >-
+            It's hard to be sure with such long rows, isn't it? But these two are the same all the way. Go on, and
+            compare a few signs at a time.
+        - text: You said 100111000110, your friend wrote 100111000100.
+          correct: true
+          check: 2502 == 2500
+          say: Well spotted! The last but one bit is different. In a whole page of bits, hardly anybody would find it.
+        - text: You said 110101101001, your friend wrote 110101101001.
+          check: 3433 == 3433
+          say: >-
+            Your eyes may have jumped to another place in the row, which happens to everybody. Cover all but four
+            signs, and compare again.
+        - text: You said 001110101110, your friend wrote 001110101110.
+          check: 942 == 942
+          say: These two match. Did you compare them bit by bit, or in small groups? Groups are faster, and you miss less.
+      hints:
+        - Compare a few signs at a time, not the whole row at once.
+        - Cut each row into groups of four in your mind, and look at the last group of each.
+
+  - id: cut-into-fours
+    title: Cut it into fours
+    text: >-
+      In a long number such as 1,632,134, commas cut the row into groups.[@commas] Bits can be cut up as well, into
+      groups of four. Just like the commas, the cuts start on the right. If the last group on the left is too short,
+      zeros fill it up.[@pad]
+
+      Then each group gets one sign of its own.
+    analogy:
+      picture: Commas in a long number
+      stands_for:
+        - here: a group of three digits
+          means: a group of four bits
+        - here: the comma that helps your eyes
+          means: the cut between two groups
+      stops_working: Commas leave all the digits where they are. Here, a whole group is replaced by a single sign.
+    visual:
+      type: image
+      file: figures/cut-into-fours.svg
+      alt: >-
+        A row of sixteen bits is cut into four groups, 0110, 1001, 1101 and 0110. Below each group, a bracket joins it
+        to one sign. The signs are 6, 9, D and 6.
+      caption: Sixteen bits turn into four signs. A filled box means 1.
+    exercise:
+      type: fill
+      ask: How many signs do we need for this? Complete the sentences.
+      text: >-
+        Four bits can make [[16]] patterns, and each pattern needs a sign. The digits 0 to 9 are enough for [[10]] of
+        them. So we have to find [[6]] more signs.
+      extra: ["8", "9"]
+      right: The six missing signs are letters, A to F. That's why there is a D in the picture.
+      wrong:
+        - {tile: "8", gap: "16", say: "You took 4 × 2, or perhaps you thought of a byte. But each further bit doubles the number of patterns. Start with 2, and double three times."}
+        - {gap: "16", say: "That's not enough for all of them. One bit makes 2 patterns, two bits make 4. Go on in the same way up to four bits."}
+        - {tile: "9", gap: "10", say: "The largest digit is a 9, that's true. But the 0 is a sign as well. Count them on your fingers."}
+        - {gap: "10", say: "This gap asks only for the digits that you know from everyday numbers. Count them, and don't forget the 0."}
+        - {tile: "8", gap: "6", say: "It would be 8 if there were 18 patterns. Take away the digits you already have from all the patterns of four bits."}
+        - {gap: "6", say: "This is what's left when the digits have found their pattern. How many patterns are still without a sign?"}
+      hints:
+        - Each further bit doubles the number of patterns.
+        - From 0 to 9 there are ten signs. What is missing up to the number of patterns?
+
+  - id: digits-that-are-letters
+    title: Digits that are letters
+    text: >-
+      Read each group of four bits as a number. From 0 to 9 it keeps its usual digit. After that, letters take over,
+      up to F for fifteen.[@sixteen-signs]
+
+      This way of writing is called [hexadecimal](#hexadecimal), or hex for short.
+    visual:
+      type: table
+      caption: The six new signs
+      columns: [Sign, Worth]
+      rows:
+        - [A, "10"]
+        - [B, "11"]
+        - [C, "12"]
+        - [D, "13"]
+        - [E, "14"]
+        - [F, "15"]
+    exercise:
+      type: sort
+      ask: Does this group become a digit or a letter?
+      groups:
+        - name: A digit from 0 to 9
+          items:
+            - {text: "0111", say: "Three bits are on, which looks like a lot. But they are worth 4, 2 and 1, so it's only 7."}
+            - {text: "1000", say: "Only one bit is on, and it's the most valuable one. It's worth 8, and 8 has a digit of its own."}
+            - {text: "1001", say: "This is 8 + 1 = 9. It's the last group that gets along with an ordinary digit."}
+        - name: A letter from A to F
+          items:
+            - {text: "1010", say: "This is 8 + 2 = 10. There's no single digit for ten, so this is where the letters start, with A."}
+            - {text: "1100", say: "Only two bits are on, but they are the two most valuable ones. 8 + 4 = 12, and that is C."}
+            - {text: "1110", say: "This is 8 + 4 + 2 = 14. That's far beyond 9, so it needs a letter. It's E."}
+      hints:
+        - The four places are worth 8, 4, 2 and 1. Add up those that are on.
+        - Is the sum more than 9? Then there is no digit for it.
+
+  - id: two-signs-one-byte
+    title: Two signs for a byte
+    text: >-
+      A byte has eight bits, so it takes exactly two signs. To show that a number is meant in hexadecimal, people
+      write 0x in front of it.[@prefix] The 0x itself isn't worth anything.
+
+      Now the gate sends you the byte 1010 0110. Which two signs are that?
+    exercise:
+      type: explore
+      ask: Choose both signs so that your bits match the bits from the gate.
+      controls:
+        - {id: left, label: "Left sign, worth", from: 0, to: 15, step: 1, start: 3}
+        - {id: right, label: "Right sign, worth", from: 0, to: 15, step: 1, start: 5}
+      values:
+        swapped: abs(left - 6) + abs(right - 10)
+        byte: 16*left + right
+      graph:
+        alt: >-
+          Two rows of eight places. The upper row shows the bits from the gate, 1 0 1 0 0 1 1 0, as raised and lowered
+          parts of a line. The lower row shows your own bits in the same way.
+        x: {label: The eight bits from left to right, from: 0, to: 8}
+        y: {label: Low is 0 and high is 1, from: -0.2, to: 3.2}
+        curves:
+          - label: From the gate
+            y: 2 + floor(166/2^(7 - min(7, floor(x)))) - 2*floor(166/2^(8 - min(7, floor(x))))
+            colour: gold
+          - label: Your bits
+            y: floor(byte/2^(7 - min(7, floor(x)))) - 2*floor(byte/2^(8 - min(7, floor(x))))
+            colour: blue
+      readouts:
+        - {label: Left sign is worth, value: left}
+        - {label: Right sign is worth, value: right}
+      goal: [left == 10, right == 6]
+      solution: {left: 10, right: 6}
+      right: >-
+        The left half is worth 10, which is written A, and the right half is worth 6. So this byte is 0xA6.
+      wrong:
+        - when: swapped == 0
+          say: >-
+            You have found both signs, only on the wrong sides. The row is read from left to right, and so is the
+            shorthand. Which half comes first?
+        - when: left == 10
+          say: >-
+            The left half fits, so leave it. The right half is 0110. Which two places are on there, and what are they
+            worth?
+        - when: right == 6
+          say: >-
+            The right half is done. The left half is 1010. An 8 is in it, and one more place is on. What does that add
+            up to?
+        - when: left != 10
+          say: >-
+            Both halves are still different. Take only the left half first, 1010, and add up the places that are on.
+            Then do the same with 0110.
+      hints:
+        - Work on one half at a time. Within each half, the places are worth 8, 4, 2 and 1.
+        - The left half is 1010, so 8 and 2 are on.
+
+  - id: back-to-bits
+    title: And back to bits
+    text: >-
+      Going back is just as easy. Take each sign, write down its four bits, and put them next to each other. The code
+      0xAB12 becomes 1010 1011 0001 0010.[@back]
+
+      Your friend reads you a code from the sheet, 0x3C.
+    exercise:
+      type: choice
+      ask: Which bits are 0x3C?
+      options:
+        - text: 0011 1100
+          correct: true
+          check: 32 + 16 + 8 + 4 == 3*16 + 12
+          say: Yes. 3 is 2 + 1, so 0011. C is worth 12, and that's 8 + 4, so 1100.
+        - text: 1100 0011
+          check: 128 + 64 + 2 + 1 == 3*16 + 12
+          say: >-
+            Both groups are right, but you wrote them the other way round. This would be 0xC3. The bits keep the order
+            of the signs.
+        - text: 0011 1010
+          check: 32 + 16 + 8 + 2 == 3*16 + 12
+          say: >-
+            The 3 is right. The second half says 8 + 2 = 10, and 10 is A. Count on from there to C.
+        - text: 0011 1101
+          check: 32 + 16 + 8 + 4 + 1 == 3*16 + 12
+          say: >-
+            The 3 is right. The second half says 8 + 4 + 1 = 13. That's one step too far, because C comes just before
+            it.
+      hints:
+        - Do one sign at a time. The first one is 3.
+        - C is worth 12. Which of 8, 4, 2 and 1 add up to that?
+
+  - id: what-is-it-worth
+    title: What is it worth?
+    text: >-
+      In an everyday number such as 58, the 5 stands for five tens. In hexadecimal, the second place from the right
+      doesn't count tens but sixteens, because each place has sixteen signs.
+
+      So 0xCB is 12 sixteens and 11 ones, and that makes 203.[@number-203]
+    exercise:
+      type: number
+      ask: Which everyday number is 0x2F?
+      answer: 47
+      tolerance: 0
+      check: 2*16 + 15
+      right: Two sixteens are 32, and F adds 15.
+      wrong:
+        - answer: 35
+          say: >-
+            20 + 15, so you read the 2 as two tens. It feels natural, because we do it all day long. But what does
+            this place count in hexadecimal?
+        - answer: 17
+          say: >-
+            2 + 15 gives 17, so both signs count the same for you. But where a sign stands makes a difference, as it
+            does in 58 and 85.
+        - answer: 242
+          say: >-
+            This is what 0xF2 is worth, with 15 sixteens and 2 ones. The signs are the right ones, but which of them
+            stands in front?
+        - answer: 46
+          say: >-
+            You took F for 14, and that's E. Start with A for ten, and count on your fingers. Everything else you did
+            was right.
+        - answer: 215
+          say: >-
+            You put 2 and 15 next to each other. F is worth 15, that's right. But then the 2 must be worked out as
+            well. What does its place count?
+      otherwise: Work out the two signs one after the other. How much is F? And how much are two sixteens?
+      hints:
+        - The 2 counts sixteens, and the F counts ones.
+        - F is worth 15. Add two sixteens.
+
+  - id: which-is-more
+    title: Which is more?
+    text: >-
+      Now the sheep on the farm get ear tags, numbered in hexadecimal. The first tag is 0x1. After 0x9 comes 0xA, and
+      after 0xF comes 0x10.[@number-203]
+
+      Don't be fooled by their looks.
+    exercise:
+      type: order
+      ask: Put these tags in order, from the smallest number to the largest.
+      ends: {first: Smallest, last: Largest}
+      items:
+        - text: "0xC"
+          value: 12
+        - text: "0x10"
+          value: 16
+          say: >-
+            It looks like ten, and C is twelve. But this 1 stands for one sixteen. It's the first number that needs
+            two signs.
+        - text: "0x1F"
+          value: 31
+          say: Both begin with one sixteen. Then compare the ones, and F is the most you can have there.
+        - text: "0x21"
+          value: 33
+          say: >-
+            F catches the eye, but the place on the left decides. Two sixteens are more than one sixteen and fifteen
+            ones.
+        - text: "0xA0"
+          value: 160
+          say: >-
+            A letter in front may look like less than a digit. But A is worth ten, so here you have ten sixteens.
+      right: In everyday numbers, these are 12, 16, 31, 33 and 160.
+      hints:
+        - Count the signs first. If two tags have the same number of signs, compare the first sign.
+        - Letters are worth more than all the digits.
+
+  - id: does-it-shrink
+    title: Does the file get smaller?
+    text: >-
+      You said 9C6, your friend wrote 9C4. That's the slip from the beginning again, and now it's easy to see.
+
+      People invented this shorthand for themselves. A computer works with the bits all the time.[@for-humans] So what
+      does it change?
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: You write the same report in hexadecimal instead of bits.
+      items:
+        - text: The number of signs on your sheet
+          goes: down
+          check: {before: 12, after: 3}
+          say: One sign takes the place of four bits. So twelve bits need only three signs.
+        - text: The bits that the computer stores
+          goes: same
+          check: {before: 3*4, after: 12}
+          say: >-
+            A shorter text looks like a smaller file. But only your sheet has changed. The computer still has the same
+            bits, and it never sees your shorthand.
+        - text: How much a single sign tells you
+          goes: up
+          check: {before: log2(2), after: log2(16)}
+          say: >-
+            A 0 or a 1 is one bit. An A tells you four of them at once, because it's one out of sixteen signs.
+        - text: The number that the report stands for
+          goes: same
+          check: {before: 2502, after: 9*256 + 12*16 + 6}
+          say: >-
+            Ten and 10 are the same number, only written differently. It's the same here. 100111000110 and 9C6 both
+            stand for 2,502.
+      hints:
+        - Ask what happens on your sheet, and what happens inside the computer.
+        - Take four bits, such as 1010, and write them as A. What is shorter now, and what is still the same?
+
+  - id: when-it-does-not-fit
+    title: When the row doesn't fit
+    challenge: true
+    text: >-
+      Not every row of bits can be cut into fours without a remainder. Then zeros fill up the group on the left. They
+      change nothing, because 0433 is the same number as 433.[@pad]
+
+      Your friend had a row of seven bits.
+    exercise:
+      type: spot
+      ask: In which line does your friend make a mistake?
+      lines:
+        - text: I want to write the number 1011010 in hexadecimal.
+          say: That's only the task. The number is 64 + 16 + 8 + 2 = 90, and this will help you to check.
+        - text: I cut it into 1011 and 010.
+          correct: true
+          check: 11*16 + 2 == 64 + 16 + 8 + 2
+          say: >-
+            Yes. The cuts have to start on the right, at the place that is worth 1. That gives 101 and 1010, or 0101
+            and 1010 with a zero in front. So it's 0x5A.
+        - text: "1011 is 11, and that is B."
+          check: 8 + 2 + 1 == 11
+          say: This is right, 8 + 2 + 1 makes 11. But does this group belong together at all?
+        - text: "010 is 2."
+          check: 0*4 + 1*2 + 0 == 2
+          say: >-
+            Three bits look strange here, but they are worth 2, that's true. Ask rather how the three bits came to be
+            alone.
+        - text: So the code is 0xB2.
+          check: 11*16 + 2 == 178
+          say: >-
+            The two signs are put together properly. But 0xB2 is 178, and we started with 90. So something went wrong
+            before.
+      hints:
+        - Work out what 1011010 is worth, and compare it with 0xB2.
+        - If you need another zero, where can you add it without changing the number?
+
+recap:
+  - Four bits have sixteen patterns, so one sign from 0 to F stands for four bits.[@sixteen-signs]
+  - A byte takes two hexadecimal signs, and 0x in front shows that they are meant that way.[@prefix]
+  - The second place from the right counts sixteens, so 0xCB is 12 × 16 + 11 = 203.[@number-203]
+  - The shorthand is for people. The computer keeps the same bits.[@for-humans]
+  - Cut from the right, and fill up with zeros on the left.[@pad]
+
+cards:
+  - id: why-hexadecimal
+    concept: hexadecimal
+    ask: Why do people write bits in hexadecimal?
+    answer: Long rows of bits are hard to read.[@hard-to-read] One hexadecimal sign stands for four bits.[@sixteen-signs]
+  - id: worth-of-e
+    concept: hexadecimal
+    ask: What is the hexadecimal sign E worth, and which four bits is it?
+    answer: 14, so 1110. That's 8 + 4 + 2.[@sixteen-signs]
+  - id: signs-for-three-bytes
+    concept: hexadecimal
+    ask: How many hexadecimal signs do three bytes take?
+    answer: Six. Each byte has eight bits, and each sign stands for four.[@sixteen-signs]
+  - id: value-of-10
+    concept: hexadecimal
+    ask: Which everyday number is 0x10?
+    answer: "16. The 1 counts sixteens, and there are no ones.[@number-203]"
+  - id: where-to-cut
+    concept: hexadecimal
+    ask: You turn 110101 into hexadecimal. Where do you cut?
+    answer: Between 11 and 0101, because you start on the right. With two zeros in front it's 0011 0101, or 0x35.[@pad]
+
+adapted_from:
+  - source: wienand-computer-science-bottom-up
+    parts: the section on hexadecimal in chapter 2, with the examples 0xAB12 and 0xCB
+    changes: Retold with a report from a farm gate, with new examples, a new picture and new exercises.
+  - source: kann-mips-assembly
+    parts: section 1.2.4, with the comparison to commas and the zeros on the left
+    changes: Shortened and retold for beginners, with other numbers for the exercise.
+
+evidence:
+  - id: hard-to-read
+    source: kann-mips-assembly
+    where: Section 1.2.4, Converting between binary and hexadecimal, first paragraph
+    link: https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Introduction_To_MIPS_Assembly_Language_Programming_(Kann)/01%3A_Introduction/1.02%3A_Converting_Binary_Decimal_and_Hex_Numbers
+    says: It is one of the biggest problems with binary that the numbers rapidly become very hard to read.
+    quote: the numbers rapidly become very hard to read
+  - id: commas
+    source: kann-mips-assembly
+    where: Section 1.2.4, first two paragraphs
+    link: https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Introduction_To_MIPS_Assembly_Language_Programming_(Kann)/01%3A_Introduction/1.02%3A_Converting_Binary_Decimal_and_Hex_Numbers
+    says: >-
+      Decimal numbers are often written with a comma between groups of three digits. 1632134 becomes 1,632,134, which is
+      easier to read. In binary, something similar is done with groups of 4 bits.
+  - id: sixteen-signs
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.2, Hexadecimal, paragraphs two to five and the table
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Four bits have sixteen combinations. Hexadecimal uses the digits 0 to 9 and then A to F for 10 to 15, so each
+      hexadecimal numeral represents exactly four bits. The table lists all sixteen.
+    quote: hexadecimal numeral represents exactly four bits
+  - id: prefix
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.2, Hexadecimal, the paragraph on the prefix
+    link: https://www.bottomupcs.com/ch02.html
+    says: A number with 0x in front is traditionally a hexadecimal number.
+  - id: back
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.2, Hexadecimal, the paragraph after the table
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      To find 0xAB12 in binary, take each numeral, convert it with the table and join them. The result is
+      1010101100010010. The reverse leads from binary back to hexadecimal.
+    quote: take each individual numeral, convert it as per
+  - id: number-203
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.2, Hexadecimal, first paragraph, table 2.11 with all sixteen signs, and table 2.12, Convert 203 to hexadecimal
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Hexadecimal is a number system with base 16. In its table of signs, A follows 9. 203 divided by 16 is 12, with a
+      remainder of 11. 12 is C and 11 is B, so 203 in hexadecimal is 0xCB.
+  - id: for-humans
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.2, Hexadecimal, first paragraph
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Hexadecimal is used for only one reason, to make it easy for humans to think about binary numbers. Computers only
+      ever deal in binary, and hexadecimal is a shortcut for the people who work with them.
+    quote: it makes it easy for humans to think about binary numbers
+  - id: pad
+    source: kann-mips-assembly
+    where: Section 1.2.4, the last paragraphs on zeros to the left
+    link: https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Introduction_To_MIPS_Assembly_Language_Programming_(Kann)/01%3A_Introduction/1.02%3A_Converting_Binary_Decimal_and_Hex_Numbers
+    says: >-
+      A zero added on the left doesn't change a decimal number, as with 00433 and 433, and the same is true in binary.
+      For the hexadecimal form, a row that doesn't fill its last group is padded with zeros on the left. 1 1011 0001
+      becomes 0001 1011 0001, which is 0x1B1.
