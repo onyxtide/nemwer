@@ -1,0 +1,93 @@
+format: unit/1
+id: fluids-on-a-turning-planet
+title: Fluids on a turning planet
+question: Why do air and sea move in great whirls and waves?
+summary: The rules that hold for the ocean and the air alike, from waves as large as a continent to whirls you can sail through.
+
+animal:
+  model: pacific-white-sided-dolphin
+  name: Pacific white-sided dolphin
+  story: >-
+    A research ship was looking for small, short-lived whirls in the sea off California. Pods of these dolphins
+    came up to it, played in its bow wave and leapt from side to side.
+  source: nasa-earth-observatory
+  where: Finding Nature at Sea During NASA's S-MODE Field Campaign
+  link: https://science.nasa.gov/blogs/earth-expeditions/2022/11/03/finding-nature-at-sea-during-nasas-s-mode-field-campaign/
+
+concepts:
+  - id: planetary-vorticity
+    title: Spin that comes from the Earth
+    summary: Everything on the Earth turns with it, most strongly at the poles. When water moves north, or is stretched, its own spin has to change.
+    level: advanced
+    needs: [geostrophic-wind]
+    related: [physics/vorticity]
+    sources: [omta-geophysical-flows]
+
+  - id: thermal-wind
+    title: Why the wind grows with height
+    summary: Between warm and cold air, the difference in pressure grows with height. So the wind gets stronger, up to the jet stream.
+    level: advanced
+    needs: [geostrophic-wind, jet-stream]
+    sources: [nugent-atmospheric-processes]
+
+  - id: rossby-waves
+    title: Waves as large as continents
+    summary: The jet stream swings north and south in a few huge bends around the globe. They steer highs, lows and the weather for days.
+    level: advanced
+    needs: [jet-stream, planetary-vorticity]
+    aliases: [planetary-waves]
+    sources: [noaa-jetstream, nakamura-large-scale-eddy-mean]
+
+  - id: atmospheric-blocking
+    title: When the weather gets stuck
+    summary: Large whirls feed the jet stream, and it steers them. Sometimes a very large bend stops moving, and the weather stays the same for long.
+    level: advanced
+    needs: [rossby-waves, mid-latitude-cyclone]
+    aliases: [eddy-mean-flow]
+    sources: [nakamura-large-scale-eddy-mean]
+
+  - id: internal-waves
+    title: Waves inside the sea
+    summary: On the border between light and heavy water travel waves that you hardly see from above. When they break, they stir the deep sea.
+    level: advanced
+    needs: [pycnocline, wind-waves]
+    sources: [mathur-internal-waves-nonuniformly-stratified]
+
+  - id: submesoscale-eddies
+    title: Small whirls that matter
+    summary: Whirls and sharp fronts between 200 metres and 20 kilometres wide link the great currents to the smallest turbulence.
+    level: advanced
+    needs: [ocean-gyres, pycnocline]
+    related: [physics/energy-cascade]
+    sources: [taylor-submesoscale-dynamics-upper-ocean]
+
+lessons:
+  - id: stretch-and-spin
+    title: Stretch and spin
+    short: Stretch and spin
+    goal: Stretch a column of water, move it north, and see how it turns.
+    teaches: [planetary-vorticity]
+
+  - id: higher-and-faster
+    title: Higher and faster
+    short: Higher and faster
+    goal: Put warm air beside cold air, and climb until the wind takes your breath away.
+    teaches: [thermal-wind, rossby-waves]
+
+  - id: stuck-weather
+    title: Stuck weather
+    short: Stuck weather
+    goal: Make a bend in the jet stream so large that it stops.
+    teaches: [atmospheric-blocking]
+
+  - id: under-a-calm-sea
+    title: Under a calm sea
+    short: Under a calm sea
+    goal: Look for waves and whirls that hardly show at the surface.
+    teaches: [internal-waves, submesoscale-eddies]
+
+checkpoint:
+  id: fluids-on-a-turning-planet-checkpoint
+  title: Read the great whirls
+  short: Checkpoint
+  goal: Explain a map of wind and currents with a few rules.

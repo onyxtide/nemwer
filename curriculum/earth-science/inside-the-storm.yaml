@@ -1,0 +1,93 @@
+format: unit/1
+id: inside-the-storm
+title: Inside the storm
+question: What goes on inside a storm cloud?
+summary: From the first ice crystal to rotating thunderstorms, and to models that can see single clouds.
+
+animal:
+  model: northern-parula
+  name: Northern parula
+  story: >-
+    After long droughts, bird watchers in eastern North America saw this small songbird less often. Scientists
+    found this out by laying the sightings of 109 kinds of birds beside data on the weather.
+  source: nasa-earth-observatory
+  where: How Birds Respond to Extreme Weather
+  link: https://earthobservatory.nasa.gov/images/147105/how-birds-respond-to-extreme-weather
+
+concepts:
+  - id: ice-nucleation
+    title: How ice gets started
+    summary: A droplet can stay liquid far below freezing, unless a speck of dust serves as a seed. Over the Southern Ocean, seeds are rare.
+    level: advanced
+    needs: [ice-in-clouds]
+    aliases: [ice-nucleating-particle]
+    sources: [fiddes-why-are-clouds-over, wahl-cloud-ice]
+
+  - id: falling-snow
+    title: How a snowflake falls
+    summary: A flake tumbles and drifts. Its shape and the turbulence around it decide how fast. After 80 years of measurements that stays hard to foresee.
+    level: advanced
+    needs: [ice-nucleation, rain-and-snow]
+    related: [physics/turbulence]
+    sources: [guala-snow-settling-atmospheric-turbulence]
+
+  - id: lights-above-the-storm
+    title: Storms seen from above
+    summary: Cameras on the space station see lightning from above, and flashes that leap out of cloud tops towards space, hidden from the ground.
+    level: advanced
+    needs: [lightning, earth-from-space]
+    sources: [neubert-optical-observations-thunderstorms-international]
+
+  - id: supercell
+    title: A storm that turns
+    summary: When the wind changes direction with height, the rising air can start to rotate. Such a storm lives long and can bring large hail.
+    level: advanced
+    needs: [thunderstorm, cape]
+    related: [physics/vorticity]
+    aliases: [wind-shear]
+    sources: [nugent-atmospheric-processes, noaa-jetstream]
+
+  - id: tornado-formation
+    title: Why some storms make tornadoes
+    summary: Most rotating storms never make one. Fast radars and very fine computer models look for the difference, and the question is not settled.
+    level: advanced
+    needs: [supercell, tornado, weather-radar]
+    sources: [rotunno-developments-tornado-theory]
+
+  - id: cloud-resolving-models
+    title: A globe with every cloud
+    summary: Most models of the whole Earth can only estimate their clouds. Boxes a kilometre wide show large storm clouds, but need enormous computers.
+    level: advanced
+    needs: [numerical-weather-prediction, cloud-formation]
+    sources: [satoh-global-cloud-resolving-models]
+
+lessons:
+  - id: a-seed-for-ice
+    title: A seed for ice
+    short: A seed for ice
+    goal: Cool a cloud, throw in a few specks, and follow the flakes down.
+    teaches: [ice-nucleation, falling-snow]
+
+  - id: lightning-from-above
+    title: Lightning from above
+    short: Lightning from above
+    goal: Look down on a storm from the space station.
+    teaches: [lights-above-the-storm]
+
+  - id: the-storm-that-turns
+    title: The storm that turns
+    short: The storm that turns
+    goal: Turn the wind with height, and see what becomes of a storm.
+    teaches: [supercell, tornado-formation]
+
+  - id: clouds-in-boxes
+    title: Clouds in boxes
+    short: Clouds in boxes
+    goal: Make the boxes of a model smaller until the clouds appear.
+    teaches: [cloud-resolving-models]
+
+checkpoint:
+  id: inside-the-storm-checkpoint
+  title: Storm chaser at the desk
+  short: Checkpoint
+  goal: Judge a storm from radar, wind and cloud tops.

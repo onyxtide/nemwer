@@ -1,0 +1,92 @@
+format: unit/1
+id: the-physics-of-fault-slip
+title: The physics of fault slip
+question: What happens on a fault in the seconds of an earthquake, and in the years between?
+summary: Breaking, creeping and sticking, and what computers can hear in it.
+
+animal:
+  model: amur-catfish
+  name: Amur catfish
+  story: >-
+    In 1932, two scientists said that catfish feel an earthquake coming in 80 of 100 cases. But where they
+    looked, the ground shook on 85 of 100 days anyway. So the fish had proved very little.
+  source: conti-critical-review-ground-based
+  where: The passage on animals
+
+concepts:
+  - id: fracture-energy
+    title: Where the energy goes
+    summary: The energy stored in the rock goes into breaking, into friction and into waves. How an earthquake shares it out is still argued about.
+    level: expert
+    needs: [elastic-rebound, moment-magnitude]
+    related: [engineering/toughness]
+    aliases: [breakdown-work]
+    sources: [cocco-fracture-energy-breakdown-work, kammer-earthquake-energy-dissipation-fracture]
+
+  - id: slow-slip
+    title: Slow earthquakes
+    summary: Some parts of a plate border slip so slowly that no one feels it. How this is linked to great earthquakes is an open question.
+    level: expert
+    needs: [megathrust-cycle, measuring-plate-motion]
+    aliases: [slow-earthquake]
+    sources: [ruiz-fast-slow-subduction-earthquakes, henrys-how-subduction-margin-processes]
+
+  - id: repeating-earthquakes
+    title: The same quake again
+    summary: On a creeping fault, a small patch can stick and break, over and over. These little quakes tell how fast the fault creeps deep down.
+    level: expert
+    needs: [slow-slip, locating-an-earthquake]
+    aliases: [repeater]
+    sources: [uchida-detection-repeating-earthquakes-their]
+
+  - id: aftershock-forecasting
+    title: What comes after
+    summary: After a strong earthquake, you can work out how likely further ones are. Simple statistics from the 1980s still do it best.
+    level: expert
+    needs: [earthquake-chances, seismic-hazard]
+    sources: [hardebeck-aftershock-forecasting]
+
+  - id: earthquake-precursors
+    title: The search for a warning sign
+    summary: People look for signs in gas from the ground, in electric fields and even in animals. No sign you can rely on has been found.
+    level: expert
+    needs: [earthquake-chances, repeating-earthquakes]
+    sources: [conti-critical-review-ground-based, earle-physical-geology]
+
+  - id: machine-learning-seismology
+    title: A computer that hears more
+    summary: Programs that learn from data find many more small earthquakes in the same recordings. The fuller lists may show patterns nobody has noticed yet.
+    level: expert
+    needs: [locating-an-earthquake, learned-forecasts]
+    sources: [mousavi-machine-learning-earthquake-seismology]
+
+lessons:
+  - id: where-does-the-energy-go
+    title: Where does the energy go?
+    short: Where does the energy go?
+    goal: Let a fault slip, and share its energy out between breaking, rubbing and shaking.
+    teaches: [fracture-energy]
+
+  - id: slow-and-again
+    title: Slow, and again
+    short: Slow, and again
+    goal: Listen to a small patch on a creeping fault, and read its speed.
+    teaches: [slow-slip, repeating-earthquakes]
+
+  - id: the-catfish-test
+    title: The catfish test
+    short: The catfish test
+    goal: Test a warning sign honestly, and see what is left of it.
+    teaches: [earthquake-precursors]
+
+  - id: after-the-shock
+    title: After the shock
+    short: After the shock
+    goal: Give chances for aftershocks, first with statistics, then with a longer list.
+    teaches: [aftershock-forecasting, machine-learning-seismology]
+
+checkpoint:
+  id: the-physics-of-fault-slip-checkpoint
+  title: What can be known about the next quake?
+  short: Checkpoint
+  goal: Sort what is known, what is likely and what nobody can say.

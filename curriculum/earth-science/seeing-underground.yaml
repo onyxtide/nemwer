@@ -1,0 +1,95 @@
+format: unit/1
+id: seeing-underground
+title: Seeing underground
+question: How do you look kilometres into the ground without digging?
+summary: Echoes, weight and electric current as eyes for what lies below.
+
+animal:
+  model: protoceratops
+  name: Protoceratops
+  story: >-
+    This dinosaur was one of the first ever found in the Gobi Desert. Today, before they set off, fossil hunters
+    study satellite images in light that no eye can see. It shows them which rock may be worth the drive.
+  source: nasa-earth-observatory
+  where: Finding Fossils from Space
+  link: https://science.nasa.gov/earth/earth-observatory/finding-fossils-from-space/
+
+concepts:
+  - id: reflection-seismology
+    title: Echoes from the deep
+    summary: A thump at the surface sends waves down. Where two kinds of rock meet, some come back. The travel time tells how deep that is.
+    level: advanced
+    needs: [p-and-s-waves]
+    related: [physics/reflection]
+    aliases: [seismic-reflection]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: gravity-anomaly
+    title: Heavy ground, light ground
+    summary: Dense rock below you pulls a tiny bit harder. So small differences in gravity show where the ground is heavy and where it is light.
+    level: advanced
+    needs: [layers-of-the-earth, isostasy]
+    related: [physics/density]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: resistivity-survey
+    title: Current through the ground
+    summary: Send a current into the ground, and measure the voltage between two rods. Wet or salty ground conducts better than dry rock.
+    level: advanced
+    needs: [aquifer]
+    related: [physics/electric-charge]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: ground-penetrating-radar
+    title: Radar into the ground
+    summary: Short pulses of radio waves come back from pipes, tunnels and layers in the first few metres. Archaeologists use them too.
+    level: advanced
+    needs: [weather-radar]
+    related: [physics/reflection]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: seismic-tomography
+    title: A scan of the Earth
+    summary: Waves from many earthquakes cross the mantle. Where they arrive early, the rock is cold and stiff. So you can see sinking plates.
+    level: advanced
+    needs: [p-and-s-waves, subduction]
+    sources: [earle-physical-geology]
+
+  - id: satellite-gravimetry
+    title: Weighing water from space
+    summary: Since 2002, pairs of satellites have measured how the pull of the Earth changes from month to month. That shows where water has gone.
+    level: advanced
+    needs: [gravity-anomaly, earth-from-space]
+    aliases: [grace]
+    sources: [chen-applications-challenges-grace-grace, humphrey-using-satellite-based-terrestrial]
+
+lessons:
+  - id: a-thump-and-an-echo
+    title: A thump and an echo
+    short: A thump and an echo
+    goal: Hit the ground, wait for the echo, and draw the layers below.
+    teaches: [reflection-seismology, ground-penetrating-radar]
+
+  - id: pull-and-current
+    title: Pull and current
+    short: Pull and current
+    goal: Look for heavy rock with a balance, and for water with a battery.
+    teaches: [gravity-anomaly, resistivity-survey]
+
+  - id: a-scan-of-the-earth
+    title: A scan of the Earth
+    short: A scan of the Earth
+    goal: Use a hundred earthquakes to find a sunken plate.
+    teaches: [seismic-tomography]
+
+  - id: two-satellites-and-the-rain
+    title: Two satellites and the rain
+    short: Two satellites and the rain
+    goal: Follow two satellites over a wet and a dry country.
+    teaches: [satellite-gravimetry]
+
+checkpoint:
+  id: seeing-underground-checkpoint
+  title: What lies below?
+  short: Checkpoint
+  goal: Choose the right method for four hidden things, and find them.

@@ -1,0 +1,96 @@
+format: unit/1
+id: how-landscapes-grow
+title: How landscapes grow
+question: Why is one valley shaped like a V and the next like a U?
+summary: How slopes, rivers, ice and wind carve and build the land, each in its own style.
+
+animal:
+  model: ichthyosaur
+  name: Ichthyosaur
+  story: >-
+    Beside the Tyndall Glacier in Chile lie the skeletons of 76 ichthyosaurs, reptiles that swam in the sea. The
+    ice wears down the rock below it. By melting back, it has laid the bones bare.
+  source: nasa-earth-observatory
+  where: Melting Glacier Exposes Ichthyosaur Fossils
+  link: https://science.nasa.gov/earth/earth-observatory/melting-glacier-exposes-ichthyosaur-fossils-149894/
+
+concepts:
+  - id: slope-stability
+    title: What holds a slope
+    summary: Gravity pulls down along the slope, and the strength of the ground holds against it. Water between the grains takes strength away.
+    level: core
+    needs: [landslide]
+    related: [physics/friction]
+    sources: [earle-physical-geology]
+
+  - id: sediment-load
+    title: What a river carries
+    summary: Pebbles roll and hop along the bed, mud floats, and salts travel dissolved. The faster the river, the larger the grains it can move.
+    level: core
+    needs: [erosion, deposition]
+    related: [physics/turbulence]
+    aliases: [bed-load, suspended-load]
+    sources: [earle-physical-geology]
+
+  - id: river-patterns
+    title: Braided or winding
+    summary: A river with more gravel than it can carry splits into many channels. On gentle land with fine sediment, a single channel winds.
+    level: core
+    needs: [sediment-load, meander]
+    aliases: [braided-river]
+    sources: [earle-physical-geology]
+
+  - id: base-level
+    title: How deep can a river cut?
+    summary: No deeper than the water it flows into. When that level drops or the land rises, the river cuts down and leaves terraces behind.
+    level: core
+    needs: [drainage-basin, erosion]
+    aliases: [river-terrace]
+    sources: [earle-physical-geology]
+
+  - id: glacial-erosion
+    title: How ice carves
+    summary: Ice pulls out blocks and grinds the rock with the stones frozen into it. It leaves wide valleys with steep walls.
+    level: core
+    needs: [glacier, traces-of-ice]
+    aliases: [plucking, abrasion]
+    sources: [earle-physical-geology]
+
+  - id: what-wind-builds
+    title: What the wind builds
+    summary: Wind rolls and bounces sand up the gentle side of a dune, and the grains slide down the steep side. So the whole dune wanders.
+    level: core
+    needs: [sediment-load, wind]
+    aliases: [dune, saltation]
+    sources: [rygel-sedimentary-geology, vriend-dynamics-sand-dunes]
+
+lessons:
+  - id: before-it-slides
+    title: Before it slides
+    short: Before it slides
+    goal: Balance pull against strength, then add water.
+    teaches: [slope-stability]
+
+  - id: the-shape-of-a-river
+    title: The shape of a river
+    short: The shape of a river
+    goal: Give a river more slope, more gravel or a lower sea, and see how it answers.
+    teaches: [sediment-load, river-patterns, base-level]
+
+  - id: carved-by-ice
+    title: Carved by ice
+    short: Carved by ice
+    goal: Turn a V into a U.
+    teaches: [glacial-erosion]
+
+  - id: a-dune-goes-for-a-walk
+    title: A dune goes for a walk
+    short: A dune goes for a walk
+    goal: Blow on a heap of sand until it starts to wander.
+    teaches: [what-wind-builds]
+
+checkpoint:
+  id: how-landscapes-grow-checkpoint
+  title: Who made this valley?
+  short: Checkpoint
+  goal: Name the forces behind a landscape from its shape alone.

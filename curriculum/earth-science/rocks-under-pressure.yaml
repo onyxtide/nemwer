@@ -1,0 +1,89 @@
+format: unit/1
+id: rocks-under-pressure
+title: Rocks under pressure
+question: How can a rock change completely without ever melting?
+summary: What heat, pressure and hot water do to rock, and how minerals tell how deep and how hot it once was.
+
+animal:
+  model: blunt-nosed-viper
+  name: Blunt-nosed viper
+  story: >-
+    Cyprus was once called the land of snakes, probably because so many of these vipers live there. The island
+    is made of old ocean floor, and its mottled green rock is said to look like snakeskin.
+  source: nasa-earth-observatory
+  where: "Cyprus: Island of Snakes, Cats, and Ophiolites"
+  link: https://science.nasa.gov/earth/earth-observatory/cyprus-island-of-snakes-cats-and-ophiolites/
+
+concepts:
+  - id: metamorphic-grade
+    title: How far has it changed?
+    summary: The hotter a rock gets, the more it changes. Mudrock turns to slate, then to phyllite, to schist and at last to gneiss.
+    level: core
+    needs: [metamorphic-rock]
+    sources: [earle-physical-geology]
+
+  - id: foliation
+    title: Rock in sheets
+    summary: Where rock is squeezed harder from one side, flat minerals line up across the push. That is why slate breaks into flat sheets.
+    level: core
+    needs: [metamorphic-grade, cleavage]
+    aliases: [slate]
+    sources: [earle-physical-geology]
+
+  - id: index-minerals
+    title: Minerals that remember the heat
+    summary: Some minerals grow only within a certain range of heat and pressure. Garnet or sillimanite in a rock shows what it has been through.
+    level: core
+    needs: [metamorphic-grade]
+    related: [chemistry/polymorphism, chemistry/phase-diagram]
+    aliases: [metamorphic-zones]
+    sources: [earle-physical-geology]
+
+  - id: deep-but-cool
+    title: Deep but cool
+    summary: A sinking plate takes rock down so fast that it stays cool under enormous pressure. A blue mineral grows there and makes blueschist blue.
+    level: core
+    needs: [index-minerals, plate-boundaries]
+    aliases: [blueschist]
+    sources: [earle-physical-geology]
+
+  - id: contact-metamorphism
+    title: Baked by magma
+    summary: Magma bakes the cooler rock around it. The nearer the rock lies, the more it changes.
+    level: core
+    needs: [metamorphic-grade, intrusion]
+    aliases: [hornfels]
+    sources: [earle-physical-geology]
+
+  - id: hot-water-in-rock
+    title: Hot water in the rock
+    summary: Water heated by magma moves through cracks, carries atoms with it, turns minerals into others and leaves new ones in veins.
+    level: core
+    needs: [contact-metamorphism, groundwater]
+    aliases: [hydrothermal-alteration]
+    sources: [earle-physical-geology, webb-introduction-oceanography]
+
+lessons:
+  - id: from-mud-to-gneiss
+    title: From mud to gneiss
+    short: From mud to gneiss
+    goal: Squeeze and heat a mudrock step by step, and watch its minerals line up.
+    teaches: [metamorphic-grade, foliation]
+
+  - id: minerals-that-remember
+    title: Minerals that remember
+    short: Minerals that remember
+    goal: Read from its minerals how deep and how hot a rock has been.
+    teaches: [index-minerals, deep-but-cool]
+
+  - id: baked-and-steamed
+    title: Baked and steamed
+    short: Baked and steamed
+    goal: Put magma beside cool, wet rock, and follow the heat and the water.
+    teaches: [contact-metamorphism, hot-water-in-rock]
+
+checkpoint:
+  id: rocks-under-pressure-checkpoint
+  title: A rock's hidden journey
+  short: Checkpoint
+  goal: Work out how deep, how hot and beside what a rock has been.

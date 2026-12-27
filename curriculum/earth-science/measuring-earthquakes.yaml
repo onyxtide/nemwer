@@ -1,0 +1,107 @@
+format: unit/1
+id: measuring-earthquakes
+title: Measuring earthquakes
+question: How can an instrument on the other side of the world tell where the ground broke?
+summary: The waves an earthquake sends out, how they give away its place and its size, and what they show about the core.
+
+animal:
+  model: stony-coral
+  name: Stony coral
+  story: >-
+    In March 2005 a strong earthquake lifted the island of Nias near Sumatra by up to two and a half metres.
+    Coral reefs that had lain under water were left in the air.
+  source: nasa-earth-observatory
+  where: Tectonic Uplift near Sumatra
+  link: https://science.nasa.gov/earth/earth-observatory/tectonic-uplift-near-sumatra-5449/
+
+concepts:
+  - id: p-and-s-waves
+    title: Two kinds of wave
+    summary: P waves push and pull the rock and arrive first. S waves shake it sideways, are slower and can't pass through a liquid.
+    level: core
+    needs: [seismic-waves]
+    related: [physics/wave]
+    aliases: [body-waves]
+    sources: [earle-physical-geology, webb-introduction-oceanography]
+
+  - id: locating-an-earthquake
+    title: Finding the place
+    summary: The longer the wait between P and S waves, the farther away the earthquake. Circles around several stations meet at the spot.
+    level: core
+    needs: [p-and-s-waves]
+    aliases: [epicentre]
+    sources: [earle-physical-geology]
+
+  - id: elastic-rebound
+    title: Rock like a ruler
+    summary: Rock stores strain while the plates move, and springs back when the fault slips. The break starts in one spot and spreads along the fault.
+    level: core
+    needs: [earthquake, brittle-and-ductile]
+    related: [engineering/strain]
+    aliases: [aftershock]
+    sources: [earle-physical-geology]
+
+  - id: moment-magnitude
+    title: The true size
+    summary: How large a patch of the fault broke and how far it slipped give the energy of an earthquake. This magnitude is built on that.
+    level: core
+    needs: [earthquake-size, elastic-rebound]
+    related: [mathematics/logarithmic-scales]
+    aliases: [seismic-moment]
+    sources: [earle-physical-geology]
+
+  - id: shadow-zones
+    title: The shadow of the core
+    summary: On the far side of the Earth lies a belt that direct waves miss. The liquid core bends P waves away and stops S waves.
+    level: core
+    needs: [p-and-s-waves, layers-of-the-earth]
+    related: [physics/refraction]
+    sources: [earle-physical-geology, webb-introduction-oceanography]
+
+  - id: many-small-few-large
+    title: Many small, few large
+    summary: Small earthquakes happen all the time, great ones seldom. From the many small ones you can estimate how often a great one comes.
+    level: core
+    needs: [moment-magnitude]
+    related: [mathematics/logarithmic-scales]
+    aliases: [gutenberg-richter-law]
+    sources: []
+
+  - id: seismic-hazard
+    title: How likely is strong shaking?
+    summary: It depends on nearby faults, on how often they broke and on the ground. The answer is a chance over many years, never a date.
+    level: core
+    needs: [many-small-few-large, soft-ground, earthquake-chances]
+    related: [mathematics/probability]
+    sources: [earle-physical-geology]
+
+lessons:
+  - id: first-the-push-then-the-shake
+    title: First the push, then the shake
+    short: First push, then shake
+    goal: Tell two kinds of wave apart, and find an earthquake with three stations.
+    teaches: [p-and-s-waves, locating-an-earthquake]
+
+  - id: what-breaks-and-how-far
+    title: What breaks, and how far?
+    short: What breaks, and how far?
+    goal: Stretch a fault until it slips, and work out the size of the earthquake.
+    teaches: [elastic-rebound, moment-magnitude]
+
+  - id: a-shadow-on-the-far-side
+    title: A shadow on the far side
+    short: A shadow on the far side
+    goal: Find the size of the core from the places where no waves arrive.
+    teaches: [shadow-zones]
+
+  - id: often-small-seldom-large
+    title: Often small, seldom large
+    short: Often small, seldom large
+    goal: Count earthquakes by size, and turn the count into a chance.
+    teaches: [many-small-few-large, seismic-hazard]
+
+checkpoint:
+  id: measuring-earthquakes-checkpoint
+  title: Read a seismogram
+  short: Checkpoint
+  goal: Work out from a few wiggly lines where an earthquake was, and how large.
