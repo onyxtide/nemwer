@@ -1,0 +1,84 @@
+format: unit/1
+id: what-your-data-says
+title: What your data says about you
+question: Can a list without names still give you away?
+summary: What data reveals without meaning to, and what can be proved about protecting it.
+
+animal:
+  model: hoary-bat
+  name: Hoary bat
+  story: >-
+    Scientists record the calls of bats all over North America. No bat has to be seen: a recorded
+    call shows where and when it was there. Traces like this say a lot about people too.
+  source: rodhouse-monitoring-migrators-tracking-animals
+  where: Figure 3
+
+concepts:
+  - id: metadata
+    title: Data about data
+    summary: Metadata say when, where and how a message was sent. Even if nobody can read it, who wrote to whom may tell the story.
+    level: advanced
+    needs: [data-tables, network-protocol]
+    aliases: [traffic-analysis]
+    sources: [cybok]
+  - id: re-identification
+    title: Finding the person in the numbers
+    summary: Each fact about you fits many people, but a few together may fit only you. A second list then adds the name.
+    level: advanced
+    needs: [joins, metadata]
+    aliases: [linkage-attack]
+    sources: [cybok, slavkovic-statistical-data-privacy]
+  - id: anonymisation
+    title: Removing the names isn't enough
+    summary: Names can be replaced, details made coarser and rare values left out. Each step costs some detail, and none of them is certain.
+    level: advanced
+    needs: [re-identification]
+    aliases: [pseudonymisation]
+    sources: [cybok, slavkovic-statistical-data-privacy]
+  - id: k-anonymity
+    title: Hiding in a group
+    summary: Make the data so coarse that every person looks like at least a few others. If they all share one secret, it is still out.
+    level: advanced
+    needs: [anonymisation, aggregation]
+    sources: [cybok, slavkovic-statistical-data-privacy]
+  - id: differential-privacy
+    title: Noise that protects
+    summary: Add a little random noise, so that every possible answer is nearly as likely with you as without you. Every further answer uses up protection.
+    level: advanced
+    needs: [k-anonymity, mathematics/probability, randomised-algorithms]
+    related: [ai-and-machine-learning/federated-learning]
+    sources: [cybok, slavkovic-statistical-data-privacy]
+  - id: synthetic-data
+    title: Data about nobody
+    summary: Invent people who don't exist, but who together look like the real group. How well this protects depends on how closely they copy it.
+    level: advanced
+    needs: [differential-privacy]
+    sources: [fink-safer-ways-researchers-share, slavkovic-statistical-data-privacy]
+
+lessons:
+  - id: what-the-envelope-says
+    title: What the envelope says
+    short: What the envelope says
+    goal: Learn a lot from letters that you can't open.
+    teaches: [metadata]
+  - id: three-harmless-facts
+    title: Three harmless facts
+    short: Three harmless facts
+    goal: See how few facts make a person unique.
+    teaches: [re-identification, anonymisation]
+  - id: one-of-many
+    title: One of many
+    short: One of many
+    goal: Blur a table until everybody has company.
+    teaches: [k-anonymity]
+  - id: a-little-noise
+    title: A little noise
+    short: A little noise
+    goal: Answer a few questions about all, and hardly anything about anyone.
+    teaches: [differential-privacy, synthetic-data]
+
+checkpoint:
+  id: what-your-data-says-checkpoint
+  title: Publish it safely?
+  short: Checkpoint
+  goal: Judge whether a table can be shown to the world.

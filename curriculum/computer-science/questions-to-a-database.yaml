@@ -1,0 +1,106 @@
+format: unit/1
+id: questions-to-a-database
+title: Questions to a database
+question: How can a bank lose power and still not lose your money?
+summary: Facts split into tables and joined again, questions answered quickly, and changes that happen fully or not at all.
+
+animal:
+  model: carolina-chickadee
+  name: Carolina chickadee
+  story: >-
+    Birdwatchers report chickadees to the database eBird. Maps made from their sightings, year by
+    year, show how the zone where two species meet slowly moves north. Many small facts, well kept,
+    can answer a big question.
+  source: prins-moving-hybrid-zones-when
+  where: Direct Observations of Hybrid Zone Movement, and Figure 2
+
+concepts:
+  - id: relational-model
+    title: Everything is a relation
+    summary: A relational database keeps facts in tables, and every question gives a table back. So the answer to one question can go into the next.
+    level: core
+    needs: [data-tables, mathematics/sets]
+    aliases: [relational-database]
+    sources: [postgresql-documentation]
+  - id: joins
+    title: Joining tables
+    summary: A join pairs rows of two tables that belong together, such as every order with its customer.
+    level: core
+    needs: [relational-model, foreign-key, simple-queries]
+    sources: [postgresql-documentation, davies-crystal-ball-data-science]
+  - id: splitting-tables
+    title: A table for each kind of thing
+    summary: Give each kind of thing a table of its own, so that no fact is written twice. A third table can link many to many.
+    level: core
+    needs: [foreign-key, relational-model]
+    aliases: [many-to-many]
+    sources: [mozilla-mdn-web-docs, postgresql-documentation]
+  - id: aggregation
+    title: Counting and adding up
+    summary: "Put rows into groups, and give one line for each: how many, how much, the largest."
+    level: core
+    needs: [simple-queries]
+    related: [mathematics/mean-and-median]
+    aliases: [group-by]
+    sources: [postgresql-documentation, davies-crystal-ball-data-science]
+  - id: database-index
+    title: An index for a table
+    summary: Most indexes are search trees that say where each row is. Look-ups get much faster, but most changes must be made there too.
+    level: core
+    needs: [primary-key, balanced-trees]
+    related: [b-trees]
+    sources: [postgresql-documentation, sqlite-documentation]
+  - id: transactions
+    title: All or nothing
+    summary: Moving money takes two steps. A transaction makes sure that both happen or neither does, even if the power fails in between.
+    level: core
+    needs: [relational-model]
+    related: [write-ahead-log, isolation-levels]
+    aliases: [acid, atomicity]
+    sources: [postgresql-documentation, sqlite-documentation]
+  - id: key-value-stores
+    title: Databases without tables
+    summary: Some databases give back a whole record for its key, and leave joining to the program. Such stores are easier to spread over many computers.
+    level: core
+    needs: [joins, transactions]
+    related: [hash-tables, consistent-hashing]
+    aliases: [nosql, document-store]
+    sources: [brown-architecture-open-source-applications]
+
+lessons:
+  - id: facts-in-tables
+    title: Facts in tables
+    short: Facts in tables
+    goal: Split a crowded table so that no fact is written twice.
+    teaches: [relational-model, splitting-tables]
+  - id: together-again
+    title: Together again
+    short: Together again
+    goal: Bring rows from different tables back together.
+    teaches: [joins]
+  - id: one-line-for-each-group
+    title: One line for each group
+    short: One line for each group
+    goal: Turn a million rows into the ten numbers you need.
+    teaches: [aggregation]
+  - id: finding-the-row
+    title: Finding the row
+    short: Finding the row
+    goal: See when an index helps, and when it only costs.
+    teaches: [database-index]
+  - id: both-or-neither
+    title: Both or neither
+    short: Both or neither
+    goal: Break a money transfer in the middle, and see what saves it.
+    teaches: [transactions]
+  - id: do-you-need-tables
+    title: Do you need tables?
+    short: Do you need tables?
+    goal: See what you gain without tables, and what you then have to do yourself.
+    teaches: [key-value-stores]
+
+checkpoint:
+  id: questions-to-a-database-checkpoint
+  title: Ask the right question
+  short: Checkpoint
+  goal: Answer a real question from three tables.
