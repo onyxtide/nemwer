@@ -1,6 +1,6 @@
 # Handoff: microbiology and immunology
 
-State on 27 December 2026. The curriculum map is written in full: 39 units, 289 concepts, 130 lessons and 39 checkpoints. The first 8 units came from biology, and 31 are new. No lesson is written yet. Its sign is a virus that lands on bacteria.
+State on 27 December 2026. The curriculum map is written in full: 39 units, 289 concepts, 130 lessons and 39 checkpoints. The first 8 units came from biology, and 31 are new. The first unit, `life-too-small-to-see`, has its three lessons and its checkpoint. Its sign is a virus that lands on bacteria.
 
 ## What is there
 
@@ -12,11 +12,18 @@ The map climbs from what a germ is to questions that specialists still argue abo
 - What the independent readers wrote is in `curriculum/microbiology-and-immunology/review.yaml`. Read those notes before you write a lesson, because they name what a lesson should add. How the first 8 units came about is in [biology.md](biology.md).
 - Every concept of the first 8 units keeps its old address as an alias, such as `biology/bacterium`. Never remove one, because other maps link to it.
 
+## The lessons of the first unit
+
+- `a-crowd-you-cannot-see`, `viruses-and-fungi`, `what-makes-silkworms-ill` and `life-too-small-to-see-checkpoint`. They follow the pattern of `first-look` in quantum mechanics.
+- The silkworm goes through all four. In the checkpoint it runs a detective agency, and each step is a case.
+- Two 3D models belong to them and can be used again: `virus-cut-open`, and `microbe-lineup` with four microbes true to scale.
+- They rest on Kaiser's and Kimball's textbooks, one chapter of Parks, one review about Pasteur and eight articles for young readers.
+
 ## Which sources it uses
 
 Mario decided on 27 December 2026 that papers come only from the list `nemwer_stage_a6_cleaned.csv`, and that the open textbooks and courses in the catalogue stay. So every paper named in this map is on that list. The stories of the leafcutter ant and the giant tube worm got new sources for that reason.
 
-- 229 records are new. For most of them the licence was read in the article itself (`own-site`), and the passages that matter were compared with the summaries. Where `checked_how` says `publisher-deposit`, only the abstract and the publisher's entry could be read, so read the article before you adapt it.
+- 229 records came with the map, and 5 more with the first lessons. For most of them the licence was read in the article itself (`own-site`), and the passages that matter were compared with the summaries. Where `checked_how` says `publisher-deposit`, only the abstract and the publisher's entry could be read, so read the article before you adapt it.
 - `sources` says where to look first. It doesn't prove every sentence of a summary.
 - Many are reviews for specialists. For the units at the start there are 40 articles for young readers from Frontiers for Young Minds, and Kaiser's and Kimball's books.
 
@@ -38,6 +45,6 @@ Bacteria, archaea, viruses, fungi and protists in themselves, how microbes live 
 ## Next steps, in order
 
 1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. Begin with `life-too-small-to-see`.
+2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. The next one is `finding-the-invisible`.
 3. For each lesson, start from the sources that its concepts name. Read a paper itself, and its licence, before you build on it.
 4. Units, concepts and lessons that are in `main` never change their ids. A new unit can still go anywhere in the order.
