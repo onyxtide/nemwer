@@ -348,25 +348,39 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `isostasy` | `earle-physical-geology` | Earle [9.4 Isostasy](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.04:_Isostasy>) |
 |  | `webb-introduction-oceanography` | Webb [3.2 Structure of Earth](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/03:_The_Origin_and_Structure_of_Earth/3.02:_Structure_of_Earth>) |
 
-## `how-plates-work`: How plates work
+## `written-in-the-sea-floor`: Written in the sea floor
 
 | Idea | Source | Place |
 | --- | --- | --- |
 | `oceanic-crust` | `earle-physical-geology` | Earle [18.2 The Geology of the Oceanic Crust](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/18:_Geology_of_the_Oceans/18.02:_The_Geology_of_the_Oceanic_Crust>) |
 |  | `webb-introduction-oceanography` | Webb [4.5 Divergent Plate Boundaries](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.05:_Divergent_Plate_Boundaries>) |
-| `magnetic-stripes` | `earle-physical-geology` | Earle [10.3 Geological Renaissance of the Mid-20th Century](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.03:_Geological_Renaissance_of_the_Mid-20th_Century>) |
-|  | `kious-this-dynamic-earth` | This Dynamic Earth [developing](<https://pubs.usgs.gov/gip/dynamic/developing.html>) |
 | `ageing-ocean-floor` | `webb-introduction-oceanography` | Webb [4.5 Divergent Plate Boundaries](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.05:_Divergent_Plate_Boundaries>) |
 |  | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
+| `palaeomagnetism` | `earle-physical-geology` | Earle [10.3 Geological Renaissance of the Mid-20th Century](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.03:_Geological_Renaissance_of_the_Mid-20th_Century>) |
+|  | `webb-introduction-oceanography` | Webb [4.2 Paleomagnetic Evidence for Plate Tectonics](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.02:_Paleomagnetic_Evidence_for_Plate_Tectonics>) |
+|  | `head-early-middle-pleistocene-boundary` | Article |
+| `magnetic-reversals` | `head-early-middle-pleistocene-boundary` | Article |
+|  | `earle-physical-geology` | Earle [9.3 Earths Magnetic Field](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.03:_Earths_Magnetic_Field>) |
+| `magnetic-stripes` | `earle-physical-geology` | Earle [10.3 Geological Renaissance of the Mid-20th Century](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.03:_Geological_Renaissance_of_the_Mid-20th_Century>) |
+|  | `kious-this-dynamic-earth` | This Dynamic Earth [developing](<https://pubs.usgs.gov/gip/dynamic/developing.html>) |
+| `measuring-plate-motion` | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
+|  | `earle-physical-geology` | Earle [19.1 What Makes the Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/19:_Climate_Change/19.01:_What_Makes_the_Climate_Change>) |
+| `plates-that-turn` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
+| `turning-back-the-plates` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
+
+## `how-plates-work`: How plates work
+
+| Idea | Source | Place |
+| --- | --- | --- |
 | `subduction` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
 |  | `webb-introduction-oceanography` | Webb [4.6 Convergent Plate Boundaries](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.06:_Convergent_Plate_Boundaries>) |
 | `volcanic-arc` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
 |  | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
 | `continental-rift` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
 |  | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
+| `passive-margin` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
+| `ocean-cycle` | `earle-physical-geology` | Earle [10.4 Plate Plate Motions and Plate Boundary Processes](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.04:_Plate_Plate_Motions_and_Plate_Boundary_Processes>) |
 | `what-drives-plates` | `earle-physical-geology` | Earle [10.5 Mechanisms for Plate Motion](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.05:_Mechanisms_for_Plate_Motion>) |
-| `measuring-plate-motion` | `kious-this-dynamic-earth` | This Dynamic Earth [understanding](<https://pubs.usgs.gov/gip/dynamic/understanding.html>) |
-|  | `earle-physical-geology` | Earle [10.3 Geological Renaissance of the Mid-20th Century](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.03:_Geological_Renaissance_of_the_Mid-20th_Century>) |
 
 ## `measuring-earthquakes`: Measuring earthquakes
 
@@ -383,13 +397,24 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `many-small-few-large` | none yet | |
 | `seismic-hazard` | `earle-physical-geology` | Earle [11.5 Forecasting Earthquakes and Minimizing Damage and Casualties](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/11:_Earthquakes/11.05:_Forecasting_Earthquakes_and_Minimizing_Damage_and_Casualties>) |
 
+## `when-slopes-give-way`: When slopes give way
+
+| Idea | Source | Place |
+| --- | --- | --- |
+| `kinds-of-landslides` | `earle-physical-geology` | Earle [15.2 Classification of Mass Wasting](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/15:_Mass_Wasting/15.02:_Classification_of_Mass_Wasting>) |
+| `slope-stability` | `earle-physical-geology` | Earle [15.1 Factors That Control Slope Stability](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/15:_Mass_Wasting/15.01:_Factors_That_Control_Slope_Stability>) |
+| `pore-pressure` | `earle-physical-geology` | Earle [15.1 Factors That Control Slope Stability](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/15:_Mass_Wasting/15.01:_Factors_That_Control_Slope_Stability>) |
+|  | `johnson-introduction-geology` | Johnson [9.2 Deformation](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/09:_Crustal_Deformation_and_Earthquakes/9.02:_Deformation>), [9.6 Earthquake Essentials](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/09:_Crustal_Deformation_and_Earthquakes/9.06:_Earthquake_Essentials>) |
+| `landslide-triggers` | `earle-physical-geology` | Earle [15.1 Factors That Control Slope Stability](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/15:_Mass_Wasting/15.01:_Factors_That_Control_Slope_Stability>) |
+|  | `johnson-introduction-geology` | Johnson [10.2 Mass-Wasting Triggers and Mitigation](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/10:_Mass_Wasting/10.02:_Mass-Wasting_Triggers_and_Mitigation>) |
+| `roots-that-hold` | `masi-root-reinforcement-slope-stability` | Article |
+| `landslide-dam` | `nasa-earth-observatory` | NASA Earth Observatory [landslide dams the chilcotin river](<https://earthobservatory.nasa.gov/images/153158/landslide-dams-the-chilcotin-river>), [chilcotin rivers landslide lake begins draining 153195](<https://science.nasa.gov/earth/earth-observatory/chilcotin-rivers-landslide-lake-begins-draining-153195/>) |
+| `slopes-watched-from-above` | `nasa-earth-observatory` | NASA Earth Observatory [mapping a slow motion landslide 146808](<https://science.nasa.gov/earth/earth-observatory/mapping-a-slow-motion-landslide-146808/>), [Landslide](<https://earthobservatory.nasa.gov/features/Landslide>) |
+
 ## `how-landscapes-grow`: How landscapes grow
 
 | Idea | Source | Place |
 | --- | --- | --- |
-| `slope-stability` | `earle-physical-geology` | Earle [15.1 Factors That Control Slope Stability](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/15:_Mass_Wasting/15.01:_Factors_That_Control_Slope_Stability>) |
-| `pore-pressure` | `earle-physical-geology` | Earle [15.1 Factors That Control Slope Stability](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/15:_Mass_Wasting/15.01:_Factors_That_Control_Slope_Stability>) |
-|  | `johnson-introduction-geology` | Johnson [9.2 Deformation](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/09:_Crustal_Deformation_and_Earthquakes/9.02:_Deformation>), [9.6 Earthquake Essentials](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/09:_Crustal_Deformation_and_Earthquakes/9.06:_Earthquake_Essentials>) |
 | `sediment-load` | `earle-physical-geology` | Earle [13.3 Stream Erosion and Deposition](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/13:_Streams_and_Floods/13.03:_Stream_Erosion_and_Deposition>) |
 | `river-patterns` | `earle-physical-geology` | Earle [13.4 Stream Types](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/13:_Streams_and_Floods/13.04:_Stream_Types>) |
 | `base-level` | `earle-physical-geology` | Earle [13.2 Drainage Basins](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/13:_Streams_and_Floods/13.02:_Drainage_Basins>) |
@@ -548,6 +573,19 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `ice-age-feedbacks` | `earle-physical-geology` | Earle [19.1 What Makes the Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/19:_Climate_Change/19.01:_What_Makes_the_Climate_Change>) |
 | `abrupt-climate-change` | `harrison-paleoclimate-perspectives` | Abstract only |
 
+## `chapters-of-the-earth`: Chapters of the Earth
+
+| Idea | Source | Place |
+| --- | --- | --- |
+| `age-of-the-earth` | `usgs-geologic-time` | Geologic Time age |
+| `the-long-beginning` | `earle-physical-geology` | Earle [1.6 Geological Time](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/01:_Introduction_to_Geology/1.06:_Geological_Time>), [8.1 The Geological Time Scale](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.01:_The_Geological_Time_Scale>) |
+| `three-eras` | `earle-physical-geology` | Earle [8.1 The Geological Time Scale](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.01:_The_Geological_Time_Scale>) |
+| `seas-over-the-land` | `earle-physical-geology` | Earle [21.1 Geological History of Canada](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/21:_Geological_History_of_Western_Canada/21.01:_Geological_History_of_Canada>), [21.3 Western Canada during the Paleozoic](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/21:_Geological_History_of_Western_Canada/21.03:_Western_Canada_during_the_Paleozoic>) |
+|  | `johnson-introduction-geology` | Johnson [8.6 Paleozoic](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/08:_Earth_History/8.06:_Paleozoic>) |
+| `great-cold-ages` | `earle-physical-geology` | Earle [16.1 Glacial Periods in Earths History](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/16:_Glaciation/16.01:_Glacial_Periods_in_Earths_History>) |
+| `mark-of-an-impact` | `johnson-introduction-geology` | Johnson [8.7 Mesozoic](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/08:_Earth_History/8.07:_Mesozoic>) |
+|  | `nasa-earth-observatory` | NASA Earth Observatory [relief map yucatan peninsula mexico 3267](<https://science.nasa.gov/earth/earth-observatory/relief-map-yucatan-peninsula-mexico-3267/>) |
+
 ## `treasures-of-the-earth`: Treasures of the Earth
 
 | Idea | Source | Place |
@@ -556,8 +594,17 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `earle-physical-geology` | Earle [20.1 Metal Deposits](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/20:_Geological_Resources/20.01:_Metal_Deposits>) |
 | `hydrothermal-ore` | `trumbull-ore-deposits-form` | Article |
 |  | `earle-physical-geology` | Earle [20.1 Metal Deposits](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/20:_Geological_Resources/20.01:_Metal_Deposits>) |
+| `iron-from-old-seas` | `earle-physical-geology` | Earle [20.1 Metal Deposits](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/20:_Geological_Resources/20.01:_Metal_Deposits>) |
 | `critical-minerals` | `whitney-what-are-critical-minerals` | Article |
 |  | `reich-critical-minerals` | Abstract only |
+| `rocks-we-build-with` | `earle-physical-geology` | Earle [20.2 Industrial Materials](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/20:_Geological_Resources/20.02:_Industrial_Materials>) |
+| `metals-on-the-deep-sea-floor` | `miller-overview-seabed-mining-including` | Article |
+| `what-a-mine-leaves-behind` | `earle-physical-geology` | Earle [20.1 Metal Deposits](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/20:_Geological_Resources/20.01:_Metal_Deposits>) |
+
+## `energy-from-the-ground`: Energy from the ground
+
+| Idea | Source | Place |
+| --- | --- | --- |
 | `fossil-fuels` | `earle-physical-geology` | Earle [20.3 Fossil Fuels](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/20:_Geological_Resources/20.03:_Fossil_Fuels>) |
 | `oil-and-gas-traps` | `earle-physical-geology` | Earle [20.3 Fossil Fuels](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/20:_Geological_Resources/20.03:_Fossil_Fuels>) |
 | `geothermal-energy` | `hamm-harnessing-heat-beneath-our` | Article |
@@ -598,11 +645,8 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | --- | --- | --- |
 | `geodynamo` | `tarduno-earths-magnetic-field-its` | Article |
 |  | `nakagawa-coupled-core-mantle-evolution` | Abstract only |
-| `palaeomagnetism` | `earle-physical-geology` | Earle [10.3 Geological Renaissance of the Mid-20th Century](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.03:_Geological_Renaissance_of_the_Mid-20th_Century>) |
-|  | `webb-introduction-oceanography` | Webb [4.2 Paleomagnetic Evidence for Plate Tectonics](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.02:_Paleomagnetic_Evidence_for_Plate_Tectonics>) |
-|  | `head-early-middle-pleistocene-boundary` | Article |
+| `how-the-field-flips` | `earle-physical-geology` | Earle [9.3 Earths Magnetic Field](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.03:_Earths_Magnetic_Field>) |
 | `magnetic-latitude` | `earle-physical-geology` | Earle [10.3 Geological Renaissance of the Mid-20th Century](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/10:_Plate_Tectonics/10.03:_Geological_Renaissance_of_the_Mid-20th_Century>) |
-| `magnetic-reversals` | `head-early-middle-pleistocene-boundary` | Article |
 | `cooling-core` | `nakagawa-coupled-core-mantle-evolution` | Abstract only |
 |  | `tarduno-earths-magnetic-field-its` | Article |
 | `magnets-made-by-life` | `atekwana-role-microorganisms-shaping-earth` | Abstract only |
@@ -630,6 +674,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | --- | --- | --- |
 | `zircon-clock` | `earle-physical-geology` | Earle [8.4 Isotopic Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.04:_Isotopic_Dating_Methods>) |
 | `resetting-the-clock` | `earle-physical-geology` | Earle [8.4 Isotopic Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.04:_Isotopic_Dating_Methods>) |
+| `radiocarbon` | `earle-physical-geology` | Earle [8.4 Isotopic Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.04:_Isotopic_Dating_Methods>) |
 | `mineral-thermometer` | `perkins-mineralogy` | Perkins [6.4.7 Pyroxenes](<https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/06:_Igneous_Rocks_and_Silicate_Minerals/6.04:_Silicate_Minerals/6.4.07:_Pyroxenes>) |
 | `cosmic-ray-dating` | `belko-giant-ice-blankets-journey` | Article |
 | `oxygen-thermometer` | `nasa-earth-observatory` | NASA Earth Observatory [paleoclimatology climate close up](<https://science.nasa.gov/earth/earth-observatory/paleoclimatology-climate-close-up/>) |
@@ -854,7 +899,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | --- | --- | --- |
 | `molten-earth` | `webb-introduction-oceanography` | Webb [3.1 Origin of Earth and the Solar System](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/03:_The_Origin_and_Structure_of_Earth/3.01:_Origin_of_Earth_and_the_Solar_System>) |
 |  | `earle-physical-geology` | Earle [22.4 Earths First 2 Billion Years](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/22:_The_Origin_of_Earth_and_the_Solar_System/22.04:_Earths_First_2_Billion_Years>) |
-| `first-air-and-sea` | `webb-introduction-oceanography` | Webb [3.1 Origin of Earth and the Solar System](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/03:_The_Origin_and_Structure_of_Earth/3.01:_Origin_of_Earth_and_the_Solar_System>) |
+| `first-air-and-sea` | `webb-introduction-oceanography` | Webb [5.2 Origin of the Oceans](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/05:_Chemical_Oceanography/5.02:_Origin_of_the_Oceans>) |
 |  | `earle-physical-geology` | Earle [22.4 Earths First 2 Billion Years](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/22:_The_Origin_of_Earth_and_the_Solar_System/22.04:_Earths_First_2_Billion_Years>) |
 | `first-land` | `chowdhury-subaerial-emergence-continents-archean` | Abstract only |
 | `elements-that-dont-fit` | `perkins-mineralogy` | Perkins [6.7.1 Silicic Igneous Rocks (20  Quartz)](<https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/06:_Igneous_Rocks_and_Silicate_Minerals/6.07:_Common_Types_of_Igneous_Rock/6.7.01:_Silicic_Igneous_Rocks_(20__Quartz)>), [2.6 Common Minerals](<https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/02:_Mineral_Chemistry/2.06:_Common_Minerals>) |
@@ -888,6 +933,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | Idea | Source | Place |
 | --- | --- | --- |
 | `ordovician-cooling` | `bergmann-causes-consequences-ordovician-cooling` | Abstract only |
+| `ordovician-ice-age` | `bergmann-causes-consequences-ordovician-cooling` | Abstract only |
 |  | `johnson-introduction-geology` | Johnson [8.6 Paleozoic](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/08:_Earth_History/8.06:_Paleozoic>) |
 | `siberian-traps` | `burgess-anatomy-lethality-siberian-traps` | Abstract only |
 |  | `earle-physical-geology` | Earle [5.6 Weathering and Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/05:_Weathering_and_Soil/5.06:_Weathering_and_Climate_Change>) |

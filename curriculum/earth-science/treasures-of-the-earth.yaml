@@ -2,17 +2,17 @@ format: unit/1
 id: treasures-of-the-earth
 title: Treasures of the Earth
 question: How did the copper in your phone come to be in one mountain, and not everywhere?
-summary: How metals, fuels and heat gather in a few places, and how rock can store carbon.
+summary: How metals and everyday raw materials gather in a few places, and what digging them up leaves behind.
 
 animal:
-  model: early-reptile
-  name: Early reptile
+  model: snowy-plover
+  name: Snowy plover
   story: >-
-    The cliffs of Joggins in Canada show forests that grew over 300 million years ago. Their trees still stand
-    in the rock. Beside them are very old tracks of reptiles. Swampy forests of that time became coal.
+    Since the 1800s, sea water from San Francisco Bay has been left to dry in ponds, so that its salt can be
+    harvested. The tide has returned to some ponds, with small islands built for snowy plovers and other birds.
   source: nasa-earth-observatory
-  where: Joggins Cliffs, Nova Scotia
-  link: https://earthobservatory.nasa.gov/images/38435/joggins-cliffs-nova-scotia
+  where: From Salt Production to Salt Marsh
+  link: https://science.nasa.gov/earth/earth-observatory/from-salt-production-to-salt-marsh-87379/
 
 concepts:
   - id: ore-deposit
@@ -30,6 +30,15 @@ concepts:
     related: [chemistry/solubility]
     sources: [trumbull-ore-deposits-form, earle-physical-geology]
 
+  - id: iron-from-old-seas
+    title: Iron from old seas
+    summary: Around two billion years ago, oxygen made the iron dissolved in the sea settle in layers. Most large iron deposits formed this way.
+    level: core
+    needs: [ore-deposit, sedimentary-rock]
+    related: [biology/first-oxygen]
+    aliases: [banded-iron-formation]
+    sources: [earle-physical-geology]
+
   - id: critical-minerals
     title: Minerals we can't do without
     summary: Batteries, magnets and electronics need metals such as lithium and rare earths. They are critical when we need them badly and the supply could fail.
@@ -38,51 +47,41 @@ concepts:
     aliases: [rare-earth-elements]
     sources: [whitney-what-are-critical-minerals, reich-critical-minerals]
 
-  - id: fossil-fuels
-    title: Coal, oil and gas
-    summary: Most coal was once swamp plants. Oil and gas come mostly from microscopic sea life, buried in mud and heated for millions of years.
+  - id: rocks-we-build-with
+    title: Rocks we build with
+    summary: Concrete needs sand, gravel and cement, and cement is made mostly from limestone. Rock salt and gypsum were often left by water that dried up.
     level: core
-    needs: [rocks-from-life, from-sand-to-stone, sedimentary-basin]
+    needs: [rocks-from-life, rock-from-drying-water, deposition]
     sources: [earle-physical-geology]
 
-  - id: oil-and-gas-traps
-    title: How oil and gas gather
-    summary: Being lighter than water, some oil and gas rises from the rock where it formed. It can gather in porous rock below a tight layer.
+  - id: metals-on-the-deep-sea-floor
+    title: Metals on the deep-sea floor
+    summary: Lumps rich in manganese lie on the deep-sea floor, growing a few millimetres to centimetres in a million years. Animals live on them.
     level: core
-    needs: [fossil-fuels, aquifer, folds]
-    related: [physics/buoyancy]
-    aliases: [source-rock, reservoir-rock]
+    needs: [ore-deposit, mud-of-the-deep-sea]
+    aliases: [manganese-nodules]
+    sources: [miller-overview-seabed-mining-including]
+
+  - id: what-a-mine-leaves-behind
+    title: What a mine leaves behind
+    summary: Most of the rock that is dug up stays as waste. If it holds pyrite, air and water can make acid that washes out metals.
+    level: core
+    needs: [ore-deposit, weathering]
+    aliases: [acid-rock-drainage, tailings]
     sources: [earle-physical-geology]
-
-  - id: geothermal-energy
-    title: Power from below
-    summary: Where hot rock and water lie near enough, hot water and steam from the ground can heat houses and drive turbines.
-    level: core
-    needs: [heat-inside-the-earth, aquifer]
-    sources: [hamm-harnessing-heat-beneath-our]
-
-  - id: carbon-to-stone
-    title: Turning gas into stone
-    summary: In Iceland, carbon dioxide is dissolved in water and pumped into basalt. It reacts with the rock and turns into solid minerals.
-    level: core
-    needs: [igneous-rock, rising-carbon-dioxide]
-    related: [chemistry/carbonate-system]
-    aliases: [carbon-mineralisation]
-    sources: [snaebjornsdottir-turning-co2-into-stone, woodall-capturing-reusing-co2-converting]
-
-  - id: enhanced-weathering
-    title: Rock dust on the fields
-    summary: Some crushed rock, such as basalt, weathers fast and takes up carbon dioxide. The hard part is measuring how much stays out of the air.
-    level: core
-    needs: [weathering, soil-carbon, carbon-to-stone]
-    sources: [clarkson-review-measurement-quantification-carbon]
 
 lessons:
   - id: gathered-by-hot-water
     title: Gathered by hot water
     short: Gathered by hot water
-    goal: Let hot water from a magma chamber carry metal upwards, and drop it all in a few cracks.
+    goal: Let hot water from a magma chamber carry metal upwards, and drop it in a dense net of fine cracks.
     teaches: [ore-deposit, hydrothermal-ore]
+
+  - id: rust-in-the-sea
+    title: Rust in the sea
+    short: Rust in the sea
+    goal: Let oxygen into an old sea, and watch its iron settle in layers.
+    teaches: [iron-from-old-seas]
 
   - id: what-is-in-a-phone
     title: What is in a phone?
@@ -90,26 +89,26 @@ lessons:
     goal: Trace the metals of a phone back to the rocks they came from.
     teaches: [critical-minerals]
 
-  - id: buried-sunlight
-    title: Buried sunlight
-    short: Buried sunlight
-    goal: Turn a swamp into coal and a sea into oil, then find the place where the oil has gathered.
-    teaches: [fossil-fuels, oil-and-gas-traps]
+  - id: a-house-from-the-ground
+    title: A house from the ground
+    short: A house from the ground
+    goal: Take a house and a field apart, and find the quarries and mines behind concrete, plaster and fertiliser.
+    teaches: [rocks-we-build-with]
 
-  - id: heat-up-carbon-down
-    title: Heat up, carbon down
-    short: Heat up, carbon down
-    goal: Bring up heat from hot rock, and send carbon dioxide down to become stone.
-    teaches: [geothermal-energy, carbon-to-stone]
+  - id: lumps-in-the-dark
+    title: Lumps in the dark
+    short: Lumps in the dark
+    goal: Let a metal lump grow on the deep-sea floor, and find out who lives on it.
+    teaches: [metals-on-the-deep-sea-floor]
 
-  - id: does-it-add-up
-    title: Does it add up?
-    short: Does it add up?
-    goal: Spread rock dust on a field, and try to weigh the carbon it holds.
-    teaches: [enhanced-weathering]
+  - id: what-stays-behind
+    title: What stays behind
+    short: What stays behind
+    goal: Follow a tonne of rock from the pit to the metal, and find out what becomes of the rest.
+    teaches: [what-a-mine-leaves-behind]
 
 checkpoint:
   id: treasures-of-the-earth-checkpoint
   title: The prospector
   short: Checkpoint
-  goal: Decide from the rocks where to look for metal, fuel or heat, and where carbon could turn into stone.
+  goal: Decide from the rocks where to look for copper, iron, salt or gravel, and what the digging would leave behind.
