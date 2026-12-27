@@ -8,19 +8,35 @@ animal:
   model: poundstone-urchin
   name: Poundstone sea urchin
   story: >-
-    As a boy, William Smith saw milkmaids use round stones to weigh butter. They were fossil sea urchins. He
-    later found that such fossils tell which layer a rock belongs to.
+    As a boy, William Smith collected round stones that milkmaids used to weigh butter. They were fossil sea
+    urchins. He later found that such fossils tell which layer a rock belongs to.
   source: nasa-earth-observatory
   where: William Smith (1769-1839)
   link: https://science.nasa.gov/earth/earth-observatory/william-smith/
 
 concepts:
+  - id: key-to-the-past
+    title: The key to the past
+    summary: The forces that shape the Earth today, slow ones and sudden ones, also shaped it long ago. So today's beaches and volcanoes explain old rock.
+    level: foundations
+    needs: [sedimentary-rock]
+    aliases: [uniformitarianism]
+    sources: [kious-this-dynamic-earth, mashele-drilling-into-ancient-rock]
+
   - id: order-of-layers
     title: Oldest at the bottom
-    summary: In rock that has not been turned over, the lowest layer is the oldest. Whatever cuts through the layers came later.
+    summary: In layers that nothing has turned over, the lowest is the oldest. Each layer had to settle on the one below it.
     level: foundations
     needs: [sedimentary-rock]
     aliases: [superposition, relative-dating]
+    sources: [earle-physical-geology]
+
+  - id: what-cuts-came-later
+    title: What cuts came later
+    summary: Whatever cuts through rock is younger than that rock. So a crack filled with magma from below is younger than every layer it crosses.
+    level: foundations
+    needs: [order-of-layers, magma]
+    aliases: [cross-cutting]
     sources: [earle-physical-geology]
 
   - id: gap-in-the-record
@@ -65,11 +81,17 @@ concepts:
     sources: [earle-physical-geology]
 
 lessons:
+  - id: marks-in-the-stone
+    title: Marks in the stone
+    short: Marks in the stone
+    goal: Compare marks in very old stone with marks on a beach of today, and say what made them.
+    teaches: [key-to-the-past]
+
   - id: which-came-first
     title: Which came first?
     short: Which came first?
     goal: Put the events in a cliff in order, and find the time that is missing.
-    teaches: [order-of-layers, gap-in-the-record]
+    teaches: [order-of-layers, what-cuts-came-later, gap-in-the-record]
 
   - id: fossils-as-labels
     title: Fossils as labels

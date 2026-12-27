@@ -1,6 +1,6 @@
 # Handoff: Earth science
 
-State on 27 December 2026. **The map is complete and read by independent readers:** 57 units with 382 ideas, 233 lessons and 57 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
+State on 27 December 2026. **The map is complete and read by independent readers:** 59 units with 390 ideas, 240 lessons and 59 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
 
 ## The way through the map
 
@@ -8,13 +8,13 @@ State on 27 December 2026. **The map is complete and read by independent readers
 | --- | --- |
 | 1 to 18, foundations | Maps, minerals, rocks, the inside of the Earth, plates, earthquakes, volcanoes, weathering, rivers, groundwater, ice, the sea, air, clouds, storms, climates, layers of time, the warming climate |
 | 19 to 36, core | How each of them works: crystals, melts, sediments, folds and faults, plates, seismic waves, landscapes, coasts, soils, water budgets, rising air, winds, forecasts, currents, the energy balance, ice ages, resources |
-| 37 to 51, advanced | Looking underground, the flowing mantle, the dynamo, subduction, dating, eruptions, moving grains, whirls and waves, clouds and storms, climate sensitivity, models, ice sheets, sea level, the slow carbon cycle, water across the world |
-| 52 to 57, expert | Slipping faults, the deep Earth, the young Earth, climates that lurched, extremes, life and rock |
+| 37 to 52, advanced | Looking underground, the flowing mantle, the dynamo, subduction, dating, the depths of mountains, eruptions, moving grains, whirls and waves, clouds and storms, climate sensitivity, models, ice sheets, sea level, the slow carbon cycle, water across the world |
+| 53 to 59, expert | Slipping faults, the deep Earth, the young Earth, from hothouse to ice, climates that lurched, extremes, life and rock |
 
 ## How it was made
 
-- **Papers come only from the list that Mario gave on 27 December 2026.** Open textbooks and courses from the catalogue teach the basics, above all Earle, Webb, Ritter, Nugent, Rygel, Rose and NOAA's JetStream. 123 source records are new, all from that list.
-- **[places.md](earth-science/places.md) says where each idea is in its source.** It also marks the 102 places where only the abstract of a paper could be compared, because the site refuses programs (Annual Reviews) or is down until 3 January 2027 (Springer Nature). Read those articles before you teach from them.
+- **Papers come only from the list that Mario gave on 27 December 2026.** Open textbooks and courses from the catalogue teach the basics, above all Earle, Webb, Ritter, Nugent, Rygel, Rose and NOAA's JetStream. 127 source records are new, all from that list.
+- **[places.md](earth-science/places.md) says where each idea is in its source.** It also marks the 105 places where only the abstract of a paper could be compared, because the site refuses programs (Annual Reviews) or is down until 3 January 2027 (Springer Nature). Read those articles before you teach from them.
 - Most animal stories come from NASA's Earth Observatory and NASA's blogs, under NASA's own rules: name NASA, and never look as if NASA endorsed Nemwer. Check each picture on its own, because some belong to others. The satellite picture on the page about Assateague (image 35690) is one of them.
 - Independent readers read every unit, and read it again after each repair until it passed. What they wrote is in `curriculum/earth-science/review.yaml`. **Read the note of a unit before you write its lessons.**
 
@@ -31,6 +31,7 @@ State on 27 December 2026. **The map is complete and read by independent readers
 - **Mistakes that learners often make,** which the lessons should clear up: rock mostly melts because pressure falls or water is added, not because it gets hotter. The mantle is solid, and all of it flows. Groundwater doesn't run in underground rivers, except in caves. A monsoon is more than a giant sea breeze. The circles of three stations meet at the place above the break.
 - **Thin stories:** the links between animal and unit are loose in `earths-dynamo`, `energy-in-and-out`, `how-sensitive-is-the-climate`, `worlds-in-a-computer` and `life-and-rock`. The bluebird's source never says that bluebirds use the magnetic field. Coral disease (`winds-of-the-world`) was once blamed on African dust, and later work found that unlikely.
 - **The catfish test** (`the-physics-of-fault-slip`): the review behind the story says that the ground shook on 85 of 100 days (section “Can Anomalies in Animal Behaviour be Reliably Correlated With Impending Earthquakes?”). The table of 1932 doesn't fit that ([Hatai and Abe](https://doi.org/10.2183/pjab1912.8.375), page 376). By that table, an earthquake came on 91 of the 107 days with a warning and on 22 of the 80 days without one. So the story leaves the number out. Look at the table before you build the lesson.
+- **The burst of carbon 56 million years ago** (`burst-of-carbon`): Earle names methane from the sea floor. Newer papers point to volcanoes as the trigger, with a second store of carbon that joined in ([Kender and others, 2021](https://doi.org/10.1038/s41467-021-25536-0), [Haynes and Hönisch, 2020](https://doi.org/10.1073/pnas.2003197117)). They aren't on Mario's list, so they can't be sources, but the summary names both suspects because of them.
 - **Numbers that get old:** the energy imbalance, the ice sheets, sea level, carbon dioxide, plate borders near New Zealand. Look for the newest before each lesson.
 
 ## What it teaches, and what it leaves to others

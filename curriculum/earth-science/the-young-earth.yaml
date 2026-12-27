@@ -39,11 +39,28 @@ concepts:
     needs: [growing-continental-crust, isostasy]
     sources: [chowdhury-subaerial-emergence-continents-archean]
 
+  - id: elements-that-dont-fit
+    title: Elements that don't fit in
+    summary: Some elements hardly fit into common minerals. When the mantle partly melts, they leave with the melt, gather in the crust and are missing below.
+    level: expert
+    needs: [partial-melting, two-kinds-of-crust, rock-forming-minerals]
+    aliases: [incompatible-elements, trace-elements]
+    sources: [perkins-mineralogy, vervoort-isotope-evolution-depleted-mantle]
+
+  - id: inherited-isotopes
+    title: A mark that grows with time
+    summary: Some atoms in rock decay into others. Crust and mantle hold different amounts of them, so over time each gets a mark of its own.
+    level: expert
+    needs: [elements-that-dont-fit, zircon-clock]
+    related: [physics/decay-law]
+    aliases: [radiogenic-isotopes]
+    sources: [vervoort-isotope-evolution-depleted-mantle]
+
   - id: depleted-mantle
     title: What the mantle has lost
-    summary: New crust takes certain elements with it and leaves the mantle poorer. Hafnium hints that this became strong only about 3.8 billion years ago.
+    summary: "Old rocks show by their hafnium when the mantle began to lose much material to the crust: probably only about 3.8 billion years ago."
     level: expert
-    needs: [partial-melting, zircon-clock]
+    needs: [inherited-isotopes, growing-continental-crust]
     aliases: [hafnium-isotopes]
     sources: [vervoort-isotope-evolution-depleted-mantle]
 
@@ -78,8 +95,8 @@ lessons:
   - id: what-is-missing
     title: What is missing
     short: What is missing
-    goal: Find out from what the mantle lacks when continents began to grow in earnest.
-    teaches: [depleted-mantle]
+    goal: Melt a piece of mantle, follow the elements that leave, and find out when continents began to grow in earnest.
+    teaches: [elements-that-dont-fit, inherited-isotopes, depleted-mantle]
 
   - id: the-first-dive
     title: The first dive
