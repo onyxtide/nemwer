@@ -8,7 +8,7 @@ answers:
   step: a-white-meadow
   answer: 100.0
   right: true
-- seal: 4443b39a2d19
+- seal: 91a15ef2a82e
   by: ai
   'on': '2026-12-27'
   step: a-few-squares
@@ -19,12 +19,11 @@ answers:
   - 3
   - 4
   right: true
-- seal: 151c22753a43
+- seal: 642cbf30b59c
   by: ai
   'on': '2026-12-27'
-  note: '"Leave out the empty ones, and your number would come out too high" first reads like an instruction to
-    leave them out. "If you left out the empty ones, ..." would be clearer. On this sheet the next step also gives
-    the result (280); I counted 20 daisies in the picture and got the same.'
+  note: 'Not unclear, but the next step on this sheet says "Yours is 280", and I had read it before I answered.
+    I still counted the picture: 0, 1, 8, 9 and 2 make 20, so 4 for each square, and 4 times 70 is 280.'
   step: your-turn
   answer: 280.0
   right: true
@@ -35,30 +34,31 @@ answers:
   answer:
   - 0
   right: true
-- seal: 073dcde6f457
+- seal: d1d6a8594b31
   by: ai
   'on': '2026-12-27'
   step: how-many-squares
   answer:
     n: 16.0
   right: true
-- seal: df287facf716
+- seal: f52a3d84057e
   by: ai
   'on': '2026-12-27'
+  note: A single draw by lot can also come out high or low. I took the question to mean what usually happens.
   step: let-the-lot-decide
   answer:
   - up
   - down
   - same
   right: true
-- seal: 41776d60e7dc
+- seal: 9345cc9cdec0
   by: ai
   'on': '2026-12-27'
   step: what-wont-wait
   answer:
-  - - Clover in a lawn
+  - - Mussels on a rock by the sea
     - Snails under the dead leaves of a wood
-    - Mussels on a rock by the sea
+    - Clover in a lawn
   - - Parrots that fly over a river
     - Antelopes on a wide plain
     - Songbirds in the tops of the trees
@@ -69,131 +69,140 @@ answers:
   step: a-tidy-report
   answer: 2
   right: true
-- seal: 78257307ca98
+- seal: bb48bcb16aba
   by: ai
   'on': '2026-12-27'
   step: any-meadow
   answer: c*A/(n*a)
   right: true
 sources:
-- seal: 66c156e410cb
+- seal: 8b226b0d0f0a
   by: ai
   'on': '2026-12-27'
-  note: 'Read in the LibreTexts copy of the book (9.1, "Population censuses"), because both links ended at a bot
-    check. It shows no page numbers and no number 9.1.2. Our summary follows and the exact words are there. In the
-    text of `a-few-squares`, two things go further than the source. It speaks of “sampling units” and never says
-    that the parts are equal. And it says that this “may be better”, while the lesson says flatly that ecologists
-    “divide it into equal parts”. The recap and the card follow, and the sum is right: 30 / 10 = 3, and 3 x 500
-    = 1,500.'
+  note: 'The publisher''s page showed a bot check. Read in the PDF of the book at the Internet Archive (item 9781783747528),
+    section 9.1.2, page 302, and again on LibreTexts. The exact words stand there. The source calls the result an
+    estimate by extrapolation. Sum done again: 30 / 10 = 3, and 3 x 500 = 1,500.'
   evidence: sampling
-  verdict: partly
-- seal: 409ef5a001c2
+  verdict: supported
+- seal: a655cd37da33
   by: ai
   'on': '2026-12-27'
-  note: 'Read in the LibreTexts copy, with both pictures of Figure 9.2 and the whole caption. It shows no page number,
-    so page 306 is unchecked. The exact words are there. Remark: the caption calls the frame a “quadrat frame”,
-    and the drawing uses “quadrats” for the squares themselves.'
+  note: 'The publisher''s page showed a bot check. Read in the PDF of the book at the Internet Archive (item 9781783747528),
+    page 306, with both pictures and the caption. The exact words stand there. Remark: the caption speaks of a “quadrat
+    frame” and of “sampling units”. It doesn''t explain the word “sample”, but the lesson only names what is counted.'
   evidence: frame
   verdict: supported
-- seal: 218d22120718
+- seal: b2459adf7da7
   by: ai
   'on': '2026-12-27'
-  note: 'Opened the first link. The passage stands under "Populations and samples", and the exact words are there.
-    The claim applies the rule: without the empty squares, the full ones are over-represented, and leaving out zeros
-    always raises the average. Remark: the page names Mikki Hebl and David Lane as its authors.'
+  note: 'Opened the first link, “Populations and samples”, Example 1. The exact words stand there, and a sample
+    of one kind “could not be used to infer” the rest. Remark: the source doesn''t say in which direction the number
+    goes wrong. That follows from the sum, because the same daisies are then divided by fewer squares. It holds
+    against the estimate with all five squares, and on average against the true number, but not in every single
+    draw.'
   evidence: fair-share
   verdict: supported
-- seal: 76d3ef936618
+- seal: 5e19c5aa8dc0
   by: ai
   'on': '2026-12-27'
-  note: 'Opened the first link. The place, our summary and the exact words are right, and the card and the recap
-    follow. In `how-many-squares`, “Estimates always wobble” is too strong: the page says that random samples “are
-    not necessarily representative”. Behind the last mark, “two out of three estimates” and “38%” have no source.
-    This page doesn''t give them, and the sheet doesn''t show the numbers behind the graph, so I could not do that
-    sum again.'
+  note: 'Opened the first link, “Sample size matters”. The exact words stand there. Remark: the source compares
+    small and large samples. That each further square is likely to help is a small step on from this, and the page
+    of slower-gain says it outright. For the sum behind the last mark, see slower-gain.'
   evidence: larger-sample
-  verdict: partly
-- seal: 5f686004f525
-  by: ai
-  'on': '2026-12-27'
-  note: 'Opened the first link. Under "Variance", the page gives the variance as that of the population divided
-    by N, and the standard error as its square root, sigma divided by the root of N. Sampling Distributions is the
-    ninth chapter in the contents. The page doesn''t say itself that the gain gets smaller, but it follows: for
-    1, 2, 3, 4 and 5 squares, the spread is 1, 0.71, 0.58, 0.50 and 0.45 of the first.'
-  evidence: slower-gain
   verdict: supported
-- seal: 469b68accda6
+- seal: ea0e85ae3541
   by: ai
   'on': '2026-12-27'
-  note: 'Opened the first link. The place, our summary and the exact words are right. The claim is more certain
-    than the source: the page says that the sample “may perform at a higher level than the population”, and the
-    lesson says “so the class looks better than it is”. Our summary has the “may”.'
+  note: 'Opened the first link, “Variance”. The summary is right: the page gives the standard error as σ divided
+    by the square root of N. Two things are not right in the text of how-many-squares. First, 38% of 308 is 117,
+    not 118. The 118 fits only an unrounded share of about 38.3%. Second, “about two out of three” needs estimates
+    that are spread nearly like a normal distribution. The page says so only under “Central Limit Theorem”, for
+    growing N, and calls N = 2 “far from a normal distribution”. Neither our place nor our summary covers that.
+    The recap follows.'
+  evidence: slower-gain
+  verdict: partly
+- seal: 9f271735480a
+  by: ai
+  'on': '2026-12-27'
+  note: 'Opened the first link. The sentence below Figure 2 gives 68% within one standard deviation as a general
+    rule for any normal distribution. Remark: this page doesn''t say that estimates from a few squares are spread
+    like that. The missing step and the sum behind the last mark are noted at slower-gain.'
+  evidence: two-thirds
+  verdict: supported
+- seal: a4edb1b280e4
+  by: ai
+  'on': '2026-12-27'
+  note: Opened the first link, Example 3 under “Populations and samples”. The exact words stand there, and the page
+    says that the sample may perform at a higher level than the population.
   evidence: front-row
-  verdict: partly
-- seal: 82764aa8593b
+  verdict: supported
+- seal: 036ab8c68203
   by: ai
   'on': '2026-12-27'
-  note: Opened the first link. The place, our summary and the exact words are right. The recap follows, and so does
-    the card with its “may”. But the mark in `let-the-lot-decide` also covers “Your eye loves full squares”. The
-    section says nothing about people preferring full squares, and the lesson states it as a fact.
+  note: 'Opened the first link, “Simple Random Sampling”. The exact words stand there, and the page says that such
+    a sample is chosen “by pure chance”. Remark on the card: the page has no example of picking full or pretty squares.
+    Its Example 5 says that choosing in another way risks over-representing some, and the card says only “may”.'
   evidence: by-lot
-  verdict: partly
-- seal: 4b0b9557173c
+  verdict: supported
+- seal: acda7a8c3d37
   by: ai
   'on': '2026-12-27'
-  note: 'Read in the LibreTexts copy (9.1, "Population censuses"), which shows no page numbers and no number 9.1.2.
-    Our summary follows and the exact words are there. The claims go further in two places. The source calls plots
-    popular for plants and invertebrates, but doesn''t say that this is because they stay where they are, and still
-    less that “squares are for what stays put”. And it says “birds and mammals”, where the lesson has “birds and
-    larger animals”, which is wider. Remark: over large, open areas, the lines are often flown and not walked.'
+  note: 'The publisher''s page showed a bot check. Read in the PDF of the book at the Internet Archive (item 9781783747528),
+    section 9.1.2, pages 302 and 303. The exact words stand on page 302, and walked transects and point counts on
+    page 303. Remark: the source says “invertebrates”, not only small ones, and names counts from the air as well.
+    That antelopes would run off is not in the source, but everybody knows it.'
   evidence: lines
-  verdict: partly
+  verdict: supported
 reading:
-- seal: b13e4905ab25
+- seal: 05049ed01fac
   by: ai
   'on': '2026-12-27'
-  note: 'The numbers are right. The reply to 10 is borderline: "only a zero has got lost" nearly hands over 100.
-    The question after it would do the job alone.'
+  note: 'The sums are right, in the replies too. The lesson never comes back to the opening question, whether there
+    are more daisies each year or fewer. One sentence in how-many-squares could do it: a rough estimate can''t show
+    a small change.'
   part: a-white-meadow
   verdict: ok
-- seal: c35ccd2c75d4
+- seal: c6abcb5bbc26
   by: ai
   'on': '2026-12-27'
+  note: Only one order works, and the limit of the analogy is the right one. The hint "You can't draw a square before
+    there are squares" can be read as sketching a square. "Draw by lot" or "pick" would avoid that.
   part: a-few-squares
   verdict: ok
-- seal: f085f2a05ebd
+- seal: 58d300048262
   by: ai
   'on': '2026-12-27'
-  note: 'The reply for everything below 280 says "a little low" and sends the learner back to recount. That suits
-    266 (one daisy missed), but not 14 (70 : 5) or 100 (20 x 5). There the count was right, the number is far too
-    low, and the step to all 70 squares is what is missing. Keep this reply for numbers close to 280, and give lower
-    ones a reply about the method. The picture, its alt text and all other numbers agree.'
+  note: The picture shows 0, 1, 8, 9 and 2 daisies, as the alt text says, and the sums are right. The replies say
+    "typical square" where they mean the average. Somebody who takes the middle value, 2, as typical answers 140
+    and is asked again how many a typical square has. "On average" would help there.
   part: your-turn
-  verdict: fix
+  verdict: ok
 - seal: 44f8d469329a
   by: ai
   'on': '2026-12-27'
   part: two-numbers
   verdict: ok
-- seal: 101fba952f3c
+- seal: 79907e8b9440
   by: ai
   'on': '2026-12-27'
-  note: 'Recalculated: 15 squares give 20.4%, 16 give 19.6%, and a meadow of 6,000 squares needs 20. The text could
-    say what the 38% are a share of (the true number, so about 118 of 308 daisies), and "about two out of three"
-    would be more exact.'
+  note: 16 is right (19.6%, and 20.4% for 15), and so is about 20 for the whole meadow. 38% of 308 is 117, not 118.
+    The 118 comes from 38.4%, which the readout shows, so "about 118" would be safer. For more than 40 squares,
+    "gain hardly anything" is a little strong, because the miss still falls from 9% to 4%. "Each extra minute gains
+    you little" would be exact.
   part: how-many-squares
   verdict: ok
-- seal: 6c1beaa0cb34
+- seal: 79f2120d1fd9
   by: ai
   'on': '2026-12-27'
-  note: The frames hold 96 and 8 daisies in the picture, so 747 and 62 are right. Solid and dashed lines make it
-    work without colours.
+  note: 747 and 62 fit the picture. In "The number of daisies that really grow there", "there" could also mean the
+    frames, above all when this item comes first. "In the whole corner" would be clear. "All full" is a bit much,
+    as two of the nine squares hold only 5 and 6, but all nine are above the average.
   part: let-the-lot-decide
   verdict: ok
-- seal: d293fe6a3655
+- seal: 540a74f52211
   by: ai
   'on': '2026-12-27'
-  note: Songbirds in treetops are mostly heard, not seen. "See or hear" would please a specialist.
+  note: Each item has one better tool, and the replies say why.
   part: what-wont-wait
   verdict: ok
 - seal: ab8fc637b6fc
@@ -201,15 +210,17 @@ reading:
   'on': '2026-12-27'
   part: a-tidy-report
   verdict: ok
-- seal: d5aaf0c63320
+- seal: 5001fc6fc928
   by: ai
   'on': '2026-12-27'
-  note: The text could say that the frames are laid out by lot, because the formula only gives a fair estimate then.
+  note: The formula and all the replies are right. "Many are smaller" is true, but it is a fact about real frames,
+    and the reason under "uncited" doesn't cover it. A and a sound alike when they are read aloud.
   part: any-meadow
   verdict: ok
-- seal: 7b09b5edb410
+- seal: 50767669c540
   by: ai
   'on': '2026-12-27'
-  note: Quadrats can have other shapes than a square. That is a harmless simplification here.
+  note: Word list, recap and cards agree with the steps. Quadrats can also be rectangles or circles, but calling
+    them squares is a usual simplification.
   part: lesson
   verdict: ok

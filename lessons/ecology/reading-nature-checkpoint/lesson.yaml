@@ -78,10 +78,10 @@ steps:
       groups:
         - name: Organism
           items:
-            - text: How old is the big trout under the bridge?
+            - text: How old is the biggest trout in the brook?
               say: >-
-                There are more trout in the brook. But this question is about one of them, and the others don't change
-                the answer.
+                To find the biggest one, you have to look at the others as well. But the question itself is about a
+                single trout.
         - name: Population
           items:
             - text: Are there fewer trout in the brook than last year?
@@ -136,8 +136,8 @@ steps:
             every square has the same chance.
         - text: Plan C
           say: >-
-            Under the trees there are leaves to eat, so you expect to find a lot. That is just the trouble. How would
-            you learn anything about the part without trees?
+            Under the trees there are leaves to eat, so you might expect more larvae there. That is just the trouble.
+            How would you learn anything about the part without trees?
         - text: Plan D
           say: >-
             A neat row looks fair, and it does reach far along the brook. But every square lies at the edge. What do you
@@ -158,7 +158,7 @@ steps:
       type: number
       ask: About how many mayfly larvae live in this piece of the brook?
       answer: 224
-      tolerance: 0
+      tolerance: 2%
       check: (4 + 0 + 7 + 2 + 5 + 3 + 3 + 8)/8*56
       right: >-
         The eight frames hold 32 larvae, so 4 on average, and 56 times 4 is 224. The empty frame counts as well. It
@@ -193,16 +193,16 @@ steps:
 
   - id: helping-hands
     title: Helping hands
-    about: citizen-science
+    about: field-sampling
     text: >-
-      For the whole brook, eight frames are too few. If the larvae become 30% fewer by next year, you want a good chance
-      to notice it. That needs estimates that mostly miss by much less, say 15%.
-
-      People from the village want to help. You train them first.[@training] After that, each can do three frames in an
+      People from the village want to help. You train them first.[@training] Then each of them can do three frames in an
       afternoon.
+
+      For the whole brook, eight frames are too few. If the larvae become 30% fewer by next year, you want to notice it.
+      So your estimate should typically miss by no more than 15%.
     exercise:
       type: explore
-      ask: Find the smallest number of helpers that brings the miss down to 15% or less.
+      ask: Find the smallest number of helpers that brings the typical miss down to 15% or less.
       controls:
         - {id: p, label: Helpers, from: 1, to: 20, step: 1, start: 2}
       values:
@@ -210,25 +210,26 @@ steps:
         miss: 2.62/4/sqrt(3*p)
       graph:
         alt: >-
-          A curve that shows how far most estimates may miss. It starts at about 38% for one helper, falls steeply at
-          first and then more and more slowly, to about 8% for 20 helpers. A level line marks 15%.
+          A curve that shows by how much an estimate typically misses. It starts at about 38% for one helper, falls
+          steeply at first and then more and more slowly, to about 8.5% for 20 helpers. A level line marks 15%.
         x: {label: Helpers, from: 1, to: 20}
         y: {label: Size of the miss, from: 0, to: 0.4, as: percent}
         curves:
-          - {label: Most estimates miss by less, y: 2.62/4/sqrt(3*x), colour: blue}
+          - {label: Typical miss, y: 2.62/4/sqrt(3*x), colour: blue}
           - {label: 15%, y: 0.15, colour: gold}
         points:
           - {x: p, y: miss}
       readouts:
         - {label: Frames in one afternoon, value: frames}
-        - {label: Most miss by less than, value: miss, as: percent}
+        - {label: Typical miss, value: miss, as: percent}
       goal:
         - miss <= 0.15
         - 2.62/4/sqrt(3*(p - 1)) > 0.15
       solution: {p: 7}
       right: >-
-        Seven helpers do 21 frames in one afternoon. One helper alone would need seven afternoons. Many hands reach more
-        places, and that is what volunteers bring to science.[@more-places]
+        Seven helpers do 21 frames in one afternoon, and one alone would need seven afternoons. Volunteers can cover
+        more areas than a few scientists.[@more-places] The curve takes your eight frames as a guide for the whole
+        brook.
       wrong:
         - when: p < 7
           say: >-
@@ -277,8 +278,8 @@ steps:
     title: What is in the tray?
     about: indicator-species
     text: >-
-      Next to the stumps, you empty your net into a white tray. One larva peeps out of a house made of twigs. All the
-      others are small, thin and curved, and one of your helpers knows them. They are midge larvae.
+      Now you walk on to the stumps. There, you empty your net into a white tray. One larva peeps out of a house made of
+      twigs. All the others are small, thin and curved, and one of your helpers knows them. They are midge larvae.
 
       In the undisturbed brooks nearby, you found many kinds of mayflies, stoneflies and caddisflies.
     uncited: A made-up catch. What it means follows from the lesson before.
@@ -292,9 +293,9 @@ steps:
       type: fill
       ask: Complete your note for the village.
       text: >-
-        We found only one [[caddisfly]] larva, and it was in its house. Mayflies and stoneflies were [[missing]]. All
-        three are at home in [[undisturbed]] streams. The tray is a sign that something is wrong here. It doesn't tell
-        us the [[reason]].
+        Near the stumps, we found only one [[caddisfly]] larva, in its house. Mayflies and stoneflies were [[missing]].
+        All three are at home in [[undisturbed]] streams. The tray is a sign that something is wrong here. It doesn't
+        tell us the [[reason]].
       extra: [mayfly, polluted]
       right: >-
         That is a careful note. It says what you saw, what it is a sign of, and what you don't know yet.
@@ -358,8 +359,8 @@ steps:
           say: >-
             Your notebook only shows what has already happened in the water. Which change has to come before it?
       right: >-
-        It begins with an axe on the bank and ends with a larva that has no home. Step by step, each thing is tied to
-        the next. But so far this is only an idea.
+        It begins with an axe on the bank and ends with fewer kinds in your notebook. Step by step, each thing is tied
+        to the next. But so far this is only an idea.
       hints:
         - Begin on the bank and work your way down into the water.
         - "For each pair, ask: could this happen if the other one hadn't happened before?"
@@ -368,7 +369,7 @@ steps:
     title: Put the idea to the test
     about: indicator-species
     text: >-
-      At the place marked "Below", your brook has 12 of the 24 kinds that belong in it. That is a score of only
+      At the place marked "Below", you found 12 of the 24 kinds that belong in your brook. That is a score of only
       50%.[@roll-call]
 
       The idea with the bare bank fits well. But an idea that fits can still be wrong. What do you do next?
@@ -388,7 +389,7 @@ steps:
           correct: true
           say: >-
             Yes. The water there hasn't passed the bare bank yet. If the score is good above and poor below, the trouble
-            begins in between. If both are poor, you have to look somewhere else.
+            begins in between. If both are poor, something must be wrong further up as well.
         - text: Work out the score at "Below" again tomorrow
           say: >-
             It is good to make sure, and a second count would do that. But suppose you get 50% again. Would you know any
@@ -399,8 +400,8 @@ steps:
             comes from. What could you compare it with?
         - text: Nothing more, because the trees went first and then the kinds
           say: >-
-            It may turn out to be true. But after the wildfire in California, the heat came first as well, and the sand
-            that floods washed in later did more harm.[@fire] How could you check?
+            It may turn out to be true. But after the wildfire in California, the heat came first as well, and the
+            winter floods with their sand did more harm.[@fire] How could you check?
       hints:
         - You need a place that is like this one, but without the bare bank before it.
         - Follow the water. Where has it not yet met the stumps?
@@ -485,7 +486,7 @@ evidence:
     quote: dividing the area of interest into sampling units, and randomly censusing only some of the units
   - id: training
     source: gegendorfer-volunteers-bird-behaviour
-    where: Under "Training Students and Measuring Data Accuracy", first and second paragraph
+    where: Under "Our Bird Studies", and under "Training Students and Measuring Data Accuracy", the paragraph that begins "First, we knew"
     link: https://kids.frontiersin.org/articles/10.3389/frym.2022.596181
     says: Before pupils noted the leg bands of geese, they were trained for about three hours, and the training was repeated until all of
       them got it right.

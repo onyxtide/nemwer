@@ -121,7 +121,7 @@ steps:
         From the whole to a few squares, and from the few back to the whole. The counting in the middle is all the work
         that is left.
       hints:
-        - You can't draw a square before there are squares.
+        - You can't pick a square before there are squares.
         - Two of the steps are sums. They come when the counting is done.
 
   - id: your-turn
@@ -225,10 +225,10 @@ steps:
     title: How many squares are enough?
     text: >-
       With only a few squares, an estimate can be far off. The more squares you draw, the closer you are likely to
-      come.[@larger-sample]
+      come.[@larger-sample][@slower-gain]
 
-      The graph shows this for the daisies in our corner. About two out of three estimates miss the 308 by no more than
-      the curve says.[@slower-gain][@two-thirds] With five squares, that is 38% of 308, or 118 daisies.
+      The curve shows by how much an estimate from our corner typically misses the true number.[@slower-gain] With five
+      squares, that is about 118 of the 308 daisies, or 38%.
     exercise:
       type: explore
       ask: Find the smallest number of squares that brings the curve down to 20% or less.
@@ -238,17 +238,17 @@ steps:
         miss: 70*3.921/308/sqrt(n)*sqrt(1 - n/70)
       graph:
         alt: >-
-          A curve that shows how far an estimate may miss. It starts at about 62% for 2 squares, falls steeply at first
-          and then more and more slowly, to about 4% for 60 squares. A level line marks 20%.
+          A curve that shows by how much an estimate typically misses. It starts at about 62% for 2 squares, falls
+          steeply at first and then more and more slowly, to about 4% for 60 squares. A level line marks 20%.
         x: {label: Squares counted, from: 2, to: 60}
         y: {label: Size of the miss, from: 0, to: 0.7, as: percent}
         curves:
-          - {label: Most estimates miss by less, y: 70*3.921/308/sqrt(x)*sqrt(1 - x/70), colour: blue}
+          - {label: Typical miss, y: 70*3.921/308/sqrt(x)*sqrt(1 - x/70), colour: blue}
           - {label: 20%, y: 0.2, colour: gold}
         points:
           - {x: n, y: miss}
       readouts:
-        - {label: Most miss by less than, value: miss, as: percent}
+        - {label: Typical miss, value: miss, as: percent}
         - {label: Minutes of counting, value: n, unit: min}
       goal:
         - miss <= 0.2
@@ -264,8 +264,8 @@ steps:
             What does the curve do when you add some?
         - when: n > 40
           say: >-
-            Very careful work! But look how flat the curve is out here. You kneel for many more minutes and gain hardly
-            anything. How far back can you go?
+            Very careful work! But look how flat the curve is out here. You kneel for many more minutes and gain only
+            little. How far back can you go?
         - when: n > 16
           say: >-
             That is close enough to the true number, and you would get a good estimate. But the task asks for the
@@ -296,14 +296,14 @@ steps:
         - text: The estimate of the one who picks the solid frame
           goes: up
           say: >-
-            Nine squares are more than five, and that sounds better. But these nine are all full. They would give 747
-            daisies for a corner that has 308.
+            Nine squares are more than five, and that sounds better. But these nine are fuller than most. They would
+            give 747 daisies for a corner that has 308.
         - text: The estimate of the one who picks the dashed frame
           goes: down
           say: >-
             It is a cool place to kneel, but daisies are rare there. These nine squares would give an estimate of only
             62.
-        - text: The number of daisies that really grow there
+        - text: The number of daisies that really grow in the corner
           goes: same
           say: >-
             The daisies don't notice how somebody counts them. Only the estimate changes, and more squares of the same
@@ -387,7 +387,7 @@ steps:
     challenge: true
     uncited: It puts the steps from this lesson into one formula.
     text: >-
-      Not every frame measures one square metre. Many are smaller, so more of them fit into the meadow.
+      A frame doesn't have to measure one square metre. If yours are smaller, more of them fit into the meadow.
 
       You draw places by lot and lay out $n$ frames there, each with the area $a$. In all of them together you count $c$
       flowers. The whole meadow has the area $A$.
@@ -498,15 +498,9 @@ evidence:
     where: Chapter 9, "Sampling Distribution of the Mean", under "Variance"
     link: https://onlinestatbook.com/2/sampling_distributions/samp_dist_mean.html
     says: >-
-      The spread of the averages of many samples is the spread of the whole divided by the square root of the sample
-      size. So it shrinks fast at first and then more and more slowly.
-  - id: two-thirds
-    source: lane-online-statistics-education
-    where: Chapter 7, "Areas Under Normal Distributions", the text below Figure 2
-    link: https://onlinestatbook.com/2/normal_distribution/areas_normal.html
-    says: >-
-      In a normal distribution, 68% of all values lie within one standard deviation of the mean, so about two out of
-      three.
+      The larger the sample, the closer together lie the averages of many such samples. Their spread is the spread of
+      the whole divided by the square root of the sample size, and it is called the standard error. So it shrinks fast
+      at first and then more and more slowly. The lesson calls it the typical miss.
   - id: front-row
     source: lane-online-statistics-education
     where: Chapter 1, "Inferential Statistics", Example 3 under "Populations and samples"

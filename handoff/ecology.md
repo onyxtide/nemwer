@@ -1,6 +1,6 @@
 # Handoff: ecology
 
-State on 27 December 2026. **The map is complete and read by independent readers:** 42 units with 242 concepts, 135 lessons and 42 checkpoints, from the first walk with a notebook to rules that hold across all species. Eleven of the units came from biology, 31 are new. No lesson is written yet. The subject's sign is three leaves that follow each other round.
+State on 27 December 2026. **The map is complete and read by independent readers:** 42 units with 242 concepts, 135 lessons and 42 checkpoints, from the first walk with a notebook to rules that hold across all species. Eleven of the units came from biology, 31 are new. The first unit, `reading-nature`, has its three lessons and its checkpoint. The subject's sign is three leaves that follow each other round.
 
 ## The way through the map
 
@@ -46,5 +46,5 @@ There are no links to Earth science, agriculture or AI yet, because their maps h
 ## Next steps, in order
 
 1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. Begin with `reading-nature`.
+2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. `reading-nature` is done. Go on with `who-eats-whom`.
 3. The ids of units, concepts and lessons never change once they are merged. Titles, order and sources can.
