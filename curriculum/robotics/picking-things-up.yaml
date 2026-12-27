@@ -1,0 +1,84 @@
+format: unit/1
+id: picking-things-up
+title: Picking things up
+question: Why is it so hard for a robot to pick up an egg?
+summary: Two hard fingers, many soft ones, cups that the air holds in place, a sense of touch, and glue that lets go on command.
+
+animal:
+  model: lumpfish
+  name: Lumpfish
+  story: >-
+    The lumpfish has a sticky belly and skin like bubble wrap. On fish farms it eats tiny sea lice
+    off the salmon. The lice go, the salmon stays. A robot hand, too, must take one thing without
+    harming another.
+  source: rao-lumpfish
+  where: The text on the sticky belly, the skin and sea lice on farmed salmon
+
+concepts:
+  - id: gripper
+    title: Grippers
+    summary: Many robots pinch with two stiff fingers. That is strong and cheap, but it squashes a lemon as easily as it holds steel.
+    level: foundations
+    needs: [end-effector]
+    aliases: [parallel-gripper]
+    sources: [terrile-robotic-hands]
+  - id: soft-gripper
+    title: Soft fingers
+    summary: Rubber fingers bend around a fruit and spread the force. Air pumped into them does the bending, or ribs arranged as in a fish's fin.
+    level: foundations
+    needs: [gripper]
+    related: [soft-robot, soft-actuator]
+    aliases: [fin-ray-gripper, pneumatic-gripper]
+    sources: [terrile-robotic-hands]
+  - id: suction-cup
+    title: Held by the air
+    summary: "Press a soft cup onto something smooth, so that air leaves it. The air outside now presses harder than the air inside: the cup holds."
+    level: foundations
+    needs: [gripper]
+    related: [physics/pressure, switchable-grip]
+    aliases: [suction-gripper]
+    sources: [liu-switchable-adhesion, cao-soft-robots-ai]
+  - id: robot-touch
+    title: A sense of touch
+    summary: Sensors in the fingertips turn a press into an electrical signal. So a robot feels that it holds something, and how hard.
+    level: foundations
+    needs: [gripper, inner-and-outer-senses]
+    related: [force-control, soft-sensing]
+    aliases: [tactile-sensing, tactile-sensor]
+    sources: [cao-soft-robots-ai]
+  - id: switchable-grip
+    title: Glue that lets go
+    summary: Some sticky pads hold and let go on command, for example when warmed, lit or put in a magnetic field. Some robots climb with them.
+    level: foundations
+    needs: [gripper]
+    related: [physics/friction]
+    aliases: [switchable-adhesion]
+    sources: [liu-switchable-adhesion]
+
+lessons:
+  - id: pinch-a-lemon
+    title: Pinch a lemon
+    short: Pinch a lemon
+    goal: Why two hard fingers fail with fruit, and how soft ones help.
+    teaches: [gripper, soft-gripper]
+  - id: let-the-air-hold-it
+    title: Let the air hold it
+    short: Let the air hold it
+    goal: Why a cup sticks to a window but not to a woolly hat.
+    teaches: [suction-cup]
+  - id: feel-the-squeeze
+    title: Feel the squeeze
+    short: Feel the squeeze
+    goal: How a robot notices that it holds something, and how hard.
+    teaches: [robot-touch]
+  - id: hold-on-let-go
+    title: Hold on, let go
+    short: Hold on, let go
+    goal: How a sticky pad can change its mind.
+    teaches: [switchable-grip]
+
+checkpoint:
+  id: picking-things-up-checkpoint
+  title: Empty the shopping bag
+  short: Checkpoint
+  goal: Choose a gripper for each thing in a shopping bag, and say why.

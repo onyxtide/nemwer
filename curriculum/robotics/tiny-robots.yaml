@@ -1,0 +1,88 @@
+format: unit/1
+id: tiny-robots
+title: Tiny robots
+question: How does a robot swim that is smaller than a grain of sand?
+summary: A world without gliding, magnets as reins, a corkscrew for a tail, other ways to drive a robot without a motor, and how to print something so small.
+
+animal:
+  model: mud-dragon
+  name: Mud dragon
+  story: >-
+    Mud dragons live between grains of sand. To animals that small, the grains are like boulders.
+    Spines stand out from their mouths, bodies and tails. In a tiny world, other rules count, and
+    tiny robots feel it too.
+  source: ballentine-life-sand-grains
+  where: Fig. 1 and the text on sand grains as boulders
+
+concepts:
+  - id: swimming-without-gliding
+    title: A world without gliding
+    summary: For something tiny, water feels as thick as honey. When it stops pushing, it stops at once. So it must push all the way.
+    level: advanced
+    needs: [physics/reynolds-number]
+    aliases: [low-reynolds-number-swimming]
+    sources: [sun-micro-nanorobot-medicine]
+  - id: magnetic-microrobot
+    title: Magnets as reins
+    summary: A robot this small usually carries no motor. A magnetic field from outside can pull it along or turn it round, even inside a liquid.
+    level: advanced
+    needs: [swimming-without-gliding, untethered-robot, physics/magnetic-field]
+    related: [soft-actuator]
+    sources: [sun-micro-nanorobot-medicine, zhou-magnetically-driven-micro-nanorobots]
+  - id: helical-microswimmer
+    title: A corkscrew for a tail
+    summary: Waving a stiff fin leads nowhere here. A tiny screw, turned by a rotating magnetic field, bores its way forwards, much like many bacteria.
+    level: advanced
+    needs: [magnetic-microrobot, biophysics/scallop-theorem]
+    related: [biophysics/flagellar-propulsion]
+    aliases: [artificial-bacterial-flagellum, helical-swimmer]
+    sources: [dabbagh-3d-printed-microrobots, zhou-magnetically-driven-micro-nanorobots]
+  - id: microrobot-propulsion
+    title: Fuel, light or a living cell
+    summary: Some tiny robots swim by a chemical reaction, light or ultrasound. Others let a living cell do the swimming. Some of the fuels are poisonous.
+    level: advanced
+    needs: [swimming-without-gliding]
+    related: [chemistry/catalyst]
+    aliases: [bio-hybrid-microrobot]
+    sources: [sun-micro-nanorobot-medicine]
+  - id: microrobot-printing
+    title: Printing something so small
+    summary: Light hardens a liquid, spot by spot, until a robot thinner than a hair stands there. Often thin layers of metal make it magnetic.
+    level: advanced
+    needs: [magnetic-microrobot]
+    related: [engineering/additive-manufacturing]
+    aliases: [microfabrication]
+    sources: [dabbagh-3d-printed-microrobots]
+
+lessons:
+  - id: no-gliding-here
+    title: No gliding here
+    short: No gliding here
+    goal: Why a tiny swimmer stops the moment it stops pushing.
+    teaches: [swimming-without-gliding]
+  - id: the-magnet-knows-the-way
+    title: The magnet knows the way
+    short: The magnet knows the way
+    goal: How a field from outside steers a robot without a battery.
+    teaches: [magnetic-microrobot]
+  - id: screw-through-the-water
+    title: Screw through the water
+    short: Screw through the water
+    goal: Why a corkscrew swims where a stiff fin doesn't.
+    teaches: [helical-microswimmer]
+  - id: light-sound-or-sugar
+    title: Light, sound or a living cell
+    short: Light, sound or a cell
+    goal: What can drive a robot that carries no motor.
+    teaches: [microrobot-propulsion]
+  - id: build-it-with-light
+    title: Build it with light
+    short: Build it with light
+    goal: How something thinner than a hair is made.
+    teaches: [microrobot-printing]
+
+checkpoint:
+  id: tiny-robots-checkpoint
+  title: Through the maze
+  short: Checkpoint
+  goal: Choose how a tiny screw is printed and what drives it, then steer it through a narrow maze of water.

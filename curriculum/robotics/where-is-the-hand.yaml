@@ -1,0 +1,88 @@
+format: unit/1
+id: where-is-the-hand
+title: Where is the hand?
+question: Which joint angles bring the hand to the cup?
+summary: From angles to the hand and back again, two elbows for one point, arms with several legs, and why the real arm differs from its drawing.
+
+animal:
+  model: orange-mud-crab
+  name: Orange mud crab
+  story: >-
+    Scientists measured the claw arm of the orange mud crab piece by piece and numbered the spines
+    on its shell. For a robot arm, such a list of lengths is half the job. Then come the angles.
+  source: cheah-mr-mrs-crab
+  where: Fig. 2 (merus, propodus and dactyl)
+
+concepts:
+  - id: forward-kinematics
+    title: From the angles to the hand
+    summary: Know every joint angle and link length, and you can work out where the hand is. A single chain of links has exactly one answer.
+    level: core
+    needs: [robot-joint, homogeneous-transform, mathematics/sine-and-cosine]
+    related: [robot-jacobian]
+    aliases: [robot-kinematics]
+    sources: [hauser-robotic-systems, ben-ari-elements-of-robotics]
+  - id: link-parameters
+    title: An arm in a small table
+    summary: A few numbers for each joint describe a whole arm. Everybody must use the same rules, or a program misreads the table.
+    level: core
+    needs: [forward-kinematics]
+    aliases: [denavit-hartenberg-parameters]
+    sources: [hauser-robotic-systems]
+  - id: inverse-kinematics
+    title: From the hand to the angles
+    summary: Now the place of the hand is given and the angles are wanted. For a simple arm, triangles solve it.
+    level: core
+    needs: [forward-kinematics, workspace, mathematics/law-of-cosines]
+    related: [numerical-inverse-kinematics]
+    sources: [ben-ari-elements-of-robotics, hauser-robotic-systems]
+  - id: several-arm-solutions
+    title: Elbow up or elbow down
+    summary: An arm can often reach a point with its elbow up or down. Beyond its reach there's no way. Extra joints can give endlessly many.
+    level: core
+    needs: [inverse-kinematics]
+    related: [redundant-arm]
+    aliases: [elbow-up-elbow-down]
+    sources: [hauser-robotic-systems]
+  - id: parallel-robot
+    title: One hand on several legs
+    summary: In most arms, each link hangs on the last. Here several legs hold one hand, so moving one leg moves joints in the others too.
+    level: core
+    needs: [inverse-kinematics]
+    aliases: [parallel-mechanism, parallel-manipulator]
+    sources: [hauser-robotic-systems]
+  - id: kinematic-calibration
+    title: The real arm isn't the drawing
+    summary: Real links and angles are always a little off. Measure where the hand really goes many times, and find the numbers that fit best.
+    level: core
+    needs: [link-parameters, mathematics/least-squares]
+    related: [engineering/calibration, extrinsic-calibration]
+    sources: [hauser-robotic-systems]
+
+lessons:
+  - id: follow-the-links
+    title: Follow the links
+    short: Follow the links
+    goal: How the lengths and angles of an arm lead to its hand.
+    teaches: [forward-kinematics, link-parameters]
+  - id: backwards-from-the-cup
+    title: Backwards from the cup
+    short: Backwards from the cup
+    goal: How to find angles for a given point, and why there may be two answers or none.
+    teaches: [inverse-kinematics, several-arm-solutions]
+  - id: several-legs-one-hand
+    title: Several legs, one hand
+    short: Several legs, one hand
+    goal: How a robot differs when many legs hold the same platform.
+    teaches: [parallel-robot]
+  - id: measure-the-real-arm
+    title: Measure the real arm
+    short: Measure the real arm
+    goal: How a robot learns its own true lengths.
+    teaches: [kinematic-calibration]
+
+checkpoint:
+  id: where-is-the-hand-checkpoint
+  title: Touch the button
+  short: Checkpoint
+  goal: Find the joint angles that press a button, and choose the elbow that doesn't knock over the lamp.

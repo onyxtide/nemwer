@@ -1,0 +1,89 @@
+format: unit/1
+id: driving
+title: Driving
+question: Why can't a car slide sideways into a parking space?
+summary: Wheels that roll but don't slide, the circle a car turns on, chasing a point on the road, and wheels that can go sideways after all.
+
+animal:
+  model: turtle
+  name: Turtle
+  story: >-
+    In the simulator turtlesim, you steer a cartoon turtle with the arrow keys, and it draws its
+    path with a pen. It is there for learning how robot software works. Behind it, real robot
+    messages are at work.
+  source: ros-2-documentation
+  where: Tutorial "Using turtlesim, ros2, and rqt", Background and step 3; the messages are in the tutorial "Understanding topics"
+  link: https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html
+
+concepts:
+  - id: nonholonomic-constraint
+    title: Rolling, not sliding
+    summary: A wheel rolls but doesn't slide sideways. A car can still reach every place, only not along every path. So parking often takes several moves.
+    level: core
+    needs: [differential-drive, robot-pose]
+    related: [engineering/degrees-of-freedom]
+    aliases: [holonomic-robot]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+  - id: steering-model
+    title: The circle a car turns on
+    summary: At low speed, the steering angle and the distance between the axles set how tightly a car turns. A model with two wheels is enough.
+    level: core
+    needs: [nonholonomic-constraint, mathematics/tangent-function]
+    aliases: [bicycle-model, turning-radius]
+    sources: [sakai-pythonrobotics]
+  - id: path-tracking
+    title: Chasing a point on the road
+    summary: "One way to stay on a path: steer towards a point a little ahead. The point keeps moving on, like a carrot before a donkey."
+    level: core
+    needs: [steering-model]
+    related: [engineering/pid-control, line-following]
+    aliases: [pure-pursuit, path-following]
+    sources: [sakai-pythonrobotics]
+  - id: dubins-path
+    title: The shortest way for a car
+    summary: "With nothing in the way, a car that only drives forwards finds its shortest way with at most three pieces: tight curves and straight lines."
+    level: core
+    needs: [steering-model]
+    related: [mathematics/shortest-paths]
+    aliases: [reeds-shepp-path]
+    sources: [sakai-pythonrobotics]
+  - id: omnidirectional-drive
+    title: Wheels that go sideways
+    summary: Small rollers on the rim let a wheel slide sideways too. With several of them, a robot moves in any direction without turning first.
+    level: core
+    needs: [nonholonomic-constraint]
+    aliases: [mecanum-wheel, swedish-wheel]
+    sources: [ben-ari-elements-of-robotics]
+
+lessons:
+  - id: why-parking-is-hard
+    title: Why parking is hard
+    short: Why parking is hard
+    goal: What rolling wheels allow and what they forbid.
+    teaches: [nonholonomic-constraint]
+  - id: the-circle-under-the-car
+    title: The circle under the car
+    short: The circle under the car
+    goal: How the steering angle sets the turn.
+    teaches: [steering-model]
+  - id: chase-the-carrot
+    title: Chase the carrot
+    short: Chase the carrot
+    goal: How a robot stays on its path by steering for a point ahead.
+    teaches: [path-tracking]
+  - id: curve-straight-curve
+    title: Curve, straight, curve
+    short: Curve, straight, curve
+    goal: Which way is the shortest for a car that only drives forwards and can't turn on the spot.
+    teaches: [dubins-path]
+  - id: sideways-at-last
+    title: Sideways at last
+    short: Sideways at last
+    goal: How rollers on a wheel set a robot free.
+    teaches: [omnidirectional-drive]
+
+checkpoint:
+  id: driving-checkpoint
+  title: Park the delivery robot
+  short: Checkpoint
+  goal: Bring a delivery robot into a narrow gap with as few moves as you can. It may drive backwards too.

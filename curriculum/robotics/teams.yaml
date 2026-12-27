@@ -1,0 +1,82 @@
+format: unit/1
+id: teams
+title: Robot teams
+question: How do robots share a job without a boss?
+summary: Who decides, keeping in formation, agreeing by talking to neighbours, sharing out the work, and searching a large area together.
+
+animal:
+  model: two-banded-anemonefish
+  name: Two-banded anemonefish
+  story: >-
+    This anemonefish can't do without a sea anemone. At one place in the Gulf of Eilat, scientists
+    counted 199 anemones in 1997 and only 27 in 2015. Scarce places have to be shared out, in robot
+    teams too.
+  source: goulet-clownfish-anemones
+  where: The text on the counts of 1997 and 2015
+
+concepts:
+  - id: decentralised-robot-control
+    title: A team without a centre
+    summary: A central computer sees everything, but if it fails, all may stop. If each robot decides for itself, the team survives, but nobody sees everything.
+    level: advanced
+    needs: [swarm-robotics, robot-messages]
+    aliases: [distributed-control]
+    sources: [duan-animal-collective-behaviors-swarm, orr-multi-robot-learning]
+  - id: robot-formation
+    title: Keeping in formation
+    summary: Each robot keeps a set distance and direction from a neighbour or leader. The group holds a line or wedge; flocks have no fixed shape.
+    level: advanced
+    needs: [local-interaction, decentralised-robot-control]
+    related: [biophysics/active-matter]
+    aliases: [coordinated-motion]
+    sources: [schranz-swarm-robotic-behaviors-applications, duan-animal-collective-behaviors-swarm]
+  - id: robot-consensus
+    title: Agreeing without a vote
+    summary: Each robot compares its view with its neighbours and moves a little towards them. If messages link the whole group, all end up agreeing.
+    level: advanced
+    needs: [decentralised-robot-control, mathematics/networks]
+    related: [mathematics/graph-laplacian]
+    aliases: [collective-decision-making]
+    sources: [schranz-swarm-robotic-behaviors-applications]
+  - id: robot-task-allocation
+    title: Who does what?
+    summary: New jobs keep coming in. They are shared out so that the whole team does best, not so that each robot gets its favourite.
+    level: advanced
+    needs: [decentralised-robot-control]
+    related: [mathematics/nash-equilibrium]
+    sources: [orr-multi-robot-learning, schranz-swarm-robotic-behaviors-applications]
+  - id: multi-robot-coverage
+    title: Searching together
+    summary: Every spot has to be visited by at least one robot, quickly and without crashes. So the robots split up and avoid searching twice.
+    level: advanced
+    needs: [robot-task-allocation, coverage-path, frontier-exploration]
+    aliases: [collective-exploration, multi-robot-exploration]
+    sources: [orr-multi-robot-learning, chung-robotic-depths]
+
+lessons:
+  - id: boss-or-no-boss
+    title: Boss or no boss?
+    short: Boss or no boss?
+    goal: What a team gains and loses without a centre.
+    teaches: [decentralised-robot-control]
+  - id: stay-in-line
+    title: Stay in line
+    short: Stay in line
+    goal: How neighbours keep a shape, and how they come to agree.
+    teaches: [robot-formation, robot-consensus]
+  - id: share-the-work
+    title: Share the work
+    short: Share the work
+    goal: How jobs find the robot that suits them.
+    teaches: [robot-task-allocation]
+  - id: search-the-forest
+    title: Search the forest
+    short: Search the forest
+    goal: How a team covers a large area quickly and leaves nothing out.
+    teaches: [multi-robot-coverage]
+
+checkpoint:
+  id: teams-checkpoint
+  title: Lost in the fog
+  short: Checkpoint
+  goal: Lead a team of robots that searches foggy hills, with messages that reach only the nearest neighbours.

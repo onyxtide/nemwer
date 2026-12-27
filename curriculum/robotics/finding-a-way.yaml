@@ -1,0 +1,80 @@
+format: unit/1
+id: finding-a-way
+title: Finding a way
+question: How does a robot get past something in its way?
+summary: Turning away from things, following a wall, walking around obstacles like a bug, and filling a map of squares to find the shortest way.
+
+animal:
+  model: cave-cricket
+  name: Cave cricket
+  story: >-
+    In a dark cave, sight is no use. The cave cricket feels its way with very long antennae, a
+    little like a person with a white cane. A robot without a map can get around things in the same
+    way.
+  source: mammola-life-caves
+  where: Figure caption F (the cave cricket)
+
+concepts:
+  - id: obstacle-avoidance
+    title: Not bumping into things
+    summary: When something comes too close, the robot stops or turns away. This works without a map, but it doesn't bring the robot to its goal.
+    level: foundations
+    needs: [reactive-behaviour, distance-sensing]
+    related: [potential-field]
+    sources: [ben-ari-elements-of-robotics]
+  - id: wall-following
+    title: Following a wall
+    summary: Keep the wall at your side and walk on. This leads out of many mazes, but it can also circle an island forever.
+    level: foundations
+    needs: [obstacle-avoidance]
+    sources: [ben-ari-elements-of-robotics]
+  - id: bug-algorithm
+    title: The way of the bug
+    summary: Head straight for the goal. At an obstacle, follow its edge until the way is clear. This simple rule can run in circles.
+    level: foundations
+    needs: [wall-following, dead-reckoning]
+    related: [odometry-drift]
+    sources: [hauser-robotic-systems, sakai-pythonrobotics]
+  - id: grid-map
+    title: A map of squares
+    summary: Cut the floor into squares and mark each one as free or blocked. Small squares show more, but need more memory.
+    level: foundations
+    needs: [distance-sensing]
+    related: [occupancy-grid]
+    sources: [ben-ari-elements-of-robotics]
+  - id: grid-search
+    title: Waves from the start
+    summary: Write 0 at the start, 1 in the free squares beside it, 2 beside those, up to the goal. Counting back gives a shortest way.
+    level: foundations
+    needs: [grid-map]
+    related: [computer-science/breadth-first-search, mathematics/shortest-paths, a-star-search]
+    aliases: [wavefront-planner]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+
+lessons:
+  - id: turn-away-in-time
+    title: Turn away in time
+    short: Turn away in time
+    goal: How a robot avoids things, and why that isn't enough to arrive.
+    teaches: [obstacle-avoidance, wall-following]
+  - id: think-like-a-bug
+    title: Think like a bug
+    short: Think like a bug
+    goal: How a robot that sees only what is near heads for a distant goal, and where the simple rule gets stuck.
+    teaches: [bug-algorithm]
+  - id: cut-the-floor-into-squares
+    title: Cut the floor into squares
+    short: Cut the floor into squares
+    goal: How a room becomes a map that a computer can read.
+    teaches: [grid-map]
+  - id: the-wave-finds-the-way
+    title: The wave finds the way
+    short: The wave finds the way
+    goal: How counting outwards from the start finds a way with the fewest squares.
+    teaches: [grid-search]
+
+checkpoint:
+  id: finding-a-way-checkpoint
+  title: Out of the maze
+  short: Checkpoint
+  goal: Lead a robot out of a maze, first without a map and then with one.
