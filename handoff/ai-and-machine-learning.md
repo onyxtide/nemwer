@@ -14,6 +14,7 @@ State on 27 December 2026. The map is complete, and no lesson is written yet. Th
 | Expert | `why-does-it-work`, `brains-and-machines`, `causes-and-discoveries` |
 
 `curriculum/ai-and-machine-learning/review.yaml` keeps what the independent readers wrote. Their small remarks often name what a lesson should add.
+One to settle before its lesson is written: in `memorised-data`, only the noise has a price. Removing copies usually costs nothing.
 
 ## Where the sources come from
 
