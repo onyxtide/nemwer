@@ -1,6 +1,6 @@
 # Handoff: biology
 
-State on 27 December 2026. The map is finished, read by independent readers and merged. It has 26 units (6 foundations, 9 core, 6 advanced, 5 expert) with 143 concepts, 81 lessons and 26 checkpoints, and `map.yaml` says `complete: true`. All but two concepts name a source. No lesson is written yet, and no 3D animal is made.
+State on 27 December 2026. The map is finished, read by independent readers and merged. It has 26 units (6 foundations, 9 core, 6 advanced, 5 expert) with 144 concepts, 81 lessons and 26 checkpoints, and `map.yaml` says `complete: true`. All but two concepts name a source. No lesson is written yet, and no 3D animal is made.
 
 On 26 December Mario moved 19 units out of biology: 11 to [ecology](ecology.md) and 8 to [microbiology and immunology](microbiology-and-immunology.md). Whatever they need is on those two pages.
 
