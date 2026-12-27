@@ -83,7 +83,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Chemistry | Map in its final format. A reader passed 45 of 64 parts | 63 | 327 | 229 | The 19 fixes in [this comment](https://github.com/onyxtide/nemwer/pull/13#issuecomment-8031228679), then a new reader for those parts | [13](https://github.com/onyxtide/nemwer/pull/13) |
 | Biochemistry | Map in its final format, 82 source records missing | 38 | 249 | 124 | The 82 records | [18](https://github.com/onyxtide/nemwer/pull/18) |
 | Biophysics | Map as a draft in plain text | 31 | 175 | 143 | Check the summaries, then YAML | [12](https://github.com/onyxtide/nemwer/pull/12) |
-| Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 143 | 81 | Lessons of the first unit, `what-is-alive` | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
+| Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 144 | 81 | Lessons of the first unit, `what-is-alive` | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
 | Cell biology | **Map merged** | 30 | 204 | 140 | Lessons of unit 1 | [17](https://github.com/onyxtide/nemwer/pull/17), merged |
 | Genetics | **Map merged.** Plan and pictures for unit 1 | 25 | 188 | 119 | Sources for the 18 concepts without one, before their lessons | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
 | Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
@@ -188,7 +188,7 @@ A long guide on building such a platform, which Mario pasted early on, shaped so
 - **The check "Maps, lessons and tools" is red until a reader has passed the map or lesson.** That is meant so. Never edit `review.yaml` by hand to make it green. On your computer, `uv run nemwer check` ends without an error even when reviews are missing. Add `--require reviewed` to see what GitHub sees.
 - **What was in `main` once can't be taken out again.** The checks refuse a lesson, unit or concept that disappears. Merge a lesson only when its three reviews are in.
 - **`nemwer online` fails when too few sources could be looked up.** Then a registry didn't answer. Run it again later. One finding in PR #9 is true: no registry knows the DOI `10.4404/hystrix-28.1-11504`.
-- **For 761 papers and books only the publisher's registration was checked, not the work itself** (`checked_how: publisher-deposit`). Read the article's own licence before a lesson adapts it. [What is left to check](handoff/sources.md#the-licence-check-of-papers-and-books).
+- **For 757 papers and books only the publisher's registration was checked, not the work itself** (`checked_how: publisher-deposit`). Read the article's own licence before a lesson adapts it. [What is left to check](handoff/sources.md#the-licence-check-of-papers-and-books).
 - **Papers come only from [our paper lists](sources/papers/README.md)**, and the check of the catalogue refuses the record of any other paper. Most open pull requests bring some, so [look here](handoff/sources.md#in-the-open-pull-requests) before you merge one.
 - **`map/waiting` warnings** are links to maps that aren't merged yet. They turn into errors when that map is merged without the id.
 - **No two units of any subject may have the same animal.** The check only sees what is in the same checkout, so look in [handoff/animals.md](handoff/animals.md) first.
