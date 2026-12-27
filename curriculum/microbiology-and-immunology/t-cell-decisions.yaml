@@ -1,0 +1,113 @@
+format: unit/1
+id: t-cell-decisions
+title: How T cells decide
+question: What does a T cell need before it dares to fight?
+summary: A T cell needs more than one yes before its first fight. Then it chooses a job, and in time it stays, tires or keeps others in check.
+
+animal:
+  model: nude-mouse
+  name: Nude mouse
+  story: >-
+    A change in one gene leaves this mouse without fur and without a thymus. So it has no T cells, and
+    researchers use it to study life without them.
+  source: thomas-contributions-age-related-thymic
+  where: The part on FOXN1 and nude mice
+  link: https://doi.org/10.1186/s12979-020-0173-8
+
+concepts:
+  - id: t-cell-receptor-signal
+    title: The first yes
+    summary: A T cell scans a cell by touch. If its receptor fits the piece on display, a chain of signals starts inside within seconds.
+    level: advanced
+    needs: [t-cell, antigen-presentation, cell-biology/signal-receptor]
+    related: [biophysics/catch-bond]
+    sources: [shah-t-cell-receptor-tcr]
+
+  - id: co-stimulation
+    title: The second yes
+    summary: The right piece alone doesn't wake a T cell that has never fought. A second signal must show danger, or it stands down.
+    level: advanced
+    needs: [t-cell-receptor-signal]
+    related: [self-tolerance]
+    sources: [watts-tnf-tnfr-superfamily-members, sun-t-cells-health-disease]
+
+  - id: dendritic-cell
+    title: Dendritic cell
+    summary: A scout that collects samples in tissues, travels to a lymph node and shows them to T cells. It also reports how bad things are.
+    level: advanced
+    needs: [antigen-presentation, phagocyte]
+    related: [lymph-node]
+    sources: [cabeza-cabrerizo-dendritic-cells]
+
+  - id: killer-or-helper
+    title: Killer or helper?
+    summary: Most young T cells have to choose one of two careers. The signals from their receptors help to tip the balance.
+    level: advanced
+    needs: [t-cell, thymus]
+    related: [cell-biology/cell-differentiation]
+    sources: [steier-cd4-versus-cd8-t]
+
+  - id: helper-t-cell-types
+    title: Helpers with special jobs
+    summary: "Messages from the scout turn a helper into a specialist: one kind for germs inside cells, one for worms, one for bacteria outside."
+    level: advanced
+    needs: [t-cell, cytokine]
+    related: [type-2-immunity]
+    sources: [sun-t-cells-health-disease, kimball-biology]
+
+  - id: follicular-helper-t-cell
+    title: The coach of B cells
+    summary: This helper stays in the lymph node and decides which B cells may go on. The better their grip, the more help they get.
+    level: advanced
+    needs: [helper-t-cell-types, lymph-node]
+    related: [affinity-maturation, class-switching]
+    sources: [song-t-follicular-helper-cell]
+
+  - id: regulatory-t-cell
+    title: The peacekeeper
+    summary: A T cell that holds others back and helps to repair. Without it the body turns on itself.
+    level: advanced
+    needs: [t-cell, self-tolerance]
+    related: [interleukin-10]
+    sources: [bluestone-regulatory-t-cells, shevyrev-treg-heterogeneity-function-homeostasis]
+
+  - id: t-cell-exhaustion
+    title: Tired T cells
+    summary: When a fight goes on for months, T cells lose their force. This protects your tissue, but it lets some viruses and tumours stay.
+    level: advanced
+    needs: [t-cell-receptor-signal]
+    related: [immune-evasion]
+    sources: [baessler-t-cell-exhaustion]
+
+  - id: tissue-resident-memory
+    title: Memory that stays put
+    summary: Some memory T cells hardly ever go back to the blood. They wait in skin, lung or gut, where the same germ would enter again.
+    level: advanced
+    needs: [immune-memory, t-cell]
+    related: [innate-lymphoid-cell]
+    sources: [christo-multifaceted-role-tissue-resident]
+
+lessons:
+  - id: two-keys
+    title: Two keys for one lock
+    short: Two keys for one lock
+    goal: Find out why one signal isn't enough to wake a T cell.
+    teaches: [dendritic-cell, t-cell-receptor-signal, co-stimulation]
+
+  - id: choosing-a-career
+    title: Choosing a career
+    short: Choosing a career
+    goal: Lead a young T cell to the job that is needed.
+    teaches: [killer-or-helper, helper-t-cell-types, follicular-helper-t-cell]
+
+  - id: stop-stay-or-tire
+    title: Stop, stay or tire
+    short: Stop, stay or tire
+    goal: See what becomes of T cells when a fight ends or never ends.
+    teaches: [regulatory-t-cell, t-cell-exhaustion, tissue-resident-memory]
+
+checkpoint:
+  id: t-cell-decisions-checkpoint
+  title: Give the order
+  short: Checkpoint
+  goal: Choose signals so that the T cells do the right job and then stop.
