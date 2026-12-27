@@ -1,0 +1,95 @@
+format: unit/1
+id: computers-of-another-kind
+title: Computers of another kind
+question: Does a computer have to be made of chips?
+summary: Machines that calculate in their memory, data kept in molecules, and the question of what computing is.
+
+animal:
+  model: giant-ground-sloth
+  name: Giant sloth
+  story: >-
+    Scientists have read DNA from remains tens of thousands of years old, such as those of mammoths
+    and giant sloths. DNA can last a million years. Could it keep our messages as well?
+  source: mathov-revolution-ancient-dnawhat-does
+  where: The first two sections
+
+concepts:
+  - id: von-neumann-bottleneck
+    title: The road between memory and processor
+    summary: Most computers keep data in one place and calculate in another. Often the trip between them takes more time and energy than the sum itself.
+    level: expert
+    needs: [fetch-execute-cycle, memory-hierarchy]
+    related: [parallel-speedup]
+    aliases: [memory-wall]
+    sources: [kvatinsky-computers-that-look-like]
+  - id: in-memory-computing
+    title: Calculating where the data is
+    summary: Some new parts can store a value and calculate with it as well. So the data needn't travel as much.
+    level: expert
+    needs: [von-neumann-bottleneck, memory-cell]
+    related: [gpu]
+    aliases: [memristor]
+    sources: [kvatinsky-computers-that-look-like]
+  - id: neuromorphic-computing
+    title: Chips modelled on the brain
+    summary: Chips built on the example of the brain join many simple cells by strong or weak links. The links also hold what was learned.
+    level: expert
+    needs: [in-memory-computing, ai-and-machine-learning/neural-networks]
+    related: [ai-and-machine-learning/spiking-network, neuroscience/synapse]
+    sources: [kvatinsky-computers-that-look-like]
+  - id: dna-data-storage
+    title: Data in DNA
+    summary: Each letter of DNA holds two bits at most. Writing and reading are slow and faulty, but the molecules are tiny and can last long.
+    level: expert
+    needs: [text-encoding, storage-drives, mathematics/error-correcting-codes]
+    related: [genetics/double-helix]
+    sources: [bar-lev-storing-data-dna-molecules]
+  - id: molecular-computing
+    title: Cells that compute
+    summary: Living cells can be given simple circuits made of genes, like logic gates. They won't beat chips at sums, but could work inside living things.
+    level: expert
+    needs: [logic-gate]
+    related: [genetics/gene-regulation]
+    aliases: [biocomputing]
+    sources: [grozinger-pathways-cellular-supremacy-biocomputing]
+  - id: what-counts-as-computing
+    title: What counts as computing?
+    summary: Turing's model fits chips that switch between clear states. For machines that use whatever their material does, a common theory is still being looked for.
+    level: expert
+    needs: [church-turing-thesis, abstraction]
+    related: [quantum-computing/reversible-computing]
+    aliases: [physical-computing]
+    sources: [jaeger-formal-theory-computing-machines]
+
+lessons:
+  - id: the-long-way-to-memory
+    title: The long way to memory
+    short: The long way to memory
+    goal: Save energy by leaving the data where it is.
+    teaches: [von-neumann-bottleneck, in-memory-computing]
+  - id: learning-from-the-brain
+    title: Learning from the brain
+    short: Learning from the brain
+    goal: Compare a chip with a brain, fairly.
+    teaches: [neuromorphic-computing]
+  - id: a-library-in-a-drop
+    title: A library in a drop
+    short: A library in a drop
+    goal: Write a word in DNA, and read it back in spite of mistakes.
+    teaches: [dna-data-storage]
+  - id: gates-made-of-genes
+    title: Gates made of genes
+    short: Gates made of genes
+    goal: Read the plan of a living logic gate, and say what it could be good for.
+    teaches: [molecular-computing]
+  - id: is-that-a-computer
+    title: Is that a computer?
+    short: Is that a computer?
+    goal: Ask what a thing needs before we say that it computes.
+    teaches: [what-counts-as-computing]
+
+checkpoint:
+  id: computers-of-another-kind-checkpoint
+  title: The computer of tomorrow
+  short: Checkpoint
+  goal: Match jobs with machines, and separate what works from what is hoped for.

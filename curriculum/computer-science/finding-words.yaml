@@ -1,0 +1,90 @@
+format: unit/1
+id: finding-words
+title: Finding words
+question: How does a search engine look through billions of pages in a blink?
+summary: Finding a word in a text, preparing texts for many questions, and deciding which page comes first.
+
+animal:
+  model: sei-whale
+  name: Sei whale
+  story: >-
+    Off western Canada, sei whales have hardly been seen since the 1950s. In long recordings from
+    underwater microphones, scientists found a few faint calls of theirs. Finding a short pattern in
+    a very long row is a search too.
+  source: burnham-learning-about-whales-listening
+  where: Locating whales and identifying their activities
+
+concepts:
+  - id: string-matching
+    title: Finding a pattern in a text
+    summary: If a comparison fails, the part that did match tells you how far to move on. So you never go back in the text.
+    level: advanced
+    needs: [arrays, finite-automata]
+    related: [edit-distance, bioinformatics/sequence-alignment]
+    aliases: [knuth-morris-pratt]
+    sources: [cp-algorithms, prezza-algorithms-massive-data]
+  - id: tries
+    title: A tree of letters
+    summary: Words with the same beginning share a branch. Looking up a word takes at most one step for each letter, however many words there are.
+    level: advanced
+    needs: [binary-trees, dictionaries]
+    related: [string-matching]
+    aliases: [prefix-tree]
+    sources: [morin-open-data-structures, cp-algorithms]
+  - id: suffix-arrays
+    title: All endings in order
+    summary: Sort all endings of a text. Every place where a word occurs is then in one block, and binary search finds it.
+    level: advanced
+    needs: [string-matching, binary-search, merge-sort]
+    related: [bioinformatics/burrows-wheeler-transform]
+    sources: [cp-algorithms, prezza-algorithms-massive-data]
+  - id: inverted-index
+    title: From words to pages
+    summary: For each word, keep a list of the pages that contain it. A search for two words only has to compare two lists.
+    level: advanced
+    needs: [dictionaries, linked-lists]
+    related: [database-index]
+    aliases: [full-text-search]
+    sources: [brown-architecture-open-source-applications, prezza-algorithms-massive-data]
+  - id: search-ranking
+    title: Which page fits the question?
+    summary: A page usually fits better if it uses the words of the search often for its length. Rare words count more than words like "the".
+    level: advanced
+    needs: [inverted-index, mathematics/logarithms]
+    aliases: [tf-idf, bm25]
+    sources: [sqlite-documentation]
+  - id: pagerank
+    title: Which page matters?
+    summary: Imagine somebody who clicks on links at random and now and then jumps to any page. The pages where they spend most time matter most.
+    level: advanced
+    needs: [graph-representation, mathematics/random-walks, mathematics/markov-chains]
+    related: [mathematics/eigenvalues]
+    sources: [lehman-mathematics-computer-science]
+
+lessons:
+  - id: never-look-back
+    title: Never look back
+    short: Never look back
+    goal: Find a word without reading any letter of the text twice.
+    teaches: [string-matching]
+  - id: sharing-the-beginning
+    title: Sharing the beginning
+    short: Sharing the beginning
+    goal: Prepare a text once, and answer every later question quickly.
+    teaches: [tries, suffix-arrays]
+  - id: the-index-of-everything
+    title: The index of everything
+    short: The index of everything
+    goal: Turn a pile of pages into something you can ask, and put the best answer first.
+    teaches: [inverted-index, search-ranking]
+  - id: the-random-surfer
+    title: The random surfer
+    short: The random surfer
+    goal: Let a wanderer decide which page is important.
+    teaches: [pagerank]
+
+checkpoint:
+  id: finding-words-checkpoint
+  title: Build a search engine
+  short: Checkpoint
+  goal: Put the index, the search and the order of results together.

@@ -1,0 +1,116 @@
+format: unit/1
+id: inside-a-computer
+title: Inside a computer
+question: What happens between the tap of a key and the letter on the screen?
+summary: The part that calculates, the parts that remember, the way in and out, and the program that keeps all others in order.
+
+animal:
+  model: glass-squid
+  name: Glass squid
+  story: >-
+    Many animals of the dim middle ocean, perhaps this squid too, swim up at night to feed and sink
+    again by day. Data also travels all the time, between memory and processor.
+  source: freer-dvm-hide-and-seek
+  where: Figure 2, picture F, and the section before it
+
+concepts:
+  - id: processor
+    title: The processor
+    summary: A processor carries out tiny instructions, such as adding two numbers, at its simplest one after the other. Today's phones manage billions in a second.
+    level: foundations
+    needs: [logic-gate, algorithms]
+    related: [instruction-set]
+    aliases: [engineering/processor, cpu]
+    sources: [njoroge-advanced-computer-organization, wienand-computer-science-bottom-up]
+  - id: main-memory
+    title: Main memory
+    summary: Main memory is a long row of numbered bytes that holds the programs and data in use. It forgets everything without power.
+    level: foundations
+    needs: [byte, memory-cell]
+    related: [memory-hierarchy]
+    aliases: [ram]
+    sources: [njoroge-advanced-computer-organization, wienand-computer-science-bottom-up]
+  - id: fetch-execute-cycle
+    title: Fetch, decode, execute
+    summary: The processor fetches an instruction from memory, works out what it means, carries it out, and starts over.
+    level: foundations
+    needs: [processor, main-memory]
+    related: [pipelining]
+    sources: [njoroge-advanced-computer-organization, wienand-computer-science-bottom-up]
+  - id: clock-signal
+    title: The clock
+    summary: A signal goes up and down at a steady pace. At each beat, the memory cells of a processor take in their new values together.
+    level: foundations
+    needs: [memory-cell, processor]
+    aliases: [clock-rate, clock-cycle]
+    sources: [kann-one-address-cpu-logisim, wienand-computer-science-bottom-up]
+  - id: control-unit
+    title: The part that gives orders
+    summary: An instruction is only a pattern of bits. The control unit turns it into signals that choose which parts work in this step.
+    level: foundations
+    needs: [fetch-execute-cycle, clock-signal, logic-gate]
+    related: [machine-code]
+    aliases: [control-signals]
+    sources: [kann-one-address-cpu-logisim, njoroge-advanced-computer-organization]
+  - id: storage-drives
+    title: Disks and flash drives
+    summary: A drive keeps data without power. It usually has far more room than main memory, but it is much slower.
+    level: foundations
+    needs: [main-memory]
+    related: [file-systems]
+    aliases: [hard-disk, solid-state-drive]
+    sources: [njoroge-advanced-computer-organization, illinois-cs341-coursebook]
+  - id: input-and-output
+    title: In and out
+    summary: A key press sends the processor a signal, and it reads which key it was. A program then decides which dots of the screen change.
+    level: foundations
+    needs: [fetch-execute-cycle, text-encoding, digital-images]
+    related: [interrupts]
+    aliases: [keyboard, screen, peripherals]
+    sources: [njoroge-advanced-computer-organization, wienand-computer-science-bottom-up]
+  - id: operating-system
+    title: The operating system
+    summary: The operating system shares one machine among many programs, and gives them a simpler and safer way to use it.
+    level: foundations
+    needs: [input-and-output, storage-drives]
+    related: [processes]
+    aliases: [kernel]
+    sources: [cox-xv6, illinois-cs341-coursebook]
+
+lessons:
+  - id: the-part-that-calculates
+    title: The part that calculates
+    short: The part that calculates
+    goal: Meet the part that carries out every order, one tiny step at a time.
+    teaches: [processor]
+  - id: the-parts-that-remember
+    title: The parts that remember
+    short: The parts that remember
+    goal: Learn why a computer has two kinds of memory, a quick one and a lasting one.
+    teaches: [main-memory, storage-drives]
+  - id: fetch-decode-execute
+    title: Fetch, decode, execute
+    short: Fetch, decode, execute
+    goal: Play the processor, and run a small program by hand.
+    teaches: [fetch-execute-cycle]
+  - id: on-the-beat
+    title: "On the beat"
+    short: "On the beat"
+    goal: See how a steady beat and a few signals make thousands of gates work together.
+    teaches: [clock-signal, control-unit]
+  - id: from-key-to-screen
+    title: From key to screen
+    short: From key to screen
+    goal: Follow one letter from your finger to the screen.
+    teaches: [input-and-output]
+  - id: who-is-in-charge
+    title: Who is in charge?
+    short: Who is in charge?
+    goal: See how dozens of programs share one machine without a fight.
+    teaches: [operating-system]
+
+checkpoint:
+  id: inside-a-computer-checkpoint
+  title: Type one letter
+  short: Checkpoint
+  goal: Put the parts of a computer to work in the right order.

@@ -1,0 +1,67 @@
+format: unit/1
+id: staying-safe-online
+title: Staying safe online
+question: Why is a long password so much harder to guess?
+summary: How machines find out who you are, why tricks aim at people, and why updates matter.
+
+animal:
+  model: paper-wasp
+  name: Paper wasp
+  story: >-
+    On the nests of social wasps, smell works like an identity card. By it a wasp can tell nestmates
+    from intruders, and its own colony's eggs from those of others.
+  source: silva-how-wasps-recognize-their
+  where: Abstract, and the text beside Figure 1
+
+concepts:
+  - id: passwords
+    title: Passwords
+    summary: A password shows that you know a secret. If its characters are chosen at random, each extra one multiplies the guesses that somebody would need.
+    level: foundations
+    related: [mathematics/permutations, password-storage]
+    aliases: [authentication]
+    sources: [cybok, brilingaite-cyber-threats]
+  - id: two-factor-authentication
+    title: Two proofs are better than one
+    summary: Besides something you know, a second proof is needed, such as a phone or a key you own. A stolen password alone isn't enough then.
+    level: foundations
+    needs: [passwords]
+    aliases: [multi-factor-authentication, passkeys]
+    sources: [cybok, owasp-top-10]
+  - id: phishing
+    title: Messages that pretend
+    summary: A phishing message pretends to come from somebody you trust. It aims at people, because they are often easier to trick than machines.
+    level: foundations
+    needs: [passwords]
+    aliases: [social-engineering]
+    sources: [cybok]
+  - id: software-updates
+    title: Why updates matter
+    summary: Every large program has mistakes, and some of them open a door. Updates close doors that have been found.
+    level: foundations
+    related: [memory-safety]
+    aliases: [patches]
+    sources: [brilingaite-cyber-threats, cybok]
+
+lessons:
+  - id: something-you-know
+    title: Something you know
+    short: Something you know
+    goal: See why long and random beats clever, why each account needs its own password, and how a second proof stops a thief.
+    teaches: [passwords, two-factor-authentication]
+  - id: is-it-really-you
+    title: Is it really you?
+    short: Is it really you?
+    goal: Notice what a false message has to get you to do.
+    teaches: [phishing]
+  - id: closing-old-doors
+    title: Closing old doors
+    short: Closing old doors
+    goal: Understand what an update repairs, and why waiting is a risk.
+    teaches: [software-updates]
+
+checkpoint:
+  id: staying-safe-online-checkpoint
+  title: Friend or intruder?
+  short: Checkpoint
+  goal: Judge messages, passwords and habits, and say why.
