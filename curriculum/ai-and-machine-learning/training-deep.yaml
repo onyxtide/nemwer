@@ -35,13 +35,20 @@ concepts:
     needs: [vanishing-gradient]
     aliases: [resnet, skip-connection]
     sources: [zhang-dive-into-deep-learning, lippe-uva-deep-learning-tutorials]
+  - id: momentum-in-training
+    title: Keep rolling
+    summary: Each step keeps a part of the last ones, like a heavy ball rolling downhill. It speeds up where the direction stays the same.
+    level: core
+    needs: [stochastic-gradient-descent, learning-rate]
+    aliases: [momentum]
+    sources: [zhang-dive-into-deep-learning, karpathy-cs231n-notes]
   - id: adaptive-optimiser
     title: Each weight at its own pace
-    summary: Methods such as Adam look at the latest steps and give each weight its own step size. Momentum keeps them rolling in a good direction.
+    summary: Methods such as Adam look back at the latest slopes and give each weight its own step size. Adam uses momentum as well.
     level: advanced
-    needs: [stochastic-gradient-descent, learning-rate]
-    aliases: [adam, momentum]
-    sources: [karpathy-cs231n-notes, lippe-uva-deep-learning-tutorials]
+    needs: [momentum-in-training]
+    aliases: [adam]
+    sources: [karpathy-cs231n-notes, lippe-uva-deep-learning-tutorials, zhang-dive-into-deep-learning]
   - id: early-stopping
     title: Stop in time
     summary: Watch the error on data that isn't used for training. When it starts to rise again, the model begins to learn by heart, so stop.
@@ -70,8 +77,8 @@ lessons:
   - id: at-its-own-pace
     title: Each at its own pace
     short: Each at its own pace
-    goal: How every weight gets a step that fits it.
-    teaches: [adaptive-optimiser]
+    goal: How training gathers speed, and how every weight gets a step that fits it.
+    teaches: [momentum-in-training, adaptive-optimiser]
   - id: stop-in-time
     title: Stop in time
     short: Stop in time

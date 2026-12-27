@@ -2,7 +2,7 @@ format: unit/1
 id: order-without-labels
 title: Order without labels
 question: Can a machine find groups that nobody named?
-summary: Centres, family trees and clouds of points, flat maps of many dimensions, and the one that doesn't belong.
+summary: Centres, family trees, crowds and clouds of points, flat maps of many dimensions, and the one that doesn't belong.
 
 animal:
   model: chinstrap-penguin
@@ -11,7 +11,7 @@ animal:
     The chinstrap is one of three species in a table of 344 measured penguins. Hide the names, and
     ask a machine to sort the birds into groups. Will it find the same three?
   source: carpentries-machine-learning-scikit-learn
-  where: Section on the penguins data set
+  where: Episode "Supervised methods - Regression", section "The penguins dataset"
 
 concepts:
   - id: k-means
@@ -25,8 +25,16 @@ concepts:
     title: A family tree of points
     summary: Join the two closest points, then the next closest groups, until only one is left. Then cut this tree where the groups make sense.
     level: core
-    needs: [k-means]
+    needs: [kinds-of-learning, mathematics/coordinates]
     aliases: [dendrogram]
+    sources: [scikit-learn-user-guide]
+  - id: density-clustering
+    title: Crowds and gaps
+    summary: A group is a crowded place with empty space around it. So groups can have any shape, and lonely points belong to none.
+    level: core
+    needs: [k-means]
+    related: [anomaly-detection]
+    aliases: [dbscan]
     sources: [scikit-learn-user-guide]
   - id: mixture-models
     title: Clouds that overlap
@@ -57,6 +65,11 @@ lessons:
     short: Find the centres
     goal: Two ways to find groups without any names.
     teaches: [k-means, hierarchical-clustering]
+  - id: crowds-and-gaps
+    title: Crowds and gaps
+    short: Crowds and gaps
+    goal: How to find groups of any shape, even rings and crescents.
+    teaches: [density-clustering]
   - id: soft-clouds
     title: Soft clouds
     short: Soft clouds
