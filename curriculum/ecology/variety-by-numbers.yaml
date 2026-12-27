@@ -1,0 +1,104 @@
+format: unit/1
+id: variety-by-numbers
+title: Variety in numbers
+question: How many species did you miss?
+summary: Variety within one meadow and between many, why most species are rare, and how to compare places that were not searched equally well.
+
+animal:
+  model: ogre-faced-spider
+  name: Ogre-faced spider
+  story: >-
+    The ogre-faced spider has enormous eyes and holds a small web in its front legs, which it throws over passing
+    insects. In 2018, over 45,000 kinds of spiders were known, and there may be over 100,000.
+  source: kuntner-diversity-tropical-spiders
+  where: Abstract, Figure 1B, and the text on net-casting spiders
+  link: https://kids.frontiersin.org/articles/10.3389/frym.2018.00064
+
+concepts:
+  - id: diversity-index
+    title: Variety as one number
+    summary: There are several ways to turn variety into one number. Some give rare species more weight, so the order of two meadows can change.
+    level: advanced
+    needs: [species-diversity]
+    related: [mathematics/logarithms, mathematics/information-entropy]
+    aliases: [simpson-index]
+    sources: [gettysburg-ecology-for-all, wikibooks-ecology]
+
+  - id: alpha-beta-gamma-diversity
+    title: Variety within and between places
+    summary: Each meadow may hold few species, but not the same ones. Ecologists count variety within a place, between places and over the whole region.
+    level: advanced
+    needs: [species-diversity]
+    aliases: [alpha-diversity, beta-diversity, gamma-diversity]
+    sources: [bynum-biodiversity]
+
+  - id: biotic-homogenisation
+    title: When everywhere looks the same
+    summary: The same few species spread to many places while local ones vanish. One place may even gain species, although the world loses variety.
+    level: advanced
+    needs: [alpha-beta-gamma-diversity, invasive-species]
+    sources: [rolls-biotic-homogenisation]
+
+  - id: species-abundance
+    title: A few common, many rare
+    summary: Line up the species of a place from the commonest to the rarest. Again and again you get a few common ones and many rare.
+    level: advanced
+    needs: [species-diversity]
+    related: [neutral-biodiversity-theory, mathematics/logarithmic-scales]
+    aliases: [species-abundance-distribution, rank-abundance-curve]
+    sources: [wikibooks-ecology, condit-thirty-years-forest-census]
+
+  - id: rare-species
+    title: Ways to be rare
+    summary: A species can live in few places, in small numbers, or both. Most species are rare in some way, and those are often lost first.
+    level: advanced
+    needs: [species-abundance]
+    sources: [balbuena-fuzzyq-rare-species]
+
+  - id: rarefaction
+    title: A fair comparison
+    summary: The longer you search, the more species you find. To compare two forests fairly, work out how many you would have found with equal effort.
+    level: advanced
+    needs: [species-abundance, imperfect-detection]
+    related: [mathematics/expected-value]
+    aliases: [species-accumulation-curve]
+    sources: [gettysburg-ecology-for-all, mccomb-monitoring-animal-populations]
+
+  - id: unseen-species
+    title: The species nobody saw
+    summary: If many species turned up only once, you have probably missed many more. From those seen once and twice, a formula estimates how many.
+    level: advanced
+    needs: [rarefaction]
+    aliases: [chao-estimator]
+    sources: [wikibooks-ecology]
+
+lessons:
+  - id: one-number-for-a-meadow
+    title: One number for a meadow
+    short: One number for a meadow
+    goal: Boil a meadow down to one number, and see what that number hides.
+    teaches: [diversity-index]
+
+  - id: within-and-between
+    title: Within and between
+    short: Within and between
+    goal: Compare three places on one farm, and see how a region can lose variety while each place gains.
+    teaches: [alpha-beta-gamma-diversity, biotic-homogenisation]
+
+  - id: the-long-tail
+    title: The long tail
+    short: The long tail
+    goal: Sort a forest from common to rare, and find out what makes a species rare.
+    teaches: [species-abundance, rare-species]
+
+  - id: a-fair-search
+    title: A fair search
+    short: A fair search
+    goal: Compare two forests that were searched for different lengths of time, and estimate how many species you missed.
+    teaches: [rarefaction, unseen-species]
+
+checkpoint:
+  id: variety-by-numbers-checkpoint
+  title: Which place comes first?
+  short: Checkpoint
+  goal: Rank three places for protection when each number tells a different story.

@@ -1,29 +1,46 @@
 # Handoff: ecology
 
-State on 26 December 2026. The subject is new, and it begins with 11 units that Mario moved here from biology. They now have 71 concepts, 36 lessons and 11 checkpoints. Their animals and stories came along. No lesson is written yet. Its sign is three leaves that follow each other round.
+State on 27 December 2026. **The map is complete:** 42 units with 242 concepts, 135 lessons and 42 checkpoints, from the first walk with a notebook to rules that hold across all species. Eleven of the units came from biology, 31 are new. No lesson is written yet. The subject's sign is three leaves that follow each other round.
 
-## What is there
+## The way through the map
 
-`who-eats-whom`, `a-place-to-live`, `populations`, `rivals-hunters-partners`, `communities`, `ecosystems-and-cycles`, `population-models`, `why-so-many-species`, `saving-species`, `warming-world`, `tipping-points`.
+| Units | What they are about |
+| --- | --- |
+| 1 to 9 | Watching nature, food chains, habitats, hard places, fresh water, soil, wild neighbours in town, what nature does for us, journeys |
+| 10 to 20 | Populations, rivals and partners, communities, ecosystems, lakes and rivers, fire, decay, energy, counting, taking |
+| 21 to 38 | Models, invasions, small populations, coexistence, biodiversity and its numbers, landscapes, wild diseases, climate, carbon, recovery, tipping points, evidence |
+| 39 to 42 | Evolution one can watch, broken webs, forecasts, rules across species |
 
-- On 26 December 2026 new independent readers read them all again, and each repaired unit once more. What they wrote is in `curriculum/ecology/review.yaml`. Read those notes before you write a lesson, because they name what a lesson should add. How the units came about is in [biology.md](biology.md).
-- The readers missed some ideas, which were added the same day: `basic-reproduction-number` in `population-models`, `community` in `communities`, `population-change` in `populations`, `positive-feedback` in `warming-world`, and `captive-breeding` and `moving-species` in `saving-species`, with the lesson `bring-them-back`.
-- Every concept keeps its old address as an alias, such as `biology/food-web`. Never remove one, because other maps link to it.
-- Every concept names a source. For `climate-carbon-feedback`, don't take what Wilson and Primack say about drying wetlands (chapter 6): they say that it sets more methane free, and that point needs a second source.
-- Five sources can only be cited, never adapted: `usfs-gopher-tortoise-burrow`, `griffin-history-human-land-use`, `batt-changes-ecosystem-resilience-detected`, `both-climate-change-population-declines` and `pauli-syndrome-mutualism-reinforces-lifestyle`.
+## How it was made
 
-## What it teaches
+- **Papers come only from the list that Mario gave on 27 December 2026.** Open textbooks and courses from the catalogue teach the basics. So some papers on [the subject's page](../sources/subjects/ecology.md) weren't used, because they aren't on that list. Four stories and six concepts of the 11 older units rested on papers outside it and got other sources. Two of the animals changed with them: the surf scoter now opens `a-place-to-live`, and the American lobster opens `warming-world`.
+- Every concept names a source, and every story was compared with its source. 140 source records are new.
+- Many ideas for beginners, and most animal stories, rest on *Frontiers for Young Minds* (CC BY 4.0, written for children and reviewed). They are easy to adapt for a lesson.
+- *Ecology for All!* and the books of Lehman and McComb are NonCommercial. A lesson that adapts them stays NonCommercial, and can't be mixed with a CC BY-SA source. Take the open source first where a concept names both.
+- Independent readers read every new unit, and read it again after each repair until it passed. What they wrote is in `curriculum/ecology/review.yaml`. **Read those notes before you write a lesson**, because they name limits and examples that a lesson should have.
 
-How living things depend on each other and on their places: food webs, niches, populations and their models, communities, ecosystems and cycles, biodiversity, conservation, life in a warming climate, tipping points. Also how epidemics spread (`sir-model`, `herd-immunity`), as ecology and maths only.
+## What a lesson has to look after
+
+- **Greenhouse effect:** `climate-carbon-feedback` and `permafrost-carbon` need it, but no map on `main` teaches it yet. Until the Earth science map is there, the lesson has to explain it in a few steps. Then add the link.
+- **Water at 4 °C:** lakes that mix again in spring can only be understood if the lesson `a-lake-in-layers` says that water is heaviest at about 4 °C.
+- **Epidemics** (`sir-model`, `herd-immunity`, the unit `wild-diseases`) are ecology and maths only. No advice on health.
+- In `alternative-stable-states`, the example of a lake that is clear or murky has no source of its own yet. The textbook explains the idea with a ball in a valley and with clams and crabs. Name a source for the lake, or take the shallow waters of the bass's story.
+- For `climate-carbon-feedback`, don't take what Wilson and Primack say about drying wetlands (chapter 6): they say that it sets more methane free, and that point needs a second source.
+- **Smaller things the readers asked for**, which fit into lessons and need no idea of their own: how individuals are spread out (in clumps, at random, evenly) in `population-size`, hiding places for prey in `predator-prey-model`, and nitrogen that rains down from engines and farms in `nitrogen-cycle` or `eutrophication`.
+- **Claims that are getting old:** many northern lakes have stopped turning browner (`lake-browning`), and the best-known worldwide study of insects has carried a warning from its journal since January 2026 (`insect-decline`). Look for the newest numbers before the lesson.
+- One source can only be cited, never adapted: `usfs-gopher-tortoise-burrow`, in `communities`.
+- Every concept that came from biology keeps its old address as an alias, such as `biology/food-web`. Never remove one, because other maps link to it.
+
+## What it teaches, and what it leaves to others
+
+How living things depend on each other and on their places: food webs, niches, populations and their models, communities, ecosystems and cycles, biodiversity, conservation, life in a warming climate, tipping points.
 
 **Leave to others:** evolution and behaviour (biology), life in the sea (marine biology), plants and their partners (botany), animals on land one by one (zoology), farming (agriculture), climate itself (Earth science), microbes in themselves (microbiology and immunology).
 
+There are no links to Earth science, agriculture or AI yet, because their maps had no fixed ids on 27 December 2026. Add them to `related` when those maps are merged.
+
 ## Next steps, in order
 
-1. **Start from the sources.** They were catalogued on 26 December 2026, each with its licence. [The subject's page](../sources/subjects/ecology.md) names books and courses to begin with, work packages, the gaps, and what to watch out for. Read a paper itself, and its licence, before you build on it.
-2. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-3. **Finish the map.** `map.yaml` says `complete: false`. List what is missing at all four levels, compare it with the contents of two or three of the best books in the catalogue, and search with `uv run nemwer find` before you add an idea.
-4. Put new units where they belong in the order. The ones that are there can move up and down, but the ids of units, concepts and lessons never change, because they were merged.
-5. Choose an animal for each new unit that no other subject has. [animals.md](animals.md) lists those that are taken.
-6. Set `complete: true`, give the map to an independent reader, record the form, repair, and open a pull request with the map alone.
-7. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics.
+1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
+2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. Begin with `reading-nature`.
+3. The ids of units, concepts and lessons never change once they are merged. Titles, order and sources can.
