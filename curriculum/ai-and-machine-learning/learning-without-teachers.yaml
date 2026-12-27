@@ -1,8 +1,8 @@
 format: unit/1
 id: learning-without-teachers
 title: Learning without a teacher
-question: What can you learn when nobody labels anything?
-summary: Squeezing and unfolding, hiding and guessing, pictures that meet words, and small models that learn from big ones.
+question: What can you learn when labels are rare?
+summary: Squeezing and unfolding, hiding and guessing, pictures that meet words, a few labels that go far, and small models that learn from big ones.
 
 animal:
   model: sea-dragon
@@ -43,6 +43,21 @@ concepts:
     needs: [contrastive-learning, transformer]
     aliases: [multimodal-model, clip]
     sources: [wang-multi-modal-pre-trained-models, zhang-dive-into-deep-learning]
+  - id: semi-supervised-learning
+    title: A few labels go far
+    summary: Some examples have labels, and most have none. A model names those that it is surest of, adds them, and trains again.
+    level: advanced
+    needs: [kinds-of-learning, softmax]
+    related: [k-means]
+    aliases: [self-training]
+    sources: [scikit-learn-user-guide]
+  - id: active-learning
+    title: Ask about the right ones
+    summary: Labels cost time. So the machine picks the examples that would teach it most, and asks a person to label only those.
+    level: advanced
+    needs: [semi-supervised-learning]
+    related: [exploration-and-exploitation]
+    sources: [poole-artificial-intelligence, scikit-learn-user-guide]
   - id: few-shot-learning
     title: A handful is enough
     summary: A network practises with many small tasks until it has learned how to learn. For the next one, a handful of examples is enough.
@@ -75,6 +90,11 @@ lessons:
     short: Pictures meet words
     goal: How a machine links what it sees with what it reads.
     teaches: [vision-language-model]
+  - id: a-few-labels-go-far
+    title: A few labels go far
+    short: A few labels go far
+    goal: How a machine gets by with few labels, and which ones it should ask for.
+    teaches: [semi-supervised-learning, active-learning]
   - id: a-handful-is-enough
     title: A handful is enough
     short: A handful is enough

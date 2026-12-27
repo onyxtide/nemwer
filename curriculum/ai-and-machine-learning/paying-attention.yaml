@@ -2,13 +2,13 @@ format: unit/1
 id: paying-attention
 title: Paying attention
 question: Which words matter for this one?
-summary: Questions and offers between words, several looks at once, the order of words, and the network that grew from all this.
+summary: Questions and offers between words, several looks at once, the order of words, the network that grew from all this, and a lighter rival.
 
 animal:
   model: blackbuck
   name: Blackbuck
   story: >-
-    A blackbuck can't take in everything around it. Its senses leave out most of it, make the signs
+    A blackbuck can't take in everything around it. Its senses leave out much of it, make the signs
     of a wolf stand out, and keep the herd in full view.
   source: williams-sensory-collectives
   where: Figure 1 and the text about it
@@ -16,7 +16,7 @@ animal:
 concepts:
   - id: attention-mechanism
     title: Look at what matters
-    summary: Each word asks a question, and every other word makes an offer. The better an offer fits the question, the more of it counts.
+    summary: Each word asks a question, and every word makes an offer. The better an offer fits the question, the more of it counts.
     level: advanced
     needs: [sequence-to-sequence, softmax, mathematics/dot-product]
     related: [attention-in-brains]
@@ -48,6 +48,13 @@ concepts:
     needs: [transformer, convolutional-network]
     aliases: [vit]
     sources: [zhang-dive-into-deep-learning, lippe-uva-deep-learning-tutorials]
+  - id: state-space-model
+    title: A summary that travels light
+    summary: It carries a summary of fixed size along, however long the text. It can be trained in parallel, but can't look up every detail.
+    level: advanced
+    needs: [recurrent-network, transformer]
+    aliases: [mamba]
+    sources: [zhang-dive-into-deep-learning]
 
 lessons:
   - id: which-words-matter
@@ -70,6 +77,11 @@ lessons:
     short: A picture as a sentence
     goal: How the same network can read pictures.
     teaches: [vision-transformer]
+  - id: a-summary-that-travels-light
+    title: A summary that travels light
+    short: A summary that travels light
+    goal: How a network can read a very long text without keeping all of it at hand.
+    teaches: [state-space-model]
 
 checkpoint:
   id: paying-attention-checkpoint

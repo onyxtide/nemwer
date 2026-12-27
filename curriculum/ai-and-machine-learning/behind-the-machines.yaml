@@ -2,7 +2,7 @@ format: unit/1
 id: behind-the-machines
 title: Behind the machines
 question: What does it take to train and run a big model?
-summary: Work shared among many processors, numbers with fewer digits, care after the launch, and computing with light.
+summary: Work shared among many processors, experts that take turns, numbers with fewer digits, care after the launch, and computing with light.
 
 animal:
   model: chinchilla
@@ -22,6 +22,14 @@ concepts:
     related: [computer-science/gpu, scaling-laws]
     aliases: [data-parallelism, model-parallelism]
     sources: [duan-efficient-training-language-models, lippe-uva-deep-learning-tutorials, zhang-dive-into-deep-learning]
+  - id: mixture-of-experts
+    title: Ask only a few
+    summary: The model holds many small networks, and a switch sends each piece of text to only a few of them. The others rest.
+    level: advanced
+    needs: [transformer]
+    related: [parallel-training]
+    aliases: [moe]
+    sources: [zhang-dive-into-deep-learning, zhao-survey-large-language-models]
   - id: quantisation
     title: Fewer digits
     summary: Store each weight with fewer bits, such as 8 in place of 32. The model needs less memory, and often works almost as well.
@@ -39,7 +47,7 @@ concepts:
     sources: [google-machine-learning-crash-course]
   - id: reproducible-learning
     title: The same result again
-    summary: Keep the data, the code, the settings and the versions of all programs. Then others can check your result, and you can repeat it later.
+    summary: Keep data, code, settings, the versions of all programs and the start of the random numbers. Then others can check your result.
     level: advanced
     needs: [hyperparameter-tuning, data-documentation]
     aliases: [reproducibility]
@@ -53,6 +61,11 @@ concepts:
     sources: [fu-optical-neural-networks]
 
 lessons:
+  - id: ask-only-a-few
+    title: Ask only a few
+    short: Ask only a few
+    goal: How a huge model can answer with only a part of its weights.
+    teaches: [mixture-of-experts]
   - id: share-the-load
     title: Share the load
     short: Share the load
