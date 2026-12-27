@@ -10,7 +10,7 @@ On 23 December 2026, after Mario had merged the lesson format, the sources, the 
 
 | What | Where | What to do |
 | --- | --- | --- |
-| The same file with different words | `sources/records/ahn-horst-whole-cell-model.yaml` in bioinformatics (16) and cell biology (17) | Keep either one. Only the list of subjects and the note differ |
+| The same file with different words | `sources/records/ahn-horst-whole-cell-model.yaml` in bioinformatics (16) and cell biology (17) | Leave it out of 16. The paper isn't in our lists, and `main` has deleted the record |
 | Two records for one paper | `kvon-snake-limb-enhancer` (bioinformatics, 16) and `kvon-progressive-loss-function-limb` (biology, 11) | Keep the one of biology, whose map already uses it in three places, and change the name in the plan of bioinformatics |
 | Two records for one paper | `lohmann-magnetic-maps` (marine biology, 21) and `lohmann-magnetic-maps-animal-navigation` (mathematics, 9) | Keep one and change the name where the other is used |
 | Links to ideas that mathematics planned in its two unfinished units | `gradient-descent`, `convexity`, `linear-programming`, `optimisation-duality`, `calculus-of-variations`, `condition-number` | They disappear when the units `best-choice` and `numbers-in-a-machine` have their animals |
