@@ -53,7 +53,7 @@ The audited list doesn't have 2,295 papers of the first lists, and most classic 
 - **91 of the 158 animal stories rest on a paper outside the lists**, nearly always the study in which the animal was seen doing it. A new source for a story means a new independent reader, because the story and its source are sealed.
 - **Four finished lessons cite such papers** as evidence, all in quantum mechanics: `first-look-checkpoint`, `seeing-without-touching`, `the-cat-in-the-box` and `two-ways-that-cancel-out`. None of them adapts anything from these papers.
 
-Whether they keep these papers is the project owner's decision. Until it is made, they stay as they are.
+On 27 December 2026 the project owner decided to **replace all of them**: each of these stories gets another source, another story or another animal, and the four lessons are rewritten. Sources come from the lists or from a catalogued textbook. Until its turn comes, each story and lesson stays as it is.
 
 ### In the open pull requests
 
@@ -237,10 +237,11 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 ## Next steps, in order
 
 1. **Find sources for [the 59 ideas](#ideas-that-need-another-source)** that name only papers outside the lists.
-2. **Start the maps of the new subjects** from their pages in `sources/subjects/`.
-3. **Read the licences** of the sources that merged maps already name, always before a lesson adapts one. Then do the rest, subject by subject.
-4. **When a subject's pull request is ready,** take out [what isn't in the lists](#in-the-open-pull-requests), settle its clash above, merge it, and run `python3 sources/build.py` once.
-5. **Find a person who can check biochemistry lessons for accuracy**, before the first one from *Fundamentals of Biochemistry* is published.
-6. **When OpenStax answers,** update its 42 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
-7. **Ask the authors of *Principles of Heliophysics*.**
-8. **An idea for the tools:** let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.
+2. **Give [91 animal stories and four lessons](#stories-of-animals-and-finished-lessons)** a source from the lists or a textbook. Each one needs a new independent reader.
+3. **Start the maps of the new subjects** from their pages in `sources/subjects/`.
+4. **Read the licences** of the sources that merged maps already name, always before a lesson adapts one. Then do the rest, subject by subject.
+5. **When a subject's pull request is ready,** take out [what isn't in the lists](#in-the-open-pull-requests), settle its clash above, merge it, and run `python3 sources/build.py` once.
+6. **Find a person who can check biochemistry lessons for accuracy**, before the first one from *Fundamentals of Biochemistry* is published.
+7. **When OpenStax answers,** update its 42 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
+8. **Ask the authors of *Principles of Heliophysics*.**
+9. **An idea for the tools:** let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.
