@@ -8,32 +8,40 @@ animal:
   model: lilfords-wall-lizard
   name: Lilford's wall lizard
   story: >-
-    A family of gut bacteria had no name until 2012. Then researchers compared its genes with old, unnamed
-    finds. It turned up all over the world: in people, in ostriches and in this lizard.
+    A family of gut bacteria had no name until 2012. Then researchers compared one of its genes with old,
+    unnamed finds. It turned up all over the world: in people, in ostriches and in this lizard.
   source: waters-human-gut-bacteria-christensenellaceae
-  where: Box 1 and the table of host animals
+  where: Box 1, the table of host animals and the section on where the family is found
   link: https://doi.org/10.1186/s12915-019-0699-4
 
 concepts:
   - id: colony
     title: Colony
-    summary: A spot of bacteria big enough to see. They pile up where a few cells landed, and different kinds often look different.
+    summary: A spot of bacteria big enough to see. Many grow from a single cell, and different kinds often look different.
     level: foundations
     needs: [bacterium]
     sources: [letek-alexander-fleming-discoverer-antibiotic, kaiser-microbiology]
+
+  - id: sterile
+    title: Clean or sterile?
+    summary: Sterile means free of every living microbe. Disinfecting kills many germs but can leave tough spores behind, so clean is not the same as sterile.
+    level: foundations
+    needs: [microbe]
+    related: [pasteurisation, endospore]
+    sources: [kaiser-microbiology, letek-alexander-fleming-discoverer-antibiotic]
 
   - id: pure-culture
     title: Pure culture
     summary: Microbes of one single kind, kept apart from all others. That makes it much easier to tell which microbe did what.
     level: foundations
-    needs: [colony]
+    needs: [colony, sterile]
     sources: [letek-alexander-fleming-discoverer-antibiotic, kapinusova-reaching-unreachables-obstacles-successes]
 
   - id: gram-stain
     title: Gram stain
     summary: A dye test that sorts most bacteria into two groups by their walls. Thick walls stay purple, and thin ones turn pink.
     level: foundations
-    needs: [bacterium]
+    needs: [bacterium, cell-biology/light-microscope]
     related: [cell-biology/bacterial-envelope]
     sources: [kaiser-microbiology]
 
@@ -72,14 +80,14 @@ lessons:
   - id: one-spot-one-kind
     title: One spot, one kind
     short: One spot, one kind
-    goal: Turn a crowd that nobody can see into spots that you can compare.
-    teaches: [colony, pure-culture, culture-collection]
+    goal: Turn a crowd that nobody can see into spots that you can compare, and keep uninvited guests out.
+    teaches: [colony, sterile, pure-culture]
 
   - id: purple-or-pink
     title: Purple or pink?
     short: Purple or pink?
-    goal: Sort bacteria by their walls, and find out why one name can hide many kinds.
-    teaches: [gram-stain, microbial-strain]
+    goal: Sort bacteria by their walls, find out why one name can hide many kinds, and visit a zoo that keeps them all apart.
+    teaches: [gram-stain, microbial-strain, culture-collection]
 
   - id: who-did-it
     title: Who did it?
