@@ -40,11 +40,12 @@ answers:
     - It isn't made of cells
     - It can't multiply without a cell
   right: true
-- seal: 50680569c85c
+- seal: 8b639a207533
   by: ai
   'on': '2026-12-27'
-  note: Line 2 took some guessing. The bacteria are busy making yoghurt, so they multiply too, and there are only
-    a few phages at first. The text says that phages multiply much faster, but not that they win within a day.
+  note: 'Not a guess. Line 2 takes one step of thinking that the text does not spell out: the bacteria in warm milk
+    also multiply, but the phages multiply much faster and burst them. Line 3 starts at zero and stays there, so
+    "same". It is not said what one "round" is; I took it as phages getting in, being built and bursting out.'
   step: who-bites-the-flea
   answer:
   - up
@@ -66,14 +67,14 @@ answers:
   step: the-hidden-body
   answer: 2
   right: true
-- seal: d912f6e020a1
+- seal: 40a171c266c6
   by: ai
   'on': '2026-12-27'
-  note: The setting is clear, because it shows 15.01 ha. But the control uses about 14.6 cm a year. With exactly
-    15 cm, 1500 years give 225 m and 15.9 ha, and 15 ha is reached after about 1460 years.
+  note: 1450 years gives 14.86 ha and 1500 gives 15.9 ha, so 1450 is closest; the exact value is about 1457. The
+    control never shows 15 itself. Somebody who wants at least 15 ha would pick 1500, but "about" speaks for 1450.
   step: the-giant
   answer:
-    t: 1500.0
+    t: 1450.0
   right: true
 - seal: a6127fd6926c
   by: ai
@@ -182,13 +183,16 @@ sources:
     that infect bacteria.
   evidence: every-cell
   verdict: supported
-- seal: 9f0e6cb9be9f
+- seal: 448f4a9cc2ff
   by: ai
   'on': '2026-12-27'
-  note: 'Read the section. All numbers and the exact words are there. The milk is not in the source, but its rule
-    leads to “down”: at 100 new phages per round, a few phages outnumber the bacteria after some rounds. The next
-    section says that in the gut a balance forms, because bacteria can defend themselves. So the answer holds for
-    bacteria that the phages fit.'
+  note: 'Read the article on kids.frontiersin.org. The place is right, and the paragraph covers the whole summary,
+    also the sentence “Phages cannot infect human cells”. The exact words match. Remark on the milk exercise: the
+    answer “down” is an application of the rule, not something the article says about milk. The next section, “Phages
+    Within Us”, says that phages do not wipe out the bacteria of the gut, because the gut is crowded and bacteria
+    defend themselves. The exercise speaks of phages that fit, and of milk, so it does not contradict this. That
+    the yoghurt may never set follows from the bursting bacteria, and the article says elsewhere that bacteria turn
+    milk into yoghurt.'
   evidence: phages
   verdict: supported
 - seal: 691fdb69bdb9
@@ -246,13 +250,15 @@ sources:
   note: Section 19.1.7, "Basidiomycetes", the paragraph on fairy rings. Exact words found, and the claim follows.
   evidence: rings
   verdict: supported
-- seal: bad9e39b7718
+- seal: 5bbaecdf9361
   by: ai
   'on': '2026-12-27'
-  note: 'Read section 19.1.7 on LibreTexts. Area, clone and 1,500 years are as stated. Sum: 15 hectares as a circle
-    has a radius of about 219 m, and at 15 cm a year that takes 1,457 years. 21 pitches of 105 by 68 m fit too.
-    The later study is not in this source. Its abstract gives about 75 hectares and at least 2,500 years, as our
-    summary hints.'
+  note: 'Read section 19.1.7 on LibreTexts, last modified on 17 March 2025. The place is right and the exact words
+    match. Sum done again: 15 hectares as a circle have a radius of 218.5 metres. Over 1,500 years that is 14.6
+    centimetres a year, and at 15 centimetres a year it takes 1,457 years, so “about 1,450” is fine. 21 football
+    pitches of 105 by 68 metres are 15 hectares. Remark: the sentence of the summary about a later study is not
+    in this source, and the summary says so itself. It is true: the abstract of doi 10.1098/rspb.2018.2233 gives
+    about 75 hectares and at least 2,500 years.'
   evidence: giant-fungus
   verdict: supported
 - seal: a28417cd11af
@@ -302,14 +308,18 @@ reading:
   note: Fair to both sides. The replies say well why multiplying appears in both groups.
   part: alive-or-not
   verdict: ok
-- seal: 9691dc97983b
+- seal: 926ac2a712f1
   by: ai
   'on': '2026-12-27'
-  note: '"As many as a hundred" sounds like an upper limit. A well-known phage, T4, makes about 200 under good conditions
-    (PMC5465929). "A hundred or more" would be safer. The reply about the bacteria deals well with the thought that
-    they multiply too.'
+  note: The facts hold. But two replies say the right answer outright, although somebody who was wrong can still
+    try again. The third ends with "it stays at zero", which is the answer "same". The second says that each round
+    makes the phages many times more, which is the answer to the first item, right after that reply took care to
+    only ask. Better a question in both, for example "But phages can't infect human cells. So how many are infected
+    at the start? And what could change that?" Smaller things, not needed for an ok. "Round" is never explained,
+    and half a sentence would do (from getting in to bursting). In a real dairy a few resistant bacteria can survive
+    and grow back, so "down" is a fair simplification and not the end of every story.
   part: who-bites-the-flea
-  verdict: ok
+  verdict: fix
 - seal: d30e0b4a354b
   by: ai
   'on': '2026-12-27'
@@ -322,12 +332,13 @@ reading:
     diary but not for every mushroom.
   part: the-hidden-body
   verdict: ok
-- seal: 17eb46a2f24f
+- seal: 384ba1dc48f4
   by: ai
   'on': '2026-12-27'
-  note: 'The numbers are right: 15.0 hectares at 1,500 years, and about 21 pitches. A study of 2018 found about
-    75 hectares and at least 2,500 years for the same fungus (doi 10.1098/rspb.2018.2233), so the last sentences
-    of the reply are well placed. "Radius" is used in one reply, while the graph says "from the middle to the edge".'
+  note: The numbers fit. Only 1,450 years meets the goal, every reply is true over its whole range, and 15 hectares
+    are 21 pitches of 105 by 68 metres. The original paper gives 15 hectares as a minimum, and a study from 2018
+    finds about 75 hectares and at least 2,500 years. The last sentence of the right answer leaves room for that.
+    "At the time" before the 15 hectares would make it plainer. The short form "ha" at the graph is not explained.
   part: the-giant
   verdict: ok
 - seal: a72f97068849
