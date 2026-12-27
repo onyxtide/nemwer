@@ -1,0 +1,97 @@
+format: unit/1
+id: doing-two-things-at-once
+title: Doing two things at once
+question: Why does a program fail once in a thousand runs?
+summary: What goes wrong when two threads touch the same thing, and how to keep order without wasting time.
+
+animal:
+  model: roller-dung-beetle
+  name: Roller dung beetle
+  story: >-
+    The beetle Canthon humectus usually works in pairs. The male forms the dung into a ball, the
+    female arrives, and together they roll it until it is buried. Two beetles, one ball. Threads
+    that share something need rules for it.
+  source: gelviz-gelvez-dung-beetles-life
+  where: Text above Figure 2
+
+concepts:
+  - id: threads
+    title: Threads
+    summary: Threads are several paths through the same program at the same time. Each has its own stack, but they share the rest of the memory.
+    level: core
+    needs: [processes, call-stack]
+    aliases: [concurrency]
+    sources: [illinois-cs341-coursebook, wienand-computer-science-bottom-up, klabnik-rust-programming-language]
+  - id: race-conditions
+    title: Race conditions
+    summary: Two threads add 1 to the same number, and the result goes up by only 1. What happens depends on who was a little faster.
+    level: core
+    needs: [threads, cpu-scheduling]
+    aliases: [data-race]
+    sources: [illinois-cs341-coursebook, cox-xv6]
+  - id: locks
+    title: Locks
+    summary: Only the thread that holds the lock may go on, and others that want it wait. This makes shared data safe, but it costs time.
+    level: core
+    needs: [race-conditions]
+    related: [memory-ordering]
+    aliases: [mutex, critical-section]
+    sources: [illinois-cs341-coursebook, cox-xv6, klabnik-rust-programming-language]
+  - id: deadlock
+    title: Deadlock
+    summary: Two threads each hold what the other one needs, and both wait for ever. If all take locks in the same order, this can't happen.
+    level: core
+    needs: [locks]
+    related: [graph-representation]
+    sources: [illinois-cs341-coursebook, cox-xv6]
+  - id: semaphores
+    title: Counting and waiting
+    summary: A semaphore counts free places, such as in a car park. A thread takes one or waits, and gives it back later.
+    level: core
+    needs: [locks, queues]
+    aliases: [condition-variables, producer-and-consumer]
+    sources: [illinois-cs341-coursebook]
+  - id: message-passing
+    title: Messages instead of shared memory
+    summary: Threads can also send each other values and share nothing. Then no two of them can touch the same thing at the same time.
+    level: core
+    needs: [threads, queues]
+    related: [robotics/robot-messages]
+    aliases: [channels]
+    sources: [klabnik-rust-programming-language, severance-high-performance-computing]
+  - id: asynchronous-code
+    title: Doing something else while you wait
+    summary: While one task waits for an answer from the network, the program goes on with another. A single thread can keep thousands of tasks going.
+    level: core
+    needs: [functions-in-code, queues]
+    related: [threads]
+    aliases: [event-loop]
+    sources: [klabnik-rust-programming-language, mozilla-mdn-web-docs]
+
+lessons:
+  - id: two-hands-one-counter
+    title: Two hands, one counter
+    short: Two hands, one counter
+    goal: Make a simple sum go wrong, and see why it only happens now and then.
+    teaches: [threads, race-conditions]
+  - id: one-key-one-door
+    title: One key, one door
+    short: One key, one door
+    goal: Protect shared data, and avoid waiting for ever.
+    teaches: [locks, deadlock]
+  - id: a-car-park-for-threads
+    title: A car park for threads
+    short: A car park for threads
+    goal: Let threads wait until there is room.
+    teaches: [semaphores]
+  - id: pass-it-on
+    title: Pass it on
+    short: Pass it on
+    goal: Work together without sharing, and without standing around.
+    teaches: [message-passing, asynchronous-code]
+
+checkpoint:
+  id: doing-two-things-at-once-checkpoint
+  title: Untangle the threads
+  short: Checkpoint
+  goal: Find the race and the deadlock in a short program.

@@ -1,0 +1,107 @@
+format: unit/1
+id: keeping-attackers-out
+title: Keeping attackers out
+question: Why isn't one strong wall enough?
+summary: Who might do harm and how a system stands up to it, with several defences that each expect the others to fail.
+
+animal:
+  model: giant-water-bug
+  name: Giant water bug
+  story: >-
+    Some water bug fathers carry more than 100 eggs on their backs until they hatch. There the eggs
+    are safe from hungry animals, get enough oxygen and stay free of fungi. To protect something,
+    first ask what could harm it.
+  source: chuang-who-cares-parenting-invertebrate
+  where: Brooding, and Figure 1
+
+concepts:
+  - id: threat-model
+    title: Who and what to fear
+    summary: Before you defend something, say what it is worth, who might want it, and what they can do. Without this, no defence can be judged.
+    level: core
+    needs: [passwords]
+    aliases: [risk]
+    sources: [cybok, owasp-top-10]
+  - id: access-control
+    title: Who may do what
+    summary: "Each request is checked: who asks, and for what? Everybody gets only the rights they need, so that one mistake does less harm."
+    level: core
+    needs: [processes, two-factor-authentication]
+    aliases: [least-privilege, permissions]
+    sources: [cybok, owasp-top-10]
+  - id: input-validation
+    title: Never trust input
+    summary: Text from outside must never be taken for a command. Safe systems keep data and commands apart, and check what comes in.
+    level: core
+    needs: [simple-queries, http-requests]
+    related: [regular-expressions]
+    aliases: [injection]
+    sources: [owasp-top-10, cybok]
+  - id: memory-safety
+    title: Staying inside the lines
+    summary: Writing past the end of an array can destroy other data. Some languages check every access, or refuse to compile risky code.
+    level: core
+    needs: [arrays, procedure-calls]
+    related: [ownership]
+    aliases: [buffer-overflow]
+    sources: [cybok, klabnik-rust-programming-language]
+  - id: malware
+    title: Harmful software
+    summary: Malware is software made to do harm, such as to spy or to lock files. It is grouped by how it spreads, hides and acts.
+    level: core
+    needs: [processes, phishing]
+    aliases: [ransomware, computer-virus]
+    sources: [cybok, brilingaite-cyber-threats]
+  - id: intrusion-detection
+    title: Noticing intruders
+    summary: One way looks for known patterns, another for anything unusual. Real attacks are rare, so even a good detector often raises mostly false alarms.
+    level: core
+    needs: [malware, mathematics/conditional-probability]
+    sources: [cybok]
+  - id: defence-in-depth
+    title: More than one wall
+    summary: Assume that each defence will fail one day. Then the next one should already be there, and somebody should notice.
+    level: core
+    needs: [threat-model, access-control]
+    sources: [cybok, owasp-top-10]
+  - id: denial-of-service
+    title: Too many at the door
+    summary: Thousands of hijacked devices can send so much traffic that real visitors no longer get in. Defenders add servers, spread the load and filter.
+    level: core
+    needs: [http-requests, malware]
+    related: [load-balancing, internet-of-things]
+    aliases: [ddos, botnet]
+    sources: [cybok]
+
+lessons:
+  - id: what-are-we-afraid-of
+    title: What are we afraid of?
+    short: What are we afraid of?
+    goal: Think about harm in a calm and orderly way.
+    teaches: [threat-model]
+  - id: only-what-you-need
+    title: Only what you need
+    short: Only what you need
+    goal: Hand out rights sparingly, and treat every input with care.
+    teaches: [access-control, input-validation]
+  - id: staying-in-your-own-box
+    title: Staying in your own box
+    short: Staying in your own box
+    goal: See how a language can rule out a whole family of mistakes.
+    teaches: [memory-safety]
+  - id: noticing-in-time
+    title: Noticing in time
+    short: Noticing in time
+    goal: Weigh alarms, and plan for the day on which a wall falls.
+    teaches: [malware, intrusion-detection, defence-in-depth]
+  - id: crowded-out
+    title: Crowded out
+    short: Crowded out
+    goal: Keep a service open while far too many requests pour in.
+    teaches: [denial-of-service]
+
+checkpoint:
+  id: keeping-attackers-out-checkpoint
+  title: Defend the library
+  short: Checkpoint
+  goal: Protect a small library, its readers and its books.
