@@ -264,20 +264,31 @@ units:
     models and the counterfactuals need little and could be core. No advice.'
   part: opening-the-black-box
   verdict: ok
-- seal: bdeac45fb942
+- seal: e45a0ed34de1
   by: ai
   'on': '2026-12-27'
-  note: 'To fix: the goal of "Proof in place of tests" says that proof "only works for small ones". That is too
-    absolute. In the VNN-COMP 2026 report (arXiv 2611.24114, tables 4 and 37), a verifier proved all 18 properties
-    set for a network with 138 million parameters, for limited changes to pictures. The summary is right, because
-    it says "usually". The goal could ask why proof gets so hard for large networks. It should also say "certain
-    about one rule", not "about a network". Story: true. Tutorial 10, section on the Fast Gradient Sign Method,
-    text and pictures: great white shark before, dugong first after. The source gives this as an example of a mistake
-    that stays similar, so "quite another animal" leans the other way. The other summaries hold. Worth adding: networks
-    can agree and still be wrong, and their doubt gets less reliable as the world shifts (Ovadia et al., arXiv 1906.02530).
-    Training with tricky pictures can cost accuracy on normal ones (arXiv 1805.12152). The changes that travel in
-    federated learning can reveal the data (Zhu et al., arXiv 1906.08935), which matters in a unit about secrets.
-    Memorised data could need computer-science/differential-privacy for the noise.'
+  note: 'To fix, only in `machine-unlearning`. (1) “Taking somebody''s data out of a trained model is hard” has
+    well-known exceptions and no “usually”. For nearest neighbours, which this course teaches, you just delete the
+    example, and linear models have quick ways too (Ginart et al. 2019, arXiv 1907.05012, related work and the part
+    on laziness). (2) “Training again without it is safe”: it does remove the data, but whoever can ask both the
+    old and the new model can often tell whose data was taken out (Chen et al. 2020, arXiv 2005.02205, tested on
+    retraining from scratch). Perhaps: “Taking somebody''s data out of a trained network is usually hard. Training
+    again without it is the surest way, but costly, and most quicker ways only come close.”
+
+    The story is true. I opened Tutorial 10 (first link). Under “Fast Gradient Sign Method” the text says that the
+    great white shark becomes a dugong, and the figure there gives dugong about 94 per cent. Before the change,
+    the same network said great white shark with about 99 per cent. Each pixel changes by about 1 of 255. It fits
+    the unit.
+
+    The other summaries hold. Checked on arXiv: shift (2012.07421), networks that disagree (1612.01474, 1906.02530),
+    training with changed pictures (1706.06083), hidden mistakes (1708.06733), leaks from shared changes (2003.14053),
+    repeated texts (2202.07646) and proofs (1702.01135). No advice in it.
+
+    Small remarks. `memorised-data`: noise protects single people, but Carlini et al. (2202.07646) call it ineffective
+    for texts that are repeated very often. Removing the copies helps there. A link to `computer-science/differential-privacy`
+    would help. `uncertainty-estimation`: networks can also agree and all be wrong. `adversarial-examples`: the
+    sturdier network is often a bit worse on normal pictures (1805.12152). `poisoned-data` can be followed without
+    `adversarial-examples`. The summary of the unit doesn''t mention proofs.'
   part: sturdy-and-discreet
   verdict: fix
 - seal: 2b123de7b6bf
@@ -331,18 +342,23 @@ units:
     and sea surface temperature as the common driver.'
   part: causes-and-discoveries
   verdict: ok
-- seal: 9e83a2d9b5ec
+- seal: 01634fb8b454
   by: ai
   'on': '2026-12-27'
-  note: 'Compared with the tables of contents of Russell and Norvig, Artificial Intelligence: A Modern Approach,
-    4th ed. (introduction), and Murphy, Probabilistic Machine Learning: Advanced Topics, 2023 (later years). I saw
-    only the titles of the other units. Nearly every chapter has a place, the order works, and I found nothing in
-    the wrong place. The gap I would close first: poisoned training data and backdoors. Neither table of contents
-    names them, but NIST AI 100-2e2025, section 2.3, has them as a main class of attack beside evasion and privacy,
-    which this map covers. They would fit "Sturdy and discreet". Also not visible in the titles: following a moving
-    thing through noisy measurements (Kalman filter, in both books, perhaps a matter for robotics or engineering),
-    probabilistic programming (Russell and Norvig, chapter 15), grammar and parsing (chapter 23), topic models (Murphy,
-    28.5), conformal prediction (Murphy, 14.3), and machines that speak. No idea on this sheet depends on them,
-    so this is no fix. But "complete" promises a little too much.'
+  note: 'Compared with the contents of Russell and Norvig, Artificial Intelligence: A Modern Approach (4th edition),
+    and the chapter list of James et al., An Introduction to Statistical Learning, for the first years; and with
+    Goodfellow et al., Deep Learning, and Murphy, Probabilistic Machine Learning: Advanced Topics, for later years.
+    Nearly every chapter has its place here or in a neighbouring subject, and the order works.
+
+    Nothing is missing that would stop a learner. For a map that calls itself complete, I would look at these: variational
+    inference (a chapter of its own in Murphy, and part of “Approximate Inference” in Goodfellow), unless mathematics
+    teaches it; conformal prediction (Murphy 14.3) and adapting to a shift (19.5), which would both suit “Sturdy
+    and discreet”; grammar and parsing (Russell and Norvig 23.2 to 23.4); topic models (Murphy 28.5); deep state-space
+    models (29.13); learning from recorded actions (off-policy learning, 35.5); probabilistic programming (Russell
+    and Norvig 15). Kalman filters (14.4) may belong to robotics or engineering. Please check that they are there.
+
+    Places: “Layers without steps” isn''t about shapes, and would sit better near “A way past the layers” or “From
+    noise to picture”. “Taught by preferences” and “Trained to think longer” come before “Do more of what worked”.
+    That is fine if they need only “Learning by reward”. I judged the other units by their names alone.'
   part: map
   verdict: ok
