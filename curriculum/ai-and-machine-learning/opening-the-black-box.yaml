@@ -2,14 +2,15 @@ format: unit/1
 id: opening-the-black-box
 title: Opening the black box
 question: Why did the machine decide that?
-summary: Models that you can read, shares and maps and stand-ins that explain the others, and a test of whether any of it helps.
+summary: Models that you can read, clues with names, shares and maps and stand-ins that explain the others, and a test of whether any of it helps.
 
 animal:
   model: red-panda
   name: Red panda
   story: >-
     How do you recognise a red panda? One kind of system works with clues in plain words: thick,
-    soft, reddish brown fur, and ears that are red as well. You can check such reasons yourself.
+    soft, reddish brown fur, and ears that are red as well. But with thousands of clues, people lose
+    track.
   source: mumuni-explainable-ai-language-models
   where: Figure on models built from concepts
 
@@ -21,6 +22,13 @@ concepts:
     needs: [tree-growing, regularisation]
     related: [expert-systems]
     sources: [rudin-interpretable-machine-learning]
+  - id: concept-bottleneck
+    title: Clues with names
+    summary: First the network looks for clues that have a name, such as reddish fur. Then it decides from these clues alone, which people can read.
+    level: advanced
+    needs: [interpretable-model, feature-hierarchy]
+    aliases: [concept-based-model]
+    sources: [mumuni-explainable-ai-language-models]
   - id: surrogate-explanation
     title: A simple stand-in
     summary: Around a single case, a simple model can imitate a complicated one. It explains only this spot, and it may be wrong elsewhere.
@@ -30,7 +38,7 @@ concepts:
     sources: [linardatos-explainable-ai, belle-explainable-machine-learning]
   - id: feature-attribution
     title: Who earned the result?
-    summary: Divide a prediction among the features, as you would divide a prize among the players of a team. Other methods divide it differently.
+    summary: Divide a prediction among the features, as you would divide a prize among the players of a team. Shapley's rule is one of several.
     level: advanced
     needs: [permutation-importance, mathematics/expected-value]
     aliases: [shapley-value, shap]
@@ -67,8 +75,13 @@ lessons:
   - id: simple-enough-to-read
     title: Simple enough to read
     short: Simple enough to read
-    goal: When a model explains itself with a few rules or clues, and when it needs a stand-in.
+    goal: When a model explains itself, and when it needs a stand-in.
     teaches: [interpretable-model, surrogate-explanation]
+  - id: clues-with-names
+    title: Clues with names
+    short: Clues with names
+    goal: How a network can decide by clues that people understand, and what goes wrong with too many.
+    teaches: [concept-bottleneck]
   - id: who-earned-it
     title: Who earned it?
     short: Who earned it?
