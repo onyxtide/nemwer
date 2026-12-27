@@ -2,7 +2,7 @@ format: unit/1
 id: the-physics-of-fault-slip
 title: The physics of fault slip
 question: What happens on a fault in the seconds of an earthquake, and in the years between?
-summary: Breaking, creeping and sticking, and what computers can hear in it.
+summary: Breaking, creeping and sticking, what can set a fault off, and what computers can hear in it.
 
 animal:
   model: amur-catfish
@@ -14,6 +14,14 @@ animal:
   where: The passage on animals
 
 concepts:
+  - id: first-motion
+    title: Which way did it slip?
+    summary: At some stations the first P wave pushes, at others it pulls. This pattern narrows down how the fault lies and which way it slipped.
+    level: expert
+    needs: [p-and-s-waves, locating-an-earthquake, kinds-of-faults]
+    aliases: [focal-mechanism, beach-ball]
+    sources: []
+
   - id: fracture-energy
     title: Where the energy goes
     summary: The energy stored in the rock goes into breaking, into friction and into waves. How an earthquake shares it out is still argued about.
@@ -28,6 +36,7 @@ concepts:
     summary: Some parts of a plate border slip so slowly that no one feels it. How this is linked to great earthquakes is an open question.
     level: expert
     needs: [megathrust-cycle, measuring-plate-motion, sticky-and-slipping]
+    related: [pore-pressure]
     aliases: [slow-earthquake]
     sources: [ruiz-fast-slow-subduction-earthquakes, henrys-how-subduction-margin-processes]
 
@@ -38,6 +47,14 @@ concepts:
     needs: [slow-slip, locating-an-earthquake]
     aliases: [repeater]
     sources: [uchida-detection-repeating-earthquakes-their]
+
+  - id: induced-earthquakes
+    title: Earthquakes set off by people
+    summary: Where waste water is pumped deep into the ground, its pressure can make old faults slip. Most of these earthquakes are small, but not all.
+    level: expert
+    needs: [pore-pressure, earthquake-size]
+    aliases: [induced-seismicity]
+    sources: [wang-water-and-earthquakes, earle-physical-geology, johnson-introduction-geology]
 
   - id: aftershock-forecasting
     title: What comes after
@@ -61,6 +78,12 @@ concepts:
     sources: [mousavi-machine-learning-earthquake-seismology]
 
 lessons:
+  - id: push-or-pull-first
+    title: Push or pull first?
+    short: Push or pull first?
+    goal: Read the first wave at ten stations, and work out which way the fault slipped.
+    teaches: [first-motion]
+
   - id: where-does-the-energy-go
     title: Where does the energy go?
     short: Where does the energy go?
@@ -72,6 +95,12 @@ lessons:
     short: Slow, and again
     goal: Listen to a small patch on a creeping fault, and read its speed.
     teaches: [slow-slip, repeating-earthquakes]
+
+  - id: water-in-the-fault
+    title: Water in the fault
+    short: Water in the fault
+    goal: Let the pressure of the water in an old fault rise and fall, and see when the fault slips.
+    teaches: [induced-earthquakes]
 
   - id: the-catfish-test
     title: The catfish test

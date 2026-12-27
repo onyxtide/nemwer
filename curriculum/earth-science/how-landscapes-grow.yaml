@@ -2,7 +2,7 @@ format: unit/1
 id: how-landscapes-grow
 title: How landscapes grow
 question: Why is one valley shaped like a V and the next like a U?
-summary: How slopes, rivers, ice, wind and rare floods carve and build the land, each in its own style.
+summary: How slopes, rivers, ice and wind carve and build the land, each in its own style.
 
 animal:
   model: ichthyosaur
@@ -22,6 +22,15 @@ concepts:
     needs: [landslide]
     related: [physics/friction]
     sources: [earle-physical-geology]
+
+  - id: pore-pressure
+    title: When water pushes back
+    summary: Water in the gaps of rock and soil presses on the grains. When its pressure rises, friction drops, and slopes or faults slip more easily.
+    level: core
+    needs: [slope-stability, fault]
+    related: [physics/pressure]
+    aliases: [effective-stress]
+    sources: [earle-physical-geology, johnson-introduction-geology]
 
   - id: sediment-load
     title: What a river carries
@@ -71,14 +80,14 @@ concepts:
     level: core
     needs: [sediment-load, wind]
     aliases: [dune, saltation]
-    sources: [rygel-sedimentary-geology, vriend-dynamics-sand-dunes]
+    sources: [rygel-sedimentary-geology, vriend-dynamics-sand-dunes, earle-physical-geology]
 
 lessons:
   - id: before-it-slides
     title: Before it slides
     short: Before it slides
-    goal: Balance pull against strength, then add water.
-    teaches: [slope-stability]
+    goal: Balance pull against strength, then add water and let its pressure rise.
+    teaches: [slope-stability, pore-pressure]
 
   - id: the-shape-of-a-river
     title: The shape of a river
