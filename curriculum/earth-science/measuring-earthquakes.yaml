@@ -1,7 +1,7 @@
 format: unit/1
 id: measuring-earthquakes
 title: Measuring earthquakes
-question: How can an instrument on the other side of the world tell where the ground broke?
+question: How can instruments far away tell where the ground broke?
 summary: The waves an earthquake sends out, how they give away its place and its size, and what they show about the core.
 
 animal:
@@ -24,12 +24,20 @@ concepts:
     aliases: [body-waves]
     sources: [earle-physical-geology, webb-introduction-oceanography]
 
-  - id: locating-an-earthquake
-    title: Finding the place
-    summary: The longer the wait between P and S waves, the farther away the earthquake. Circles around several stations meet at the spot.
+  - id: surface-waves
+    title: Waves along the ground
+    summary: When waves from below reach the surface, part of their energy runs along it. These waves come last, are usually larger and do more damage.
     level: core
     needs: [p-and-s-waves]
-    aliases: [epicentre]
+    aliases: [rayleigh-wave, love-wave]
+    sources: [earle-physical-geology]
+
+  - id: locating-an-earthquake
+    title: Finding the place
+    summary: The longer the wait between P and S waves on a seismograph, the farther away the earthquake. Circles around three stations meet at the spot.
+    level: core
+    needs: [p-and-s-waves]
+    aliases: [epicentre, seismograph]
     sources: [earle-physical-geology]
 
   - id: elastic-rebound
@@ -43,7 +51,7 @@ concepts:
 
   - id: moment-magnitude
     title: The true size
-    summary: How large a patch of the fault broke and how far it slipped give the energy of an earthquake. This magnitude is built on that.
+    summary: The area of fault that broke, how far it slipped and how stiff the rock is give the size of an earthquake.
     level: core
     needs: [earthquake-size, elastic-rebound]
     related: [mathematics/logarithmic-scales]
@@ -79,8 +87,8 @@ lessons:
   - id: first-the-push-then-the-shake
     title: First the push, then the shake
     short: First push, then shake
-    goal: Tell two kinds of wave apart, and find an earthquake with three stations.
-    teaches: [p-and-s-waves, locating-an-earthquake]
+    goal: Tell the kinds of wave apart, and find an earthquake with three stations.
+    teaches: [p-and-s-waves, surface-waves, locating-an-earthquake]
 
   - id: what-breaks-and-how-far
     title: What breaks, and how far?
