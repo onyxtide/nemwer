@@ -46,6 +46,8 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | --- | --- | --- |
 | `layers-of-the-earth` | `earle-physical-geology` | Earle [9.1 Understanding Earth Through Seismology](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.01:_Understanding_Earth_Through_Seismology>) |
 |  | `webb-introduction-oceanography` | Webb [3.3 Determining the Structure of Earth](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/03:_The_Origin_and_Structure_of_Earth/3.03:_Determining_the_Structure_of_Earth>) |
+| `two-kinds-of-crust` | `webb-introduction-oceanography` | Webb [3.2 Structure of Earth](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/03:_The_Origin_and_Structure_of_Earth/3.02:_Structure_of_Earth>) |
+|  | `earle-physical-geology` | Earle [18.1 The Topography of the Sea Floor](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/18:_Geology_of_the_Oceans/18.01:_The_Topography_of_the_Sea_Floor>) |
 | `seismic-waves` | `earle-physical-geology` | Earle [9.1 Understanding Earth Through Seismology](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.01:_Understanding_Earth_Through_Seismology>) |
 |  | `webb-introduction-oceanography` | Webb [3.3 Determining the Structure of Earth](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/03:_The_Origin_and_Structure_of_Earth/3.03:_Determining_the_Structure_of_Earth>) |
 | `lithosphere-and-asthenosphere` | `earle-physical-geology` | Earle [1.5 Fundamentals of Plate Tectonics](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/01:_Introduction_to_Geology/1.05:_Fundamentals_of_Plate_Tectonics>), [9.2 The Temperature of Earths Interior](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.02:_The_Temperature_of_Earths_Interior>) |
@@ -255,6 +257,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `dating-rocks` | `earle-physical-geology` | Earle [8.4 Isotopic Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.04:_Isotopic_Dating_Methods>) |
 | `geological-time-scale` | `earle-physical-geology` | Earle [8.1 The Geological Time Scale](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.01:_The_Geological_Time_Scale>) |
 |  | `usgs-geologic-time` | Geologic Time relative |
+| `earth-history-in-a-year` | `earle-physical-geology` | Earle [1.6 Geological Time](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/01:_Introduction_to_Geology/1.06:_Geological_Time>) |
 
 ## `a-changing-climate`: How the climate is changing
 
@@ -556,6 +559,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `geothermal-energy` | `hamm-harnessing-heat-beneath-our` | Article |
 | `carbon-to-stone` | `snaebjornsdottir-turning-co2-into-stone` | Article |
 |  | `woodall-capturing-reusing-co2-converting` | Article |
+| `enhanced-weathering` | `clarkson-review-measurement-quantification-carbon` | Abstract only |
 
 ## `seeing-underground`: Seeing underground
 
@@ -563,6 +567,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | --- | --- | --- |
 | `reflection-seismology` | `oldenburg-geophysics-practicing-geoscientists` | GPG [basic principles](<https://gpg.geosci.xyz/content/seismic/basic_principles.html>) |
 | `gravity-anomaly` | `oldenburg-geophysics-practicing-geoscientists` | GPG [physical properties density](<https://gpg.geosci.xyz/content/physical_properties/physical_properties_density.html>) |
+| `geoid` | `nasa-earth-observatory` | NASA Earth Observatory [GRACE fact sheet](<https://earthobservatory.nasa.gov/features/GRACE/page3.php>), [seafloor features are revealed by the gravity field 87189](<https://science.nasa.gov/earth/earth-observatory/seafloor-features-are-revealed-by-the-gravity-field-87189/>) |
 | `resistivity-survey` | `oldenburg-geophysics-practicing-geoscientists` | GPG [DC surveys](<https://gpg.geosci.xyz/content/DC_resistivity/DC_surveys.html>) |
 | `ground-penetrating-radar` | `oldenburg-geophysics-practicing-geoscientists` | GPG [GPR fundamental principles](<https://gpg.geosci.xyz/content/GPR/GPR_fundamental_principles.html>) |
 | `seismic-tomography` | `earle-physical-geology` | Earle [9.1 Understanding Earth Through Seismology](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.01:_Understanding_Earth_Through_Seismology>) |
@@ -581,6 +586,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `earle-physical-geology` | Earle [9.1 Understanding Earth Through Seismology](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.01:_Understanding_Earth_Through_Seismology>) |
 | `water-in-the-mantle` | `ohtani-role-water-dynamics-slabs` | Abstract only |
 |  | `karato-deep-mantle-melting-global` | Abstract only |
+| `old-heart-of-a-continent` | `earle-physical-geology` | Earle [21.1 Geological History of Canada](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/21:_Geological_History_of_Western_Canada/21.01:_Geological_History_of_Canada>), [21.4 Western Canada during the Mesozoic](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/21:_Geological_History_of_Western_Canada/21.04:_Western_Canada_during_the_Mesozoic>), [7.4 Regional Metamorphism](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/07:_Metamorphism_and_Metamorphic_Rocks/7.04:_Regional_Metamorphism>) |
 | `remade-continents` | `long-evolution-modification-deformation-continental` | Abstract only |
 
 ## `earths-dynamo`: The Earth's dynamo
@@ -733,7 +739,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `sea-level-budget` | `siegert-why-should-we-worry` | Article |
 |  | `rodell-abrupt-decline-global-terrestrial` | Article |
 | `coastal-sea-level` | `woodworth-forcing-factors-affecting-sea` | Abstract only |
-| `ice-pulls-the-sea` | `nasa-earth-observatory` | NASA Earth Observatory [the known unknowns of sea level rise 148645](<https://science.nasa.gov/earth/earth-observatory/the-known-unknowns-of-sea-level-rise-148645/>), [seafloor features are revealed by the gravity field 87189](<https://science.nasa.gov/earth/earth-observatory/seafloor-features-are-revealed-by-the-gravity-field-87189/>), [GRACE fact sheet](<https://earthobservatory.nasa.gov/features/GRACE/page3.php>) |
+| `ice-pulls-the-sea` | `nasa-earth-observatory` | NASA Earth Observatory [the known unknowns of sea level rise 148645](<https://science.nasa.gov/earth/earth-observatory/the-known-unknowns-of-sea-level-rise-148645/>), [seafloor features are revealed by the gravity field 87189](<https://science.nasa.gov/earth/earth-observatory/seafloor-features-are-revealed-by-the-gravity-field-87189/>) |
 | `marine-transgression` | `hein-marine-transgression-modern-times` | Abstract only |
 | `coastal-groundwater` | `habel-hidden-threat-influence-sea` | Abstract only |
 | `living-coasts` | `temmerman-marshes-mangroves-storm-buffers` | Abstract only |
@@ -823,9 +829,14 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | --- | --- | --- |
 | `ordovician-cooling` | `bergmann-causes-consequences-ordovician-cooling` | Abstract only |
 | `siberian-traps` | `burgess-anatomy-lethality-siberian-traps` | Abstract only |
+| `ice-comes-to-antarctica` | `earle-physical-geology` | Earle [16.1 Glacial Periods in Earths History](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/16:_Glaciation/16.01:_Glacial_Periods_in_Earths_History>), [19.1 What Makes the Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/19:_Climate_Change/19.01:_What_Makes_the_Climate_Change>) |
 | `ocean-gateways` | `gallagher-cenozoic-history-indonesian-gateway` | Abstract only |
 | `messinian-crisis` | `roveri-desiccation-catastrophic-refilling-mediterranean` | Abstract only |
+|  | `webb-introduction-oceanography` | Webb [12.4 Hydrogenous Sediments](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/12:_Ocean_Sediments/12.04:_Hydrogenous_Sediments>) |
 | `mid-pleistocene-transition` | `herbert-mid-pleistocene-climate-transition` | Abstract only |
+| `climate-tipping-points` | `palazzo-corner-tipping-points` | Article |
+|  | `palazzo-corner-tipping-points` | Article |
+|  | `lenton-remotely-sensing-potential-climate` | Article |
 | `amoc-collapse` | `dijkstra-amoc-collapse-probability` | Abstract only |
 
 ## `extremes-in-a-warmer-world`: Extremes in a warmer world
@@ -838,9 +849,6 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `beaudin-how-marine-heatwaves-impact` | Article |
 | `heavier-downpours` | `allan-water-cycle-climate-change` | Abstract only |
 | `storms-in-the-mud` | `donnelly-reconstructing-tropical-cyclone-activity` | Abstract only |
-| `climate-tipping-points` | `palazzo-corner-tipping-points` | Article |
-|  | `palazzo-corner-tipping-points` | Article |
-|  | `lenton-remotely-sensing-potential-climate` | Article |
 | `abrupt-permafrost-thaw` | `webb-review-abrupt-permafrost-thaw` | Article |
 
 ## `life-and-rock`: Life and rock
@@ -854,4 +862,3 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `earle-physical-geology` | Earle [22.4 Earths First 2 Billion Years](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/22:_The_Origin_of_Earth_and_the_Solar_System/22.04:_Earths_First_2_Billion_Years>) |
 | `lomagundi-excursion` | `hodgskiss-deconstructing-lomagundi-jatuli-carbon` | Abstract only |
 | `life-on-the-edge` | `pruss-life-edge-cambrian-marine` | Abstract only |
-| `enhanced-weathering` | `clarkson-review-measurement-quantification-carbon` | Abstract only |

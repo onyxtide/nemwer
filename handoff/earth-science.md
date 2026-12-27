@@ -1,6 +1,6 @@
 # Handoff: Earth science
 
-State on 27 December 2026. **The map is complete and read by independent readers:** 57 units with 377 ideas, 232 lessons and 57 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
+State on 27 December 2026. **The map is complete and read by independent readers:** 57 units with 382 ideas, 233 lessons and 57 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
 
 ## The way through the map
 
