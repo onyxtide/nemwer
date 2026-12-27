@@ -57,15 +57,15 @@ answers:
   - Motor
   - Battery
   right: true
-- seal: 164c5b2bbe32
+- seal: 08d1b90f8e71
   by: ai
   'on': '2026-12-27'
-  note: In B, nothing says whether one or both motors failed. I ruled out the battery because the order still arrives.
+  note: Clear. I did not have to guess.
   step: what-has-failed
   answer:
   - - The computer hears "nothing ahead", but a chair stands there
   - - The news "chair ahead" comes in, but no order goes out
-  - - The order "roll forward" arrives, but the wheels stand still
+  - - The battery is full, the left wheel gets its order, but it stands still
     - Two wheels get the order to roll, and only one does
   - - Every light goes out, and nothing answers any more
   right: true
@@ -97,12 +97,13 @@ sources:
     carry the summary and both claims. The exact words are there.
   evidence: hard-to-define
   verdict: supported
-- seal: 4ad7f11b8322
+- seal: 591b999fb73e
   by: ai
   'on': '2026-12-27'
-  note: 'Same copies as for hard-to-define. The list and the sentence after it say all of it, and the exact words
-    are there. Remark: the source says what is necessary to be a robot. The line “isn''t called a robot” in the
-    step washing-machine speaks of what people say. “Can''t be a robot” would be closer.'
+  note: Read the chapter in the author's notebook on GitHub (krishauser/RoboticSystemsBook, WhatIsRobotics.ipynb),
+    and confirmed the quotes on the first link through a web connector. The list gives the three conditions as necessary,
+    and the next sentence says they are not sufficient. The exact words are there. "Uses a computer" is a simpler
+    form of "uses computational elements".
   evidence: three-conditions
   verdict: supported
 - seal: a932de262ca1
@@ -112,30 +113,31 @@ sources:
     and the computation. It says “likely”, and the lesson keeps that with “probably”. The exact words are there.
   evidence: washing-machine
   verdict: supported
-- seal: 628a1098180b
+- seal: bbfc44e24703
   by: ai
   'on': '2026-12-27'
-  note: Same copies as for hard-to-define. The first paragraph has the operator and “most people are in agreement”.
-    The paragraph after the two further criteria has the drone and the surgical robots. The exact words are there.
+  note: Read in the same notebook, and confirmed the quote on the first link through a web connector. The first
+    paragraph says the drone simply executes its operator's command, and that most people agree it can rightfully
+    be called a robot. The paragraph after the two criteria names the drone and surgical robots under surgeon control
+    as not autonomous. The exact words are there.
   evidence: steered-robots
   verdict: supported
-- seal: 2ceee2142d6c
+- seal: 3f207cb0c20f
   by: ai
   'on': '2026-12-27'
-  note: Read in a PDF of chapter 1 on scispace.com, because the Springer links gave an error. Place, summary and
-    exact words are right, on page 4. But the claim calls the autopilot “a computer on board”, and the paragraph
-    doesn't say that. It only says that the autopilot stabilizes the flight, as a subtask done automatically. The
-    lesson needs the computer for “so it passes our three questions”, so it should have a source, or the words should
-    go.
+  note: Springer answered with an error (503), so read the PDF of the published book at the Internet Archive (oapen-20.500.12657-27824).
+    The exact words are on page 4, in the first paragraph of Section 1.3, which runs on to page 5. The sentence
+    before speaks of "performing subtasks automatically", which carries "without help" and "its own work".
   evidence: autopilot
-  verdict: partly
-- seal: fa27dc045d89
+  verdict: supported
+- seal: 79bc51a0374a
   by: ai
   'on': '2026-12-27'
-  note: 'Read only in excerpts, through a web connector, from the chapter page on rd.springer.com. Bread, timer,
-    lever, too short, too long and the exact words are all in section 6.1.1. The page showed no page numbers, so
-    page 96 is not checked. Remark: the source says that the toaster doesn''t check the outcome. It doesn''t say
-    outright that it has no sensors, but the lesson''s own toaster has only a timer.'
+  note: 'Springer answered with an error (503), so read the PDF of the published book at the Internet Archive (oapen-20.500.12657-27824).
+    Section 6.1.1, page 96, has the exact words and all of the summary. Remarks: the source doesn''t mention frozen
+    bread, bread popping up, or whether a toaster computes. The first is a fair case of its rule, and the others
+    are everyday knowledge for a toaster with only a timer. It also doesn''t say that a toaster is no robot. That
+    step needs the three conditions, which the card "why-no-robot" doesn''t cite.'
   evidence: toaster-timer
   verdict: supported
 - seal: cbcea4507149
@@ -187,18 +189,21 @@ reading:
   'on': '2026-12-27'
   part: all-three-or-not
   verdict: ok
-- seal: e540c43ded7e
+- seal: 7220204f5f26
   by: ai
   'on': '2026-12-27'
-  note: '"Isn''t called a robot" in the first reply is about how people talk, and people do call some programs robots.
-    "Doesn''t count as a robot" would be safer.'
+  note: One line is wrong, and the replies to the other three each say why theirs holds. "Passing it proves nothing"
+    is a little strong. "Doesn't prove that something is a robot" would be exact. The hint about the cat is a strong
+    one, but it doesn't name the line.
   part: washing-machine
   verdict: ok
-- seal: 8227a6849a82
+- seal: 76844f9c1fba
   by: ai
   'on': '2026-12-27'
-  note: '"You need one that a person steers" is a very strong hint, because only one option has a person steering.
-    It still names a condition and not the answer.'
+  note: Only the drone fits, and the autopilot explains why it still passes the three signs. "You need one that
+    a person steers" comes close to the wording of the right option. "Which machine needs somebody all the time?"
+    sits oddly beside an autopilot that keeps the drone steady without help. "Which machine has somebody at the
+    controls?" would avoid that.
   part: where-is-the-line
   verdict: ok
 - seal: 9d89a66b4f0a
@@ -212,14 +217,15 @@ reading:
   'on': '2026-12-27'
   part: another-robot
   verdict: ok
-- seal: 6a3c92a176a1
+- seal: d96244f4dcfa
   by: ai
   'on': '2026-12-27'
-  note: '"The order arrives, but the wheels stand still" also fits the battery. A weak battery can still run the
-    computer when it is too weak for the motors. By the rule in the last reply, one shared cause is likelier than
-    two motors that fail together. "One part is to blame twice" doesn''t help, because then the battery is the one
-    that comes twice. The reply never says why it can''t be the battery. It would help to say in the item that the
-    battery is full, or to have only one motor in it.'
+  note: The last item, "Every light goes out, and nothing answers any more", also fits a dead computer. Only the
+    remark that one part is to blame twice rules that out. Somebody who picks the computer reads about several parts
+    failing at once, which isn't their idea, and then about "the one thing that all of them need", which describes
+    the computer too. In the picture of Pip, the wires of the battery even lead to the board first. The reply should
+    say why the computer doesn't fit, for example that a light fed straight from the battery would still be on.
+    Pip's lights are also not mentioned before. The other four items are clear.
   part: what-has-failed
   verdict: fix
 - seal: 4ae18b307772
@@ -235,11 +241,11 @@ reading:
   note: The sum is right, and each reply fits its wrong answer.
   part: how-long-does-it-last
   verdict: ok
-- seal: ab960673bae6
+- seal: e0a9eca3641e
   by: ai
   'on': '2026-12-27'
-  note: One outcome says that people argue about washing machines. The steps only say that the machine passes the
-    test and that few people call it a robot. The recap says "A toaster only follows its timer", but some toasters
-    do more. "Our toaster" or "a simple toaster", as on the card, would be exact.
+  note: The card washing-machine-puzzle leaves out what makes it a puzzle. With "Yet few people call it a robot"
+    in the question, the answer would follow from it, also weeks later. The recap says "power supply" where the
+    steps say "battery", which is easy to follow.
   part: lesson
   verdict: ok
