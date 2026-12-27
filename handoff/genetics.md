@@ -22,7 +22,7 @@ State on 24 December 2026. Branch `claude/project-thread-fopr9z`, [pull request 
 - **5 `style/long` warnings remain** (26–30 words, down from 11 noted in the earlier handoff: `from-association-to-cause.yaml:21`, `genes-that-cheat.yaml:59`, `inheritance-and-sex.yaml:21`, `inheritance-and-sex.yaml:49`, `memory-of-cells.yaml:50`), plus **54 `map/waiting` warnings** for links to concepts in maps not yet merged. Do **not** edit the map now: shortening summaries or applying the audit's plain-language refinements (Finding 6) would invalidate the approved review seals. Apply both when writing the lessons.
 - **Optional human spot-check** (audit Finding 11): `review.yaml` records `by: ai` without individual reader names. Reading 3 random units with `uv run nemwer sheet genetics map --everything` is recommended as a spot-check.
 - **No lesson is written.** For unit 1 there are the evidence, a plan for four lessons and the checkpoint, and the five pictures of the first lesson, all in [genetics/unit-1-plan.md](genetics/unit-1-plan.md). Neither plan nor pictures have been checked by anybody else. **Keep `handoff/genetics/`** — do not delete its files when merging PR #7.
-- Five new source records are in `sources/records/`: `lowe-transcriptomics-technologies` and `edge-genetic-privacy-genealogy-uploads` for the map, `abbott-mendel-plant-hybrids`, `yokoyama-tyrosinase-albino-mice` and `goel-abo-blood-group` for unit 1 (plus updates to `kyrou-gene-drive-doublesex` and `sutton-chromosome-group-brachystola` in `86a5149`).
+- **Papers come only from [our paper lists](../sources/papers/README.md)** since 27 December 2026. Three papers of the plan for unit 1 aren't in them, so their records are gone, and [the plan](genetics/unit-1-plan.md) says what to use instead. Three ideas of the map also need another source: `genetic-rescue`, `variant-effect-prediction` and `genetic-privacy` ([more about this](sources.md#papers-outside-the-lists)).
 
 ## Next steps, in order
 
@@ -50,13 +50,13 @@ Other maps link to these ids, so keep them: dna-carries-genes, double-helix, dna
 
 ## Notes for the lessons
 
-- Tell what changed since a story was written. The fox experiment is a lesson about its critics too (Lord and others, doi 10.1016/j.tree.2019.10.011). An odd number of chromosomes alone doesn't explain why mules are infertile. Short legs in dogs also come from a second extra copy, on chromosome 12 (doi 10.1073/pnas.1709082114).
+- Tell what changed since a story was written. The fox experiment is a lesson about its critics too (Lord and others, doi 10.1016/j.tree.2019.10.011). An odd number of chromosomes alone doesn't explain why mules are infertile. Short legs in dogs also come from a second extra copy, on chromosome 12 (doi 10.1073/pnas.1709082114). Neither of these two papers is in our lists, so a lesson needs a listed paper or a textbook for what they say.
 - Lessons never interpret anybody's test results, and give no medical advice. The paper on genetic privacy describes attacks on databases. Keep those methods out of the lesson.
 - Leave out sources whose record says that permission is needed.
 - Check these again when their lessons are written, because no source was opened for them yet: who forbids germline editing, how much of the genome matters, whether structural variants change more letters than single ones, how old the oldest readable DNA is.
 - Online Open Genetics 1.6 says that genome size grows with complexity. Kimball 10.4 and our map say that it hardly does.
 
-Open reviews (CC BY) found for the advanced units, not read yet. `python3 sources/build.py record <doi>` starts a record: 10.1146/annurev-genet-111523-102651, 10.1146/annurev-genet-111523-102603, 10.1146/annurev-genet-111523-102413, 10.1146/annurev-genet-111523-102124, 10.1146/annurev-genet-072920-013842, 10.1146/annurev-genom-120822-105708, 10.1146/annurev-genom-021623-081639, 10.1146/annurev-genom-120120-081921, 10.1146/annurev-genom-121222-120601, 10.1146/annurev-genom-111723-103557, 10.1146/annurev-genom-120121-101149, 10.1146/annurev-genom-111221-103208, 10.1146/annurev-genom-112921-123710, 10.1098/rsob.210074, 10.1098/rsob.180181, 10.1098/rsob.180267, 10.3389/fgene.2020.00424, 10.3389/fgene.2022.920390, 10.1093/genetics/iyab178, 10.1093/genetics/iyab134, 10.1093/genetics/iyad036, 10.3390/genes11111239, 10.7554/elife.83364.
+Open reviews (CC BY) from our paper lists for the advanced units, not read yet. `python3 sources/build.py record <doi>` starts a record: 10.1146/annurev-genet-111523-102651, 10.1146/annurev-genet-072920-013842, 10.1146/annurev-genom-120120-081921, 10.1146/annurev-genom-121222-120601, 10.1146/annurev-genom-111723-103557, 10.1146/annurev-genom-120121-101149, 10.1146/annurev-genom-111221-103208, 10.1146/annurev-genom-112921-123710, 10.3389/fgene.2020.00424, 10.3389/fgene.2022.920390, 10.1093/genetics/iyab178, 10.1093/genetics/iyab134, 10.1093/genetics/iyad036, 10.3390/genes11111239, 10.7554/elife.83364.
 
 ## Helpers
 

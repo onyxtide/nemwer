@@ -172,7 +172,7 @@ The work was done with Claude Code and some connectors. None of them is necessar
 | Other science skills (pathways, genetics, chemistry, protein structure, single cells) | Mario wanted them used where they fit, to look facts up in databases | The same databases are open to all: Reactome, UniProt, PDB, PubChem, Ensembl, ChEBI and others. Cite the database, not the tool |
 | Tavily, PubMed and bioRxiv connectors | Reading pages that refuse a plain download | `curl` opens LibreTexts, arXiv, Springer, Crossref, PubChem, Gutenberg and archive.org. Europe PMC and NCBI give full texts of open papers. If a site refuses, use another source and don't work around the refusal |
 | Meshy | 3D models from a picture. Mario offered it | The recipe in [design/3d/](design/3d/) makes the stone animals with free tools |
-| An OpenAlex key | Finding papers for the catalogue | It was only needed to build the catalogue, which is done. Mario has the key. It is written nowhere in this repository, and should stay that way |
+| An OpenAlex key | Finding papers for the catalogue | It was only needed to build the catalogue. Papers now come only from [our paper lists](sources/papers/README.md), so nobody needs it. Mario has the key. It is written nowhere in this repository, and should stay that way |
 | Many agents at once | One agent for each subject, and fresh ones as readers | One model can do it all in turn. A reader has to start without any memory of writing the text, so open a new conversation and give it only the sheet |
 | Shared notes between agents | Who teaches what, which animals are taken | They are in [handoff/](handoff/) now. Keep these pages up to date instead |
 
@@ -188,7 +188,8 @@ A long guide on building such a platform, which Mario pasted early on, shaped so
 - **The check "Maps, lessons and tools" is red until a reader has passed the map or lesson.** That is meant so. Never edit `review.yaml` by hand to make it green. On your computer, `uv run nemwer check` ends without an error even when reviews are missing. Add `--require reviewed` to see what GitHub sees.
 - **What was in `main` once can't be taken out again.** The checks refuse a lesson, unit or concept that disappears. Merge a lesson only when its three reviews are in.
 - **`nemwer online` fails when too few sources could be looked up.** Then a registry didn't answer. Run it again later. One finding in PR #9 is true: no registry knows the DOI `10.4404/hystrix-28.1-11504`.
-- **For 639 papers and books only the publisher's registration was checked, not the work itself** (`checked_how: publisher-deposit`). Of 114 that were compared, one had a stricter licence. Read the article's own licence before a lesson adapts it.
+- **For 554 papers and books only the publisher's registration was checked, not the work itself** (`checked_how: publisher-deposit`). Read the article's own licence before a lesson adapts it. [What is left to check](handoff/sources.md#the-licence-check-of-papers-and-books).
+- **Papers come only from [our paper lists](sources/papers/README.md)**, and the check of the catalogue refuses the record of any other paper. Most open pull requests bring some, so [look here](handoff/sources.md#in-the-open-pull-requests) before you merge one.
 - **`map/waiting` warnings** are links to maps that aren't merged yet. They turn into errors when that map is merged without the id.
 - **No two units of any subject may have the same animal.** The check only sees what is in the same checkout, so look in [handoff/animals.md](handoff/animals.md) first.
 - **The repository is public.** No keys, email addresses (other than the public contact email), private letters, or files with an unknown licence.

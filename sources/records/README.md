@@ -29,6 +29,7 @@ notes: "Use this second edition. The first (2021), which LibreTexts hosts, is CC
 - Keep the order of the fields as above, and write no comments.
 - Never change an `id` that is in `main`, because lessons point to it. It is normally the first author's surname and a short title.
 - An edition or volume with a different licence gets a record of its own.
+- A paper only gets a record if it is in the [paper lists](../papers/README.md). The few exceptions are in [`papers/outside.json`](../papers/README.md#papers-outside-the-lists). Books, courses and databases don't have to be listed.
 
 `python3 sources/build.py check` tells you what is missing or doesn't fit.
 
