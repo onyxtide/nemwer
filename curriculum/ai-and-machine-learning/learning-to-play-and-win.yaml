@@ -2,7 +2,7 @@ format: unit/1
 id: learning-to-play-and-win
 title: Learning to play and win
 question: How does a machine teach itself a game?
-summary: Networks in place of tables, more of what worked, games played out in the head, and rivals that learn too.
+summary: Networks in place of tables, more of what worked, games played out in the head, rivals that learn too, and worlds that you see only in part.
 
 animal:
   model: rough-skinned-newt
@@ -61,6 +61,14 @@ concepts:
     level: advanced
     needs: [self-play, mathematics/nash-equilibrium]
     sources: [simonini-deep-reinforcement-learning-class, orr-multi-agent-deep-reinforcement-learning]
+  - id: partly-seen-worlds
+    title: When you can't see it all
+    summary: An agent often sees only part of the state. So it keeps a belief about the rest, and sometimes acts just to find out more.
+    level: advanced
+    needs: [markov-decision-process, hidden-markov-model]
+    related: [recurrent-network]
+    aliases: [pomdp, belief-state]
+    sources: [poole-artificial-intelligence, sutton-reinforcement-learning]
 
 lessons:
   - id: scores-from-a-screen
@@ -88,6 +96,11 @@ lessons:
     short: When others learn too
     goal: What changes when you aren't the only one who learns.
     teaches: [multi-agent-learning]
+  - id: when-you-cant-see-it-all
+    title: When you can't see it all
+    short: When you can't see it all
+    goal: How to act well when a part of the world is hidden.
+    teaches: [partly-seen-worlds]
 
 checkpoint:
   id: learning-to-play-and-win-checkpoint

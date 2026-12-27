@@ -38,14 +38,14 @@ concepts:
     sources: [neuromatch-deep-learning, lippe-uva-deep-learning-tutorials]
   - id: vision-language-model
     title: Pictures meet words
-    summary: Very many pictures with their captions teach a network to bring both into one space. Then you can search for pictures with words.
+    summary: Pictures with captions teach a network to bring both into one space. Joined to a language model, it can answer questions about a picture.
     level: advanced
-    needs: [contrastive-learning, transformer]
+    needs: [contrastive-learning, large-language-model]
     aliases: [multimodal-model, clip]
-    sources: [wang-multi-modal-pre-trained-models, zhang-dive-into-deep-learning]
+    sources: [wang-multi-modal-pre-trained-models, zhang-dive-into-deep-learning, zhao-survey-large-language-models]
   - id: semi-supervised-learning
     title: A few labels go far
-    summary: Some examples have labels, and most have none. A model names those that it is surest of, adds them, and trains again.
+    summary: 'Few examples have labels. One way to use the rest: a model labels those that it is surest of, and trains again.'
     level: advanced
     needs: [kinds-of-learning, softmax]
     related: [k-means]
@@ -59,8 +59,8 @@ concepts:
     related: [exploration-and-exploitation]
     sources: [poole-artificial-intelligence, scikit-learn-user-guide]
   - id: few-shot-learning
-    title: A handful is enough
-    summary: A network practises with many small tasks until it has learned how to learn. For the next one, a handful of examples is enough.
+    title: A handful can be enough
+    summary: A network practises with many small tasks until it learns how to learn. For a similar task, a handful of examples can be enough.
     level: advanced
     needs: [transfer-learning, nearest-neighbours]
     related: [in-context-learning]
@@ -95,9 +95,9 @@ lessons:
     short: A few labels go far
     goal: How a machine gets by with few labels, and which ones it should ask for.
     teaches: [semi-supervised-learning, active-learning]
-  - id: a-handful-is-enough
-    title: A handful is enough
-    short: A handful is enough
+  - id: a-handful-can-be-enough
+    title: A handful can be enough
+    short: A handful can be enough
     goal: How a network can learn from very little, or from another network.
     teaches: [few-shot-learning, knowledge-distillation]
 

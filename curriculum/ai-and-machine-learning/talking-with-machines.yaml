@@ -2,14 +2,14 @@ format: unit/1
 id: talking-with-machines
 title: Talking with machines
 question: Does a chatbot know what it says?
-summary: How guessing the next word becomes a conversation, how to ask well, and when not to believe the answer.
+summary: How guessing the next word becomes a conversation, how to ask well, when not to believe the answer, and what understanding means.
 
 animal:
   model: bolas-spider
   name: Bolas spider
   story: >-
-    A bolas spider hunts with a single thread and a ball of sticky glue at its end. The glue holds
-    scents that attract moths. A message can be convincing and still not be what it seems.
+    A bolas spider hunts with a single thread and a ball of sticky glue at its end. It attracts
+    moths with scents. A message can be convincing and still not be what it seems.
   source: kuntner-tropical-spiders
   where: Paragraph on bolas spiders
 
@@ -30,7 +30,7 @@ concepts:
     sources: [huggingface-llm-course, zhao-survey-large-language-models]
   - id: prompt
     title: Asking well
-    summary: The text that you type is called a prompt. A model answers better when you say clearly what you want and show it an example.
+    summary: What you type is called a prompt. A model often answers better when you say clearly what you want and show it an example.
     level: foundations
     needs: [chatbot]
     related: [in-context-learning]
@@ -43,6 +43,14 @@ concepts:
     needs: [next-word-prediction]
     related: [retrieval-augmented-generation]
     sources: [anh-hoang-hallucinations-language-models, smith-language-models-in-science]
+  - id: does-it-understand
+    title: Does it understand?
+    summary: Some say that whoever acts intelligently is intelligent. Others warn that good answers don't prove understanding. Much depends on what you mean by the word.
+    level: foundations
+    needs: [next-word-prediction, imitation-game]
+    related: [shortcut-learning]
+    aliases: [machine-understanding]
+    sources: [poole-artificial-intelligence, pathak-clever-hans-shortcut-learning]
   - id: synthetic-media
     title: Made by a machine
     summary: Machines can make pictures, voices and videos that look and sound real. Tools that spot them often fail, so ask where something comes from.
@@ -68,6 +76,11 @@ lessons:
     short: Sure and wrong
     goal: Why a chatbot can be wrong in perfect sentences, and how to check.
     teaches: [hallucination]
+  - id: does-it-know
+    title: Does it know what it says?
+    short: Does it know?
+    goal: What speaks for a machine that understands, what speaks against it, and why people still argue.
+    teaches: [does-it-understand]
   - id: real-or-made
     title: Real or made?
     short: Real or made?
