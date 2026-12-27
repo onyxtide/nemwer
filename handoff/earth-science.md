@@ -1,6 +1,6 @@
 # Handoff: Earth science
 
-State on 27 December 2026. **The map is complete and read by independent readers:** 57 units with 371 ideas, 231 lessons and 57 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
+State on 27 December 2026. **The map is complete and read by independent readers:** 57 units with 376 ideas, 232 lessons and 57 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
 
 ## The way through the map
 
@@ -30,6 +30,7 @@ State on 27 December 2026. **The map is complete and read by independent readers
   - The rare eruptions that bring diamonds up, before the first lesson of `messages-from-the-deep-earth`.
 - **Mistakes that learners often make,** which the lessons should clear up: rock mostly melts because pressure falls or water is added, not because it gets hotter. The mantle is solid, and all of it flows. Groundwater doesn't run in underground rivers, except in caves. A monsoon is more than a giant sea breeze. The circles of three stations meet at the place above the break.
 - **Thin stories:** the links between animal and unit are loose in `earths-dynamo`, `energy-in-and-out`, `how-sensitive-is-the-climate`, `worlds-in-a-computer` and `life-and-rock`. The bluebird's source never says that bluebirds use the magnetic field. Coral disease (`winds-of-the-world`) was once blamed on African dust, and later work found that unlikely.
+- **The catfish test** (`the-physics-of-fault-slip`): the review behind the story says that the ground shook on 85 of 100 days. The table of 1932 doesn't fit that ([Hatai and Abe](https://doi.org/10.2183/pjab1912.8.375), page 376). By that table, an earthquake came on 91 of the 107 days with a warning and on 22 of the 80 days without one. So the story leaves the number out. Look at the table before you build the lesson.
 - **Numbers that get old:** the energy imbalance, the ice sheets, sea level, carbon dioxide, plate borders near New Zealand. Look for the newest before each lesson.
 
 ## What it teaches, and what it leaves to others
