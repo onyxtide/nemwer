@@ -1,0 +1,103 @@
+format: unit/1
+id: sharing-the-air
+title: Sharing the air
+question: How can a thousand phones talk at once without shouting over each other?
+summary: How far radio waves reach, taking turns on them, staying connected on the move, and new ways to reach everybody.
+
+animal:
+  model: yellow-marmelada-bee
+  name: Yellow marmelada bee
+  story: >-
+    Bees of different species keep different hours. Mandaçaias are busiest in the morning, while
+    yellow marmeladas are busy all day and like it warm. Devices on one radio channel need to find
+    their times too.
+  source: justino-how-do-social-bees
+  where: Figure 3, and the text around it
+
+concepts:
+  - id: radio-range
+    title: How far a signal reaches
+    summary: A radio signal gets weaker with distance, and walls and other obstacles weaken it more. Far enough apart, two senders can use the same frequency.
+    level: advanced
+    needs: [packet-switching]
+    related: [physics/electromagnetic-wave]
+    sources: [cybok, kuphaldt-modular-electronics-learning-project, alouini-revolutionizing-wireless-networks-intelligent]
+  - id: medium-access
+    title: Who may speak now?
+    summary: Signals on the same frequency usually disturb each other. A phone mast shares out the turns. In Wi-Fi, devices listen first and wait at random.
+    level: advanced
+    needs: [radio-range, network-protocol, mathematics/probability]
+    related: [race-conditions]
+    aliases: [csma, frequency-division-multiplexing]
+    sources: [bonaventure-computer-networking, kuphaldt-modular-electronics-learning-project, brown-architecture-open-source-applications]
+  - id: wireless-networks
+    title: The neighbour you can't hear
+    summary: Two devices may both reach the router without hearing each other, and talk at once. To avoid this, they can ask for permission first.
+    level: advanced
+    needs: [medium-access]
+    aliases: [wi-fi, hidden-station]
+    sources: [bonaventure-computer-networking, cybok]
+  - id: mobile-networks
+    title: Phones on the move
+    summary: Each phone mast serves the area around it, often split into cells. When you move on, one cell hands you over to the next.
+    level: advanced
+    needs: [radio-range, medium-access]
+    aliases: [cellular-network, handover, 5g]
+    sources: [brown-architecture-open-source-applications, cybok, bonaventure-computer-networking]
+  - id: mobile-authentication
+    title: Phone and network check each other
+    summary: A secret key in the SIM card shows the network whose contract it is. Since 3G, the network has to prove itself too.
+    level: advanced
+    needs: [mobile-networks, symmetric-encryption]
+    aliases: [sim-card]
+    sources: [cybok]
+  - id: internet-from-the-sky
+    title: Internet from the sky
+    summary: Satellites already reach places without masts. Aircraft and airships about 20 km up, much nearer, are being tried as well, also for use after disasters.
+    level: advanced
+    needs: [mobile-networks]
+    aliases: [high-altitude-platforms]
+    sources: [alouini-flying-high-bring-internet]
+  - id: intelligent-surfaces
+    title: Walls that guide radio waves
+    summary: A surface of tiny tuned elements can turn a radio wave to where it is needed, like a mirror that adjusts itself.
+    level: expert
+    needs: [radio-range]
+    related: [physics/reflection]
+    aliases: [reconfigurable-intelligent-surfaces]
+    sources: [alouini-revolutionizing-wireless-networks-intelligent]
+  - id: sensing-and-communication
+    title: One signal, two jobs
+    summary: The same radio signal can carry a message and also sense what is around, a bit like radar. That can save devices and energy.
+    level: expert
+    needs: [radio-range]
+    aliases: [isac]
+    sources: [alouini-tackling-too-many-devices]
+
+lessons:
+  - id: how-far-does-it-reach
+    title: How far does it reach?
+    short: How far does it reach?
+    goal: Find the spot where a signal gets through, and see why one mast isn't enough.
+    teaches: [radio-range]
+  - id: dont-talk-at-once
+    title: Don't talk at once
+    short: Don't talk at once
+    goal: Share one frequency, with a chairperson and without one.
+    teaches: [medium-access, wireless-networks]
+  - id: from-cell-to-cell
+    title: From cell to cell
+    short: From cell to cell
+    goal: See how a phone travels from cell to cell and proves who it is.
+    teaches: [mobile-networks, mobile-authentication]
+  - id: beyond-the-mast
+    title: Beyond the mast
+    short: Beyond the mast
+    goal: Judge three new ideas for radio, and what each of them could be good for.
+    teaches: [internet-from-the-sky, intelligent-surfaces, sensing-and-communication]
+
+checkpoint:
+  id: sharing-the-air-checkpoint
+  title: A village without a signal
+  short: Checkpoint
+  goal: Plan a network for hills, houses and little money.

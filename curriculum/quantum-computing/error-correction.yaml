@@ -21,46 +21,46 @@ concepts:
     level: advanced
     needs: [entangling-qubits, common-noise]
     aliases: [bit-flip-code]
-    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+    sources: [watrous-understanding-quantum-information-computation]
   - id: error-syndrome
     title: Error syndromes
     summary: Spare qubits compare the others and report where an error sits. They say nothing about the stored state, so it survives.
     level: advanced
     needs: [repetition-code, partial-measurement]
-    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+    sources: [watrous-understanding-quantum-information-computation]
   - id: shor-code
     title: Shor's nine-qubit code
     summary: Nine qubits protect one against any error on a single qubit, by guarding against bit flips and phase flips at once.
     level: advanced
     needs: [error-syndrome, pauli-gates]
-    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+    sources: [watrous-understanding-quantum-information-computation]
   - id: error-discretisation
     title: Every error becomes a flip
     summary: Small, gradual errors turn into no error or a full flip when the syndrome is measured. So a few repairs are enough.
     level: advanced
     needs: [shor-code]
-    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+    sources: [watrous-understanding-quantum-information-computation]
   - id: correctable-errors
     title: Which errors a code can correct
     summary: "The Knill–Laflamme condition says when a code can undo a set of errors: they must neither blur codewords together nor reveal the stored state."
     level: advanced
     needs: [error-discretisation, quantum-channels]
     aliases: [knill-laflamme-condition]
-    sources: [spencer-quantum-error-correction, girvin-quantum-error-correction]
+    sources: [albert-error-correction-zoo]
   - id: stabiliser-codes
     title: Stabiliser codes
     summary: A code is described by a list of checks that all give the answer yes. Errors show up as checks that change.
     level: advanced
     needs: [error-syndrome, pauli-gates, quantum-mechanics/commutator]
     aliases: [stabilizer-codes]
-    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+    sources: [watrous-understanding-quantum-information-computation]
   - id: code-distance
     title: Code distance
     summary: The smallest number of single errors that can change the stored state unseen. A larger distance means more errors can be corrected.
     level: advanced
     needs: [stabiliser-codes]
     related: [mathematics/error-correcting-codes]
-    sources: [watrous-understanding-quantum-information-computation, girvin-quantum-error-correction]
+    sources: [watrous-understanding-quantum-information-computation]
   - id: css-codes
     title: CSS codes
     summary: "Quantum codes built from two ordinary ones: one finds bit flips, and the other finds phase flips."

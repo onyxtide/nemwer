@@ -1,0 +1,86 @@
+format: unit/1
+id: more-data-than-memory
+title: More data than memory
+question: How do you count a billion visitors with a few kilobytes?
+summary: Algorithms that see each item only once, keep almost nothing, and still give useful answers.
+
+animal:
+  model: siphonophore
+  name: Siphonophore
+  story: >-
+    Scientists count deep-sea fish by their echoes. Siphonophores have air-filled organs too and
+    sound much the same, so they can be mistaken for fish. Counting by a quick sign saves work, but
+    isn't exact.
+  source: wieczorek-how-do-scientists-use
+  where: The text beside Figure 3
+
+concepts:
+  - id: streaming-algorithms
+    title: One look at each item
+    summary: Data flows past and can't be stored. The algorithm keeps a small summary, updates it for each item, and answers from it.
+    level: advanced
+    needs: [space-usage, randomised-algorithms]
+    aliases: [data-streams]
+    sources: [prezza-algorithms-massive-data, aspnes-randomized-algorithms]
+  - id: bloom-filter
+    title: A set that may be wrong
+    summary: Several hash functions set bits in one short row. If any bit is missing, the item was never there. If none is, it probably was.
+    level: advanced
+    needs: [hash-tables, las-vegas-and-monte-carlo]
+    sources: [prezza-algorithms-massive-data, aspnes-randomized-algorithms]
+  - id: distinct-counting
+    title: How many different ones?
+    summary: Hash each visitor, and remember the longest row of zeros at the start. A long one probably means many visitors. Averaging many such counts helps.
+    level: advanced
+    needs: [streaming-algorithms, hash-functions, mathematics/logarithms]
+    aliases: [flajolet-martin]
+    sources: [prezza-algorithms-massive-data]
+  - id: frequency-sketches
+    title: How often did it come?
+    summary: Count in several small tables with different hash functions, and take the smallest number. It may be a little too high, but never too low.
+    level: advanced
+    needs: [streaming-algorithms, hash-collisions]
+    aliases: [count-min-sketch]
+    sources: [aspnes-randomized-algorithms, prezza-algorithms-massive-data]
+  - id: reservoir-sampling
+    title: A fair sample from a stream
+    summary: Keep ten items. Each new one may replace one of them, with a chance that shrinks over time. In the end, all chances were equal.
+    level: advanced
+    needs: [streaming-algorithms, mathematics/sampling]
+    sources: [prezza-algorithms-massive-data]
+  - id: locality-sensitive-hashing
+    title: Hashing things that look alike
+    summary: Here, similar items should collide. So you find near copies among millions of texts without comparing each with every other.
+    level: advanced
+    needs: [hash-functions, random-fingerprints]
+    related: [mathematics/vectors]
+    aliases: [minhash, jaccard-similarity]
+    sources: [prezza-algorithms-massive-data]
+
+lessons:
+  - id: seen-only-once
+    title: Seen only once
+    short: Seen only once
+    goal: Take a fair sample from something that never ends.
+    teaches: [streaming-algorithms, reservoir-sampling]
+  - id: probably-in-the-set
+    title: Probably in the set
+    short: Probably in the set
+    goal: Say no with certainty, and yes with a small doubt.
+    teaches: [bloom-filter]
+  - id: counting-by-zeros
+    title: Counting by zeros
+    short: Counting by zeros
+    goal: Count millions in the space of a short note.
+    teaches: [distinct-counting, frequency-sketches]
+  - id: nearly-the-same
+    title: Nearly the same
+    short: Nearly the same
+    goal: Find copies that have been changed a little.
+    teaches: [locality-sensitive-hashing]
+
+checkpoint:
+  id: more-data-than-memory-checkpoint
+  title: A busy day at the station
+  short: Checkpoint
+  goal: Answer questions about a crowd that you couldn't write down.

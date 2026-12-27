@@ -1,0 +1,107 @@
+format: unit/1
+id: trees-in-order
+title: Trees that keep order
+question: How can a million items be sorted at every moment?
+summary: Search trees keep data in order while it changes, and heaps keep the most urgent item on top. What both do for sorting, and how fast sorting can be.
+
+animal:
+  model: spotted-hyena
+  name: Spotted hyena
+  story: >-
+    A clan of spotted hyenas has a clear order. A female leads it, and her cubs get a high rank
+    because of her. In a tree, a node's place also depends on its parent.
+  source: ilany-what-can-animals-teach
+  where: Social inheritance and spotted hyenas
+
+concepts:
+  - id: binary-trees
+    title: Binary trees
+    summary: A tree starts at a root, and every node has at most two children. With twenty levels it has room for about a million nodes.
+    level: core
+    needs: [recursion, linked-lists]
+    related: [mathematics/trees]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: tree-traversal
+    title: Walking through a tree
+    summary: Visit the left part, the node and the right part, in one order or another. The order decides what the walk is good for.
+    level: core
+    needs: [binary-trees]
+    related: [depth-first-search]
+    aliases: [in-order, pre-order]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: binary-search-trees
+    title: Search trees
+    summary: Smaller keys go left, larger keys go right. Each step down leaves out a whole branch.
+    level: core
+    needs: [binary-trees, binary-search]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: balanced-trees
+    title: Trees that stay in balance
+    summary: Sorted input can turn a search tree into a long chain. Balanced trees rearrange a few nodes at each change and so stay shallow.
+    level: core
+    needs: [binary-search-trees, growth-rates]
+    related: [b-trees]
+    aliases: [red-black-tree, avl-tree]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: heaps
+    title: Heaps
+    summary: In a heap, no child comes before its parent, so the most urgent item is on top. That makes it a good priority queue.
+    level: core
+    needs: [binary-trees, arrays]
+    related: [dijkstras-algorithm]
+    aliases: [priority-queue]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: heapsort
+    title: Heapsort
+    summary: Build a heap, then take away the top item again and again. The list is sorted with almost no extra memory.
+    level: core
+    needs: [heaps, merge-sort]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: sorting-limit
+    title: The speed limit of sorting
+    summary: Each comparison has two outcomes, so sorting is a path down a tree. With a leaf for every order, the tree must be deep.
+    level: core
+    needs: [merge-sort, binary-trees, growth-rates]
+    aliases: [decision-tree-bound]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: counting-sort
+    title: Sorting without comparing
+    summary: Small whole numbers can be sorted without comparing them. Count how often each one occurs, and read off where it belongs.
+    level: core
+    needs: [sorting-limit, arrays]
+    related: [hash-tables]
+    aliases: [radix-sort]
+    sources: [morin-open-data-structures]
+
+lessons:
+  - id: a-tree-upside-down
+    title: A tree upside down
+    short: A tree upside down
+    goal: Find your way through data that branches.
+    teaches: [binary-trees, tree-traversal]
+  - id: left-or-right
+    title: Left or right
+    short: Left or right
+    goal: Find, add and remove keys by deciding left or right.
+    teaches: [binary-search-trees]
+  - id: keep-your-balance
+    title: Keep your balance
+    short: Keep your balance
+    goal: Stop a tree from turning into a chain.
+    teaches: [balanced-trees]
+  - id: the-most-urgent-first
+    title: The most urgent first
+    short: The most urgent first
+    goal: Always know what is next, and sort with it.
+    teaches: [heaps, heapsort]
+  - id: the-speed-limit-of-sorting
+    title: The speed limit of sorting
+    short: The speed limit of sorting
+    goal: Prove that no comparing method beats merge sort by much, then get round the limit.
+    teaches: [sorting-limit, counting-sort]
+
+checkpoint:
+  id: trees-in-order-checkpoint
+  title: Order in the tree
+  short: Checkpoint
+  goal: Repair trees that broke their own rule.
