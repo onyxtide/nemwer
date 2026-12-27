@@ -17,7 +17,8 @@ The map climbs from what a germ is to questions that specialists still argue abo
 - `a-crowd-you-cannot-see`, `viruses-and-fungi`, `what-makes-silkworms-ill` and `life-too-small-to-see-checkpoint`. They follow the pattern of `first-look` in quantum mechanics.
 - The silkworm goes through all four. In the checkpoint it runs a detective agency, and each step is a case.
 - Two 3D models belong to them and can be used again: `virus-cut-open`, and `microbe-lineup` with four microbes true to scale.
-- They rest on Kaiser's and Kimball's textbooks, one chapter of Parks, one review about Pasteur and eight articles for young readers.
+- They rest on Kaiser's and Kimball's textbooks, two chapters of Parks, one of Bazan, one review about Pasteur and seven articles for young readers.
+- The review about Pasteur (`cavaillon-louis-pasteur-between-myth`) has a few numbers that other accounts contradict: the percentages for the hospital in Vienna, and the silk harvest after 1865. It also tells only a part of how Pasteur helped the silkworms. The lessons leave these out. Compare its numbers with a second source before you use them.
 
 ## Which sources it uses
 
