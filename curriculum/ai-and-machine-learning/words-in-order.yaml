@@ -1,8 +1,8 @@
 format: unit/1
 id: words-in-order
-title: Words in order
-question: How does a machine follow a sentence?
-summary: Words as places in space, networks that remember, sentences that cross from one language to another, and speech that becomes text.
+title: Words and numbers in order
+question: How does a machine follow a sentence, or a curve?
+summary: Forecasts from the last values, words as places in space, networks that remember, sentences that cross from one language to another, and speech that becomes text.
 
 animal:
   model: carolina-wren
@@ -15,6 +15,14 @@ animal:
   where: Figure 1a and its caption
 
 concepts:
+  - id: forecasting
+    title: What comes next?
+    summary: Recent values help to guess the next. The further ahead a model looks, the more its errors usually grow. Test it on later data.
+    level: core
+    needs: [loss-function, test-data]
+    related: [recurrent-network, mathematics/chaos]
+    aliases: [time-series, autoregression]
+    sources: [zhang-dive-into-deep-learning, scikit-learn-user-guide]
   - id: word-embeddings
     title: Words as places
     summary: Each word becomes a point in a space with many directions. Words that are used in a similar way end up close together.
@@ -53,6 +61,11 @@ concepts:
     sources: [sharrab-speech-recognition]
 
 lessons:
+  - id: what-comes-next
+    title: What comes next?
+    short: What comes next?
+    goal: How the last hours help to forecast the next, and why it gets harder further ahead.
+    teaches: [forecasting]
   - id: words-as-places
     title: Words as places
     short: Words as places
