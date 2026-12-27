@@ -191,6 +191,11 @@ def check_record(name, record, subjects):
         yield "say in licence_note what the terms allow"
 
 
+def same_licence(listed, recorded):
+    """The lists don't always know the version of a licence. Then the record can add it."""
+    return recorded == listed or listed == "CC-BY" and re.fullmatch(r"CC-BY-\d\.\d(-[A-Z]+)?", recorded) is not None
+
+
 def check_lists(records, papers, outside):
     """Papers come only from the lists. Yields one message per record that breaks this rule."""
     listed = by_doi(papers)
@@ -201,7 +206,7 @@ def check_lists(records, papers, outside):
         row = listed.get(record.get("doi", "").lower())
         if row and name in exceptions:
             yield f"papers/outside.json: \"{name}\" is in the paper lists, so take it out of this file"
-        elif row and row["licence"] != record["licence"]:
+        elif row and not same_licence(row["licence"], record["licence"]):
             yield f"records/{name}.yaml: the licence is {record['licence']}, but the paper lists say {row['licence']}"
         elif not row and name not in exceptions and is_paper(record):
             yield (f"records/{name}.yaml: this paper isn't in the paper lists, and papers come only from them. "

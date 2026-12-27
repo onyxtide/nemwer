@@ -23,7 +23,7 @@ One list per subject: 8,773 different papers in all. A paper that fits several s
 | --- | --- |
 | `title`, `first_author`, `year`, `journal`, `doi` | The paper. Put `https://doi.org/` in front of the DOI to open it |
 | `pmc` | Its number in PubMed Central, if there is a free copy. Put `https://pmc.ncbi.nlm.nih.gov/articles/` in front of it |
-| `licence` | Always one that fits CC BY-SA lessons |
+| `licence` | Always one that fits CC BY-SA lessons. 318 papers have `CC-BY` without a version. Take the version from the article itself when you write its record |
 | `licence_check` | Where the licence was confirmed: in the `publisher deposit` (what the publisher registered with Crossref), the `full text at PMC` (the article's own licence line, in PubMed Central's copy), the `journal policy` (the journal's own page or its entry in the Directory of Open Access Journals), the `arXiv record` or the `article page`. `and PMC` means that the entry in PubMed Central names the same kind of licence |
 | `notice` | `correction` if one had been published. Read it together with the paper |
 | `audit` | What to watch out for, see [below](#what-the-audit-says). Empty for most papers |

@@ -156,6 +156,19 @@ def test_a_record_and_the_lists_name_the_same_licence(catalogue):
         in catalogue.problems()
 
 
+@pytest.mark.parametrize("listed, recorded, fits", [
+    ("CC-BY", "CC-BY-4.0", True),  # the article names the version, and the lists don't always know it
+    ("CC-BY", "CC-BY-SA-4.0", False),
+    ("CC-BY-4.0", "CC-BY", False),
+    ("CC-BY-4.0", "CC-BY-3.0", False),
+])
+def test_a_record_can_add_the_version_of_a_licence(catalogue, listed, recorded, fits):
+    catalogue.rows["biology"][0]["licence"] = listed
+    catalogue.records[1]["licence"] = recorded
+    problem = f"the licence is {recorded}, but the paper lists say {listed}"
+    assert (problem in catalogue.problems()) is not fits
+
+
 def test_nothing_new_starts_from_an_exception(catalogue):
     catalogue.records.append(dict(OTHER))
     catalogue.outside["still_used"] = ["beak-old-study"]
