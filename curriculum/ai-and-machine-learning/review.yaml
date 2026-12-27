@@ -35,17 +35,14 @@ units:
     a grey picture has only one number for each square.'
   part: numbers-all-the-way
   verdict: ok
-- seal: ea513c76e573
+- seal: 3c28bd9ccd92
   by: ai
   'on': '2026-12-27'
-  note: 'Story: the source does say that the scents are inside the sticky ball. A specialist review disagrees: the
-    exact origin is unknown, but the scents seem to come from the spider and not from the ball (Yeargan 1994, Biology
-    of Bolas Spiders, Annual Review of Entomology 39, page 94). "The spider gives off scents that attract moths"
-    would be safe. Prompt: "answers better when you ... show it an example" needs "often". Examples can also mislead
-    a model, and their choice and order matter a lot (Zhao et al. 2021, arXiv 2102.09690). Idea: the question asks
-    whether a chatbot knows what it says, but no concept takes up the dispute about understanding.'
+  note: 'Summaries, levels, needs and order are fine. Story read on the page of Frontiers for Young Minds: the paragraph
+    on bolas spiders has the single thread, the ball of glue and the scents (pheromones) that attract moths toward
+    the trap. The last sentence is the author''s own, but it fits.'
   part: talking-with-machines
-  verdict: fix
+  verdict: ok
 - seal: ae8803847e8b
   by: ai
   'on': '2026-12-27'
@@ -79,28 +76,24 @@ units:
     most. The link to the unit is loose, as this is a rule of nature and not one that a machine applies.'
   part: knowledge-and-rules
   verdict: ok
-- seal: 318b81d89676
+- seal: 367159b43ab9
   by: ai
   'on': '2026-12-27'
-  note: 'Goal of "A net of clues": one clue does not change what you believe about everything else. That some parts
-    stay independent, given others, is the point of such a net (Murphy, A Brief Introduction to Graphical Models).
-    Write "about other things". Naive Bayes: it treats the words as independent within each class, not in general,
-    and it often works, not always. Its chances are poor even when its sorting is good (scikit-learn User Guide,
-    1.9). Story checked in the text about Figures 4 to 6: wind from flight paths, currents from drifting. It fits
-    well.'
+  note: 'Story read on the Frontiers page, Figures 4 to 6: loggers on the back, winds from the flight path, currents
+    from drifting. The text calls winds "under-sampled" and says that measurements of currents have gaps in space
+    and time, so "seldom measured" is fair. Small remarks: the arrows of a Bayesian network needn''t be causes,
+    so the lesson should say so, because the title and the unit''s summary speak of causes. Finding out more first
+    (the value of information) is nearly an idea of its own.'
   part: reasoning-in-doubt
-  verdict: fix
-- seal: 0e75d54713eb
+  verdict: ok
+- seal: 8d5e32e2b7ed
   by: ai
   'on': '2026-12-27'
-  note: 'Data leakage: "If anything from the test slips into training, the result looks wonderful and fails" is
-    too strong. The effect can be small, and scaling too early can even make a result look worse (Moscovich and
-    Rosset 2021, arXiv 1901.08974). "Often looks better than it is" would do. Also missing: a feature that will
-    not be known when the model is used, which is a main kind of leak (Kapoor and Narayanan 2022, arXiv 2207.07048,
-    type L2). Story checked in the sections on satellite relay and on the CTD loggers; crabeater seals are named
-    there.'
+  note: 'Summaries and order are fine, and "for many models" rightly leaves out trees. Story read on the Frontiers
+    page: tags store far more than they can send, the rest can be downloaded if the instrument is recovered, and
+    crabeater seals are named among the polar seals.'
   part: preparing-data
-  verdict: fix
+  verdict: ok
 - seal: 3a131b808c46
   by: ai
   'on': '2026-12-27'
@@ -140,17 +133,16 @@ units:
     the control group did not. The summaries hold, also the limits given for universal approximation.'
   part: a-network-learns
   verdict: ok
-- seal: 12ec82f620a5
+- seal: fb8d1ff908f5
   by: ai
   'on': '2026-12-27'
-  note: 'Early stopping: "When it starts to rise again ... so stop" needs a "usually" and some patience. The error
-    on held back data goes up and down, so the standard recipe waits for several bad checks and keeps the best weights
-    (Goodfellow et al., Deep Learning, algorithm 7.1). It can also fall a second time during training (Nakkiran
-    et al. 2019, arXiv 1912.02292), as the unit "Why does it work?" seems to teach. The other summaries hold. Highway
-    networks trained about a hundred layers with gated shortcuts shortly before (arXiv 1507.06228). Story checked
-    in the text on Figure 2: daily layers, and chemical traces of places.'
+  note: 'Story read on the page of Frontiers for Young Minds, Figure 2 and text: a new layer every day, bands like
+    those of a tree, and chemistry that tells where the fish was. The source says this of bony fish in general and
+    shows a striped bass. The link to the unit is only the word "layer". Small remarks: some normalisation layers
+    only rescale and don''t centre. Early stopping should name validation data, so that nobody watches the test
+    data, and could need the concept on settings that aren''t learned.'
   part: training-deep
-  verdict: fix
+  verdict: ok
 - seal: 23787560dc9f
   by: ai
   'on': '2026-12-27'
@@ -190,16 +182,16 @@ units:
     means, but it is no proof of how the network decided. The lesson should say so.'
   part: paying-attention
   verdict: ok
-- seal: 259e330c9d18
+- seal: 39977d3f69da
   by: ai
   'on': '2026-12-27'
-  note: 'Large language models: "a large transformer" needs a "usually". There are others, such as Mamba and RWKV,
-    and the unit before this one teaches that rival. The survey named below also calls the transformer only the
-    mainstream (section on emergent architectures). The other summaries hold. Raising the temperature gives rare
-    pieces more of a chance, and lowering it does the opposite. Story checked in the preprint, arXiv 2303.18223v19,
-    LLaMA model family: Vicuna was trained further on conversations that users had shared.'
+  note: 'Story read in the preprint (arXiv 2303.18223v19), section on the LLaMA family: Vicuna is a LLaMA variant
+    trained on conversations that users shared. Small remarks: temperature helps unlikely pieces only as it goes
+    up, and a low one holds them back, so "the higher, the more" would be clearer. Learning from preferences also
+    works without a second model (Direct Preference Optimization, arXiv 2305.18290), so "often a second model" would
+    be safer. Unequal numbers of pieces between languages checked in arXiv 2305.15425.'
   part: growing-a-language-model
-  verdict: fix
+  verdict: ok
 - seal: d7aedf844f1b
   by: ai
   'on': '2026-12-27'
@@ -208,34 +200,38 @@ units:
     steps: they help large models on tasks with several steps, and not small ones. The other summaries hold.'
   part: from-words-to-deeds
   verdict: ok
-- seal: bd45b0a7f2f5
+- seal: d254bcd5ed7f
   by: ai
   'on': '2026-12-27'
-  note: 'Few-shot learning: "a handful of examples is enough" promises too much. It works best when the new task
-    resembles the practised ones, and plain fine-tuning often does as well when it doesn''t (Chen et al. 2019, arXiv
-    1904.04232). Write "can be enough". Semi-supervised learning: the summary describes only self-training, which
-    is one way of several (scikit-learn User Guide, 1.14), so begin with "One way". Models that see and read: today
-    the name also covers models that answer questions about a picture, and no concept here does. Story checked at
-    Europe PMC (PMC8828720), Box 1: over 50 species, sea dragons to zebras, single animals recognised.'
+  note: 'Story read at Europe PMC (PMC8828720), Box 1: Wildbooks for over 50 species, from sea dragons to zebras,
+    that identify single animals. The section on re-identification says that the aim is to learn features that carry
+    identity. Small remarks: not every autoencoder has a narrow middle. Sparse ones can be wider than their input,
+    and they are used to take networks apart, so "in the simplest kind" would help. The concept on pictures and
+    words holds a shared space and answering questions, which is a lot for one.'
   part: learning-without-teachers
-  verdict: fix
-- seal: e154d845d18a
+  verdict: ok
+- seal: 2ea7717e1f4c
   by: ai
   'on': '2026-12-27'
-  note: 'Story checked at Europe PMC (PMC11637465), Discussion: eyespots of Caligo martia worked as well as true
-    owl eyes. The review itself leans to the other view, and the story says that this is disputed. The summaries
-    hold. Normalising flow: "The steps can be undone" reads better, and what each picture gets is a density, not
-    a chance. Idea: flow matching could join the lesson on arrows in the noise.'
+  note: 'Story read at Europe PMC (PMC11637465), Discussion: in De Bona et al., 2015, a pair of eyespots of Caligo
+    martia was as effective as true owl eyes. The review''s own result speaks against the copy of an eye and for
+    conspicuous patterns. "Still argued about" is fair, but the last sentence leans to the side that the review
+    doubts. Small remark: for a flow, being able to undo each step isn''t enough. One must also know how much each
+    step stretches space. The need change-of-variables covers this.'
   part: machines-that-invent
   verdict: ok
-- seal: 7757ff2864a3
+- seal: 100ab4f9456f
   by: ai
   'on': '2026-12-27'
-  note: 'Summaries, levels and needs are fine. The 49 games and the win at Go checked in Sutton and Barto, chapter
-    16. The network started afresh for each game, so one network never knew all 49, and the lesson should say so.
-    Story read in the paper: over one third of the places, and the snakes ahead in every mismatch.'
+  note: '"One such design learned 49 video games" isn''t true. It was tested on 49 games. In Montezuma''s Revenge
+    it scored 0, like random play, and in four others it stayed below 10 per cent of the human score. It reached
+    75 per cent or more in 29 (tables 3 and 4 of arXiv 1509.06461, with the scores of Mnih et al., 2015). Better:
+    "One such design was tried on 49 video games and played many of them about as well as a person." The rest is
+    fine. Story read in the abstract at PLOS Biology: over one-third of the places mismatched, and the predators
+    ahead in every such case. The abstract doesn''t name the rough-skinned newt, but the tables do, beside two other
+    species.'
   part: learning-to-play-and-win
-  verdict: ok
+  verdict: fix
 - seal: 71f12c7d99d5
   by: ai
   'on': '2026-12-27'
@@ -244,25 +240,26 @@ units:
     the question of the unit, which asks about webs, molecules and trees.'
   part: networks-for-shapes
   verdict: ok
-- seal: 880b6b486697
+- seal: 546f51257574
   by: ai
   'on': '2026-12-27'
-  note: 'Saliency maps: "Such a map shows where a network looked" is not true of all of them. Some widely used maps
-    hardly depend on the model at all (Adebayo et al. 2018, Sanity Checks for Saliency Maps, arXiv 1810.03292).
-    "Is meant to show" would do, and the test belongs in the lesson. Story checked in the preprint, arXiv 2501.09967,
-    Figure 22 on page 35: the three clues are there. No concept of the unit teaches models that are built from such
-    clues, so name them under "Simple enough to read". The other summaries hold.'
+  note: 'Story read in the preprint (arXiv 2501.09967v1, Figure 22), because the journal''s page was blocked. The
+    clues about the red panda are there. "You can check such reasons yourself" isn''t, and the text beside the figure
+    says nearly the opposite: with up to 10,000 clues people can''t keep track, random words work almost as well,
+    and this undermines how faithful the explanations are. Say that instead, as it suits the unit. Small remarks:
+    no concept covers models built from clues, though the first goal and the story speak of them. In the concept
+    on dividing a prediction, "Other methods divide it differently" is vague, because no method was named.'
   part: opening-the-black-box
   verdict: fix
-- seal: f93745d428de
+- seal: eb26ce445d2a
   by: ai
   'on': '2026-12-27'
-  note: 'Memorised data: "A little noise in training protects them" hides the price and the limits. Noise with a
-    real guarantee costs accuracy, and settings that cost little guarantee little (Jayaraman and Evans 2019, arXiv
-    1902.08874; also Carlini et al. 2019, arXiv 1802.08232). Write "carefully measured noise can limit this, at
-    a price". Unlearning: "quicker ways only come close" has a known exception. Training in separate parts makes
-    exact forgetting quicker (Bourtoule et al., arXiv 1912.03817), so write "most quicker ways". Story checked in
-    tutorial 10, results of the fast gradient sign method: shark to dugong. The other summaries hold.'
+  note: '"If the cameras, the seasons or people''s habits change, it gets worse" is a rule with well-known exceptions.
+    The WILDS study (arXiv 2012.07421, section 8 and appendix F) lists real shifts that hardly hurt. "It often gets
+    worse" would do. The rest is fine. Story read in Tutorial 10, first method: the figure and the text show the
+    great white shark taken for a dugong. The tutorial''s point is that such mistakes stay similar in meaning, and
+    the dugong was the network''s second guess before. Small remark: the lesson on learning without collecting should
+    say that the changes that travel can give data away too (arXiv 1906.08935).'
   part: sturdy-and-discreet
   verdict: fix
 - seal: 2b123de7b6bf
@@ -273,21 +270,23 @@ units:
     one on the conflict between ideas of fairness.'
   part: fair-machines
   verdict: ok
-- seal: 2a5177a8421d
+- seal: dae4ff335563
   by: ai
   'on': '2026-12-27'
-  note: 'Loss of control checked in the International AI Safety Report 2026 (arXiv 2602.21012, page 76): opinions
-    vary greatly, and systems show early signs of the abilities, but not at the level needed. The summary matches.
-    Story: every part is in the source, but in other sections than named: Bloodhounds in 4.3 on tracking, false
-    finds and tape in 9 on limits. The false finds concern detection dogs in general, not Bloodhounds.'
+  note: 'The claim about the report was checked in the International AI Safety Report 2026, section 2.2.2: experts
+    disagree about the likelihood, current systems lack the capabilities, and they are improving. Story read on
+    the MDPI page, sections 4.3 and 9: many receptor cells in bloodhounds, false positives from the wish for a reward,
+    and drug dogs that signal foils and adhesive tapes. Section 9 speaks of detection dogs in general, and the story
+    rightly says "dogs". No legal advice found.'
   part: safe-machines
   verdict: ok
-- seal: b41a08b9c692
+- seal: aba63927ee56
   by: ai
   'on': '2026-12-27'
-  note: 'Story checked in the preprint, arXiv 2303.18223v19, section 2.1: with more computing, model and data should
-    grow in equal scales. The summaries hold. In the summary of the unit, the experts don''t take turns: a switch
-    chooses them.'
+  note: 'Story read in the preprint (arXiv 2303.18223v19), section 2.1: model size and data size "should be increased
+    in equal scales". "By the same factor" would be clearer than "in equal steps". The rule is taught in the unit
+    on growing a language model, so the story would fit there even better. Small remark: keeping data, code and
+    settings is useful long before the advanced level.'
   part: behind-the-machines
   verdict: ok
 - seal: ba953d90e7e3
@@ -314,16 +313,16 @@ units:
     and sea surface temperature as the common driver.'
   part: causes-and-discoveries
   verdict: ok
-- seal: 00c89c1c8bbf
+- seal: 9e290524a2d1
   by: ai
   'on': '2026-12-27'
-  note: 'Compared with the contents of Russell and Norvig, Artificial Intelligence (4th edition), for the first
-    years, and of Goodfellow et al., Deep Learning, and Murphy, Probabilistic Machine Learning: Advanced Topics,
-    for later. The order works, and nothing that I miss keeps a learner from following the rest. For nine units
-    I saw only the lesson titles. Not found, most important first: whether machines can really think or understand
-    (Russell and Norvig 27.2); networks that forget old tasks while learning new ones (Murphy 19.7); acting when
-    the state is hidden (Russell and Norvig 17.4); learning by imitation (same book, 22.6); energy-based models
-    (Murphy 24, Goodfellow 20); variational inference (Murphy 10), on which the variational autoencoder rests. If
-    the map is to be called complete, these need a place or a reason.'
+  note: 'Compared with the contents of Russell and Norvig, Artificial Intelligence: A Modern Approach (4th edition),
+    for beginners, and of Goodfellow, Bengio and Courville, Deep Learning, for later years. Also with Dive into
+    Deep Learning and Murphy, Probabilistic Machine Learning: An Introduction. Nearly every chapter has its place
+    here or in another subject. Nothing is missing that the listed concepts can''t be followed without. For a map
+    that calls itself complete, I didn''t find: learning from demonstrations and working out a goal from behaviour
+    (Russell and Norvig 22.6), unless robotics has it; approximate inference in models with hidden causes (Goodfellow,
+    chapter 19), which would also support the variational autoencoder; probabilistic programming (Russell and Norvig,
+    chapter 15); and a short history of the field (1.3). The first two matter most.'
   part: map
   verdict: ok
