@@ -1,0 +1,531 @@
+format: lesson/1
+id: count-a-few-squares
+title: Count a few squares
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Estimate how many flowers grow in a meadow from a few squares
+  - Say why the squares should be drawn by lot, and why more of them help
+  - Tell when squares are the wrong tool
+
+terms:
+  - id: sample
+    term: sample
+    means: The small part that you really look at, to learn something about the whole.
+  - id: quadrat
+    term: quadrat
+    means: A frame that marks one square on the ground, so that everybody counts the same area.
+  - id: estimate
+    term: estimate
+    means: A number worked out from a sample. It should come close, but nobody expects it to be exact.
+  - id: transect
+    term: transect
+    means: A line across an area. People walk along it and count what they see.
+
+steps:
+  - id: a-white-meadow
+    title: A meadow full of white dots
+    uncited: A made-up meadow. The time follows from the numbers in the exercise.
+    text: >-
+      A meadow is white with daisies. You want to know whether there are more of them each year or fewer. For that you
+      need a number.
+
+      The meadow measures 6,000 square metres. You kneel down and begin. For one square metre you need about a minute.
+    visual:
+      type: image
+      file: figures/meadow.svg
+      alt: >-
+        A corner of a green meadow with hundreds of small white daisies. They stand close together at the top right, in
+        the sun, and only a few grow in the shade of a tree at the bottom left.
+      caption: One corner of the meadow.
+    exercise:
+      type: number
+      ask: How many hours would it take you to count the whole meadow?
+      answer: 100
+      unit: h
+      tolerance: 1%
+      given: {area: 6000 m^2, pace: 1 min/m^2}
+      check: area*pace
+      right: >-
+        That is 6,000 minutes, or 100 hours. With eight hours a day you would be at it for nearly two weeks. There has
+        to be a better way.
+      wrong:
+        - answer: 6000
+          say: >-
+            One minute for each square metre, that is right. But it gives you 6,000 minutes. How many of them fit into
+            one hour?
+        - answer: 360000
+          say: >-
+            You used the 60, which is the number that matters. But you multiplied, and that gives seconds. An hour is
+            longer than a minute, so should the number of hours be larger or smaller than 6,000?
+        - answer: 10
+          say: >-
+            You are on the right track. Now test it backwards. How many square metres would you count in 10 hours? Is
+            that the whole meadow?
+        - answer: 60
+          say: >-
+            In 60 hours you would count 60 times 60 square metres. That makes 3,600, and the meadow still goes on.
+        - above: 6000
+          say: >-
+            That is more than one hour for each square metre. Daisies are small, but nobody is that slow. How many
+            square metres do you count in an hour?
+        - below: 60
+          say: >-
+            It would be nice if it went that fast. In one hour you count 60 square metres. How often do 60 fit into
+            6,000?
+      otherwise: Work out first how many square metres you count in one hour. Then see how often that fits into 6,000.
+      hints:
+        - How many square metres do you count in one hour?
+        - How often do 60 fit into 6,000?
+
+  - id: a-few-squares
+    title: Let a few squares speak for all
+    text: >-
+      It is very hard to count a large area completely. It may be better to divide it into parts, count only some of
+      them, picked by chance, and work out the whole from that.[@sampling] What you count is your [sample](#sample).
+
+      For plants, a frame called a [quadrat](#quadrat) can mark each square.[@frame] The result is an
+      [estimate](#estimate).[@sampling]
+    analogy:
+      picture: Tasting the soup
+      stands_for:
+        - {here: the pot, means: the whole meadow}
+        - {here: one spoonful, means: the squares that you count}
+        - {here: "saying how salty the soup is", means: working out the number for the whole meadow}
+      stops_working: >-
+        A good cook stirs before tasting, so every spoonful is alike. Nobody can stir a meadow. Daisies grow in patches,
+        so you need several small spoonfuls from all over it.
+    exercise:
+      type: order
+      ask: You want to estimate the daisies. Put your work in order.
+      ends: {first: Begin here, last: End here}
+      items:
+        - text: Divide the meadow into equal squares
+        - text: Draw a few of the squares by lot
+          say: >-
+            Drawing lots is quick, so why not begin with it? Because you need something to draw from. What has to exist
+            before you can pick a square?
+        - text: Count the daisies in each square you drew
+          say: >-
+            You could start counting right away. But if you count first and draw later, you have done the work for
+            squares that nobody asked for.
+        - text: Work out how many there are in a square on average
+          say: An average is made from counts. Without them you would have nothing to add up and share out.
+        - text: Multiply by the number of squares in the whole meadow
+          say: >-
+            The number of squares has been known since the beginning, that is true. But what would you multiply it by?
+            You need a number that speaks for one typical square.
+      right: >-
+        From the whole to a few squares, and from the few back to the whole. The counting in the middle is all the work
+        that is left.
+      hints:
+        - You can't draw a square before there are squares.
+        - Two of the steps are sums. They come when the counting is done.
+
+  - id: your-turn
+    title: Now you count
+    text: >-
+      Practise on the corner from the first picture. It has 70 squares of one square metre. Here are five of them, drawn
+      by lot and seen from above.
+
+      One of them is empty. It was drawn like the others, so it counts like the others. If you left out the empty ones,
+      your number would come out too high.[@fair-share]
+    visual:
+      type: image
+      file: figures/five-squares.svg
+      alt: >-
+        Five green squares seen from above. The first has no daisy, the second has 1, the third has 8, the fourth has 9,
+        and the fifth has 2. A small map with 70 squares shows where the five lie.
+      caption: The five squares, and a map of the corner that shows where they lie.
+    exercise:
+      type: number
+      ask: Count the daisies. How many do you estimate for all 70 squares?
+      answer: 280
+      tolerance: 0
+      check: (0 + 1 + 8 + 9 + 2)/5*70
+      right: >-
+        The five squares have 20 daisies, so 4 on average. 70 squares with 4 each make 280. You looked at five squares
+        and now you know something about seventy.
+      wrong:
+        - answer: 20
+          say: >-
+            You counted correctly, there are 20 in these five squares. But the question is about all 70. How many has a
+            typical square?
+        - answer: 4
+          say: >-
+            That is the average for one square, and it is the most important step. Now let it speak for the whole
+            corner. How many squares are there?
+        - answer: 350
+          say: >-
+            You shared the 20 daisies among four squares and left out the empty one. It is tempting, because nothing is
+            in it. But then the bare spots of the meadow would be missing from your estimate.
+        - answer: 1400
+          say: >-
+            You multiplied 20 by 70. That would be right if every single square had 20 daisies. But the 20 come from
+            five squares together. What do you have to do first?
+        - answer: 560
+          say: >-
+            That is what you get when every square is like the third one, with 8. It is a good square, but only one of
+            five. Let all five have a say.
+        - answer: 630
+          say: >-
+            You let the fullest square speak for all, the one with 9. The other four want to be heard as well. What do
+            they have on average?
+        - below: 200
+          say: >-
+            That is far too low for 70 squares. The five you see already hold 20 daisies. How many has a typical one of
+            them, and how many squares does it speak for?
+        - below: 280
+          say: >-
+            That is a little low. Count again, row by row, and don't forget the daisies near the edge. Then work out the
+            average for one square.
+      otherwise: >-
+        Count all daisies in the five squares, and share them out evenly among the five. That is a typical square. Then
+        multiply by 70.
+      hints:
+        - Add up the daisies in all five squares first.
+        - How many would each of the five have, if they shared evenly?
+
+  - id: two-numbers
+    title: Two people, two numbers
+    text: >-
+      A friend has drawn five squares of the same corner as well, and counted them with care. They hold 26 daisies, so
+      your friend's estimate is 364. Yours is 280.
+
+      For this small corner, somebody really did count everything. There are 308 daisies.
+    uncited: The numbers come from the drawing of the meadow, where every daisy was counted.
+    exercise:
+      type: choice
+      ask: Why are the two estimates not the same?
+      options:
+        - text: The lot gave you different squares
+          correct: true
+          say: >-
+            Yes. Some squares are fuller than others, and chance decides which ones you get. Both estimates are honest,
+            and each is off by a different amount.
+        - text: One of you must have made a mistake
+          say: >-
+            With a sum, two answers would mean a mistake, that is true. But here both of you counted well. Look at the
+            first picture. Does every square hold the same number?
+        - text: Your friend's meadow has more daisies
+          say: >-
+            It looks that way, because 364 is more than 280. But it is the same corner, on the same day. What did the
+            two of you not have in common?
+        - text: Five squares can tell you nothing at all
+          say: >-
+            You are right to be careful with so few. But both estimates came nearer to 308 than a guess like 50 or
+            2,000. So they do tell you something. What makes them differ?
+      hints:
+        - Both of you worked with the same corner and the same rule. What was different?
+        - Look at how unevenly the daisies grow.
+
+  - id: how-many-squares
+    title: How many squares are enough?
+    text: >-
+      With only a few squares, an estimate can be far off. The more squares you draw, the closer you are likely to
+      come.[@larger-sample]
+
+      The graph shows this for the daisies in our corner. About two out of three estimates miss the 308 by no more than
+      the curve says.[@slower-gain][@two-thirds] With five squares, that is 38% of 308, or 118 daisies.
+    exercise:
+      type: explore
+      ask: Find the smallest number of squares that brings the curve down to 20% or less.
+      controls:
+        - {id: n, label: Squares that you count, from: 2, to: 60, step: 1, start: 5}
+      values:
+        miss: 70*3.921/308/sqrt(n)*sqrt(1 - n/70)
+      graph:
+        alt: >-
+          A curve that shows how far an estimate may miss. It starts at about 62% for 2 squares, falls steeply at first
+          and then more and more slowly, to about 4% for 60 squares. A level line marks 20%.
+        x: {label: Squares counted, from: 2, to: 60}
+        y: {label: Size of the miss, from: 0, to: 0.7, as: percent}
+        curves:
+          - {label: Most estimates miss by less, y: 70*3.921/308/sqrt(x)*sqrt(1 - x/70), colour: blue}
+          - {label: 20%, y: 0.2, colour: gold}
+        points:
+          - {x: n, y: miss}
+      readouts:
+        - {label: Most miss by less than, value: miss, as: percent}
+        - {label: Minutes of counting, value: n, unit: min}
+      goal:
+        - miss <= 0.2
+        - 70*3.921/308/sqrt(n - 1)*sqrt(1 - (n - 1)/70) > 0.2
+      solution: {n: 16}
+      right: >-
+        Sixteen squares, sixteen minutes. And the whole meadow of 6,000 squares, if it is just as patchy, needs only
+        about 20. How many squares you count matters far more than how large the meadow is.
+      wrong:
+        - when: n < 16
+          say: >-
+            You save time, but with so few squares one very full or very bare square still pulls the estimate far off.
+            What does the curve do when you add some?
+        - when: n > 40
+          say: >-
+            Very careful work! But look how flat the curve is out here. You kneel for many more minutes and gain hardly
+            anything. How far back can you go?
+        - when: n > 16
+          say: >-
+            That is close enough to the true number, and you would get a good estimate. But the task asks for the
+            smallest number of squares. Can you spare a few?
+      hints:
+        - Where does the curve cross the level line?
+        - Below 20 squares, go in steps of one.
+
+  - id: let-the-lot-decide
+    title: Let the lot decide
+    text: >-
+      Why not pick the squares yourself? Suppose a teacher asks only the front row how the test went. Those who sit
+      there tend to do better, so the class may look better than it is.[@front-row]
+
+      When you draw lots, every square has the same chance.[@by-lot] The drawing marks two patches of our corner.
+    visual:
+      type: image
+      file: figures/two-corners.svg
+      alt: >-
+        The corner of the meadow with its 70 squares. A solid gold frame marks nine squares at the top right, thick with
+        daisies. A dashed red frame marks nine squares at the bottom left, in the shade of a tree, with only a few.
+      caption: A solid frame in the sun, and a dashed frame in the shade.
+    exercise:
+      type: predict
+      ask: What happens to each of these, compared with squares drawn by lot?
+      change: Two people don't draw lots. Each of them picks nine squares they like.
+      items:
+        - text: The estimate of the one who picks the solid frame
+          goes: up
+          say: >-
+            Nine squares are more than five, and that sounds better. But these nine are all full. They would give 747
+            daisies for a corner that has 308.
+        - text: The estimate of the one who picks the dashed frame
+          goes: down
+          say: >-
+            It is a cool place to kneel, but daisies are rare there. These nine squares would give an estimate of only
+            62.
+        - text: The number of daisies that really grow there
+          goes: same
+          say: >-
+            The daisies don't notice how somebody counts them. Only the estimate changes, and more squares of the same
+            kind wouldn't repair it.
+      hints:
+        - Compare each frame with the rest of the corner. Is it fuller or emptier?
+        - One of the three doesn't depend on people at all.
+
+  - id: what-wont-wait
+    title: What doesn't wait for you
+    text: >-
+      Squares are popular for plants and for small animals without a backbone. Birds and mammals are often counted from
+      a line, a [transect](#transect). You walk along it and note every one that you see. The same works from a fixed
+      point.[@lines]
+
+      What makes the difference? Try it with these.
+    exercise:
+      type: sort
+      ask: Which tool fits better?
+      groups:
+        - name: Frames on the ground
+          items:
+            - text: Clover in a lawn
+              say: Clover stays put, and there is far too much of it to count it all. That is just what frames are for.
+            - text: Mussels on a rock by the sea
+              say: >-
+                They are animals, but they hold on tight. A mussel in a frame is still there when you have finished
+                counting.
+            - text: Snails under the dead leaves of a wood
+              say: They do move, but so slowly that you can count a square before anybody leaves it.
+        - name: Along a line, or from a point
+          items:
+            - text: Antelopes on a wide plain
+              say: By the time a frame lies on the ground, they are gone. From a line you can count them at a distance.
+            - text: Songbirds in the tops of the trees
+              say: They sit too high for any frame. From a point below you can note every bird that you see or hear.
+            - text: Parrots that fly over a river
+              say: They cross any square in a moment. Someone who stands at one place can count them as they pass.
+      hints:
+        - Would it still be there after a minute?
+        - Imagine laying a frame around it.
+
+  - id: a-tidy-report
+    title: A report that sounds tidy
+    uncited: A made-up report. The slip breaks a rule from this lesson.
+    text: >-
+      Another group has counted poppies at the edge of a field. Their report is short and clear, and every sum in it is
+      right. All the same, their number is too high.
+    exercise:
+      type: spot
+      ask: Choose the line where it goes wrong.
+      lines:
+        - text: We divided the edge of the field into 200 equal squares.
+          say: >-
+            200 is a lot of squares, but nobody has to count them all. Equal size is what matters, and they have that.
+            The slip comes later.
+        - text: We drew 10 of the squares by lot.
+          say: >-
+            Ten may seem few, and with more they would come closer. But few squares can miss in both directions.
+            Something else pushes this number up.
+        - text: Three of them were empty, so we took three with poppies instead.
+          correct: true
+          say: >-
+            Yes. The three empty squares spoke for all the bare ones at the edge. Without them, the sample only knows
+            the good places.
+        - text: In our 10 squares we counted 50 poppies, 5 for each on average.
+          check: 50/10 == 5
+          say: >-
+            The sum is right. But one could ask which ten squares these are by now. Look at how they were chosen.
+        - text: So there are about 1,000 poppies.
+          check: 200*5 == 1000
+          say: >-
+            200 times 5 is 1,000, so this follows from the lines before it. It only carries on a slip that was made
+            earlier.
+      hints:
+        - The sums are fine. Look at how the squares were chosen.
+        - Which line replaces chance with somebody's own wish?
+
+  - id: any-meadow
+    title: One formula for every meadow
+    challenge: true
+    uncited: It puts the steps from this lesson into one formula.
+    text: >-
+      Not every frame measures one square metre. Many are smaller, so more of them fit into the meadow.
+
+      You draw places by lot and lay out $n$ frames there, each with the area $a$. In all of them together you count $c$
+      flowers. The whole meadow has the area $A$.
+    exercise:
+      type: formula
+      ask: How many flowers do you estimate for the whole meadow?
+      answer: c*A/(n*a)
+      symbols:
+        c: {means: flowers counted in all frames together, from: 5, to: 200}
+        n: {means: number of frames, from: 2, to: 40}
+        a: {means: area of one frame in square metres, from: 0.1, to: 2}
+        A: {means: area of the whole meadow in square metres, from: 50, to: 6000}
+      check: (c/n)*(A/a)
+      right: >-
+        $c/n$ is the average for one frame, and $A/a$ is how many frames would fit into the meadow. Multiply the two,
+        and you have your estimate.
+      wrong:
+        - answer: c*A/a
+          say: >-
+            You worked out how many frames fit into the meadow, and that is half of it. But $c$ comes from all your
+            frames together. How many flowers are in one of them?
+        - answer: c*A/n
+          say: >-
+            This is right as long as each frame measures one square metre. With a smaller frame, more of them fit into
+            the meadow. Where does $a$ come in?
+        - answer: c/(n*a)
+          say: >-
+            That is the number of flowers on one square metre, and it is worth knowing. Now go from one square metre to
+            the whole meadow.
+        - answer: c*n*a/A
+          say: >-
+            All four letters are there. But with this formula, a larger meadow would have fewer flowers. Try it with a
+            meadow twice as large. What should happen?
+        - answer: c/n
+          say: >-
+            That is the average for one frame, the same step as in the corner with the 70 squares. How many such frames
+            would cover the meadow?
+      otherwise: >-
+        Go in two steps. How many flowers does one frame hold on average? And how many frames would you need to cover
+        the whole meadow? Then put the two together.
+      hints:
+        - In the corner, you worked out an average and multiplied it by 70. Which letters give you the average?
+        - The 70 was the number of squares that fit in. Here it is $A$ divided by $a$.
+
+recap:
+  - To estimate a large number, count in a few squares and work out the whole from them.[@sampling]
+  - Draw the squares by lot, so that each has the same chance. Empty ones count too.[@by-lot]
+  - More squares are likely to bring you closer, but the gain gets smaller and smaller.[@larger-sample][@slower-gain]
+  - Squares are popular for plants and small animals without a backbone. Birds and mammals are often counted along a line or from a point.[@lines]
+
+cards:
+  - id: from-squares-to-meadow
+    concept: field-sampling
+    ask: Ten squares out of 500 hold 30 daisies. How many do you estimate for the whole meadow?
+    answer: 1,500. The average is 3 for each square, and there are 500 squares.[@sampling]
+  - id: why-by-lot
+    concept: field-sampling
+    ask: Why should you draw the squares by lot and not pick them yourself?
+    answer: So that every square has the same chance. If you pick, full or pretty squares may push the number up.[@by-lot]
+  - id: more-squares
+    concept: field-sampling
+    ask: Two people sample the same meadow with care and get different numbers. Why?
+    answer: Chance gave them different squares. With more squares, both would be likely to come closer.[@larger-sample]
+  - id: squares-or-a-line
+    concept: field-sampling
+    ask: Would you count antelopes with frames on the ground?
+    answer: No, they would run off. Mammals are often counted along a line or from a point.[@lines]
+
+adapted_from:
+  - source: lane-online-statistics-education
+    parts: The teacher who only asks the front row, from the section "Inferential Statistics"
+    changes: Shortened and used as a comparison for picking squares by hand.
+
+evidence:
+  - id: sampling
+    source: wilson-conservation-biology-sub-saharan-africa
+    where: Section 9.1.2, "Population censuses", page 302
+    link: https://www.openbookpublishers.com/books/10.11647/obp.0177
+    says: >-
+      Counting everything is very difficult for large areas. It may be better to divide the area into sampling units and
+      to count only some of them, picked at random. The total can be estimated from them if one knows which fraction was
+      counted.
+    quote: dividing the area of interest into sampling units, and randomly censusing only some of the units
+  - id: frame
+    source: wilson-conservation-biology-sub-saharan-africa
+    where: Figure 9.2 with its caption, page 306
+    link: https://www.openbookpublishers.com/books/10.11647/obp.0177
+    says: >-
+      A quadrat frame marks a small area of the ground. The one in the photo is used to follow the plants of a grassland
+      that is recovering from a fire.
+    quote: Dividing a large area into smaller sampling units makes the survey task much more feasible.
+  - id: fair-share
+    source: lane-online-statistics-education
+    where: Chapter 1, "Inferential Statistics", under "Populations and samples"
+    link: https://onlinestatbook.com/2/introduction/inferential.html
+    says: >-
+      A sample must not hold too much of one kind at the expense of the others. If it does, it can't speak for the
+      whole.
+    quote: it is therefore crucial that it not over-represent one kind of citizen at the expense of others
+  - id: larger-sample
+    source: lane-online-statistics-education
+    where: Chapter 1, "Inferential Statistics", under "Sample size matters"
+    link: https://onlinestatbook.com/2/introduction/inferential.html
+    says: A small random sample can differ a good deal from the whole. A large one is likely to come close to it.
+    quote: Only a large sample size makes it likely that our sample is close to representative of the population.
+  - id: slower-gain
+    source: lane-online-statistics-education
+    where: Chapter 9, "Sampling Distribution of the Mean", under "Variance"
+    link: https://onlinestatbook.com/2/sampling_distributions/samp_dist_mean.html
+    says: >-
+      The spread of the averages of many samples is the spread of the whole divided by the square root of the sample
+      size. So it shrinks fast at first and then more and more slowly.
+  - id: two-thirds
+    source: lane-online-statistics-education
+    where: Chapter 7, "Areas Under Normal Distributions", the text below Figure 2
+    link: https://onlinestatbook.com/2/normal_distribution/areas_normal.html
+    says: >-
+      In a normal distribution, 68% of all values lie within one standard deviation of the mean, so about two out of
+      three.
+  - id: front-row
+    source: lane-online-statistics-education
+    where: Chapter 1, "Inferential Statistics", Example 3 under "Populations and samples"
+    link: https://onlinestatbook.com/2/introduction/inferential.html
+    says: >-
+      A teacher asks only the ten students in the front row for their test scores. Those who sit there tend to do
+      better, so the sample may look better than the class.
+    quote: Those who sit in the front row tend to be more interested in the class and tend to perform higher on tests.
+  - id: by-lot
+    source: lane-online-statistics-education
+    where: Chapter 1, "Inferential Statistics", under "Simple Random Sampling"
+    link: https://onlinestatbook.com/2/introduction/inferential.html
+    says: In simple random sampling, every member of the whole has the same chance to be picked, and chance alone decides.
+    quote: Such sampling requires every member of the population to have an equal chance of being selected into the sample.
+  - id: lines
+    source: wilson-conservation-biology-sub-saharan-africa
+    where: Section 9.1.2, "Population censuses", pages 302 and 303
+    link: https://www.openbookpublishers.com/books/10.11647/obp.0177
+    says: >-
+      Sampling plots are popular for plants and invertebrates. Birds and mammals are often counted by noting all that
+      are seen from set lines or from points.
+    quote: Birds and mammals are often censused using distance sampling, during which all observed individuals on predetermined transects or from points are tallied.
