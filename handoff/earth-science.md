@@ -34,7 +34,20 @@ State on 27 December 2026. **The map is complete and read by independent readers
 - **Thin stories:** the links between animal and unit are loose in `earths-dynamo`, `energy-in-and-out`, `how-sensitive-is-the-climate`, `worlds-in-a-computer` and `life-and-rock`. The bluebird's source never says that bluebirds use the magnetic field. Coral disease (`winds-of-the-world`) was once blamed on African dust, and later work found that unlikely.
 - **The catfish test** (`the-physics-of-fault-slip`): the review behind the story says that the ground shook on 85 of 100 days (section “Can Anomalies in Animal Behaviour be Reliably Correlated With Impending Earthquakes?”). The table of 1932 doesn't fit that ([Hatai and Abe](https://doi.org/10.2183/pjab1912.8.375), page 376). By that table, an earthquake came on 91 of the 107 days with a warning and on 22 of the 80 days without one. So the story leaves the number out. Look at the table before you build the lesson.
 - **The burst of carbon 56 million years ago** (`burst-of-carbon`): Earle names methane from the sea floor. Newer papers point to volcanoes as the trigger, with a second store of carbon that joined in ([Kender and others, 2021](https://doi.org/10.1038/s41467-021-25536-0), [Haynes and Hönisch, 2020](https://doi.org/10.1073/pnas.2003197117)). They aren't on Mario's list, so they can't be sources, but the summary names both suspects because of them.
+- **Two open questions about the young Earth.** Two summaries of `the-young-earth` name both sides, though our list holds papers for one side only. For moving plates 3.5 billion years ago (`when-plates-began`), see [Brenner and others, 2026](https://doi.org/10.1126/science.adw9250), which we know only from reports. For a mantle that lost material much earlier (`depleted-mantle`), see [Saji and others, 2018](https://doi.org/10.7185/geochemlet.1818). Neither can be a source.
 - **Numbers that get old:** the energy imbalance, the ice sheets, sea level, carbon dioxide, plate borders near New Zealand. Look for the newest before each lesson.
+
+## Topics that the last reader still missed
+
+The reader of the whole list passed it and named these gaps, the most important first. None of them stops a learner. They can become new ideas in a later pull request, because adding ideas changes no id.
+
+1. The base of the mantle, with its thin D″ layer and the two huge regions where waves run slowly (`messages-from-the-deep-earth`).
+2. What sea walls, groynes and breakwaters do to a beach (`where-land-meets-sea`; Earle has a section on it).
+3. Magma that mixes, and crystal mush.
+4. Metamorphic facies, and paths through pressure and temperature.
+5. How a seismograph works (`measuring-earthquakes` only uses the word).
+
+Smaller ones: ground that sinks when groundwater is pumped, land that turns to desert, early warning of earthquakes. The unit `reading-the-layers` would sit better before the climate units.
 
 ## What it teaches, and what it leaves to others
 
