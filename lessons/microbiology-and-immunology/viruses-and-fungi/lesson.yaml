@@ -6,15 +6,15 @@ licence: CC-BY-SA-4.0
 written_by: ai
 
 outcomes:
-  - Name the parts of a virus, and say what each of them is for
+  - Name the parts of a virus, and say how it differs from a bacterium
   - Explain why a virus needs a cell, and what happens in that cell
-  - Say why scientists don't agree on whether viruses are alive
+  - Weigh the reasons for and against calling a virus alive
   - Explain why a fungus is not a plant, and where most of its body hides
 
 terms:
   - id: virus
     term: virus
-    means: A tiny packet of genes in a shell of protein. It can only multiply inside a living cell.
+    means: A tiny packet of genes, nearly always in a shell of protein. It can only multiply inside a living cell.
   - id: nanometre
     term: nanometre
     means: A thousandth of a micrometre, or a millionth of a millimetre, written nm.
@@ -29,7 +29,7 @@ terms:
     means: A virus that infects bacteria. The full name is bacteriophage.
   - id: fungus
     term: fungus
-    means: A living thing such as a mould, a mushroom or a yeast. Its cells have a nucleus, and it soaks up its food.
+    means: A living thing such as a mould, a mushroom or a yeast. Its cells have a nucleus, and it soaks up its food. Several of them are called fungi.
   - id: spore
     term: spore
     means: A tiny grain that a fungus sends out, and from which a new fungus can grow.
@@ -39,15 +39,16 @@ steps:
     title: A cold and a mouldy slice
     text: >-
       Your nose is running, and the last slice of bread has grown a grey fur. Two small annoyances on one
-      morning. Behind both of them are microbes, but they have almost nothing in common.
+      morning. Behind both of them are microbes.
 
-      A cold comes from a virus.[@cold] The fur is a mould, and moulds are fungi.[@moulds] Who are these two?
+      But they are two very different ones. A cold comes from a virus.[@cold] The fur is a mould, and a mould is
+      a kind of fungus.[@moulds] Who are these two?
     visual:
       type: image
       file: figures/two-suspects.svg
       alt: >-
         A small silkworm with a red nose sits under a blanket, next to a box of tissues. Beside it, on a plate, lies a
-        slice of bread with round furry patches.
+        slice of bread with soft grey patches of fur.
       caption: Two traces, two very different culprits.
 
   - id: smaller-still
@@ -62,7 +63,7 @@ steps:
     visual:
       type: model
       model: microbe-lineup
-      caption: A yeast cell, a rod, a few balls and a flu virus, all enlarged by the same amount.[@sizes][@yeast-size][@flu-virus]
+      caption: Yeast, a rod, four balls and, in the gold ring, some flu viruses. All are enlarged alike.[@sizes][@yeast-size][@flu-virus]
     exercise:
       type: number
       ask: A bacterium is 2 micrometres long. How many flu viruses, each 100 nanometres wide, would fit along it in a row?
@@ -71,7 +72,7 @@ steps:
       given: {length: 2*10^(-6), width: 100*10^(-9)}
       check: length / width
       right: >-
-        Twenty in a row. And next to the flu virus, the smallest viruses look small themselves. They measure only about
+        Twenty in a row. And next to the flu virus, some viruses look small themselves. The poliovirus measures only about
         30 nanometres.[@virus-parts]
       wrong:
         - answer: 0.02
@@ -80,10 +81,12 @@ steps:
             metres by millimetres. How many nanometres are 2 micrometres?
         - answer: 200
           say: >-
-            So close, there is one zero too many. 2 micrometres are 2,000 nanometres. How often do 100 go into 2,000?
+            So close, there is one zero too many. The way is right. Did you perhaps take a micrometre for 10,000
+            nanometres?
         - answer: 2
           say: >-
-            You're on the right way, but a zero got lost. A micrometre isn't 100 nanometres. How many are there in one?
+            You're on the right way, but a zero got lost. Did you perhaps take a micrometre for 100 nanometres? Look at the
+            finer ruler once more.
         - answer: 200000
           say: >-
             You turned the micrometres into nanometres, well done. Then you multiplied. If you lay tiles along a wall, do
@@ -103,9 +106,9 @@ steps:
     title: A packet with a plan
     about: virus
     text: >-
-      A virus isn't a cell. At its heart lie a few [genes](#gene), often fewer than a hundred. Around them is a
-      shell of [protein](#protein).[@virus-parts] Many viruses that infect animals also wear a coat. They take
-      it from the last cell they were in.[@coat]
+      A virus isn't a cell. At its heart lie a few [genes](#gene), usually no more than a hundred. Around them is
+      a shell of [protein](#protein).[@virus-parts] Many viruses that infect animals also wear an outer skin.
+      Usually it comes from the last cell they were in.[@coat]
 
       On the outside, proteins stick out. With those the virus holds on to a cell that fits.[@coat]
     exercise:
@@ -114,7 +117,7 @@ steps:
       figure:
         file: figures/virus.svg
         alt: >-
-          A round virus with one quarter cut away. Knobs stand on its outside. Below them comes a round band, then
+          A round virus, cut through the middle. Knobs stand on its outside. Below them comes a round band, then
           a shell with corners made of small blocks, and in the middle a wound thread.
       places:
         - part: spikes
@@ -124,11 +127,11 @@ steps:
             Whatever meets the cell first has to be on the very outside. It works a bit like a key that looks for its
             lock.
         - part: coat
-          name: The coat from the last cell
+          name: The outer skin from the last cell
           find: The round band between the knobs and the hard case
           say: >-
-            It is soft like the skin of a cell, because that is what it once was. Not every virus has one, so it lies
-            outside the shell.
+            It is soft like the skin of a cell, because that is what it was before. The virus gets it last, on its way out
+            of the cell. So where must it lie?[@round]
         - part: shell
           name: The shell of protein
           find: The hard case with corners, made of small blocks
@@ -139,8 +142,8 @@ steps:
           name: The genes
           find: The wound thread in the middle
           say: >-
-            This is the plan for new viruses. It lies where it is best protected, and it is a long thread that has to be
-            wound up.
+            This is the plan for new viruses, one long thread. In your cells such a plan lies in a room of its own, the
+            nucleus. Can you see a room here, or only the thread?
       extra: [The nucleus]
       right: >-
         One tile was left over. A nucleus is a room in a cell, and a virus isn't a cell. It is a plan with
@@ -153,27 +156,27 @@ steps:
     title: Cooking in somebody else's kitchen
     about: virus
     text: >-
-      Outside a cell, a virus does nothing at all. It doesn't eat, and it doesn't grow or divide.[@no-cell]
-      Things only start to happen when it meets a cell that fits. Then the cell reads the virus's genes as if
-      they were its own, and builds new viruses from them.[@life-cycle]
+      Outside a cell, a virus is like a parcel that nobody has opened. It uses no food, and it doesn't grow or
+      divide.[@no-cell] Things only start to happen when it meets a cell that fits. The genes get in, and the
+      cell follows them as if they were its own. That is how new viruses are built.[@round]
     visual:
       type: model
       model: virus-cut-open
-      caption: Turn it round and look inside. Everything here is wrapping, except the thread in the middle.[@virus-parts][@flu-virus]
+      caption: Look inside. The thread is the plan, the knobs hold on to a cell, and the rest is wrapping.[@virus-parts][@coat]
     analogy:
       picture: A recipe that slips into a busy kitchen
       stands_for:
         - here: the recipe
           means: the genes of the virus
-        - here: the envelope it came in
-          means: the shell and the coat
+        - here: the wrapping it came in
+          means: the shell and the outer skin
         - here: the kitchen with its cooks
           means: the cell and its machinery
         - here: the dishes that come out
           means: new viruses, each with a copy of the recipe
       stops_working: >-
-        Cooks can read a recipe and throw it away. A cell doesn't know what it is reading. And nobody wrote this recipe
-        with a plan in mind. It is only the one that gets copied.
+        Cooks know what they are reading, and a cell doesn't. And nobody wrote this recipe with a purpose in mind. It is
+        still around because it keeps getting copied.
     exercise:
       type: order
       ask: Put in order what happens when a virus meets a cell that fits.
@@ -186,15 +189,15 @@ steps:
             before the genes can get in?
         - text: The cell copies the genes and makes proteins from them
           say: >-
-            The cooks can't follow a recipe that is still outside. So the plan has to be in the kitchen before anybody
-            can work with it.
+            The cooks can't follow a recipe that is still outside. Where does the plan have to be before anybody can work
+            with it?
         - text: New viruses are put together from the parts
           say: You can't pack a parcel before you have the box and what goes into it. Where do both of them come from?
         - text: The new viruses leave and can reach other cells
           say: Only finished viruses can move on. Half a virus has either no plan or no wrapping, and gets nowhere.
       right: >-
-        That is the round of life of every virus, with many differences in the details.[@life-cycle] In each round, one
-        can turn into many.
+        That is how most viruses multiply, with many differences in the details.[@round] In each round, one can turn into
+        many.
       hints:
         - The virus brings only the plan. The cell does all the work.
         - Which of these steps can happen only once the parts are there?
@@ -204,11 +207,11 @@ steps:
     about: virus
     unsettled: true
     text: >-
-      Now it gets tricky. Scientists don't agree on whether a virus is a living thing. It has some signs of
-      life, and it lacks others.[@alive-or-not] So the answer also depends on what we want the word alive to
-      mean. Nature never promised to fit into our words.
+      Now it gets tricky. A virus has some signs of life, and it lacks others. Its genes can change over time, for
+      example, as those of living things do.[@alive-or-not] So is it alive? That also depends on what we want
+      the word to mean. Nature never promised to fit into our words.
 
-      Nobody will ask you for the one right answer here. But you can weigh the reasons.
+      There is no single right answer here. But you can weigh the reasons.
     exercise:
       type: sort
       ask: Which reasons speak for being alive, and which against?
@@ -227,7 +230,7 @@ steps:
           items:
             - text: It isn't made of cells
               say: >-
-                From a bacterium to a whale, every living thing that we know is built from at least one cell. A virus is
+                From a bacterium to a whale, everything else that we call alive is built from at least one cell. A virus is
                 only a packet.
             - text: On its own it uses no food and no energy
               say: >-
@@ -235,11 +238,11 @@ steps:
                 sound more like life, or less?
             - text: It can't multiply without a cell
               say: >-
-                That it multiplies at all is a sign of life, that's what you may have had in mind. But here the stress
-                lies on what it can't do.
+                That it multiplies at all is a sign of life. But here the stress lies on what it can't do. A bacterium needs
+                nobody else's kitchen for that.
       hints:
         - Think of a cat and of a stone. Which of the two is each reason closer to?
-        - Watch out for the small word "not" or "no".
+        - Does the sentence say what a virus can do, or what it lacks?
 
   - id: who-bites-the-flea
     title: Even bacteria catch viruses
@@ -249,26 +252,26 @@ steps:
       bacteria are called [phages](#phage). One of them gets its DNA into a bacterium. Then up to a hundred
       new ones are built, until the bacterium bursts.[@phages]
 
-      A phage can't infect your cells. It doesn't fit them.[@phages]
+      Phages can't infect human cells, so they are no threat to you.[@phages]
     exercise:
       type: predict
-      ask: What happens to each number over the next hours?
+      ask: How does each number stand at the end of the day, compared with the start?
       change: Bacteria are turning warm milk into yoghurt. Now a few phages that fit these bacteria get into the milk.
       items:
         - text: Phages in the milk
           goes: up
           say: >-
-            You said it starts with only a few, that is true. But every bacterium that they infect can set free up to a
-            hundred new ones. What does that do in several rounds?
+            It starts with only a few. But every bacterium that they infect can set free up to a hundred new ones. What does
+            that do in several rounds?
         - text: Bacteria in the milk
           goes: down
           say: >-
-            Bacteria do multiply in warm milk. But each one that is infected bursts, and phages multiply much faster than
-            bacteria do.[@phages] The yoghurt may never set.
+            Bacteria do multiply in warm milk, and at first they may even gain. But each one that is infected bursts, and
+            phages can multiply much faster than bacteria.[@phages] The yoghurt may never set.
         - text: Human cells infected when somebody drinks it
           goes: same
           say: >-
-            It sounds worrying to drink viruses. But these hold on to bacteria only, so the number of infected human cells
+            It sounds worrying to drink viruses. But phages can't infect human cells. So this number is zero before, and it
             stays at zero.[@phages]
       hints:
         - One infected bacterium gives up to a hundred phages. And then?
@@ -278,12 +281,12 @@ steps:
     title: Why a mushroom is not a plant
     about: fungus
     text: >-
-      Now to the bread. A mushroom grows out of the ground, so people long took [fungi](#fungus) for plants.
-      We now know that they are closer to us.[@closer-to-us] Their cells have a
-      nucleus, as yours do.[@closer-to-us]
+      Now to the bread. Moulds and mushrooms are both [fungi](#fungus). People once took fungi for plants. We
+      now know that in the family tree they stand closer to animals like us.[@closer-to-us] The cells of all
+      three have a nucleus.[@three-with-a-nucleus]
 
       Unlike plants, fungi can't make food from sunlight.[@no-sunlight] They live on what others made,
-      dead or alive, often digest it first, and then soak it up.[@eats-outside]
+      dead or alive. Often they digest it first, and then soak it up.[@eats-outside]
     exercise:
       type: fill
       ask: Complete the sentences.
@@ -307,8 +310,8 @@ steps:
         - tile: bacteria
           gap: animals
           say: >-
-            Both can be tiny, and both can grow on bread. But look into the cells. A fungus has a nucleus, and bacteria
-            don't. Who else has one?
+            Both can be tiny. But a fungus has a nucleus in its cells, and bacteria don't. So it belongs on the side of
+            plants and animals. Which of these two stands closer to it?
         - gap: light
           say: This is about what a plant does and a fungus can't. Think of what falls on a leaf all day.
         - gap: outside
@@ -317,8 +320,8 @@ steps:
             digesting happen then?
         - gap: animals
           say: >-
-            This surprises most people. Fungi were moved out of the plant kingdom. Who are the closer relatives, with
-            whom you belong yourself?
+            This surprises many people, because a mushroom stands as still as a flower. Look at the family tree in the text
+            again. Which big group do you belong to yourself?
       hints:
         - The second gap says where the food gets broken down.
         - For the third gap, remember who fungi are closer to than people thought.
@@ -346,8 +349,8 @@ steps:
       lines:
         - text: The mushroom sends out spores, and the wind carries them away.
           say: >-
-            It is hard to believe because you can't see them. But this is what a mushroom is for, and wind is the usual
-            way for them to travel.[@spores] Try another line.
+            It is hard to believe because you can't see them. But this is what a mushroom is for,[@threads] and wind is the
+            usual way for spores to travel.[@spores] Try another line.
         - text: Below it, a net of fine threads runs through the ground.
           say: >-
             You can't see it from above, so the doubt is fair. Still, that net is the main body of the fungus.[@threads]
@@ -369,9 +372,9 @@ steps:
     title: A giant under the forest
     about: fungus
     text: >-
-      In the forests of Michigan, researchers took samples of a fungus from many places. All of them belonged
-      to one single fungus. It had spread over 15 hectares, about 21 football pitches. From the speed at which
-      such a fungus grows, they worked out how long that takes.[@giant-fungus]
+      In a forest in Michigan, a fungus was sampled in many places. All these samples belonged to one and the
+      same fungus. It covered 15 hectares of ground, about 21 football pitches. From the speed at which its kind
+      usually grows, its age was estimated.[@giant-fungus]
 
       Now it is your turn.
     exercise:
@@ -404,8 +407,8 @@ steps:
       goal: abs(area - 15) < 0.5
       solution: {t: 1500}
       right: >-
-        About 1,500 years, just as the researchers found.[@giant-fungus] When it began, nobody had ever seen a microbe,
-        or thought of looking for one.
+        About 1,500 years, and that is the estimate in the source too.[@giant-fungus] It is no second proof, because we
+        worked out our 15 centimetres a year from its numbers. But now you know how such an age is found.
       wrong:
         - when: t < 500
           say: >-
@@ -421,8 +424,7 @@ steps:
             reads 15.
         - when: t > 1500
           say: >-
-            Now it has gone too far. At this age the net would cover more ground than the researchers found. Go back a
-            little.
+            Now it has gone too far. At this age the net would cover more than 15 hectares. Go back a little.
       hints:
         - The curve is flat at first and gets steeper later.
         - Watch the area, not the distance to the edge.
@@ -447,14 +449,14 @@ steps:
                 yeast have that this one lacks?
             - text: It burst and set free a hundred phages
               say: >-
-                Phages come out, that's right. But who burst? Ask in whose cell the phages were built.
+                Phages are viruses, and they do come out here. But who burst? Ask in whose cell they were built.
         - name: Virus
           items:
             - text: Genes in a protein shell, and nothing more
               say: A cell has far more inside than that. If there is only a plan and its box, who can it be?
             - text: Millions of copies, but only where there are living cells
               say: >-
-                Bacteria and fungi multiply in many places, even in a bowl of soup. Who gets nowhere without somebody
+                Most bacteria and fungi can multiply in many places, even in a bowl of soup. Who gets nowhere without somebody
                 else's cell?
         - name: Fungus
           items:
@@ -463,7 +465,9 @@ steps:
                 Because it's a single cell, a bacterium comes to mind. But look at the nucleus. You have met this baker
                 before, it is a yeast.
             - text: Fine threads that run all through a slice of bread
-              say: Bacteria can live together in chains, but not as a net of long threads. Who builds a body like this?
+              say: >-
+                Bacteria can live together in chains, and a few even form threads.[@sizes] But whose body is nearly always a net
+                like this?
       hints:
         - First ask whether it is a cell. Then ask whether it has a nucleus.
         - There are two traces for each of the three.
@@ -473,9 +477,8 @@ steps:
     about: virus
     challenge: true
     text: >-
-      Imagine a field where the leaves turn spotted. Researchers pass the juice of an ill leaf through a
-      filter. Its holes are 200 nanometres wide, too narrow for ordinary bacteria.[@sizes] Under their
-      microscope the juice looks empty.
+      In a field, the leaves turn spotted. Researchers pass the juice of an ill leaf through a
+      filter. Its holes are 200 nanometres wide. Under their microscope the juice looks empty.
 
       Still, a drop of it makes a healthy plant ill. Filtered juice from that plant makes the next one ill, and
       so on. The tenth plant is as ill as the first.
@@ -486,12 +489,12 @@ steps:
         - text: A virus that multiplies in the plants
           correct: true
           say: >-
-            Yes. It is small enough for the filter, and too small for a normal microscope.[@not-in-microscopes] And it must
+            Yes. It is small enough for the filter,[@smaller] and too small for a normal microscope.[@not-in-microscopes] And it must
             multiply, or there would be hardly anything left for the tenth plant.
         - text: Bacteria that they overlooked
           say: >-
-            Microbes do get overlooked, so that is worth a thought. But ordinary bacteria are at least 500 nanometres
-            wide.[@sizes] Could they get through these holes?
+            Microbes do get overlooked, so that is worth a thought. But an average bacterium is 500 nanometres wide or
+            more.[@sizes] Could it get through these holes?
         - text: A poison from the first leaf
           say: >-
             A poison would pass the filter, that is clever. But each time only a drop moves on, and it gets thinner and
@@ -499,28 +502,29 @@ steps:
         - text: Threads of a mould
           mixes_up: fungus
           say: >-
-            Moulds do make many plants ill. But their threads are several micrometres thick, more than bacteria.[@mould-threads]
-            If bacteria get stuck in the filter, what happens to threads?
+            A mould on a leaf is easy to imagine. But its threads are several micrometres thick.[@mould-threads] How many
+            nanometres is that, and how wide are the holes?
       hints:
         - Compare the holes with the sizes that you know.
         - Think of the tenth plant. Whatever makes it ill must have become more on the way.
 
 recap:
   - A virus is a packet of genes in a protein shell, and it isn't a cell.[@virus-parts][@no-cell]
-  - It multiplies only inside a cell that fits, and the cell does the work.[@life-cycle]
-  - Whether viruses are alive is an open question with good reasons on both sides.[@alive-or-not]
-  - Fungi aren't plants. They can't live on light, and their cells have a nucleus.[@no-sunlight][@closer-to-us]
+  - It multiplies only inside a cell that fits, and with the machinery of that cell.[@no-cell][@round]
+  - A virus has some signs of life and lacks others, so there are reasons on both sides.[@alive-or-not]
+  - Fungi aren't plants, because they can't live on light.[@no-sunlight]
+  - They aren't bacteria either, because their cells have a nucleus.[@closer-to-us]
   - Most fungi are a net of fine threads. A mushroom is only the part that you see.[@threads]
 
 cards:
   - id: what-is-a-virus
     concept: virus
-    ask: What are the two parts that every virus has?
+    ask: What are the two parts that nearly every virus has?
     answer: Genes, made of DNA or RNA, and a shell of protein around them.[@virus-parts]
   - id: why-a-cell
     concept: virus
     ask: Why can't a virus multiply on its own?
-    answer: Because it has no machinery. The cell copies its genes and builds its proteins.[@no-cell][@life-cycle]
+    answer: Because it has no machinery of its own. It needs that of a cell to copy its genes and to build its proteins.[@no-cell][@round]
   - id: how-small
     concept: virus
     ask: How does the size of most viruses compare with that of bacteria?
@@ -559,7 +563,7 @@ evidence:
     quote: these diseases are caused by viruses
   - id: moulds
     source: kaiser-microbiology
-    where: Section 8.1, Overview of Fungi, first lines
+    where: Section 8.1, Overview of Fungi, the first lines and the last paragraph
     link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/08%3A_Fungi/8.1%3A_Overview_of_Fungi
     says: Fungi include yeasts, moulds and fleshy fungi. They also spoil fruit, grain and vegetables.
     quote: Fungi include yeasts, molds, and fleshy fungi
@@ -597,29 +601,29 @@ evidence:
     where: Section 10.3, Viral Structure, the parts on the capsid and the envelope
     link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/10%3A_Viruses/10.03%3A_Viral_Structure
     says: >-
-      Most animal viruses also have an envelope, which comes from the membranes of the host cell. Attachment proteins stick
-      out and bind the virus to host cells that fit.
+      Most animal viruses also have an envelope around the shell. It usually comes from the membranes of the host cell.
+      Attachment proteins stick out and bind the virus to host cells that fit.
     quote: Most animal viruses also have an envelope surrounding a polyhedral or helical nucleocapsid
   - id: no-cell
     source: kaiser-microbiology
-    where: Section 10.1, General Characteristics of Viruses, the list of nonliving characteristics
+    where: Section 10.1, General Characteristics of Viruses, the lists of living and nonliving characteristics
     link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/10%3A_Viruses/10.01%3A_General_Characteristics_of_Viruses
     says: >-
-      Viruses aren't cells. They have no metabolism of their own, and they don't grow and divide. New parts are made and
-      put together inside the infected host cell.
+      Viruses aren't cells. They have no metabolism of their own, and they don't grow and divide. They reproduce only in
+      living host cells. New parts are made and put together inside the infected cell.
     quote: They carry out no metabolism on their own and must replicate using the host cell's metabolic machinery
-  - id: life-cycle
-    source: kimball-biology
-    where: Section 19.3A, Viruses, the part "Life Cycle" and the infective cycle of bacteriophages
-    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses
+  - id: round
+    source: kaiser-microbiology
+    where: Section 10.6A, The Productive Life Cycle of Animal Viruses, the overview and the parts on replication, assembly and release
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/10%3A_Viruses/10.06%3A_Animal_Virus_Life_Cycles%3A_An_Overview/10.6A%3A_The_Productive_Life_Cycle_of_Animal_Viruses
     says: >-
-      The virus attaches to the surface of the host cell and is uncoated inside. Its genes are read, which leads to
-      proteins that copy the genome and form new shells. The details differ between types of viruses. In the example of a
-      phage, the parts are then assembled into complete particles.
-    quote: The virion attaches to the surface of the host cell
+      The general order for animal viruses is holding on, getting in, setting free the genes, copying, putting together, and
+      leaving. There is a great deal of variation. All viruses use the cell's machinery to build proteins. Those with an
+      envelope get it from the cell's membranes as they bud off.
+    quote: The viruses obtain their envelopes from host cell membranes by budding
   - id: alive-or-not
     source: kaiser-microbiology
-    where: Section 10.1, General Characteristics of Viruses, the table of living and nonliving characteristics
+    where: Section 10.1, General Characteristics of Viruses, the table of characteristics and the sentence below it
     link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/10%3A_Viruses/10.01%3A_General_Characteristics_of_Viruses
     says: >-
       Viruses have both living and nonliving characteristics. They reproduce, but only in living host cells, and they can
@@ -648,6 +652,12 @@ evidence:
       The cells of fungi have a nucleus, which bacteria and viruses don't have. People used to think that fungi were
       plants, but they are more closely related to us.
     quote: a long time ago we used to think they were plants, but we now know that fungi are more closely related to us
+  - id: three-with-a-nucleus
+    source: kaiser-microbiology
+    where: Section 1.2, Cellular Organization, the comparison of the two kinds of cells, "Nuclear Body" and "Representative Organisms"
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.2%3A_Cellular_Organization_-_Prokaryotic_and_Eukaryotic_Cells
+    says: Eukaryotic cells keep their DNA in a nucleus with a membrane. Animals, plants, algae, protozoa and fungi have such cells.
+    quote: animals, plants, algae, protozoans, and fungi
   - id: no-sunlight
     source: maki-fungi-that-fight-bugs
     where: The section "What are Entomopathogenic Fungi?", first paragraph
@@ -655,7 +665,7 @@ evidence:
     says: Fungi can be confused with plants, but unlike plants they can't produce their own food from sunlight.
   - id: eats-outside
     source: kimball-biology
-    where: Section 19.1.7, Fungi, the paragraph that begins "Fungi are heterotrophic"
+    where: Section 19.1.7, Fungi, "Characteristics of Fungi", the paragraphs on how fungi get their food
     link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.07%3A_Fungi
     says: >-
       Some fungi get their food from the surroundings, and often digest it first by giving off enzymes. Others live with a
@@ -695,8 +705,8 @@ evidence:
     link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.07%3A_Fungi
     says: >-
       A single Armillaria bulbosa in northern Michigan had spread over 15 hectares of forest floor. Samples from many places
-      all belonged to one clone. At its normal rate of growth, that must have taken 1,500 years. The speed of 15 centimetres
-      a year in the exercise is worked out from these two numbers, for a round net.
+      all belonged to one clone. Assuming its normal rate of growth, that must have taken 1,500 years. The speed of 15
+      centimetres a year in the exercise is worked out from these two numbers, for a round net.
     quote: Assuming the normal rate of vegetative growth for this species, it must have taken 1500 years to spread to that size
   - id: no-nucleus
     source: kimball-biology
@@ -710,7 +720,8 @@ evidence:
     link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/2%3A_The_Prokaryotic_Cell_-_Bacteria/2.1%3A_Sizes_Shapes_and_Arrangements_of_Bacteria
     says: >-
       An average ball-shaped bacterium is 0.5 to 1.0 µm wide. An average rod is 0.5 to 1.0 µm wide and 1.0 to 4.0 µm long.
-      A few ultrasmall bacteria have been found that pass a filter with pores of 0.2 µm.
+      Balls and rods can also form chains, and a few kinds of bacteria grow as threads. A few ultrasmall bacteria have been
+      found that pass a filter with pores of 0.2 µm.
   - id: mould-threads
     source: kaiser-microbiology
     where: Section 8.3, Molds, the part on mould morphology
