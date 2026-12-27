@@ -2,7 +2,7 @@ format: unit/1
 id: clouds-and-rain
 title: Clouds and rain
 question: Why do clouds float, although they are made of water?
-summary: How invisible vapour becomes cloud, and cloud becomes rain or snow.
+summary: How invisible vapour becomes cloud, how cloud becomes rain or snow, and how to read a weather map.
 
 animal:
   model: montane-woodcreeper
@@ -51,15 +51,24 @@ concepts:
 
   - id: rain-and-snow
     title: Rain and snow
-    summary: Cloud droplets must join or freeze until they are heavy enough to fall. The air on the way down decides between rain, sleet and snow.
+    summary: Cloud droplets merge, or ice crystals grow from their vapour, until they are heavy enough to fall. The air below decides between rain and snow.
     level: foundations
     needs: [cloud-formation]
     aliases: [precipitation]
     sources: [nugent-atmospheric-processes, noaa-jetstream, wahl-cloud-ice]
 
+  - id: highs-and-lows
+    title: Highs and lows
+    summary: Lines on a weather map join places of equal pressure. Near a low, air rises and clouds often form. A high often brings clear sky.
+    level: foundations
+    needs: [wind, cloud-formation]
+    related: [physics/pressure]
+    aliases: [isobars]
+    sources: [noaa-jetstream, ritter-physical-environment]
+
   - id: weather-fronts
     title: Weather fronts
-    summary: Where warm and cold air meet, the warm air is lifted. Clouds and rain gather along this border.
+    summary: Where warm and cold air meet, the warm air is lifted. Clouds and rain often gather along this border.
     level: foundations
     needs: [cloud-formation, wind]
     aliases: [warm-front, cold-front]
@@ -81,8 +90,8 @@ lessons:
   - id: when-it-rains
     title: When it rains
     short: When it rains
-    goal: Grow a droplet until it falls, and see why rain follows a front.
-    teaches: [rain-and-snow, weather-fronts]
+    goal: Grow a droplet until it falls, then find the rain on a weather map.
+    teaches: [rain-and-snow, highs-and-lows, weather-fronts]
 
 checkpoint:
   id: clouds-and-rain-checkpoint

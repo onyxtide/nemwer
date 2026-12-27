@@ -2,14 +2,14 @@ format: unit/1
 id: the-slow-carbon-cycle
 title: The slow carbon cycle
 question: What has kept the Earth from boiling or freezing for good?
-summary: Carbon on its way through rock, sea and mud, over millions of years.
+summary: Carbon on its way through rock, sea and mud, from centuries to millions of years.
 
 animal:
   model: sea-lily
   name: Sea lily
   story: >-
     A mountain range in Texas was once a reef on the edge of a sea inside Pangaea. Sea lilies, animals that look
-    like flowers on a stalk, lie among its fossils. Such limestone keeps carbon locked away for ages.
+    like flowers on a stalk, lie among its fossils. Buried, the reef lasted over 200 million years.
   source: nasa-earth-observatory
   where: Mountains Made of Fossils
   link: https://science.nasa.gov/earth/earth-observatory/mountains-made-of-fossils-154199/
@@ -17,10 +17,17 @@ animal:
 concepts:
   - id: silicate-weathering
     title: Rain that eats rock and carbon
-    summary: Rain with carbon dioxide in it attacks rock, and the carbon ends up in the sea. Steep mountains speed this up and cool the Earth.
+    summary: Rain and carbon dioxide attack rock, and the carbon ends up in the sea. In warm times this runs faster, which slowly cools the Earth.
     level: advanced
     needs: [weathering, greenhouse-gases]
     related: [space-science/carbon-silicate-thermostat]
+    sources: [earle-physical-geology, guimond-water-versus-land-temperate]
+
+  - id: mountains-that-cool
+    title: Mountains that cool the Earth
+    summary: When India pushed up the Himalayas, much more rock began to weather. That used up carbon dioxide and slowly helped to cool the Earth.
+    level: advanced
+    needs: [silicate-weathering, mountain-building]
     sources: [earle-physical-geology]
 
   - id: carbonate-burial
@@ -47,6 +54,15 @@ concepts:
     needs: [fossil-fuels, silicate-weathering]
     sources: [mills-atmospheric-oxygen-phanerozoic]
 
+  - id: snowball-earth
+    title: Snowball Earth
+    summary: Around 700 million years ago, ice may have covered even the equator. Then carbon dioxide from volcanoes probably built up until the ice melted.
+    level: advanced
+    needs: [silicate-weathering, climate-feedback, geological-time-scale]
+    related: [space-science/carbon-silicate-thermostat]
+    aliases: [cryogenian]
+    sources: [earle-physical-geology, rose-climate-laboratory]
+
   - id: reverse-weathering
     title: Weathering in reverse
     summary: In mud on the sea floor, new clay grows out of dissolved silica and metals. That gives carbon dioxide back to sea and air.
@@ -56,9 +72,9 @@ concepts:
 
   - id: hothouse-climates
     title: Hothouse Earth
-    summary: About 50 million years ago it was far warmer than today, above all at the poles. Only new climate models, with better clouds, come close.
+    summary: About 50 million years ago it was far warmer than today, above all at the poles. Only some newer models, with better clouds, come close.
     level: advanced
-    needs: [climate-model, cloud-feedback, geological-time-scale]
+    needs: [climate-model, cloud-feedback, geological-time-scale, polar-amplification]
     aliases: [eocene]
     sources: [zhu-modeling-past-hothouse-climates]
 
@@ -67,7 +83,7 @@ lessons:
     title: Rock that drinks carbon
     short: Rock that drinks carbon
     goal: Raise a mountain range, let it rain, and follow the carbon to the sea floor.
-    teaches: [silicate-weathering, carbonate-burial]
+    teaches: [silicate-weathering, mountains-that-cool, carbonate-burial]
 
   - id: two-pumps
     title: Two pumps
@@ -80,6 +96,12 @@ lessons:
     short: What the mud keeps
     goal: Bury a swamp, then grow new clay, and watch the air change.
     teaches: [buried-carbon-and-oxygen, reverse-weathering]
+
+  - id: frozen-to-the-equator
+    title: Frozen to the equator
+    short: Frozen to the equator
+    goal: Cover the Earth with ice, and find out what can melt it again.
+    teaches: [snowball-earth]
 
   - id: a-world-without-ice
     title: A world without ice
