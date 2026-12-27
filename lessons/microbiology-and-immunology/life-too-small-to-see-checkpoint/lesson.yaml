@@ -19,6 +19,9 @@ terms:
   - id: nucleus
     term: nucleus
     means: A separate room inside a cell that holds most of its DNA.
+  - id: cholera
+    term: cholera
+    means: A severe illness of the gut. A bacterium causes it, and people often get it from dirty water.
   - id: cellulose
     term: cellulose
     means: The tough stuff in the walls of plant cells. Grass, cotton and paper are full of it.
@@ -70,8 +73,8 @@ steps:
           items:
             - text: A flu virus
               say: >-
-                It is a microbe, so a microscope is right. But it is only about 100 nanometres wide.[@flu-virus] Enlarged 1,000 times,
-                that is still just a tenth of a millimetre.
+                It is a microbe, so a microscope is right. But it is only about 100 nanometres wide.[@flu-virus] Which of the two
+                microscopes did the text name for viruses?
             - text: A phage on the skin of a bacterium
               say: >-
                 The bacterium shows up in a normal microscope. But what sits on it is far smaller. Remember what kind of thing a
@@ -114,8 +117,8 @@ steps:
         - part: threads
           find: The long branching threads, bottom right
           say: >-
-            Cell sits next to cell, so a chain of bacteria comes to mind. But look into the rooms of these threads. In each
-            there is a nucleus, so this is a mould.[@fungus-nucleus]
+            Cell sits next to cell, so a chain of bacteria comes to mind. But look into the rooms of these threads. In each there
+            is a nucleus, which no bacterium has.[@fungus-nucleus] Long threads like these make up a mould.[@mould-threads]
       hints:
         - Ask first which of them are cells.
         - Then look for a room for the DNA. Who hasn't got one?
@@ -124,8 +127,8 @@ steps:
     title: Case 2, the crowded thumbnail
     about: microbiome
     text: >-
-      A witness claims, "There are more people in my city than microbes on a thumbnail of my skin." The detective
-      smiles. On a patch of that size, up to a billion can live.[@skin-billion]
+      A witness claims, "A million people live in my city. A thumbnail of my skin can't have as many
+      microbes." The detective smiles. On a patch of that size, up to a billion can live.[@skin-billion]
 
       Your body has about 37 trillion cells of its own,[@own-cells] and you remember how many microbes there are
       for each of them. You also know roughly how many people live on Earth.
@@ -162,14 +165,15 @@ steps:
     title: Case 3, the map of London
     about: germ-theory
     text: >-
-      London, 1854. Cholera is raging. John Snow marks all the cases that he hears of on a map. People get their
-      water from wells in the neighbourhood.[@snow]
+      London, 1854. [Cholera](#cholera) is raging. Many blame bad air, but John Snow suspects the
+      water.[@snow-water] He marks the cases on a map. People get their water from wells in the
+      neighbourhood.[@snow]
 
       Here is a simpler map of our own. The points marked A, B and C are wells. Every other point is a home where
       somebody fell ill.
     exercise:
       type: explore
-      ask: Move the tip of the pin to the place that is nearest to all the homes together.
+      ask: Move the tip of the pin to the place from which the average way to the homes is shortest.
       controls:
         - {id: px, label: To the right, from: 0, to: 10, step: 1, start: 1}
         - {id: py, label: Up, from: 0, to: 10, step: 1, start: 9}
@@ -202,8 +206,8 @@ steps:
       goal: way < 117
       solution: {px: 6, py: 4}
       right: >-
-        Well B is right there. In London it was the well in Broad Street, and the handle of its pump was taken
-        off.[@snow] A map and some counting had led to it, and no microscope.
+        Well B is right there. In London the cases crowded round the well in Broad Street, and the handle of its pump was
+        taken off.[@snow] The water was not the germ itself. It was the road that the germ took.[@cholera]
       wrong:
         - when: way > 200
           say: >-
@@ -241,7 +245,7 @@ steps:
           correct: true
           say: >-
             Yes. A mould grows into what it lives on, as a net of fine threads.[@mould-threads] A knife that follows the coloured
-            spot doesn't follow the threads.
+            spot doesn't follow the threads. So the slice isn't as good as new.
         - text: The spot was the whole mould, so it is gone
           say: >-
             It does look as if it sat on top. But think of the mushroom in the forest. Which part of a fungus do you see, and
@@ -284,8 +288,7 @@ steps:
             That's right in metres, but the question asks for millimetres. How many millimetres are 0.01 metres?
         - answer: 10000000
           say: >-
-            You multiplied 100 by 100,000, just as you should. But the result counts nanometres. How many millimetres are
-            that?
+            You multiplied 100 by 100,000, just as you should. But the result counts nanometres. How many millimetres is that?
         - answer: 1
           say: >-
             That is right in centimetres. The question asks for millimetres, so there is one more step to go.
@@ -326,8 +329,8 @@ steps:
         - text: The number of her own cells that can break down cellulose
           goes: same
           say: >-
-            It would be handy if her body could take over. But it never had the tools for this job, and it doesn't get them from
-            one day to the next.
+            It would be handy if her body could take over. But her cells never had the tools for this job. So the number
+            was zero, and it stays at zero.
       hints:
         - Who did the work, the cow or her guests?
         - Follow the grass on its way through the cow.
@@ -347,7 +350,8 @@ steps:
         file: figures/road.svg
         alt: >-
           On the left, a silkworm with a sad face, with small dots round it. In the middle, a hand carries a leaf with the same
-          dots to the right. There sits a cheerful silkworm. At the top, wind blows in through a window.
+          dots to the right. There sits a cheerful silkworm. At the top, wind without any dots blows in through a
+          window.
       places:
         - part: ill
           name: Here the germ comes from
@@ -423,7 +427,7 @@ steps:
         - The last gap is a relative of the mould and the mushroom.
 
   - id: spilled-soup
-    title: Case 9, the spilled soup
+    title: Case 9, the sneezed-on soup
     about: virus
     text: >-
       Somebody with the flu has sneezed over a bowl of warm soup. An assistant has written a report about what the
@@ -458,8 +462,8 @@ steps:
     about: microbe
     text: >-
       A client had a wish. "All [microbes](#microbe) should vanish, and we would be healthy for ever!" The
-      detective advises against it. Many microbes are [decomposers](#decomposer), which break down what is
-      dead.[@decomposers] Others give us food.[@good-work]
+      detective advises against it. Many fungi, for example, are [decomposers](#decomposer),
+      which break down what is dead.[@decomposers] Others give us food.[@good-work]
     exercise:
       type: predict
       ask: What happens to each of these in the year after that?
@@ -518,7 +522,7 @@ steps:
             ill says nothing against them.
       hints:
         - Look for something that no bacterium has.
-        - Three of these findings would be odd, but possible.
+        - Three of these findings are possible with bacteria, even if some would surprise you.
 
 adapted_from:
   - source: kimball-biology
@@ -613,6 +617,22 @@ evidence:
       was removed. That was long before the germ was clearly recognised. We leave out the source's claim that this ended the
       epidemic.
     quote: plotted on a map the location of all the cases he learned of
+  - id: snow-water
+    source: bazan-principles-epidemiology
+    where: 'The chapter "Introduction and History of Epidemiology", the part "John Snow: The Father of Modern Epidemiology (1854)"'
+    link: https://iopn.library.illinois.edu/pressbooks/epidemiologyaprimer/chapter/introductionandhistory/
+    says: >-
+      At that time, cholera was believed to spread through bad air. John Snow thought that it passed on through dirty water,
+      and he mapped the cases in Soho, a district of London.
+    quote: Snow hypothesized that cholera was transmitted through contaminated water
+  - id: cholera
+    source: kimball-biology
+    where: Section 19.2A, Bacteria, the paragraph on Vibrio cholerae
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria
+    says: >-
+      Cholera is a severe illness of the intestine, caused by the bacterium Vibrio cholerae. People get it from food or, more
+      often, from water that is contaminated with the bacteria.
+    quote: water that is contaminated with the bacteria
   - id: mould-threads
     source: kaiser-microbiology
     where: Section 8.3, Molds, the part on mould morphology
@@ -676,11 +696,13 @@ evidence:
       new shells.
     quote: The virion attaches to the surface of the host cell
   - id: decomposers
-    source: maki-fungi-that-fight-bugs
-    where: The section "What are Entomopathogenic Fungi?", first paragraph
-    link: https://kids.frontiersin.org/articles/10.3389/frym.2026.1619163
-    says: Fungi are decomposers and recycle nutrients. They are essential for life on Earth.
-    quote: they are decomposers and nutrient recyclers
+    source: kimball-biology
+    where: Section 19.1.7, Fungi, "Characteristics of Fungi", the sentence on fungi that live as saprophytes
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.07%3A_Fungi
+    says: >-
+      Fungi that get their food from the surroundings decompose dead organisms. This sets free the nutrients in them, so that
+      living things can use them again.
+    quote: decomposing dead organisms and releasing their nutrients for reuse by the living
   - id: good-work
     source: kaiser-microbiology
     where: Section 1.1, Introduction to Microbiology, "Benefits of Microbial Activity"
