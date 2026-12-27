@@ -1,0 +1,103 @@
+format: unit/1
+id: alarms-inside-the-cell
+title: Alarms inside the cell
+question: How does a single cell notice that something is wrong inside it?
+summary: Cells look for DNA in the wrong place, for odd RNA and for signs of damage. Some of them then call for help by bursting.
+
+animal:
+  model: big-brown-bat
+  name: Big brown bat
+  story: >-
+    Bats can carry viruses and hardly fall ill. In this bat a brake holds back the gene for an important
+    alarm message. Its cells still fight the virus, but with less inflammation.
+  source: banerjee-novel-insights-into-immune
+  where: The part on limited inflammatory responses
+  link: https://doi.org/10.3389/fimmu.2020.00026
+
+concepts:
+  - id: danger-signal
+    title: Danger signal
+    summary: Molecules that belong inside your cells and mean trouble outside. So your defenders notice damage even when no germ is there.
+    level: advanced
+    needs: [pattern-recognition, inflammation]
+    related: [cell-biology/regulated-necrosis]
+    sources: [murao-release-mechanisms-major-damps]
+
+  - id: inflammasome
+    title: Inflammasome
+    summary: Sensors in the cell join up into a wheel when something is wrong. The wheel switches on an enzyme that makes IL-1 ready to use.
+    level: advanced
+    needs: [pattern-recognition, interleukin-1]
+    related: [cell-biology/biomolecular-condensate]
+    sources: [fu-structural-mechanisms-nlrp3-inflammasome, zheng-inflammasome-activation-regulation-toward]
+
+  - id: pyroptosis
+    title: Pyroptosis
+    summary: Death with a bang. Proteins called gasdermins punch holes in the membrane, the cell bursts, and the germ loses its hiding place.
+    level: advanced
+    needs: [inflammasome, cell-biology/apoptosis]
+    related: [cell-biology/regulated-necrosis]
+    sources: [zhou-gasdermins-executors-pyroptosis-decade]
+
+  - id: cgas-sting
+    title: DNA in the wrong place
+    summary: DNA belongs in the nucleus. If the sensor cGAS finds some outside it, it makes a signal that calls for interferon.
+    level: advanced
+    needs: [interferon, pattern-recognition]
+    related: [cyclic-nucleotide-alarm, cell-biology/second-messenger]
+    sources: [zhang-regulation-cgas-sting-pathway, slavik-cbass-cgas-sting-origins]
+
+  - id: viral-rna-sensing
+    title: Spotting foreign RNA
+    summary: Your cells are full of RNA. The sensor RIG-I checks how a strand begins, and it lets your own go because it has a cap.
+    level: advanced
+    needs: [interferon, viral-genomes]
+    sources: [solotchi-proofreading-mechanisms-innate-immune]
+
+  - id: mitochondrial-dna-alarm
+    title: When mitochondria leak
+    summary: Mitochondria still carry DNA like that of bacteria. If it leaks out, the cell may take it for an invader.
+    level: advanced
+    needs: [cgas-sting, cell-biology/mitochondrion]
+    related: [cell-biology/endosymbiosis]
+    sources: [heilig-mitochondrial-dna-cell-death]
+
+  - id: neutrophil-net
+    title: Neutrophil nets
+    summary: Some neutrophils throw out their own DNA as a sticky net. It catches germs, but it can also harm your tissue.
+    level: advanced
+    needs: [phagocyte, cell-biology/chromatin]
+    sources: [wang-neutrophil-extracellular-traps-homeostasis, louwe-innate-immune-system-fights]
+
+  - id: effector-triggered-immunity
+    title: Noticing the tampering
+    summary: Some cells don't look for the germ but for what it does. When a cell part has been tampered with, the alarm goes off.
+    level: advanced
+    needs: [pattern-recognition, molecular-syringe]
+    related: [botany/plant-immunity]
+    sources: [remick-effector-triggered-immunity]
+
+lessons:
+  - id: dna-out-of-place
+    title: DNA out of place
+    short: DNA out of place
+    goal: Decide which DNA and RNA should set off an alarm.
+    teaches: [cgas-sting, viral-rna-sensing, mitochondrial-dna-alarm]
+
+  - id: the-wheel-of-alarm
+    title: The wheel of alarm
+    short: The wheel of alarm
+    goal: Build the wheel, and see why a cell may burst on purpose.
+    teaches: [danger-signal, inflammasome, pyroptosis]
+
+  - id: nets-and-tampering
+    title: Nets and tampering
+    short: Nets and tampering
+    goal: Catch germs with DNA, and notice them by the damage they do.
+    teaches: [neutrophil-net, effector-triggered-immunity]
+
+checkpoint:
+  id: alarms-inside-the-cell-checkpoint
+  title: Real alarm or false alarm?
+  short: Checkpoint
+  goal: Judge what each cell has noticed and what it should do.

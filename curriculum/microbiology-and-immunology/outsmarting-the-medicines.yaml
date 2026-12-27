@@ -1,0 +1,96 @@
+format: unit/1
+id: outsmarting-the-medicines
+title: Outsmarting the medicines
+question: How can a bacterium survive a medicine that kills its sister?
+summary: Where antibiotics hit, how bacteria escape, and why resistance is a story about rivers, farms and geese as well as hospitals.
+
+animal:
+  model: barnacle-goose
+  name: Barnacle goose
+  story: >-
+    Geese know no borders. Birds that migrate can pick up bacteria with resistance genes in one country and
+    leave them in the next.
+  source: kim-antibiotic-resistome-one-health
+  where: The part on wild animals and the environment
+  link: https://doi.org/10.1038/s12276-021-00569-z
+
+concepts:
+  - id: antibiotic-targets
+    title: Where antibiotics hit
+    summary: "Good antibiotics strike parts that bacteria have and you don't: the mesh of their wall, their kind of ribosome, or tools that copy their DNA."
+    level: core
+    needs: [bacterial-cell, peptidoglycan]
+    related: [biochemistry/antibiotics-on-the-ribosome, cell-biology/ribosome]
+    sources: [kaiser-microbiology, halawa-antibiotic-action-resistance-updated]
+
+  - id: ways-to-resist
+    title: Four ways to resist
+    summary: Break the drug, pump it out, keep it out, or change the part it hits. Most resistance is one of these.
+    level: core
+    needs: [antibiotic-resistance, antibiotic-targets]
+    sources: [kaiser-microbiology, halawa-antibiotic-action-resistance-updated]
+
+  - id: resistome
+    title: Resistance everywhere
+    summary: Resistance genes live in soil, in rivers and even in glaciers. Some were found in ground that has been frozen for 30,000 years.
+    level: advanced
+    needs: [ways-to-resist, genetics/horizontal-gene-transfer]
+    related: [ecology/community]
+    sources: [kim-antibiotic-resistome-one-health, gattinger-exploring-antibiotic-resistance-earths, venter-antimicrobial-resistance-healthcare]
+
+  - id: cost-of-resistance
+    title: The price of resistance
+    summary: Resistance often slows a bacterium down. Without the drug it may lose the race, unless a second change makes up for the cost.
+    level: advanced
+    needs: [ways-to-resist, biology/trade-offs]
+    related: [biology/natural-selection]
+    sources: [card-historical-contingency-antibiotic-resistance]
+
+  - id: persister-cells
+    title: Persister cells
+    summary: "A few cells rest while the drug kills those that grow. They aren't resistant: once awake, their offspring are as easy to kill as before."
+    level: advanced
+    needs: [antibiotic-resistance, growth-curve]
+    related: [dormant-bacteria, sos-response]
+    sources: [niu-bacterial-persisters-molecular-mechanisms, balaban-definitions-guidelines-research-antibiotic]
+
+  - id: biofilm-tolerance
+    title: Safe in the slime
+    summary: In a biofilm drugs get in slowly, and hungry cells hardly grow. So the same bacteria survive far more than when they swim alone.
+    level: advanced
+    needs: [biofilm, antibiotic-targets]
+    related: [persister-cells]
+    sources: [liu-mechanisms-antimicrobial-resistance-biofilms]
+
+  - id: resistance-depends-on-history
+    title: The past matters
+    summary: Twelve lines of bacteria grew apart for thousands of generations. How easily each one became resistant depended on what it had been through.
+    level: expert
+    needs: [cost-of-resistance, genetics/mutation]
+    related: [biology/historical-contingency]
+    sources: [card-historical-contingency-antibiotic-resistance]
+
+lessons:
+  - id: lock-picks
+    title: Lock picks for a tiny cell
+    short: Lock picks for a tiny cell
+    goal: Match each escape trick with the spot where the drug strikes.
+    teaches: [antibiotic-targets, ways-to-resist]
+
+  - id: asleep-not-resistant
+    title: Asleep, not resistant
+    short: Asleep, not resistant
+    goal: Tell cells that hide from cells that have really changed.
+    teaches: [persister-cells, biofilm-tolerance]
+
+  - id: genes-on-the-move
+    title: Genes on the move
+    short: Genes on the move
+    goal: Follow resistance through rivers and geese, and see when it fades.
+    teaches: [resistome, cost-of-resistance, resistance-depends-on-history]
+
+checkpoint:
+  id: outsmarting-the-medicines-checkpoint
+  title: Why did it survive?
+  short: Checkpoint
+  goal: Name the reason why each bacterium got away.

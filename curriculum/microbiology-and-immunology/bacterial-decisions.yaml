@@ -1,0 +1,110 @@
+format: unit/1
+id: bacterial-decisions
+title: How bacteria decide
+question: How does a cell without a brain make a good decision?
+summary: Bacteria measure food, stress, time and their neighbours, and they switch genes to match. The circuits are small enough to understand.
+
+animal:
+  model: bedbug
+  name: Bedbug
+  story: >-
+    Male bedbugs wound the females when they mate, and new bacteria get in. Researchers listened to the
+    bacteria before and after. The chemical signals between them had changed.
+  source: otti-do-bacteria-change-their
+  where: The abstract and the part on how females are wounded
+  link: https://doi.org/10.3389/frym.2019.00001
+
+concepts:
+  - id: catabolite-repression
+    title: Best food first
+    summary: Given two kinds of sugar, many bacteria finish the better one first. They build the tools for the second only when the first runs out.
+    level: advanced
+    needs: [bacterial-cell, genetics/operon]
+    related: [genetics/gene-regulation]
+    sources: [sonnleitner-comparative-analysis-molecular-mechanisms]
+
+  - id: two-component-system
+    title: Sensor and messenger
+    summary: One protein in the membrane feels a change outside. It hands a phosphate to a second protein, which switches genes on or off.
+    level: advanced
+    needs: [bacterial-cell, genetics/gene-regulation, cell-biology/signal-receptor]
+    sources: [greenwich-chvg-chvi-regulatory-network]
+
+  - id: sigma-factor
+    title: Sigma factor
+    summary: A removable part that tells the copying machine where to start. Swap it, and a different set of genes is read.
+    level: advanced
+    needs: [genetics/transcription, bacterial-cell]
+    related: [genetics/transcription-factor]
+    sources: [mascher-past-present-future-extracytoplasmic, gottesman-trouble-coming-signaling-pathways]
+
+  - id: general-stress-response
+    title: One alarm for many troubles
+    summary: Hunger, damage and crowding all switch on the same set of protective genes. A cell that is ready for one trouble copes with others.
+    level: advanced
+    needs: [sigma-factor, growth-curve]
+    related: [dormant-bacteria]
+    sources: [gottesman-trouble-coming-signaling-pathways, hews-maintaining-integrity-under-stress]
+
+  - id: bacterial-small-rna
+    title: Small RNAs in bacteria
+    summary: Short pieces of RNA stick to messages and block them or keep them alive. One of them can steer dozens of genes.
+    level: advanced
+    needs: [genetics/translation, genetics/gene-regulation]
+    related: [genetics/rna-interference]
+    sources: [papenfort-small-rnas-large-networks]
+
+  - id: cyclic-di-gmp
+    title: Swim or settle
+    summary: One small molecule tips the balance. With plenty of it, a bacterium settles and builds a biofilm. With little, it swims off.
+    level: advanced
+    needs: [biofilm, two-component-system]
+    related: [cell-biology/second-messenger]
+    sources: [wang-biofilm-formation-mechanistic-insights, wille-biofilm-dispersion-key-biofilm]
+
+  - id: sos-response
+    title: SOS response
+    summary: Damaged DNA sets off an alarm. The cell stops dividing and repairs itself, and sometimes it makes more mistakes on the way.
+    level: advanced
+    needs: [genetics/dna-repair, genetics/gene-regulation]
+    related: [genetics/mutation-rate, persister-cells]
+    sources: [podlesek-dna-damage-inducible-sos]
+
+  - id: bacterial-clock
+    title: A clock without a brain
+    summary: Cyanobacteria live by the light. An inner clock made of three proteins tells them when morning is near, even in the dark.
+    level: advanced
+    needs: [bacterial-cell, genetics/gene-regulation]
+    related: [biology/homeostasis]
+    sources: [fang-prokaryotic-circadian-systems]
+
+lessons:
+  - id: dessert-comes-last
+    title: Dessert comes last
+    short: Dessert comes last
+    goal: Predict what a bacterium eats first and how it finds out what is there.
+    teaches: [catabolite-repression, two-component-system]
+
+  - id: one-alarm-for-all
+    title: One alarm for all
+    short: One alarm for all
+    goal: Follow a warning from the damage to the genes.
+    teaches: [sigma-factor, general-stress-response, sos-response]
+
+  - id: fine-tuning
+    title: Fine-tuning
+    short: Fine-tuning
+    goal: Turn the dials that sit after the main switch.
+    teaches: [bacterial-small-rna, cyclic-di-gmp]
+
+  - id: morning-in-a-green-cell
+    title: Morning in a green cell
+    short: Morning in a green cell
+    goal: Find out how a single cell can know what time it is.
+    teaches: [bacterial-clock]
+
+checkpoint:
+  id: bacterial-decisions-checkpoint
+  title: Run the cell
+  short: Checkpoint
+  goal: Choose the right switch for each surprise.

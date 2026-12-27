@@ -1,0 +1,88 @@
+format: unit/1
+id: parasites-with-a-plan
+title: Parasites with a plan
+question: Why would a parasite need three different animals to grow up?
+summary: Single cells and worms that travel from host to host. Each stage of their lives fits one host, and each host fights back.
+
+animal:
+  model: gilthead-seabream
+  name: Gilthead seabream
+  story: >-
+    A tiny flatworm leaves a sea snail, slips through the skin of this fish and moves to its brain. There it
+    waits until a gull eats the fish. In the gull it grows up.
+  source: beest-which-way-brain-parasites
+  where: The parts on the life cycle and on the ways into the fish
+  link: https://doi.org/10.3389/frym.2020.00025
+
+concepts:
+  - id: parasite-life-cycle
+    title: A life in several hosts
+    summary: Many parasites change hosts as they grow. In one host they multiply without mating, and in another they mate.
+    level: core
+    needs: [ecology/parasitism]
+    related: [biology/life-cycle]
+    sources: [beest-which-way-brain-parasites, colunga-ramirez-aquatic-parasites-tiny]
+
+  - id: malaria-parasite
+    title: The malaria parasite
+    summary: A single cell that needs a mosquito and a person. In you it hides first in the liver and then in red blood cells.
+    level: advanced
+    needs: [parasite-life-cycle, protist, disease-vector]
+    sources: [li-malaria-past-present-future, guttery-molecular-mechanisms-driving-plasmodium]
+
+  - id: gametocyte
+    title: Ready for the mosquito
+    summary: Only a few malaria parasites in blood turn into the form that a mosquito can pick up. It is a choice between growing and travelling.
+    level: advanced
+    needs: [malaria-parasite]
+    related: [biology/trade-offs]
+    sources: [ngotho-revisiting-gametocyte-biology-malaria]
+
+  - id: coat-switching
+    title: Changing coats
+    summary: The parasite of sleeping sickness wears one protein coat out of many hundreds. When antibodies learn it, a few cells already wear another.
+    level: advanced
+    needs: [protist, antibody]
+    related: [immune-evasion, genetics/gene-regulation]
+    sources: [chulanetra-revisiting-mechanisms-immune-evasion, pays-pathogenesis-african-trypanosomiasis]
+
+  - id: toxoplasma
+    title: The parasite that likes cats
+    summary: Toxoplasma can live in almost any warm-blooded animal, but it mates only in cats. Infected mice may lose their fear of cats.
+    level: advanced
+    needs: [parasite-life-cycle, protist]
+    related: [behaviour-manipulation]
+    sources: [mendonca-natividade-toxoplasma-gondii-microbe, attias-life-cycle-toxoplasma-gondii]
+
+  - id: parasitic-worms
+    title: Worms that stay for years
+    summary: Blood flukes and other worms are huge beside a bacterium. They can live in a host for many years because they calm its defences.
+    level: advanced
+    needs: [parasite-life-cycle]
+    related: [helminth-regulation]
+    sources: [nation-schistosome-migration-definitive-host, maizels-regulation-immunity-allergy-helminth, harnett-epigenetic-changes-induced-parasitic]
+
+lessons:
+  - id: three-homes-one-life
+    title: Three homes, one life
+    short: Three homes, one life
+    goal: Follow a parasite from snail to fish to gull, and from mouse to cat.
+    teaches: [parasite-life-cycle, toxoplasma]
+
+  - id: between-blood-and-mosquito
+    title: Between blood and mosquito
+    short: Between blood and mosquito
+    goal: Trace the stages of malaria and find the narrow places in its path.
+    teaches: [malaria-parasite, gametocyte]
+
+  - id: how-to-stay-hidden
+    title: How to stay hidden
+    short: How to stay hidden
+    goal: Compare a parasite that changes its coat with one that calms the guards.
+    teaches: [coat-switching, parasitic-worms]
+
+checkpoint:
+  id: parasites-with-a-plan-checkpoint
+  title: Find the next host
+  short: Checkpoint
+  goal: Work out from the clues where each parasite goes next.
