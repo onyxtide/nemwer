@@ -69,7 +69,7 @@ Papers without an open licence are missing here, and most of the classic ones ar
 [`outside.json`](outside.json) holds the ids of the records that are an exception to the rule. There are two groups:
 
 - **`stricter_licence`** (4): papers from the audited list whose licence turned out to be stricter. Their records say what a lesson may do with them.
-- **`still_used`** (172): papers that a map, a lesson or the story of an animal named before 27 December 2026, and that aren't in the audited list. Their records stay so that these credits still work. **Nothing new may name them.** The subject pages show them at the very end, under "Not for anything new".
+- **`still_used`**: papers that a map, a lesson or the story of an animal named before 27 December 2026, and that aren't in the audited list. Their records stay so that these credits still work. **Nothing new may name them.** The subject pages show them at the very end, under "Not for anything new".
 
 When the last map or lesson that names one of these papers has another source, delete its record and its line in `outside.json`.
 
