@@ -31,7 +31,7 @@ steps:
     title: The detective needs tools
     about: microbe
     text: >-
-      The silkworm has opened a detective agency for very small culprits. Twelve cases lie on the desk, and it
+      The silkworm has opened a detective agency for very small culprits. Eleven cases lie on the desk, and it
       needs your help.
 
       First, the tools. A normal microscope enlarges about 1,000 times and shows bacteria. An electron
@@ -166,11 +166,11 @@ steps:
       London, 1854. Cholera is raging. John Snow marks the homes of the ill on a map. People get their water from
       wells in the neighbourhood.[@snow]
 
-      Here is a simpler map of our own. Each point is a home where somebody fell ill. There are three wells. To
-      the right and up, they are at 2 and 8, at 6 and 4, and at 9 and 9.
+      Here is a simpler map of our own. The points marked A, B and C are wells. Every other point is a home where
+      somebody fell ill.
     exercise:
       type: explore
-      ask: Move the crossing of the two lines to the place that is nearest to all the homes together.
+      ask: Move the tip of the pin to the place that is nearest to all the homes together.
       controls:
         - {id: px, label: To the right, from: 0, to: 10, step: 1, start: 1}
         - {id: py, label: Up, from: 0, to: 10, step: 1, start: 9}
@@ -178,13 +178,12 @@ steps:
         way: 5*(sqrt((px-4)^2+(py-3)^2) + sqrt((px-8)^2+(py-5)^2) + sqrt((px-5)^2+(py-6)^2) + sqrt((px-7)^2+(py-2)^2) + sqrt((px-5)^2+(py-4)^2) + sqrt((px-7)^2+(py-4)^2) + sqrt((px-6)^2+(py-5.5)^2) + sqrt((px-6)^2+(py-2.5)^2) + sqrt((px-2)^2+(py-6)^2) + sqrt((px-10)^2+(py-2)^2))
       graph:
         alt: >-
-          A map with ten points. Eight of them crowd round one place right of the middle and a little below it. One lies far to
-          the left, and one far to the right. Two lines cross at the place that you choose.
+          A map with ten homes and three wells. Eight homes crowd round well B, a little below the middle. One home lies far to
+          the left, and one far to the right. Wells A and C lie at the top. The pin points to the place that you choose.
         x: {label: To the right, from: 0, to: 10}
         y: {label: Up, from: 0, to: 10}
         curves:
-          - {label: Your line across, y: py, colour: blue}
-          - {label: Your line up, y: py + 2000*(x - px), colour: gold}
+          - {label: Your pin, y: py + 5*abs(x - px), colour: gold}
         points:
           - {x: 4, y: 3}
           - {x: 8, y: 5}
@@ -196,12 +195,15 @@ steps:
           - {x: 6, y: 2.5}
           - {x: 2, y: 6}
           - {x: 10, y: 2}
+          - {x: 2, y: 8, label: A}
+          - {x: 6, y: 4, label: B}
+          - {x: 9, y: 9, label: C}
       readouts:
         - {label: Average way to the homes, value: way, unit: m}
       goal: way < 117
       solution: {px: 6, py: 4}
       right: >-
-        There is a well right there. In London it was the one in Broad Street. The handle of its pump was taken off, and the
+        Well B is right there. In London it was the well in Broad Street. The handle of its pump was taken off, and the
         epidemic ended.[@snow] Nobody had needed to see the germ.
       wrong:
         - when: way > 200
@@ -217,12 +219,12 @@ steps:
             Now you have passed the crowd. One home far out on the right pulls you there, but most of them lie more to the left.
         - when: py > 4
           say: >-
-            Left and right are fine now. But more homes lie below your line than above it. Go down a little.
+            Left and right are fine now. But more homes lie below the tip of your pin than above it. Go down a little.
         - when: py < 4
           say: >-
-            Left and right are fine now. But you have gone too far down, and more homes lie above your line. Go up a little.
+            Left and right are fine now. But you have gone too far down, and more homes lie above the tip of your pin. Go up a little.
       hints:
-        - Move only one line at a time, and keep going as long as the way gets shorter.
+        - Move the pin in one direction at a time, and keep going as long as the way gets shorter.
         - A single home far away counts less than a whole crowd.
 
   - id: lunch-box
@@ -301,8 +303,8 @@ steps:
         - Enlarged 100,000 times means multiplied by 100,000.
         - A million nanometres are one millimetre.
 
-  - id: the-calf
-    title: Case 6, the hungry calf
+  - id: the-cow
+    title: Case 6, the hungry cow
     about: microbiome
     text: >-
       A cow eats grass all day. But she can't break down the [cellulose](#cellulose) in it herself. The microbes
