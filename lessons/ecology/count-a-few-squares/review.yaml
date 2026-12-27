@@ -2,7 +2,7 @@
 format: review/1
 lesson: count-a-few-squares
 answers:
-- seal: 3eb333705807
+- seal: 7fccb80ca10e
   by: ai
   'on': '2026-12-27'
   step: a-white-meadow
@@ -34,17 +34,16 @@ answers:
   answer:
   - 0
   right: true
-- seal: d1d6a8594b31
+- seal: 7b8ab6d1b17a
   by: ai
   'on': '2026-12-27'
   step: how-many-squares
   answer:
     n: 16.0
   right: true
-- seal: f52a3d84057e
+- seal: d354f686fcda
   by: ai
   'on': '2026-12-27'
-  note: A single draw by lot can also come out high or low. I took the question to mean what usually happens.
   step: let-the-lot-decide
   answer:
   - up
@@ -69,7 +68,7 @@ answers:
   step: a-tidy-report
   answer: 2
   right: true
-- seal: bb48bcb16aba
+- seal: dc2f447aadef
   by: ai
   'on': '2026-12-27'
   step: any-meadow
@@ -102,33 +101,28 @@ sources:
     draw.'
   evidence: fair-share
   verdict: supported
-- seal: 5e19c5aa8dc0
+- seal: dc6e03ceae46
   by: ai
   'on': '2026-12-27'
-  note: 'Opened the first link, “Sample size matters”. The exact words stand there. Remark: the source compares
-    small and large samples. That each further square is likely to help is a small step on from this, and the page
-    of slower-gain says it outright. For the sum behind the last mark, see slower-gain.'
+  note: 'Opened the first link and read “Sample size matters”. The exact words stand there. Just before them, the
+    page says that random samples, “especially if the sample size is small”, are not necessarily representative,
+    and gives an example: 20 people from a half female population, with a chance of 0.06 that 70% or more are female.
+    The summary and the three claims follow. That the gain gets smaller is not said here, but the other source carries
+    it. Remark: the page names Mikki Hebl and David Lane as its authors.'
   evidence: larger-sample
   verdict: supported
-- seal: ea0e85ae3541
+- seal: 4cc748e69aa1
   by: ai
   'on': '2026-12-27'
-  note: 'Opened the first link, “Variance”. The summary is right: the page gives the standard error as σ divided
-    by the square root of N. Two things are not right in the text of how-many-squares. First, 38% of 308 is 117,
-    not 118. The 118 fits only an unrounded share of about 38.3%. Second, “about two out of three” needs estimates
-    that are spread nearly like a normal distribution. The page says so only under “Central Limit Theorem”, for
-    growing N, and calls N = 2 “far from a normal distribution”. Neither our place nor our summary covers that.
-    The recap follows.'
+  note: 'Opened the first link and read the whole page, with the formulas, which are pictures. Everything in the
+    summary is right and stands under “Variance”: the variance is σ²/N, and the standard error is σ/√N. That the
+    gain gets smaller follows from the root. Only the place is too narrow. The claim that the curve shows how far
+    an estimate typically “misses the true number” also needs the averages to centre on the true one. The source
+    says so under “Mean”, just above (μM = μ), and not under “Variance”. Naming both headings would settle it. Remarks:
+    118 of 308 is 38%, but the sheet doesn''t give the counts behind the 118, so I couldn''t work that out again.
+    The formula is for independent draws. When no square can be drawn twice, the true miss is a little smaller.'
   evidence: slower-gain
   verdict: partly
-- seal: 9f271735480a
-  by: ai
-  'on': '2026-12-27'
-  note: 'Opened the first link. The sentence below Figure 2 gives 68% within one standard deviation as a general
-    rule for any normal distribution. Remark: this page doesn''t say that estimates from a few squares are spread
-    like that. The missing step and the sum behind the last mark are noted at slower-gain.'
-  evidence: two-thirds
-  verdict: supported
 - seal: a4edb1b280e4
   by: ai
   'on': '2026-12-27'
@@ -154,19 +148,18 @@ sources:
   evidence: lines
   verdict: supported
 reading:
-- seal: 05049ed01fac
+- seal: d95b5958bd9f
   by: ai
   'on': '2026-12-27'
-  note: 'The sums are right, in the replies too. The lesson never comes back to the opening question, whether there
-    are more daisies each year or fewer. One sentence in how-many-squares could do it: a rough estimate can''t show
-    a small change.'
+  note: All sums hold, and each reply fits its wrong number. In the reply to 360,000, the learner has to work out
+    alone that the 6,000 are minutes. The words "than the 6,000 minutes" would help.
   part: a-white-meadow
   verdict: ok
-- seal: c6abcb5bbc26
+- seal: e8e6d9c2f0ac
   by: ai
   'on': '2026-12-27'
-  note: Only one order works, and the limit of the analogy is the right one. The hint "You can't draw a square before
-    there are squares" can be read as sketching a square. "Draw by lot" or "pick" would avoid that.
+  note: Only one order works, and the limit of the soup picture is the right one. "From all over it" is a little
+    loose, because a lot can also leave a part of the meadow out.
   part: a-few-squares
   verdict: ok
 - seal: 58d300048262
@@ -182,21 +175,22 @@ reading:
   'on': '2026-12-27'
   part: two-numbers
   verdict: ok
-- seal: 79907e8b9440
+- seal: 9009559bc990
   by: ai
   'on': '2026-12-27'
-  note: 16 is right (19.6%, and 20.4% for 15), and so is about 20 for the whole meadow. 38% of 308 is 117, not 118.
-    The 118 comes from 38.4%, which the readout shows, so "about 118" would be safer. For more than 40 squares,
-    "gain hardly anything" is a little strong, because the miss still falls from 9% to 4%. "Each extra minute gains
-    you little" would be exact.
+  note: 'Recalculated: 38.4% (118 daisies) for 5 squares, 20.4% for 15, 19.6% for 16, and about 20 squares for 6,000.
+    Three ideas for the words. The reply above 16 says "That is close enough to the true number", but a single estimate
+    can still miss by more, so "typically close enough" is safer. With 15 or 17 squares, "so few" and "spare a few"
+    sound odd to somebody who is one step away. And "needs only about 20" comes right after a goal of 20%, so "about
+    20 squares" is clearer.'
   part: how-many-squares
   verdict: ok
-- seal: 79f2120d1fd9
+- seal: 5c96d8cc05a5
   by: ai
   'on': '2026-12-27'
-  note: 747 and 62 fit the picture. In "The number of daisies that really grow there", "there" could also mean the
-    frames, above all when this item comes first. "In the whole corner" would be clear. "All full" is a bit much,
-    as two of the nine squares hold only 5 and 6, but all nine are above the average.
+  note: The frames hold 96 and 8 daisies, so 747 and 62 are right. Line style, caption and alt text carry it without
+    colour. The second hint says that one of the three doesn't depend on people at all. It means the counting, but
+    how many daisies grow in a meadow does depend on mowing. "Doesn't depend on who counts" would be exact.
   part: let-the-lot-decide
   verdict: ok
 - seal: 540a74f52211
@@ -210,11 +204,12 @@ reading:
   'on': '2026-12-27'
   part: a-tidy-report
   verdict: ok
-- seal: 5001fc6fc928
+- seal: 6e48f4295ab4
   by: ai
   'on': '2026-12-27'
-  note: The formula and all the replies are right. "Many are smaller" is true, but it is a fact about real frames,
-    and the reason under "uncited" doesn't cover it. A and a sound alike when they are read aloud.
+  note: The formula and all five wrong ones are answered correctly. $A$ and $a$ differ only in their case, which
+    is easy to mix up when typing or when the page is read aloud. The list of symbols helps, but another letter
+    for the frame would be safer.
   part: any-meadow
   verdict: ok
 - seal: 50767669c540
