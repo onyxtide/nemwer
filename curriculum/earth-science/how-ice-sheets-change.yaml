@@ -1,0 +1,93 @@
+format: unit/1
+id: how-ice-sheets-change
+title: How ice sheets change
+question: How can ice on land that is frozen hard slide into the sea?
+summary: How ice flows, what holds it back, and why its future is so hard to foresee.
+
+animal:
+  model: snow-petrel
+  name: Snow petrel
+  story: >-
+    On a three-week journey across the ice of West Antarctica, a team of scientists saw almost no living thing.
+    Then, 430 kilometres from the coast, three snow petrels came to visit the camp at Christmas.
+  source: nasa-earth-observatory
+  where: Feathered Christmas Visitors
+  link: https://earthobservatory.nasa.gov/blogs/fromthefield/2012/02/10/feathered-christmas-visitors
+
+concepts:
+  - id: ice-flow
+    title: Ice that flows
+    summary: Below about fifty metres, ice bends and flows under its own weight without breaking. The brittle surface with its cracks rides on top.
+    level: advanced
+    needs: [glacier-budget]
+    related: [physics/non-newtonian-fluid]
+    sources: [earle-physical-geology]
+
+  - id: basal-sliding
+    title: A wet bed
+    summary: Heat from the Earth and friction can melt the ice from below. On a film of water, the ice slides much faster.
+    level: advanced
+    needs: [ice-flow, heat-inside-the-earth]
+    sources: [stal-geothermal-heat-antarctic-ice, earle-physical-geology]
+
+  - id: ice-shelf-buttressing
+    title: The floating brace
+    summary: Where the ice sheet reaches the sea it floats, still joined to the land. These shelves hold back the ice behind them.
+    level: advanced
+    needs: [ice-sheet, ice-flow]
+    aliases: [ice-shelf]
+    sources: [siegert-why-should-we-worry, winkelmann-antarctic-ice-sheet]
+
+  - id: ocean-driven-melt
+    title: Warm water from below
+    summary: The sea melts the ice shelves from underneath. A thin layer of water right below the ice decides how fast.
+    level: advanced
+    needs: [ice-shelf-buttressing, sea-water-density]
+    related: [physics/boundary-layer]
+    sources: [rosevear-how-does-ocean-melt]
+
+  - id: iceberg-calving
+    title: When ice breaks off
+    summary: Icebergs carry away about half of the ice that Greenland and Antarctica lose. How much depends mostly on how fast the ice flows.
+    level: advanced
+    needs: [ice-shelf-buttressing]
+    sources: [alley-iceberg-calving-regimes-transitions, cenedese-icebergs-melting]
+
+  - id: marine-ice-sheet-instability
+    title: A slope the wrong way
+    summary: In parts of Antarctica, the ground under the ice gets deeper inland. Once the edge draws back there, the retreat could feed itself.
+    level: advanced
+    needs: [ocean-driven-melt, iceberg-calving]
+    aliases: [grounding-line]
+    sources: [stokes-warming-polar-ice-sheets]
+
+lessons:
+  - id: ice-on-the-move
+    title: Ice on the move
+    short: Ice on the move
+    goal: Pile up snow until it flows, then put water under it.
+    teaches: [ice-flow, basal-sliding]
+
+  - id: the-floating-brace
+    title: The floating brace
+    short: The floating brace
+    goal: Take the ice shelf away, and see what the glacier does.
+    teaches: [ice-shelf-buttressing, ocean-driven-melt]
+
+  - id: how-an-iceberg-is-born
+    title: How an iceberg is born
+    short: How an iceberg is born
+    goal: Find out why ice breaks off where it does.
+    teaches: [iceberg-calving]
+
+  - id: downhill-inland
+    title: Downhill, inland
+    short: Downhill, inland
+    goal: Let an ice sheet draw back over a slope that falls inland.
+    teaches: [marine-ice-sheet-instability]
+
+checkpoint:
+  id: how-ice-sheets-change-checkpoint
+  title: The ice in three hundred years
+  short: Checkpoint
+  goal: Say what holds an ice sheet together, and what could set it free.

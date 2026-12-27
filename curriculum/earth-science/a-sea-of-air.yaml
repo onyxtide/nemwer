@@ -1,0 +1,85 @@
+format: unit/1
+id: a-sea-of-air
+title: A sea of air
+question: What is the wind, and what pushes it?
+summary: What air is made of, how it lies in layers, and why it never stays still.
+
+animal:
+  model: black-footed-albatross
+  name: Black-footed albatross
+  story: >-
+    These albatrosses followed a research ship off California. They cross the ocean almost without a wingbeat,
+    because they draw energy from the wind above the waves.
+  source: nasa-earth-observatory
+  where: "Earth Expeditions: Finding Nature at Sea During NASA's S-MODE Field Campaign"
+  link: https://science.nasa.gov/blogs/earth-expeditions/2022/11/03/finding-nature-at-sea-during-nasas-s-mode-field-campaign/
+
+concepts:
+  - id: atmosphere
+    title: Air
+    summary: Mostly nitrogen and oxygen, held to the Earth by gravity. About half of the air lies in the lowest six kilometres.
+    level: foundations
+    needs: []
+    related: [physics/atmospheric-pressure]
+    aliases: [air-composition]
+    sources: [nugent-atmospheric-processes, noaa-jetstream]
+
+  - id: layers-of-the-atmosphere
+    title: Layers of the air
+    summary: Weather happens in the lowest layer, where it gets colder as you climb. Above it lies the stratosphere, which its ozone warms.
+    level: foundations
+    needs: [atmosphere]
+    related: [chemistry/ozone-layer]
+    aliases: [troposphere, stratosphere]
+    sources: [nugent-atmospheric-processes, noaa-jetstream]
+
+  - id: wind
+    title: Wind
+    summary: Air moves from where the pressure is higher to where it is lower. The turning of the Earth bends the path of large winds.
+    level: foundations
+    needs: [atmosphere]
+    related: [physics/pressure, physics/coriolis-effect]
+    sources: [noaa-jetstream, ritter-physical-environment]
+
+  - id: sea-breeze
+    title: Sea breeze
+    summary: On a sunny day the land warms faster than the sea. Warm air rises there, and cooler air flows in from the water.
+    level: foundations
+    needs: [wind, sea-and-heat]
+    related: [physics/convection]
+    aliases: [land-breeze]
+    sources: [noaa-jetstream, ritter-physical-environment]
+
+  - id: wind-belts
+    title: Winds round the world
+    summary: Air rises near the equator and sinks in the subtropics, and that keeps the trade winds blowing. Farther away, winds from the west are common.
+    level: foundations
+    needs: [wind]
+    related: [space-science/atmospheric-circulation]
+    aliases: [trade-winds, westerlies]
+    sources: [noaa-jetstream, ritter-physical-environment]
+
+lessons:
+  - id: the-air-above-you
+    title: The air above you
+    short: The air above you
+    goal: Climb through the air, and find out where the weather ends.
+    teaches: [atmosphere, layers-of-the-atmosphere]
+
+  - id: why-the-wind-blows
+    title: Why the wind blows
+    short: Why the wind blows
+    goal: Warm a beach, and make a wind that turns round at night.
+    teaches: [wind, sea-breeze]
+
+  - id: sailing-round-the-world
+    title: Sailing round the world
+    short: Sailing round the world
+    goal: Choose a route on which the wind is behind you.
+    teaches: [wind-belts]
+
+checkpoint:
+  id: a-sea-of-air-checkpoint
+  title: Which way does it blow?
+  short: Checkpoint
+  goal: Tell from land, sea and Sun which way the wind will blow.

@@ -1,0 +1,81 @@
+format: unit/1
+id: water-underground
+title: Water underground
+question: Where does a spring get its water when it hasn't rained for weeks?
+summary: How rain sinks in and moves through the ground, how it feeds springs and wells, and how it hollows out caves.
+
+animal:
+  model: sifaka
+  name: Sifaka
+  story: >-
+    In the west of Madagascar, water has carved limestone into a forest of needle-sharp spires. The sifaka, a
+    lemur, jumps nimbly from one spire to the next.
+  source: nasa-earth-observatory
+  where: Tsingy de Bemaraha National Park, Madagascar
+  link: https://science.nasa.gov/earth/earth-observatory/tsingy-de-bemaraha-national-park-madagascar-41407/
+
+concepts:
+  - id: groundwater
+    title: Groundwater
+    summary: Rain sinks in until it reaches ground whose gaps are all full of water. The top of this zone is the water table.
+    level: foundations
+    needs: [water-cycle]
+    aliases: [water-table]
+    sources: [pearson-groundwater, earle-physical-geology]
+
+  - id: aquifer
+    title: Aquifers
+    summary: Ground that stores water and lets it through, like sand or cracked rock. Clay has gaps too, but water hardly passes them.
+    level: foundations
+    needs: [groundwater]
+    aliases: [porosity, permeability]
+    sources: [earle-physical-geology, pearson-groundwater]
+
+  - id: springs-and-wells
+    title: Springs and wells
+    summary: Where the water table meets the surface, water flows out as a spring. A well is a hole that reaches below the water table.
+    level: foundations
+    needs: [groundwater]
+    sources: [pearson-groundwater, earle-physical-geology]
+
+  - id: cave
+    title: Caves
+    summary: Rain and soil make water slightly acidic. Over many thousands of years it dissolves limestone into caves, and dripping water builds stone icicles there.
+    level: foundations
+    needs: [groundwater, rocks-from-life, weathering]
+    related: [chemistry/carbonate-system]
+    aliases: [karst, stalactite]
+    sources: [earle-physical-geology]
+
+  - id: groundwater-use
+    title: Using groundwater
+    summary: Wells can take water out faster than rain puts it back. Then the water table sinks, and wells and streams can run dry.
+    level: foundations
+    needs: [springs-and-wells]
+    aliases: [groundwater-depletion]
+    sources: [pearson-groundwater, earle-physical-geology]
+
+lessons:
+  - id: water-in-the-gaps
+    title: Water in the gaps
+    short: Water in the gaps
+    goal: Pour rain onto sand and clay, and see where it goes.
+    teaches: [groundwater, aquifer]
+
+  - id: why-a-spring-flows
+    title: Why a spring flows
+    short: Why a spring flows
+    goal: Find the place where water comes out by itself, and see what happens when many wells pump.
+    teaches: [springs-and-wells, groundwater-use]
+
+  - id: rooms-made-by-rain
+    title: Rooms made by rain
+    short: Rooms made by rain
+    goal: Dissolve a cave out of solid rock.
+    teaches: [cave]
+
+checkpoint:
+  id: water-underground-checkpoint
+  title: The dry well
+  short: Checkpoint
+  goal: Find out why a well has run dry, and where its water came from.

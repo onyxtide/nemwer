@@ -1,0 +1,95 @@
+format: unit/1
+id: tomorrows-weather
+title: Tomorrow's weather
+question: How can anyone know today whether it will rain on Friday?
+summary: How the air is measured, how computers work out its future, and how far ahead anyone can see.
+
+animal:
+  model: wandering-albatross
+  name: Wandering albatross
+  story: >-
+    An albatross with a sensor crosses huge parts of the ocean but seldom sees the same place twice, like a
+    satellite that circles the Earth. A white stork returns to the same fields again and again.
+  source: nasa-earth-observatory
+  where: Animals as Earth System Observers
+  link: https://earthobservatory.nasa.gov/images/152542/animals-as-earth-system-observers
+
+concepts:
+  - id: weather-observations
+    title: Measuring the sky
+    summary: Weather stations, balloons, ships, aircraft and satellites measure the air all day long. Every forecast starts from what they report.
+    level: core
+    needs: [weather-forecast, earth-from-space]
+    aliases: [radiosonde]
+    sources: [noaa-jetstream, nugent-atmospheric-processes, holmberg-predicting-future]
+
+  - id: weather-radar
+    title: Seeing the rain
+    summary: Radar sends out pulses of radio waves and listens for the echo from raindrops. A shift in the echo shows which way they move.
+    level: core
+    needs: [rain-and-snow]
+    related: [physics/doppler-effect]
+    sources: [noaa-jetstream]
+
+  - id: numerical-weather-prediction
+    title: The air in boxes
+    summary: A supercomputer divides the air into boxes and works out, step by step, what flows from each box into the next.
+    level: core
+    needs: [weather-observations]
+    related: [mathematics/numerical-differential-equations]
+    sources: [holmberg-predicting-future, rose-climate-laboratory]
+
+  - id: predictability-limit
+    title: Where foresight ends
+    summary: No measurement is perfect, and small errors grow from day to day. So the details of the weather can't be known far ahead.
+    level: core
+    needs: [numerical-weather-prediction]
+    related: [mathematics/chaos]
+    aliases: [butterfly-effect]
+    sources: [balwada-learning-machine-learning-lorenz, chu-what-do-bouncing-balls]
+
+  - id: ensemble-forecast
+    title: Many forecasts at once
+    summary: Start the same model many times with slightly different values. If the runs agree, you can trust them. If they scatter, give a chance.
+    level: core
+    needs: [predictability-limit]
+    related: [mathematics/probability]
+    sources: [holmberg-predicting-future, fischer-storylines-unprecedented-heatwaves-based]
+
+  - id: learned-forecasts
+    title: Forecasts that learn
+    summary: Programs trained on many years of past weather help to correct forecasts and may take over some of the work. This is still being studied.
+    level: core
+    needs: [numerical-weather-prediction]
+    sources: [waqas-artificial-intelligence-numerical-weather]
+
+lessons:
+  - id: eyes-on-the-sky
+    title: Eyes on the sky
+    short: Eyes on the sky
+    goal: Launch a balloon and switch on a radar, and see what each of them can tell you.
+    teaches: [weather-observations, weather-radar]
+
+  - id: the-air-in-boxes
+    title: The air in boxes
+    short: The air in boxes
+    goal: Work out by hand what flows from box to box, then let a computer do it.
+    teaches: [numerical-weather-prediction]
+
+  - id: fifty-futures
+    title: Fifty futures
+    short: Fifty futures
+    goal: Change the start by a hair, and watch the forecasts drift apart.
+    teaches: [predictability-limit, ensemble-forecast]
+
+  - id: learning-from-old-weather
+    title: Learning from old weather
+    short: Learning from old weather
+    goal: Let a program learn from the past, and test it on a day it has never seen.
+    teaches: [learned-forecasts]
+
+checkpoint:
+  id: tomorrows-weather-checkpoint
+  title: Chance of rain
+  short: Checkpoint
+  goal: Make a forecast for Friday, and say how sure you are.

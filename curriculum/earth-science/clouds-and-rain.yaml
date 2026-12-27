@@ -1,0 +1,91 @@
+format: unit/1
+id: clouds-and-rain
+title: Clouds and rain
+question: Why do clouds float, although they are made of water?
+summary: How invisible vapour becomes cloud, and cloud becomes rain or snow.
+
+animal:
+  model: montane-woodcreeper
+  name: Montane woodcreeper
+  story: >-
+    This songbird is often found in cloud forests. Fifteen years of satellite pictures showed how often clouds
+    cover each place on Earth. Those maps tell where the bird lives better than maps of warmth and rain do.
+  source: nasa-earth-observatory
+  where: Using Clouds to Map Life
+  link: https://science.nasa.gov/earth/earth-observatory/using-clouds-to-map-life-87873/
+
+concepts:
+  - id: humidity
+    title: Water vapour in the air
+    summary: Air holds water as an invisible gas. The warmer it is, the more of this vapour there can be.
+    level: foundations
+    needs: [atmosphere]
+    related: [physics/latent-heat]
+    aliases: [relative-humidity]
+    sources: [noaa-jetstream, nugent-atmospheric-processes]
+
+  - id: dew-point
+    title: Dew point
+    summary: Cool air far enough, and its vapour turns into droplets. That is why grass is wet in the morning.
+    level: foundations
+    needs: [humidity]
+    aliases: [dew, fog]
+    sources: [nugent-atmospheric-processes, ritter-physical-environment]
+
+  - id: cloud-formation
+    title: How clouds form
+    summary: Rising air spreads out and cools until its vapour settles on tiny specks of dust, salt or smoke. The droplets hardly fall.
+    level: foundations
+    needs: [dew-point]
+    related: [physics/ideal-gas-law, chemistry/aerosol]
+    aliases: [cloud-seeds]
+    sources: [noaa-jetstream, gordon-studying-seeds-clouds-cern, nugent-atmospheric-processes]
+
+  - id: kinds-of-clouds
+    title: Kinds of clouds
+    summary: Heaps, layers and feathers, high, middle or low. The shape of a cloud tells what the air is doing.
+    level: foundations
+    needs: [cloud-formation]
+    aliases: [cumulus, stratus, cirrus]
+    sources: [noaa-jetstream, nugent-atmospheric-processes]
+
+  - id: rain-and-snow
+    title: Rain and snow
+    summary: Cloud droplets must join or freeze until they are heavy enough to fall. The air on the way down decides between rain, sleet and snow.
+    level: foundations
+    needs: [cloud-formation]
+    aliases: [precipitation]
+    sources: [nugent-atmospheric-processes, noaa-jetstream, wahl-cloud-ice]
+
+  - id: weather-fronts
+    title: Weather fronts
+    summary: Where warm and cold air meet, the warm air is lifted. Clouds and rain gather along this border.
+    level: foundations
+    needs: [cloud-formation, wind]
+    aliases: [warm-front, cold-front]
+    sources: [nugent-atmospheric-processes, ritter-physical-environment]
+
+lessons:
+  - id: water-you-cant-see
+    title: Water you can't see
+    short: Water you can't see
+    goal: Make dew on a cold glass, and find out how warm air hides so much water.
+    teaches: [humidity, dew-point]
+
+  - id: how-a-cloud-is-born
+    title: How a cloud is born
+    short: How a cloud is born
+    goal: Lift a parcel of air until a cloud appears, and name what you see.
+    teaches: [cloud-formation, kinds-of-clouds]
+
+  - id: when-it-rains
+    title: When it rains
+    short: When it rains
+    goal: Grow a droplet until it falls, and see why rain follows a front.
+    teaches: [rain-and-snow, weather-fronts]
+
+checkpoint:
+  id: clouds-and-rain-checkpoint
+  title: Will it rain?
+  short: Checkpoint
+  goal: Read the clouds, the air and the front, and say what is coming.

@@ -1,0 +1,100 @@
+format: unit/1
+id: worlds-in-a-computer
+title: Worlds in a computer
+question: How do you build an Earth out of numbers?
+summary: What climate models work out, what they have to estimate, and how measurements keep them honest.
+
+animal:
+  model: labords-chameleon
+  name: Labord's chameleon
+  story: >-
+    No satellite can see a chameleon from space. But scientists fed a model with satellite data and old records
+    of finds on Madagascar. It then predicted where chameleons like this one should live.
+  source: nasa-earth-observatory
+  where: Uncovering Chameleons
+  link: https://science.nasa.gov/earth/earth-observatory/uncovering-chameleons/
+
+concepts:
+  - id: climate-model
+    title: An Earth made of equations
+    summary: A climate model divides air, sea, ice and land into boxes and works out how energy and water move between them, year after year.
+    level: advanced
+    needs: [numerical-weather-prediction, energy-budget]
+    related: [physics/finite-difference-simulation]
+    sources: [williams-computing-climate, rose-climate-laboratory]
+
+  - id: parameterisation
+    title: What falls between the boxes
+    summary: Clouds and whirls smaller than a box can't be worked out one by one. A rule gives their total effect, and here models differ.
+    level: advanced
+    needs: [climate-model]
+    sources: [balwada-learning-machine-learning-lorenz, rose-climate-laboratory]
+
+  - id: land-surface-model
+    title: Fields and forests in the model
+    summary: "Soil that stores water, leaves that give it off, snow that melts: the ground has a model of its own, inside the large one."
+    level: advanced
+    needs: [climate-model, soil-water, evapotranspiration]
+    sources: [blyth-advances-land-surface-modelling]
+
+  - id: data-assimilation
+    title: Bringing model and measurement together
+    summary: A model drifts away from the real world, and measurements have gaps. Weigh the two by how far you can trust them, and combine them.
+    level: advanced
+    needs: [climate-model, ensemble-forecast]
+    related: [mathematics/bayesian-inference]
+    sources: [van-leeuwen-particle-filters, balwada-learning-machine-learning-lorenz, tierney-advances-paleoclimate-data-assimilation]
+
+  - id: internal-variability
+    title: The climate's own ups and downs
+    summary: Even without a push from outside, the Pacific is warmer for some years and cooler for others. A few years don't prove a trend.
+    level: advanced
+    needs: [climate-model, el-nino]
+    aliases: [pacific-decadal-variability]
+    sources: [lorenzo-modes-mechanisms-pacific-decadal]
+
+  - id: downscaling
+    title: From the globe to your valley
+    summary: The boxes of a global model are often larger than a valley. Finer models or statistics work out what the change means for one place.
+    level: advanced
+    needs: [climate-model, mountain-climate]
+    sources: [morris-university-toronto-climate-downscaling]
+
+  - id: emergent-constraint
+    title: Letting the present judge the future
+    summary: Models disagree about the future, but also about things you can measure today. If the two are linked, measuring narrows the range.
+    level: advanced
+    needs: [parameterisation, soil-carbon]
+    related: [mathematics/linear-regression]
+    sources: [varney-soil-carbon-turnover-warming]
+
+lessons:
+  - id: build-an-earth
+    title: Build an Earth
+    short: Build an Earth
+    goal: Fill a globe with boxes, and decide what to do with everything that is too small.
+    teaches: [climate-model, parameterisation]
+
+  - id: the-ground-below-the-model
+    title: The ground below the model
+    short: The ground in the model
+    goal: Give your model soil, leaves and snow, then zoom in on one valley.
+    teaches: [land-surface-model, downscaling]
+
+  - id: model-meets-measurement
+    title: Model meets measurement
+    short: Model meets measurement
+    goal: Bring a model that has drifted off back to the truth.
+    teaches: [data-assimilation, emergent-constraint]
+
+  - id: noise-or-trend
+    title: Noise or trend?
+    short: Noise or trend?
+    goal: Hide a slow trend in the ups and downs of the sea, and try to find it again.
+    teaches: [internal-variability]
+
+checkpoint:
+  id: worlds-in-a-computer-checkpoint
+  title: Trust, but check
+  short: Checkpoint
+  goal: Say what a climate model can tell you, and what it can't.

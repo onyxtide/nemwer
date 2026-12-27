@@ -1,0 +1,92 @@
+format: unit/1
+id: the-frozen-earth
+title: The frozen Earth
+question: How can solid ice flow down a mountain?
+summary: Glaciers that flow, ice that covers continents and seas, and ground that never thaws.
+
+animal:
+  model: dall-sheep
+  name: Dall sheep
+  story: >-
+    In the snow of Alaska's mountains, light new snow lets these wild sheep sink in. Researchers who measured
+    snow beside their tracks found that dense, packed snow carries them.
+  source: nasa-earth-observatory
+  where: "Notes from the Field: Snow Surveys and Dall Sheep"
+  link: https://earthobservatory.nasa.gov/blogs/fromthefield/2017/05/09/snow-surveys-and-dall-sheep
+
+concepts:
+  - id: glacier
+    title: Glaciers
+    summary: Snow that doesn't melt in summer piles up and is pressed into ice. When the ice is thick enough, it flows under its own weight.
+    level: foundations
+    needs: []
+    sources: [earle-physical-geology, altena-observing-change-glacier-flow]
+
+  - id: glacier-budget
+    title: A glacier's budget
+    summary: A glacier gains snow higher up and loses ice lower down. If it loses more than it gains, its end moves back.
+    level: foundations
+    needs: [glacier]
+    aliases: [mass-balance]
+    sources: [earle-physical-geology]
+
+  - id: traces-of-ice
+    title: What ice leaves behind
+    summary: Glaciers carve wide valleys and scratch the rock below them. Where they melt, they leave heaps of rubble and boulders far from home.
+    level: foundations
+    needs: [glacier, erosion, deposition]
+    aliases: [moraine, erratic]
+    sources: [earle-physical-geology]
+
+  - id: ice-sheet
+    title: Ice sheets
+    summary: Ice kilometres thick covers Antarctica and most of Greenland. If all of it melted, the sea would rise by more than fifty metres.
+    level: foundations
+    needs: [glacier]
+    sources: [earle-physical-geology, winkelmann-antarctic-ice-sheet]
+
+  - id: sea-ice
+    title: Sea ice
+    summary: Frozen sea water that floats on the ocean, a few metres thick. It holds little salt, and its melting hardly changes the sea level.
+    level: foundations
+    needs: []
+    related: [physics/buoyancy]
+    sources: [webb-introduction-oceanography, castellani-freezing-sun]
+
+  - id: permafrost
+    title: Permafrost
+    summary: Ground so cold that it stays frozen all year round. Only its top layer thaws in summer.
+    level: foundations
+    needs: []
+    sources: [swanson-permafrost-draining-lakes-arctic]
+
+lessons:
+  - id: a-river-of-ice
+    title: A river of ice
+    short: A river of ice
+    goal: Pile up snow until it flows, and find out why a glacier grows or shrinks.
+    teaches: [glacier, glacier-budget]
+
+  - id: what-the-ice-left
+    title: What the ice left
+    short: What the ice left
+    goal: Read from a valley that ice was once here.
+    teaches: [traces-of-ice]
+
+  - id: ice-on-land-ice-at-sea
+    title: Ice on land, ice at sea
+    short: Ice on land, ice at sea
+    goal: Melt an ice sheet and sea ice, and see which of them lifts the sea.
+    teaches: [ice-sheet, sea-ice]
+
+  - id: ground-that-never-thaws
+    title: Ground that never thaws
+    short: Ground that never thaws
+    goal: Dig down on a summer day in Alaska, and find where the thaw stops.
+    teaches: [permafrost]
+
+checkpoint:
+  id: the-frozen-earth-checkpoint
+  title: Has ice been here?
+  short: Checkpoint
+  goal: Tell from land, sea and ground what the ice has done.
