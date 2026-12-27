@@ -2,43 +2,20 @@ format: unit/1
 id: how-plates-work
 title: How plates work
 question: What pulls a plate the size of an ocean across the Earth?
-summary: Where ocean floor is made and where it sinks, what drives the plates, and how their speed is measured.
+summary: Where ocean floor sinks and continents tear, how oceans open and close, and what drives the plates.
 
 animal:
-  model: spider-crab
-  name: Spider crab
+  model: aleutian-cackling-goose
+  name: Aleutian cackling goose
   story: >-
-    Hot, mineral-rich water streams out of the floor of the Pacific where plates move apart. Tube worms crowd
-    around such hot springs. Scientists saw a spider crab eating them.
-  source: kious-this-dynamic-earth
-  where: Spider crab, and Exploring the deep ocean floor
-  link: https://pubs.usgs.gov/gip/dynamic/spider_crab.html
+    In the north, the Pacific plate sinks beneath the North American plate, and a string of volcanoes has built
+    the Aleutian Islands. A few kinds of birds are native to these islands, among them the Aleutian cackling
+    goose.
+  source: nasa-earth-observatory
+  where: The Aleutian Islands
+  link: https://science.nasa.gov/earth/earth-observatory/the-aleutian-islands-83822/
 
 concepts:
-  - id: oceanic-crust
-    title: How ocean crust is built
-    summary: Mantle rises at ocean ridges and partly melts. The melt usually sets as basalt pillows on top, upright sheets below and gabbro at the bottom.
-    level: core
-    needs: [seafloor-spreading, how-rock-melts, intrusion, partial-melting]
-    aliases: [ophiolite, pillow-lava]
-    sources: [earle-physical-geology, webb-introduction-oceanography]
-
-  - id: magnetic-stripes
-    title: Stripes on the sea floor
-    summary: Cooling basalt keeps the direction of the magnetic field, which has often turned round. So matching stripes run along both sides of a ridge.
-    level: core
-    needs: [oceanic-crust, earths-magnetic-field]
-    aliases: [vine-matthews-hypothesis]
-    sources: [earle-physical-geology, kious-this-dynamic-earth]
-
-  - id: ageing-ocean-floor
-    title: Ocean floor grows old
-    summary: Away from the ridge, ocean floor grows older, colder and denser, and mud collects on it. Where two ocean plates meet, the older often sinks.
-    level: core
-    needs: [oceanic-crust]
-    aliases: [age-of-the-ocean-floor]
-    sources: [webb-introduction-oceanography, earle-physical-geology]
-
   - id: subduction
     title: Plates that sink
     summary: Where plates collide, cold, dense ocean floor dives below the other plate and returns to the mantle. Earthquakes mark its path.
@@ -64,6 +41,21 @@ concepts:
     aliases: [east-african-rift, triple-junction]
     sources: [earle-physical-geology, kious-this-dynamic-earth]
 
+  - id: passive-margin
+    title: Quiet coasts
+    summary: Along most coasts of the Atlantic, no plate sinks. Continent and ocean floor move along together, as one plate.
+    level: core
+    needs: [subduction, continental-rift]
+    sources: [earle-physical-geology]
+
+  - id: ocean-cycle
+    title: Oceans that open and close
+    summary: Supercontinents break up, oceans open, and later many close again. The Atlantic is widening today, but it too may close in the far future.
+    level: core
+    needs: [passive-margin, subduction, supercontinent]
+    aliases: [wilson-cycle]
+    sources: [earle-physical-geology]
+
   - id: what-drives-plates
     title: What drives the plates?
     summary: Sinking ocean floor pulls its plate along, and at the ridges plates slide off the high ground. Most geologists think these two forces count most.
@@ -73,21 +65,7 @@ concepts:
     aliases: [slab-pull, ridge-push]
     sources: [earle-physical-geology]
 
-  - id: measuring-plate-motion
-    title: Watching a plate move
-    summary: Satellite navigation shows how far points move each year. Plates turn, so some parts are faster. Magnetic stripes average over millions of years.
-    level: core
-    needs: [magnetic-stripes, plate-tectonics, dating-rocks]
-    aliases: [gps, euler-pole]
-    sources: [kious-this-dynamic-earth, earle-physical-geology]
-
 lessons:
-  - id: a-floor-with-a-memory
-    title: A floor with a memory
-    short: A floor with a memory
-    goal: Build ocean floor at a ridge, let the magnetic field turn round, and see how the floor changes as it grows old.
-    teaches: [oceanic-crust, magnetic-stripes, ageing-ocean-floor]
-
   - id: down-it-goes
     title: Down it goes
     short: Down it goes
@@ -100,14 +78,20 @@ lessons:
     goal: Pull a continent apart, and see what comes before a new ocean.
     teaches: [continental-rift]
 
-  - id: push-pull-and-measure
-    title: Push, pull and measure
-    short: Push, pull and measure
-    goal: Weigh the forces on a plate, and measure how fast it goes.
-    teaches: [what-drives-plates, measuring-plate-motion]
+  - id: an-ocean-comes-and-goes
+    title: An ocean comes and goes
+    short: An ocean comes and goes
+    goal: Open an ocean between two halves of a continent, let its floor grow old, and close it again.
+    teaches: [passive-margin, ocean-cycle]
+
+  - id: push-and-pull
+    title: Push and pull
+    short: Push and pull
+    goal: Weigh the forces on a plate, and find out which of them count most.
+    teaches: [what-drives-plates]
 
 checkpoint:
   id: how-plates-work-checkpoint
-  title: The life of a plate
+  title: The life of an ocean
   short: Checkpoint
-  goal: Follow a piece of ocean floor from its birth at a ridge to its end in the mantle.
+  goal: Follow an ocean from the first tear in a continent until its floor has sunk into the mantle.
