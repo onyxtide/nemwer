@@ -1,0 +1,80 @@
+format: unit/1
+id: when-examples-mislead
+title: When examples mislead
+question: What can go wrong while a machine learns?
+summary: People who are missing, clues that only seem to work, loops that feed themselves, and our habit of believing a screen.
+
+animal:
+  model: cane-toad
+  name: Cane toad
+  story: >-
+    Cane toads came to Australia in 1935. The ones that move farthest gather at the front of the
+    spread, and over the years the spread has become faster. What feeds itself can grow quickly.
+  source: shaw-individual-variation-movement
+  where: Table 1, "Dispersal distance"
+
+concepts:
+  - id: biased-data
+    title: One-sided examples
+    summary: If some people hardly appear in the examples, the machine works worse for them. It also repeats unfair habits that the examples contain.
+    level: foundations
+    needs: [generalisation]
+    related: [mathematics/sampling]
+    aliases: [data-bias, sampling-bias]
+    sources: [nazer-bias-artificial-intelligence, google-machine-learning-crash-course]
+  - id: shortcut-learning
+    title: The wrong clue
+    summary: A machine can learn that whatever stands on sand is a camel. That works until a horse stands on sand.
+    level: foundations
+    needs: [generalisation]
+    aliases: [clever-hans]
+    sources: [weiss-artificial-intelligence-shortcuts, pathak-clever-hans-shortcut-learning]
+  - id: recommender-system
+    title: You may also like
+    summary: Such a system guesses what you will like from what you and people like you chose before. About somebody new, it knows nothing yet.
+    level: foundations
+    needs: [features-and-labels]
+    related: [nearest-neighbours]
+    aliases: [recommendation]
+    sources: [zhang-dive-into-deep-learning, google-machine-learning-crash-course, poole-artificial-intelligence]
+  - id: feedback-loop
+    title: Loops that feed themselves
+    summary: What a system shows first gets chosen more, and what gets chosen is shown again. In this way its own guesses become its next examples.
+    level: foundations
+    needs: [recommender-system]
+    sources: [barocas-fairness-machine-learning]
+  - id: automation-bias
+    title: Believing the screen
+    summary: People tend to accept what a computer suggests and look less closely themselves. A fluent text is easily taken for a true one.
+    level: foundations
+    needs: [hallucination]
+    aliases: [overreliance]
+    sources: [bengio-international-ai-safety-report-2026, taillandier-fluency-fallacy]
+
+lessons:
+  - id: who-is-missing
+    title: Who is missing?
+    short: Who is missing?
+    goal: How one-sided examples make a machine unfair.
+    teaches: [biased-data]
+  - id: camel-or-sand
+    title: A camel or just sand?
+    short: Camel or sand?
+    goal: How a machine can be right for the wrong reason.
+    teaches: [shortcut-learning]
+  - id: more-of-the-same
+    title: More of the same
+    short: More of the same
+    goal: How recommendations work, and how they can go round in circles.
+    teaches: [recommender-system, feedback-loop]
+  - id: the-screen-says-so
+    title: The screen says so
+    short: The screen says so
+    goal: Why we believe machines too easily, and what helps.
+    teaches: [automation-bias]
+
+checkpoint:
+  id: when-examples-mislead-checkpoint
+  title: Spot the trap
+  short: Checkpoint
+  goal: Find out what misled the machine, or the person in front of it.

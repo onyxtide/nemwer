@@ -1,0 +1,98 @@
+format: unit/1
+id: opening-the-black-box
+title: Opening the black box
+question: Why did the machine decide that?
+summary: Models that you can read, shares and maps and stand-ins that explain the others, and a test of whether any of it helps.
+
+animal:
+  model: red-panda
+  name: Red panda
+  story: >-
+    How do you recognise a red panda? One system of this kind works with clues in plain words:
+    thick, soft, reddish brown fur, and ears that are red as well. You can check such reasons
+    yourself.
+  source: mumuni-explainable-ai-language-models
+  where: Figure on models built from concepts
+
+concepts:
+  - id: interpretable-model
+    title: Simple enough to read
+    summary: A short list of rules or a small tree explains itself. With data in tables, such models can often keep up with unreadable ones.
+    level: advanced
+    needs: [tree-growing, regularisation]
+    related: [expert-systems]
+    sources: [rudin-interpretable-machine-learning]
+  - id: surrogate-explanation
+    title: A simple stand-in
+    summary: Around a single case, a simple model can imitate a complicated one. It explains only this spot, and it may be wrong elsewhere.
+    level: advanced
+    needs: [interpretable-model]
+    aliases: [lime]
+    sources: [linardatos-explainable-ai, belle-explainable-machine-learning]
+  - id: feature-attribution
+    title: Who earned the result?
+    summary: Divide a prediction among the features, as you would divide a prize among the players of a team. Other methods divide it differently.
+    level: advanced
+    needs: [permutation-importance, mathematics/expected-value]
+    aliases: [shapley-value, shap]
+    sources: [belle-explainable-machine-learning, linardatos-explainable-ai]
+  - id: saliency-map
+    title: Where did it look?
+    summary: Colour the pixels that affect the answer most. Such a map shows where a network looked, but not why, and different methods give different maps.
+    level: advanced
+    needs: [backpropagation, convolutional-network]
+    sources: [linardatos-explainable-ai, rudin-interpretable-machine-learning]
+  - id: counterfactual-explanation
+    title: What would have changed it?
+    summary: Look for the smallest change that would have led to another answer. That tells you what mattered, without opening the box.
+    level: advanced
+    needs: [classification, loss-function]
+    related: [mathematics/causal-inference]
+    sources: [linardatos-explainable-ai, belle-explainable-machine-learning, royal-society-explainable-ai]
+  - id: testing-explanations
+    title: Does the explanation help?
+    summary: An explanation can please people and still not help them to decide. Whether it does is a question for a test with people.
+    level: advanced
+    needs: [surrogate-explanation, feature-attribution, human-machine-teams]
+    related: [automation-bias]
+    sources: [rong-human-centered-explainable-ai, kim-human-centered-evaluation-explainable-ai]
+  - id: mechanistic-interpretability
+    title: Take the network apart
+    summary: Researchers try to find out which parts of a network do what, step by step. For large models, this is still far from complete.
+    level: expert
+    needs: [transformer, feature-hierarchy]
+    aliases: [circuits]
+    sources: [mumuni-explainable-ai-language-models, bengio-international-ai-safety-report-2026]
+
+lessons:
+  - id: simple-enough-to-read
+    title: Simple enough to read
+    short: Simple enough to read
+    goal: When a model explains itself, and when it needs a stand-in.
+    teaches: [interpretable-model, surrogate-explanation]
+  - id: who-earned-it
+    title: Who earned it?
+    short: Who earned it?
+    goal: How to divide a prediction fairly among its features.
+    teaches: [feature-attribution]
+  - id: where-did-it-look
+    title: Where did it look?
+    short: Where did it look?
+    goal: What a coloured map can show about a network, and what it can't.
+    teaches: [saliency-map]
+  - id: what-would-have-changed-it
+    title: What would have changed it?
+    short: What would have changed?
+    goal: How to explain a decision so that it really helps somebody.
+    teaches: [counterfactual-explanation, testing-explanations]
+  - id: take-it-apart
+    title: Take it apart
+    short: Take it apart
+    goal: How researchers look for the working parts inside a network.
+    teaches: [mechanistic-interpretability]
+
+checkpoint:
+  id: opening-the-black-box-checkpoint
+  title: Explain yourself
+  short: Checkpoint
+  goal: Choose an explanation for a decision, and check whether it helps.

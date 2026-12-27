@@ -1,0 +1,73 @@
+format: unit/1
+id: fair-machines
+title: Fair machines
+question: When is a decision fair?
+summary: Goals that measure the wrong thing, several ideas of fairness that clash, and what can be repaired.
+
+animal:
+  model: toy-poodle
+  name: Toy poodle
+  story: >-
+    A course tells of a model that finds toy poodles rather gentle. Its maker, who had a bad time
+    with one as a child, trains it again until it says otherwise. People's views slip into machines.
+  source: google-machine-learning-crash-course
+  where: Module on fairness, types of bias, example of experimenter's bias
+
+concepts:
+  - id: proxy-target
+    title: Measuring the wrong thing
+    summary: What you want to know often can't be measured, so something else has to stand in for it. An old unfairness can hide there.
+    level: advanced
+    needs: [features-and-labels, biased-data]
+    related: [specification-gaming]
+    aliases: [proxy]
+    sources: [barocas-fairness-machine-learning]
+  - id: fairness-criteria
+    title: Several kinds of fair
+    summary: 'Equal shares for each group, equal mistakes, or a score that means the same for everyone: each is a different idea of what is fair.'
+    level: advanced
+    needs: [precision-and-recall, probability-calibration, biased-data, mathematics/conditional-probability]
+    aliases: [demographic-parity, equal-opportunity]
+    sources: [barocas-fairness-machine-learning, google-machine-learning-crash-course]
+  - id: fairness-conflict
+    title: You can't have them all
+    summary: If something is more common in one group, a model that makes mistakes can't meet all these ideas at once. People have to choose.
+    level: advanced
+    needs: [fairness-criteria]
+    sources: [google-machine-learning-crash-course, pair-ai-explorables, barocas-fairness-machine-learning]
+  - id: bias-mitigation
+    title: Repair the balance
+    summary: You can change the examples, the training, or the decision at the end. Before that, ask whether a machine should decide this at all.
+    level: advanced
+    needs: [fairness-criteria, regularisation]
+    sources: [barocas-fairness-machine-learning, nazer-bias-artificial-intelligence]
+  - id: data-documentation
+    title: A label for the data
+    summary: Who collected this, from whom, how and what for? A label like the one on a food packet helps others to use the data well.
+    level: advanced
+    needs: [biased-data]
+    aliases: [datasheet]
+    sources: [paullada-data-discontents, barocas-fairness-machine-learning]
+
+lessons:
+  - id: measure-the-wrong-thing
+    title: Measure the wrong thing
+    short: Measure the wrong thing
+    goal: How a sensible number can lead to an unfair choice.
+    teaches: [proxy-target]
+  - id: several-kinds-of-fair
+    title: Several kinds of fair
+    short: Several kinds of fair
+    goal: Why fair can mean different things, and why you have to choose.
+    teaches: [fairness-criteria, fairness-conflict]
+  - id: repair-the-balance
+    title: Repair the balance
+    short: Repair the balance
+    goal: What helps to make a machine fairer, from the data to the decision.
+    teaches: [bias-mitigation, data-documentation]
+
+checkpoint:
+  id: fair-machines-checkpoint
+  title: A fair decision
+  short: Checkpoint
+  goal: Choose an idea of fairness for a real case, and give your reasons.

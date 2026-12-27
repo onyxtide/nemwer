@@ -1,0 +1,89 @@
+format: unit/1
+id: machines-that-invent
+title: Machines that invent
+question: How can a machine draw something that never existed?
+summary: Spaces to draw from, a forger with a detective, and pictures that come out of pure noise.
+
+animal:
+  model: owl-butterfly
+  name: Owl butterfly
+  story: >-
+    In one study, the two eyespots of an owl butterfly kept birds away as well as real owl eyes did.
+    Whether such spots work because they look like eyes is still argued about.
+  source: mizuno-eyespot-meta-analysis
+  where: Discussion, on De Bona et al., 2015
+
+concepts:
+  - id: variational-autoencoder
+    title: A space to draw from
+    summary: This autoencoder fills its inner space smoothly. Pick a new point there, and it unfolds into something new, though often a little blurred.
+    level: advanced
+    needs: [autoencoder, mathematics/normal-distribution, mathematics/relative-entropy]
+    related: [mathematics/bayesian-inference]
+    aliases: [vae, evidence-lower-bound]
+    sources: [bond-taylor-deep-generative-modelling, zhang-dive-into-deep-learning]
+  - id: normalising-flow
+    title: Steps that can be undone
+    summary: A chain of steps turns a simple cloud of points into a complicated one. Steps can be undone, so every picture gets a known chance.
+    level: advanced
+    needs: [backpropagation, mathematics/normal-distribution, mathematics/change-of-variables]
+    sources: [lippe-uva-deep-learning-tutorials, bond-taylor-deep-generative-modelling]
+  - id: generative-adversarial-network
+    title: Forger and detective
+    summary: One network forges pictures, and another tries to spot the fakes. Both get better, but the forger can get stuck with a few tricks.
+    level: advanced
+    needs: [convolutional-network, backpropagation]
+    related: [mathematics/zero-sum-games, mathematics/nash-equilibrium]
+    aliases: [gan, mode-collapse]
+    sources: [zhang-dive-into-deep-learning, bond-taylor-deep-generative-modelling]
+  - id: diffusion-model
+    title: From noise to picture
+    summary: Add noise to pictures until nothing is left, and train a network to undo each step. From pure noise, it then makes a new picture.
+    level: advanced
+    needs: [self-supervised-learning, mathematics/normal-distribution]
+    related: [image-segmentation]
+    aliases: [denoising]
+    sources: [neuromatch-deep-learning, tang-score-based-diffusion-models, zhang-dive-into-deep-learning]
+  - id: guided-generation
+    title: Steered by words
+    summary: A text can steer every step from noise to picture. If it steers harder, the pictures fit the words better, but become more alike.
+    level: advanced
+    needs: [diffusion-model, vision-language-model]
+    aliases: [text-to-image, classifier-free-guidance]
+    sources: [zhang-dive-into-deep-learning, frolov-text-to-image-synthesis]
+  - id: score-matching
+    title: Arrows in the noise
+    summary: Learn in which direction a noisy picture becomes more likely. If you follow these arrows, noise turns into data.
+    level: expert
+    needs: [diffusion-model, mathematics/gradient, mathematics/stochastic-calculus]
+    related: [mathematics/wiener-process]
+    aliases: [score-based-model]
+    sources: [tang-score-based-diffusion-models, neuromatch-deep-learning]
+
+lessons:
+  - id: a-space-to-draw-from
+    title: A space to draw from
+    short: A space to draw from
+    goal: How a network learns a space in which every point is a picture.
+    teaches: [variational-autoencoder, normalising-flow]
+  - id: forger-and-detective
+    title: Forger and detective
+    short: Forger and detective
+    goal: How two networks make each other better.
+    teaches: [generative-adversarial-network]
+  - id: out-of-the-noise
+    title: Out of the noise
+    short: Out of the noise
+    goal: How a picture comes out of noise, and how words steer it.
+    teaches: [diffusion-model, guided-generation]
+  - id: arrows-in-the-noise
+    title: Arrows in the noise
+    short: Arrows in the noise
+    goal: What a diffusion model learns, seen as a field of arrows.
+    teaches: [score-matching]
+
+checkpoint:
+  id: machines-that-invent-checkpoint
+  title: Make something new
+  short: Checkpoint
+  goal: Choose a way to invent, and know its typical flaw.

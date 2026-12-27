@@ -1,0 +1,82 @@
+format: unit/1
+id: fitting-a-model
+title: Fitting a model
+question: How does a model find its best numbers?
+summary: A price for each mistake, small steps downhill, a reward for staying simple, and scores that turn into chances.
+
+animal:
+  model: indo-pacific-dolphin
+  name: Indo-Pacific bottlenose dolphin
+  story: >-
+    In Shark Bay, researchers knew the ages of some dolphins. From chemical marks on their DNA, a
+    machine learned to tell age, and now estimates it for others to within about two years.
+  source: peters-epigenetic-clocks-dolphins
+  where: Sections on the epigenetic clock and its accuracy
+
+concepts:
+  - id: loss-function
+    title: A price for each mistake
+    summary: One number says how far the guesses are from the answers. Which mistakes cost most decides what the model becomes good at.
+    level: core
+    needs: [learning-by-small-corrections]
+    related: [mathematics/least-squares, mathematics/linear-regression]
+    aliases: [squared-error, cost-function]
+    sources: [google-machine-learning-crash-course]
+  - id: stochastic-gradient-descent
+    title: Rough steps downhill
+    summary: A small random batch of examples is enough to estimate which way is down. Each step is rougher, but you can take many more.
+    level: core
+    needs: [loss-function, mathematics/gradient-descent]
+    aliases: [mini-batch, epoch]
+    sources: [google-machine-learning-crash-course, karpathy-cs231n-notes]
+  - id: learning-rate
+    title: How big a step?
+    summary: If the steps are too small, training takes for ever. If they are too big, it jumps back and forth over the valley.
+    level: core
+    needs: [stochastic-gradient-descent]
+    aliases: [step-size]
+    sources: [google-machine-learning-crash-course, karpathy-cs231n-notes]
+  - id: regularisation
+    title: A price for complexity
+    summary: Make large weights cost something, and the model stops following every wobble in the examples. It then often does better on new ones.
+    level: core
+    needs: [loss-function, generalisation]
+    related: [mathematics/overfitting]
+    aliases: [weight-decay, ridge-regression]
+    sources: [google-machine-learning-crash-course, sheppert-mitigating-overfitting]
+  - id: softmax
+    title: From scores to chances
+    summary: Softmax turns a list of scores into chances that add up to one. With the loss called cross-entropy, a confident mistake costs the most.
+    level: core
+    needs: [loss-function, classification, mathematics/exponential-function]
+    related: [mathematics/logistic-regression, mathematics/relative-entropy]
+    aliases: [cross-entropy]
+    sources: [google-machine-learning-crash-course, karpathy-cs231n-notes]
+
+lessons:
+  - id: the-price-of-a-mistake
+    title: The price of a mistake
+    short: The price of a mistake
+    goal: How to say with one number how wrong a model is.
+    teaches: [loss-function]
+  - id: downhill-in-the-fog
+    title: Downhill in the fog
+    short: Downhill in the fog
+    goal: How to find the valley with rough steps of the right size.
+    teaches: [stochastic-gradient-descent, learning-rate]
+  - id: keep-it-simple
+    title: Keep it simple
+    short: Keep it simple
+    goal: Why a model should pay for being complicated.
+    teaches: [regularisation]
+  - id: scores-into-chances
+    title: Scores into chances
+    short: Scores into chances
+    goal: How a model says how sure it is.
+    teaches: [softmax]
+
+checkpoint:
+  id: fitting-a-model-checkpoint
+  title: Tune the model
+  short: Checkpoint
+  goal: Set the price, the step and the brake so that the model learns well.

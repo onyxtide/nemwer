@@ -1,0 +1,85 @@
+format: unit/1
+id: training-deep
+title: Training deep networks
+question: How do you train a hundred layers?
+summary: A good start, shortcuts past the layers, steps of the right size for each weight, and the right moment to stop.
+
+animal:
+  model: striped-bass
+  name: Striped bass
+  story: >-
+    A striped bass has small stones in its ears that grow a new layer every day, much like the rings
+    of a tree. Read layer by layer, they tell where the fish has been.
+  source: morais-secret-migrations-fish
+  where: Figure 2 and the text about it
+
+concepts:
+  - id: weight-initialisation
+    title: A good start
+    summary: If all weights start equal, all neurons of a layer learn the same. Random numbers of the right size prevent this and keep signals alive.
+    level: advanced
+    needs: [vanishing-gradient, mathematics/variance]
+    aliases: [he-initialisation, xavier-initialisation]
+    sources: [karpathy-cs231n-notes, zhang-dive-into-deep-learning, lippe-uva-deep-learning-tutorials]
+  - id: normalisation-layers
+    title: Keep the numbers in hand
+    summary: A layer that centres and rescales the signal makes deep networks easier to train. Why exactly it helps is still debated.
+    level: advanced
+    needs: [vanishing-gradient, feature-scaling, stochastic-gradient-descent]
+    aliases: [batch-normalisation, layer-normalisation]
+    sources: [zhang-dive-into-deep-learning]
+  - id: residual-connection
+    title: A way past the layers
+    summary: Each block only learns what to add to its input, and the input passes straight on. This made networks with over a hundred layers possible.
+    level: advanced
+    needs: [vanishing-gradient]
+    aliases: [resnet, skip-connection]
+    sources: [zhang-dive-into-deep-learning, lippe-uva-deep-learning-tutorials]
+  - id: adaptive-optimiser
+    title: Each weight at its own pace
+    summary: Methods such as Adam look at the latest steps and give each weight its own step size. Momentum keeps them rolling in a good direction.
+    level: advanced
+    needs: [stochastic-gradient-descent, learning-rate]
+    aliases: [adam, momentum]
+    sources: [karpathy-cs231n-notes, lippe-uva-deep-learning-tutorials]
+  - id: early-stopping
+    title: Stop in time
+    summary: Watch the error on data that isn't used for training. When it starts to rise again, the model begins to learn by heart, so stop.
+    level: core
+    needs: [generalisation, stochastic-gradient-descent]
+    sources: [google-machine-learning-crash-course, sheppert-mitigating-overfitting]
+  - id: dropout
+    title: Switch some off
+    summary: In each step of training, some neurons chosen at random stay silent. No neuron can rely on one partner, so what they learn is sturdier.
+    level: advanced
+    needs: [regularisation, forward-pass]
+    related: [random-forest]
+    sources: [karpathy-cs231n-notes, sheppert-mitigating-overfitting]
+
+lessons:
+  - id: a-good-start
+    title: A good start
+    short: A good start
+    goal: How to keep the signal alive through many layers.
+    teaches: [weight-initialisation, normalisation-layers]
+  - id: a-way-past-the-layers
+    title: A way past the layers
+    short: A way past the layers
+    goal: How a simple shortcut made very deep networks possible.
+    teaches: [residual-connection]
+  - id: at-its-own-pace
+    title: Each at its own pace
+    short: Each at its own pace
+    goal: How every weight gets a step that fits it.
+    teaches: [adaptive-optimiser]
+  - id: stop-in-time
+    title: Stop in time
+    short: Stop in time
+    goal: Two simple ways to keep a network from learning by heart.
+    teaches: [early-stopping, dropout]
+
+checkpoint:
+  id: training-deep-checkpoint
+  title: A hundred layers
+  short: Checkpoint
+  goal: Find out why a deep network doesn't learn, and repair it.

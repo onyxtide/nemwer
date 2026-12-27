@@ -1,0 +1,83 @@
+format: unit/1
+id: knowledge-and-rules
+title: Knowledge and rules
+question: Can you write down what an expert knows?
+summary: Facts and rules that draw conclusions, puzzles with conditions, plans made of steps, and webs of facts.
+
+animal:
+  model: yellow-wattlebird
+  name: Yellow wattlebird
+  story: >-
+    The yellow wattlebird is Australia's largest honeyeater, more than three times as heavy as the
+    largest sunbird. Among honeyeaters, larger birds sing lower songs. Such a simple rule already
+    explains a lot.
+  source: hay-birdsong-evolution
+  where: Section on honeyeaters and their size, and the results on body size
+
+concepts:
+  - id: knowledge-base
+    title: Facts and rules
+    summary: Store facts and rules of the kind "if this, then that". The machine draws every conclusion that follows, and can show how it got there.
+    level: core
+    needs: [rules-or-examples, mathematics/logical-statements]
+    related: [mathematics/first-order-logic]
+    aliases: [logical-inference, forward-chaining]
+    sources: [poole-artificial-intelligence]
+  - id: expert-systems
+    title: An expert in a box
+    summary: Programs of the 1970s and 1980s were meant to hold a specialist's knowledge. They could give reasons, but each worked only in a narrow field.
+    level: core
+    needs: [knowledge-base]
+    aliases: [expert-system]
+    sources: [poole-artificial-intelligence, he-generative-artificial-intelligence]
+  - id: constraint-satisfaction
+    title: Puzzles with conditions
+    summary: A timetable or a crossword asks for values that break no rule. Crossing out what can't fit leaves much less to try.
+    level: core
+    needs: [state-space-search]
+    related: [computer-science/backtracking, computer-science/sat-solvers]
+    aliases: [constraint-propagation]
+    sources: [poole-artificial-intelligence]
+  - id: automated-planning
+    title: Making a plan
+    summary: Every action needs something and changes something. A planner chains actions together until the goal is reached, before anybody moves.
+    level: core
+    needs: [state-space-search, knowledge-base]
+    aliases: [strips]
+    sources: [poole-artificial-intelligence]
+  - id: knowledge-graph
+    title: Webs of facts
+    summary: Facts become links between things, such as a city, its river and its country. A machine can follow them, and predict some that are missing.
+    level: core
+    needs: [knowledge-base]
+    related: [mathematics/networks, recommender-system]
+    aliases: [ontology]
+    sources: [poole-artificial-intelligence]
+
+lessons:
+  - id: if-this-then-that
+    title: If this, then that
+    short: If this, then that
+    goal: How a machine draws conclusions, and what the first expert programs could do.
+    teaches: [knowledge-base, expert-systems]
+  - id: nothing-may-clash
+    title: Nothing may clash
+    short: Nothing may clash
+    goal: How to solve a puzzle by crossing out what can't be.
+    teaches: [constraint-satisfaction]
+  - id: first-this-then-that
+    title: First this, then that
+    short: First this, then that
+    goal: How a machine puts actions in an order that works.
+    teaches: [automated-planning]
+  - id: a-web-of-facts
+    title: A web of facts
+    short: A web of facts
+    goal: How linked facts answer questions.
+    teaches: [knowledge-graph]
+
+checkpoint:
+  id: knowledge-and-rules-checkpoint
+  title: The expert's notebook
+  short: Checkpoint
+  goal: Choose how to write knowledge down so that a machine can use it.

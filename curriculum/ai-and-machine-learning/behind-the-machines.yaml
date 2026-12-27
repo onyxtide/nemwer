@@ -1,0 +1,76 @@
+format: unit/1
+id: behind-the-machines
+title: Behind the machines
+question: What does it take to train and run a big model?
+summary: Work shared among many processors, numbers with fewer digits, care after the launch, and computing with light.
+
+animal:
+  model: chinchilla
+  name: Chinchilla
+  story: >-
+    Chinchilla is also the name of a language model, and of a rule for training them. If you have
+    more computing to spend, let the model and the text that it reads grow in equal steps.
+  source: zhao-survey-large-language-models
+  where: Section 2.1, on the Chinchilla scaling law
+
+concepts:
+  - id: parallel-training
+    title: Share the load
+    summary: One processor is too small for a huge model. So data, layers or even single tables are split among many, which must keep in step.
+    level: advanced
+    needs: [stochastic-gradient-descent, transformer]
+    related: [computer-science/gpu, scaling-laws]
+    aliases: [data-parallelism, model-parallelism]
+    sources: [duan-efficient-training-language-models, lippe-uva-deep-learning-tutorials, zhang-dive-into-deep-learning]
+  - id: quantisation
+    title: Fewer digits
+    summary: Store each weight with fewer bits, such as 8 in place of 32. The model needs less memory, and often works almost as well.
+    level: advanced
+    needs: [forward-pass, mathematics/floating-point-numbers]
+    related: [knowledge-distillation]
+    aliases: [quantization]
+    sources: [zhao-survey-large-language-models, zhang-dive-into-deep-learning]
+  - id: model-monitoring
+    title: After the launch
+    summary: Data changes, and a program that feeds the model can break. Watch what goes in and what comes out, and plan when to train again.
+    level: advanced
+    needs: [distribution-shift]
+    aliases: [training-serving-skew]
+    sources: [google-machine-learning-crash-course]
+  - id: reproducible-learning
+    title: The same result again
+    summary: Keep the data, the code, the settings and the versions of all programs. Then others can check your result, and you can repeat it later.
+    level: advanced
+    needs: [hyperparameter-tuning, data-documentation]
+    aliases: [reproducibility]
+    sources: [feickert-reproducible-machine-learning, stoudt-responsible-data-science-workflow, google-machine-learning-crash-course]
+  - id: optical-network
+    title: Computing with light
+    summary: Light in a chip or in thin layers can do many multiplications at once, fast and with little heat. Other steps are harder.
+    level: expert
+    needs: [forward-pass, activation-function]
+    related: [computer-science/in-memory-computing]
+    sources: [fu-optical-neural-networks]
+
+lessons:
+  - id: share-the-load
+    title: Share the load
+    short: Share the load
+    goal: How a model that is too big for one machine is trained, and how it gets smaller.
+    teaches: [parallel-training, quantisation]
+  - id: after-the-launch
+    title: After the launch
+    short: After the launch
+    goal: How to keep a model working, and its results checkable.
+    teaches: [model-monitoring, reproducible-learning]
+  - id: compute-with-light
+    title: Compute with light
+    short: Compute with light
+    goal: How light can do the work of a network.
+    teaches: [optical-network]
+
+checkpoint:
+  id: behind-the-machines-checkpoint
+  title: Make it run
+  short: Checkpoint
+  goal: Plan how to train a big model, make it smaller and look after it.

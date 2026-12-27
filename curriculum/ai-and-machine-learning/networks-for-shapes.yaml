@@ -1,0 +1,80 @@
+format: unit/1
+id: networks-for-shapes
+title: Networks for shapes
+question: What if your data is a web, a molecule or a tree?
+summary: Notes between neighbours, answers that turn with the question, room for trees, and layers that melt into a flow.
+
+animal:
+  model: african-social-spider
+  name: African social spider
+  story: >-
+    African social spiders live in groups of up to a few hundred and share one web. They must tell
+    the signs of prey from the noise that their nestmates make in it.
+  source: williams-sensory-collectives
+  where: Paragraph on Stegodyphus dumicola
+
+concepts:
+  - id: graph-neural-network
+    title: Notes between neighbours
+    summary: Each point of a network collects messages from its neighbours and updates itself. After a few rounds, it knows something about its wider surroundings.
+    level: advanced
+    needs: [backpropagation, mathematics/networks, mathematics/matrices]
+    related: [mathematics/graph-laplacian]
+    aliases: [message-passing]
+    sources: [han-geometric-graph-neural-networks, lippe-uva-deep-learning-tutorials]
+  - id: equivariance
+    title: Turn the question, turn the answer
+    summary: Turn a molecule, and the forces on its atoms turn with it. Networks that are built with this symmetry don't have to learn it.
+    level: expert
+    needs: [graph-neural-network, convolutional-network, mathematics/group]
+    related: [mathematics/group-representation, mathematics/isometries]
+    aliases: [geometric-deep-learning]
+    sources: [han-geometric-graph-neural-networks, lippe-uva-deep-learning-tutorials]
+  - id: hyperbolic-embedding
+    title: Room for trees
+    summary: A tree soon runs out of space on flat paper. Curved space that widens quickly has room for all its branches, even in few dimensions.
+    level: expert
+    needs: [word-embeddings, mathematics/hyperbolic-geometry]
+    sources: [peng-hyperbolic-deep-neural-networks]
+  - id: topological-features
+    title: Holes and loops as clues
+    summary: Count the pieces, loops and holes of a shape on every scale from fine to coarse. Those that last can be clues for a network.
+    level: expert
+    needs: [features-and-labels, mathematics/persistent-homology]
+    aliases: [topological-data-analysis]
+    sources: [hensel-topological-machine-learning]
+  - id: neural-ode
+    title: Layers without steps
+    summary: Make the steps between layers smaller and smaller, and the network becomes a smooth flow with an equation. A solver then chooses the steps.
+    level: expert
+    needs: [residual-connection, mathematics/differential-equation]
+    related: [mathematics/numerical-differential-equations]
+    sources: [zhang-dive-into-deep-learning, lippe-uva-deep-learning-tutorials]
+
+lessons:
+  - id: notes-between-neighbours
+    title: Notes between neighbours
+    short: Notes between neighbours
+    goal: How a network learns from things that are linked.
+    teaches: [graph-neural-network]
+  - id: turn-and-compare
+    title: Turn and compare
+    short: Turn and compare
+    goal: How to build a symmetry into a network.
+    teaches: [equivariance]
+  - id: room-for-trees
+    title: Room for trees
+    short: Room for trees
+    goal: How the shape of data can help a machine to learn.
+    teaches: [hyperbolic-embedding, topological-features]
+  - id: layers-without-steps
+    title: Layers without steps
+    short: Layers without steps
+    goal: What a network with endlessly many thin layers looks like.
+    teaches: [neural-ode]
+
+checkpoint:
+  id: networks-for-shapes-checkpoint
+  title: The right shape
+  short: Checkpoint
+  goal: Match a kind of data with the network that respects its shape.

@@ -1,0 +1,80 @@
+format: unit/1
+id: order-without-labels
+title: Order without labels
+question: Can a machine find groups that nobody named?
+summary: Centres, family trees and clouds of points, flat maps of many dimensions, and the one that doesn't belong.
+
+animal:
+  model: chinstrap-penguin
+  name: Chinstrap penguin
+  story: >-
+    The chinstrap is one of three species in a table of 344 measured penguins. Hide the names, and
+    ask a machine to sort the birds into groups. Will it find the same three?
+  source: carpentries-machine-learning-scikit-learn
+  where: Section on the penguins data set
+
+concepts:
+  - id: k-means
+    title: Groups around a centre
+    summary: Place a few centres, give each point to the nearest one, move each centre to the middle of its points, and repeat.
+    level: core
+    needs: [kinds-of-learning, mathematics/coordinates]
+    aliases: [clustering]
+    sources: [scikit-learn-user-guide, carpentries-machine-learning-scikit-learn]
+  - id: hierarchical-clustering
+    title: A family tree of points
+    summary: Join the two closest points, then the next closest groups, until only one is left. Then cut this tree where the groups make sense.
+    level: core
+    needs: [k-means]
+    aliases: [dendrogram]
+    sources: [scikit-learn-user-guide]
+  - id: mixture-models
+    title: Clouds that overlap
+    summary: Each group is a soft cloud, and a point can belong partly to several. The method guesses who belongs where, redraws the clouds, and repeats.
+    level: advanced
+    needs: [k-means, mathematics/normal-distribution, mathematics/maximum-likelihood]
+    aliases: [expectation-maximisation, gaussian-mixture]
+    sources: [scikit-learn-user-guide]
+  - id: neighbour-embeddings
+    title: Flat maps of many dimensions
+    summary: Methods such as t-SNE draw data with many features as a flat map that keeps neighbours together. Larger distances on it say much less.
+    level: advanced
+    needs: [nearest-neighbours, mathematics/principal-component-analysis]
+    related: [mathematics/manifolds]
+    aliases: [t-sne, umap]
+    sources: [scikit-learn-user-guide, meila-manifold-learning]
+  - id: anomaly-detection
+    title: The odd one out
+    summary: Learn what is usual, and flag what isn't. That works even when nobody has examples of what might go wrong.
+    level: core
+    needs: [kinds-of-learning, false-alarms-and-misses]
+    aliases: [outlier-detection]
+    sources: [nassif-anomaly-detection, scikit-learn-user-guide]
+
+lessons:
+  - id: find-the-centres
+    title: Find the centres
+    short: Find the centres
+    goal: Two ways to find groups without any names.
+    teaches: [k-means, hierarchical-clustering]
+  - id: soft-clouds
+    title: Soft clouds
+    short: Soft clouds
+    goal: What to do when groups overlap.
+    teaches: [mixture-models]
+  - id: the-odd-one-out
+    title: The odd one out
+    short: The odd one out
+    goal: How to notice something that nobody has described.
+    teaches: [anomaly-detection]
+  - id: a-flat-map
+    title: A flat map of a big world
+    short: A flat map of a big world
+    goal: How to look at data with a hundred features, and what not to read into it.
+    teaches: [neighbour-embeddings]
+
+checkpoint:
+  id: order-without-labels-checkpoint
+  title: Name the groups
+  short: Checkpoint
+  goal: Find order in data that nobody has sorted, and doubt it where you should.

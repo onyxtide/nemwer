@@ -1,0 +1,78 @@
+format: unit/1
+id: paying-attention
+title: Paying attention
+question: Which words matter for this one?
+summary: Questions and offers between words, several looks at once, the order of words, and the network that grew from all this.
+
+animal:
+  model: blackbuck
+  name: Blackbuck
+  story: >-
+    A blackbuck can't take in everything around it. Its senses leave out most of it, make the signs
+    of a wolf stand out, and keep the herd in full view.
+  source: williams-sensory-collectives
+  where: Figure 1 and the text about it
+
+concepts:
+  - id: attention-mechanism
+    title: Look at what matters
+    summary: Each word asks a question, and every other word makes an offer. The better an offer fits the question, the more of it counts.
+    level: advanced
+    needs: [sequence-to-sequence, softmax, mathematics/dot-product]
+    related: [attention-in-brains]
+    aliases: [mathematics/attention-mechanism, self-attention, query-key-value]
+    sources: [zhang-dive-into-deep-learning, lindsay-attention-neuroscience-machine-learning]
+  - id: multi-head-attention
+    title: Several looks at once
+    summary: Several sets of questions run side by side, so that each can follow another link between the words. Then the network joins what they found.
+    level: advanced
+    needs: [attention-mechanism, mathematics/matrices]
+    aliases: [attention-head]
+    sources: [zhang-dive-into-deep-learning, google-machine-learning-crash-course]
+  - id: positional-encoding
+    title: First, second, third
+    summary: Attention alone doesn't know the order of the words. A mark for each position lets it tell "dog bites man" from "man bites dog".
+    level: advanced
+    needs: [attention-mechanism]
+    sources: [zhang-dive-into-deep-learning, lippe-uva-deep-learning-tutorials]
+  - id: transformer
+    title: The transformer
+    summary: Attention and small networks, stacked many times. It looks at all words together and not one after another, so many processors can share the training.
+    level: advanced
+    needs: [multi-head-attention, positional-encoding, residual-connection, normalisation-layers]
+    sources: [zhang-dive-into-deep-learning, huggingface-llm-course, google-machine-learning-crash-course]
+  - id: vision-transformer
+    title: Pictures as sentences
+    summary: Cut a picture into patches, and treat them like words. With very many pictures to learn from, this can beat a window that slides.
+    level: advanced
+    needs: [transformer, convolutional-network]
+    aliases: [vit]
+    sources: [zhang-dive-into-deep-learning, lippe-uva-deep-learning-tutorials]
+
+lessons:
+  - id: which-words-matter
+    title: Which words matter?
+    short: Which words matter?
+    goal: How a network finds the words that belong together.
+    teaches: [attention-mechanism, multi-head-attention]
+  - id: first-second-third
+    title: First, second, third
+    short: First, second, third
+    goal: How a network keeps the order of words.
+    teaches: [positional-encoding]
+  - id: build-a-transformer
+    title: Build a transformer
+    short: Build a transformer
+    goal: How the parts you know fit together into one famous network.
+    teaches: [transformer]
+  - id: a-picture-as-a-sentence
+    title: A picture as a sentence
+    short: A picture as a sentence
+    goal: How the same network can read pictures.
+    teaches: [vision-transformer]
+
+checkpoint:
+  id: paying-attention-checkpoint
+  title: Who is "it"?
+  short: Checkpoint
+  goal: Follow the attention, and find out which word another one means.
