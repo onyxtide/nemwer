@@ -83,7 +83,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Chemistry | Map in its final format. A reader passed 45 of 64 parts | 63 | 327 | 229 | The 19 fixes in [this comment](https://github.com/onyxtide/nemwer/pull/13#issuecomment-8031228679), then a new reader for those parts | [13](https://github.com/onyxtide/nemwer/pull/13) |
 | Biochemistry | Map in its final format, 82 source records missing | 38 | 249 | 124 | The 82 records | [18](https://github.com/onyxtide/nemwer/pull/18) |
 | Biophysics | Map as a draft in plain text | 31 | 175 | 143 | Check the summaries, then YAML | [12](https://github.com/onyxtide/nemwer/pull/12) |
-| Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 143 | 81 | Lessons of the first unit, `what-is-alive` | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
+| Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 144 | 81 | Lessons of the first unit, `what-is-alive` | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
 | Cell biology | **Map merged** | 30 | 204 | 140 | Lessons of unit 1 | [17](https://github.com/onyxtide/nemwer/pull/17), merged |
 | Genetics | **Map merged.** Plan and pictures for unit 1 | 25 | 188 | 119 | Sources for the 18 concepts without one, before their lessons | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
 | Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
