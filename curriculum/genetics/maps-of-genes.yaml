@@ -31,7 +31,7 @@ concepts:
     sources: [nickle-online-open-genetics, kimball-biology]
   - id: genetic-map
     title: Genetic maps
-    summary: Recombination frequencies place genes in order along a line. One map unit stands for one new combination among a hundred young.
+    summary: Recombination frequencies place genes in order along a line. Over short distances, one map unit means one new combination among a hundred young.
     level: core
     needs: [recombination-frequency]
     aliases: [map-unit, centimorgan, linkage-map]
@@ -43,19 +43,6 @@ concepts:
     needs: [genetic-map]
     aliases: [trihybrid-cross]
     sources: [nickle-online-open-genetics]
-  - id: crossover-interference
-    title: Crossover interference
-    summary: In most species, one crossover makes another one close by less likely, so double crossovers are rarer than chance predicts.
-    level: advanced
-    needs: [three-point-cross]
-    sources: [zickler-meiosis]
-  - id: recombination-hotspot
-    title: Recombination hotspots
-    summary: Crossovers aren't spread evenly. In people and many other species, most fall into short hotspots, so genetic distance and length in letters don't match.
-    level: advanced
-    needs: [genetic-map]
-    aliases: [prdm9]
-    sources: [nickle-online-open-genetics, kimball-biology, zickler-meiosis]
   - id: genetic-marker
     title: Genetic markers
     summary: A place in the genome where individuals differ and that can be tested. It shows which stretch of a chromosome was passed on.
@@ -70,6 +57,19 @@ concepts:
     needs: [genetic-marker, pedigree, mathematics/logarithms]
     aliases: [linkage-analysis]
     sources: [nhgri-genetics-glossary]
+  - id: crossover-interference
+    title: Crossover interference
+    summary: In most species, one crossover makes another one close by less likely, so double crossovers are rarer than chance predicts.
+    level: advanced
+    needs: [three-point-cross]
+    sources: [zickler-meiosis]
+  - id: recombination-hotspot
+    title: Recombination hotspots
+    summary: Crossovers aren't spread evenly. In people and many other species, most fall into short hotspots, so genetic distance and length in letters don't match.
+    level: advanced
+    needs: [genetic-map]
+    aliases: [prdm9]
+    sources: [nickle-online-open-genetics, kimball-biology, zickler-meiosis]
 
 lessons:
   - id: genes-that-travel-together
@@ -82,16 +82,16 @@ lessons:
     short: The first map
     goal: How to put genes in order with nothing but counts of flies.
     teaches: [genetic-map, three-point-cross]
-  - id: where-crossovers-fall
-    title: Where crossovers fall
-    short: Where crossovers fall
-    goal: Why chromosomes don't swap pieces just anywhere.
-    teaches: [crossover-interference, recombination-hotspot]
   - id: signposts-in-the-genome
     title: Signposts in the genome
     short: Signposts in the genome
     goal: How a harmless difference in DNA leads researchers to a gene nearby.
     teaches: [genetic-marker, lod-score]
+  - id: where-crossovers-fall
+    title: Where crossovers fall
+    short: Where crossovers fall
+    goal: Why chromosomes don't swap pieces just anywhere.
+    teaches: [crossover-interference, recombination-hotspot]
 
 checkpoint:
   id: maps-of-genes-checkpoint
