@@ -16,18 +16,18 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 *Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts the sources that fit NonCommercial lessons only. *Papers* counts the lists of open papers.
 
 <!-- built by build.py: start -->
-1365 records and 8,773 papers, in 27 subjects.
+2012 records and 8,773 papers, in 27 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |
 | **Maths and physics** | | | | | |
 | [Mathematics](subjects/mathematics.md) | 107 | 11 | 467 | [IM K–12 Math (first edition)](https://im.kendallhunt.com/), [Precalculus: An Investigation of Functions](https://www.opentextbookstore.com/precalc/) | topology, measure theory |
 | [Physics](subjects/physics.md) | 72 | 9 | 593 | [Light and Matter (series)](https://www.lightandmatter.com/), [Classical Mechanics & Special Relativity for Starters](https://doi.org/10.59490/mt.273) | graduate mechanics and electrodynamics |
-| [Quantum mechanics](subjects/quantum-mechanics.md) | 27 | 4 | 140 | [Physics 9D: Modern Physics](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics), [Atomic Physics for Everyone](https://scholarworks.smith.edu/textbooks/9/) | a full first course |
+| [Quantum mechanics](subjects/quantum-mechanics.md) | 29 | 4 | 140 | [Physics 9D: Modern Physics](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics), [Atomic Physics for Everyone](https://scholarworks.smith.edu/textbooks/9/) | a full first course |
 | **Computing** | | | | | |
-| [AI and machine learning](subjects/ai-and-machine-learning.md) | 45 | 4 | 192 | [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course), [Dive into Deep Learning](https://d2l.ai/) | search, logic and planning; fairness in depth |
-| [Computer science](subjects/computer-science.md) | 75 | 3 | 127 | [Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/), [Computer Science Field Guide](https://www.csfieldguide.org.nz/) | compilers, computer graphics |
-| [Quantum computing](subjects/quantum-computing.md) | 15 | 2 | 102 | [Quantum Computing for the Quantum Curious](https://doi.org/10.1007/978-3-030-61601-4), [Understanding Quantum Information and Computation](https://arxiv.org/abs/2507.11536) | up-to-date hardware |
+| [AI and machine learning](subjects/ai-and-machine-learning.md) | 46 | 4 | 192 | [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course), [Dive into Deep Learning](https://d2l.ai/) | search, logic and planning; fairness in depth |
+| [Computer science](subjects/computer-science.md) | 76 | 3 | 127 | [Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/), [Computer Science Field Guide](https://www.csfieldguide.org.nz/) | compilers, computer graphics |
+| [Quantum computing](subjects/quantum-computing.md) | 16 | 2 | 102 | [Quantum Computing for the Quantum Curious](https://doi.org/10.1007/978-3-030-61601-4), [Understanding Quantum Information and Computation](https://arxiv.org/abs/2507.11536) | up-to-date hardware |
 | **Earth and space** | | | | | |
 | [Astrophysics](subjects/astrophysics.md) | 18 | 9 | 271 | [Modern Astrophysics (ASTR 4410)](https://saturnaxis.github.io/ModernAstro/home.html), [Cosmology (ASTR 3220)](https://saturnaxis.github.io/Cosmology/home.html) | introductory astronomy, galaxies |
 | [Earth science](subjects/earth-science.md) | 54 | 15 | 284 | [Physical Geology](https://opentextbc.ca/physicalgeology2ed/), [Atmospheric Processes and Phenomena](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena) | minerals and weather at university level |
@@ -38,13 +38,13 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Chemistry](subjects/chemistry.md) | 34 | 5 | 361 | [Chem1 General Chemistry Virtual Textbook](http://www.chem1.com/acad/webtext/virtualtextbook.html), [Concept Development Studies in Chemistry](https://archive.org/details/cnx-org-col10264) | analytical chemistry |
 | **Life sciences** | | | | | |
 | [Bioinformatics](subjects/bioinformatics.md) | 24 | 3 | 251 | [Introduction to Bioinformatics](https://bio.libretexts.org/Courses/Elmhurst_University/Introduction_to_Bioinformatics_(Mehta)), [Applied Bioinformatics](https://open.oregonstate.education/appliedbioinformatics/) | one textbook for the whole field |
-| [Biology](subjects/biology.md) | 37 | 4 | 182 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download) | a beginner's book without OpenStax text |
+| [Biology](subjects/biology.md) | 38 | 4 | 182 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download) | a beginner's book without OpenStax text |
 | [Botany](subjects/botany.md) | 17 | 3 | 439 | [Inanimate Life](https://milnepublishing.geneseo.edu/botany/), [Introduction to Botany](https://bio.libretexts.org/Bookshelves/Botany/Introduction_to_Botany_(Shipunov)) | how plants work, beyond the basics |
-| [Cell biology](subjects/cell-biology.md) | 19 | 7 | 594 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
-| [Ecology](subjects/ecology.md) | 46 | 5 | 409 | [Conservation Biology in Sub-Saharan Africa](https://www.openbookpublishers.com/books/10.11647/obp.0177), [BIS 2B: Introduction to Biology - Ecology and Evolution](https://bio.libretexts.org/Courses/University_of_California_Davis/BIS_2B%3A_Introduction_to_Biology_-_Ecology_and_Evolution) | a full university textbook |
+| [Cell biology](subjects/cell-biology.md) | 20 | 7 | 594 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
+| [Ecology](subjects/ecology.md) | 47 | 5 | 409 | [Conservation Biology in Sub-Saharan Africa](https://www.openbookpublishers.com/books/10.11647/obp.0177), [BIS 2B: Introduction to Biology - Ecology and Evolution](https://bio.libretexts.org/Courses/University_of_California_Davis/BIS_2B%3A_Introduction_to_Biology_-_Ecology_and_Evolution) | a full university textbook |
 | [Genetics](subjects/genetics.md) | 23 | 6 | 468 | [Online Open Genetics](https://bio.libretexts.org/Bookshelves/Genetics/Online_Open_Genetics_(Nickle_and_Barrette-Ng)), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | human genetics, genome work since 2016 |
 | [Marine biology](subjects/marine-biology.md) | 14 | 3 | 420 | [Introduction to Oceanography](https://rwu.pressbooks.pub/webboceanography/), [Our World Ocean: Understanding the Most Important Ecosystem on Earth](https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)) | animals and their habitats |
-| [Microbiology and immunology](subjects/microbiology-and-immunology.md) | 17 | 4 | 762 | [Microbiology](https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)), [The immune system](https://doi.org/10.1042/ebc20160017) | fungi and protists for beginners |
+| [Microbiology and immunology](subjects/microbiology-and-immunology.md) | 18 | 4 | 762 | [Microbiology](https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)), [The immune system](https://doi.org/10.1042/ebc20160017) | fungi and protists for beginners |
 | [Neuroscience](subjects/neuroscience.md) | 10 | 5 | 659 | [Neuroscience: Canadian 2nd Edition Open Textbook](https://pressbooks.claremont.edu/neurosciencecdn2), [On Becoming a Neuroscientist](https://colorado.pressbooks.pub/neuroscience) | cells and molecules beyond the basics |
 | [Zoology](subjects/zoology.md) | 27 | 4 | 444 | [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/), [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | invertebrates |
 | **Medicine** | | | | | |
@@ -53,7 +53,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | **Applied sciences** | | | | | |
 | [Agriculture](subjects/agriculture.md) | 20 | 5 | 375 | [Introduction to Soil Science](https://doi.org/10.31274/isudp.2025.201), [Introduction to Animal Science](https://bio.libretexts.org/Courses/Aurora_University/Introduction_to_Animal_Science) | food science, general crop science |
 | [Engineering](subjects/engineering.md) | 59 | 5 | 601 | [Mechanics Map (statics and dynamics)](https://www.mechanicsmap.org/), [Essential Mechanics: Statics and Strength of Materials with MATLAB and Octave](https://repository.rit.edu/ritbooks/3/) | fluid mechanics, materials science |
-| [Robotics](subjects/robotics.md) | 13 | 6 | 120 | [Elements of Robotics](https://doi.org/10.1007/978-3-319-62533-1), [Robotic Systems](https://motion.cs.illinois.edu/RoboticSystems/) | walking robots, the mathematics of arms at a middle level |
+| [Robotics](subjects/robotics.md) | 13 | 7 | 120 | [Elements of Robotics](https://doi.org/10.1007/978-3-319-62533-1), [Robotic Systems](https://motion.cs.illinois.edu/RoboticSystems/) | walking robots, the mathematics of arms at a middle level |
 <!-- built by build.py: end -->
 
 ## Four kinds of source

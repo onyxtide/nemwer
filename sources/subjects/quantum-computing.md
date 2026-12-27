@@ -5,7 +5,7 @@ Qubits and gates, entanglement and quantum information, algorithms, error correc
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 15 | 2 | 0 | 7 | 102 |
+| 16 | 2 | 0 | 7 | 102 |
 
 **Taught in other subjects:** wave functions, atoms and field theory ([Quantum mechanics](quantum-mechanics.md)); computability and complexity in general ([Computer science](computer-science.md)); chips and electronics ([Engineering](engineering.md)).
 
@@ -57,6 +57,7 @@ A suggested way to split the subject, so that several agents can work at the sam
 | --- | --- | --- |
 | [NIST Releases First 3 Finalized Post-Quantum Encryption Standards](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)<br>National Institute of Standards and Technology, 2024<br>[`nist-post-quantum-standards`](../records/nist-post-quantum-standards.yaml) | [Public domain](https://www.nist.gov/copyrights-disclaimers) | The announcement of FIPS 203, 204 and 205 on 13 August 2024. |
 | [Understanding Quantum Information and Computation](https://arxiv.org/abs/2507.11536)<br>John Watrous, 2025<br>[`watrous-understanding-quantum-information-computation`](../records/watrous-understanding-quantum-information-computation.yaml) | [CC BY-SA 4.0](https://arxiv.org/abs/2507.11536) | Sixteen lessons from qubits to fault tolerance, with videos. The backbone for quantum computing. |
+| [Elementary Number Theory](https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Elementary_Number_Theory_(Raji))<br>Wissam Raji<br>[`raji-elementary-number-theory`](../records/raji-elementary-number-theory.yaml) | [CC BY 4.0](https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Elementary_Number_Theory_(Raji)) | Primes, congruences, multiplicative functions, quadratic residues and continued fractions. 25 of its 79 pages show no licence, so check each page. |
 | [Quantum Tutorials](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux))<br>Frank Rioux<br>[`rioux-quantum-tutorials`](../records/rioux-quantum-tutorials.yaml) | [CC BY 4.0](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)) | Hundreds of short worked examples: atoms, bonding, spectroscopy, diffraction, quantum optics, teleportation and approximation methods. |
 | [Theory of Computation](https://hefferon.net/computation/)<br>Jim Hefferon<br>[`hefferon-theory-computation`](../records/hefferon-theory-computation.yaml) | [CC BY-SA 3.0 US](https://hefferon.net/source.html) | Computability and complexity background for quantum computing. |
 

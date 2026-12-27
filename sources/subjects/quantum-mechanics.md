@@ -5,7 +5,7 @@ Why classical physics fails, states and operators, spin, atoms, molecules and li
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 27 | 4 | 0 | 6 | 140 |
+| 29 | 4 | 0 | 6 | 140 |
 
 **Taught in other subjects:** qubits, algorithms and quantum hardware ([Quantum computing](quantum-computing.md)); solids and semiconductors ([Physics](physics.md)); particle physics experiments ([Physics](physics.md)); chemical bonding and spectroscopy in practice ([Chemistry](chemistry.md)).
 
@@ -49,6 +49,7 @@ A suggested way to split the subject, so that several agents can work at the sam
 | --- | --- | --- |
 | [Atomic Physics for Everyone](https://scholarworks.smith.edu/textbooks/9/)<br>Will Raven, 2025<br>[`raven-atomic-physics-everyone`](../records/raven-atomic-physics-everyone.yaml) | [CC BY 4.0](https://scholarworks.smith.edu/textbooks/9/) | Quantum mechanics and spectroscopy with school algebra. Exercises with solutions. |
 | [Historic Oddities and Strange Events](https://www.gutenberg.org/ebooks/44245)<br>S. Baring-Gould, First series, 1889<br>[`baring-gould-historic-oddities`](../records/baring-gould-historic-oddities.yaml) | [Public domain](https://www.gutenberg.org/ebooks/44245) | Used for the chapter The Snail-Telegraph, about an article of October 1850 in the Paris newspaper La Presse. The printed book is by Methuen, London, 1889. |
+| [Light and Matter (series)](https://www.lightandmatter.com/)<br>Benjamin Crowell, 2020<br>[`crowell-light-matter`](../records/crowell-light-matter.yaml) | [CC BY-SA](https://archive.org/details/lm_20220102) | Licence shown on the author's own Internet Archive upload, revision of 7 May 2020. Photo credits at the back list exceptions. Section 33.4 gives iodine-131 a half-life of 8 hours; it is 8 days. |
 | [Quantum Computing for the Quantum Curious](https://doi.org/10.1007/978-3-030-61601-4)<br>Ciaran Hughes and others, 2021<br>[`hughes-quantum-computing-curious`](../records/hughes-quantum-computing-curious.yaml) | [CC BY 4.0](https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf) | Needs only school mathematics. Use this published book, whose licence stands in its front matter and in every chapter. An earlier version at https://arxiv.org/abs/1905.00282, called Quantum Computing as a High School Module, has a NonCommercial licence and other page numbers. |
 
 ### Core
@@ -56,6 +57,7 @@ A suggested way to split the subject, so that several agents can work at the sam
 | Source | Licence | Notes |
 | --- | --- | --- |
 | [Quantum Tutorials](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux))<br>Frank Rioux<br>[`rioux-quantum-tutorials`](../records/rioux-quantum-tutorials.yaml) | [CC BY 4.0](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)) | Hundreds of short worked examples: atoms, bonding, spectroscopy, diffraction, quantum optics, teleportation and approximation methods. |
+| [BSc Optics](https://doi.org/10.59490/tb.91)<br>Sander Konijnenberg, Aurèle J.L. Adam and H. Paul Urbach, 2nd ed., 2024<br>[`konijnenberg-bsc-optics`](../records/konijnenberg-bsc-optics.yaml) | [CC BY 4.0](https://doi.org/10.59490/tb.91) | Use this second edition. The first (2021), which LibreTexts hosts, is CC BY-NC-SA 4.0. |
 | [CODATA recommended values of the fundamental physical constants](https://physics.nist.gov/cuu/Constants/index.html)<br>National Institute of Standards and Technology, 2022<br>[`nist-codata-constants-2022`](../records/nist-codata-constants-2022.yaml) | [Its own terms](https://www.nist.gov/open/license) | The values to use for every physical constant in every lesson. This is the 2022 set. |
 | [Complex Methods for the Sciences](https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Complex_Methods_for_the_Sciences_(Chong))<br>Y. D. Chong, 2021<br>[`chong-complex-methods-sciences`](../records/chong-complex-methods-sciences.yaml) | [CC BY-SA 4.0](http://www1.spms.ntu.edu.sg/~ydchong/teaching.html) | Complex numbers, waves, Fourier transforms and Green's functions. |
 | [Physics 9D: Modern Physics](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics)<br>Tom Weideman<br>[`weideman-physics-9d`](../records/weideman-physics-9d.yaml) | [CC BY-SA 4.0](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics) | Special relativity, the experiments behind quantum theory, one-dimensional models, atoms and spin. Written for LibreTexts by its author, not built on OpenStax text. |

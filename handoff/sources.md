@@ -4,13 +4,13 @@ State on 27 December 2026. This page is for whoever looks after [`sources/`](../
 
 ## In short
 
-- The catalogue covers all 27 subjects: **1,365 records and 8,773 papers**. Every record says where its licence was read and what a lesson may do with the source.
+- The catalogue covers all 27 subjects: **2,012 records and 8,773 papers**. Every record says where its licence was read and what a lesson may do with the source.
 - **Papers come only from [our paper lists](../sources/papers/README.md).** On 27 December 2026 the project owner replaced the first lists with an audited one, and the check refuses the record of any other paper. Textbooks and courses don't have to be listed.
-- **59 ideas on merged maps rested only on papers outside these lists.** 50 of them have another source now, and [six have none](#ideas-without-a-source). The other three belong to ecology, and pull request [52](https://github.com/onyxtide/nemwer/pull/52) takes care of them.
-- **91 animal stories and four lessons still rest on such papers.** They are the next step. [What happens to them](#stories-of-animals-and-finished-lessons).
-- **The six subjects that were added on 26 December have their sources, and their maps are on the way.** Read [what to know about them](#the-six-new-subjects) first.
+- **59 ideas on merged maps rested only on papers outside these lists.** 50 of them have another source now, and [six have none](#ideas-without-a-source). The other three belong to ecology, and got theirs with its complete map ([52](https://github.com/onyxtide/nemwer/pull/52)).
+- **85 animal stories and four lessons still rest on such papers.** They are the next step. [What happens to them](#stories-of-animals-and-finished-lessons).
+- **The six subjects that were added on 26 December have their sources, and since 27 December their maps too.** Read [what to know about them](#the-six-new-subjects) first.
 - **Three owners were asked for permission.** Both co-authors of *Fundamentals of Biochemistry* have agreed. OpenStax replied that the request is under review, and 42 records still wait for it.
-- **The licence of 537 open sources rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
+- **The licence of 761 open sources rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
 - The papers on the subjects' pages were picked by title, journal and number of citations, and those of the new subjects by their abstracts too, **not by reading them in full**. So read a paper before you build on it.
 - The open pull requests of the first 21 subjects hold 693 record files, and **422 of them are for papers outside the lists**. [What each of them has to change](#in-the-open-pull-requests).
 
@@ -29,18 +29,18 @@ State on 27 December 2026. This page is for whoever looks after [`sources/`](../
 
 The audited list doesn't have 2,295 papers of the first lists, and most classic papers were never in either, because they aren't open. So on 27 December 2026:
 
-- **253 records were deleted**, 177 at once and 76 after the ideas that named them had other sources. No map, lesson or animal's story names them any more, only some older notes in `handoff/`. Git keeps them: `git log --diff-filter=D --name-only -- sources/records` shows their names.
-- **96 records stay for now** as `still_used` in [`outside.json`](../sources/papers/README.md#papers-outside-the-lists), because the story of an animal, a finished lesson, or an idea of ecology or microbiology still names them. Nothing new may name them.
+- **261 records were deleted**, 177 at once and 84 after the ideas and stories that named them had other sources. No map, lesson or animal's story names them any more, only some older notes in `handoff/`. Git keeps them: `git log --diff-filter=D --name-only -- sources/records` shows their names.
+- **88 records stay for now** as `still_used` in [`outside.json`](../sources/papers/README.md#papers-outside-the-lists), because the story of an animal or a finished lesson still names them. Nothing new may name them.
 - **4 records stay as `stricter_licence`.** The audited list has these papers as open ones, but the articles themselves are NonCommercial: `thanukos-adaptation-got-its-start`, `thompson-four-central-points-coevolution`, `stollar-protein-structure` and `santos-nanopore-16s-metabarcoding`.
 
 ### What happened to the ideas
 
-151 of the 978 ideas on merged maps named a paper outside the lists, and for 59 of them it was the only source. In biology, cell biology, genetics, quantum computing and quantum mechanics no idea names such a paper any more:
+151 of the 978 ideas on the maps merged by then named a paper outside the lists, and for 59 of them it was the only source. No idea names such a paper any more:
 
 - **87 ideas kept their other source**, and only lost the paper. Two of them, `biology/ageing` and `biology/origin-of-our-species`, got a new one as well.
 - **50 ideas have new sources.** [The table below](#where-the-sources-explain-an-idea) says where each source explains its idea, and what it leaves out.
 - **Six ideas have none now.** An empty entry is better than a wrong one, and the check keeps showing the gap.
-- **Eight ideas are left:** six in ecology and two in microbiology and immunology. Their own pull requests replace the papers, [52](https://github.com/onyxtide/nemwer/pull/52) and [55](https://github.com/onyxtide/nemwer/pull/55).
+- **Eight ideas got other sources with their complete maps:** six in ecology ([52](https://github.com/onyxtide/nemwer/pull/52)) and two in microbiology and immunology ([55](https://github.com/onyxtide/nemwer/pull/55)).
 
 ### Ideas without a source
 
@@ -53,14 +53,17 @@ The audited list doesn't have 2,295 papers of the first lists, and most classic 
 | `genetics/variant-effect-prediction` | The listed papers 10.3390/ijms242115858 and 10.1016/j.csbj.2024.09.031 mention such models, but don't explain them |
 | `quantum-mechanics/lamb-shift` | `date-lectures-quantum-field-theory` has a section on it, 18.B.1. Nobody has read it yet, because the copy that opened stops before it. Look there first |
 
-**Seventeen ideas of genetics never had one.** `uv run nemwer check genetics` lists them.
+**Seventeen ideas of genetics never had one**, and [three of Earth science](earth-science.md) don't either. `uv run nemwer check <subject>` lists them.
 
-**Three ideas of quantum computing rest only on a work that a lesson may cite but not adapt**, `de-wolf-quantum-computing`: `bqp`, `query-lower-bounds` and `singular-value-transformation`. An open source would help all three.
+**Three ideas of quantum computing rest only on a work that a lesson may cite but not adapt**, `de-wolf-quantum-computing`: `bqp`, `query-lower-bounds` and `singular-value-transformation`. In [AI and machine learning](ai-and-machine-learning.md), 19 ideas on search, planning, knowledge and doubt rest on one book of this kind. An open source would help all of them.
 
-**Thirteen ideas rest only on NonCommercial books**, so a CC BY-SA lesson can cite those, but not adapt them:
+**36 ideas rest only on NonCommercial books**, so a CC BY-SA lesson can cite those, but not adapt them:
 
 - Quantum computing: `von-neumann-entropy`, `quantum-compression`, `quantum-channel-capacity`, `entanglement-distillation`, `holevo-bound`
 - Quantum mechanics: `zeeman-effect`, `stimulated-emission`, `degeneracy-pressure`, `classical-limit`, `ehrenfest-theorem`, `wkb-approximation`, `generalised-uncertainty`, `time-dependent-perturbation-theory`
+- Robotics: `static-balance`, `slide-or-tip`, `fit-into-a-hole`, `compounding-errors`, `averaging-trap`, `action-chunking`, `vision-language-action-model`, `shared-robot-experience`, `space-that-wraps-around`, `mobile-manipulation`, `poses-on-a-group`, `small-turns-are-flat`, `uncertain-poses`, `error-state-filter`
+- Ecology: `apparent-competition`, `home-range`, `abundance-and-range`, `resource-competition`, `rarefaction`
+- Earth science: `mineral-thermometer`, `wind-sea-feedback`, `how-el-nino-ends`, `foreseeing-el-nino`
 
 ### Where the sources explain an idea
 
@@ -165,12 +168,12 @@ These are the ideas that got a new source since 26 December 2026. Each summary w
 
 ### Stories of animals, and finished lessons
 
-- **91 of the 158 animal stories rest on a paper outside the lists**, nearly always the study in which the animal was seen doing it. A new source for a story means a new independent reader, because the story and its source are sealed.
+- **85 of the 413 animal stories rest on a paper outside the lists**, nearly always the study in which the animal was seen doing it. They are in the five oldest maps. Six more in ecology and in microbiology and immunology got other sources with their complete maps. A new source for a story means a new independent reader, because the story and its source are sealed.
 - **Four finished lessons cite such papers** as evidence, all in quantum mechanics: `first-look-checkpoint`, `seeing-without-touching`, `the-cat-in-the-box` and `two-ways-that-cancel-out`. None of them adapts anything from these papers.
 
 On 27 December 2026 the project owner decided to **replace all of them**: each of these stories gets another source, another story or another animal, and the four lessons are rewritten. Sources come from the lists or from a catalogued textbook. Until its turn comes, each story and lesson stays as it is.
 
-Each of these stories has its new source by now. They come in one pull request for each subject: biology (13 stories), cell biology (18), genetics (18), quantum computing (14) and quantum mechanics (22). The four of ecology and the two of microbiology and immunology are in [52](https://github.com/onyxtide/nemwer/pull/52) and [55](https://github.com/onyxtide/nemwer/pull/55). The four lessons come last.
+Each of these stories has its new source by now. They come in one pull request for each subject: biology (13 stories), cell biology (18), genetics (18), quantum computing (14) and quantum mechanics (22). The four lessons come last.
 
 ### In the open pull requests
 
@@ -198,9 +201,7 @@ Computer science, AI and machine learning, robotics, Earth science, ecology, and
 - **Start at the subject's own page**, for example [ecology](../sources/subjects/ecology.md). It names books and courses to begin with, work packages, the gaps, and what to watch out for.
 - **Most founding papers aren't open**, such as those of Turing, Shannon, Hutchinson and Kalman, so they aren't in our lists. The textbooks teach the same ideas.
 - **Several of the best-known textbooks aren't open either.** `watch_out` on each page says which ones, and what to use instead.
-- **One record is an exact copy from an open pull request**, so that nothing clashes later: `zhang-dive-into-deep-learning` ([9](https://github.com/onyxtide/nemwer/pull/9)). That is why its `subjects` don't name the new subject yet. After that merge, add `ai-and-machine-learning`.
-
-**The leafcutter ants.** In `main`, their story rests on `leal-dutra-genomic-signatures-domestication`. It isn't in our lists, and the article itself confirms that it is CC BY-NC 4.0. How the ants farm is in `batey-fungus-growing-ants-pathogens`, which is open and listed.
+- **Each shared record names every subject whose map uses it.** That was brought up to date on 27 December 2026, after all six maps were merged.
 
 ## Permissions
 
@@ -230,35 +231,35 @@ Nemwer will have no adverts and no paid plans, only voluntary donations through 
 
 ### The licence check of papers and books
 
-The licence of 537 sources that lessons may adapt rests only on what the publisher registered, mostly at Crossref (`checked_how: publisher-deposit`). **190 of them are already named in a merged map or a lesson, so begin with those.** This is what is left:
+The licence of 761 sources that lessons may adapt rests only on what the publisher registered, mostly at Crossref (`checked_how: publisher-deposit`). **535 of them are already named in a merged map or a lesson, so begin with those.** This is what is left:
 
 | How many | Named already | What | Where to read the licence |
 | --- | --- | --- | --- |
 | 12 | 2 | PubMed Central only has the authors' manuscript, under terms for text mining: `aroca-crevillen-neutrophils-physiology-pathology`, `evrony-single-cell-dna-sequencing`, `haidar-pharmacogenomics-preemptive-testing`, `hemenway-plant-epigenetics`, `jaeschke-acetaminophen-hepatotoxicity`, `kim-mutational-signatures`, `kubar-qm-mm-biomolecular-machines`, `marand-cis-regulatory-elements-plants`, `marshall-flagellar-length`, `paggi-molecular-docking`, `roston-isotope-effects-enzyme-hydrogen-transfer`, `tan-genomic-analysis-admixed-populations` | the publisher's page |
 | 3 | 0 | PubMed Central gave no licence: `hathaway-solar-cycle` (PMC4841188), `lyumkis-cryo-em-single-particle` (PMC6442032), `nolan-brassinosteroids` (PMC7008487) | the article's page |
-| 75 | 70 | The entry in PubMed Central names the same kind of licence. Only the article's own words are missing | the article's page, a quick look |
-| 57 | 3 | Explainers from *Frontiers for Young Minds*, a journal that is CC BY as a whole | the article's page, a quick look |
-| 149 | 29 | Papers from *Annual Reviews*, nearly all without a copy in PubMed Central | the publisher's page |
-| 136 | 64 | Other papers from the lists without a copy in PubMed Central | the publisher's page, or arXiv |
-| 94 | 11 | Books and handbooks | their own pages |
-| 11 | 11 | Papers [outside the lists](#papers-outside-the-lists), which nothing new can use | |
+| 84 | 79 | The entry in PubMed Central names the same kind of licence. Only the article's own words are missing | the article's page, a quick look |
+| 99 | 90 | Explainers from *Frontiers for Young Minds*, a journal that is CC BY as a whole | the article's page, a quick look |
+| 265 | 192 | Papers from *Annual Reviews*, nearly all without a copy in PubMed Central | the publisher's page |
+| 195 | 143 | Other papers from the lists without a copy in PubMed Central | the publisher's page, or arXiv |
+| 94 | 20 | Books and handbooks | their own pages |
+| 9 | 9 | Papers [outside the lists](#papers-outside-the-lists), which nothing new can use | |
 
 In the lists themselves, `licence_check` says for every paper [where its licence was confirmed](../sources/papers/README.md#columns).
 
 When you have read a licence, set `licence_page`, `checked_on` and `checked_how: "own-site"`. The script [`lic.py`](cell-biology/lic.py) shows what Crossref, Europe PMC and the article say about a record. In the open pull requests, another 393 of the 693 records are `publisher-deposit`.
 
-### Four clashes with open pull requests
+### Clashes with open pull requests
 
-On 26 December 2026 the records of all 14 open pull requests were compared with the catalogue and with each other. These four don't fit, and two of them are about papers outside the lists. Nobody has changed them yet, because they belong to the subjects.
+On 27 December 2026, after the maps of the six new subjects were merged, the records of all 14 open pull requests were compared with the catalogue again. These don't fit. Nobody has changed them yet, because they belong to the subjects. An id in `main` never changes, so the pull request follows `main`.
 
 | Clash | Pull request | What to do |
 | --- | --- | --- |
 | `casalbuoni-florentine-physics` is in `main` with other notes, and isn't in the lists | [8](https://github.com/onyxtide/nemwer/pull/8) physics | Leave the file out, and take another source |
 | One paper, two ids: `kvon-snake-limb-enhancer`, and `kvon-progressive-loss-function-limb` in `main`. It isn't in the lists | [16](https://github.com/onyxtide/nemwer/pull/16) bioinformatics | Leave the file out, and take another source |
-| `bradlyn-berry-phases-topology` is in `main` with other notes | [9](https://github.com/onyxtide/nemwer/pull/9) mathematics | Keep the file from `main`, and add `mathematics` |
-| One paper, two ids: `lohmann-magnetic-maps-animal-navigation` and `lohmann-magnetic-maps` | [9](https://github.com/onyxtide/nemwer/pull/9) mathematics, [21](https://github.com/onyxtide/nemwer/pull/21) marine biology | Use `lohmann-magnetic-maps` in both maps, because robotics ([51](https://github.com/onyxtide/nemwer/pull/51)) brings that one too |
-
-Settle the last one before the second of these pull requests is merged, because an id in `main` never changes.
+| `bradlyn-berry-phases-topology` and `zhang-dive-into-deep-learning` are in `main` with other notes or subjects | [9](https://github.com/onyxtide/nemwer/pull/9) mathematics | Keep the files from `main`, and add `mathematics` to the first |
+| One paper, two ids: `lohmann-magnetic-maps-animal-navigation`, and `lohmann-magnetic-maps` in `main` | [9](https://github.com/onyxtide/nemwer/pull/9) mathematics | Use the id from `main`, and add `mathematics` |
+| `freer-dvm-hide-and-seek`, `ling-soft-shell-crabs`, `lohmann-magnetic-maps`, `martini-dark-ocean-full-lights` and `schuster-are-all-sponges-spongy` are in `main` with other notes or subjects | [21](https://github.com/onyxtide/nemwer/pull/21) marine biology | Keep the files from `main`, and add `marine-biology` to `lohmann-magnetic-maps` |
+| Six papers have another id in `main`: `ballentine-life-among-sand-grains` is `ballentine-life-sand-grains` there, `di-lorenzo-pacific-decadal-variability` is `lorenzo-modes-mechanisms-pacific-decadal`, `goulet-connections-on-the-reef` is `goulet-clownfish-anemones`, `pruss-cambrian-marine-realm` is `pruss-life-edge-cambrian-marine`, `roque-dorbcastel-fish-algae-oysters` is `dorbcastel-fish-algae-oysters-winning`, and `van-hespen-nature-sea-level-rise` is `hespen-nature-against-sea-level-rise` | [21](https://github.com/onyxtide/nemwer/pull/21) marine biology | Use the ids from `main` |
 
 ### Records that nobody has written yet
 
@@ -307,10 +308,9 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 
 1. **Give [the animal stories and four lessons](#stories-of-animals-and-finished-lessons)** a source from the lists or a textbook. Each one needs a new independent reader.
 2. **Look for a source for [the six ideas that have none](#ideas-without-a-source)**, and for the seventeen of genetics. A change of `sources` needs no new reader.
-3. **When the maps of the new subjects are merged,** add their subject to every record that they share with another one, and run `python3 sources/build.py` once.
-4. **Read the licences** of the sources that merged maps already name, always before a lesson adapts one. Then do the rest, subject by subject.
-5. **When a subject's pull request is ready,** take out [what isn't in the lists](#in-the-open-pull-requests), settle its clash above, merge it, and run `python3 sources/build.py` once.
-6. **Find a person who can check biochemistry lessons for accuracy**, before the first one from *Fundamentals of Biochemistry* is published.
-7. **When OpenStax answers,** update its 42 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
-8. **Ask the authors of *Principles of Heliophysics*.**
-9. **An idea for the tools:** let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.
+3. **Read the licences** of the sources that merged maps already name, always before a lesson adapts one. Then do the rest, subject by subject.
+4. **When a subject's pull request is ready,** take out [what isn't in the lists](#in-the-open-pull-requests), settle its [clashes](#clashes-with-open-pull-requests), add the subject to the records that it shares with another one, merge it, and run `python3 sources/build.py` once.
+5. **Find a person who can check biochemistry lessons for accuracy**, before the first one from *Fundamentals of Biochemistry* is published.
+6. **When OpenStax answers,** update its 42 records and the section [Older OpenStax copies](../sources/README.md#older-openstax-copies). After a yes, many introductory books open up. After a no, lessons built on that text have to be rewritten.
+7. **Ask the authors of *Principles of Heliophysics*.**
+8. **An idea for the tools:** let `nemwer online` compare each record's licence with the one in PubMed Central, so that a wrong label is found by itself.
