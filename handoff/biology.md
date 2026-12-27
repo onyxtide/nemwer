@@ -21,6 +21,15 @@ All the others name one. For the 28 that got a new one last, [this table](source
 - **`exaptation`:** the clearest text, `thanukos-adaptation-got-its-start`, is NonCommercial in its PDF, although its web page says CC BY. A CC BY-SA lesson can cite it, but adapts `burkett-story-of-dinosaurs`, which has only the feathers.
 - **`geographic-mosaic`:** the clearest text, `thompson-four-central-points-coevolution`, is NonCommercial. A CC BY-SA lesson can cite it, but adapts `hanifin-phenotypic-mismatches-arms-race`.
 
+## The animals' stories
+
+Since 27 December 2026 every story rests on a listed paper or an open textbook. 13 units got a new one, each read again by an independent reader:
+
+- **Seven have a new animal:** `arms-races` American shad, `genes-that-shape-bodies` snake, `on-the-border-of-life` leafhopper, `our-own-branch` Lucy, `reading-the-tree` lancelet, `signal-or-chance` black-bellied seedcracker, and `why-we-age` bat.
+- **Six keep theirs, with another source:** `cooperation-and-conflict`, `evolution-on-a-tree`, `making-more`, `rules-of-size`, `what-selection-acts-on` and `why-living-things-fit`.
+
+`where` in each unit names the place in the source. The readers also left ideas for the lessons. They stand in the notes of [`review.yaml`](../curriculum/biology/review.yaml), for example that no concept of `our-own-branch` says when our brains grew, although its question is about brains.
+
 ## Next steps, in order
 
 1. **Write the lessons, one unit for each pull request.** The first unit is `what-is-alive`, with the lessons `is-it-alive`, `from-cell-to-forest`, `what-keeps-life-going` and `life-on-pause`, and then `what-is-alive-checkpoint`. Follow the pattern of `first-look` in quantum mechanics.
@@ -60,7 +69,7 @@ The map began with 45 units and 253 concepts, and it was merged on 25 December 2
 [handoff/biology/](biology/) holds working files that nobody needs in order to go on:
 
 - `map-generator/`: the scripts that wrote the first map.
-- `notes/animal-stories.md`: what each source says about its animal, with some candidates that weren't used. The licences in the records count, not those in the notes.
+- `notes/animal-stories.md`: what each source of the first stories says about its animal, with some candidates that weren't used. 13 of these stories have changed since. The licences in the records count, not those in the notes.
 - `tools/`: small scripts to find and read sources, to split the sheet of a map among several readers, and to write records. Downloads go to `build/`, which is not committed.
 
 If you look for papers: PeerJ, Oxford University Press, eNeuro, PNAS, the Royal Society, JSTOR and the US Fish and Wildlife Service refused `curl`. PubMed Central often has the same paper.
