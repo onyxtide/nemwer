@@ -2,30 +2,32 @@
 format: review/1
 lesson: look-choose-move
 answers:
-- seal: 20176b148f99
+- seal: c3704eff6985
   by: ai
   'on': '2026-12-27'
-  note: Clear. The text above does not say that wheels can stray from the plan, so I used my own knowledge for that
-    half of C. B tempted me for a moment, but driving fast does not make the wheels exact.
+  note: Clear. The text does not say it outright, but it follows from Pip never looking again.
   step: one-glance
   answer:
   - 0
   right: true
-- seal: f8fd039e3324
+- seal: 6aab250caa7e
   by: ai
   'on': '2026-12-27'
+  note: Clear.
   step: three-steps
   answer:
   - - A camera takes a picture of the road
-    - The bumper of a lawn mower feels a tree
-  - - A program compares two ways and picks the shorter one
-    - A computer finds that it needn't stop for the ball
-  - - A gripper closes round a cup
-    - The wheels roll half a metre ahead
+    - The bumper of a robot lawn mower feels a tree
+  - - A computer concludes that the car needn't stop for the ball
+    - A program compares two ways and picks the shorter one
+  - - The wheels roll half a metre ahead
+    - A gripper closes round a cup
   right: true
-- seal: 7d7e57ec40aa
+- seal: 806d8d661cf5
   by: ai
   'on': '2026-12-27'
+  note: 'The text does not say which way Robat turns first. The options settle it: "its old direction" and "another
+    half metre" leave only one order.'
   step: round-the-bush
   answer:
   - 0
@@ -44,9 +46,11 @@ answers:
   - shrink
   - slower
   right: true
-- seal: f123accae663
+- seal: 78bd7ecf2918
   by: ai
   'on': '2026-12-27'
+  note: Clear. The example gives the time between looks and the question gives looks per second, so I first worked
+    out 1/4 s, then 20 cm/s x 1/4 s = 5 cm.
   step: blind-in-between
   answer: 5.0
   right: true
@@ -83,41 +87,45 @@ answers:
   - 0
   right: true
 sources:
-- seal: 11dc8f263adc
+- seal: a51c20dec9b6
   by: ai
   'on': '2026-12-27'
-  note: Read on the publisher's chapter page (rd.springer.com) through a web connector, which answered with quotes
-    and paraphrases. It shows no page numbers, but the book's table of contents puts 6.1.1 on page 96. The exact
-    words stand in the second paragraph and go on "in the final position of the robot". Sensors then bring the robot
-    to "the precise goal position". That people move chairs is not in the source, but everybody knows it.
+  note: Both links answered with error 503. I read chapter 6 at rd.springer.com through a web connector that answers
+    questions about the page and doesn't show it whole. It confirmed the exact words, in the second paragraph of
+    6.1.1. The page shows no page numbers, but the book's table of contents puts 6.1.1 on page 96. Our summary follows.
+    In the claim, “That is why robots keep looking” goes further than this place. The paragraph says that in most
+    applications the robot gets near its goal by odometry, and that sensors are used only there, for the exact position.
+    It also says nothing about other things that move. Section 6.1.2, where a robot measures the distance to an
+    approaching object again and again, would carry both.
   evidence: small-errors
-  verdict: supported
-- seal: 0f74bbea9350
+  verdict: partly
+- seal: fe0c5148e537
   by: ai
   'on': '2026-12-27'
-  note: Article page at kids.frontiersin.org, the section “The Robat Can Navigate Around Obstacles in Its Environment”,
-    which begins “We built the Robat”, and the caption of figure 1. Wheels, a sound every half metre, one speaker,
-    two microphones, and a computer called the brain that processes the echoes and sends the movement commands are
-    all there. The exact words match.
+  note: Read on kids.frontiersin.org, in the paragraph that begins “We built the Robat” and the caption of figure
+    1. The exact words stand there. Wheels, half a metre, speaker, two microphones, and the computer called the
+    “brain” that processes the echoes and sends the commands are all there. It is the first paragraph of a longer
+    section, not a section of its own.
   evidence: robat-looks
   verdict: supported
-- seal: 7a92f5703128
+- seal: a5ff2d960664
   by: ai
   'on': '2026-12-27'
-  note: Read the full article on kids.frontiersin.org. The exact words are there, and figure 2 is about a bush.
-    That Robat doesn't know the width follows from the end of the paragraph, where estimating the size of the obstacle
-    is an improvement planned for the future. Our summary leaves this out.
+  note: Read on kids.frontiersin.org, in the named paragraph and the caption of figure 2, which names the bush.
+    The exact words stand there. That Robat doesn't know the width follows from the end of the paragraph, where
+    estimating the size of the obstacle from the start is a plan for later, “instead of moving a little and re-checking
+    again and again”.
   evidence: robat-obstacle
   verdict: supported
-- seal: 9f96cf55de6a
+- seal: a6770bd5db3d
   by: ai
   'on': '2026-12-27'
-  note: 'Springer answered with error 503, so I read the publisher''s PDF of the whole book at library.oapen.org
-    (handle 20.500.12657/27824), with its printed page numbers. Section 6.1.2 on pages 96 and 97, section 1.6.4
-    on page 13 and figure 1.12 on page 14 are as named, and the exact words stand on page 96. The robot measures
-    the distance, the power of the motors depends on it, and the movement changes the distance again, a “circular
-    behavior”. That carries sense, decide, act and the repeating. Remark: the book doesn''t list three steps by
-    these names. The word “decide” is in the opening of section 6.1 on page 96, just before the named place.'
+  note: Both links answered with error 503. I read chapter 6 at rd.springer.com through a web connector that answers
+    questions about the page and doesn't show it whole. It confirmed the exact words in 6.1.2. There the robot measures
+    the distance to an object, the power of the motors depends on it, and the movement changes the distance again,
+    so the repeating is covered. I read pages 13 and 14 in a PDF copy of chapter 1 at scispace.com. The computer
+    reads the sensors and sets the power of the motors, and figure 1.12 shows the same. The pages of 6.1.2 fit the
+    book's table of contents.
   evidence: three-parts
   verdict: supported
 - seal: 604d050908fd
@@ -136,19 +144,17 @@ sources:
     doesn't check the outcome. The exact words match.
   evidence: toaster
   verdict: supported
-- seal: 69340295ee98
+- seal: deb50f52b716
   by: ai
   'on': '2026-12-27'
-  note: 'Same PDF from library.oapen.org. The paragraph “Example” on page 98 covers our whole summary, and the exact
-    words stand there. The sums are right: 2 x 2 = 4 cm, 10 - 4 - 4 = 2 cm, 2 x 0.25 = 0.5 cm, 30 / 3 = 10 cm. That
-    a faster robot has to look more often follows from them. Only the place is too narrow. “A robot looks at set
-    moments” and “Between two looks a robot is blind” are general, but the paragraph is about one robot, and speaks
-    of running the control algorithm, not of looking. The general rule, “Control algorithms are run periodically”,
-    opens section 6.1.3 on page 97, and that each run works from a measurement is in section 6.1.2. Adding page
-    97 to the place would mend it. Remark: “Its last look comes 2 cm before the object” holds only if the first
-    look is at 10 cm, which the lesson doesn''t say.'
+  note: 'Both links answered with error 503. I read chapter 6 at rd.springer.com through a web connector that answers
+    questions about the page and doesn''t show it whole. It confirmed the exact words, with “likely to crash”, and
+    all numbers. The pages fit the book''s table of contents, where 6.1.3 starts on page 97 and 6.2 on page 99.
+    Sums done again: 2 s at 2 cm/s is 4 cm, so the looks come at 10, 6 and 2 cm. A quarter of a second is 0.5 cm,
+    and 30 divided by 3 is 10 cm. The source doesn''t say itself that a faster robot has to look more often, but
+    it follows from the example. It speaks of how often the control program runs, which the lesson calls a look.'
   evidence: period-example
-  verdict: partly
+  verdict: supported
 - seal: 0aa5f421c7fb
   by: ai
   'on': '2026-12-27'
@@ -177,31 +183,29 @@ sources:
   evidence: gentle-control
   verdict: supported
 reading:
-- seal: 9074733e2a2b
+- seal: e3a2e1668165
   by: ai
   'on': '2026-12-27'
-  note: 'One clear answer, and each reply meets the idea behind it. Two ideas for the words: "When nothing moves"
-    leaves out that Pip itself moves, so "When nothing else moves" is more exact. The limit of the analogy speaks
-    to a "you" who sees, while the text says "somebody". The same "somebody" there would include learners who don''t
-    see.'
+  note: Only ideas for the wording. "A robot feels the same need" is followed at once by a robot that doesn't look
+    again, and robots don't feel, so "has the same need" would be safer. "Both are rare" is a bit strong, because
+    an empty room where nothing moves is quite common. It is rare that both come together.
   part: one-glance
   verdict: ok
-- seal: 6b77fba67cf2
+- seal: ca9b7c7314cb
   by: ai
   'on': '2026-12-27'
-  note: The groups are clear, and the replies draw the line between news and a decision well. "A computer finds
-    that it needn't stop" is the closest call, because "finds" can sound like sensing. "Works out that the car needn't
-    stop" would be plainer, and would say who stops. "A robot lawn mower" would help those who only know the kind
-    that you push.
+  note: The reply to "A computer concludes that the car needn't stop for the ball" says "nothing has moved yet".
+    But a car that needn't stop is driving, and it drives on while its computer decides. That a robot keeps moving
+    in the meantime is the point of a later step, so this sentence suggests the wrong idea. Better say that no new
+    order has gone to the wheels yet. The example is also a little unlucky, because a child may run after a ball.
+    A leaf or a paper bag would do the same job. The rest is clear, and the picture fits its description.
   part: three-steps
-  verdict: ok
-- seal: feea8e335411
+  verdict: fix
+- seal: 22f0600439e5
   by: ai
   'on': '2026-12-27'
-  note: Only one order works, and hint and replies fit it. The reply about turning left too early asks "What must
-    Robat have heard before?", but what counts there is that it hears nothing. "What must its ears tell it first?"
-    would not send anybody looking for a sound. In the text, "how wide it is" could mean Robat for a moment. "How
-    wide the bush is" is safer.
+  note: Only one order works, and it can be found without a picture. "Feels its way round" could be taken for touching,
+    right after the bumper that feels a tree. "Listens its way round" or "finds its way round" would avoid that.
   part: round-the-bush
   verdict: ok
 - seal: f544d84f4a8e
@@ -212,13 +216,13 @@ reading:
     doesn't say the answer outright.
   part: round-and-round
   verdict: ok
-- seal: 681d9427de13
+- seal: 46351622c5df
   by: ai
   'on': '2026-12-27'
-  note: The numbers are right, also those in the replies. One more likely slip is 6.67, from somebody who counts
-    three gaps between four looks. The general reply asks them to share out the 20 cm, which they have just done.
-    A reply could say that the next second starts with a look, too. "Say one is 10 cm from an object" follows "set
-    moments", so "Say a robot is" reads more easily.
+  note: 'All numbers are right. Small ideas: "One sees an object" is easy to misread, "One robot sees" is clearer.
+    Four cuts make five pieces of a ribbon, so the replies to 16 and 0.2 could lead somebody to 4 cm, and that answer
+    has no reply of its own. "Blind" stands for sensing nothing at all here, although Robat finds its way without
+    seeing.'
   part: blind-in-between
   verdict: ok
 - seal: 58b21ca3a305
@@ -228,12 +232,12 @@ reading:
     a reply that fits.
   part: ball-in-the-way
   verdict: ok
-- seal: 2d655dbe21d5
+- seal: 78426fcb79fb
   by: ai
   'on': '2026-12-27'
-  note: All four directions are clear, because the computer keeps up and nothing else changes. "More looks make
-    Pip safer" is daring, but the next sentences set its limit. In the first reply, "The same way is now cut" can
-    be misread as "in the same manner". "The same stretch" avoids that.
+  note: The last item rests on Pip driving at a steady speed with nothing in its way, but the change doesn't say
+    so. "Looking doesn't drive the wheels" also sounds a little like the opposite of the loop, where a look does
+    decide how Pip moves. Better say that how often Pip looks doesn't set its speed.
   part: a-thousand-looks
   verdict: ok
 - seal: 8cec7b9df1f8
