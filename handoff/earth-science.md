@@ -1,6 +1,6 @@
 # Handoff: Earth science
 
-State on 27 December 2026. **The map is complete and read by independent readers:** 57 units with 376 ideas, 232 lessons and 57 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
+State on 27 December 2026. **The map is complete and read by independent readers:** 57 units with 377 ideas, 232 lessons and 57 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
 
 ## The way through the map
 
@@ -20,7 +20,7 @@ State on 27 December 2026. **The map is complete and read by independent readers
 
 ## Before the lessons
 
-- **Two ideas have no source yet:** `many-small-few-large` (the Gutenberg-Richter law) and `first-motion` (how the first wave shows which way a fault slipped). Neither Mario's list nor the open textbooks explain them. Find a source first.
+- **Three ideas have no source yet:** `many-small-few-large` (the Gutenberg-Richter law), `first-motion` (how the first wave shows which way a fault slipped) and `friction-and-speed` (why one fault sticks and another creeps). Nothing we could open on Mario's list or in the open textbooks explains them. Look first in *Water and Earthquakes* (Wang and Manga), which is on the list, once Springer Nature is back. For the third idea, [Li and others (2025)](https://doi.org/10.1038/s41467-025-63482-3) say the same in their introduction, but their paper isn't on the list, so it can't be a source.
 - **Take care with one book.** *An Introduction to Geology* (Johnson and others) is NonCommercial. It stands behind `pore-pressure` and `induced-earthquakes`, as the last source named. Everything else in the map can be adapted for a CC BY-SA lesson. *Water and Earthquakes* (Wang and Manga, CC BY) can replace it once Springer Nature is back.
 - **What lessons must bring themselves,** because no idea of the map names it:
   - `silica` before `partial-melting`, and why it makes a melt sticky.
@@ -30,7 +30,7 @@ State on 27 December 2026. **The map is complete and read by independent readers
   - The rare eruptions that bring diamonds up, before the first lesson of `messages-from-the-deep-earth`.
 - **Mistakes that learners often make,** which the lessons should clear up: rock mostly melts because pressure falls or water is added, not because it gets hotter. The mantle is solid, and all of it flows. Groundwater doesn't run in underground rivers, except in caves. A monsoon is more than a giant sea breeze. The circles of three stations meet at the place above the break.
 - **Thin stories:** the links between animal and unit are loose in `earths-dynamo`, `energy-in-and-out`, `how-sensitive-is-the-climate`, `worlds-in-a-computer` and `life-and-rock`. The bluebird's source never says that bluebirds use the magnetic field. Coral disease (`winds-of-the-world`) was once blamed on African dust, and later work found that unlikely.
-- **The catfish test** (`the-physics-of-fault-slip`): the review behind the story says that the ground shook on 85 of 100 days. The table of 1932 doesn't fit that ([Hatai and Abe](https://doi.org/10.2183/pjab1912.8.375), page 376). By that table, an earthquake came on 91 of the 107 days with a warning and on 22 of the 80 days without one. So the story leaves the number out. Look at the table before you build the lesson.
+- **The catfish test** (`the-physics-of-fault-slip`): the review behind the story says that the ground shook on 85 of 100 days (section “Can Anomalies in Animal Behaviour be Reliably Correlated With Impending Earthquakes?”). The table of 1932 doesn't fit that ([Hatai and Abe](https://doi.org/10.2183/pjab1912.8.375), page 376). By that table, an earthquake came on 91 of the 107 days with a warning and on 22 of the 80 days without one. So the story leaves the number out. Look at the table before you build the lesson.
 - **Numbers that get old:** the energy imbalance, the ice sheets, sea level, carbon dioxide, plate borders near New Zealand. Look for the newest before each lesson.
 
 ## What it teaches, and what it leaves to others

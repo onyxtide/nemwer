@@ -606,6 +606,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `earle-physical-geology` | Earle [3.2 Magma and Magma Formation](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/03:_Intrusive_Igneous_Rocks/3.02:_Magma_and_Magma_Formation>), [7.3 Plate Tectonics and Metamorphism](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/07:_Metamorphism_and_Metamorphic_Rocks/7.03:_Plate_Tectonics_and_Metamorphism>) |
 | `megathrust-cycle` | `sagiya-geodetic-geological-deformation-island` | Abstract only |
 |  | `earle-physical-geology` | Earle [11.1 What is an Earthquake](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/11:_Earthquakes/11.01:_What_is_an_Earthquake>) |
+| `friction-and-speed` | none yet | |
 | `sticky-and-slipping` | `henrys-how-subduction-margin-processes` | Abstract only |
 | `first-motion` | none yet | |
 | `tsunami-sources` | `tanioka-recent-progress-research-source` | Abstract only |
