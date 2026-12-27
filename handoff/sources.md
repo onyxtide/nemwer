@@ -45,7 +45,7 @@ These ideas are on merged maps. Nineteen had no source, or one that doesn't teac
 | | `bascompte-plant-pollinator-networks`, `bluthgen-critical-evaluation-network-approaches` | abstracts |
 | `ecology/species-diversity` | `bynum-biodiversity` | the book's first page, on richness and evenness |
 | `biology/cost-of-sex` | `roze-disentangling-benefits-sex` | Box 1 |
-| `biology/exaptation` | `thanukos-adaptation-got-its-start` | section "What is Exaptation?" |
+| `biology/exaptation` | `thanukos-adaptation-got-its-start`, NonCommercial | section "What is Exaptation?" |
 | | `burkett-story-of-dinosaurs`, for the feathers | the week on feathers and flight |
 | `biology/small-useful-steps` | `nilsson-evolution-eyes-visually-guided` (2009, CC BY) | section "Synthesis and outlook" |
 | `biology/giant-virus` | `queiroz-amoebae-very-large-viruses` | abstract |
@@ -106,7 +106,7 @@ Look for an answer from OpenStax around 20 January and 22 February 2027, and ask
 
 ### Money
 
-Nemwer will have no adverts and no paid plans, only voluntary donations through Ko-fi and PayPal. 108 records are NonCommercial and stay usable only while a donation unlocks nothing, every lesson is free for everyone, and the donation button sits outside the lessons. The reasons are in [`sources/README.md`](../sources/README.md#four-kinds-of-source). Ask the owners again before that ever changes.
+Nemwer will have no adverts and no paid plans, only voluntary donations through Ko-fi and PayPal. 109 records are NonCommercial and stay usable only while a donation unlocks nothing, every lesson is free for everyone, and the donation button sits outside the lessons. The reasons are in [`sources/README.md`](../sources/README.md#four-kinds-of-source). Ask the owners again before that ever changes.
 
 ## What is unfinished
 
@@ -170,7 +170,7 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 ## Traps
 
 - **Labels can be wrong.** Crossref, OpenAlex, LibreTexts and the Open Textbook Library have all been wrong at least once. The strictest label counts. Examples are in [`sources/README.md`](../sources/README.md#labels-that-are-wrong).
-- **The web page and the PDF of one article can disagree.** `thompson-four-central-points-coevolution` is CC BY on its web page and NonCommercial in its PDF. `thanukos-adaptation-got-its-start` is from the same journal, and nobody has read its PDF yet. Do that before a lesson adapts it.
+- **The web page and the PDF of one article can disagree.** `thompson-four-central-points-coevolution` and `thanukos-adaptation-got-its-start`, from *Evolution: Education and Outreach*, are CC BY on their web pages and NonCommercial in their PDFs. So read the PDF of every older article in this journal, and don't trust the web page alone.
 - **New editions get stricter:** OpenStax, PhET (from 29 March 2026), Illustrative Mathematics v.360, and Annual Reviews, which announced CC BY-NC-ND for its volumes of 2026. Some of its articles of 2026 still show CC BY, so look at the article itself.
 - **CK-12 forbids all AI use,** also for its pages inside LibreTexts books.
 - **Pictures often have their own licence.** Look at each caption.

@@ -38,7 +38,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Chemistry](subjects/chemistry.md) | 34 | 5 | 464 | [Chem1 General Chemistry Virtual Textbook](http://www.chem1.com/acad/webtext/virtualtextbook.html), [Concept Development Studies in Chemistry](https://archive.org/details/cnx-org-col10264) | analytical chemistry |
 | **Life sciences** | | | | | |
 | [Bioinformatics](subjects/bioinformatics.md) | 24 | 3 | 339 | [Introduction to Bioinformatics](https://bio.libretexts.org/Courses/Elmhurst_University/Introduction_to_Bioinformatics_(Mehta)), [Applied Bioinformatics](https://open.oregonstate.education/appliedbioinformatics/) | one textbook for the whole field |
-| [Biology](subjects/biology.md) | 37 | 4 | 225 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download) | a beginner's book without OpenStax text |
+| [Biology](subjects/biology.md) | 37 | 5 | 225 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download) | a beginner's book without OpenStax text |
 | [Botany](subjects/botany.md) | 17 | 3 | 519 | [Inanimate Life](https://milnepublishing.geneseo.edu/botany/), [Introduction to Botany](https://bio.libretexts.org/Bookshelves/Botany/Introduction_to_Botany_(Shipunov)) | how plants work, beyond the basics |
 | [Cell biology](subjects/cell-biology.md) | 19 | 8 | 767 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
 | [Ecology](subjects/ecology.md) | 46 | 6 | 462 | [Conservation Biology in Sub-Saharan Africa](https://www.openbookpublishers.com/books/10.11647/obp.0177), [BIS 2B: Introduction to Biology - Ecology and Evolution](https://bio.libretexts.org/Courses/University_of_California_Davis/BIS_2B%3A_Introduction_to_Biology_-_Ecology_and_Evolution) | a full university textbook |
@@ -127,6 +127,7 @@ The label in a library, the licence that a publisher registers with Crossref, or
 | *Mathematical Analysis II*, Zakon | CC BY on LibreTexts | only [one chapter](http://www.trillia.com/zakon-analysisII.html) is open |
 | *Uncovering protein structure*, Stollar and Smith | CC BY 4.0 at Crossref | CC BY-NC-ND 4.0 in [the article](https://pmc.ncbi.nlm.nih.gov/articles/PMC7545034) |
 | *Four Central Points About Coevolution*, Thompson | CC BY 2.0 on the journal's web page | NonCommercial in [the PDF](https://evolution-outreach.biomedcentral.com/track/pdf/10.1007/s12052-009-0200-x) |
+| *How the Adaptation Got its Start*, Thanukos, in the same journal | CC BY 2.0 on the journal's web page | NonCommercial in [the PDF](https://escholarship.org/content/qt33b4j3h1/qt33b4j3h1.pdf) |
 
 ### New editions
 
