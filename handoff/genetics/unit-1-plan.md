@@ -6,6 +6,8 @@ Alleles are written G (grey) and g (white).
 
 ## Evidence, with the place where it stands
 
+Since 27 December 2026 papers come only from [our paper lists](../../sources/papers/README.md). Three papers of this plan aren't in them. They are marked below, and **a lesson can't name them**.
+
 **Cuénot's mice.** Record `nicholas-pioneers-mendelian-inheritance-animals` (cite-only), <https://omia.org/key_articles/pmia>, entry for 1902.
 
 - Grey house mice × albinos: all young grey. Those among each other: 270 young, 198 grey and 72 albino (26.7%). Albinos among each other gave only albinos.
@@ -24,16 +26,17 @@ Alleles are written G (grey) and g (white).
 - Ten single plants, round and wrinkled seeds: 45/12, 27/8, 24/7, 19/16, 32/11, 26/6, 88/24, 22/10, 28/6, 25/7 (together 336/107).
 - Test cross: 106 round, 101 wrinkled. Published in 1866, found again in 1900 by three researchers.
 
-**Mendel in English.** Record `abbott-mendel-plant-hybrids` (CC BY 4.0), <https://pmc.ncbi.nlm.nih.gov/articles/PMC5068836/>.
+**Mendel in English: another source is needed.** The numbers and the quote come from a new translation of his paper, doi 10.1534/genetics.116.195198, which isn't in the lists.
 
 - 7,324 seeds: 5,474 round, 1,850 angular. 929 plants: 705 with violet-red flowers, 224 with white ones.
 - "the larger their number is, the more mere chance effects are eliminated". He says "recessive" because these characters recede and come back unchanged.
+- Kimball 8.1, above, has other numbers of his. Bateson's *Mendel's Principles of Heredity: A Defence* holds an older translation, and [Project Gutenberg](https://www.gutenberg.org/ebooks/69362) has the book. It has no record yet, and nobody has looked for these numbers in it.
 
 **NHGRI glossary.** Record `nhgri-genetics-glossary` (public domain; planned only as evidence). Entries Trait, Gene, Allele, Phenotype, Polygenic Trait, Recessive Traits, Genotype, Codominance. Traits can come from genes, surroundings or both. A person has about 20,000 genes for proteins. A dominant condition can be rare.
 
-**White laboratory mice.** Record `yokoyama-tyrosinase-albino-mice` (cite-only), doi 10.1093/nar/18.24.7293. One changed base in the gene for tyrosinase, the first enzyme on the way to melanin, makes them white.
+**White laboratory mice: another source is needed.** One changed base in the gene for tyrosinase, the first enzyme on the way to melanin, makes them white. This comes from doi 10.1093/nar/18.24.7293, which isn't in the lists. Two explainers in the lists tell the same story without mice and without the name tyrosinase: *What Is Albinism?*, doi 10.3389/frym.2021.570230, about people, and *An Albino Deer in the Jungle*, doi 10.3389/frym.2022.734756, whose section "What Is Albinism?" says that a mutation stops the melanin.
 
-**Blood groups.** Record `goel-abo-blood-group` (cite-only), doi 10.1111/vox.13076, section "Population frequency of ABO blood groups" with Table 1. Group O is the most common one worldwide, then A, B and AB. This was seen only in a search extract of the publisher's page. Open it again before you cite it.
+**Blood groups: another source is needed.** Group O is the most common one worldwide, then A, B and AB. This was seen only in a search extract of doi 10.1111/vox.13076, which isn't in the lists. Kimball 15.3F explains the four groups, but doesn't say how common they are. To show that dominant doesn't mean common, lesson 2 can also use the glossary's remark that a dominant condition can be rare.
 
 No source was found yet for examples of traits that come only from surroundings, such as a language or a scar. The sorting exercise of lesson 1 needs one, or other examples.
 
