@@ -45,11 +45,6 @@ only the current status, audit trail and planning notes that the guide doesn't k
 
 ### Open source-audit checks (resolved 24 December 2026)
 
-- **Albash & Lidar (`albash-adiabatic-quantum-computation`, `10.1103/RevModPhys.90.015002`):** Checked Crossref
-  `updated-by` and the APS article page (`https://link.aps.org/doi/10.1103/RevModPhys.90.015002`). The 29 April 2019
-  correction reads verbatim: *"Correction: A subset of references was improperly tagged, causing their disappearance in
-  the PDF, and has been fixed."* It was solely a PDF production fix and affects no scientific claim in
-  `adiabatic-computing` or elsewhere in the map. Noted in `sources/records/albash-adiabatic-quantum-computation.yaml`.
 - **Cheng et al. (`cheng-nisq-computers`, `10.1007/s11467-022-1249-z`):** Checked SpringerLink, Higher Education Press
   (`https://journal.hep.com.cn/fop/EN/10.1007/s11467-022-1249-z`), Crossref and arXiv (`https://arxiv.org/abs/2303.04061`).
   SpringerLink returned an anti-bot `Client Challenge` page; the HEP HTML page opened and displays only `Rights &
@@ -67,12 +62,12 @@ Where the open sources cover the topics added in round 1 (read the page before c
 
 | Idea | Record and page |
 | --- | --- |
-| Condition for correctable errors | `spencer-quantum-error-correction`, PDF page 28, Theorem 3.1. `girvin-quantum-error-correction`, section 4.1 |
-| Checks that fail too | `spencer-quantum-error-correction`, PDF pages 102 and 103. `girvin-quantum-error-correction`, PDF page 40 |
+| Condition for correctable errors | `albert-error-correction-zoo`, [page on finite-dimensional codes](https://errorcorrectionzoo.org/c/qecc_finite), "Knill-Laflamme error-correction conditions" |
+| Checks that fail too | `watrous-…`, place not noted yet |
 | Raw key to secret key, knowing the other side | `primaatmaja-device-independent-qkd`, PDF pages 4 and 9. `zapatero-device-independent-quantum-key`, PDF page 2 |
-| Trace distance | `hashim-benchmarking-quantum-computers`, PDF page 32. `watrous-understanding-quantum-information-computation`, PDF pages 370 and 371 |
+| Trace distance | `watrous-understanding-quantum-information-computation`, PDF pages 370 and 371 |
 | Parameter-shift rule | `tilly-variational-quantum-eigensolver`, PDF pages 92 and 93 |
-| Loading data | `au-yeung-quantum-algorithms-scientific-computing`, section 5.2, PDF page 40 |
+| Loading data | `du-quantum-machine-learning`, section 2.3. `montanaro-quantum-algorithms`, section 6. [More places like these](sources.md#where-the-sources-explain-an-idea) |
 | Logic circuits and counting steps | `watrous-…`, section 3.1 and lesson 6. `wong-introduction-classical-quantum-computing`, sections 1.2 and 1.7 (cite only) |
 | Linear equations in Simon's algorithm, continued fractions in order finding | `watrous-…`, PDF pages 159 and 231 |
 | How few gates a good approximation takes | `de-wolf-quantum-computing`, PDF page 28 |
