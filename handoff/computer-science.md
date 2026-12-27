@@ -1,6 +1,6 @@
 # Handoff: computer science
 
-State on 27 December 2026. The map is written: 53 units, 347 concepts and 239 lessons, from bits to the open questions about computing. No lesson has been started. The subject's sign is a NAND gate, from which every other gate can be built.
+State on 27 December 2026. The map is written: 53 units, 348 concepts and 240 lessons, from bits to the open questions about computing. No lesson has been started. The subject's sign is a NAND gate, from which every other gate can be built.
 
 ## What it teaches
 
@@ -36,7 +36,7 @@ Bits and logic gates, algorithms, data structures, what can be computed and how 
   - Codes that show whether somebody changed a message, made with a shared key: `cybok`. `secure-connection` calls them fingerprints, so its lesson has to explain how the key makes them different from those in `cryptographic-hash`.
   - A first look at why an algorithm is correct, soon after sorting: `erickson-algorithms`. `loop-invariants` comes much later.
   - Natural proofs, one reason why P versus NP is so hard to settle: `aspnes-computational-complexity` has a chapter on them. `relativisation` explains another reason.
-- **Not looked for yet:** sources for the command line and small scripts, and for the history of computing. The last reader found both among the core topics of the CS2023 curriculum.
+- **Not looked for yet:** sources for topics that readers missed in the list as a whole. Two readers named the command line with small scripts, the history of computing, online algorithms, and declarative or logic programming. One named animation, atomic instructions and finding mistakes without running the program. Each could become a concept once it has a source.
 
 ## Next steps, in order
 
