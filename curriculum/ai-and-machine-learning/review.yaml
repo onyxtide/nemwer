@@ -264,31 +264,30 @@ units:
     models and the counterfactuals need little and could be core. No advice.'
   part: opening-the-black-box
   verdict: ok
-- seal: e45a0ed34de1
+- seal: ed8b2527e3f8
   by: ai
   'on': '2026-12-27'
-  note: 'To fix, only in `machine-unlearning`. (1) “Taking somebody''s data out of a trained model is hard” has
-    well-known exceptions and no “usually”. For nearest neighbours, which this course teaches, you just delete the
-    example, and linear models have quick ways too (Ginart et al. 2019, arXiv 1907.05012, related work and the part
-    on laziness). (2) “Training again without it is safe”: it does remove the data, but whoever can ask both the
-    old and the new model can often tell whose data was taken out (Chen et al. 2020, arXiv 2005.02205, tested on
-    retraining from scratch). Perhaps: “Taking somebody''s data out of a trained network is usually hard. Training
-    again without it is the surest way, but costly, and most quicker ways only come close.”
+  note: 'To fix, one sentence in adversarial-examples: “Training with such pictures makes it sturdier” has well-known
+    exceptions, and no word says so. It mostly helps against the kind of change that was trained. Tramèr and Boneh
+    (arXiv 1904.13000, abstract) write that such defences give no guarantee for other changes and at times make
+    a network more vulnerable to them. Madry et al. (arXiv 1706.06083) found no robustness against stronger attacks
+    after training with large changes from the quick one-step method. The tutorial behind the shark story also says,
+    under “Protecting against adversarial attacks”, that this training usually ends in the network swinging between
+    weak spots. “Usually makes it sturdier against similar tricks” would do. The goal of the lesson can stay.
 
-    The story is true. I opened Tutorial 10 (first link). Under “Fast Gradient Sign Method” the text says that the
-    great white shark becomes a dugong, and the figure there gives dugong about 94 per cent. Before the change,
-    the same network said great white shark with about 99 per cent. Each pixel changes by about 1 of 255. It fits
-    the unit.
+    Story: true. I opened the first link. Under “Fast Gradient Sign Method (FGSM)” the text names the great white
+    shark being a dugong. In the figures, great white shark comes first before the change and dugong comes first
+    after it. The page puts the change at about 1 of 255 steps per pixel. The story fits the unit.
 
-    The other summaries hold. Checked on arXiv: shift (2012.07421), networks that disagree (1612.01474, 1906.02530),
-    training with changed pictures (1706.06083), hidden mistakes (1708.06733), leaks from shared changes (2003.14053),
-    repeated texts (2202.07646) and proofs (1702.01135). No advice in it.
+    The other summaries hold. I checked abstracts or passages: shift, WILDS (arXiv 2012.07421); ensembles, arXiv
+    1612.01474, and their limits, arXiv 2202.06985; poisoned data, arXiv 1712.05526; shared changes that leak, arXiv
+    2404.05403, which adds that this is much harder in practice; memorised data, arXiv 2012.07805, 2202.06539 and
+    2112.03570 (unusual examples are less private); unlearning, arXiv 2308.07061; proofs, arXiv 1702.01135.
 
-    Small remarks. `memorised-data`: noise protects single people, but Carlini et al. (2202.07646) call it ineffective
-    for texts that are repeated very often. Removing the copies helps there. A link to `computer-science/differential-privacy`
-    would help. `uncertainty-estimation`: networks can also agree and all be wrong. `adversarial-examples`: the
-    sturdier network is often a bit worse on normal pictures (1805.12152). `poisoned-data` can be followed without
-    `adversarial-examples`. The summary of the unit doesn''t mention proofs.'
+    Small remarks, no need to change: poisoned data can also just make a model worse overall, not only teach it
+    a hidden mistake. Noise during training (differential privacy) serves both federated-learning and memorised-data,
+    and could become a concept of its own. Levels, needs, order and question are fine. No advice, dose or instruction
+    found.'
   part: sturdy-and-discreet
   verdict: fix
 - seal: 2b123de7b6bf
