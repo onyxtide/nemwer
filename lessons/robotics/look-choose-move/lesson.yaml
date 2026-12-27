@@ -9,7 +9,7 @@ outcomes:
   - Tell sensing, deciding and acting apart in any robot
   - Explain why a robot goes through the three steps again and again
   - Work out how far a robot travels between two looks
-  - Say what goes wrong when a robot looks too rarely, too often, or reacts too hard
+  - Say what goes wrong when a robot looks too rarely or too often
 
 terms:
   - id: closed-loop
@@ -20,11 +20,11 @@ steps:
   - id: one-glance
     title: One glance is not enough
     text: >-
-      Look across the room, close your eyes and walk to the door. It goes well for a few steps. Then you want to look
-      again.
+      Imagine that somebody looks across a room, closes their eyes and walks to the door. It goes well for a few
+      steps. Then they want to look again.
 
-      A robot feels the same need. Pip takes one very sharp picture of a room, works out its whole way, and drives off
-      without looking again.
+      A robot feels the same need. Pip takes one very sharp picture of a room, works out its whole way, and drives
+      off without looking again.
     analogy:
       picture: Crossing a room
       stands_for:
@@ -35,8 +35,8 @@ steps:
         - here: a step
           means: the motors move the robot
       stops_working: >-
-        You see all the time while you walk, and you hardly notice that you choose. A robot looks at set moments, and in between
-        it is blind.
+        You see all the time while you walk, and you hardly notice that you choose. A robot looks at set moments,
+        and in between it is blind.
     exercise:
       type: choice
       ask: When does Pip's plan work out?
@@ -44,63 +44,67 @@ steps:
         - text: When nothing moves, and the wheels do exactly as planned
           correct: true
           say: >-
-            Yes, and both are rare. People move chairs, and wheels roll a little too far or not far enough. That is why
-            robots keep looking.[@small-errors]
+            Yes, and both are rare. People move chairs, and wheels roll a little too far or not far enough. That is
+            why robots keep looking.[@small-errors]
         - text: Always, because the picture shows everything very sharply
           say: >-
-            A sharp picture helps, it shows every chair. But it shows where they were when Pip looked. What if somebody
-            pulls one back a moment later?
+            A sharp picture helps, it shows every chair. But it shows where they were when Pip looked. What if
+            somebody pulls one back a moment later?
         - text: When Pip drives so fast that nothing has time to change
           say: >-
-            Good thinking, a short trip leaves less time for surprises. But a wheel that slips on the floor puts Pip off its
-            course at any speed. Who would tell Pip?
+            Good thinking, a short trip leaves less time for surprises. But a wheel that slips on the floor puts Pip
+            off its course at any speed. Who would tell Pip?
         - text: Never, because a robot can't plan ahead
           say: >-
-            Planning is no problem, a computer can work out a whole way in advance. The trouble starts afterwards. What
-            could make a good plan go wrong?
+            Planning is no problem, a computer can work out a whole way in advance. The trouble starts afterwards.
+            What could make a good plan go wrong?
       hints:
         - Think of two things that can go wrong on the way, one in the room and one in Pip.
 
   - id: three-steps
     title: Robat's three steps
     text: >-
-      Robat is a robot that finds its way like a bat. Every half metre it sends out a sound, and two microphones catch
-      the echoes.[@robat-looks] Its computer works out what they mean and gives the orders. Its wheels carry them
-      out.[@robat-looks]
+      Robat is a robot that finds its way like a bat. Every half metre it sends out a sound, and two microphones
+      catch the echoes.[@robat-looks] Its computer works out what they mean and gives the orders. Its wheels carry
+      them out.[@robat-looks]
 
-      Sense, decide, act. All robots that find their own way do these three.[@three-parts]
+      Sense, decide, act. Robots that find their own way do these three.[@three-parts]
     visual:
       type: image
       file: figures/robat.svg
       alt: >-
-        Robat, a cart with a pole. On top sit a loudspeaker and two microphones that look like the ears of a bat. Sound
-        goes out from it, and an echo returns from a bush.
-      caption: Robat hears where the bush is.
+        Robat, a cart with a pole. On top sit a loudspeaker and two microphones that look like the ears of a bat.
+        Sound goes out from it, and an echo returns from a bush.
+      caption: Robat hears where the bush is. For a robot, this is a look, too.
     exercise:
       type: sort
       ask: Now some other robots. Which of the three steps is each of these?
       hints:
-        - News comes in, a choice is made, or something in the world gets moved.
+        - News comes in, somebody works out what to do about it, or something in the world gets moved.
         - Working something out is not yet doing it.
       groups:
         - name: Sense
           items:
-            - text: The bumper of a lawn mower touches a tree
-              say: Something from outside gets in here. The mower knows more than before, but it hasn't chosen or moved anything yet.
+            - text: The bumper of a lawn mower feels a tree
+              say: >-
+                Something from outside gets in here. The mower knows more than before, but it hasn't chosen or moved
+                anything yet.
             - text: A camera takes a picture of the road
               say: A picture is only news. Nobody has said yet what it means, or what to do about it.
         - name: Decide
           items:
             - text: A program compares two ways and takes the shorter one
               say: Everything happens inside the computer. No news comes in, and no wheel turns yet.
-            - text: A computer works out that the ball will roll past
-              say: The ball was seen a moment ago. Here somebody makes sense of it, before anything is done.
+            - text: A computer finds that it needn't stop for the ball
+              say: >-
+                The ball was seen a moment ago, and nothing has moved yet. In between, the computer works out what
+                to do about it.
         - name: Act
           items:
             - text: A gripper closes round a cup
               say: >-
-                After this, something in the world is different, because the cup is held. Acting doesn't have to mean
-                driving.
+                After this, something in the world is different, because the cup is held. Acting doesn't have to
+                mean driving.
             - text: The wheels roll half a metre ahead
               say: The robot is in another place now. Choosing to go there came before.
 
@@ -120,26 +124,31 @@ steps:
         - text: It turns to the right
           say: Why should Robat leave its way? It needs a reason first, and only its ears can give it one.
         - text: It drives half a metre and hears the bush on its left
-          say: As long as Robat faces the bush, it can't drive on, and the bush is in front and not on its left. What has to change first?
+          say: >-
+            As long as Robat faces the bush, it can't drive on, and the bush is in front and not on its left. What
+            has to change first?
         - text: It drives another half metre and hears nothing on its left
           say: >-
-            If the left side were free already, there would be no reason to go another half metre. So the look that still
-            finds the bush comes first.
+            If the left side were free already, there would be no reason to go another half metre. So the look that
+            still finds the bush comes first.
         - text: It turns left, back to its old direction
-          say: Turning back too early ends in the bush. How does Robat know that it has passed it?
-      right: Look, choose, move, and again from the start. Each turn of the circle needs a fresh look.
+          say: Turning back too early ends in the bush. What must Robat have heard before?
+      right: Look, choose, move, and again from the start. Each round needs a fresh look.
 
   - id: round-and-round
     title: Every move changes the next look
     text: >-
-      What Pip senses decides how it moves. But when it moves, it senses something new, and that decides again. This is a
-      [closed loop](#closed-loop).[@closed-loop]
+      What Pip senses decides how it moves. But when it moves, it senses something new, and that decides again. This
+      is a [closed loop](#closed-loop).[@closed-loop]
 
-      A toaster has no such loop. It never checks the bread, so the bread can't change what it does.[@toaster]
+      A simple toaster has no such loop. It never checks the bread, so the bread can't change what it
+      does.[@toaster]
     visual:
       type: image
       file: figures/loop.svg
-      alt: Three circles, joined by arrows into a ring. Look leads to Choose, Choose leads to Move, and Move leads back to Look. Pip stands in the middle.
+      alt: >-
+        Three circles, joined by arrows into a ring. Look leads to Choose, Choose leads to Move, and Move leads back
+        to Look. Pip stands in the middle.
       caption: The ring has no end. After each move comes the next look.
     exercise:
       type: fill
@@ -158,15 +167,17 @@ steps:
           say: You are the one in front, and you speed up while Pip still drives as before. Who gets ahead?
         - tile: slower
           gap: faster
-          say: A pause would be polite, but then you would be out of sight soon. Pip wants to be one metre away, and now it is further.
+          say: >-
+            A pause would be polite, but then you would be out of sight soon. Pip wants to be one metre away, and
+            now it is further.
         - tile: faster
           gap: slower
           say: >-
-            That would have been right a moment ago. But now Pip has caught up, and the distance is getting small. What
-            would happen if it sped up again?
+            That would have been right a moment ago. But now Pip has caught up, and the distance is getting small.
+            What would happen if it sped up again?
         - tile: grows
           gap: shrink
-          say: Pip now drives faster than before, to catch up. What does that do to the gap in front of it?
+          say: Pip now drives faster than before, to catch up. What does that do to the space in front of it?
         - tile: stay the same
           gap: shrink
           say: It would stay the same if you two went at the same speed. But Pip is catching up right now.
@@ -182,9 +193,9 @@ steps:
   - id: blind-in-between
     title: Blind between two looks
     text: >-
-      A robot looks at set moments. Take one that is 10 cm from an object and moves 2 cm every second. If it looks only
-      every two seconds, it travels 4 cm in between, and will probably crash. With a look every quarter of a second, it
-      travels only half a centimetre.[@period-example]
+      A robot looks at set moments. Say one is 10 cm from an object and moves 2 cm every second. With a look every
+      two seconds, it travels 4 cm in between. Its last look comes 2 cm before the object, perhaps too late. With a
+      look every quarter of a second, it travels only half a centimetre.[@period-example]
     exercise:
       type: number
       ask: Pip drives 20 cm per second and looks 4 times a second. How far does it travel from one look to the next?
@@ -197,14 +208,18 @@ steps:
       wrong:
         - answer: 80
           say: >-
-            You multiplied, and that would be the distance in 4 seconds. But the 4 looks share a single second. Would more
-            looks make the blind stretch longer?
+            You multiplied, and that would be the distance in 4 seconds. But the 4 looks share a single second.
+            Would more looks make the blind stretch longer?
         - answer: 20
           say: That is how far Pip gets in a whole second. In that time it looks more than once. How often?
         - answer: 0.2
           say: >-
-            The two right numbers, but the other way round. You divided 4 by 20. Into how many pieces do the looks cut the
-            20 cm?
+            The two right numbers, but the other way round. You divided 4 by 20. Into how many pieces do the looks
+            cut the 20 cm?
+        - answer: 0.25
+          say: >-
+            That is the time from one look to the next, in seconds, and a good step. How far does Pip get in a
+            quarter of a second?
         - answer: 16
           say: >-
             Taking 4 away mixes centimetres with looks. Think of the 20 cm as a ribbon that the looks cut into equal
@@ -217,7 +232,7 @@ steps:
     title: A ball rolls in
     text: >-
       Pip drives 30 cm per second. Right after a look, a ball rolls into its way and stops 15 cm ahead. Pip can't
-      know that until it looks again. Then it stops at once.
+      know that until it looks again. Let's pretend that it then stops at once.
     uncited: The numbers are made up. The idea comes from the step before.
     exercise:
       type: explore
@@ -235,8 +250,9 @@ steps:
         room: 15 - way
       graph:
         alt: >-
-          Distance against time. Pip's line climbs steadily and turns flat at the next look. The ball is a flat line at 15
-          cm. With few looks, Pip's line crosses the line of the ball. With more looks, it turns flat far below.
+          Distance against time. Pip's line climbs steadily and turns flat at the next look. The ball is a flat line
+          at 15 cm. With few looks, Pip's line crosses the line of the ball. With more looks, it turns flat far
+          below.
         x: {label: Time in seconds, from: 0, to: 1.1}
         y: {label: Distance in cm, from: 0, to: 32}
         curves:
@@ -254,18 +270,20 @@ steps:
       wrong:
         - when: room < 0
           say: >-
-            Pip has already run into the ball when it looks again. It obeys at once, but it hears about the ball too late. What
-            would make the blind stretch shorter?
+            Pip has already run into the ball when it looks again. It obeys at once, but it hears about the ball too
+            late. What would make the blind stretch shorter?
         - when: room == 0
-          say: Pip touches the ball just when it sees it. Close, but this is no room at all. Let it look a little more often.
+          say: >-
+            Pip touches the ball just when it sees it. Close, but this is no room at all. Let it look a little more
+            often.
         - when: room < 10
           say: >-
-            No crash any more, so you are on the right way. But Pip stops closer to the ball than 10 cm. How long may the
-            blind stretch be at most?
+            No crash any more, so you are on the right way. But Pip stops closer to the ball than 10 cm. How long
+            may the blind stretch be at most?
         - when: looks > 6
           say: >-
-            Plenty of room, and Pip is safe. But each look costs its computer work. Could it do with fewer and still keep 10
-            cm?
+            Plenty of room, and Pip is safe. But each look costs its computer work. Could it do with fewer and still
+            keep 10 cm?
       hints:
         - The ball is 15 cm away, and 10 cm should be left. How far may Pip travel blind?
         - Watch where Pip's line turns flat.
@@ -273,12 +291,12 @@ steps:
   - id: a-thousand-looks
     title: Why not look all the time?
     text: >-
-      More looks make Pip safer. But each look means work for its computer. If looks follow each other too quickly, the
-      computer can't keep up, and its orders reach the wheels too late.[@too-often]
+      More looks make Pip safer. But each look means work for its computer. If looks follow each other too quickly,
+      the computer may not keep up. Then its orders reach the wheels too late.[@too-often]
     exercise:
       type: predict
       ask: What happens to each of these?
-      change: Pip looks 100 times as often as before, and drives at the same speed.
+      change: Pip looks 100 times as often as before. Nothing else in its program changes.
       hints:
         - In one second there are now 100 times as many looks.
         - Which of these has nothing to do with the looks?
@@ -291,7 +309,7 @@ steps:
           goes: up
           check: {before: 6, after: 600}
           say: Every look has to be worked through. A hundred times as many looks are a hundred times as much work.
-        - text: What has changed since the look before
+        - text: How much has changed since the look before
           goes: down
           say: From one look to the next, hardly anything has moved. So most looks only say "same as before".
         - text: The distance that Pip travels in a second
@@ -302,34 +320,40 @@ steps:
   - id: a-slip-in-the-program
     title: A slip in the program
     text: >-
-      Somebody writes a program for Pip. It should drive towards a wall and stop 10 cm before it. Pip starts 50 cm away.
-      It drives and drives, and bumps into the wall.
+      Somebody writes a program for Pip. It should drive towards a wall and stop 10 cm before it. Pip starts 50 cm
+      away. It drives and drives, and bumps into the wall.
     uncited: A program made up for this lesson.
     exercise:
       type: spot
       ask: Which line causes the crash?
       lines:
         - text: Measure the distance to the wall, and remember it.
-          say: Without a look nothing works, so this line is needed. Pip measures 50 cm, and that is right at this moment.
+          say: >-
+            Without a look nothing works, so this line is needed. Pip measures 50 cm, and that is right at this
+            moment.
         - text: Is the remembered distance more than 10 cm?
-          say: This is the right question. But look at the number that Pip compares. How old is it, the third time round?
+          say: >-
+            This is the right question. But look at the number that Pip compares. How old is it, the third time
+            round?
         - text: If yes, roll 1 cm ahead. If no, stop and end the program.
-          say: One small step at a time is careful, and there is even a line that stops. The trouble is that Pip never gets to "no". Why not?
+          say: >-
+            One small step at a time is careful, and there is even a line that stops. The trouble is that Pip never
+            gets to "no". Why not?
         - text: Now go back to the question about 10 cm.
           correct: true
           say: >-
-            Yes. Pip asks again and again, but always about the first 50 cm. It has to go back to the measuring. Without a fresh
-            look there is no loop.
+            Yes. Pip asks again and again, but always about the first 50 cm. It has to go back to the measuring.
+            Without a fresh look there is no closed loop.
       hints:
         - Play Pip. What number do you remember after the first round? And after the second?
-        - A loop needs a new look each time round.
+        - A closed loop needs a new look each time round.
 
   - id: back-and-forth
     title: Too far, too close
     challenge: true
     text: >-
-      Another program looks every time. It knows three orders. More than 10 cm from the wall: full power ahead. Less than
-      10 cm: full power back. Exactly 10 cm: motors off.[@on-off]
+      Another program looks every time. It knows three orders. More than 10 cm from the wall: full power ahead. Less
+      than 10 cm: full power back. Exactly 10 cm: motors off.[@on-off]
     exercise:
       type: choice
       ask: Pip can't stop at once, and there is always a little time between two looks. What does it do in the end?
@@ -337,29 +361,29 @@ steps:
         - text: It rocks back and forth round the 10 cm mark
           correct: true
           say: >-
-            Yes. It overshoots, hears "too close", rushes back, and overshoots again.[@on-off] Better programs drive more
-            slowly the closer they get.
+            Yes. It overshoots, measures "too close", rushes back, and overshoots again.[@on-off] Better programs
+            drive more slowly the closer they get.[@gentle-control]
         - text: It stops exactly at 10 cm
           say: >-
-            That is what the program is meant to do. But Pip arrives at full power, and a look has to fall just on the mark.
-            What if the next look comes a moment later?
+            That is what the program is meant to do. But Pip arrives at full power, and a look has to fall just on
+            the mark. What if the next look comes a moment later?
         - text: It creeps closer and closer and never quite arrives
           say: >-
-            A gentle program would do that, with less power the closer it gets. But this one knows only full power. How
-            fast is Pip when it reaches the mark?
+            A gentle program can do that, with less power the closer it gets.[@gentle-control] But this one knows
+            only full power. How fast is Pip when it reaches the mark?
         - text: It bumps into the wall and stays there
           say: >-
-            It does go past the mark, you are right about that. But then it is closer than 10 cm. Which order does it get
-            now?
+            It does go past the mark, you are right about that. But then it is closer than 10 cm. Which order does
+            it get now?
       hints:
-        - Follow Pip past the mark. What does it hear at the next look?
+        - Follow Pip past the mark. What does it measure at the next look?
         - There is no order for "a little".
 
 recap:
   - A robot senses, decides and acts, and then starts again.[@three-parts]
   - What it senses changes what it does, and what it does changes what it senses next. This is a closed loop.[@closed-loop]
   - Between two looks a robot is blind. The faster it moves, the more often it has to look.[@period-example]
-  - Too many looks overload the computer, and then its orders come late.[@too-often]
+  - Too many looks can overload the computer, and then its orders come late.[@too-often]
 
 cards:
   - id: three-steps-card
@@ -369,7 +393,9 @@ cards:
   - id: why-again
     concept: sense-decide-act
     ask: Why must a robot look again after each move?
-    answer: Its own move has changed what is around it, and other things may have moved as well.[@closed-loop]
+    answer: >-
+      Its own move has changed where it is, and so what it senses.[@closed-loop] Other things may have moved as
+      well.
   - id: loop-or-not
     concept: sense-decide-act
     ask: Why does a toaster have no closed loop?
@@ -381,7 +407,7 @@ cards:
   - id: how-often
     concept: sense-decide-act
     ask: What goes wrong when a robot looks far too often?
-    answer: The computer can't keep up, and its orders reach the motors too late.[@too-often]
+    answer: The computer may not keep up. Then its orders reach the motors too late.[@too-often]
 
 adapted_from:
   - source: ben-ari-elements-of-robotics
@@ -397,41 +423,42 @@ evidence:
     where: Section 6.1.1, Open Loop Control, page 96, second paragraph
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      A robot that only keeps track of its own motors can work out how far it has moved. But the speed of the wheels and the
-      floor vary, so its final position is uncertain. Sensors are then used to reach the exact goal.
+      A robot that only keeps track of its own motors can work out how far it has moved. But the speed of the wheels
+      and the floor vary, so its final position is uncertain. Sensors are then used to reach the exact goal.
     quote: variations in the speed of the wheels and in the surface on which the robot moves will cause uncertainty
   - id: robat-looks
     source: yovel-robat
     where: The section that begins "We built the Robat", with figure 1B
     link: https://doi.org/10.3389/frym.2020.00007
     says: >-
-      Robat drives on wheels. Every half metre it emits a sound with a speaker and receives the echoes with two microphones.
-      Its computer, called its brain, processes the echoes and sends the commands that control the movement.
+      Robat drives on wheels. Every half metre it emits a sound with a speaker and receives the echoes with two
+      microphones. Its computer, called its brain, processes the echoes and sends the commands that control the
+      movement.
     quote: Every time it moves half a meter, the Robat emits sound using a speaker and receives echoes
   - id: robat-obstacle
     source: yovel-robat
     where: The paragraph that begins "The first action the Robat must perform", with figure 2
     link: https://doi.org/10.3389/frym.2020.00007
     says: >-
-      When Robat finds an obstacle in front, it turns right, moves half a metre and checks whether the obstacle is still on
-      its left. If so, it moves another half metre and checks again. Once it has passed, it turns left and goes on in its
-      original direction. After three steps it gives up checking and keeps its new direction.
+      When Robat finds an obstacle in front, it turns right, moves half a metre and checks whether the obstacle is
+      still on its left. If so, it moves another half metre and checks again. Once it has passed, it turns left and
+      goes on in its original direction. After three steps it gives up checking and keeps its new direction.
     quote: It turns to the right, moves for half a meter and then checks again if the obstacle is still on its left.
   - id: three-parts
     source: ben-ari-elements-of-robotics
-    where: Chapter 6, section 6.1.2, Closed Loop Control, pages 96 and 97, and section 1.6.4, page 13, with figure 1.12
+    where: Chapter 6, section 6.1.2, Closed Loop Control, pages 96 and 97, and chapter 1, section 1.6.4, page 13, with figure 1.12 on page 14
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      To act on their own, robots use closed loops. They measure, for example a distance, the computer sets the power of the
-      motors by it, and the motors move the robot.
+      To act on their own, robots use closed loops. They measure, for example a distance, the computer sets the
+      power of the motors by it, and the motors move the robot.
     quote: To achieve autonomous behavior, robots use closed loop control systems.
   - id: closed-loop
     source: ben-ari-elements-of-robotics
     where: Section 6.1.2, Closed Loop Control, pages 96 and 97, with figure 6.1
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      The power of the motors depends on the measured distance. The motors move the robot, and this changes the distance,
-      which changes the power again. This circle gives the closed loop its name.
+      The power of the motors depends on the measured distance. The motors move the robot, and this changes the
+      distance, which changes the power again. This circle gives the closed loop its name.
     quote: This circular behavior is the origin of the term “closed loop.”
   - id: toaster
     source: ben-ari-elements-of-robotics
@@ -444,24 +471,33 @@ evidence:
     where: Section 6.1.3, The Period of a Control Algorithm, page 98, the paragraph "Example"
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      A robot is 10 cm from an object and approaches at 2 cm per second. If it runs its control program every 2 seconds, it
-      moves 4 cm in between and will likely crash. With a period of a quarter of a second it moves 0.5 cm, which seems
-      reasonable.
+      A robot is 10 cm from an object and approaches at 2 cm per second. If it runs its control program every 2
+      seconds, it moves 4 cm in between and will likely crash. With a period of a quarter of a second it moves 0.5
+      cm, which seems reasonable.
     quote: the robot will move 4 cm during this period and will likely to crash into the object
   - id: too-often
     source: ben-ari-elements-of-robotics
     where: Section 6.1.3, The Period of a Control Algorithm, page 97, last paragraph
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      If the control program runs too often, computing power is wasted, and the computer can become so overloaded that
-      its commands reach the robot too late.
+      If the control program runs too often, computing power is wasted, and the computer can become so overloaded
+      that its commands reach the robot too late.
     quote: the computer can become overloaded to the point that commands to the robot arrive too late
   - id: on-off
     source: ben-ari-elements-of-robotics
     where: Section 6.2, On-Off Control, pages 99 and 100, with algorithm 6.2 and figure 6.2
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      On-off control drives the motors at full power forwards when the robot is too far away, at full power backwards when it
-      is too close, and switches them off at the exact distance. The robot can't stop at once, so it runs past the mark
-      and rocks back and forth round it.
+      On-off control drives the motors at full power forwards when the robot is too far away, at full power
+      backwards when it is too close, and switches them off at the exact distance. The robot can't stop at once, so
+      it runs past the mark and rocks back and forth round it.
     quote: the robot will oscillate around the reference distance to the object
+  - id: gentle-control
+    source: ben-ari-elements-of-robotics
+    where: Section 6.3, Proportional (P) Controller, pages 101 and 102
+    link: https://doi.org/10.1007/978-3-319-62533-1_6
+    says: >-
+      A better program works like a cyclist who comes to a red light. It lowers its speed more and more as it gets
+      closer to the reference distance. In practice, the power can become so low that the robot stops before it
+      quite gets there.
+    quote: Reduce your speed more as you get closer to the reference distance.

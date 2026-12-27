@@ -23,8 +23,8 @@ steps:
   - id: bolted-down
     title: Bolted to the floor
     text: >-
-      This robot arm stands in a factory. Its foot is bolted to the floor, so it is a [fixed robot](#fixed-robot). It
-      knows how far it has turned and how far it has stretched. From these two numbers alone it works out where its hand
+      This robot arm stands in a factory. Its foot is bolted to the floor, so it is a [fixed robot](#fixed-robot).
+      It knows how far its joints have turned and stretched. From these numbers alone it works out where its hand
       is.[@fixed-or-mobile]
     exercise:
       type: explore
@@ -34,7 +34,7 @@ steps:
           label: Angle of the arm
           unit: °
           from: 0
-          to: 90
+          to: 85
           step: 5
           start: 15
         - id: length
@@ -51,8 +51,8 @@ steps:
         off: floor(10*sqrt((across - 50)^2 + (up - 86.6)^2))/10
       graph:
         alt: >-
-          The arm seen from the side. It is a straight line from its foot at the lower left up to its hand. The hand moves
-          along with the angle and the length. The screw is a point 50 cm across and 87 cm up.
+          The arm seen from the side. It is a straight line from its foot at the lower left up to its hand. The hand
+          moves along with the angle and the length. The screw is a point 50 cm across and 87 cm up.
         x: {label: Across in cm, from: 0, to: 125}
         y: {label: Up in cm, from: 0, to: 125}
         curves:
@@ -67,12 +67,13 @@ steps:
       goal: off < 2
       solution: {turn: 60, length: 100}
       right: >-
-        60 degrees and 100 cm. The arm needed no eyes for this, because its foot never moves and the screw was where it should
-        be.
+        60 degrees and 100 cm. The arm needed no eyes for this, because its foot never moves and the screw was where
+        it should be.
       wrong:
         - when: turn < 60
           say: >-
-            The hand is too low for the screw, or too far out. Look at the way from the foot to the screw. It is steeper than your arm.
+            The hand is too low for the screw, or too far out. Look at the way from the foot to the screw. It is
+            steeper than your arm.
         - when: turn > 60
           say: >-
             Now the arm points too steeply, and past the screw. Lower it a little, and let the distance guide you.
@@ -87,8 +88,8 @@ steps:
   - id: where-am-i
     title: Where am I?
     text: >-
-      A [mobile robot](#mobile-robot) has a harder life. Its body moves about, so its own joints don't tell it where it
-      is. It has to look round to find out.[@fixed-or-mobile]
+      A [mobile robot](#mobile-robot) has a harder life. Its body moves about, so its own joints don't tell it where
+      it is. It has to look round to find out.[@fixed-or-mobile]
     analogy:
       picture: Reaching for the lamp in the dark
       stands_for:
@@ -97,24 +98,28 @@ steps:
         - here: in a strange room, you feel for the walls
           means: a mobile robot with its sensors
       stops_working: >-
-        You soon know a new room by heart. A robot has to keep checking where it is, because each move adds a small
-        mistake.
+        You feel your way for a few steps, and then you turn on the light. A robot has to keep checking where it is,
+        because each move adds a small mistake.
     exercise:
       type: sort
       ask: Which of these robots has to find out where it is?
       hints:
         - Ask of each one whether its foot stays in one place.
       groups:
-        - name: Knows it from its own joints
+        - name: Stands on a known spot
           items:
             - text: An arm that welds car doors in a factory
-              say: It swings about a lot, so it looks very mobile. But its foot stays bolted to one spot, and every movement starts from there.
+              say: >-
+                It swings about a lot, so it looks very mobile. But its foot stays bolted to one spot, and every
+                movement starts from there.
             - text: An arm that lifts boxes off a conveyor belt
               say: The boxes travel, that is true. The arm doesn't. Its foot stays put.
         - name: Has to find out where it is
           items:
             - text: A vacuum cleaner under the sofa
-              say: It has turned a hundred times since it started. Nothing in its wheels tells it for sure which sofa this is.
+              say: >-
+                It has turned a hundred times since it started. Nothing in its wheels tells it for sure which sofa
+                this is.
             - text: A drone above a field
               say: Wind pushes it to the side without asking. It has to notice how far.
             - text: A cart that carries medicine through a hospital
@@ -123,14 +128,14 @@ steps:
   - id: ten-days-at-sea
     title: Ten days at sea
     text: >-
-      Nearly 4,000 robots called Argo floats watch over the oceans. They go up and down by themselves, and otherwise drift
-      wherever the water takes them. Everything repeats every ten days.[@argo-cycle]
+      Nearly 4,000 robots called Argo floats watch over the oceans. They go up and down by themselves, and otherwise
+      drift wherever the water takes them. Everything repeats every ten days.[@argo-cycle]
     visual:
       type: image
       file: figures/float.svg
       alt: >-
-        A float, a yellow tube with an aerial, hangs in the sea at a depth of 1,000 metres. Below it a dashed line marks
-        2,000 metres. Above the surface, a satellite passes.
+        A float, a yellow tube with an aerial, hangs in the sea at a depth of 1,000 metres. Below it a dashed line
+        marks 2,000 metres. Above the surface, a satellite passes.
       caption: A float at its resting depth. The satellite can only hear it at the surface.
     exercise:
       type: order
@@ -147,14 +152,18 @@ steps:
         - text: It rises and measures the water on its way up
           say: A measurement on the way up should cover as much of the sea as it can. So where should the float start?
         - text: It sends its data and its position to a satellite
-          say: There is nothing to send until it has measured something. And what lies between the float and the satellite as long as it is deep down?
-      right: Then it dives again, and a new round begins. Its batteries usually last for more than five years.[@argo-battery]
+          say: >-
+            There is nothing to send until it has measured something. And what lies between the float and the
+            satellite as long as it is deep down?
+      right: >-
+        Then it dives again, and a new round begins. Its batteries usually last for more than five
+        years.[@argo-battery]
 
   - id: four-ways-to-move
     title: Four ways to move
     text: >-
-      Mobile robots work on land, in water and in the air. This shapes their bodies, because each place needs another way of
-      moving.[@three-places]
+      Mobile robots work on land, in water and in the air. This shapes their bodies, because each place needs
+      another way of moving.[@three-places]
     exercise:
       type: label
       ask: What does each of these robots move with?
@@ -164,8 +173,9 @@ steps:
       figure:
         file: figures/ways.svg
         alt: >-
-          Four robots in four pictures. The one at the top left is a low cart. The one at the top right looks a little like
-          a dog. The one at the bottom left is heavy and has a gripper. The one at the bottom right hangs in the air.
+          Four robots in four pictures. The one at the top left is a low cart. The one at the top right looks a
+          little like a dog. The one at the bottom left is heavy and has a gripper. The one at the bottom right
+          hangs in the air.
       places:
         - part: round
           name: Wheels
@@ -178,7 +188,9 @@ steps:
         - part: belt
           name: Tracks
           find: The long loop that runs round the round parts, at the bottom left
-          say: Here the round parts don't touch the ground. A long band lies between them and the earth, and spreads the weight.
+          say: >-
+            Here the round parts don't touch the ground. A long band lies between them and the earth, and spreads
+            the weight.
         - part: spin
           name: Rotors
           find: The two flat, spinning parts at the top of the robot at the bottom right
@@ -189,8 +201,8 @@ steps:
   - id: laundry-robot
     title: Which body for the job?
     text: >-
-      In films, robots walk on two legs like people. In real life, such robots are hard to build and
-      expensive.[@plain-bodies]
+      In films, robots walk on two legs like people. In real life, such robots can be very hard to build, and they
+      are expensive.[@plain-bodies]
     exercise:
       type: choice
       ask: A robot should bring laundry along the flat corridors of a hospital, day and night. Which body suits it best?
@@ -198,28 +210,28 @@ steps:
         - text: Four wheels
           correct: true
           say: >-
-            Yes. For most jobs, wheels or tracks win, because they are simple, sturdy and cheap.[@plain-bodies] A flat floor
-            asks for nothing more.
+            Yes. For most jobs, people prefer wheels or tracks, because they are simpler, cheaper and
+            sturdy.[@plain-bodies] And a flat floor asks for nothing more.
         - text: Two legs
           say: >-
-            It would look at home among people, and stairs wouldn't stop it. But here there are no stairs, and each step
-            is a small balancing act with a basket of laundry. What do flat floors allow?
+            It would look at home among people, and stairs wouldn't stop it. But here there are no stairs, and each
+            step is a small balancing act with a basket of laundry. What do flat floors allow?
         - text: Tracks
           say: >-
-            Tracks are sturdy too, and on rough ground they shine. But they rub a lot over the floor, which makes them slow and less
-            exact.[@tracks] How rough is a corridor?
+            Tracks are sturdy too,[@plain-bodies] and on rough ground they shine. But they rub a lot over the floor,
+            which makes them slow and less exact.[@tracks] How rough is a corridor?
         - text: Four rotors
           say: >-
-            Nothing would stand in its way up there. But a flying robot has to hold itself and the laundry up all the
-            time. What would happen to its battery, and to the sleeping patients?
+            Nothing would stand in its way up there. But a flying robot has to hold itself and the laundry up all
+            the time. What would happen to its battery, and to the sleeping patients?
       hints:
         - Don't look for the body that can do the most. Look for the plainest one that does this job.
 
   - id: slipping-wheels
     title: The floor is wet
     text: >-
-      A cart could count the turns of its wheels and add up its way. But on sand or mud, wheels slip.[@wheels-slip] They
-      turn, and the cart doesn't get ahead. Then its sum is wrong.[@wheel-sum]
+      A cart could count the turns of its wheels and add up its way. But on sand or mud, wheels can
+      slip.[@wheels-slip] They turn, and the cart doesn't get ahead. Then its sum is wrong.[@wheel-sum]
     exercise:
       type: number
       ask: >-
@@ -231,13 +243,13 @@ steps:
       given: {d: 0.5 m, n: "40", s: "0.1"}
       check: n*(1 - s)*d
       right: >-
-        Only 36 of the 40 turns count, and 36 half metres are 18 metres. The cart believes in 20. If it doesn't look round, it
-        misses its door.
+        Only 36 of the 40 turns count, and 36 half metres are 18 metres. The cart believes that it has come 20. If
+        it doesn't look round, it misses its door.
       wrong:
         - answer: 20
           say: >-
-            That is what the cart believes. It has counted all 40 turns, also those that led nowhere. How many of them really
-            moved it?
+            That is what the cart believes. It has counted all 40 turns, also those that led nowhere. How many of
+            them really moved it?
         - answer: 1800
           say: Your sum is right, in centimetres. How many metres is that?
         - answer: 2
@@ -245,7 +257,7 @@ steps:
         - answer: 36
           say: 36 turns really moved the cart, that is right. But one turn is half a metre, and not a whole one.
         - above: 20
-          say: Without any slipping, 40 turns of half a metre give 20 metres. On a wet floor it can't be more.
+          say: Without any slipping, 40 turns of half a metre give 20 metres. When turns slip, it can't be more.
       otherwise: First find out how many of the 40 turns really moved the cart. Then multiply by half a metre.
       hints:
         - One turn in ten slips. How many of 40 is that?
@@ -254,8 +266,8 @@ steps:
   - id: the-arm-gets-wheels
     title: The arm gets wheels
     text: >-
-      Back to the arm from the first step. Somebody unscrews it from the floor and puts it on a cart. Now it can drive to the
-      screw.
+      Back to the arm from the first step. Somebody unscrews it from the floor and puts it on a cart. Now it can
+      drive to the screw.
     uncited: The step uses what the lesson has explained so far.
     exercise:
       type: predict
@@ -267,11 +279,13 @@ steps:
       items:
         - text: The number of screws that it can get to
           goes: up
-          say: Before, it could only reach what was within one arm's length of its foot. Now the foot can go to the screws.
-        - text: The length of the arm
+          say: >-
+            Before, it could only reach what was within one arm's length of its foot. Now the foot can go to the
+            screws.
+        - text: How far the arm can stretch
           goes: same
           say: Nobody has changed the arm itself. It only stands on something else.
-        - text: What its joints alone tell it about the place of its hand
+        - text: What its joints alone tell it about its hand's place in the factory
           goes: down
           say: >-
             The joints still say where the hand is above the cart. But they know nothing about where the cart is.
@@ -287,14 +301,22 @@ steps:
       ask: Choose the line that goes too far.
       lines:
         - text: Robots on land can have wheels, legs or tracks.
-          say: You have seen all three in the pictures. The line even says "can", so it leaves room for others.[@three-places]
-        - text: A drone needs a different body from a robot that dives.
-          say: Air and water push back in very different ways. So this line is safe.[@three-places]
+          say: >-
+            You have seen all three in the pictures. The line even says "can", so it leaves room for
+            others.[@three-places]
+        - text: A drone usually needs a different body from a robot that dives.
+          say: >-
+            Robots that move in different ways need different bodies.[@three-places] And the word "usually" leaves
+            room for a clever machine that can do both.
         - text: Every mobile robot belongs to land, water or air, never to two of them.
           correct: true
-          say: Yes. There are robots that move both in water and on the ground.[@both] A word like "never" is worth a second look.
-        - text: A mobile robot has to find out where it is with its sensors.
-          say: Think of the cart on the wet floor. It counted its turns and still had the wrong place.[@fixed-or-mobile] This line holds.
+          say: >-
+            Yes. There are robots that move both in water and on the ground.[@both] A word like "never" is worth a
+            second look.
+        - text: A mobile robot often has to find out where it is with its sensors.
+          say: >-
+            Mobile robots rely on what they sense around them.[@fixed-or-mobile] Think of the cart on the wet floor,
+            which only counted its turns. And the line says "often", not "always".
       hints:
         - Which line leaves no room for any exception?
         - Think of a frog. Where does it live?
@@ -303,43 +325,51 @@ steps:
     title: Four thousand floats
     challenge: true
     text: >-
-      When its battery is empty, an Argo float falls silent and sinks to the bottom of the sea.[@argo-battery] Still, there should
-      always be 4,000 floats at work. So ships keep putting new ones into the water.
+      When its battery is empty, an Argo float falls silent and sinks to the bottom of the sea.[@argo-battery] New
+      ones go into the water from ships.[@argo-cycle]
     exercise:
       type: number
       ask: >-
-        Suppose that every float works for exactly five years. How many new floats are needed in an average week? Take 52
-        weeks for a year, and round to a whole number.
+        Suppose that 4,000 floats should always be at work, and each works for exactly five years. How many new ones
+        does an average week need? Take 52 weeks for a year, and round.
       answer: 15
       tolerance: 0.5
       check: 4000/5/52
       right: >-
-        In five years, all 4,000 have to be replaced once. That is 800 a year and about 15 a week, somewhere on the oceans
-        of the world.
+        In five years, all 4,000 have to be replaced once. That is 800 a year and about 15 a week, somewhere on the
+        oceans of the world.
       wrong:
+        - answer: 16
+          say: >-
+            You rounded up, because 15 a week aren't quite enough. That is a good thought for somebody who orders
+            floats. But which whole number is nearest to 15.4?
         - answer: 800
           say: That many are needed in a year. You are nearly there. How many weeks do they spread over?
         - answer: 77
           say: >-
-            You shared 4,000 floats out over the 52 weeks of one year. But they don't all fail within one year. How many weeks do
-            five years have?
+            You shared 4,000 floats out over the 52 weeks of one year. But they don't all fail within one year. How
+            many weeks do five years have?
         - answer: 385
           say: >-
-            You multiplied by five somewhere. But the longer a float works, the fewer new ones are needed. Should five years
-            make the number larger or smaller?
+            You multiplied by five somewhere. But the longer a float works, the fewer new ones are needed. Should
+            five years make the number larger or smaller?
         - above: 800
-          say: Even in a whole year, only a fifth of the 4,000 floats have to be replaced. A week can't need more than that.
+          say: >-
+            Even in a whole year, only a fifth of the 4,000 floats have to be replaced. A week can't need more than
+            that.
       otherwise: >-
-        In five years, each of the 4,000 floats is replaced once. Share the 4,000 out over five years, and then a year over its
-        52 weeks.
+        In five years, each of the 4,000 floats is replaced once. Share the 4,000 out over five years, and then a
+        year over its 52 weeks.
       hints:
         - How many floats go silent in one year, if each works for five?
 
 recap:
   - Fixed robots stand on one spot and can work out where their hand is from their own joints.[@fixed-or-mobile]
-  - Mobile robots have to find out where they are with sensors.[@fixed-or-mobile]
-  - Land, water and air need different bodies. On land, robots have wheels, legs or tracks.[@three-places]
-  - For most jobs, wheels or tracks are better than legs. They are simpler, sturdier and cheaper.[@plain-bodies]
+  - Mobile robots usually have to find out where they are, with sensors that look round.[@fixed-or-mobile]
+  - Land, water and air need different bodies. On land, robots can have wheels, legs or tracks.[@three-places]
+  - >-
+    For most jobs, wheels or tracks are preferred to a body like a person's. They are simpler, cheaper and
+    sturdy.[@plain-bodies]
 
 cards:
   - id: fixed-and-mobile
@@ -353,15 +383,17 @@ cards:
   - id: why-look-round
     concept: kinds-of-robots
     ask: Why isn't it enough for a cart to count the turns of its wheels?
-    answer: Wheels can slip, so the sum gets wrong. It has to look round as well.[@wheel-sum]
+    answer: Wheels can slip,[@wheels-slip] and then the sum goes wrong. So it looks round as well.[@wheel-sum]
   - id: three-places-card
     concept: kinds-of-robots
     ask: Name the three kinds of places where mobile robots work, with one way of moving each.
-    answer: On land with wheels, legs or tracks. In the air with rotors, for example. In water, like the Argo floats, by rising, sinking and drifting.[@three-places][@argo-cycle]
+    answer: >-
+      On land with wheels, legs or tracks. In the air with rotors, for example. In water, like the Argo floats, by
+      rising, sinking and drifting.[@three-places][@argo-cycle]
   - id: why-wheels
     concept: kinds-of-robots
-    ask: Why do most robots on land have wheels or tracks and not legs?
-    answer: They are simpler, cheaper and sturdier.[@plain-bodies]
+    ask: Why are wheels or tracks preferred for most jobs, and not a body like a person's?
+    answer: They are simpler and cheaper, and they are sturdy.[@plain-bodies]
 
 adapted_from:
   - source: ben-ari-elements-of-robotics
@@ -377,16 +409,17 @@ evidence:
     where: Section 1.1, Classification of Robots, page 2, third paragraph
     link: https://doi.org/10.1007/978-3-319-62533-1_1
     says: >-
-      Fixed robots are attached to a stable mount, so they can compute their position from their internal state. Mobile
-      robots have to rely on what they perceive of the environment to compute where they are.
+      Fixed robots are attached to a stable mount, so they can compute their position from their internal state.
+      Mobile robots have to rely on what they perceive of the environment to compute where they are.
     quote: mobile robots need to rely on their perception of the environment in order to compute their location
   - id: three-places
     source: ben-ari-elements-of-robotics
     where: Section 1.1, Classification of Robots, page 2, fourth paragraph, with figure 1.1
     link: https://doi.org/10.1007/978-3-319-62533-1_1
     says: >-
-      Mobile robots work in water, on land or in the air, and need different designs because they move in different ways. On
-      land they can have legs, wheels or tracks. In the air they can be balloons, aircraft with fixed wings or with rotors.
+      Mobile robots work in water, on land or in the air, and need different designs because they move in different
+      ways. On land they can have legs, wheels or tracks. In the air they can be balloons, aircraft with fixed wings
+      or with rotors.
     quote: terrestrial robots can have legs or wheels or tracks
   - id: both
     source: ben-ari-elements-of-robotics
@@ -399,16 +432,16 @@ evidence:
     where: Section 1.4, Humanoid Robots, page 6, last paragraph
     link: https://doi.org/10.1007/978-3-319-62533-1_1
     says: >-
-      Humanoid robots are difficult to design and control, and expensive to build. For most applications wheels or tracks are
-      preferred, because such robots are simpler, cheaper and more robust.
+      Humanoid robots can be very difficult to design and control, and they are expensive to build. For most
+      applications wheels or tracks are preferred, because such robots are simpler, less expensive and robust.
     quote: they are simpler, less expensive and robust
   - id: tracks
     source: ben-ari-elements-of-robotics
     where: Section 1.6.1, Differential Drive, page 12, third paragraph
     link: https://doi.org/10.1007/978-3-319-62533-1_1
     says: >-
-      Vehicles with tracks can move over very rough ground. But the tracks produce a lot of friction, so their movement is
-      slow and not precise.
+      Vehicles with tracks can move over very rough ground. But the tracks produce a lot of friction, so their
+      movement is slow and not precise.
     quote: the tracks produce a lot of friction so movement is slow and not precise
   - id: wheels-slip
     source: ben-ari-elements-of-robotics
@@ -421,23 +454,25 @@ evidence:
     where: Section 6.1.1, Open Loop Control, page 96, second paragraph
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      A robot can work out how far it has moved from its motors alone. But the speed of the wheels and the ground vary, so its
-      final position is uncertain. Near the goal it uses sensors.
+      A robot can work out how far it has moved from its motors alone. But the speed of the wheels and the ground
+      vary, so its final position is uncertain. In most applications, sensors near the goal help it to get to the
+      exact place.
     quote: variations in the speed of the wheels and in the surface on which the robot moves will cause uncertainty
   - id: argo-cycle
     source: greenan-argo-robots
-    where: The section that begins "These Argo robots are called floats", with figure 2A, and the paragraph after it on the number of floats
+    where: The paragraph that begins "These Argo robots are called", with figure 2A, and the paragraph two further on, with the number of robots
     link: https://doi.org/10.3389/frym.2023.943491
     says: >-
-      Almost 4,000 Argo robots collect data in the oceans. Each sinks to 1,000 metres and drifts with the currents for 9 days.
-      On the 10th day it dives to 2,000 metres and rises to the surface, measuring on its way up. There it sends its data and
-      its position by satellite, and the cycle starts again.
+      Almost 4,000 Argo robots collect data in the oceans. Scientists put them into the water from ships. Each sinks
+      to 1,000 metres and drifts with the currents for 9 days. On the 10th day it dives to 2,000 metres and rises to
+      the surface, measuring on its way up. There it sends its data and its position by satellite, and the cycle
+      starts again.
     quote: On the 10th day, they dive to 2,000 m, then rise to the surface, taking ocean measurements on their way up.
   - id: argo-battery
     source: greenan-argo-robots
     where: The paragraph that begins "Argo robots are powered by batteries"
     link: https://doi.org/10.3389/frym.2023.943491
     says: >-
-      The batteries usually last more than five years. When they are used up, the robots become inactive and sink to the
-      bottom of the ocean.
+      The batteries usually last more than five years. When they are used up, the robots become inactive and sink to
+      the bottom of the ocean.
     quote: The batteries in Argo robots usually last more than five years.

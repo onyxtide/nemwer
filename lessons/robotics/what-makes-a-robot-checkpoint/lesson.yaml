@@ -8,7 +8,7 @@ kind: checkpoint
 
 outcomes:
   - Look at an unknown machine and say what its parts do
-  - Follow it through sensing, deciding and acting, and find the speed that suits its looks
+  - Follow it through sensing, deciding and acting, and find a speed at which it misses nothing
   - Find out how much of its work it decides alone
   - Say how it can know where it is, and whether it deserves the name robot
 
@@ -25,8 +25,8 @@ steps:
     title: A stranger in the field
     about: robot-parts
     text: >-
-      One morning, a machine stands in a field of carrots. Nobody knows where it came from, and there is no manual. You are
-      called to find out what it is.
+      One morning, a machine stands in a field of carrots. The farm has it on trial, and the manual got lost. You
+      are called to find out what it can do.
 
       First its parts. You know such parts from Pip, but here they look different.[@components]
     exercise:
@@ -38,34 +38,45 @@ steps:
       figure:
         file: figures/machine.svg
         alt: >-
-          A frame on wheels stands over a row of carrots and weeds. A flat roof lies on top. Three things hang below the
-          frame. One of them points at the ground with a round glass, one is thin with two bends, and one is a flat box with a chip.
+          A frame on wheels stands over a row of carrots and weeds. A slanted roof lies on top. Three things hang
+          below the frame. One of them points at the ground with a round glass, one is thin with two bends, and one
+          is a flat box with a chip.
       places:
         - part: watcher
           name: It senses
           find: The dark box with a round glass that points at the ground
-          say: Light from the ground falls into this glass. So is this part about getting news, or about doing something?
+          say: >-
+            Light from the ground falls into this glass. So is this part about getting news, or about doing
+            something?
         - part: case
           name: It decides
           find: The flat box with a square chip, on the right below the frame
-          say: It doesn't touch anything, and it doesn't look at anything. You saw a board like this inside Pip. What went on there?
+          say: >-
+            It doesn't touch anything, and it doesn't look at anything. You saw a board like this inside Pip. What
+            went on there?
         - part: reach
           name: It acts
           find: The thin part with two bends and a small claw, in the middle
-          say: It has joints and a claw, and it hangs right above a weed. What could it do there that a glass or a chip can't?
+          say: >-
+            It has joints and a claw, and it hangs right above a weed. What could it do there that a glass or a chip
+            can't?
         - part: roof
           name: It brings power
           find: The wide, slanted roof with lines on it
-          say: It is far away from the weeds, but nothing stands between it and the sun. What does every part of the machine need?
+          say: >-
+            It is far away from the weeds, but nothing stands between it and the sun. What does every part of the
+            machine need?
       extra: [It speaks]
-      right: A camera, a computer, an arm with a gripper, and a solar roof. Different parts from Pip's, but the same four jobs.
+      right: >-
+        A camera, a computer, an arm with a gripper, and a solar roof. Different parts from Pip's, but the same four
+        jobs.
 
   - id: more-than-a-toy
     title: More than a toy?
     about: robot
     text: >-
-      The machine starts to roll along the row. A neighbour shrugs. "My daughter has a wind-up car. It rolls along, too."
-      Remember what a robot has to do.[@three-conditions]
+      The machine starts to roll along the row. A neighbour shrugs. "My daughter has a wind-up car. It rolls along,
+      too." Remember what a robot has to do.[@three-conditions]
     exercise:
       type: choice
       ask: Which observation would show the neighbour best that this is more than a wind-up car?
@@ -73,20 +84,20 @@ steps:
         - text: It stops at each weed and rolls past each carrot
           correct: true
           say: >-
-            Yes. To tell a weed from a carrot, it has to sense both and work out what to do. A wind-up car treats them all
-            alike.
+            Yes. To tell a weed from a carrot, it has to sense both and work out what to do. A wind-up car treats
+            them all alike.
         - text: It rolls along the row in a perfectly straight line
           say: >-
-            That looks careful. But a well-built toy with straight wheels does the same without noticing anything. What
-            could a toy never do?
+            That looks careful. But a well-built toy with straight wheels does the same without noticing anything.
+            What could a wind-up car never do?
         - text: It hums, and small lamps blink at its side
           say: >-
-            It does look important. But sounds and lights are easy to build into any toy. They don't tell you whether
-            anything reacts to the field.
+            It does look important. But sounds and lights are easy to build into any toy. They don't tell you
+            whether anything reacts to the field.
         - text: It rolls on for hours without a break
           say: >-
-            A wind-up car would have stopped long ago, that is true. But this only shows that it has more power. Look for
-            something that depends on the plants.
+            A wind-up car would have stopped long ago, that is true. But this only shows that it has more power.
+            Look for something that depends on the plants.
       hints:
         - Look for something that changes with what stands in the field.
 
@@ -94,8 +105,8 @@ steps:
     title: The end of a weed
     about: sense-decide-act
     text: >-
-      You lie down in the grass and watch. A robot for weeding has to recognise the weeds and then remove them.[@weeding] For
-      every single one, it goes through the same steps.
+      You lie down in the grass and watch. A robot for weeding has to recognise the weeds and then remove
+      them.[@weeding] For every single one, it goes through the same steps.
     exercise:
       type: order
       ask: Put the steps for one weed in order.
@@ -118,8 +129,9 @@ steps:
     title: How fast may it go?
     about: sense-decide-act
     text: >-
-      Each picture shows 30 cm of the row. The computer needs a quarter of a second to look through one picture. The farmer
-      wants the work done quickly, but no weed should be missed.
+      On its first trip, the machine only counts the weeds, so it rolls without stopping. Each picture shows 30 cm
+      of the row. The computer needs a quarter of a second to look through one picture. The farmer wants this done
+      quickly, but no weed should be missed.
     exercise:
       type: explore
       ask: Take the machine down the row of 60 metres as fast as it can go without missing any ground.
@@ -144,8 +156,8 @@ steps:
         work: 25*pictures
       graph:
         alt: >-
-          The first two metres of the row, as a strip. It is drawn wherever a picture shows the ground. When the pictures lie
-          too far apart, the strip has holes.
+          The first two metres of the row, as a strip. It is drawn wherever a picture shows the ground. When the
+          pictures lie too far apart, the strip has holes.
         x: {label: Along the row in cm, from: 0, to: 200}
         y: {label: Seen by the camera, from: 0, to: 2}
         curves:
@@ -160,21 +172,21 @@ steps:
       goal: [apart <= 30, pictures <= 4, speed >= 120]
       solution: {speed: 120, pictures: 4}
       right: >-
-        Four pictures a second are all that the computer can manage, and each covers 30 cm. That makes 120 cm per second. To go
-        faster, the machine would need a faster computer.
+        Four pictures a second are all that the computer can manage, and each covers 30 cm. That makes 120 cm per
+        second. To go faster, the machine would need a faster computer, or a camera that sees more at once.
       wrong:
         - when: pictures > 4
           say: >-
-            Many pictures are a good idea against gaps. But the computer is more than 100% busy now. The pictures pile
-            up, and its orders come too late.[@too-often]
+            Many pictures are a good idea against gaps. But the computer is more than 100% busy now. The pictures
+            pile up, and its orders come too late.[@too-often]
         - when: apart > 30
           say: >-
-            The machine is too fast for its camera. Between two pictures it rolls further than one picture shows, and the weeds
-            in the gap stay. Look at the holes in the strip.
+            The machine is too fast for its camera. Between two pictures it rolls further than one picture shows,
+            and the weeds in the gap stay. Look at the holes in the strip.
         - when: speed < 120
           say: >-
-            No gap, and the computer keeps up. The farmer could be happy. But is there still room for more speed, or for one more
-            picture a second?
+            No gap, and the computer keeps up. The farmer could be happy. But is there still room for more speed, or
+            for one more picture a second?
       hints:
         - A computer that needs a quarter of a second for a picture can manage four in a second.
         - From one picture to the next, the machine may roll 30 cm at most.
@@ -183,28 +195,29 @@ steps:
     title: Sun on the roof
     about: robot-parts
     text: >-
-      At night, the battery alone keeps the machine going for 6 hours. In sunshine, the solar roof delivers a third of the
-      power that the machine uses.
+      At night, the battery alone keeps the machine going for 6 hours. In sunshine, the solar roof delivers a third
+      of the power that the machine uses.
     uncited: The numbers are made up for this puzzle.
     exercise:
       type: number
-      ask: It starts with a full battery on a sunny day. How many hours can it work?
+      ask: It starts with a full battery, and the sun shines the whole time. How many hours can it work?
       answer: 9
       unit: h
       tolerance: 0.05
       given: {b: 6 h, s: "1/3"}
       check: b/(1 - s)
       right: >-
-        With the roof at work, the battery only has to give two thirds of the power. So it lasts one and a half times as long, and
-        that is 9 hours.
+        With the roof at work, the battery only has to give two thirds of the power. So it lasts one and a half
+        times as long, and that is 9 hours.
       wrong:
         - answer: 8
           say: >-
-            You added a third of the 6 hours, and that is the right beginning. But the sun goes on shining in the extra 2 hours.
-            What does the roof give then?
+            You added a third of the 6 hours, and that is the right beginning. But the sun goes on shining in the
+            extra 2 hours. What does the roof give then?
         - answer: 18
           say: >-
-            The roof would have to deliver two thirds for that. How much is left for the battery when the roof gives one third?
+            The roof would have to deliver two thirds for that. How much is left for the battery when the roof gives
+            one third?
         - answer: 4
           say: You took a third away from the time. But the roof takes work off the battery. Can the time get shorter?
         - answer: 2
@@ -220,25 +233,25 @@ steps:
     title: It tries again
     about: sense-decide-act
     text: >-
-      A gust of wind shakes the frame, and the arm closes beside the weed. You expect the machine to roll on. But it stays, and it
-      tries again. A toaster would never do that.[@toaster]
+      A gust of wind shakes the frame, and the arm closes beside the weed. You expect the machine to roll on. But it
+      stays, and it tries again. A toaster would never do that.[@toaster]
     exercise:
       type: fill
       ask: Why does it try again? Complete the sentences.
       hints:
         - How can the machine find out that the arm has missed?
       text: >-
-        After the first try, the next [[picture]] still shows the weed. So the computer sends the arm a new [[order]]. What the
-        machine does changes what it [[senses]], and that changes what it does next. This is called a [closed](#closed-loop)
-        [[loop]].
+        After the first try, the next [[picture]] still shows the weed. So the computer sends the arm a new
+        [[order]]. What the machine does changes what it [[senses]], and that changes what it does next. This is
+        called a [closed](#closed-loop) [[loop]].
       extra: [timer]
       right: It isn't stubborn. It looks at the result of its own work.[@closed-loop]
       wrong:
         - tile: timer
           gap: picture
           say: >-
-            A timer would only tell how late it is. The toaster has one, and it never notices burnt bread. What does this machine
-            have that can show a weed?
+            A timer would only tell how late it is. The toaster has one, and it never notices burnt bread. What does
+            this machine have that can show a weed?
         - tile: order
           gap: picture
           say: An order goes out from the computer to the arm. Here something has to come in, and show the weed.
@@ -247,7 +260,9 @@ steps:
         - gap: order
           say: Look at who sends it, and who gets it. What does a computer send to an arm?
         - gap: senses
-          say: The sentence goes round in a ring. It does something, and then it finds out what has changed. Which word stands for finding out?
+          say: >-
+            The sentence goes round in a ring. It does something, and then it finds out what has changed. Which word
+            stands for finding out?
         - gap: loop
           say: You need the word for something that comes back to its beginning.
 
@@ -255,8 +270,9 @@ steps:
     title: The link breaks
     about: robot-autonomy
     text: >-
-      On the frame you find an aerial. It sends messages to a farmhouse. Is somebody there steering the machine? You pull out the
-      plug. The machine doesn't even slow down. So it seems to be [autonomous](#autonomous).[@three-levels]
+      On the frame you find an aerial. It exchanges messages with the farmhouse. Is somebody there steering the
+      machine? You pull the plug of the aerial. The machine doesn't even slow down. So it seems to be
+      [autonomous](#autonomous).[@three-levels]
     exercise:
       type: predict
       ask: What happens to each of these?
@@ -275,17 +291,17 @@ steps:
           say: The messages don't arrive any more. The work goes on, but nobody hears of it.
         - text: The chances of the farmhouse to give it a new task
           goes: down
-          say: Even an autonomous robot gets its tasks from people. Now nobody can reach it.
+          say: Even an autonomous robot gets its tasks from people. Now no message can reach it.
 
   - id: other-arms
     title: Other arms on the farm
     about: kinds-of-robots
     text: >-
-      The farmhouse belongs to a farm with many robots. Several of them have arms. Some of these arms can work out from their own
-      joints where their hand is. For the others, that isn't enough.[@fixed-or-mobile]
+      The farm has many robots. Several of them have arms. Some of these arms can work out from their own joints
+      where their hand is. For the others, that isn't enough.[@fixed-or-mobile]
     exercise:
       type: sort
-      ask: Which arm needs to look round before it knows where on the farm its hand is?
+      ask: Which arms need to look round before they know where on the farm their hand is?
       hints:
         - Don't look at the hand. Look at what the arm stands on.
       groups:
@@ -302,14 +318,16 @@ steps:
             - text: An arm on a cart that picks apples
               say: The cart stops at a different tree each time. So the same bend of the arm leads to a different place.
             - text: An arm on a boat that takes samples from the pond
-              say: Water carries the boat a little to the side, even when it wants to stay. The joints don't notice that.
+              say: >-
+                Water carries the boat a little to the side, even when it wants to stay. The joints don't notice
+                that.
 
   - id: the-neighbours-proof
     title: The neighbour's proof
     about: robot-autonomy
     text: >-
-      The neighbour is convinced by now, and wants to prove to everybody that nobody steers the machine. But the proof has a
-      hole.
+      The neighbour is convinced by now, and wants to prove to everybody that nobody steers the machine. But the
+      proof has a hole.
     exercise:
       type: spot
       ask: Choose the line that doesn't follow.
@@ -320,13 +338,13 @@ steps:
           say: You have seen the arm pull out weeds. This line holds. Look for one that says something about steering.
         - text: Machines that a person steers can have a camera and an arm, too.
           say: >-
-            It seems to spoil the proof, but it is true. The person has to see something, after all.[@steered-sensors] What
-            does this mean for the last line?
+            It seems to spoil the proof, but it is true. The person has to see something, after
+            all.[@steered-sensors] What can a camera and an arm tell you about a driver, then?
         - text: So the camera and the arm prove that nobody steers it.
           correct: true
           say: >-
-            Yes. Steered and autonomous machines can look the same. Your test with the plug says far more than any part that you can
-            see.
+            Yes. Steered and autonomous machines can look the same. Your test with the plug says far more than any
+            part that you can see.
       hints:
         - Could the same parts sit on a machine with a hidden driver?
 
@@ -334,26 +352,29 @@ steps:
     title: Where in the field?
     about: kinds-of-robots
     text: >-
-      It has rained all night, and the field is muddy. The machine has done half of the rows and has to find the next one.
+      It has rained all night, and the field is muddy. The machine has done half of the rows and has to find the
+      next one. A second camera at the front looks ahead.
     exercise:
       type: choice
       ask: What helps it best to find out where it is?
       options:
-        - text: Its camera, which finds the posts at the ends of the rows
+        - text: Its front camera, which finds the posts at the ends of the rows
           correct: true
-          say: Yes. A robot that moves about has to look at the world to find its place.[@fixed-or-mobile] The posts stay where they are, even in mud.
+          say: >-
+            Yes. A robot that moves about has to look at the world to find its place.[@fixed-or-mobile] The posts
+            stay where they are, even in mud.
         - text: Its wheels, whose turns it has counted all day
           say: >-
-            That works for a while on dry ground. But in mud, wheels slip and turn without getting ahead.[@wheels-slip] What does that do
-            to the count?
+            Counting them is not a bad idea. But in mud, wheels can slip and turn without getting
+            ahead.[@wheels-slip] What does that do to the count?
         - text: The joints of its arm
           say: >-
-            They say very exactly where the claw is, seen from the frame. But the question is where the frame is. Do the joints know
-            that?
+            They say very exactly where the claw is, seen from the frame. But the question is where the frame is. Do
+            the joints know that?
         - text: Its memory of the place where it started
           say: >-
-            A start is good to know, and it doesn't change. But since then, the machine has rolled for hours through the mud. Which news
-            does it need from now?
+            A start is good to know, and it doesn't change. But since then, the machine has rolled for hours through
+            the mud. Which news does it need from now?
       hints:
         - Which of these depends on something that stands still in the field?
 
@@ -361,8 +382,8 @@ steps:
     title: Your verdict
     about: robot
     text: >-
-      The farmer wants to know what to write on the insurance form. You go through your notes. Some of them speak for the word
-      robot, and others say nothing about it.[@three-conditions]
+      The farmer wants to know what to write on the insurance form. You go through your notes. Some of them speak
+      for the word robot, and others say nothing about it.[@three-conditions]
     exercise:
       type: sort
       ask: Which notes speak for a robot?
@@ -381,8 +402,8 @@ steps:
               say: So does a dishwasher, on some days. How well something works says nothing about how it works.
             - text: It is brand new and was very expensive
               say: So is a good piano. The price is not one of the three questions.
-            - text: It has something like eyes, and looks friendly
-              say: Pip has eyes, too, and Pip is a robot. But a teddy bear also has eyes. What matters is whether they see anything.
+            - text: Somebody has painted two eyes and a smile on it
+              say: Pip has eyes, too, and Pip is a robot. But Pip's eyes see. These are only paint.
 
 evidence:
   - id: components
@@ -390,16 +411,17 @@ evidence:
     where: The page "Definition of Robotics", the section "Key Components of Robotics"
     link: https://atsushisakai.github.io/PythonRobotics/modules/1_introduction/1_definition_of_robotics/definition_of_robotics.html
     says: >-
-      The essential components are sensors, such as cameras, which gather information, actuators, which make movement possible,
-      computers, which process the data and make decisions, and a power supply, such as a battery or solar power.
+      Essential components include sensors, such as cameras, which gather information, actuators, which make
+      movement possible, computers, which process the data and make decisions, and a power supply, such as a battery
+      or solar power.
     quote: Provides energy to run the robot (e.g., Batteries, Solar power).
   - id: three-conditions
     source: hauser-robotic-systems
     where: Chapter 1, What is Robotics?, the section "What is a robot?", the list below "necessary conditions"
     link: https://motion.cs.illinois.edu/RoboticSystems/WhatIsRobotics.html
     says: >-
-      Three conditions are necessary for a robot. It moves in the physical world, it senses its environment or itself, and
-      it uses computation to generate its movement. They are necessary, but not sufficient.
+      Three conditions are necessary for a robot. It moves in the physical world, it senses its environment or
+      itself, and it uses computation to generate its movement. They are necessary, but not sufficient.
     quote: There are some necessary conditions for something to be a robot.
   - id: weeding
     source: ben-ari-elements-of-robotics
@@ -412,8 +434,8 @@ evidence:
     where: Section 6.1.3, The Period of a Control Algorithm, page 97, last paragraph
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      If the control program runs too often, computing power is wasted, and the computer can become so overloaded that
-      its commands reach the robot too late.
+      If the control program runs too often, computing power is wasted, and the computer can become so overloaded
+      that its commands reach the robot too late.
     quote: the computer can become overloaded to the point that commands to the robot arrive too late
   - id: toaster
     source: ben-ari-elements-of-robotics
@@ -426,32 +448,33 @@ evidence:
     where: Section 6.1.2, Closed Loop Control, pages 96 and 97, with figure 6.1
     link: https://doi.org/10.1007/978-3-319-62533-1_6
     says: >-
-      The robot measures something, sets its motors by it, and so changes what it measures next, which changes the setting
-      again. This circle gives the closed loop its name.
+      The robot measures something, sets its motors by it, and so changes what it measures next, which changes the
+      setting again. This circle gives the closed loop its name.
     quote: This circular behavior is the origin of the term “closed loop.”
   - id: three-levels
     source: ben-ari-elements-of-robotics
     where: Section 1.3, Autonomous Mobile Robots, first paragraph, pages 4 and 5
     link: https://doi.org/10.1007/978-3-319-62533-1_1
     says: >-
-      Many mobile robots are remotely controlled by an operator and not autonomous. Some are semi-autonomous and perform
-      parts of the task automatically. Fully autonomous ones don't rely on an operator and make decisions on their own.
+      Many mobile robots are remotely controlled by an operator and not autonomous. Some are semi-autonomous and
+      perform parts of the task automatically. Fully autonomous ones don't rely on an operator and make decisions on
+      their own.
     quote: Fully autonomous mobile robots do not rely on an operator
   - id: steered-sensors
     source: ben-ari-elements-of-robotics
     where: Section 1.3, Autonomous Mobile Robots, first paragraph, page 4
     link: https://doi.org/10.1007/978-3-319-62533-1_1
     says: >-
-      Robots that are controlled remotely are not autonomous. Their sensors give the operator access to places that are
-      dangerous, distant or hard to reach.
+      Robots that are controlled remotely are not autonomous. Their sensors give the operator access to places that
+      are dangerous, distant or hard to reach.
     quote: they use their sensors to give their operator remote access to dangerous, distant or inaccessible places
   - id: fixed-or-mobile
     source: ben-ari-elements-of-robotics
     where: Section 1.1, Classification of Robots, page 2, third paragraph
     link: https://doi.org/10.1007/978-3-319-62533-1_1
     says: >-
-      Fixed robots are attached to a stable mount, so they can compute their position from their internal state. Mobile
-      robots have to rely on what they perceive of the environment to compute where they are.
+      Fixed robots are attached to a stable mount, so they can compute their position from their internal state.
+      Mobile robots have to rely on what they perceive of the environment to compute where they are.
     quote: mobile robots need to rely on their perception of the environment in order to compute their location
   - id: wheels-slip
     source: ben-ari-elements-of-robotics
