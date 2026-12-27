@@ -1,6 +1,6 @@
 # Handoff: Earth science
 
-State on 27 December 2026. **The map is complete and read by independent readers:** 59 units with 390 ideas, 240 lessons and 59 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
+State on 27 December 2026. **The map is complete and read by independent readers:** 60 units with 407 ideas, 247 lessons and 60 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
 
 ## The way through the map
 
@@ -8,20 +8,23 @@ State on 27 December 2026. **The map is complete and read by independent readers
 | --- | --- |
 | 1 to 18, foundations | Maps, minerals, rocks, the inside of the Earth, plates, earthquakes, volcanoes, weathering, rivers, groundwater, ice, the sea, air, clouds, storms, climates, layers of time, the warming climate |
 | 19 to 36, core | How each of them works: crystals, melts, sediments, folds and faults, plates, seismic waves, landscapes, coasts, soils, water budgets, rising air, winds, forecasts, currents, the energy balance, ice ages, resources |
-| 37 to 52, advanced | Looking underground, the flowing mantle, the dynamo, subduction, dating, the depths of mountains, eruptions, moving grains, whirls and waves, clouds and storms, climate sensitivity, models, ice sheets, sea level, the slow carbon cycle, water across the world |
-| 53 to 59, expert | Slipping faults, the deep Earth, the young Earth, from hothouse to ice, climates that lurched, extremes, life and rock |
+| 37 to 53, advanced | Looking underground, the flowing mantle, the dynamo, subduction, dating, the depths of mountains, eruptions, moving grains, whirls and waves, the tropics and El Niño, clouds and storms, climate sensitivity, models, ice sheets, sea level, the slow carbon cycle, water across the world |
+| 54 to 60, expert | Slipping faults, the deep Earth, the young Earth, from hothouse to ice, climates that lurched, extremes, life and rock |
 
 ## How it was made
 
 - **Papers come only from the list that Mario gave on 27 December 2026.** Open textbooks and courses from the catalogue teach the basics, above all Earle, Webb, Ritter, Nugent, Rygel, Rose and NOAA's JetStream. 127 source records are new, all from that list.
-- **[places.md](earth-science/places.md) says where each idea is in its source.** It also marks the 105 places where only the abstract of a paper could be compared, because the site refuses programs (Annual Reviews) or is down until 3 January 2027 (Springer Nature). Read those articles before you teach from them.
+- **[places.md](earth-science/places.md) says where each idea is in its source.** It also marks the 109 places where only the abstract of a paper could be compared, because the site refuses programs (Annual Reviews) or is down until 3 January 2027 (Springer Nature). Read those articles before you teach from them.
 - Most animal stories come from NASA's Earth Observatory and NASA's blogs, under NASA's own rules: name NASA, and never look as if NASA endorsed Nemwer. Check each picture on its own, because some belong to others. The satellite picture on the page about Assateague (image 35690) is one of them.
 - Independent readers read every unit, and read it again after each repair until it passed. What they wrote is in `curriculum/earth-science/review.yaml`. **Read the note of a unit before you write its lessons.**
 
 ## Before the lessons
 
 - **Three ideas have no source yet:** `many-small-few-large` (the Gutenberg-Richter law), `first-motion` (how the first wave shows which way a fault slipped) and `friction-and-speed` (why one fault sticks and another creeps). Nothing we could open on Mario's list or in the open textbooks explains them. Look first in *Water and Earthquakes* (Wang and Manga), which is on the list, once Springer Nature is back. For the third idea, [Li and others (2025)](https://doi.org/10.1038/s41467-025-63482-3) say the same in their introduction, but their paper isn't on the list, so it can't be a source.
-- **Take care with one book.** *An Introduction to Geology* (Johnson and others) is NonCommercial. It stands behind `pore-pressure` and `induced-earthquakes`, as the last source named. Everything else in the map can be adapted for a CC BY-SA lesson. *Water and Earthquakes* (Wang and Manga, CC BY) can replace it once Springer Nature is back.
+- **Take care with three books.** They are NonCommercial, so a lesson adapted from them is too, and none of them may meet a CC BY-SA source in one lesson:
+  - *Introduction to Physical Oceanography* (Stewart) is the only source of `wind-sea-feedback`, `how-el-nino-ends` and `foreseeing-el-nino`. It also stands behind four more ideas of `the-restless-tropics`, each time next to an open source. The easiest way is to make that whole unit NonCommercial.
+  - *Mineralogy* (Perkins and others) is the only source of `mineral-thermometer`, and stands next to a paper in `elements-that-dont-fit`.
+  - *An Introduction to Geology* (Johnson and others) is the last source named of `pore-pressure`, `induced-earthquakes`, `ordovician-cooling` and `siberian-traps`. For the first two, *Water and Earthquakes* (Wang and Manga, CC BY) can take its place once Springer Nature is back.
 - **What lessons must bring themselves,** because no idea of the map names it:
   - `silica` before `partial-melting`, and why it makes a melt sticky.
   - The half-life before `dating-rocks` reads the age of an ash layer.
