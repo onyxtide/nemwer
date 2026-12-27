@@ -130,11 +130,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/agriculture.csv`](../papers/agriculture.csv) lists 375 papers, all with a confirmed open licence. 46 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Food Science (75), Soil Science (57), Plant Science (46), Forestry (39), Agronomy and Crop Science (38), Molecular Biology (19), Small Animals (12), Nutrition and Dietetics (10), Genetics (9), Animal Science and Zoology (9), Ecology (7), Ecology, Evolution, Behavior and Systematics (6).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [A regulatory mutation in IGF2 causes a major QTL effect on muscle growth in the pig](https://doi.org/10.1038/nature02064)<br>Anne-Sophie Van Laere and others, 2003, *Nature*<br>[`van-laere-igf2-pig`](../records/van-laere-igf2-pig.yaml) | [All rights reserved](https://www.nature.com/articles/nature02064) | The abstract is free to read. |
