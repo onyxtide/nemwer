@@ -1,0 +1,665 @@
+format: lesson/1
+id: a-crowd-you-cannot-see
+title: A crowd you can't see
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Say what a microbe is, and which living things belong to the microbes
+  - Explain why most microbes are no enemies
+  - Tell a bacterium from one of your own cells
+  - Describe what the crowd on you and in you does for you
+
+terms:
+  - id: microbe
+    term: microbe
+    means: A living thing, or a virus, that is too small to see without a microscope. Another word for it is microorganism.
+  - id: micrometre
+    term: micrometre
+    means: A thousandth of a millimetre, written µm. A human hair is tens of micrometres thick.
+  - id: bacterium
+    term: bacterium
+    means: A living thing made of one small cell without a nucleus. Two or more are called bacteria.
+  - id: nucleus
+    term: nucleus
+    means: A separate room inside a cell that holds most of its DNA. Animals, plants and fungi have it.
+  - id: archaea
+    term: archaea
+    means: Single cells without a nucleus, like bacteria. In other ways they are so different that they form a group of their own.
+  - id: microbiome
+    term: microbiome
+    means: The microbes that live together in one place, such as your gut or your skin. Often the word includes all their genes.
+  - id: fibre
+    term: fibre
+    means: The part of fruit, vegetables and grains that the human body can't break down on its own.
+
+steps:
+  - id: who-is-there
+    title: Who is there?
+    text: >-
+      More than eight billion people live on Earth.[@eight-billion] On you and in you lives a crowd that
+      makes this number look small. It counts in trillions, and most of it does you no
+      harm.[@as-many][@own-cells][@mostly-harmless]
+
+      Your eyes alone can't show you a single one of them. Who are they? And what are they doing there?
+    visual:
+      type: image
+      file: figures/crowd.svg
+      alt: >-
+        An open hand. A magnifying glass above the palm shows a crowd of tiny balls, rods and spirals that
+        nobody could see without it. A small silkworm looks on.
+      caption: A look through a very good magnifying glass. The shapes are real, their size is not.[@sizes]
+
+  - id: too-small
+    title: How small is too small?
+    about: microbe
+    text: >-
+      A [microbe](#microbe) is a living thing, or a virus, that is too small to see with your eyes
+      alone.[@five-groups] For such things a millimetre is far too long. So we measure them in thousandths
+      of it, in [micrometres](#micrometre). A bacterium shaped like a rod is about 1 to 4 micrometres
+      long.[@sizes]
+    exercise:
+      type: explore
+      ask: This bacterium is 2 micrometres long. Turn up the microscope until it looks 2 millimetres long, about as long as a coin is thick.
+      controls:
+        - id: m
+          label: How many times larger
+          unit: ×
+          from: 100
+          to: 1500
+          step: 100
+          start: 100
+      values:
+        looks: 2*m/1000
+      graph:
+        alt: >-
+          A straight line that rises from the left to the right. The more the microscope enlarges, the longer
+          the bacterium looks.
+        x: {label: How many times larger, from: 0, to: 1500}
+        y: {label: It looks this long in millimetres, from: 0, to: 3}
+        curves:
+          - {label: A bacterium of 2 µm, y: 2*x/1000, colour: leaf}
+        points:
+          - {x: m, y: looks}
+      readouts:
+        - {label: It looks, value: looks, unit: mm}
+      goal: abs(looks - 2) < 0.01
+      solution: {m: 1000}
+      right: >-
+        A thousand times larger, and 2 micrometres look like 2 millimetres. Pictures of bacteria are often taken like
+        this.[@thousand-times]
+      wrong:
+        - when: m < 500
+          say: >-
+            Something is there, but it is still less than a millimetre long. A magnifying glass
+            wouldn't even get you this far. How many micrometres fit into one millimetre?
+        - when: m < 1000
+          say: >-
+            Good, it is getting longer in step with the microscope. Twice as strong, twice as long. It still doesn't
+            reach the edge of the coin, so keep going the same way.
+        - when: m > 1000
+          say: >-
+            More isn't always better. Now the bacterium looks longer than the coin is thick. Turn back until the number
+            says exactly 2 millimetres.
+      hints:
+        - A millimetre has 1,000 micrometres. What turns one into the other?
+        - Watch the number below the graph. It grows by the same amount with every step.
+
+  - id: who-counts
+    title: Who belongs to the crowd?
+    about: microbe
+    text: >-
+      Microbes aren't one big family. The name covers bacteria, viruses, small fungi such as yeasts and
+      moulds, many algae, and the tiny one-celled protozoa.[@five-groups] They don't look alike, and
+      they don't live alike.
+
+      Two questions decide who belongs: is it alive, or a virus? And is it too small for your eyes?
+    exercise:
+      type: sort
+      ask: Which of these are microbes?
+      groups:
+        - name: Microbes
+          items:
+            - text: A single yeast cell in bread dough
+              say: The dough is full of living yeast cells that make it rise. One of them alone is much too small to see.
+            - text: A bacterium in a cup of yoghurt
+              say: It is alive, and only a microscope shows it. Being in your food, and being good at its job, doesn't change that.
+            - text: A one-celled alga in a pond
+              say: >-
+                Algae catch light as plants do, so it is natural to think of a plant. But this one is a single cell, far
+                too small for your eyes.
+        - name: Not microbes
+          items:
+            - text: A splinter of glass, too small to see
+              say: The size would fit. But glass doesn't feed, grow or multiply. Being tiny is only one of the two questions.
+            - text: A small ant
+              say: It is small and very much alive. But you can watch it walk. What would you need a microscope for?
+            - text: A crystal of salt
+              say: You can see it on your fingertip, and it isn't alive. So the answer is no to both questions.
+      hints:
+        - Ask both questions each time, whether it is alive and whether you could see it.
+        - Three of them belong to the microbes, and three don't.
+
+  - id: friend-or-foe
+    title: Are they out to get you?
+    about: microbe
+    text: >-
+      When people hear the word microbe, many think of illness. Some microbes do make people ill. But by far
+      the most are harmless, and many are useful.[@mostly-harmless]
+
+      Microbes make yoghurt, cheese and bread. Some help to clean up pollution. And they keep nitrogen, carbon and
+      sulphur going round, so that other living things can use them again.[@good-work]
+    exercise:
+      type: spot
+      ask: Somebody wants to scrub every microbe out of the house. Choose the line where the thinking goes wrong.
+      lines:
+        - text: Microbes live nearly everywhere, even on my hands.
+          say: >-
+            It sounds alarming, but it is true. They live in soil, in water and even on your pillow.[@everywhere]
+            Look for the slip further on.
+        - text: Some microbes make people ill.
+          say: This one is true as well.[@mostly-harmless] Notice how it begins. Does the next line still say the same?
+        - text: So every microbe in the house wants to harm me.
+          correct: true
+          say: >-
+            Yes. "Some" has turned into "every". Some mushrooms are poisonous too, and still nobody is afraid of a
+            mushroom soup. Most microbes are harmless.[@mostly-harmless]
+        - text: If they all want to harm me, I'm better off without them.
+          say: >-
+            Read it slowly: it starts with "if". When all of them were enemies, this would follow. So this line only
+            carries a slip along that was made before.
+      hints:
+        - Compare the first words of the lines.
+        - One small word grew bigger on the way from one line to the next.
+
+  - id: meet-the-bacteria
+    title: Meet the bacteria
+    about: bacterium
+    text: >-
+      Most of the crowd on you are [bacteria](#bacterium).[@everywhere] Each is a living thing made of a
+      single cell. Many look like balls, rods or spirals, some alone, others in pairs, chains or
+      clusters.[@sizes]
+
+      Here a few of them sit on a cell from the inside of somebody's cheek.
+    exercise:
+      type: label
+      ask: This is what a microscope can show you. What is what?
+      figure:
+        file: figures/cheek-cell.svg
+        alt: >-
+          A large flat shape with a wavy edge fills most of the picture. It has a large oval in its middle. On it lie a
+          few tiny rods and some short chains of tiny balls.
+      places:
+        - part: cell
+          name: A cell of the person
+          find: The large flat shape with the wavy edge
+          say: >-
+            This one fills the picture, so it can't be one of the tiny guests. The inside of a mouth is lined with cells
+            like it.
+        - part: nucleus
+          name: The nucleus of that cell
+          find: The large oval in the middle
+          say: >-
+            It lies inside the large cell and belongs to it. Think of the room in which your cells keep most of their
+            DNA.
+        - part: rod
+          name: A rod-shaped bacterium
+          find: One of the tiny rounded bars
+          say: Look at the outline. It is longer than it is wide, like a small sausage.
+        - part: balls
+          name: A chain of ball-shaped bacteria
+          find: One of the short rows of tiny dots
+          say: >-
+            Count, and you'll find that this is more than one. When these bacteria divide, they stay together in a row.[@sizes]
+      extra: [A virus]
+      right: >-
+        One cell of yours carries many guests.[@cheek] A virus would be far too small to show up here.[@small-virus]
+      hints:
+        - Sort them by size first. Which one is by far the largest?
+        - One tile is left over. It names something much smaller than bacteria.
+
+  - id: no-nucleus
+    title: A cell with a single room
+    about: bacterium
+    text: >-
+      Your cells are like flats with many rooms. One of the rooms, the [nucleus](#nucleus), is for the DNA. A
+      bacterium has just one room, and its DNA lies loose in it.[@no-nucleus] It is far smaller too. A
+      typical ball is 1 micrometre wide, while cells like yours may reach 20.[@cell-size]
+
+      The [archaea](#archaea) live in one room as well, but they have a long history of their
+      own.[@no-nucleus]
+    exercise:
+      type: fill
+      ask: Complete the sentences.
+      text: >-
+        A bacterium is a [[single]] cell. It does have DNA, but no [[nucleus]] to keep it in. The same is true
+        of the [[archaea]], which went their own way very long ago.
+      extra: [fungi, microscope]
+      right: So "a cell without a nucleus" fits two groups. Bacteria are the better-known one.[@no-nucleus]
+      wrong:
+        - tile: fungi
+          gap: archaea
+          mixes_up: fungus
+          say: >-
+            Fungi can be tiny as well, so I see why. But their cells have a nucleus, just as yours do.[@cell-size] Which group lives
+            in a single room, like the bacteria?
+        - tile: microscope
+          gap: nucleus
+          say: >-
+            You need a microscope to see it, that is true. But this gap is about something inside the cells of animals
+            and plants. Where do they keep their DNA?
+        - gap: single
+          say: >-
+            This gap says how many cells there are. Your body has trillions of them. How many does one bacterium have?
+        - gap: nucleus
+          say: Think of the flat with many rooms. Which room is for the DNA, and is missing in a bacterium?
+        - gap: archaea
+          say: These live in a single room too, but they aren't bacteria. Their name was in the last lines above.
+      hints:
+        - The second gap is the name of a room.
+        - The third gap is a group of living things that you may have met here for the first time.
+
+  - id: the-giants
+    title: Nature likes exceptions
+    about: bacterium
+    text: >-
+      Nearly every rule about living things has an exception. *Thiomargarita* is a ball-shaped bacterium that
+      grows 100 to 750 micrometres wide, so you can just see it without a microscope.[@giants] It is still one
+      single cell, and it has no nucleus.
+    exercise:
+      type: order
+      ask: Put these in order of size.
+      ends: {first: Smallest, last: Largest}
+      items:
+        - text: A typical ball-shaped bacterium
+          value: 1*10^(-6)
+        - text: A human cell of 20 micrometres
+          value: 20*10^(-6)
+          say: >-
+            Think back to the cheek. A whole group of bacteria sat on one cell of a person. Could they do that if they were
+            larger than the cell?
+        - text: The giant bacterium Thiomargarita
+          value: 500*10^(-6)
+          say: >-
+            Bacteria are smaller than your cells, that is the rule. This one is the exception: you can just see it with
+            your eyes, and you can't see a cell of 20 micrometres.
+        - text: An ant that is 4 millimetres long
+          value: 4*10^(-3)
+          say: >-
+            The giant is a giant only among bacteria. 750 micrometres are less than a millimetre. How many does the ant
+            have?
+      right: From the ball to the ant, the length grows four thousand times. Most microbes live at the small end.
+      hints:
+        - Write everything in micrometres. A millimetre has 1,000 of them.
+        - Only two of these four can be seen without a microscope.
+
+  - id: you-are-a-town
+    title: You are a town
+    about: microbiome
+    text: >-
+      All the microbes that live on you and in you are your [microbiome](#microbiome).[@microbiome] They live
+      on your skin and in your nose, mouth and gut, most of them in the gut.[@where-on-you]
+
+      Every place has its own mix. The bend of your elbow is moist, other parts of your skin are oily, and
+      different bacteria do well there.[@skin-places] No two people carry the same crowd.[@unique]
+    visual:
+      type: image
+      file: figures/quarters.svg
+      alt: >-
+        The outline of a person with lines to four round windows, for the nose, the mouth, the skin and the gut. Each
+        window shows another mix of balls, rods and spirals. The one for the gut is the largest and the fullest.
+      caption: Every place on you has its own crowd, and the gut has the largest.[@where-on-you]
+    analogy:
+      picture: A town with many quarters
+      stands_for:
+        - here: the town
+          means: your body
+        - here: its quarters, from the harbour to the hills
+          means: your gut, mouth, nose and skin
+        - here: the people who live in each quarter
+          means: the microbes that do well in that place
+        - here: the work that they do
+          means: what the microbes do for you
+      stops_working: >-
+        People choose where they live, and many want to help their town. Microbes have no plans. They only feed and
+        multiply, and some of what they leave behind is useful to you.
+
+  - id: the-answer
+    title: More than all people on Earth
+    about: microbiome
+    text: >-
+      How large is the crowd? A human body has around 37 trillion cells of its own,[@own-cells] and it carries
+      roughly as many microbes.[@as-many] Nobody can count them one by one, so these are estimates. Older ones
+      said ten times as many microbes as cells.[@older-estimate]
+
+      One trillion is a thousand billion.
+    exercise:
+      type: number
+      ask: Share out 37 trillion microbes among the 8 billion people on Earth. How many of yours does each person get?
+      answer: 4625
+      tolerance: 5%
+      given: {microbes: 37*10^12, people: 8*10^9}
+      check: microbes / people
+      right: >-
+        More than four thousand for everybody, from you alone. So microbes are the ones who live on you in greater
+        numbers than there are people on Earth.
+      wrong:
+        - answer: 4.625
+          say: >-
+            You divided 37 by 8, and that is the right start. But the 37 are trillions and the 8 are only billions. How
+            many billions are in one trillion?
+        - answer: 296
+          say: >-
+            You multiplied 37 by 8. That would mean more people get more each. Sharing out goes the other way: what do
+            you do with a cake and eight guests?
+        - answer: 0.000216
+          say: >-
+            These are the right two numbers, the other way round. This says how many people there are for each microbe.
+            Which of the two do you want to share out?
+        - below: 1000
+          say: >-
+            You're on the way, but some zeros got lost. One trillion microbes for 8 billion people would already make 125
+            for each of them. You have 37 trillion.
+        - above: 10000
+          say: >-
+            That's a zero too many somewhere. Write the 37 trillion as 37,000 billion, and share those among 8 billion.
+      otherwise: >-
+        Turn the trillions into billions first. 37 trillion are 37,000 billion. Now both numbers count in billions, and
+        you can divide one by the other.
+      hints:
+        - Write 37 trillion as a number of billions.
+        - Then share 37,000 by 8.
+
+  - id: what-they-do
+    title: What do they do all day?
+    about: microbiome
+    text: >-
+      They eat. Many bacteria in your gut live on [fibre](#fibre), which your body can't break down itself.
+      Some of the energy in it then reaches you.[@fibre-energy] Others make vitamins, such as vitamin
+      K.[@vitamins]
+
+      And they keep the place busy. They use up the food, so harmful newcomers often find nothing
+      left.[@no-room]
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: Suppose most of the bacteria in somebody's gut suddenly die.
+      items:
+        - text: The energy that this person gets out of fibre
+          goes: down
+          say: >-
+            The person still eats the same fruit and bread. But only the bacteria have the tools for fibre, so with
+            fewer of them, more of it goes to waste.[@fibre-energy]
+        - text: Free room and food for harmful newcomers
+          goes: up
+          say: >-
+            It is like a car park when most cars have left. There is suddenly room and food, and unwanted bacteria can
+            use both to multiply.[@free-space]
+        - text: The DNA in the person's own cells
+          goes: same
+          say: >-
+            The bacteria bring their own DNA, and take it with them. They are guests, so the person's own cells keep
+            theirs.
+      hints:
+        - Go through the jobs one by one. Who does each of them now?
+        - One of the three has nothing to do with the bacteria.
+
+  - id: hot-spring
+    title: A swimmer in hot water
+    about: bacterium
+    challenge: true
+    text: >-
+      Some microbes love heat. *Thermus aquaticus*, a bacterium, lives in hot springs at around 70 °C, and
+      others like it even hotter.[@hot-springs]
+
+      Imagine that you look at a drop from such a spring. Under the microscope, something unknown swims by. It
+      is alive, it is one single cell, and it has no nucleus.
+    exercise:
+      type: choice
+      ask: What can you be sure of?
+      options:
+        - text: It is a bacterium or one of the archaea
+          correct: true
+          say: >-
+            Yes. Your three clues fit both groups, and you can't say more yet. To tell them apart, you would have to look
+            much closer, for example at their genes.
+        - text: It is a bacterium
+          say: >-
+            That is a good guess, and the famous one from the hot springs is a bacterium. But is it the only group of
+            single cells without a nucleus? A detective names every suspect.
+        - text: It is a yeast
+          mixes_up: fungus
+          say: >-
+            A yeast is a single cell too, so one clue fits. But yeasts are fungi, and their cells keep the DNA in a
+            nucleus. Go through the clues once more.
+        - text: It is dangerous, because nothing normal lives there
+          say: >-
+            A strange home doesn't make somebody dangerous. Most microbes do us no harm, and this one is far too fond of
+            hot water. Which of the clues says anything about illness?
+      hints:
+        - Ask which groups have no nucleus. Is it only one?
+        - Being sure is more than having a good guess.
+
+recap:
+  - A microbe is a living thing, or a virus, that is too small to see without a microscope.[@five-groups]
+  - Most microbes are harmless, and many are useful.[@mostly-harmless]
+  - A bacterium is a single small cell without a nucleus. The archaea have no nucleus either.[@no-nucleus]
+  - Your microbiome is the crowd that lives on you and in you, with its own mix in every place.[@microbiome][@skin-places]
+  - It is roughly as large as the number of your own cells, so it counts in trillions.[@as-many][@own-cells]
+  - Your gut bacteria get energy out of fibre and leave little food for harmful newcomers.[@fibre-energy][@no-room]
+
+cards:
+  - id: what-is-a-microbe
+    concept: microbe
+    ask: Yeast cells, bacteria and one-celled algae aren't one family. Why do we still call all of them microbes?
+    answer: Because of their size. A microbe is anything alive, or a virus, that is too small to see without a microscope.[@five-groups]
+  - id: harmless-or-not
+    concept: microbe
+    ask: Are most microbes harmful to us?
+    answer: No. Most are harmless and many are useful. Only some cause disease.[@mostly-harmless]
+  - id: what-is-missing
+    concept: bacterium
+    ask: What do your cells have that a bacterium doesn't, although both have DNA?
+    answer: A nucleus, the separate room for DNA. In a bacterium the DNA lies loose in the cell.[@no-nucleus]
+  - id: not-only-bacteria
+    concept: bacterium
+    ask: You see a single cell without a nucleus. Why can't you be sure that it is a bacterium?
+    answer: Because archaea are single cells without a nucleus too, and they are a group of their own.[@no-nucleus]
+  - id: what-is-a-microbiome
+    concept: microbiome
+    ask: What is your microbiome?
+    answer: All the microbes that live on you and in you, for example on your skin, in your mouth and in your gut.[@microbiome][@where-on-you]
+  - id: what-it-does
+    concept: microbiome
+    ask: Name two things that your gut bacteria do for you.
+    answer: They get energy out of fibre, make some vitamins, and leave little food for harmful newcomers.[@fibre-energy][@vitamins][@no-room]
+
+adapted_from:
+  - source: kaiser-microbiology
+    parts: the picture of bacteria on a cell from the mouth in section 1.2, and the five groups of microbes in section 1.1
+    changes: The picture is drawn anew and simplified. The groups are retold in everyday words and turned into an exercise.
+
+evidence:
+  - id: eight-billion
+    source: maki-fungi-that-fight-bugs
+    where: Abstract, first sentence
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2026.1619163
+    says: The world has more than eight billion people.
+    quote: The world has more than eight billion people
+  - id: as-many
+    source: arnoldini-how-gut-microbiota-influences
+    where: The section "The Gut Microbiota - Nuts and Bolts", first paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2021.576428
+    says: >-
+      On and inside our bodies, we have roughly as many microbes as human cells. Most of the microbes in our
+      bodies live in the gut.
+    quote: On and inside our bodies, we have roughly as many microbes as human cells
+  - id: own-cells
+    source: kaiser-microbiology
+    where: Section 1.1, Introduction to Microbiology, the part on the human microbiota and microbiome
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.1%3A_Introduction_to_Microbiology
+    says: >-
+      The typical human body contains an estimated 37 trillion human cells. The same place gives an older and
+      higher estimate for the microbes, over 100 trillion.
+  - id: older-estimate
+    source: parks-microbiomes
+    where: Chapter 1, An Introduction to Microbiomes, the section "The Human Microbiome", second paragraph
+    link: https://uta.pressbooks.pub/microbiomeshealthandtheenvironment/chapter/an-introduction-to-microbiomes/
+    says: >-
+      The number of microbial cells in a human body could equal or exceed the number of human cells. Traditional
+      estimates were tenfold.
+    quote: could equal, if not exceed (traditional estimates were tenfold), the number of human cells
+  - id: five-groups
+    source: kaiser-microbiology
+    where: Section 1.1, Introduction to Microbiology, the list of the five basic groups at the start
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.1%3A_Introduction_to_Microbiology
+    says: >-
+      Microorganisms are typically too small to be seen with the naked eye. There are five basic groups:
+      bacteria, fungi (yeasts and moulds), viruses, protozoa, which are typically unicellular, and algae.
+  - id: mostly-harmless
+    source: kaiser-microbiology
+    where: Section 1.1, Introduction to Microbiology, "The Big Picture of Infectious Diseases" and the part on beneficial effects
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.1%3A_Introduction_to_Microbiology
+    says: >-
+      The overwhelming majority of microbes are harmless to humans, and many are beneficial. Some cause infectious
+      diseases.
+    quote: The overwhelming majority of microbes are harmless to humans and, in fact, many are beneficial
+  - id: good-work
+    source: kaiser-microbiology
+    where: Section 1.1, Introduction to Microbiology, "Benefits of Microbial Activity"
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.1%3A_Introduction_to_Microbiology
+    says: >-
+      Microbial fermentation is used to produce yoghurt, cheeses and leavened breads. Some pollutants can be cleaned
+      up with the aid of microbes. Through their roles in recycling nitrogen, carbon and sulphur, microbes turn these
+      elements into forms that plants can use.
+  - id: everywhere
+    source: silva-we-are-never-alone
+    where: The introduction, first paragraph after the abstract
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2017.00035
+    says: >-
+      Microbes are everywhere: in soil, rivers, plants, animals and tap water, on your keyboard, on your pillow and in
+      your body. Bacteria are the majority of the microorganisms living in the body.
+    quote: Bacteria represent the majority of the microorganisms living in the body
+  - id: sizes
+    source: kaiser-microbiology
+    where: Section 2.1, Sizes, Shapes, and Arrangements of Bacteria
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/2%3A_The_Prokaryotic_Cell_-_Bacteria/2.1%3A_Sizes_Shapes_and_Arrangements_of_Bacteria
+    says: >-
+      Bacteria are single-celled and microscopic. The three basic shapes are the ball (coccus), the rod (bacillus) and
+      the spiral. An average coccus is 0.5 to 1.0 µm wide, an average bacillus 0.5 to 1.0 µm wide and 1.0 to 4.0 µm
+      long. Depending on how they divide, cocci lie in pairs, chains, squares, cubes or clusters.
+  - id: thousand-times
+    source: silva-we-are-never-alone
+    where: The section "What are Bacteria?", the text below Figure 1
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2017.00035
+    says: Bacteria can be seen using a microscope with 1,000 times magnification.
+    quote: Bacteria can be seen using a microscope with 1,000× magnification
+  - id: cheek
+    source: kaiser-microbiology
+    where: Section 1.2, Cellular Organization, Figure 1, bacteria on a human epithelial cell from the mouth
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.2%3A_Cellular_Organization_-_Prokaryotic_and_Eukaryotic_Cells
+    says: >-
+      The picture shows bacteria as small dark dots and dashes on a much larger cell from a human mouth. The oval in
+      the centre is the nucleus of that cell.
+    quote: The bacteria are the small dark purple dots and dashes on the light blue cell
+  - id: small-virus
+    source: kaiser-microbiology
+    where: Section 10.2, Size and Shapes of Viruses, the part on size
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/10%3A_Viruses/10.02%3A_Size_and_Shapes_of_Viruses
+    says: >-
+      Viruses are usually much smaller than bacteria, and the vast majority are submicroscopic. Most range from 5 to 300
+      nanometres.
+    quote: Viruses are usually much smaller than bacteria with the vast majority being submicroscopic
+  - id: no-nucleus
+    source: kimball-biology
+    where: Section 19.2A, Bacteria, first paragraph and "Properties of Bacteria"
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria
+    says: >-
+      Bacteria are microscopic organisms whose single cells have no membrane-enclosed nucleus. The archaea have none
+      either, but are so different in other ways that they must have had a long, independent history since close to the
+      dawn of life.
+    quote: >-
+      Bacteria are microscopic organisms whose single cells have neither a membrane-enclosed nucleus nor other
+      membrane-enclosed organelles like mitochondria and chloroplasts
+  - id: cell-size
+    source: kaiser-microbiology
+    where: Section 1.2, Cellular Organization, first page
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.2%3A_Cellular_Organization_-_Prokaryotic_and_Eukaryotic_Cells
+    says: >-
+      The average coccus-shaped bacterium is 1 µm wide. The section compares it with a cell of 20 µm that has a nucleus.
+      Animals, plants, fungi, protozoa and algae all have cells of this second kind.
+  - id: giants
+    source: kaiser-microbiology
+    where: Section 2.1, Sizes, Shapes, and Arrangements of Bacteria, the exceptions named at the start
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/2%3A_The_Prokaryotic_Cell_-_Bacteria/2.1%3A_Sizes_Shapes_and_Arrangements_of_Bacteria
+    says: >-
+      Some bacteria can reach sizes that are just visible to the naked eye. Thiomargarita namibiensis is a spherical
+      bacterium between 100 and 750 µm in diameter.
+    quote: Exceptions have been discovered that can reach sizes just visible to the naked eye
+  - id: microbiome
+    source: parks-microbiomes
+    where: Chapter 1, An Introduction to Microbiomes, the section "What is a microbiome?"
+    link: https://uta.pressbooks.pub/microbiomeshealthandtheenvironment/chapter/an-introduction-to-microbiomes/
+    says: >-
+      A microbiome is a community of many kinds of microbes in a certain place, together with their genes and what they
+      do there. Bacteria, archaea, algae, protozoa and fungi belong to it, and viruses too, though that is debated.
+  - id: where-on-you
+    source: silva-we-are-never-alone
+    where: The section "Where are Bacteria in the Human Body?" with Figure 2
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2017.00035
+    says: >-
+      Bacteria live on the skin, inside the nose, in the throat, in the mouth and in the gut. The majority of the
+      bacteria found in the body live in the gut.
+    quote: The majority of the bacteria found in the body live in the human gut
+  - id: skin-places
+    source: parks-microbiomes
+    where: Chapter 7, The Skin Microbiome, the section "Composition and Stability"
+    link: https://uta.pressbooks.pub/microbiomeshealthandtheenvironment/chapter/the-skin-microbiome/
+    says: >-
+      Which microbes live on the skin depends mostly on whether a place is dry, moist or oily. Moist places such as the
+      bend of the elbow have other bacteria than oily ones.
+  - id: unique
+    source: arnoldini-how-gut-microbiota-influences
+    where: The section "The Gut Microbiota - Nuts and Bolts", second paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2021.576428
+    says: >-
+      People differ in the number and abundance of species in their gut, which makes the microbiota of each person
+      unique.
+    quote: which makes the microbiota of each person unique
+  - id: fibre-energy
+    source: arnoldini-how-gut-microbiota-influences
+    where: The section "How the Gut Microbiota Can Keep Us Healthy", the third case
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2021.576428
+    says: >-
+      Fibre holds energy that our bodies can't use, because we don't have the machinery to extract it. The gut
+      microbes can digest it, and release some of the energy for us.
+    quote: the microbes can digest dietary fiber, releasing some of the energy for us to use
+  - id: vitamins
+    source: silva-we-are-never-alone
+    where: The section "What is the Role of the Human Microbiota?", the paragraph on the intestines
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2017.00035
+    says: The microbes of the intestines produce some vitamins that are good for us, such as vitamins B12 and K.
+  - id: no-room
+    source: arnoldini-how-gut-microbiota-influences
+    where: The section "How the Gut Microbiota Can Keep Us Healthy", the second case
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2021.576428
+    says: >-
+      In many cases the gut microbes protect us from harmful ones that arrive with food or water, for example by
+      eating all the food there is, so that nothing is left for the invaders.
+    quote: by consuming all the available food so nothing is left for the invaders
+  - id: free-space
+    source: silva-we-are-never-alone
+    where: The section "Taking Care of the Gut Microbiota", the paragraph on antibiotics
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2017.00035
+    says: >-
+      When many of the bacteria in the gut are killed, there is more free space and food for harmful bacteria, which can
+      then multiply.
+    quote: the gut then has more free space and available food for the bad bacteria, which can then multiply
+  - id: hot-springs
+    source: elleuche-boiling-water-not-too
+    where: The abstract, and Box 1 on scientific names with the paragraph on Thermus aquaticus
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2017.00001
+    says: >-
+      Thermus aquaticus lives in hot springs with temperatures around 70 °C. Other heat-loving microbes feel most
+      comfortable in boiling water near volcanoes or in hot springs.
