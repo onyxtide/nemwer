@@ -1,0 +1,92 @@
+format: unit/1
+id: a-closer-look-at-soil
+title: A closer look at soil
+question: What is going on under one square metre of meadow?
+summary: The layers of a soil, how they form, how they hold water and carbon, and how soil is lost.
+
+animal:
+  model: potworm
+  name: Potworm
+  story: >-
+    These very tiny worms live in the soil and travel up and down every day. At midday, when the top dries out,
+    they go deeper. In the evening, when it is moist again, they come back.
+  source: doblas-miranda-soil-ecosystems-change
+  where: The part on vertical migration of enchytraeids, which are also called potworms
+
+concepts:
+  - id: soil-horizons
+    title: The layers of a soil
+    summary: In many soils, dark topsoil lies above a paler layer from which water has washed clay and iron. Clay and iron pile up farther down.
+    level: core
+    needs: [soil]
+    aliases: [soil-profile]
+    sources: [earle-physical-geology, ritter-physical-environment]
+
+  - id: soil-formation
+    title: Five makers of soil
+    summary: Climate, living things, slope, the rock below and time decide which soil forms in a place.
+    level: core
+    needs: [soil-horizons, climate-zones]
+    sources: [earle-physical-geology, rygel-sedimentary-geology, ritter-physical-environment]
+
+  - id: soil-texture
+    title: Sand, silt and clay
+    summary: The mix of large and small grains decides how a soil feels, how fast water runs through it and how much of it stays.
+    level: core
+    needs: [soil, clay-minerals]
+    aliases: [loam]
+    sources: [ritter-physical-environment]
+
+  - id: soil-water
+    title: Water in the soil
+    summary: After rain the large gaps drain, and the small ones keep water. When only the tightest water is left, roots can't take it up.
+    level: core
+    needs: [soil-texture, groundwater]
+    aliases: [field-capacity, wilting-point]
+    sources: [ritter-physical-environment]
+
+  - id: soil-erosion
+    title: When soil is washed away
+    summary: Rain and wind carry bare soil off, above all on slopes. Plants hold it, and ploughing loosens it.
+    level: core
+    needs: [soil-formation, erosion]
+    sources: [earle-physical-geology, wynants-cracks-earth-why-east, borrelli-soil-erosion-modelling-global]
+
+  - id: soil-carbon
+    title: Carbon in the soil
+    summary: Dead roots and leaves store carbon in the ground. Microbes turn it back into carbon dioxide, usually faster when it is warm.
+    level: core
+    needs: [soil, greenhouse-gases]
+    related: [ecology/carbon-cycle]
+    sources: [varney-soil-carbon-turnover-warming]
+
+lessons:
+  - id: digging-a-pit
+    title: Digging a pit
+    short: Digging a pit
+    goal: Dig down through a soil, and find out what made each layer.
+    teaches: [soil-horizons, soil-formation]
+
+  - id: a-handful-of-loam
+    title: A handful of loam
+    short: A handful of loam
+    goal: Mix sand, silt and clay, pour on water, and see how long a plant can drink.
+    teaches: [soil-texture, soil-water]
+
+  - id: gone-with-the-rain
+    title: Gone with the rain
+    short: Gone with the rain
+    goal: Rain on a bare slope and on a green one.
+    teaches: [soil-erosion]
+
+  - id: the-store-below
+    title: The store below
+    short: The store below
+    goal: Follow carbon from a dead leaf into the ground and out again.
+    teaches: [soil-carbon]
+
+checkpoint:
+  id: a-closer-look-at-soil-checkpoint
+  title: The soil detective
+  short: Checkpoint
+  goal: Judge a soil by its layers, its feel and its water.
