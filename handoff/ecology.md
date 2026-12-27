@@ -35,6 +35,13 @@ State on 27 December 2026. **The map is complete and read by independent readers
 - One source can only be cited, never adapted: `usfs-gopher-tortoise-burrow`, in `communities`.
 - Every concept that came from biology keeps its old address as an alias, such as `biology/food-web`. Never remove one, because other maps link to it.
 
+## What readers marked most in the first lessons
+
+- **A claim a little wider than its source.** The source says what makes a *good* indicator species, and the lesson said what every one *must* be. The turtles of the waterway were "many", but nobody had counted them. Look for "must", "all", "always" and "many" before the first reading.
+- **A place that is too narrow.** `where` has to cover every point of `says`. Name two headings when the points stand under two.
+- **A reply that doesn't fit the wrong idea.** Ask what somebody thought who chose this answer, and begin the reply there.
+- The publisher of the book by Wilson and Primack refuses programs, and so do the open libraries OAPEN and DOAB. The readers found the same text on LibreTexts, without page numbers.
+
 ## What it teaches, and what it leaves to others
 
 How living things depend on each other and on their places: food webs, niches, populations and their models, communities, ecosystems and cycles, biodiversity, conservation, life in a warming climate, tipping points.
