@@ -182,11 +182,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/ai-and-machine-learning.csv`](../papers/ai-and-machine-learning.csv) lists 192 papers, all with a confirmed open licence. 16 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Artificial Intelligence (132), Computer Vision and Pattern Recognition (22), Information Systems (6), Statistical and Nonlinear Physics (4), Control and Systems Engineering (3), Electrical and Electronic Engineering (3), Statistics and Probability (2), Signal Processing (2), Molecular Biology (2), Computer Science Applications (2), Computational Theory and Mathematics (2), Atmospheric Science (1).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [Is Quantum Advantage the Right Goal for Quantum Machine Learning?](https://doi.org/10.1103/PRXQuantum.3.030101)<br>Maria Schuld and Nathan Killoran, 2022, *PRX Quantum*<br>[`schuld-quantum-advantage-machine-learning`](../records/schuld-quantum-advantage-machine-learning.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1103/PRXQuantum.3.030101) | Explains why it is so hard to say whether quantum computers will help with machine learning. |
