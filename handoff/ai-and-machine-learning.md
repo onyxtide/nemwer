@@ -29,6 +29,7 @@ Mario decided on 27 December 2026: papers come only from his audited list, and t
 - **Mathematics** teaches statistics, regression, overfitting and gradient descent. Seven of its ideas live here now with their old address as an alias: `classification`, `neural-networks`, `backpropagation`, `universal-approximation`, `kernel-methods`, `attention-mechanism`, `generalisation-puzzle`.
 - **Computer science** teaches algorithms and their speed, local search, evolutionary algorithms, SAT solvers, graphics processors, differential privacy, and the grammar of programming languages.
 - **Robotics** teaches learning by imitation, stereo vision, planning the path of a robot, and the step from simulation to reality.
+- **Engineering** plans the Kalman filter, which follows a moving thing through noisy measurements.
 - **Neuroscience** teaches models of the brain, and **bioinformatics** the shape of proteins.
 
 Many links lead to maps that aren't merged yet. `nemwer check` calls them `map/waiting`. Look at them again when those maps arrive.
@@ -39,7 +40,7 @@ The readers or the textbooks name them, and the map doesn't teach them yet:
 
 - graph networks that blur their data when they get deep. No good open source was found.
 - the grammar of everyday language, topic models, machines that speak
-- following a moving thing through noisy measurements, and programs that reason with chances
+- programs that reason with chances, and drawing close to a chance that can't be worked out exactly (variational inference), unless mathematics teaches it
 - ranges that keep their promise (conformal prediction)
 
 ## What to watch
