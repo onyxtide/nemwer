@@ -1,0 +1,71 @@
+format: unit/1
+id: arms-and-joints
+title: Arms and joints
+question: How is a robot arm built, and what can it reach?
+summary: Joints that turn or slide, a tool at the end, the space an arm can reach, and what such arms do in factories.
+
+animal:
+  model: lowland-tapir
+  name: Lowland tapir
+  story: >-
+    The lowland tapir is one of the largest land mammals of South America. It reaches for leaves and
+    fruit with a short grasping trunk. How far a robot arm can reach depends on how it is built.
+  source: lautenschlager-poop-cool
+  where: The description of the tapir's trunk
+
+concepts:
+  - id: robot-joint
+    title: Joints that turn or slide
+    summary: Stiff links are connected by joints. Most joints turn like an elbow or slide like a drawer, and each one adds a way to move.
+    level: foundations
+    needs: [robot-parts]
+    related: [engineering/degrees-of-freedom, engineering/actuator]
+    aliases: [revolute-joint, prismatic-joint, robot-link]
+    sources: [hauser-robotic-systems, ben-ari-elements-of-robotics]
+  - id: end-effector
+    title: The tool at the end
+    summary: The last part of an arm does the work. It can be a gripper, a welding torch or a paint gun, and can be swapped.
+    level: foundations
+    needs: [robot-joint]
+    related: [gripper]
+    aliases: [tool-centre-point]
+    sources: [ben-ari-elements-of-robotics, hauser-robotic-systems]
+  - id: workspace
+    title: What an arm can reach
+    summary: All the points that the tool can get to. For a flat arm with two unequal links that turn freely, it's a ring.
+    level: foundations
+    needs: [robot-joint]
+    related: [mathematics/circles]
+    aliases: [reachable-workspace]
+    sources: [ben-ari-elements-of-robotics, hauser-robotic-systems]
+  - id: industrial-robot
+    title: Robots in the factory
+    summary: The first robots with a steady job were factory arms. There everything can be kept tidy, and the same part comes again and again.
+    level: foundations
+    needs: [robot-joint, kinds-of-robots]
+    related: [robot-safety]
+    aliases: [robotic-manipulator]
+    sources: [ben-ari-elements-of-robotics]
+
+lessons:
+  - id: turn-or-slide
+    title: Turn or slide
+    short: Turn or slide
+    goal: How two kinds of joints build most robot arms.
+    teaches: [robot-joint, end-effector]
+  - id: how-far-can-it-reach
+    title: How far can it reach?
+    short: How far can it reach?
+    goal: Why an arm can miss a point that is right beside its foot.
+    teaches: [workspace]
+  - id: the-tidy-factory
+    title: The tidy factory
+    short: The tidy factory
+    goal: Why robots started in factories, and what makes a job easy for them.
+    teaches: [industrial-robot]
+
+checkpoint:
+  id: arms-and-joints-checkpoint
+  title: Choose an arm
+  short: Checkpoint
+  goal: Choose joints and links so that an arm reaches every place it has to.

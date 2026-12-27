@@ -1,0 +1,80 @@
+format: unit/1
+id: what-makes-a-robot
+title: What makes a robot
+question: When is a machine a robot?
+summary: A robot senses, decides and acts. The parts it needs, how much it does alone, and the kinds of robots on land, in water and in the air.
+
+animal:
+  model: urucu-bee
+  name: Uruçu bee
+  story: >-
+    Guards at the uruçu bee's nest feel each visitor with their antennae, then let it in or bite it.
+    In a test, 84 per cent of nestmates got in, but also 42 per cent of strangers. Sense, decide,
+    act.
+  source: da-silva-tiny-gatekeepers
+  where: The text around Fig. 3A (guards and visitors)
+
+concepts:
+  - id: robot
+    title: What a robot is
+    summary: A machine that senses, uses a computer to choose its movements, and acts in the real world. Is a washing machine one? People still argue.
+    level: foundations
+    sources: [hauser-robotic-systems, sakai-pythonrobotics]
+  - id: robot-parts
+    title: The parts of a robot
+    summary: Sensors take in the world, a computer decides, and usually motors move the body. Most robots get power from a battery or cable.
+    level: foundations
+    needs: [robot]
+    related: [engineering/sensor, engineering/actuator]
+    sources: [sakai-pythonrobotics, ben-ari-elements-of-robotics]
+  - id: sense-decide-act
+    title: Sense, decide, act
+    summary: A robot looks, chooses and moves, then looks again, often many times a second. Each move changes what it senses next.
+    level: foundations
+    needs: [robot]
+    related: [engineering/feedback]
+    aliases: [sense-plan-act, perception-action-loop]
+    sources: [ben-ari-elements-of-robotics]
+  - id: robot-autonomy
+    title: How much a robot does alone
+    summary: Some machines are steered from afar, and not everybody calls those robots. Some do part of the job alone, some need nobody while they work.
+    level: foundations
+    needs: [sense-decide-act]
+    related: [driving-automation-levels]
+    aliases: [teleoperated-robot, autonomous-robot]
+    sources: [ben-ari-elements-of-robotics, hauser-robotic-systems]
+  - id: kinds-of-robots
+    title: Kinds of robots
+    summary: Robots are fixed or mobile, on land, in water or air. A fixed arm knows where it stands. A moving robot often must find out.
+    level: foundations
+    needs: [robot]
+    aliases: [fixed-robot, mobile-robot]
+    sources: [ben-ari-elements-of-robotics]
+
+lessons:
+  - id: robot-or-not
+    title: Robot or not?
+    short: Robot or not?
+    goal: What separates a robot from a toaster, and which parts it needs.
+    teaches: [robot, robot-parts]
+  - id: look-choose-move
+    title: Look, choose, move
+    short: Look, choose, move
+    goal: How the same three steps, repeated quickly, make a machine react to the world.
+    teaches: [sense-decide-act]
+  - id: who-is-in-charge
+    title: Who is in charge?
+    short: Who is in charge?
+    goal: How to tell a remote-controlled machine from one that decides for itself.
+    teaches: [robot-autonomy]
+  - id: on-land-in-water-in-the-air
+    title: On land, in water, in the air
+    short: Land, water and air
+    goal: How the place where a robot works shapes its body, and why a moving robot has to find out where it is.
+    teaches: [kinds-of-robots]
+
+checkpoint:
+  id: what-makes-a-robot-checkpoint
+  title: Meet a new machine
+  short: Checkpoint
+  goal: Look at an unknown machine and say what it senses, what it decides and how it moves.

@@ -1,0 +1,101 @@
+format: unit/1
+id: soft-bodies
+title: Soft bodies
+question: How do you steer a body that bends everywhere?
+summary: Muscles without motors, shapes that snap, bodies that do part of the thinking, skins that feel, and robots that heal a cut.
+
+animal:
+  model: fireworm
+  name: Fireworm
+  story: >-
+    Long bristles, fine as hairs, stand out from every segment of a fireworm. Some of its relatives
+    break into parts, and each part grows into a new animal. Engineers build soft robots that mend
+    their own cuts.
+  source: cardona-gutierrez-bristle-worms
+  where: Fig. 1 (bristles) and the text on worms that fragment and regrow
+
+concepts:
+  - id: soft-actuator
+    title: Muscles without motors
+    summary: Air, heat, light, electricity or magnets make a soft material stretch, curl or twist. Each kind has its price in force, speed or energy.
+    level: advanced
+    needs: [air-muscle, engineering/actuator]
+    aliases: [artificial-muscle]
+    sources: [jung-untethered-soft-actuators, zaidi-actuation-technologies-soft-robot]
+  - id: bistable-actuator
+    title: Shapes that snap
+    summary: Like the lid of a jam jar, a curved shell clicks between two shapes. It stores energy, lets go suddenly, and holds without power.
+    level: advanced
+    needs: [soft-actuator]
+    related: [physics/potential-energy]
+    aliases: [snap-through]
+    sources: [chi-bistable-multistable-actuators-soft]
+  - id: untethered-robot
+    title: Cutting the cord
+    summary: Many soft robots hang on an air hose. To roam freely, they must carry energy or draw it from light, heat or a magnetic field.
+    level: advanced
+    needs: [soft-actuator]
+    related: [magnetic-microrobot]
+    sources: [jung-untethered-soft-actuators]
+  - id: soft-sensing
+    title: A skin that feels its shape
+    summary: Stretchy sensors in the body often change their electrical resistance when it bends. A program learns to read shape and touch from this pattern.
+    level: advanced
+    needs: [soft-robot, robot-touch, ai-and-machine-learning/neural-networks]
+    aliases: [robot-proprioception]
+    sources: [cao-soft-robots-ai]
+  - id: soft-robot-model
+    title: Bending in endless ways
+    summary: A rubber arm has no joints to count. Models treat it as a bending rod or thousands of small pieces. More detail takes more computing.
+    level: advanced
+    needs: [soft-robot, forward-kinematics]
+    related: [mathematics/finite-element-method]
+    aliases: [continuum-robot]
+    sources: [qin-modeling-simulation-dynamics-soft]
+  - id: morphological-computation
+    title: A body that does the thinking
+    summary: A soft foot shapes itself to a stone, and no computer has to work it out. Shape and material take over part of the control.
+    level: advanced
+    needs: [soft-robot, gait-from-feeling]
+    aliases: [physical-intelligence, embodied-intelligence]
+    sources: [jung-untethered-soft-actuators, dabbagh-3d-printed-microrobots]
+  - id: self-healing-robot
+    title: Robots that heal
+    summary: Some rubbers can join again after a cut. To heal alone, a robot must find the cut, clean and close it, start healing, and check.
+    level: advanced
+    needs: [soft-robot, soft-sensing]
+    related: [chemistry/polymer]
+    sources: [kashef-tabrizian-self-healing]
+
+lessons:
+  - id: muscles-without-motors
+    title: Muscles without motors
+    short: Muscles without motors
+    goal: How soft materials move, and what a sudden snap adds.
+    teaches: [soft-actuator, bistable-actuator]
+  - id: cut-the-cord
+    title: Cut the cord
+    short: Cut the cord
+    goal: How a soft robot gets its energy when no hose follows it.
+    teaches: [untethered-robot]
+  - id: where-is-my-arm
+    title: Where is my arm?
+    short: Where is my arm?
+    goal: How a body that bends everywhere is described and felt.
+    teaches: [soft-robot-model, soft-sensing]
+  - id: let-the-body-do-it
+    title: Let the body do it
+    short: Let the body do it
+    goal: How a good shape saves computing.
+    teaches: [morphological-computation]
+  - id: heal-the-cut
+    title: Heal the cut
+    short: Heal the cut
+    goal: Which five steps a robot needs to mend itself.
+    teaches: [self-healing-robot]
+
+checkpoint:
+  id: soft-bodies-checkpoint
+  title: The soft diver
+  short: Checkpoint
+  goal: Choose muscles, skin and energy for a soft robot that has to work among corals.
