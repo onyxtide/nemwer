@@ -1,0 +1,71 @@
+format: unit/1
+id: space-of-all-positions
+title: The space of all positions
+question: How do you plan for a whole arm, and not only for a dot?
+summary: Every position of the robot becomes one point. Obstacles change their shape, angles run in circles, and a test says free or blocked.
+
+animal:
+  model: trumpeter
+  name: Trumpeter
+  story: >-
+    Trumpeters are birds of the Amazon rainforest. Between 2.7 and 2.0 million years ago, two groups
+    were parted, north and south of the Amazon River. On a robot's map of positions, obstacles can
+    cut one part off from another too.
+  source: oliveira-rivers-amazonian-animals
+  where: The text on trumpeters north and south of the Amazon River, with the dates
+
+concepts:
+  - id: configuration-space
+    title: One point for the whole robot
+    summary: List every joint position. That list is one point in a new space, with a direction for each joint. Moving the arm moves the point.
+    level: core
+    needs: [robot-joint, robot-pose]
+    related: [physics/phase-space, engineering/degrees-of-freedom]
+    aliases: [c-space, robot-configuration]
+    sources: [hauser-robotic-systems, ben-ari-elements-of-robotics]
+  - id: space-that-wraps-around
+    title: Angles run in circles
+    summary: A joint that can turn right round is back after 360 degrees. With two such joints, the map is the skin of a doughnut.
+    level: core
+    needs: [configuration-space]
+    related: [mathematics/manifolds]
+    aliases: [torus-configuration-space]
+    sources: [bullo-robotic-planning-kinematics]
+  - id: configuration-obstacle
+    title: Obstacles in a new shape
+    summary: "A pole in the room becomes a strange blot in the space of angles: all positions where the arm hits it. Plans go around blots."
+    level: core
+    needs: [configuration-space, obstacle-avoidance]
+    aliases: [c-obstacle, free-space]
+    sources: [hauser-robotic-systems]
+  - id: collision-detection
+    title: Free or blocked?
+    summary: "For most arms the blots are too hard to draw. So the planner tests single positions, or small steps along a path: does anything touch?"
+    level: core
+    needs: [configuration-obstacle]
+    related: [sampling-based-planning]
+    aliases: [collision-checking]
+    sources: [hauser-robotic-systems]
+
+lessons:
+  - id: an-arm-becomes-a-dot
+    title: An arm becomes a dot
+    short: An arm becomes a dot
+    goal: How all positions of an arm fit on one map.
+    teaches: [configuration-space]
+  - id: off-the-edge-and-back
+    title: Off the edge and back again
+    short: Off the edge and back
+    goal: Why the map of two joints that turn right round is the skin of a doughnut.
+    teaches: [space-that-wraps-around]
+  - id: the-pole-turns-into-a-blot
+    title: The pole turns into a blot
+    short: The pole becomes a blot
+    goal: What an obstacle looks like on the map of positions, and how a program tests for it.
+    teaches: [configuration-obstacle, collision-detection]
+
+checkpoint:
+  id: space-of-all-positions-checkpoint
+  title: The arm and the lamp
+  short: Checkpoint
+  goal: Lead an arm past a lamp by moving a dot on the map of its positions.
