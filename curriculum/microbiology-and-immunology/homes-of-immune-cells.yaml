@@ -1,0 +1,102 @@
+format: unit/1
+id: homes-of-immune-cells
+title: Where defenders live and learn
+question: Where are your defenders when nothing is wrong?
+summary: "Bone marrow, thymus, lymph nodes, spleen and gut: the places where immune cells are born, go to school, meet and wait."
+
+animal:
+  model: blackface-sheep
+  name: Blackface sheep
+  story: >-
+    Peter Doherty and Hugh Reid studied sheep with a virus in the brain. They found defenders right there,
+    making antibodies on the spot. Until then nobody had shown this in an infected tissue.
+  source: doherty-killer-t-cells
+  where: The part on early discoveries in sheep
+  link: https://doi.org/10.3389/frym.2023.1145559
+
+concepts:
+  - id: bone-marrow
+    title: Bone marrow
+    summary: All your blood cells and most defenders begin as stem cells inside your bones. The marrow makes new ones all your life.
+    level: core
+    needs: [white-blood-cell, cell-biology/stem-cell]
+    related: [trained-stem-cells]
+    sources: [kaiser-microbiology, tran-hematopoietic-stem-progenitor-cells]
+
+  - id: thymus
+    title: Thymus
+    summary: A school for T cells behind your breastbone. Most pupils that can't read your cells, or that would attack them, never leave.
+    level: core
+    needs: [bone-marrow, t-cell]
+    related: [self-tolerance, thymic-involution]
+    sources: [kaiser-microbiology, thomas-contributions-age-related-thymic]
+
+  - id: lymphatic-system
+    title: Lymphatic system
+    summary: A second set of vessels that drains fluid from your tissues. It carries germs and messengers to the places where defenders meet.
+    level: core
+    needs: [white-blood-cell]
+    sources: [davis-transport-immune-functions-lymphatic, kaiser-microbiology]
+
+  - id: lymph-node
+    title: Lymph node
+    summary: A meeting place where each antigen is shown to thousands of T and B cells. It swells while they gather and the right ones multiply.
+    level: core
+    needs: [lymphatic-system, antigen-presentation]
+    sources: [kaiser-microbiology, davis-transport-immune-functions-lymphatic]
+
+  - id: spleen
+    title: Spleen
+    summary: A filter for the blood. It takes out old red blood cells, and germs in the blood meet your T and B cells there.
+    level: core
+    needs: [lymph-node, phagocyte]
+    sources: [kaiser-microbiology]
+
+  - id: plasma-cell
+    title: Plasma cell
+    summary: A B cell that has become an antibody factory. Some of them live in your bone marrow for years and keep your level up.
+    level: advanced
+    needs: [antibody, clonal-selection]
+    related: [immune-memory]
+    sources: [palm-remembrance-things-past-long, kaiser-microbiology]
+
+  - id: leukocyte-homing
+    title: Finding the way
+    summary: Defenders roll along the wall of a blood vessel, stop at sticky molecules and squeeze through. Tissues in trouble put up more of these signs.
+    level: advanced
+    needs: [white-blood-cell, cell-biology/chemotaxis]
+    related: [inflammation, cell-biology/cell-crawling]
+    sources: [ivetic-l-selectin-major-regulator]
+
+  - id: gut-immune-tissue
+    title: The guards of the gut
+    summary: Your gut wall takes samples of what you eat and of your microbes. Then your defenders decide whether to fight or to stay calm.
+    level: advanced
+    needs: [lymph-node, gut-mucus]
+    related: [secretory-iga]
+    sources: [kulkarni-antigen-uptake-gut-underappreciated]
+
+lessons:
+  - id: schools-for-defenders
+    title: Schools for defenders
+    short: Schools for defenders
+    goal: Follow a T cell from the marrow to its hardest exam.
+    teaches: [bone-marrow, thymus]
+
+  - id: the-meeting-place
+    title: The meeting place
+    short: The meeting place
+    goal: Find out how one rare cell and its germ meet at all, and where its antibody factories settle.
+    teaches: [lymphatic-system, lymph-node, plasma-cell]
+
+  - id: on-patrol
+    title: On patrol
+    short: On patrol
+    goal: Send a defender from the blood to exactly the right spot.
+    teaches: [spleen, leukocyte-homing, gut-immune-tissue]
+
+checkpoint:
+  id: homes-of-immune-cells-checkpoint
+  title: From splinter to swollen gland
+  short: Checkpoint
+  goal: Put the journey of an antigen and of a T cell in order.
