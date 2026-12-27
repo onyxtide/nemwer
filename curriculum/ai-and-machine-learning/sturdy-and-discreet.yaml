@@ -2,14 +2,14 @@ format: unit/1
 id: sturdy-and-discreet
 title: Sturdy and discreet
 question: Will it still work tomorrow, and can it keep a secret?
-summary: A world that changes, pictures with a trick, doubt that shows, and data that stays at home, or should be forgotten.
+summary: A world that changes, pictures with a trick, spoiled examples, doubt that shows, and data that stays at home, or should be forgotten.
 
 animal:
   model: great-white-shark
   name: Great white shark
   story: >-
     In one course, a network looks at a photo of a great white shark. Change the pixels a tiny bit,
-    in just the right way, and it calls the shark a dugong, which is quite another animal.
+    in just the right way, and it calls the shark a dugong.
   source: lippe-uva-deep-learning-tutorials
   where: Tutorial 10, on adversarial attacks, results of the first method
   link: https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial10/Adversarial_Attacks.html
@@ -39,9 +39,17 @@ concepts:
     related: [saliency-map]
     aliases: [adversarial-training]
     sources: [xu-adversarial-attacks-defenses, lippe-uva-deep-learning-tutorials]
+  - id: poisoned-data
+    title: Spoiled examples
+    summary: Somebody can slip bad examples into training data, so that a model learns a hidden mistake. Check where your data comes from.
+    level: advanced
+    needs: [adversarial-examples]
+    related: [data-documentation]
+    aliases: [data-poisoning, backdoor]
+    sources: [xu-adversarial-attacks-defenses]
   - id: federated-learning
     title: Learn without collecting
-    summary: The data stays on each phone or in each hospital. Only the changes to the model travel, and they are combined into a better one.
+    summary: Each phone or hospital keeps its data and shares only its changes to the model. Even these can give something away.
     level: advanced
     needs: [stochastic-gradient-descent, privacy]
     related: [computer-science/differential-privacy]
@@ -77,8 +85,8 @@ lessons:
   - id: a-picture-with-a-trick
     title: A picture with a trick
     short: A picture with a trick
-    goal: Why tiny changes can fool a network, and what makes it sturdier.
-    teaches: [adversarial-examples]
+    goal: Why tiny changes or spoiled examples can fool a network, and what makes it sturdier.
+    teaches: [adversarial-examples, poisoned-data]
   - id: data-stays-at-home
     title: Data stays at home
     short: Data stays at home
@@ -92,7 +100,7 @@ lessons:
   - id: proof-in-place-of-tests
     title: Proof in place of tests
     short: Proof in place of tests
-    goal: How to be certain about a network, and why it only works for small ones.
+    goal: How to prove that a network keeps a rule, and why this gets hard for large ones.
     teaches: [formal-verification]
 
 checkpoint:

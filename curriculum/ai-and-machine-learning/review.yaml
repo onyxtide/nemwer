@@ -151,12 +151,19 @@ units:
     a layer in which everything is linked with everything.'
   part: machines-that-see
   verdict: ok
-- seal: 46a92de2446a
+- seal: 211eed97cba5
   by: ai
   'on': '2026-12-27'
-  note: 'Summaries, levels and needs are fine. The journal page was down, so I read the same paper at Europe PMC
-    (PMC8828720), caption of Figure 1a: more than 35,000 hours, Ithaca, gradual recovery after the harsh winter
-    in 2015.'
+  note: 'Story: read in the open copy at Europe PMC (PMC8828720), figure 1a and caption. Program, bird, more than
+    35,000 hours, Ithaca, slow recovery and the harsh winter of 2015 are all there. The source says "vocalizations",
+    which are songs and calls, so "voice" would be closer than "song". BirdNET names the bird in 3-second slices
+    of sound and has no memory (PNAS 2024, "Shazam for birds", PMC11388386). The story therefore fits the speech
+    lesson, not the networks that remember. Summaries: checked against Jurafsky and Martin, Speech and Language
+    Processing, draft of August 2026, chapters 5, 14 and 16, and Hyndman and Athanasopoulos, Forecasting, 3rd ed.,
+    section 5.5. All hold. Ideas: say that the places of words are learned from their neighbours in text, because
+    no need of this concept mentions learning. A word with two meanings, such as "mouse", still gets one point here.
+    Speech recognition could also need sequence-to-sequence, since many recognisers today are built that way, and
+    mathematics/fourier-transform for the step from sound to numbers.'
   part: words-in-order
   verdict: ok
 - seal: 097b1d962683
@@ -257,21 +264,20 @@ units:
     models and the counterfactuals need little and could be core. No advice.'
   part: opening-the-black-box
   verdict: ok
-- seal: 44dc58e18997
+- seal: bdeac45fb942
   by: ai
   'on': '2026-12-27'
-  note: 'To fix, in “What a model can''t keep to itself”: “above all unusual ones” is only half true. It holds when
-    somebody tests whether a person was in the data (“Membership Inference Attacks From First Principles”, arXiv
-    2112.03570, Figure 13). But this concept builds on large language models, and these give away above all what
-    they saw many times. In “Deduplicating Training Data Mitigates Privacy Risks in Language Models” (arXiv 2202.06539),
-    a text that was there ten times came out about 1000 times as often as a text that was there once. “Quantifying
-    Memorization Across Neural Language Models” (arXiv 2202.07646) also names repetition. Name both, unusual people
-    and repeated text. Story: true. Tutorial 10 of the course says that the great white shark becomes a dugong,
-    and its picture shows this. Each pixel changes by about 1 of 255. The link goes to the front page; the page
-    of Tutorial 10 would be closer. Small remarks. Networks that agree can still be wrong together. The changes
-    that travel in federated learning can give away something too. The noise could need computer-science/differential-privacy.
-    Proofs: “usually too much work” is safer, because a contest in 2022 had a network with 138 million parameters
-    (arXiv 2301.05815), though its authors still call large networks a challenge. No advice.'
+  note: 'To fix: the goal of "Proof in place of tests" says that proof "only works for small ones". That is too
+    absolute. In the VNN-COMP 2026 report (arXiv 2611.24114, tables 4 and 37), a verifier proved all 18 properties
+    set for a network with 138 million parameters, for limited changes to pictures. The summary is right, because
+    it says "usually". The goal could ask why proof gets so hard for large networks. It should also say "certain
+    about one rule", not "about a network". Story: true. Tutorial 10, section on the Fast Gradient Sign Method,
+    text and pictures: great white shark before, dugong first after. The source gives this as an example of a mistake
+    that stays similar, so "quite another animal" leans the other way. The other summaries hold. Worth adding: networks
+    can agree and still be wrong, and their doubt gets less reliable as the world shifts (Ovadia et al., arXiv 1906.02530).
+    Training with tricky pictures can cost accuracy on normal ones (arXiv 1805.12152). The changes that travel in
+    federated learning can reveal the data (Zhu et al., arXiv 1906.08935), which matters in a unit about secrets.
+    Memorised data could need computer-science/differential-privacy for the noise.'
   part: sturdy-and-discreet
   verdict: fix
 - seal: 2b123de7b6bf
@@ -325,19 +331,18 @@ units:
     and sea surface temperature as the common driver.'
   part: causes-and-discoveries
   verdict: ok
-- seal: ad40f1a86255
+- seal: 9e83a2d9b5ec
   by: ai
   'on': '2026-12-27'
-  note: 'Compared with the tables of contents of Géron, Hands-On Machine Learning, 3rd edition (beginners), Russell
-    and Norvig, Artificial Intelligence: A Modern Approach, 4th edition, and Murphy, Probabilistic Machine Learning:
-    Advanced Topics (later years). Nearly all chapters have their place here, and the order works. Missing: forecasting
-    a series of numbers over time, such as demand or temperature. Géron gives it a large part of chapter 15, and
-    Murphy has it in 18.8, 29.7 and 29.12. No name on this sheet points to it: “Words in order” is about words and
-    sound. If Mathematics teaches it, a link from there would do. Smaller gaps, worth a concept each. Learning by
-    watching somebody (imitation and inverse reinforcement learning): Russell and Norvig 22.6, Murphy 35.6.3; perhaps
-    it belongs to Robotics. Grammar and parsing: Russell and Norvig 23.2 to 23.4; no other subject on the list covers
-    language. Depth and movement from pictures: Russell and Norvig 25.3 and 25.6. Local search, such as hill climbing
-    and simulated annealing: Russell and Norvig 4.1; perhaps it is in Computer science. I judged the other units
-    by their names only.'
+  note: 'Compared with the tables of contents of Russell and Norvig, Artificial Intelligence: A Modern Approach,
+    4th ed. (introduction), and Murphy, Probabilistic Machine Learning: Advanced Topics, 2023 (later years). I saw
+    only the titles of the other units. Nearly every chapter has a place, the order works, and I found nothing in
+    the wrong place. The gap I would close first: poisoned training data and backdoors. Neither table of contents
+    names them, but NIST AI 100-2e2025, section 2.3, has them as a main class of attack beside evasion and privacy,
+    which this map covers. They would fit "Sturdy and discreet". Also not visible in the titles: following a moving
+    thing through noisy measurements (Kalman filter, in both books, perhaps a matter for robotics or engineering),
+    probabilistic programming (Russell and Norvig, chapter 15), grammar and parsing (chapter 23), topic models (Murphy,
+    28.5), conformal prediction (Murphy, 14.3), and machines that speak. No idea on this sheet depends on them,
+    so this is no fix. But "complete" promises a little too much.'
   part: map
-  verdict: fix
+  verdict: ok
