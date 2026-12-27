@@ -1,6 +1,8 @@
 # Handoff: Earth science
 
-State on 27 December 2026. **The map is complete and read by independent readers:** 64 units with 429 ideas, 264 lessons and 64 checkpoints, from the first look at a map to what specialists still argue about. No lesson is written yet. The subject's sign is the Earth cut open down to its core.
+State on 27 December 2026. **The map is complete and read by independent readers:** 64 units with 429 ideas, 264 lessons and 64 checkpoints, from the first look at a map to what specialists still argue about. The subject's sign is the Earth cut open down to its core.
+
+**The first unit is written:** `getting-to-know-the-earth`, with three lessons, a checkpoint, 18 drawings and two 3D models. Next comes `what-rocks-are-made-of`.
 
 ## The way through the map
 
@@ -38,6 +40,17 @@ State on 27 December 2026. **The map is complete and read by independent readers
 - **Corrections still to read.** Two papers have been corrected, and we couldn't open the corrections because Springer Nature is down until 3 January 2027: [Karato and others](https://doi.org/10.1186/s40645-020-00404-5) (`water-in-the-mantle`, `mantle-phase-changes`) and [Capotondi and others](https://doi.org/10.1038/s43247-024-01952-0) (`marine-heatwaves`). Each of these ideas has a second source. The corrections to Lenton and others and to Kammer and others change nothing that we say.
 - **Numbers that get old:** the energy imbalance, the ice sheets, sea level, carbon dioxide, plate borders near New Zealand. Look for the newest before each lesson.
 
+## What the first unit taught us
+
+- **Where its sentences come from** is in the `evidence` of each lesson, down to the section. Ritter, Webb and Knudby are on LibreTexts and answer a plain program, one page every five seconds. Knudby's book (`knudby-remote-sensing`) has the numbers for light and infrared that the map's own sources leave out.
+- **NASA's Earth Observatory** can stand in `evidence`, but the check refuses it in `adapted_from`. So take facts from it and never its wording. The `source/ai-terms` warning on it is expected and may stay.
+- **The two 3D models** are free for every subject. `globe` has the equator, the prime meridian, the lines and the continents as parts, `contour-island` has a hill with its lines at equal steps of height. Both are drawn by scripts, not by hand.
+- **The scripts** for the drawings and the models are in the project's shared files, under `earth-science/draw` and `earth-science/3d`, because `design/` isn't ours to change. `marks.cjs` shows where the app puts the number of a part. Look at it before every `label` and `spot`.
+- **What readers marked most:** a rule told without *often* or *some*, a number that nobody could have measured, a picture that said a little more or less than the text, and a place in a source that didn't hold every half of a summary.
+- **Replies need as much care as the text.** In a `sort`, everybody sees every reply, so a reply that names the right group answers its neighbours too. Meet the idea behind the mistake, and end with a question that leads on.
+- **One citation covers every sentence before it**, back to the one before. A loose half-sentence in front of a mark is enough for a `partly`.
+- **Shark Bay's seagrass** is only called huge. We heard of larger beds but opened no source for them, so no lesson ranks it.
+
 ## Topics that the last reader still missed
 
 The reader of the whole list passed it and named these gaps, the most important first. None of them stops a learner. They can become new ideas in a later pull request, because adding ideas changes no id.
@@ -67,5 +80,5 @@ The Earth itself: minerals and rocks, plates, earthquakes, volcanoes, landscapes
 ## Next steps, in order
 
 1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. Begin with `getting-to-know-the-earth`.
+2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics and of `getting-to-know-the-earth` here. The next one is `what-rocks-are-made-of`.
 3. The ids of units, concepts and lessons never change once they are merged. Titles, order and sources can.
