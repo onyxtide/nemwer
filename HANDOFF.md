@@ -106,7 +106,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 
 ## Open pull requests
 
-Mario merged 6, 24, 27, 5, 28, 29 and 30 on 23 December 2026, 31 to 36 on 24 December, 37 to 44, 7, 17, 11, 10 and 14 on 25 December, and 45 and 46 on 26 December. **What is still open from the handoff are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
+Mario merged 6, 24, 27, 5, 28, 29 and 30 on 23 December 2026, 31 to 36 on 24 December, 37 to 44, 7, 17, 11, 10 and 14 on 25 December, and 45 to 48 on 26 December. **What is still open from the handoff are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
 
 1. **The maps in their final format:** [13](https://github.com/onyxtide/nemwer/pull/13) chemistry after its 19 fixes and a new reader for those parts, [9](https://github.com/onyxtide/nemwer/pull/9) mathematics after better sources and its first reader, and [18](https://github.com/onyxtide/nemwer/pull/18) biochemistry after its 82 missing source records.
 2. **The drafts and plans** ([8](https://github.com/onyxtide/nemwer/pull/8), [12](https://github.com/onyxtide/nemwer/pull/12), [15](https://github.com/onyxtide/nemwer/pull/15), [16](https://github.com/onyxtide/nemwer/pull/16), [19](https://github.com/onyxtide/nemwer/pull/19), [20](https://github.com/onyxtide/nemwer/pull/20), [21](https://github.com/onyxtide/nemwer/pull/21), [25](https://github.com/onyxtide/nemwer/pull/25), [26](https://github.com/onyxtide/nemwer/pull/26)) have green checks, but that only means that there is no map to check yet. Turn them into the final format first.

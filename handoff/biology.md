@@ -25,6 +25,7 @@ How maps and lessons are made is in [docs/subject-guide.md](../docs/subject-guid
 - **`origin-of-our-species`:** take the 300,000 years from `scerri-subdivided-populations-africa`. `lopez-human-dispersal-out-of-africa` is older and gives a younger age, so use it only for the way out of Africa.
 - **`long-branch-attraction`:** the trees in `philippe-more-sequences-not-enough` put the sponges first, and the study in the unit's story puts the comb jellies first. So leave the question open in the lesson.
 - **`major-transitions`:** no single source has all three steps of the summary. Okasha explains the idea, Bourke has the bodies and the colonies, and Szilágyi and others have the chromosomes, in a computer model.
+- **`exaptation`:** the clearest text, `thanukos-adaptation-got-its-start`, is NonCommercial in its PDF, although its web page says CC BY. A CC BY-SA lesson can cite it, but adapts `burkett-story-of-dinosaurs`, which has only the feathers.
 - **`geographic-mosaic`:** the clearest text, `thompson-four-central-points-coevolution`, is NonCommercial. A CC BY-SA lesson can cite it, but adapts `hanifin-phenotypic-mismatches-arms-race`.
 - **`small-useful-steps`:** the map names a review from 2009 that is CC BY (`nilsson-evolution-eyes-visually-guided`). The one from 2013 by the same author (`nilsson-eye-evolution-functional-basis`) counts four steps in its abstract, but it is NonCommercial, so never use it in one lesson with a CC BY-SA source.
 
