@@ -23,6 +23,14 @@ concepts:
     needs: [tree-of-life, pseudoreplication]
     sources: [harmon-phylogenetic-comparative-methods, cornwallis-phylogenetic-comparative-methods]
 
+  - id: brownian-trait-evolution
+    title: Evolution as a random walk
+    summary: In the simplest model, traits wander randomly along a tree. On average, the longer two species are apart, the more they differ.
+    level: advanced
+    needs: [phylogenetic-non-independence, mathematics/variance]
+    related: [mathematics/random-walks, genetics/genetic-drift]
+    sources: [harmon-phylogenetic-comparative-methods]
+
   - id: independent-contrasts
     title: Independent contrasts
     summary: Compare sister species and sister branch points, scaled by branch length. Under a random-walk model, each difference counts as one fair point.
@@ -31,17 +39,9 @@ concepts:
     related: [mathematics/linear-regression]
     sources: [harmon-phylogenetic-comparative-methods]
 
-  - id: brownian-trait-evolution
-    title: Evolution as a random walk
-    summary: In the simplest model, traits wander randomly along a tree. On average, the longer two species are apart, the more they differ.
-    level: advanced
-    needs: [phylogenetic-non-independence]
-    related: [mathematics/random-walks, genetics/genetic-drift]
-    sources: [harmon-phylogenetic-comparative-methods]
-
   - id: ancestral-state-reconstruction
     title: Reconstructing ancestors
-    summary: With a tree and a model you can estimate what an ancestor was like. The deeper in the tree, the less sure it is.
+    summary: With a tree and a model you can estimate what an ancestor was like. The deeper in the tree, the less sure it usually is.
     level: advanced
     needs: [brownian-trait-evolution, parsimony]
     sources: [harmon-phylogenetic-comparative-methods]
@@ -50,7 +50,7 @@ concepts:
     title: Birth–death model
     summary: Species are born when one splits, and they die out. From the shape of a tree one can try to estimate both rates.
     level: advanced
-    needs: [clade, extinction]
+    needs: [clade, extinction, molecular-clock]
     related: [mathematics/branching-processes]
     sources: [harmon-phylogenetic-comparative-methods]
 
