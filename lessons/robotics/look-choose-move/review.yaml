@@ -2,24 +2,24 @@
 format: review/1
 lesson: look-choose-move
 answers:
-- seal: e6663e286c07
+- seal: ee7577908e79
   by: ai
   'on': '2026-12-27'
   step: one-glance
   answer:
   - 0
   right: true
-- seal: 7938acb34e0d
+- seal: ce9b5b0ec057
   by: ai
   'on': '2026-12-27'
   step: three-steps
   answer:
   - - A camera takes a picture of the road
-    - The bumper of a lawn mower touches a tree
-  - - A computer works out that the ball will roll past
-    - A program compares two ways and takes the shorter one
-  - - A gripper closes round a cup
-    - The wheels roll half a metre ahead
+    - The bumper of a lawn mower feels a tree
+  - - A program compares two ways and takes the shorter one
+    - A computer finds that it needn't stop for the ball
+  - - The wheels roll half a metre ahead
+    - A gripper closes round a cup
   right: true
 - seal: 7d7e57ec40aa
   by: ai
@@ -32,11 +32,11 @@ answers:
   - 3
   - 4
   right: true
-- seal: 7b8d93c4e32c
+- seal: e9ad667595bf
   by: ai
   'on': '2026-12-27'
-  note: Gap 3 also takes "stay the same" at first reading. Only gap 4 (Pip senses the change and drives slower)
-    shows that "shrink" is meant.
+  note: Gap 3 could also be read as "stay the same", because Pip could just match your speed. I chose "shrink" because
+    only then does "slower" fit gap 4.
   step: round-and-round
   answer:
   - grows
@@ -44,25 +44,24 @@ answers:
   - shrink
   - slower
   right: true
-- seal: 125c79205ec2
+- seal: 0298bda48298
   by: ai
   'on': '2026-12-27'
-  note: 'The question was clear. The example above it was not: a robot 10 cm away that travels 4 cm between looks
-    still gets two more looks, at 6 cm and at 2 cm, before it reaches the object. The text does not say why it will
-    probably crash.'
   step: blind-in-between
   answer: 5.0
   right: true
-- seal: 59ed5d880f04
+- seal: 344944840afe
   by: ai
   'on': '2026-12-27'
   step: ball-in-the-way
   answer:
     looks: 6.0
   right: true
-- seal: 2a7eb7827b5e
+- seal: e91b1802e9c8
   by: ai
   'on': '2026-12-27'
+  note: The text says that the computer may not keep up with so many looks. The question doesn't say whether it
+    keeps up here. I assumed that it does, and that Pip's speed is unchanged.
   step: a-thousand-looks
   answer:
   - down
@@ -93,12 +92,13 @@ sources:
     to "the precise goal position". That people move chairs is not in the source, but everybody knows it.
   evidence: small-errors
   verdict: supported
-- seal: 78941e500c85
+- seal: 0f74bbea9350
   by: ai
   'on': '2026-12-27'
-  note: Read the full article on kids.frontiersin.org. The exact words are there. The section also says that the
-    robot drives on wheels, has two microphones, and has a computer called its "brain" that processes the echoes
-    and sends all the commands for its movement.
+  note: Article page at kids.frontiersin.org, the section “The Robat Can Navigate Around Obstacles in Its Environment”,
+    which begins “We built the Robat”, and the caption of figure 1. Wheels, a sound every half metre, one speaker,
+    two microphones, and a computer called the brain that processes the echoes and sends the movement commands are
+    all there. The exact words match.
   evidence: robat-looks
   verdict: supported
 - seal: 7a92f5703128
@@ -109,145 +109,139 @@ sources:
     is an improvement planned for the future. Our summary leaves this out.
   evidence: robat-obstacle
   verdict: supported
-- seal: cc48ed1fcaef
+- seal: ffd356f9b46a
   by: ai
   'on': '2026-12-27'
-  note: Read on the publisher's chapter page through a web connector, without page numbers, and section 1.6.4 in
-    the publisher's PDF the same way. The exact words, our summary, the recap and the card are right. But "All robots
-    that find their own way" is too strong. The source says "robots use closed loop control systems", not all robots,
-    and section 6.1.1 has a mobile robot that moves to a target with open loop control. Without "All" it would fit.
-    Figure 1.12 seems to stand on page 14, not 13.
+  note: Chapter 6 on rd.springer.com, read through a web connector (no page numbers; the table of contents puts
+    6.1.2 on page 96), and pages 13 and 14 in copies of the book and of chapter 1. The summary, the exact words
+    and the claim in `three-steps` follow. The recap and the card are wider. They say “a robot”, and the card adds
+    “all the time”. The source says this of robots that are to behave autonomously, and section 6.1.1 names a mobile
+    robot that uses open loop control, because it moves by odometry alone. Missing is the limit that the lesson
+    text has, “robots that find their own way”.
   evidence: three-parts
   verdict: partly
-- seal: 8b4d9b2d8e45
+- seal: 604d050908fd
   by: ai
   'on': '2026-12-27'
-  note: Read on the publisher's chapter page through a web connector, without page numbers or the picture of figure
-    6.1. The exact words are there, and the sentence before them describes the same circle of distance, power and
-    movement. The source speaks only of the distance that the robot's own move changes. That other things may have
-    moved as well is not in it, but everybody knows it.
+  note: Section 6.1.2 on rd.springer.com, read through a web connector. The copy shows no page numbers and not figure
+    6.1; the table of contents puts the section on page 96. The power depends on the measured distance, the movement
+    changes the distance, and that changes the power again. The exact words match.
   evidence: closed-loop
   verdict: supported
-- seal: 8cc6b5d315da
+- seal: 40f9d5eba3fc
   by: ai
   'on': '2026-12-27'
-  note: Read on the publisher's chapter page through a web connector, without page numbers. The exact words stand
-    in the first paragraph of 6.1.1, which calls the toaster an open loop control system and says that you set its
-    timer.
+  note: Section 6.1.1 on rd.springer.com, read through a web connector. The copy shows no page numbers; the table
+    of contents puts the section on page 96. The toaster has a timer, is called an open loop control system, and
+    doesn't check the outcome. The exact words match.
   evidence: toaster
   verdict: supported
-- seal: 2db6561f467d
+- seal: ec7d09692007
   by: ai
   'on': '2026-12-27'
-  note: 'Read on the publisher''s chapter page through a web connector, without page numbers. The exact words and
-    all numbers are in the paragraph "Example". Sums done again: 2 cm/s for 2 s is 4 cm, for 0.25 s is 0.5 cm, and
-    30 divided by 3 is 10 cm. The source doesn''t state the rule that a faster robot has to look more often, but
-    it follows from these sums.'
+  note: 'Section 6.1.3, the example, on rd.springer.com, read through a web connector. The copy shows no page numbers;
+    the section starts on page 97. The numbers and the exact words match. Sums done again: 2 s at 2 cm/s is 4 cm,
+    so looks at 10, 6 and 2 cm; 0.25 s is 0.5 cm; 30 divided by 3 is 10 cm. The source has no sentence that a faster
+    robot must look more often, but this follows from the same sum.'
   evidence: period-example
   verdict: supported
-- seal: 58fb18344251
+- seal: 0aa5f421c7fb
   by: ai
   'on': '2026-12-27'
-  note: Read on the publisher's chapter page through a web connector, without page numbers. The place, the exact
-    words and our summary are right. But the source says that the computer "can become overloaded", while the text,
-    the recap and the card say that it can't keep up, or is overloaded, as if this always happened. A "can" or "may"
-    would fix it.
+  note: Section 6.1.3 on rd.springer.com, read through a web connector. The copy shows no page numbers; the table
+    of contents puts the start of the section on page 97. A period that is too short wastes computing resources
+    and can overload the computer, so that commands arrive too late. With one that is too long, the robot doesn't
+    correct errors in time, which carries “More looks make Pip safer”. The exact words match.
   evidence: too-often
-  verdict: partly
-- seal: 81886e381ad3
+  verdict: supported
+- seal: 23cb2810554c
   by: ai
   'on': '2026-12-27'
-  note: Read on the publisher's chapter page through a web connector, without page numbers. Algorithm 6.2 and figure
-    6.2 were not shown, so this rests on the text around them. It has the exact words, full power forwards or backwards
-    by the sign of the error, the stop at an error of exactly zero, and an example with 10 cm. That better programs
-    drive more slowly near the goal is not in 6.2, but in section 6.3 of the same chapter, which the place doesn't
-    name.
+  note: Section 6.2 on rd.springer.com, read through a web connector. The copy shows no page numbers; the table
+    of contents puts the section on page 99. Algorithm 6.2 and figure 6.2 are pictures that I could not load, so
+    I judged by the text. It has full forwards when too far, full backwards when too close, a stop when the error
+    is exactly zero (activity 6.2), the overrun, and the oscillation. The exact words match.
   evidence: on-off
   verdict: supported
+- seal: d02f8e94c9dd
+  by: ai
+  'on': '2026-12-27'
+  note: Section 6.3 on rd.springer.com, read through a web connector. The copy shows no page numbers; the table
+    of contents puts the section on page 101. The bicycle at the red light, the slowing down, and the power that
+    gets too low to overcome the friction in the motors are there, and the source says that the robot doesn't actually
+    reach the reference distance. The exact words match.
+  evidence: gentle-control
+  verdict: supported
 reading:
-- seal: c8d1c58fa58f
+- seal: ef43407eb7a3
   by: ai
   'on': '2026-12-27'
-  note: The text tells the learner to close their eyes and walk to the door. Somebody may really do it and trip,
-    and it leaves out learners who don't see or don't walk. "Imagine that somebody looks across a room, closes their
-    eyes and walks to the door" keeps the picture without the instruction. The exercise and its replies are good.
+  note: 'The limit of the analogy says "You see all the time while you walk". That isn''t true for a blind learner.
+    The text above it speaks of "somebody", and the limit could do the same: "Somebody with open eyes sees all the
+    time".'
   part: one-glance
-  verdict: fix
-- seal: 2e7e717953e3
+  verdict: ok
+- seal: ef4345716dab
   by: ai
   'on': '2026-12-27'
-  note: 'The reply for "A computer works out that the ball will roll past" says "Here somebody makes sense of it".
-    Whoever put this item under "Sense" reads the name of that group and feels confirmed, but it belongs under "Decide".
-    Say for example that the computer works out what the news means. This item is also the hardest one, because
-    no choice is made in it, although the first hint speaks of a choice. A smaller point: a bumper that touches
-    a tree can look like acting, since the mower drove there. "The bumper of a lawn mower feels a tree" would be
-    clearer.'
+  note: '"Takes the shorter one" can also mean driving along the shorter way, which would be acting. The reply clears
+    it up, but "picks the shorter one" would avoid it.'
   part: three-steps
-  verdict: fix
-- seal: 3fe3f32eaf84
+  verdict: ok
+- seal: 65043dad3189
   by: ai
   'on': '2026-12-27'
-  note: 'The reply for "It drives another half metre and hears nothing on its left" ends with "So the look that
-    still finds the bush comes first". That says outright which item goes in front. The sentence before it is enough,
-    perhaps with a question such as "What must Robat have heard before?". The order itself is clear, and there is
-    only one. A smaller point: "each turn of the circle" can be mistaken for Robat''s own turns, and the circle
-    only comes in the next step.'
+  note: 'The reply to "It drives another half metre and hears nothing on its left" ends with "So the look that still
+    finds the bush comes first". That says outright which of the two items goes in front. If only these two are
+    swapped, it is the whole answer. The other replies end with a question, and this one could too, for example:
+    "What must Robat have heard to drive on?" The order itself is the only one that works.'
   part: round-the-bush
   verdict: fix
-- seal: '791547172071'
+- seal: 61b3548738ca
   by: ai
   'on': '2026-12-27'
-  note: Two small things. In "What does that do to the gap in front of it?" the word gap means the distance, but
-    in the other replies it means the gap in the text. And "a simple toaster" would be safer, because some toasters
-    do check the heat or the colour of the bread.
+  note: The reply to "slower" in the second gap begins with "A pause would be polite", but the learner chose slower,
+    not a pause. The rest of the reply does explain why it doesn't fit.
   part: round-and-round
   verdict: ok
-- seal: e5f903e58c76
+- seal: 0a72c88acd78
   by: ai
   'on': '2026-12-27'
-  note: The example doesn't explain its crash. The object is 10 cm away and the robot travels 4 cm between two looks,
-    so a learner asks why it should crash at all. The missing link is that after two such stretches only 2 cm are
-    left, and the next 4 cm are too many. Even then a robot that stops at that look is safe, so the text should
-    say when it reacts, or only that it may notice the object too late. The exercise is fine. The hint leads to
-    0.25 seconds first, so 0.25 is a likely wrong answer that deserves its own reply.
+  note: All numbers are right, and each reply fits its slip. "Perhaps too late" leaves open why 2 cm might not be
+    enough. Half a sentence would help, such as that a robot needs a moment to stop.
   part: blind-in-between
-  verdict: fix
-- seal: 1159941700a6
+  verdict: ok
+- seal: 58b21ca3a305
   by: ai
   'on': '2026-12-27'
-  note: The numbers work out, and six is the only answer. Here Pip "stops at once", but in the challenge "Pip can't
-    stop at once". A few words such as "let's pretend that it stops at once" would avoid the contradiction, and
-    nobody would think that six looks are enough for a real robot.
+  note: Worked through for all 15 settings. Six is the only one that reaches the goal, and every other setting gets
+    a reply that fits.
   part: ball-in-the-way
   verdict: ok
-- seal: 6db39b9be3cd
+- seal: 61a8565e2b56
   by: ai
   'on': '2026-12-27'
-  note: The last item is given away by "drives at the same speed" in the change itself. "How much has changed since
-    the look before" would be easier to picture as going up or down than "What has changed".
+  note: '"Looking doesn''t drive the wheels" sits a little oddly beside the closed loop, where what Pip senses does
+    change its speed. Something like "More looks alone don''t make the wheels turn faster" would avoid that.'
   part: a-thousand-looks
   verdict: ok
-- seal: cfe35449e20c
+- seal: 8cec7b9df1f8
   by: ai
   'on': '2026-12-27'
-  note: A good exercise. The program does go round and round, and programmers call that a loop too. So "there is
-    no closed loop" would be more exact than "there is no loop", also in the second hint.
+  note: Somebody could also repair the program in the second line, by measuring there. The reply to that line takes
+    this up well and leads on to the jump back.
   part: a-slip-in-the-program
   verdict: ok
-- seal: a12ded1a98fd
+- seal: 0235d6c53092
   by: ai
   'on': '2026-12-27'
-  note: '"What does it hear at the next look?" and "hears too close" mix hearing with looking. Pip measures here,
-    and it was Robat that listened.'
   part: back-and-forth
   verdict: ok
-- seal: 1d4f7980617d
+- seal: 8af72b78eb9a
   by: ai
   'on': '2026-12-27'
-  note: 'The last outcome promises that learners can say what goes wrong when a robot "reacts too hard". Only the
-    challenge shows that, and it can be skipped. The recap and the cards don''t mention it either. Drop these words,
-    or teach the idea in a normal step. Smaller points: on the card why-again, the move doesn''t change what is
-    around the robot, it changes where the robot is and so what it senses. And the lesson never says that "look"
-    stands for every kind of sensing, although Robat''s looks are sounds.'
+  note: The step speaks of "a simple toaster", but the card only of "a toaster". Some toasters do check the bread,
+    so the card should say "simple" too. The step also limits the three steps to robots that find their own way,
+    while the recap and the first card say it of every robot.
   part: lesson
-  verdict: fix
+  verdict: ok

@@ -2,7 +2,7 @@
 format: review/1
 lesson: what-makes-a-robot-checkpoint
 answers:
-- seal: 92ed09cfbc2b
+- seal: 35b19d9f0cda
   by: ai
   'on': '2026-12-27'
   step: a-stranger-in-the-field
@@ -30,20 +30,21 @@ answers:
   - 3
   - 4
   right: true
-- seal: 701039881a13
+- seal: 2634db5714a7
   by: ai
   'on': '2026-12-27'
-  note: The formula for how busy the computer is has no unit. I took it as percent, so 4 pictures per second is
-    the limit at 100. I also took pictures that just touch, 30 cm apart, as missing no ground.
+  note: The task sentence names only speed and missed ground. With 200 cm/s and 7 pictures, the missed ground is
+    0 too, but the computer is 175 % busy. That this is too much follows only from the quarter of a second in the
+    text. I took exactly 100 % as still allowed. Also, the "first trip" comes after a step in which I already watched
+    it weed.
   step: how-fast
   answer:
     speed: 120.0
     pictures: 4.0
   right: true
-- seal: b8d63f85a37b
+- seal: 5cc8dc39c4f3
   by: ai
   'on': '2026-12-27'
-  note: I assumed that the sun shines for all 9 hours. The text only says a sunny day.
   step: sun-on-the-roof
   answer: 9.0
   right: true
@@ -57,11 +58,9 @@ answers:
   - senses
   - loop
   right: true
-- seal: 0d16d57f6524
+- seal: d99a5c4df99e
   by: ai
   'on': '2026-12-27'
-  note: The text only says that the aerial sends messages to the farmhouse, not that tasks come back over the same
-    link. I assumed that they do for line 4.
   step: the-link-breaks
   answer:
   - same
@@ -69,9 +68,11 @@ answers:
   - down
   - down
   right: true
-- seal: eae59a674433
+- seal: e2781cc939a6
   by: ai
   'on': '2026-12-27'
+  note: The question asks only which arms have to look round, but the answer sorts all five. I took the cart as
+    one that moves about.
   step: other-arms
   answer:
   - - An arm on the barn wall that stacks crates
@@ -86,35 +87,33 @@ answers:
   step: the-neighbours-proof
   answer: 3
   right: true
-- seal: cab3a5105c6f
+- seal: dc880a0d60ec
   by: ai
   'on': '2026-12-27'
   step: where-in-the-field
   answer:
   - 0
   right: true
-- seal: 264953749aac
+- seal: 0758e9694b28
   by: ai
   'on': '2026-12-27'
-  note: Note E made me stop for a moment, because something like eyes could mean the camera. I took it as being
-    about looks only.
   step: your-verdict
   answer:
-  - - It takes pictures and tells weeds from carrots
-    - Its arm reaches where the computer tells it to
-  - - It does its work better than a person
-    - It is brand new and was very expensive
-    - It has something like eyes, and looks friendly
+  - - Its arm reaches where the computer tells it to
+    - It takes pictures and tells weeds from carrots
+  - - It is brand new and was very expensive
+    - It does its work better than a person
+    - Somebody has painted two eyes and a smile on it
   right: true
 sources:
-- seal: abcbe05109b6
+- seal: bc26ad7a2542
   by: ai
   'on': '2026-12-27'
-  note: 'Opened the first link. The place and the exact words are right, and the claim in the lesson follows. But
-    our summary says "The essential components are" and names four. The source lists five: "Software & Algorithms"
-    is missing. "Essential components include" would fit.'
+  note: First link, section "Key Components of Robotics". It lists sensors, actuators, computers and a power supply
+    as our summary does, and the exact words stand there. It also lists software and algorithms, but our summary
+    says "include". The marked text is mostly story and takes little from the source.
   evidence: components
-  verdict: partly
+  verdict: supported
 - seal: ba27da583ea2
   by: ai
   'on': '2026-12-27'
@@ -153,52 +152,53 @@ sources:
     in the source is a robot that keeps its distance from an object.
   evidence: closed-loop
   verdict: supported
-- seal: 3fe08c21da16
+- seal: 78cecca44c50
   by: ai
   'on': '2026-12-27'
-  note: Same PDF at archive.org, first paragraph of section 1.3, pages 4 and 5. Summary and exact words fit. The
-    claim says "seems to be", which is right, because a semi-autonomous robot could also roll on for a while.
+  note: 'Springer was down (error 503), so I read the PDF of the published book in the Internet Archive, with the
+    same page numbers. Section 1.3, first paragraph, pages 4 and 5. The summary and the exact words are right. Remark:
+    driving on without the link doesn''t rule out a semi-autonomous machine, but the lesson only says "seems".'
   evidence: three-levels
   verdict: supported
-- seal: d8d89361028c
+- seal: 992c2c42228c
   by: ai
   'on': '2026-12-27'
-  note: Same PDF at archive.org, page 4. Summary and exact words fit. The camera follows from the sensors for the
-    operator and from "aerial photography". The source names no arm on a steered robot, only tasks such as bomb
-    disposal. I took that as common knowledge, since a digger has an arm, too.
+  note: 'Read in the PDF of the published book in the Internet Archive, because Springer was down. Section 1.3,
+    first paragraph, page 4. The summary and the exact words are right. The paragraph speaks of sensors and names
+    aerial photography, which covers the camera. Remark: it says nothing about an arm. I took it as common knowledge
+    that a steered machine can have one, as a digger does.'
   evidence: steered-sensors
   verdict: supported
-- seal: 651722b7cf0d
+- seal: a10a7a355117
   by: ai
   'on': '2026-12-27'
-  note: Same PDF at archive.org, page 2, third paragraph of section 1.1. Summary and exact words fit. The source
-    says "internal state" and names neither joints nor a hand. For an arm on a fixed mount, the joints are that
-    state, so I read it as the rule applied to the case. The second claim follows as well.
+  note: 'Read in the PDF of the published book in the Internet Archive, because Springer was down. Section 1.1,
+    page 2, third paragraph. The summary and the exact words are right, and both claims follow. Remark: the source
+    says "position" and "internal state". The hand and the joints are the lesson''s application of it to an arm.'
   evidence: fixed-or-mobile
   verdict: supported
-- seal: f97fc5fee165
+- seal: 1684d2f8100e
   by: ai
   'on': '2026-12-27'
-  note: Same PDF at archive.org, page 11. Summary and exact words fit, but the claim goes further. The source says
-    that mud "can cause the wheels to slip", and the claim says "in mud, wheels slip". The sentence "That works
-    for a while on dry ground" is not on this page. Section 5.7, pages 74 and 75, would be a place for it, because
-    errors add up with the distance there.
+  note: Read in the PDF of the published book in the Internet Archive, because Springer was down. Section 1.6.1,
+    page 11, first paragraph. The summary and the exact words are right. "Turn without getting ahead" only explains
+    what slipping means.
   evidence: wheels-slip
-  verdict: partly
+  verdict: supported
 reading:
-- seal: 0bd807c98601
+- seal: c6f42ae10606
   by: ai
   'on': '2026-12-27'
-  note: The alt text says "a flat roof", the line for finding it says "slanted roof". One word for both would help
-    somebody who can't see the picture. The dashed view of the camera also ends before the weed below the claw,
-    although the next pictures are meant to show this weed.
+  note: 'The picture fits its description, and every place can be found without colours. One small clash: the reply
+    for the box says "You saw a board like this inside Pip", but the closing text says "Different parts from Pip''s".
+    "Mostly different parts" would fit both.'
   part: a-stranger-in-the-field
   verdict: ok
-- seal: 57ca4fb58f97
+- seal: ab341a5d18b3
   by: ai
   'on': '2026-12-27'
-  note: One good answer, and the replies meet the ideas behind the others. "What could a toy never do?" is a little
-    too strong, because some toys do sense and react. "A wind-up car" would be safe.
+  note: Only one option mentions plants, so "Look for something that depends on the plants" nearly names it. It
+    is a strong hint, but it doesn't say the answer.
   part: more-than-a-toy
   verdict: ok
 - seal: 2f216bbdab71
@@ -206,19 +206,18 @@ reading:
   'on': '2026-12-27'
   part: one-weed
   verdict: ok
-- seal: d013f1212881
+- seal: cdd16f3f309f
   by: ai
   'on': '2026-12-27'
-  note: 'The last sentence of "right" isn''t true: "To go faster, the machine would need a faster computer." A camera
-    that shows more than 30 cm at once would also do it, with the same four pictures a second. Name both ways, or
-    say "with this camera". Also, the machine stopped at each weed earlier, but here it does the row in 50 seconds.
-    It would help to say that this is the time for rolling only.'
+  note: Only 120 cm/s with 4 pictures reaches the goal, and the numbers are right. The story slips a little. On
+    this trip the machine only counts, so all weeds stay, not just "the weeds in the gap". "Are not counted" would
+    fit. "On its first trip" also comes after the learner has already watched it pull out a weed.
   part: how-fast
-  verdict: fix
-- seal: 4f5e351a454f
+  verdict: ok
+- seal: 19c10f2dd6e7
   by: ai
   'on': '2026-12-27'
-  note: The numbers and all replies are right, also the one for 8 hours.
+  note: 9 hours is right, and each reply fits the way to its wrong number.
   part: sun-on-the-roof
   verdict: ok
 - seal: ae400e7a92e7
@@ -228,53 +227,48 @@ reading:
     gap. That is a strong hint, but no harm.
   part: it-tries-again
   verdict: ok
-- seal: 618f9ae331c5
+- seal: 85be441f025b
   by: ai
   'on': '2026-12-27'
-  note: The text only says that the aerial sends messages. Somebody careful could think that the farmhouse never
-    could give it a task, and choose "same" for the last item. "Exchanges messages with a farmhouse" would settle
-    it. "The plug" could say that it is the one of the aerial. "Now nobody can reach it" means by radio, since you
-    stand right beside it.
+  note: '"Doesn''t even slow down" is a weak sign, because a steered machine could also keep rolling on its last
+    order. "It goes on finding weeds" would say more. "Seems" and the next sentence save it. In the reply about
+    decisions, "this would be different" can be read as "the number would change", which need not be true for a
+    steered machine. "There, a person made them" would be clearer.'
   part: the-link-breaks
   verdict: ok
-- seal: 4b1c9dcc5e33
+- seal: 83ef47eddd91
   by: ai
   'on': '2026-12-27'
-  note: The question says "Which arm needs", but there are several. "Which arms need" would fit better.
+  note: One clear answer for each arm. That a fixed arm has to be told once where its foot stands is left out, which
+    does no harm here.
   part: other-arms
   verdict: ok
-- seal: 5e6730ff74c9
+- seal: 2c391a7de376
   by: ai
   'on': '2026-12-27'
-  note: The reply to the third line ends with "What does this mean for the last line?" The last line is the answer,
-    so this points straight at it, and nothing is left but to tap. Ask about the idea instead, for example what
-    a camera and an arm can tell about a driver.
+  note: Only the last line fails, and the replies to the true lines explain why they hold.
   part: the-neighbours-proof
-  verdict: fix
-- seal: 4b1b4b7d267c
+  verdict: ok
+- seal: d3c12f436406
   by: ai
   'on': '2026-12-27'
-  note: The right option doesn't fit the machine. Its camera hangs below the frame, points at the ground, and shows
-    30 cm of the row in each picture. So it can't find posts at the ends of the rows, and somebody who remembers
-    this has a good reason to reject the option. Give the machine a second camera that looks ahead, or let it find
-    something that this camera can see.
+  note: The hint asks for "something that stands still in the field". The place where the machine started stands
+    still, too, so the hint also fits the memory option. "Something that it can see now and that stands still" would
+    separate them.
   part: where-in-the-field
-  verdict: fix
-- seal: 56973af1a167
+  verdict: ok
+- seal: a67194fa747f
   by: ai
   'on': '2026-12-27'
-  note: '"It has something like eyes" also fits the camera of this machine, and a camera is a sensor. So it can
-    be sorted under "Speaks for a robot" with good reason. The reply then says that it matters whether the eyes
-    see anything, and these do, so it backs the answer that counts as wrong. Something that is clearly only looks
-    would work, such as two painted eyes and a smile.'
+  note: The dishwasher is used like a clear case of something that is no robot, but the unit says that people argue
+    about washing machines. A sewing machine or a crane has less of this problem. Nothing at the end says what the
+    verdict is, so the learner has to draw it.
   part: your-verdict
-  verdict: fix
-- seal: c2c46d933173
+  verdict: ok
+- seal: 693fe6f18493
   by: ai
   'on': '2026-12-27'
-  note: 'In the second outcome, "the speed that suits its looks" reads as if the speed should suit its appearance.
-    Better say how often it looks, or how much it can see. The rest is fine, and all five ideas come up. The story
-    has a loose end: nobody knows where the machine comes from, but it reports to a farmhouse on a farm full of
-    robots, and nobody asks there.'
+  note: All five ideas come up, and the word list is right. "How much of its work it decides alone" promises degrees,
+    but the steps only compare steered with autonomous. Semi-autonomous machines don't appear.
   part: lesson
-  verdict: fix
+  verdict: ok
