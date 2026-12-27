@@ -1,0 +1,90 @@
+format: unit/1
+id: what-a-program-means
+title: What a program means
+question: Can you say what a program does without ever running it?
+summary: The smallest programming language, exact rules for what programs mean, and proofs about all of them at once.
+
+animal:
+  model: ferris-crab
+  name: Ferris the crab
+  story: >-
+    In the book about the language Rust, a little crab named Ferris stands beside code that doesn't
+    work. One picture means that it doesn't compile, another that it stops with an error. You know
+    it without running the code.
+  source: klabnik-rust-programming-language
+  where: Introduction, table of Ferris's meanings
+
+concepts:
+  - id: lambda-calculus
+    title: The lambda calculus
+    summary: "A language with only three things: names, functions of one input, and using a function. Numbers, choices and loops can all be built from these."
+    level: expert
+    needs: [higher-order-functions, church-turing-thesis]
+    related: [turing-machines]
+    aliases: [untyped-lambda-calculus]
+    sources: [wadler-programming-language-foundations-agda, pierce-software-foundations]
+  - id: operational-semantics
+    title: Meaning, step by step
+    summary: A few rules say which step each kind of program may take next. The meaning of a program is then the chain of its steps.
+    level: expert
+    needs: [lambda-calculus, syntax-tree]
+    related: [state-machine]
+    aliases: [small-step-semantics]
+    sources: [pierce-software-foundations, wadler-programming-language-foundations-agda]
+  - id: type-soundness
+    title: Well-typed programs don't get stuck
+    summary: With sound types, a well-typed program never gets stuck. It is either finished or can take a step, and each step keeps its type.
+    level: expert
+    needs: [operational-semantics, type-checking, mathematics/mathematical-induction]
+    aliases: [progress-and-preservation]
+    sources: [wadler-programming-language-foundations-agda, pierce-software-foundations]
+  - id: propositions-as-types
+    title: Proofs are programs
+    summary: Read types as statements, and programs as their proofs. A function from A to B that always ends proves that A implies B.
+    level: expert
+    needs: [type-soundness, mathematics/logical-statements]
+    related: [mathematics/proof-assistants]
+    aliases: [curry-howard-correspondence]
+    sources: [wadler-programming-language-foundations-agda, pierce-software-foundations]
+  - id: fixpoints
+    title: How a loop gets a meaning
+    summary: Put a loop's own meaning in where it repeats, and nothing changes. A value like this is called a fixpoint, and it explains the loop.
+    level: expert
+    needs: [lambda-calculus, recursion]
+    related: [halting-problem]
+    aliases: [y-combinator]
+    sources: [wadler-programming-language-foundations-agda, pierce-software-foundations]
+  - id: denotational-semantics
+    title: Programs as mathematical objects
+    summary: Give each program a mathematical object as its meaning, built from the meanings of its parts. Programs with the same meaning can replace each other.
+    level: expert
+    needs: [operational-semantics, fixpoints, mathematics/functions]
+    sources: [wadler-programming-language-foundations-agda]
+
+lessons:
+  - id: only-functions
+    title: Only functions
+    short: Only functions
+    goal: Build numbers, choices and loops from functions alone.
+    teaches: [lambda-calculus, fixpoints]
+  - id: rules-for-every-step
+    title: Rules for every step
+    short: Rules for every step
+    goal: Prove for one small language that no program with a type ever gets stuck.
+    teaches: [operational-semantics, type-soundness]
+  - id: a-proof-you-can-run
+    title: A proof you can run
+    short: A proof you can run
+    goal: Write a program, and discover that it is a proof.
+    teaches: [propositions-as-types]
+  - id: same-meaning-other-words
+    title: Same meaning, other words
+    short: Same meaning, other words
+    goal: Show that two programs mean the same.
+    teaches: [denotational-semantics]
+
+checkpoint:
+  id: what-a-program-means-checkpoint
+  title: Do they mean the same?
+  short: Checkpoint
+  goal: Judge programs by rules instead of by trying them out.
