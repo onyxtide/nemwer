@@ -1,0 +1,108 @@
+format: unit/1
+id: logic-from-switches
+title: Logic from switches
+question: How can a heap of switches add two numbers?
+summary: From switches to gates, from gates to sums, and from sums to a circuit that remembers.
+
+animal:
+  model: blue-jay
+  name: Blue jay
+  story: >-
+    A blue jay that gets sick after eating a monarch butterfly links its colours with feeling ill.
+    From then on it follows a simple rule: if it looks like a monarch, don't eat it.
+  source: arun-bright-colors-eat-me
+  where: Figure 2
+
+concepts:
+  - id: digital-signal
+    title: Digital signals
+    summary: Usually only two levels count, high and low. A little noise on the wire doesn't matter as long as the level can still be told.
+    level: foundations
+    related: [physics/voltage]
+    aliases: [engineering/digital-signal]
+    sources: [kuphaldt-modular-electronics-learning-project, kann-one-address-cpu-logisim]
+  - id: transistor-switch
+    title: A switch without a finger
+    summary: A transistor is a tiny switch that a voltage turns on or off instead of a finger. A few of them make a gate.
+    level: foundations
+    needs: [digital-signal]
+    aliases: [transistor]
+    sources: [kuphaldt-modular-electronics-learning-project]
+  - id: truth-table
+    title: Truth tables
+    summary: A truth table lists every combination of inputs and the answer to each. Two inputs need four rows.
+    level: foundations
+    needs: [mathematics/logical-statements]
+    sources: [kann-one-address-cpu-logisim, lehman-mathematics-computer-science, kuphaldt-modular-electronics-learning-project]
+  - id: logic-gate
+    title: Logic gates
+    summary: A gate is a small circuit that turns ones and zeros into an answer, by a rule such as AND, OR or NOT.
+    level: foundations
+    needs: [transistor-switch, truth-table]
+    related: [quantum-computing/boolean-circuits]
+    aliases: [engineering/logic-gate, and-gate]
+    sources: [kann-one-address-cpu-logisim, kuphaldt-modular-electronics-learning-project]
+  - id: nand-universality
+    title: One gate to build them all
+    summary: NAND says no only when both inputs say yes. Enough NAND gates, wired together, can do the work of every other gate.
+    level: foundations
+    needs: [logic-gate]
+    aliases: [universal-gate]
+    sources: [kuphaldt-modular-electronics-learning-project, aspnes-computational-complexity]
+  - id: adder
+    title: Adders
+    summary: A few gates add two bits and the carry from the column before, and pass a carry on. A row of them adds whole numbers.
+    level: foundations
+    needs: [logic-gate, mathematics/number-bases]
+    related: [twos-complement]
+    aliases: [engineering/adder]
+    sources: [kann-one-address-cpu-logisim, wienand-computer-science-bottom-up]
+  - id: overflow
+    title: When a sum doesn't fit
+    summary: "A row of eight adders has room for eight bits. If a sum needs a ninth, it usually gets lost: 255 and 1 make 0."
+    level: foundations
+    needs: [adder, byte]
+    related: [twos-complement]
+    aliases: [integer-overflow]
+    sources: [kann-mips-assembly, busbee-programming-fundamentals]
+  - id: memory-cell
+    title: Memory cells
+    summary: Feed the outputs of two NAND gates back into each other's inputs, and they remember one bit.
+    level: foundations
+    needs: [nand-universality]
+    related: [registers]
+    aliases: [engineering/memory-cell, latch, flip-flop]
+    sources: [kuphaldt-modular-electronics-learning-project, kann-one-address-cpu-logisim]
+
+lessons:
+  - id: only-ones-and-zeros
+    title: Only ones and zeros
+    short: Only ones and zeros
+    goal: See why computers use just two levels, and how one signal can switch another.
+    teaches: [digital-signal, transistor-switch]
+  - id: gates-that-decide
+    title: Gates that decide
+    short: Gates that decide
+    goal: Write down a rule so that nothing is left out, and wire up gates that follow it.
+    teaches: [truth-table, logic-gate]
+  - id: one-kind-is-enough
+    title: One kind is enough
+    short: One kind is enough
+    goal: Build and, or and not from a single kind of gate.
+    teaches: [nand-universality]
+  - id: switches-that-add
+    title: Switches that add
+    short: Switches that add
+    goal: Build a sum from gates, one carry at a time, and see what happens when the room runs out.
+    teaches: [adder, overflow]
+  - id: switches-that-remember
+    title: Switches that remember
+    short: Switches that remember
+    goal: Follow how a loop of two gates holds on to a bit.
+    teaches: [memory-cell]
+
+checkpoint:
+  id: logic-from-switches-checkpoint
+  title: A machine that decides
+  short: Checkpoint
+  goal: Read, repair and design small circuits of gates.

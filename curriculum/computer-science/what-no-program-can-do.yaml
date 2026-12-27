@@ -1,0 +1,81 @@
+format: unit/1
+id: what-no-program-can-do
+title: What no program can do
+question: Is there a question that no computer can ever answer?
+summary: A very simple machine that can do whatever any computer can, and a proof that some questions are beyond every program.
+
+animal:
+  model: beaver
+  name: Beaver
+  story: >-
+    Start every Turing machine with five states and three signs on an empty tape. Of those that
+    stop, the busiest beaver leaves the most ones. No program can work out this number for every
+    number of states.
+  source: maheshwari-introduction-theory-computation
+  where: Exercise 5.6 in chapter 5
+
+concepts:
+  - id: turing-machines
+    title: Turing machines
+    summary: A Turing machine reads and writes signs on an endless tape by a short list of rules. No known computer can compute anything more.
+    level: core
+    needs: [finite-automata, algorithms]
+    aliases: [mathematics/turing-machines, turing-machine]
+    sources: [maheshwari-introduction-theory-computation, aspnes-computational-complexity]
+  - id: church-turing-thesis
+    title: The Church-Turing thesis
+    summary: Many quite different definitions of computing turned out to be equally strong. So people believe that a Turing machine can follow every algorithm.
+    level: core
+    needs: [turing-machines]
+    related: [lambda-calculus]
+    sources: [maheshwari-introduction-theory-computation]
+  - id: universal-machine
+    title: One machine for all programs
+    summary: A single Turing machine can read the description of any other and imitate it. A program is then just another kind of data.
+    level: core
+    needs: [turing-machines]
+    related: [interpreters]
+    sources: [aspnes-computational-complexity, maheshwari-introduction-theory-computation]
+  - id: halting-problem
+    title: The halting problem
+    summary: "No program can tell, for every program and every input, whether it will ever stop. To assume that there is one leads to a contradiction."
+    level: core
+    needs: [universal-machine, mathematics/proof-by-contradiction]
+    aliases: [mathematics/halting-problem, busy-beaver]
+    sources: [maheshwari-introduction-theory-computation, lehman-mathematics-computer-science]
+  - id: undecidable-problems
+    title: More questions without a program
+    summary: If an answer to one question would also answer the halting problem, then that question has no program either.
+    level: core
+    needs: [halting-problem]
+    related: [mathematics/incompleteness-theorems]
+    aliases: [undecidability, rices-theorem]
+    sources: [maheshwari-introduction-theory-computation]
+
+lessons:
+  - id: a-tape-and-a-few-rules
+    title: A tape and a few rules
+    short: A tape and a few rules
+    goal: Run a very simple machine that can do what any computer can.
+    teaches: [turing-machines, church-turing-thesis]
+  - id: a-machine-that-plays-others
+    title: A machine that plays others
+    short: A machine that plays others
+    goal: See why one machine is enough for all programs.
+    teaches: [universal-machine]
+  - id: will-it-ever-stop
+    title: Will it ever stop?
+    short: Will it ever stop?
+    goal: Follow the proof that one question is beyond every computer.
+    teaches: [halting-problem]
+  - id: passing-on-the-impossible
+    title: Passing on the impossible
+    short: Passing on the impossible
+    goal: Use one impossible question to recognise others.
+    teaches: [undecidable-problems]
+
+checkpoint:
+  id: what-no-program-can-do-checkpoint
+  title: Can it be done?
+  short: Checkpoint
+  goal: Sort questions into those with a program and those without.

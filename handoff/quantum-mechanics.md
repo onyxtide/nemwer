@@ -92,7 +92,8 @@ Fixed the single `fix` unit (`symmetry`) from `reader-qm-3` (`ce454d9`) while ke
 
 ## Weak points to look at first
 
-- **Seven ideas have no source that a CC BY-SA lesson may adapt:** `stimulated-emission`, `generalised-uncertainty`, `ehrenfest-theorem`, `wkb-approximation`, `zeeman-effect`, `time-dependent-perturbation-theory` and `classical-limit`. They rest on Fitzpatrick and Likharev, both CC BY-NC-SA. A lesson that adapts them has to be CC BY-NC-SA, or needs another source.
+- **Eight ideas have no source that a CC BY-SA lesson may adapt:** `stimulated-emission`, `generalised-uncertainty`, `ehrenfest-theorem`, `wkb-approximation`, `zeeman-effect`, `time-dependent-perturbation-theory`, `classical-limit` and `degeneracy-pressure`. They rest on Fitzpatrick and Likharev, both CC BY-NC-SA. A lesson that adapts them has to be CC BY-NC-SA, or needs another source.
+- **`lamb-shift`** has no source since 27 December 2026. [Where to look first](sources.md#ideas-without-a-source).
 - **`bcs-bec-crossover`** rests on short passages of one tutorial (Wolswijk). A better review exists (Sá de Melo, https://doi.org/10.1146/annurev-conmatphys-032922-115341, CC BY by the publisher's deposit), but its page couldn't be opened.
 - **`landau-levels`** has Likharev (NonCommercial), and Lahtinen only mentions them. An open textbook passage is missing.
 - **`time-reversal`** follows Bradlyn, who shows the pairs of states for electrons in crystals only.
