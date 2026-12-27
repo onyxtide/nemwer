@@ -256,8 +256,8 @@ steps:
       Phages can't infect human cells, so you can't catch one.[@phages]
     exercise:
       type: predict
-      ask: How does each number stand at the end of the day, compared with the start?
-      change: Bacteria are turning warm milk into yoghurt. Now a few phages that fit these bacteria get into the milk.
+      ask: How does each number stand after many rounds, compared with the start?
+      change: Bacteria are turning warm milk into yoghurt. Now a few phages that fit these bacteria get into the milk, and round after round goes by.
       items:
         - text: Phages in the milk
           goes: up
@@ -272,8 +272,8 @@ steps:
         - text: Human cells that these phages have infected
           goes: same
           say: >-
-            Viruses in food sound worrying. But phages can't infect human cells. So this number is zero in the morning,
-            and it is still zero at the end of the day.[@phages]
+            Viruses in food sound worrying. But phages can't infect human cells. So this number is zero at the start, and it
+            stays at zero.[@phages]
       hints:
         - One infected bacterium can give a hundred phages. And then?
         - A virus needs a cell that fits. Whose cells fit here?
@@ -381,17 +381,17 @@ steps:
       Now it is your turn.
     exercise:
       type: explore
-      ask: Suppose that this net grows outward by about 15 centimetres a year, on all sides. How old is it when it covers 15 hectares?
+      ask: Suppose that this net grows outward by 15 centimetres a year, on all sides. How old is it when it covers about 15 hectares?
       controls:
         - id: t
           label: Age
           unit: years
           from: 100
           to: 2000
-          step: 100
+          step: 50
           start: 100
       values:
-        r: 0.1457*t
+        r: 0.15*t
         area: pi*r^2/10000
       graph:
         alt: >-
@@ -400,18 +400,17 @@ steps:
         x: {label: Age in years, from: 0, to: 2200}
         y: {label: Area in hectares, from: 0, to: 35}
         curves:
-          - {label: Area of the net, y: pi*(0.1457*x)^2/10000, colour: leaf}
+          - {label: Area of the net, y: pi*(0.15*x)^2/10000, colour: leaf}
         points:
           - {x: t, y: area}
       readouts:
         - {label: From the middle to the edge, value: r, unit: m}
         - {label: Area, value: area, unit: ha}
       goal: abs(area - 15) < 0.5
-      solution: {t: 1500}
+      solution: {t: 1450}
       right: >-
-        About 1,500 years, as in the estimate.[@giant-fungus] It is no second proof, because our 15 centimetres
-        come from its numbers. And such an age can change. Whoever finds more of the net has to work it out
-        again.
+        About 1,450 years. The estimate was 1,500,[@giant-fungus] and we only rounded the speed. It is no second proof,
+        because our speed comes from the same numbers. Whoever finds more of the net has to work it out again.
       wrong:
         - when: t < 500
           say: >-
@@ -421,13 +420,13 @@ steps:
           say: >-
             You might think that half the time makes half the area. But the net grows in all directions. With twice the
             radius it covers four times as much.
-        - when: t < 1500
+        - when: t < 1450
           say: >-
             You're getting closer. By now the net gains more than a hectare in a hundred years. Watch the area, and go on until it
-            reads 15.
-        - when: t > 1500
+            reads about 15.
+        - when: t > 1450
           say: >-
-            Now it has gone too far. At this age the net would cover more than 15 hectares. Go back a little.
+            Now it has gone too far. At this age the net would cover nearly 16 hectares or more. Go back a little.
       hints:
         - The curve is flat at first and gets steeper later.
         - Watch the area, not the distance to the edge.
@@ -717,9 +716,9 @@ evidence:
     says: >-
       A single Armillaria bulbosa in northern Michigan had spread over 15 hectares of forest floor. Samples from many places
       all belonged to one clone. Assuming its normal rate of growth, that must have taken 1,500 years. The speed of 15
-      centimetres a year in the exercise is worked out from these two numbers, for a round net. A later study of the same
-      fungus, which this lesson doesn't use, reports a larger area and a greater age. That is why the lesson adds that such
-      an age can change.
+      centimetres a year in the exercise is worked out from these two numbers, for a round net, and rounded. A later study of the same
+      fungus, which this lesson doesn't use, reports a larger area and a greater age. That is why the lesson adds that
+      somebody who finds more of the net has to work out the age again.
     quote: Assuming the normal rate of vegetative growth for this species, it must have taken 1500 years to spread to that size
   - id: no-nucleus
     source: kimball-biology
