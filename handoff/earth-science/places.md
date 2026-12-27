@@ -128,7 +128,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `flood` | `earle-physical-geology` | Earle [13.5 Flooding](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/13:_Streams_and_Floods/13.05:_Flooding>) |
 | `river-delta` | `earle-physical-geology` | Earle [13.4 Stream Types](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/13:_Streams_and_Floods/13.04:_Stream_Types>) |
 |  | `nienhuis-river-deltas-sea-level` | Abstract only |
-| `lakes` | `beames-understanding-differences-between-lakes` | Article |
+| `lakes` | `beames-lakes-and-reservoirs` | Article |
 |  | `earle-physical-geology` | Earle [16.3 Glacial Erosion](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/16:_Glaciation/16.03:_Glacial_Erosion>) |
 |  | `ritter-physical-environment` | Ritter [16.1 Features of Volcanoes](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/16:_Volcanic_Processes_and_Landforms/16.01:_Features_of_Volcanoes>) |
 
@@ -192,6 +192,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `ritter-physical-environment` | Ritter [6.3 Controls over wind direction and speed](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/06:_Atmospheric_and_Ocean_Circulation/6.03:_Controls_over_wind_direction_and_speed>) |
 | `sea-breeze` | `noaa-jetstream` | JetStream [sea breeze](<https://www.noaa.gov/jetstream/ocean/sea-breeze>) |
 |  | `ritter-physical-environment` | Ritter [6.5 Local Scale Wind](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/06:_Atmospheric_and_Ocean_Circulation/6.05:_Local_Scale_Wind>) |
+| `valley-wind` | `ritter-physical-environment` | Ritter [6.5 Local Scale Wind](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/06:_Atmospheric_and_Ocean_Circulation/6.05:_Local_Scale_Wind>) |
 | `winds-that-bend` | `noaa-jetstream` | JetStream [origin of wind](<https://www.noaa.gov/jetstream/synoptic/origin-of-wind>) |
 |  | `ritter-physical-environment` | Ritter [6.3 Controls over wind direction and speed](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/06:_Atmospheric_and_Ocean_Circulation/6.03:_Controls_over_wind_direction_and_speed>) |
 | `wind-belts` | `noaa-jetstream` | JetStream [global atmospheric circulations](<https://www.noaa.gov/jetstream/global/global-atmospheric-circulations>) |
@@ -244,14 +245,17 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `sea-and-inland-climate` | `ritter-physical-environment` | Ritter [5.2 Controls over Air Temperature](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/05:_Air_Temperature/5.02:_Controls_over_Air_Temperature>) |
 | `mountain-climate` | `ritter-physical-environment` | Ritter [7.2.4 Condensation](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/07:_Atmospheric_Moisture/7.02:_Phases_of_Water/7.2.04:_Condensation>), [9.5.2 Midlatitude Desert Climate](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/09:_Climate_Systems/9.05:_Midlatitude_and_Subtropical_Climates/9.5.02:_Midlatitude_Desert_Climate>) |
 | `monsoon` | `ritter-physical-environment` | Ritter [6.6 Regional Scale Winds - The Monsoon](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/06:_Atmospheric_and_Ocean_Circulation/6.06:_Regional_Scale_Winds_-_The_Monsoon>) |
-| `urban-heat-island` | `kullberg-urban-heat-islands-what` | Article |
+| `urban-heat-island` | `kullberg-urban-heat-islands` | Article |
 |  | `ritter-physical-environment` | Ritter [9.7 Urban Climate](<https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/09:_Climate_Systems/9.07:_Urban_Climate>) |
 
 ## `reading-the-layers`: Reading the layers
 
 | Idea | Source | Place |
 | --- | --- | --- |
+| `key-to-the-past` | `kious-this-dynamic-earth` | This Dynamic Earth [historical](<https://pubs.usgs.gov/gip/dynamic/historical.html>) |
+|  | `mashele-drilling-into-ancient-rock` | Article |
 | `order-of-layers` | `earle-physical-geology` | Earle [8.2 Relative Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.02:_Relative_Dating_Methods>) |
+| `what-cuts-came-later` | `earle-physical-geology` | Earle [8.2 Relative Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.02:_Relative_Dating_Methods>) |
 | `gap-in-the-record` | `earle-physical-geology` | Earle [8.2 Relative Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.02:_Relative_Dating_Methods>) |
 | `index-fossils` | `earle-physical-geology` | Earle [8.3 Dating Rocks Using Fossils](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.03:_Dating_Rocks_Using_Fossils>) |
 | `dating-rocks` | `earle-physical-geology` | Earle [8.4 Isotopic Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.04:_Isotopic_Dating_Methods>) |
@@ -568,6 +572,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `reflection-seismology` | `oldenburg-geophysics-practicing-geoscientists` | GPG [basic principles](<https://gpg.geosci.xyz/content/seismic/basic_principles.html>) |
 | `gravity-anomaly` | `oldenburg-geophysics-practicing-geoscientists` | GPG [physical properties density](<https://gpg.geosci.xyz/content/physical_properties/physical_properties_density.html>) |
 | `geoid` | `nasa-earth-observatory` | NASA Earth Observatory [GRACE fact sheet](<https://earthobservatory.nasa.gov/features/GRACE/page3.php>), [seafloor features are revealed by the gravity field 87189](<https://science.nasa.gov/earth/earth-observatory/seafloor-features-are-revealed-by-the-gravity-field-87189/>) |
+| `magnetic-survey` | `oldenburg-geophysics-practicing-geoscientists` | GPG [index](<https://gpg.geosci.xyz/content/magnetics/index.html>) |
 | `resistivity-survey` | `oldenburg-geophysics-practicing-geoscientists` | GPG [DC surveys](<https://gpg.geosci.xyz/content/DC_resistivity/DC_surveys.html>) |
 | `ground-penetrating-radar` | `oldenburg-geophysics-practicing-geoscientists` | GPG [GPR fundamental principles](<https://gpg.geosci.xyz/content/GPR/GPR_fundamental_principles.html>) |
 | `seismic-tomography` | `earle-physical-geology` | Earle [9.1 Understanding Earth Through Seismology](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.01:_Understanding_Earth_Through_Seismology>) |
@@ -586,8 +591,6 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `earle-physical-geology` | Earle [9.1 Understanding Earth Through Seismology](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.01:_Understanding_Earth_Through_Seismology>) |
 | `water-in-the-mantle` | `ohtani-role-water-dynamics-slabs` | Abstract only |
 |  | `karato-deep-mantle-melting-global` | Abstract only |
-| `old-heart-of-a-continent` | `earle-physical-geology` | Earle [21.1 Geological History of Canada](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/21:_Geological_History_of_Western_Canada/21.01:_Geological_History_of_Canada>), [21.4 Western Canada during the Mesozoic](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/21:_Geological_History_of_Western_Canada/21.04:_Western_Canada_during_the_Mesozoic>), [7.4 Regional Metamorphism](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/07:_Metamorphism_and_Metamorphic_Rocks/7.04:_Regional_Metamorphism>) |
-| `remade-continents` | `long-evolution-modification-deformation-continental` | Abstract only |
 
 ## `earths-dynamo`: The Earth's dynamo
 
@@ -627,10 +630,26 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | --- | --- | --- |
 | `zircon-clock` | `earle-physical-geology` | Earle [8.4 Isotopic Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.04:_Isotopic_Dating_Methods>) |
 | `resetting-the-clock` | `earle-physical-geology` | Earle [8.4 Isotopic Dating Methods](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/08:_Measuring_Geological_Time/8.04:_Isotopic_Dating_Methods>) |
+| `mineral-thermometer` | `perkins-mineralogy` | Perkins [6.4.7 Pyroxenes](<https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/06:_Igneous_Rocks_and_Silicate_Minerals/6.04:_Silicate_Minerals/6.4.07:_Pyroxenes>) |
 | `cosmic-ray-dating` | `belko-giant-ice-blankets-journey` | Article |
 | `oxygen-thermometer` | `nasa-earth-observatory` | NASA Earth Observatory [paleoclimatology climate close up](<https://science.nasa.gov/earth/earth-observatory/paleoclimatology-climate-close-up/>) |
 | `clumped-isotopes` | `huntington-frontiers-carbonate-clumped-isotope` | Abstract only |
 | `isotopes-in-the-air` | `carlstad-isotope-effects-atmosphere` | Abstract only |
+
+## `deep-in-the-mountains`: Deep in the mountains
+
+| Idea | Source | Place |
+| --- | --- | --- |
+| `thrust-sheets` | `earle-physical-geology` | Earle [12.3 Fracturing and Faulting](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/12:_Geological_Structures/12.03:_Fracturing_and_Faulting>) |
+|  | `nasa-earth-observatory` | NASA Earth Observatory [glarus overthrust switzerland](<https://earthobservatory.nasa.gov/images/35563/glarus-overthrust-switzerland>) |
+| `flowing-salt` | `fernandez-salt-rock-that-flows` | Article |
+|  | `rygel-sedimentary-geology` | Rygel [7.1 Evaporites](<https://geo.libretexts.org/Courses/SUNY_Potsdam/Sedimentary_Geology:_Rocks_Environments_and_Stratigraphy/07:_Chemical_Biochemical_and_Other_Sedimentary_Rocks/7.01:_Evaporites>) |
+|  | `nasa-earth-observatory` | NASA Earth Observatory [sir bani yas island united arab emirates](<https://earthobservatory.nasa.gov/images/43135/sir-bani-yas-island-united-arab-emirates>) |
+| `shear-zone` | `warren-ductile-deformation-lithospheric` | Abstract only |
+|  | `nasa-earth-observatory` | NASA Earth Observatory [moon like madagascar](<https://science.nasa.gov/earth/earth-observatory/moon-like-madagascar/>) |
+| `deep-rock-comes-up` | `earle-physical-geology` | Earle [7.4 Regional Metamorphism](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/07:_Metamorphism_and_Metamorphic_Rocks/7.04:_Regional_Metamorphism>), [9.4 Isostasy](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/09:_Earths_Interior/9.04:_Isostasy>) |
+| `old-heart-of-a-continent` | `earle-physical-geology` | Earle [21.1 Geological History of Canada](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/21:_Geological_History_of_Western_Canada/21.01:_Geological_History_of_Canada>), [21.4 Western Canada during the Mesozoic](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/21:_Geological_History_of_Western_Canada/21.04:_Western_Canada_during_the_Mesozoic>), [7.4 Regional Metamorphism](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/07:_Metamorphism_and_Metamorphic_Rocks/7.04:_Regional_Metamorphism>) |
+| `remade-continents` | `long-evolution-modification-deformation-continental` | Abstract only |
 
 ## `anatomy-of-an-eruption`: Anatomy of an eruption
 
@@ -675,6 +694,24 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `ocean-eddies` | `webb-introduction-oceanography` | Webb [9.2 The Gulf Stream](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/09:_Ocean_Circulation/9.02:_The_Gulf_Stream>) |
 | `submesoscale-eddies` | `taylor-submesoscale-dynamics-upper-ocean` | Abstract only |
 
+## `the-restless-tropics`: The restless tropics
+
+| Idea | Source | Place |
+| --- | --- | --- |
+| `wandering-rain-belt` | `noaa-jetstream` | JetStream [convergence zone](<https://www.noaa.gov/jetstream/tropical/convergence-zone>) |
+| `walker-circulation` | `stewart-introduction-physical-oceanography` | Stewart [14.1 Equatorial Processes](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14:_Equatorial_Processes/14.1:_Equatorial_Processes>) |
+|  | `webb-introduction-oceanography` | Webb [9.6 El Nino and La Nina](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/09:_Ocean_Circulation/9.06:_El_Nino_and_La_Nina>) |
+|  | `sperschneider-el-nino` | Article |
+| `wind-sea-feedback` | `stewart-introduction-physical-oceanography` | Stewart [14.2 El Nino](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14:_Equatorial_Processes/14.2:_El_Nino>) |
+| `madden-julian-oscillation` | `nasa-earth-observatory` | NASA Earth Observatory [la nina rainfall patterns](<https://earthobservatory.nasa.gov/images/8420/la-nina-rainfall-patterns>) |
+|  | `stewart-introduction-physical-oceanography` | Stewart [14.2 El Nino](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14:_Equatorial_Processes/14.2:_El_Nino>) |
+| `equatorial-waves` | `nasa-earth-observatory` | NASA Earth Observatory [warm pacific water wave heads east but no el nino yet 4724](<https://science.nasa.gov/earth/earth-observatory/warm-pacific-water-wave-heads-east-but-no-el-nino-yet-4724/>) |
+|  | `stewart-introduction-physical-oceanography` | Stewart [14.2 El Nino](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14:_Equatorial_Processes/14.2:_El_Nino>) |
+| `how-el-nino-ends` | `stewart-introduction-physical-oceanography` | Stewart [14.2 El Nino](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14:_Equatorial_Processes/14.2:_El_Nino>) |
+| `far-from-the-pacific` | `stewart-introduction-physical-oceanography` | Stewart [14.3 El Nino Teleconnections](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14:_Equatorial_Processes/14.3:_El_Nino_Teleconnections>) |
+|  | `noaa-jetstream` | JetStream [enso impacts](<https://www.noaa.gov/jetstream/enso_impacts>) |
+| `foreseeing-el-nino` | `stewart-introduction-physical-oceanography` | Stewart [14.5 Forecasting El Nino](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14:_Equatorial_Processes/14.5:_Forecasting_El_Nino>), [14.6 Important Concepts](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/14:_Equatorial_Processes/14.6:_Important_Concepts>) |
+
 ## `inside-the-storm`: Inside the storm
 
 | Idea | Source | Place |
@@ -683,6 +720,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `wahl-cloud-ice` | Article |
 | `falling-snow` | `guala-snow-settling-atmospheric-turbulence` | Abstract only |
 | `lights-above-the-storm` | `neubert-optical-observations-thunderstorms-international` | Article |
+| `squall-line` | `nugent-atmospheric-processes` | Nugent [13.2 Thunderstorms](<https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/13:_Thunderstorm_Fundamentals/13.02:_Thunderstorms>) |
 | `supercell` | `nugent-atmospheric-processes` | Nugent [13.2 Thunderstorms](<https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena/13:_Thunderstorm_Fundamentals/13.02:_Thunderstorms>) |
 |  | `noaa-jetstream` | JetStream [tstrmtypes](<https://www.noaa.gov/jetstream/tstrmtypes>) |
 | `tornado-formation` | `rotunno-developments-tornado-theory` | Abstract only |
@@ -743,6 +781,8 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `marine-transgression` | `hein-marine-transgression-modern-times` | Abstract only |
 | `coastal-groundwater` | `habel-hidden-threat-influence-sea` | Abstract only |
 | `living-coasts` | `temmerman-marshes-mangroves-storm-buffers` | Abstract only |
+| `coral-atoll` | `nasa-earth-observatory` | NASA Earth Observatory [funafuti atoll tuvalu 153047](<https://science.nasa.gov/earth/earth-observatory/funafuti-atoll-tuvalu-153047/>) |
+|  | `webb-introduction-oceanography` | Webb [4.10 Coral Reefs](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/04:_Plate_Tectonics_and_Marine_Geology/4.10:_Coral_Reefs>) |
 | `reef-islands` | `kench-effects-environmental-climatic-changes` | Abstract only |
 
 ## `the-slow-carbon-cycle`: The slow carbon cycle
@@ -753,14 +793,14 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `guimond-water-versus-land-temperate` | Article |
 | `mountains-and-climate` | `earle-physical-geology` | Earle [5.6 Weathering and Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/05:_Weathering_and_Soil/5.06:_Weathering_and_Climate_Change>) |
 | `carbonate-burial` | `wood-global-quaternary-carbonate-burial` | Abstract only |
-|  | `earle-physical-geology` | Earle [18.3 Sea-Floor Sediments](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/18:_Geology_of_the_Oceans/18.03:_Sea-Floor_Sediments>) |
+|  | `earle-physical-geology` | Earle [6.2 Chemical Sedimentary Rocks](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/06:_Sediments_and_Sedimentary_Rocks/6.02:_Chemical_Sedimentary_Rocks>) |
 | `ocean-carbon-pump` | `devries-ocean-carbon-cycle` | Abstract only |
-|  | `siegel-ocean-biological-pump` | Abstract only |
+| `living-carbon-pump` | `siegel-ocean-biological-pump` | Abstract only |
+|  | `devries-ocean-carbon-cycle` | Abstract only |
 | `buried-carbon-and-oxygen` | `mills-atmospheric-oxygen-phanerozoic` | Abstract only |
 | `snowball-earth` | `earle-physical-geology` | Earle [16.1 Glacial Periods in Earths History](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/16:_Glaciation/16.01:_Glacial_Periods_in_Earths_History>) |
 |  | `rose-climate-laboratory` | Climate Laboratory [albedo snowball](<https://brian-rose.github.io/ClimateLaboratoryBook/courseware/albedo-snowball>) |
 | `reverse-weathering` | `baldermann-exploring-reverse-silicate-weathering` | Abstract only |
-| `hothouse-climates` | `zhu-modeling-past-hothouse-climates` | Abstract only |
 
 ## `where-water-has-been`: Where water has been
 
@@ -817,26 +857,46 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 | `first-air-and-sea` | `webb-introduction-oceanography` | Webb [3.1 Origin of Earth and the Solar System](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/03:_The_Origin_and_Structure_of_Earth/3.01:_Origin_of_Earth_and_the_Solar_System>) |
 |  | `earle-physical-geology` | Earle [22.4 Earths First 2 Billion Years](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/22:_The_Origin_of_Earth_and_the_Solar_System/22.04:_Earths_First_2_Billion_Years>) |
 | `first-land` | `chowdhury-subaerial-emergence-continents-archean` | Abstract only |
+| `elements-that-dont-fit` | `perkins-mineralogy` | Perkins [6.7.1 Silicic Igneous Rocks (20  Quartz)](<https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/06:_Igneous_Rocks_and_Silicate_Minerals/6.07:_Common_Types_of_Igneous_Rock/6.7.01:_Silicic_Igneous_Rocks_(20__Quartz)>), [2.6 Common Minerals](<https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/02:_Mineral_Chemistry/2.06:_Common_Minerals>) |
+|  | `vervoort-isotope-evolution-depleted-mantle` | Abstract only |
+| `inherited-isotopes` | `vervoort-isotope-evolution-depleted-mantle` | Abstract only |
 | `depleted-mantle` | `vervoort-isotope-evolution-depleted-mantle` | Abstract only |
 | `when-plates-began` | `tarduno-earths-magnetic-field-its` | Article |
 |  | `aulbach-petrogenesis-geodynamic-significance-xenolithic` | Abstract only |
 |  | `chowdhury-subaerial-emergence-continents-archean` | Abstract only |
 | `field-and-life` | `tarduno-earths-magnetic-field-its` | Article |
 
+## `from-hothouse-to-ice`: From hothouse to ice
+
+| Idea | Source | Place |
+| --- | --- | --- |
+| `carbon-in-old-limestone` | `hodgskiss-deconstructing-lomagundi-jatuli-carbon` | Abstract only |
+|  | `earle-physical-geology` | Earle [19.1 What Makes the Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/19:_Climate_Change/19.01:_What_Makes_the_Climate_Change>) |
+| `burst-of-carbon` | `earle-physical-geology` | Earle [19.1 What Makes the Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/19:_Climate_Change/19.01:_What_Makes_the_Climate_Change>), [16.1 Glacial Periods in Earths History](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/16:_Glaciation/16.01:_Glacial_Periods_in_Earths_History>) |
+|  | `hillman-fiery-icegas-hydrates` | Article |
+| `hothouse-climates` | `zhu-modeling-past-hothouse-climates` | Abstract only |
+|  | `armstrong-understanding-climate-ancient-earth` | Article |
+| `ice-comes-to-antarctica` | `duncan-ancient-antarcticaa-journey-forests` | Article |
+|  | `earle-physical-geology` | Earle [16.1 Glacial Periods in Earths History](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/16:_Glaciation/16.01:_Glacial_Periods_in_Earths_History>), [19.1 What Makes the Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/19:_Climate_Change/19.01:_What_Makes_the_Climate_Change>) |
+| `ocean-gateways` | `gallagher-cenozoic-history-indonesian-gateway` | Abstract only |
+| `northern-ice-sheets` | `earle-physical-geology` | Earle [1.5 Fundamentals of Plate Tectonics](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/01:_Introduction_to_Geology/1.05:_Fundamentals_of_Plate_Tectonics>), [16.1 Glacial Periods in Earths History](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/16:_Glaciation/16.01:_Glacial_Periods_in_Earths_History>) |
+|  | `herbert-mid-pleistocene-climate-transition` | Abstract only |
+| `mid-pleistocene-transition` | `herbert-mid-pleistocene-climate-transition` | Abstract only |
+
 ## `when-climate-lurched`: When the climate lurched
 
 | Idea | Source | Place |
 | --- | --- | --- |
 | `ordovician-cooling` | `bergmann-causes-consequences-ordovician-cooling` | Abstract only |
+|  | `johnson-introduction-geology` | Johnson [8.6 Paleozoic](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/08:_Earth_History/8.06:_Paleozoic>) |
 | `siberian-traps` | `burgess-anatomy-lethality-siberian-traps` | Abstract only |
-| `ice-comes-to-antarctica` | `earle-physical-geology` | Earle [16.1 Glacial Periods in Earths History](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/16:_Glaciation/16.01:_Glacial_Periods_in_Earths_History>), [19.1 What Makes the Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/19:_Climate_Change/19.01:_What_Makes_the_Climate_Change>) |
-| `ocean-gateways` | `gallagher-cenozoic-history-indonesian-gateway` | Abstract only |
+|  | `earle-physical-geology` | Earle [5.6 Weathering and Climate Change](<https://geo.libretexts.org/Bookshelves/Geology/Physical_Geology_(Earle)/05:_Weathering_and_Soil/5.06:_Weathering_and_Climate_Change>) |
+|  | `johnson-introduction-geology` | Johnson [8.6 Paleozoic](<https://geo.libretexts.org/Bookshelves/Geology/Book:_An_Introduction_to_Geology_(Johnson_Affolter_Inkenbrandt_and_Mosher)/08:_Earth_History/8.06:_Paleozoic>) |
 | `messinian-crisis` | `roveri-desiccation-catastrophic-refilling-mediterranean` | Abstract only |
 |  | `webb-introduction-oceanography` | Webb [12.4 Hydrogenous Sediments](<https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/12:_Ocean_Sediments/12.04:_Hydrogenous_Sediments>) |
-| `mid-pleistocene-transition` | `herbert-mid-pleistocene-climate-transition` | Abstract only |
 | `climate-tipping-points` | `palazzo-corner-tipping-points` | Article |
 |  | `palazzo-corner-tipping-points` | Article |
-|  | `lenton-remotely-sensing-potential-climate` | Article |
+|  | `lenton-remotely-sensing-tipping-points` | Article |
 | `amoc-collapse` | `dijkstra-amoc-collapse-probability` | Abstract only |
 
 ## `extremes-in-a-warmer-world`: Extremes in a warmer world
@@ -849,7 +909,7 @@ For whoever writes a lesson. When the map was made, a program looked for the pag
 |  | `beaudin-how-marine-heatwaves-impact` | Article |
 | `heavier-downpours` | `allan-water-cycle-climate-change` | Abstract only |
 | `storms-in-the-mud` | `donnelly-reconstructing-tropical-cyclone-activity` | Abstract only |
-| `abrupt-permafrost-thaw` | `webb-review-abrupt-permafrost-thaw` | Article |
+| `abrupt-permafrost-thaw` | `webb-abrupt-permafrost-thaw` | Article |
 
 ## `life-and-rock`: Life and rock
 
