@@ -1,0 +1,553 @@
+format: lesson/1
+id: draw-the-border
+title: Draw the border
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Separate two groups with a border, and name something new by the side on which it lands
+  - Describe how a machine finds such a border
+  - Tell when one straight border isn't enough, and what can help then
+  - Say which mistakes change when a border is moved
+
+terms:
+  - id: classification
+    term: classification
+    means: Putting something into one of several groups that were fixed in advance.
+  - id: border
+    term: border
+    means: The line between two groups on the map of a machine. Experts call it a decision boundary.
+
+steps:
+  - id: rope-on-the-ice
+    title: A rope on the ice
+    text: >-
+      The tortoise has a new map. Further right means a longer bill, and further up means a higher bill. Five Adélies (A) and
+      five gentoos (G) stand on it. We have made them up.
+
+      You have one straight rope, and you can move both of its ends.
+    uncited: Sets up the puzzle with invented birds
+    exercise:
+      type: explore
+      ask: Lay the rope so that all the Adélies are above it, and all the gentoos below.
+      controls:
+        - {id: a, label: Left end of the rope, unit: mm, from: 12, to: 22, step: 0.5, start: 17}
+        - {id: b, label: Right end of the rope, unit: mm, from: 12, to: 22, step: 0.5, start: 17}
+      values:
+        r: (b - a)/20
+        below: >-
+          min(max(1000*(a + r*1.5 - 16.3), 0), 1) + min(max(1000*(a + r*3.2 - 18.7), 0), 1) + min(max(1000*(a + r*5.1 - 17.6), 0), 1)
+          + min(max(1000*(a + r*6.3 - 19.6), 0), 1) + min(max(1000*(a + r*9.6 - 18.8), 0), 1)
+        above: >-
+          min(max(1000*(14.3 - a - r*7.4), 0), 1) + min(max(1000*(15.2 - a - r*10.5), 0), 1) + min(max(1000*(14.4 - a - r*12.6), 0), 1)
+          + min(max(1000*(16.3 - a - r*14.4), 0), 1) + min(max(1000*(17.6 - a - r*17.8), 0), 1)
+        wrong: below + above
+        both: below*above
+      graph:
+        alt: >-
+          A map with ten birds. The Adélies stand at the upper left and the gentoos at the lower right. The lowest Adélie
+          stands lower than the highest gentoo. A straight rope runs across the map.
+        x: {label: Length of the bill in mm, from: 35, to: 55}
+        y: {label: Height of the bill in mm, from: 12, to: 22}
+        curves:
+          - {label: Rope, y: a + r*(x - 35), colour: gold}
+        points:
+          - {x: 36.5, y: 16.3, label: A}
+          - {x: 38.2, y: 18.7, label: A}
+          - {x: 40.1, y: 17.6, label: A}
+          - {x: 41.3, y: 19.6, label: A}
+          - {x: 44.6, y: 18.8, label: A}
+          - {x: 42.4, y: 14.3, label: G}
+          - {x: 45.5, y: 15.2, label: G}
+          - {x: 47.6, y: 14.4, label: G}
+          - {x: 49.4, y: 16.3, label: G}
+          - {x: 52.8, y: 17.6, label: G}
+      readouts:
+        - {label: Adélies below the rope, value: below}
+        - {label: Gentoos above the rope, value: above}
+      goal: wrong < 0.5
+      solution: {a: 14, b: 20}
+      right: >-
+        Not one bird is on the wrong side. Many other ropes would do it too. All of them climb to the right, because a flat
+        one always leaves somebody on the wrong side.
+      wrong:
+        - when: both > 0
+          say: >-
+            There are birds on the wrong side at both ends, so lifting or lowering the whole rope won't help. What if you tilted
+            it, or tilted it the other way?
+        - when: below > 0
+          say: >-
+            The gentoos are fine. But at least one Adélie has ended up below the rope. At which end is it standing? Give it
+            more room there.
+        - when: above > 0
+          say: >-
+            The Adélies are fine. But at least one gentoo sticks out above the rope. Lift the end that is closer to it.
+      hints:
+        - Lay the rope flat first, and see who is on the wrong side. Then lift one end.
+        - The lowest Adélie stands at the far left, and the highest gentoo at the far right.
+
+  - id: which-side
+    title: On which side do you live?
+    text: >-
+      You have just done what many machines do. They take the named examples and divide the map into areas. A new bird gets the
+      name of the area where it lands.[@areas] This is called [classification](#classification), and your rope is a
+      [border](#border).
+    visual:
+      type: image
+      file: figures/two-pizzerias.svg
+      alt: >-
+        A small town, seen from above. A dashed line runs across it, with one pizzeria on each side. A house with a question
+        mark stands to the right of the line.
+      caption: Two pizzerias have shared out the town between them.
+    analogy:
+      picture: Two pizzerias share out a town
+      stands_for:
+        - {here: the plan of the town, means: the map of all possible birds}
+        - {here: the line between the two, means: the border}
+        - {here: your house, means: a new bird}
+        - {here: the pizzeria that comes to you, means: the name that the bird gets}
+      stops_working: >-
+        The pizzerias can agree on any line they like, and then it holds. The border of a machine is a guess, made from
+        examples. A bird on one side may still belong to the other species.
+    exercise:
+      type: choice
+      ask: The rope lies where it should. What does the tortoise need now to name a new bird?
+      options:
+        - text: Only the rope and the size of the new bill
+          correct: true
+          say: >-
+            Yes. The list of examples can go into the bin now. That is an advantage over asking the neighbours, because looking
+            at a border is much quicker.[@border-is-enough]
+        - text: The whole list of named birds
+          say: >-
+            That is how it was when neighbours voted. But ask yourself what you would do with the list now. Would any bird in
+            it change on which side the new one stands?
+        - text: The bird that is nearest to the new one
+          say: >-
+            Good thinking for the last lesson. Imagine a new bird that stands just above the rope, with a gentoo right below
+            it. Which of the two decides here, the bird or the rope?
+        - text: Somebody who already knows its name
+          say: >-
+            You need such a person at the beginning, for the examples. If one had to come for every new bird, what would the
+            tortoise be good for?
+      hints:
+        - How do you find out which of the two pizzerias comes to your house?
+
+  - id: three-ropes
+    title: Three ropes for three species
+    text: >-
+      Now there are chinstraps on the ice as well. Among the real penguins, no single measurement separates them from all the
+      others. Only the length and the height of the bill together do it well.[@needs-both]
+    exercise:
+      type: spot
+      ask: Which rope has all the chinstraps on one side, and all the other birds on the other side?
+      figure:
+        file: figures/three-ropes.svg
+        alt: >-
+          A map of birds. Adélies stand at the upper left, chinstraps at the upper right, and gentoos in the lower middle. One
+          rope runs straight up, one runs flat, and one runs down at a slant from the top to the right edge.
+      places:
+        - part: upright
+          find: The rope that runs straight up
+          say: >-
+            It looks only at the length of the bill. That is enough to keep the Adélies apart. But who is standing on the right
+            side together with the chinstraps?
+        - part: flat
+          find: The rope that runs flat from left to right
+          say: >-
+            It looks only at the height of the bill, and the gentoos are nicely alone below it. Above it, though, there are two
+            species.
+        - part: slanted
+          find: The rope that runs down at a slant
+          correct: true
+          say: >-
+            Yes. It uses both measurements at once. A bird is on the side of the chinstraps when its bill is long and also
+            high.
+      hints:
+        - For each rope, look at both sides. Is one of them home to the chinstraps alone?
+
+  - id: how-it-finds-it
+    title: How a machine finds the border
+    text: >-
+      You could think about the whole map at once, and lay the rope where it fits. A machine goes about it differently. It
+      begins with a guess, and lets the examples correct it.
+    exercise:
+      type: order
+      ask: Put the steps of the machine in order. It hasn't looked at any bird yet.
+      ends: {first: First, last: Last}
+      items:
+        - text: Lay the rope just anywhere
+        - text: Take a few of the named birds
+          say: >-
+            The examples are there to correct something. So there has to be a rope already, however bad it is.
+        - text: Compare the side they stand on with their names
+          say: You can only compare birds that you have picked out. Which ones are we talking about?
+        - text: Shift the rope a little, so that it fits these birds better
+          say: >-
+            Which way should the rope go? Only a comparison can tell you that. Shifting comes after it.
+        - text: Go on with other birds, and stop when nothing gets better
+          say: >-
+            One small shift is hardly ever enough. But before anything can be repeated, it has to be done once.
+      right: >-
+        Guess, look, compare, shift, and again.[@training-loop] Much larger machines learn in these same steps. They only have
+        more to shift than two ends of a rope.
+      hints:
+        - The first step needs no birds at all.
+        - Before you move something, you want to know in which direction.
+
+  - id: one-cut
+    title: Is one cut enough?
+    text: >-
+      With a single feature, the map is only a line of numbers, and the border is one cut in it. Everything below the cut gets
+      one name, and everything above it the other. Sometimes that is all you need.
+    uncited: Explained with everyday examples of our own
+    exercise:
+      type: sort
+      ask: Put all the cases in a row by their number. Can one cut separate yes from no?
+      groups:
+        - name: One cut is enough
+          items:
+            - text: 'By your height: are you tall enough for the big slide?'
+              say: Too small below the line, tall enough above it. Nobody is sent away for being too tall.
+            - text: 'By its weight: does this letter need another stamp?'
+              say: Up to a certain weight it doesn't, and beyond it does. The answer changes only once.
+            - text: 'By the temperature: is the pond frozen over or not?'
+              say: It takes cold to freeze a pond. However much colder it gets, it never thaws again on that side.
+        - name: One cut isn't enough
+          items:
+            - text: 'By the size: does this shoe fit you?'
+              say: >-
+                The small ones pinch, and the large ones fall off. The shoes that fit are in the middle, with a no on both
+                sides.
+            - text: 'By the temperature: is this tea good to drink now?'
+              say: First it is too hot and later it is cold. The good part lies in between, so there are two places to cut.
+            - text: 'By how tight it is: is this guitar string in tune?'
+              say: Too loose is too low, and too tight is too high. Only a narrow piece in the middle is right.
+      hints:
+        - Go through the numbers from small to large. How often does the answer change?
+
+  - id: a-new-feature
+    title: Tea with a trick
+    text: >-
+      When a straight border isn't enough, a new feature that you work out from the old one can help.[@new-feature] You like
+      your tea at 50 to 60 degrees. So the tortoise writes down something else for each cup: how many degrees it is away from
+      55.
+    visual:
+      type: table
+      columns: [Temperature, "Good?", Away from 55]
+      rows:
+        - [40 °C, too cold, "15"]
+        - [52 °C, good, "3"]
+        - [59 °C, good, "4"]
+        - [72 °C, too hot, "17"]
+      caption: Four cups of tea.
+    exercise:
+      type: number
+      ask: Now one cut in the new column is enough. Up to how many degrees away from 55 is the tea good?
+      answer: 5
+      tolerance: 0.01
+      given: {coldest: 50, best: 55}
+      check: best - coldest
+      right: >-
+        Up to 5 degrees away the tea is good, and beyond that it isn't. Too cold and too hot have ended up on the same side.
+      wrong:
+        - answer: 55
+          say: >-
+            That is the best temperature, so it was the middle in the old column. In the new column, a perfect cup has a 0.
+            How far may a good cup be from it?
+        - answer: 10
+          say: >-
+            From 50 to 60 it is 10 degrees, that is right. But you count from the middle now. A cup that is 10 degrees away
+            would have 45 or 65.
+        - answer: 60
+          say: This is where the good part ends in the old column. How many degrees away from 55 is it?
+        - answer: 50
+          say: This is where the good part begins in the old column. How many degrees away from 55 is it?
+        - answer: 4
+          say: >-
+            That belongs to the hottest good cup in the table. But the table shows only four cups. Which is the hottest tea that you
+            would still like?
+        - answer: 0
+          say: With a cut at 0, only a cup at exactly 55 degrees would be good. You are not that strict.
+      otherwise: Take the hottest tea that you still like. How many degrees away from 55 is it?
+      hints:
+        - Work out the new feature for a cup at 50 degrees, and for one at 60.
+
+  - id: burnt-toast
+    title: Burnt toast
+    text: >-
+      Often two groups are mixed, and every border makes some mistakes. Then you can still choose which kind you get more of. A
+      smoke alarm has a border like this. It goes off when there is more smoke than a certain amount.
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: Somebody sets a smoke alarm so that less smoke is enough to make it go off.
+      items:
+        - text: How often it goes off because of toast
+          goes: up
+          say: >-
+            Now even the little smoke from a toaster can be on the wrong side of the border. That is a nuisance on every morning
+            with toast.
+        - text: How often it misses a real fire
+          goes: down
+          say: >-
+            A small fire that used to be below the border is above it now. So one kind of mistake becomes rarer, while the
+            other usually becomes more common.[@trade]
+        - text: How much smoke comes from the toaster
+          goes: same
+          say: >-
+            The toaster knows nothing about the alarm. Only the border has moved. Whether a false alarm is worse than a missed
+            fire is for people to decide, not for the map.
+      hints:
+        - Think of a line of numbers for the smoke, with toast further down and fires further up. Which way does the cut move?
+
+  - id: a-duck
+    title: A duck on the scales
+    text: >-
+      The rope lies between Adélies and gentoos. One morning a duck climbs onto the scales, very pleased with itself. The
+      tortoise measures its bill, as always.
+    exercise:
+      type: choice
+      ask: What will the tortoise say?
+      options:
+        - text: Adélie or gentoo, depending on the side where it lands
+          correct: true
+          say: >-
+            Yes. It has to choose from a fixed list of names.[@fixed-names] There are only two, and every point on the map
+            belongs to one of them.
+        - text: That it doesn't know this kind of bird
+          say: >-
+            It would be wise, and some machines are built to do it. But this one has a rope and two names. Where on the map
+            would it find "I don't know"?
+        - text: That it is a duck
+          say: >-
+            You would know it at once. The tortoise has never heard the word, though. It sees the length and the height of a
+            bill, and it knows two names.
+        - text: Nothing, because the duck has no place on the map
+          say: >-
+            It doesn't belong there, true. But a duck has a bill, and a bill has a length and a height. So where does it land?
+      hints:
+        - Which words can come out of this machine at all?
+        - Does the rope leave any place on the map without a name?
+
+  - id: read-the-map
+    title: Read the map
+    text: >-
+      Here is a finished map. The circles are Adélies and the squares are gentoos. Somebody who knows penguins has named them
+      all.
+    uncited: Leads into a drawing of our own
+    exercise:
+      type: label
+      ask: What is at each of these places?
+      figure:
+        file: figures/read-the-map.svg
+        alt: >-
+          A map with circles at the upper left and squares at the lower right. A straight line runs between them. The part below
+          the line is shaded. One square stands above the line, among the circles.
+      places:
+        - part: feature
+          name: A feature
+          find: The arrow at the lower edge
+          say: >-
+            Along this arrow, the bills get longer. So it stands for something that was measured on each bird.
+        - part: line
+          name: The border
+          find: The line across the middle
+          say: >-
+            No bird stands here. This is what the machine has worked out, and it decides which name a new bird gets.
+        - part: area
+          name: The gentoo area
+          find: The shaded part at the lower right
+          say: >-
+            This is no single bird, but a large piece of the map. Most of the squares are in it. What does that mean for
+            somebody new?
+        - part: stray
+          name: A mistake
+          find: The square among the circles
+          say: >-
+            The expert says one thing about this one, and the side it stands on says another. So what happens when the machine
+            has to name it?
+      extra: [The nearest neighbour]
+      right: >-
+        The machine is wrong about one bird here. A border that bends around it would get it right. In the next lesson, you
+        will see why that isn't always a good idea.
+      hints:
+        - Only one of the places is a single bird.
+
+  - id: two-notebooks
+    title: Two ways, two notebooks
+    text: >-
+      The tortoise has now tried two ways of naming birds. It compares them in its notebook, and it has left some gaps for you.
+    uncited: Brings together what this lesson and the last one have shown
+    exercise:
+      type: fill
+      ask: Complete the notes of the tortoise.
+      text: >-
+        For the neighbours, I had to keep the whole [[list]]. Now I only keep the [[border]]. If one straight line can't
+        separate the groups, I can bend it, or I can work out a new [[feature]]. And if somebody shows me a duck, it still gets
+        one of my [[names]].
+      extra: [neighbours, scales]
+      right: Keep all the examples, or keep only the border. Many ways of learning are close to one of these two.
+      wrong:
+        - tile: border
+          gap: list
+          say: >-
+            With neighbours, there was no line anywhere. What did the tortoise have to go through for every new bird?
+        - gap: list
+          say: Think back to the vote. Every new bird was compared with all the others. Where did they come from?
+        - tile: list
+          gap: border
+          say: >-
+            That is what it had to keep before, and what it can throw away now. What did it work out from it?
+        - tile: neighbours
+          gap: border
+          say: They were needed when a vote decided. Here, nobody votes. What decides instead?
+        - gap: border
+          say: Something decides on which side a new bird stands. You laid it across the ice yourself.
+        - tile: scales
+          gap: feature
+          say: >-
+            Scales measure something new, that is true. But this gap is for something that you can work out without measuring
+            again, as with the tea.
+        - gap: feature
+          say: Remember the tea. What did the tortoise add for each cup?
+        - gap: names
+          say: The duck can't get anything that the machine doesn't have. What did it have to choose from?
+      hints:
+        - The first sentence is about the last lesson, and the others are about this one.
+        - Think of the cups of tea for the third gap.
+
+  - id: four-corners
+    title: Four corners
+    challenge: true
+    text: >-
+      Four birds stand at the corners of a square. The two Adélies are in opposite corners, and so are the two gentoos. You have
+      one straight rope. One side of it means Adélie, and the other side gentoo.
+    visual:
+      type: image
+      file: figures/four-corners.svg
+      alt: >-
+        A square with a bird at each corner. Birds marked with a circle are at the upper left and the lower right. Birds marked
+        with a square are at the upper right and the lower left.
+      caption: Circles for Adélies, squares for gentoos.
+    uncited: A puzzle of our own
+    exercise:
+      type: number
+      ask: Lay the rope as well as you can. How many birds still get the wrong name?
+      answer: 1
+      tolerance: 0
+      given: {birds: 4, rightones: 3}
+      check: birds - rightones
+      right: >-
+        Cut off one corner, and three of the four are right. It never gets better, because a straight rope can't have two
+        opposite corners on one side and the other two on the other.
+      wrong:
+        - answer: 0
+          say: >-
+            That would be lovely. Try to lay a rope with both circles on one side. What happens to at least one of the squares
+            every time?
+        - answer: 2
+          say: >-
+            That is what you get when you cut the square in half. Try to cut off a single corner instead. Who is on the wrong
+            side then?
+        - above: 2
+          say: >-
+            If more than half of the names are wrong, swap the two names. Then the wrong ones become right, and you are better
+            off at once.
+      otherwise: Count whole birds. Lay the rope across one corner, and count how many get the wrong name.
+      hints:
+        - The rope doesn't have to go through the middle.
+        - What if there is only one bird on one side?
+
+recap:
+  - In classification, many machines divide the map into areas. Something new gets the name of the area where it lands.[@areas]
+  - Some groups only come apart when you look at two features together.[@needs-both]
+  - A machine starts with any border and shifts it a little at a time, until no shift makes it fit better.[@training-loop]
+  - When a straight border isn't enough, a new feature that is worked out from the old ones can help.[@new-feature]
+  - When an alarm goes off more easily, one kind of mistake usually becomes rarer, and the other more common.[@trade]
+
+cards:
+  - id: what-is-classification
+    concept: classification
+    ask: How does a border name something new?
+    answer: It divides the map into areas. Something new gets the name of the area where it lands.[@areas]
+  - id: keep-only-the-border
+    concept: classification
+    ask: What can a machine throw away once it has found its border?
+    answer: The examples. It only needs the border, so naming is quicker than comparing with all of them.[@border-is-enough]
+  - id: two-features-together
+    concept: classification
+    ask: No single measurement separates two groups. Is all lost?
+    answer: No. Two measurements together may do it. That is how chinstraps can be told from the other penguins.[@needs-both]
+  - id: bend-or-add
+    concept: classification
+    ask: A straight border can't separate your groups. What can you add?
+    answer: A new feature that you work out from the old ones, such as how far a cup of tea is from the best temperature.[@new-feature]
+  - id: which-mistake
+    concept: classification
+    ask: A smoke alarm is set to go off more easily. Which mistake becomes rarer, and which more common?
+    answer: Usually, it misses fewer fires, and it goes off more often without a fire.[@trade]
+
+adapted_from:
+  - source: carpentries-machine-learning-scikit-learn
+    parts: The idea of drawing lines between the groups of penguins, and of naming a new one by its area
+    changes: Turned into a puzzle with a rope and invented birds.
+  - source: van-der-burg-introduction-deep-learning
+    parts: The remark that chinstraps can only be told apart with two measurements of the bill
+    changes: Shown as a drawing with three ropes.
+  - source: google-machine-learning-crash-course
+    parts: The idea of a new feature that is worked out from an old one, and what moving a threshold does
+    changes: Told with cups of tea and a smoke alarm.
+  - source: smola-dive-into-deep-learning
+    parts: The four steps of training
+    changes: Told with a rope.
+
+evidence:
+  - id: areas
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Supervised methods - Classification", section "Visualising the data", last paragraph
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/03-classification.html
+    says: >-
+      One could draw lines between the clusters of penguins, and this is effectively what many classification algorithms do.
+      They use the training data to divide the space into classes, and find which of these areas a new observation falls into.
+  - id: border-is-enough
+    source: karpathy-cs231n-notes
+    where: Notes on linear classification, section "Parameterized mapping from images to label scores", list of things to note, points 3 and 4
+    link: https://cs231n.github.io/linear-classify/
+    says: >-
+      Once the parameters are learned, the whole training set can be discarded. Classifying a new image is significantly faster
+      than comparing it with all the training images.
+  - id: needs-both
+    source: van-der-burg-introduction-deep-learning
+    where: Episode "Classification by a neural network using Keras", solution of the challenge "Confusion Matrix"
+    link: https://carpentries-lab.github.io/deep-learning-intro/2-keras.html
+    says: >-
+      No single variable separates the chinstrap penguins from all other species. Only the combination of bill length and bill
+      depth gives a good separation.
+  - id: training-loop
+    source: smola-dive-into-deep-learning
+    where: Chapter "Introduction", section "A Motivating Example", the four steps of training and the text after the figure
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      Start with random parameters, sample some labelled examples, adjust the parameters slightly so that the predictions fit
+      them better, and repeat until performance stops improving. The same recipe serves tiny models and very large ones.
+  - id: new-feature
+    source: google-machine-learning-crash-course
+    where: Module "Numerical data", page "Polynomial transforms", figures 17 and 18 and the text around them
+    link: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+    says: >-
+      Some classes can't be separated by a straight line. A synthetic feature that is made from an existing one, such as its
+      square, lets a linear model separate them with a curve.
+  - id: trade
+    source: google-machine-learning-crash-course
+    where: Module "Classification", page "Thresholds and the confusion matrix", section "Effect of threshold on true and false positives and negatives", with the questions below it
+    link: https://developers.google.com/machine-learning/crash-course/classification/thresholding
+    says: >-
+      Different thresholds usually result in different numbers of false positives and false negatives. When the threshold goes
+      up, there are in general fewer false positives and more false negatives.
+  - id: fixed-names
+    source: karpathy-cs231n-notes
+    where: Notes on linear classification, first paragraph
+    link: https://cs231n.github.io/linear-classify/
+    says: Image classification means giving an image a single label from a fixed set of categories.

@@ -1,0 +1,537 @@
+format: lesson/1
+id: ask-the-neighbours
+title: Ask the neighbours
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Name something new by finding what is most similar to it
+  - Explain why several neighbours vote, and what happens when too many do
+  - Work out how far apart two examples are
+  - Choose features that make similar things come out near each other
+
+terms:
+  - id: nearest-neighbours
+    term: nearest neighbours
+    means: The stored examples that are most similar to a new one.
+  - id: k
+    term: k
+    means: The number of neighbours that are asked. People choose it.
+
+steps:
+  - id: no-tag-yet
+    title: A bird without a tag
+    text: >-
+      The tortoise has put its penguins on a map. Further to the right means a longer flipper, and further up means a higher
+      bill. Now a new bird waddles in, and nobody has named it yet.
+    uncited: Sets up the puzzle with a drawing of our own
+    exercise:
+      type: spot
+      ask: Which of the named birds is most like the new one?
+      figure:
+        file: figures/bird-map.svg
+        alt: >-
+          A map with squares. The new bird, a question mark, stands near the middle. There are four named birds around it.
+          One is a square to the right and a square down, one three up, one three to the left, and one two to the right and
+          three up.
+      places:
+        - part: near
+          find: One square to the right and one square down
+          correct: true
+          say: >-
+            Yes. Its flipper is a little longer and its bill a little lower, and both differences are small. Together they
+            are still the smallest.
+        - part: above
+          find: Three squares straight up
+          say: >-
+            Its flipper is exactly as long, so this is a tempting one. But its bill is a lot higher. Look for a bird that is
+            close in both ways.
+        - part: left
+          find: Three squares straight to the left
+          say: >-
+            The bills are equally high, that is right. The flippers are far apart, though. Does another bird come closer, if
+            you look at both?
+        - part: far
+          find: Two squares to the right and three squares up
+          say: It differs in the flipper and in the bill, and by a lot. On this map, what is similar is near.
+      hints:
+        - Count the squares between the new bird and each of the others.
+        - A bird can differ a little in both ways, and still be the most similar.
+
+  - id: ask-next-door
+    title: Ask next door
+    text: >-
+      That is a complete way to learn. For something new, find the stored examples that are nearest to it, its [nearest
+      neighbours](#nearest-neighbours), and take the name from them.[@closest]
+    analogy:
+      picture: You are new in a street and don't know which bins go out today
+      stands_for:
+        - {here: your house, means: the new example}
+        - {here: the houses next door, means: the most similar examples that you know}
+        - {here: the bins in front of them, means: their labels}
+      stops_working: >-
+        In a street, near means a few steps. For a machine, near means that the features are similar. Somebody has to decide
+        which features those are.
+    exercise:
+      type: choice
+      ask: What does such a machine do before the first new bird comes in?
+      options:
+        - text: It stores the named birds, and that is all
+          correct: true
+          say: Yes. It only remembers its examples.[@remember] All the thinking waits until there is somebody to name.
+        - text: It writes a rule for each species
+          say: >-
+            Many machines do prepare something like that. But you have just named a bird without any rule. What did you look
+            at instead?
+        - text: It sorts out the birds that look odd
+          say: >-
+            That might even help. But who would tell it which birds are odd? In this way of learning, nobody looks through
+            the list first.
+        - text: It learns what a typical bird of each species looks like
+          say: >-
+            That is another good way to do it. Here, nobody works out a typical bird. The new one is compared with real
+            birds, one by one.
+      hints:
+        - What did you need to have, to find the bird that is most like the new one?
+
+  - id: odd-neighbour
+    title: The odd neighbour
+    text: >-
+      A single odd example can lead to wrong names all around it.[@odd-one] So it is safer to let several neighbours vote.
+      Their number is called [k](#k).[@vote]
+
+      Here are 17 named birds, made up for this puzzle: 5 gentoos and 12 Adélies. An expert knows that the first new bird is
+      a gentoo, and the second an Adélie.
+    exercise:
+      type: explore
+      ask: How many neighbours have to vote, so that both new birds get the right name? More than half of the votes win.
+      controls:
+        - {id: k, label: Neighbours that vote, from: 1, to: 17, step: 1, start: 1}
+      values:
+        one: min(max(k - 1, 0), 4) + min(max(k - 6, 0), 1)
+        two: min(k, 2) + min(max(k - 5, 0), 1) + min(max(k - 10, 0), 1) + min(max(k - 13, 0), 1)
+        share_one: one/k
+        share_two: two/k
+      graph:
+        alt: >-
+          Two lines show which part of the votes says gentoo, for 1 to 17 neighbours. For the first bird, the line starts at
+          the bottom, climbs far above the half, and sinks below it again. For the second bird, it starts at the top and
+          falls below the half.
+        x: {label: Neighbours that vote, from: 1, to: 17}
+        y: {label: Votes for gentoo, from: 0, to: 1, as: percent}
+        curves:
+          - {label: First bird, y: '(min(max(x - 1, 0), 4) + min(max(x - 6, 0), 1))/x', colour: blue}
+          - {label: Second bird, y: '(min(x, 2) + min(max(x - 5, 0), 1) + min(max(x - 10, 0), 1) + min(max(x - 13, 0), 1))/x', colour: ember}
+          - {label: Half, y: 0.5, colour: ink}
+        points:
+          - {x: k, y: share_one}
+          - {x: k, y: share_two}
+      readouts:
+        - {label: 'First bird, votes for gentoo', value: one}
+        - {label: 'Second bird, votes for gentoo', value: two}
+      goal: [share_one > 0.5, share_two < 0.5]
+      solution: {k: 7}
+      right: >-
+        Enough neighbours to outvote an odd one, and not so many that birds from far away join in. Which k is best depends on
+        the examples.[@best-k]
+      wrong:
+        - when: k < 3
+          say: >-
+            The bird right next to each of them has the wrong species. With so few votes, nobody can outvote it. Ask some
+            more.
+        - when: k < 5
+          say: >-
+            The first bird is a gentoo now. Next to the second one, there are two odd neighbours, and they still have half of
+            the votes or more. How many would it take to beat two?
+        - when: k == 6
+          say: >-
+            Nearly. For the second bird it is three against three now, and nobody wins. That can happen whenever the number of
+            votes is even.
+        - when: k > 9
+          say: >-
+            Now birds from far away are voting too. There are only 5 gentoos in the whole list. How could they win against so
+            many Adélies?
+      hints:
+        - Watch both birds. The first needs many votes for gentoo, and the second few.
+        - Try a k from the middle of the lower half.
+
+  - id: horse-or-car
+    title: Is this horse a car?
+    text: >-
+      A machine of this kind had to name 10,000 tiny photos. It could choose between ten names. It got 38.6% right, and
+      guessing would give 10%.[@tiny-photos]
+
+      It called one of the horses a car. It had stored thousands of horses. But the photo that came nearest was a red car, and
+      both pictures were dark all around.[@horse]
+    visual:
+      type: image
+      file: figures/horse-and-car.svg
+      alt: >-
+        Two pictures made of large dots. The left one shows the head of a horse, the right one a red car. Around both of them,
+        everything is dark.
+      caption: Our own drawing of the two photos.
+    exercise:
+      type: choice
+      ask: What probably made the two photos so similar to the machine?
+      options:
+        - text: Most of the dots are dark in the one and in the other
+          correct: true
+          say: >-
+            Yes. It compares dot by dot, and the dark dots outnumber the others. Horse and car hardly come into it.[@background]
+        - text: People can ride in a car and on a horse
+          say: >-
+            A lovely thought, and people do think like that. But who has told the machine what riding is? All it has are the
+            colours of the dots.
+        - text: It didn't have a horse to compare with
+          say: >-
+            Then the mistake would be easy to forgive. But thousands of horses were stored. They were further away than this
+            car. In what way could a car be nearer?
+        - text: The horse and the car have the same shape
+          say: >-
+            Cover up the background in your mind, and compare the two. The shapes differ a lot. Which part of the pictures is
+            nearly the same?
+      hints:
+        - The machine doesn't see a horse. It compares the colour of each dot with the dot at the same place.
+        - Which part of the picture has the most dots?
+
+  - id: how-far-apart
+    title: How far is it to the neighbour?
+    text: >-
+      To find the nearest, the machine needs a number for "how far". For pictures, one simple way is to compare them dot by
+      dot, and to add up all the differences.[@add-up] The same works for penguins, with one difference for each feature.
+    visual:
+      type: table
+      columns: [Bird, Flipper length, Height of the bill]
+      rows:
+        - [New bird, 212 mm, 15 mm]
+        - [Stored bird, 207 mm, 17 mm]
+      caption: Two made-up birds.
+    exercise:
+      type: number
+      ask: Add up the differences. How far apart are the two birds?
+      answer: 7
+      unit: mm
+      tolerance: 0.01
+      given: {newflipper: 212 mm, oldflipper: 207 mm, newbill: 15 mm, oldbill: 17 mm}
+      check: abs(newflipper - oldflipper) + abs(newbill - oldbill)
+      right: >-
+        5 mm for the flipper and 2 mm for the bill. It doesn't matter which bird has the larger number, because every
+        difference makes them less alike.
+      wrong:
+        - answer: 3
+          say: >-
+            You took 2 away from 5. One bird is ahead at the flipper and the other at the bill, true. But does that make them
+            more alike? A difference can't make up for another one.
+        - answer: 5
+          say: That is the difference between the flippers. The bills aren't equal either, and they count as well.
+        - answer: 2
+          say: That is the difference between the bills. What about the flippers?
+        - answer: 5.385
+          say: >-
+            You measured in a straight line, and many machines do that too.[@straight-line] Here it is simpler. Add up the two
+            differences as they are.
+        - answer: 5.4
+          say: >-
+            That is about the distance in a straight line, and many machines use it.[@straight-line] Here it is simpler. Add up
+            the two differences as they are.
+        - answer: 10
+          say: >-
+            You multiplied the two differences. Then two birds with equal bills would always be 0 apart, however long their
+            flippers are. Can that be?
+      otherwise: Take the flippers first. By how much do they differ? Then do the same for the bills, and add the two.
+      hints:
+        - How much is it from 207 to 212?
+        - Look only at how large each difference is, not at who has more.
+
+  - id: grams-take-over
+    title: Grams take over
+    text: >-
+      There is a trap in adding up. When the numbers of one feature are spread much wider than those of the others, the machine
+      pays too much attention to it. So people bring the features to a similar scale first.[@same-scale]
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: The list gives all weights in kilograms, such as 3.8. Somebody writes them all in grams instead, such as 3,800.
+      items:
+        - text: How much the weight counts when differences are added up
+          goes: up
+          say: >-
+            Half a kilogram used to add 0.5. Now it adds 500. Nobody wanted that, and it is the same half a kilogram.
+        - text: How much say is left for the height of the bill
+          goes: down
+          say: >-
+            Its numbers are as they were. But a difference of 2 now stands beside differences of hundreds, and hardly changes
+            the sum.
+        - text: How heavy the bird is
+          goes: same
+          say: >-
+            The bird doesn't notice anything. That is the strange part. The birds are the same, and still other neighbours may
+            come out nearest.
+      hints:
+        - Work it out for two birds that differ by half a kilogram.
+
+  - id: step-by-step
+    title: Step by step
+    text: >-
+      The nearest neighbours need no long lessons. Here is all that such a machine does, from the empty notebook to the name
+      of a new bird.
+    exercise:
+      type: order
+      ask: Put the steps in order. The notebook is filled before the new bird comes in.
+      ends: {first: First, last: Last}
+      items:
+        - text: Store the named birds
+        - text: Measure the new bird
+          say: >-
+            The named birds go into the notebook while nobody is waiting. They have to be there already when somebody new
+            comes in.
+        - text: Work out how far it is to every stored bird
+          say: To compare two birds, you need the numbers of both. So the new one has to be measured by now.
+        - text: Pick the k nearest ones
+          say: >-
+            Which ones are nearest? You can only tell when you know how far it is to all of them.
+        - text: Count their votes and take the name that wins
+          say: Before anybody can vote, it has to be clear who is allowed to. Only the nearest ones are.
+      right: Store, measure, compare, pick, vote.[@vote] There is no step in which the machine works out a rule.
+      hints:
+        - One step happens long before the others.
+        - The vote comes last, and only a few birds take part in it.
+
+  - id: quick-and-slow
+    title: When is the work done?
+    text: >-
+      Deep neural networks, which you will meet later, work hard while they learn and then answer fast. Here it is the other
+      way round. For each new photo, the machine had to go through all 50,000 stored ones.[@go-through-all]
+    exercise:
+      type: fill
+      ask: The tortoise writes down what it thinks of the nearest neighbours.
+      text: >-
+        I don't work out a [[rule]]. I keep every [[example]] instead. That makes learning [[quick]], but answering is
+        [[slow]], because I have to compare each new bird with the whole list.
+      extra: [reward, exact]
+      right: >-
+        For a few hundred birds, nobody notices. With millions of examples and people who are waiting, it becomes a problem.
+      wrong:
+        - tile: example
+          gap: rule
+          say: >-
+            Could a machine like this do without any examples? This gap is for something that other machines work out, and this
+            one never does.
+        - tile: reward
+          gap: rule
+          say: >-
+            There is no reward here either, true. But a reward is something you get. This gap is for something that other
+            machines work out from their examples.
+        - gap: rule
+          say: This gap is for something that you can work out from many cases, and then use without looking at them again.
+        - tile: rule
+          gap: example
+          say: A rule would be short, and you could throw the list away. This machine can't. What fills its list?
+        - gap: example
+          say: This is what the list is made of. Each named penguin is one of them.
+        - tile: slow
+          gap: quick
+          say: Storing a bird is just writing down a line. How long can that take?
+        - gap: quick
+          say: Storing a bird means writing down one line. What does that say about the time for learning?
+        - tile: quick
+          gap: slow
+          say: >-
+            It is quick when the list is short. Read on to the end of the sentence, and think of a list with a million birds.
+        - gap: slow
+          say: The end of the sentence gives the reason. What does it mean for somebody who waits for the answer?
+      hints:
+        - Two of the words are opposites.
+        - Think of a list with a million birds. When does the work begin?
+
+  - id: what-counts-as-near
+    title: What counts as near?
+    text: >-
+      With the horse, it was probably the background that decided, and not the animal.[@horse] So a machine like this needs
+      features in which similar things really are close to each other.
+    exercise:
+      type: sort
+      ask: Would this feature help to find things that are alike in the way that you need, or would it lead you astray?
+      groups:
+        - name: It helps
+          items:
+            - text: 'To find a ripe avocado: how soft it is'
+              say: Ripe ones are soft, so a soft avocado has other ripe ones as its neighbours.
+            - text: 'To find a book that you will like: what it is about'
+              say: It is no promise, but two books on the same subject often have the same readers.
+            - text: 'To find a horse in a photo: the outline of the animal'
+              say: The outline stays with the horse, on snow, on grass and on sand.
+        - name: It leads astray
+          items:
+            - text: 'To find a ripe avocado: the number on its sticker'
+              say: >-
+                It looks nice and exact. But two avocados with the same sticker can be as hard as a stone and as soft as
+                butter.
+            - text: 'To find a book that you will like: how many letters its title has'
+              say: You can count them without a mistake, and they still tell you nothing about the book.
+            - text: 'To find a horse in a photo: the colour of the background'
+              say: That was the trap with the red car. The background belongs to the place, and not to the animal.
+      hints:
+        - Imagine two things that are the same in this feature. Would you want them to get the same name?
+
+  - id: three-chinstraps
+    title: Only three of them
+    challenge: true
+    text: >-
+      The list of the tortoise has 100 Adélies and only 3 chinstraps. A new chinstrap comes in, and its three nearest
+      neighbours are exactly those three. A name wins when it gets more than half of the votes.
+    uncited: An invented case to think about
+    exercise:
+      type: number
+      ask: What is the largest k with which the new bird is still called a chinstrap?
+      answer: 5
+      tolerance: 0
+      given: {chinstraps: 3}
+      check: 2*chinstraps - 1
+      right: >-
+        3 of 5 votes are more than half, and 3 of 6 are not. With a large k, a rare species can never win, however close its
+        birds are.
+      wrong:
+        - answer: 2
+          say: >-
+            Is that the number of Adélies that may join in? Then you are close. But k counts everybody who votes. Who else is
+            voting?
+        - answer: 3
+          say: >-
+            With k = 3, all the votes are for chinstrap, so it works. But the question is how far you can go. How many Adélies
+            can join in before they spoil it?
+        - answer: 6
+          say: >-
+            So close. With k = 6, it is three against three. Is that more than half?
+        - answer: 7
+          say: There are three votes for chinstrap, and then four for Adélie. Who wins?
+        - answer: 4
+          say: Three against one works well. Try one more neighbour. Do the chinstraps still win?
+        - above: 7
+          say: >-
+            More and more Adélies join in, and the chinstraps never get a fourth vote. How many of the others can three votes
+            beat?
+      otherwise: >-
+        Write down who votes when k is 4, and then add one voter at a time. How long do the chinstraps have more than half?
+      hints:
+        - The first three votes are for chinstrap. All the others are for Adélie.
+        - Go up one by one, and count both sides.
+
+recap:
+  - Nearest neighbours give something new the name of the stored examples that are closest to it.[@closest]
+  - Several neighbours vote, so that one odd example can't decide alone.[@vote]
+  - What counts as near depends on the features and their scale.[@same-scale]
+  - The machine stores its examples and works out no rule.[@remember] Each answer means going through all of them.[@go-through-all]
+
+cards:
+  - id: how-neighbours-name
+    concept: nearest-neighbours
+    ask: How do nearest neighbours name something new?
+    answer: They look for the stored examples that are closest to it, and these vote on the name.[@vote]
+  - id: why-several
+    concept: nearest-neighbours
+    ask: Why ask five neighbours and not only the nearest one?
+    answer: The nearest one may be an odd example. With several votes, a single odd one is outvoted.[@odd-one]
+  - id: why-a-car
+    concept: nearest-neighbours
+    ask: Why did a machine take a horse for a car?
+    answer: It compared photos dot by dot, and both probably looked alike to it because they were dark all around.[@horse]
+  - id: grams-trap
+    concept: nearest-neighbours
+    ask: Why can it matter whether a weight is given in grams or in kilograms?
+    answer: In grams, the differences are a thousand times larger and count for more. So features should have a similar scale.[@same-scale]
+  - id: when-is-the-work
+    concept: nearest-neighbours
+    ask: When do nearest neighbours have the most work, in learning or in answering?
+    answer: In answering. Learning is only storing, but each new example is compared with all stored ones.[@go-through-all]
+
+adapted_from:
+  - source: karpathy-cs231n-notes
+    parts: The horse that was taken for a car, the 50,000 photos, and the ways to measure how far apart two examples are
+    changes: Retold in simpler words, with a drawing of our own and penguins in place of photos.
+
+evidence:
+  - id: closest
+    source: scikit-learn-user-guide
+    where: Section 1.6, "Nearest Neighbors", second paragraph
+    link: https://scikit-learn.org/stable/modules/neighbors.html
+    says: >-
+      The principle is to find a set number of training samples that are closest in distance to the new point, and to predict
+      the label from these.
+  - id: remember
+    source: scikit-learn-user-guide
+    where: Section 1.6, second paragraph, and section 1.6.2, first paragraph
+    link: https://scikit-learn.org/stable/modules/neighbors.html
+    says: >-
+      These methods remember all of their training data. They don't try to construct a general internal model, but store the
+      training examples.
+  - id: vote
+    source: scikit-learn-user-guide
+    where: Section 1.6.2, "Nearest Neighbors Classification", first and second paragraphs
+    link: https://scikit-learn.org/stable/modules/neighbors.html
+    says: >-
+      The class is worked out by a simple majority vote of the nearest neighbours of a point. The number of neighbours, k, is
+      set by the user.
+  - id: best-k
+    source: scikit-learn-user-guide
+    where: Section 1.6.2, third paragraph
+    link: https://scikit-learn.org/stable/modules/neighbors.html
+    says: >-
+      The best choice of k depends strongly on the data. In general, a larger k suppresses the effects of noise, but makes the
+      borders between the classes less distinct.
+  - id: odd-one
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "k - Nearest Neighbor Classifier", text and caption of the figure
+    link: https://cs231n.github.io/classification/
+    says: >-
+      With a single nearest neighbour, one outlying point creates a small island of likely wrong predictions around it. With
+      five neighbours that vote, such irregularities are smoothed over.
+  - id: tiny-photos
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "Nearest Neighbor Classifier", the example CIFAR-10 and the text after the code
+    link: https://cs231n.github.io/classification/
+    says: >-
+      The data set has 60,000 tiny images in 10 classes, 50,000 for training and 10,000 for testing. The nearest neighbour gets
+      38.6% right. Guessing at random would give 10%.
+  - id: horse
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "Nearest Neighbor Classifier", caption of the figure of example images and the two paragraphs after it
+    link: https://cs231n.github.io/classification/
+    says: >-
+      There are 5,000 training images for each class. For one photo of the head of a horse, the nearest training image is a red
+      car, presumably because of the strong black background. So this horse would be labelled as a car. The images were compared
+      pixel by pixel.
+  - id: background
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "Pros and Cons of Nearest Neighbor classifier", last paragraph
+    link: https://cs231n.github.io/classification/
+    says: >-
+      When images are compared pixel by pixel, those that come near each other depend much more on the general colours or the
+      type of background than on what the images show.
+  - id: add-up
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "Nearest Neighbor Classifier", paragraph on how two images are compared
+    link: https://cs231n.github.io/classification/
+    says: One of the simplest ways to compare two images is to go pixel by pixel and add up all the differences.
+  - id: straight-line
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "The choice of distance"
+    link: https://cs231n.github.io/classification/
+    says: >-
+      Another common choice is the distance in a straight line, for which the differences are squared and added, and then the
+      square root is taken.
+  - id: same-scale
+    source: google-machine-learning-crash-course
+    where: Module "Numerical data", page "Normalization", first paragraph, last point of the list of benefits, and the recommendation right after the list
+    link: https://developers.google.com/machine-learning/crash-course/numerical-data/normalization
+    says: >-
+      Without scaling, a model pays too much attention to features with wide ranges and not enough to those with narrow ranges.
+      Normalising brings the features to a similar scale.
+  - id: go-through-all
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, sections "Nearest Neighbor Classifier" and "Pros and Cons of Nearest Neighbor classifier", first paragraph
+    link: https://cs231n.github.io/classification/
+    says: >-
+      The classifier needs no time to train, because it only stores the 50,000 training images. But each new example has to be
+      compared with every single one of them. Deep networks are the other way round: expensive to train, and quick to use.
