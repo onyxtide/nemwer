@@ -2,7 +2,8 @@
 import { useState } from 'preact/hooks';
 import { change, clock } from '../app/store';
 import type { Lesson } from '../lib/content';
-import { dayOf, daysBetween, sayWhen } from '../lib/day';
+import { sayWhen } from '../lib/day';
+import { daysUntil } from '../lib/memory';
 import { questionFor } from '../lib/kept';
 import { drop, note, putBack, remember } from '../lib/learn';
 import { to } from '../lib/routes';
@@ -49,7 +50,7 @@ function SavedSheet({ item, lesson, now, onClose, onRemove }: { item: Kept; less
   const question = lesson ? questionFor(item, lesson) : null;
   const on = Boolean(item.memory);
   const dueText = item.memory
-    ? `Comes back ${sayWhen(Math.max(0, daysBetween(dayOf(now || Date.now()), dayOf(item.memory.due))))}`
+    ? `Comes back ${sayWhen(daysUntil(item.memory, now || Date.now()))}`
     : 'Let it come back in your reviews';
   const href = item.kind === 'source' ? to.sources(item.lesson) : to.lesson(item.lesson, item.step);
 

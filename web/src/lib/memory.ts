@@ -33,6 +33,12 @@ export const fresh = (now: number): Memory => ({ due: wait(now, 1) });
 
 export const isDue = (memory: Memory, now: number): boolean => memory.due <= now;
 
+/** Just forgotten, and asked again after ten minutes. All others wait for the beginning of a day. */
+const comesAgain = ({ last, due }: Memory): boolean => last !== undefined && due === last + TEN_MINUTES;
+
+/** Days until it comes back, 0 for today. A forgotten question belongs to the evening on which it was forgotten, even if midnight comes before it does. */
+export const daysUntil = (memory: Memory, now: number): number => (isDue(memory, now) || comesAgain(memory) ? 0 : Math.max(0, daysBetween(dayOf(now), dayOf(memory.due))));
+
 export const isMastered = (memory: Memory): boolean => (memory.stability ?? 0) >= MASTERED;
 
 const daysSince = (memory: Memory, now: number) => (memory.last === undefined ? 0 : Math.max(0, daysBetween(dayOf(memory.last), dayOf(now))));
@@ -60,7 +66,7 @@ export function rate(memory: Memory, grade: Grade, now: number): Memory {
 /** What each of the four buttons would do. */
 export function choices(memory: Memory, now: number): Record<Grade, { days: number; say: string }> {
   const offer = (grade: Grade) => {
-    const days = daysBetween(dayOf(now), dayOf(rate(memory, grade, now).due));
+    const days = daysUntil(rate(memory, grade, now), now);
     return { days, say: grade === 'forgot' ? '10 minutes' : sayAway(days) };
   };
   return { forgot: offer('forgot'), hard: offer('hard'), good: offer('good'), easy: offer('easy') };

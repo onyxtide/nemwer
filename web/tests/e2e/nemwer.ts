@@ -1,9 +1,9 @@
 import { expect, test as base, type Page } from '@playwright/test';
-import { files, saved } from './example.ts';
+import { EVENING, files, saved } from './example.ts';
 
 interface Tools {
-  /** Opens a page of the example, for somebody new or for somebody who has learned something. */
-  open(path: string, state?: object): Promise<void>;
+  /** Opens a page of the example, for somebody new or for somebody who has learned something. Then the clock starts on that evening, or at the time given. */
+  open(path: string, state?: object, now?: number): Promise<void>;
 }
 
 /** Notes of the 3D viewer and of the drawing chip about themselves. They change nothing on the page. The last one is Firefox when we ask whether it can draw in 3D, and it can't. */
@@ -35,8 +35,11 @@ export const test = base.extend<Tools>({
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   },
   open: async ({ page }, use) => {
-    await use(async (path, state) => {
-      if (state) await page.addInitScript((text) => localStorage.getItem('nemwer') ?? localStorage.setItem('nemwer', text), saved(state));
+    await use(async (path, state, now = EVENING) => {
+      if (state) {
+        await page.clock.install({ time: now });
+        await page.addInitScript((text) => localStorage.getItem('nemwer') ?? localStorage.setItem('nemwer', text), saved(state));
+      }
       // a page that is opened directly brings the real lessons with it, so the example is reached from another page
       await page.goto('/subjects', { waitUntil: 'networkidle' });
       await page.evaluate((href) => {

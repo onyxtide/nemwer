@@ -98,7 +98,7 @@ It is one set of pages for phones and computers, in Preact 11 and TypeScript, bu
 | `src/review/` | The sky, the card and the four grades |
 | `src/parts/` | What several pages share: words with formulas and sources, suns, animals, signs, sheets |
 | `src/styles/` | All styles. They end up in one file, so every class name can be used only once |
-| `tests/unit/`, `tests/e2e/` | The tests. `tests/e2e/example.ts` makes up a fuller Nemwer with more lessons, and a learner called Alex |
+| `tests/unit/`, `tests/e2e/` | The tests. `tests/e2e/example.ts` makes up a fuller Nemwer with more lessons, and a learner called Alex. A test with a learner always begins on the same evening, because what the pages say depends on the day |
 
 Some things come from outside `web/`, so that the website, the app, the test page and the checks always agree: `tools/runtime/mark.js` marks the answers, `tools/player/replies.js` chooses what to say to a wrong one, `tools/player/graph.js` draws the graphs, `tools/player/solid.js` lets a 3D figure take the place of its picture, and `design/tokens/nemwer.css` holds the colours.
 

@@ -4,8 +4,8 @@
  */
 import type { Lesson, LessonCard, Start, Unit } from './content';
 import { isReady, sunsOf } from './content';
-import { dayOf, daysBetween } from './day';
-import { fresh, isDue, isMastered, rate, type Grade, type Memory } from './memory';
+import { dayOf } from './day';
+import { daysUntil, fresh, isDue, isMastered, rate, type Grade, type Memory } from './memory';
 import { emptyDay, type CardRecord, type DayRecord, type Kept, type LessonRecord, type MixUp, type State } from './state';
 
 /** The parts of a lesson that matter for progress. */
@@ -147,9 +147,7 @@ export function lessonState(state: State, lesson: Pick<LessonCard, 'id' | 'state
 /** Days until the first question of a lesson comes back: 0 when it is time, null when nothing will. */
 export function daysLeft(state: State, lesson: string, now: number): number | null {
   const cards = cardsOf(state, lesson);
-  if (!cards.length) return null;
-  const first = Math.min(...cards.map((card) => card.due));
-  return first <= now ? 0 : Math.max(0, daysBetween(dayOf(now), dayOf(first)));
+  return cards.length ? Math.min(...cards.map((card) => daysUntil(card, now))) : null;
 }
 
 export interface Chapter {
