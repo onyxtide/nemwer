@@ -1,4 +1,4 @@
-import { alex, learner } from './example.ts';
+import { alex, EVENING, learner } from './example.ts';
 import { expect, memory, onPhone, test } from './nemwer.ts';
 
 const DAY = 86_400_000;
@@ -16,7 +16,7 @@ test('a round lifts the ideas that are sinking', async ({ page, open }) => {
   await expect(page.getByRole('link', { name: 'Back to today' })).toBeVisible();
   await expect(page.getByRole('heading', { name: onPhone() ? 'Three suns are back up' : 'Every sun is up again' })).toBeVisible();
   const { cards, days } = await memory(page);
-  expect(Object.values(cards).filter(({ due }: any) => due < Date.now() + DAY / 2)).toEqual([]);
+  expect(Object.values(cards).filter(({ due }: any) => due < EVENING + DAY / 2)).toEqual([]);
   expect((Object.values(days) as any[]).some(({ reviews }) => reviews === 17)).toBe(true);
 });
 
@@ -34,18 +34,21 @@ test('the last grade can be taken back', async ({ page, open }) => {
   await expect(page.getByRole('button', { name: 'Undo' })).toHaveCount(0);
 });
 
-test('a forgotten card comes back on the same day', async ({ page, open }) => {
-  await open('/review', learner([['Vectors', 0, 1], ['Slopes', 3, 1]]));
-  if (onPhone()) await page.getByRole('button', { name: 'Lift it, 1 card' }).click();
-  await page.getByRole('button', { name: 'Show the answer' }).click();
-  await page.getByRole('button', { name: /^Forgot/ }).click();
-  await expect(page.getByText('One card comes back in 10 minutes.')).toBeVisible();
-  await expect(page.getByRole('heading', { name: onPhone() ? 'Not up yet' : 'One idea is sinking' })).toBeVisible();
-});
+for (const time of ['18:30', '23:55']) {
+  test(`a forgotten card is not up yet, at ${time}`, async ({ page, open }) => {
+    const now = new Date(`2026-12-23T${time}:00`).getTime();
+    await open('/review', learner([['Vectors', 0, 1], ['Slopes', 3, 1]], now), now);
+    if (onPhone()) await page.getByRole('button', { name: 'Lift it, 1 card' }).click();
+    await page.getByRole('button', { name: 'Show the answer' }).click();
+    await page.getByRole('button', { name: /^Forgot/ }).click();
+    await expect(page.getByText('One card comes back in 10 minutes.')).toBeVisible();
+    await expect(page.getByRole('heading', { name: onPhone() ? 'Not up yet' : 'One idea is sinking' })).toBeVisible();
+  });
+}
 
 test('two ideas that somebody takes for each other can be told apart', async ({ page, open }) => {
   const state = alex();
-  state.mixups = { 'mathematics/idea-slopes|mathematics/idea-vectors': { ideas: ['mathematics/idea-slopes', 'mathematics/idea-vectors'], times: 2, at: Date.now() } };
+  state.mixups = { 'mathematics/idea-slopes|mathematics/idea-vectors': { ideas: ['mathematics/idea-slopes', 'mathematics/idea-vectors'], times: 2, at: EVENING } };
   await open('/review?apart=mathematics/idea-slopes&apart=mathematics/idea-vectors', state);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Two ideas, side by side');
   if (onPhone()) await page.getByRole('button', { name: 'Tell them apart, 3 cards' }).click();
