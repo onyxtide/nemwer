@@ -1,6 +1,6 @@
 # Handoff: AI and machine learning
 
-State on 27 December 2026. The map is complete, and no lesson is written yet. The subject's sign is a small neural network.
+State on 27 December 2026. The map is complete, and the first unit has its lessons. The subject's sign is a small neural network.
 
 ## What is there
 
@@ -13,6 +13,8 @@ State on 27 December 2026. The map is complete, and no lesson is written yet. Th
 | Advanced | `borders-curves-and-doubt`, `paying-attention`, `growing-a-language-model`, `from-words-to-deeds`, `learning-without-teachers`, `machines-that-invent`, `learning-to-play-and-win`, `networks-for-shapes`, `opening-the-black-box`, `sturdy-and-discreet`, `fair-machines`, `safe-machines`, `behind-the-machines` |
 | Expert | `why-does-it-work`, `brains-and-machines`, `causes-and-discoveries` |
 
+**Lessons so far:** the first unit, `machines-that-seem-clever`, with four lessons and a checkpoint: `what-counts-as-clever`, `told-or-shown`, `can-you-tell`, `easy-for-whom` and `machines-that-seem-clever-checkpoint`. A mechanical tortoise runs through all of them, after the machines of W. Grey Walter. In the lessons it is a drawing.
+
 `curriculum/ai-and-machine-learning/review.yaml` keeps what the independent readers wrote. Their small remarks often name what a lesson should add.
 One to settle before its lesson is written: in `memorised-data`, only the noise has a price. Removing copies usually costs nothing.
 
@@ -24,6 +26,8 @@ Mario decided on 27 December 2026: papers come only from his audited list, and t
 - Search, planning, knowledge and doubt rest mainly on *Artificial Intelligence* by Poole and Mackworth. That book can only be cited, so those lessons need words and drawings of their own.
 - About 30 papers on [the subject's page](../sources/subjects/ai-and-machine-learning.md) aren't on Mario's list, among them those by Turing, LeCun, Rumelhart and Vaswani. The map doesn't name them.
 - For nine of the new records the publisher's site was down or refused programs. The text was read in the arXiv copy, and the licence comes from the publisher's entry at Crossref. Their records say `publisher-deposit`: duan, frolov, han, mao, mumuni, said, sun, wang-multi-modal and xu-adversarial. Read the licence in the articles themselves after 3 January 2027, when Springer Nature is back.
+- *Dive into Deep Learning* has two records. Since December 2026, d2l.ai shows the second edition, by Alexander J. Smola, and the lessons cite `smola-dive-into-deep-learning`. The map still names the first edition, `zhang-dive-into-deep-learning`. When you write a lesson, open the page anew and cite the second edition: places and wording have moved.
+- royalsociety.org often refuses programs, and a reader then can't confirm a claim. Name the page, the column and the paragraph, so that anybody with the PDF finds it. The International AI Safety Report is on arXiv too (2602.21012), with page numbers.
 
 ## Borders
 
@@ -33,7 +37,7 @@ Mario decided on 27 December 2026: papers come only from his audited list, and t
 - **Engineering** plans the Kalman filter, which follows a moving thing through noisy measurements.
 - **Neuroscience** teaches models of the brain, and **bioinformatics** the shape of proteins.
 
-Many links lead to maps that aren't merged yet. `nemwer check` calls them `map/waiting`. Look at them again when those maps arrive.
+Links to the maps of mathematics, neuroscience and bioinformatics still wait, because those maps aren't complete. `nemwer check` calls them `map/waiting`. Look at them again when those maps arrive.
 
 ## Ideas for later
 
@@ -48,10 +52,16 @@ The readers or the textbooks name them, and the map doesn't teach them yet:
 
 - The field moves fast. Teach what textbooks and reviews agree on. Newer claims can only appear as open questions, in a step with `unsettled: true`.
 - Leave out rankings of products and companies. They are out of date within months.
+- The readers of the first unit marked these things most often. Write them right from the start:
+  - a summary or a claim that says a little more than its source, or a place that is off by one paragraph
+  - "you" or "everybody" for seeing, hearing or walking. Many learners can't do one of these, so write "many people" or "for a waiter".
+  - a reply to a wrong answer that names the right one, or that says where another word belongs
+  - a wrong answer that is tempting for a good reason, while its reply doesn't meet that reason
+- In a drawing with numbers on its parts, keep each named group outside of groups that are moved or scaled. Otherwise the test page puts the numbers beside the picture.
 - Attacks on models appear only so that a learner sees why defences work. No lesson says how to carry one out.
 
 ## Next steps, in order
 
 1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-2. Write the first unit, `machines-that-seem-clever`, after the pattern of `first-look` in quantum mechanics.
-3. `learning-from-examples`, `finding-a-way-by-search` and `a-network-learns` lend themselves best to pieces that a learner can play with: dots to sort, a maze to search, a small network to train.
+2. Write the second unit, `learning-from-examples`, after the pattern of `machines-that-seem-clever`.
+3. It, `finding-a-way-by-search` and `a-network-learns` lend themselves best to pieces that a learner can play with: dots to sort, a maze to search, a small network to train.

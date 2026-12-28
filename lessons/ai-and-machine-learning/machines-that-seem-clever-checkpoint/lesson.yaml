@@ -1,0 +1,474 @@
+format: lesson/1
+id: machines-that-seem-clever-checkpoint
+kind: checkpoint
+title: Clever or not?
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Describe an everyday machine as an agent, and say what it can't notice
+  - Choose between rules and examples for a new job
+  - Judge what a success in a chat or at a single task shows, and what it leaves open
+  - Pick tests that show whether a machine acts intelligently
+
+terms:
+  - id: imitation-game
+    term: imitation game
+    means: A game by Alan Turing. A machine wins if a judge can't tell its typed answers from a person's. Also called the Turing test.
+  - id: label
+    term: label
+    means: A note on an example that says what it is, such as "lemon cake" or "nut cake".
+
+steps:
+  - id: opening-day
+    title: The tortoise opens a café
+    about: agents-and-environments
+    text: >-
+      A mechanical tortoise is opening a café, and it needs machines to help out. You are its adviser.
+
+      The first one already stands in the garden. It is a lamp with a small light sensor on top. When it gets dark, it
+      switches itself on.
+    uncited: An invented case that puts the first lesson to use
+    visual:
+      type: image
+      file: figures/cafe.svg
+      alt: >-
+        A mechanical tortoise with a bow tie in front of a small café with a striped awning. A garden lamp with a sensor on
+        top stands next to it.
+      caption: Opening day.
+    exercise:
+      type: fill
+      ask: Describe the lamp to the tortoise. Complete the sentences.
+      text: >-
+        The lamp is an [[agent]], because it [[senses]] how dark it is and then does something. The garden belongs to its
+        [[environment]]. The people who [[built]] it also chose its goal: guests should see their cake in the dark.
+      extra: [judge, waters]
+      right: >-
+        It senses, it acts, and somebody else has put the goal in. You can describe nearly every machine in the café like
+        this.
+      wrong:
+        - tile: judge
+          gap: agent
+          say: >-
+            The lamp does decide something, whether it is dark enough. But a judge finds out who is who in Turing's game.
+            Here you need the word for anything that acts in its surroundings.
+        - gap: agent
+          say: The lamp does something in its surroundings. What do you call anything that acts, from a worm to a robot?
+        - gap: senses
+          say: Think of the small part on top of the lamp. What does it do before the light can go on?
+        - tile: agent
+          gap: environment
+          say: >-
+            The two words come as a pair, so it is easy to swap them. The one who acts is the lamp. The garden is what is
+            around it.
+        - gap: environment
+          say: The garden is what surrounds the lamp, and what the lamp lights up. Which word is for that?
+        - tile: waters
+          gap: built
+          say: >-
+            Somebody will have to water the garden too. But the sentence is about the goal of the lamp. Who decided that it
+            should light up in the dark?
+        - gap: built
+          say: The lamp has never eaten cake, and it doesn't care who sees it. Whose idea was it to light up the garden?
+      hints:
+        - One of the words is for the lamp, and one for all that is around it.
+
+  - id: a-leaf-falls
+    title: A leaf falls
+    about: agents-and-environments
+    text: It is noon, and the sun is shining. A big, thick leaf sails down from the tree and lands on the sensor of the lamp.
+    visual:
+      type: image
+      file: figures/leaf-on-lamp.svg
+      alt: A garden lamp in bright sunshine. A large leaf lies on top of it and covers the small sensor.
+      caption: What will the lamp do?
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: The leaf now covers the sensor completely.
+      items:
+        - text: How bright it is in the garden, thanks to the sun
+          goes: same
+          say: The sun doesn't care about a leaf. The world is as it was, and only the lamp's news about it has changed.
+        - text: How dark it seems to the lamp
+          goes: up
+          say: >-
+            You know that it is noon. But the lamp only has its sensor to go by,[@senses-only] and hardly any light gets
+            through the leaf.
+        - text: How much light the lamp gives
+          goes: up
+          say: >-
+            It makes little sense at noon, that is true. But the lamp does what it was built for. It senses darkness, so
+            it switches on.
+        - text: How well its action suits the situation
+          goes: down
+          say: >-
+            The lamp isn't broken, and it follows its rule to the letter. But lighting up a sunny garden helps nobody.
+      hints:
+        - Keep two things apart, how the garden is, and what the lamp gets to know about it.
+        - What does the lamp do when it senses darkness?
+
+  - id: coffee-machine
+    title: Three coffee machines
+    about: artificial-intelligence
+    text: >-
+      Next, the tortoise wants a coffee machine that acts intelligently. Three sellers praise theirs, and each of them
+      brings one reason.
+    exercise:
+      type: choice
+      ask: Which reason is the best sign that a coffee machine acts intelligently?
+      options:
+        - text: When new beans arrive, it changes the grind until the coffee is right
+          correct: true
+          say: >-
+            Yes. The situation has changed, and the machine tries, tastes and adapts. Learning and coping with change are
+            signs of acting intelligently.[@four-signs]
+        - text: It greets every guest with a warm voice, and never forgets it
+          say: >-
+            That is charming, and guests will like it. But a doorbell also gives everybody the same friendly sound. What
+            does the greeting have to do with what is going on?
+        - text: From the same beans, it makes 300 equal cups in an hour
+          say: >-
+            That is a strong machine, and perhaps the right one to buy. But so far, every cup has been the same task.
+            Would you call a copier clever because all its pages look alike?
+      hints:
+        - Which of them does something else when something has changed?
+
+  - id: who-writes-rules
+    title: A rule, or many examples?
+    about: rules-or-examples
+    text: >-
+      The café has more jobs for machines. For some of them you can write a rule that always works, and then you don't
+      need machine learning.[@rules-suffice] For the others, you have to collect examples.
+    exercise:
+      type: sort
+      ask: What would you give the machine?
+      groups:
+        - name: A rule
+          items:
+            - text: Give every tenth coffee for free
+              say: Count to ten, then start again. There isn't a single case where you would have to guess.
+            - text: Switch off the sign at ten in the evening
+              say: >-
+                A look at the clock settles it. You could collect a thousand evenings, but they would teach the machine
+                nothing that you don't know already.
+            - text: Put the reservations in order of time
+              say: There may be hundreds of them. But "the earlier one comes first" covers them all.
+        - name: Many examples
+          items:
+            - text: Understand orders in a noisy room
+              say: >-
+                Many people manage this without thinking about it, so it feels like an easy rule. But every voice sounds different, and nobody
+                knows how to write such a rule by hand.[@no-rule-for-sound]
+            - text: Read what guests scribble in the guest book
+              say: >-
+                "An L is a line with a foot" works for neat letters. In a guest book, you would need another rule for each
+                guest.
+            - text: Tell a croissant from a roll in a photo
+              say: >-
+                "The bent one is the croissant" is a good start. But some are straight, some are half eaten, and some lie
+                under a napkin.
+      hints:
+        - Try to write the rule in one sentence. Then look for a case where it goes wrong.
+
+  - id: the-chat
+    title: The chat on the website
+    about: imitation-game
+    text: >-
+      The café has a chat on its website. You suspect a simple program behind it, one that looks for patterns and picks
+      ready-made answers. ELIZA worked in this way in 1966.[@eliza-rules]
+    exercise:
+      type: spot
+      ask: Four guests have written. Which answer gives the program away?
+      lines:
+        - text: '"Any cake without cream?" "Yes, the lemon cake."'
+          say: >-
+            The answer fits the question. A person could have sent it, and so could a program that looks for "without
+            cream". It gives nothing away.
+        - text: '"Is it loud on Fridays?" "A little. There is a band."'
+          say: This fits, and it even gives a reason. You can't tell from it who has written it.
+        - text: '"I am boiling, open a window!" "How long have you been boiling?"'
+          correct: true
+          say: >-
+            Yes. It found the pattern "I am …" and filled a gap. A person would have thought of the heat, and of the
+            window.
+        - text: '"Never mind, thanks." "You are welcome. See you soon!"'
+          say: >-
+            You are right, this is a ready-made phrase. But people use the very same one all day. Look for an answer that
+            misses what the guest wants.
+      hints:
+        - Read each pair and ask what the guest wanted. Did the answer deal with that?
+        - A pattern program takes over words without knowing what they are about.
+
+  - id: a-look-at-the-table
+    title: One look at the table
+    about: machine-strengths
+    text: >-
+      A robot is supposed to clear the tables. A waiter often needs just one look. The camera of the robot takes 10 colour photos
+      each second. Each is 100 dots wide and 100 dots high, with three numbers for the colour of each
+      dot.[@photo-numbers]
+    exercise:
+      type: number
+      ask: How many numbers does the camera deliver in one second?
+      answer: 300000
+      tolerance: 100
+      given: {wide: 100, high: 100, colours: 3, photos: 10}
+      check: wide*high*colours*photos
+      right: >-
+        Adding up so many numbers would be easy for a computer. But none of them says "cup". The robot has to work out
+        what they show, and a waiter often sees it at one look.
+      wrong:
+        - answer: 30000
+          say: That is one photo, and it is right. But a second has more than one of them.
+        - answer: 100000
+          say: You have all the dots of all 10 photos. Each dot is still waiting for its colours. How many numbers does it have?
+        - answer: 10000
+          say: These are the dots of a single photo. Two things are missing, the colours and the other photos.
+        - answer: 6000
+          say: >-
+            You added the two sides. That gives you the dots along two edges, and the photo is full of dots in between. Try
+            100 rows of 100.
+        - answer: 3000
+          say: That is a single row of dots, in all 10 photos. How many rows does each photo have?
+        - below: 300000
+          say: Something is still missing. Go through dots in a row, rows, colours and photos, and check that you used all four.
+        - above: 300000
+          say: That is too many. You need each of the four numbers once, the two sides, the colours and the photos.
+      otherwise: Start with one photo. Count its dots, then the numbers for the colours. Then think of a whole second.
+      hints:
+        - How many dots does one photo have?
+        - Three numbers for each dot, and 10 photos in each second.
+
+  - id: robot-or-waiter
+    title: Robot or waiter?
+    about: machine-strengths
+    text: >-
+      Now it gets serious. When a robot meets unusual shapes, it often has trouble.[@robots-struggle] On some tables there
+      are only cups, and on others there are also vases, toys and a hat.
+
+      The numbers in this graph are made up.
+    exercise:
+      type: explore
+      ask: Find the share of unusual things at which the robot and the waiter break equally many.
+      controls:
+        - id: odd
+          label: Unusual things on the table
+          unit: '%'
+          from: 0
+          to: 60
+          step: 5
+          start: 45
+      values:
+        robot: 1 + 0.2*odd
+        waiter: 4 + 0.05*odd
+      graph:
+        alt: >-
+          Broken things, for each share of unusual things on the table. The line of the robot starts lower and climbs
+          steeply. The line of the waiter starts higher and climbs only a little. They cross at one place.
+        x: {label: Unusual things in %, from: 0, to: 60}
+        y: {label: Broken out of 1000, from: 0, to: 14}
+        curves:
+          - {label: Robot, y: 1 + 0.2*x, colour: blue}
+          - {label: Waiter, y: 4 + 0.05*x, colour: gold}
+        points:
+          - {x: odd, y: robot}
+          - {x: odd, y: waiter}
+      readouts:
+        - {label: Robot breaks (of 1000), value: robot}
+        - {label: Waiter breaks (of 1000), value: waiter}
+      goal: abs(robot - waiter) < 0.5
+      solution: {odd: 20}
+      right: >-
+        In this graph, the robot is the better choice when there are fewer unusual things, and the waiter when there are
+        more. So don't ask which of the two is better. Ask for which table.
+      wrong:
+        - when: odd < 20
+          say: >-
+            Here the robot breaks fewer things. The same cup again and again suits it well. What has to change on the
+            table before the waiter catches up?
+        - when: odd > 20
+          say: >-
+            Here the waiter breaks fewer. People can handle a hat that they have never seen, and the robot has trouble with
+            it. Try a table that is a little more ordinary.
+      hints:
+        - Watch the two numbers below the graph. When are they the same?
+        - Look for the place where the lines cross.
+
+  - id: nobody-noticed
+    title: Nobody noticed
+    about: imitation-game
+    text: >-
+      The café has a new chat program. After a month, the tortoise tells everybody that a machine was answering all the
+      time. None of the guests had noticed. "So it has won the [imitation game](#imitation-game)", says the tortoise.
+    exercise:
+      type: choice
+      ask: What do you tell the tortoise?
+      options:
+        - text: The answers passed for a person's, but nobody was trying to find out
+          correct: true
+          say: >-
+            Yes. In Turing's game, a judge may ask anything at all in order to find out who is answering.[@game-rules] Your
+            guests only wanted a table. And it would be fair to tell them right away.
+        - text: You are right, a whole month is even harder than the game
+          say: >-
+            A month is long, and that does count for something. But think of what the guests asked. Did any of them set a
+            trap, as a judge would?
+        - text: The program understands guests as well as a waiter does
+          say: >-
+            The answers were good enough for the guests, that much is shown. But they only show what came out, not how it
+            came about. Do you remember ELIZA?
+        - text: It shows nothing at all, because it is only a program
+          say: >-
+            Being careful is wise here. But something was shown, because hundreds of answers fitted well enough. What
+            exactly is it, and what is missing for the game?
+      hints:
+        - What does a judge in Turing's game do that a guest doesn't?
+
+  - id: the-cake-camera
+    title: The cake camera
+    about: rules-or-examples
+    text: >-
+      At the counter, a camera is supposed to recognise the cakes. A rule for every cake would be hard to write, so the
+      machine is going to learn from examples with a [label](#label).
+    exercise:
+      type: order
+      ask: Put the steps in order. Here, people get all the examples ready before the machine begins.
+      ends: {first: First, last: Last}
+      items:
+        - text: Take photos of many cakes
+        - text: Note for each photo which cake it shows
+          say: You can only note this for a photo that has been taken. Something else has to come first.
+        - text: Let the machine guess which cake is on a photo
+          say: >-
+            The photos and their labels are the examples, so both come first. With a label on each photo, every guess can
+            be checked at once.
+        - text: Adjust the machine a little when the guess was wrong
+          say: Which guess? The machine has to answer first, and only then can you see whether something needs to change.
+        - text: Test it with photos that it has never seen
+          say: >-
+            A test makes sense when the learning is done. And why new photos? With the old ones, it might only have
+            memorised the answers.[@test-on-new]
+      right: >-
+        Guessing and adjusting go on many times before the test. And don't skip the test. Somebody who learns last year's
+        exam by heart can still fail this year's, and a machine can too.[@test-on-new]
+      hints:
+        - Two of the steps get the examples ready, before the machine does anything.
+        - The test comes at the very end.
+
+  - id: the-applicant
+    title: The tortoise wants to be the boss
+    challenge: true
+    about: artificial-intelligence
+    text: >-
+      The café is a success. Now the tortoise wants to run it all alone, without an adviser. It hands you a sheet that
+      says how highly intelligent it is. You may test it for a week before you leave.
+    visual:
+      type: image
+      file: figures/the-applicant.svg
+      alt: >-
+        The mechanical tortoise with a bow tie sits in front of a desk. On the desk stands a sheet of paper with a small
+        portrait of the tortoise and a few lines of text.
+      caption: '"I am highly intelligent", it says.'
+    exercise:
+      type: choice
+      pick: many
+      ask: Which tests help you to judge whether it can run the café intelligently?
+      options:
+        - text: Cancel the milk delivery, and watch what it does
+          correct: true
+          say: Yes. The situation changes, and you see whether its actions still suit the goal.[@four-signs]
+        - text: Give it the same problem twice. Does it do better the second time?
+          correct: true
+          say: Yes. This is how you see whether it has learned something from the first time.[@four-signs]
+        - text: See whether it orders today what the café needs on Saturday
+          correct: true
+          say: Yes. Thinking of what comes later is one of the signs too.[@four-signs]
+        - text: Let it multiply numbers with six digits
+          say: >-
+            If a person did this in their head, you would be impressed. But sums are easy for nearly every computer.[@sums-are-easy]
+            Would it tell you anything about running a café?
+        - text: Have a pleasant chat with it about the café
+          say: >-
+            With a person, you may learn something this way. But fluent talk is just what a machine can have without the
+            rest. What could you give it to do?
+      hints:
+        - There is more than one right answer. Think of the signs from the first lesson.
+        - Which tests show what it does, and not only how it sounds?
+
+recap: []
+cards: []
+
+evidence:
+  - id: senses-only
+    source: poole-artificial-intelligence
+    where: Section 1.3, list below figure 1.4 and last paragraph
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S3.html
+    says: >-
+      An agent has access to nothing but its inputs, such as what it senses, what it knew before and what it has been
+      through. What doesn't affect one of these can't affect what it does.
+  - id: four-signs
+    source: poole-artificial-intelligence
+    where: Section 1.1, list of aspects that go into acting intelligently
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S1.html
+    says: >-
+      The aspects that go into acting intelligently include these. What an agent does suits its circumstances, its goals
+      and its limits. It takes short-term and long-term consequences into account. It learns from experience. It is
+      flexible as environments and goals change.
+  - id: rules-suffice
+    source: smola-dive-into-deep-learning
+    where: Introduction, first paragraph
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: When you can devise rules that work every time, you should not be worrying about machine learning.
+  - id: no-rule-for-sound
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "A Motivating Example"
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      Nobody knows how to write by hand a rule that maps a sound recording reliably to yes or no for a wake word, across
+      voices, accents, rooms and noise. Nor can people spell out the rule that maps sound waves to words.
+  - id: eliza-rules
+    source: he-generative-artificial-intelligence
+    where: Section "Rule-based generative systems", paragraph on ELIZA
+    link: https://doi.org/10.1093/nsr/nwaf050
+    says: >-
+      ELIZA, one of the first AI chatbots, was introduced in 1966. It acts as a psychotherapist. It processes the text by
+      matching patterns, and then looks for predesigned answers based on rules.
+  - id: photo-numbers
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "Key Components", part "Data"
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      A colour photograph of 200 by 200 dots holds 200 × 200 × 3 = 120,000 brightness values, for red, green and blue.
+  - id: robots-struggle
+    source: bengio-international-ai-safety-report-2026
+    where: Section 1.2, page 29, under "Interacting with the physical world remains challenging"
+    link: https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026
+    says: >-
+      Models that steer robots can now follow simple commands such as "clean the kitchen" in an unfamiliar, controlled
+      environment. They still don't perform well with unusual shapes of objects and unexpected events.
+  - id: game-rules
+    source: poole-artificial-intelligence
+    where: Section 1.1.1, paragraph on the Turing test
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S1.html
+    says: >-
+      The test is an imitation game. An interrogator can ask a witness any question through a text interface. If the
+      interrogator can't distinguish the witness from a human, the witness must be intelligent.
+  - id: test-on-new
+    source: smola-dive-into-deep-learning
+    where: >-
+      Introduction, section "Key Components", part "Objective Functions", and section "A Motivating Example", list of
+      steps, step 4
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      Doing well on the examples used for training doesn't guarantee accuracy on new inputs. A student who memorises last
+      year's practice exam can still fail an exam with fresh questions, and a model can memorise quirks of its examples. So
+      the data are split, and a held-out test set is used only to measure how well the model does on unseen examples.
+      During training, looking at examples and adjusting are repeated until the model stops getting better.
+  - id: sums-are-easy
+    source: korteling-human-artificial-intelligence
+    where: Section "Complexity and Moravec's Paradox", first paragraph
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC8108480/
+    says: >-
+      For people it is much harder to multiply two random numbers of six digits than to recognise a friend on a photo.
+      Computers are thousands of times faster and better at sums.
