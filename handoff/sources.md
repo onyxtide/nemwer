@@ -4,7 +4,7 @@ State on 27 December 2026. This page is for whoever looks after [`sources/`](../
 
 ## In short
 
-- The catalogue covers all 27 subjects: **1,985 records and 8,773 papers**. Every record says where its licence was read and what a lesson may do with the source.
+- The catalogue covers all 27 subjects: **1,989 records and 8,773 papers**. Every record says where its licence was read and what a lesson may do with the source.
 - **Papers come only from [our paper lists](../sources/papers/README.md).** On 27 December 2026 the project owner replaced the first lists with an audited one, and the check refuses the record of any other paper. Textbooks and courses don't have to be listed.
 - **59 ideas on merged maps rested only on papers outside these lists.** 50 of them have another source now, and [six have none](#ideas-without-a-source). The other three belong to ecology, and got theirs with its complete map ([52](https://github.com/onyxtide/nemwer/pull/52)).
 - **53 animal stories and four lessons still rest on such papers.** They are the next step. [What happens to them](#stories-of-animals-and-finished-lessons).
