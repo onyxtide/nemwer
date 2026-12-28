@@ -1,0 +1,258 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: twenty-questions
+answers:
+- seal: 92ac4c9236ba
+  by: ai
+  'on': '2026-12-27'
+  step: guess-the-animal
+  answer:
+  - 0
+  right: true
+- seal: 776789419f31
+  by: ai
+  'on': '2026-12-27'
+  note: 'Many settings work: every first line from 202 to 210 with every second line from 42 to 46. I chose one
+    near the middle.'
+  step: two-questions
+  answer:
+    first: 206.0
+    second: 44.0
+  right: true
+- seal: bb0f7b6657ba
+  by: ai
+  'on': '2026-12-28'
+  note: Nothing unclear.
+  step: follow-the-bird
+  answer: 2
+  right: true
+- seal: cedfd383a0b3
+  by: ai
+  'on': '2026-12-27'
+  step: how-many-questions
+  answer: 7.0
+  right: true
+- seal: 7daf93fa52d8
+  by: ai
+  'on': '2026-12-27'
+  step: grow-a-tree
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  right: true
+- seal: c2e7a367d3e1
+  by: ai
+  'on': '2026-12-27'
+  step: allowed-questions
+  answer:
+  - - Is it up to 9 centimetres tall?
+    - Is it heavier than 180 grams?
+    - Is it wider than 7 centimetres?
+  - - Is it shaped like a pear?
+    - Does it taste sweet?
+    - Is it taller than it is wide?
+  right: true
+- seal: 3c1195d36cab
+  by: ai
+  'on': '2026-12-28'
+  note: Partly a guess. The step does not give the results with five questions, so line 2 rests on what I know about
+    trees that are too deep. "Same" seemed possible too. The hint about learning by heart only comes two steps later.
+  step: deeper-and-deeper
+  answer:
+  - up
+  - down
+  - same
+  right: true
+- seal: 8c19813b4db8
+  by: ai
+  'on': '2026-12-27'
+  step: another-tree
+  answer:
+  - 0
+  right: true
+- seal: 86523a2b650f
+  by: ai
+  'on': '2026-12-27'
+  step: notes-of-the-tortoise
+  answer:
+  - number
+  - question
+  - leaf
+  - examples
+  right: true
+- seal: d5b5bb98de1c
+  by: ai
+  'on': '2026-12-28'
+  step: who-is-speaking
+  answer:
+  - - '"One moment, I have to go through my whole list first."'
+    - '"The five birds most like you are mostly chinstraps."'
+  - - '"My line climbs at a slant, and you are above it."'
+    - '"One straight cut is enough for me, and it uses both measurements at once."'
+  - - '"Your flipper is short and your bill is long, so you are a chinstrap."'
+    - '"Your first answer was enough. I didn''t need your bill."'
+  right: true
+- seal: bc26a4952127
+  by: ai
+  'on': '2026-12-27'
+  step: the-best-tree
+  answer: 2
+  right: true
+sources:
+- seal: 4a8d5863acc1
+  by: ai
+  'on': '2026-12-28'
+  note: 'Opened the first link (page last updated 2026-06-05), first paragraph of "Classification using a decision
+    tree". It says that trees are "conceptually similar to flow diagrams", "at each step comparing a measurement
+    to a value, and moving left or right down the tree until a classification is reached". Remarks: the source says
+    this of decision trees in general, so "the usual kind of tree" in `allowed-questions` is more careful than the
+    source. The word "leaf" is not in the episode, but it only names the place where the classification is reached.'
+  evidence: compare-number
+  verdict: supported
+- seal: 0b2225450bac
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the first link, the paragraph after the second drawing of a tree in "Classification using a decision
+    tree". It gives the criterion "flipper_length_mm <= 206.5" for the first question, and the drawing shows the
+    same at the top. The first drawing is a general one with other animals. The tree was generated from the penguin
+    data. The sheet doesn't show the question that the lesson draws, so I could not compare that one.
+  evidence: first-question
+  verdict: supported
+- seal: 389c700741fc
+  by: ai
+  'on': '2026-12-28'
+  note: 'Opened the first link, the sentence after the code with the score: "Our model reports an accuracy of ~98%
+    on the test data!" Remark: the depth is not in that sentence. It stands in the code further up in the same section
+    (max_depth=2), where the tree is also fitted on the training data only, so the birds of the test were new to
+    it.'
+  evidence: two-levels
+  verdict: supported
+- seal: a950f1591ee0
+  by: ai
+  'on': '2026-12-28'
+  note: Opened 03-classification.html, both solutions with their pictures. The curve shows about 98.5% right on
+    the test data for a depth of two, and about 97% for five. The sentence that every point of the training data
+    is classified correctly stands with a tree that uses only two of the measurements. But in the drawing of the
+    tree with all four, every end holds a single species too, so “every single bird” is right for both.
+  evidence: deeper
+  verdict: supported
+- seal: d1664af85784
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the full text at Frontiers. Section 2.2, second, third and fifth paragraphs, describes the choice
+    of the most informative test from a set of candidates, the split, the repetition for each part, and that a part
+    with only one value needs no further split. The source adds that it can be better to stop even earlier.
+  evidence: grow
+  verdict: supported
+- seal: 180d0311a3ec
+  by: ai
+  'on': '2026-12-28'
+  note: 'Read the full text on frontiersin.org. Section 2.1, last paragraph: the prediction is “the result of a
+    simple and easy-to-interpret computation (a relatively short series of tests)”, and because of this, trees are
+    said to be interpretable. Section 7, first paragraph: human-readable rules can be read off a tree, while getting
+    human-interpretable information out of a deep neural network is much more challenging. Small remark: the source
+    calls the whole computation simple, and the lesson calls the tests simple. I read this as the same meaning.'
+  evidence: readable
+  verdict: supported
+- seal: e266c2848144
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the full text at Frontiers. Section 2.2, fourth paragraph, says that there is no guarantee of the
+    shortest possible tree. Section 2.1 calls finding the smallest tree that perfectly fits the data NP-hard, and
+    section 4 begins with “very fast” and “generally yields good results”. “It doesn't look ahead” is not said in
+    these words, but it follows from taking the most informative test at each step. The introduction to section
+    2 calls such methods greedy.
+  evidence: no-guarantee
+  verdict: supported
+- seal: 6a893ffcfcaf
+  by: ai
+  'on': '2026-12-28'
+  note: Opened tree.html, section 1.10, second point of the disadvantages. It says that trees can be unstable, because
+    small variations in the data might result in a completely different tree.
+  evidence: unstable
+  verdict: supported
+reading:
+- seal: e0c8906a36ae
+  by: ai
+  'on': '2026-12-28'
+  note: The whale is drawn from the side with one eye, while the reply to "two eyes" says yes for all eight. True
+    of the animals, but a second look at the picture may make somebody hesitate.
+  part: guess-the-animal
+  verdict: ok
+- seal: 3d574a3b0352
+  by: ai
+  'on': '2026-12-28'
+  note: 'All 25 settings that separate the birds count as right, and each wrong setting gets a fitting reply. Small
+    thing: here a long flipper is a yes, in the tree of the next step it is a no.'
+  part: two-questions
+  verdict: ok
+- seal: 118060001c34
+  by: ai
+  'on': '2026-12-28'
+  note: 'The picture and its description say the same, and yes and no are told apart by a tick and a cross as well
+    as by colour. The long bill makes "Chinstrap" a tempting slip, and its reply meets it well. Small thing: in
+    the step before, a yes to the flipper question led to gentoo, and here it is a no.'
+  part: follow-the-bird
+  verdict: ok
+- seal: 40016e084e33
+  by: ai
+  'on': '2026-12-28'
+  part: how-many-questions
+  verdict: ok
+- seal: bb0ca90a56c8
+  by: ai
+  'on': '2026-12-28'
+  note: A specialist may put "stop" before "do the same again", because the check comes before each new split. The
+    reply and the label "Last" make clear what is meant.
+  part: grow-a-tree
+  verdict: ok
+- seal: b193322ee287
+  by: ai
+  'on': '2026-12-28'
+  part: allowed-questions
+  verdict: ok
+- seal: 354126808f50
+  by: ai
+  'on': '2026-12-28'
+  note: It reports what happened in one course, and doesn't claim that a deeper tree is always worse. A drop this
+    small could partly be chance, but the idea behind it is right.
+  part: deeper-and-deeper
+  verdict: ok
+- seal: 8f8d334deb6e
+  by: ai
+  'on': '2026-12-28'
+  part: another-tree
+  verdict: ok
+- seal: d03c52d45013
+  by: ai
+  'on': '2026-12-28'
+  note: '"Rope" and "neighbour" only make sense to somebody who met both in an earlier lesson. The sheet doesn''t
+    show whether that is so.'
+  part: notes-of-the-tortoise
+  verdict: ok
+- seal: bf0ca32efa6b
+  by: ai
+  'on': '2026-12-28'
+  note: Each line has one best machine, and the replies hold up. Two small ideas. A slanted border could also call
+    a bird with a short flipper and a long bill a chinstrap, so "First, your flipper is short. Then, your bill is
+    long" would point to the tree more firmly. And "One moment, I have to go through my whole list first" is a remark,
+    not a reason, although the question asks for a reason.
+  part: who-is-speaking
+  verdict: ok
+- seal: 6d2669204d57
+  by: ai
+  'on': '2026-12-28'
+  part: the-best-tree
+  verdict: ok
+- seal: 8b68c196dfe8
+  by: ai
+  'on': '2026-12-28'
+  note: The recap, the words and the cards agree with the steps and the sources named. Two ideas for the wording.
+    In the recap, "new examples a little less" leaves open less than what; the point is less well than a tree with
+    fewer questions. And the question "What can you do with a tree that is harder with some other machines?" can
+    be misread as a harder tree.
+  part: lesson
+  verdict: ok
