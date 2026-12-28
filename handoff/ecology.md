@@ -1,6 +1,6 @@
 # Handoff: ecology
 
-State on 27 December 2026. **The map is complete and read by independent readers:** 42 units with 242 concepts, 135 lessons and 42 checkpoints, from the first walk with a notebook to rules that hold across all species. Eleven of the units came from biology, 31 are new. No lesson is written yet. The subject's sign is three leaves that follow each other round.
+State on 27 December 2026. **The map is complete and read by independent readers:** 42 units with 242 concepts, 135 lessons and 42 checkpoints, from the first walk with a notebook to rules that hold across all species. Eleven of the units came from biology, 31 are new. The first unit, `reading-nature`, has its three lessons and its checkpoint. The subject's sign is three leaves that follow each other round.
 
 ## The way through the map
 
@@ -35,6 +35,13 @@ State on 27 December 2026. **The map is complete and read by independent readers
 - One source can only be cited, never adapted: `usfs-gopher-tortoise-burrow`, in `communities`.
 - Every concept that came from biology keeps its old address as an alias, such as `biology/food-web`. Never remove one, because other maps link to it.
 
+## What readers marked most in the first lessons
+
+- **A claim a little wider than its source.** The source says what makes a *good* indicator species, and the lesson said what every one *must* be. The turtles of the waterway were "many", but nobody had counted them. Look for "must", "all", "always" and "many" before the first reading.
+- **A place that is too narrow.** `where` has to cover every point of `says`. Name two headings when the points stand under two.
+- **A reply that doesn't fit the wrong idea.** Ask what somebody thought who chose this answer, and begin the reply there.
+- The publisher of the book by Wilson and Primack refuses programs, and so do the open libraries OAPEN and DOAB. The readers found the same text on LibreTexts, without page numbers.
+
 ## What it teaches, and what it leaves to others
 
 How living things depend on each other and on their places: food webs, niches, populations and their models, communities, ecosystems and cycles, biodiversity, conservation, life in a warming climate, tipping points.
@@ -46,5 +53,5 @@ There are no links to Earth science, agriculture or AI yet, because their maps h
 ## Next steps, in order
 
 1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. Begin with `reading-nature`.
+2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. `reading-nature` is done. Go on with `who-eats-whom`.
 3. The ids of units, concepts and lessons never change once they are merged. Titles, order and sources can.

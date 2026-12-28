@@ -1,0 +1,525 @@
+format: lesson/1
+id: from-letters-to-numbers
+title: From letters to numbers
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Explain how a computer keeps letters although it only has numbers
+  - Find the number of a letter, and tell the sign 7 from the number 7
+  - Work out how many bytes a short message takes
+  - Say why some messages turn into gibberish on the way
+
+terms:
+  - id: ascii
+    term: ASCII
+    means: An old list of 128 signs with a number for each. It has the English letters, the digits and some more.
+  - id: unicode
+    term: Unicode
+    means: A list that aims to give a number to every sign of every script in the world.
+  - id: utf-8
+    term: UTF-8
+    means: A rule that turns each number from the Unicode list into one, two, three or four bytes.
+
+steps:
+  - id: a-number-for-every-letter
+    title: A number for every letter
+    text: >-
+      A byte holds a number from 0 to 255. It can't hold an A. So people give every letter a number, and the computer
+      keeps the number.
+
+      But which number? Anybody could make up a list of their own.[@own-list] Say your computer has one in which 1
+      means A. Your printer has another one, in which 1 means z.
+    analogy:
+      picture: Shirts in a changing room
+      stands_for:
+        - here: the shirt
+          means: a letter
+        - here: the number on the hook
+          means: the number that the computer keeps
+        - here: the coach who knows which shirt hangs where
+          means: the list
+      stops_working: >-
+        A hook is empty once you take your shirt. A number in the list is never used up. You can write a thousand A's.
+    visual:
+      type: image
+      file: figures/cloakroom.svg
+      alt: >-
+        Three hooks in a changing room, with the numbers 65, 66 and 67. On them hang three shirts with the letters A, B
+        and C.
+      caption: In this list, the number 65 holds the A.
+    exercise:
+      type: choice
+      ask: You type an A on your computer and send it to your printer. What comes out?
+      options:
+        - text: z
+          correct: true
+          say: >-
+            Yes. The printer only gets the number 1, and looks it up in its own list. Nobody made a mistake, and still
+            it went wrong.
+        - text: A
+          say: >-
+            That's what you want, and it's what you'd get if both used the same list. But the letter itself never
+            travels. What does the printer get?
+        - text: "1"
+          say: >-
+            The 1 does arrive, you're right about that. But the printer doesn't print it. It takes it for the number
+            of a letter, and looks it up.
+        - text: Nothing at all
+          say: >-
+            A machine that notices the mix-up would be nice. But for the printer, a 1 is a perfectly good number. It
+            finds something in its list.
+      hints:
+        - What travels from the computer to the printer, the letter or its number?
+        - Look up the 1 in the printer's list.
+
+  - id: one-list-for-all
+    title: One list for all
+    text: >-
+      To avoid such mix-ups, people agreed on one list, called [ASCII](#ascii). It has room for 128 signs, and seven
+      bits are enough for that.[@ascii-128]
+
+      The capital A has the number 65. Each letter after it has one more, so B is 66.[@capitals] There are no gaps up
+      to Z.
+    exercise:
+      type: number
+      ask: Which number does the capital H have?
+      answer: 72
+      tolerance: 0
+      check: 65 + 7
+      right: H is the eighth letter, so it comes seven steps after A. 65 + 7 = 72.
+      wrong:
+        - answer: 73
+          say: >-
+            H is the eighth letter, so you added 8. But A is the first letter, and nothing has been added to it yet.
+            How many steps is it from A to H?
+        - answer: 71
+          say: >-
+            One short, and that happens easily when you count letters. Put a finger down for each step after A, that
+            is B, C, D and so on.
+        - answer: 8
+          say: >-
+            H is the eighth letter of the alphabet, that's true. But this list doesn't begin with the letters. The A
+            already has the number 65.
+        - answer: 104
+          say: >-
+            That's the small h, so somebody knows their ASCII! Capital letters have numbers of their own, and theirs
+            begin at 65.
+      otherwise: Start at A with 65, and go through the alphabet one letter at a time. Each step adds 1.
+      hints:
+        - A is 65, B is 66. Go on like this.
+        - From A to H it's seven steps.
+
+  - id: the-strange-order
+    title: A strange order
+    text: >-
+      Capital letters begin at 65, small letters at 97 and digits at 48. So a small b is another sign than a capital
+      B.[@capitals][@digits] The computer only sees two different numbers.
+
+      Now it sorts a few file names. It compares the numbers of the first signs. The programming language Python, for
+      example, sorts like this.[@sort-by-number]
+    exercise:
+      type: order
+      ask: In which order does the computer put these names?
+      ends: {first: Top of the list, last: Bottom of the list}
+      items:
+        - text: 7 sheep
+          value: 48 + 7
+        - text: Barn
+          value: 65 + 1
+          say: >-
+            Digits have the numbers from 48 on, and capital letters start at 65. So a name that starts with a digit
+            comes before any letter.
+        - text: Zebra
+          value: 65 + 25
+          say: Both start with capital letters, so they belong in the order of the alphabet. The B is 66 and the Z is 90.
+        - text: apple
+          value: 97
+          say: >-
+            In a dictionary, apple would come long before Zebra. But the capital letters end with Z at 90, and the
+            small ones only begin at 97.
+        - text: bleat
+          value: 97 + 1
+          say: Both start with small letters, so they belong in the order of the alphabet. The a is 97 and the b is 98.
+      right: >-
+        So capital and small letters are kept apart. If a list on your computer ever looked like this, now you know why.
+      hints:
+        - Look only at the first sign of each name.
+        - "The blocks come in this order: digits, capital letters, small letters."
+
+  - id: the-sign-is-not-the-number
+    title: The sign 7 isn't the number 7
+    text: >-
+      Digits are signs too, so they are in the list as well. The sign 0 has the number 48, the sign 1 has 49, and so
+      on.[@digits]
+
+      You can calculate with the number 25, and it fits into a single byte. But now you type "25" into a message, as
+      text.
+    exercise:
+      type: choice
+      ask: Which bytes does the computer keep for the text "25"?
+      options:
+        - text: 50 and 53
+          correct: true
+          check: 48 + 2 == 50
+          say: >-
+            Yes, one byte for each sign, 48 + 2 and 48 + 5. That's why a program has to turn a typed number into a
+            real one before it can calculate.
+        - text: A single byte, 25
+          check: 48 + 2 == 25
+          say: >-
+            That would be right for the number 25, when you want to calculate with it. But in a message, you typed two
+            signs. Each one needs its place in the list.
+        - text: 2 and 5
+          check: 48 + 2 == 2
+          say: >-
+            Two bytes, one for each sign, that's the right idea. But look at the list again. The sign 0 isn't at 0.
+            Where does it stand?
+        - text: 49 and 52
+          check: 48 + 2 == 49
+          say: >-
+            So close. You are one short with both of them. The sign 0 has the number 48, so the sign 1 is 49. Which
+            one is the sign 2?
+      hints:
+        - How many signs did you type?
+        - Start at 48 for the sign 0, and count up to the sign 2.
+
+  - id: too-small-for-the-world
+    title: Too small for the world
+    text: >-
+      The 128 places of ASCII are enough for American English. For many other languages they are too few, and some
+      Asian languages alone have many thousands of signs.[@too-few]
+
+      So there is a bigger list, [Unicode](#unicode). It aims to give a number to every sign that people write with,
+      and it has room for about 1.1 million.[@unicode-room]
+    exercise:
+      type: sort
+      ask: Which signs are in ASCII already, and which need Unicode?
+      groups:
+        - name: Already in ASCII
+          items:
+            - {text: The letter q, say: "It's one of the 26 letters of English, so it was in the old list from the beginning. It kept its number in the new one."}
+            - {text: "The question mark ?", say: "It isn't a letter, but English can't do without it. The old list has the common punctuation marks."}
+            - {text: The digit 9, say: "Digits are signs as well. You met them at 48 to 57."}
+        - name: Only in Unicode
+          items:
+            - {text: The é in café, say: "It looks like an e with a little extra. But it's a sign of its own, and English hardly needs it, so it found no place in the old list."}
+            - {text: The Greek letter Ω, say: "It's a letter like any other for people who write Greek. But the old list was made for English."}
+            - {text: The emoji 😀, say: "Emojis are in the list of signs too. This one has the number 128,512, far beyond 127."}
+      hints:
+        - Which of these signs do you need to write a text in English?
+        - The old list has only 128 places. It was made with English in mind.
+
+  - id: fifteen-bytes
+    title: The fifteen-byte puzzle
+    text: >-
+      [UTF-8](#utf-8) turns every number of the list into bytes. Only the signs of ASCII take 1 byte. All others take
+      2 to 4.[@utf8] A Greek letter usually takes 2, and an emoji such as 😀 takes 4.[@greek-and-emoji]
+
+      Your friend sends you a riddle. "My message has 6 signs and takes 15 bytes."
+    exercise:
+      type: explore
+      ask: Put together a message of exactly 6 signs and 15 bytes. Any that fits will do.
+      controls:
+        - {id: latin, label: English letters, from: 0, to: 6, step: 1, start: 4}
+        - {id: greek, label: Greek letters, from: 0, to: 6, step: 1, start: 1}
+        - {id: emoji, label: Emojis, from: 0, to: 6, step: 1, start: 0}
+      values:
+        signs: latin + greek + emoji
+        size: latin + 2*greek + 4*emoji
+      graph:
+        alt: >-
+          Three columns show how many bytes each kind of sign takes. The column on the left is for the English
+          letters, the one in the middle for the Greek letters, and the one on the right for the emojis.
+        x: {label: "English letters, Greek letters, emojis", from: 0, to: 3}
+        y: {label: Bytes, from: 0, to: 24}
+        curves:
+          - label: Bytes for each kind
+            y: latin*max(0, 1 - floor(abs(x - 0.5) + 0.5)) + 2*greek*max(0, 1 - floor(abs(x - 1.5) + 0.5)) + 4*emoji*max(0, 1 - floor(abs(x - 2.5) + 0.5))
+            colour: blue
+      readouts:
+        - {label: Signs, value: signs}
+        - {label: Bytes, value: size}
+      goal: [signs == 6, size == 15]
+      solution: {latin: 3, greek: 0, emoji: 3}
+      right: >-
+        That fits. There are two ways to do it. Three English letters and three emojis work, and so do one English
+        letter, three Greek ones and two emojis.
+      wrong:
+        - when: signs > 6
+          say: >-
+            That's more than 6 signs. Take some away first. Then you can fill up the bytes by swapping cheap signs for
+            more expensive ones.
+        - when: signs < 6
+          say: >-
+            That's fewer than 6 signs. Add some first, and the cheapest will do. After that, swap them until the bytes
+            are right.
+        - when: size < 15
+          say: >-
+            Six signs, that's right. But they take too few bytes. Swap a cheap sign for a more expensive one. How many
+            bytes does that add?
+        - when: size > 15
+          say: >-
+            Six signs, that's right. But they take too many bytes. Swap an emoji for a cheaper sign. With an English
+            letter you save 3 bytes, and with a Greek one 2.
+      hints:
+        - Get the number of signs right first. Then swap one kind for another.
+        - An emoji in place of an English letter adds 3 bytes. Start with six English letters.
+
+  - id: cut-in-the-middle
+    title: Cut in the middle
+    text: >-
+      Your friend sends you a greeting in Greek, Γεια. Four letters, so eight bytes. But the line breaks off
+      after five of them.
+
+      Bytes of the same sign belong together. If they are torn apart, the sign may be damaged.[@torn]
+    visual:
+      type: image
+      file: figures/cut-in-a-letter.svg
+      alt: >-
+        The four letters of Γεια stand in a row. Below each letter are two boxes for its two bytes, eight boxes in
+        all. A line cuts the row after the fifth box, in the middle of the third letter.
+      caption: The cut goes right through the third letter.
+    exercise:
+      type: fill
+      ask: What did you get? Complete the sentences.
+      text: >-
+        The first four bytes are [[two]] whole letters. The fifth byte is only [[half]] of the next letter. On its
+        own, it stands for [[no letter]].
+      extra: [four, an English letter]
+      right: >-
+        A program can then put the sign � in its place. It means that something was here, but it couldn't be
+        read.[@replacement]
+      wrong:
+        - {tile: four, gap: two, say: "Four bytes would be four letters in English. But these are Greek letters, and each of them takes two bytes."}
+        - {gap: two, say: "This gap asks for a number of letters. Look at the picture. How many letters lie completely on the left of the cut?"}
+        - {gap: half, say: "Each of these letters has two bytes. Only one of them came through before the line broke off. So how much of the letter is that?"}
+        - {tile: an English letter, gap: no letter, say: "One byte is enough for an English letter, that's a clever thought. But UTF-8 marks the bytes of longer signs, so that nobody takes them for a letter of ASCII."}
+        - {gap: no letter, say: "Think of half a banknote. Can you still buy something with it? The byte needs its other half before it means anything."}
+      hints:
+        - Each of these Greek letters takes two bytes.
+        - Look for the cut in the picture. What is whole on its left side, and what isn't?
+
+  - id: the-journey-of-a-letter
+    title: The journey of an é
+    text: >-
+      You write café to your friend. UTF-8 keeps single bytes for ASCII. So the é takes more than one, although its
+      number in the Unicode list is only 233.[@e-acute]
+
+      On the way, it is a number, then bytes, then a number again. In the end a font draws it, and the exact shape
+      depends on that font.[@font]
+    exercise:
+      type: order
+      ask: Bring the stations of the journey into the right order.
+      ends: {first: On your side, last: On your friend's side}
+      items:
+        - text: You type an é
+        - text: The list gives it the number 233
+          say: Before there is a number, there must be a sign to look up. That's the é you typed.
+        - text: UTF-8 turns the number into two bytes
+          say: UTF-8 works with numbers. So the é has to become its number from the list first.
+        - text: The bytes travel to your friend
+          say: Only bytes can go through the line. So the number has to be packed into bytes before it sets off.
+        - text: Your friend's device turns them back into 233
+          say: This happens at your friend's end. So the bytes must have arrived before anybody can unpack them.
+        - text: A font draws an é on your friend's screen
+          say: The font has to know which sign to draw. For that it needs the number, not the bare bytes.
+      right: >-
+        If your friend's device used another rule for the way back, the bytes would be read wrongly. Then café could
+        turn into gibberish.[@mojibake]
+      hints:
+        - The way back is the way there in reverse.
+        - What must be known before the bytes can be made? What must be known before the font can draw?
+
+  - id: count-the-bytes
+    title: How long is this message?
+    challenge: true
+    text: >-
+      One last message, and everything counts, even what you don't see. A space is a sign of ASCII as well.[@capitals]
+
+      Your friend writes: OK, Ζωή!
+
+      The OK is in English letters, and Ζωή is in Greek ones. The Ζ looks like the English Z. But signs can look the
+      same and still be different ones.[@look-alike]
+    exercise:
+      type: number
+      ask: How many bytes does this message take in UTF-8?
+      answer: 11
+      tolerance: 0
+      check: 5*1 + 3*2
+      right: >-
+        Five signs come from ASCII, which are O, K, the comma, the space and the exclamation mark. The three Greek
+        letters take two bytes each, and 5 + 6 = 11.
+      wrong:
+        - answer: 8
+          say: >-
+            The message has eight signs, and in English that would be eight bytes. Which of these signs take more? And
+            did you count the comma, the space and the exclamation mark?
+        - answer: 10
+          say: >-
+            Nearly. Either you missed the space, which is a sign like any other, or you took the Ζ for an English
+            letter. Go through the message once more.
+        - answer: 16
+          say: >-
+            Two bytes for every sign would be 16. But the signs of ASCII still take only one byte each, even when
+            Greek letters stand next to them.
+        - answer: 9
+          say: >-
+            One or two signs went missing. The comma, the space and the exclamation mark all count, although you don't
+            say them aloud.
+      otherwise: >-
+        Make two piles. One is for the signs of ASCII, the other for the Greek letters. How many are in each, and what
+        do they take?
+      hints:
+        - Count the signs of ASCII first. The comma, the space and the exclamation mark belong to them.
+        - Three letters are Greek. Each of them takes two bytes.
+
+recap:
+  - A computer keeps a number for each sign, and both sides need the same list.[@own-list]
+  - ASCII has 128 signs.[@ascii-128] The capital A is 65, and each letter after it is one more.[@capitals]
+  - The sign 7 isn't the number 7. In the list, the digits start at 48.[@digits]
+  - Unicode aims to have a number for every sign of every script.[@unicode-room]
+  - UTF-8 writes these numbers with one to four bytes, and the signs of ASCII take one.[@utf8]
+
+cards:
+  - id: how-letters-are-kept
+    concept: text-encoding
+    ask: How does a computer keep a letter?
+    answer: As a number from an agreed list. In ASCII, for example, A is 65.[@capitals]
+  - id: text-seven
+    concept: text-encoding
+    ask: Which number does the computer keep for the sign 7 in a text?
+    answer: 55. The sign 0 is at 48, and seven more make 55.[@digits]
+  - id: ascii-or-unicode
+    concept: text-encoding
+    ask: What is the difference between ASCII and Unicode?
+    answer: ASCII has 128 signs, enough for American English.[@ascii-128][@too-few] Unicode aims to cover every script, with room for about 1.1 million.[@unicode-room]
+  - id: bytes-in-utf-8
+    concept: text-encoding
+    ask: How many bytes does one sign take in UTF-8?
+    answer: One to four. Signs of ASCII take one,[@utf8] Greek letters usually two, and an emoji such as 😀 four.[@greek-and-emoji]
+  - id: gibberish
+    concept: text-encoding
+    ask: A message arrives full of strange signs. What has probably happened?
+    answer: It was written with one rule and read with another. So its bytes were looked up in the wrong list.[@mojibake]
+
+adapted_from:
+  - source: wienand-computer-science-bottom-up
+    parts: the section on ASCII in chapter 2, with the video card and the printer
+    changes: Retold as a riddle, with new examples and exercises.
+  - source: klabnik-rust-programming-language
+    parts: the idea of a text that is cut in the middle of a letter, from chapter 8.2
+    changes: Told without a programming language, with another word and a new picture.
+
+evidence:
+  - id: own-list
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.3.1, ASCII, first paragraph
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Anyone could make up their own mapping between characters and numbers. The example is a video card that shows an
+      A for the value 1, and a printer for which 1 means a lower-case z.
+    quote: anyone could arbitrarily make up a mapping between characters and numbers
+  - id: ascii-128
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.3.1, ASCII, second paragraph
+    link: https://www.bottomupcs.com/ch02.html
+    says: ASCII was invented to avoid such different mappings. It is a 7-bit code, so there are 128 available codes.
+  - id: capitals
+    source: kann-mips-assembly
+    where: Section 1.3, Character Representation, table 1-5 and the paragraph on patterns in upper case and lower case letters
+    link: https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Introduction_To_MIPS_Assembly_Language_Programming_(Kann)/01%3A_Introduction/1.03%3A_Character_Representation
+    says: >-
+      A is 0100 0001, which is 65, and B is 0100 0010, which is 66. Each new letter is one more. The lower case
+      letters work the same way, and a is 0110 0001, which is 97. The table also lists the space, with the number 32.
+  - id: digits
+    source: kann-mips-assembly
+    where: Section 1.3, Character Representation, the paragraphs on numbers as character data
+    link: https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Introduction_To_MIPS_Assembly_Language_Programming_(Kann)/01%3A_Introduction/1.03%3A_Character_Representation
+    says: >-
+      The digit 0 is 0011 0000 in ASCII, which is 48, and the other digits follow it. The number 13 is 0xD, but the
+      characters "13" are 0x3133. To turn a digit into its number, subtract the value of the character 0.
+  - id: sort-by-number
+    source: python-documentation
+    where: Python tutorial, section 5.8, Comparing Sequences and Other Types
+    link: https://docs.python.org/3/tutorial/datastructures.html#comparing-sequences-and-other-types
+    says: >-
+      Python compares two texts sign by sign. The first two signs are compared, and if they differ, they decide. The
+      order of the signs is that of their Unicode numbers.
+    quote: Lexicographical ordering for strings uses the Unicode code point number to order individual characters.
+  - id: too-few
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.3.1, ASCII, fourth paragraph
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      The characters of ASCII are sufficient for American English, but it becomes very restrictive for other
+      languages, above all for Asian languages, which can have many thousands of characters.
+    quote: Asian languages which can have many thousands of unique characters
+  - id: unicode-room
+    source: python-documentation
+    where: Unicode guide, Introduction to Unicode, Definitions, first four paragraphs and the table
+    link: https://docs.python.org/3/howto/unicode.html
+    says: >-
+      Unicode aims to list every character used by human languages and to give each one its own code. The codes go
+      from 0 to 0x10FFFF, about 1.1 million values, and fewer are assigned. The table lists the grinning face emoji
+      with the number 0x1F600, which is 128,512.
+    quote: aims to list every character used by human languages and give each character its own unique code
+  - id: utf8
+    source: mozilla-mdn-web-docs
+    where: Glossary, UTF-8, first two paragraphs
+    link: https://developer.mozilla.org/en-US/docs/Glossary/UTF-8
+    says: >-
+      Each character is represented by one to four bytes. The first 128 characters are exactly those of ASCII, so a
+      text in ASCII is already valid UTF-8. All others take two to four bytes.
+    quote: Each character is represented by one to four bytes.
+  - id: greek-and-emoji
+    source: mozilla-mdn-web-docs
+    where: TextEncoder, encodeInto() method, section Buffer sizing
+    link: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto
+    says: >-
+      The signs with the numbers 0x80 to 0x7FF include Greek, Cyrillic, Hebrew and Arabic. In UTF-8 a text in these
+      scripts takes about twice as many bytes as one in English with the same number of letters. Signs beyond the
+      first 65,536, usually mathematical symbols, emojis and historical scripts, take 4 bytes.
+  - id: torn
+    source: mozilla-mdn-web-docs
+    where: Glossary, UTF-8, second paragraph
+    link: https://developer.mozilla.org/en-US/docs/Glossary/UTF-8
+    says: Characters outside ASCII take more than one byte. They can be corrupted if the bytes are separated and not put together again.
+    quote: they run the risk of being corrupted if the bytes are separated and not recombined
+  - id: replacement
+    source: python-documentation
+    where: Unicode guide, section The String Type, the paragraph on the errors argument
+    link: https://docs.python.org/3/howto/unicode.html
+    says: >-
+      When bytes can't be turned into text by the rules, a program can put U+FFFD in their place, a sign called
+      REPLACEMENT CHARACTER.
+  - id: e-acute
+    source: python-documentation
+    where: Unicode guide, section Unicode Properties, the example that begins with chr(233), and section Encodings, the rules for UTF-8
+    link: https://docs.python.org/3/howto/unicode.html
+    says: The number 233, or 0x00e9, is the character LATIN SMALL LETTER E WITH ACUTE. Numbers of 128 and more become two, three or four bytes in UTF-8.
+  - id: font
+    source: python-documentation
+    where: Unicode guide, section Definitions, last paragraph, on glyphs, and sections Encodings and The String Type for the way from numbers to bytes and back
+    link: https://docs.python.org/3/howto/unicode.html
+    says: >-
+      A text is a row of numbers. An encoding turns them into bytes, and back into numbers again. What you see on the
+      screen is called a glyph. The exact details of its shape depend on the font. Finding the right one is generally
+      the job of the part of the system that draws the font.
+  - id: mojibake
+    source: mozilla-mdn-web-docs
+    where: Glossary, Unicode, third paragraph
+    link: https://developer.mozilla.org/en-US/docs/Glossary/Unicode
+    says: >-
+      Before Unicode, different scripts were stored with different lists. If it wasn't clear which one a text used,
+      other computers displayed it wrongly, or damaged it. Text in which signs are replaced with gibberish is a known
+      problem called mojibake.
+  - id: look-alike
+    source: python-documentation
+    where: Unicode guide, Introduction to Unicode, Definitions, third paragraph
+    link: https://docs.python.org/3/howto/unicode.html
+    says: >-
+      There is a sign for the Roman numeral one, apart from the capital letter I. The two usually look the same, but
+      they are different characters with different meanings.
+    quote: They’ll usually look the same, but these are two different characters that have different meanings.

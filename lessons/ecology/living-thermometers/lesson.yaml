@@ -1,0 +1,710 @@
+format: lesson/1
+id: living-thermometers
+title: Living thermometers
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Tell which animals make good signs for the health of a place, and why
+  - Work out the score of a stream from the animals that live in it
+  - Know what a sign can tell you, and what it can't
+  - Say what volunteers can do for science, and what keeps their records reliable
+
+terms:
+  - id: indicator-species
+    term: indicator species
+    means: A kind of animal or plant that tells you how the place where it lives is doing.
+  - id: larva
+    term: larva
+    means: The young form of many insects. It often looks quite different from the adult, as a caterpillar does from a butterfly.
+  - id: citizen-science
+    term: citizen science
+    means: Research in which volunteers take part, together with scientists.
+
+steps:
+  - id: ask-the-frogs
+    title: How are you, pond?
+    about: indicator-species
+    text: >-
+      A pond can't tell you how it feels. With people it is easier, because a thermometer shows a fever. But some
+      animals and plants work like a thermometer for the place they live in. They are called [indicator
+      species](#indicator-species).[@thermometer]
+
+      Near Chicago, researchers check on wetlands by listening for frogs.[@listening]
+    visual:
+      type: image
+      file: figures/frog-thermometer.svg
+      alt: A big green frog calls from a lily pad. Next to it, a large thermometer stands in the water.
+    analogy:
+      picture: A thermometer for a fever
+      stands_for:
+        - {here: the thermometer, means: "the frogs, or another indicator species"}
+        - {here: the number that it shows, means: how many frogs there are}
+        - {here: a number that isn't normal, means: trouble in the wetland}
+      stops_working: >-
+        A fever is a number that is too high. For the frogs, a number that is too low is the bad sign. And what is
+        normal for a person is known, while each pond has a number of its own.
+    exercise:
+      type: choice
+      ask: Which animal would make the best living thermometer for a pond?
+      options:
+        - text: A loud frog that does badly in dirty water
+          correct: true
+          say: >-
+            Yes. It is easy to find, and it reacts when the water gets worse. A good thermometer needs both.
+        - text: A shy newt that hardly anybody ever sees
+          say: >-
+            It may well be sensitive. But when you don't see one, is it gone, or is it only hiding? You couldn't tell a
+            sick pond from a healthy one.[@easy-to-find]
+        - text: A fish that lives equally well in clean and dirty water
+          say: >-
+            You would always find it, that is a plus. But think of a thermometer that shows the same number whether you
+            are ill or well. What would you learn from it?
+        - text: A goose that rests there for a single night
+          say: >-
+            Nobody overlooks a goose, that is true. But it has spent its life in other places. If it is ill, which of
+            them made it so?
+      hints:
+        - A thermometer has to react. Which of the animals would notice dirty water?
+        - You also have to be able to find it, or you can't read the thermometer.
+
+  - id: thin-skin
+    title: What a frog notices
+    about: indicator-species
+    text: >-
+      Frogs begin their lives in the water and later live on land as well. So they can tell you about
+      both.[@water-and-land]
+
+      Their thin, moist skin lets water in. When the water is polluted, harmful things come in as well, such as
+      fertilisers from the fields.[@skin] Green frogs are also easy to find, because they are noisy.[@easy-to-find]
+    visual:
+      type: image
+      file: figures/thin-skin.svg
+      alt: >-
+        A frog swims under water. Around it are six drops, three of them marked with a cross. From each drop, an arrow
+        leads to its skin.
+      caption: The drops with a cross carry something harmful. The skin lets them in as well.
+    exercise:
+      type: fill
+      ask: Someone wants to watch mice instead of frogs. Complete your answer.
+      text: >-
+        A field mouse spends its life on [[land]], but a green frog also lives in the [[water]]. The mouse wears a coat
+        of fur, but the frog has a thin, moist [[skin]] that lets things in. And mice are hard to hear, but green frogs
+        are [[noisy]], so you know where to look.
+      extra: [rare, shell]
+      right: >-
+        Two places, a thin skin and a loud voice. A frog meets a lot of what happens around it, and it is easy to find.
+      wrong:
+        - tile: rare
+          gap: noisy
+          say: >-
+            Rare animals are something special. But if there are only a few, you find hardly any even where all is well.
+            What helps you to find a frog in the dark?
+        - tile: shell
+          gap: skin
+          say: >-
+            A shell is a cover, so you are looking in the right place. But it would keep things out, and a frog has
+            none. What do you touch when you touch a frog?
+        - gap: land
+          say: Here you need the place where a field mouse spends all its time. It is the drier one of the two.
+        - gap: water
+          say: This is where a frog begins its life. A field mouse would rather stay out of it.
+        - gap: skin
+          say: This word stands against the fur of the mouse. It is the outside of a frog.
+        - gap: noisy
+          say: >-
+            This is the opposite of what the sentence says about mice. How do the researchers know where the frogs are?
+      hints:
+        - Each sentence sets a mouse against a frog. Look for the opposite.
+        - Two of the gaps are places.
+
+  - id: year-after-year
+    title: Listen every year
+    about: indicator-species
+    text: >-
+      Researchers count the frogs once a year. If the number stays about the same, the place is stable. If it falls,
+      other species there might be at risk too.[@yearly-count]
+
+      But numbers always wobble. Say that one bad summer alone can cost 20 of 100 frogs. And say that, behind the
+      wobble, the frogs really become 5% fewer every year.
+    exercise:
+      type: explore
+      ask: After how many years is the slow loss first larger than what one bad summer can do?
+      controls:
+        - {id: years, label: Years of counting, from: 0, to: 14, step: 1, start: 1}
+      values:
+        left: 100*0.95^years
+        gone: 100 - 100*0.95^years
+      graph:
+        alt: >-
+          A line for the number of frogs. It begins at 100 and sinks a little every year, to about 49 after 14 years. A
+          level line at 80 marks what is left after one bad summer.
+        x: {label: Years, from: 0, to: 14}
+        y: {label: Frogs, from: 40, to: 100}
+        curves:
+          - {label: Frogs with the slow loss, y: 100*0.95^x, colour: leaf}
+          - {label: Left after one bad summer, y: 80, colour: ember}
+        points:
+          - {x: years, y: left}
+      readouts:
+        - {label: Frogs left, value: left}
+        - {label: Frogs lost, value: gone}
+      goal:
+        - gone > 20
+        - 100 - 100*0.95^(years - 1) <= 20
+      solution: {years: 5}
+      right: >-
+        After five years about 77 frogs are left, fewer than one bad summer would explain. A single count can't show
+        such a slow loss. That is why people come back every year.
+      wrong:
+        - when: years < 5
+          say: >-
+            The frogs are becoming fewer, you can see that. But somebody could still say that it was only a bad summer.
+            How many may be missing before that excuse is used up?
+        - when: years > 5
+          say: >-
+            By now nobody would doubt it. But for the frogs, every year matters. Could you have been sure a little
+            earlier?
+      hints:
+        - Watch the number of lost frogs. When does it pass 20?
+        - Where does the falling line cross the level one?
+
+  - id: under-a-stone
+    title: Look under a stone
+    about: indicator-species
+    text: >-
+      Under the stones of a stream live many small animals, most of them insects.[@under-a-rock] There, the
+      [larva](#larva) of a caddisfly often builds a house of tiny stones, twigs or leaves. The larva of a crane fly has
+      no legs.[@larvae]
+
+      Adults leave the water and fly.[@short-lives] At rest, a mayfly holds its wings straight up, and a stonefly lays
+      them flat.[@wings]
+    exercise:
+      type: label
+      ask: Who is who? Give each animal its name.
+      figure:
+        file: figures/who-is-who.svg
+        alt: >-
+          Four insects. The first rests on a stone with its wings up in the air. The second is seen from above, with its
+          wings folded along its back. The third looks out of a tube of twigs. The fourth looks like a worm.
+      places:
+        - part: upright
+          name: Mayfly
+          find: The insect at the top left, on a stone, with its wings in the air
+          say: >-
+            Both insects in the upper row have wings, so it is easy to swap them. This one holds them up like a sail.
+            Who does that?
+        - part: flat
+          name: Stonefly
+          find: The insect at the top right, seen from above, with its wings folded along its back
+          say: >-
+            It has wings as well, but it doesn't show them off. They lie on its back like a folded coat. Look for the
+            one that rests like this.
+        - part: house
+          name: Caddisfly larva
+          find: The animal at the bottom left, with its head sticking out of a tube of twigs
+          say: >-
+            What looks like a bundle of twigs is a home. Its builder pulls back inside when there is danger. Which young
+            insect does that?
+        - part: legless
+          name: Crane fly larva
+          find: The animal at the bottom right, long and soft like a worm
+          say: >-
+            It is easy to take it for a worm. Look for the one thing that the other three have and this one doesn't. Who
+            gets by without them?
+      right: >-
+        Two adults and two larvae. The flying adults live for only a few days or weeks. Most of their lives, such
+        insects typically spend as larvae in the water.[@short-lives]
+      hints:
+        - Begin with the two that have no wings.
+        - "Straight up or flat: how do the wings lie on each of the other two?"
+
+  - id: who-goes-who-stays
+    title: Who goes, who stays?
+    about: indicator-species
+    text: >-
+      Mayflies, caddisflies and stoneflies are at home in undisturbed streams. In spite of their names, they aren't
+      counted among the flies. Where a stream is polluted or disturbed, flies and midges often take their
+      place.[@replaced]
+
+      So how do scientists know who should be there? They look at clean streams nearby and note which kinds live
+      there.[@reference]
+    exercise:
+      type: predict
+      ask: What is most likely to happen to each of these?
+      change: Dirty water flows into a clean stream, month after month.
+      items:
+        - text: Kinds of mayflies and stoneflies in it
+          goes: down
+          say: >-
+            The stream is their home, so you might expect them to stay. But they are at home where nothing disturbs it,
+            and in polluted streams others often take their place.[@replaced]
+        - text: Flies and midges in it
+          goes: up
+          say: >-
+            Dirt sounds bad for everybody. But animals that can stand it might even grow in number.[@sensitive] Flies
+            and midges are often the ones that move in.[@replaced]
+        - text: The list of kinds that belong in a clean stream there
+          goes: same
+          say: >-
+            The list comes from clean streams, so the dirt in this one doesn't change it. That is what makes it useful.
+            A ruler mustn't shrink together with the thing you measure.
+      hints:
+        - Which of these animals are at home in undisturbed streams?
+        - Where does the list come from?
+
+  - id: call-the-roll
+    title: Call the roll
+    about: indicator-species
+    text: >-
+      Now do what a teacher does in the morning. Go through the list and see who is there. The share of the expected
+      kinds that you find is the score of the stream. With 80% it might pass. With only 50% it has problems.[@roll-call]
+
+      Here is the list for one stream. Everyone with a tick was in the net.
+    visual:
+      type: image
+      file: figures/roll-call.svg
+      alt: >-
+        A list with 20 small insects in four rows of five, each with a box beside it. There are 3 ticks in the first
+        row, 2 in the second, 5 in the third and 3 in the fourth.
+      caption: Each box is a kind of its own that belongs in a clean stream there. A tick means found.
+    exercise:
+      type: number
+      ask: What is the score of this stream, in per cent?
+      answer: 65
+      tolerance: 0
+      check: 13/20*100
+      right: >-
+        13 of the 20 kinds are there, and that is 65%. So 35% of the kinds that belong there are missing. It is time to
+        look for the reason.
+      wrong:
+        - answer: 13
+          say: >-
+            You found all the ticks. But 13 out of 14 would be splendid, and 13 out of 100 would be sad. Compare your
+            number with the length of the list.
+        - answer: 35
+          say: >-
+            That is a true number about this stream, but it is the share of those who are missing. The score is about
+            those who came.
+        - answer: 7
+          say: >-
+            Seven kinds are missing, you counted correctly. But the score asks how many are there, and it is a share of
+            the whole list.
+        - answer: 0.65
+          say: You have worked it out already. It only has to be written in per cent. How many out of 100 is that?
+        - answer: 60
+          say: >-
+            That would be 12 of the 20, so you are one tick short. Go through the rows once more. The third row is full.
+        - answer: 70
+          say: >-
+            That would be 14 of the 20, so you have one tick too many. Go through the rows once more. How many are there
+            in the second one?
+        - above: 100
+          say: >-
+            Some boxes are empty, so fewer kinds came than were expected. Can the share be more than the whole list?
+            Divide the ticks by the number of boxes, not the other way round.
+      otherwise: Count the ticks, then count all the boxes. What share of the boxes has a tick?
+      hints:
+        - How many kinds are on the list, and how many of them have a tick?
+        - Ten ticks would be 50%. How much does each further tick add?
+
+  - id: after-the-fire
+    title: After the fire
+    about: indicator-species
+    text: >-
+      In 2018, a wildfire burned most of a park in California. A few weeks later, only slightly fewer kinds lived in its
+      streams. A year later, the score had dropped much further. Meanwhile, winter floods had washed sand into
+      them.[@fire]
+
+      A score can tell you that something is wrong. The reason you have to look for.
+    visual:
+      type: image
+      file: figures/sand.svg
+      alt: >-
+        Two pictures of a stream. On the left, trees stand on the bank, and several insects live among the stones. On
+        the right, the trees are burnt, sand covers the stones, and only one larva is left.
+      caption: Before the fire, and a year after it.
+    exercise:
+      type: spot
+      ask: Somebody writes about this fire. Choose the line that jumps to the wrong conclusion.
+      lines:
+        - text: A few weeks after the fire, only a few kinds were missing.
+          say: >-
+            That sounds almost too good, after such a fire. But the scientists were there and counted. It is what they
+            found.
+        - text: So the heat itself had done little harm to the animals in the streams.
+          say: >-
+            You would expect the opposite. But if the heat had killed them, they would have been missing right after the
+            fire. This line follows from the one before it.
+        - text: A year later many more were missing, so the heat had killed them.
+          correct: true
+          say: >-
+            Yes. The heat was long gone. In between, the winter floods had come with their sand, and they did more harm
+            than the heat.[@fire]
+        - text: The first count alone would not have shown how bad it got.
+          say: >-
+            One count feels like enough. But the first one after the fire looked almost fine, and the score dropped much
+            further later on. So this line is true.
+      hints:
+        - Put the events in order. What happened between the two counts?
+        - Which line blames something that was already over?
+
+  - id: many-eyes
+    title: A thousand pairs of eyes
+    about: citizen-science
+    text: >-
+      Who can keep watch over so many places? In [citizen science](#citizen-science), volunteers do it together with
+      scientists.[@citizen]
+
+      In southern Africa, birds were mapped from 1987 to 1991. Since 2007, volunteers have been mapping them a second
+      time. In many areas where the secretarybird was found at first, it wasn't found again.[@secretarybird]
+    exercise:
+      type: choice
+      ask: Why could the volunteers find this out, when a few scientists hardly could?
+      options:
+        - text: There are so many of them, in so many places
+          correct: true
+          say: >-
+            Yes. A few people can't be everywhere. Volunteers bring in records from more areas, more often and at a
+            lower cost.[@more-places]
+        - text: They know more about birds than the scientists do
+          say: >-
+            Some know a great deal, above all about the place where they live. But scientists who study birds know them
+            well, too. What can't they do, however much they know?
+        - text: Their records never need checking
+          say: >-
+            They are often as accurate as those of specialists.[@more-places] But people make mistakes, whoever they
+            are, so someone has to check. What do the volunteers have that a few scientists don't?
+        - text: They had more time between the two maps
+          say: >-
+            The years in between matter, because they show the change. But scientists could have waited just as long.
+            What else does a map of several countries need?
+      hints:
+        - Think of the size of southern Africa.
+        - What would three scientists have to do to draw such a map?
+
+  - id: cardboard-geese
+    title: Geese made of cardboard
+    about: citizen-science
+    text: >-
+      At a research centre in Austria, free-living geese wear coloured leg bands that tell them apart. Pupils note the
+      bands, and others judge videos from the nests. First, the pupils are trained for about three hours, with geese cut
+      out of cardboard.[@training]
+
+      88% of the notes on their paper forms were useful.[@useful] Training helps prevent mistakes. Checks can find
+      others.
+    visual:
+      type: image
+      file: figures/goose.svg
+      alt: >-
+        A grey goose with coloured bands on both legs stands in the grass. Behind it stands a smaller goose made of
+        cardboard, with two bands on its stick.
+      caption: A real goose, and one to practise on.
+    exercise:
+      type: sort
+      ask: What helps before the work, and what helps after it?
+      groups:
+        - name: "Before: training"
+          items:
+            - text: Practising with cardboard geese until everybody gets it right
+              say: >-
+                A cardboard goose looks like a toy. But a mistake that you make here does no harm, and you can learn
+                from it before it counts.[@training]
+            - text: Agreeing on what each behaviour of a goose is called
+              say: >-
+                If one person writes "cleaning" and another "twisting its neck", the notes don't fit together. So the
+                words are settled before the work begins.[@training]
+        - name: "After: checks"
+          items:
+            - text: Comparing the bands in the notes with the list of all geese
+              say: >-
+                If no goose on the list wears these bands, somebody has probably misread them. But you can only find
+                such a slip once it is written down.[@checks]
+            - text: Comparing what several people noted about the same video
+              say: >-
+                It sounds like practice, but this is the real work. Where their answers differ, a scientist looks at the
+                video once more.[@checks]
+            - text: Correcting a tree on the map that stands in the middle of the sea
+              say: >-
+                This can happen in another project, when a phone gets its position wrong. Scientists look through the
+                reports and correct the place.[@tree-at-sea]
+      hints:
+        - Does it prevent a mistake, or does it find one?
+        - "Ask of each one: must there already be a note or a film?"
+
+  - id: more-ears
+    title: More ears, more frogs?
+    about: citizen-science
+    challenge: true
+    uncited: Made-up numbers. The answer follows from them.
+    text: >-
+      Volunteers listen for frogs, one evening each, and note every frog that they hear. In the first year, 10 people
+      noted 50 frogs in all.
+
+      Ten years later the project is well known. Now 40 people go out to the same ponds, on different evenings. Together
+      they note 120 frogs. "More than twice as many!", says the newspaper.
+    exercise:
+      type: number
+      ask: Look at the frogs that one person hears in one evening. By how many per cent has their number gone down?
+      answer: 40
+      tolerance: 0.5
+      check: (50/10 - 120/40)/(50/10)*100
+      right: >-
+        One person heard 5 frogs in the first year and only 3 ten years later, which is 40% less. The total grew because
+        more people listened, not because there were more frogs.
+      wrong:
+        - answer: 140
+          say: >-
+            That is how much the total has grown, and it is the number the newspaper liked. But four times as many
+            people were listening. Share the frogs out among them first.
+        - answer: 2
+          say: >-
+            One person hears 2 frogs fewer, that is right. Now compare these 2 with the number at the beginning. What
+            share of it is that?
+        - answer: 0.4
+          say: You have worked it out already. It only has to be written in per cent. How many out of 100 is that?
+        - answer: 60
+          say: >-
+            60% is what is left, because 3 is 60% of 5. The question asks how much has gone.
+        - answer: 66.7
+          say: >-
+            You compared the 2 missing frogs with the 3 that are left. A loss is measured against what there was at the
+            beginning.
+        - answer: 3
+          say: >-
+            That is what one person hears now. What was it in the first year, and how large is the step down from there?
+        - above: 100
+          say: >-
+            Nothing can go down by more than 100%, because then nothing is left. Work out first how many frogs one
+            person heard in each year.
+      otherwise: >-
+        Divide the frogs by the people, once for each year. Then see how large the difference is, compared with the
+        first year.
+      hints:
+        - How many frogs did one person hear in the first year, and how many ten years later?
+        - Compare the difference with the first of the two numbers.
+
+recap:
+  - An indicator species tells you how a place is doing. A good one reacts to changes there and is easy to find.[@thermometer][@easy-to-find]
+  - Mayflies, caddisflies and stoneflies often vanish from polluted streams, and flies and midges take their place.[@replaced]
+  - The score of a stream is the share of the expected kinds that are really there.[@roll-call]
+  - A sign shows that something is wrong. The reason has to be found, as with the sand after the fire.[@fire]
+  - Volunteers help scientists to watch more places, and more regularly. Training and checks help to keep their records reliable.[@more-places][@training][@checks]
+
+cards:
+  - id: what-is-an-indicator
+    concept: indicator-species
+    ask: What is an indicator species?
+    answer: A kind of animal or plant that tells you how the place where it lives is doing.[@thermometer]
+  - id: why-frogs
+    concept: indicator-species
+    ask: Why are green frogs good signs for a wetland?
+    answer: They live in water and on land, their thin skin lets harmful things in, and they are noisy, so they are easy to find.[@water-and-land][@skin][@easy-to-find]
+  - id: why-every-year
+    concept: indicator-species
+    ask: Why do researchers count the frogs every year and not only once?
+    answer: Only several counts show whether the number stays the same or falls.[@yearly-count]
+  - id: stream-score
+    concept: indicator-species
+    ask: 30 kinds are expected in a stream, and 15 of them are found. What is its score, and what does it mean?
+    answer: 50%. Half of the expected kinds are missing, so the stream has problems.[@roll-call]
+  - id: sign-and-reason
+    concept: indicator-species
+    ask: The score of a stream has dropped a lot. What do you know, and what don't you know?
+    answer: You know that something is wrong. You don't know the reason yet, such as pollution or sand.[@fire]
+  - id: what-volunteers-add
+    concept: citizen-science
+    ask: What can many volunteers do that a few scientists can't?
+    answer: Bring in records from more areas, more regularly and more cheaply.[@more-places]
+  - id: reliable-records
+    concept: citizen-science
+    ask: What helps to keep the records of volunteers reliable?
+    answer: Training before they begin, and checks afterwards.[@training][@checks]
+
+adapted_from:
+  - source: phillips-indicator-species-reveal-environmental
+    parts: The comparison with a thermometer, and the frogs near Chicago
+    changes: Shortened, with a limit added to the comparison, and turned into exercises.
+  - source: dinger-how-healthy-is-a-stream
+    parts: The comparison with a teacher who takes attendance, the score of 65%, and the fire in Whiskeytown
+    changes: Shortened, with a new list of 20 kinds and with new drawings.
+  - source: simmons-stream-bugs
+    parts: How to tell mayflies, stoneflies, caddisfly larvae and crane fly larvae apart
+    changes: Turned into a puzzle with new drawings.
+  - source: gegendorfer-volunteers-bird-behaviour
+    parts: The training with cardboard geese, and the checks
+    changes: Shortened and turned into a sorting exercise.
+
+evidence:
+  - id: thermometer
+    source: phillips-indicator-species-reveal-environmental
+    where: Under "Indicator Species", first paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.718606
+    says: >-
+      A thermometer shows whether you have a fever. In the same way, certain animals and plants, called indicator
+      species, can be used as thermometers for the environment they live in.
+    quote: certain animals and plants, called indicator species, can be used as environmental “thermometers.”
+  - id: listening
+    source: phillips-indicator-species-reveal-environmental
+    where: Under "What do Indicator Species Tell us About the Environment?" and "How do Researchers Look for Indicator Species?"
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.718606
+    says: >-
+      In the lands around Chicago, among them Indiana Dunes National Park, researchers check on the wetlands by
+      listening for the calls of green frogs and gray tree frogs.
+    quote: The first thing scientists do to check the health of the wetlands of Indiana Dunes National Park is to listen for the sounds of gray tree frogs and green frogs.
+  - id: easy-to-find
+    source: phillips-indicator-species-reveal-environmental
+    where: Under "What do Indicator Species Tell us About the Environment?", the paragraph that begins "Each indicator species"
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.718606
+    says: >-
+      Green frogs are noisy, so researchers know where to look. Species that hide all the time or are rare would make
+      poor indicators, because they are hard to find even in a healthy place.
+    quote: If these species hid all the time or were rare, they would not make good indicators.
+  - id: water-and-land
+    source: phillips-indicator-species-reveal-environmental
+    where: Under "What do Indicator Species Tell us About the Environment?", the paragraph that begins "Frogs are fascinating", and Figure 2
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.718606
+    says: Frogs begin their lives in the water and later live on land too, so they can tell about the health of both.
+    quote: they can tell researchers about the environmental health of both land and water
+  - id: skin
+    source: phillips-indicator-species-reveal-environmental
+    where: Under "What do Indicator Species Tell us About the Environment?", the paragraph that begins "Another reason"
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.718606
+    says: >-
+      Frogs have a thin, moist skin that lets water into their bodies. In polluted water they take in harmful substances
+      such as pesticides and fertilisers.
+    quote: When in contact with polluted water, they will absorb harmful substances that are present in the ecosystem
+  - id: yearly-count
+    source: phillips-indicator-species-reveal-environmental
+    where: Under "What do Indicator Species Tell us About the Environment?", the paragraph that begins "Researchers who are curious"
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.718606
+    says: >-
+      Scientists count the frogs once a year. About the same number each year means a stable environment. A decline
+      means that other species in the same habitat might be at risk.
+    quote: If the number of frogs is roughly the same from year to year, then the environment is stable.
+  - id: under-a-rock
+    source: simmons-stream-bugs
+    where: Under "What Are Aquatic Invertebrates?", first and second paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.716573
+    says: >-
+      Under the rocks of a stream live small animals without a backbone, most of them insects. Scientists can tell a lot
+      about a stream by which of them are there.
+    quote: scientists can tell a lot about a stream by which aquatic invertebrates are there—or not there
+  - id: wings
+    source: simmons-stream-bugs
+    where: Figure 1 with its caption
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.716573
+    says: When they rest, a stonefly keeps its wings flat and a mayfly sticks them straight up.
+    quote: A mayfly sticks its wings straight up when it is resting.
+  - id: larvae
+    source: simmons-stream-bugs
+    where: Under "Variety and Special Abilities", first paragraph and Figure 2
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.716573
+    says: >-
+      A caddisfly larva builds a house out of tiny rocks, twigs or leaves and pulls back inside when there is danger. A
+      crane fly larva looks like a worm, because it has no legs.
+  - id: short-lives
+    source: simmons-stream-bugs
+    where: Under "Life Cycle", first paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.716573
+    says: Aquatic insects typically spend most of their lives as larvae in the water. The flying adults live only for a few days or weeks.
+    quote: The flying adults that emerge from the water live for only a few days or weeks.
+  - id: replaced
+    source: wilson-conservation-biology-sub-saharan-africa
+    where: Section 10.1, page 330
+    link: https://www.openbookpublishers.com/books/10.11647/obp.0177
+    says: >-
+      Mayflies, caddisflies and stoneflies are specialists of undisturbed streams. In polluted and disturbed places,
+      flies and midges often take their place.
+    quote: mayflies, caddisflies, and stoneflies—specialists of undisturbed streams—are often replaced by flies and midges in polluted and disturbed environments
+  - id: sensitive
+    source: dinger-how-healthy-is-a-stream
+    where: Under "Scoring the Health of Streams and Rivers", third paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.716591
+    says: Animals that are sensitive to pollution may disappear from unhealthy streams, and those that can stand it might increase.
+    quote: invertebrates that are sensitive to pollution may disappear from unhealthy streams, while those that can stand pollution might increase
+  - id: reference
+    source: dinger-how-healthy-is-a-stream
+    where: Under "Observed-to-Expected Index", third paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.716591
+    says: >-
+      Reference streams are known to have clean water. They show scientists which animals typically live in clean
+      streams of that area, and so which ones to expect elsewhere.
+    quote: Using reference streams, scientists identify which invertebrates typically occur in local, clean streams.
+  - id: roll-call
+    source: dinger-how-healthy-is-a-stream
+    where: Under "Observed-to-Expected Index", first and second paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.716591
+    says: >-
+      The index compares the species that were found with those that were expected, as a teacher does with attendance.
+      With 80% a stream might pass, and with only 50% it has problems. A score of 65% means that 35% of the expected
+      animals are missing. Sometimes a very clean stream has more species than expected, such as 110%.
+    quote: A stream that has 80% of its expected species might get a passing score, whereas a stream with only 50% of its expected species has problems.
+  - id: fire
+    source: dinger-how-healthy-is-a-stream
+    where: Under "Using the Scores in US National Parks", second paragraph, and Figure 3
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.716591
+    says: >-
+      A wildfire burned most of Whiskeytown National Recreation Area in 2018. A couple of weeks later the score of its
+      streams had dropped only a little, and a year later much more. The heat had changed little. Winter floods and the
+      sand that they washed into the streams did more.
+    quote: later winter floods and the sand they washed down into the streambed caused more impact
+  - id: citizen
+    source: gegendorfer-volunteers-bird-behaviour
+    where: Under "Citizen Scientists Can Help With New Discoveries", first and second paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.596181
+    says: >-
+      Citizen science is the collaboration between scientists and people who aren't scientists. These volunteers help to
+      gather information quickly or over large areas.
+    quote: This collaboration between scientists and non-scientists is called citizen science
+  - id: secretarybird
+    source: wilson-conservation-biology-sub-saharan-africa
+    where: Box 15.3 and Figure 15.D, page 571
+    link: https://www.openbookpublishers.com/books/10.11647/obp.0177
+    says: >-
+      In the second Southern African Bird Atlas Project, ongoing since 2007, volunteers no longer found the
+      secretarybird in many areas where it had been recorded in the first one, from 1987 to 1991.
+    quote: the secretarybird has disappeared in many areas where it was recorded during the SABAP1 survey (1987-1991)
+  - id: more-places
+    source: wilson-conservation-biology-sub-saharan-africa
+    where: Section 15.4.1, page 569
+    link: https://www.openbookpublishers.com/books/10.11647/obp.0177
+    says: >-
+      Data collected by citizen scientists are often as accurate as those of specialists. They let biologists learn
+      about more areas, more regularly and more cheaply.
+    quote: allow biologists to obtain information from more areas more regularly and more cheaply
+  - id: training
+    source: gegendorfer-volunteers-bird-behaviour
+    where: Under "Our Bird Studies", under "Training Students and Measuring Data Accuracy", and under "Lessons Learned" with the caption of Figure 3
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.596181
+    says: >-
+      Greylag geese that live free can be told apart by coloured leg bands. Pupils aged 6 to 12 noted the bands, and
+      other volunteers judged short videos from the nests. Before that, everybody agreed on the same words for the
+      behaviours, and the pupils practised with geese cut out of cardboard. The training took about three hours and was
+      repeated until all the pupils got it right. The authors conclude that it was successful.
+    quote: The training lasted about 3 h, and we repeated it until all the students got it right.
+  - id: checks
+    source: gegendorfer-volunteers-bird-behaviour
+    where: Under "Training Students and Measuring Data Accuracy", third paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.596181
+    says: >-
+      Afterwards, the noted bands were compared with the database of the flock. Each video was judged by several people,
+      and a scientist looked again when they disagreed.
+    quote: each video was analyzed by several citizen scientists
+  - id: useful
+    source: gegendorfer-volunteers-bird-behaviour
+    where: Under "Lessons Learned", second paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2022.596181
+    says: >-
+      Those who used the paper form were right in 71% of the cases and made only small mistakes in 17%. Together, 88% of
+      the data were useful.
+    quote: In sum, 88% of the data were useful for us!
+  - id: tree-at-sea
+    source: giovos-citizen-science-alien-species
+    where: Under "The “Invasive Alien Species in Europe” App", second paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2021.520201
+    says: >-
+      Scientists check the reports from an app. If a tree is reported as growing in the sea because the position was
+      wrong, they can correct the place and tell the person who sent it.
+    quote: if a tree is reported as growing in the sea because the GPS was not working correctly at the time of submission, the location can be corrected

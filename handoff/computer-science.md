@@ -1,6 +1,6 @@
 # Handoff: computer science
 
-State on 27 December 2026. The map is written: 53 units, 348 concepts and 240 lessons, from bits to the open questions about computing. No lesson has been started. The subject's sign is a NAND gate, from which every other gate can be built.
+State on 27 December 2026. The map is merged: 53 units, 348 concepts and 240 lessons, from bits to the open questions about computing. The first unit, `everything-is-bits`, has its five lessons and its checkpoint. The next one is `logic-from-switches`. The subject's sign is a NAND gate, from which every other gate can be built.
 
 ## What it teaches
 
@@ -18,6 +18,17 @@ Bits and logic gates, algorithms, data structures, what can be computed and how 
 - Independent readers read every unit. Their remarks stand in [review.yaml](../curriculum/computer-science/review.yaml), and many say what a lesson should explain so that nobody misunderstands a short summary. Read them before you write a lesson.
 - Security explains why a defence works. A lesson never shows how to break into anything.
 - Code in a lesson is short, and explained line by line. The app doesn't run it.
+
+## The first unit as a pattern
+
+- A lamb leads through the whole unit, drawn as SVG. Two sheep that look left or right are the bits 0 and 1, and later lessons come back to them.
+- Each lesson has nine or ten exercises, and no type comes twice in a row. Every lesson has at least one with controls to play with.
+- The app draws no steps by itself, so a row of bits is a curve with `floor`. `two-signs-are-enough` and `shorthand-for-bits` show how. In `when`, only a single comparison is allowed, so a helper under `values` stands for "both at once".
+- What the readers marked most:
+  - A card or a recap that rests on the challenge, which many learners skip. Teach it in a normal step, or leave it out.
+  - A place that is one paragraph or one section off, and a claim that joins two sources but names only one.
+  - Words such as "many", "often" or "usually" that the source doesn't say, and rules without them where the source is more careful.
+  - A reply that praises something the learner may not have done. Several mistakes can lead to the same wrong answer.
 
 ## Sources
 
@@ -41,5 +52,5 @@ Bits and logic gates, algorithms, data structures, what can be computed and how 
 ## Next steps, in order
 
 1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics. Start with `everything-is-bits`.
+2. Write the lessons unit by unit, after the pattern of `first-look` in quantum mechanics and of `everything-is-bits` here. Each unit gets a pull request of its own.
 3. When the maps of mathematics, engineering, robotics, and AI and machine learning are merged, run `uv run nemwer check computer-science` again. It then says which links don't fit.
