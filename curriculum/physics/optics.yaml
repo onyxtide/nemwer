@@ -1,0 +1,95 @@
+format: unit/1
+id: optics
+title: Wave optics
+question: How small can you see?
+summary: Light bends around edges and adds up in stripes. This paints soap bubbles and sets a limit to every eye and camera.
+
+animal:
+  model: wedge-tailed-eagle
+  name: Wedge-tailed eagle
+  story: >-
+    An eye's lens and opening limit how finely it can resolve stripes. A 1985 study put the
+    wedge-tailed eagle at 132 to 143 cycles per degree, more than double typical human sharpness
+    of 30 to 60.
+  source: birdsnways-avian-eye
+  where: "Section Sharpness, paragraph 1"
+  link: https://birdsnways.com/avian-eye/
+
+concepts:
+  - id: huygens-principle
+    title: "Huygens' principle"
+    summary: Every point of a wave acts like a new small source. Together these make the next wave front.
+    level: core
+    needs: [wave-interference, light-as-a-wave]
+    sources: [weideman-physics-9b, weideman-physics-9hc, konijnenberg-bsc-optics]
+  - id: diffraction
+    title: Diffraction
+    summary: "A wave spreads out behind a narrow gap. The narrower the gap compared with the wavelength, the wider it spreads."
+    level: core
+    needs: [huygens-principle, wavelength]
+    sources: [weideman-physics-9b, weideman-physics-9hc, konijnenberg-bsc-optics]
+  - id: double-slit-interference
+    title: "Young's double slit"
+    summary: Light from two narrow slits makes stripes. Their spacing tells the wavelength.
+    level: core
+    needs: [huygens-principle, mathematics/sine-and-cosine]
+    related: [quantum-mechanics/double-slit]
+    sources: [weideman-physics-9b, weideman-physics-9hc, konijnenberg-bsc-optics]
+  - id: diffraction-grating
+    title: Gratings
+    summary: Thousands of fine lines sort light by wavelength much more sharply than two slits can.
+    level: core
+    needs: [double-slit-interference, colour]
+    aliases: [spectrometer]
+    sources: [weideman-physics-9b, weideman-physics-9hc, konijnenberg-bsc-optics]
+  - id: thin-film-interference
+    title: Colours of thin films
+    summary: "Light reflected from the front and the back of a thin film adds up or cancels, depending on the wavelength."
+    level: core
+    needs: [wave-interference, light-as-a-wave, reflection, refraction]
+    related: [biophysics/structural-colour]
+    aliases: [antireflection-coating]
+    sources: [weideman-physics-9b, weideman-physics-9hc, konijnenberg-bsc-optics]
+  - id: lens-equation
+    title: The lens equation
+    summary: "One formula ties together the focal length, the distance of a thing and the distance of its image."
+    level: core
+    needs: [lens, image-formation, mathematics/similarity]
+    aliases: [magnification]
+    sources: [weideman-physics-9b, weideman-physics-9hc, konijnenberg-bsc-optics]
+  - id: resolution-limit
+    title: The limit of sharpness
+    summary: "Diffraction blurs every image. The wider the opening and the shorter the wave, the finer the detail."
+    level: core
+    needs: [diffraction, lens-equation]
+    related: [biophysics/sharpness-of-an-eye]
+    aliases: [diffraction-limit, rayleigh-criterion, angular-resolution]
+    sources: [weideman-physics-9b, weideman-physics-9hc, konijnenberg-bsc-optics]
+
+lessons:
+  - id: waves-around-the-corner
+    title: Waves around the corner
+    short: Waves around the corner
+    goal: Why you can hear around a corner but not see around it.
+    teaches: [huygens-principle, diffraction]
+  - id: stripes-from-two-slits
+    title: Stripes from two slits
+    short: Stripes from two slits
+    goal: How stripes of light reveal a length far smaller than the width of a hair.
+    teaches: [double-slit-interference, diffraction-grating]
+  - id: the-colours-of-a-bubble
+    title: The colours of a bubble
+    short: The colours of a bubble
+    goal: "Why a soap bubble shimmers, and why it turns dark just before it bursts."
+    teaches: [thin-film-interference]
+  - id: how-sharp-can-it-be
+    title: How sharp can it be?
+    short: How sharp can it be?
+    goal: "What a camera, an eye and a telescope can show, and why there is a limit."
+    teaches: [lens-equation, resolution-limit]
+
+checkpoint:
+  id: optics-checkpoint
+  title: The eyes of an eagle
+  short: Checkpoint
+  goal: "Use lenses and diffraction to find out how close an eagle's eye comes to the limit."

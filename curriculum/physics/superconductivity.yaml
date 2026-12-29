@@ -1,0 +1,89 @@
+format: unit/1
+id: superconductivity
+title: Superconductivity
+question: Can a current flow for ever?
+summary: "No resistance, no field inside, and electrons that dance in pairs. And a riddle that is still open."
+
+animal:
+  model: pine-processionary
+  name: Pine processionary
+  story: >-
+    Jean-Henri Fabre saw a line of processionary caterpillars close into a ring on the rim of a
+    vase, each following the next. They stayed up there for seven days before climbing down on
+    the eighth.
+  source: fabre-life-caterpillar
+  where: "Chapter The Processionary: the Procession, pages 77 to 87"
+  link: https://archive.org/details/lifeofcaterpilla00fabruoft
+
+concepts:
+  - id: superconductivity
+    title: No resistance at all
+    summary: Below a certain temperature some materials lose all electrical resistance. A current in a ring then flows on for years.
+    level: core
+    needs: [electrical-resistance, temperature]
+    aliases: [critical-temperature, persistent-current]
+  - id: meissner-effect
+    title: The field is pushed out
+    summary: "A superconductor drives a magnetic field out of itself, so a magnet can float above it."
+    level: core
+    needs: [superconductivity, magnetic-field]
+  - id: cooper-pairs
+    title: Electrons in pairs
+    summary: "A slight attraction, passed on by the crystal, binds electrons in pairs. All pairs share one quantum state."
+    level: advanced
+    needs: [superconductivity, phonon, quantum-mechanics/bosons-and-fermions]
+    aliases: [bcs-theory]
+  - id: flux-quantisation
+    title: Flux in portions
+    summary: "The magnetic flux through a superconducting ring comes in equal steps, because a single wave runs around it."
+    level: advanced
+    needs: [cooper-pairs, magnetic-flux, vector-potential]
+  - id: type-ii-superconductor
+    title: Threads of field
+    summary: Some superconductors let a strong field in as thin threads and still carry huge currents. Hospital magnets use them.
+    level: advanced
+    needs: [meissner-effect, flux-quantisation]
+  - id: josephson-effect
+    title: Pairs that tunnel
+    summary: "Pairs can tunnel through a thin barrier between two superconductors. Under a steady voltage, this current swings at an exact frequency."
+    level: advanced
+    needs: [cooper-pairs, quantum-mechanics/tunnelling]
+    aliases: [josephson-junction]
+  - id: high-temperature-superconductivity
+    title: Warmer than expected
+    summary: Some ceramics superconduct above the temperature of liquid nitrogen. What pairs their electrons is still debated.
+    level: expert
+    needs: [type-ii-superconductor, cooper-pairs, mott-insulator]
+
+lessons:
+  - id: a-current-that-never-stops
+    title: A current that never stops
+    short: A current that never stops
+    goal: What happens to a current when nothing slows it down.
+    teaches: [superconductivity, meissner-effect]
+  - id: dancing-in-pairs
+    title: Dancing in pairs
+    short: Dancing in pairs
+    goal: How particles that repel each other end up together.
+    teaches: [cooper-pairs]
+  - id: portions-and-threads
+    title: Portions and threads of field
+    short: Portions and threads
+    goal: How a magnetic field gets into something that wants to keep it out.
+    teaches: [flux-quantisation, type-ii-superconductor]
+  - id: through-the-gap
+    title: Through the gap
+    short: Through the gap
+    goal: How two superconductors feel each other through a wall.
+    teaches: [josephson-effect]
+  - id: the-riddle-of-the-warm-ones
+    title: The riddle of the warm ones
+    short: The riddle of the warm ones
+    goal: "What is known about the best superconductors, and what isn't."
+    teaches: [high-temperature-superconductivity]
+
+checkpoint:
+  id: superconductivity-checkpoint
+  title: Round and round the vase
+  short: Checkpoint
+  goal: Use currents that never stop to compare a ring of caterpillars with a ring of metal.

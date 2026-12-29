@@ -1,0 +1,93 @@
+format: unit/1
+id: gravity-as-geometry
+title: Gravity as geometry
+question: Why does everything fall in the same way?
+summary: "Einstein's idea that gravity is the shape of spacetime, and the measurements that put it to the test."
+
+animal:
+  model: blind-beetle
+  name: Blind beetle
+  story: >-
+    When his 12-year-old son Eduard asked why he was famous, Einstein said a blind beetle
+    crawling over a curved branch never notices the track is curved. He was lucky to notice what
+    the beetle missed.
+  source: einstein-website-biography
+  where: Middle biography section quoting Einstein (via Flückiger 1974)
+  link: https://einstein-website.de/en/albert-einstein-biography/
+
+concepts:
+  - id: equivalence-principle
+    title: The equivalence principle
+    summary: "In a small closed cabin you can't tell gravity from acceleration. Free fall feels like floating far from everything."
+    level: core
+    needs: [free-fall, inertial-force, principle-of-relativity]
+    sources: [crowell-general-relativity, taylor-wheeler-spacetime-physics]
+  - id: gravitational-time-dilation
+    title: Time runs slower further down
+    summary: Clocks deeper in a gravitational field tick more slowly. Satellite navigation has to correct for it.
+    level: core
+    needs: [equivalence-principle, doppler-effect, gravitational-potential]
+    aliases: [gravitational-redshift]
+    sources: [crowell-general-relativity, taylor-wheeler-spacetime-physics]
+  - id: curved-spacetime
+    title: Curved spacetime
+    summary: Mass and energy bend spacetime. Things that fall freely follow the straightest paths in it.
+    level: core
+    needs: [equivalence-principle, spacetime-interval]
+    related: [mathematics/curvature]
+    aliases: [general-relativity]
+    sources: [crowell-general-relativity, taylor-wheeler-spacetime-physics]
+  - id: metric
+    title: The metric of spacetime
+    summary: A table of numbers at each point tells how to turn coordinates into real times and lengths.
+    level: advanced
+    needs: [curved-spacetime, spacetime-interval, mathematics/riemannian-metric]
+    aliases: [metric-tensor]
+    sources: [crowell-general-relativity, taylor-wheeler-spacetime-physics]
+  - id: geodesic
+    title: The straightest path
+    summary: A geodesic is as straight as a path can be in a curved space. Falling things and light follow them.
+    level: advanced
+    needs: [metric, principle-of-least-action, mathematics/geodesics]
+    sources: [crowell-general-relativity, taylor-wheeler-spacetime-physics]
+  - id: schwarzschild-metric
+    title: Around a round star
+    summary: "One exact solution describes empty spacetime around every round mass that doesn't turn, from planets to black holes."
+    level: advanced
+    needs: [metric, geodesic]
+    related: [astrophysics/black-hole]
+    sources: [crowell-general-relativity, taylor-wheeler-spacetime-physics]
+  - id: tests-of-general-relativity
+    title: Putting it to the test
+    summary: "The orbit of Mercury, bent starlight, clocks and gravitational waves have all agreed with the theory so far."
+    level: advanced
+    needs: [geodesic, schwarzschild-metric, gravitational-time-dilation, measurement-uncertainty]
+    sources: [crowell-general-relativity, taylor-wheeler-spacetime-physics]
+
+lessons:
+  - id: the-falling-lift
+    title: The falling lift
+    short: The falling lift
+    goal: How a thought about falling led to clocks that run at different speeds.
+    teaches: [equivalence-principle, gravitational-time-dilation]
+  - id: straight-lines-on-a-globe
+    title: Straight lines on a globe
+    short: Straight lines on a globe
+    goal: How things can come together although nothing pulls them.
+    teaches: [curved-spacetime]
+  - id: measuring-in-a-bent-world
+    title: Measuring in a bent world
+    short: Measuring in a bent world
+    goal: How to find lengths and straight lines where the map is warped.
+    teaches: [metric, geodesic]
+  - id: putting-einstein-to-the-test
+    title: Putting Einstein to the test
+    short: Putting Einstein to the test
+    goal: "What the theory says about the space around a star, and how it was checked."
+    teaches: [schwarzschild-metric, tests-of-general-relativity]
+
+checkpoint:
+  id: gravity-as-geometry-checkpoint
+  title: The beetle on the branch
+  short: Checkpoint
+  goal: "Use curved surfaces and straight paths to notice what a blind beetle can't."
