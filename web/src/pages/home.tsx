@@ -270,7 +270,7 @@ export default function Home({ data: { cat, box } }: { data: Data }) {
           <div class="home-split-words">
             <h2 class="home-h2">Every fact shows where it comes from</h2>
             <p class="lead">Tap a number in any lesson. You see the work behind it, the exact place, and what we took from it.</p>
-            <p class="lead">Lessons are free to copy, change and share under CC BY-SA 4.0. The code is open too.</p>
+            <p class="lead">Lessons are free to copy, change and share under CC BY-SA 4.0. The code is source-available under MITNC-1.1.</p>
             <p class="home-links">
               <a class="link" href="/sources">
                 See all sources

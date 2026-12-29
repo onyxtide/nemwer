@@ -46,6 +46,8 @@ A free, game-like learning platform for everyone. It should feel as playful as b
 | 26 Dec | Six subjects join the list, which makes 27: computer science, AI and machine learning, earth science, ecology, microbiology and immunology, and robotics. |
 | 26 Dec | For a new subject, strong sources come first. They are catalogued and their licences checked before any lesson is made. |
 | 26 Dec | The 11 ecology chapters of biology move to ecology, and its 8 chapters on microbes and immunity to microbiology and immunology. |
+| 29 Dec | Code switches from Apache 2.0 to the [MIT + No Capture License (MITNC-1.1)](../LICENSE) (source-available, copyright Mario Kade). Lessons, curriculum maps and written content stay CC BY-SA 4.0 / CC BY-NC-SA 4.0. |
+| 29 Dec | Steer away from Claude: repository agent rules live in [AGENTS.md](../AGENTS.md) (`CLAUDE.md` removed), Claude-specific skill names removed from docs, and Claude removed from git contributors. |
 
 ## How Mario likes to work
 

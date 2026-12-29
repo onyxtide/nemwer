@@ -1,13 +1,13 @@
 # Cell biology: handoff
 
-State on 24 December 2026. The curriculum map is written in full, passed first-round fixes (`769fe1d`) and a plain-language pass on the changed entries, and passes the automatic checks. Fourteen changed units plus `map` now await a fresh independent reader (the other 16 units still hold valid `ok` seals from the first review), so PR #17 isn't ready to merge yet. No lesson has been started.
+State on 29 December 2026. The curriculum map is finished, read by independent readers (all 30 units and `map` passed `ok`), and merged on `main` since 25 December ([pull request 17](https://github.com/onyxtide/nemwer/pull/17)). No lesson has been started yet.
 
 ## What is here
 
 | Place | What it holds |
 | --- | --- |
-| [`curriculum/cell-biology/`](../curriculum/cell-biology/) | The whole map: `map.yaml` (`complete: true`), 30 units with 204 concepts, 140 planned lessons and 30 checkpoints, plus `review.yaml` (recorded via `nemwer record --by ai`) |
-| `sources/records/` | 73 new source records on this branch (64 initial plus 9 added in `769fe1d`: 2 replacement animal-story sources and 7 sources for added concepts and fixes) |
+| [`curriculum/cell-biology/`](../curriculum/cell-biology/) | The whole map: `map.yaml` (`complete: true`), 30 units with 204 concepts, 140 planned lessons and 30 checkpoints, plus `review.yaml` (all 31 entries `ok`, recorded via `nemwer record --by ai`) |
+| `sources/records/` | 73 source records added with the map |
 | [`cell-biology/`](cell-biology/) | Five small helper scripts, described [below](#helper-scripts) |
 
 The map has 20 concepts at foundations, 77 at core, 85 at advanced and 22 at expert. The YAML files are the only version to work on.
@@ -16,27 +16,17 @@ The map has 20 concepts at foundations, 77 at core, 85 at advanced and 22 at exp
 
 - The order of topics, with a level and needs for every concept. The topics were compared with the tables of contents of three standard textbooks (*Essential Cell Biology*, *Molecular Biology of the Cell*, *Molecular Cell Biology*), and reordered in `769fe1d` after the first independent review.
 - A story for each of the 30 animals, written from the source that is named with it. The field `where` says which part was read.
-- Every concept names at least one source.
-- **First-round independent map review (`e3c08b9`).** Read by `reader-cellbio` (`20cf4b9b866697efaa0187cdca0c0dcd`): 26 `ok`, 0 `partly`, 5 `fix` (`seeing-cells`, `cells-on-the-move`, `growth-signals`, `ageing-cells`, `map`).
-- **First-round fixes (`769fe1d`).** Applied by `author-cellbio` (`c737b31e8e56ffa720d90aebc44388e7`) across 14 unit files plus `map.yaml`:
-  - `seeing-cells`: qualified the ~200 nm limit to an ordinary light microscope, added `super-resolution-microscopy` (STED, PALM, STORM, SIM), updated the glassfrog `where` field to include main-text paragraphs 3, 4 and 7, and updated `electron-microscope`.
-  - `cells-on-the-move`: qualified `cilium` to eukaryotic cilia and flagella and distinguished bacterial and archaeal flagella.
-  - `growth-signals`: replaced the cottonmouth source with the primary paper Cohen & Levi-Montalcini 1956 (`cohen-nerve-growth-snake-venom`, `PMC534252`, p. 571), and updated `stats-and-smads` needs from `receptor-tyrosine-kinase` to `signal-receptor` and `protein-switch`.
-  - `ageing-cells`: replaced the storm-petrel source with Haussmann & Mauck 2008 (`haussmann-storm-petrel-telomeres`, `PMID 18071200`), reporting selective disappearance rather than lengthening with age, and qualified `replicative-limit` to most normal human body cells (somatic cells).
-  - `map` and ordering/gaps: reordered units so `protein-switch`, `protein-sorting`, `molecular-chaperone`, `microtubule`, `centrosome`, `filament-turnover`, `actin-filament`, `prokaryotic-cytoskeleton`, `bacterial-envelope` and `smc-complexes` appear before concepts that need them; added `bacterial-envelope`, `molecular-chaperone`, `chloroplast-protein-import`, `prokaryotic-cytoskeleton`, `meiotic-segregation`, `super-resolution-microscopy` and `plasmodesmata`; updated cross-subject links (`biochemistry/atp`, `biochemistry/protein-folding`, `biochemistry/chaperones`, `biology/bacterial-cell`, `genetics/meiosis`).
-- **Plain-language pass (24 December 2026).** Shortened and simplified changed unit summaries, concept summaries and lesson goals inside the 14 touched units into short everyday sentences with British spelling, keeping every accuracy qualifier, fact, source and link intact.
-- `uv run --no-sync nemwer check cell-biology` finds 0 errors, 55 `map/waiting` warnings (links to sibling maps not yet in `main`), and 1 `review/map` todo listing only the 14 changed units plus `map`. The other 16 units still hold valid `ok` seals from `e3c08b9`.
-- `python3 sources/build.py check` passes (rebuilding generated pages happens after merging).
-- The check "Retracted papers and dead links" passed on pull request 17 prior to the latest fixes; CI will re-run it on push.
+- All but two concepts (`asgard-archaea` and `archaeal-cell-division` in `first-and-made-cells`) name at least one source.
+- **Independent map reviews and merge.** First-round review (`reader-cellbio`, 26 `ok` / 5 `fix`), repairs (`author-cellbio`), plain-language pass (`polish-cellbio`), and second independent review (`reader-cellbio-3`, 15/15 `ok`, 0 `fix`) all passed. Pull request 17 merged on 25 December 2026; ids are now locked.
 
 ## Unfinished or unchecked
 
-- **Fourteen changed units plus `map` await a fresh independent reader:** `the-cells-edge`, `across-the-membrane`, `protein-addresses`, `the-nucleus`, `vesicle-traffic`, `power-stations`, `repair-and-recycling`, `the-cells-skeleton`, `cells-on-the-move`, `cell-division`, `growth-signals`, `seeing-cells`, `holding-together`, `ageing-cells`, and `map`. `curriculum/cell-biology/review.yaml` must only be updated via `nemwer record`, never edited by hand. Until that re-review is recorded, `--require reviewed` fails as expected.
-- **The summaries of the concepts were compared with sources only by authors and (for the first round) `reader-cellbio`.** The `sources` of a concept say where to look first. They don't prove every sentence, and the places in the books aren't noted.
+- **Two concepts (`asgard-archaea`, `archaeal-cell-division`) need a catalogued source** before lessons for `first-and-made-cells` are written.
+- **The summaries of the concepts were compared with sources only by authors and independent map readers.** The `sources` of a concept say where to look first. They don't prove every sentence, and the places in the books aren't noted.
 - **Nine stories rest on the abstract alone:** `the-cells-edge`, `repair-and-recycling`, `go-or-wait`, `cell-death`, `measuring-cells`, `becoming-different`, `ageing-cells`, `rooms-without-walls`, `the-cell-as-a-system`.
-- **Licences.** For 33 of the 34 initial papers behind concepts, the licence was compared with Crossref, Europe PMC or the article itself; `hutchison-minimal-genome` shows no open licence, and its record is gone since 27 December 2026. Of the 30 current story sources, 14 are `cite-only` (including the two replacement papers `cohen-nerve-growth-snake-venom` and `haussmann-storm-petrel-telomeres`). Of the 7 new concept/review records added in `769fe1d`, 6 are `CC-BY-4.0` and 1 (`turner-diversity-of-peptidoglycan`) is `CC-BY-3.0`, all `adapt`.
+- **Licences.** For 33 of the 34 initial papers behind concepts, the licence was compared with Crossref, Europe PMC or the article itself; `hutchison-minimal-genome` shows no open licence, and its record is gone since 27 December 2026. Of the 30 current story sources, 14 are `cite-only` (including the two replacement papers `cohen-nerve-growth-snake-venom` and `haussmann-storm-petrel-telomeres`). Of the 7 new concept/review records added during repairs, 6 are `CC-BY-4.0` and 1 (`turner-diversity-of-peptidoglycan`) is `CC-BY-3.0`, all `adapt`.
 - The record `bergtrom-cell-molecular-biology` links to a sample of 57 pages. The complete book is at Minds@UW, see [Sources](#sources-worth-knowing). The guide allows changing the link after reading the licence there again.
-- Links to biochemistry (`biochemistry/atp`, `biochemistry/protein-folding`, `biochemistry/chaperones`) and `biology/bacterial-cell` are now included as waiting links. Check their exact ids once those maps merge into `main`.
+- Links to unmerged sibling maps (`biochemistry`, `biophysics`, `chemistry`, `mathematics`, `physics`) remain `map/waiting` warnings until those maps merge into `main`.
 
 ## Agreements with other subjects
 
@@ -85,9 +75,7 @@ They change nothing in the repository, and need nothing but Python, `curl` and, 
 
 ## Next steps, in order
 
-1. Give the updated map sheet (`uv run --no-sync nemwer sheet cell-biology map`) to a fresh independent reader to review the 14 changed units plus `map`.
-2. Record the review with `uv run --no-sync nemwer record cell-biology <sheet.yaml> --by ai`, mend anything still marked `fix`, and repeat until `uv run --no-sync nemwer check cell-biology --require reviewed` finds nothing.
-3. Remove `handoff/cell-biology.md` and `handoff/cell-biology/` when they are no longer needed, and merge pull request 17 on its own. After the merge, ids must never change.
-4. Write the lessons unit by unit, starting with `first-look-at-cells` (`meet-the-cell`, `why-cells-are-small`, `two-ways-to-build-a-cell`, `one-body-many-cells` and the checkpoint), with one pull request per unit. [`lessons/quantum-mechanics/the-cat-in-the-box`](../lessons/quantum-mechanics/the-cat-in-the-box/) is the example to follow.
-5. Give each lesson to its three independent readers and check its references before it is merged.
-6. Confirm the waiting links to biochemistry, biology, biophysics, chemistry, genetics, mathematics and physics as their maps merge into `main`.
+1. Write the lessons unit by unit, starting with `first-look-at-cells` (`meet-the-cell`, `why-cells-are-small`, `two-ways-to-build-a-cell`, `one-body-many-cells` and the checkpoint), with one pull request per unit. [`lessons/quantum-mechanics/the-cat-in-the-box`](../lessons/quantum-mechanics/the-cat-in-the-box/) is the example to follow.
+2. Give each lesson to its three independent readers and check its references before it is merged.
+3. Add sources for `asgard-archaea` and `archaeal-cell-division` before writing lessons for `first-and-made-cells`.
+4. Confirm the waiting links to biochemistry, biophysics, chemistry, mathematics and physics as their maps merge into `main`.

@@ -159,7 +159,7 @@ def test_a_3d_model_comes_into_view_when_it_opens(small, tmp_path):
 
 
 def test_a_3d_model_opens_where_data_addresses_are_blocked(small, tmp_path):
-    """Sites that show pages of others, such as claude.ai, let a script load blob: addresses but no data: addresses."""
+    """Sandboxed iframe hosts that preview HTML pages often allow blob: addresses in CSP connect-src while blocking data: addresses."""
     with_a_model(small, triangle())
     rule = '<meta http-equiv="Content-Security-Policy" content="connect-src blob:">'
     seen = look(small, tmp_path, rule)

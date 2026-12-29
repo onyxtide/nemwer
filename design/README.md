@@ -63,6 +63,6 @@ A bull seen from the front, in as few shapes as possible, with the sun between i
 
 Only original artwork. Reference images stay out, as do files with an unknown licence, and fonts are taken from their own packages.
 
-Signs, icons, figures and pictures of screens can be reused under [CC BY-SA 4.0](../LICENSE-CONTENT), and the scripts, `nemwer.css` and `nemwer.json` under the [Apache License 2.0](../LICENSE). Neither covers what makes Nemwer recognisable: its name, its logo, and the figure of its bull (`3d/figures/bull.py`, `bull-front.webp`, `bull-side.webp` and `sun.webp` in `figures/`, `source/figures/finished/bull/`, `source/figures/first-version/bull.py`, and `bull*.webp` and `stone-bull.webp` in `screens/pages/img/`).
+Signs, icons, figures and pictures of screens can be reused under [CC BY-SA 4.0](../LICENSE-CONTENT), and the scripts, `nemwer.css` and `nemwer.json` under the [MIT + No Capture License (MITNC-1.1)](../LICENSE). Neither covers what makes Nemwer recognisable: its name, its logo, and the figure of its bull (`3d/figures/bull.py`, `bull-front.webp`, `bull-side.webp` and `sun.webp` in `figures/`, `source/figures/finished/bull/`, `source/figures/first-version/bull.py`, and `bull*.webp` and `stone-bull.webp` in `screens/pages/img/`).
 
 `screens/pages/support.js` contains [Preact](https://preactjs.com), which is under the MIT licence. Its text stands at the top of that file.

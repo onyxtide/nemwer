@@ -5,12 +5,14 @@
   </picture>
 </h1>
 
+[![Code License: MITNC-1.1](https://img.shields.io/badge/Code_License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 **Free, game-like lessons in maths, science, medicine and engineering, built from openly licensed textbooks and research.**
 
 Nemwer (pronounced "nem", to rhyme with *gem*, plus "where") turns established knowledge into interactive lessons that can go as deep as a university course. It will be free for everyone, as an app and as a website, and every lesson will credit the sources it was built from.
 
 > [!NOTE]
-> Work started in December 2026. The first lessons can be played at [nemwer.com](https://nemwer.com): a whole unit of quantum mechanics and the start of quantum computing. The [source catalogue](sources/), the [design](design/) and the [lesson format](docs/format.md) are ready, and the maps and lessons of the other subjects are being written.
+> Work started in December 2026. The first 39 lessons can be played at [nemwer.com](https://nemwer.com): full opening units in quantum mechanics, computer science, AI and machine learning (two units), ecology, microbiology and immunology, Earth science and robotics, plus the start of quantum computing. The [source catalogue](sources/), the [design](design/) and the [lesson format](docs/format.md) are ready, and the maps and lessons of the other subjects are being written.
 >
 > Taking over the work, or wondering what is on the way? [HANDOFF.md](HANDOFF.md) says where everything stands.
 
@@ -42,7 +44,7 @@ Each stage builds on the one before it.
 | 1. Sources | A catalogue of open textbooks, courses and papers for every subject, with each licence checked | [`sources/`](sources/) | First version ready |
 | 2. Design | The logo, then the design of the app and the website | [`design/`](design/) | First version ready |
 | 3. Curriculum | What each subject teaches, and in what order | [`curriculum/`](curriculum/) | Eleven maps ready, the others are being written |
-| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | [`lessons/`](lessons/) | Six ready, among them the first [whole unit](lessons/quantum-mechanics/) |
+| 4. Lessons | The lessons, drafted by AI agents that work only from the catalogued sources | [`lessons/`](lessons/) | 39 ready, including eight full units across seven subjects |
 | 5. Website and app | The website (and later the Android app built from the same code) | [`web/`](web/) | The website is online at [nemwer.com](https://nemwer.com), the app comes next |
 
 ## What Nemwer leaves out
@@ -62,8 +64,10 @@ Do you know a good open textbook, or have you found a mistake? [Open an issue](h
 
 | What | Licence |
 | --- | --- |
-| Code | [MIT + No Capture License (MITNC-1.1)](LICENSE) |
+| Code | [MIT + No Capture License (MITNC-1.1)](LICENSE) (source-available) |
 | Lessons, curriculum, source catalogue and other written content | [CC BY-SA 4.0](LICENSE-CONTENT) |
+
+The code is source-available under [MITNC-1.1](https://github.com/the-shop/mitnc) (not OSI Open Source): anyone other than an Excluded Party may use, copy, modify, share and sell it freely, including commercially.
 
 You can reuse and change the content, including commercially, as long as you credit Nemwer and share your version under the same licence. A lesson adapted from a source that forbids commercial use is the exception: it is marked CC BY-NC-SA 4.0 and cannot be used commercially.
 

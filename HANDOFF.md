@@ -1,6 +1,6 @@
 # Handoff: start here
 
-This page is for whoever takes over Nemwer, whatever AI model or person that is. It says what exists, where it is, what waits, and what comes next. The state is that of 27 December 2026. Eleven maps are on `main`, and the first whole unit is finished. Mario has played it, and it is the pattern for all others.
+This page is for whoever takes over Nemwer, whatever AI model or person that is. It says what exists, where it is, what waits, and what comes next. The state is that of 29 December 2026. Eleven maps and 39 lessons (eight full units plus the first lesson of quantum computing) are on `main`, and the website is live at [nemwer.com](https://nemwer.com).
 
 You need nothing but this repository. Where a page mentions something private, Mario has it in a separate file.
 
@@ -13,19 +13,19 @@ You need nothing but this repository. Where a page mentions something private, M
 - [What waits for others](#what-waits-for-others)
 - [Next steps, in order](#next-steps-in-order)
 - [How the work is done](#how-the-work-is-done)
-- [Tools you may not have](#tools-you-may-not-have)
+- [Useful tools and open databases](#useful-tools-and-open-databases)
 - [Traps](#traps)
 - [A prompt to start with](#a-prompt-to-start-with)
 
 ## Goal in short
 
-A free, game-like learning platform for everyone, as a website and an Android app. It should feel as playful as brilliant.org and go as deep as a university course, in 27 subjects, from the first basics to highly advanced. Everything is built from textbooks and research with open licences, and every claim shows its source. No adverts, no advice, nothing dangerous.
+A free, game-like learning platform for everyone, as a website and an Android app. It should feel as playful as brilliant.org and go as deep as a university course, in 27 subjects, from the first basics to highly advanced. Everything is built from textbooks and research with open licences, and every claim shows its source. Code is source-available under the [MIT + No Capture License (MITNC-1.1)](LICENSE); lessons, curriculum maps and written content are [CC BY-SA 4.0](LICENSE-CONTENT) (or CC BY-NC-SA 4.0 when adapting a NonCommercial source). No adverts, no advice, nothing dangerous.
 
 What Mario wants and has decided, with dates, is in [handoff/decisions.md](handoff/decisions.md). Read it before you change direction on anything.
 
 ## First hour
 
-1. Read [handoff/decisions.md](handoff/decisions.md), then [AGENTS.md](AGENTS.md) (the rules for every agent, whatever its name), then [CONTRIBUTING.md](CONTRIBUTING.md) (which sources can be used, and what never goes into a lesson). CONTRIBUTING wins over everything else.
+1. Read [handoff/decisions.md](handoff/decisions.md), then [AGENTS.md](AGENTS.md) (the rules for every agent, whatever model it runs on), then [CONTRIBUTING.md](CONTRIBUTING.md) (which sources can be used, and what never goes into a lesson). CONTRIBUTING wins over everything else.
 2. Set up. You need [uv](https://docs.astral.sh/uv/), Node 20 or newer, and git.
 
    ```sh
@@ -65,7 +65,7 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 | Website | **Online at https://nemwer.com** since 25 December 2026, and open to search engines. Every merge into `main` publishes it | [handoff/website.md](handoff/website.md), code in [web/](web/) |
 | Android app | Grows with the website, from the same code. `npm run app` builds its pages, and GitHub tests them. The shell around them is still missing | [One code base](handoff/website.md#one-code-base-for-the-website-and-the-app) |
 | Curriculum maps | **Eleven are on `main`:** biology, cell biology, genetics, ecology, microbiology and immunology, quantum mechanics, quantum computing, computer science, AI and machine learning, robotics, and Earth science. Chemistry and mathematics are in their final format and come next | [The subjects](#the-subjects) |
-| Lessons | **The first whole unit is finished:** `first-look` in [quantum mechanics](lessons/quantum-mechanics/), four lessons and a checkpoint. Quantum computing has its first lesson, [two values are enough](lessons/quantum-computing/two-values-are-enough/) | [docs/subject-guide.md](docs/subject-guide.md) |
+| Lessons | **39 lessons are ready on `main`:** full opening units in quantum mechanics, ecology, microbiology and immunology, computer science, Earth science, robotics, and AI and machine learning (two units), plus the first lesson of quantum computing | [docs/subject-guide.md](docs/subject-guide.md) |
 | 3D animals | The cat is finished, the rabbit exists in stone, and there is a recipe for the rest. They stay figurines of glass. Most units have chosen their animal. Lessons don't have to wait for the figures | [design/3d/](design/3d/), [handoff/animals.md](handoff/animals.md) |
 
 ## The subjects
@@ -76,16 +76,16 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | Mathematics | Map in its final format. 439 of 463 concepts have a source, but some of those sources don't teach the concept | 65 | 463 | 292 | Replace the unsuitable sources, then first independent reader (66 parts) | [9](https://github.com/onyxtide/nemwer/pull/9) |
 | Physics | Map as a draft in plain text | 58 | 372 | 245 | Turn it into YAML | [8](https://github.com/onyxtide/nemwer/pull/8) |
-| Quantum mechanics | **Map merged.** The first unit has all its lessons | 33 | 184 | 154 | The unit `packets-of-light`, after the pattern of `first-look` | [14](https://github.com/onyxtide/nemwer/pull/14), merged |
-| Quantum computing | **Map merged.** One finished lesson | 25 | 138 | 129 | Lessons 2 to 4 of unit 1, from the plans on its page | [10](https://github.com/onyxtide/nemwer/pull/10), merged |
+| Quantum mechanics | **Map merged, first unit finished:** `first-look`, four lessons and a checkpoint | 33 | 184 | 154 | The unit `packets-of-light`, after the pattern of `first-look` | [14](https://github.com/onyxtide/nemwer/pull/14), merged |
+| Quantum computing | **Map merged.** One finished lesson (`two-values-are-enough`) | 25 | 138 | 129 | Lessons 2 to 4 of unit 1, from the plans on its page | [10](https://github.com/onyxtide/nemwer/pull/10), merged |
 | Astrophysics | Map as a draft in plain text | 44 | 306 | 156 | About 80 source records, then YAML | [19](https://github.com/onyxtide/nemwer/pull/19) |
 | Space science | Plan of the map, 188 source records | 56 |  |  | Write the map from the plan | [20](https://github.com/onyxtide/nemwer/pull/20) |
 | Chemistry | Map in its final format. A reader passed 45 of 64 parts | 63 | 327 | 229 | The 19 fixes in [this comment](https://github.com/onyxtide/nemwer/pull/13#issuecomment-8031228679), then a new reader for those parts | [13](https://github.com/onyxtide/nemwer/pull/13) |
 | Biochemistry | Map in its final format, 82 source records missing | 38 | 249 | 124 | The 82 records | [18](https://github.com/onyxtide/nemwer/pull/18) |
 | Biophysics | Map as a draft in plain text | 31 | 175 | 143 | Check the summaries, then YAML | [12](https://github.com/onyxtide/nemwer/pull/12) |
 | Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 144 | 81 | Lessons of the first unit, `what-is-alive` | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
-| Cell biology | **Map merged** | 30 | 204 | 140 | Lessons of unit 1 | [17](https://github.com/onyxtide/nemwer/pull/17), merged |
-| Genetics | **Map merged.** Plan and pictures for unit 1 | 25 | 189 | 119 | Sources for the 18 concepts without one, before their lessons | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
+| Cell biology | **Map merged** | 30 | 204 | 140 | Lessons of unit 1 (`first-look-at-cells`) | [17](https://github.com/onyxtide/nemwer/pull/17), merged |
+| Genetics | **Map merged.** Plan and pictures for unit 1; 18 animal stories moved to audited lists in #64 | 25 | 189 | 119 | Sources for the concepts without one, then lessons of unit 1 | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
 | Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
 | Bioinformatics | Map as a plan in plain text, 119 source records | 32 | 221 | 147 | Confirm 19 sources, then YAML (includes model-based / statistical phylogenetics) | [16](https://github.com/onyxtide/nemwer/pull/16) |
 | Marine biology | Units 1 to 10 as a draft, 11 to 29 as a plan, 122 source records | 29 | about 160 |  | Finish units 11 to 29 | [21](https://github.com/onyxtide/nemwer/pull/21) |
@@ -97,16 +97,16 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Agriculture | Not started. [A page](handoff/agriculture.md) with what the next author needs |  |  |  | The map, after botany and genetics | none yet |
 | Ecology | **Map merged, first unit finished:** `reading-nature`, three lessons and a checkpoint. 11 of its units came from biology | 42 | 242 | 135 | Lessons of the second unit, `who-eats-whom`. [Start here](handoff/ecology.md) | [52](https://github.com/onyxtide/nemwer/pull/52), merged |
 | Microbiology and immunology | **Map merged, first unit finished:** `life-too-small-to-see`, three lessons and a checkpoint. 8 of its units came from biology | 39 | 289 | 130 | Lessons of the second unit, `finding-the-invisible`. [Start here](handoff/microbiology-and-immunology.md) | [55](https://github.com/onyxtide/nemwer/pull/55), merged |
-| Computer science | **Map merged** | 53 | 348 | 240 | Lessons of the first unit, `everything-is-bits`. [Start here](handoff/computer-science.md) | [53](https://github.com/onyxtide/nemwer/pull/53), merged |
-| AI and machine learning | **Map merged** | 36 | 209 | 155 | Lessons of the first unit, `machines-that-seem-clever`. [Start here](handoff/ai-and-machine-learning.md) | [54](https://github.com/onyxtide/nemwer/pull/54), merged |
-| Earth science | **Map merged** | 64 | 429 | 264 | Lessons of the first unit, `getting-to-know-the-earth`. [Start here](handoff/earth-science.md) | [56](https://github.com/onyxtide/nemwer/pull/56), merged |
-| Robotics | **Map merged** | 40 | 219 | 172 | Lessons of the first unit, `what-makes-a-robot`. [Start here](handoff/robotics.md) | [51](https://github.com/onyxtide/nemwer/pull/51), merged |
+| Computer science | **Map merged, first unit finished:** `everything-is-bits`, five lessons and a checkpoint | 53 | 348 | 240 | Lessons of the second unit, `logic-from-switches`. [Start here](handoff/computer-science.md) | [53](https://github.com/onyxtide/nemwer/pull/53), merged |
+| AI and machine learning | **Map merged, first two units finished:** `machines-that-seem-clever` and `learning-from-examples` (10 lessons total) | 36 | 209 | 155 | Lessons of the third unit. [Start here](handoff/ai-and-machine-learning.md) | [54](https://github.com/onyxtide/nemwer/pull/54), merged |
+| Earth science | **Map merged, first unit finished:** `getting-to-know-the-earth`, three lessons and a checkpoint | 64 | 429 | 264 | Lessons of the second unit. [Start here](handoff/earth-science.md) | [56](https://github.com/onyxtide/nemwer/pull/56), merged |
+| Robotics | **Map merged, first unit finished:** `what-makes-a-robot`, four lessons and a checkpoint | 40 | 219 | 172 | Lessons of the second unit. [Start here](handoff/robotics.md) | [51](https://github.com/onyxtide/nemwer/pull/51), merged |
 
 "In its final format" means that `nemwer check` reads it. "A reader" means an [independent reader](docs/subject-guide.md#independent-readers), without whom no map can be merged. Many summaries were written from general knowledge and still have to be compared with a source. Each page says how far that went.
 
 ## Open pull requests
 
-Mario merged 6, 24, 27, 5, 28, 29 and 30 on 23 December 2026, 31 to 36 on 24 December, 37 to 44, 7, 17, 11, 10 and 14 on 25 December, 45 to 48 on 26 December, and 49 to 56 on 27 December. **What is still open from the handoff are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
+Pull requests 6, 24, 27, 5, 28, 29 and 30 merged on 23 December 2026; 31 to 36 on 24 December; 37 to 44, 7, 17, 11, 10 and 14 on 25 December; 45 to 48 on 26 December; 49 to 62 on 27 December; and 63 to 67 on 29 December. **What is still open are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
 
 1. **The maps in their final format:** [13](https://github.com/onyxtide/nemwer/pull/13) chemistry after its 19 fixes and a new reader for those parts, [9](https://github.com/onyxtide/nemwer/pull/9) mathematics after better sources and its first reader, and [18](https://github.com/onyxtide/nemwer/pull/18) biochemistry after its 82 missing source records.
 2. **The drafts and plans** ([8](https://github.com/onyxtide/nemwer/pull/8), [12](https://github.com/onyxtide/nemwer/pull/12), [15](https://github.com/onyxtide/nemwer/pull/15), [16](https://github.com/onyxtide/nemwer/pull/16), [19](https://github.com/onyxtide/nemwer/pull/19), [20](https://github.com/onyxtide/nemwer/pull/20), [21](https://github.com/onyxtide/nemwer/pull/21), [25](https://github.com/onyxtide/nemwer/pull/25), [26](https://github.com/onyxtide/nemwer/pull/26)) have green checks, but that only means that there is no map to check yet. Turn them into the final format first.
@@ -117,7 +117,7 @@ Leave working files in `handoff/<subject>/` out when a map merges, or delete the
 ## What waits for Mario
 
 1. **Look at the design** when there is time: open `design/screens/pages/index.html` in a browser. It is merged, but everything in it can still change.
-2. **Say whether the bull figure stays outside the open licence**, like the name and the logo. The agents assumed so.
+2. **Say whether the bull figure stays outside the licences**, like the name and the logo. The agents assumed so.
 3. **Decide on a search for similar names and logos.** Nobody has made one. It would send the name to outside services, so it needs a yes.
 4. **Find a qualified person** for medicine and pharmacology lessons, and (when ready) choose a human accuracy reviewer for lessons using *Fundamentals of Biochemistry* (`person_check: true`).
 5. **Decide how to pay for downloads** of nemwer.com before many people come. [handoff/website.md](handoff/website.md#what-waits-for-mario) has the ways.
@@ -156,25 +156,25 @@ The full way of working is in [docs/subject-guide.md](docs/subject-guide.md). In
 2. **Then lessons, unit by unit.** Nothing is written from memory. The author opens the source, notes what it says and where, and then writes.
 3. **Three independent readers** check every lesson: one answers the exercises, one opens every source, and one reads it as a learner. The author never fills in a review. The tool prints the sheets (`nemwer sheet`) and records the answers (`nemwer record`).
 4. **The checks** (`uv run nemwer check`) compute every formula and answer again, and find broken links between maps, missing sources, licences that don't mix, long sentences and claims without evidence.
-5. **Mario merges.** Agents open pull requests and don't merge them.
+5. **Mario merges.** Agents open pull requests and don't merge them unless asked.
 
 Two habits saved much time: hand out all review sheets at once, wait for all, and change everything in one go. And record all forms before you change anything, because a form for an older text is refused.
 
 Which subject teaches what is in [handoff/who-teaches-what.md](handoff/who-teaches-what.md). Which animal belongs to which unit is in [handoff/animals.md](handoff/animals.md).
 
-## Tools you may not have
+## Useful tools and open databases
 
-The work was done with Claude Code and some connectors. None of them is necessary.
+Any AI model or human contributor can work on Nemwer using standard open tools and APIs.
 
-| Used until now | What it was for | Without it |
-| --- | --- | --- |
-| The skill `claude-science:citation-check`, named in the guide | Does each reference exist, is it the right work, has it been retracted? | `uv run nemwer online` looks up every DOI and retraction, `python3 sources/build.py retractions` compares the whole catalogue. Compare title and authors yourself at `https://api.crossref.org/works/<doi>` |
-| Other science skills (pathways, genetics, chemistry, protein structure, single cells) | Mario wanted them used where they fit, to look facts up in databases | The same databases are open to all: Reactome, UniProt, PDB, PubChem, Ensembl, ChEBI and others. Cite the database, not the tool |
-| Tavily, PubMed and bioRxiv connectors | Reading pages that refuse a plain download | `curl` opens LibreTexts, arXiv, Springer, Crossref, PubChem, Gutenberg and archive.org. Europe PMC and NCBI give full texts of open papers. If a site refuses, use another source and don't work around the refusal |
-| Meshy | 3D models from a picture. Mario offered it | The recipe in [design/3d/](design/3d/) makes the stone animals with free tools |
-| An OpenAlex key | Finding papers for the catalogue | It was only needed to build the catalogue. Papers now come only from [our paper lists](sources/papers/README.md), so nobody needs it. Mario has the key. It is written nowhere in this repository, and should stay that way |
-| Many agents at once | One agent for each subject, and fresh ones as readers | One model can do it all in turn. A reader has to start without any memory of writing the text, so open a new conversation and give it only the sheet |
-| Shared notes between agents | Who teaches what, which animals are taken | They are in [handoff/](handoff/) now. Keep these pages up to date instead |
+| Need | How to do it |
+| --- | --- |
+| Check DOIs, metadata and retractions | `uv run nemwer online` looks up every DOI and retraction; `python3 sources/build.py retractions` compares the whole catalogue. Compare title and authors directly at `https://api.crossref.org/works/<doi>` |
+| Look up scientific databases | Query open public databases directly: Reactome, UniProt, PDB, PubChem, Ensembl, ChEBI, ClinVar, gnomAD and others. Cite the database, not the tool |
+| Read open-access texts | `curl` opens LibreTexts, arXiv, Crossref, PubChem, Gutenberg and archive.org. Europe PMC and NCBI (PubMed Central) give full texts of open papers. If a site refuses access, use another source and don't work around the refusal |
+| Make 3D models | The recipe in [design/3d/](design/3d/) makes the glass/stone animals with Python and Blender (or a 3D generator such as Meshy) |
+| Paper lists | Papers come only from [our paper lists](sources/papers/README.md), so no OpenAlex key is needed. Any API keys stay in `.env` outside git |
+| Independent readers | A reader must start without any memory of writing the text — open a fresh conversation or subagent and give it only the generated sheet |
+| Shared notes across subjects | Kept in [handoff/](handoff/) (`who-teaches-what.md`, `animals.md`, etc.) — keep them up to date |
 
 A long guide on building such a platform, which Mario pasted early on, shaped some choices. What it says, what was checked and what was wrong is in [handoff/guide-notes.md](handoff/guide-notes.md).
 
@@ -199,4 +199,4 @@ A long guide on building such a platform, which Mario pasted early on, shaped so
 
 Paste this into the new model, together with access to the repository:
 
-> You take over Nemwer, a free learning platform built from openly licensed sources: https://github.com/onyxtide/nemwer. Read HANDOFF.md first, then handoff/decisions.md, AGENTS.md and CONTRIBUTING.md. Run `uv sync`, `npm ci --prefix tools/runtime` and `uv run nemwer check`, and then `sh handoff/join-branches.sh` to see the maps and drafts of the subjects, that aren't merged yet. Tell me in a few sentences what you found, what chemistry and mathematics still need before I can merge their maps, and what you would do next. Then start with the first step under "Next steps, in order" that doesn't need me. Never write a claim from memory: open the source. Never merge, publish or write to anybody outside the project without asking me. Write to me in the language I last used, in short and simple sentences, and give me clear options when you need a decision.
+> You take over Nemwer, a free learning platform built from openly licensed sources: https://github.com/onyxtide/nemwer. Read HANDOFF.md first, then handoff/decisions.md, AGENTS.md and CONTRIBUTING.md. Run `uv sync`, `npm ci --prefix tools/runtime` and `uv run nemwer check`, and then `sh handoff/join-branches.sh` to see the maps and drafts of the subjects that aren't merged yet. Tell me in a few sentences what you found, what chemistry and mathematics still need before I can merge their maps, and what you would do next. Then start with the first step under "Next steps, in order" that doesn't need me. Never write a claim from memory: open the source. Never merge, publish or write to anybody outside the project without asking me. Write to me in the language I last used, in short and simple sentences, and give me clear options when you need a decision.

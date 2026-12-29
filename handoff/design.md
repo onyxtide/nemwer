@@ -1,6 +1,6 @@
 # Design of the app and the website
 
-State on 23 December 2026. This page is about the look, the screens, the 3D figures and the page for donations. All of it is on `main`, merged with [pull request 5](https://github.com/onyxtide/nemwer/pull/5).
+State on 29 December 2026. This page is about the look, the screens, the 3D figures and the page for donations. All of it is on `main`, merged with [pull request 5](https://github.com/onyxtide/nemwer/pull/5) and cleaned up in [pull request 35](https://github.com/onyxtide/nemwer/pull/35).
 
 The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 
@@ -17,10 +17,9 @@ The start page of the whole handoff is [HANDOFF.md](../HANDOFF.md).
 | `design/screens/pages/` | All 84 pages: 45 screens, 33 of them in the light look too, and 6 boards |
 | `design/screens/` | The same as pictures, for a quick look and for the guides |
 | `design/source/screens/` | The scripts that write these pages |
-| `design/source/lesson-update/` | An unfinished change of the lesson screens, with its plan |
 | `design/3d/` | The recipe for the 3D figures |
 | `design/source/figures/` | Finished 3D files that aren't in the library yet, and the older scripts |
-| `assets/models/` | The library: `cat`, `schrodinger-cat`, `animal-cell` |
+| `assets/models/` | The library of 3D figures and scientific models used in lessons |
 
 ## What is decided
 
@@ -39,7 +38,7 @@ By us, and seen by the owner, who can still change it:
 - **The horizon.** Every idea learned is a small sun that rises, sinks and is lifted again by a review. Gold only for what somebody knows, for a right answer and for the one thing of a step. Blue for everything to tap. Ember for "Not quite".
 - No lives, no leagues, no lost streaks, no reminder that nobody asked for. Everything works without an account.
 - Stone is polished in lessons and raw or half polished to show progress. The finished figurine, which can be turned round, is the reward for a whole chapter.
-- The Nemwer bull always stays stone. We assumed that its figure, like the name and the logo, is not under an open licence, and the owner can still decide that. Other signs, figures and pictures are CC BY-SA 4.0, and the scripts Apache 2.0.
+- The Nemwer bull always stays stone. We assumed that its figure, like the name and the logo, is not covered by either licence, and the owner can still decide that. Other signs, figures and pictures are CC BY-SA 4.0, and the scripts and tokens are MITNC-1.1.
 - The app has no donation button and no link to one, because of the rules of Google Play. A donation unlocks nothing.
 - The numbers behind all this (sizes, corners, type, contrast) are in [look.md](../design/look.md).
 
@@ -47,14 +46,13 @@ By us, and seen by the owner, who can still change it:
 
 | What | Where it stands |
 | --- | --- |
-| **The lesson screens show an older wording** of The cat in the box, and an older box | The final wording is in [the lesson](../lessons/quantum-mechanics/the-cat-in-the-box/). The change is half done in [design/source/lesson-update](../design/source/lesson-update/README.md), with a list of what is missing. Until then the lesson in the repository is right, and the screens are right about everything but its words |
 | **Newer pictures of the figures** | The screens show the first version of the figures, and the box of the cat without its lid behind it. The website uses the newer ones, so this can wait |
 | **The rabbit** | It is finished, in `design/source/figures/finished/rabbit/`, and can go into the library for the chapter about Fibonacci in mathematics |
-| **All other animals** | The maps have chosen 729 of them, listed in [animals.md](animals.md). Only the cat is in the library. Since the figures stay glass, each new one needs its shape and its parts, but no fur, feathers or scales. **Lessons don't have to wait for them:** the format allows a chapter without its figure, and the app then shows the name and the story alone |
+| **All other animals** | The maps have chosen hundreds of them, listed in [animals.md](animals.md). Only the cat is in the library. Since the figures stay glass, each new one needs its shape and its parts, but no fur, feathers or scales. **Lessons don't have to wait for them:** the format allows a chapter without its figure, and the app then shows the name and the story alone |
 | **Two bulls** | Mathematics has chosen a `bull` (Archimedes) and astrophysics the bull of the sun god. Our figure can't be used for either, because it is part of the brand. Each needs a figure of its own that looks different, or another animal |
 | **The animals named in `design/figures.md`** | Chosen before the maps were written. Several have moved to another chapter or subject. The maps win |
-| **The website** | Its code is in [`web/`](../web/), and [website.md](website.md) says what works and what is missing. It takes the design straight from these folders |
-| **The Android app** | Not started. The plan is to wrap the code of the website, see [website.md](website.md#next-steps-in-order). What differs from the website is in [screens.md](../design/screens.md#on-android) |
+| **The website** | Its code is in [`web/`](../web/), and [website.md](website.md) says where it stands. It takes the design straight from these folders |
+| **The Android app** | Its shared pages build with `npm run app`, and the native Capacitor shell comes next, see [website.md](website.md#one-code-base-for-the-website-and-the-app). What differs from the website is in [screens.md](../design/screens.md#on-android) |
 
 ## Rebuild the screens
 
@@ -68,7 +66,7 @@ node audit.js Main Lesson WebHome      # contrast, sizes to tap, names for scree
 python repo_shots.py && python repo_export.py    # new pictures for design/screens and design/figures
 ```
 
-Tried on 23 December: `make.py` writes exactly the pages that are in the repository, and none of the 84 is empty or misses a picture. [design/source/README.md](../design/source/README.md) says which script writes which screen.
+Tried on 23 December (and rebuilt cleanly in PR #35 on 24 December): `make.py` writes all 84 pages, and none is empty or misses a picture. [design/source/README.md](../design/source/README.md) says which script writes which screen.
 
 Colours are changed in one place, `design/tokens/nemwer.json`, followed by `python3 design/tokens/check.py --write`. `kit.py` has a copy of the colours for the pages. Change it as well.
 
@@ -90,12 +88,9 @@ Whoever makes figures or screens has to **look at the pictures**. The checks fin
 
 ## Next steps, in order
 
-1. Add `--nw-white` to `design/tokens`.
-2. Finish `design/source/lesson-update`, following its page, and write pages and pictures again.
-3. Put the rabbit into the library.
-4. Make the animals of the first chapters that get lessons, a few at a time. Show the owner the first ones before making many.
-5. Put the addresses into the support page when the owner has them.
-6. The Android app, after the website.
+1. Put the rabbit into the library.
+2. Make the animals of the first chapters that get lessons, a few at a time. Show the owner the first ones before making many.
+3. Wrap the shared website/app pages into the Android app shell.
 
 ## Agreements with other parts
 

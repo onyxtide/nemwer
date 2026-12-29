@@ -15,7 +15,7 @@ export default function LicencesPage() {
       <div class="sky first">
         <div class="wrap above page-top">
           <h1 class="page-title">Licences</h1>
-          <p class="lead soft">You can copy, share and build on Nemwer’s lessons and code under the licences below.</p>
+          <p class="lead soft">You can copy, share and build on Nemwer’s lessons under open licences, and on its code under MITNC-1.1.</p>
         </div>
         <div class="horizon" />
       </div>
@@ -42,11 +42,11 @@ export default function LicencesPage() {
         <section class="line info-section">
           <h2 class="title">Code</h2>
           <p>
-            The website, checks, lesson player and build scripts are licensed under the{' '}
+            The website, checks, lesson player and build scripts are source-available under the{' '}
             <a href="https://github.com/the-shop/mitnc/blob/v1.1/LICENSE" target="_blank" rel="noopener">
               MIT + No Capture License (MITNC-1.1)
             </a>
-            .
+            . Anyone other than an Excluded Party may use, modify, share and sell the code freely, including commercially.
           </p>
           {!IN_APP && (
             <p>

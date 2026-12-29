@@ -43,7 +43,7 @@ Go unit by unit, with one pull request for each. The lessons of a unit can be wr
 4. **Check** with `uv run nemwer check <subject>/<lesson>`, and repair until it only asks for reviews.
 5. **Play** it with `uv run nemwer preview <subject>/<lesson> --pictures`. Look at every picture, in light and in dark. Without a browser, leave out `--pictures`. The page is one file that works on its own, so you can also show it to somebody who doesn't have this repository.
 6. **Hand it to [three independent readers](#independent-readers)**, and repair what they find.
-7. **Check the references** with the skill `claude-science:citation-check`: does each one exist, is it the work you mean, and has it been retracted?
+7. **Check the references** with `uv run nemwer online` and `python3 sources/build.py retractions`: does each one exist, is it the work you mean, and has it been retracted?
 8. **Finish** when `uv run nemwer check <subject>/<lesson> --require reviewed` finds nothing.
 
 ## What makes a lesson good
@@ -104,41 +104,31 @@ Hand out all sheets at the same time, and wait for every reader before you chang
 
 Medicine and pharmacology also need a person who is qualified in the field. `uv run nemwer sheet <subject>/<lesson> expert` prints what they need, and an agent can't sign it. Until then the lesson can be merged, but the app leaves it out.
 
-## Skills for each subject
+## Tools and open databases by subject
 
 For every subject:
 
-| Skill | Use it to |
+| Task | Built-in or open tool |
 | --- | --- |
-| `claude-science:sci-core-lit-review` | find the papers and reviews on a question |
-| `claude-science:citation-check` | check every reference of a lesson, up to 40 at a time |
-| `claude-science:sci-core-figure-style` | check a drawing of data |
-| `meshy-3d-agent:meshy-3d-generation` | make a 3D model |
-| `bio-research:scientific-problem-selection` | choose the open questions for an expert unit |
+| Verify DOIs, metadata and retractions | `uv run nemwer online`, `python3 sources/build.py retractions`, and `https://api.crossref.org/works/<doi>` |
+| Read open-access full texts | Europe PMC, PubMed Central (NCBI), arXiv, LibreTexts, and direct publisher pages |
+| Check drawings and figures | `uv run nemwer preview <subject>/<lesson> --pictures` (inspect every SVG and chart in light and dark mode) |
+| Make a 3D model | Python and Blender scripts in [`design/3d/`](../design/3d/) (or a 3D generator such as Meshy) |
 
-For some subjects:
+For subject-specific lookups, prefer open public databases and cite the database itself (with a record in `sources/records/` and its licence):
 
-| Subject | Skill | Use it to |
-| --- | --- | --- |
-| Mathematics | `math-olympiad` | test a proof before it goes into a lesson |
-| Physics, quantum mechanics, quantum computing, astrophysics, space science, earth science, engineering, robotics | `claude-science:sci-core-data-animation` | simulate motion, waves and fields, and see what a drawing should show |
-| Computer science, AI and machine learning | `math-olympiad`, `claude-science:sci-core-data-animation` | test a proof, and watch a small algorithm or network at work before you draw it |
-| Chemistry | `sci-chem-small-molecules` | look up molecules, their properties and reactions |
-| Biochemistry | `sci-biochem-protein-structure`, `sci-chem-small-molecules`, `sci-bio-pathways`, `sci-biochem-protein-design` | look up proteins, enzymes and pathways, and explain how proteins are designed |
-| Biophysics | `sci-biochem-protein-structure`, `claude-science:sci-core-data-animation` | look up the shapes of proteins, and simulate motion |
-| Biology, ecology, botany, zoology, agriculture | `sci-bio-literature`, `sci-bio-gene-protein-lookup` | find papers, and look up genes and proteins of any species |
-| Cell biology | `sci-bio-literature`, `sci-bio-pathways`, `sci-bio-single-cell` | look up signals, partners of a protein, and types of cells |
-| Genetics | `sci-bio-human-genetics`, `sci-bio-gene-regulation`, `sci-bio-gene-protein-lookup` | look up variants, switches and genes |
-| Neuroscience | `sci-bio-literature`, `sci-bio-single-cell` | find papers, and look up types of nerve cells |
-| Bioinformatics | `sci-bio-omics-datasets`, `sci-bio-single-cell`, `sci-bio-gene-regulation` | find real data for examples |
-| Marine biology | `sci-bio-literature`, `sci-bio-omics-datasets` | find papers and studies of life in the sea |
-| Microbiology and immunology | `sci-bio-literature`, `sci-bio-gene-protein-lookup`, `sci-bio-pathways` | find reviews, and look up genes, proteins and signals of microbes and of the immune system |
-| Medicine | `sci-bio-literature`, `sci-bio-human-genetics`, `sci-bio-cancer-genomics` | find reviews, and explain how a disease works |
-| Pharmacology | `sci-chem-drug-research`, `sci-chem-small-molecules`, `sci-bio-pathways` | explain what a medicine does in the body, never how much to take |
+| Subject | Useful public databases & checks |
+| --- | --- |
+| Mathematics, computer science, AI and machine learning | Test proofs and small algorithms directly in Python before turning them into exercises or drawings |
+| Physics, quantum mechanics, quantum computing, astrophysics, space science, earth science, engineering, robotics | Run small numerical checks or simulations in Python (NumPy/SymPy) before plotting data or curves |
+| Chemistry, pharmacology | PubChem, ChEMBL, ChEBI (explain how medicines act in the body, never how much to take) |
+| Biochemistry, biophysics | PDB, UniProt, Reactome, PubChem |
+| Biology, ecology, botany, zoology, agriculture, marine biology | Europe PMC, PubMed, NCBI Gene/Taxonomy, GBIF |
+| Cell biology, genetics, neuroscience, bioinformatics, microbiology and immunology, medicine | Ensembl, ClinVar, gnomAD, Reactome, QuickGO, UniProt, Europe PMC, PubMed |
 
 What a database says is a claim like any other. The database needs a record in `sources/records/` with its licence.
 
-The skills ask public databases, and many cloud machines block those. Then read pages through a connector such as PubMed, bioRxiv, ChEMBL or Tavily, or ask the owner of the project for wider network access. `claude-science:doctor` tells you what works. Never guess what a blocked page says.
+Many cloud machines restrict direct outbound HTTP access to some websites. Use open APIs or connectors (such as PubMed, Europe PMC, bioRxiv, ChEMBL, Crossref or Tavily) when available, or switch to another allowed open source. Never guess what a blocked page says.
 
 ## Before you open the pull request
 

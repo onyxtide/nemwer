@@ -198,7 +198,7 @@ def test_every_command_on_a_page_exists():
 
 def test_the_guide_names_every_subject():
     page = words_of("subject-guide.md")
-    table = page[page.index("## Skills for each subject") :].casefold()
+    table = page[page.index("## Tools and open databases by subject") :].casefold()
     subjects = yaml.safe_load((ROOT / "curriculum" / "subjects.yaml").read_text(encoding="utf-8"))["subjects"]
     missing = [subject["title"] for subject in subjects if subject["title"].casefold() not in table]
     assert not missing
