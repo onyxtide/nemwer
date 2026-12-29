@@ -388,30 +388,36 @@ units:
     7, and printed page 8 is PDF page 8.'
   part: laws-of-change
   verdict: ok
-- seal: 8254880af304
+- seal: 3035d34055b1
   by: ai
   'on': '2026-12-29'
-  note: 'Two summaries drop well-known hypotheses or exceptions without hedging. (1) systems-of-differential-equations
-    says "For linear systems with constant coefficients, eigenvalues and eigenvectors solve it", omitting "homogeneous":
-    an inhomogeneous (forced) system x'' = Ax + f(t) also requires a particular solution (e.g. variation of parameters),
-    unlike second-order-linear-equations just above it which does specify "homogeneous". (2) laplace-transform says
-    it "turns derivatives into multiplications", omitting both the subtracted initial values (L{f''(t)} = sF(s)
-    - f(0), L{f''''(t)} = s^2 F(s) - sf(0) - f''(0); pure multiplication holds only for zero initial data) and the
-    existence/convergence requirement (e.g. piecewise continuous and of exponential order on [0, infinity), so e^{t^2}
-    has no Laplace transform; inverse uniqueness holds at points of continuity). Other remarks: in second-order-linear-equations,
-    repeat "constant-coefficient" in sentence 2 so it cannot be misread for variable-coefficient homogeneous ODEs
-    (Airy, Bessel), clarify standard form ay'''' + by'' + cy = 0 for "matching signs", and note b = 0 is the undamped
-    boundary (pure swinging without damping); in forced-oscillations, a resonance peak requires light damping (zeta
-    < 1/sqrt(2), peak slightly below omega_0) and "mostly cancel" applies at high driving frequencies omega >> omega_0
-    (for omega << omega_0 the response approaches static deflection F_0/k); in phase-plane, specify autonomous systems
-    and closed orbits free of equilibria (homoclinic/heteroclinic loops are not finite-period cycles); stability
-    is properly hedged with "usually" (non-hyperbolic equilibria like centers); consider adding jordan-normal-form
-    to systems-of-differential-equations''s needs since generalised eigenvectors are named. All prerequisite IDs
-    exist in order. Checked the shark story live at https://legacy-www.math.harvard.edu/archive/1b_fall_04/supplements/sharks.pdf
-    (HTTP 200, "Notes on Sharks and Food Fish : Spring, 2003", p. 1): matches (WWI Adriatic fishing drop, 12% to
-    36% in some instances, D''Ancona to Volterra, closed cycles for predator-prey ODEs; note the PDF misspells "Humberto"
-    for Umberto, uses "sharks" as shorthand for non-edible fish-eating fish, and phrases "constants chosen appropriately"
-    though all positive k_1..k_4 give closed orbits for F, S > 0). No medical/legal/financial advice.'
+  note: 'One mathematical error in laplace-transform: piecewise continuity plus exponential order guarantees that
+    the Laplace transform exists, not that derivatives turn into multiplication minus initial values. Counterexample:
+    the unit step f(t) = u(t - 1) is piecewise continuous and of exponential order with F(s) = e^(-s)/s, so sF(s)
+    - f(0) = e^(-s), whereas its classical derivative f''(t) = 0 for t != 1 gives L{f''} = 0 != e^(-s) (a jump discontinuity
+    adds a jump term, or a Dirac delta distributionally). For L{f''} = sF(s) - f(0), f must be continuous on [0,
+    infinity) and of exponential order with f'' piecewise continuous on every bounded interval [0, A] (and for the
+    n-th derivative rule L{f^(n)} = s^n F(s) - s^(n-1)f(0) - ... - f^(n-1)(0), f through f^(n-1) must be continuous
+    of exponential order with f^(n) piecewise continuous on every [0, A]; see L. Green, Ordinary Differential Equations,
+    s. 6.7, Mathematics LibreTexts, and Wikipedia "Laplace transform", Properties and theorems). Other checks: second-order-linear-equations
+    is true (minor: add "second-order" in the prose, note positive leading coefficient/inertia is implicit, and
+    note that the underdamped case both swings and settles); systems-of-differential-equations is true for explicit
+    first-order systems x'' = Ax (minor: say "first-order" to exclude singular DAEs, say "non-diagonalisable over
+    C (defective)" since real matrices with complex eigenvalues are diagonalisable over C and do not need generalised
+    eigenvectors; keeping diagonalisation as the core need is fine while jordan-normal-form exists in directions-that-stay
+    as advanced); forced-oscillations is reasonable as an analogy (minor: large buildup needs light damping with
+    peak at w_0*sqrt(1 - 2*zeta^2), and for slow sinusoidal forcing w << w_0 the response tracks static deflection
+    F_0/w_0^2 rather than cancelling, unlike w >> w_0); phase-plane is true (minor: specify autonomous systems and
+    closed loops containing no equilibria); stability is true ("usually" covers non-hyperbolic equilibria; minor:
+    Lyapunov stability vs asymptotic stability). All 6 prerequisite IDs exist in earlier units (imaginary-numbers,
+    adding-up-change, directions-that-stay, hills-and-valleys, laws-of-change). Shark source link opens cleanly
+    (HTTP 200, application/pdf, 48469 bytes, Spring 2003); page 1 verifies the WWI drop in Adriatic fishing, "percentage
+    of sharks changing from 12% to 36% in some instances", D''Ancona (spelled "Humberto" in the handout; the map
+    rightly uses "Umberto") asking Volterra, and the two Lotka-Volterra equations giving closed curves in the FS-plane
+    (minor: the handout uses "sharks" as shorthand for "non-edible fish-eating fish"; it also writes "appropriately
+    chosen" constants on p. 1 even though any positive k1..k4 give closed curves in the first quadrant, and claims
+    sharks were thrown back on p. 1 while modelling -lambda*S on p. 2, which the map wisely omits). No advice or
+    experimental instructions.'
   part: swings-and-cycles
   verdict: fix
 - seal: 5f810d2e68fd
