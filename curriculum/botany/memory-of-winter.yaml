@@ -1,0 +1,78 @@
+format: unit/1
+id: memory-of-winter
+title: The memory of winter
+question: Can a plant remember winter?
+summary: Marks on genes that outlast the cold, small RNAs that travel, and what is really inherited.
+
+animal:
+  model: winter-moth
+  name: Winter moth
+  story: >-
+    Dutch winter moth eggs hatch timed to opening tree buds. As springs warmed, early hatchlings starved; because timing is genetically controlled, moths are evolving a 5-to-10-day delay to the temperature trigger.
+  source: wikipedia-winter-moth
+  where: "Section 'Life cycle'"
+  link: https://en.wikipedia.org/wiki/Winter_moth
+
+concepts:
+  - id: flc-silencing
+    title: Winter written on a gene
+    summary: In Arabidopsis and relatives, cold silences a flowering brake cell by cell; marks keep it off until reset (cereals use different genes).
+    level: expert
+    needs: [vernalisation]
+    related: [cell-biology/cell-memory]
+    aliases: [polycomb-silencing]
+    sources: [hemenway-plant-epigenetics]
+
+  - id: rna-directed-dna-methylation
+    title: Small RNAs that lock genes
+    summary: Plants make short RNAs that lead enzymes to matching DNA, which then gets a chemical mark. This helps to keep mobile elements quiet.
+    level: expert
+    needs: [jumping-genes-in-plants, genetics/dna-methylation]
+    sources: [zhan-plant-small-rnas, hemenway-plant-epigenetics]
+
+  - id: travelling-rnas
+    title: RNA that travels
+    summary: Small RNAs pass from cell to cell and through the phloem. Some even cross between a plant and a fungus or a parasite.
+    level: expert
+    needs: [messages-in-the-phloem, antiviral-silencing]
+    aliases: [mobile-small-rnas]
+    sources: [zhan-plant-small-rnas]
+
+  - id: epialleles
+    title: Same letters, other marks
+    summary: Some inherited differences lie in the marks on the DNA, not in its letters. A toadflax with round flowers, known since Linnaeus, is one.
+    level: expert
+    needs: [floral-symmetry, rna-directed-dna-methylation]
+    sources: [hemenway-plant-epigenetics]
+
+  - id: defence-priming
+    title: Ready for the next attack
+    summary: Attacked plants can respond faster next time, sometimes across generations; how strongly this matters in nature remains open.
+    level: expert
+    needs: [armed-or-on-demand, epialleles]
+    sources: [hemenway-plant-epigenetics]
+
+lessons:
+  - id: winter-on-a-gene
+    title: Winter on a gene
+    short: Winter on a gene
+    goal: Watch cold switch off a gene cell by cell, and find out who wipes the slate clean.
+    teaches: [flc-silencing]
+
+  - id: small-rnas-that-lock-and-travel
+    title: Small RNAs that lock and travel
+    short: Small RNAs lock and travel
+    goal: Follow short RNAs to the genes that they lock, and out of the cell.
+    teaches: [rna-directed-dna-methylation, travelling-rnas]
+
+  - id: inherited-without-letters
+    title: Inherited without letters
+    short: Inherited without letters
+    goal: Ask what a plant can pass on without changing a letter of its DNA.
+    teaches: [epialleles, defence-priming]
+
+checkpoint:
+  id: memory-of-winter-checkpoint
+  title: Remembered or inherited?
+  short: Checkpoint
+  goal: Tell memory, marks and mutations apart in four experiments.

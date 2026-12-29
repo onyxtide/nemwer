@@ -1,0 +1,89 @@
+format: unit/1
+id: how-work-grows
+title: How the work grows
+question: Why does twice the data sometimes take four times as long?
+summary: How to describe what an algorithm costs without a stopwatch, and why some kinds of growth are hopeless.
+
+animal:
+  model: red-swamp-crayfish
+  name: Red swamp crayfish
+  story: >-
+    In 1927, 100 of these crayfish were taken from New Orleans to Japan, and only 20 survived.
+    Brought to one country after another, the species now lives in at least 40. Small numbers can
+    grow fast.
+  source: oficialdegui-conquering-world-invasion-red
+  where: How the red swamp crayfish took over the world, and Different invasion patterns were found
+
+concepts:
+  - id: running-time
+    title: Running time
+    summary: The running time is the number of steps as a function of the size of the input, usually counted for the worst case.
+    level: core
+    needs: [counting-steps, mathematics/functions]
+    aliases: [time-complexity]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: big-o-notation
+    title: Big O
+    summary: Big O is an upper limit for growth. It keeps only the part of a formula that grows fastest, and drops constant factors.
+    level: core
+    needs: [running-time]
+    aliases: [mathematics/big-o-notation, asymptotic-notation]
+    sources: [morin-open-data-structures, lehman-mathematics-computer-science, bible-open-guide-data-structures-algorithms]
+  - id: growth-rates
+    title: From logarithms to exponentials
+    summary: Twice the data means a few extra steps for a logarithmic algorithm, but four times the work for a quadratic one. Exponential ones become hopeless.
+    level: core
+    needs: [big-o-notation, mathematics/logarithms, mathematics/exponential-function]
+    aliases: [exponential-time]
+    sources: [bible-open-guide-data-structures-algorithms, lehman-mathematics-computer-science]
+  - id: space-usage
+    title: How much memory it takes
+    summary: Memory is a cost as well. An algorithm can often save time by keeping more, or save memory by working again.
+    level: core
+    needs: [big-o-notation]
+    related: [main-memory]
+    sources: [bible-open-guide-data-structures-algorithms]
+  - id: amortised-analysis
+    title: Averaging over many steps
+    summary: Some operations are quick nearly every time, and slow once in a while. Averaged over many of them, the slow ones cost little.
+    level: core
+    needs: [big-o-notation]
+    related: [dynamic-arrays]
+    aliases: [amortised-cost]
+    sources: [morin-open-data-structures]
+  - id: computational-complexity
+    title: How hard is a problem?
+    summary: "Not only an algorithm has a cost. A problem has one too: what every algorithm for it needs at least."
+    level: core
+    needs: [growth-rates]
+    related: [p-versus-np]
+    aliases: [mathematics/computational-complexity]
+    sources: [segev-computational-complexity-easy-hard, aspnes-computational-complexity]
+
+lessons:
+  - id: counting-without-a-clock
+    title: Counting without a clock
+    short: Counting without a clock
+    goal: Judge a method by how its work grows, not by the clock.
+    teaches: [running-time, big-o-notation]
+  - id: the-race-of-growth
+    title: The race of growth
+    short: The race of growth
+    goal: Find out which algorithms survive a million items, and what they pay in memory.
+    teaches: [growth-rates, space-usage]
+  - id: paying-in-advance
+    title: Paying in advance
+    short: Paying in advance
+    goal: See how many quick steps can pay for a slow one.
+    teaches: [amortised-analysis]
+  - id: easy-and-hard-problems
+    title: Easy and hard problems
+    short: Easy and hard problems
+    goal: Move from the cost of an algorithm to the cost of a problem.
+    teaches: [computational-complexity]
+
+checkpoint:
+  id: how-work-grows-checkpoint
+  title: Will it finish today?
+  short: Checkpoint
+  goal: Predict which programs get slow, and by how much.

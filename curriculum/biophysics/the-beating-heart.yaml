@@ -1,0 +1,81 @@
+format: unit/1
+id: the-beating-heart
+title: The beating heart
+question: How can you see a heartbeat from the skin?
+summary: A pump of about a watt works in your chest for life. It adjusts itself, and it sends out waves of pressure and of voltage.
+
+animal:
+  model: bulldog
+  name: Bulldog
+  story: "On 12 May 1909, Dr Waller showed a bulldog standing calmly with its paws in glass jars of salt water wired to galvanometers at the Royal Society, demonstrating the heartbeat's electrical signal."
+  source: hansard-waller-bulldog-1909
+  where: HC Deb 08 July 1909, vol 7, cc1410-1
+  link: https://api.parliament.uk/historic-hansard/commons/1909/jul/08/royal-society-conversazione-public
+
+concepts:
+  - id: heart-as-a-pump
+    title: A pump of about a watt
+    summary: "One heartbeat's work is roughly pressure times stroke volume; at rest a human heart delivers around one watt."
+    level: core
+    needs: [physics/work, physics/pressure, physics/power]
+    related: [flow-through-a-tube]
+    aliases: [cardiac-work]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: frank-starling-law
+    title: More in, more out
+    summary: The more blood fills the heart, the harder its stretched muscle pulls. So, within limits, what flows in is pumped out again.
+    level: core
+    needs: [heart-as-a-pump, force-and-length]
+    related: [biology/homeostasis]
+    sources: [crocini-cardiac-sarcomere-mechanics]
+  - id: heart-dipole
+    title: "The heart's electric field"
+    summary: While a wave of excitation crosses the heart, one part is charged differently from the rest. On the skin this shows as a small voltage.
+    level: core
+    needs: [physics/electric-dipole, neuroscience/action-potential]
+    related: [cells-in-series]
+    aliases: [electrocardiogram, ecg]
+    sources: []
+  - id: pulse-wave
+    title: The pulse runs ahead
+    summary: The pulse is a wave in arterial walls, travelling far faster than blood and faster still where walls are stiff.
+    level: advanced
+    needs: [wall-tension, tissue-stiffness, heart-as-a-pump, physics/wave]
+    related: [physics/wave-impedance]
+    sources: []
+  - id: spiral-waves
+    title: When waves go round
+    summary: In heart muscle a wave can curl around its own end and go round and round. Then the regular beat is lost.
+    level: advanced
+    needs: [hodgkin-huxley-model, mathematics/reaction-diffusion]
+    related: [living-automaton]
+    aliases: [excitable-medium]
+    sources: []
+
+lessons:
+  - id: a-pump-of-about-a-watt
+    title: A pump of about a watt
+    short: A pump of about a watt
+    goal: Work out the power of a heart, and see how it adjusts itself.
+    teaches: [heart-as-a-pump, frank-starling-law]
+  - id: a-voltage-on-the-skin
+    title: A voltage on the skin
+    short: A voltage on the skin
+    goal: Find out how a heartbeat shows on the outside of a body.
+    teaches: [heart-dipole]
+  - id: the-pulse-runs-ahead
+    title: The pulse runs ahead
+    short: The pulse runs ahead
+    goal: See why you feel a pulse before the blood arrives.
+    teaches: [pulse-wave]
+  - id: when-waves-go-round
+    title: When waves go round
+    short: When waves go round
+    goal: See how a wave of excitation can chase its own tail.
+    teaches: [spiral-waves]
+
+checkpoint:
+  id: the-beating-heart-checkpoint
+  title: One beat from start to end
+  short: Checkpoint
+  goal: Follow one heartbeat through pressure, volume and voltage.

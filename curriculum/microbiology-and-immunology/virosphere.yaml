@@ -1,0 +1,101 @@
+format: unit/1
+id: virosphere
+title: The world of viruses
+question: How do you draw a family tree of things that share no gene?
+summary: Most viruses harm nobody we know. Reading genes from seawater, blood and old bones shows how many there are and what became of some.
+
+animal:
+  model: parasitoid-wasp
+  name: Parasitoid wasp
+  story: >-
+    This wasp lays her eggs into a living host through a sharp tube. In some kinds, particles like viruses
+    go in with them. The genes for these came from a virus and now belong to the wasp.
+  source: strand-large-dna-viruses-that
+  where: Abstract
+  link: https://doi.org/10.1146/annurev-ento-121423-013425
+
+concepts:
+  - id: virus-taxonomy
+    title: Sorting viruses
+    summary: No gene is shared by all viruses, so there is no single tree. Realms and smaller groups are sorted by the genes they share.
+    level: expert
+    needs: [viral-genomes, biology/tree-of-life]
+    related: [biology/origin-of-viruses]
+    sources: [committee-new-scope-virus-taxonomy, ictv-report]
+
+  - id: viral-metagenomics
+    title: Viruses found by their genes
+    summary: Read all the genes in a bucket of seawater, and most viral genes match nothing known. Viruses that nobody has seen are named this way.
+    level: expert
+    needs: [uncultured-majority, viral-genomes]
+    related: [bioinformatics/metagenome-assembled-genome]
+    sources: [sommers-integrating-viral-metagenomics-into]
+
+  - id: human-virome
+    title: Viruses that live with us
+    summary: Nearly everyone carries anelloviruses in the blood, small viruses with a ring of DNA. In nearly everyone they seem to do no harm.
+    level: expert
+    needs: [microbiome, viral-metagenomics]
+    sources: [kaczorowska-human-anelloviruses-diverse-omnipresent, garmaeva-studying-gut-virome-metagenomic]
+
+  - id: ancient-viruses
+    title: Viruses from old bones
+    summary: Old human remains can still hold the genes of viruses. They show which germs people had long ago and how these have changed since.
+    level: expert
+    needs: [viral-genomes, genetics/dna-sequencing]
+    related: [biology/historical-contingency]
+    sources: [guzman-solis-glimpse-into-past]
+
+  - id: viral-condensate
+    title: Droplets as workshops
+    summary: Some viral workshops have no walls. Proteins and RNA gather like oil drops in water, and parts of new viruses take shape inside.
+    level: expert
+    needs: [virus-factory, cell-biology/biomolecular-condensate]
+    sources: [borodavka-seeing-biomolecular-condensates-through]
+
+  - id: domesticated-virus
+    title: Viruses that became tools
+    summary: Now and then a host keeps a virus and puts it to work. Its genes are passed on with those of the host.
+    level: expert
+    needs: [endogenous-retrovirus]
+    related: [biology/coevolution]
+    sources: [strand-large-dna-viruses-that]
+
+  - id: viroid
+    title: Viroid
+    summary: A bare ring of RNA, without a coat or a plan for any protein. Plant cells copy it anyway, and the plant can fall ill.
+    level: advanced
+    needs: [virus, genetics/transcription]
+    related: [genetics/rna-interference, biochemistry/prions]
+    sources: [navarro-advances-viroid-host-interactions, kaiser-microbiology]
+
+lessons:
+  - id: no-common-gene
+    title: No common gene
+    short: No common gene
+    goal: Sort viruses that have almost nothing in common.
+    teaches: [virus-taxonomy, viral-metagenomics]
+
+  - id: the-quiet-passengers
+    title: The quiet passengers
+    short: The quiet passengers
+    goal: Meet viruses that nobody noticed, in your blood and in old bones.
+    teaches: [human-virome, ancient-viruses]
+
+  - id: smaller-than-a-virus
+    title: Smaller than a virus
+    short: Smaller than a virus
+    goal: Find out how little is needed to spread from host to host.
+    teaches: [viroid]
+
+  - id: from-enemy-to-tool
+    title: From enemy to tool
+    short: From enemy to tool
+    goal: See how viruses build without walls, and how a wasp uses one.
+    teaches: [viral-condensate, domesticated-virus]
+
+checkpoint:
+  id: virosphere-checkpoint
+  title: An unknown virus
+  short: Checkpoint
+  goal: Decide what a stretch of unknown genes can tell you.

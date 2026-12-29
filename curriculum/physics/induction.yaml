@@ -1,0 +1,96 @@
+format: unit/1
+id: induction
+title: Induction
+question: How does a power station make electricity?
+summary: "Change a magnetic field and a voltage appears. Generators, transformers and radios all live on this."
+
+animal:
+  model: stingray
+  name: Yellow stingray
+  story: >-
+    By Faraday's law, swimming through Earth's magnetic field induces tiny electric potentials
+    across a ray or shark. In lab tests, yellow stingrays distinguished magnetic field intensity
+    and inclination angle.
+  source: wikipedia-magnetoreception
+  where: Section Electromagnetic induction
+  link: https://en.wikipedia.org/wiki/Magnetoreception
+
+concepts:
+  - id: magnetic-flux
+    title: Magnetic flux
+    summary: "Magnetic flux counts field passing through a surface. For a flat loop in uniform field, multiply field, area and cosine from the normal."
+    level: core
+    needs: [magnetic-field, mathematics/dot-product, mathematics/area]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: faradays-law
+    title: "Faraday's law"
+    summary: "In SI units, the induced electromotive force per turn equals the magnitude of the rate of change of magnetic flux through the loop."
+    level: core
+    needs: [magnetic-flux, electromagnetic-induction, voltage, mathematics/derivative]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: lenzs-law
+    title: "Lenz's law"
+    summary: "An induced current makes a magnetic field that opposes the change in flux producing it, ensuring energy stays conserved."
+    level: core
+    needs: [faradays-law, conservation-of-energy]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: eddy-currents
+    title: Eddy currents
+    summary: "Changing flux induces swirling currents inside solid metals, braking motion and warming resistive conductors. Core laminations shrink them."
+    level: core
+    needs: [lenzs-law, electrical-resistance]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: alternating-current
+    title: Alternating current
+    summary: The current from a wall socket swings to and fro 50 or 60 times each second.
+    level: core
+    needs: [faradays-law, electric-current, mathematics/sine-waves]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: transformer
+    title: Transformers
+    summary: Two coils sharing magnetic flux step alternating voltage up or down by their turn ratio. Low-frequency units typically use iron cores.
+    level: core
+    needs: [alternating-current, faradays-law, electric-power]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: inductance
+    title: Inductance
+    summary: "A coil resists any change of its own current, because its changing field acts back on it."
+    level: core
+    needs: [faradays-law, lenzs-law, electromagnet]
+    aliases: [self-induction, inductor]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: lc-circuit
+    title: Circuits that swing
+    summary: "A coil and a capacitor pass energy back and forth, as a spring and a weight do. A radio can pick one station this way."
+    level: core
+    needs: [inductance, capacitance, harmonic-oscillator]
+    aliases: [resonant-circuit]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+
+lessons:
+  - id: change-makes-a-voltage
+    title: Change makes a voltage
+    short: Change makes a voltage
+    goal: What a magnet has to do to drive a current.
+    teaches: [magnetic-flux, faradays-law]
+  - id: the-current-that-fights-back
+    title: The current that fights back
+    short: The current that fights back
+    goal: Why a magnet falls slowly through a copper pipe.
+    teaches: [lenzs-law, eddy-currents]
+  - id: to-and-fro
+    title: To and fro
+    short: To and fro
+    goal: Why power lines carry a high voltage and your socket a lower one.
+    teaches: [alternating-current, transformer]
+  - id: a-coil-that-resists-change
+    title: A coil that resists change
+    short: A coil that resists change
+    goal: How a coil and a capacitor become a pendulum for electricity.
+    teaches: [inductance, lc-circuit]
+
+checkpoint:
+  id: induction-checkpoint
+  title: A ray in the field of the Earth
+  short: Checkpoint
+  goal: Use flux and voltage to explain what a fish could feel as it swims through a magnetic field.

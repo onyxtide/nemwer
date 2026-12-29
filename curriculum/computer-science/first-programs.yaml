@@ -1,0 +1,115 @@
+format: unit/1
+id: first-programs
+title: First programs
+question: What are nearly all programs made of?
+summary: Names for values, lists, choices, repetition and small tools of your own, and how to find out why something doesn't work.
+
+animal:
+  model: green-treefrog
+  name: Green treefrog
+  story: >-
+    Scientists hang plastic pipes in the trees. Pipe after pipe, they look inside. If a green
+    treefrog rests there, they count it. That is already a small program: a list, a loop, an "if"
+    and a number.
+  source: carlson-treefrogs-pipes
+  where: Abstract, the section on treefrog monitoring projects, and Figure 1
+
+concepts:
+  - id: program-variables
+    title: Variables in a program
+    summary: A variable is a name for a value that the program keeps. The value can usually be replaced while the program runs.
+    level: foundations
+    needs: [algorithms]
+    related: [mathematics/variables]
+    sources: [swaroop-byte-of-python, python-documentation, davies-crystal-ball-data-science]
+  - id: kinds-of-values
+    title: Numbers and text
+    summary: The number 3 and the text "3" look alike, but a program treats them differently. Numbers can be added up, texts can be joined.
+    level: foundations
+    needs: [program-variables, text-encoding]
+    related: [static-and-dynamic-types]
+    aliases: [data-types, strings]
+    sources: [swaroop-byte-of-python, python-documentation, davies-crystal-ball-data-science]
+  - id: conditionals
+    title: If this, then that
+    summary: An if checks whether something is true and chooses which steps come next.
+    level: foundations
+    needs: [program-variables, mathematics/logical-statements]
+    aliases: [if-statement]
+    sources: [swaroop-byte-of-python, davies-crystal-ball-data-science]
+  - id: lists-in-programs
+    title: Many values, one name
+    summary: A list keeps several values in order under one name. You ask for each by its position, which many languages count from zero.
+    level: foundations
+    needs: [program-variables]
+    related: [arrays]
+    aliases: [list]
+    sources: [swaroop-byte-of-python, davies-crystal-ball-data-science]
+  - id: loops
+    title: Loops
+    summary: A loop repeats steps, once for each item or for as long as something stays true.
+    level: foundations
+    needs: [conditionals, lists-in-programs]
+    aliases: [while-loop, for-loop]
+    sources: [swaroop-byte-of-python, davies-crystal-ball-data-science]
+  - id: functions-in-code
+    title: Functions in a program
+    summary: A function gives a name to a few steps. You can hand it values, and it can hand back a result.
+    level: foundations
+    needs: [program-variables, decomposition]
+    related: [mathematics/functions, higher-order-functions]
+    aliases: [parameters]
+    sources: [swaroop-byte-of-python, davies-crystal-ball-data-science, abelson-sicp]
+  - id: exceptions
+    title: When a step can't be done
+    summary: Reading a file that isn't there can't work. In many languages, the program stops with a message, unless you told it what to do instead.
+    level: foundations
+    needs: [conditionals, functions-in-code]
+    aliases: [error-handling, run-time-errors]
+    sources: [swaroop-byte-of-python, python-documentation]
+  - id: debugging
+    title: Finding mistakes in a program
+    summary: A program can run and still be wrong. You find the mistake by comparing what you expect with what each step really does.
+    level: foundations
+    needs: [loops, functions-in-code]
+    related: [automated-tests]
+    aliases: [bug]
+    sources: [busbee-programming-fundamentals, irving-research-software-engineering-python]
+
+lessons:
+  - id: names-for-values
+    title: Names for values
+    short: Names for values
+    goal: Follow a short program line by line, see what it prints, and tell a number from a text.
+    teaches: [program-variables, kinds-of-values]
+  - id: a-shopping-list
+    title: A shopping list
+    short: A shopping list
+    goal: Keep many values together, and reach exactly the one you want.
+    teaches: [lists-in-programs]
+  - id: making-choices
+    title: Making choices
+    short: Making choices
+    goal: Predict which way a program goes, and why.
+    teaches: [conditionals]
+  - id: again-and-again
+    title: Again and again
+    short: Again and again
+    goal: Let a few lines do a thousand things, and know when they stop.
+    teaches: [loops]
+  - id: tools-of-your-own
+    title: Tools of your own
+    short: Tools of your own
+    goal: Give steps a name once, and use them everywhere.
+    teaches: [functions-in-code]
+  - id: why-doesnt-it-work
+    title: Why doesn't it work?
+    short: Why doesn't it work?
+    goal: Read what an error message tells you, and track down a mistake without guessing.
+    teaches: [exceptions, debugging]
+
+checkpoint:
+  id: first-programs-checkpoint
+  title: Read the program
+  short: Checkpoint
+  goal: Say what a short program prints, and repair the one line that is wrong.

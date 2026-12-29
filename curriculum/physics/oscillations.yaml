@@ -1,0 +1,92 @@
+format: unit/1
+id: oscillations
+title: Oscillations
+question: "Why does a swing take the same time, high or low?"
+summary: "Springs, pendulums and bells all follow one pattern. So do atoms, buildings and electric circuits."
+
+animal:
+  model: siamang
+  name: Siamang
+  story: >-
+    Siamangs and gibbons swing from branch to branch using their arms like a pendulum. Gravity
+    pulls each downswing faster, trading height for speed, and then trades speed back into
+    height on the upswing.
+  source: wikipedia-brachiation
+  where: Lead and section Pendulum movement
+  link: https://en.wikipedia.org/wiki/Brachiation
+
+concepts:
+  - id: hookes-law
+    title: "Hooke's law"
+    summary: "Stretch a spring twice as far, and it pulls back twice as hard, as long as you don't stretch it too much."
+    level: foundations
+    needs: [force, potential-energy]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, lebl-notes-diffy-qs]
+  - id: harmonic-oscillator
+    title: The harmonic oscillator
+    summary: "When a restoring force grows in step with distance, motion forms a sine wave whose period ignores amplitude."
+    level: core
+    needs: [hookes-law, newtons-second-law, mathematics/sine-waves, mathematics/second-order-linear-equations]
+    aliases: [simple-harmonic-motion]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, lebl-notes-diffy-qs]
+  - id: pendulum
+    title: The pendulum
+    summary: "For small swings, the time of a pendulum depends only on its length and on gravity, not on its weight."
+    level: core
+    needs: [harmonic-oscillator, weight]
+    related: [biophysics/walking-as-a-pendulum]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, lebl-notes-diffy-qs]
+  - id: dimensional-analysis
+    title: Dimensional analysis
+    summary: The units on both sides of a formula must match. This alone often tells what a formula can look like.
+    level: core
+    needs: [units-of-measurement, mathematics/powers]
+    sources: [martin-introductory-physics-building-models, weideman-physics-9a]
+  - id: damped-oscillation
+    title: Damping
+    summary: "Friction takes energy out of a swing, so it dies away. With enough friction there is no swing at all."
+    level: core
+    needs: [harmonic-oscillator, conservation-of-energy]
+    aliases: [damping]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, lebl-notes-diffy-qs]
+  - id: driven-oscillation
+    title: Driven oscillations
+    summary: "A swing that is pushed in a rhythm follows that rhythm. Near its own frequency it grows large, limited only by friction."
+    level: core
+    needs: [damped-oscillation, resonance, mathematics/forced-oscillations]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, lebl-notes-diffy-qs]
+  - id: normal-modes
+    title: Normal modes
+    summary: "Coupled pendulums have a few basic patterns, each with one frequency. Every small motion is a mix of these."
+    level: core
+    needs: [harmonic-oscillator, mathematics/eigenvalues]
+    aliases: [coupled-oscillators]
+    sources: [lebl-notes-diffy-qs, styer-statistical-mechanics]
+
+lessons:
+  - id: spring-back
+    title: Spring back
+    short: Spring back
+    goal: Why so many things in the world swing in the same way.
+    teaches: [hookes-law, harmonic-oscillator]
+  - id: a-clock-from-a-string
+    title: A clock from a string
+    short: A clock from a string
+    goal: How the units alone tell you how long a pendulum takes.
+    teaches: [pendulum, dimensional-analysis]
+  - id: fading-and-building-up
+    title: "Fading away, building up"
+    short: "Fading away, building up"
+    goal: "Why a bell fades, a car stops bouncing, and a bridge can sway."
+    teaches: [damped-oscillation, driven-oscillation]
+  - id: pendulums-that-share
+    title: Pendulums that share
+    short: Pendulums that share
+    goal: "How two coupled pendulums pass their motion back and forth, and which patterns stay."
+    teaches: [normal-modes]
+
+checkpoint:
+  id: oscillations-checkpoint
+  title: Arm over arm
+  short: Checkpoint
+  goal: Use pendulums and rhythm to follow an ape that swings through the trees.

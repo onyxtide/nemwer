@@ -1,0 +1,679 @@
+format: lesson/1
+id: an-address-on-a-ball
+title: An address on a ball
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Find a place on the globe from its latitude and longitude, and give a place its address
+  - Turn a step north into kilometres, and a difference between two clocks into longitude
+  - Explain why every flat map distorts something
+  - Choose the map that fits a job
+
+terms:
+  - id: equator
+    term: equator
+    means: The line round the Earth halfway between the two poles. Its latitude is 0°.
+  - id: prime-meridian
+    term: prime meridian
+    means: The line from pole to pole where longitude is 0°. People agreed on the one through Greenwich in England.
+  - id: latitude
+    term: latitude
+    means: How far north or south of the equator a place lies, as an angle from 0° to 90°.
+  - id: longitude
+    term: longitude
+    means: How far east or west of the prime meridian a place lies, as an angle from 0° to 180°.
+  - id: meridian
+    term: meridian
+    means: A line from the North Pole to the South Pole. All places on it have the same longitude.
+  - id: parallel
+    term: parallel
+    means: A line round the Earth from east to west. All places on it have the same latitude.
+  - id: projection
+    term: projection
+    means: A way of turning the round surface of the Earth into a flat map.
+
+steps:
+  - id: two-start-lines
+    title: Where does the counting start?
+    about: latitude-and-longitude
+    text: >-
+      How do you tell somebody where a shark is? Tiger sharks with sensors have helped to map a huge meadow of seagrass,[@shark-sensors] but the sea has no street names.
+
+      Every place gets two numbers. One counts from the [equator](#equator), halfway between the poles.[@equator-middle] The other
+      counts from the [prime meridian](#prime-meridian), a line from pole to pole.[@prime-choice]
+    visual:
+      type: model
+      model: globe
+      highlight: [equator, prime-meridian]
+      caption: Counting starts at the two thick lines, the equator round the middle and the prime meridian from pole to pole.
+    exercise:
+      type: choice
+      ask: >-
+        In the past, the prime meridian has also run through Rome, Copenhagen and Paris. Why did nobody move the equator like
+        that?
+      options:
+        - text: The spinning Earth itself fixes the poles, and so the middle
+          correct: true
+          say: >-
+            Yes. The Earth spins round its two poles, and the equator lies halfway between them. But no line from pole to pole is special, so people had
+            to choose one.[@prime-choice]
+        - text: The equator is the hottest line on Earth
+          say: >-
+            It is warm there, so the thought makes sense. But heat changes with the season and with every mountain, and a
+            start line has to stay put. What does a spinning ball have that never moves?
+        - text: Sailors agreed on the equator long before
+          say: >-
+            People did have to agree on the prime meridian, so half of this is true. The equator needed no agreement. Spin a
+            ball in your mind. Which two points stay where they are?
+      hints:
+        - Think of a spinning top. Which of its points can you find without asking anybody?
+
+  - id: how-far-north
+    title: How far north?
+    about: latitude-and-longitude
+    text: >-
+      [Latitude](#latitude) tells how far north or south you are. It is an angle, measured at the centre of the Earth: 0° at
+      the equator and 90° at the poles.[@latitude-angle] Each degree has 60 parts, called minutes, and one minute of latitude is
+      1.85 km long.[@minute-length] That holds everywhere, because lines of latitude are evenly spaced.[@parallels-even]
+    visual:
+      type: image
+      file: figures/latitude.svg
+      alt: >-
+        The Earth cut in half, with its centre marked. One line runs from the centre to the equator and another to a sailing
+        boat on the upper right. The angle between them is 40°, so the boat is at 40° north. The North Pole is at 90°.
+      caption: The boat is at 40° N. Its latitude is the angle at the centre.
+    exercise:
+      type: number
+      ask: A tiger shark swims straight north, from 10° N to 12° N. How many kilometres is that?
+      answer: 222
+      unit: km
+      tolerance: 1%
+      given: {degrees: 2, minutes: 60, k: 1.85 km}
+      check: degrees * minutes * k
+      right: Two degrees are 120 minutes, and 120 × 1.85 km is 222 km. So one degree of latitude is always about 111 km.
+      wrong:
+        - answer: 3.7
+          say: >-
+            You multiplied 2 by 1.85 km, and that would be right for two minutes. But the shark swam two whole degrees. How many
+            minutes are in them?
+        - answer: 111
+          say: >-
+            That is one degree, and you worked it out well. Now look at the start and the end again. How many degrees lie
+            between 10° and 12°?
+        - answer: 120
+          say: These are the minutes, so you are nearly there. Each of them is 1.85 km long. How long is the whole trip?
+        - answer: 240
+          say: >-
+            You took 2 km for each of the 120 minutes, and that comes close. But a minute of latitude is a little shorter. Look at the
+            text again.
+        - answer: 1332
+          say: >-
+            This is how far 12° N is from the equator. The shark didn't start there. It had already passed 10° N. How much of
+            the way was left?
+        - below: 222
+          say: Too short for this trip. One degree alone has 60 minutes of 1.85 km, and that makes 111 km. How many degrees did the shark swim?
+        - above: 222
+          say: >-
+            Too far. Only the difference between the two latitudes counts, and that is 2°. How many minutes are in 2°?
+      otherwise: Count the degrees first, then turn them into minutes, and the minutes into kilometres.
+      hints:
+        - How many degrees lie between 10° N and 12° N?
+        - One degree has 60 minutes, and each is 1.85 km long.
+
+  - id: east-or-west
+    title: East or west?
+    about: latitude-and-longitude
+    text: >-
+      [Longitude](#longitude) tells how far east or west you are of the prime meridian. Today, that is the line through
+      Greenwich in England.[@prime-choice] It counts up to 180° in both directions, until east and west meet on the far side
+      of the globe.[@longitude-range] In our addresses, latitude always comes first.
+    exercise:
+      type: label
+      ask: Give each boat its address. North is at the top and east on the right, and the lines are 10° apart.
+      figure:
+        file: figures/boats.svg
+        alt: >-
+          A map of the Atlantic Ocean between South America on the left and Africa on the right, with a grid of lines 10° apart.
+          The equator runs across, and the line through Greenwich runs down. Four sailing boats lie where lines cross.
+      places:
+        - part: boat-one
+          name: 10° N, 30° W
+          find: The boat one line above the equator and three lines left of the Greenwich line
+          say: This boat is the only one above the equator, so it needs an N. Then count the lines to Greenwich for the second number.
+        - part: boat-two
+          name: 10° S, 30° W
+          find: The boat one line below the equator and three lines left of the Greenwich line
+          say: >-
+            This boat lies as far from the equator as the one straight above it, but on the other side. So one letter must
+            change. Which?
+        - part: boat-three
+          name: 20° S, 10° W
+          find: The boat two lines below the equator and one line left of the Greenwich line
+          say: Two lines below the equator, and only one line away from Greenwich. On which side of Greenwich is it?
+        - part: boat-four
+          name: 20° S, 10° E
+          find: The boat two lines below the equator and one line right of the Greenwich line
+          say: This boat has already crossed the Greenwich line. It is the only one on that side. Which letter tells you so?
+      extra: [30° N, 10° W]
+      right: Two numbers and two letters, and nobody can mix up the boats. Change one letter, and you are somewhere else entirely.
+      hints:
+        - Start with the letters. Is the boat above or below the equator, left or right of Greenwich?
+        - The first number is latitude, so count the lines up or down from the equator.
+
+  - id: two-clocks
+    title: Longitude needs two clocks
+    about: latitude-and-longitude
+    text: >-
+      How did sailors find these numbers without satellites? In the north, the North Star stands as many degrees above the horizon as
+      your latitude.[@north-star]
+
+      Longitude takes two clocks, one with Greenwich time and one set by the Sun.[@two-clocks] Noon comes to places in the east first.[@noon-in-the-east] The Earth turns 360° in 24 hours, so each hour of difference means 15°.[@two-clocks]
+    visual:
+      type: model
+      model: globe
+      animation: turn
+      caption: Here one second stands for an hour, so the globe turns by 15° in each second.
+    exercise:
+      type: number
+      ask: >-
+        On your ship the Sun stands highest, so it is noon. The other clock says that it is already 15:00 in Greenwich. How many degrees west of
+        Greenwich are you?
+      answer: 45
+      unit: °
+      tolerance: 1%
+      given: {hours: 3, turn: 15 °}
+      check: hours * turn
+      right: >-
+        Greenwich had noon three hours before you, so you are further west. Since then the Earth has turned by 3 × 15° = 45°.
+        So you are at 45° W.
+      wrong:
+        - answer: 3
+          say: That is the difference between the clocks in hours, and it is the first half of the answer. How far does the Earth turn in this time?
+        - answer: 225
+          say: >-
+            You multiplied 15:00 by 15°. That would be the turn since midnight in Greenwich. What counts is only how far the two
+            clocks are apart.
+        - answer: 5
+          say: You divided 15 by 3. But the longer the difference, the further you must be from Greenwich. Does dividing fit that?
+        - above: 45
+          say: The two clocks are only three hours apart. For each of these hours the Earth turns by 15°. Does your answer fit?
+        - below: 45
+          say: One hour between the clocks would mean 15°, and two hours 30°. How many hours are your clocks apart?
+      otherwise: Find out first how many hours the clocks are apart. Then turn each hour into 15°.
+      hints:
+        - How many hours lie between noon and 15:00?
+
+  - id: degrees-that-shrink
+    title: Degrees that shrink
+    about: latitude-and-longitude
+    text: >-
+      A degree of latitude is always about 111 km. Is a degree of longitude as reliable? Lines of equal longitude are called
+      [meridians](#meridian). They are spread out at the equator, but they come closer and closer until they meet at the
+      poles.[@meridians-meet]
+    exercise:
+      type: explore
+      ask: At the equator, a degree of longitude is 111 km wide. Go north until it is only half as wide.
+      controls:
+        - {id: lat, label: 'Your latitude, north', unit: °, from: 0, to: 90, step: 5, start: 15}
+      values:
+        width: 111*cos(lat*pi/180)
+      graph:
+        alt: >-
+          The width of one degree of longitude against latitude. The curve starts at 111 km at the equator, falls slowly at first,
+          then faster, and reaches zero at the pole. A level line marks half the width.
+        x: {label: Latitude in degrees north, from: 0, to: 90}
+        y: {label: Width in kilometres, from: 0, to: 120}
+        curves:
+          - {label: One degree of longitude, y: 111*cos(x*pi/180), colour: blue}
+          - {label: Half the width, y: 55.5 + 0*x, colour: gold}
+        points:
+          - {x: lat, y: width}
+      readouts:
+        - {label: One degree is, value: width, unit: km}
+      goal: abs(width - 55.5) < 2
+      solution: {lat: 60}
+      right: >-
+        At 60° N, and that is two thirds of the way to the pole. The width shrinks slowly at first, because near the equator the
+        side of a ball is almost upright.
+      wrong:
+        - when: lat < 40
+          say: >-
+            You are on the way, but near the equator the width hardly changes. Imagine that you climb a ball from its widest
+            place. Where does it start to get narrow quickly?
+        - when: lat < 60
+          say: >-
+            Halfway to the pole is a natural guess. But the shrinking starts slowly, so there is still more than half left. Go
+            on a little.
+        - when: lat > 60
+          say: Now you have gone too far, and less than half is left. Close to the pole every step takes away a lot. Turn back a little.
+      hints:
+        - Watch the curve. Where does it cross the level line?
+
+  - id: round-trips
+    title: Four trips round the world
+    about: latitude-and-longitude
+    text: >-
+      The lines that run east and west are called [parallels](#parallel). They are always the same distance apart and never meet, but
+      they get shorter towards both poles.[@parallels-shorter] So a trip round the world can be long or short. It depends on where you go.
+    exercise:
+      type: order
+      ask: Four planes fly once round the Earth, each due east along its own parallel. Order their trips from shortest to longest.
+      ends: {first: Shortest, last: Longest}
+      items:
+        - {text: "Along 80° N", value: 40000*cos(80*pi/180)}
+        - text: "Along 60° S"
+          value: 40000*cos(60*pi/180)
+          say: >-
+            South or north makes no difference here. What counts is the distance to the nearest pole, and 80° is closer to one
+            than 60° is.
+        - text: "Along 30° N"
+          value: 40000*cos(30*pi/180)
+          say: The larger number belongs to the shorter trip here. 60° S lies nearer to a pole than 30° N. What does that mean for its ring?
+        - text: "Along the equator"
+          value: 40000
+          say: The equator is halfway between the poles, where the Earth is widest. No parallel can be longer.
+      right: >-
+        The nearer to a pole, the smaller the ring. Right beside the pole you could go round the whole world in a few steps.
+      hints:
+        - Picture the rings on the globe. Where are they small?
+        - Look only at how close each ring is to a pole, north or south.
+
+  - id: orange-peel
+    title: Try it with an orange
+    about: map-projection
+    text: >-
+      Why not draw all this on flat paper? A ball can't be pressed flat without tearing or crumpling, so every flat map has
+      errors. Each way of flattening is a [projection](#projection), and each one has errors of its own.[@flat-error] A
+      Mercator map keeps directions right.[@mercator-directions] An equal-area map keeps sizes right, but not shapes or
+      directions.[@equal-area]
+    visual:
+      type: image
+      file: figures/orange.svg
+      alt: >-
+        On the left a round orange with a smiling face. On the right its peel, pressed flat. It has split into five pointed
+        strips that touch only in the middle, with gaps above and below.
+      caption: Press the peel flat, and it splits.
+    analogy:
+      picture: The peel of an orange, pressed flat on a table
+      stands_for:
+        - {here: the peel, means: the round surface of the Earth}
+        - {here: the flat table, means: the paper of the map}
+        - {here: the splits in the peel, means: the errors that every flat map has}
+      stops_working: >-
+        A peel splits, and everybody sees it. Most maps stretch the land and the sea instead, so there are no gaps. The errors are
+        still there, only harder to notice.
+    exercise:
+      type: fill
+      ask: Help three people to find their map.
+      text: >-
+        A sailor wants to steer by the map, so it must keep the [[directions]] right. A teacher compares two forests and needs a
+        map that keeps the [[sizes]] right. A pilot wants no errors at all. For that, only a [[globe]] will do, because it isn't
+        [[flat]].
+      extra: [larger map, round]
+      right: A flat map can keep one thing right, but not everything at once. Only a globe can do that.[@only-globe]
+      wrong:
+        - tile: sizes
+          gap: directions
+          say: It would be nice to know how large the harbour is. But when you steer, one question comes first. Which way do I go?
+        - gap: directions
+          say: Think of somebody at the wheel with a compass in front of them. What must the map tell them?
+        - tile: directions
+          gap: sizes
+          say: >-
+            Directions help you to get to a forest. This teacher wants to know which of two forests covers more land. What must the
+            map not stretch?
+        - gap: sizes
+          say: Which forest covers more land? A map that stretches one of them more than the other gives the wrong answer.
+        - tile: larger map
+          gap: globe
+          say: >-
+            A larger map shows more detail, that is true. But its errors grow with it, because it is still pressed flat. What has
+            the same shape as the Earth?
+        - gap: globe
+          say: This gap needs a thing that you can put on a table, with the same shape as the Earth.
+        - tile: round
+          gap: flat
+          say: You have the right idea, but look at the small word before the gap. A globe is round. What is it not?
+        - gap: flat
+          say: What do all paper maps have in common, and a globe hasn't?
+      hints:
+        - Ask of each person what would go wrong with the wrong map.
+        - Only one thing has the same shape as the Earth.
+
+  - id: stretched-island
+    title: Push an island north
+    about: map-projection
+    text: >-
+      On a Mercator map all meridians run straight up and down, always the same distance apart. On the real Earth they come closer
+      towards the poles.[@mercator-stretch] So the map has to stretch everything that lies far from the equator. To keep the
+      shape of a small island right, it must stretch upwards just as much.[@mercator-shapes]
+    exercise:
+      type: explore
+      ask: This round island is 200 km across, and the graph shows its northern half. Push it north until the Mercator map shows it with twice its real area.
+      controls:
+        - {id: lat, label: 'Latitude of the island, north', unit: °, from: 0, to: 70, step: 5, start: 10}
+      values:
+        stretch: 1/cos(lat*pi/180)
+        area: stretch^2
+      graph:
+        alt: >-
+          The northern half of a round island, drawn twice. The small half circle shows its real size, 200 km across. The other
+          shows its size on the map. It grows when the island is pushed north.
+        x: {label: Kilometres from the middle of the island, from: -300, to: 300}
+        y: {label: Kilometres north, from: 0, to: 400}
+        curves:
+          - {label: Real size, y: sqrt(100^2 - x^2), colour: gold}
+          - {label: On the map, y: sqrt((100*stretch)^2 - x^2), colour: blue}
+      readouts:
+        - {label: Area on the map, value: area, unit: times the real one}
+      goal: abs(area - 2) < 0.1
+      solution: {lat: 45}
+      right: >-
+        At 45° the map makes the island 1.4 times as wide and 1.4 times as high, and that doubles its area. At 60° the area is
+        already four times as large as the real one.
+      wrong:
+        - when: area < 1.2
+          say: Close to the equator the map is nearly right, so you hardly see a difference. Where do the real meridians come much closer together?
+        - when: area < 2
+          say: >-
+            The island is growing. Watch the area and not only the width. It grows in two directions at once, so it doubles
+            sooner than you may think.
+        - when: area > 2
+          say: >-
+            Too far. Did you wait until the island was twice as wide? Then it is also twice as high, and its area is four times as
+            large.
+      hints:
+        - The number below the graph compares the areas. When does it reach 2?
+
+  - id: which-map
+    title: The right map for the job
+    about: map-projection
+    text: >-
+      Greenland and Mexico cover about the same area. On a Mercator map, Greenland looks far larger. An equal-area map shows them
+      about equally large.[@greenland-mexico] So is the Mercator map a bad map? No, it is the standard at sea, because it keeps directions
+      right.[@mercator-directions] It just isn't made for comparing sizes.
+    visual:
+      type: image
+      file: figures/two-maps.svg
+      alt: >-
+        Two maps side by side. On the Mercator map Greenland is about fifteen times as large as Mexico. On the equal-area map both
+        are nearly the same size, but Greenland looks squeezed.
+      caption: The same two places, on two kinds of map.
+    exercise:
+      type: sort
+      ask: Which one is best for each job? Take the globe only when no flat map can do it.
+      groups:
+        - name: Mercator map
+          items:
+            - text: Steer a ship by the compass
+              say: At sea, the direction comes first. A Mercator map keeps directions right and pays for it with wrong sizes.[@mercator-directions]
+            - text: Read the compass direction to a harbour close by
+              say: This question is about a direction, not about a size. Which map was made to keep directions right?
+        - name: Equal-area map
+          items:
+            - text: Compare how much land two deserts cover
+              say: This is a question about areas. A map that stretches the north would make a northern desert look too large.
+            - text: Show how much of the Earth is covered by ice
+              say: >-
+                Most ice lies close to the poles, and that is where a Mercator map stretches most. This job needs a map that keeps
+                areas.
+        - name: Globe
+          items:
+            - text: See sizes, shapes, directions and distances, all of them right
+              say: Every flat map gives up at least one of these. Only something round can keep them all.[@only-globe]
+      hints:
+        - Ask of each job whether it is about a direction, an area, or everything at once.
+
+  - id: three-islands
+    title: Same size, or not?
+    about: map-projection
+    text: >-
+      Now you know the trick of the Mercator map: the further something is from the equator, the more the map
+      stretches it.[@mercator-stretch] So two things that look alike on the map need not be alike. Look at the lines before you trust the sizes.
+    exercise:
+      type: spot
+      ask: These three made-up islands look equally large on a Mercator map. Choose the one that is really the smallest.
+      figure:
+        file: figures/three-islands.svg
+        alt: >-
+          A Mercator map with the equator near the bottom and a line every 15°, up to 75° north. The lines lie further apart towards the
+          top. Three islands of the same size are drawn on it, one near the equator, one halfway up and one near the top.
+      places:
+        - part: south-island
+          find: The island with a palm tree, close to the equator
+          say: >-
+            The map stretches the north, so are the islands up there larger? No, stretching only makes them look larger. This one, near the equator, is nearly as large as it seems. Which one has been stretched most?
+        - part: middle-island
+          find: The island with a house, halfway up at about 45° north
+          say: >-
+            You are looking in the right direction. At 45° the map shows areas twice as large as they are, so this island is smaller than it
+            looks. Is one of them stretched even more?
+        - part: north-island
+          find: The island with a fir tree, at about 70° north
+          correct: true
+          say: Yes. At 70° the map shows areas more than eight times as large as they are. All three look alike, so this one must be the smallest.
+      hints:
+        - Where does the map stretch most?
+        - The more the map has stretched an island, the smaller it really is.
+
+  - id: lost-at-sea
+    title: Where on Earth are we?
+    challenge: true
+    about: latitude-and-longitude
+    text: >-
+      You wake up on an old sailing ship. Last night, the North Star stood 60° above the horizon. Now it is noon by the Sun, and
+      the clock that keeps Greenwich time says 10:00. The captain looks at you. Where are we?
+    exercise:
+      type: choice
+      ask: Which address do you write into the ship's log?
+      options:
+        - text: 60° N, 30° E
+          correct: true
+          say: >-
+            Yes. The star gives 60° N. Noon came to you two hours before Greenwich, so you are 30° further east. You are at the far
+            end of the Gulf of Finland.[@gulf-of-finland]
+        - text: 60° N, 30° W
+          say: >-
+            Both numbers are right, so only the letter is left. The Sun rises in the east. Who has noon first, you or Greenwich?
+            Here you had it two hours earlier.
+        - text: 30° N, 60° E
+          say: >-
+            You worked out both numbers, but they changed places. The first one is latitude. Which of your two clues tells you how far
+            north you are?
+        - text: 60° N, 2° E
+          say: >-
+            The star is read well, and east is right too. But the clocks are two hours apart, not two degrees. How far does the Earth
+            turn in an hour?
+      hints:
+        - The star gives you one number, and the clocks give you the other.
+        - Noon comes first to places in the east.
+
+recap:
+  - Latitude counts north or south from the equator, and longitude east or west from the prime meridian.[@latitude-angle][@prime-choice]
+  - One degree of latitude is always about 111 km. A degree of longitude shrinks to nothing at the poles.[@meridians-meet]
+  - Each hour between two clocks stands for 15° of longitude.[@two-clocks] Places in the east have noon first.[@noon-in-the-east]
+  - No flat map is right in everything, so choose one that keeps what you need.[@flat-error]
+  - A Mercator map keeps directions right and makes land near the poles far too large.[@mercator-directions][@mercator-stretch]
+
+cards:
+  - id: two-start-lines-card
+    concept: latitude-and-longitude
+    ask: From which two lines do latitude and longitude count?
+    answer: Latitude counts from the equator, and longitude from the prime meridian through Greenwich.[@prime-choice]
+  - id: length-of-a-degree
+    concept: latitude-and-longitude
+    ask: Which kind of degree gets shorter towards the poles, and why?
+    answer: A degree of longitude. The meridians come closer together and meet at the poles.[@meridians-meet]
+  - id: clocks-to-degrees
+    concept: latitude-and-longitude
+    ask: Your Sun time is one hour behind Greenwich. What is your longitude?
+    answer: 15° W. An hour of difference stands for 15° of longitude.[@two-clocks] Places in the east have noon first, so you are further west.[@noon-in-the-east]
+  - id: star-to-latitude
+    concept: latitude-and-longitude
+    ask: What does the North Star tell you about where you are?
+    answer: Your latitude. In the north, it stands as many degrees above the horizon as your latitude.[@north-star]
+  - id: why-maps-distort
+    concept: map-projection
+    ask: Why does every flat map have errors?
+    answer: The surface of a ball can't be pressed flat without tearing, crumpling or stretching.[@flat-error]
+  - id: greenland-on-mercator
+    concept: map-projection
+    ask: Why does Greenland look so large on a Mercator map?
+    answer: The map stretches everything far from the equator.[@mercator-stretch] Really, Greenland is about as large as Mexico.[@greenland-mexico]
+
+adapted_from:
+  - source: webb-introduction-oceanography
+    parts: latitude and longitude, the North Star, the two clocks, and the Mercator map
+    changes: Shortened and rewritten, with made-up trips, new exercises and drawings of our own.
+  - source: schmandt-gis-commons
+    parts: the start lines, the flattened globe, and the comparison of Greenland and Mexico
+    changes: The cardboard globe became an orange. Rewritten in short sentences.
+  - source: natural-earth-map-data
+    parts: the coastlines of the Atlantic, Greenland and Mexico
+    changes: Drawn in our own colours, simplified, and turned into a Mercator and a Mollweide map.
+
+evidence:
+  - id: shark-sensors
+    source: nasa-earth-observatory
+    where: Animals as Earth System Observers, the paragraphs that begin with "There is another vehicle" and "The marine world"
+    link: https://earthobservatory.nasa.gov/images/152542/animals-as-earth-system-observers
+    says: >-
+      Animals have been tagged with sensors to gather data about where they live. Observations from tiger sharks added to remote sensing
+      data and surveys by divers when a very large seagrass ecosystem was mapped. NASA calls it the largest in the world.
+  - id: equator-middle
+    source: schmandt-gis-commons
+    where: Section 3.2, Earth, under "Latitude and Longitude", second paragraph
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/GIS_Commons:_An_Introductory_Textbook_on_Geographic_Information_Systems/03:_The_Earth_and_Map_Preprocessing/3.02:_Earth
+    says: The equator stretches round the Earth midway between the poles, and it is the line of zero degrees latitude.
+    quote: Midway between the poles, the equator stretches around the Earth
+  - id: prime-choice
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, first paragraph, and the paragraphs that begin with "Longitude measures" and "As you move east and west"
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      Longitude is measured east or west of the prime meridian, at 0°. Today that is the line through Greenwich in England. It has also
+      been in Rome, Copenhagen, Paris and other places, because its position is fairly arbitrary, unlike that of the equator, from which latitude counts. Lines of longitude come together near the poles.
+    quote: unlike the equator, the prime meridian’s location is fairly arbitrary
+  - id: latitude-angle
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, first paragraph
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      Latitude is the angle from the equator to the centre of the Earth to your position. It is given in degrees north or south of the
+      equator, which is 0°, and the poles are at 90°.
+    quote: Latitude is measured as the angle from the equator, to the Earth’s center, to your position on the Earth’s surface
+  - id: parallels-even
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, first paragraph
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: Lines of equal latitude are always the same distance apart.
+    quote: Lines of equal latitude are always the same distance apart
+  - id: parallels-shorter
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, end of the first paragraph
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      Lines of equal latitude are always the same distance apart, so they are called parallels, and they never meet. They get shorter as they
+      approach the poles.
+    quote: the parallels of latitude do get shorter as they approach the poles
+  - id: minute-length
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, the paragraph that begins with "One degree of latitude"
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: One degree of latitude has 60 minutes. One minute of latitude is one nautical mile, and that is 1.85 km.
+    quote: One minute of latitude equals one nautical mile
+  - id: north-star
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, the paragraph about the North Star
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      In the Northern Hemisphere, the angle between the horizon and the North Star gives the latitude. At the North Pole the star is
+      directly overhead, at 90°, and at the equator it is at the horizon, at 0°.
+    quote: the angle between the horizon and the star will give the latitude
+  - id: longitude-range
+    source: schmandt-gis-commons
+    where: Section 3.2, Earth, under "Latitude and Longitude", second paragraph
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/GIS_Commons:_An_Introductory_Textbook_on_Geographic_Information_Systems/03:_The_Earth_and_Map_Preprocessing/3.02:_Earth
+    says: >-
+      Longitude runs from 180 degrees west of the prime meridian to 180 degrees east of it. Both ends are the same place, because the
+      globe is 360 degrees round.
+    quote: Because the globe is 360 degrees in circumference, -180 and 180 degrees is the same location.
+  - id: two-clocks
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, the paragraph that begins with "Measuring longitude" and the end of the next one
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      The Earth turns 360° in 24 hours, so 15° in one hour. For each hour of time difference between two places there are 15° of
+      longitude. A ship could keep one clock on Greenwich time and set another to local time each day by the Sun.
+    quote: The time difference can be used to calculate longitude.
+  - id: noon-in-the-east
+    source: ritter-physical-environment
+    where: Section 1.5, Time, first paragraph
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/01:_Essentials_of_Geography/1.05:_Time
+    says: Because the Earth turns towards the east, towns in the east have noon by the Sun earlier than towns in the west.
+    quote: Because the Earth rotates toward the east, towns to the east experienced solar noon earlier
+  - id: meridians-meet
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, the paragraph that begins with "As you move east and west"
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      Lines of longitude are called meridians. They come together near the poles. A minute of latitude is always one nautical mile, but
+      a minute of longitude gets shorter from the equator to the poles, where its length is zero.
+    quote: they converge as they near the poles
+  - id: flat-error
+    source: schmandt-gis-commons
+    where: Section 3.2, Earth, the paragraphs that begin with "Globes do not need projections" and "Projections are abstractions"
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/GIS_Commons:_An_Introductory_Textbook_on_Geographic_Information_Systems/03:_The_Earth_and_Map_Preprocessing/3.02:_Earth
+    says: >-
+      Turning the round Earth into a flat map can't be done without some error. Cut a cardboard globe into pieces and flatten one, and
+      parts of it will be scrunched together while others tear. Different projections cause different distortions.
+    quote: This reshaping cannot be done without introducing some error.
+  - id: equal-area
+    source: schmandt-gis-commons
+    where: Section 3.2, Earth, the paragraph that begins with "Equal area (or equivalent) projections"
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/GIS_Commons:_An_Introductory_Textbook_on_Geographic_Information_Systems/03:_The_Earth_and_Map_Preprocessing/3.02:_Earth
+    says: Equal-area projections preserve areas, but they distort shape, distance and direction.
+    quote: Shape, distance, and direction are not preserved.
+  - id: greenland-mexico
+    source: schmandt-gis-commons
+    where: Section 3.2, Earth, the two paragraphs about equal-area and conformal projections, with Figure 3.3
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/GIS_Commons:_An_Introductory_Textbook_on_Geographic_Information_Systems/03:_The_Earth_and_Map_Preprocessing/3.02:_Earth
+    says: >-
+      Mexico and Greenland have similar areas, and an equal-area map called Mollweide shows them at about the same size. On a Mercator
+      map Greenland is far larger than Mexico.
+    quote: In reality, the area of Mexico and Greenland is similar
+  - id: only-globe
+    source: webb-introduction-oceanography
+    where: Section 2.4, Map Projections, first paragraph
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.04:_Map_Projections
+    says: Flat maps distort area, direction, distance and shape. Only a globe is accurate in all of them.
+    quote: Only a globe is accurate in all of these variables
+  - id: mercator-directions
+    source: webb-introduction-oceanography
+    where: Section 2.4, Map Projections, the paragraph about the Mercator projection
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.04:_Map_Projections
+    says: A Mercator projection preserves directions. That makes it good for navigation and the standard for navigational charts.
+    quote: This projection is good for navigation as directions are preserved
+  - id: mercator-stretch
+    source: webb-introduction-oceanography
+    where: Section 2.4, Map Projections, the paragraph about the Mercator projection
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.04:_Map_Projections
+    says: >-
+      On a Mercator map, latitude and longitude are straight lines that cross at right angles. The distance between lines of longitude
+      shrinks towards the poles in reality, but stays the same on the map. This exaggerates distances and areas at high latitudes.
+    quote: This exaggerates distances, and thus area, at high latitudes.
+  - id: mercator-shapes
+    source: schmandt-gis-commons
+    where: Section 3.2, Earth, the paragraph that begins with "Conformal (also known as orthomorphic) maps"
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/GIS_Commons:_An_Introductory_Textbook_on_Geographic_Information_Systems/03:_The_Earth_and_Map_Preprocessing/3.02:_Earth
+    says: >-
+      Conformal maps preserve shapes by preserving angles, but that distorts areas. The Mercator projection is the example. Greenland looks like
+      Greenland on it, but far larger than Mexico. Close to the poles, shapes aren't preserved.
+    quote: maps preserve shape by preserving the angles of feature boundaries
+  - id: gulf-of-finland
+    source: natural-earth-map-data
+    where: The land polygons (ne_50m_land) and, on the page "50m Physical Labels", the marine areas (ne_50m_geography_marine_polys), both at 1:50 million, near 60° north and 30° east
+    link: https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/
+    says: The point at 60° north and 30° east lies in the sea, at the eastern end of the area named Gulf of Finland.

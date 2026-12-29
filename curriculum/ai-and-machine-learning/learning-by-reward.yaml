@@ -1,0 +1,89 @@
+format: unit/1
+id: learning-by-reward
+title: Learning by reward
+question: How do you learn when nobody tells you what was right?
+summary: Trying and staying, the value of a place, and habits that grow from guesses about the future.
+
+animal:
+  model: western-bluebird
+  name: Western bluebird
+  story: >-
+    Aggressive male western bluebirds move into new land and win territories, but care little for
+    their young. Later, calmer males that raise more young replace them. To explore and to settle
+    are different talents.
+  source: shaw-individual-variation-movement
+  where: Table 1, "Dispersal tendency"
+
+concepts:
+  - id: exploration-and-exploitation
+    title: Try or stay?
+    summary: The restaurant you like, or a new one? Those who never try miss the best one, and those who always try never enjoy it.
+    level: core
+    needs: [kinds-of-learning, mathematics/expected-value]
+    aliases: [multi-armed-bandit]
+    sources: [sutton-reinforcement-learning, poole-artificial-intelligence, simonini-deep-reinforcement-learning-class]
+  - id: reinforcement-learning
+    title: Action, reward, repeat
+    summary: An agent acts, gets rewards, and builds up a policy, which says what to do in each situation. Rewards often come long after the action.
+    level: core
+    needs: [agents-and-environments, exploration-and-exploitation]
+    related: [robotics/imitation-learning]
+    aliases: [reward, policy]
+    sources: [sutton-reinforcement-learning, simonini-deep-reinforcement-learning-class]
+  - id: markov-decision-process
+    title: A world of states
+    summary: Write down the states, the actions, the chances of what follows, and the rewards. The present state has to say everything that matters.
+    level: core
+    needs: [reinforcement-learning, mathematics/markov-chains]
+    related: [expected-utility]
+    aliases: [discounting]
+    sources: [sutton-reinforcement-learning, poole-artificial-intelligence]
+  - id: value-function
+    title: How good is it here?
+    summary: 'A state''s value is the reward to expect from there on: the next reward plus the next state''s value, which usually counts a little less.'
+    level: core
+    needs: [markov-decision-process]
+    related: [mathematics/dynamic-programming]
+    aliases: [bellman-equation]
+    sources: [simonini-deep-reinforcement-learning-class, achiam-spinning-up-deep-rl]
+  - id: temporal-difference-learning
+    title: Learn before the end
+    summary: You needn't wait until the game is over. If the next position looks better than expected, raise your opinion of this one at once.
+    level: core
+    needs: [value-function]
+    sources: [sutton-reinforcement-learning, simonini-deep-reinforcement-learning-class]
+  - id: q-learning
+    title: A table of what pays
+    summary: For each action in each state, the agent keeps a score. It can learn the best actions even while it still tries other things.
+    level: core
+    needs: [temporal-difference-learning, exploration-and-exploitation]
+    aliases: [q-value]
+    sources: [sutton-reinforcement-learning, simonini-deep-reinforcement-learning-class]
+
+lessons:
+  - id: try-or-stay
+    title: Try or stay?
+    short: Try or stay?
+    goal: How an agent learns from rewards, and why it has to try new things.
+    teaches: [exploration-and-exploitation, reinforcement-learning]
+  - id: how-good-is-it-here
+    title: How good is it here?
+    short: How good is it here?
+    goal: How to give each situation a value that looks ahead.
+    teaches: [markov-decision-process, value-function]
+  - id: learn-before-the-end
+    title: Learn before the end
+    short: Learn before the end
+    goal: How a better guess can teach an earlier one.
+    teaches: [temporal-difference-learning]
+  - id: a-table-of-what-pays
+    title: A table of what pays
+    short: A table of what pays
+    goal: How scores for each action become good habits.
+    teaches: [q-learning]
+
+checkpoint:
+  id: learning-by-reward-checkpoint
+  title: Find the treasure
+  short: Checkpoint
+  goal: Teach an agent the way with nothing but rewards.

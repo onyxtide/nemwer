@@ -1,0 +1,97 @@
+format: unit/1
+id: easy-to-check
+title: Easy to check, hard to find
+question: Why is a finished sudoku quick to check but slow to solve?
+summary: Problems whose answers are easy to check, and the most famous open question about them.
+
+animal:
+  model: sowerbys-beaked-whale
+  name: Sowerby's beaked whale
+  story: >-
+    Scientists can spend months at sea looking for beaked whales and never find one. Tiny samples of
+    old skeletons in museums still tell where these whales live. Some things are far harder to find
+    than to examine.
+  source: smith-whale-detectives-use-chemistry
+  where: The first two sections, and the section on stable isotopes
+
+concepts:
+  - id: decision-problems
+    title: "Yes-or-no problems"
+    summary: Ask not for the best plan, but whether there is one that costs less than 100. Questions with yes or no are easier to compare.
+    level: core
+    needs: [computational-complexity]
+    sources: [erickson-algorithms, maheshwari-introduction-theory-computation]
+  - id: polynomial-time
+    title: Quick enough
+    summary: P holds the yes-or-no problems whose steps grow no faster than a fixed power of the input size. This is what theory calls quick.
+    level: core
+    needs: [decision-problems, mathematics/polynomials]
+    aliases: [class-p]
+    sources: [maheshwari-introduction-theory-computation, erickson-algorithms, segev-computational-complexity-easy-hard]
+  - id: np-problems
+    title: Quick to check
+    summary: NP holds the yes-or-no problems in which every yes has a proof that can be checked quickly. A filled-in sudoku is such a proof.
+    level: core
+    needs: [polynomial-time]
+    related: [nondeterministic-automata]
+    aliases: [class-np, certificate]
+    sources: [erickson-algorithms, maheshwari-introduction-theory-computation, segev-computational-complexity-easy-hard]
+  - id: p-versus-np
+    title: P versus NP
+    summary: Can everything that is quick to check also be solved quickly? Most experts think not, but nobody has been able to prove it.
+    level: core
+    needs: [np-problems]
+    related: [mathematics/hamilton-paths]
+    aliases: [mathematics/p-versus-np]
+    sources: [erickson-algorithms, segev-computational-complexity-easy-hard, maheshwari-introduction-theory-computation]
+  - id: polynomial-reductions
+    title: One problem in the clothes of another
+    summary: Quickly turn each case of A into a case of B with the same answer. Then whoever can solve B can also solve A.
+    level: core
+    needs: [polynomial-time]
+    related: [undecidable-problems]
+    aliases: [reductions]
+    sources: [erickson-algorithms, maheshwari-introduction-theory-computation]
+  - id: satisfiability
+    title: Can a formula come true?
+    summary: Is there a choice of true and false that makes a formula true? Every problem in NP can be quickly rewritten as this one.
+    level: core
+    needs: [np-problems, polynomial-reductions, truth-table]
+    related: [sat-solvers]
+    aliases: [cook-levin-theorem, sat]
+    sources: [erickson-algorithms, maheshwari-introduction-theory-computation]
+  - id: np-completeness
+    title: The hardest problems in NP
+    summary: Every problem in NP can be rewritten as one of these. A quick algorithm for a single one of them would solve them all.
+    level: core
+    needs: [satisfiability]
+    related: [sat-solvers, mathematics/graph-colouring]
+    sources: [erickson-algorithms, maheshwari-introduction-theory-computation, aspnes-computational-complexity]
+
+lessons:
+  - id: yes-no-and-quick
+    title: "Yes, no and quick"
+    short: "Yes, no and quick"
+    goal: Turn a problem into a yes-or-no question, and say what quick means.
+    teaches: [decision-problems, polynomial-time]
+  - id: checking-and-solving
+    title: Checking and solving
+    short: Checking and solving
+    goal: Meet the best known open question about computing.
+    teaches: [np-problems, p-versus-np]
+  - id: change-of-clothes
+    title: A change of clothes
+    short: A change of clothes
+    goal: Solve one problem with an algorithm for another.
+    teaches: [polynomial-reductions]
+  - id: all-in-one-boat
+    title: All in one boat
+    short: All in one boat
+    goal: See why thousands of hard problems stand or fall together.
+    teaches: [satisfiability, np-completeness]
+
+checkpoint:
+  id: easy-to-check-checkpoint
+  title: Quick, slow or unknown?
+  short: Checkpoint
+  goal: Recognise a hard problem in disguise.

@@ -1,0 +1,87 @@
+format: unit/1
+id: crowds-and-droplets
+title: Crowds and droplets
+question: Why do some molecules in a cell gather into droplets?
+summary: A cell is packed. In the crowd molecules meet, get stuck, and sometimes gather into droplets that have no skin.
+
+animal:
+  model: sandcastle-worm
+  name: Sandcastle worm
+  story: In 2004, researchers discovered that the marine sandcastle worm Phragmatopoma californica glues its protective sand tube underwater using secreted proteins that carry opposite electric charges.
+  source: wikipedia-phragmatopoma-californica
+  where: Underwater glue section
+  link: https://en.wikipedia.org/wiki/Phragmatopoma_californica
+
+concepts:
+  - id: macromolecular-crowding
+    title: A crowded room
+    summary: Large molecules fill up to about two fifths of a cell. That leaves little room, so compact shapes and close pairs are favoured.
+    level: advanced
+    needs: [binding-curve]
+    related: [cell-biology/cell]
+    aliases: [excluded-volume]
+    sources: [yanagisawa-cell-size-space-effects]
+  - id: depletion-force
+    title: Pushed together by the small
+    summary: "Small particles can't get between two large ones that are close. So they push only from outside, and the large ones stay together."
+    level: advanced
+    needs: [macromolecular-crowding, osmotic-pressure]
+    related: [chemistry/colloid-stability]
+    sources: [lekkerkerker-colloids-depletion-interaction]
+  - id: phase-separation
+    title: Droplets without a skin
+    summary: Above a certain concentration some proteins gather into droplets, like oil in vinegar. Cells seem to use this to bring molecules together.
+    level: advanced
+    needs: [weak-bonds, binding-curve]
+    related: [cell-biology/biomolecular-condensate, chemistry/phase-diagram, physics/phase-transition]
+    sources: [yoshizawa-biological-phase-separation, yanagisawa-cell-size-space-effects]
+  - id: stickers-and-spacers
+    title: What makes a droplet
+    summary: In this model a protein is a chain of sticky spots with loose stretches between them. Their number and strength decide when droplets form.
+    level: expert
+    needs: [phase-separation, random-coil, disordered-proteins]
+    related: [chemistry/polymer]
+    sources: []
+  - id: anomalous-diffusion
+    title: Slower than chance
+    summary: In crowded cells many things spread more slowly than a random walk would. Twice the distance then takes more than four times as long.
+    level: expert
+    needs: [diffusion-time, macromolecular-crowding]
+    related: [viscoelasticity]
+    aliases: [subdiffusion]
+    sources: []
+  - id: chromatin-as-a-polymer
+    title: The genome as a thread
+    summary: Seen as one long, sticky thread, DNA with its proteins follows rules from polymer physics. They help to explain which distant parts meet.
+    level: expert
+    needs: [persistence-length, phase-separation, cell-biology/chromatin]
+    related: [genetics/enhancer]
+    sources: [palikyras-modes-phase-separation-affecting]
+
+lessons:
+  - id: a-crowded-room
+    title: A crowded room
+    short: A crowded room
+    goal: See what a crowd does to the molecules in it.
+    teaches: [macromolecular-crowding, depletion-force]
+  - id: droplets-without-a-skin
+    title: Droplets without a skin
+    short: Droplets without a skin
+    goal: Find out when proteins gather into droplets, and what decides it.
+    teaches: [phase-separation, stickers-and-spacers]
+  - id: slower-than-chance
+    title: Slower than chance
+    short: Slower than chance
+    goal: Read from tracks what holds a particle back.
+    teaches: [anomalous-diffusion]
+  - id: the-genome-as-a-thread
+    title: The genome as a thread
+    short: The genome as a thread
+    goal: Use the physics of long threads to read a map of the genome.
+    teaches: [chromatin-as-a-polymer]
+
+checkpoint:
+  id: crowds-and-droplets-checkpoint
+  title: Mix, crowd and separate
+  short: Checkpoint
+  goal: Say which mixture will form droplets, and why.

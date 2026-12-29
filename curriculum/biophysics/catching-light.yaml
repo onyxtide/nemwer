@@ -1,0 +1,82 @@
+format: unit/1
+id: catching-light
+title: Catching light
+question: What is the faintest light that an eye can see?
+summary: Light comes in portions. Eyes, wings and pigments each catch, bend or sort them in their own way.
+
+animal:
+  model: four-eyed-fish
+  name: Four-eyed fish
+  story: Four-eyed fish actually have two eyes raised atop the head. Each eye is split into two distinct halves, letting the fish see above and below the water surface simultaneously.
+  source: wikipedia-four-eyed-fish
+  where: Lead section
+  link: https://en.wikipedia.org/wiki/Four-eyed_fish
+
+concepts:
+  - id: eye-as-a-camera
+    title: The eye as a camera
+    summary: In air, the cornea bends light most while the lens fine-tunes focus to form a sharp image on the retina.
+    level: foundations
+    needs: [physics/lens, physics/image-formation, physics/refraction]
+    related: [neuroscience/receptive-field]
+    aliases: [cornea]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: sharpness-of-an-eye
+    title: How sharp can an eye be?
+    summary: "Two things limit how sharp an eye can be: light spreads out behind the pupil, and the cells that catch it have a certain width."
+    level: core
+    needs: [eye-as-a-camera, physics/resolution-limit]
+    aliases: [visual-acuity]
+    sources: [wadehra-mathematics-biomedical-physics, caves-visual-acuity-birds]
+  - id: structural-colour
+    title: Colour without pigment
+    summary: Structures comparable to light wavelengths amplify selected colours by interference, giving many feathers, scales and wings pigment-free blue.
+    level: core
+    needs: [physics/thin-film-interference]
+    related: [light-absorption]
+    aliases: [iridescence]
+    sources: [adam-interactive-optics]
+  - id: light-absorption
+    title: Which light fits
+    summary: A molecule absorbs a photon matching an allowed energy gap; in conjugated electron chains, that gap narrows towards visible light.
+    level: core
+    needs: [quantum-mechanics/photon, quantum-mechanics/energy-levels]
+    related: [chemistry/beer-lambert-law, chemistry/chromophore, chemistry/conjugation]
+    aliases: [pigment]
+    sources: []
+  - id: single-photon-vision
+    title: Seeing single photons
+    summary: A rod cell can answer to a single photon; in darkness, people notice a flash after catching only a handful.
+    level: advanced
+    needs: [light-absorption, eye-as-a-camera, mathematics/poisson-distribution]
+    related: [counting-noise]
+    aliases: [rhodopsin]
+    sources: []
+
+lessons:
+  - id: the-eye-as-a-camera
+    title: The eye as a camera
+    short: The eye as a camera
+    goal: Build an eye from a lens, a pupil and a screen of cells.
+    teaches: [eye-as-a-camera, sharpness-of-an-eye]
+  - id: blue-without-blue
+    title: Blue without blue
+    short: Blue without blue
+    goal: See how a wing can be blue without any blue dye.
+    teaches: [structural-colour]
+  - id: which-light-fits
+    title: Which light fits?
+    short: Which light fits?
+    goal: Find out which colours a molecule takes in.
+    teaches: [light-absorption]
+  - id: how-few-photons
+    title: How few photons?
+    short: How few photons?
+    goal: Use an old experiment to count the photons that an eye needs.
+    teaches: [single-photon-vision]
+
+checkpoint:
+  id: catching-light-checkpoint
+  title: An eye for two worlds
+  short: Checkpoint
+  goal: Make an eye that sees in air and in water.

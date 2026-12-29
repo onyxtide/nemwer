@@ -1,0 +1,88 @@
+format: unit/1
+id: the-ribosome
+title: The ribosome
+question: How does a cell turn four letters into twenty amino acids?
+summary: The machine that reads RNA and builds proteins, seen as a molecule.
+
+animal:
+  model: african-clawed-frog
+  name: "African clawed frog"
+  story: "Before embryonic transcription starts, eggs of Xenopus (reported for African clawed frog, X. laevis, in ref. 10) store maternal ribosomes with four conserved factors—eEF2, Habp4, eIF5a and Dap1b/Dapl1—that contribute to storage and repression."
+  source: lorenzo-orts-molecular-mechanisms-underpinning
+  where: "Maternal ribosome dormancy section (citing Leesch et al. 2023, PMC7614339)"
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC11088918/
+
+concepts:
+  - id: transfer-rna
+    title: The adaptor
+    summary: One end of a transfer RNA pairs with three letters of the message. Its other end carries the amino acid that goes with them.
+    level: core
+    needs: [rna-folding, genetics/genetic-code]
+    aliases: [trna, anticodon]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: loading-transfer-rna
+    title: The enzymes that know the code
+    summary: Usually a dedicated enzyme loads each amino acid onto its tRNA, though some microbes and organelles load Gln, Asn or Cys indirectly. Many proofread.
+    level: core
+    needs: [transfer-rna, proofreading]
+    aliases: [aminoacyl-trna-synthetase]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: decoding
+    title: Checking the match
+    summary: The small part of the ribosome checks whether message and transfer RNA fit. It is strict about two letters and less strict about the third.
+    level: core
+    needs: [transfer-rna]
+    aliases: [wobble]
+    sources: [rodnina-decoding-mrna-ribosome]
+  - id: peptide-bond-formation
+    title: RNA makes the bond
+    summary: The large part of the ribosome ties the amino acids together. Its active site consists of RNA, so the ribosome is a ribozyme.
+    level: core
+    needs: [decoding, ribozymes, peptide-chain]
+    aliases: [peptidyl-transferase]
+    sources: [ahern-biochemistry]
+  - id: translocation
+    title: One step of three letters
+    summary: A protein that splits GTP helps the ribosome to move on by exactly three letters. Then the next transfer RNA can come in.
+    level: core
+    needs: [peptide-bond-formation]
+    related: [biophysics/ribosome-steps]
+    aliases: [elongation-factor]
+    sources: [ahern-biochemistry]
+  - id: start-and-stop
+    title: Start and stop
+    summary: Helper proteins bring the ribosome to the start of the message. At a stop codon, a release factor sets the finished chain free.
+    level: core
+    needs: [translocation]
+    aliases: [initiation-factor, release-factor]
+    sources: [ahern-biochemistry, minchin-nucleic-acids]
+  - id: antibiotics-on-the-ribosome
+    title: Jamming the ribosomes of bacteria
+    summary: Many antibiotics jam bacterial ribosomes. Our cytosolic ribosomes differ enough to resist most of them, though human mitochondrial ribosomes resemble bacterial ones.
+    level: core
+    needs: [translocation]
+    related: [biology/antibiotic-resistance]
+    sources: [minchin-nucleic-acids]
+
+lessons:
+  - id: the-adaptor
+    title: The adaptor and its loader
+    short: Adaptor and loader
+    goal: Who really knows the genetic code? Meet the molecules that translate it.
+    teaches: [transfer-rna, loading-transfer-rna]
+  - id: three-letters-at-a-time
+    title: Three letters at a time
+    short: Three letters at a time
+    goal: Walk with a ribosome as it checks, joins and steps on.
+    teaches: [decoding, peptide-bond-formation, translocation]
+  - id: start-stop-and-jam
+    title: Start, stop and jam
+    short: Start, stop and jam
+    goal: How a ribosome finds the beginning and the end, and how medicines jam it.
+    teaches: [start-and-stop, antibiotics-on-the-ribosome]
+
+checkpoint:
+  id: the-ribosome-checkpoint
+  title: Build a protein
+  short: Checkpoint
+  goal: Run a ribosome through a message, and find out what stopped it.

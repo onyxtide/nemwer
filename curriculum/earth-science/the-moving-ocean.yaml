@@ -1,0 +1,102 @@
+format: unit/1
+id: the-moving-ocean
+title: The moving ocean
+question: Why is the water off Peru so cold, although the equator is near?
+summary: How wind, warmth, salt and the turning Earth move the sea, and what happens when the pattern slips.
+
+animal:
+  model: galapagos-penguin
+  name: Galápagos penguin
+  story: >-
+    This penguin lives close to the equator, where cold water full of nutrients rises from the deep. In years
+    with a strong El Niño, warm water covers the cold. Fish become scarce, and many penguins starve.
+  source: nasa-earth-observatory
+  where: El Niño Disrupts the Marine Food Web
+  link: https://science.nasa.gov/earth/earth-observatory/el-nino-disrupts-the-marine-food-web-86895/
+
+concepts:
+  - id: pycnocline
+    title: A sea in layers
+    summary: Between the warm water on top and the cold deep lies a zone where the water quickly gets denser. The two hardly mix across it.
+    level: core
+    needs: [sea-water-density]
+    aliases: [thermocline]
+    sources: [webb-introduction-oceanography]
+
+  - id: watching-the-ocean
+    title: Watching the ocean
+    summary: Ships lower instruments to the sea floor, robots drift and report by themselves, and satellites watch the surface. Together they show how the sea changes.
+    level: core
+    needs: [ocean-currents, earth-from-space]
+    aliases: [argo]
+    sources: [talley-global-ocean-climate-change]
+
+  - id: ekman-transport
+    title: Water that goes sideways
+    summary: "Because the Earth turns, the top of the sea drifts across the wind: to its right in the north, to its left in the south."
+    level: core
+    needs: [ocean-currents, winds-that-bend]
+    related: [physics/coriolis-effect]
+    sources: [webb-introduction-oceanography, omta-geophysical-flows]
+
+  - id: ocean-gyres
+    title: The great whirls
+    summary: Winds and the turning Earth drive great circles of surface water on each side of the equator. Their western currents are narrow and fast.
+    level: core
+    needs: [ekman-transport, geostrophic-wind]
+    aliases: [western-intensification]
+    sources: [webb-introduction-oceanography, ezer-gulf-stream]
+
+  - id: upwelling
+    title: Cold water from below
+    summary: Where wind pushes surface water away from a coast or from the equator, cold water rich in nutrients rises. Such places are full of fish.
+    level: core
+    needs: [ekman-transport, pycnocline]
+    sources: [webb-introduction-oceanography, miller-why-are-eastern-margins]
+
+  - id: el-nino
+    title: El Niño
+    summary: Every few years the trade winds over the Pacific weaken. Warm water spreads east, and the weather changes in many parts of the world.
+    level: core
+    needs: [upwelling, wind-belts]
+    aliases: [la-nina, enso]
+    sources: [webb-introduction-oceanography, sperschneider-el-nino, noaa-jetstream]
+
+  - id: overturning-circulation
+    title: The deep circulation
+    summary: In a few cold places near the poles, water becomes so dense that it sinks. It spreads through all oceans and rises again far away.
+    level: core
+    needs: [pycnocline, sea-ice]
+    aliases: [thermohaline-circulation]
+    sources: [webb-introduction-oceanography, ohshima-driving-ocean-pump]
+
+lessons:
+  - id: a-robot-in-the-deep
+    title: A robot in the deep
+    short: A robot in the deep
+    goal: Send a float down through the layers of the sea, and read what it reports.
+    teaches: [pycnocline, watching-the-ocean]
+
+  - id: wind-to-the-right
+    title: Wind that pushes sideways
+    short: Wind that pushes sideways
+    goal: Blow on a turning ocean, and watch great circles form.
+    teaches: [ekman-transport, ocean-gyres]
+
+  - id: when-the-wind-gives-up
+    title: When the wind gives up
+    short: When the wind gives up
+    goal: Bring up cold water off Peru, then let the trade winds weaken.
+    teaches: [upwelling, el-nino]
+
+  - id: down-in-the-cold
+    title: Down in the cold
+    short: Down in the cold
+    goal: Make sea water so heavy that it sinks, and follow it around the world.
+    teaches: [overturning-circulation]
+
+checkpoint:
+  id: the-moving-ocean-checkpoint
+  title: Steer by the currents
+  short: Checkpoint
+  goal: Explain from wind, warmth and salt where the water goes.
