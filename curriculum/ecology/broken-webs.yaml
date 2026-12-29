@@ -1,0 +1,74 @@
+format: unit/1
+id: broken-webs
+title: Broken webs
+question: How many species vanish when one of them goes?
+summary: Partners that fall together, webs that knit themselves anew, and why a pretty network diagram can fool you.
+
+animal:
+  model: yucca-moth
+  name: Yucca moth
+  story: >-
+    With mouthparts like small tentacles, the yucca moth gathers pollen and carries it to yucca flowers. In return, its
+    young eat some of the seeds. Moth and plant depend on each other. If one goes, the other is in trouble.
+  source: smith-coevolution-yucca-moths
+  where: Abstract, and the first paragraph of the introduction
+  link: https://doi.org/10.1146/annurev-ento-022723-104346
+
+concepts:
+  - id: coextinction
+    title: Falling together
+    summary: A parasite with only one host dies out with it, and a plant may fail without its pollinator. Such losses can spread like dominoes.
+    level: expert
+    needs: [ecological-network, keystone-species]
+    aliases: [extinction-cascade]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: network-rewiring
+    title: Finding new partners
+    summary: When a flower is gone, some bees switch to another. This can hold a web together, up to a point where it falls apart fast.
+    level: expert
+    needs: [coextinction, resilience]
+    related: [mathematics/random-graphs]
+    sources: [bascompte-plant-pollinator-networks]
+
+  - id: network-null-model
+    title: What would chance draw?
+    summary: Common species seem to have many partners, partly because we see them more often. So compare a web with random ones before trusting its shape.
+    level: expert
+    needs: [ecological-network, imperfect-detection]
+    related: [mathematics/random-matrices, mathematics/monte-carlo-method]
+    aliases: [null-model]
+    sources: [bluthgen-critical-evaluation-network-approaches]
+
+  - id: lost-interactions
+    title: Ghosts of giants
+    summary: Between 50,000 and 10,000 years ago, about half of the large land mammal species died out. Dozens of links went with each of them.
+    level: expert
+    needs: [coextinction, functional-trait]
+    related: [botany/seed-dispersal]
+    sources: [pires-restructuring-ecological-networks]
+
+lessons:
+  - id: falling-together
+    title: Falling together
+    short: Falling together
+    goal: Take species out of a web one by one, and find out when partners save it and when it collapses.
+    teaches: [coextinction, network-rewiring]
+
+  - id: is-the-pattern-real
+    title: Is the pattern real?
+    short: Is the pattern real?
+    goal: Shuffle a web at random, and see which of its patterns survive.
+    teaches: [network-null-model]
+
+  - id: ghosts-of-giants
+    title: Ghosts of giants
+    short: Ghosts of giants
+    goal: Put mammoths and giant sloths back into the web, and trace the links that went with them.
+    teaches: [lost-interactions]
+
+checkpoint:
+  id: broken-webs-checkpoint
+  title: Which loss hurts most?
+  short: Checkpoint
+  goal: Find the species whose loss would tear the largest hole, and say how sure you are.

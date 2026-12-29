@@ -1,0 +1,84 @@
+format: unit/1
+id: who-is-related-to-whom
+title: Who is related to whom?
+question: Is a mushroom closer to you or to an oak?
+summary: What a species is, how to read a family tree, and how biologists tell relatives from lookalikes.
+
+animal:
+  model: platypus
+  name: Platypus
+  story: >-
+    The English zoologist George Shaw first described the platypus in 1799. It seemed to be part mammal, part
+    bird and part reptile, and European naturalists went on arguing about where it belongs.
+  source: jenkins-platypus-edinburgh-robert-jameson
+  where: Introduction
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC5062051/
+
+concepts:
+  - id: species
+    title: Species
+    summary: A common rule says that members of a species can have fertile young together. Nature doesn't always keep to it.
+    level: foundations
+    needs: [common-ancestry]
+    sources: [kimball-biology]
+
+  - id: scientific-names
+    title: Scientific names
+    summary: Every known species has a two-part name, such as Homo sapiens, that is the same all over the world.
+    level: foundations
+    needs: [species]
+    sources: [kimball-biology]
+
+  - id: tree-of-life
+    title: Tree of life
+    summary: A family tree of species. The point where two branches meet stands for their latest shared ancestor.
+    level: foundations
+    needs: [common-ancestry, species]
+    sources: [kimball-biology]
+
+  - id: three-domains
+    title: Three domains
+    summary: All cells belong to the bacteria, the archaea or the eukaryotes. Animals, plants and fungi are three branches of the eukaryotes.
+    level: foundations
+    needs: [tree-of-life]
+    related: [cell-biology/two-kinds-of-cell]
+    sources: [kimball-biology]
+
+  - id: homology
+    title: Homologous traits
+    summary: A bat's wing and your arm have the same bones, because both come from one ancestor. Such traits are homologous.
+    level: foundations
+    needs: [common-ancestry]
+    sources: [kimball-biology]
+
+  - id: convergent-evolution
+    title: Convergent evolution
+    summary: Sharks and dolphins look alike because both are shaped by fast swimming, not because they are close relatives.
+    level: foundations
+    needs: [natural-selection, homology]
+    sources: [kimball-biology]
+
+lessons:
+  - id: what-is-a-species
+    title: What is a species?
+    short: What is a species?
+    goal: See why drawing a line around a species is harder than it looks.
+    teaches: [species, scientific-names]
+
+  - id: reading-a-family-tree
+    title: Reading a family tree
+    short: Reading a family tree
+    goal: Find out who is closely related to whom without being misled by the order of the tips.
+    teaches: [tree-of-life, three-domains]
+
+  - id: alike-for-two-reasons
+    title: Alike for two reasons
+    short: Alike for two reasons
+    goal: Tell a shared inheritance from a solution that was found twice.
+    teaches: [homology, convergent-evolution]
+
+checkpoint:
+  id: who-is-related-to-whom-checkpoint
+  title: Place the stranger
+  short: Checkpoint
+  goal: Find where an unknown living thing belongs on the tree.

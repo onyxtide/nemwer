@@ -1,0 +1,576 @@
+format: lesson/1
+id: two-signs-are-enough
+title: Two signs are enough
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Work out how many patterns a row of bits can make
+  - Read a row of bits as a number
+  - Say what fits into one byte
+  - Tell bits from bytes when you look at a file or an internet line
+
+terms:
+  - id: bit
+    term: bit
+    means: The smallest piece of information, one of two states. We write them as 0 and 1.
+  - id: binary
+    term: binary
+    means: A way to write numbers with only 0 and 1. The places are worth 1, 2, 4, 8 and so on, from right to left.
+  - id: byte
+    term: byte
+    means: Eight bits in a row.
+  - id: kilobyte
+    term: kilobyte
+    means: A thousand bytes. Many people also use the word for 1,024 bytes.
+  - id: megabyte
+    term: megabyte
+    means: A million bytes, or a thousand kilobytes.
+
+steps:
+  - id: left-or-right
+    title: Left or right?
+    text: >-
+      A lamb, two days old, hears two bleats from behind walls. One is its mother's. In a test like this, lambs
+      mostly chose their mother.[@lamb-choice]
+
+      The lamb goes left or right. Something with two possible states holds one [bit](#bit), and we write the two
+      as 0 and 1.[@bit] That sounds like very little. How far can you get with it?
+    visual:
+      type: image
+      file: figures/two-bleats.svg
+      alt: >-
+        A small lamb stands in the middle. On its left and on its right is a high wooden wall, and behind each wall a
+        ewe calls "Baa!". Two arrows show that the lamb can go left or right.
+      caption: One choice out of two is one bit.
+
+  - id: sheep-on-a-wall
+    title: Sheep on a wall
+    about: bit-patterns
+    text: >-
+      Let's send a message with sheep. A sheep that looks to the left means 0, and one that looks to the right
+      means 1. A friend on the next hill reads the row from left to right, like a word.
+
+      You want to send 1 0 1 1 0. But one sheep isn't paying attention.
+    uncited: The sheep code is made up here, and the message can be read from the picture.
+    analogy:
+      picture: Sheep on a wall
+      stands_for:
+        - here: one sheep
+          means: one bit
+        - here: looking left or looking right
+          means: 0 or 1
+        - here: the whole row
+          means: a pattern of bits
+      stops_working: >-
+        Sheep turn round whenever they like. A computer needs bits that stay as they are until it changes them
+        itself.
+    exercise:
+      type: spot
+      ask: The row should say 1 0 1 1 0. Which sheep looks the wrong way?
+      figure:
+        file: figures/wall.svg
+        alt: >-
+          Five sheep in a row on a stone wall, numbered 1 to 5 from the left. Sheep 1 and 3 look to the right. Sheep
+          2, 4 and 5 look to the left.
+      places:
+        - part: sheep-1
+          find: Sheep 1, which looks to the right
+          say: >-
+            It's the first one you read, so it's a good place to start. But it looks right, which means 1, and the
+            message begins with 1. Go on along the row.
+        - part: sheep-2
+          find: Sheep 2, which looks to the left
+          say: >-
+            It looks the other way than sheep 1 does, and that may seem odd. But neighbours may differ. The second
+            sign should be 0, and left means 0.
+        - part: sheep-3
+          find: Sheep 3, which looks to the right
+          say: >-
+            Read the message again up to the third sign: 1, 0, 1. This sheep has to say 1. Which side was that?
+        - part: sheep-4
+          find: Sheep 4, which looks to the left
+          correct: true
+          say: Yes. The fourth sign should be 1, so this sheep should look to the right. Now your friend reads 1 0 1 0 0.
+        - part: sheep-5
+          find: Sheep 5, which looks to the left
+          say: >-
+            The last sign is 0, and this sheep looks left. That fits. Perhaps you read the row from the other end?
+            Your friend starts with sheep 1.
+      hints:
+        - Say the message out loud, and look at one sheep for each sign.
+        - Right means 1. Which places of the message have a 1?
+
+  - id: one-more-sheep
+    title: One more sheep
+    about: bit-patterns
+    text: >-
+      One sheep gives you two patterns, 0 and 1. Two sheep give you four.[@patterns] You can agree on a meaning for
+      each: 00 for "all is well", 01 for "bring food", 10 for "rain is coming", and 11 for "come at once".
+
+      Now a third sheep jumps up.
+    visual:
+      type: image
+      file: figures/two-sheep.svg
+      alt: >-
+        Four short walls with two sheep on each. Both look left, 00. The first looks left and the second right, 01. The
+        first looks right and the second left, 10. Both look right, 11.
+      caption: Two sheep can stand in four different ways.
+    exercise:
+      type: number
+      ask: How many different patterns can three sheep make?
+      answer: 8
+      tolerance: 0
+      check: 2*2*2
+      right: >-
+        Each of the four patterns comes twice now, once with the new sheep looking left and once with it looking
+        right.[@patterns]
+      wrong:
+        - answer: 6
+          say: >-
+            Three sheep with two sides each, so 3 × 2? That counts the sides one by one. But a pattern is about all
+            three at once. Take 00 and put the third sheep behind it. What can you get?
+        - answer: 9
+          say: >-
+            3 × 3 would be right for two signs with three choices each. Here it's the other way round, three signs with
+            two choices. How often do you multiply by 2?
+        - answer: 5
+          say: >-
+            One more sheep, so one more pattern? The new sheep can look left or right behind each of the four old
+            patterns. So it brings more than one.
+        - answer: 7
+          say: >-
+            So close. One pattern got away, and it's often the plainest one. Did you count the row in which no sheep
+            looks to the right?
+        - answer: 4
+          say: >-
+            Four is what two sheep can do. The third one adds something, because it can look both ways while the others
+            stay as they are.
+      otherwise: >-
+        Write the four patterns of two sheep below each other. Then add a 0 behind each of them, and in a second list a
+        1. How many lines have you got?
+      hints:
+        - Start with the four patterns in the picture, and put the third sheep behind each.
+        - Behind 00 you can get 000 or 001. How many do you get from all four?
+
+  - id: twice-as-many
+    title: Twice as many
+    about: bit-patterns
+    text: >-
+      Cover the new sheep with your hand, and you see one of the old patterns. Take your hand away, and that one
+      pattern has become two. This happens to every old pattern, so each further bit doubles their
+      number.[@patterns]
+
+      Seven sheep make 128 patterns. What will an eighth one change?
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: An eighth sheep joins a row of seven.
+      items:
+        - text: The number of patterns
+          goes: up
+          check: {before: 2^7, after: 2^8}
+          say: Every old pattern splits in two, one with the new sheep looking left and one with it looking right. So 128 becomes 256.
+        - text: The number of ways a single sheep can look
+          goes: same
+          check: {before: 2, after: 2}
+          say: >-
+            More sheep make a longer row, but each of them still looks left or right. All the variety comes from the
+            row, not from the single sheep.
+        - text: The number of patterns in which all sheep look left
+          goes: same
+          check: {before: 1, after: 1}
+          say: >-
+            There are more patterns in all, but "everybody looks left" is just one of them, however long the row is.
+        - text: Your friend's chance of guessing the pattern by pure luck
+          goes: down
+          check: {before: 1/2^7, after: 1/2^8}
+          say: >-
+            A longer row has more patterns, and only one of them is yours. The chance drops from 1 in 128 to 1 in 256.
+      hints:
+        - Ask of each item whether it belongs to the whole row or to one sheep.
+        - Try it with a small case, such as one sheep that becomes two.
+
+  - id: a-formula-for-rows
+    title: A formula for any row
+    about: bit-patterns
+    text: >-
+      One bit has 2 patterns, two bits have 4, and three have 8.[@patterns] Nobody wants to draw sheep for a row of
+      twenty bits. Can you find a formula that takes you there in one go?
+    exercise:
+      type: formula
+      ask: How many patterns can a row of $n$ bits make?
+      answer: 2^n
+      symbols:
+        n: {means: number of bits in the row, from: 1, to: 20}
+      check: exp(n*ln(2))
+      right: Each bit brings another factor of 2. For twenty bits that makes 1,048,576 patterns, more than a million.
+      wrong:
+        - answer: 2*n
+          say: >-
+            This fits for one bit and for two, so it looks good. For three bits it gives 6, and you found 8. Each new
+            bit doubles. It doesn't add 2.
+        - answer: n^2
+          say: >-
+            The 2 and the $n$ are both there, and for two bits it works. But for one bit it gives only 1. Which of the
+            two numbers is multiplied again and again?
+        - answer: 2^(n-1)
+          say: >-
+            A power of 2, that's the right family. Test it with one bit. Yours gives 1, but a single sheep can already
+            look two ways.
+        - answer: 2^n - 1
+          say: >-
+            You have left one pattern out, perhaps the one with only zeros. It looks empty, but it's a message like
+            any other. In our code, 00 meant "all is well".
+      otherwise: Put 1, 2 and 3 into your formula. It should give 2, 4 and 8. Where does it go wrong first?
+      hints:
+        - The number starts at 2 and doubles with every further bit.
+        - "Three bits: 2 × 2 × 2. How do you write this for $n$ bits?"
+
+  - id: what-is-each-place-worth
+    title: Count with bits
+    about: bit-patterns
+    text: >-
+      A row of bits can also be a number. Then each place is worth something, as in 203, where the 2 stands for two
+      hundreds. Numbers made of bits are called [binary](#binary), and their places aren't worth 1, 10 and
+      100.[@places]
+
+      What are they worth? Switch the three bits on and off, and find out.
+    exercise:
+      type: explore
+      ask: Move the bits until the row stands for the number 6.
+      controls:
+        - {id: a, label: Left bit, from: 0, to: 1, step: 1, start: 0}
+        - {id: b, label: Middle bit, from: 0, to: 1, step: 1, start: 0}
+        - {id: c, label: Right bit, from: 0, to: 1, step: 1, start: 1}
+      values:
+        total: 4*a + 2*b + c
+      graph:
+        alt: >-
+          Three places side by side. When a bit is 1, a column stands there. The column on the left is 4 high, the one
+          in the middle 2, and the one on the right 1.
+        x: {label: "Left bit, middle bit, right bit", from: 0, to: 3}
+        y: {label: Worth, from: 0, to: 5}
+        curves:
+          - label: What each bit adds
+            y: 2^(2 - min(2, floor(x)))*(floor(total/2^(2 - min(2, floor(x)))) - 2*floor(total/2^(3 - min(2, floor(x)))))
+            colour: blue
+      readouts:
+        - {label: The row stands for, value: total}
+      goal: total == 6
+      solution: {a: 1, b: 1, c: 0}
+      right: >-
+        The row is 110. The places are worth 4, 2 and 1, so it stands for 4 + 2 = 6. Further to the left come 8, 16 and
+        32, always twice as much.[@places]
+      wrong:
+        - when: total == 3
+          say: >-
+            Two bits are on, and two bits are what it takes. But these two are worth only 2 and 1. In which direction
+            do the places become more valuable?
+        - when: total == 7
+          say: >-
+            With everything on you get 7, the most that three bits can say. That's one too many. Which bit is worth
+            just 1?
+        - when: total == 5
+          say: >-
+            Very close, only 1 is missing. The right bit gives you 1. Is there one that gives you 1 more than that?
+        - when: total < 6
+          say: >-
+            That's still less than 6. Switch one bit at a time, and note how much the number grows. Then choose the
+            ones you need.
+      hints:
+        - Switch on one bit alone, and read the number. Then do the same with the next one.
+        - The three bits are worth 4, 2 and 1. Which of them add up to 6?
+
+  - id: eight-make-a-byte
+    title: Eight make a byte
+    about: byte
+    text: >-
+      Eight bits in a row are a [byte](#byte). It has 256 different patterns.[@byte] Read as a number, its places are
+      worth 128, 64, 32, 16, 8, 4, 2 and 1.[@places]
+
+      The byte in the picture is 11001011. That is 203.[@number-203]
+    visual:
+      type: image
+      file: figures/one-byte.svg
+      alt: >-
+        Eight sheep on a wall show the bits 1 1 0 0 1 0 1 1. Above them stands what each place is worth, from 128 on the
+        left to 1 on the right. Below stands the sum, 128 + 64 + 8 + 2 + 1 = 203.
+      caption: Add up the places where a sheep looks to the right.
+    exercise:
+      type: choice
+      ask: What is the largest number that a byte can hold in this way?
+      options:
+        - text: "255"
+          correct: true
+          check: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 == 255
+          say: >-
+            Yes. With all eight bits on, the places add up to 255. The 256 patterns are the numbers from 0 to
+            255.[@byte]
+        - text: "256"
+          check: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 == 256
+          say: >-
+            There are 256 patterns, you remembered that well. But one of them is needed for the number 0. So where
+            does the counting end?
+        - text: "128"
+          check: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 == 128
+          say: >-
+            That's what the most valuable place is worth. The other seven can be switched on as well, and they add
+            something to it.
+        - text: "11,111,111"
+          check: 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 == 11111111
+          say: >-
+            Eight ones in a row are the right pattern. But you read it as if the places were worth 1, 10, 100 and so
+            on. What are they worth in binary?
+      hints:
+        - Which of the eight bits have to be on for the largest number?
+        - Add up what all eight places are worth.
+
+  - id: thousands-of-bytes
+    title: Thousands and millions
+    about: byte
+    text: >-
+      A letter of this text fits into one byte.[@letter-byte] For larger things there are larger words. A
+      [kilobyte](#kilobyte) is a thousand bytes, and a [megabyte](#megabyte) is a million.[@kilo-mega]
+
+      In binary, 1,024 is a round number, a 1 with ten zeros. So many people also call 1,024 bytes a
+      kilobyte.[@kilo-1024] Here we stay with a thousand.
+    exercise:
+      type: order
+      ask: Put these in order, from the least to the most.
+      ends: {first: Least, last: Most}
+      items:
+        - text: 2 bytes
+          value: 2*8
+        - text: 20 bits
+          value: 20
+          say: "A bit is smaller than a byte, but here you have 20 of them. Compare the same thing: 2 bytes are 16 bits."
+        - text: 500 bytes
+          value: 500*8
+          say: Even if the 20 were bytes, 500 would win. And they are only bits, so they don't even fill 3 bytes.
+        - text: 1 kilobyte
+          value: 1000*8
+          say: A 1 looks small next to 500. But "kilo" means a thousand, so 1 kilobyte is twice as much as 500 bytes.
+        - text: 1 megabyte
+          value: 1000000*8
+          say: Kilo and mega are easy to mix up. Mega means a million, so a megabyte is a thousand kilobytes.
+      right: Always compare the same thing. In bits, these are 16, 20, 4,000, 8,000 and 8,000,000.
+      hints:
+        - Turn everything into bits, or everything into bytes.
+        - A byte has 8 bits. How many bytes do 20 bits fill?
+
+  - id: bits-or-bytes
+    title: Why is my download so slow?
+    about: byte
+    text: >-
+      Files are measured in bytes. But the speed of an internet line is often given in bits per
+      second.[@line-speed] The words look nearly the same, so watch out.
+
+      Your line carries 40 megabits per second, which is 40 million bits. You download a film of 600 megabytes.
+    exercise:
+      type: number
+      ask: How many seconds does the download take at best?
+      answer: 120
+      unit: s
+      tolerance: 1
+      given: {film: 600 megabyte, line: 40 megabit/s}
+      check: film / line
+      right: >-
+        40 megabits are only 5 megabytes. So the line brings 5 megabytes in each second, and 600 of them take 120
+        seconds, or two minutes.
+      wrong:
+        - answer: 15
+          say: >-
+            600 divided by 40, that's a fair thought, and it would be right for a line of 40 megabytes per second. But
+            it's 40 mega*bits*. How many bytes are they?
+        - answer: 4800
+          say: >-
+            You turned the film into bits, 4,800 megabits. That's the hard part done. Now the line carries 40 of them
+            in every second.
+        - answer: 1.875
+          say: >-
+            There's a factor of 8 in it, and you used it the wrong way round. A bit is smaller than a byte. So are 40
+            megabits more than 40 megabytes, or less?
+        - answer: 2
+          say: Two minutes, that's right. But the question asks for seconds. How many of them are there in two minutes?
+      otherwise: >-
+        Bring both to the same unit first. How many megabytes are 40 megabits? Then see how often that fits into 600.
+      hints:
+        - Eight bits make one byte. How many megabytes come through the line in one second?
+        - 40 divided by 8 is 5. How often does 5 fit into 600?
+
+  - id: when-the-counter-is-full
+    title: When the counter is full
+    about: byte
+    challenge: true
+    text: >-
+      A farm gate counts the sheep that walk in. Its counter has one byte. What happens after 255? In some programs,
+      the number then starts again: 256 becomes 0, 257 becomes 1, and so on.[@wrap]
+
+      In the evening, the counter shows 44. The farmer is sure that more than 200 and fewer than 500 sheep came in.
+    exercise:
+      type: explore
+      ask: Find out how many sheep walked through the gate.
+      controls:
+        - {id: sheep, label: Sheep at the gate, from: 0, to: 600, step: 4, start: 100}
+      values:
+        shown: sheep - 256*floor(sheep/256)
+      graph:
+        alt: >-
+          What the counter shows for each number of sheep. The line climbs to 255 and falls back to 0, then climbs
+          again, like the teeth of a saw.
+        x: {label: Sheep that walked in, from: 0, to: 600}
+        y: {label: Counter, from: 0, to: 260}
+        curves:
+          - {label: What the counter shows, y: x - 256*floor(x/256), colour: blue}
+        points:
+          - {x: sheep, y: shown}
+      readouts:
+        - {label: Counter shows, value: shown}
+      goal: abs(sheep - 300) < 1
+      solution: {sheep: 300}
+      right: >-
+        300 sheep. The counter went once through all 256 patterns and then on to 44. From the counter alone you could
+        never tell 44 from 300 or 556.
+      wrong:
+        - when: abs(sheep - 44) < 1
+          say: >-
+            Here the counter does show 44, and on a quiet day you'd be right. But the farmer saw more than 200 sheep.
+            Where does the line reach 44 again?
+        - when: abs(sheep - 556) < 1
+          say: >-
+            The counter shows 44 here as well, after going round twice. But that's more than 500 sheep. Is there a
+            place between 44 and 556?
+        - when: sheep <= 200
+          say: >-
+            That's too few, because the farmer is sure of more than 200. Keep going, and watch what happens to the
+            counter after 255.
+        - when: sheep >= 500
+          say: That's too many, because the farmer is sure of fewer than 500. Go back, and look for the place where the counter shows 44.
+        - when: sheep > 200
+          say: >-
+            The farmer could agree with this number. But the counter has to show 44. Watch it while you move, above
+            all after 255.
+      hints:
+        - The counter shows 44 at more than one place. Which of them fits what the farmer saw?
+        - Between 0 and 255 the counter goes through 256 patterns. What comes after that?
+
+recap:
+  - A bit is one of two states, written 0 or 1.[@bit]
+  - Each further bit doubles the number of patterns, so $n$ bits make $2^n$ of them.[@patterns]
+  - In a binary number, the places are worth 1, 2, 4, 8 and so on, from right to left.[@places]
+  - Eight bits are a byte. It has 256 patterns, and holds the numbers from 0 to 255.[@byte]
+  - Files are measured in bytes and internet lines often in bits, so divide the bits by 8 before you compare.[@line-speed]
+
+cards:
+  - id: one-more-bit
+    concept: bit-patterns
+    ask: A row of bits gets one more bit. What happens to the number of patterns?
+    answer: It doubles. Every old pattern can go on with a 0 or with a 1.[@patterns]
+  - id: patterns-of-ten-bits
+    concept: bit-patterns
+    ask: How many patterns do ten bits make?
+    answer: 1,024. That is 2 × 2 × … ten times, or $2^{10}$.[@patterns]
+  - id: read-1010
+    concept: bit-patterns
+    ask: Which number does the binary 1010 stand for?
+    answer: 10. The places are worth 8, 4, 2 and 1, so it's 8 + 2.[@places]
+  - id: largest-byte
+    concept: byte
+    ask: What is the largest number that fits into one byte, and why isn't it 256?
+    answer: 255. A byte has 256 patterns, but one of them is the number 0.[@byte]
+  - id: megabits-to-megabytes
+    concept: byte
+    ask: An internet line carries 80 megabits per second. How many megabytes per second is that?
+    answer: 10. A byte has 8 bits, so divide by 8.[@line-speed]
+
+adapted_from:
+  - source: wienand-computer-science-bottom-up
+    parts: the counting of patterns, the place values, the number 203 and the difference between bits and bytes in chapter 2
+    changes: Told with sheep on a wall, with new numbers, new pictures and new exercises.
+  - source: siwiaszczyk-baa-baa-can-sheep
+    parts: the test with two bleats
+    changes: Shortened to two sentences and drawn anew.
+
+evidence:
+  - id: lamb-choice
+    source: siwiaszczyk-baa-baa-can-sheep
+    where: Section "Interpreting sheep sounds from their behavior", on the two-choice behavioral test, page 2 and page 3, and Figure 1
+    link: https://doi.org/10.3389/frym.2022.703514
+    says: >-
+      Lambs 48 hours old had to choose between the bleat of their mother in one place and that of an unfamiliar ewe in
+      another. They could hear the ewes, but not see or smell them. They chose the sound of their mothers much more
+      often. Figure 1 shows the ewes behind barriers on the left and on the right.
+    quote: The lambs chose the sound of their mothers much more often than the sounds of the unfamiliar ewes
+  - id: bit
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, Binary and Number Representation, first paragraph
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Binary uses two states that exclude each other to represent information. Each bit can be in one of the two states.
+      They are generally written as 1 and 0.
+    quote: each bit can be in one of the two possible states
+  - id: patterns
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.3 on bits and bytes
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Two bits can represent four unique combinations, 00, 01, 10 and 11, and three bits can represent eight. In
+      general, n bits represent 2 to the power of n combinations.
+    quote: If we have two bits, we can represent four possible unique combinations (00 01 10 11).
+  - id: places
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1 on binary theory, second and third paragraph with the tables
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Binary numbers are built like decimal numbers, but with a ones column, a twos column, a fours column, an eights
+      column and so on, instead of columns for 1, 10 and 100. The table goes on with 16, 32 and 64.
+  - id: number-203
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1, the table of 203 in base 2
+    link: https://www.bottomupcs.com/ch02.html
+    says: The binary number 11001011 equals 128 + 64 + 8 + 2 + 1 = 203.
+  - id: byte
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, sections 1.1.3 and 1.1.3.1 on bits, bytes and ASCII
+    link: https://www.bottomupcs.com/ch02.html
+    says: A group of 8 bits is called a byte. It has 256 unique representations, and can hold any of the values 0 through 255.
+    quote: We call a group of 8 bits a byte.
+  - id: letter-byte
+    source: mozilla-mdn-web-docs
+    where: Glossary, UTF-8, first two paragraphs
+    link: https://developer.mozilla.org/en-US/docs/Glossary/UTF-8
+    says: >-
+      UTF-8 is the most common way to store characters on the web. It uses one to four bytes for each. The first 128
+      characters are those of ASCII and take one byte. All others take two to four.
+  - id: kilo-mega
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.3.4 on kilo, mega and giga bytes, with the table "SI units compared in base 2 and base 10"
+    link: https://www.bottomupcs.com/ch02.html
+    says: In the SI system, kilo stands for 1,000 and mega for 1,000,000. The table gives these as the base 10 values of a kilobyte and a megabyte.
+  - id: kilo-1024
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.3.4 on kilo, mega and giga bytes, and section 1.1.3.5 for the kibibyte
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      1,024 is a round number in binary, 10000000000, and close to 1,000. So 1,024 bytes became known as a kilobyte. The
+      standard has a word of its own for them, the kibibyte, but it is rarely used.
+    quote: Thus 1024 bytes naturally became known as a kilobyte.
+  - id: line-speed
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.3.5 on kilo, mega and giga bits
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Capacities are often given in bits rather than bytes, generally for networks and storage devices. An ADSL line,
+      for example, is described with 1,500 kilobits per second. To get bytes, divide by 8.
+    quote: capacities will often be quoted in terms of bits rather than bytes
+  - id: wrap
+    source: klabnik-rust-programming-language
+    where: Chapter 3.2, Data Types, the box "Integer Overflow"
+    link: https://doc.rust-lang.org/book/ch03-02-data-types.html
+    says: >-
+      A variable of the type u8 holds values between 0 and 255. When a finished program goes beyond that, Rust wraps
+      around, so 256 becomes 0 and 257 becomes 1. While the program is still being tested, it stops with an error
+      instead.
+    quote: the value 256 becomes 0, the value 257 becomes 1, and so on

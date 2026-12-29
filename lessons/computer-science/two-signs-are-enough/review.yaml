@@ -1,0 +1,228 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: two-signs-are-enough
+answers:
+- seal: 8662cd634989
+  by: ai
+  'on': '2026-12-27'
+  step: sheep-on-a-wall
+  answer: 3
+  right: true
+- seal: e18ff6662259
+  by: ai
+  'on': '2026-12-27'
+  step: one-more-sheep
+  answer: 8.0
+  right: true
+- seal: f4e4b62f7f08
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. Line 3 takes a moment, because it is always exactly one pattern.
+  step: twice-as-many
+  answer:
+  - up
+  - same
+  - same
+  - down
+  right: true
+- seal: 588317854f48
+  by: ai
+  'on': '2026-12-27'
+  step: a-formula-for-rows
+  answer: 2^n
+  right: true
+- seal: c3b75f56321e
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. The text asks me to find out what the places are worth, but the word box for "binary" just above
+    the question already says 1, 2, 4, 8.
+  step: what-is-each-place-worth
+  answer:
+    a: 1.0
+    b: 1.0
+    c: 0.0
+  right: true
+- seal: dc754cc88929
+  by: ai
+  'on': '2026-12-27'
+  step: eight-make-a-byte
+  answer:
+  - 0
+  right: true
+- seal: 4b7f86409250
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. 20 bits are 2.5 bytes, so they come just after 2 bytes.
+  step: thousands-of-bytes
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  right: true
+- seal: 97c91c24d5c5
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. 600 megabytes are 4,800 megabits, and 4,800 / 40 = 120.
+  step: bits-or-bytes
+  answer: 120.0
+  right: true
+- seal: 88e007ce45c0
+  by: ai
+  'on': '2026-12-27'
+  step: when-the-counter-is-full
+  answer:
+    sheep: 300.0
+  right: true
+sources:
+- seal: d37c57ac46bd
+  by: ai
+  'on': '2026-12-27'
+  note: Article page, its PDF (the test is on pages 2 and 3) and Figure 1. The exact words are there. The drawing
+    shows the two ewes in closed pens on the left and on the right, and the caption says that the lamb can't see
+    them, so “behind walls” fits.
+  evidence: lamb-choice
+  verdict: supported
+- seal: c52333bff763
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.1.1, first paragraph. The exact words are there. The source says “generally” for the
+    numerals 1 and 0, and also names true and false.
+  evidence: bit
+  verdict: supported
+- seal: 470be9e81b67
+  by: ai
+  'on': '2026-12-27'
+  note: 'Chapter 2, section 1.1.3, second paragraph. The exact words are there, and so is the rule of 2 to the power
+    of n. I did the sums again: 8 for three bits, 128 for seven and 1,024 for ten.'
+  evidence: patterns
+  verdict: supported
+- seal: 965d14699e62
+  by: ai
+  'on': '2026-12-27'
+  note: 'Chapter 2, section 1.1.1, second and third paragraph with tables 2.1 to 2.3. The place worth 128 is in
+    table 2.3. The sums are right: 110 is 6, and 1010 is 10.'
+  evidence: places
+  verdict: supported
+- seal: 03f9d0f524b5
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.1.1, table 2.3 and the sentence after it. 128 + 64 + 8 + 2 + 1 = 203 is right.
+  evidence: number-203
+  verdict: supported
+- seal: f1ae237816fc
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.1.3, third paragraph, and the first sentence of 1.1.3.1. The exact words are there.
+    The eight places add up to 255.
+  evidence: byte
+  verdict: supported
+- seal: 94b63cfb3b27
+  by: ai
+  'on': '2026-12-27'
+  note: MDN glossary page UTF-8, first two paragraphs. They say one to four bytes for each character, two to four
+    for all outside ASCII. That ASCII takes one byte follows from this. The letters of an English text are in ASCII.
+  evidence: letter-byte
+  verdict: supported
+- seal: a97af9e91967
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.1.3.4 and its table. Kilo is 1,000 and mega 10 to the 6th, and the base 10 column gives
+    1,000 and 1,000,000 bytes. The words we give as the name of the table stand below it. Its heading is "Table
+    2.4. Base 2 and 10 factors related to bytes".
+  evidence: kilo-mega
+  verdict: supported
+- seal: f7ba1388a5c2
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, sections 1.1.3.4 and 1.1.3.5. The exact words are there. 10000000000 is a 1 with ten zeros. The
+    source says that tradition largely prevents the use of words such as kibibyte.
+  evidence: kilo-1024
+  verdict: supported
+- seal: 6072698cb312
+  by: ai
+  'on': '2026-12-27'
+  note: 'Read ch02.html, section 1.1.3.5. The exact words are there, and so are the networks and storage devices,
+    the ADSL line with 1500 kilobits/second and the division by 8. Remark: the source then divides by 1024, not
+    1000, to get kilobytes (1500 kilobits/s = 183 kilobytes/s). The 10 on the card is right when a megabyte is a
+    million bytes. Counted the source''s way, it would be about 9.5.'
+  evidence: line-speed
+  verdict: supported
+- seal: 23a99f36e7e9
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 3.2, box “Integer Overflow”. The exact words are there. “Finished” and “still being tested” stand
+    for release mode and debug mode. A counter at 44 fits 300 sheep, because 300 − 256 = 44.
+  evidence: wrap
+  verdict: supported
+reading:
+- seal: 41eee8190314
+  by: ai
+  'on': '2026-12-27'
+  part: left-or-right
+  verdict: ok
+- seal: 4432fd6428ce
+  by: ai
+  'on': '2026-12-27'
+  note: The picture shows 1 0 1 0 0, so sheep 4 is the only good answer. A friend on the next hill could stand on
+    the other side of the wall and see left and right swapped. "Sees the row as you do" would close that gap.
+  part: sheep-on-a-wall
+  verdict: ok
+- seal: d0bec23d36ff
+  by: ai
+  'on': '2026-12-27'
+  note: The reply to 7 is a strong hint, because "one pattern got away" leaves only 7 + 1. It still leaves the last
+    step to the learner.
+  part: one-more-sheep
+  verdict: ok
+- seal: e7240c90f4c1
+  by: ai
+  'on': '2026-12-27'
+  note: '"Take your hand away, and that one pattern has become two" leaves out why. When the hand goes, you see
+    one row, not two. "The hidden sheep can look left or right, so one pattern becomes two" would say it. The first
+    reply does. The first hint (whole row or one sheep) doesn''t help with "all sheep look left", which is about
+    the whole row and still stays the same.'
+  part: twice-as-many
+  verdict: ok
+- seal: e0d38a8faad3
+  by: ai
+  'on': '2026-12-27'
+  part: a-formula-for-rows
+  verdict: ok
+- seal: b82ec92f34f6
+  by: ai
+  'on': '2026-12-27'
+  part: what-is-each-place-worth
+  verdict: ok
+- seal: f89d86193d99
+  by: ai
+  'on': '2026-12-27'
+  part: eight-make-a-byte
+  verdict: ok
+- seal: 650b8e1b8851
+  by: ai
+  'on': '2026-12-27'
+  part: thousands-of-bytes
+  verdict: ok
+- seal: 9202512f442f
+  by: ai
+  'on': '2026-12-27'
+  note: 600 / 5 = 120 s, and the four wrong answers are the likely ones. Each reply meets its own mistake.
+  part: bits-or-bytes
+  verdict: ok
+- seal: f11cd97c7353
+  by: ai
+  'on': '2026-12-27'
+  note: 44, 300 and 556 can all be reached with steps of 4, and only 300 lies between 200 and 500. The replies cover
+    every other place.
+  part: when-the-counter-is-full
+  verdict: ok
+- seal: 8f074a67c28c
+  by: ai
+  'on': '2026-12-27'
+  note: 'Outcomes, words, recap and cards all fit the steps, and the numbers are right. Small wording idea for the
+    card on ten bits: "2 × 2 × … ten times" can be read as ten multiplications. "Ten twos multiplied together" would
+    be exact.'
+  part: lesson
+  verdict: ok

@@ -1,0 +1,82 @@
+format: unit/1
+id: running-on-springs
+title: Running on springs
+question: How can a bushbaby jump higher than its muscles should allow?
+summary: Muscles are slow and tire. Pendulums and springs in the body save their work, and let it out again when it counts.
+
+animal:
+  model: bushbaby
+  name: Bushbaby
+  story: Galagos can leap up to 2.25 metres high. Elastic energy stored in tendons of the lower leg lets them jump far higher than direct muscle power alone allows.
+  source: wikipedia-galago
+  where: Characteristics — Jumping section
+  link: https://en.wikipedia.org/wiki/Galago
+
+concepts:
+  - id: walking-as-a-pendulum
+    title: Walking as a pendulum
+    summary: In each step your body slows as it rises and speeds up as it sinks, like an upside-down pendulum. This saves much of the work.
+    level: foundations
+    needs: [physics/conservation-of-energy, physics/kinetic-energy, physics/potential-energy]
+    related: [physics/pendulum]
+    aliases: [inverted-pendulum]
+    sources: [firouzi-biomechanical-models]
+  - id: tendons-as-springs
+    title: Springs in your legs
+    summary: Tendons stretch when a running foot lands and spring back when it pushes off. So the muscles have less work to do.
+    level: core
+    needs: [physics/hookes-law, physics/potential-energy]
+    related: [tissue-stiffness]
+    aliases: [elastic-energy-storage]
+    sources: []
+  - id: power-amplification
+    title: Loaded slowly, released fast
+    summary: A muscle can load a spring slowly. When the spring lets go, it gives the same energy back much faster than the muscle could.
+    level: core
+    needs: [tendons-as-springs, physics/power]
+    related: [force-and-velocity]
+    aliases: [catapult-mechanism]
+    sources: []
+  - id: jumping-and-size
+    title: Jumping and size
+    summary: Muscle work and weight both grow with volume. So large and small animals jump to more similar heights than their sizes suggest.
+    level: core
+    needs: [strength-and-weight, physics/work]
+    related: [power-amplification]
+    aliases: [borellis-law]
+    sources: []
+  - id: cost-of-transport
+    title: The price of a kilometre
+    summary: For each kilogram and kilometre, a large animal usually needs less energy than a small one, and a swimmer less than a runner.
+    level: core
+    needs: [energy-budget]
+    related: [biology/metabolic-scaling]
+    sources: [sawicki-exoskeleton-expansion, harrison-hypometric-metabolic-scaling]
+
+lessons:
+  - id: the-walking-pendulum
+    title: The walking pendulum
+    short: The walking pendulum
+    goal: See how each step pays for the next one.
+    teaches: [walking-as-a-pendulum]
+  - id: springs-in-your-legs
+    title: Springs in your legs
+    short: Springs in your legs
+    goal: Find out where a runner stores energy between two steps.
+    teaches: [tendons-as-springs]
+  - id: faster-than-any-muscle
+    title: Faster than any muscle
+    short: Faster than any muscle
+    goal: See how small jumpers beat the limits of their muscles.
+    teaches: [power-amplification, jumping-and-size]
+  - id: the-price-of-a-kilometre
+    title: The price of a kilometre
+    short: The price of a kilometre
+    goal: Compare what it costs to run, swim and fly.
+    teaches: [cost-of-transport]
+
+checkpoint:
+  id: running-on-springs-checkpoint
+  title: Design a jumper
+  short: Checkpoint
+  goal: Use pendulums, springs and size to move an animal.

@@ -1,0 +1,110 @@
+format: unit/1
+id: how-a-plant-builds-itself
+title: How a plant builds itself
+question: How does an old oak stay young at its tips?
+summary: How position, hormones and a few genes turn one cell into a plant that keeps building.
+
+animal:
+  model: spruce-budworm
+  name: Eastern spruce budworm
+  story: >-
+    Early-instar eastern spruce budworm caterpillars mine and kill spruce and fir buds before they flush; late instars chew off needles at their bases.
+  source: wikipedia-eastern-spruce-budworm
+  where: "Section 'Interactions with humans > Pest of forests'"
+  link: https://en.wikipedia.org/wiki/Choristoneura_fumiferana
+
+concepts:
+  - id: embryo-patterning
+    title: First divisions of the embryo
+    summary: After Arabidopsis zygote division, auxin first moves upward into the apical cell, then reverses downward towards the developing root pole.
+    level: advanced
+    needs: [double-fertilisation, auxin]
+    sources: [martin-arevalillo-auxin-matrix]
+
+  - id: leaf-polarity
+    title: Upper side, lower side
+    summary: Opposing gene sets specify upper and lower leaf sides; flat blades grow outward where both sides meet.
+    level: advanced
+    needs: [shoot-tip, leaf-layers]
+    aliases: [adaxial-abaxial, yabby-genes]
+    sources: [nakayama-leaf-development]
+
+  - id: shoot-stem-cells
+    title: Keeping the shoot tip young
+    summary: Underlying cells signal stem cells to stay young, while stem cells send back a brake, keeping the tip steady.
+    level: advanced
+    needs: [shoot-tip]
+    related: [cell-biology/stem-cell]
+    aliases: [wuschel, clavata]
+    sources: [demesa-shoot-meristems]
+
+  - id: root-stem-cells
+    title: The quiet centre
+    summary: A few cells in the root tip hardly ever divide. They keep the stem cells around them from growing up.
+    level: advanced
+    needs: [root-tip]
+    aliases: [quiescent-centre]
+    sources: [shipunov-introduction-botany]
+
+  - id: vein-patterning
+    title: How veins find their way
+    summary: Auxin seems to flow best where it has flowed before. Broad flows narrow into streams, and the cells along them become veins.
+    level: advanced
+    needs: [auxin, leaf-veins]
+    aliases: [auxin-canalisation]
+    sources: [scarpella-leaf-vein-patterning]
+
+  - id: plant-regeneration
+    title: Whole plants from pieces
+    summary: Near a wound, plant cells can regain youthful potential to form callus, new roots, shoots or whole embryos.
+    level: advanced
+    needs: [hormone-balance]
+    related: [cell-biology/regeneration]
+    aliases: [callus]
+    sources: [hunziker-vascular-stem-cells, kimball-biology]
+
+  - id: grafting
+    title: Joining two plants
+    summary: Grafting succeeds when two cut stems reconnect their vascular pipes; most monocots lack vascular cambium and graft poorly.
+    level: advanced
+    needs: [vascular-cambium]
+    sources: [hunziker-vascular-stem-cells, kimball-biology]
+
+  - id: useful-cell-death
+    title: Cells that die to be useful
+    summary: Water pipes, cork and many fibres do their work when dead. Their cells first build a strong wall and then take themselves apart.
+    level: advanced
+    needs: [xylem, bark]
+    related: [cell-biology/apoptosis]
+    sources: [hunziker-vascular-stem-cells]
+
+lessons:
+  - id: from-one-cell
+    title: From one cell
+    short: From one cell
+    goal: See how one cell learns top from bottom, and a leaf its upper from its lower side.
+    teaches: [embryo-patterning, leaf-polarity]
+
+  - id: forever-young
+    title: Forever young
+    short: Forever young
+    goal: Balance the loop that keeps a shoot tip young, and meet the quiet centre of a root.
+    teaches: [shoot-stem-cells, root-stem-cells]
+
+  - id: veins-and-regeneration
+    title: Veins and regeneration
+    short: Veins and regeneration
+    goal: Watch veins find their way, and see how wounded cells rebuild new organs.
+    teaches: [vein-patterning, plant-regeneration]
+
+  - id: grafts-and-useful-deaths
+    title: Grafts and useful deaths
+    short: Grafts and useful deaths
+    goal: Join two plants' pipes, and see why some cells must die to serve the plant.
+    teaches: [grafting, useful-cell-death]
+
+checkpoint:
+  id: how-a-plant-builds-itself-checkpoint
+  title: Repair and rebuild
+  short: Checkpoint
+  goal: Predict what grows when a tip, a leaf side or a stem cell is removed.

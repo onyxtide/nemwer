@@ -1,0 +1,86 @@
+format: unit/1
+id: magnetic-fields
+title: Currents and magnetic fields
+question: Why does a magnet push a moving charge sideways?
+summary: "How currents make magnetic fields, how fields push charges aside, and how slowly electrons really move."
+
+animal:
+  model: compass-termite
+  name: Magnetic termite
+  story: >-
+    In northern Australia, magnetic or compass termites build flat wedge-shaped mounds up to 4
+    metres tall aligned north and south, catching morning and evening sun while avoiding midday
+    overheating.
+  source: wikipedia-amitermes-meridionalis
+  where: Lead and section Behaviour
+  link: https://en.wikipedia.org/wiki/Amitermes_meridionalis
+
+concepts:
+  - id: magnetic-force
+    title: The force on a moving charge
+    summary: "A magnetic field pushes only moving charges, sideways to both motion and field. A charge moving parallel to the field feels none."
+    level: core
+    needs: [magnetic-field, electric-charge, velocity, centripetal-force, mathematics/cross-product]
+    related: [space-science/charged-particle-gyration]
+    aliases: [lorentz-force]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: biot-savart-law
+    title: The field of a wire
+    summary: Every short bit of current makes a tiny magnetic field depending on distance and angle. Adding all bits yields the total field.
+    level: core
+    needs: [electromagnet, mathematics/cross-product, mathematics/integral, electric-current]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: amperes-law
+    title: "Ampère's law"
+    summary: "For steady currents, summing the along-loop magnetic field around a closed path measures net enclosed current, aiding symmetric wires and coils."
+    level: core
+    needs: [biot-savart-law, mathematics/line-integrals]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: magnetic-moment
+    title: Magnetic moment
+    summary: A small loop of current acts like a tiny bar magnet. A field turns it like a compass needle.
+    level: core
+    needs: [magnetic-force, torque, electromagnet]
+    aliases: [magnetic-dipole]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: drift-velocity
+    title: The slow crowd in a wire
+    summary: "The electrons in a wire typically crawl along at less than a millimetre each second, although the lamp lights at once."
+    level: core
+    needs: [electric-current, electric-field]
+    aliases: [charge-carriers]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: hall-effect
+    title: The Hall effect
+    summary: A magnetic field pushes the current in a strip to one side. The voltage across the strip shows which charges carry the current.
+    level: core
+    needs: [magnetic-force, drift-velocity, electric-potential]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+
+lessons:
+  - id: a-sideways-push
+    title: A sideways push
+    short: A sideways push
+    goal: Why charges run in circles in a magnetic field.
+    teaches: [magnetic-force]
+  - id: the-field-around-a-wire
+    title: The field around a wire
+    short: The field around a wire
+    goal: How to work out a magnetic field from the current that makes it.
+    teaches: [biot-savart-law, amperes-law]
+  - id: every-loop-is-a-magnet
+    title: Every loop is a magnet
+    short: Every loop is a magnet
+    goal: "What a compass needle, a motor and an atom have in common."
+    teaches: [magnetic-moment]
+  - id: the-crowd-that-crawls
+    title: The crowd that crawls
+    short: The crowd that crawls
+    goal: "How slowly electrons move in a wire, and how a magnet can count them."
+    teaches: [drift-velocity, hall-effect]
+
+checkpoint:
+  id: magnetic-fields-checkpoint
+  title: The mounds that point north
+  short: Checkpoint
+  goal: "Use fields and moments to test whether termites feel the Earth's magnetic field."

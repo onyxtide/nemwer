@@ -1,0 +1,107 @@
+format: unit/1
+id: magnetic-materials
+title: Magnetic materials
+question: Why is iron magnetic and copper not?
+summary: "Spins that ignore each other, line up or make waves, and what a hard disk does with them."
+
+animal:
+  model: hamster
+  name: Hamster
+  story: >-
+    Andre Geim won the 2000 Ig Nobel Prize for diamagnetically levitating a frog. He named his
+    hamster H.A.M.S. ter Tisha co-author on a 2001 paper detecting Earth's rotation with a
+    levitating gyroscope.
+  source: wikipedia-andre-geim
+  where: Section Research and reference 53
+  link: https://en.wikipedia.org/wiki/Andre_Geim
+
+concepts:
+  - id: diamagnetism
+    title: Diamagnetism
+    summary: "Every material has a weak response that pushes it away from a magnet. In a strong enough field, even water floats."
+    level: advanced
+    needs: [magnetic-moment, lenzs-law]
+    aliases: [magnetic-levitation]
+    sources: [cochran-applications-maxwells-equations]
+  - id: paramagnetism
+    title: Paramagnetism
+    summary: Unpaired spins act like small compasses aligned by a field and scrambled by heat; metals also show weak Pauli paramagnetism.
+    level: advanced
+    needs: [magnetic-moment, boltzmann-distribution, quantum-mechanics/spin]
+    aliases: [curies-law]
+    sources: [cochran-applications-maxwells-equations]
+  - id: exchange-interaction
+    title: The exchange interaction
+    summary: "Neighbouring spins favour parallel or antiparallel alignment not through magnetic fields, but through electric repulsion and the exclusion principle."
+    level: advanced
+    needs: [coulombs-law, quantum-mechanics/exclusion-principle, quantum-mechanics/spin]
+    sources: [cochran-applications-maxwells-equations]
+  - id: ferromagnetism
+    title: Ferromagnetism
+    summary: "Below a certain temperature the spins in iron line up by themselves, even without a field."
+    level: advanced
+    needs: [exchange-interaction, mean-field-theory, phase-transition]
+    aliases: [curie-temperature]
+    sources: [cochran-applications-maxwells-equations]
+  - id: antiferromagnetism
+    title: Opposite neighbours
+    summary: In antiferromagnets neighbouring spins cancel by pointing opposite; in ferrimagnets unequal opposite spins leave a net magnetisation.
+    level: advanced
+    needs: [exchange-interaction, mean-field-theory]
+    aliases: [ferrimagnetism]
+    sources: [cochran-applications-maxwells-equations]
+  - id: magnetic-domains
+    title: Domains
+    summary: Large magnets split into domains pointing different ways to cut external field energy; tiny nanoparticles can hold a single domain.
+    level: advanced
+    needs: [ferromagnetism, free-energy]
+    sources: [cochran-applications-maxwells-equations]
+  - id: magnetic-hysteresis
+    title: Memory in a magnet
+    summary: "Because domain walls catch on crystal defects, magnetisation lags behind the applied field; coercivity measures how hard a magnet resists reversal."
+    level: advanced
+    needs: [magnetic-domains]
+    aliases: [hysteresis, coercivity]
+    sources: [cochran-applications-maxwells-equations]
+  - id: spin-waves
+    title: Ripples of spin
+    summary: "One tilted spin tips its neighbours, and a wave runs through the magnet."
+    level: advanced
+    needs: [ferromagnetism, normal-modes]
+    aliases: [magnon]
+    sources: [cochran-applications-maxwells-equations]
+  - id: spintronics
+    title: Electronics with spin
+    summary: The resistance of thin magnetic layers depends on how their spins point. Hard disks read their data this way.
+    level: expert
+    needs: [ferromagnetism, electrical-resistance, energy-bands]
+    aliases: [giant-magnetoresistance]
+    sources: [cochran-applications-maxwells-equations]
+
+lessons:
+  - id: pushed-away-pulled-in
+    title: "Pushed away, pulled in"
+    short: "Pushed away, pulled in"
+    goal: How a magnet can make a drop of water float.
+    teaches: [diamagnetism, paramagnetism]
+  - id: why-iron-is-different
+    title: Why iron is different
+    short: Why iron is different
+    goal: What makes countless spins point the same way.
+    teaches: [exchange-interaction, ferromagnetism, antiferromagnetism]
+  - id: regions-and-ripples
+    title: Regions and ripples
+    short: Regions and ripples
+    goal: "Why most iron isn't a magnet, and what waves can run through one."
+    teaches: [magnetic-domains, magnetic-hysteresis, spin-waves]
+  - id: reading-with-spin
+    title: Reading with spin
+    short: Reading with spin
+    goal: How a thin stack of metal finds a bit on a disk.
+    teaches: [spintronics]
+
+checkpoint:
+  id: magnetic-materials-checkpoint
+  title: A hamster among the authors
+  short: Checkpoint
+  goal: Use spins and fields to explain a floating top that felt the Earth turn.

@@ -1,0 +1,81 @@
+format: unit/1
+id: computational-physics
+title: Physics on a computer
+question: How do you calculate what nobody can solve?
+summary: "Small steps, lucky dips and grids of numbers let a computer do physics. Knowing its errors is half the work."
+
+animal:
+  model: edmontosaurus
+  name: Edmontosaurus
+  story: >-
+    In 2009 scientists built a computer model of a sub-adult Edmontosaurus to test gaits.
+    Hopping came out fastest at 17 m/s, ahead of galloping and running, though its force would
+    have wrecked the skeleton.
+  source: thedinosaurs-running-speeds
+  where: Section A Duckbill That Could Run
+  link: https://thedinosaurs.org/dino-life/how-fast-could-dinosaurs-run
+
+concepts:
+  - id: time-stepping
+    title: Step by step through time
+    summary: A computer moves a system forward in many small steps. Some methods keep the energy nearly right for millions of them.
+    level: advanced
+    needs: [newtons-second-law, harmonic-oscillator, hamiltonian-mechanics, mathematics/numerical-differential-equations]
+    aliases: [leapfrog-method, verlet-integration]
+    sources: [chong-computational-physics]
+  - id: numerical-error
+    title: Errors a computer makes
+    summary: Steps that are too big and numbers that are cut short both spoil a result. A good calculation shows how large the error is.
+    level: advanced
+    needs: [time-stepping, measurement-uncertainty, mathematics/floating-point-numbers]
+    aliases: [convergence-test]
+    sources: [chong-computational-physics]
+  - id: monte-carlo-simulation
+    title: Let chance do the sum
+    summary: Random steps visit the likely states of a system most often. Averages over them then give its energy or its magnetism.
+    level: advanced
+    needs: [boltzmann-distribution, ising-model, mathematics/monte-carlo-method]
+    aliases: [metropolis-algorithm]
+    sources: [chong-computational-physics, styer-statistical-mechanics]
+  - id: finite-difference-simulation
+    title: Fields on a grid
+    summary: "A field is stored as numbers on a grid, and each point learns from its neighbours. Waves and heat are computed this way."
+    level: advanced
+    needs: [numerical-error, wave-equation, mathematics/partial-differential-equation]
+    related: [mathematics/finite-element-method]
+    sources: [chong-computational-physics]
+  - id: machine-learning-in-physics
+    title: Machines that find patterns
+    summary: Trained networks sort events and speed up simulations. Finding out what they have really learned is still hard.
+    level: expert
+    needs: [monte-carlo-simulation, statistical-significance, ai-and-machine-learning/neural-networks]
+    related: [chemistry/machine-learned-potential]
+    sources: [pdg-review-particle-physics]
+
+lessons:
+  - id: one-small-step-at-a-time
+    title: One small step at a time
+    short: One small step at a time
+    goal: "How a planet stays on its orbit in a computer, and why it sometimes doesn't."
+    teaches: [time-stepping, numerical-error]
+  - id: let-chance-do-the-sum
+    title: Let chance do the sum
+    short: Let chance do the sum
+    goal: How random moves find the state of a magnet.
+    teaches: [monte-carlo-simulation]
+  - id: a-wave-on-a-grid
+    title: A wave on a grid
+    short: A wave on a grid
+    goal: "How a table of numbers becomes a wave, and when it blows up."
+    teaches: [finite-difference-simulation]
+  - id: machines-that-find-patterns
+    title: Machines that find patterns
+    short: Machines that find patterns
+    goal: "What a trained network can do for physics, and what it can't show."
+    teaches: [machine-learning-in-physics]
+
+checkpoint:
+  id: computational-physics-checkpoint
+  title: "Hop or run?"
+  short: Checkpoint
+  goal: "Use steps, chance and grids to simulate something and to say how far you trust the result."

@@ -1,0 +1,95 @@
+format: unit/1
+id: water-on-the-move
+title: Water on the move
+question: How does water reach the top of the tallest tree without a pump?
+summary: Downhill for water, from wet soil through pipes under tension to the pores of the leaves.
+
+animal:
+  model: froghopper
+  name: Froghopper
+  story: >-
+    Froghoppers drink xylem sap, which sits under negative pressure inside plant pipes. Measurements show Philaenus spumarius pumps sap using negative pressures exceeding 1 megapascal.
+  source: ubc-froghopper-suction
+  where: Summary abstract of Bergman, Green and Matthews (2021)
+  link: https://zoology.ubc.ca/article/froghoppers-power-suction
+
+concepts:
+  - id: water-potential
+    title: Water potential
+    summary: Water moves from where its potential is high to where it is low. Dissolved substances and pulling lower it, pressing raises it.
+    level: core
+    needs: [turgor]
+    related: [biophysics/osmotic-pressure]
+    sources: [bellairs-plant-anatomy-physiology, briggs-inanimate-life]
+
+  - id: way-into-the-root
+    title: The way into the root
+    summary: Water slips between cells or passes through them, until a waterproof band around the inner ring forces it through a living membrane.
+    level: core
+    needs: [root-anatomy, water-potential]
+    aliases: [casparian-strip]
+    sources: [kimball-biology, bellairs-plant-anatomy-physiology]
+
+  - id: cohesion-tension
+    title: Pulled from the top
+    summary: Evaporation from leaves pulls water upward in xylem. Threads hold because water molecules stick to each other and walls.
+    level: core
+    needs: [xylem, water-potential]
+    related: [chemistry/hydrogen-bond]
+    aliases: [ascent-of-sap]
+    sources: [kimball-biology, briggs-inanimate-life]
+
+  - id: root-pressure
+    title: Drops at dawn
+    summary: At night, many roots pump minerals into xylem, drawing water in and sometimes pushing morning drops from leaf edges.
+    level: core
+    needs: [way-into-the-root]
+    aliases: [guttation]
+    sources: [kimball-biology]
+
+  - id: embolism
+    title: Air in the pipes
+    summary: Strong tension or freeze-thaw cycles can introduce air bubbles blocking pipes; tiny pits help stop bubbles spreading.
+    level: core
+    needs: [cohesion-tension]
+    aliases: [cavitation]
+    sources: [kimball-biology]
+
+  - id: transpiration
+    title: Transpiration
+    summary: "Most water a plant absorbs exits as vapour through stomata, speeding up in warm dry air as gas-exchange's cost."
+    level: core
+    needs: [stomata, water-potential]
+    sources: [kimball-biology, briggs-inanimate-life]
+
+  - id: how-stomata-open
+    title: How a pore opens
+    summary: Guard cells take in potassium and other ions. Water follows, the cells swell, and their uneven walls make them bend apart.
+    level: core
+    needs: [stomata, turgor]
+    sources: [kimball-biology, bellairs-plant-anatomy-physiology]
+
+lessons:
+  - id: downhill-for-water
+    title: Downhill for water
+    short: Downhill for water
+    goal: Predict which way water flows, from the soil to the middle of a root.
+    teaches: [water-potential, way-into-the-root]
+
+  - id: pulled-from-the-top
+    title: Pulled from the top
+    short: Pulled from the top
+    goal: Find out how leaves pull water up a tall tree, and what happens when a thread breaks.
+    teaches: [cohesion-tension, root-pressure, embolism]
+
+  - id: opening-the-pores
+    title: Opening the pores
+    short: Opening the pores
+    goal: See what a pore costs, and what makes it open.
+    teaches: [transpiration, how-stomata-open]
+
+checkpoint:
+  id: water-on-the-move-checkpoint
+  title: A hot day for a birch
+  short: Checkpoint
+  goal: Follow the water through a tree from dawn to midnight.

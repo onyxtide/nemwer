@@ -1,0 +1,83 @@
+format: unit/1
+id: molecules
+title: Molecules
+question: Why do two atoms stay together?
+summary: Quick electrons hold slow nuclei together. The molecules they form vibrate and turn in steps, and even strangers that never bond pull on each other.
+
+animal:
+  model: trilobite
+  name: Trilobite
+  story: >-
+    In 2000, physicists predicted giant molecules, held together by one electron that travels
+    far from its nucleus. In some, the electron's cloud looks like a fossil trilobite, so they
+    are called trilobite molecules.
+  source: dunning-ultralong-range-rydberg-molecules
+  where: Page 1, Introduction (prediction); page 3, below Figure 2 (name)
+  link: https://doi.org/10.1088/1361-6455/ad7459
+
+concepts:
+  - id: born-oppenheimer-approximation
+    title: Slow nuclei, quick electrons
+    summary: Nuclei are thousands of times heavier than electrons. So work out the electrons first, as if the nuclei stood still.
+    level: advanced
+    needs: [stationary-state, physics/potential-energy-curve]
+    related: [adiabatic-theorem]
+    sources: [benedict-physics-atoms-molecules-photons, fitzpatrick-introductory-quantum-mechanics]
+  - id: hydrogen-molecule-ion
+    title: The simplest bond
+    summary: One electron shared by two protons has less energy than it would have with one alone. This is the simplest chemical bond.
+    level: advanced
+    needs: [born-oppenheimer-approximation, variational-method, hydrogen-atom, double-well]
+    aliases: [covalent-bond-origin]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+  - id: molecular-spectra
+    title: Molecules that dance
+    summary: Molecules vibrate and turn in steps. The infrared light and microwaves they swallow tell how stiff and how long their bonds are.
+    level: advanced
+    needs: [born-oppenheimer-approximation, quantum-harmonic-oscillator, orbital-angular-momentum, selection-rules]
+    aliases: [rotational-spectrum, vibrational-spectrum]
+    sources: [benedict-physics-atoms-molecules-photons, rioux-quantum-tutorials]
+  - id: van-der-waals-force
+    title: The pull between strangers
+    summary: Even neutral atoms attract each other. Their charges are never quite still, and those of one atom respond to those of the other.
+    level: advanced
+    needs: [perturbation-theory, zero-point-energy, physics/electric-dipole]
+    related: [vacuum-fluctuations]
+    aliases: [dispersion-force, london-force]
+    sources: [kleshchonok-tailoring-dispersion-interactions, likharev-quantum-mechanics]
+  - id: rydberg-atoms
+    title: Giant atoms
+    summary: An electron lifted to a very high level makes an atom a thousand times wider. It then feels electric fields and other atoms from afar.
+    level: advanced
+    needs: [hydrogen-atom, stark-effect, van-der-waals-force]
+    related: [quantum-computing/neutral-atom-qubits]
+    aliases: [rydberg-state]
+    sources: [shaffer-ultracold-rydberg-molecules]
+
+lessons:
+  - id: slow-nuclei-quick-electrons
+    title: Slow nuclei, quick electrons
+    short: Slow nuclei, quick electrons
+    goal: How a single electron can hold two protons together that push each other away.
+    teaches: [born-oppenheimer-approximation, hydrogen-molecule-ion]
+  - id: molecules-that-dance
+    title: Molecules that dance
+    short: Molecules that dance
+    goal: How to measure the length of a bond with nothing but light.
+    teaches: [molecular-spectra]
+  - id: the-pull-between-strangers
+    title: The pull between strangers
+    short: A pull between strangers
+    goal: Why even the most unfriendly atoms stick together a little.
+    teaches: [van-der-waals-force]
+  - id: giant-atoms
+    title: Giant atoms
+    short: Giant atoms
+    goal: What happens to an atom that is blown up almost to the point of breaking.
+    teaches: [rydberg-atoms]
+
+checkpoint:
+  id: molecules-checkpoint
+  title: Bond, dance, attract
+  short: Checkpoint
+  goal: Explain how atoms hold together, how molecules move, and what their light reveals.

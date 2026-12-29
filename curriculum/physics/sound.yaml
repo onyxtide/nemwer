@@ -1,0 +1,80 @@
+format: unit/1
+id: sound
+title: Sound
+question: Why does a flute not sound like a violin?
+summary: "What sound is, how loud it is, what gives each instrument its voice, and what an echo can tell."
+
+animal:
+  model: oilbird
+  name: Oilbird
+  story: >-
+    Oilbirds roost in dark caves by day and fly out at night for fruit. One of the few birds to
+    echolocate, they emit audible clicks around 2 kHz to find their way in the dark.
+  source: wikipedia-oilbird
+  where: "Lead, paragraph 1"
+  link: https://en.wikipedia.org/wiki/Oilbird
+
+concepts:
+  - id: sound
+    title: Sound waves
+    summary: "Sound is a wave of pressure. It needs something to travel through, and in air it covers about 340 metres each second."
+    level: foundations
+    needs: [wave, pressure]
+    aliases: [speed-of-sound]
+    sources: [weideman-physics-9d, weideman-physics-9b]
+  - id: sound-level
+    title: Loudness and decibels
+    summary: The decibel scale squeezes a huge range into small numbers. Ten decibels more means ten times the intensity.
+    level: foundations
+    needs: [sound, power, mathematics/logarithmic-scales]
+    aliases: [decibel, loudness]
+    sources: [weideman-physics-9d, weideman-physics-9b]
+  - id: timbre
+    title: Timbre
+    summary: A note is a mix of many frequencies. The mix gives each instrument a voice of its own.
+    level: foundations
+    needs: [sound, frequency, standing-wave]
+    related: [mathematics/fourier-series]
+    aliases: [overtones, harmonics]
+    sources: [weideman-physics-9d, weideman-physics-9b]
+  - id: echo
+    title: Echoes
+    summary: Sound bounces off walls. The time until it returns tells how far away the wall is.
+    level: foundations
+    needs: [sound, speed]
+    aliases: [echolocation, sonar]
+    sources: [weideman-physics-9d, weideman-physics-9b]
+  - id: doppler-effect
+    title: The Doppler effect
+    summary: "Waves from something that comes towards you arrive more often, so a siren sounds higher. When it leaves, it sounds lower."
+    level: foundations
+    needs: [sound, frequency, velocity]
+    sources: [weideman-physics-9d, weideman-physics-9b]
+
+lessons:
+  - id: from-a-drum-to-your-ear
+    title: From a drum to your ear
+    short: From a drum to your ear
+    goal: "How a drum moves air that moves your ear, and why empty space is silent."
+    teaches: [sound]
+  - id: how-loud-is-loud
+    title: How loud is loud?
+    short: How loud is loud?
+    goal: Why sounds that you can hear differ a million million times in intensity.
+    teaches: [sound-level]
+  - id: the-voice-of-a-note
+    title: The voice of a note
+    short: The voice of a note
+    goal: Why you can tell a flute from a violin with your eyes closed.
+    teaches: [timbre]
+  - id: what-an-echo-tells
+    title: What an echo tells you
+    short: What an echo tells you
+    goal: "How ships and doctors see with sound, and why a passing siren changes its tune."
+    teaches: [echo, doppler-effect]
+
+checkpoint:
+  id: sound-checkpoint
+  title: In the cave of the oilbirds
+  short: Checkpoint
+  goal: "Use sound, echoes and frequencies to fly through a cave without light."

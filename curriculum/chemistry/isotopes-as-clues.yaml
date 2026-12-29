@@ -1,0 +1,93 @@
+format: unit/1
+id: isotopes-as-clues
+title: Atoms with a past
+question: How can an atom tell where it has been?
+summary: >-
+  Isotopes are almost alike, but not quite. The small differences keep a record of places, times and
+  paths.
+
+animal:
+  model: california-condor
+  name: California condor
+  story: "Lead poisoning is the main killer of wild California condors. Isotopes in their blood trace 80% of poisoning events to one source: lead ammunition left in the shot animals they eat."
+  source: nps-condor-alacia-welch
+  where: "Section 'On saving the California condor...': 'their main cause of mortality is lead poisoning, and that's from eating things that have been shot with lead ammunition... blood samples to researchers at UC Santa Cruz, and they've found 80% of the lead poisoning events in condors can be attributed to the isotopes that you see in lead ammunition.'"
+
+concepts:
+  - id: isotope-ratio
+    title: Isotope ratios
+    summary: >-
+      How much of a rare isotope there is for each common one. The differences are often a few parts
+      in a thousand.
+    level: core
+    needs: [isotope, mathematics/ratios, calibration]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: isotope-fractionation
+    title: Light ones go first
+    summary: "Heavier isotopes usually react or evaporate slightly more slowly, shifting isotope ratios along the way."
+    level: core
+    needs: [isotope-ratio, reaction-rate, phase-change]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: isotopic-fingerprint
+    title: Isotopic fingerprints
+    summary: "Different sources carry distinct isotope ratios, from fractionation or radioactive decay (as in lead ores). Tracing them reveals origins."
+    level: core
+    needs: [isotope-fractionation]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: radiocarbon-dating
+    title: Radiocarbon dating
+    summary: "Carbon-14 decays in dead tissue, dating finds back roughly 50,000 years. Calibration corrects for changing atmospheric levels and marine reservoirs."
+    level: core
+    needs: [isotope-ratio, physics/half-life]
+    related: [physics/radiometric-dating]
+    aliases: [carbon-14]
+    sources: [young-introductory-chemistry-online]
+
+  - id: isotopic-tracer
+    title: Marked atoms
+    summary: >-
+      An atom that can be told apart by its mass or its radiation. Follow it through a reaction, and
+      you see where it ends up.
+    level: core
+    needs: [isotope, chemical-equation]
+    aliases: [isotopic-labelling]
+    sources: [openstax-chemistry-older]
+
+lessons:
+  - id: the-weight-of-rain
+    title: The weight of rain
+    short: The weight of rain
+    goal: >-
+      Why rain gets lighter as the clouds move inland.
+    teaches: [isotope-ratio, isotope-fractionation]
+
+  - id: where-did-it-come-from
+    title: Where did it come from?
+    short: Where did it come from?
+    goal: >-
+      How a trace of metal or a drop of honey gives away its home.
+    teaches: [isotopic-fingerprint]
+
+  - id: a-clock-in-charcoal
+    title: A clock in charcoal
+    short: A clock in charcoal
+    goal: >-
+      How the remains of a fire tell when it burned.
+    teaches: [radiocarbon-dating]
+
+  - id: marked-atoms
+    title: Marked atoms
+    short: Marked atoms
+    goal: >-
+      How to find out where the oxygen we breathe comes from.
+    teaches: [isotopic-tracer]
+
+checkpoint:
+  id: isotopes-as-clues-checkpoint
+  title: The witness
+  short: Checkpoint
+  goal: >-
+    Use isotopes to settle where, when and how something happened.

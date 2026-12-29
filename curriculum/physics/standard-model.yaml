@@ -1,0 +1,105 @@
+format: unit/1
+id: standard-model
+title: The standard model
+question: "What is the world made of, as far as we know?"
+summary: "Seventeen kinds of particle, three forces and a mirror that lies. The best tested theory of matter, with its strange corners."
+
+animal:
+  model: walrus
+  name: Walrus
+  story: >-
+    Walruses feeding in Greenland blew mud away and dug with flippers. Video showed that when
+    they used flippers, 89% of the time it was the right one—if confirmed, echoing handedness
+    and symmetry breaking.
+  source: guardian-walrus-right-flipper
+  where: "Paragraphs on 89% right-flipper use and skeletal measurements"
+  link: https://www.theguardian.com/uk/2003/oct/23/arctic
+
+concepts:
+  - id: standard-model
+    title: The table of particles
+    summary: "Twelve matter particles, the carriers of three forces and the Higgs boson describe almost every result of particle experiments so far."
+    level: advanced
+    needs: [elementary-particle, quarks, fundamental-forces, neutrino, quantum-mechanics/bosons-and-fermions]
+    sources: [pdg-review-particle-physics, chong-quantum-mechanics-iii]
+  - id: hadrons
+    title: Particles made of quarks
+    summary: "Quarks combine into mesons, baryons and antibaryons, plus rarer exotic tetraquarks and pentaquarks. Protons and neutrons are ordinary baryons."
+    level: advanced
+    needs: [standard-model, quarks, antimatter]
+    aliases: [baryon, meson]
+    sources: [pdg-review-particle-physics, chong-quantum-mechanics-iii]
+  - id: quark-confinement
+    title: Why no quark is ever alone
+    summary: "Pulling quarks apart snaps the colour field into new quark–antiquark pairs. At extreme heat and density, quarks melt into quark–gluon plasma."
+    level: advanced
+    needs: [hadrons, fundamental-forces]
+    aliases: [gluon, colour-charge, asymptotic-freedom, quantum-chromodynamics]
+    sources: [pdg-review-particle-physics, chong-quantum-mechanics-iii]
+  - id: weak-interaction
+    title: The force that changes kinds
+    summary: The weak force lets particles decay and changes quark flavour via charged W bosons; the neutral Z boson leaves flavour unchanged.
+    level: advanced
+    needs: [standard-model, beta-decay]
+    aliases: [w-and-z-bosons]
+    sources: [pdg-review-particle-physics, chong-quantum-mechanics-iii]
+  - id: parity-violation
+    title: Nature knows left from right
+    summary: The weak force would act differently in a mirror world. The decay of cobalt showed this in 1957.
+    level: advanced
+    needs: [weak-interaction, quantum-mechanics/spin]
+    aliases: [parity]
+    sources: [pdg-review-particle-physics, chong-quantum-mechanics-iii]
+  - id: higgs-mechanism
+    title: A field that gives mass
+    summary: A field that is not zero even in empty space gives mass to many elementary particles. Its ripple is the Higgs boson.
+    level: advanced
+    needs: [spontaneous-symmetry-breaking, gauge-freedom, weak-interaction]
+    aliases: [higgs-boson, higgs-field]
+    sources: [pdg-review-particle-physics, chong-quantum-mechanics-iii]
+  - id: quark-mixing
+    title: Quarks that mix
+    summary: The quarks that the weak force links are blends of those with a fixed mass. A matrix gives the recipe.
+    level: advanced
+    needs: [weak-interaction, hadrons, mathematics/unitary-matrix]
+    aliases: [ckm-matrix]
+    sources: [pdg-review-particle-physics, chong-quantum-mechanics-iii]
+  - id: cp-violation
+    title: Matter and antimatter differ
+    summary: A few decays treat matter and antimatter differently. The known difference is too small to explain why so much matter is left over.
+    level: advanced
+    needs: [quark-mixing, parity-violation, antimatter]
+    sources: [pdg-review-particle-physics, chong-quantum-mechanics-iii]
+
+lessons:
+  - id: the-table-of-particles
+    title: The table of particles
+    short: The table of particles
+    goal: How a short list of particles builds everything you can touch.
+    teaches: [standard-model, hadrons]
+  - id: never-alone
+    title: Never alone
+    short: Never alone
+    goal: What happens when you try to pull a quark out of a proton.
+    teaches: [quark-confinement]
+  - id: a-world-behind-the-mirror
+    title: A world behind the mirror
+    short: A world behind the mirror
+    goal: How an experiment showed that nature can tell left from right.
+    teaches: [weak-interaction, parity-violation]
+  - id: where-mass-comes-from
+    title: Where mass comes from
+    short: Where mass comes from
+    goal: "What the Higgs field does, and why most of your own mass has another origin."
+    teaches: [higgs-mechanism]
+  - id: a-small-difference
+    title: A small difference
+    short: A small difference
+    goal: How matter and antimatter turned out to be not quite mirror images.
+    teaches: [quark-mixing, cp-violation]
+
+checkpoint:
+  id: standard-model-checkpoint
+  title: "Left hand, right hand"
+  short: Checkpoint
+  goal: "Use the table, the forces and the mirror to sort what can happen and what can't."

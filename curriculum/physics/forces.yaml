@@ -1,0 +1,86 @@
+format: unit/1
+id: forces
+title: Forces
+question: Does a moving thing need a push to keep moving?
+summary: "Newton's three laws, told with ice, trolleys and ropes. They explain why things start, stop, turn or stay where they are."
+
+animal:
+  model: draught-horse
+  name: Draught horse
+  story: >-
+    In his Principia, Newton illustrated the third law with a horse pulling a stone on a rope.
+    The horse is pulled back just as hard as it pulls the stone forward.
+  source: newton-principia-motte
+  where: "Axioms, or Laws of Motion, Law III (Motte 1846 edition)"
+  link: https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Axioms,_or_Laws_of_Motion
+
+concepts:
+  - id: force
+    title: Force
+    summary: A force is a push or pull with size and direction. Forces on one object add up to a single net force.
+    level: foundations
+    related: [mathematics/vectors]
+    aliases: [net-force]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: newtons-first-law
+    title: "Newton's first law"
+    summary: "In an inertial (non-accelerating) frame, an object keeps constant velocity until a net force acts on it."
+    level: foundations
+    needs: [force, velocity]
+    aliases: [inertia]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: friction
+    title: Friction
+    summary: Surfaces that touch resist sliding over each other. This is one reason why things around us stop without a push.
+    level: foundations
+    needs: [force, newtons-first-law]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: mass
+    title: Mass
+    summary: Mass measures how hard it is to change the velocity of a thing. It is the same on the Moon as on Earth.
+    level: foundations
+    needs: [force, acceleration]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: newtons-second-law
+    title: "Newton's second law"
+    summary: "In an inertial frame at fixed mass, net force equals mass times acceleration; for closed systems, it equals momentum's rate of change."
+    level: foundations
+    needs: [force, mass, acceleration]
+    related: [mathematics/proportionality]
+    aliases: [f-equals-ma]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: newtons-third-law
+    title: "Newton's third law"
+    summary: "Whenever one body pushes another, the other pushes back equally and oppositely on the first. These forces never cancel on the same body."
+    level: foundations
+    needs: [force]
+    aliases: [action-and-reaction]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+
+lessons:
+  - id: push-and-pull
+    title: Push and pull
+    short: Push and pull
+    goal: "How several pushes and pulls add up to one, or cancel out."
+    teaches: [force]
+  - id: why-things-stop
+    title: Why things stop
+    short: Why things stop
+    goal: What happens to a sliding stone when nothing slows it down.
+    teaches: [newtons-first-law, friction]
+  - id: hard-to-move
+    title: "Hard to move, hard to stop"
+    short: "Hard to move, hard to stop"
+    goal: Why the same push sends a ball flying and hardly moves a car.
+    teaches: [mass, newtons-second-law]
+  - id: it-pushes-back
+    title: It pushes back
+    short: It pushes back
+    goal: "Why a wall pushes you as hard as you push it, and how a rocket gets off the ground."
+    teaches: [newtons-third-law]
+
+checkpoint:
+  id: forces-checkpoint
+  title: The horse and the stone
+  short: Checkpoint
+  goal: "If the stone pulls the horse back as hard as the horse pulls the stone, why does anything move?"

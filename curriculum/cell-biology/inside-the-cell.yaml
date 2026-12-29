@@ -1,0 +1,116 @@
+format: unit/1
+id: inside-the-cell
+title: Inside the cell
+question: How can something too small to see run a kitchen, a post office and a power station?
+summary: >-
+  A tour of the parts of a cell: the nucleus, the workshops, the power stations, the recycling bins
+  and the beams. How genes are copied and read is told in genetics.
+
+animal:
+  model: blue-dragon
+  name: Blue dragon
+  story: >-
+    This sea slug eats bluebottles, relatives of jellyfish, and keeps their stings. Each sting is an
+    organelle, a tiny part of a cell. The slug stores them in special cells of its own, probably to
+    defend itself.
+  source: yamamoto-glaucus-hunting
+  where: First two paragraphs, and the last one
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC11912302/
+
+concepts:
+  - id: organelle
+    title: Organelles
+    summary: >-
+      A part of a cell with a job of its own, like an organ in a body. Many have a thin skin around
+      them.
+    level: foundations
+    needs: [two-kinds-of-cell]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: nucleus
+    title: The nucleus
+    summary: >-
+      The room that holds most of a cell's DNA. Working copies of its instructions leave through
+      pores, while the original stays inside.
+    level: foundations
+    needs: [organelle]
+    related: [genetics/chromosome]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: ribosome
+    title: Ribosomes
+    summary: >-
+      A tiny machine that builds proteins, the working parts of a cell, from copied instructions.
+      All living things have them, bacteria included.
+    level: foundations
+    needs: [nucleus]
+    related: [genetics/translation]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: endomembrane-system
+    title: From the ER to the Golgi
+    summary: >-
+      Most proteins for export are made on the ER, finished and sorted in the Golgi, and sent on in
+      small bubbles of membrane.
+    level: foundations
+    needs: [organelle, ribosome]
+    aliases: [endoplasmic-reticulum]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: lysosome
+    title: Lysosomes and vacuoles
+    summary: >-
+      Animal cells digest waste in small bags, the lysosomes. Most grown plant cells use one large
+      vacuole, which also stores water and keeps them firm.
+    level: foundations
+    needs: [organelle]
+    aliases: [vacuole]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: mitochondrion
+    title: Mitochondria
+    summary: >-
+      The power station of most cells with a nucleus. With oxygen, it finishes taking food apart and
+      supplies most of their usable energy.
+    level: foundations
+    needs: [organelle]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: chloroplast
+    title: Chloroplasts
+    summary: >-
+      The part of plant and algal cells where the energy of sunlight turns water and carbon dioxide
+      into sugar, and sets oxygen free.
+    level: foundations
+    needs: [organelle]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+  - id: cytoskeleton
+    title: The skeleton of the cell
+    summary: >-
+      A network of protein threads that helps to give a cell its shape, works as rails for
+      transport, and lets some cells crawl or pull.
+    level: foundations
+    needs: [cell]
+    sources: [bergtrom-cell-molecular-biology, kimball-biology]
+
+lessons:
+  - id: a-cell-has-rooms
+    title: A cell has rooms
+    short: A cell has rooms
+    goal: Why larger cells are divided into rooms, and what the nucleus keeps in its own.
+    teaches: [organelle, nucleus]
+  - id: from-recipe-to-parcel
+    title: From recipe to parcel
+    short: From recipe to parcel
+    goal: How a protein is built, finished, packed and sent out of the cell.
+    teaches: [ribosome, endomembrane-system]
+  - id: power-from-food-and-light
+    title: Power from food and light
+    short: Power from food and light
+    goal: Where a cell gets its energy from, and why a leaf cell has two kinds of power station.
+    teaches: [mitochondrion, chloroplast]
+  - id: bins-and-beams
+    title: Bins and beams
+    short: Bins and beams
+    goal: How a cell clears away what is worn out, and what holds it in shape.
+    teaches: [lysosome, cytoskeleton]
+
+checkpoint:
+  id: inside-the-cell-checkpoint
+  title: What has gone wrong in this cell?
+  short: Checkpoint
+  goal: Tell from its symptoms which part of a cell has stopped working.

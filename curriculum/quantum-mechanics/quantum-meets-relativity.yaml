@@ -1,0 +1,90 @@
+format: unit/1
+id: quantum-meets-relativity
+title: Quantum meets relativity
+question: Why must there be antimatter?
+summary: "Put quantum theory and relativity together, and more comes out than went in: spin, antimatter and a clear answer to what a particle is."
+
+animal:
+  model: american-crow
+  name: Crow
+  story: >-
+    Crows can remember a person's face for years. To see which parts of their brains react to a
+    face, scientists used a brain scan called positron emission tomography. What is a positron?
+    This unit will tell you.
+  source: marzluff-crow-brain-imaging-faces
+  where: First sentence of the abstract, and the last paragraph of the introduction
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3465369/
+
+concepts:
+  - id: klein-gordon-equation
+    title: A first try
+    summary: Put Einstein's relation between energy and momentum into wave form. The result fits particles without spin, but it allows negative energies.
+    level: advanced
+    needs: [schrodinger-equation, physics/energy-momentum-relation]
+    related: [physics/wave-equation]
+    sources: [date-lectures-quantum-field-theory, likharev-quantum-mechanics, bekaert-unitary-representations-poincare-group]
+  - id: dirac-equation
+    title: Four numbers for an electron
+    summary: An equation for the electron that respects relativity needs four numbers at every place instead of one. Spin then appears by itself.
+    level: expert
+    needs: [klein-gordon-equation, pauli-matrices]
+    related: [fine-structure, mathematics/partial-differential-equation]
+    aliases: [dirac-spinor]
+    sources: [chong-quantum-mechanics-iii, likharev-quantum-mechanics]
+  - id: antiparticles
+    title: The mirror of matter
+    summary: Dirac's equation also has solutions with negative energy. They led to a partner of the electron with the opposite charge, the positron.
+    level: expert
+    needs: [dirac-equation, exclusion-principle]
+    related: [physics/antimatter]
+    aliases: [positron]
+    sources: [chong-quantum-mechanics-iii, raven-atomic-physics-everyone, likharev-quantum-mechanics]
+  - id: electron-g-factor
+    title: How strong is the electron's magnet?
+    summary: Dirac's equation makes the electron twice as magnetic as its spin alone suggests. The tiny rest is among the best tested numbers in science.
+    level: expert
+    needs: [dirac-equation, spin-precession]
+    related: [physics/muon-magnetic-moment, quantum-electrodynamics]
+    aliases: [anomalous-magnetic-moment]
+    sources: [aoyama-anomalous-magnetic-moment-electron, chong-quantum-mechanics-iii]
+  - id: wigner-classification
+    title: What is a particle?
+    summary: Moving, turning and speeding up only mix a particle's own states. Its mass and its spin say in which way they mix.
+    level: expert
+    needs: [symmetry-and-conservation, spinor-rotation, physics/lorentz-transformation, mathematics/group-representation]
+    related: [quantum-field]
+    aliases: [poincare-group]
+    sources: [bekaert-unitary-representations-poincare-group]
+
+lessons:
+  - id: a-first-try
+    title: A first try
+    short: A first try
+    goal: What goes wrong when you put relativity straight into Schrödinger's recipe.
+    teaches: [klein-gordon-equation]
+  - id: four-numbers-for-an-electron
+    title: Four numbers for an electron
+    short: Four numbers per electron
+    goal: How Dirac found an equation from which spin falls out as a gift.
+    teaches: [dirac-equation]
+  - id: the-mirror-of-matter
+    title: The mirror of matter
+    short: The mirror of matter
+    goal: How a sign that looked like a mistake became a new kind of matter.
+    teaches: [antiparticles]
+  - id: how-strong-is-the-electrons-magnet
+    title: How strong is the electron's magnet?
+    short: The electron's magnet
+    goal: How a number just above two became the sharpest test of a theory.
+    teaches: [electron-g-factor]
+  - id: what-is-a-particle
+    title: What is a particle?
+    short: What is a particle?
+    goal: How symmetry alone can say which particles are possible.
+    teaches: [wigner-classification]
+
+checkpoint:
+  id: quantum-meets-relativity-checkpoint
+  title: More than you put in
+  short: Checkpoint
+  goal: Work out what relativity adds to quantum theory, and which particles it allows.

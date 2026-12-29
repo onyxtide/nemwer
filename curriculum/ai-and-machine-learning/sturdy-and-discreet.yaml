@@ -1,0 +1,110 @@
+format: unit/1
+id: sturdy-and-discreet
+title: Sturdy and discreet
+question: Will it still work tomorrow, and can it keep a secret?
+summary: A world that changes, tricky pictures, spoiled examples, data that stays at home or should be forgotten, and rules that can be proved.
+
+animal:
+  model: great-white-shark
+  name: Great white shark
+  story: >-
+    In one course, a network looks at a photo of a great white shark. Change the pixels a tiny bit,
+    in just the right way, and it calls the shark a dugong.
+  source: lippe-uva-deep-learning-tutorials
+  where: Tutorial 10, on adversarial attacks, results of the first method
+  link: https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial10/Adversarial_Attacks.html
+
+concepts:
+  - id: distribution-shift
+    title: When the world changes
+    summary: A model learns from yesterday's world. If the cameras, the seasons or people's habits change, it often gets worse, and nobody may notice.
+    level: advanced
+    needs: [generalisation, mathematics/joint-distribution]
+    related: [shortcut-learning]
+    aliases: [covariate-shift]
+    sources: [zhang-dive-into-deep-learning]
+  - id: uncertainty-estimation
+    title: Know when you don't know
+    summary: Train several networks, and see whether they agree. Where they differ, a person should look. But they can also agree and all be wrong.
+    level: advanced
+    needs: [probability-calibration, distribution-shift]
+    related: [gaussian-process]
+    aliases: [deep-ensemble]
+    sources: [zhang-dive-into-deep-learning, pair-ai-explorables, lippe-uva-deep-learning-tutorials]
+  - id: adversarial-examples
+    title: A picture with a trick
+    summary: Tiny changes to a picture, chosen on purpose, can fool a good network. Training with such pictures usually helps against similar tricks.
+    level: advanced
+    needs: [backpropagation, softmax]
+    related: [saliency-map]
+    aliases: [adversarial-training]
+    sources: [xu-adversarial-attacks-defenses, lippe-uva-deep-learning-tutorials]
+  - id: poisoned-data
+    title: Spoiled examples
+    summary: Somebody can slip bad examples into training data, so that a model learns a hidden mistake. Check where your data comes from.
+    level: advanced
+    needs: [classification]
+    related: [data-documentation]
+    aliases: [data-poisoning, backdoor]
+    sources: [xu-adversarial-attacks-defenses]
+  - id: federated-learning
+    title: Learn without collecting
+    summary: Each phone or hospital keeps its data and shares only its changes to the model. Even these can give something away.
+    level: advanced
+    needs: [stochastic-gradient-descent, privacy]
+    related: [computer-science/differential-privacy]
+    sources: [pair-ai-explorables, abreha-federated-learning-edge-computing]
+  - id: memorised-data
+    title: What a model can't keep to itself
+    summary: A model can give away some training data, above all unusual people and repeated texts. Removing copies and adding noise can help, at a price.
+    level: advanced
+    needs: [generalisation, privacy, large-language-model]
+    related: [computer-science/differential-privacy]
+    aliases: [membership-inference]
+    sources: [pair-ai-explorables, voloch-ai-impacting-privacy, zhao-survey-large-language-models]
+  - id: machine-unlearning
+    title: Can a model forget?
+    summary: Taking somebody's data out of a trained network is usually hard. Training again without it is surest, but costly. Quicker ways often only come close.
+    level: expert
+    needs: [memorised-data]
+    sources: [said-graph-unlearning]
+  - id: formal-verification
+    title: Proof in place of tests
+    summary: For a small network, a program can prove that no allowed input breaks a rule. For large ones, this is usually still too much work.
+    level: expert
+    needs: [adversarial-examples, activation-function, mathematics/logical-statements]
+    related: [computer-science/sat-solvers]
+    sources: [newcomb-formal-methods-machine-learning]
+
+lessons:
+  - id: when-the-world-changes
+    title: When the world changes
+    short: When the world changes
+    goal: How to notice that a model no longer knows its way around.
+    teaches: [distribution-shift, uncertainty-estimation]
+  - id: a-picture-with-a-trick
+    title: A picture with a trick
+    short: A picture with a trick
+    goal: Why tiny changes or spoiled examples can fool a network, and what makes it sturdier.
+    teaches: [adversarial-examples, poisoned-data]
+  - id: data-stays-at-home
+    title: Data stays at home
+    short: Data stays at home
+    goal: How many devices can train one model without handing over their data.
+    teaches: [federated-learning]
+  - id: keep-a-secret
+    title: Can a model keep a secret?
+    short: Can it keep a secret?
+    goal: What a model gives away, and why forgetting is hard.
+    teaches: [memorised-data, machine-unlearning]
+  - id: proof-in-place-of-tests
+    title: Proof in place of tests
+    short: Proof in place of tests
+    goal: How to prove that a network keeps a rule, and why this gets hard for large ones.
+    teaches: [formal-verification]
+
+checkpoint:
+  id: sturdy-and-discreet-checkpoint
+  title: Ready for tomorrow
+  short: Checkpoint
+  goal: Check whether a model is ready for a world that changes and for data that is private.

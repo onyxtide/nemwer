@@ -1,0 +1,83 @@
+format: unit/1
+id: solving-structures
+title: Finding out a structure
+question: "How do you find the structure of a molecule that nobody has ever seen?"
+summary: >-
+  Weigh it, shine light on it, listen to its nuclei. Put the clues together, and the molecule
+  appears.
+
+animal:
+  model: poison-frog
+  name: Poison frog
+  story: "John Daly first documented epibatidine from Ecuadorian poison frog skins in 1974; nearly 3,000 skins were collected through 1979. With under one milligram of extract left by 1991, its structure was solved in 1992."
+  source: wikipedia-epibatidine
+  where: "Lead and History section. Covers nearly 3,000 frog skins (1974 to 1979), less than 1 mg of extract by 1991, and the 1992 structure."
+
+concepts:
+  - id: mass-spectrum
+    title: Mass spectra
+    summary: "Molecules are charged, often broken up, and sorted by mass-to-charge ratio (m/z). Soft methods mostly keep whole or adduct ions intact."
+    level: core
+    needs: [ion, isotope, covalent-bond]
+    aliases: [mass-spectrometry]
+    sources: [van-bramer-introduction-mass-spectrometry, morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+  - id: degree-of-unsaturation
+    title: Counting rings and double bonds
+    summary: "In neutral organic molecules with standard valences, each pair of missing hydrogens equals one degree: one per ring or double bond, two per triple."
+    level: core
+    needs: [chemical-formula, skeletal-formula, multiple-bond]
+    sources: [morsch-organic-chemistry]
+
+  - id: infrared-spectrum
+    title: Infrared spectra
+    summary: "Vibrational modes changing molecular dipole moment absorb infrared light. Homonuclear diatomics like N2 and symmetric stretches keeping dipole unchanged (like CO2) stay silent."
+    level: core
+    needs: [functional-group, molecular-polarity, physics/electromagnetic-spectrum]
+    aliases: [infrared-spectroscopy]
+    sources: [morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+  - id: chemical-shift
+    title: Chemical shift
+    summary: "In a magnet, spin-active nuclei (hydrogen-1, carbon-13; carbon-12 is silent) give shifts in ppm versus a reference. Chemically equivalent nuclei usually share one signal."
+    level: advanced
+    needs: [functional-group, electronegativity, quantum-mechanics/magnetic-resonance]
+    aliases: [nmr-spectrum]
+    sources: [morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+  - id: spin-spin-coupling
+    title: Signals that split
+    summary: "Nearby non-equivalent spin-active nuclei usually split signals (unless decoupled, fast-relaxing quadrupolar or rapidly exchanging). Magnetically equivalent spin-1/2 neighbours follow the n+1 rule in simple cases."
+    level: advanced
+    needs: [chemical-shift]
+    aliases: [j-coupling]
+    sources: [morsch-organic-chemistry, raja-physical-methods-chemistry-nano-science]
+
+lessons:
+  - id: weighing-the-pieces
+    title: Weighing the pieces
+    short: Weighing the pieces
+    goal: >-
+      How to learn from the fragments what the whole was.
+    teaches: [mass-spectrum, degree-of-unsaturation]
+
+  - id: bonds-that-swallow-light
+    title: Bonds that swallow light
+    short: Bonds that swallow light
+    goal: >-
+      How a few dips in a curve show which groups are there.
+    teaches: [infrared-spectrum]
+
+  - id: listening-to-nuclei
+    title: Listening to nuclei
+    short: Listening to nuclei
+    goal: >-
+      How the nuclei of a molecule tell you who their neighbours are.
+    teaches: [chemical-shift, spin-spin-coupling]
+
+checkpoint:
+  id: solving-structures-checkpoint
+  title: Case closed
+  short: Checkpoint
+  goal: >-
+    Solve the structure of an unknown molecule from its spectra.
