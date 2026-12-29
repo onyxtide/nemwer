@@ -5,7 +5,7 @@ Inheritance, genes and how they are switched on and off, variation and populatio
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 23 | 6 | 0 | 1 | 468 |
+| 23 | 6 | 0 | 3 | 468 |
 
 **Taught in other subjects:** software and data for genomes ([Bioinformatics](bioinformatics.md)); crop breeding ([Agriculture](agriculture.md)); evolution in general ([Biology](biology.md)); the chemistry of DNA ([Biochemistry](biochemistry.md)).
 
@@ -99,6 +99,8 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 | Source | Licence | Notes |
 | --- | --- | --- |
 | [Pioneers of Mendelian Inheritance in Animals (PMIA)](https://omia.org/key_articles/pmia)<br>Frank Nicholas, 2022<br>[`nicholas-pioneers-mendelian-inheritance-animals`](../records/nicholas-pioneers-mendelian-inheritance-animals.yaml) | [None shown](https://omia.org/key_articles/pmia) | Comments on the first papers about inheritance in animals, from 1900 on, with their results in English and links to the originals. |
+| [How long do DNA and mRNA last? Half-lives and stability](https://proteiniq.io/guides/how-long-does-dna-last)<br>ProteinIQ, 2026<br>[`proteiniq-dna-half-life-2026`](../records/proteiniq-dna-half-life-2026.yaml) | [All rights reserved](https://proteiniq.io/guides/how-long-does-dna-last) | Summary guide citing Allentoft et al. (2012): 521-year half-life applies to a 242-bp mitochondrial DNA fragment in 158 moa bones at ~13.1 °C, with nuclear DNA decaying at least twice as fast. |
+| [Researchers Calculate That DNA Has a 521 Year Half-Life](https://scitechdaily.com/researchers-calculate-that-dna-has-a-521-year-half-life/)<br>SciTechDaily, 2012<br>[`scitechdaily-moa-dna-half-life-2012`](../records/scitechdaily-moa-dna-half-life-2012.yaml) | [All rights reserved](https://scitechdaily.com/researchers-calculate-that-dna-has-a-521-year-half-life/) | Science news report (11 October 2012) on the 158 moa leg bones used to estimate a 521-year DNA half-life. |
 
 ## Papers to begin with
 

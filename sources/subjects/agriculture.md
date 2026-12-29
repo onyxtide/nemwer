@@ -5,7 +5,7 @@ Soil and water, crops and plant breeding, seeds, farm animals, pests, food, fore
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 20 | 5 | 0 | 0 | 372 |
+| 21 | 5 | 0 | 0 | 372 |
 
 **Taught in other subjects:** how plants work ([Botany](botany.md)); animals in the wild ([Zoology](zoology.md)); human diet and health ([Medicine](medicine.md)); genetics itself ([Genetics](genetics.md)); how ecosystems work ([Ecology](ecology.md)).
 
@@ -54,6 +54,7 @@ A suggested way to split the subject, so that several agents can work at the sam
 | [Introduction to Soil Science](https://doi.org/10.31274/isudp.2025.201)<br>Amber Anderson and Rivka Fidel, 2nd ed., 2025<br>[`anderson-introduction-soil-science`](../records/anderson-introduction-soil-science.yaml) | [CC BY 4.0](https://iastate.pressbooks.pub/introsoilscience/) | Licence read on the first edition's page, which links to this one. |
 | [Quantitative Problem Solving in Natural Resources](https://iastate.pressbooks.pub/quantitativenaturalresources/)<br>Pete Moore, 2025<br>[`moore-quantitative-problem-solving-natural-resources`](../records/moore-quantitative-problem-solving-natural-resources.yaml) | [CC BY-SA 4.0](https://iastate.pressbooks.pub/quantitativenaturalresources/) |  |
 | [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson))<br>Ruth Lawson<br>[`lawson-anatomy-physiology-animals`](../records/lawson-anatomy-physiology-animals.yaml) | [CC BY-SA 3.0](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | Written for veterinary nurses, organised by body system. The text comes from Wikibooks. Leave out the title, information, glossary and author pages, which say NonCommercial. The Open Textbook Library lists an older edition as CC BY-NC-SA. |
+| [AP-42 Section 14.4: Enteric Fermentation — Greenhouse Gases](https://www.epa.gov/sites/default/files/2020-11/documents/c14s04.pdf)<br>U.S. Environmental Protection Agency, 1998<br>[`epa-enteric-fermentation-ch4`](../records/epa-enteric-fermentation-ch4.yaml) | [Public domain](https://www.epa.gov/web-policies-and-procedures/epa-disclaimers) | U.S. federal government report (public domain); covers microbial enteric methane fermentation in the rumen of ruminants including buffalo (water buffalo). |
 | [Our World in Data](https://ourworldindata.org/)<br>Our World in Data<br>[`our-world-in-data`](../records/our-world-in-data.yaml) | [CC BY 4.0](https://ourworldindata.org/faqs) | Charts and long series on climate, energy, land and living things. Their own work is CC BY 4.0. Data from others keep the terms of their source, which stands under each chart. |
 
 ### Core

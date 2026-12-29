@@ -5,7 +5,7 @@ Food webs, habitats and niches, populations and their models, communities, ecosy
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 47 | 5 | 0 | 2 | 406 |
+| 47 | 5 | 0 | 5 | 406 |
 
 **Taught in other subjects:** evolution and behaviour ([Biology](biology.md)); life in the sea ([Marine biology](marine-biology.md)); plants and their partners ([Botany](botany.md)); land animals one by one ([Zoology](zoology.md)); farming ([Agriculture](agriculture.md)); the climate itself ([Earth science](earth-science.md)); microbes in themselves ([Microbiology and immunology](microbiology-and-immunology.md)).
 
@@ -132,6 +132,9 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 | Source | Licence | Notes |
 | --- | --- | --- |
 | [One burrow at a time: saving the gopher tortoise](https://www.fs.usda.gov/about-agency/features/one-burrow-time-saving-gopher-tortoise)<br>US Forest Service<br>[`usfs-gopher-tortoise-burrow`](../records/usfs-gopher-tortoise-burrow.yaml) | [None shown](https://www.fs.usda.gov/about-agency/features/one-burrow-time-saving-gopher-tortoise) |  |
+| [Pronghorn Warming to Safe Passages](https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/5530/Pronghorn-Warming-to-Safe-Passages.aspx)<br>Wildlife Conservation Society, 2013<br>[`wcs-pronghorn-safe-passages`](../records/wcs-pronghorn-safe-passages.yaml) | [All rights reserved](https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/5530/Pronghorn-Warming-to-Safe-Passages.aspx) | WCS Newsroom release (31 October 2013; © 2020 Wildlife Conservation Society) on the 6,000-year-old, ~150 km Path of the Pronghorn migration and Trapper's Point bottleneck in Wyoming. Does not state the 121 m width. |
+| [Tire-related chemical is largely responsible for adult coho salmon deaths in urban streams](https://www.washington.edu/news/2020/12/03/tire-related-chemical-largely-responsible-for-adult-coho-salmon-deaths-in-urban-streams/)<br>Sarah McQuate, 2020<br>[`uw-news-coho-tire-chemical`](../records/uw-news-coho-tire-chemical.yaml) | [All rights reserved](https://www.washington.edu/news/2020/12/03/tire-related-chemical-largely-responsible-for-adult-coho-salmon-deaths-in-urban-streams/) | UW News release (3 December 2020; © 2026 University of Washington) reporting Tian et al. on 6PPD reacting with ozone to form 6PPD-quinone, killing adult coho salmon after rain before spawning. (US EPA https://www.epa.gov/chemical-research/6ppd-quinone is also HTTP 200 public domain, though it omits 'urban streams' and 'before they could spawn'.) |
+| [Why Do Seabirds Eat Plastic? The Answer Stinks](https://www.ucdavis.edu/news/why-do-seabirds-eat-plastic-answer-stinks)<br>Kat Kerlin, 2016<br>[`ucdavis-seabirds-dms-plastic`](../records/ucdavis-seabirds-dms-plastic.yaml) | [All rights reserved](https://www.ucdavis.edu/news/why-do-seabirds-eat-plastic-answer-stinks) | UC Davis news release (9 Nov 2016). Blue petrels (image caption) and tubenosed seabirds forage using the scent of dimethyl sulfide (DMS) released when algae are eaten by krill. |
 | [IPCC Assessment Reports](https://www.ipcc.ch/reports/)<br>Intergovernmental Panel on Climate Change<br>[`ipcc-assessment-reports`](../records/ipcc-assessment-reports.yaml) | [All rights reserved](https://www.ipcc.ch/copyright/) | The reference for what is established about climate change. State its findings in our own words and link to the report. |
 
 ## Papers to begin with

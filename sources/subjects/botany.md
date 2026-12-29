@@ -5,7 +5,7 @@ How plants are built, grow, reproduce and defend themselves, their diversity and
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 17 | 3 | 0 | 0 | 439 |
+| 17 | 3 | 0 | 1 | 439 |
 
 **Taught in other subjects:** the reactions of photosynthesis ([Biochemistry](biochemistry.md)); crop breeding, farming and soil ([Agriculture](agriculture.md)); fungi and microbes ([Microbiology and immunology](microbiology-and-immunology.md)).
 
@@ -82,6 +82,14 @@ A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't also adap
 | [Botany in Hawaii](https://bio.libretexts.org/Bookshelves/Botany/Botany_in_Hawaii_(Daniela_Dutra_Elliott_and_Paula_Mejia_Velasquez))<br>Daniela Dutra Elliott and Paula Mejia Velasquez<br>[`elliott-botany-hawaii`](../records/elliott-botany-hawaii.yaml) | [CC BY-NC-SA 4.0](https://bio.libretexts.org/Bookshelves/Botany/Botany_in_Hawaii_(Daniela_Dutra_Elliott_and_Paula_Mejia_Velasquez)) |  |
 | [The Science of Plants](https://open.lib.umn.edu/horticulture/)<br>Tom Michaels and others, 2022<br>[`michaels-science-plants`](../records/michaels-science-plants.yaml) | [CC BY-NC 4.0](https://open.lib.umn.edu/horticulture/) |  |
 | [Crop Genetics](https://iastate.pressbooks.pub/cropgenetics/)<br>edited by Walter Suza and Kendall Lamkey, 2023<br>[`suza-crop-genetics`](../records/suza-crop-genetics.yaml) | [CC BY-NC 4.0](https://iastate.pressbooks.pub/cropgenetics/) | First of a connected graduate series from Iowa State University, with Crop Improvement, Quantitative Genetics for Plant Breeding, and Molecular Plant Breeding. Check the licence on each. |
+
+## Link only
+
+State the facts in our own words and cite them. Reuse no text or pictures.
+
+| Source | Licence | Notes |
+| --- | --- | --- |
+| [All's fir in love and war](https://www.botany.one/alls-fir-in-love-and-war/)<br>Nigel Chaffey, 2016<br>[`botany-one-firebug-paper-factor`](../records/botany-one-firebug-paper-factor.yaml) | [All rights reserved](https://www.botany.one/alls-fir-in-love-and-war/) | Botany One Plant Cuttings article (12 January 2016; © The Annals of Botany Company) recounting Sláma & Williams (1965) on firebugs from the Czechoslovak Academy of Sciences failing to mature at Harvard due to balsam-fir paper towels in their rearing jars. Says 'jars' (not 'glass jars'). |
 
 ## Papers to begin with
 
