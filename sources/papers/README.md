@@ -1,6 +1,6 @@
 # Paper lists
 
-One list per subject: 8,773 different papers in all. A paper that fits several subjects is in each of their lists. The files are plain CSV, so any spreadsheet program or a few lines of Python can filter them.
+One list per subject: 8,750 different papers in all. A paper that fits several subjects is in each of their lists. The files are plain CSV, so any spreadsheet program or a few lines of Python can filter them.
 
 **Papers come only from these lists.** Since 27 December 2026 they hold the papers of one list, which the project owner had audited and cleaned. Maps and lessons take their papers from here, and `python3 sources/build.py check` refuses the record of any other paper. A few records are [an exception for now](#papers-outside-the-lists). Books, courses and databases don't have to be listed: the [subject pages](../README.md#subjects) name them.
 
@@ -8,7 +8,7 @@ One list per subject: 8,773 different papers in all. A paper that fits several s
 
 | What they are | Papers |
 | --- | --- |
-| Review articles, which sum up what is known about a topic | 6,747 |
+| Review articles, which sum up what is known about a topic | 6,724 |
 | Short explainers from *Frontiers for Young Minds*, written for children and teenagers | 1,509 |
 | Preprints on arXiv that teach a topic, such as lecture notes | 155 |
 | Tutorials and primers | 144 |
@@ -38,9 +38,9 @@ One list per subject: 8,773 different papers in all. A paper that fits several s
 | `audit` | Papers | What to do |
 | --- | --- | --- |
 | `recent, few citations` | 967 | The paper is from 2024 or later, and fewer than five others had cited it. That alone is no fault, and 441 of them are explainers for young readers. Compare what it says with a textbook or an older review |
-| `not peer reviewed` | 155 | These are the preprints. They can explain settled knowledge, but they can't prove a new claim |
-| `journal on a watch list` | 23 | Take another paper if there is one. The journals are the *International Journal of Environmental Research and Public Health* (10), *Science of the Total Environment* (6), *Heliyon* (4), *Cureus* (2) and *Bioengineered* (1) |
-| `licence still to be read on the article's page` | 7 | They are in the *Annual Reviews* of 2026, which announced [a stricter licence](../README.md#new-editions). Don't adapt one before its own page shows CC BY |
+| `not peer reviewed` | 155 | These are the preprints. They can explain settled background knowledge, but they can't support a new empirical claim |
+| `journal on a watch list` | 0 (removed) | Excluded from these lists on 29 December 2026 and refused by `sources/build.py`. Previously held 23 papers from *International Journal of Environmental Research and Public Health* (10), *Science of the Total Environment* (6), *Heliyon* (4), *Cureus* (2) and *Bioengineered* (1) |
+| `licence still to be read on the article's page` | 7 | They are in the *Annual Reviews* of 2026, which announced [a stricter licence](../README.md#new-editions). Don't adapt one before its own page shows CC BY (one also carries `recent, few citations`) |
 | `white paper` | 1 | It gives the view of a group of researchers |
 
 ## How a paper got in
@@ -48,17 +48,17 @@ One list per subject: 8,773 different papers in all. A paper that fits several s
 1. **Search.** The papers come from [OpenAlex](https://openalex.org/), an open index of research. The search on 22 and 26 December 2026 covered journals that publish mostly reviews or teaching articles, the most cited open reviews in every field, and lecture notes on arXiv. The [filters](#repeating-the-search) are at the end of this page.
 2. **Licence.** OpenAlex sometimes labels an article CC BY when it is only free to read. So every paper was looked up again, in the publisher's own record or in the full text at PubMed Central, and 829 papers whose licence couldn't be confirmed were left out.
 3. **Clean-up.** Taken out: clinical guidelines, policy papers, memoirs, career advice, referee reports, papers that fit none of the subjects, and everything from Hindawi, a publisher that had to retract [more than 8,000 papers in 2023](https://media.nature.com/original/magazine-assets/d41586-023-03974-8/d41586-023-03974-8.pdf).
-4. **Audit.** The project owner had the result audited. 2,295 papers of the earlier lists aren't in the audited one, so they are gone from here. It also brought 166 papers that weren't in the lists before, and 151 of those had a record already.
+4. **Audit.** The project owner had the result audited. 2,295 papers of the earlier lists aren't in the audited one, so they are gone from here. It also brought 166 papers that weren't in the lists before, and 151 of those had a record already. On 29 December 2026 the 23 remaining papers marked `journal on a watch list` (27 rows across the subject CSVs) and the two records that cited them were removed; `sources/build.py` now rejects watchlisted journals.
 5. **Licence, once more.** On 27 December, 3,463 papers of the audited list were compared with their entries in PubMed Central. Four papers of the list are left out, because [the articles themselves](../README.md#labels-that-are-wrong) have a stricter licence.
-6. **Retractions.** Every paper was compared with the Retraction Watch list, last on 27 December 2026. None was retracted.
+6. **Retractions and fraud lists.** `python3 sources/build.py retractions` compares every paper and record DOI against the Retraction Watch list (Crossref), Blacklight's seeded-RNG-data list (`seeded_in_paper.csv`), and PublicPaper's flagged papers list. None matched on 29 December 2026.
 
-**Tier 2 is the second choice.** It holds 1,242 papers, and all but 13 of them come from MDPI and Frontiers journals. There are good papers among them, but Finland's Publication Forum moved [271 journals of these two publishers](https://blogs.helsinki.fi/thinkopen/open-science-review-2024-main-topic) to its lowest level from 2025. It pointed to very short review times and to the many special issues run by outside editors. *Frontiers for Young Minds* is in tier 1. Of the journals on the watch list, Web of Science has [suspended or removed](https://casrai.org/guides/why-journals-get-delisted-from-web-of-science) three since 2024: *Heliyon*, which has been back since May 2026, *Science of the Total Environment* and *Bioengineered*. On the subject pages, papers of tier 2 are rare: 29 of 575.
+**Tier 2 is the second choice.** It holds 1,219 papers, all from MDPI and Frontiers journals (after removing the 23 watchlisted/delisted papers). There are good papers among them, but Finland's Publication Forum moved [271 journals of these two publishers](https://blogs.helsinki.fi/thinkopen/open-science-review-2024-main-topic) to its lowest level from 2025. It pointed to very short review times and to the many special issues run by outside editors. *Frontiers for Young Minds* is in tier 1. Of the five journals excluded as watchlisted, Web of Science has [suspended or removed](https://casrai.org/guides/why-journals-get-delisted-from-web-of-science) three since 2024: *Heliyon*, which has been back since May 2026, *Science of the Total Environment* and *Bioengineered*. On the subject pages, papers of tier 2 are 126 of 1,272.
 
 ## Before you use a paper
 
 - **Read all of it**, and look at the licence in the article itself. It can be stricter than what its publisher registered. A single figure can have a different licence too, often because it comes from another paper.
 - **Look at `audit` and `notice`.**
-- **Check for a retraction or correction** with `python3 sources/build.py retractions` and on the article's page.
+- **Check for a retraction, fraud flag or correction** with `python3 sources/build.py retractions` (which checks Retraction Watch, Blacklight and PublicPaper) and on the article's page.
 - **Look for newer reviews.** A quarter of the papers are from before 2021.
 - **Start its record** with `python3 sources/build.py record <doi>`.
 

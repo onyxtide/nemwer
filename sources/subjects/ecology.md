@@ -5,7 +5,7 @@ Food webs, habitats and niches, populations and their models, communities, ecosy
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 47 | 5 | 0 | 2 | 409 |
+| 47 | 5 | 0 | 2 | 406 |
 
 **Taught in other subjects:** evolution and behaviour ([Biology](biology.md)); life in the sea ([Marine biology](marine-biology.md)); plants and their partners ([Botany](botany.md)); land animals one by one ([Zoology](zoology.md)); farming ([Agriculture](agriculture.md)); the climate itself ([Earth science](earth-science.md)); microbes in themselves ([Microbiology and immunology](microbiology-and-immunology.md)).
 
@@ -376,6 +376,6 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/ecology.csv`](../papers/ecology.csv) lists 409 papers, all with a confirmed open licence. 167 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/ecology.csv`](../papers/ecology.csv) lists 406 papers, all with a confirmed open licence. 167 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Ecology (132), Nature and Landscape Conservation (64), Global and Planetary Change (53), Ecology, Evolution, Behavior and Systematics (48), Insect Science (17), Plant Science (14), Soil Science (11), Applied Mathematics (11), Environmental Chemistry (10), Ecological Modeling (9), Oceanography (9), Genetics (7).
+Largest branches: Ecology (129), Nature and Landscape Conservation (64), Global and Planetary Change (53), Ecology, Evolution, Behavior and Systematics (48), Insect Science (17), Plant Science (14), Soil Science (11), Applied Mathematics (11), Environmental Chemistry (10), Ecological Modeling (9), Oceanography (9), Genetics (7).
