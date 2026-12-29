@@ -2,17 +2,19 @@
 format: map-review/1
 subject: mathematics
 units:
-- seal: 0519fabc379c
+- seal: e0e478086d10
   by: ai
   'on': '2026-12-29'
-  note: 'In order-of-operations, "going left to right within each tie" is wrong for powers: chained powers evaluate
-    right to left (2^3^2 = 2^(3^2) = 512, not 64), whereas multiplication/division and addition/subtraction go left
-    to right. Also note that powers are formally introduced two units later in building-blocks, so the lesson should
-    mention them only briefly or note the right-to-left rule. Baboon story checked on Wikipedia "Tally stick" (section
-    "Possible palaeolithic tally sticks"): matches (44,200–43,000 years old, baboon fibula, 29 distinct notches,
-    Border Cave, conjectured tally stick). Concepts, levels, lessons and question otherwise solid.'
+  note: 'All 8 concepts, levels, prerequisites and lessons are accurate and well ordered, with no safety concerns.
+    Baboon story verified at https://en.wikipedia.org/wiki/Tally_stick ("Possible palaeolithic tally sticks": Lebombo
+    bone, baboon fibula with 29 distinct notches, dated 44,200–43,000 years old, conjectured tally stick); tiny
+    nitpick: Wikipedia says it was "discovered within the Border Cave" in Eswatini rather than asserting the notches
+    were cut there. Minor remarks: unit summary means non-negative whole numbers (negatives also need a minus sign);
+    `counting` assumes starting at one without skipping or repeating; `addition` bundles addition and subtraction
+    (fine as an inverse pair at foundations); `order-of-operations` mentions "powers (right to left)" before `powers`
+    is introduced in `building-blocks` and leaves aside unary-minus and implied-multiplication conventions.'
   part: first-numbers
-  verdict: fix
+  verdict: ok
 - seal: e7199b5f633f
   by: ai
   'on': '2026-12-29'
@@ -24,20 +26,20 @@ units:
     17 camels, 1/2 + 1/3 + 1/9 = 17/18, judge lends one, distributes 9, 6 and 2, gets one back).'
   part: parts-of-a-whole
   verdict: ok
-- seal: b29d0ff80993
+- seal: 8fa52264b0a9
   by: ai
   'on': '2026-12-29'
-  note: 'The centipede story says "embryos add segments two at a time", which does not match the cited ScienceDaily
-    Cell Press release (27 Jul 2004, paras 2–4). The source says genes initially define a two-segment periodicity
-    that resolves into single segments, and that evolutionary changes would add or remove segments in pairs; it
-    does not say embryos add segments sequentially two at a time. The other details (15–191 odd leg pairs, ruling
-    out 100 legs = 50 pairs, Strigamia maritima in north-eastern Scotland with 45–53 segments) match. Minor concept
-    notes: divisibility''s even-digit rule is for whole numbers in base 10; powers'' exponent-addition rule should
-    note positive whole-number exponents (or non-zero base); roots could note the principal non-negative square
-    root; irrational-numbers uses the diagonal of a unit square (Pythagoras appears in shapes, so the lesson can
-    use an area-2 tilted square).'
+  note: 'All 7 concepts, levels, prerequisites and lessons are accurate and well ordered. Centipede story verified
+    at https://www.sciencedaily.com/releases/2004/07/040727085755.htm (paragraphs 2–4 confirm 15–191 odd leg pairs,
+    Strigamia maritima collected on the coast of north-eastern Scotland with 45–53 odd segments that each develop
+    a pair of legs, and two-segment embryonic gene periodicity; "ruling out 100 legs" is a valid arithmetic deduction
+    from odd pairs since 50 is even, not stated verbatim in the release). Minor remarks: in `divisibility`, specify
+    non-zero whole numbers and note "in base ten" for ending in 0, 2, 4, 6 or 8 (since `first-numbers` just taught
+    binary); in `powers`, adding exponents needs a non-zero base for negative exponents; in `roots`, note the principal
+    (non-negative) root convention since (-7)² = 49 too; in `irrational-numbers`, "fractions" means ratios of integers
+    with non-zero denominator.'
   part: building-blocks
-  verdict: fix
+  verdict: ok
 - seal: f620c64b830f
   by: ai
   'on': '2026-12-29'
@@ -194,17 +196,21 @@ units:
     crossing).'
   part: dots-and-lines
   verdict: ok
-- seal: '039273878259'
+- seal: dd2fc7c80f91
   by: ai
   'on': '2026-12-29'
-  note: 'The kangaroo story says "a wild one from the secret", which is inaccurate and misleading: in Galbraith
-    (2018), Section 14.5 (pp. 303–307, verified in main.pdf), the wild kangaroo starts at the public target element
-    h = g^a (not the secret exponent a itself), for an exponent assumed to lie in a known short interval b <= a
-    < b + w; the collision is detected at the first distinguished point after the walks meet. Minor concept notes:
-    euclidean-algorithm assumes positive integers (or not both zero) and returns the last non-zero remainder; adding
-    chinese-remainder-theorem to rsa''s needs would help justify decryption for distinct primes p, q. Otherwise
-    summaries (including Fermat''s little theorem in a^p = a form, RSA caveat, discrete-log "suitable modulus",
-    and post-quantum) are very clean.'
+  note: '`euclidean-algorithm` says "replace the larger by its remainder after division by the smaller. Repeat until
+    nothing is left", which fails for 0 (division by zero) and omits which number is the answer at termination;
+    specify two positive whole numbers and state that the last non-zero number is the greatest common divisor (also
+    handle equal inputs). All other concepts, levels and prerequisites are sound (CRT pairwise coprime, Fermat''s
+    little theorem, RSA not proved equivalent to factoring, suitable modulus for discrete log). Kangaroo story verified
+    in Galbraith (2018) v2.0, https://www.math.auckland.ac.nz/~sgal018/crypto-book/main.pdf, Section 14.5 pp. 303–307
+    (tame kangaroo starts at known g^{⌊w/2⌋}, wild at target h = g^a; collision reveals a = a_i − b_j); note Galbraith
+    assumes the exponent lies in a short interval of width w, detects collisions at distinguished points, and cites
+    J. M. Pollard. Minor remarks: `rsa` locks with the public pair (N, e) and needs padding in practice (listing
+    `chinese-remainder-theorem` completes the correctness proof for multiples of p or q); `discrete-logarithm` hardness
+    is conjectured on classical computers and Diffie–Hellman needs authentication; `post-quantum-cryptography` is
+    `advanced` and mentions lattices before `arrows`/`packing-and-tiling`, so keep it conceptual.'
   part: secrets-and-remainders
   verdict: fix
 - seal: b4560d82cc7c
@@ -377,17 +383,22 @@ units:
     7, and printed page 8 is PDF page 8.'
   part: laws-of-change
   verdict: ok
-- seal: 06cdae19c0b6
+- seal: b411363b033e
   by: ai
   'on': '2026-12-29'
-  note: 'The animal is named "Spiny dogfish", but the cited source (Harvard Math 1b sharks.pdf, read in full, pp.
-    1–3) never mentions spiny dogfish or any specific species; it refers only to "inedible fish like sharks" and
-    "non-edible fish-eating fish (hereafter referred to as ''sharks'')". Either rename the animal to "Shark" or
-    cite a source documenting spiny dogfish in D''Ancona''s Adriatic data. The rest of the story (WWI fishing drop,
-    12% to 36% in some instances, D''Ancona and Volterra, periodic cycles) matches p. 1. Minor concept notes: second-order-linear-equations
-    assumes constant coefficients (and positive damping/restoring); forced-oscillations resonance holds for lightly
-    damped systems; phase-plane assumes autonomous systems; laplace-transform shifts by initial values and needs
-    exponential order.'
+  note: '`second-order-linear-equations` says "The roots of a quadratic equation tell which wins" without qualifying
+    that this holds for homogeneous linear equations with constant coefficients (contrast `systems-of-differential-equations`
+    right below, which does state "constant coefficients"); variable-coefficient equations such as Airy or Bessel
+    are well-known exceptions, and the swinging/damping phrasing assumes matching signs (positive spring and non-negative
+    damping). All other concepts, levels and prerequisites are sound (`systems-of-differential-equations` and `stability`''s
+    "usually" are nicely hedged). Shark story verified in Harvard Math 1b handout (2003), https://legacy-www.math.harvard.edu/archive/1b_fall_04/supplements/sharks.pdf,
+    p. 1 (confirms WWI Adriatic shark share 12% to 36% in some instances, D''Ancona—spelled "Humberto" in the PDF—asking
+    Volterra, and coupled periodic cycles); note the handout defines "sharks" as non-edible fish-eating fish and
+    gives the actual shifted-average explanation in Claim 2 on pp. 2–3. Minor remarks: `laplace-transform` turns
+    derivatives into multiplication by s minus initial values (for functions of exponential order); `phase-plane`
+    assumes an autonomous 2D system; `stability` phrasing describes Lyapunov stability (distinguish asymptotic stability
+    and non-hyperbolic equilibria like Lotka–Volterra centers); damped resonance peaks slightly below the natural
+    frequency; `jordan-normal-form` is helpful context for generalised eigenvectors.'
   part: swings-and-cycles
   verdict: fix
 - seal: 5f810d2e68fd
@@ -444,17 +455,22 @@ units:
     interpolation assumes distinct x-values; iterative-methods rely on sparsity/structure and often preconditioning.'
   part: numbers-in-a-machine
   verdict: ok
-- seal: 99624bd27ad0
+- seal: 3d1c8c405ff8
   by: ai
   'on': '2026-12-29'
-  note: 'In optimal-transport, "for p-th powers, take its p-th root" omits the required hypothesis p >= 1 (and finite
-    p-th moments): for 0 < p < 1, taking the p-th root violates the triangle inequality and does not yield a distance
-    (metric). Minor notes: convexity should say "line segment" rather than "line" and "a deepest" (flat convex minima
-    need not be unique); gradient-descent assumes differentiability and suitable step size; calculus-of-variations
-    gives a necessary condition for smooth extrema. Great snipe story checked in McLaren (2015) UvA PDF (abstract
-    printed p. 34 / PDF p. 36, pp. 37, 40, Results printed pp. 44–45 / PDF pp. 46–47): matches (6,000 km non-stop
-    Scandinavia to West Africa, optimal control across 33 seasons 1979–2011, fastest routes detour into supportive
-    winds).'
+  note: '`calculus-of-variations` says "The best one has to obey a differential equation" without qualifying that
+    this requires a smooth (e.g. C²), unconstrained interior minimiser and a smooth integrand; minimisers with corners
+    (broken extremals) or hitting boundary/obstacle constraints are well-known exceptions (contrast the well-hedged
+    `linear-programming`, `optimisation-duality` and `optimal-transport` in the same unit). All other concepts,
+    levels and prerequisites are sound. Great snipe story verified in McLaren (2015), https://dare.uva.nl/document/2/155424,
+    visually inspected Chapter 2 abstract (printed p. 34 / PDF p. 36), pp. 36–37 (PDF pp. 38–39, which explicitly
+    name "optimal control" and describe 33 seasons from Scandinavia to West Africa), and Results/Discussion (printed
+    pp. 44–45 / PDF pp. 46–47, showing optimal detours into supportive winds vs the straight full-compensation track;
+    note an internal thesis typo gives Aug 23, 2009 on p. 44 vs Aug 30, 2010 in Fig. 2.5 caption p. 45). Minor remarks:
+    `convexity` should say "line segment" (an infinite line dips below outside the two points), assume a convex
+    domain, and distinguish global minimum value from unique point; `optimal-control` assumes additive/Markov cost
+    and means optimal from the reached state and time onward; `optimal-transport` assumes equal total mass, metric
+    cost d, p < ∞, and finite first moments for p = 1.'
   part: best-choice
   verdict: fix
 - seal: 2d97aa8d95d8
@@ -634,31 +650,41 @@ units:
     many — distinguishing spheres from planes). No advice or instructions.'
   part: curved-surfaces
   verdict: ok
-- seal: 8d900c25a5ea
+- seal: 87800195608c
   by: ai
   'on': '2026-12-29'
-  note: 'The cited story source https://www.businessinsider.com/albert-einstein-biography-2016-3 could not be opened
-    (browse returned access refused/unavailable; not-opened, and not retried another way). The underlying quote
-    from Walter Isaacson, Einstein: His Life and Universe (p. 196), was checked at https://reviews.rebeccareid.com/einstein-by-walter-isaacson/
-    and matches the story prose, though Einstein says "blind beetle" rather than "ladybird". Replace the inaccessible
-    Business Insider citation with Isaacson''s book or an open source. Minor math notes: manifolds omit Hausdorff/second-countable;
-    tensors describes covariant tensors (general tensors also take covectors); curvature-tensor vanishing means
-    locally flat; ricci-flow can form singularities needing surgery.'
+  note: '`tensors` says "A tensor takes in arrows and gives out a number, in proportion to each of them", which
+    covers only covariant (0, k) tensors and omits covectors (even though `dual-space` is a listed prerequisite)
+    and additivity (multilinearity); general (r, s) tensors take both arrows and covectors (and `curvature-tensor`
+    is commonly viewed as a (1, 3) map returning an arrow). Also tighten `curvature-tensor`: vanishing curvature
+    tensor characterises locally flat space (not globally flat—a flat torus or cylinder has zero curvature everywhere
+    yet non-trivial global geometry and holonomy). Blind ant story verified at https://plus.maths.org/catching-waves-kip-thorne
+    (section "So what is a black hole?" matches Kip Thorne''s trampoline/heavy-rock analogy and diameter exceeding
+    circumference verbatim; note it is a thought-experiment analogy). Minor remarks: `manifolds` usually requires
+    Hausdorff and second-countable with smooth chart overlaps for calculus; `tangent-spaces` needs a smooth manifold;
+    `dual-space` in `infinite-dimensions` is the continuous dual, which matches the algebraic dual here in finite
+    dimensions; `riemannian-metric` assumes positive-definiteness (unlike Lorentzian metrics); `differential-forms`
+    needs oriented manifolds with boundary (and compact domain/support for Stokes'' theorem); `symplectic-geometry`
+    specifically describes Hamiltonian (conservative) motion; `ricci-flow` can develop singularities, so Perelman
+    used Ricci flow with surgery.'
   part: curved-spaces
   verdict: fix
-- seal: e133164456e0
+- seal: 61efa6408722
   by: ai
   'on': '2026-12-29'
-  note: 'roots-and-weights says "Over the complex numbers, every simple Lie algebra has a pattern of arrows behind
-    it. There are four endless families of them, and five exceptions." Add "finite-dimensional": infinite-dimensional
-    simple Lie algebras over C (e.g., Witt, Virasoro, simple infinite Kac-Moody algebras) are well-known exceptions
-    to the Cartan-Killing classification. Minor notes: group-characters implicitly assumes finite-dimensional complex
-    representations; lie-group should note smooth group operations (and disconnected Lie groups exist). Story verified
-    on https://www.grasp.upenn.edu/events/grasp-special-seminar-yang-ding-georgia-institute-technology-mechanics-swimming-sand/
-    (Dec 14, 2011 abstract: sandfish lizard, resistive force model amplitude matching maximum speed, geometric mechanics
-    for three-link swimmer and robot).'
+  note: 'All 7 concepts, levels, prerequisites and lessons are accurate and well ordered (`roots-and-weights` states
+    the exact complex finite-dimensional simple Killing–Cartan hypotheses). Sandfish story verified at https://www.grasp.upenn.edu/events/grasp-special-seminar-yang-ding-georgia-institute-technology-mechanics-swimming-sand/
+    (seminar abstract matches undulatory sand-swimming, amplitude range coinciding with maximum speed in RFT, and
+    combining RFT with geometric mechanics to predict optimal gaits for a three-link swimmer and confirm with a
+    robot; tiny nitpick: abstract uses singular "a resistive force model", and lessons should spell out how geometric
+    mechanics connects to Lie groups and non-commuting gait loops). Minor remarks: `rotations-in-space` should specify
+    "in three dimensions" (4D rotations can lack a fixed axis); `lie-group` "tiny steps" describes the identity
+    component of a positive-dimensional Lie group (and multiplication/inversion must be smooth); `group-representation`
+    means invertible matrices acting linearly and preserving the group operation; `group-characters` should add
+    "finite-dimensional" and "up to isomorphism"; `harmonic-analysis-on-groups` applies to square-integrable (or
+    continuous) functions on a compact topological/Lie group (Peter–Weyl).'
   part: symmetries-that-flow
-  verdict: fix
+  verdict: ok
 - seal: 220868abdf0f
   by: ai
   'on': '2026-12-29'
