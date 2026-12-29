@@ -2,6 +2,8 @@
 
 import pytest
 
+from nemwer.checks.figures import DARK, ROLES
+
 
 def figure(small, old, new):
     from conftest import FIGURE
@@ -52,6 +54,13 @@ def test_more_than_six_labels(small):
     assert figure(small, text, text * 7) == ["figure/labels"]
 
 
+def test_a_white_mouse_stays_white_in_dark_mode(small):
+    """It came out navy, because every light colour turned dark. The lines on it stay dark."""
+    assert figure(small, 'fill="var(--nw-blue, #2F7FD6)"', 'fill="var(--nw-white, #FFFFFF)"') == []
+    assert min(bytes.fromhex(DARK["white"][1:])) > 0xE0
+    assert DARK["on-gold"] == ROLES["on-gold"]
+
+
 def test_none_and_transparent_are_not_colours(small):
     assert figure(small, 'fill="var(--nw-blue, #2F7FD6)"', 'fill="none"') == []
 
@@ -62,12 +71,11 @@ LABEL = {
     "hints": ["Which part stands still?"],
     "figure": {"file": "figures/bridge.svg", "alt": "A stone falls next to a bridge."},
     "places": [
-        {"part": "stone", "name": "Stone", "find": "The round thing on the right"},
-        {"part": "bridge", "name": "Bridge deck", "find": "The long bar at the top left"},
+        {"part": "stone", "name": "Stone", "find": "The round thing on the right", "say": "It is in the air."},
+        {"part": "bridge", "name": "Bridge deck", "find": "The long bar at the top left", "say": "It carries the road."},
     ],
     "extra": ["River"],
     "right": "All in place.",
-    "otherwise": "Look for the round one first.",
 }
 
 
@@ -78,6 +86,11 @@ def label(small, **change):
 
 def test_a_label_exercise(small):
     assert label(small) == []
+
+
+def test_every_place_has_a_reply_to_a_wrong_name(small):
+    places = [LABEL["places"][0], {name: value for name, value in LABEL["places"][1].items() if name != "say"}]
+    assert label(small, places=places) == ["answer/no-reply"]
 
 
 def test_a_part_that_is_not_in_the_drawing(small):

@@ -1,0 +1,94 @@
+format: unit/1
+id: energy-and-elements
+title: Energy and elements
+question: How can a clam snatch the food from a whole bay?
+summary: What plants keep for themselves, how a forest holds on to its nutrients, and whether food or hunters decide how many can live.
+
+animal:
+  model: overbite-clam
+  name: Overbite clam
+  story: >-
+    Ships brought this small clam from Asia to San Francisco Bay in 1986. In time, more than 10,000 lived on a single
+    square metre. They sometimes filter tiny algae from the water faster than these grow. Others go hungry.
+  source: shrader-story-of-potamocorbula
+  where: Abstract, and under "Who is Potamo?" and "Phytoplankton and the Very Hungry Clam"
+  link: https://kids.frontiersin.org/articles/10.3389/frym.2021.599289
+
+concepts:
+  - id: net-production
+    title: Gross and net production
+    summary: On average, plants use up about half of the sugar they make to stay alive. Only the rest, the net production, can feed everybody else.
+    level: core
+    needs: [primary-production]
+    aliases: [net-primary-production, gross-primary-production]
+    sources: [kimball-biology]
+
+  - id: secondary-production
+    title: Building bodies from food
+    summary: The new living matter that animals and microbes build from their food. Much of what they eat is lost as droppings and heat.
+    level: core
+    needs: [net-production, energy-pyramid]
+    sources: [wikibooks-ecology]
+
+  - id: phosphorus-cycle
+    title: The slow cycle of phosphorus
+    summary: The air holds no store of phosphorus. Most comes slowly from rock. Living things need it for DNA and return it when they rot.
+    level: core
+    needs: [cycling-of-matter, nitrogen-cycle]
+    sources: [kappus-introduction-ecology]
+
+  - id: phosphorus-limitation
+    title: Short of phosphorus
+    summary: In many places, plants could grow more if they had more phosphorus. Adding it helped in nearly half of hundreds of experiments with wild plants.
+    level: core
+    needs: [phosphorus-cycle, limiting-nutrient, net-production]
+    related: [mathematics/meta-analysis]
+    sources: [hou-pervasive-phosphorus-limitation]
+
+  - id: nutrient-budget
+    title: What comes in, what leaks out
+    summary: Rain and crumbling rock bring nutrients, and water washes some away. Growing plants hold on to them, so a felled forest often loses many.
+    level: core
+    needs: [phosphorus-cycle, nitrogen-cycle, limiting-nutrient]
+    related: [eutrophication]
+    aliases: [nutrient-retention, nutrient-leaching]
+    sources: [kimball-biology, koller-france-plant-biodiversity-nutrient-cycles]
+
+  - id: bottom-up-and-top-down
+    title: From below or from above?
+    summary: Food can hold a population down from below, hunters from above. In many caribou herds, food matters more at high numbers, wolves at low ones.
+    level: core
+    needs: [trophic-cascade, density-dependence]
+    aliases: [bottom-up-control, top-down-control]
+    sources: [joly-caribou-populations-climate, wikibooks-ecology]
+
+lessons:
+  - id: what-is-left-over
+    title: What is left over
+    short: What is left over
+    goal: Follow the Sun's energy into tiny algae and on into a clam, and count what is left.
+    teaches: [net-production, secondary-production]
+
+  - id: the-element-from-the-rock
+    title: The element from the rock
+    short: The element from the rock
+    goal: Trace phosphorus from rock to leaf, and test whether a forest is short of it.
+    teaches: [phosphorus-cycle, phosphorus-limitation]
+
+  - id: does-the-forest-leak
+    title: Does the forest leak?
+    short: Does the forest leak?
+    goal: Count what comes into a forest and what its stream carries off, before and after the trees are felled.
+    teaches: [nutrient-budget]
+
+  - id: from-below-or-from-above
+    title: From below or from above?
+    short: From below or from above?
+    goal: Follow a caribou herd through good and bad years, and say when food holds it down and when wolves do.
+    teaches: [bottom-up-and-top-down]
+
+checkpoint:
+  id: energy-and-elements-checkpoint
+  title: Balance the books of a bay
+  short: Checkpoint
+  goal: Work out who went hungry when a new clam arrived in a bay, and who gained.

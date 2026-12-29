@@ -1,0 +1,97 @@
+format: unit/1
+id: where-am-i
+title: Where am I?
+question: How does a robot find its place on a map?
+summary: Signs whose places are known, a chance for every place at once, a cloud of guesses that usually gathers in the right spot, and signs that look alike.
+
+animal:
+  model: eurasian-reed-warbler
+  name: Eurasian reed warbler
+  story: >-
+    Scientists took reed warblers 1,000 kilometres east. The birds then turned north-west, towards
+    their home. It even worked when the birds stayed put and only felt the magnetic field of the
+    distant place.
+  source: lohmann-magnetic-maps
+  where: Fig. 5 and its text (displacement and virtual displacement)
+
+concepts:
+  - id: landmark-localisation
+    title: Signs whose places you know
+    summary: The robot sees signs whose places it knows. From the distance or direction of a few of them, it works out where it stands.
+    level: core
+    needs: [robot-pose, odometry-drift, mathematics/law-of-cosines]
+    related: [engineering/satellite-navigation]
+    aliases: [triangulation, trilateration]
+    sources: [ben-ari-elements-of-robotics]
+  - id: probabilistic-localisation
+    title: A chance for every place
+    summary: Give every square of the map a chance. Seeing a door raises the squares beside doors, and each move shifts all chances along.
+    level: core
+    needs: [grid-map, mathematics/bayes-theorem]
+    related: [occupancy-grid]
+    aliases: [belief, histogram-filter, markov-localisation]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+  - id: motion-uncertainty
+    title: Every move blurs the picture
+    summary: A robot never drives exactly as told. After each move the chances spread out, and only a new look at the world sharpens them.
+    level: core
+    needs: [probabilistic-localisation, odometry-drift]
+    related: [mathematics/normal-distribution]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+  - id: bayes-filter
+    title: Move, look, repeat
+    summary: First predict where the move has led, then correct with what the sensors say. Many ways of finding your place repeat just these two steps.
+    level: core
+    needs: [motion-uncertainty]
+    related: [engineering/kalman-filter, mathematics/bayesian-inference]
+    aliases: [recursive-estimation]
+    sources: [sakai-pythonrobotics, ben-ari-elements-of-robotics]
+  - id: particle-filter
+    title: A cloud of guesses
+    summary: Scatter guesses over the map and move them with the robot. Copy those that fit what it sees. Usually they gather around its place.
+    level: core
+    needs: [bayes-filter]
+    related: [mathematics/monte-carlo-method, genetics/genetic-drift]
+    aliases: [monte-carlo-localisation]
+    sources: [sakai-pythonrobotics]
+  - id: data-association
+    title: Which sign is it?
+    summary: Doors can look alike. The robot picks the known sign that fits best. If none fits, the sign may be new, or a mistake.
+    level: core
+    needs: [landmark-localisation, motion-uncertainty]
+    related: [landmark-slam, loop-closure, visual-features]
+    aliases: [landmark-matching, correspondence-problem]
+    sources: [sakai-pythonrobotics]
+
+lessons:
+  - id: three-lighthouses
+    title: Three lighthouses
+    short: Three lighthouses
+    goal: How a few known signs give away your place.
+    teaches: [landmark-localisation]
+  - id: a-chance-for-every-square
+    title: A chance for every square
+    short: A chance for every square
+    goal: How a robot finds its place although every door looks the same.
+    teaches: [probabilistic-localisation, motion-uncertainty]
+  - id: move-look-repeat
+    title: Move, look, repeat
+    short: Move, look, repeat
+    goal: Which two steps many ways of finding your place have in common.
+    teaches: [bayes-filter]
+  - id: a-cloud-of-guesses
+    title: A cloud of guesses
+    short: A cloud of guesses
+    goal: How many wild guesses turn into one good one.
+    teaches: [particle-filter]
+  - id: which-door-is-it
+    title: Which door is it?
+    short: Which door is it?
+    goal: How a robot decides which known sign it is looking at, and what a mix-up does.
+    teaches: [data-association]
+
+checkpoint:
+  id: where-am-i-checkpoint
+  title: Woken up in the museum
+  short: Checkpoint
+  goal: Find out where a robot has woken up in a museum with many equal rooms.

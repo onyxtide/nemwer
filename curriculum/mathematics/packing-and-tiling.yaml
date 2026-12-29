@@ -1,0 +1,104 @@
+format: unit/1
+id: packing-and-tiling
+title: Packing and tiling
+question: What is the best way to stack oranges?
+summary: >-
+  How to cover a floor without gaps, enclose the most with the least, and fill space as tightly as possible,
+  even in eight dimensions.
+
+animal:
+  model: honeybee
+  name: Honeybee
+  story: >-
+    Around 36 BC Varro recorded two ideas for why honeybees build hexagons: their six legs, or
+    efficiency. Only in 1999 did Thomas Hales prove that regular hexagons use the least
+    perimeter for cells of equal area.
+  source: baez-this-weeks-finds-269
+  where: "Honeycomb section (Varro 36 BC and Hales 1999)"
+  link: https://math.ucr.edu/home/baez/week269.html
+
+concepts:
+  - id: tilings
+    title: Tilings
+    summary: >-
+      Some shapes fill the plane without gaps or overlaps. In 2023 a single shape was presented that
+      does this only in ways that never repeat.
+    level: core
+    needs: [isometries]
+    sources: [grinberg-algebraic-combinatorics]
+    aliases: [tessellations, penrose-tilings, aperiodic-tilings]
+  - id: isoperimetric-inequality
+    title: Why bubbles are round
+    summary: >-
+      Of all closed curves with the same length, the circle encloses the largest area. In space, the
+      sphere does the same for a given surface.
+    level: advanced
+    needs: [calculus-of-variations]
+    sources: []
+    aliases: [didos-problem]
+  - id: lattices
+    title: Lattices
+    summary: >-
+      A lattice is a regular grid of points in any dimension. A large enough region without dents,
+      symmetric about one of them, always holds another.
+    level: advanced
+    needs: [linear-independence, determinant, group]
+    related: [post-quantum-cryptography]
+    sources: [morris-introduction-arithmetic-groups]
+    aliases: [lattice, minkowskis-theorem]
+  - id: sphere-packing
+    title: Stacking spheres
+    summary: >-
+      In three dimensions, oranges in a greengrocer's pile fill about 74 per cent of space, and
+      nothing beats that. Dimensions 1, 2, 3, 8 and 24 are solved.
+    level: advanced
+    needs: [lattices, volume]
+    sources: []
+    aliases: [kepler-conjecture, e8-lattice]
+  - id: convex-bodies
+    title: Bodies without dents
+    summary: >-
+      A convex body has no dents. In many dimensions, such bodies behave oddly: almost all their volume
+      lies close to the surface.
+    level: advanced
+    needs: [convexity, change-of-variables, isoperimetric-inequality]
+    sources: [werner-floating-bodies-convex-bodies]
+    aliases: [convex-hull, polytopes, brunn-minkowski-inequality]
+  - id: kakeya-problem
+    title: Turning a needle
+    summary: >-
+      A set with a needle in every direction can have zero area in 2D (dimension 2) and zero
+      volume in 3D (dimension 3, Wang–Zahl 2025). OpenAI proposed an all-dimensions proof in
+      October 2026, under examination.
+    level: expert
+    needs: [measure, fractal-dimension]
+    sources: [guth-introduction-kakeya-conjecture]
+    aliases: [kakeya-conjecture]
+
+lessons:
+  - id: tiles-that-never-repeat
+    title: Tiles that never repeat
+    short: Tiles that never repeat
+    goal: Cover the plane with patterns that repeat, and with some that never do.
+    teaches: [tilings]
+  - id: the-most-inside-the-least
+    title: The most inside the least
+    short: The most inside the least
+    goal: Find out why bubbles are round, and how bodies behave in many dimensions.
+    teaches: [isoperimetric-inequality, convex-bodies]
+  - id: the-greengrocers-pile
+    title: The greengrocer's pile
+    short: The greengrocer's pile
+    goal: Stack spheres as tightly as possible, in our space and in higher ones.
+    teaches: [lattices, sphere-packing]
+  - id: a-needle-in-every-direction
+    title: A needle in every direction
+    short: A needle in every direction
+    goal: Meet a puzzle about needles that isn't settled in every dimension.
+    teaches: [kakeya-problem]
+
+checkpoint:
+  id: packing-and-tiling-checkpoint
+  title: Honey and oranges
+  short: Checkpoint
+  goal: Judge how well a shape fills, encloses or covers.

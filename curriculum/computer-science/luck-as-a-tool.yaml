@@ -1,0 +1,103 @@
+format: unit/1
+id: luck-as-a-tool
+title: Luck as a tool
+question: How can throwing dice make an algorithm better?
+summary: Algorithms that use chance on purpose, and why their mistakes can be made as rare as you like.
+
+animal:
+  model: black-kite
+  name: Black kite
+  story: >-
+    How do black kites in Delhi choose a place for their nest? Researchers compared 154 nests with
+    just as many places that a computer had picked at random. Only beside chance can you see a
+    choice.
+  source: kumar-cities-how-do-some
+  where: The section on what researchers examine, on nest locations
+
+concepts:
+  - id: randomised-algorithms
+    title: Algorithms that toss coins
+    summary: The algorithm itself makes random choices. In a good one, no input is bad every time, because nobody can know the choices in advance.
+    level: advanced
+    needs: [algorithms, mathematics/probability, mathematics/expected-value]
+    related: [mathematics/probabilistic-method]
+    aliases: [mathematics/randomised-algorithms]
+    sources: [aspnes-randomized-algorithms]
+  - id: random-numbers
+    title: Where chance comes from
+    summary: A computer follows exact steps. So it gathers chance from outside, such as the timing of key presses, and stretches it into many random-looking bits.
+    level: advanced
+    needs: [randomised-algorithms]
+    related: [key-exchange]
+    aliases: [pseudorandom-numbers, entropy-pool]
+    sources: [cybok]
+  - id: las-vegas-and-monte-carlo
+    title: Always right or always quick
+    summary: A Las Vegas algorithm is always right, but its time varies. A Monte Carlo algorithm may be wrong, but independent repeats can make that rare.
+    level: advanced
+    needs: [randomised-algorithms, mathematics/independent-events]
+    related: [mathematics/monte-carlo-method]
+    sources: [aspnes-randomized-algorithms]
+  - id: randomised-quicksort
+    title: Quicksort with a random pivot
+    summary: Pick the item to sort around at random. If all items differ, sorting is quick on average, even for a list meant to be slow.
+    level: advanced
+    needs: [quicksort, randomised-algorithms]
+    sources: [aspnes-randomized-algorithms]
+  - id: primality-testing
+    title: Is this number prime?
+    summary: The Miller-Rabin test exposes a number that isn't prime at least three times in four. After thirty rounds, a mistake is almost impossible.
+    level: advanced
+    needs: [las-vegas-and-monte-carlo, mathematics/prime-numbers, mathematics/modular-arithmetic]
+    related: [mathematics/rsa]
+    aliases: [miller-rabin]
+    sources: [aspnes-randomized-algorithms, cp-algorithms]
+  - id: random-fingerprints
+    title: Comparing by fingerprint
+    summary: To compare two huge files far apart, choose a large prime at random. Send it with the file's remainder. Different files almost never share one.
+    level: advanced
+    needs: [las-vegas-and-monte-carlo, hash-functions, mathematics/prime-numbers, mathematics/modular-arithmetic]
+    related: [string-matching]
+    aliases: [fingerprinting]
+    sources: [aspnes-randomized-algorithms, cp-algorithms]
+  - id: random-cuts
+    title: Cutting a network by luck
+    summary: Merge the ends of a random link until two points are left. Repeat this often enough, and you almost certainly find the smallest cut.
+    level: advanced
+    needs: [las-vegas-and-monte-carlo, graph-representation]
+    related: [mathematics/network-flows]
+    aliases: [min-cut]
+    sources: [aspnes-randomized-algorithms]
+
+lessons:
+  - id: dice-against-bad-luck
+    title: Dice against bad luck
+    short: Dice against bad luck
+    goal: Protect an algorithm from the worst case by being unpredictable.
+    teaches: [randomised-algorithms, randomised-quicksort]
+  - id: catching-chance
+    title: Catching chance
+    short: Catching chance
+    goal: Collect a little real chance, and see how far it can be stretched.
+    teaches: [random-numbers]
+  - id: wrong-but-rarely
+    title: Wrong, but rarely
+    short: Wrong, but rarely
+    goal: Make a mistake less likely than being hit by lightning.
+    teaches: [las-vegas-and-monte-carlo, primality-testing]
+  - id: small-prints-of-big-things
+    title: Small prints of big things
+    short: Small prints of big things
+    goal: Compare two huge files by sending just two numbers.
+    teaches: [random-fingerprints]
+  - id: where-the-net-is-weakest
+    title: Where the net is weakest
+    short: Where the net is weakest
+    goal: Find the thinnest place of a network by joining points at random.
+    teaches: [random-cuts]
+
+checkpoint:
+  id: luck-as-a-tool-checkpoint
+  title: How sure is sure enough?
+  short: Checkpoint
+  goal: Decide how often to repeat a test.

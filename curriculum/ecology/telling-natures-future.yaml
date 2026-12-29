@@ -1,0 +1,74 @@
+format: unit/1
+id: telling-natures-future
+title: Telling nature's future
+question: Can we forecast nature as we forecast the weather?
+summary: Predictions that can be proved wrong, worlds of digital animals with rules of their own, and computers that learn to spot a sea cow.
+
+animal:
+  model: dugong
+  name: Dugong
+  story: >-
+    Dugongs are endangered sea mammals, and they are hard to count. A computer trained on pictures from social networks
+    found 59 per cent of them near New Caledonia. With extra pictures from there, it found 79 per cent.
+  source: mannocci-ai-social-networks-dugong
+  where: Abstract, and under "Did the AI Program Work?"
+  link: https://kids.frontiersin.org/articles/10.3389/frym.2022.828597
+
+concepts:
+  - id: ecological-forecast
+    title: Forecasts for nature
+    summary: Say today how many mosquitoes or algae there will be next month, then check. Each miss can show what the model hasn't understood yet.
+    level: expert
+    needs: [population-viability-analysis, eutrophication]
+    aliases: [ecological-forecasting]
+    sources: [ernest-ecological-forecasting-dynamics, olsson-ecological-forecasting-challenge]
+
+  - id: forecast-uncertainty
+    title: How wrong could it be?
+    summary: A forecast without its uncertainty is only half a forecast. The doubt comes from the start values, the model, the weather ahead, and plain chance.
+    level: expert
+    needs: [ecological-forecast, environmental-stochasticity]
+    related: [mathematics/bayesian-inference, mathematics/confidence-intervals]
+    sources: [ernest-ecological-forecasting-dynamics, olsson-ecological-forecasting-challenge]
+
+  - id: agent-based-model
+    title: Worlds of digital animals
+    summary: Each animal in the computer decides for itself where to go and what to eat. Herds and patterns arise that nobody wrote into the rules.
+    level: expert
+    needs: [optimal-foraging, predator-prey-model]
+    related: [mathematics/cellular-automata, mathematics/monte-carlo-method]
+    aliases: [individual-based-model]
+    sources: [deangelis-decision-making-agent-based-models, izquierdo-agent-based-evolutionary-game-dynamics]
+
+  - id: machine-learning-in-ecology
+    title: Machines that recognise animals
+    summary: Computers learn from thousands of examples to find animals in photos, sounds and tracks. They do badly on what was missing from their lessons.
+    level: expert
+    needs: [automated-monitoring]
+    related: [mathematics/overfitting]
+    sources: [tuia-machine-learning-wildlife, mannocci-ai-social-networks-dugong]
+
+lessons:
+  - id: next-months-algae
+    title: Next month's algae
+    short: Next month's algae
+    goal: Make a forecast for a lake, state how sure you are, and let the lake answer.
+    teaches: [ecological-forecast, forecast-uncertainty]
+
+  - id: digital-snails
+    title: Digital snails
+    short: Digital snails
+    goal: Give simple rules to snails on a coffee farm, and see what the crowd makes of them.
+    teaches: [agent-based-model]
+
+  - id: teaching-a-machine-to-see
+    title: Teaching a machine to see
+    short: Teaching a machine to see
+    goal: Train a finder of sea cows, and discover what it can't see and why.
+    teaches: [machine-learning-in-ecology]
+
+checkpoint:
+  id: telling-natures-future-checkpoint
+  title: Would you trust this forecast?
+  short: Checkpoint
+  goal: Compare three forecasts for the same bay, and choose the one to act on.

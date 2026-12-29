@@ -1,0 +1,727 @@
+format: lesson/1
+id: life-too-small-to-see-checkpoint
+title: Which microbe was it?
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+kind: checkpoint
+
+outcomes:
+  - Tell bacteria, viruses and fungi apart by a few clues
+  - Judge how large something is, and what you need to see it
+  - Predict what changes when microbes go missing
+  - Find the way that a germ has taken
+
+terms:
+  - id: microbe
+    term: microbe
+    means: A living thing, or a virus, that is usually too small to see without a microscope.
+  - id: nucleus
+    term: nucleus
+    means: A separate room inside a cell that holds most of its DNA.
+  - id: cholera
+    term: cholera
+    means: A severe illness of the gut. A bacterium causes it, and people often get it from dirty water.
+  - id: cellulose
+    term: cellulose
+    means: The tough stuff in the walls of plant cells. Grass, cotton and paper are full of it.
+  - id: decomposer
+    term: decomposer
+    means: A living thing that breaks down dead plants and animals, so that others can use what they were made of.
+
+steps:
+  - id: tools-of-the-trade
+    title: The detective needs tools
+    about: microbe
+    text: >-
+      The silkworm has opened a detective agency for very small culprits. Eleven cases lie on the desk, and it
+      needs your help.
+
+      First, the tools. A normal microscope can enlarge about 1,000 times and shows bacteria. An electron
+      microscope enlarges 10,000 to 100,000 times and shows viruses.[@microscopes]
+    visual:
+      type: image
+      file: figures/office.svg
+      alt: >-
+        A small silkworm with a detective's hat stands on its desk, between a microscope, a magnifying glass and a pile of
+        folders.
+      caption: The agency is open.
+    exercise:
+      type: sort
+      ask: What is the simplest tool that shows you each of these?
+      groups:
+        - name: Your eyes
+          items:
+            - text: A mushroom in the forest
+              say: >-
+                Many fungi are microbes, that's a fair thought. But a whole mushroom isn't. This one you can put in a basket.
+            - text: The giant ball-shaped bacterium, half a millimetre wide
+              say: >-
+                Bacteria need a microscope, that is the rule. But read the size again. Half a millimetre is as wide as a thick
+                pencil line.[@giants]
+        - name: A normal microscope
+          items:
+            - text: A single yeast cell
+              say: >-
+                A heap of yeast is easy to see. One cell of it is only a few micrometres wide.[@yeast-size] How many of those
+                fit into a millimetre?
+            - text: A rod-shaped bacterium from yoghurt
+              say: >-
+                It is about 2 micrometres long. Enlarged 1,000 times, it looks as long as a coin is thick. Is that enough to see
+                it?
+        - name: An electron microscope
+          items:
+            - text: A flu virus
+              say: >-
+                It is a microbe, so a microscope is right. But it is only about 100 nanometres wide.[@flu-virus] Which of the two
+                microscopes did the text name for viruses?
+            - text: A phage on the skin of a bacterium
+              say: >-
+                The bacterium shows up in a normal microscope. But what sits on it is far smaller. Remember what kind of thing a
+                phage is.[@phages]
+      hints:
+        - Think of the size first, and not of the family.
+        - Each tool is the simplest one for two of them.
+
+  - id: line-up
+    title: Case 1, the line-up
+    about: bacterium
+    text: >-
+      Four suspects have been drawn. The witness says, "It was a bacterium, I'm sure." The drawings are not
+      to scale, so size won't help you. Look at what is inside, and think of the [nucleus](#nucleus).
+    exercise:
+      type: spot
+      ask: Which of the four is the bacterium?
+      figure:
+        file: figures/line-up.svg
+        alt: >-
+          Four drawings. An oval with a smaller bud and a ball inside. A rod with fine whips and a loose tangle inside. A
+          six-sided case with knobs all round and a thread in it. Branching threads, divided into rooms with a ball in each.
+      places:
+        - part: budding
+          find: The oval with a smaller bud, top left
+          say: >-
+            One single cell, that much fits. But there is a dark ball in it, a nucleus. A bacterium hasn't got one.[@no-nucleus]
+            This is a yeast.
+        - part: rod
+          find: The rod with a loose tangle inside, top right
+          correct: true
+          say: >-
+            Yes. It is one cell, and its DNA lies loose in it, without a nucleus.[@no-nucleus] It could still be one of the
+            archaea, but the witness gave you a good hint.
+        - part: case
+          find: The six-sided case with knobs, bottom left
+          say: >-
+            It has a thread of genes and no nucleus, so the thought is good. But it isn't a cell at all. It is a plan in a
+            box, a virus.[@virus-parts]
+        - part: threads
+          find: The long branching threads, bottom right
+          say: >-
+            Cell sits next to cell, so a chain of bacteria comes to mind. But look into the rooms of these threads. In each there
+            is a nucleus, which no bacterium has.[@fungus-nucleus] Long threads like these make up a mould.[@mould-threads]
+      hints:
+        - Ask first which of them are cells.
+        - Then look for a room for the DNA. Who hasn't got one?
+
+  - id: big-numbers
+    title: Case 2, the crowded thumbnail
+    about: microbiome
+    text: >-
+      A witness claims, "A million people live in my city. A thumbnail of my skin can't have as many
+      microbes." The detective smiles. On a patch of that size, up to a billion can live.[@skin-billion]
+
+      Your body has about 37 trillion cells of its own.[@own-cells] From the first lesson you know whether it carries
+      more microbes than that, fewer, or about as many. And you know roughly how many people live on Earth.
+    exercise:
+      type: order
+      ask: Put these numbers in order.
+      ends: {first: Fewest, last: Most}
+      items:
+        - text: The people in a city of one million
+          value: 10^6
+        - text: The microbes on a very crowded thumbnail of skin
+          value: 10^9
+          say: >-
+            One square centimetre sounds like nothing, and a city sounds like a lot. But a billion is a thousand millions. How
+            many such cities would that be?
+        - text: The people on Earth
+          value: 8*10^9
+          say: >-
+            It's close, because both are counted in billions. The thumbnail holds up to one.[@skin-billion] And how many
+            billions of people are there by now?[@eight-billion]
+        - text: The microbes on and in one body
+          value: 3.7*10^13
+          say: >-
+            That's the question this unit began with. There are roughly as many as your own cells.[@as-many] Is a trillion more
+            or less than a billion?
+      right: >-
+        So the witness was wrong by a factor of up to a thousand. And one body carries thousands of microbes for every person on
+        Earth.
+      hints:
+        - A thousand millions are a billion, and a thousand billions are a trillion.
+        - Only one of the four counts in trillions.
+
+  - id: broad-street
+    title: Case 3, the map of London
+    about: germ-theory
+    text: >-
+      London, 1854. [Cholera](#cholera) is raging. Many blame bad air, but John Snow suspects the
+      water.[@snow-water] He marks the cases on a map. People get their water from wells in the
+      neighbourhood.[@snow]
+
+      Here is a simpler map of our own. The points marked A, B and C are wells. Every other point is a home where
+      somebody fell ill.
+    exercise:
+      type: explore
+      ask: Move the tip of the pin to the place from which the average way to the homes is shortest.
+      controls:
+        - {id: px, label: To the right, from: 0, to: 10, step: 1, start: 1}
+        - {id: py, label: Up, from: 0, to: 10, step: 1, start: 9}
+      values:
+        way: 5*(sqrt((px-4)^2+(py-3)^2) + sqrt((px-8)^2+(py-5)^2) + sqrt((px-5)^2+(py-6)^2) + sqrt((px-7)^2+(py-2)^2) + sqrt((px-5)^2+(py-4)^2) + sqrt((px-7)^2+(py-4)^2) + sqrt((px-6)^2+(py-5.5)^2) + sqrt((px-6)^2+(py-2.5)^2) + sqrt((px-2)^2+(py-6)^2) + sqrt((px-10)^2+(py-2)^2))
+      graph:
+        alt: >-
+          A map with ten homes and three wells. Eight homes crowd round well B, a little below the middle. One home lies far to
+          the left, and one far to the right. Wells A and C lie at the top. The pin points to the place that you choose.
+        x: {label: To the right, from: 0, to: 10}
+        y: {label: Up, from: 0, to: 10}
+        curves:
+          - {label: Your pin, y: py + 5*abs(x - px), colour: gold}
+        points:
+          - {x: 4, y: 3}
+          - {x: 8, y: 5}
+          - {x: 5, y: 6}
+          - {x: 7, y: 2}
+          - {x: 5, y: 4}
+          - {x: 7, y: 4}
+          - {x: 6, y: 5.5}
+          - {x: 6, y: 2.5}
+          - {x: 2, y: 6}
+          - {x: 10, y: 2}
+          - {x: 2, y: 8, label: A}
+          - {x: 6, y: 4, label: B}
+          - {x: 9, y: 9, label: C}
+      readouts:
+        - {label: Average way to the homes, value: way, unit: m}
+      goal: way < 117
+      solution: {px: 6, py: 4}
+      right: >-
+        Well B is right there. In London the cases crowded round the well in Broad Street, and the handle of its pump was
+        taken off.[@snow] The water was not the germ itself. It was the road that the germ took.[@cholera]
+      wrong:
+        - when: way > 200
+          say: >-
+            From here, nearly everybody has a long way. If the cause were in the air of the whole city, the points would lie
+            everywhere. Where do they crowd together?
+        - when: px < 6
+          say: >-
+            You're getting close to the crowd, but most of the homes still lie further to the right. Watch how the average way
+            changes.
+        - when: px > 6
+          say: >-
+            Now you have passed the middle of the crowd. One home far out on the right pulls you there, but most of them lie more
+            to the left.
+        - when: py > 4
+          say: >-
+            Left and right are fine now. But more homes lie below the tip of your pin than above it. Go down a little.
+        - when: py < 4
+          say: >-
+            Left and right are fine now. But you have gone too far down, and more homes lie above the tip of your pin. Go up a little.
+      hints:
+        - Move the pin in one direction at a time, and keep going as long as the way gets shorter.
+        - A single home far away counts less than a whole crowd.
+
+  - id: lunch-box
+    title: Case 4, the lunch box
+    about: fungus
+    text: >-
+      A lunch box turns up behind a cupboard. In it lies a slice of bread with one round, grey-green spot. The
+      owner cuts the spot off and says, "Good as new."
+    exercise:
+      type: choice
+      ask: What would you tell the owner?
+      options:
+        - text: The spot was only the part you can see
+          correct: true
+          say: >-
+            Yes. A mould can grow into what it lives on, as a net of fine threads.[@mould-threads] A knife that follows the coloured
+            spot doesn't follow the threads. So the slice isn't as good as new.
+        - text: The spot was the whole mould, so it is gone
+          say: >-
+            It does look as if it sat on top. But think of the mushroom in the forest. Which part of a fungus do you see, and
+            which part do you miss?
+        - text: Mould is a plant, so it can't grow on in the dark
+          say: >-
+            It is often green, so the idea is not far away. But in a closed box behind a cupboard there was no light at all, and
+            it grew all the same.[@no-sunlight]
+        - text: Mould comes from bad air, so airing the bread will do
+          say: >-
+            Something did come through the air. But air alone makes no mould. What does a fungus send out that floats
+            about?[@spores]
+      hints:
+        - How does the body of most fungi look?
+        - The mould grew in the dark.
+
+  - id: a-culprit-unmasked
+    title: Case 5, a culprit unmasked
+    about: virus
+    text: >-
+      In 1918 the flu killed millions of people all over the world, and nobody knew what caused it. Only in 1933
+      was it settled that the flu of humans comes from a virus.[@flu-history] It is about 100 nanometres
+      wide.[@flu-virus]
+
+      The detective has a picture from an electron microscope, enlarged 100,000 times. One millimetre has a
+      million nanometres.
+    exercise:
+      type: number
+      ask: How many millimetres wide is the flu virus in this picture?
+      answer: 10
+      unit: mm
+      tolerance: 1%
+      given: {width: 100 nm, enlarged: 100000}
+      check: width * enlarged
+      right: >-
+        As wide as a fingernail. A yeast cell of 5 micrometres would be half a metre wide in the same picture.
+      wrong:
+        - answer: 0.01
+          say: >-
+            That's right in metres, but the question asks for millimetres. How many millimetres are 0.01 metres?
+        - answer: 10000000
+          say: >-
+            You multiplied 100 by 100,000, just as you should. But the result counts nanometres. How many millimetres is that?
+        - answer: 1
+          say: >-
+            That is right in centimetres. The question asks for millimetres, so there is one more step to go.
+        - answer: 0.001
+          say: >-
+            You divided where you should multiply. The picture makes things larger, and not smaller.
+        - answer: 100
+          say: >-
+            A hundred nanometres is the real width. Now it gets enlarged, and then turned into millimetres. One of these two
+            steps went astray.
+      otherwise: >-
+        Go step by step. First multiply 100 nanometres by 100,000. Then turn the nanometres into millimetres. One millimetre has
+        a million of them.
+      hints:
+        - Enlarged 100,000 times means multiplied by 100,000.
+        - Then turn the nanometres into millimetres.
+
+  - id: the-cow
+    title: Case 6, the hungry cow
+    about: microbiome
+    text: >-
+      A cow eats grass all day. But she can't digest the [cellulose](#cellulose) in it on her own. For that she
+      needs the microbes that live inside her.[@cows]
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: Suppose that a cow suddenly has none of these microbes any more. She goes on eating as before.
+      items:
+        - text: The energy that she gets out of the grass
+          goes: down
+          say: >-
+            She still chews and swallows as much. But the workers who took the grass apart have gone. Who does it now?[@cows]
+        - text: The cellulose that leaves her again unused
+          goes: up
+          say: >-
+            What goes in must go somewhere. If nobody breaks the cellulose down, it travels through her as it is.
+        - text: The number of her own cells that can break down cellulose
+          goes: same
+          say: >-
+            It would be handy if her body could take over. But her cells never had the tools for this job. So the number
+            was zero, and it stays at zero.
+      hints:
+        - Who did the work, the cow or her guests?
+        - Follow the grass on its way through the cow.
+
+  - id: the-road
+    title: Case 7, the road of a germ
+    about: germ-theory
+    text: >-
+      On one side of a barn sits an ill silkworm, and on the other side a healthy one. The two have never met. Yet
+      the next week both are ill, and it is the same germ. How did it get across? The detective makes a
+      sketch.
+    uncited: The case is made up. That hands, objects and air can carry germs was taught and cited in lesson 3.
+    exercise:
+      type: label
+      ask: Give each place in the sketch its part in the story.
+      figure:
+        file: figures/road.svg
+        alt: >-
+          On the left, a silkworm with a sad face, with small dots round it. In the middle, a hand carries a leaf with the same
+          dots to the right. There sits a cheerful silkworm. At the top, wind without any dots blows in through a
+          window.
+      places:
+        - part: ill
+          name: Here the germ comes from
+          find: The silkworm with the sad face on the left
+          say: >-
+            Every germ comes from another germ. So look for the place where there were already many of them.
+        - part: hand
+          name: This is the road it takes
+          find: The hand with the leaf in the middle
+          say: >-
+            It touches the one side first and then the other. It isn't ill itself, and it isn't the cause. What is it then?
+        - part: healthy
+          name: Here it multiplies next
+          find: The cheerful silkworm on the right
+          say: >-
+            A week later, this one is ill too. So what has to happen in its body before that?
+        - part: window
+          name: It has nothing to do with it
+          find: The open window at the top
+          say: >-
+            In the old days this would have been the first suspect, and some germs do travel through the air. But follow the
+            dots. Are there any in this wind?
+      extra: [The germ arises here by itself]
+      right: >-
+        From one body, along a road, into the next. Break the chain anywhere in this barn, and the second silkworm stays well. And
+        nowhere does a germ come out of nothing.
+      hints:
+        - Follow the small dots.
+        - One tile is left over. It stands for an old belief.
+
+  - id: silent-frogs
+    title: Case 8, the silent ponds
+    about: fungus
+    text: >-
+      All over the world, there are fewer and fewer frogs, toads and salamanders. Two kinds of microbe are among
+      the culprits.[@frogs] The detective gets a sample of one kind and writes down four clues. It is made of
+      cells, the cells have a nucleus, it can't live on light, and it soaks up its food.
+    exercise:
+      type: fill
+      ask: Complete the detective's report.
+      text: >-
+        It is made of cells, so it can't be a [[virus]]. The cells have a [[nucleus]], which bacteria never have. It can't
+        live on light, so it is no plant. It soaks up its food. I conclude that it is a [[fungus]].
+      extra: [bacterium, shell]
+      right: >-
+        Case solved. Both kinds belong to a small group of fungi, most of which live in water.[@frogs] Not every fungus has a
+        cap and a stalk.
+      wrong:
+        - tile: bacterium
+          gap: virus
+          say: >-
+            A bacterium is made of a cell too, only of one. So this clue can't rule it out. Who among the microbes is no cell at
+            all?
+        - tile: bacterium
+          gap: fungus
+          say: >-
+            It is a microbe and it makes animals ill, so it is a natural guess. But go back to the second sentence of the report.
+            What do bacteria never have?
+        - tile: shell
+          gap: nucleus
+          say: >-
+            A shell is what a virus has around its genes. This gap wants something inside a cell, where the DNA is kept.
+        - gap: virus
+          say: The clue is that it is made of cells. Which kind of microbe does that rule out?
+        - gap: nucleus
+          say: It is a room in the cell, and your own cells have it too. Bacteria do without it.
+        - gap: fungus
+          say: >-
+            Put the clues together. Cells with a nucleus, no life on light, and food that is soaked up. Who lives like
+            that?
+      hints:
+        - Each clue rules somebody out.
+        - The last gap is a relative of the mould and the mushroom.
+
+  - id: spilled-soup
+    title: Case 9, the sneezed-on soup
+    about: virus
+    text: >-
+      Somebody with the flu has sneezed over a bowl of warm soup. An assistant has written a report about what the
+      viruses did next. One line can't be true, and the detective wants to know which.
+    exercise:
+      type: spot
+      ask: Choose the line that can't be true.
+      lines:
+        - text: Flu viruses fell into the soup and onto the table.
+          say: >-
+            That may well be. When somebody who is ill sneezes, tiny drops with viruses fly about.[@droplets] Look at what the
+            viruses do afterwards.
+        - text: On the table they lay still and did nothing.
+          say: >-
+            It sounds as if something were missing here. But on its own, a virus uses no food and doesn't grow.[@no-cell] So this
+            is just what you'd expect.
+        - text: In the warm soup they multiplied overnight.
+          correct: true
+          say: >-
+            Yes. Bacteria can do that in soup, but a flu virus can't. It has no machinery of its own and needs a living
+            cell that fits, such as one in a nose.[@no-cell] In soup there is none.
+        - text: In a cell of somebody's nose they were copied.
+          say: >-
+            That is how it goes. The cell reads the genes of the virus and builds new ones.[@life-cycle] In which line does it
+            happen without a cell?
+      hints:
+        - Where can a virus multiply, and where not?
+        - What would be true for bacteria isn't always true for viruses.
+
+  - id: world-without
+    title: Case 10, a wish that came true
+    about: microbe
+    text: >-
+      A client had a wish. "All [microbes](#microbe) should vanish, and we would be healthy for ever!" The
+      detective advises against it. Some fungi, for example, are [decomposers](#decomposer),
+      which break down what is dead.[@decomposers] Other microbes help to make our food.[@good-work]
+    exercise:
+      type: predict
+      ask: What happens to each of these in the year after that?
+      change: Imagine that all microbes on Earth vanished overnight.
+      items:
+        - text: Dead leaves and dead wood in the forest
+          goes: up
+          say: >-
+            Leaves would go on falling. But they don't vanish by themselves, somebody has to break them down. Who, if not the
+            decomposers?[@decomposers]
+        - text: New cases of colds and flu
+          goes: down
+          say: >-
+            On this point the client was right. Without viruses there are no colds and no flu.[@cold] But look at what gets lost
+            as well.
+        - text: Freshly made yoghurt and cheese
+          goes: down
+          say: >-
+            Milk alone doesn't turn into yoghurt. Microbes do that work.[@good-work] So the shelves in the shop would soon be
+            empty.
+        - text: Broken arms
+          goes: same
+          say: >-
+            A bone breaks in a fall, with or without microbes. Not everything that hurts comes from a germ.
+      hints:
+        - Go through the jobs that microbes do.
+        - One of the four has nothing to do with microbes at all.
+
+  - id: slime-in-the-cave
+    title: Case 11, slime in the cave
+    about: bacterium
+    challenge: true
+    text: >-
+      The last folder. Deep in a cave, somebody has found a slimy layer on the rock. It is alive, and it is made
+      of single cells. The finder is sure that they are bacteria.
+    exercise:
+      type: choice
+      ask: Which finding would prove the finder wrong?
+      options:
+        - text: The cells have a nucleus
+          correct: true
+          say: >-
+            Yes. No bacterium has one, so a single look would settle it.[@no-nucleus] If there is no nucleus, it could be
+            bacteria. But then the archaea are in the running too.
+        - text: The cave is far too hot for ordinary living things
+          say: >-
+            It would be a surprise, but no proof. Some bacteria love heat. They grow best between 45 and 70 °C, and many live in
+            hot springs.[@heat-lovers]
+        - text: Some of the cells can be seen without a microscope
+          say: >-
+            That would be very unusual. Still, you know a bacterium that is large enough to be seen.[@giants] So what would
+            really rule bacteria out?
+        - text: Nobody who touched it fell ill
+          say: >-
+            Bacteria have a bad name, so one expects trouble. But most of them are harmless.[@mostly-harmless] That nobody fell
+            ill says nothing against them.
+      hints:
+        - Look for something that no bacterium has.
+        - Three of these findings are possible with bacteria, even if some would surprise you.
+
+adapted_from:
+  - source: kimball-biology
+    parts: the story of John Snow's map in section 20.1, and the size of the flu virus in section 19.3B
+    changes: The map is replaced by a small one of our own with made-up points, on which the learner looks for the well.
+
+evidence:
+  - id: microscopes
+    source: struelens-reading-genes-microbes-stop
+    where: The section "What Causes Infectious Diseases?", first paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2024.1395710
+    says: >-
+      Seeing bacteria takes a microscope with 1,000 times magnification. Seeing viruses takes an electron microscope, which
+      magnifies 10,000 to 100,000 times.
+    quote: To see viruses, we need a more powerful type of microscope called an electron microscope
+  - id: giants
+    source: kaiser-microbiology
+    where: Section 2.1, Sizes, Shapes, and Arrangements of Bacteria, the exceptions named at the start
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/2%3A_The_Prokaryotic_Cell_-_Bacteria/2.1%3A_Sizes_Shapes_and_Arrangements_of_Bacteria
+    says: >-
+      Some bacteria can reach sizes that are just visible to the naked eye. Thiomargarita namibiensis is a spherical
+      bacterium between 100 and 750 µm in diameter.
+    quote: Exceptions have been discovered that can reach sizes just visible to the naked eye
+  - id: yeast-size
+    source: kaiser-microbiology
+    where: Section 8.2, Yeasts, the part on yeast morphology
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/08%3A_Fungi/8.2%3A_Yeasts
+    says: Yeasts are single-celled fungi. They usually look like oval cells, 1 to 5 µm wide and 5 to 30 µm long.
+    quote: unicellular fungi which usually appear as oval cells 1-5 µm wide by 5-30 µm long
+  - id: flu-virus
+    source: kimball-biology
+    where: Section 19.3B, Influenza, the part "The Influenza A Virus"
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3B%3A_Influenza
+    says: The particle of the influenza A virus is a ball about 100 nm across.
+    quote: a globular particle (about 100 nm in diameter)
+  - id: phages
+    source: hill-bacteriophages
+    where: The section "Bacteriophages - Viruses That Infect Bacteria", second paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2019.00146
+    says: Phages are viruses that infect bacteria. Viruses are so small that we can't see them with normal microscopes.
+    quote: Viruses are so small that we cannot see them with normal microscopes
+  - id: no-nucleus
+    source: kimball-biology
+    where: Section 19.2A, Bacteria, first paragraph and "Properties of Bacteria"
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria
+    says: Bacteria are single cells without a membrane-enclosed nucleus. The archaea have none either.
+    quote: Bacteria are microscopic organisms whose single cells have neither a membrane-enclosed nucleus
+  - id: virus-parts
+    source: kimball-biology
+    where: Section 19.3A, Viruses, the opening and the list of what a virion consists of
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses
+    says: A virus particle has an outer shell of protein, and inside it a genome of DNA or RNA.
+    quote: An outer shell, the capsid, made of protein
+  - id: fungus-nucleus
+    source: romo-disarming-transformer-fungus
+    where: The section "What Are Fungi?", first paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2019.00047
+    says: The cells of fungi have a nucleus, which bacteria and viruses don't have.
+    quote: their cells have organelles, such as a nucleus and mitochondria, which bacteria and viruses do not have
+  - id: skin-billion
+    source: parks-microbiomes
+    where: Chapter 7, The Skin Microbiome, the section "Composition and Stability", first sentence
+    link: https://uta.pressbooks.pub/microbiomeshealthandtheenvironment/chapter/the-skin-microbiome/
+    says: On one square centimetre of skin there can be up to one billion microorganisms.
+    quote: Within a single square centimeter on the skin there can be up to one billion microorganisms
+  - id: own-cells
+    source: kaiser-microbiology
+    where: Section 1.1, Introduction to Microbiology, the part on the human microbiota and microbiome
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.1%3A_Introduction_to_Microbiology
+    says: >-
+      The typical human body contains an estimated 37 trillion human cells. For the microbes, the same place says over 100
+      trillion, which is more than the estimate that we follow.
+  - id: eight-billion
+    source: maki-fungi-that-fight-bugs
+    where: Abstract, first sentence
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2026.1619163
+    says: The world has more than eight billion people.
+    quote: The world has more than eight billion people
+  - id: as-many
+    source: arnoldini-how-gut-microbiota-influences
+    where: 'The section "The Gut Microbiota: Nuts and Bolts", first paragraph'
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2021.576428
+    says: On and inside our bodies, we have roughly as many microbes as human cells.
+    quote: On and inside our bodies, we have roughly as many microbes as human cells
+  - id: snow
+    source: kimball-biology
+    where: Section 20.1, Epidemiology, the part "John Snow - the First Epidemiologist"
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/20%3A_General_Science/20.01%3A_Epidemiology
+    says: >-
+      In 1854, during an outbreak of cholera in London, John Snow put all the cases he learned of on a map. Water was pumped
+      from wells in the neighbourhoods. The cases lay close together round one well in Broad Street, and the handle of its pump
+      was removed. That was long before the germ was clearly recognised. We leave out the source's claim that this ended the
+      epidemic.
+    quote: plotted on a map the location of all the cases he learned of
+  - id: snow-water
+    source: bazan-principles-epidemiology
+    where: 'The chapter "Introduction and History of Epidemiology", the part "John Snow: The Father of Modern Epidemiology (1854)"'
+    link: https://iopn.library.illinois.edu/pressbooks/epidemiologyaprimer/chapter/introductionandhistory/
+    says: >-
+      At that time, cholera was believed to spread through bad air. John Snow thought that it passed on through dirty water,
+      and he mapped the cases in Soho, a district of London.
+    quote: Snow hypothesized that cholera was transmitted through contaminated water
+  - id: cholera
+    source: kimball-biology
+    where: Section 19.2A, Bacteria, the paragraph on Vibrio cholerae
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria
+    says: >-
+      Cholera is a severe illness of the intestine, caused by the bacterium Vibrio cholerae. People get it from food or, more
+      often, from water that is contaminated with the bacteria.
+    quote: water that is contaminated with the bacteria
+  - id: mould-threads
+    source: kaiser-microbiology
+    where: Section 8.3, Molds, the part on mould morphology
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/08%3A_Fungi/8.3%3A_Molds
+    says: >-
+      Moulds are made of threads. They grow at the tips of their threads, and so they can get into the surfaces on which they
+      begin to grow.
+    quote: are able to penetrate the surfaces on which they begin growing
+  - id: no-sunlight
+    source: maki-fungi-that-fight-bugs
+    where: The section "What are Entomopathogenic Fungi?", first paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2026.1619163
+    says: Fungi can be confused with plants, but unlike plants they can't produce their own food from sunlight.
+    quote: unlike plants, fungi cannot produce their own food from sunlight
+  - id: spores
+    source: kimball-biology
+    where: Section 19.1.7, Fungi, the paragraph on spores
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.07%3A_Fungi
+    says: Fungi spread by spores, usually carried by the wind. Spores are present almost everywhere.
+    quote: Fungi disperse themselves by releasing spores, usually windblown
+  - id: flu-history
+    source: kimball-biology
+    where: Section 19.3B, Influenza, second and third paragraph
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3B%3A_Influenza
+    says: >-
+      The flu of 1918 killed an estimated 20 to 50 million people worldwide. No one knew at the time what caused it. Only in
+      1930 (in pigs) and 1933 (in humans) was it established that influenza is caused by a virus.
+    quote: No one at the time even knew what disease agent was causing the pandemic
+  - id: cows
+    source: kaiser-microbiology
+    where: Section 1.1, Introduction to Microbiology, "Benefits of Microbial Activity", the part on agriculture
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.1%3A_Introduction_to_Microbiology
+    says: Microbes are essential for cows and sheep, so that they can digest the cellulose of the grasses that they eat.
+    quote: They are also essential in enabling ruminant animals such as cows and sheep to digest cellulose from the grasses they eat
+  - id: frogs
+    source: kimball-biology
+    where: Section 19.1.7, Fungi, the part on chytrids
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.07%3A_Fungi
+    says: >-
+      Two species of chytrids are responsible for the recent worldwide decline of frogs, toads and salamanders. Chytrids are a
+      group of fungi with few species, and mostly aquatic.
+    quote: Two species are responsible for the recent worldwide decline in amphibian populations (frogs, toads, and salamanders)
+  - id: droplets
+    source: struelens-reading-genes-microbes-stop
+    where: The section "Epidemics and Pandemics - When Infectious Diseases Spread", first paragraph
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2024.1395710
+    says: Coughing, sneezing or speaking sends tiny droplets with viruses flying through the air.
+    quote: actions that send tiny, virus-containing droplets flying through the air
+  - id: no-cell
+    source: kaiser-microbiology
+    where: Section 10.1, General Characteristics of Viruses, the lists of living and nonliving characteristics
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_4%3A_Eukaryotic_Microorganisms_and_Viruses/10%3A_Viruses/10.01%3A_General_Characteristics_of_Viruses
+    says: Viruses aren't cells. They have no metabolism of their own, and reproduce only in living host cells.
+    quote: They carry out no metabolism on their own and must replicate using the host cell's metabolic machinery
+  - id: life-cycle
+    source: kimball-biology
+    where: Section 19.3A, Viruses, the part "Life Cycle"
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses
+    says: >-
+      The virus attaches to the host cell. Inside, its genes are read, which leads to proteins that copy the genome and form
+      new shells.
+    quote: The virion attaches to the surface of the host cell
+  - id: decomposers
+    source: kimball-biology
+    where: Section 19.1.7, Fungi, "Characteristics of Fungi", the sentence on fungi that live as saprophytes
+    link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.07%3A_Fungi
+    says: >-
+      Fungi that get their food from the surroundings decompose dead organisms. This sets free the nutrients in them, so that
+      living things can use them again.
+    quote: decomposing dead organisms and releasing their nutrients for reuse by the living
+  - id: good-work
+    source: kaiser-microbiology
+    where: Section 1.1, Introduction to Microbiology, "Benefits of Microbial Activity"
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.1%3A_Introduction_to_Microbiology
+    says: Microbial fermentation is used to produce yoghurt, cheeses and leavened breads.
+  - id: cold
+    source: silva-we-are-never-alone
+    where: The section "Taking Care of the Gut Microbiota", the paragraph on antibiotics
+    link: https://kids.frontiersin.org/articles/10.3389/frym.2017.00035
+    says: Colds and the flu are caused by viruses.
+    quote: these diseases are caused by viruses
+  - id: heat-lovers
+    source: kaiser-microbiology
+    where: Section 17.2, Factors that Influence Bacterial Growth, the list of groups by temperature
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_7%3A_Microbial_Genetics_and_Microbial_Metabolism/17%3A_Bacterial_Growth_and_Energy_Production/17.2%3A_Factors_that_Influence_Bacterial_Growth
+    says: Thermophiles are heat-loving bacteria. They grow best between 45 and 70 °C, and are commonly found in hot springs.
+    quote: Thermophiles are heat-loving bacteria
+  - id: mostly-harmless
+    source: kaiser-microbiology
+    where: Section 1.1, Introduction to Microbiology, "The Big Picture of Infectious Diseases"
+    link: https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_1%3A_Introduction_to_Microbiology_and_Prokaryotic_Cell_Anatomy/1%3A_Fundamentals_of_Microbiology/1.1%3A_Introduction_to_Microbiology
+    says: The overwhelming majority of microbes are harmless to humans, and many are beneficial.
+    quote: The overwhelming majority of microbes are harmless to humans and, in fact, many are beneficial

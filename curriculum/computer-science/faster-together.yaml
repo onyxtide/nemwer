@@ -1,0 +1,96 @@
+format: unit/1
+id: faster-together
+title: Faster together
+question: Why don't a hundred processors make a program a hundred times faster?
+summary: Sharing work between many processors, what limits the gain, and machines built to do one thing a thousand times.
+
+animal:
+  model: matabele-ant
+  name: Matabele ant
+  story: >-
+    Megaponera ants eat only termites. They go on huge joint hunts, in which workers catch as many
+    termites as they can carry and bring them home. One mouthful is small, but many feed a nest.
+  source: whitaker-species-interactions-ants
+  where: The section on ants as predators, and Figure 2
+
+concepts:
+  - id: parallel-speedup
+    title: How much faster can it get?
+    summary: If a tenth of a job must run in order, even endless processors make it at most ten times faster. Bigger jobs may gain more.
+    level: advanced
+    needs: [threads, big-o-notation]
+    aliases: [amdahls-law]
+    sources: [severance-high-performance-computing, mckenney-parallel-programming]
+  - id: data-parallelism
+    title: The same for all
+    summary: Many programs do the same with each item of a long list. One instruction can then work on several numbers at once.
+    level: advanced
+    needs: [loops, arrays, superscalar-execution]
+    related: [cache-friendly-code]
+    aliases: [simd, vectorisation]
+    sources: [severance-high-performance-computing, harris-array-programming-numpy]
+  - id: gpu
+    title: Graphics chips
+    summary: A graphics chip has many small processors, often hundreds or more. Each is rather slow, but together they quickly do the same to many numbers.
+    level: advanced
+    needs: [data-parallelism, memory-hierarchy]
+    related: [rasterisation, mathematics/matrix-multiplication, ai-and-machine-learning/neural-networks]
+    aliases: [graphics-processor]
+    sources: [patterson-why-phone-so-fast, njoroge-advanced-computer-organization]
+  - id: synchronisation-cost
+    title: The price of agreeing
+    summary: Threads that keep asking each other get little done. Many good parallel programs split the data, so that each thread owns its part.
+    level: advanced
+    needs: [parallel-speedup, locks, cache-coherence]
+    aliases: [data-ownership]
+    sources: [mckenney-parallel-programming]
+  - id: mapreduce
+    title: Split, work, merge
+    summary: Thousands of computers each work on the piece of data that they hold. Then the results are sorted by key and merged.
+    level: advanced
+    needs: [divide-and-conquer, higher-order-functions, processes]
+    related: [aggregation]
+    aliases: [hadoop]
+    sources: [brown-architecture-open-source-applications]
+  - id: volunteer-computing
+    title: Jobs for idle computers
+    summary: Work that falls into independent jobs can go to any computer that is free. If one drops out, its job goes to another.
+    level: advanced
+    needs: [parallel-speedup, client-and-server]
+    related: [containers]
+    aliases: [high-throughput-computing]
+    sources: [erickson-wrangling-distributed-computing-high]
+  - id: mixed-precision
+    title: Fewer digits, more speed
+    summary: Short numbers are quicker to move and to multiply. Do most of the work with them, and use long ones only where rounding would hurt.
+    level: advanced
+    needs: [data-parallelism, mathematics/floating-point-numbers]
+    sources: [higham-mixed-precision-algorithms-numerical]
+
+lessons:
+  - id: the-part-you-cant-share
+    title: The part you can't share
+    short: The part you can't share
+    goal: Work out the most that a hundred helpers can bring.
+    teaches: [parallel-speedup, synchronisation-cost]
+  - id: in-step
+    title: In step
+    short: In step
+    goal: Rewrite a loop so that a thousand units can march through it together.
+    teaches: [data-parallelism, gpu]
+  - id: split-work-merge
+    title: Split, work, merge
+    short: Split, work, merge
+    goal: Count the words of a library with a thousand computers.
+    teaches: [mapreduce, volunteer-computing]
+  - id: enough-digits
+    title: Enough digits
+    short: Enough digits
+    goal: Save time by throwing away digits that nobody needs.
+    teaches: [mixed-precision]
+
+checkpoint:
+  id: faster-together-checkpoint
+  title: Hire the helpers
+  short: Checkpoint
+  goal: Decide how to share a job, and predict how fast it gets.

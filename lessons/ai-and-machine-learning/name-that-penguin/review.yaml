@@ -1,0 +1,266 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: name-that-penguin
+answers:
+- seal: b40c846d1c03
+  by: ai
+  'on': '2026-12-28'
+  note: Nothing unclear. The long arrow stands beside the back, not on the flipper, but no other name fits it.
+  step: a-new-job
+  answer:
+  - Length of the bill
+  - Height of the bill
+  - Length of the flipper
+  - Weight
+  right: true
+- seal: b43220d602a6
+  by: ai
+  'on': '2026-12-27'
+  step: one-bird-one-row
+  answer:
+  - example
+  - feature
+  - label
+  right: true
+- seal: 71836e41dc35
+  by: ai
+  'on': '2026-12-28'
+  step: which-one-is-the-label
+  answer:
+  - - 'To guess the weight of a bird: its species'
+    - 'To guess the rain of tomorrow: how damp the air is today'
+    - 'To guess the price of a flat: how many rooms it has'
+  - - 'To guess the rain of tomorrow: whether it really rained on that day'
+    - 'To guess the price of a flat: what a buyer paid for it'
+    - 'To guess the weight of a bird: what the scales showed'
+  right: true
+- seal: a44e3055f1d6
+  by: ai
+  'on': '2026-12-27'
+  step: count-the-features
+  answer: 6.0
+  right: true
+- seal: 478142cdc401
+  by: ai
+  'on': '2026-12-27'
+  step: which-way-fits
+  answer:
+  - - Old weather reports, and the rain that fell the day after
+    - Photos of leaves, each with the name of the tree
+  - - A million songs, to be put together by how they sound
+    - Photos of a trip, to be sorted into piles that look alike
+  - - A chess program that hears at the end whether it has won
+    - A robot dog that gets a point for each metre without a fall
+  right: true
+- seal: 15ddb69a6501
+  by: ai
+  'on': '2026-12-27'
+  step: the-storm
+  answer:
+    first: 190.0
+    second: 217.0
+  right: true
+- seal: 4dc4431c02c4
+  by: ai
+  'on': '2026-12-28'
+  step: over-the-ice
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  right: true
+- seal: 31a5daa2f39f
+  by: ai
+  'on': '2026-12-27'
+  step: sixty-moves
+  answer:
+  - 0
+  right: true
+- seal: f846a817e464
+  by: ai
+  'on': '2026-12-28'
+  note: The third line took a second reading. I took "the work for penguin experts" to be the work of writing the
+    species into the list, which falls away when the next list has no names. The text before it says only that labels
+    made by people are expensive.
+  step: without-the-names
+  answer:
+  - same
+  - down
+  - down
+  right: true
+- seal: 8575d420f2a2
+  by: ai
+  'on': '2026-12-27'
+  step: five-piles
+  answer: 2
+  right: true
+sources:
+- seal: b72f5b90eb93
+  by: ai
+  'on': '2026-12-28'
+  note: 'Opened the first link (page last updated 2025-09-03), section "1. Formulate/outline the problem: penguin
+    classification". It says "three penguin species observed on three islands in the Palmer Archipelago, Antarctica",
+    lists flipper length, beak length, beak width, body mass and sex, and gives the goal of predicting the species.
+    Remark: within this section the names of the species stand only in the text alternative of the picture ("Chinstrap,
+    Gentoo and Adele"). The running text names them in later sections.'
+  evidence: penguin-list
+  verdict: supported
+- seal: 0ee46fe38cc4
+  by: ai
+  'on': '2026-12-28'
+  note: Opened 2-keras.html, part “Inspecting the data”. Rows 0 to 2 are Adelie, Torgersen, with bills of 39.1,
+    39.5 and 40.3 mm and flippers of 181, 186 and 195 mm. “There are 344 samples” stands a few lines below the table.
+  evidence: first-rows
+  verdict: supported
+- seal: c8be4817c5ca
+  by: ai
+  'on': '2026-12-28'
+  note: Opened episode 2, "Inspecting the data". The table shows the seven columns, and the text below it says 344
+    samples, 7 columns and 6 features, with all columns but the species as features. The source calls the height
+    of the bill its depth.
+  evidence: seven-columns
+  verdict: supported
+- seal: 4c0f62ff1984
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the Introduction, section "Data", first paragraph. It defines examples, features and the label as
+    our summary does. It says "numerical attributes" and calls the label a "designated target", which "the right
+    answer" puts in simpler words.
+  evidence: features-and-label
+  verdict: supported
+- seal: 8291f89de722
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the episode, section "The penguins dataset". Body mass is the feature, bill depth the label, and
+    the labels are called "answers" that the model is trained to predict. The source shows only this one case and
+    doesn't say outright that the question decides. That follows, because the label is what the model should predict.
+  evidence: height-as-label
+  verdict: supported
+- seal: b45b427b4772
+  by: ai
+  'on': '2026-12-28'
+  note: 'The site refused me, so I read a saved copy of the PDF. Page 20, as printed on the page, first column.
+    It names three key branches: trained with labelled data, learning without labels, and learning from experience
+    with a reward function.'
+  evidence: three-branches
+  verdict: supported
+- seal: b52c6a7586aa
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the PDF, printed page 20, “Branches of machine learning” in section 1.3, last point in the first
+    column. The agent is to learn the consequences of its decisions and to use this to find strategies that maximise
+    its rewards.
+  evidence: learn-from-reward
+  verdict: supported
+- seal: cff287be8c1b
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the chapter page, first paragraph of the section. It says “scalar reward”, which is a single number,
+    and gives the order observation, action, reward, new state. The words behind the last mark follow from this
+    and from the story, because the agent receives nothing but an observation and a reward.
+  evidence: reward-number
+  verdict: supported
+- seal: 4e852053cfa9
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the Introduction, "Reinforcement Learning and Agents", paragraph on the three challenges. Credit
+    assignment is the first of them, with the chess game of 60 moves as its example.
+  evidence: credit
+  verdict: supported
+- seal: 65cb75e99e74
+  by: ai
+  'on': '2026-12-28'
+  note: 'Opened the episode, sections "Unsupervised learning" and "Clustering". Both say what our summary says:
+    no labels, the algorithm tries to find its own patterns, and clustering groups data points that are similar
+    to each other.'
+  evidence: clusters
+  verdict: supported
+- seal: 58dcc86c3d5d
+  by: ai
+  'on': '2026-12-28'
+  note: Opened 05-clustering.html, first paragraph of “K-means clustering”. It covers the centre, the smallest distance
+    and that the number of clusters has to be told. The list “Limitations of k-means” further down also says that
+    it always finds the number of clusters it was asked for, which backs “it can”.
+  evidence: middle
+  verdict: supported
+- seal: 7f897e0f9e5f
+  by: ai
+  'on': '2026-12-28'
+  note: 'Opened the chapter page, first sentence of the section: “Human-annotated labels are expensive and task-specific”,
+    while raw text, images, audio and scientific measurements are abundant.'
+  evidence: labels-dear
+  verdict: supported
+reading:
+- seal: 834b70edb81b
+  by: ai
+  'on': '2026-12-28'
+  note: Each mark has one good name, and it can be found from the descriptions alone, without the picture. The replies
+    ask about the size itself and don't name it. "Weight" for body mass is a usual simplification.
+  part: a-new-job
+  verdict: ok
+- seal: 992ed773d541
+  by: ai
+  'on': '2026-12-28'
+  part: one-bird-one-row
+  verdict: ok
+- seal: cfc225942af1
+  by: ai
+  'on': '2026-12-28'
+  part: which-one-is-the-label
+  verdict: ok
+- seal: 679aa524e620
+  by: ai
+  'on': '2026-12-28'
+  note: The reply to 5 fits somebody who left out the island. Somebody who left out the sex of the bird gets less
+    help from it, but the way through the columns is still clear.
+  part: count-the-features
+  verdict: ok
+- seal: a8ee35cc026b
+  by: ai
+  'on': '2026-12-28'
+  note: The three parts of the kitchen fit the three ways one to one, and the limit is the right one. The groups
+    in the middle are told apart by a dashed line as well as by colour.
+  part: three-ways
+  verdict: ok
+- seal: 210ca0e20d17
+  by: ai
+  'on': '2026-12-28'
+  part: which-way-fits
+  verdict: ok
+- seal: 9ce2a628ae9c
+  by: ai
+  'on': '2026-12-28'
+  note: I tried all positions of the flags. The goal can be reached (29 mm at best, below 36 is enough), and each
+    wrong position gets a reply that fits it.
+  part: the-storm
+  verdict: ok
+- seal: df8691ae545e
+  by: ai
+  'on': '2026-12-28'
+  part: over-the-ice
+  verdict: ok
+- seal: 2a0227f1cd80
+  by: ai
+  'on': '2026-12-28'
+  part: sixty-moves
+  verdict: ok
+- seal: 289e38c1008a
+  by: ai
+  'on': '2026-12-28'
+  note: The third item asks about the next list, while the change is about this one. It can be worked out, but it
+    takes a second reading.
+  part: without-the-names
+  verdict: ok
+- seal: 4543b1b2e759
+  by: ai
+  'on': '2026-12-28'
+  note: '"A method like that has to be told how many groups" is right for the method with the flags. Other methods
+    find the number of groups themselves.'
+  part: five-piles
+  verdict: ok
+- seal: 48186128b12c
+  by: ai
+  'on': '2026-12-28'
+  part: lesson
+  verdict: ok

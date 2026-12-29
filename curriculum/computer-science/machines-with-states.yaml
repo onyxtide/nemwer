@@ -1,0 +1,99 @@
+format: unit/1
+id: machines-with-states
+title: Machines with states
+question: How does a door know that you typed the right code?
+summary: Machines that are always in one of a few states, the patterns they recognise, and what they can never do.
+
+animal:
+  model: boreal-chorus-frog
+  name: Boreal chorus frog
+  story: >-
+    When it gets cold enough, this frog freezes: its heart stops and it no longer breathes. In
+    spring it thaws and hops on. Two states, and the temperature moves it from one to the other.
+  source: cram-do-not-croak-story
+  where: Boreal chorus frogs tolerate freezing
+
+concepts:
+  - id: state-machine
+    title: State machines
+    summary: The machine is always in one of a few states. What happens next depends only on the state and on what comes in.
+    level: foundations
+    needs: [conditionals]
+    related: [robotics/behaviour-tree]
+    aliases: [engineering/state-machine]
+    sources: [lehman-mathematics-computer-science]
+  - id: finite-automata
+    title: Finite automata
+    summary: A finite automaton reads a word letter by letter and ends in a state that says yes or no. Its state is its only memory.
+    level: core
+    needs: [state-machine, mathematics/sets]
+    aliases: [mathematics/finite-automata, finite-state-machines]
+    sources: [maheshwari-introduction-theory-computation]
+  - id: nondeterministic-automata
+    title: Several states at once
+    summary: Allow several next states for the same letter, and say yes if any way works. This is easier to design, but recognises nothing new.
+    level: core
+    needs: [finite-automata]
+    aliases: [nfa]
+    sources: [maheshwari-introduction-theory-computation]
+  - id: regular-expressions
+    title: Regular expressions
+    summary: A short formula describes a pattern, such as one or more digits. Every such pattern has a finite automaton, and the other way round.
+    level: core
+    needs: [nondeterministic-automata]
+    related: [string-matching]
+    aliases: [regex]
+    sources: [maheshwari-introduction-theory-computation]
+  - id: limits-of-finite-memory
+    title: What finite memory can't do
+    summary: "No finite automaton can check whether a word has as many a's as b's. Somewhere it returns to an earlier state, and has lost count."
+    level: core
+    needs: [finite-automata, mathematics/pigeonhole-principle, mathematics/proof-by-contradiction]
+    aliases: [pumping-lemma]
+    sources: [maheshwari-introduction-theory-computation]
+  - id: context-free-grammars
+    title: Grammars for languages
+    summary: A few rules that may use themselves describe endlessly many sentences, with brackets inside brackets. Most of a programming language's syntax is described like this.
+    level: core
+    needs: [regular-expressions, recursion]
+    related: [parsing]
+    sources: [maheshwari-introduction-theory-computation]
+  - id: pushdown-automata
+    title: A machine with a stack
+    summary: Give a finite automaton a stack, and let it try several ways at once. It then recognises exactly what grammars of this kind describe.
+    level: core
+    needs: [context-free-grammars, stacks]
+    sources: [maheshwari-introduction-theory-computation]
+
+lessons:
+  - id: always-in-one-state
+    title: Always in one state
+    short: Always in one state
+    goal: Describe a door, a lamp or a ticket machine by its states.
+    teaches: [state-machine]
+  - id: yes-or-no-letter-by-letter
+    title: "Yes or no, letter by letter"
+    short: "Yes or no, letter by letter"
+    goal: Build a machine that accepts the right words and no others.
+    teaches: [finite-automata, nondeterministic-automata]
+  - id: patterns-in-a-line
+    title: Patterns in a line
+    short: Patterns in a line
+    goal: Describe what a phone number looks like, and find every one in a text.
+    teaches: [regular-expressions]
+  - id: the-machine-that-cant-count
+    title: The machine that can't count
+    short: Machine that can't count
+    goal: Prove that something is impossible with only a few states.
+    teaches: [limits-of-finite-memory]
+  - id: brackets-in-brackets
+    title: Brackets in brackets
+    short: Brackets in brackets
+    goal: Write rules for sentences that can contain themselves.
+    teaches: [context-free-grammars, pushdown-automata]
+
+checkpoint:
+  id: machines-with-states-checkpoint
+  title: The right machine
+  short: Checkpoint
+  goal: Choose the weakest machine that can still do the job.

@@ -1,0 +1,74 @@
+format: unit/1
+id: finding-a-way-by-search
+title: Finding a way by search
+question: How does a machine think ahead?
+summary: Puzzles as maps, good guesses about the way, and games in which somebody answers each of your moves.
+
+animal:
+  model: theseus-mouse
+  name: Theseus, the maze mouse
+  story: >-
+    In 1952, Claude Shannon showed a mechanical mouse named Theseus. It found its way through a maze
+    by trial and error. The maze itself remembered the way, with magnets and relays under its floor.
+  source: sutton-reinforcement-learning
+  where: Section 1.7, on machines that learned by trial and error
+
+concepts:
+  - id: state-space-search
+    title: Puzzles as maps
+    summary: Write a puzzle as states with moves between them, and solving it means finding a path. Often there are far too many states to try.
+    level: core
+    needs: [agents-and-environments]
+    related: [mathematics/networks, mathematics/shortest-paths, computer-science/algorithms]
+    aliases: [breadth-first-search, depth-first-search]
+    sources: [poole-artificial-intelligence]
+  - id: heuristic-search
+    title: Searching with a good guess
+    summary: A guess of the distance left tells the search where to look first. If it is never too high, A-star search finds the best path.
+    level: core
+    needs: [state-space-search]
+    related: [computer-science/heuristics]
+    aliases: [a-star, best-first-search]
+    sources: [poole-artificial-intelligence]
+  - id: game-tree-search
+    title: Your move, my move
+    summary: In a game for two, each move is answered by another. Expect the best reply at every step, and work back from the end.
+    level: core
+    needs: [state-space-search]
+    related: [mathematics/zero-sum-games]
+    aliases: [minimax]
+    sources: [poole-artificial-intelligence]
+  - id: alpha-beta-pruning
+    title: Skip what can't matter
+    summary: Once a reply shows that a move is worse than one you already have, stop looking. The result is the same, with less work.
+    level: core
+    needs: [game-tree-search]
+    sources: [poole-artificial-intelligence]
+
+lessons:
+  - id: a-puzzle-is-a-map
+    title: A puzzle is a map
+    short: A puzzle is a map
+    goal: How to turn a puzzle into a search for a path.
+    teaches: [state-space-search]
+  - id: warmer-or-colder
+    title: Warmer or colder?
+    short: Warmer or colder?
+    goal: How a good guess about the way saves most of the search.
+    teaches: [heuristic-search]
+  - id: your-move-my-move
+    title: Your move, my move
+    short: Your move, my move
+    goal: How a machine plays against somebody who wants to win as well.
+    teaches: [game-tree-search]
+  - id: cut-that-branch
+    title: Cut that branch
+    short: Cut that branch
+    goal: How to prove that a move isn't worth another look.
+    teaches: [alpha-beta-pruning]
+
+checkpoint:
+  id: finding-a-way-by-search-checkpoint
+  title: Out of the maze
+  short: Checkpoint
+  goal: Choose a search that fits, and find the way with little work.

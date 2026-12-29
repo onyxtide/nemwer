@@ -1,0 +1,68 @@
+format: unit/1
+id: exact-steps
+title: Exact steps
+question: How do you explain something to a machine that guesses nothing?
+summary: What an algorithm is, how to write one down, and how to cut a big task into small ones.
+
+animal:
+  model: cowichan-lake-lamprey
+  name: Cowichan Lake lamprey
+  story: >-
+    This rare lamprey builds its nest with its mouth, moving small pebbles and rocks around. The
+    male usually starts, and the female joins in. Each move is simple, and step by step the nest
+    takes shape.
+  source: wade-discovering-mysterious-spawning-habits
+  where: The hunt for spawning lamprey
+
+concepts:
+  - id: algorithms
+    title: Algorithms
+    summary: An algorithm is a list of exact steps from an input to an answer. Each step is so simple that nobody has to guess.
+    level: foundations
+    aliases: [mathematics/algorithms, algorithm]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms, maheshwari-introduction-theory-computation]
+  - id: pseudocode
+    title: Pseudocode
+    summary: Pseudocode writes an algorithm for people, halfway between a language like English and a programming language.
+    level: foundations
+    needs: [algorithms]
+    related: [program-variables]
+    sources: [erickson-algorithms, busbee-programming-fundamentals]
+  - id: decomposition
+    title: Cutting a task into parts
+    summary: A big task becomes easier when you cut it into parts that each do one clear thing.
+    level: foundations
+    needs: [algorithms]
+    related: [functions-in-code]
+    sources: [abelson-sicp, busbee-programming-fundamentals]
+  - id: abstraction
+    title: Hiding the details
+    summary: Once a part works, you only need to know what it does and not how. That is called abstraction.
+    level: foundations
+    needs: [decomposition]
+    related: [modularity]
+    aliases: [black-box]
+    sources: [abelson-sicp]
+
+lessons:
+  - id: recipes-without-guessing
+    title: Recipes without guessing
+    short: Recipes without guessing
+    goal: Tell a real algorithm from a recipe that relies on common sense.
+    teaches: [algorithms]
+  - id: writing-steps-for-people
+    title: Writing steps for people
+    short: Writing steps for people
+    goal: Read and write steps that no reader can misunderstand, without any programming language.
+    teaches: [pseudocode]
+  - id: big-task-small-parts
+    title: Big task, small parts
+    short: Big task, small parts
+    goal: Split a task that looks too big, and then forget the details of each part on purpose.
+    teaches: [decomposition, abstraction]
+
+checkpoint:
+  id: exact-steps-checkpoint
+  title: Guide the machine
+  short: Checkpoint
+  goal: Find the missing step, the vague step and the part that can be reused.

@@ -1,0 +1,100 @@
+format: unit/1
+id: genes-that-cheat
+title: Genes that cheat
+question: Can a gene cheat?
+summary: What happens when pieces of DNA serve themselves, and how genomes keep them in check.
+
+animal:
+  model: zebra-finch
+  name: Zebra finch
+  story: >-
+    In zebra finches, the cells that lead to eggs and sperm hold a chromosome that the rest of
+    the body lacks. More than 115 genes lie on it, and many of them seem to be in use.
+  source: kinsella-songbird-germline-chromosome
+  where: Abstract and introduction
+  link: https://www.nature.com/articles/s41467-019-13427-4
+
+concepts:
+  - id: genetic-conflict
+    title: Conflict inside the genome
+    summary: An allele can spread without helping its carrier, if it gets into more of the young. Genes in one body can then have opposed interests.
+    level: expert
+    needs: [selection-coefficient, segregation]
+    related: [biology/levels-of-selection]
+    aliases: [selfish-genetic-element]
+  - id: meiotic-drive
+    title: Breaking the rule of one in two
+    summary: Some alleles or whole chromosomes get into more than half of the working eggs or sperm. They break the rule of equal chances.
+    level: expert
+    needs: [genetic-conflict]
+    aliases: [segregation-distortion]
+    sources: [coop-population-genetics-notes]
+  - id: transposon-silencing
+    title: Keeping jumpers quiet
+    summary: In the cells that lead to eggs and sperm, most animals use short RNAs to find active transposable elements and silence them.
+    level: expert
+    needs: [transposable-element, rna-interference, genetic-conflict]
+    aliases: [pirna]
+  - id: b-chromosome
+    title: B chromosomes
+    summary: Many species have extra chromosomes that they can do without. Some of these last because they are passed on more often than they should be.
+    level: expert
+    needs: [meiotic-drive, karyotype]
+    aliases: [supernumerary-chromosome]
+  - id: programmed-dna-elimination
+    title: DNA that is thrown away
+    summary: Some animals remove parts of the genome from their body cells, and keep all of it only in the cells for eggs and sperm.
+    level: expert
+    needs: [b-chromosome]
+    aliases: [germline-restricted-chromosome]
+  - id: parental-conflict
+    title: A tug of war
+    summary: Genes from the father may gain when an embryo draws more from the mother than suits her own genes. This could explain why imprinting evolved.
+    level: expert
+    needs: [genomic-imprinting, genetic-conflict]
+    aliases: [kinship-theory]
+    sources: [paro-introduction-epigenetics]
+  - id: supergene
+    title: Supergenes
+    summary: A piece of chromosome that was turned round can hold several alleles together, so that they pass on as one block. Such blocks can shape a whole way of life.
+    level: expert
+    needs: [chromosome-rearrangement, linkage-disequilibrium, crossing-over]
+  - id: sex-chromosome-evolution
+    title: How the Y lost its genes
+    summary: Sex chromosomes usually start as an ordinary pair. Where they stop swapping pieces, the Y or W tends to lose genes over time.
+    level: expert
+    needs: [sex-chromosomes, supergene]
+    aliases: [y-chromosome-degeneration]
+
+lessons:
+  - id: the-rule-breakers
+    title: The rule breakers
+    short: The rule breakers
+    goal: How a gene can win although it doesn't help the body it sits in.
+    teaches: [genetic-conflict, meiotic-drive]
+  - id: keeping-jumpers-quiet
+    title: Keeping jumpers quiet
+    short: Keeping jumpers quiet
+    goal: How a genome learns to recognise the DNA that copies itself.
+    teaches: [transposon-silencing]
+  - id: chromosomes-nobody-needs
+    title: Chromosomes nobody needs
+    short: Chromosomes nobody needs
+    goal: Why some chromosomes hitch a ride, and why some animals throw DNA away.
+    teaches: [b-chromosome, programmed-dna-elimination]
+  - id: a-tug-of-war-in-the-womb
+    title: A tug of war in the womb
+    short: A tug of war in the womb
+    goal: Why the genes of a mother and a father may want different things from an embryo.
+    teaches: [parental-conflict]
+  - id: genes-that-stick-together
+    title: Genes that stick together
+    short: Genes that stick together
+    goal: How locked blocks of genes make new forms, and how a Y chromosome withers.
+    teaches: [supergene, sex-chromosome-evolution]
+
+checkpoint:
+  id: genes-that-cheat-checkpoint
+  title: Who wins?
+  short: Checkpoint
+  goal: Find out whose interest a stretch of DNA serves, and how the rest of the genome answers.

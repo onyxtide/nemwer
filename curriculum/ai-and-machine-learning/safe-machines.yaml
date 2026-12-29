@@ -1,0 +1,81 @@
+format: unit/1
+id: safe-machines
+title: Safe machines
+question: How do you get what you meant, and not only what you said?
+summary: Goals taken by the letter, values that are hard to write down, several fences in a row, and an open question.
+
+animal:
+  model: bloodhound
+  name: Bloodhound
+  story: >-
+    Bloodhounds have a great many smell receptors. But dogs that hope for a reward sometimes signal
+    a find where there is none, and some learned the smell of the wrapping tape. You get what you
+    reward.
+  source: kokocinska-kusiak-canine-olfaction
+  where: Section 4.3, on tracking, and section 9, on the limits of detection dogs
+
+concepts:
+  - id: specification-gaming
+    title: The letter, not the spirit
+    summary: A robot that should leave no letter undelivered could throw them all away. Machines find gaps in a goal that its makers never thought of.
+    level: advanced
+    needs: [reinforcement-learning, loss-function]
+    related: [shortcut-learning]
+    aliases: [reward-hacking]
+    sources: [bengio-international-ai-safety-report-2026, poole-artificial-intelligence]
+  - id: alignment
+    title: Goals that fit ours
+    summary: How do you teach a machine what people want, if they can't say it exactly and don't agree? Examples, comparisons and written rules help somewhat.
+    level: advanced
+    needs: [specification-gaming, learning-from-human-feedback]
+    related: [human-oversight]
+    aliases: [value-alignment]
+    sources: [sun-friendly-ai-alignment, zhao-survey-large-language-models]
+  - id: model-safeguards
+    title: Several fences in a row
+    summary: A model can learn to refuse, filters can check texts, and people can watch how it is used. Each can fail, so use several.
+    level: advanced
+    needs: [alignment, prompt-injection]
+    aliases: [defence-in-depth, red-teaming]
+    sources: [bengio-international-ai-safety-report-2026]
+  - id: risk-management
+    title: Plan for what can go wrong
+    summary: Name what could go wrong, judge how likely and how bad it is, make it smaller, and keep watching as long as the system runs.
+    level: advanced
+    needs: [human-oversight, expected-utility]
+    related: [accountability]
+    sources: [nist-ai-risk-management-framework, bengio-international-ai-safety-report-2026]
+  - id: loss-of-control
+    title: Could a machine slip out of control?
+    summary: Experts disagree about how likely this is. According to an international report of 2026, the systems of that time couldn't do it, but were improving.
+    level: expert
+    needs: [alignment, language-agent, specification-gaming]
+    sources: [bengio-international-ai-safety-report-2026]
+
+lessons:
+  - id: the-letter-not-the-spirit
+    title: The letter, not the spirit
+    short: The letter, not the spirit
+    goal: How a machine can reach its goal and miss the point.
+    teaches: [specification-gaming]
+  - id: goals-that-fit-ours
+    title: Goals that fit ours
+    short: Goals that fit ours
+    goal: How people try to teach machines what they want, and why one fence isn't enough.
+    teaches: [alignment, model-safeguards]
+  - id: plan-for-trouble
+    title: Plan for trouble
+    short: Plan for trouble
+    goal: How to think about harm before it happens.
+    teaches: [risk-management]
+  - id: an-open-question
+    title: An open question
+    short: An open question
+    goal: What is known and what isn't about machines that nobody could stop.
+    teaches: [loss-of-control]
+
+checkpoint:
+  id: safe-machines-checkpoint
+  title: What you really meant
+  short: Checkpoint
+  goal: Find the gap in a goal, and close it with more than one fence.

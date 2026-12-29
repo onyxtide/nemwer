@@ -1,0 +1,89 @@
+format: unit/1
+id: good-enough-answers
+title: Good enough answers
+question: What do you do when the best answer would take a million years?
+summary: "Ways to deal with hard problems: rules of thumb, small steps, evolution, a promise about the mistake, or a clever search for the exact answer."
+
+animal:
+  model: pikeperch
+  name: Pikeperch
+  story: >-
+    Where fishing kills many fish, those that breed early leave more young. Pikeperch now mature
+    earlier and stay smaller. Nobody planned it: variation and selection found an answer, and
+    algorithms can copy that.
+  source: pauli-fishing-can-turn-big
+  where: The two life strategies, and Figure 1
+
+concepts:
+  - id: heuristics
+    title: Rules of thumb
+    summary: A heuristic often finds a good answer quickly, but promises nothing. For many hard problems, this is all you need in daily life.
+    level: core
+    needs: [np-completeness, greedy-algorithms]
+    related: [ai-and-machine-learning/heuristic-search, robotics/search-heuristic]
+    sources: [erickson-algorithms, segev-computational-complexity-easy-hard]
+  - id: local-search
+    title: Small steps uphill
+    summary: Change a small thing, and keep it if the answer improves. To escape dead ends, accept a worse one now and then, ever more rarely.
+    level: advanced
+    needs: [heuristics, mathematics/probability]
+    related: [mathematics/markov-chains]
+    aliases: [simulated-annealing]
+    sources: [cp-algorithms, aspnes-randomized-algorithms]
+  - id: evolutionary-algorithms
+    title: Evolution as a tool
+    summary: Start with many random designs. Keep the best, mix them, change a little by chance, and repeat for many generations.
+    level: advanced
+    needs: [heuristics, mathematics/probability]
+    related: [biology/natural-selection]
+    aliases: [genetic-algorithms]
+    sources: [walton-how-engineers-use-evolution]
+  - id: approximation-algorithms
+    title: A promise about the mistake
+    summary: Some quick algorithms never miss the best answer by much, such as at most twice the cost. For some problems, even that seems too hard.
+    level: advanced
+    needs: [np-completeness, graph-representation]
+    related: [mathematics/linear-programming]
+    aliases: [approximation-ratio]
+    sources: [aspnes-computational-complexity, aspnes-randomized-algorithms]
+  - id: sat-solvers
+    title: Solving huge puzzles of yes and no
+    summary: Modern solvers learn from each dead end and often manage formulas with millions of parts. The worst case looks hopeless, but real cases are kinder.
+    level: advanced
+    needs: [satisfiability, backtracking]
+    related: [model-checking, ai-and-machine-learning/constraint-satisfaction]
+    aliases: [satisfiability-solver]
+    sources: [cybok, bible-open-guide-data-structures-algorithms]
+
+lessons:
+  - id: good-enough-quickly
+    title: Good enough, quickly
+    short: Good enough, quickly
+    goal: Plan a round trip through twenty towns in a minute.
+    teaches: [heuristics]
+  - id: up-the-hill-and-down-again
+    title: Up the hill and down again
+    short: Up the hill and down
+    goal: Escape from a small hill to find the high one.
+    teaches: [local-search]
+  - id: let-them-evolve
+    title: Let them evolve
+    short: Let them evolve
+    goal: Breed a bridge that nobody has drawn.
+    teaches: [evolutionary-algorithms]
+  - id: at-most-twice-as-bad
+    title: At most twice as bad
+    short: At most twice as bad
+    goal: Prove how far off a quick answer can be.
+    teaches: [approximation-algorithms]
+  - id: learning-from-dead-ends
+    title: Learning from dead ends
+    short: Learning from dead ends
+    goal: Solve a puzzle by remembering why it went wrong.
+    teaches: [sat-solvers]
+
+checkpoint:
+  id: good-enough-answers-checkpoint
+  title: The impossible timetable
+  short: Checkpoint
+  goal: Choose a way to handle a problem that can't be solved exactly in time.

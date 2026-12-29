@@ -1,0 +1,95 @@
+format: unit/1
+id: programs-from-many-parts
+title: Programs from many parts
+question: How can you change one part of a huge program without breaking the rest?
+summary: How big programs are put together from parts, some of them made by strangers, and stay open for change.
+
+animal:
+  model: giant-barrel-sponge
+  name: Giant barrel sponge
+  story: >-
+    Sponges can be huge, like the giant barrel sponge. Many have a skeleton of tiny needles in
+    several shapes, and big ones give fish and turtles a home. Big programs too have small parts and
+    room for guests.
+  source: schuster-are-all-sponges-spongy
+  where: What is a sponge?, What makes a sponge spongy or rock-like?, and Figure 1
+
+concepts:
+  - id: libraries-and-linking
+    title: Borrowed parts
+    summary: A library is a collection of finished functions. A linker builds them into your program, or the system connects them when it starts or runs.
+    level: core
+    needs: [functions-in-code, machine-code, modularity]
+    aliases: [linker, dynamic-linking, shared-library]
+    sources: [wienand-computer-science-bottom-up]
+  - id: dependencies
+    title: Parts that need parts
+    summary: Libraries use libraries of their own. A fault in one can reach many programs, so know all your parts, and keep them up to date.
+    level: core
+    needs: [libraries-and-linking, software-updates]
+    related: [topological-order, malware]
+    aliases: [supply-chain, packages]
+    sources: [owasp-top-10, brown-architecture-open-source-applications]
+  - id: model-and-view
+    title: What it knows, what it shows
+    summary: Keep what a program knows apart from how it shows it. Then it can get a new face while its rules stay the same.
+    level: core
+    needs: [modularity]
+    related: [css-styling]
+    aliases: [model-view-controller, separation-of-concerns]
+    sources: [brown-architecture-open-source-applications]
+  - id: design-patterns
+    title: Good answers with a name
+    summary: Some problems of design come up again and again. Good answers to them have names, so one word tells others how the parts work together.
+    level: core
+    needs: [objects-and-classes, inheritance]
+    aliases: [observer-pattern, iterator, singleton]
+    sources: [davies-blueprints, brown-architecture-open-source-applications, klabnik-rust-programming-language]
+  - id: plug-ins
+    title: Room for guests
+    summary: A program can leave open places where others add their own parts. It then learns new things although its core stays as it is.
+    level: core
+    needs: [modularity, libraries-and-linking]
+    aliases: [extensions, extension-points]
+    sources: [brown-architecture-open-source-applications]
+  - id: services
+    title: Programs that share the work
+    summary: A big system can be split into services that talk over the network. Each can be changed and enlarged alone, but messages can now fail.
+    level: core
+    needs: [modularity, web-apis]
+    related: [containers, load-balancing, partial-failure]
+    aliases: [microservices, service-oriented-architecture]
+    sources: [brown-architecture-open-source-applications, cybok]
+
+lessons:
+  - id: whats-inside
+    title: What's inside?
+    short: What's inside?
+    goal: Find out which parts a program really consists of, and who made them.
+    teaches: [libraries-and-linking, dependencies]
+  - id: a-new-face
+    title: A new face
+    short: A new face
+    goal: Change how a program looks without touching what it knows.
+    teaches: [model-and-view]
+  - id: say-it-in-one-word
+    title: Say it in one word
+    short: Say it in one word
+    goal: Recognise a well-known answer in two very different programs.
+    teaches: [design-patterns]
+  - id: room-for-guests
+    title: Room for guests
+    short: Room for guests
+    goal: Choose the places where strangers may add something, and those where they may not.
+    teaches: [plug-ins]
+  - id: one-program-or-many
+    title: One program or many?
+    short: One program or many?
+    goal: Weigh what a system gains and loses when it falls into services.
+    teaches: [services]
+
+checkpoint:
+  id: programs-from-many-parts-checkpoint
+  title: Change one part
+  short: Checkpoint
+  goal: Give a big program a new face and a new part, and leave the rest as it is.

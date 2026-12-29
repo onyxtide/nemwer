@@ -348,10 +348,30 @@ def _online(repo: Repo, args: argparse.Namespace) -> int:
             return 0
     found = online.check_sources(repo, refs, everything=args.all, records=records)
     _show(found)
-    if found and all(problem.rule == "source/not-checked" for problem in found):
+    if found.dois_total > 0 and found.dois_checked == 0:
+        raise Stop(
+            f"None of the {found.dois_total} DOIs could be checked, because no registry answered them. "
+            "GitHub runs this check on every pull request."
+        )
+    if found.dois_total == 0 and found and not found.answered:
         raise Stop("Nothing could be checked, because no registry can be reached from here. GitHub runs this check on every pull request.")
-    print("Every source is there and none has been retracted." if not found else f"{len(found)} to look at")
-    return 1 if any(problem.level == ERROR for problem in found) else 0
+    unchecked = (
+        f" ({found.dois_unchecked} of {found.dois_total} DOIs were not checked.)"
+        if found.dois_unchecked > 0
+        else ""
+    )
+    if not found:
+        print(f"Every source is there and none has been retracted.{unchecked}")
+    else:
+        print(f"{len(found)} to look at{unchecked}")
+    if any(problem.level == ERROR for problem in found):
+        return 1
+    if found.dois_checked < online.ENOUGH * found.dois_total:
+        raise Stop(
+            f"Only {found.dois_checked} of {found.dois_total} DOIs could be checked, which is too few to call the sources checked. "
+            "Try again later, or run the check on GitHub again."
+        )
+    return 0
 
 
 def _changed(repo: Repo, since: str) -> list[str]:

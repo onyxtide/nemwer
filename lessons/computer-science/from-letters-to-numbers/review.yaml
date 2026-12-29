@@ -1,0 +1,270 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: from-letters-to-numbers
+answers:
+- seal: '34704e959559'
+  by: ai
+  'on': '2026-12-27'
+  note: Clear, once I took it that only the number 1 travels to the printer.
+  step: a-number-for-every-letter
+  answer:
+  - 0
+  right: true
+- seal: 3b879ad09f44
+  by: ai
+  'on': '2026-12-27'
+  step: one-list-for-all
+  answer: 72.0
+  right: true
+- seal: d79f43df8918
+  by: ai
+  'on': '2026-12-27'
+  step: the-strange-order
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  right: true
+- seal: bf029747b8aa
+  by: ai
+  'on': '2026-12-27'
+  step: the-sign-is-not-the-number
+  answer:
+  - 0
+  right: true
+- seal: 4844cfef5c10
+  by: ai
+  'on': '2026-12-27'
+  note: Clear, although the text never says that the question mark is in ASCII. I knew that already.
+  step: too-small-for-the-world
+  answer:
+  - - The digit 9
+    - The question mark ?
+    - The letter q
+  - - The Greek letter Ω
+    - The é in café
+    - The emoji 😀
+  right: true
+- seal: deb981904f9e
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. 3 English letters and 3 emojis fit as well.
+  step: fifteen-bytes
+  answer:
+    latin: 1.0
+    greek: 3.0
+    emoji: 2.0
+  right: true
+- seal: d5991f80212a
+  by: ai
+  'on': '2026-12-27'
+  note: Clear.
+  step: cut-in-the-middle
+  answer:
+  - two
+  - half
+  - no letter
+  right: true
+- seal: 74a9a55b1810
+  by: ai
+  'on': '2026-12-27'
+  step: the-journey-of-a-letter
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  right: true
+- seal: 2da8fe91fe2f
+  by: ai
+  'on': '2026-12-27'
+  note: 'Small doubt only: the lesson says a Greek letter "usually" takes 2 bytes, and ή has an accent. I assumed
+    that ή is one sign of 2 bytes. That gives 4 for "OK, ", 6 for Ζωή and 1 for "!".'
+  step: count-the-bytes
+  answer: 11.0
+  right: true
+sources:
+- seal: 0f991826bbd1
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.1.3.1, first paragraph. The exact words, the video card and the printer are there.
+    The recap says that both sides need the same list. The source says that complex conversions would be required
+    otherwise.
+  evidence: own-list
+  verdict: supported
+- seal: 64c1aebf2013
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.1.3.1, second paragraph. It says 7-bit code and 128 available codes. The next paragraphs
+    add that some of these are control codes, and speak of 127 characters. So "room for 128 signs" is closer to
+    the source than "has 128 signs".
+  evidence: ascii-128
+  verdict: supported
+- seal: ab4838703fce
+  by: ai
+  'on': '2026-12-27'
+  note: 'LibreTexts page 1.3 with table 1-5, which is a picture. The table has A = 65 to Z = 90 without a gap, a
+    = 97 and the space = 32. The text says that each new letter is one more. Remark: the sentence on upper case
+    letters has a misprint in the source (“0010 0000”), but A = 0100 0001 and B = 0100 0010 are right there.'
+  evidence: capitals
+  verdict: supported
+- seal: 4b491b6d54df
+  by: ai
+  'on': '2026-12-27'
+  note: 'LibreTexts page 1.3, the paragraphs “Numbers as character data” and “All digits start with”. 0011 0000
+    is 48, and 48 + 7 = 55. Remark: the source misprints the bits of the digits 0 and 1 (“0x0011 0000”, “00011 0000”).
+    Table 1-5 on the same page shows 48 to 57 clearly, but this place doesn''t name it.'
+  evidence: digits
+  verdict: supported
+- seal: beb9b2033d5c
+  by: ai
+  'on': '2026-12-27'
+  note: 'Python tutorial 3.15.3, section 5.8. The exact words stand there. Remark: the section is about comparing
+    and ordering, and doesn''t mention sorting. The Sorting guide of the same documentation says that the sort routines
+    use < for comparisons, so the claim holds.'
+  evidence: sort-by-number
+  verdict: supported
+- seal: 271a8076956d
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.1.3.1, fourth paragraph. The exact words are there. The source says 127 characters
+    where the lesson says 128 places, and "very restrictive" where the lesson says too few.
+  evidence: too-few
+  verdict: supported
+- seal: d2045174e490
+  by: ai
+  'on': '2026-12-27'
+  note: Python Unicode guide, Definitions, first four paragraphs and the table. The exact words, 0x10FFFF and "about
+    1.1 million values" are there. 0x1F600 is 128,512.
+  evidence: unicode-room
+  verdict: supported
+- seal: 318b24e4cc04
+  by: ai
+  'on': '2026-12-27'
+  note: MDN glossary page UTF-8, first two paragraphs. The exact words are there. That ASCII takes one byte is not
+    said directly, but follows, because all others take two to four.
+  evidence: utf8
+  verdict: supported
+- seal: c6f15c82b35d
+  by: ai
+  'on': '2026-12-27'
+  note: MDN page on encodeInto(), section Buffer sizing. The ratio is about 2 for Greek and close to 1 for English,
+    compared with the length in UTF-16. Characters beyond U+FFFF, usually emojis among others, take 4 bytes. 0x1F600
+    is one of these.
+  evidence: greek-and-emoji
+  verdict: supported
+- seal: 3624d3887f99
+  by: ai
+  'on': '2026-12-27'
+  note: MDN glossary page UTF-8, second paragraph. The exact words are there. Four Greek letters with two bytes
+    each are eight bytes, which builds on an earlier claim.
+  evidence: torn
+  verdict: supported
+- seal: d4ac9d6d9c05
+  by: ai
+  'on': '2026-12-27'
+  note: Python Unicode guide, The String Type, the paragraph on the errors argument. The value 'replace' uses U+FFFD,
+    REPLACEMENT CHARACTER, when the input can't be converted. Half of a letter falls under this.
+  evidence: replacement
+  verdict: supported
+- seal: ad6251fa7ba3
+  by: ai
+  'on': '2026-12-27'
+  note: Read the Unicode guide of Python 3.15.3. The program under Unicode Properties starts with chr(233), and
+    its output says 00e9 and LATIN SMALL LETTER E WITH ACUTE. Under Encodings, code points below 128 take one byte,
+    and those from 128 on take two, three or four. 233 is above 127, so it takes more than one.
+  evidence: e-acute
+  verdict: supported
+- seal: b4ac326a58fd
+  by: ai
+  'on': '2026-12-27'
+  note: 'Read the same guide. Definitions, last paragraph, has the glyph, the exact details that depend on the font,
+    and the GUI toolkit or font renderer that generally finds the right one. Encodings has the way from numbers
+    to bytes, and The String Type has decode() for the way back. Remark: "a font draws it" is a short way to say
+    it, because in the source a renderer does this with the font.'
+  evidence: font
+  verdict: supported
+- seal: 8d225b7896b1
+  by: ai
+  'on': '2026-12-27'
+  note: MDN glossary page Unicode, third paragraph. It says that text is displayed incorrectly or damaged when the
+    character set isn't clearly marked, and calls the gibberish Mojibake. The case with the wrong rule falls under
+    this.
+  evidence: mojibake
+  verdict: supported
+- seal: ddb3d871b6a1
+  by: ai
+  'on': '2026-12-27'
+  note: Unicode guide, Python 3.15.3, Definitions, third paragraph. The exact words stand there. The source has
+    the Roman numeral one and the letter I as its example, and the lesson applies this to the Greek Ζ, which is
+    another sign than the English Z.
+  evidence: look-alike
+  verdict: supported
+reading:
+- seal: aa119770b1eb
+  by: ai
+  'on': '2026-12-27'
+  note: The picture gives A the number 65, while the text has a list in which A is 1. "In this list" in the caption
+    covers it, but some readers may look for the 1 in the picture.
+  part: a-number-for-every-letter
+  verdict: ok
+- seal: f05c5e67642a
+  by: ai
+  'on': '2026-12-27'
+  part: one-list-for-all
+  verdict: ok
+- seal: 1078140ae94e
+  by: ai
+  'on': '2026-12-27'
+  note: The numbers fit (55, 66, 90, 97, 98), and only one order is right.
+  part: the-strange-order
+  verdict: ok
+- seal: a87aa42c9f87
+  by: ai
+  'on': '2026-12-27'
+  part: the-sign-is-not-the-number
+  verdict: ok
+- seal: 53856f9e8d65
+  by: ai
+  'on': '2026-12-27'
+  part: too-small-for-the-world
+  verdict: ok
+- seal: 8035a81167af
+  by: ai
+  'on': '2026-12-27'
+  note: Exactly two mixes fit, and the reply names both. The advice for too many and too few bytes leads there from
+    every mix of six signs.
+  part: fifteen-bytes
+  verdict: ok
+- seal: c6233a7dfc92
+  by: ai
+  'on': '2026-12-27'
+  note: '"Before it means anything" in the last reply comes close to the answer, but doesn''t say it.'
+  part: cut-in-the-middle
+  verdict: ok
+- seal: 18b6c6b90b23
+  by: ai
+  'on': '2026-12-27'
+  note: 'Only one order works, and each reply explains why the neighbour has to come first. Idea for the first paragraph:
+    233 would fit into one byte, and that is the surprise. Saying so would make "although its number is only 233"
+    easier to follow. "Keeps single bytes for ASCII" could also be "uses a single byte only for the signs of ASCII".'
+  part: the-journey-of-a-letter
+  verdict: ok
+- seal: 596fc75f5a1a
+  by: ai
+  'on': '2026-12-27'
+  note: Eight signs and 11 bytes are right for the letters as they stand here. The reply to 10 gives two reasons,
+    but somebody who missed the comma or the exclamation mark gets there too.
+  part: count-the-bytes
+  verdict: ok
+- seal: 722d537411e6
+  by: ai
+  'on': '2026-12-27'
+  note: Some of the 128 places of ASCII are control codes and not signs, such as the one for a new line. "128 signs"
+    is a usual simplification here.
+  part: lesson
+  verdict: ok

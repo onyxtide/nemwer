@@ -1,0 +1,98 @@
+format: unit/1
+id: soft-matter
+title: Soap, milk and screens
+question: How does soap persuade oil and water to mix?
+summary: >-
+  Between liquid and solid lies a soft world of foams, drops and crystals that flow.
+
+animal:
+  model: rove-beetle
+  name: Rove beetle
+  story: "When a Stenus rove beetle falls onto fresh water, its glands release a surfactant called stenusin. That chemical lets the beetle skim across the water surface to regain dry land."
+  source: uf-ifas-rove-beetles-world
+  where: "Section on Structure and Function. States that adult Stenus beetles release stenusin, a surfactant, to skim across fresh water."
+
+concepts:
+  - id: surfactant
+    title: Molecules with two ends
+    summary: >-
+      One end likes water and the other likes oil. Such molecules gather at the surface and make it
+      less tight.
+    level: core
+    needs: [surface-tension, molecular-polarity, solubility]
+    related: [biophysics/hydrophobic-effect]
+    aliases: [soap, detergent]
+    sources: [morsch-organic-chemistry]
+
+  - id: micelle
+    title: Micelles
+    summary: "Above a threshold, surfactants gather in balls, tubes or sheets with oily ends inward (or outward in oil)."
+    level: core
+    needs: [surfactant]
+    sources: [morsch-organic-chemistry]
+
+  - id: colloid
+    title: Colloids
+    summary: "Drops, grains or bubbles too small to see individually yet too large to count as dissolved. Milk, paint and fog qualify."
+    level: core
+    needs: [mixture, dissolving]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, lekkerkerker-colloids-depletion-interaction]
+
+  - id: emulsion
+    title: Emulsions
+    summary: "Tiny drops of one liquid dispersed in another, as in milk or mayonnaise. Emulsifiers (surfactants, proteins or solids) keep drops apart."
+    level: core
+    needs: [colloid, surfactant]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: colloid-stability
+    title: Staying afloat
+    summary: "Like charges or polymer coatings keep colloid particles apart. Salt screens charge repulsion so particles can stick and settle."
+    level: advanced
+    needs: [colloid, dispersion-force, electrolyte]
+    related: [biophysics/charge-screening, physics/debye-shielding]
+    aliases: [dlvo-theory]
+    sources: [lekkerkerker-colloids-depletion-interaction]
+
+  - id: liquid-crystal
+    title: Liquid crystals
+    summary: "Rod- or disc-shaped molecules that flow like a liquid yet align on average. A voltage turns them to switch screens."
+    level: advanced
+    needs: [structure-of-liquids, molecular-polarity]
+    sources: [raja-physical-methods-chemistry-nano-science]
+
+lessons:
+  - id: molecules-with-two-ends
+    title: Molecules with two ends
+    short: Molecules with two ends
+    goal: >-
+      How soap gets grease off your hands.
+    teaches: [surfactant, micelle]
+
+  - id: milk-and-fog
+    title: Milk and fog
+    short: Milk and fog
+    goal: >-
+      Why milk is white, although hardly anything in it is.
+    teaches: [colloid, emulsion]
+
+  - id: staying-afloat
+    title: Staying afloat
+    short: Staying afloat
+    goal: >-
+      Why rivers drop their mud where they meet the sea.
+    teaches: [colloid-stability]
+
+  - id: liquids-that-point
+    title: Liquids that point
+    short: Liquids that point
+    goal: >-
+      How a flat screen turns a liquid into a picture.
+    teaches: [liquid-crystal]
+
+checkpoint:
+  id: soft-matter-checkpoint
+  title: Mix it, keep it, break it
+  short: Checkpoint
+  goal: >-
+    Predict what holds soft mixtures together, and what breaks them.
