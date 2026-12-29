@@ -1,0 +1,97 @@
+format: unit/1
+id: energy-landscapes
+title: Energy landscapes
+question: Can you draw a map of a force?
+summary: "Hills and valleys of energy tell where things rest, swing or escape. Gravity has such a map too."
+
+animal:
+  model: griffon-vulture
+  name: Eurasian griffon vulture
+  story: >-
+    Flapping birds can raise their metabolic rate upwards of 16 times basal levels. Soaring
+    Eurasian griffon vultures spend about 1.43 times basal rate and return to resting heart rate
+    within ten minutes.
+  source: wikipedia-eurasian-griffon-vulture
+  where: "Section Physiology, paragraph 1"
+  link: https://en.wikipedia.org/wiki/Eurasian_griffon_vulture
+
+concepts:
+  - id: work-energy-theorem
+    title: Work becomes motion
+    summary: "For a point particle, the total work done by all forces equals its change in kinetic energy."
+    level: core
+    needs: [work, kinetic-energy, newtons-second-law, mathematics/integral]
+    sources: [weideman-physics-9a, weideman-physics-9ha]
+  - id: conservative-force
+    title: Forces that give energy back
+    summary: "For some forces the work doesn't depend on the path. Only these have a potential energy."
+    level: core
+    needs: [work-energy-theorem, potential-energy]
+    related: [mathematics/line-integrals]
+    sources: [weideman-physics-9a, weideman-physics-9ha]
+  - id: potential-energy-curve
+    title: Reading an energy curve
+    summary: "Force is the negative slope of a potential energy curve, pointing downhill. Classically, balls cannot cross hills taller than their energy."
+    level: core
+    needs: [conservative-force, conservation-of-energy, mathematics/derivative]
+    aliases: [potential-well]
+    sources: [weideman-physics-9a, weideman-physics-9ha]
+  - id: gravitational-constant
+    title: The gravitational constant
+    summary: One number gives the strength of gravity. It is measured from the tiny pull between masses in a laboratory.
+    level: core
+    needs: [universal-gravitation, measurement-uncertainty]
+    aliases: [big-g, cavendish-experiment]
+    sources: [weideman-physics-9a, weideman-physics-9ha]
+  - id: gravitational-field
+    title: The gravitational field
+    summary: A mass alters the space around it; the field gives force per kilogram. Near Earth it is about 9.8 newtons per kilogram.
+    level: core
+    needs: [universal-gravitation, weight, mathematics/vectors]
+    sources: [weideman-physics-9a, weideman-physics-9ha]
+  - id: gravitational-potential
+    title: Gravitational potential
+    summary: Gravitational potential gives potential energy per kilogram relative to a chosen zero. Raising a mass lifts it up the potential.
+    level: core
+    needs: [gravitational-field, conservative-force]
+    related: [space-science/escape-velocity]
+    sources: [weideman-physics-9a, weideman-physics-9ha]
+  - id: shell-theorem
+    title: The shell theorem
+    summary: "For inverse-square forces, a uniform spherically symmetric shell pulls outside points as if concentrated at its centre, and pulls nothing inside."
+    level: core
+    needs: [gravitational-field, mathematics/integral]
+    sources: [weideman-physics-9a, weideman-physics-9ha]
+
+lessons:
+  - id: the-path-does-not-matter
+    title: "The path doesn't matter"
+    short: "The path doesn't matter"
+    goal: "Why the way up a hill makes no difference to gravity, but does to friction."
+    teaches: [work-energy-theorem, conservative-force]
+  - id: hills-and-valleys
+    title: Hills and valleys of energy
+    short: Hills and valleys of energy
+    goal: "How to read from one curve where something rests, swings or escapes."
+    teaches: [potential-energy-curve]
+  - id: weighing-the-earth
+    title: Weighing the Earth
+    short: Weighing the Earth
+    goal: How the pull between two metal balls gives the mass of a planet.
+    teaches: [gravitational-constant]
+  - id: a-map-of-gravity
+    title: A map of gravity
+    short: A map of gravity
+    goal: "How two maps, one of arrows and one of heights, describe the same pull."
+    teaches: [gravitational-field, gravitational-potential]
+  - id: inside-a-hollow-planet
+    title: Inside a hollow planet
+    short: Inside a hollow planet
+    goal: "Why you would float inside a hollow planet, and what that has to do with apples and moons."
+    teaches: [shell-theorem]
+
+checkpoint:
+  id: energy-landscapes-checkpoint
+  title: Climb without flapping
+  short: Checkpoint
+  goal: Use energy and height to explain how a vulture rises for hours with hardly any effort.

@@ -1,0 +1,94 @@
+format: unit/1
+id: swimming-in-syrup
+title: Swimming in syrup
+question: Why would a scallop the size of a bacterium get nowhere?
+summary: For the smallest swimmers water is as sticky as syrup. Nothing coasts, and only some movements lead anywhere.
+
+animal:
+  model: scallop
+  name: Scallop
+  story: Edward Purcell named his scallop theorem after this bivalve. At low Reynolds number in a Newtonian fluid, simply opening and closing a hinge cannot produce net movement, regardless of speed.
+  source: wikipedia-scallop-theorem
+  where: Lead section
+  link: https://en.wikipedia.org/wiki/Scallop_theorem
+
+concepts:
+  - id: life-without-coasting
+    title: Life without coasting
+    summary: At low Reynolds number, water acts like syrup to a bacterium; when its motor stops, it halts within an atomic width.
+    level: core
+    needs: [physics/reynolds-number]
+    related: [physics/stokes-flow]
+    aliases: [low-reynolds-number]
+    sources: []
+  - id: scallop-theorem
+    title: The scallop theorem
+    summary: In Newtonian fluid at low Reynolds number, a reciprocal opening-and-closing stroke yields zero net motion, however fast or slow.
+    level: core
+    needs: [life-without-coasting]
+    aliases: [purcells-scallop]
+    sources: []
+  - id: flagellar-propulsion
+    title: Corkscrews and whips
+    summary: Microbes swim by turning a corkscrew or by sending waves along a whip. Run backwards, these movements look different, and so they work.
+    level: core
+    needs: [scallop-theorem]
+    related: [cell-biology/cilium, rotary-motors]
+    sources: [colin-multiple-functions-flagellar-motility]
+  - id: run-and-tumble
+    title: Run and tumble
+    summary: E. coli alternates straight runs with random tumbles, tumbling less while moving up attractant gradients to drift towards food.
+    level: core
+    needs: [random-walk, flagellar-propulsion]
+    related: [biology/bacterium, sensory-adaptation]
+    aliases: [chemotaxis]
+    sources: [colin-multiple-functions-flagellar-motility]
+  - id: sedimentation
+    title: "What sinks and what doesn't"
+    summary: Gravity pulls a small grain down while the jitter stirs it up. The lighter it is, the higher the jitter keeps it.
+    level: core
+    needs: [thermal-yardstick, diffusion]
+    related: [physics/barometric-formula, physics/buoyancy]
+    aliases: [centrifugation]
+    sources: []
+  - id: einstein-relation
+    title: The push that also brakes
+    summary: The collisions that push a grain about are the same ones that slow it down. So its diffusion follows from temperature and drag.
+    level: advanced
+    needs: [diffusion-time, life-without-coasting, thermal-yardstick]
+    related: [physics/fluctuation-dissipation-theorem, physics/langevin-equation]
+    aliases: [stokes-einstein-equation]
+    sources: []
+
+lessons:
+  - id: stop-means-stop
+    title: Stop means stop
+    short: Stop means stop
+    goal: "See why a bacterium can't coast."
+    teaches: [life-without-coasting]
+  - id: the-scallop-that-got-nowhere
+    title: The scallop that got nowhere
+    short: The scallop that got nowhere
+    goal: Find out which movements work in syrup.
+    teaches: [scallop-theorem, flagellar-propulsion]
+  - id: how-bacteria-find-food
+    title: How bacteria find food
+    short: How bacteria find food
+    goal: Steer without knowing the way.
+    teaches: [run-and-tumble]
+  - id: what-sinks-and-what-doesnt
+    title: "What sinks and what doesn't"
+    short: "What sinks and what doesn't"
+    goal: Weigh gravity against the jitter.
+    teaches: [sedimentation]
+  - id: the-push-that-also-brakes
+    title: The push that also brakes
+    short: The push that also brakes
+    goal: Use one relation to get from drag to diffusion.
+    teaches: [einstein-relation]
+
+checkpoint:
+  id: swimming-in-syrup-checkpoint
+  title: Make a microbe swim
+  short: Checkpoint
+  goal: Choose a stroke, a course and a size that work in syrup.

@@ -1,0 +1,86 @@
+format: unit/1
+id: why-does-it-work
+title: Why does it work?
+question: Why do huge networks not just learn everything by heart?
+summary: How much a model can bend, a curve that falls twice, valleys with paths between them, and networks of endless width.
+
+animal:
+  model: bobcat
+  name: Bobcat
+  story: >-
+    Bobcats in one study loved the smell of silver vine, as many house cats do. Catnip works on them
+    too. Why cats respond to catnip in this way, researchers say that they still don't know.
+  source: bol-plants-cats-happy
+  where: Introduction, and the results on silver vine and bobcats
+
+concepts:
+  - id: capacity-of-a-model
+    title: How much can it bend?
+    summary: How many points can a model sort in every possible way? The more it can bend, the more examples it needs before you trust it.
+    level: advanced
+    needs: [generalisation, classification, mathematics/concentration-inequalities]
+    related: [bias-variance-trade-off]
+    aliases: [vc-dimension]
+    sources: [zhang-dive-into-deep-learning]
+  - id: generalisation-puzzle
+    title: The curve that falls twice
+    summary: Networks that could learn every example by heart still do well on new ones. When they grow past that point, the error can fall again.
+    level: expert
+    needs: [bias-variance-trade-off, capacity-of-a-model, neural-networks]
+    aliases: [mathematics/generalisation-puzzle, double-descent]
+    sources: [zhang-dive-into-deep-learning]
+  - id: implicit-bias
+    title: A taste for the simple
+    summary: Many sets of weights fit the examples perfectly. Going downhill in small steps picks out special ones, such as the smallest, without being told to.
+    level: expert
+    needs: [generalisation-puzzle, stochastic-gradient-descent, maximum-margin]
+    sources: [zhang-dive-into-deep-learning]
+  - id: loss-landscape
+    title: Valleys with paths between them
+    summary: The error of a network is a landscape with millions of directions. Separate training runs end in different valleys, yet low paths often join them.
+    level: expert
+    needs: [stochastic-gradient-descent, neural-networks, mathematics/hessian]
+    aliases: [mode-connectivity]
+    sources: [zhang-dive-into-deep-learning, geiger-landscape-training-regimes-deep]
+  - id: lazy-training
+    title: Lazy or curious
+    summary: Depending on how a very wide network starts, its weights hardly move, or it learns features of its own. The first is easier to calculate.
+    level: expert
+    needs: [weight-initialisation, loss-landscape, kernel-methods]
+    aliases: [feature-learning, neural-tangent-kernel]
+    sources: [geiger-landscape-training-regimes-deep, halverson-pre-strings-lectures-artificial]
+  - id: networks-at-infinite-width
+    title: Endless width
+    summary: Make the layers of a random network endlessly wide, and it becomes a Gaussian process. From there, theorists work back towards real networks.
+    level: expert
+    needs: [gaussian-process, weight-initialisation, mathematics/central-limit-theorem]
+    aliases: [neural-network-gaussian-process]
+    sources: [halverson-pre-strings-lectures-artificial]
+
+lessons:
+  - id: how-much-can-it-bend
+    title: How much can it bend?
+    short: How much can it bend?
+    goal: How to measure what a model could learn, and what that promises.
+    teaches: [capacity-of-a-model]
+  - id: the-curve-that-falls-twice
+    title: The curve that falls twice
+    short: The curve that falls twice
+    goal: Why a model that is far too big can still do well.
+    teaches: [generalisation-puzzle, implicit-bias]
+  - id: paths-between-valleys
+    title: Paths between valleys
+    short: Paths between valleys
+    goal: What the landscape looks like in which a network learns.
+    teaches: [loss-landscape]
+  - id: endless-width
+    title: Endless width
+    short: Endless width
+    goal: What becomes simple when a network is endlessly wide, and what gets lost.
+    teaches: [lazy-training, networks-at-infinite-width]
+
+checkpoint:
+  id: why-does-it-work-checkpoint
+  title: It works, but why?
+  short: Checkpoint
+  goal: Say what theory explains about large networks, and what is still open.

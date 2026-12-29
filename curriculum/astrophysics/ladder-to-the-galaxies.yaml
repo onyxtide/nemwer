@@ -1,0 +1,80 @@
+format: unit/1
+id: ladder-to-the-galaxies
+title: A ladder to the galaxies
+question: How do you measure a distance when every ruler is too short?
+summary: Each method of measuring distances reaches a little further than the one before and is checked against it. At the top of the ladder, we find that the universe grows.
+
+animal:
+  model: toucan
+  name: Toucan
+  story: >-
+    The Small Magellanic Cloud lies in the constellation Tucana, the Toucan. Studying its pulsing
+    Cepheid stars, Henrietta Swan Leavitt discovered the rule linking pulse period and brightness,
+    unlocking distances to other galaxies.
+  source: byrd-magellanic-clouds
+  where: Section on Henrietta Swan Leavitt and link noting Tucana the Toucan.
+  link: https://earthsky.org/clusters-nebulae-galaxies/magellanic-clouds-large-small/
+
+concepts:
+  - id: standard-candles
+    title: If you know the lamp
+    summary: If you know how much light a star really sends out, its faintness tells you its distance. Such a star is called a standard candle.
+    level: core
+    needs: [flux-and-luminosity, distance-modulus]
+    sources: [quarles-modern-astrophysics, quarles-cosmology, knox-cosmology-workbook]
+  - id: distance-ladder
+    title: The distance ladder
+    summary: Parallax sets the scale for Cepheids, and Cepheids set it for supernovae. A mistake on a low step shifts all the steps above.
+    level: core
+    needs: [standard-candles, parallax, period-luminosity-relation]
+    sources: [davis-measuring-distances-galaxies, quarles-cosmology, shah-hubble-constant, openstax-astronomy-older]
+  - id: type-ia-supernovae-as-candles
+    title: Lamps for the farthest reaches
+    summary: Type Ia supernovae are nearly equally bright. The slower they fade, the brighter they were. With this rule they measure billions of light years.
+    level: core
+    needs: [standard-candles, chandrasekhar-limit]
+    aliases: [phillips-relation]
+    sources: [quarles-cosmology, knox-cosmology-workbook, shah-hubble-constant]
+  - id: hubble-lemaitre-law
+    title: The Hubble–Lemaître law
+    summary: The speed at which a galaxy moves away grows in step with its distance. The ratio of the two today is the Hubble constant.
+    level: core
+    needs: [distance-ladder, expanding-universe]
+    related: [mathematics/proportionality]
+    aliases: [hubble-constant]
+    sources: [quarles-cosmology, knox-cosmology-workbook, shah-hubble-constant]
+  - id: cosmological-redshift
+    title: Light that stretches on the way
+    summary: Light is stretched as space grows on its way. At redshift 1, all distances have doubled since the light set out.
+    level: core
+    needs: [hubble-lemaitre-law, motion-from-light]
+    sources: [knox-cosmology-workbook, quarles-cosmology]
+  - id: peculiar-velocity
+    title: Galaxies with a mind of their own
+    summary: On top of the growth of space, galaxies fall towards their neighbours. That is why Andromeda comes towards us, against the rule.
+    level: core
+    needs: [hubble-lemaitre-law]
+    sources: [quarles-cosmology, knox-cosmology-workbook]
+
+lessons:
+  - id: if-you-know-the-lamp
+    title: If you know the lamp
+    short: If you know the lamp
+    goal: Build a ladder of distances, and see how one wrong step moves all the others.
+    teaches: [standard-candles, distance-ladder]
+  - id: lamps-for-the-farthest-reaches
+    title: Lamps for the far reaches
+    short: Lamps for the far reaches
+    goal: Measure billions of light years with a kind of star that explodes.
+    teaches: [type-ia-supernovae-as-candles]
+  - id: everything-moves-away
+    title: Everything moves away
+    short: Everything moves away
+    goal: Find Hubble's law in real data, and the galaxies that break it.
+    teaches: [hubble-lemaitre-law, cosmological-redshift, peculiar-velocity]
+
+checkpoint:
+  id: ladder-to-the-galaxies-checkpoint
+  title: Climb the ladder
+  short: Checkpoint
+  goal: Find the distance of a far galaxy, step by step, and say how sure you are.

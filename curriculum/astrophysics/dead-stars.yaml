@@ -1,0 +1,97 @@
+format: unit/1
+id: dead-stars
+title: What dead stars do
+question: How can a star hold out against gravity without any fire?
+summary: A dead star is held up by quantum rules instead of heat. Some cool in peace, and some spin hundreds of times a second and tick like clocks.
+
+animal:
+  model: black-widow
+  name: Black widow
+  story: >-
+    The pulsar PSR J0952-0607 spins 707 times a second and has consumed nearly all of its
+    companion star, reaching 2.35 solar masses. Astronomers call such pulsars black widows, after
+    female spiders that often eat smaller males.
+  source: sanders-heaviest-neutron-star
+  where: Opening paragraphs on PSR J0952-0607 and the paragraph explaining the black widow analogy.
+  link: https://news.berkeley.edu/2022/07/26/heaviest-neutron-star-to-date-is-a-black-widow-eating-its-mate/
+
+concepts:
+  - id: white-dwarf-mass-radius
+    title: Heavier but smaller
+    summary: Crowded electrons hold up a white dwarf, not heat. The more mass it has, the smaller it is.
+    level: core
+    needs: [white-dwarfs, quantum-mechanics/degeneracy-pressure, hydrostatic-equilibrium]
+    sources: [quarles-modern-astrophysics]
+  - id: chandrasekhar-limit
+    title: The heaviest white dwarf
+    summary: Above about 1.4 solar masses, no white dwarf can hold itself up, because its electrons would have to move faster than light.
+    level: core
+    needs: [white-dwarf-mass-radius, physics/energy-momentum-relation]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: white-dwarf-cooling
+    title: White dwarfs as clocks
+    summary: White dwarfs only cool, ever more slowly. The faintest ones show that the disc of our galaxy is about nine billion years old.
+    level: core
+    needs: [white-dwarfs, stellar-temperature]
+    sources: [quarles-modern-astrophysics]
+  - id: neutron-stars
+    title: Neutron stars
+    summary: A neutron star packs more than the mass of the Sun into a ball roughly 20 to 25 kilometres wide, made mostly of neutrons.
+    level: core
+    needs: [chandrasekhar-limit, supernovae]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older, taylor-catching-gravitational-waves-galaxy]
+  - id: pulsars
+    title: Lighthouses in space
+    summary: A spinning neutron star sends out beams of radio waves. Each time a beam sweeps over the Earth, we receive a pulse.
+    level: core
+    needs: [neutron-stars, physics/conservation-of-angular-momentum]
+    sources: [taylor-catching-gravitational-waves-galaxy, quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: pulsar-spin-down
+    title: How a pulsar slows down
+    summary: A pulsar is a spinning magnet that loses energy. From how fast it slows down, we get its magnetic field and a rough age.
+    level: advanced
+    needs: [pulsars]
+    related: [physics/dipole-radiation]
+    aliases: [characteristic-age, magnetic-dipole-braking]
+    sources: [quarles-modern-astrophysics]
+  - id: millisecond-pulsars
+    title: Recycled pulsars
+    summary: Gas from a partner can spin up an old pulsar to hundreds of turns a second. The best ones keep time almost like atomic clocks.
+    level: core
+    needs: [pulsars, mass-transfer]
+    sources: [quarles-modern-astrophysics]
+  - id: magnetars
+    title: Magnetars
+    summary: Magnetars have the strongest magnetic fields known. The field itself powers their flares, not the spin or any fuel.
+    level: advanced
+    needs: [pulsar-spin-down]
+    aliases: [soft-gamma-repeaters]
+    sources: [pons-magnetic-thermal-rotational-evolution, petroff-fast-radio-bursts]
+
+lessons:
+  - id: the-more-the-smaller
+    title: The more, the smaller
+    short: The more, the smaller
+    goal: Find out why a dead star shrinks when you add mass, and where that ends.
+    teaches: [white-dwarf-mass-radius, chandrasekhar-limit]
+  - id: embers-as-clocks
+    title: Embers as clocks
+    short: Embers as clocks
+    goal: Date our part of the galaxy with stars that are slowly going out.
+    teaches: [white-dwarf-cooling]
+  - id: lighthouses-in-space
+    title: Lighthouses in space
+    short: Lighthouses in space
+    goal: Explain a signal so regular that its finders jokingly named it after little green men.
+    teaches: [neutron-stars, pulsars]
+  - id: slowing-down-spinning-up
+    title: Slowing down, spinning up
+    short: Slowing down, spinning up
+    goal: Read a pulsar's past from its ticking.
+    teaches: [pulsar-spin-down, millisecond-pulsars, magnetars]
+
+checkpoint:
+  id: dead-stars-checkpoint
+  title: Dead or alive?
+  short: Checkpoint
+  goal: Work out from a few numbers what kind of star remains, and what it can still do.

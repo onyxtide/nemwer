@@ -1,0 +1,85 @@
+format: unit/1
+id: restless-sky
+title: The restless sky
+question: What flashes once and never again?
+summary: Some things in the sky last only seconds, or even milliseconds. What is behind the flashes, and how to catch them before they are gone.
+
+animal:
+  model: whippet
+  name: Whippet
+  story: >-
+    Astronomers nicknamed explosion AT2024wpp the Whippet. It belongs to the rare class of
+    Luminous Fast Blue Optical Transients, which brighten and fade rapidly while releasing far
+    more energy than typical stellar explosions.
+  source: alma-whippet-at2024wpp
+  where: Opening paragraphs describing AT2024wpp, nicknamed the Whippet.
+  link: https://www.almaobservatory.org/en/press-releases/radio-telescopes-reveal-invisible-gas-around-record-shattering-cosmic-explosion/
+
+concepts:
+  - id: long-gamma-ray-bursts
+    title: Flashes from dying stars
+    summary: When some massive stars collapse, a jet drills through the star. If it points at us, we see gamma rays, usually for over two seconds.
+    level: expert
+    needs: [relativistic-jets, core-collapse, short-gamma-ray-bursts]
+    aliases: [collapsar]
+    sources: [muller-core-collapse-supernovae, wikipedia-gamma-ray-burst]
+  - id: gamma-ray-burst-afterglows
+    title: The light that stays
+    summary: The jet slams into surrounding gas and glows for days to months from X-rays to radio waves, revealing its distance.
+    level: expert
+    needs: [long-gamma-ray-bursts, physics/synchrotron-radiation]
+    sources: [wikipedia-gamma-ray-burst]
+  - id: fast-radio-bursts
+    title: A millisecond of radio
+    summary: These radio flashes last only milliseconds and mostly come from distant galaxies. At least some of them are made by magnetars.
+    level: expert
+    needs: [magnetars, interstellar-medium]
+    aliases: [dispersion-measure]
+    sources: [petroff-fast-radio-bursts]
+  - id: tidal-disruption-events
+    title: Swallowed stars
+    summary: A star that comes too close to a giant black hole is torn apart. Some of its gas falls back and glows for months.
+    level: expert
+    needs: [accretion-power, tides-near-a-black-hole]
+    sources: [wikipedia-tidal-disruption-event]
+  - id: fast-blue-optical-transients
+    title: Strange and fast
+    summary: Rare explosions rise and fade in days while staying hot and blue. Recent work on AT2024wpp favours black-hole accretion, though their full origin remains debated.
+    level: expert
+    needs: [supernova-light-curves, tidal-disruption-events]
+    sources: [berkeley-at2024wpp-fbot]
+  - id: time-domain-surveys
+    title: A film of the whole sky
+    summary: In Chile, the Rubin Observatory began its ten-year sky survey in June 2026, sending alerts so software can pick rare events nightly.
+    level: expert
+    needs: [selection-effects]
+    aliases: [vera-rubin-observatory]
+    sources: [rubin-lsst-begins]
+
+lessons:
+  - id: flashes-from-dying-stars
+    title: Flashes from dying stars
+    short: Flashes from dying stars
+    goal: Follow a jet out of a dying star, and use its afterglow to find out where it was.
+    teaches: [long-gamma-ray-bursts, gamma-ray-burst-afterglows]
+  - id: a-millisecond-of-radio
+    title: A millisecond of radio
+    short: A millisecond of radio
+    goal: Solve a flash that is over before you can blink.
+    teaches: [fast-radio-bursts]
+  - id: swallowed-stars-strange-flashes
+    title: Swallowed stars, strange flashes
+    short: Swallowed stars
+    goal: Tell a torn star from an explosion that nobody can explain yet.
+    teaches: [tidal-disruption-events, fast-blue-optical-transients]
+  - id: a-film-of-the-whole-sky
+    title: A film of the whole sky
+    short: A film of the whole sky
+    goal: Search a night of alerts for the few that matter.
+    teaches: [time-domain-surveys]
+
+checkpoint:
+  id: restless-sky-checkpoint
+  title: Night shift
+  short: Checkpoint
+  goal: Sort a night's alerts, and decide where to point the telescope first.

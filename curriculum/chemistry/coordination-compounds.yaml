@@ -1,0 +1,99 @@
+format: unit/1
+id: coordination-compounds
+title: Metals and their guests
+question: Why does a red feather hold copper?
+summary: >-
+  Metal ions gather molecules around them. Together they show colours, magnetism and grips that
+  neither has alone.
+
+animal:
+  model: turaco
+  name: Turaco
+  story: "In 1869, Arthur Herbert Church isolated a red pigment, turacin, from the feathers of four species of turaco. It is about 6 per cent copper bound to a molecule called uroporphyrin III."
+  source: wikipedia-turacin
+  where: "Lead paragraph (1869, four species, ~6% copper complexed to uroporphyrin III)"
+
+concepts:
+  - id: ligand
+    title: Ligands and complexes
+    summary: "A molecule or ion bonded to a metal by sharing an electron pair, sometimes also exchanging pi electrons."
+    level: core
+    needs: [lewis-structure, ion]
+    aliases: [coordination-complex]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, landskron-inorganic-coordination-chemistry]
+
+  - id: coordination-geometry
+    title: The shapes of complexes
+    summary: "Six ligands usually form an octahedron. Four usually form a tetrahedron, or a square plane for many d8 metals."
+    level: core
+    needs: [ligand, electron-pair-repulsion]
+    aliases: [coordination-number]
+    sources: [landskron-inorganic-coordination-chemistry]
+
+  - id: chelate-effect
+    title: Ligands with many arms
+    summary: "A ligand gripping with several arms usually binds tighter than single ones, releasing small molecules and raising entropy. Strained rings are exceptions."
+    level: core
+    needs: [ligand, gibbs-free-energy]
+    sources: [landskron-inorganic-coordination-chemistry]
+
+  - id: crystal-field-splitting
+    title: A split among the d orbitals
+    summary: >-
+      Ligands push some of a metal's d orbitals higher than others. How far depends on the metal,
+      the ligands and the shape.
+    level: advanced
+    needs: [coordination-geometry, electron-configuration]
+    aliases: [ligand-field-theory]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, landskron-inorganic-coordination-chemistry]
+
+  - id: high-spin-and-low-spin
+    title: High spin and low spin
+    summary: In d4 to d7 octahedral complexes, electrons spread across all d orbitals when the gap is small, or pair up below when it is large.
+    level: advanced
+    needs: [crystal-field-splitting]
+    related: [physics/paramagnetism]
+    sources: [landskron-inorganic-coordination-chemistry, lower-chem1-general-chemistry-virtual-textbook]
+
+  - id: colour-of-complexes
+    title: Why complexes have colours
+    summary: "Colour arises from light lifting electrons across d-orbital gaps, between metal and ligand (charge transfer), or inside ligands like turacin."
+    level: advanced
+    needs: [crystal-field-splitting, complementary-colour]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, landskron-inorganic-coordination-chemistry]
+
+lessons:
+  - id: a-metal-and-its-guests
+    title: A metal and its guests
+    short: A metal and its guests
+    goal: >-
+      How a metal ion seats its guests, and why the seating matters.
+    teaches: [ligand, coordination-geometry]
+
+  - id: many-arms
+    title: Many arms
+    short: Many arms
+    goal: >-
+      Why one molecule with six arms beats six molecules with one.
+    teaches: [chelate-effect]
+
+  - id: a-split-among-the-orbitals
+    title: A split among the orbitals
+    short: A split among the orbitals
+    goal: >-
+      How the guests change the metal, and what a magnet notices of it.
+    teaches: [crystal-field-splitting, high-spin-and-low-spin]
+
+  - id: why-gems-are-red-or-green
+    title: Why gems are red or green
+    short: Why gems are red or green
+    goal: >-
+      How the same metal can make a ruby red and an emerald green.
+    teaches: [colour-of-complexes]
+
+checkpoint:
+  id: coordination-compounds-checkpoint
+  title: Colour and grip
+  short: Checkpoint
+  goal: >-
+    Predict shapes, colours and magnetism of complexes you haven't met.

@@ -1,0 +1,118 @@
+format: unit/1
+id: speeds-and-forces-of-an-arm
+title: Speeds and forces of an arm
+question: How do small turns of the joints move and push the hand?
+summary: One table links joint speeds to the hand, shows where the arm gets stuck, turns forces into torques and helps to find angles step by step. Then a spare joint, wheels under the arm, and a camera that guides it.
+
+animal:
+  model: long-billed-curlew
+  name: Long-billed curlew
+  story: >-
+    The long-billed curlew pokes its bill deep into the mud for food. The bill is slightly curved,
+    which makes it strong and sturdy. Reach and strength have to fit together, in a bill as in an
+    arm.
+  source: hall-shorebirds-green-slime
+  where: The text on the curlew's bill
+
+concepts:
+  - id: robot-jacobian
+    title: From joint speeds to hand speed
+    summary: A table says how fast the hand moves when each joint turns a little. It changes with every position of the arm.
+    level: advanced
+    needs: [forward-kinematics, mathematics/partial-derivative, mathematics/matrices]
+    related: [physics/angular-velocity]
+    aliases: [jacobian-matrix, differential-kinematics]
+    sources: [hauser-robotic-systems]
+  - id: singular-configuration
+    title: Where an arm gets stuck
+    summary: Stretch your arm out, and your hand can't go any further. In such positions an arm loses a direction, and nearby its joints can race.
+    level: advanced
+    needs: [robot-jacobian, mathematics/kernel-and-image]
+    related: [several-arm-solutions]
+    aliases: [kinematic-singularity]
+    sources: [hauser-robotic-systems]
+  - id: manipulability
+    title: Easy and hard directions
+    summary: A hand often moves easily in some directions and hardly in others. An ellipse shows it, and it goes flat where the arm gets stuck.
+    level: advanced
+    needs: [singular-configuration, mathematics/singular-value-decomposition]
+    related: [effective-inertia]
+    aliases: [manipulability-ellipsoid]
+    sources: [hauser-robotic-systems]
+  - id: joint-torques-from-force
+    title: The push, felt in the joints
+    summary: The same table, turned on its side, tells how strongly each motor must turn so that the hand pushes with a given force.
+    level: advanced
+    needs: [robot-jacobian, physics/torque]
+    related: [force-control]
+    aliases: [static-force-duality]
+    sources: [hauser-robotic-systems]
+  - id: redundant-arm
+    title: A joint to spare
+    summary: With more joints than the job needs, the elbow can move while the hand stays still. Robots use this freedom to get around things.
+    level: advanced
+    needs: [robot-jacobian, several-arm-solutions, mathematics/kernel-and-image]
+    related: [operational-space-control]
+    aliases: [null-space-motion, self-motion]
+    sources: [hauser-robotic-systems]
+  - id: mobile-manipulation
+    title: Arm and wheels together
+    summary: An arm on wheels can reach all over the room. But base and joints must work together, and there is far more to control.
+    level: advanced
+    needs: [redundant-arm, differential-drive]
+    related: [trajectory-optimisation, robot-reinforcement-learning]
+    aliases: [mobile-manipulator]
+    sources: [capuano-robot-learning-tutorial]
+  - id: numerical-inverse-kinematics
+    title: Step by step to the cup
+    summary: Often no neat formula leads from hand to angles. The program guesses, measures the miss, corrects and repeats. After a poor guess it can fail.
+    level: advanced
+    needs: [robot-jacobian, inverse-kinematics, mathematics/root-finding]
+    related: [trajectory-optimisation]
+    sources: [hauser-robotic-systems]
+  - id: visual-servoing
+    title: Keep your eye on the cup
+    summary: A camera shows again and again how far the hand is from its goal. The arm closes the gap, even on slowly moving goals.
+    level: advanced
+    needs: [robot-jacobian, robot-camera, engineering/feedback, pinhole-camera-model]
+    related: [satellite-capture]
+    aliases: [vision-based-control]
+    sources: [moveit-documentation, papadopoulos-capture-space]
+
+lessons:
+  - id: a-little-turn-a-little-step
+    title: A little turn, a little step
+    short: A little turn, a little step
+    goal: How to work out the speed of the hand from the speeds of the joints.
+    teaches: [robot-jacobian]
+  - id: the-arm-that-got-stuck
+    title: The arm that got stuck
+    short: The arm that got stuck
+    goal: Why an outstretched arm loses a direction, and how to see it coming.
+    teaches: [singular-configuration, manipulability]
+  - id: push-the-door
+    title: Push the door
+    short: Push the door
+    goal: How strongly each motor has to turn for a push at the hand.
+    teaches: [joint-torques-from-force]
+  - id: move-the-elbow-only
+    title: Move only the elbow
+    short: Move only the elbow
+    goal: What a joint to spare is good for, and what wheels under an arm add.
+    teaches: [redundant-arm, mobile-manipulation]
+  - id: try-miss-correct
+    title: Try, miss, correct
+    short: Try, miss, correct
+    goal: How a robot finds the right angles without a formula.
+    teaches: [numerical-inverse-kinematics]
+  - id: eyes-on-the-cup
+    title: Eyes on the cup
+    short: Eyes on the cup
+    goal: How a camera leads the hand while it moves.
+    teaches: [visual-servoing]
+
+checkpoint:
+  id: speeds-and-forces-of-an-arm-checkpoint
+  title: Paint the long fence
+  short: Checkpoint
+  goal: Move a brush evenly along a fence with an arm on wheels, and steer around the positions where the arm gets stuck.

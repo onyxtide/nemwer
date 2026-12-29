@@ -1,0 +1,90 @@
+format: unit/1
+id: learning-robots
+title: Learning robots
+question: How can a robot learn a movement that nobody can write down?
+summary: Copying a teacher, small slips that pile up, guessing what the teacher wanted, and practising with rewards.
+
+animal:
+  model: police-dog
+  name: Police dog
+  story: >-
+    Police dogs learn to find a scent in four steps. First, a trainer links a sound with a toy.
+    Later, the dog gets the signal only when it is right. Robots that learn from rewards need just
+    as much patience.
+  source: jones-police-dogs
+  where: Fig. 3 (the four training steps)
+
+concepts:
+  - id: imitation-learning
+    title: Learning by watching
+    summary: A person guides the arm, and the robot stores what it saw and what was done. A network then learns which movement fits which picture.
+    level: advanced
+    needs: [teleoperation, ai-and-machine-learning/neural-networks]
+    aliases: [behaviour-cloning, learning-from-demonstration]
+    sources: [hua-learning-for-a-robot]
+  - id: compounding-errors
+    title: Small slips that pile up
+    summary: A small mistake leads the robot to a place its teacher never showed. There it makes bigger ones. Examples of getting back on track help.
+    level: advanced
+    needs: [imitation-learning, ai-and-machine-learning/generalisation]
+    related: [ai-and-machine-learning/distribution-shift, odometry-drift]
+    aliases: [covariate-shift-in-imitation, dagger]
+    sources: [capuano-robot-learning-tutorial]
+  - id: robot-reinforcement-learning
+    title: Practice makes perfect
+    summary: The robot tries, gets points for success, and tries again, thousands of times. On a real robot, that takes time and can break something.
+    level: advanced
+    needs: [reactive-behaviour, ai-and-machine-learning/reinforcement-learning]
+    related: [ai-and-machine-learning/exploration-and-exploitation, reality-gap]
+    aliases: [sample-efficiency]
+    sources: [hua-learning-for-a-robot, han-deep-reinforcement-manipulation]
+  - id: robot-reward-design
+    title: Points for the right thing
+    summary: If points come only at the end, the robot rarely stumbles on success. If small steps earn points, it may collect them and never finish.
+    level: advanced
+    needs: [robot-reinforcement-learning]
+    aliases: [reward-shaping, sparse-reward]
+    sources: [han-deep-reinforcement-manipulation]
+  - id: inverse-reinforcement-learning
+    title: What did the teacher want?
+    summary: Instead of copying movements, the robot works out the goal behind them. With the goal, it can find its own way when things look different.
+    level: advanced
+    needs: [imitation-learning, robot-reinforcement-learning]
+    related: [human-intent-prediction]
+    sources: [hua-learning-for-a-robot]
+  - id: robot-model-learning
+    title: Learning its own weight
+    summary: From its movements and motor forces, a robot works out how its weight is spread. Known physics keeps the result sensible where data is thin.
+    level: advanced
+    needs: [arm-dynamics, mathematics/least-squares]
+    related: [engineering/system-identification, kinematic-calibration]
+    aliases: [learning-based-control]
+    sources: [lee-robot-model-identification-learning]
+
+lessons:
+  - id: show-me-how
+    title: Show me how
+    short: Show me how
+    goal: How a robot learns from a person's hands, and where copying ends.
+    teaches: [imitation-learning, compounding-errors]
+  - id: try-again
+    title: Try again
+    short: Try again
+    goal: How rewards teach a robot, and why real practice is expensive.
+    teaches: [robot-reinforcement-learning, robot-reward-design]
+  - id: what-did-you-mean
+    title: What did you mean?
+    short: What did you mean?
+    goal: How a robot learns the goal and not just the movement.
+    teaches: [inverse-reinforcement-learning]
+  - id: know-your-own-weight
+    title: Know your own weight
+    short: Know your own weight
+    goal: How a robot learns the numbers in its own equations.
+    teaches: [robot-model-learning]
+
+checkpoint:
+  id: learning-robots-checkpoint
+  title: Teach the robot to pour
+  short: Checkpoint
+  goal: Teach a robot to pour water, with examples, with rewards, and with care for what it might misunderstand.

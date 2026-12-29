@@ -1,0 +1,100 @@
+format: unit/1
+id: over-the-pass
+title: Over the pass
+question: What happens at the very top of a reaction?
+summary: "Reactions go step by step, over passes in a landscape of energy. Often, the highest pass sets the pace."
+
+animal:
+  model: pronghorn
+  name: Pronghorn
+  story: "Every year, pronghorns in Wyoming travel about 150 kilometres along the same corridor between winter and summer grounds, a migration about 6,000 years old. It narrows at a bottleneck called Trapper's Point."
+  source: wcs-pronghorn-safe-passages
+  where: "WCS Newsroom release (31 October 2013). Covers the 150 km, 6,000-year-old migration and Trapper's Point bottleneck."
+
+concepts:
+  - id: elementary-step
+    title: One step at a time
+    summary: "One single reactive event among one, two or rarely three molecules. Most reactions run as a sequence of such steps."
+    level: core
+    needs: [rate-law, collision-theory]
+    aliases: [reaction-mechanism]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry]
+
+  - id: rate-determining-step
+    title: The slowest step
+    summary: >-
+      When one step is much slower than the others, it sets the pace for all, as a narrow gate does
+      for a crowd.
+    level: core
+    needs: [elementary-step]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: steady-state-approximation
+    title: Made slowly, used up fast
+    summary: "A very reactive intermediate stays tiny after a brief start, so its formation and consumption rates roughly balance (d[I]/dt ≈ 0), simplifying rate laws."
+    level: advanced
+    needs: [elementary-step, mathematics/differential-equation]
+    sources: [ellgen-thermodynamics-chemical-equilibrium, peverati-live-textbook-physical-chemistry]
+
+  - id: potential-energy-surface
+    title: A landscape of energy
+    summary: >-
+      The energy for every arrangement of the atoms. Valleys are molecules, and passes lead from one
+      valley to the next.
+    level: advanced
+    needs: [bond-length, activation-energy, mathematics/functions-of-several-variables]
+    related: [quantum-mechanics/born-oppenheimer-approximation]
+    sources: [peverati-live-textbook-physical-chemistry]
+
+  - id: transition-state-theory
+    title: Transition state theory
+    summary: >-
+      The rate depends on how much free energy it takes to reach the pass. Both the height and the
+      width of the pass count.
+    level: advanced
+    needs: [potential-energy-surface, arrhenius-equation, free-energy-and-equilibrium]
+    aliases: [eyring-equation]
+    sources: [peverati-live-textbook-physical-chemistry, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: kinetic-isotope-effect
+    title: Heavy atoms lag behind
+    summary: "Swapping a heavier isotope shifts reaction rate. Large slowdowns suggest bond cleavage in the slowest step, though secondary and inverse effects exist."
+    level: advanced
+    needs: [transition-state-theory, rate-determining-step, isotope, molecular-vibrations]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+lessons:
+  - id: one-step-at-a-time
+    title: One step at a time
+    short: One step at a time
+    goal: >-
+      How to find the slowest step of a reaction that nobody can watch.
+    teaches: [elementary-step, rate-determining-step]
+
+  - id: made-slowly-used-up-fast
+    title: Made slowly, used up fast
+    short: Made slowly, used up fast
+    goal: >-
+      How to deal with a substance that is never there for long.
+    teaches: [steady-state-approximation]
+
+  - id: valleys-and-passes
+    title: Valleys and passes
+    short: Valleys and passes
+    goal: >-
+      How a landscape of energy tells how fast a reaction runs.
+    teaches: [potential-energy-surface, transition-state-theory]
+
+  - id: heavy-atoms-lag-behind
+    title: Heavy atoms lag behind
+    short: Heavy atoms lag behind
+    goal: >-
+      How a slightly heavier atom shows which bond breaks first.
+    teaches: [kinetic-isotope-effect]
+
+checkpoint:
+  id: over-the-pass-checkpoint
+  title: Find the pass
+  short: Checkpoint
+  goal: >-
+    Work out how new reactions run, from their rates and their landscapes.

@@ -1,0 +1,109 @@
+format: unit/1
+id: putting-a-genome-together
+title: Putting a genome together
+question: How do you solve a jigsaw with billions of pieces and no picture on the box?
+summary: "From overlapping scraps to whole chromosomes: two kinds of networks, the trouble with repeats, and how the last gaps were closed."
+
+animal:
+  model: antarctic-krill
+  name: Antarctic krill
+  story: >-
+    The Antarctic krill's genome spans about 48 billion bases, the largest assembled for an animal
+    when published in 2023. Repetitive DNA makes up about 70% to over 92% of it, largely DNA
+    transposons.
+  source: wikipedia-antarctic-krill
+  where: Biology > Genome
+  link: https://en.wikipedia.org/wiki/Antarctic_krill
+
+concepts:
+  - id: genome-assembly
+    title: A jigsaw without a picture
+    summary: Reads that overlap are joined into longer and longer stretches, until as much of the genome as possible is in one piece.
+    level: core
+    needs: [sequencing-coverage]
+    related: [genetics/genome-size]
+    sources: [mehta-introduction-bioinformatics]
+  - id: overlap-graph
+    title: Pieces that overlap
+    summary: Each read is a point, with an arrow where its end matches the start of another. A path through the points spells the genome.
+    level: core
+    needs: [genome-assembly, sequence-alignment]
+    related: [mathematics/networks, mathematics/hamilton-paths]
+    sources: [mehta-introduction-bioinformatics]
+  - id: de-bruijn-graph
+    title: Walking through words
+    summary: Cut the reads into short words and join words that overlap by all but one letter. A walk along every link spells the genome.
+    level: core
+    needs: [k-mers, genome-assembly]
+    related: [mathematics/euler-paths]
+    sources: [mehta-introduction-bioinformatics]
+  - id: assembly-repeats
+    title: Pages that repeat
+    summary: If a stretch occurs in many places and is longer than a read, nobody can tell which copy a read came from.
+    level: core
+    needs: [overlap-graph, de-bruijn-graph]
+    related: [genetics/transposable-element]
+    sources: [mehta-introduction-bioinformatics, amarasinghe-long-read-sequencing-analysis]
+  - id: assembly-quality
+    title: How good is it?
+    summary: Long pieces are good, but they must also be right and complete. N50 measures length, and a list of expected genes tests completeness.
+    level: core
+    needs: [genome-assembly]
+    related: [mathematics/mean-and-median]
+    aliases: [n50, busco]
+    sources: [mehta-introduction-bioinformatics]
+  - id: scaffolding
+    title: Which piece comes next?
+    summary: Long reads, or contacts inside the folded chromosome, show which pieces lie near each other, even when the gap between them stays unread.
+    level: advanced
+    needs: [assembly-repeats, long-reads]
+    related: [genetics/chromosome, cell-biology/chromatin]
+    sources: [garg-computational-methods-chromosome-scale]
+  - id: haplotype-phasing
+    title: Mother's copy, father's copy
+    summary: We carry two versions of each chromosome, one from each parent. Phasing sorts the differences into the two copies they belong to.
+    level: advanced
+    needs: [scaffolding]
+    related: [genetics/crossing-over, genetics/linkage-disequilibrium]
+    aliases: [haplotype]
+    sources: [garg-computational-methods-chromosome-scale]
+  - id: complete-genome
+    title: From end to end
+    summary: In 2022 the remaining gaps in one human genome (excluding the Y chromosome) were closed. The new parts are mostly repeats.
+    level: advanced
+    needs: [assembly-repeats, long-reads]
+    aliases: [telomere-to-telomere]
+    sources: []
+
+lessons:
+  - id: a-jigsaw-without-a-picture
+    title: A jigsaw without a picture
+    short: A jigsaw with no picture
+    goal: Join scraps of text into a whole, and see where it goes wrong.
+    teaches: [genome-assembly, overlap-graph]
+  - id: walking-through-words
+    title: Walking through words
+    short: Walking through words
+    goal: Put a genome back together by taking a walk through a network of words.
+    teaches: [de-bruijn-graph]
+  - id: pages-that-repeat
+    title: Pages that repeat
+    short: Pages that repeat
+    goal: See why repeats break an assembly, and judge how good the result is.
+    teaches: [assembly-repeats, assembly-quality]
+  - id: which-piece-comes-next
+    title: Which piece comes next
+    short: Which piece comes next?
+    goal: Put pieces in order across a gap that nobody could read.
+    teaches: [scaffolding]
+  - id: from-end-to-end
+    title: From end to end
+    short: From end to end
+    goal: Follow the last steps to a genome without gaps, for both copies of each chromosome.
+    teaches: [haplotype-phasing, complete-genome]
+
+checkpoint:
+  id: putting-a-genome-together-checkpoint
+  title: Put it back together
+  short: Checkpoint
+  goal: Assemble a small genome with repeats, and say which parts you would trust.

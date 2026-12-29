@@ -1,0 +1,98 @@
+format: unit/1
+id: turning-without-a-tangle
+title: Turning without a tangle
+question: Why do rotations refuse to add up like numbers?
+summary: Four numbers for a turn, the straight way between two directions, poses as points on a curved space, and filters that don't lose their balance on it.
+
+animal:
+  model: large-yellow-underwing
+  name: Large yellow underwing
+  story: >-
+    Most flying insects tell up from down by the bright sky and turn their backs to it. Near a lamp,
+    this moth does the same and is caught in circles around the light. Knowing which way is up is
+    hard.
+  source: fabian-insects-artificial-light
+  where: Abstract and the flight-arena results for Noctua (tilting of the back towards the light, orbiting)
+
+concepts:
+  - id: unit-quaternion
+    title: Four numbers for a turn
+    summary: Three angles jam in certain positions. Four numbers with a fixed length describe every turn without jamming, but each turn has two names.
+    level: advanced
+    needs: [euler-angles, mathematics/rotations-in-space, mathematics/complex-numbers]
+    related: [space-that-wraps-around]
+    aliases: [quaternion, double-cover]
+    sources: [sola-quaternion-kinematics, hauser-robotic-systems]
+  - id: rotation-interpolation
+    title: The straight way between two turns
+    summary: To swing a camera smoothly between two directions, turn it about one axis at an even speed. Halving three angles would usually make it wobble.
+    level: advanced
+    needs: [unit-quaternion, polynomial-trajectory]
+    related: [mathematics/geodesics]
+    aliases: [slerp, spherical-linear-interpolation]
+    sources: [sola-quaternion-kinematics, hauser-robotic-systems]
+  - id: poses-on-a-group
+    title: Poses that you can chain and undo
+    summary: Follow one pose by another, or undo it, and you get a pose again. The order matters. All poses together form a smooth, curved space.
+    level: expert
+    needs: [homogeneous-transform, unit-quaternion]
+    related: [mathematics/lie-group, frame-tree]
+    aliases: [pose-group]
+    sources: [sola-micro-lie-theory]
+  - id: small-turns-are-flat
+    title: Small turns lie flat
+    summary: Close up, the curved space of poses looks flat, as the Earth does from your garden. There you can add as usual, then wrap back.
+    level: expert
+    needs: [poses-on-a-group, robot-jacobian]
+    related: [mathematics/lie-algebra, mathematics/manifolds]
+    aliases: [exponential-map, pose-tangent-space]
+    sources: [sola-micro-lie-theory]
+  - id: uncertain-poses
+    title: Doubt on a curved space
+    summary: Directions wrap round, so doubt about them doesn't fit an ordinary bell curve. If it is small, draw the curve on the flat patch.
+    level: expert
+    needs: [small-turns-are-flat, extended-kalman-filter, mathematics/normal-distribution]
+    related: [graph-slam]
+    aliases: [covariance-on-manifolds]
+    sources: [sola-micro-lie-theory]
+  - id: error-state-filter
+    title: Track the small error
+    summary: Let the big motion run along by itself, and filter only the small error in it. Kept tiny by other sensors, it lies almost flat.
+    level: expert
+    needs: [uncertain-poses, engineering/inertial-navigation]
+    related: [sensor-fusion]
+    aliases: [error-state-kalman-filter]
+    sources: [sola-quaternion-kinematics]
+
+lessons:
+  - id: when-angles-jam
+    title: When angles jam
+    short: When angles jam
+    goal: Why the order of turns matters, why three angles aren't enough, and how four numbers help.
+    teaches: [unit-quaternion]
+  - id: the-smoothest-turn
+    title: The smoothest turn
+    short: The smoothest turn
+    goal: How to get from one direction to another without a wobble.
+    teaches: [rotation-interpolation]
+  - id: a-garden-on-a-globe
+    title: A garden on a globe
+    short: A garden on a globe
+    goal: How to do sums with poses on a flat patch of their curved space.
+    teaches: [poses-on-a-group, small-turns-are-flat]
+  - id: a-cloud-of-directions
+    title: A cloud of directions
+    short: A cloud of directions
+    goal: How to say how unsure you are of a direction.
+    teaches: [uncertain-poses]
+  - id: only-the-error
+    title: Only the error
+    short: Only the error
+    goal: How a drone keeps track of up and down from thousands of small measurements.
+    teaches: [error-state-filter]
+
+checkpoint:
+  id: turning-without-a-tangle-checkpoint
+  title: Loop the loop
+  short: Checkpoint
+  goal: Follow a drone through a looping with a noisy sensor, and never lose track of which way is up.

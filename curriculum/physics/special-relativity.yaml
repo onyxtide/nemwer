@@ -1,0 +1,86 @@
+format: unit/1
+id: special-relativity
+title: Special relativity
+question: Can two clocks disagree and both be right?
+summary: "Two plain assumptions about motion and light, and what they do to time, length and mass."
+
+animal:
+  model: squirrel
+  name: Squirrel
+  story: >-
+    William James told of a man circling a tree while a squirrel stays on the far side. Does he
+    go round the squirrel? It depends on your frame of reference, the very idea relativity
+    builds on.
+  source: james-pragmatism
+  where: "Lecture II, What Pragmatism Means"
+  link: https://www.gutenberg.org/ebooks/5116
+
+concepts:
+  - id: principle-of-relativity
+    title: The principle of relativity
+    summary: "Inside a smoothly moving cabin, nothing tells you that it moves. The laws of physics are the same for everyone who moves steadily."
+    level: foundations
+    needs: [frame-of-reference, newtons-first-law]
+    sources: [weideman-physics-9d, weideman-physics-9hb, taylor-wheeler-spacetime-physics]
+  - id: constant-speed-of-light
+    title: One speed of light for all
+    summary: "Everyone who moves steadily measures the same speed of light in empty space, however fast they or the lamp are moving."
+    level: foundations
+    needs: [speed-of-light, principle-of-relativity]
+    aliases: [michelson-morley-experiment]
+    sources: [weideman-physics-9d, weideman-physics-9hb, taylor-wheeler-spacetime-physics]
+  - id: relativity-of-simultaneity
+    title: At the same time
+    summary: Two events that happen at the same time for one observer need not do so for another who moves.
+    level: foundations
+    needs: [constant-speed-of-light]
+    aliases: [simultaneity]
+    sources: [weideman-physics-9d, weideman-physics-9hb, taylor-wheeler-spacetime-physics]
+  - id: time-dilation
+    title: Time dilation
+    summary: A clock that moves past you ticks more slowly than your own.
+    level: foundations
+    needs: [constant-speed-of-light, mathematics/pythagorean-theorem]
+    aliases: [twin-paradox, lorentz-factor]
+    sources: [weideman-physics-9d, weideman-physics-9hb, taylor-wheeler-spacetime-physics]
+  - id: length-contraction
+    title: Length contraction
+    summary: A thing that moves past you is shorter along its direction of motion than when it is at rest.
+    level: foundations
+    needs: [time-dilation, relativity-of-simultaneity]
+    sources: [weideman-physics-9d, weideman-physics-9hb, taylor-wheeler-spacetime-physics]
+  - id: mass-energy-equivalence
+    title: Mass and energy
+    summary: "Mass is a form of energy. A tiny mass stands for a huge energy, because the speed of light squared is so large."
+    level: foundations
+    needs: [mass, energy, speed-of-light]
+    aliases: [e-equals-mc-squared, rest-energy]
+    sources: [weideman-physics-9d, weideman-physics-9hb, taylor-wheeler-spacetime-physics]
+
+lessons:
+  - id: below-deck
+    title: Below deck
+    short: Below deck
+    goal: "What Galileo's ship and a beam of light have to do with each other."
+    teaches: [principle-of-relativity, constant-speed-of-light]
+  - id: what-now-means
+    title: What now means
+    short: What now means
+    goal: "Why your now is not everybody's now."
+    teaches: [relativity-of-simultaneity]
+  - id: the-slow-clock
+    title: The slow clock
+    short: The slow clock
+    goal: "Why moving clocks run slow, how short-lived particles show it, and what it does to lengths."
+    teaches: [time-dilation, length-contraction]
+  - id: energy-in-every-gram
+    title: Energy in every gram
+    short: Energy in every gram
+    goal: "What the most famous formula of physics says, and what it doesn't."
+    teaches: [mass-energy-equivalence]
+
+checkpoint:
+  id: special-relativity-checkpoint
+  title: Round and round the tree
+  short: Checkpoint
+  goal: "Use reference frames, clocks and light to tell what changes when you switch viewpoints."

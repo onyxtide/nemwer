@@ -1,0 +1,88 @@
+format: unit/1
+id: who-cleans-up
+title: Who cleans up?
+question: Why do some programs get slower the longer they run?
+summary: Where a program keeps its values, how memory gets lost, and three ways to give it back.
+
+animal:
+  model: woodlouse
+  name: Woodlouse
+  story: >-
+    Woodlice eat dead leaves, but digest only a small part. The rest comes out in tiny pieces, which
+    microbes break down, so that plants can use the nutrients again. Programs too should give back
+    what they no longer need.
+  source: joly-bizarre-role-soil-animals
+  where: Animals help microbes with decomposition, and Why study dead leaves?
+
+concepts:
+  - id: stack-and-heap
+    title: Two places for values
+    summary: What a function needs only while it runs usually lies on the stack, and vanishes with it. The heap is for values that last longer.
+    level: core
+    needs: [call-stack, main-memory]
+    related: [linked-lists]
+    aliases: [heap-memory]
+    sources: [klabnik-rust-programming-language, illinois-cs341-coursebook]
+  - id: references
+    title: Two names, one thing
+    summary: A variable often doesn't hold a value itself, but says where it lies. Two names can lead to one list, and both see every change.
+    level: core
+    needs: [stack-and-heap, lists-in-programs]
+    related: [linked-lists, objects-and-classes]
+    aliases: [aliasing]
+    sources: [swaroop-byte-of-python, illinois-cs341-coursebook]
+  - id: manual-memory
+    title: Asking and giving back
+    summary: In some languages, a program asks for memory and gives it back itself. Forgotten memory leaks away, and giving it back twice can break things.
+    level: core
+    needs: [references, linked-lists]
+    related: [memory-safety]
+    aliases: [malloc, memory-leak]
+    sources: [illinois-cs341-coursebook]
+  - id: garbage-collection
+    title: Cleaning up unused memory
+    summary: What the program can no longer reach, it can no longer need. A collector finds these pieces of memory and hands them back.
+    level: core
+    needs: [manual-memory, references, graph-representation]
+    sources: [abelson-sicp, davies-blueprints]
+  - id: ownership
+    title: One owner for each value
+    summary: In Rust, each value normally has one owner, and is cleared away when its owner is done. This is checked before the program runs.
+    level: core
+    needs: [garbage-collection, static-and-dynamic-types]
+    related: [memory-safety]
+    aliases: [borrowing]
+    sources: [klabnik-rust-programming-language]
+
+lessons:
+  - id: stays-or-goes
+    title: Stays or goes?
+    short: Stays or goes?
+    goal: Decide which values vanish with their function, and which ones stay.
+    teaches: [stack-and-heap]
+  - id: two-names-one-thing
+    title: Two names, one thing
+    short: Two names, one thing
+    goal: Find out why a list changes although nobody touched it under this name.
+    teaches: [references]
+  - id: lost-and-never-returned
+    title: Lost, never given back
+    short: Lost, never given back
+    goal: Find the place where a program forgets to give memory back, and see why it gets slower and slower.
+    teaches: [manual-memory]
+  - id: follow-the-arrows
+    title: Follow the arrows
+    short: Follow the arrows
+    goal: Start from what the program still knows, and sweep up what no arrow reaches.
+    teaches: [garbage-collection]
+  - id: one-owner-only
+    title: One owner only
+    short: One owner only
+    goal: See how a few rules can replace the collector.
+    teaches: [ownership]
+
+checkpoint:
+  id: who-cleans-up-checkpoint
+  title: Plug the leak
+  short: Checkpoint
+  goal: Say who should give back which piece of memory, and when.

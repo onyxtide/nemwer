@@ -1,0 +1,85 @@
+format: unit/1
+id: mixing-senses
+title: Mixing the senses
+question: How do several poor senses make one good one?
+summary: Weights for what you trust, bent curves made straight for a moment, sensors that must agree on where they sit, and finding the way when satellites fall silent.
+
+animal:
+  model: painted-goby
+  name: Painted goby
+  story: >-
+    Male painted gobies court with a dance and with drumming sounds. When their water is noisy, the
+    females pay more attention to the dance. A robot should do the same and trust the sense that
+    works best right now.
+  source: de-jong-singing-dancing-fish
+  where: The text on noise, dance and sound
+
+concepts:
+  - id: sensor-fusion
+    title: Two clocks are better than one
+    summary: Each sensor is wrong in its own way. Weigh every reading by how much you trust it, and the mix beats the best of them.
+    level: advanced
+    needs: [bayes-filter, trusting-a-sensor, mathematics/standard-deviation]
+    related: [engineering/kalman-filter]
+    aliases: [multi-sensor-fusion]
+    sources: [yeong-sensor-sensor-fusion-technology, sakai-pythonrobotics]
+  - id: extended-kalman-filter
+    title: Straightening the curve for a moment
+    summary: The Kalman filter needs straight lines, but a turning robot moves along curves. So each step uses a straight line that touches the curve.
+    level: advanced
+    needs: [sensor-fusion, engineering/kalman-filter, mathematics/partial-derivative]
+    related: [landmark-slam, error-state-filter]
+    aliases: [ekf, unscented-kalman-filter]
+    sources: [sakai-pythonrobotics]
+  - id: extrinsic-calibration
+    title: Where do my eyes sit?
+    summary: Camera and laser sit in different spots on the car. To combine their pictures, the robot must know the turn and shift between them.
+    level: advanced
+    needs: [rigid-transform, camera-calibration, sensor-fusion]
+    related: [kinematic-calibration]
+    aliases: [sensor-to-sensor-calibration]
+    sources: [yeong-sensor-sensor-fusion-technology, hauser-robotic-systems]
+  - id: levels-of-fusion
+    title: Early or late?
+    summary: Mix the raw dots and colours at once, or let each sensor name its things first and compare the lists. Early mixing keeps more detail.
+    level: advanced
+    needs: [sensor-fusion]
+    related: [ai-and-machine-learning/object-detection]
+    aliases: [low-level-fusion, high-level-fusion]
+    sources: [yeong-sensor-sensor-fusion-technology, fayyad-sensor-fusion]
+  - id: satnav-denied-navigation
+    title: When the satellites fall silent
+    summary: Indoors and between tall houses, satellite signals fail. Drones then compare camera pictures with maps, or add up their own motion. Often they need both.
+    level: advanced
+    needs: [sensor-fusion, landmark-localisation, engineering/satellite-navigation]
+    related: [underwater-localisation, engineering/inertial-navigation]
+    aliases: [gnss-denied-navigation]
+    sources: [jarraya-satnav-denied]
+
+lessons:
+  - id: who-do-you-trust
+    title: Who do you trust?
+    short: Who do you trust?
+    goal: How to weigh two readings that don't agree.
+    teaches: [sensor-fusion]
+  - id: straight-for-a-moment
+    title: Straight for a moment
+    short: Straight for a moment
+    goal: How a filter made for straight lines follows a turning robot.
+    teaches: [extended-kalman-filter]
+  - id: two-eyes-one-picture
+    title: Two eyes, one picture
+    short: Two eyes, one picture
+    goal: How a camera and a laser come to agree, and when to mix what they see.
+    teaches: [extrinsic-calibration, levels-of-fusion]
+  - id: no-signal
+    title: No signal
+    short: No signal
+    goal: How a drone finds its way without satellites.
+    teaches: [satnav-denied-navigation]
+
+checkpoint:
+  id: mixing-senses-checkpoint
+  title: Through the tunnel
+  short: Checkpoint
+  goal: Keep track of a car through a tunnel by choosing which sensor to trust, and when.

@@ -1,0 +1,75 @@
+format: unit/1
+id: magnetism
+title: Magnetism
+question: What does a compass needle feel?
+summary: "Magnets, coils and currents. Together they turn motors, light cities and show the way north."
+
+animal:
+  model: spiny-lobster
+  name: Spiny lobster
+  story: >-
+    Spiny lobsters sometimes migrate across the sea floor in long files more than 50 lobsters
+    long. Along with ocean smells and tastes, they can navigate by detecting the Earth's
+    magnetic field.
+  source: wikipedia-spiny-lobster
+  where: "Section Ecology, paragraph 2"
+  link: https://en.wikipedia.org/wiki/Spiny_lobster
+
+concepts:
+  - id: magnet
+    title: Magnets
+    summary: "A magnet has north and south poles (some have more). Cut a bar magnet in two, and each half has both poles again."
+    level: foundations
+    needs: [force]
+    aliases: [magnetic-poles]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: magnetic-field
+    title: Magnetic field
+    summary: "A magnet fills space with a field showing compass direction and strength. Earth's geographic north pole lies near a magnetic south pole."
+    level: foundations
+    needs: [magnet]
+    aliases: [compass]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electromagnet
+    title: Electromagnets
+    summary: "Every electric current makes a magnetic field. Winding wire into a coil adds the turns' fields to make it stronger."
+    level: foundations
+    needs: [electric-current, magnetic-field]
+    aliases: [solenoid]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electric-motor
+    title: Electric motors
+    summary: "A magnetic field pushes a wire carrying current across it (no force if parallel). A motor turns this push into rotation."
+    level: foundations
+    needs: [electromagnet, force]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electromagnetic-induction
+    title: Electromagnetic induction
+    summary: "Changing magnetic flux—set by field, loop area and orientation—induces voltage; generators spin magnets past coils or coils in steady fields."
+    level: foundations
+    needs: [magnetic-field, electric-current, voltage, electric-circuit]
+    aliases: [generator, dynamo]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+
+lessons:
+  - id: always-two-poles
+    title: Always two poles
+    short: Always two poles
+    goal: "What surrounds a magnet, and why nobody can hold a north pole on its own."
+    teaches: [magnet, magnetic-field]
+  - id: a-magnet-you-can-switch-off
+    title: A magnet you can switch off
+    short: A magnet you can switch off
+    goal: "How a current becomes a magnet, and what doorbells and scrapyards do with it."
+    teaches: [electromagnet]
+  - id: from-current-to-motion
+    title: From current to motion and back
+    short: Current and motion
+    goal: Why the same machine can drive a train and brake it.
+    teaches: [electric-motor, electromagnetic-induction]
+
+checkpoint:
+  id: magnetism-checkpoint
+  title: Lobsters with a compass
+  short: Checkpoint
+  goal: Use fields and poles to explain how an animal can find its way home without seeing anything.

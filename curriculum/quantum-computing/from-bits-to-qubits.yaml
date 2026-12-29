@@ -1,0 +1,74 @@
+format: unit/1
+id: from-bits-to-qubits
+title: From bits to qubits
+question: What can a qubit do that an ordinary bit can't?
+summary: How computers store everything in bits, what changes when the bit is a quantum object, and what happens when you look at it.
+
+animal:
+  model: firefly
+  name: Firefly
+  story: >-
+    Many fireflies talk in light and darkness. Each of these species has its own flash pattern, so
+    males and females find each other at night. A light going on and off is enough to say who you
+    are.
+  source: nps-synchronous-fireflies
+  where: Sections "What are Fireflies?" and "Why do fireflies flash?"
+
+concepts:
+  - id: bit
+    title: Bits
+    summary: "The smallest piece of information: one of two values, written 0 and 1. Rows of bits can stand for numbers, words and pictures."
+    level: foundations
+    needs: []
+    related: [mathematics/number-bases]
+    aliases: [binary-digit]
+    sources: [hughes-quantum-computing-curious, watrous-understanding-quantum-information-computation]
+  - id: qubit
+    title: The qubit
+    summary: A quantum system with two states that can be told apart, called 0 and 1. It can also be in a superposition of both.
+    level: foundations
+    needs: [bit, quantum-mechanics/superposition]
+    aliases: [quantum-bit]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: qubit-measurement
+    title: Measuring a qubit
+    summary: A measurement gives 0 or 1, with chances set by the amplitudes. If the qubit survives (most photons don't), it stays in that state.
+    level: foundations
+    needs: [qubit, quantum-mechanics/born-rule]
+    related: [quantum-mechanics/quantum-measurement]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: physical-qubits
+    title: What qubits are made of
+    summary: Atoms, ions, electrons, photons and small superconducting circuits can all serve as qubits. Each has two states that can be controlled and read.
+    level: foundations
+    needs: [qubit]
+    related: [quantum-mechanics/energy-levels, quantum-mechanics/photon]
+    sources: [chae-qubits-quantum-computing, green-wang-quantum-computer]
+
+lessons:
+  - id: two-values-are-enough
+    title: Two values are enough
+    short: Two values are enough
+    goal: How rows of zeros and ones hold numbers, words and pictures.
+    teaches: [bit]
+  - id: more-than-on-and-off
+    title: More than on and off
+    short: More than on and off
+    goal: What a qubit is, and why it is more than a bit that you can't see yet.
+    teaches: [qubit]
+  - id: one-look-one-answer
+    title: One look, one answer
+    short: One look, one answer
+    goal: What you get when you measure a qubit, and what the measurement does to it.
+    teaches: [qubit-measurement]
+  - id: what-a-qubit-is-made-of
+    title: What a qubit is made of
+    short: What a qubit is made of
+    goal: Which real things serve as qubits, and what they have in common.
+    teaches: [physical-qubits]
+
+checkpoint:
+  id: from-bits-to-qubits-checkpoint
+  title: Read the signals
+  short: Checkpoint
+  goal: Use bits, qubits, amplitudes and measurements together, in situations that are new to you.

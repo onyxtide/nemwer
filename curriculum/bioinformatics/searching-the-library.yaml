@@ -1,0 +1,93 @@
+format: unit/1
+id: searching-the-library
+title: Searching the library
+question: How do you search billions of letters while somebody waits?
+summary: Comparing everything with everything takes too long. So programs look for short shared words first, and then ask whether a match could be luck.
+
+animal:
+  model: woolly-monkey
+  name: Woolly monkey
+  story: >-
+    A virus first isolated from a woolly monkey's fibrosarcoma carries a cancer-causing gene, v-sis,
+    in place of its env gene. That gene came from a primate gene called PDGFB.
+  source: wikipedia-woolly-monkey-sarcoma-virus
+  where: Lead
+  link: https://en.wikipedia.org/wiki/Woolly_monkey_sarcoma_virus
+
+concepts:
+  - id: k-mer-index
+    title: An index for words
+    summary: Like the index at the back of a book, it lists every place where each short word occurs.
+    level: core
+    needs: [k-mers, hash-table]
+    sources: [alser-technology-dictates-algorithms-recent, prezza-algorithms-massive-data, mehta-introduction-bioinformatics]
+  - id: seed-and-extend
+    title: Start small, then extend
+    summary: Look up short words that two sequences share, then stretch the match in both directions as long as the score keeps growing.
+    level: core
+    needs: [k-mer-index, local-alignment]
+    aliases: [blast]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics, alser-technology-dictates-algorithms-recent]
+  - id: e-value
+    title: Could it be luck?
+    summary: The number of matches at least this good that chance alone would produce in a library of this size.
+    level: core
+    needs: [seed-and-extend, alignment-score]
+    related: [mathematics/expected-value, mathematics/hypothesis-tests]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics]
+  - id: search-sensitivity
+    title: What a fast search misses
+    summary: A fast search looks only near shared words, so it can miss distant relatives. Shorter words find more of them, and take longer.
+    level: core
+    needs: [seed-and-extend]
+    related: [mathematics/conditional-probability]
+    sources: [alser-technology-dictates-algorithms-recent]
+  - id: sequence-homology
+    title: Cousins or lookalikes?
+    summary: Homologous sequences come from one ancestor. That is a yes or a no, and a percentage of likeness is only the evidence.
+    level: core
+    needs: [e-value]
+    related: [biology/homology, biology/convergent-evolution]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics]
+  - id: orthologs-and-paralogs
+    title: Split by species or by copying
+    summary: Related genes parted either when a species split or when a gene was copied. Copies in one genome often take on different jobs.
+    level: core
+    needs: [sequence-homology]
+    sources: [dessimoz-gene-ontology-handbook, hendrix-applied-bioinformatics]
+  - id: minhash-sketch
+    title: A genome in a thousand words
+    summary: Keep only the smallest thousand of a genome's scrambled word numbers. Two such samples tell how much two whole genomes have in common.
+    level: advanced
+    needs: [k-mers, hash-table]
+    related: [computer-science/randomised-algorithms, mathematics/sets]
+    aliases: [minhash]
+    sources: [prezza-algorithms-massive-data]
+
+lessons:
+  - id: an-index-for-words
+    title: An index for words
+    short: An index for words
+    goal: Search a library without reading all of it.
+    teaches: [k-mer-index, seed-and-extend]
+  - id: could-it-be-luck
+    title: Could it be luck
+    short: Could it be luck?
+    goal: Read the results of a search as a sceptic, and know what it may have missed.
+    teaches: [e-value, search-sensitivity]
+  - id: cousins-or-lookalikes
+    title: Cousins or lookalikes
+    short: Cousins or lookalikes?
+    goal: Tell shared ancestry from mere likeness, and say which kind of cousins two genes are.
+    teaches: [sequence-homology, orthologs-and-paralogs]
+  - id: a-genome-in-a-thousand-words
+    title: A genome in a thousand words
+    short: A genome in 1,000 words
+    goal: Compare whole genomes in a blink, by keeping almost nothing of them.
+    teaches: [minhash-sketch]
+
+checkpoint:
+  id: searching-the-library-checkpoint
+  title: The virus and the monkey
+  short: Checkpoint
+  goal: Follow a strange sequence from the first shared word to a claim about its origin.
