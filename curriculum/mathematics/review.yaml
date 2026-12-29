@@ -2,38 +2,40 @@
 format: map-review/1
 subject: mathematics
 units:
-- seal: aeb54a0ab6a3
+- seal: 0519fabc379c
   by: ai
   'on': '2026-12-29'
-  note: 'Order of operations claims its rule "gives each calculation one result", but omits left-to-right evaluation
-    for equal-precedence operations such as 10 - 3 + 2 or 12 / 3 * 2 (and exponents, introduced later in building-blocks).
-    Division should also note that dividing by zero is not allowed. Minor: addition pairs addition and subtraction,
-    and order-of- operations could list division as a need since its summary names dividing. Levels, lessons and
-    question fit. Baboon story verified against Wikipedia "Tally stick" (section "Possible palaeolithic tally sticks":
-    Lebombo bone, baboon fibula, 29 distinct notches, 44,200-43,000 years old, Border Cave, conjectured tally stick).'
+  note: 'In order-of-operations, "going left to right within each tie" is wrong for powers: chained powers evaluate
+    right to left (2^3^2 = 2^(3^2) = 512, not 64), whereas multiplication/division and addition/subtraction go left
+    to right. Also note that powers are formally introduced two units later in building-blocks, so the lesson should
+    mention them only briefly or note the right-to-left rule. Baboon story checked on Wikipedia "Tally stick" (section
+    "Possible palaeolithic tally sticks"): matches (44,200–43,000 years old, baboon fibula, 29 distinct notches,
+    Border Cave, conjectured tally stick). Concepts, levels, lessons and question otherwise solid.'
   part: first-numbers
   verdict: fix
-- seal: 9da775545bab
+- seal: e7199b5f633f
   by: ai
   'on': '2026-12-29'
-  note: 'Unit conversion says changing units "means multiplying by a ratio that equals one", with no qualifier such
-    as "usually"; affine scales like Celsius and Fahrenheit (and logarithmic units like decibels or pH) are not
-    pure ratio conversions. Minor: fraction-arithmetic should exclude dividing by zero, fractions should exclude
-    a zero denominator, and estimation says rounding "drops the rest" rather than replacing digits left of the decimal
-    point with zeros. Needs, levels and lessons fit. Camel story verified against Wikipedia "17-animal inheritance
-    puzzle" (lead, "Statement", "Solution": traced to 18th-century Iran, 1/2 + 1/3 + 1/9 = 17/18, lending one camel
-    gives 9, 6 and 2 with one returned).'
+  note: 'All summaries, levels, prerequisites and lesson goals are sound and appropriately guarded (non-zero denominator/divisor,
+    "often proportional", "usually" with offset note for unit-conversion). Minor notes: in estimation, rounding
+    can also increment the last kept digit by 1; in ratios, note that the second amount must be non-zero and distinguish
+    part-to-part from part-to-whole ratios; in proportionality, constant ratio assumes non-zero amounts. Camel story
+    checked on Wikipedia "17-animal inheritance puzzle" (lead, Statement, Solution): matches (18th-century Iran,
+    17 camels, 1/2 + 1/3 + 1/9 = 17/18, judge lends one, distributes 9, 6 and 2, gets one back).'
   part: parts-of-a-whole
-  verdict: fix
-- seal: cce030116a60
+  verdict: ok
+- seal: b29d0ff80993
   by: ai
   'on': '2026-12-29'
-  note: 'Centipede story says Strigamia maritima varies between 45 and 53 pairs "because embryo segments form in
-    twos", but the cited Cell Press release on ScienceDaily explicitly says two-segment periodicity only explains
-    adding or removing segments in pairs and leaves "Why then odd numbers rather than even?" open (suggesting non-leg-bearing
-    segments such as poison claws make total trunk segments even). Other story details match (15-191 odd pairs,
-    Scotland, 45-53). Minor: roots omits sign/negative- number exceptions for even roots, and scientific-notation
-    omits 0 and negative numbers. Needs, levels, lessons and question are sound.'
+  note: 'The centipede story says "embryos add segments two at a time", which does not match the cited ScienceDaily
+    Cell Press release (27 Jul 2004, paras 2–4). The source says genes initially define a two-segment periodicity
+    that resolves into single segments, and that evolutionary changes would add or remove segments in pairs; it
+    does not say embryos add segments sequentially two at a time. The other details (15–191 odd leg pairs, ruling
+    out 100 legs = 50 pairs, Strigamia maritima in north-eastern Scotland with 45–53 segments) match. Minor concept
+    notes: divisibility''s even-digit rule is for whole numbers in base 10; powers'' exponent-addition rule should
+    note positive whole-number exponents (or non-zero base); roots could note the principal non-negative square
+    root; irrational-numbers uses the diagonal of a unit square (Pythagoras appears in shapes, so the lesson can
+    use an area-2 tilted square).'
   part: building-blocks
   verdict: fix
 - seal: f620c64b830f
@@ -47,18 +49,18 @@ units:
     + 46 = 94).'
   part: letters-for-numbers
   verdict: ok
-- seal: 5979ff877b70
+- seal: bafa133505f3
   by: ai
   'on': '2026-12-29'
-  note: 'The unit summary states "Shapes with equal angles share their proportions", which is false for polygons
-    with four or more sides (for example, a square and a non-square rectangle both have four 90-degree angles).
-    The similarity concept gets it right ("For triangles, equal angles are enough"), so restrict the summary claim
-    to triangles. Minor: pythagorean-theorem could say "the two sides at the right angle" since legs may be equal.
-    Needs, levels and lessons fit. Donkey story verified via the archive.org copy of Heath''s 2nd edition of Euclid''s
-    Elements (Book I, Proposition 20 commentary; Perseus was inaccessible through browse): Proclus records the Epicurean
-    ass objection and replies that mere perception differs from scientific proof and knowing why.'
+  note: 'All summaries, levels, prerequisites and lessons are sound (triangles and pythagorean-theorem both specify
+    flat surfaces). Minor notes: similarity could say "corresponding" angles and sides and note flat surfaces for
+    the angle-only triangle criterion; symmetry''s "some move" means a non-trivial rigid motion. Donkey story: the
+    Perseus URL was inaccessible via browse, so I verified Heath''s identical commentary note under I.20 in the
+    archive.org scan of Heath''s 1908 edition (Vol. I, p. 287, listed in the source record): matches (Epicureans
+    mocked I.20 as evident even to an ass going straight to fodder; Proclus replied that mere perception differs
+    from scientific proof and knowing why).'
   part: shapes
-  verdict: fix
+  verdict: ok
 - seal: 25ca1d554cae
   by: ai
   'on': '2026-12-29'
@@ -80,30 +82,29 @@ units:
     crickets in Nebraska in 1897, points lay close to a straight line, valid between 50 F and 85 F.'
   part: functions-and-graphs
   verdict: ok
-- seal: 3ed7e91387f6
+- seal: d6101e2d99ae
   by: ai
   'on': '2026-12-29'
-  note: 'Two rules omit key conditions. Geometric-series says "With shrinking terms, even endless sums stay finite",
-    which is false for general series such as the harmonic series; say shrinking by the same factor strictly between
-    -1 and 1 (and note r = 1 uses a different finite formula). Exponential-function says "Below 1, it shrinks",
-    which only holds for a base strictly between 0 and 1 (and a positive starting value). Minor: logarithms should
-    note positive inputs and positive base other than 1. Levels, needs and lessons fit. Rabbit story verified against
-    Beebe''s Liber Abaci page (1202 problem, 377 after one year = F(14), and after four years / start of year 5,
-    F(50) = 12,586,269,025, over 12 billion; "from its second month on" matches Sigler''s translation on that page).'
+  note: 'All summaries, levels, prerequisites and domain guards (ratio not 1 and strictly between -1 and 1, positive
+    base and start, positive inputs and base != 1) are accurate and clear. Minor notes: in exponential-function,
+    say "eventually beats every power"; in number-e, clarify the 100% rate is split into n equal parts of 100%/n
+    each; in logarithmic-scales, clarify that exponential growth looks straight on a semi-log plot (logarithmic
+    vertical axis, linear horizontal axis), not a log-log plot. Rabbit story checked in Beebe (2009), liber-abaci.html:
+    matches (1202, 377 pairs after one year, F(50) = 12,586,269,025 at start of year 5 / after four years); could
+    note the assumption that rabbits never die.'
   part: growth
-  verdict: fix
-- seal: 50c9dd0ba8f6
+  verdict: ok
+- seal: 6f5cc61afea0
   by: ai
   'on': '2026-12-29'
-  note: 'Three issues: (1) law-of-cosines bundles two named theorems (law of cosines and law of sines) under one
-    concept ID and summary; (2) sine- waves says amplitude, period and phase describe it "completely", omitting
-    vertical offset/midline; (3) the glass knifefish story adds "with similar frequencies" and "away from the neighbour''s
-    to avoid jamming its electrosense", which are not stated on the cited Wikipedia page "Electroreception and electrogenesis"
-    (that page only says both shift discharge frequencies in a jamming avoidance response when close together; continuous
-    quasi-sinusoidal wave matches). Minor: tangent- function omits that tangent is undefined at odd multiples of
-    90 degrees, and polar-coordinates direction is undefined at the origin.'
+  note: 'All summaries, levels, prerequisites and guards (odd multiples of 90 degrees undefined for tangent; origin
+    undefined for polar angle) are accurate. Minor notes: law-of-cosines precedes unit-circle, so the lesson will
+    need to introduce cosine of obtuse angles (negative values); unit-circle could mention starting at (1, 0) going
+    anticlockwise and using signed coordinates; polar-coordinates angle is unique only up to full turns. Glass knifefish
+    story checked on Wikipedia "Electroreception and electrogenesis" (Active electrolocation and Electrocommunication):
+    matches (continuous weak electric wave approximating a sine wave; jamming avoidance response shifting frequencies).'
   part: circles-and-waves
-  verdict: fix
+  verdict: ok
 - seal: 24aa78ab7c99
   by: ai
   'on': '2026-12-29'
@@ -147,18 +148,18 @@ units:
     heads; the page notes its timeline may contain errors).'
   part: counting-ways
   verdict: ok
-- seal: 33c509f8de6e
+- seal: 6c9d4c1e9037
   by: ai
   'on': '2026-12-29'
-  note: 'The Monty Hall story omits the decisive assumption emphasized in Siegrist''s source ("The Monty Hall Problem",
-    Random): the host knows where the car is and always opens a door hiding a goat. Without that standard strategy
-    (for instance, if the host opens a door blindly and happens to show a goat), the odds really are 1/2 rather
-    than 2/3. The other story details match (Vos Savant, angry academics). Also, law-of-large-numbers says "Over
-    many independent tries, the average settles near the expected value" without requiring identically distributed
-    tries and finite expected value. Minor: conditional- probability and bayes-theorem require positive conditioning
-    probability.'
+  note: 'All summaries, levels, prerequisites and lessons are sound; the law of large numbers properly states independent
+    draws from the same distribution with finite expected value. Minor notes: conditional-probability should explicitly
+    note P(B) > 0; expected-value applies to numerical outcomes (and finite expectations for general distributions);
+    the story could mention the uniform car placement and fair host choice between goat doors when the player picked
+    the car, since Siegrist stresses modeling assumptions. Goat story checked at randomservices.org/random/games/
+    MontyHall.html: matches (three doors, car and two goats, knowledgeable host opens a goat door, switching doubles
+    win probability from 1/3 to 2/3 under the standard strategy, angry academics responded to vos Savant).'
   part: chance
-  verdict: fix
+  verdict: ok
 - seal: e38b5ada5657
   by: ai
   'on': '2026-12-29'
@@ -193,17 +194,17 @@ units:
     crossing).'
   part: dots-and-lines
   verdict: ok
-- seal: 2cc1f013d810
+- seal: '039273878259'
   by: ai
   'on': '2026-12-29'
-  note: 'Chinese-remainder-theorem says "If divisors have no common factors", which is false for three or more divisors
-    if read as a single overall gcd of 1 (for example, 2, 3 and 6 share no common factor overall, yet remainders
-    mod 2 and mod 6 can conflict); it must require pairwise coprime divisors. Also, rsa says "unlocking needs its
-    prime factors", whereas it is not proved that breaking RSA requires factoring (factoring is sufficient and no
-    faster method is known). Minor: modular-arithmetic should note division does not always work; discrete-logarithm
-    depends on a suitable modulus/group; the unit summary''s "how both protect" has an unclear referent. Kangaroo
-    story verified against Galbraith''s 2018 PDF (Section 14.5, pp. 303-305: tame and wild kangaroos with known/secret
-    starts, colliding footprints yield the discrete log in a known short interval).'
+  note: 'The kangaroo story says "a wild one from the secret", which is inaccurate and misleading: in Galbraith
+    (2018), Section 14.5 (pp. 303–307, verified in main.pdf), the wild kangaroo starts at the public target element
+    h = g^a (not the secret exponent a itself), for an exponent assumed to lie in a known short interval b <= a
+    < b + w; the collision is detected at the first distinguished point after the walks meet. Minor concept notes:
+    euclidean-algorithm assumes positive integers (or not both zero) and returns the last non-zero remainder; adding
+    chinese-remainder-theorem to rsa''s needs would help justify decryption for distinct primes p, q. Otherwise
+    summaries (including Fermat''s little theorem in a^p = a form, RSA caveat, discrete-log "suitable modulus",
+    and post-quantum) are very clean.'
   part: secrets-and-remainders
   verdict: fix
 - seal: b4560d82cc7c
@@ -262,17 +263,19 @@ units:
     methods).'
   part: endless-sums
   verdict: ok
-- seal: dd3dd14c7a6e
+- seal: 78a63579499d
   by: ai
   'on': '2026-12-29'
-  note: 'Opened Chinese Wikisource (Nine Chapters Ch. 8 problem 9): five sparrows and six swallows weighing one
-    jin, swapping one of each balances at eight liang, and the fangcheng method matches. Fix three mathematical
-    omissions: (1) gaussian-elimination omits row swaps (pivoting), which a learner needs when a leading coefficient
-    is 0; (2) determinant says a negative sign "means a mirror flip", whereas it means orientation reversal (a reflection
-    possibly combined with rotation, scaling, or shear, and only real matrices have signed determinants); (3) the
-    summary says "one number tells whether there is exactly one solution", which holds only for square systems.'
+  note: 'All summaries, levels, prerequisites and guards (real equations for 1/0/infinite solutions, real matrix
+    for determinant orientation, zero determinant means no inverse) are accurate. Minor notes: matrix-multiplication
+    requires compatible inner dimensions (and could list dot-product); inverse-matrix "always have one solution"
+    means for every right-hand side b; gaussian-elimination skips columns whose remaining entries are all zero.
+    Swallow story: the main Wikisource page truncated before Chapter 8, so I checked Wikisource''s Sibu Congkan
+    edition of Chapter 8 (卷第八方程) and the math.ualberta.ca mirror, problem 9: matches (5 sparrows and 6 swallows
+    total 1 jin = 16 liang, swapping one of each balances, fangcheng gives 1 13/19 and 1 5/19 liang); could note
+    equal weight within each species and that the two groups start on opposite pans.'
   part: boxes-of-numbers
-  verdict: fix
+  verdict: ok
 - seal: b0b891d95631
   by: ai
   'on': '2026-12-29'
@@ -304,19 +307,19 @@ units:
     omits the zero-eigenvalue degenerate case (trough/ridge); principal-component-analysis assumes centred data.'
   part: right-angles
   verdict: ok
-- seal: ac9b81120c81
+- seal: 6c723474496f
   by: ai
   'on': '2026-12-29'
-  note: 'Opened archive.org PDF and DjVu text (Notes Towards the Complete Works of Shakespeare, 2002): cover lists
-    six Sulawesi crested macaques, pp. 4-8 are five typed pages (9,925 of 13,060 letters are S), and p. 14 explains
-    the infinite-monkey premise. Fix mathematical exceptions: (1) probability-density says "where any value in a
-    range is possible, a single one has probability zero", which fails for mixed discrete-continuous distributions
-    (e.g. a point mass at 0 plus a density on (0, inf)); specify continuous random variables; (2) variance says
-    "standard deviations don''t", which fails if a variable is constant (SD = 0)—say "generally don''t"; (3) central-limit-theorem
-    should specify positive (nonzero) finite variance. Minor remark: joint-distribution lightly pairs joint distributions
-    with covariance.'
+  note: 'All summaries, levels, prerequisites and guards (independent variables for variance additivity, "generally
+    don''t" for standard deviations, positive finite variance and i.i.d. for CLT) are sound. Minor notes: variance
+    and covariance require finite moments; binomial-distribution assumes two outcomes per trial; poisson-distribution
+    assumes no simultaneous events; exponential-distribution means expected remaining wait (and could list poisson-distribution);
+    joint-distribution covariance captures only linear dependence; CLT strictly describes the standardised sum''s
+    distribution. Crested macaque story checked in the archive.org PDF (cover p. 2, typed pages 4–8 with ~13,049
+    OCR''d letters of which ~9,925 are ''s'', and p. 14 "About the project"): matches completely (2002, six Sulawesi
+    crested macaques at Paignton Zoo, five pages mostly S).'
   part: chance-in-numbers
-  verdict: fix
+  verdict: ok
 - seal: 192549bdb616
   by: ai
   'on': '2026-12-29'
@@ -361,25 +364,30 @@ units:
     Mobius strip fails Stokes'' theorem).'
   part: fields-and-flows
   verdict: ok
-- seal: a2c2cf762030
+- seal: 630f77517f71
   by: ai
   'on': '2026-12-29'
-  note: 'Opened IPHC 1962 SR031 PDF (printed/PDF pp. 7-8 and bibliography confirming Schaefer, Milner B.): Schaefer
-    (1954) parabola fit to Pacific halibut data for MSY and sustainable yield rising from near zero to a peak then
-    falling match. Fix separable-equations: saying "integrating both sides solves the equation" omits that dividing
-    by g(y) can lose constant equilibrium solutions where g(y) = 0 (such as y = 0 and y = K in the logistic equation
-    itself), and integration may yield only an implicit relation. Small remarks: logistic-equation''s "stretched
-    S" assumes r > 0 and 0 < y(0) < K; direction-fields applies to explicit first-order equations.'
+  note: 'All summaries, levels, prerequisites and guards ("usually fixes", explicit first-order, implicit solutions
+    and dropped constant solutions, "at least for a while") are accurate. Minor notes: logistic-equation forms a
+    full stretched S over all real t for any start in (0, K), though for t >= 0 the S-bend appears only when starting
+    below K/2; first-order-linear- equations assumes standard form with continuous coefficients; adding partial-derivative
+    to existence-and-uniqueness''s needs would help. Pacific halibut story checked in IPHC-1962-SR031.pdf, printed/PDF
+    pp. 7–8 and References (Schaefer, Milner B. 1954): matches (parabola fitted to catch-and-effort Pacific halibut
+    data, sustainable yield rising from near zero to a peak and falling again). Note PDF page 7 equals printed page
+    7, and printed page 8 is PDF page 8.'
   part: laws-of-change
-  verdict: fix
-- seal: 5a12a3925465
+  verdict: ok
+- seal: 06cdae19c0b6
   by: ai
   'on': '2026-12-29'
-  note: 'Opened Harvard Math 1b Spring 2003 PDF (p. 1). Fix two issues: (1) systems-of-differential-equations says
-    eigenvalues and eigenvectors give the solutions of constant-coefficient linear systems, omitting defective (non-diagonalisable)
-    matrices that require generalized eigenvectors, with no "usually"; (2) the story names "spiny dogfish", which
-    never appears in the source (it only says "non-edible fish-eating fish (hereafter referred to as ''sharks'')"),
-    and drops "in some instances" from the 12% to 36% figure (source also misspells Umberto D''Ancona as "Humberto").'
+  note: 'The animal is named "Spiny dogfish", but the cited source (Harvard Math 1b sharks.pdf, read in full, pp.
+    1–3) never mentions spiny dogfish or any specific species; it refers only to "inedible fish like sharks" and
+    "non-edible fish-eating fish (hereafter referred to as ''sharks'')". Either rename the animal to "Shark" or
+    cite a source documenting spiny dogfish in D''Ancona''s Adriatic data. The rest of the story (WWI fishing drop,
+    12% to 36% in some instances, D''Ancona and Volterra, periodic cycles) matches p. 1. Minor concept notes: second-order-linear-equations
+    assumes constant coefficients (and positive damping/restoring); forced-oscillations resonance holds for lightly
+    damped systems; phase-plane assumes autonomous systems; laplace-transform shifts by initial values and needs
+    exponential order.'
   part: swings-and-cycles
   verdict: fix
 - seal: 5f810d2e68fd
@@ -392,18 +400,19 @@ units:
     samples); time-frequency-uncertainty''s bound depends on frequency units (Hz vs rad/s).'
   part: sums-of-waves
   verdict: ok
-- seal: 8902c6a3c14e
+- seal: 9ed399eb0a8c
   by: ai
   'on': '2026-12-29'
-  note: 'Opened plus.maths.org article (Dartnell 2004, "Modelling an embryo" and "Size matters"): two reacting/diffusing
-    chemicals, faster-diffusing inhibitor, and the claim that a spotted animal can have a striped tail while a striped
-    animal cannot have a spotted tail match (model assumes a tapering cylinder with uniform parameters). Fix two
-    omissions: (1) wave-equation says plucking splits the shape in two and "both travel on without changing", which
-    holds only on an infinite string released from rest (on a finite fixed string they reflect and invert); (2)
-    laplace-equation says there is "no peak and no valley inside, only at the edge", omitting "strict" (constant
-    functions also attain their extrema inside).'
+  note: 'All summaries, levels (core to advanced), prerequisites and guards ("infinite ideal string released from
+    rest", "no strict peak and no strict valley", "almost any start") are remarkably precise. Minor notes: heat-equation
+    assumes no internal source; laplace-equation maximum principle refers to bounded domains; greens-function assumes
+    homogeneous boundary conditions (and could note delta-function); method-of-characteristics keeps values constant
+    for homogeneous equations. Leopard story checked at plus.maths.org/how-leopard-got-its-spots ("Modelling an
+    embryo" and "Size matters"): matches (two morphogens reacting and diffusing at different speeds; article states
+    a spotted animal can have a striped tail while a striped one cannot have a spotted tail). Note that this rule
+    reflects the article''s simplified fixed- parameter tapering-cylinder model (illustrated with a cheetah tail).'
   part: equations-of-nature
-  verdict: fix
+  verdict: ok
 - seal: 5fdd9d61fdb7
   by: ai
   'on': '2026-12-29'
@@ -435,16 +444,17 @@ units:
     interpolation assumes distinct x-values; iterative-methods rely on sparsity/structure and often preconditioning.'
   part: numbers-in-a-machine
   verdict: ok
-- seal: ee304e4a1303
+- seal: 99624bd27ad0
   by: ai
   'on': '2026-12-29'
-  note: 'Opened UvA-DARE PDF (McLaren 2015, Ch. 2 abstract p. 34 / PDF p. 36 and Results pp. 44-45 / PDF pp. 46-47,
-    font-decoded): 6,000 km non-stop Great Snipe flights, 33 seasons, and optimal-control detours into high wind
-    support match (source has a minor internal date typo between text Aug 23, 2009 and Fig. 2.5 caption Aug 30,
-    2010). Fix two statements: (1) optimisation-duality says every linear plan has a mirror problem "with the same
-    best value", omitting the exception where both primal and dual are infeasible (and shadow prices strictly assume
-    non-degeneracy); (2) optimal-transport says "the cost serves as a distance", whereas for W_p (p > 1) the metric
-    is the p-th root of the minimum cost (only p = 1 gives the cost itself).'
+  note: 'In optimal-transport, "for p-th powers, take its p-th root" omits the required hypothesis p >= 1 (and finite
+    p-th moments): for 0 < p < 1, taking the p-th root violates the triangle inequality and does not yield a distance
+    (metric). Minor notes: convexity should say "line segment" rather than "line" and "a deepest" (flat convex minima
+    need not be unique); gradient-descent assumes differentiability and suitable step size; calculus-of-variations
+    gives a necessary condition for smooth extrema. Great snipe story checked in McLaren (2015) UvA PDF (abstract
+    printed p. 34 / PDF p. 36, pp. 37, 40, Results printed pp. 44–45 / PDF pp. 46–47): matches (6,000 km non-stop
+    Scandinavia to West Africa, optimal control across 33 seasons 1979–2011, fastest routes detour into supportive
+    winds).'
   part: best-choice
   verdict: fix
 - seal: 2d97aa8d95d8
@@ -458,29 +468,33 @@ units:
     non-informative censoring.'
   part: learning-from-data
   verdict: ok
-- seal: ac25eed2c8b5
+- seal: 476ac6366f9c
   by: ai
   'on': '2026-12-29'
-  note: 'Opened Medium/Bethgelab post (Brendel 2019, BagNet section): patch-based BagNets typically recognizing
-    a tench by fingers on a greenish background from trophy photos matches. Fix universal-approximation: it states
-    "any continuous function on a bounded range", omitting closedness (compactness) and non-polynomial activation;
-    on the bounded open interval (0, 1), f(x) = 1/x is continuous yet unbounded and cannot be uniformly approximated.
-    Minor remark: attention-mechanism in causal language models attends only to earlier tokens, not all others.'
+  note: 'All summaries, levels (core through expert), prerequisites and guards ("non-polynomial activation", "closed
+    and bounded set", "only earlier ones when predicting text", "often do well") are accurate and well calibrated.
+    Minor notes: universal-approximation assumes continuous (or locally bounded piecewise continuous) non-polynomial
+    activation and uniform approximation; kernel-methods requires a positive semi-definite kernel and computes inner
+    products in feature space (adding inner-product to needs would help); neural-networks also adds biases; attention-mechanism
+    acts on tokens (dot-product would help); backpropagation needs differentiability or subgradients. Tench story
+    checked in Brendel (2019) Medium post (section "BagNet"): matches (typically recognized by fingers on a greenish
+    background because most photos show fishermen holding the fish as a trophy).'
   part: machines-that-learn
-  verdict: fix
-- seal: e92c2f4f10d5
+  verdict: ok
+- seal: 22682dd0b28e
   by: ai
   'on': '2026-12-29'
-  note: 'Opened SEP "Evolutionary Game Theory" (Alexander 2021, Sec. 1 and Sec. 2.1). Fix three items: (1) combinatorial-games
-    omits "finite" from the forced-win claim (Zermelo''s theorem) and overgeneralizes "binary numbers tell which
-    side" (true for Nim and impartial games, not general draw-free games like Hex); (2) evolutionary-games says
-    a mixture is stable when "rare newcomers can''t do better", missing the ESS tie-breaker when mutants tie incumbents
-    (neutral drift can invade unless the incumbent strictly beats the mutant against itself, as SEP Sec. 2.1 shows);
-    (3) animal story says Maynard Smith and Price introduced ESS in 1973, whereas SEP Sec. 1 says Maynard Smith
-    first introduced it in 1972 and the 1973 Hawk-Dove paper brought it into widespread circulation. Minor remark:
-    voting-paradoxes lightly bundles Condorcet cycles with Arrow''s theorem.'
+  note: 'All summaries, levels, prerequisites and lessons are sound. Minor notes: zero-sum-games and mixed-strategies
+    should state "two-player" (minimax fails for 3+ players); prisoners-dilemma describes the one-shot game (cooperation
+    can arise in repeated play); evolutionary-games phrasing "can''t beat it — or, if they tie it" is slightly ambiguous
+    (cleaner: "strictly beats every rare newcomer — or, if a newcomer ties it, still beats the newcomer against
+    itself") and assumes a symmetric population game; combinatorial-games should state two-player and normal play
+    for Nim''s plain binary XOR rule (misère Nim has the all-size-1 exception, and "Who takes the last match?" leaves
+    win/lose unstated); voting-paradoxes means no ranking rule satisfies all of Arrow''s axioms at once (>=2 voters,
+    unrestricted domain). Dove story checked on SEP "Evolutionary Game Theory": matches; note Place should cite
+    Section 1 as well as Section 2.1 (the 1972 ESS origin is in Section 1, Hawk–Dove in Section 2.1).'
   part: games
-  verdict: fix
+  verdict: ok
 - seal: ae849ef7417e
   by: ai
   'on': '2026-12-29'
@@ -493,90 +507,75 @@ units:
     is up to an additive constant.'
   part: what-is-information
   verdict: ok
-- seal: f9464cc752d5
+- seal: e29e3b4e1e11
   by: ai
   'on': '2026-12-29'
-  note: 'recurrence-relations states unconditionally that if a recurrence is linear with constant factors, powers
-    solve it; add that it must be homogeneous and have distinct characteristic roots (repeated roots need factors
-    like n·r^n, and inhomogeneous terms need a particular solution). Minor notes: latin-squares could say n signs
-    in an n×n grid (sudoku adds box rules); catalan-numbers omits C_0 = 1; integer-partitions means sums of positive
-    integers; ramsey-theory assumes symmetric acquaintance; lesson 3 groups three concepts cleanly enough, and dependencies/levels
-    fit. Lobster story checked against mathworld.wolfram.com/BermondsLobsterConjecture.html (Main text): faithful
-    (Bermond 1979, distance ≤ 2 from a path, unrestricted case still open; MathWorld page footer shows Last Updated
-    Nov 30, 2026). No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out against the 65-unit map. Minor wording notes:
+    recurrence-relations means linear combinations of powers of distinct characteristic roots; catalan-numbers counts
+    triangulations of a convex polygon; integer-partitions counts sums of positive integers; ramsey-theory assumes
+    mutual acquaintance. Story verified on https://mathworld.wolfram.com/BermondsLobsterConjecture.html (page shows
+    Last Updated Nov 30, 2026): defines lobsters as trees within distance 2 of a path, cites Bermond (1979), and
+    leaves the unrestricted conjecture open (noting Younso 2026''s unreviewed AI-developed proof for subcubic lobsters;
+    vertex labels 1..n are equivalent to MathWorld''s 0..m).'
   part: counting-further
-  verdict: fix
-- seal: 2492e6d5145f
+  verdict: ok
+- seal: 50c569ab8e1e
   by: ai
   'on': '2026-12-29'
-  note: 'Several summaries omit standard hypotheses: completeness needs a nonempty set of real numbers bounded above
-    (the empty set has no least upper bound); compactness says a continuous function reaches a max and min on a
-    closed and bounded range without saying nonempty, real-valued, and in Euclidean space (closed and bounded fails
-    to imply compactness in general metric spaces, introduced two concepts later); contraction-mapping-theorem omits
-    nonempty and mapping the space into itself with factor strictly less than 1; epsilon-delta omits excluding the
-    limit point itself (0 < |x - a| < δ). Also note metric-spaces listing compactness as a prerequisite reverses
-    the usual textbook order. Tortoise story checked against plato.stanford.edu/archives/win2026/entries/zeno-elea/
-    (§1 and §2.2.2): faithful (Aristotle names no animal, Simplicius adds the tortoise, mid-5th-century BC drinking
-    cup depicts a hero racing ahead of a tortoise). No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out. Minor notes: epsilon-delta assumes strictly
+    positive tolerances and a limit point of the domain; cauchy-sequences means all pairs of terms eventually crowd
+    together (not just consecutive terms); inverse-function-theorem applies to C^1 maps between spaces of the same
+    finite dimension (or bounded linear isomorphisms in Banach spaces). Story verified on https://plato.stanford.edu/archives/win2026/entries/zeno-elea/
+    (Section 1 describes the mid-5th-century BC cup showing a hero ahead of a tortoise; Section 2.2.2 quotes Aristotle
+    without naming an animal and notes Simplicius adds the tortoise).'
   part: solid-ground
-  verdict: fix
-- seal: '96e065549246'
+  verdict: ok
+- seal: 06dbdc2af50c
   by: ai
   'on': '2026-12-29'
-  note: 'Three summaries need tightening: lebesgue-integral says to ask how large the set is on which the function
-    reaches each height (for continuous functions single-height level sets usually have measure 0; say exceeds each
-    height or falls in each slice of heights); measure says sizes of separate pieces add up for an endless list
-    without saying countably infinite, pairwise disjoint, and measurable (fails for uncountable lists such as points
-    in an interval); non-measurable-sets says splitting a ball into a few pieces to form two such balls without
-    specifying 3D (Banach–Tarski does not apply to discs in 2D) and invokes the axiom of choice 13 units before
-    logic-and-infinity teaches it. Minor notes: lp-spaces needs measurable functions identified almost everywhere
-    and finite p ≥ 1; probability-spaces needs measurability and integrability for expected value; radon-nikodym-theorem
-    rightly says "usually". Rock ant story checked against plus.maths.org/number-crunching-ants ("House-hunting
-    ants"): faithful (individual first-visit trail, Buffon''s needle, A = 2SL/(πN), Bath scientists); fix the stray
-    space in "first- visit" and note the article uses Temnothorax albipennis ("rock crevices") rather than the common
-    name "rock ant" (verified via Wikipedia). No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out. radon-nikodym-theorem rightly hedges sigma-finiteness
+    with "usually". Minor notes: mention non-negativity and empty-set measure zero in measure; non-negative integrable
+    dominating bound and a.e./pointwise convergence in convergence-theorems; 5 pieces under rigid motions in non-measurable-sets
+    (Banach-Tarski); finite p >= 1 (with essential sup for p = infinity) and a.e. identification in lp-spaces. Story
+    verified on https://plus.maths.org/number-crunching-ants (Section "House-hunting ants"): Temnothorax albipennis
+    scouts, Bath researchers, first-visit scent trail crossings, inverse area relation, and Buffon''s needle link
+    match.'
   part: measuring-sets
-  verdict: fix
-- seal: 68aac1073e88
+  verdict: ok
+- seal: a669f76e1078
   by: ai
   'on': '2026-12-29'
-  note: 'navier-stokes-problem says "nobody has proved it or found a counterexample", which is outdated as of Dec
-    2026: Wikipedia (Millennium Prize Problems) records OpenAI''s Sep 8, 2026 claimed blowup solution with smooth
-    external force (statements C/D, with formalized proof) and Buckmaster and Alpöge''s Nov 20, 2026 claimed unforced
-    blowup proof (disproving A/B), both awaiting peer review and Clay validation (Clay still lists it Active under
-    its 2-year rule). Also clarify 3D incompressible Navier–Stokes (2D is solved). Other concepts, levels, and prerequisites
-    check out (banach-space, hilbert-space, linear-operators, dual-space, spectral-theory, generalised-functions,
-    sobolev-spaces). Goose story checked against perenflo.com/autobiography (May 1972 stroller, Dec 1972 Warsaw
-    goose, Mazur 1936 Scottish Book problem): fully backed. No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out. Late-2026 navier-stokes-problem claim verified
+    on https://openai.com/index/navier-stokes-solution/ (Sep 8, 2026, smooth external force, finite energy, OpenAI
+    declines Clay prize) and https://ai.huji.ac.il/en/news/unforced-blowup/ (Nov 20, 2026, Buckmaster-Alpoge unforced
+    preprint, conditional on an unreleased numerical certificate and un-recompiled post-fix code); both await peer
+    review and Clay validation (confirmed in Clay''s Dec 23, 2026 update). Minor notes: say "viscous" incompressible
+    flow in navier-stokes-problem (with finite energy/decay) and note L^p norm of weak derivatives including the
+    function in sobolev-spaces. Story verified on https://perenflo.com/autobiography (May 1972 stroller walk, Mazur''s
+    1936 Scottish Book prize, live goose in Warsaw Dec 1972).'
   part: infinite-dimensions
-  verdict: fix
-- seal: 08d826ff0316
+  verdict: ok
+- seal: 1dd8c0f7dd98
   by: ai
   'on': '2026-12-29'
-  note: 'monte-carlo-method says the error "shrinks with the square root of the number of points", which is misleading
-    wording for inversely proportional to √n (as 1/√n, for independent samples with finite variance). wiener-process
-    omits "almost surely" for nowhere differentiable paths (a measure-zero set of paths is differentiable); stochastic-calculus
-    should note it describes the Itô chain rule (Stratonovich keeps the ordinary chain rule). Other summaries (including
-    martingales'' "within a fixed time"), levels, and prerequisites look sound. Albatross story checked against
-    bas.ac.uk/news/animal-behaviour-study-overturned/ (2007): faithful (1996 Lévy-flight claim overturned using
-    leg-logger data, simpler random intervals; note the author team was international, led by Edwards formerly at
-    BAS). No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out; hypotheses for monte-carlo-method (independent,
+    finite variance) and martingales (bounded stopping time) are stated cleanly. Minor notes: random-walks assumes
+    fair symmetric unit steps; markov-chain-monte-carlo assumes irreducibility/aperiodicity. Story verified on https://www.bas.ac.uk/news/animal-behaviour-study-overturned/
+    (BAS, Oct 24, 2007): 1996 Nature wandering-albatross Levy-flight claim overturned by Edwards et al. (2007) with
+    new leg-logger data, suggesting food encounters at simpler random intervals.'
   part: random-paths
-  verdict: fix
-- seal: fc1d906d29c7
+  verdict: ok
+- seal: e6fc1b92356d
   by: ai
   'on': '2026-12-29'
-  note: 'holomorphic-functions states unconditionally that a function with a complex derivative turns and stretches
-    close to a point, omitting the exception where f''(z) = 0 (e.g. z^2 at 0 doubles angles; contrast conformal-maps,
-    which correctly adds "wherever its derivative isn''t zero"). residue-theorem omits orientation and winding number
-    (a positively oriented simple closed loop adds each residue times 2πi; clockwise negates it). Minor notes: contour-integral
-    assumes a simple closed loop with no holes inside; analytic-continuation means agreeing on a patch (or set with
-    a limit point), not isolated points; unit summary likewise assumes holomorphicity inside the loop. Orthoceras
-    story checked against gutenberg.org/cache/epub/55264/pg55264-images.html (pp. 548 and 735, Fig. 361): faithful
-    (conformal map Y − AX = c to θ − A log r = c turns straight Orthoceras into logarithmic spiral of a "Nautiloid").
-    No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out; residue-theorem cleanly handles orientation
+    and winding numbers. Minor notes: contour-integral needs holomorphicity on a neighbourhood of the closed region
+    inside a simple closed loop; several-complex-variables (Hartogs) needs a compact hole with connected complement,
+    not a removed hyperplane. Story verified on Project Gutenberg https://www.gutenberg.org/cache/epub/55264/pg55264-images.html
+    (Ch. XVII, p. 735, Fig. 361 maps lines Y - AX = c conformally to logarithmic spirals theta - A log r = c, converting
+    straight Orthoceras into coiled "Nautiloid"; p. 548 calls Orthoceras a fossil cephalopod).'
   part: complex-landscapes
-  verdict: fix
+  verdict: ok
 - seal: 73aa2b98daf1
   by: ai
   'on': '2026-12-29'
@@ -589,46 +588,40 @@ units:
     (S_4) symmetry follows directly from that description. No advice or instructions.'
   part: patterns-of-symmetry
   verdict: ok
-- seal: 6ea6e9fa3c5b
+- seal: 8ab431b4645b
   by: ai
   'on': '2026-12-29'
-  note: 'Three standard exceptions/conditions are missing: galois-theory says a formula built from roots exists
-    iff the Galois group is solvable without specifying characteristic 0 / rational coefficients (in characteristic
-    p, Artin–Schreier polynomials like x^p − x − t over F_p(t) have cyclic solvable Galois group yet are not solvable
-    by classical nth roots); ideals says "Setting ideals to zero makes new rings" without noting two-sided ideals
-    for noncommutative rings; finite-fields says q is a power of a prime without excluding q = 1 = p^0 (requires
-    q = p^n with n ≥ 1 since 0 ≠ 1). Minor notes: unit summary means general degree-five equations; unique-factorisation
-    excludes 0 and ±1. Tuna story checked against en.wikipedia.org/wiki/Lorenz_cipher (Lead and Vernam cipher /
-    XOR truth table): fully backed (Tunny meaning tunafish, mod-2 XOR addition, 1 ⊕ 1 = 0, applying key twice recovers
-    plaintext). No advice or instructions.'
+  note: 'All 7 concepts, levels, lessons, and prerequisites check out; ideals ("two-sided"), finite-fields (prime
+    power >= 1), and galois-theory ("In characteristic zero") are carefully hedged. Minor notes: rings need not
+    be commutative; finite-fields are also unique up to isomorphism for each prime power q; galois-theory applies
+    to separable polynomials. Story verified on https://en.wikipedia.org/wiki/Lorenz_cipher (lead notes Bletchley
+    Park dubbed the Lorenz cipher Tunny, "tunafish"; Vernam cipher section gives the XOR truth table with 1 + 1
+    = 0 mod 2 and reciprocal enciphering/deciphering).'
   part: rings-and-fields
-  verdict: fix
-- seal: 5aa1cbed7c7a
+  verdict: ok
+- seal: 5fb837cc08b9
   by: ai
   'on': '2026-12-29'
-  note: 'The cited cabinetmagazine.org/issues/16/wertheim_henderson_taimina.php URL was blocked, so I read the identical
-    Cabinet 16 interview reprint at https://theiff.org/publications/cab16-crochet.html (no page numbers). Two small
-    story mismatches: (1) the source does not name the "lettuce sea slug" species — it discusses hyperbolic lettuce
-    leaves and sea slugs/nudibranchs separately; (2) the interview notes Beltrami (1868) and Thurston (1970s) had
-    already made physical paper models of hyperbolic surfaces, though fragile and hard to handle, so "searched for
-    a real surface" overstates what was missing before Taimina''s 1997 crochet model. Minor math notes: isometries
-    should mention the identity (or treat it as zero shift/turn); spherical-geometry means any two distinct great
-    circles; parallel-postulate means a point not on the line in the same plane. Levels and prerequisites are sound.
-    No advice or instructions.'
+  note: 'All 6 concepts, levels, lessons, and prerequisites check out. Minor notes: spherical-geometry should say
+    "any two distinct great circles"; the unit''s animal label is "Lettuce sea slug", whereas the source names hyperbolic
+    lettuce leaves and sea slugs/nudibranchs separately rather than the specific species. The story prose itself
+    matches https://theiff.org/publications/cab16-crochet.html (Cabinet issue 16, Winter 2004 reprint): Beltrami
+    (1868) and Thurston (1970s) fragile paper models, Taimina''s 1997 crochet model increasing stitches per row,
+    and sea slugs/nudibranchs.'
   part: other-geometries
-  verdict: fix
-- seal: 363180f2e8b1
+  verdict: ok
+- seal: ee972f256cc5
   by: ai
   'on': '2026-12-29'
-  note: 'euler-characteristic says V − E + F = 2 "for every solid without dents"; non-convex (dented) polyhedra
-    without holes still have V − E + F = 2, so it should say "without holes" (sphere-like) with disc-like faces,
-    and note "ring" means a torus. Minor notes: fundamental-group depends on a basepoint unless path-connected;
-    hairy-ball-theorem needs only continuity (not smoothness) of the wind field; knots implicitly means tame knots;
-    classification-of-surfaces is accurate (handles or Möbius bands sewn in). Hedgehog story checked against Soergel
-    (2026) XXTOPOLOGIEMG.pdf (¶5.1.2 p. 100 for coffee cup/lifebuoy, Satz 5.4.4 & Bem. 5.4.5 pp. 115–118 for spherical
-    vs toroidal hedgehog): fully backed. Note source record lists no open licence (cite-only). No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out. Minor notes: euler-characteristic refers
+    to the surface of a sphere-like solid (and torus faces must also be discs); connectedness (Jordan curve) needs
+    a simple closed curve; classification-of-surfaces assumes compact without boundary; fundamental-group fixes
+    a basepoint; hairy-ball-theorem holds for continuous (not just smooth) fields; knots are tame embeddings up
+    to ambient isotopy. Story verified in Soergel''s PDF https://home.mathematik.uni-freiburg.de/soergel/Skripten/XXTOPOLOGIEMG.pdf
+    (Satz 5.4.4, p. 115; Remark 5.4.5, p. 117, and p. 118 drawings for the ball and lifebuoy/torus hedgehogs; 5.1.2,
+    p. 100 for coffee cup and lifebuoy). Saying "lifebuoy/torus" would be slightly clearer than "ring".'
   part: rubber-shapes
-  verdict: fix
+  verdict: ok
 - seal: 8c8f72614c61
   by: ai
   'on': '2026-12-29'
@@ -641,30 +634,29 @@ units:
     many — distinguishing spheres from planes). No advice or instructions.'
   part: curved-surfaces
   verdict: ok
-- seal: 27db933e1736
+- seal: 8d900c25a5ea
   by: ai
   'on': '2026-12-29'
-  note: 'not-opened: the cited URL https://www.feynmanlectures.caltech.edu/II_42.html was blocked (not retried another
-    way per review rules). Accessible secondary sources found via search (statmodeling.stat.columbia.edu quoting
-    the opening sentence "third kind of creature. He is also a bug like the others", jasonacox.com summarizing Six
-    Not-So-Easy Pieces Ch. 6 on heated ruler expansion and 270° triangles, and arxiv.org/html/1208.3168v3 citing
-    Figs. 42-2 and 42-12) do not quote the full passage or confirm "Its squares don''t close", "its circles come
-    out wrong", or the animal being a "ladybird" (Feynman writes "bug"). Math summaries, levels, and prerequisites
-    are otherwise solid (minor notes: general tensors take covectors as well as vectors; Perelman''s ricci-flow
-    proof required surgery at singularities). No advice or instructions.'
+  note: 'The cited story source https://www.businessinsider.com/albert-einstein-biography-2016-3 could not be opened
+    (browse returned access refused/unavailable; not-opened, and not retried another way). The underlying quote
+    from Walter Isaacson, Einstein: His Life and Universe (p. 196), was checked at https://reviews.rebeccareid.com/einstein-by-walter-isaacson/
+    and matches the story prose, though Einstein says "blind beetle" rather than "ladybird". Replace the inaccessible
+    Business Insider citation with Isaacson''s book or an open source. Minor math notes: manifolds omit Hausdorff/second-countable;
+    tensors describes covariant tensors (general tensors also take covectors); curvature-tensor vanishing means
+    locally flat; ricci-flow can form singularities needing surgery.'
   part: curved-spaces
   verdict: fix
-- seal: 0f93701d4825
+- seal: e133164456e0
   by: ai
   'on': '2026-12-29'
-  note: 'Sandfish story slightly conflates two results in the cited seminar abstract (grasp.upenn.edu/.../mechanics-swimming-sand/):
-    the abstract attributes the finding that the sandfish lizard''s range of undulation amplitude coincides with
-    maximum speed to the resistive force model (RFT) alone, whereas combining RFT with geometric mechanics was performed
-    on the reduced three-link swimmer (and robot). The abstract also does not mention Lie groups or non-commuting
-    rotations, so the link to this unit is indirect. Math summaries, levels, and prerequisites are solid (minor
-    notes: rotations-in-space is specifically 3D; lie-group "tiny steps" covers the identity component; group-characters
-    applies to finite-dimensional complex representations up to isomorphism; roots-and-weights covers finite-dimensional
-    simple complex Lie algebras). No advice or instructions.'
+  note: 'roots-and-weights says "Over the complex numbers, every simple Lie algebra has a pattern of arrows behind
+    it. There are four endless families of them, and five exceptions." Add "finite-dimensional": infinite-dimensional
+    simple Lie algebras over C (e.g., Witt, Virasoro, simple infinite Kac-Moody algebras) are well-known exceptions
+    to the Cartan-Killing classification. Minor notes: group-characters implicitly assumes finite-dimensional complex
+    representations; lie-group should note smooth group operations (and disconnected Lie groups exist). Story verified
+    on https://www.grasp.upenn.edu/events/grasp-special-seminar-yang-ding-georgia-institute-technology-mechanics-swimming-sand/
+    (Dec 14, 2011 abstract: sandfish lizard, resistive force model amplitude matching maximum speed, geometric mechanics
+    for three-link swimmer and robot).'
   part: symmetries-that-flow
   verdict: fix
 - seal: 220868abdf0f
@@ -679,59 +671,52 @@ units:
     threshold for plague spread). No advice or instructions.'
   part: connected-by-chance
   verdict: ok
-- seal: d540b3f63b6e
+- seal: 1dd792ccc88d
   by: ai
   'on': '2026-12-29'
-  note: 'kakeya-problem mixes dimensions by saying "A flat set with a needle in every direction can have area zero,
-    yet has full dimension. In dimension four or more, that remains open": "flat" and "area zero" describe only
-    2D, whereas Wang and Zahl (2025) proved the 3D case for volume-zero sets in R^3. Also note that in Oct 2026
-    OpenAI announced a proposed all-dimensional proof still under examination by experts (not yet accepted as of
-    Dec 2026). Minor notes: tilings 2023 monotile (hat allows reflections; spectre does not); lattices assumes a
-    full-rank lattice and central symmetry; isoperimetric-inequality assumes simple closed curves; sphere-packing
-    holds for d = 1, 2, 3, 8, and 24. Honeybee story checked against math.ucr.edu/home/baez/week269.html: fully
-    backed (Varro 36 BC, Hales 1999 for 2D equal-area cells). No advice or instructions.'
+  note: 'All 6 concepts, levels, lessons, and prerequisites check out. kakeya-problem verified on https://arxiv.org/abs/2502.17655
+    (Wang-Zahl 2025, Minkowski and Hausdorff dimension 3 in R^3; 2026 Clay Research Award) and https://openai.com/index/building-scientific-understanding-with-academic-communities/
+    (Oct 26, 2026 all-dimensions proposal via local smoothing, examined at IAS Nov 9, 2026). Minor notes: clarify
+    "full Hausdorff/Minkowski dimension" in kakeya-problem; distinguish 2023 "hat" (with reflections) vs "Spectre"
+    (without) in tilings; say "enough volume" in lattices (Minkowski); clarify "close" relative to radial scale
+    in convex-bodies; sphere-packing dims 1, 2, 3, 8, 24 remain the settled ones (late-2026 dim-4 preprints are
+    unreviewed). Story verified on https://math.ucr.edu/home/baez/week269.html (Varro 36 BC, Hales 1999).'
   part: packing-and-tiling
-  verdict: fix
-- seal: 1cc4e98cc385
+  verdict: ok
+- seal: e729d9df57c3
   by: ai
   'on': '2026-12-29'
-  note: 'axiom-of-choice says "You may pick one member from each of endlessly many sets" without saying nonempty
-    sets (if any set is empty, no choice function exists). Minor notes: incompleteness-theorems applies to recursively
-    axiomatizable consistent systems strong enough for arithmetic (and standard provability/PA-level strength for
-    the second theorem); the other concepts (first-order-logic, model-theory, axiomatic-set-theory, ordinals, continuum-hypothesis,
-    proof-assistants), levels, and prerequisites are accurate. Hydra story checked against en.wikipedia.org/wiki/Goodstein%27s_theorem
-    (Lead and hydra game section): faithful (Kirby & Paris 1982, always terminates, unprovable in PA; note Wikipedia
-    spells "Laurence Kirby" vs story''s "Laurie Kirby", and the hydra is mythological rather than a biological animal).
-    No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out; incompleteness-theorems (consistent, machine-checkable,
+    covers arithmetic) and continuum-hypothesis ("if consistent") are stated precisely. Minor note: the story''s
+    "Hydra" is a mythological creature used in a graph-theoretic game, framed accurately in prose. Story verified
+    on https://en.wikipedia.org/wiki/Goodstein%27s_theorem (lead describes Kirby and Paris 1982 hydra game, Hercules
+    always winning, unprovable in Peano arithmetic).'
   part: logic-and-infinity
-  verdict: fix
-- seal: bc6428e2f453
+  verdict: ok
+- seal: 966e272dccee
   by: ai
   'on': '2026-12-29'
-  note: 'pells-equation states "If d is no square, endlessly often", omitting that d must be a positive integer
-    (for negative d, e.g. d = −1, x^2 + y^2 = 1 has only finitely many integer solutions). Minor notes: continued-fractions
-    terminates when a remainder hits 0 (rationals); quadratic-reciprocity applies to distinct odd primes; elliptic-curves
-    assumes a smooth cubic; algebraic-integers means monic polynomials in Z[x] and a finite class number; other
-    summaries, levels, and prerequisites are strong. Bull story checked against library.slmath.org/books/Book44/files/01lenstra.pdf
-    (Lenstra 2008, §2, pp. 3–6): exact match (Greek poem credited to Archimedes, four colours of bulls and cows,
-    206,545 digits, 47 pages of computer printout). No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out; fermats-last-theorem specifies positive integers
+    and n >= 3. Minor notes: pells-equation holds for infinitely many positive (non-trivial) integer solutions;
+    quadratic-reciprocity needs distinct odd primes; p-adic-numbers completes Q (completing Z alone gives Z_p).
+    Story verified in Lenstra''s chapter PDF https://library.slmath.org/books/Book44/files/01lenstra.pdf (Section
+    2, pp. 3-6): poem credited to Archimedes asking for bulls and cows in four colours, smallest total cattle count
+    has 206,545 digits occupying 47 pages of computer printout (Nelson 1980/81).'
   part: whole-number-solutions
-  verdict: fix
-- seal: d55a82884ef7
+  verdict: ok
+- seal: 126dc13a92dc
   by: ai
   'on': '2026-12-29'
-  note: 'riemann-hypothesis states "Nobody knows." (and the unit summary calls it "one of the great open questions"),
-    which is outdated as of Dec 2026: per Wikipedia (Riemann hypothesis; Millennium Prize Problems), on 20 Nov 2026
-    Levent Alpöge released an AI-assisted Lean-formalized proof of the generalized Riemann hypothesis for Dirichlet
-    L-functions (implying RH), endorsed by the Lean FRO and Mathlib Initiative and recognized by the Clay Mathematics
-    Institute on 4 Dec 2026 (no natural-language proof exists yet, and human understanding and Clay''s 2-year review
-    remain ongoing). Also fix riemann-zeta-function to say positive whole n (n ≥ 1) and Re(s) > 1 for complex s.
-    Minor notes: primes-in-progressions assumes positive step; prime-gaps''s "at most 246" remains true and is the
-    last peer-reviewed bound, while Aug–Sep 2026 preprints report 240, 212, 186, and 182. Rattlesnake story checked
-    against complexity-explorables.org/explorables/prime-time/: fully backed (Klauber 1932, vertical streaks). No
-    advice or instructions.'
+  note: 'All 6 concepts, levels, lessons, and prerequisites check out. Late-2026 riemann-hypothesis statement verified
+    on https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis and https://www.claymath.org/year_type/2026/
+    (Dec 23, 2026 update): released Nov 20, 2026 in Lean, verified Nov 21 by Lean FRO and Mathlib, journal account
+    and Clay evaluation still pending (minor note: mention it was AI-assisted with Claude, also covers GRH for Dirichlet
+    L-functions, and was shortened to 300k/76k lines on Nov 25). prime-gaps bound of 246 (Polymath8b 2014) remains
+    the last peer-reviewed bound; late-2026 claims (240, 236, 212, 186, 182, 176, 168) are unreviewed preprints.
+    Story verified on https://www.complexity-explorables.org/explorables/prime-time/ (Klauber 1932, rattlesnake
+    expert, natural numbers in triangle, vertical streaks of Euler primes).'
   part: music-of-the-primes
-  verdict: fix
+  verdict: ok
 - seal: 724fbf71f592
   by: ai
   'on': '2026-12-29'
@@ -744,21 +729,19 @@ units:
     Chapter 9 (phased/coloured spiders, where only same-colour spiders fuse). No advice or instructions.'
   part: categories
   verdict: ok
-- seal: c444ea8cd291
+- seal: c075f07149f1
   by: ai
   'on': '2026-12-29'
-  note: 'Two updates needed: (1) four-manifolds states flatly that whether the 4-sphere has a second smooth structure
-    "is open" without noting OpenAI''s 4 Dec 2026 unrefereed release of six manuscripts and a partial Lean proof
-    claiming exotic 4-spheres exist (awaiting independent verification as of Dec 2026); (2) morse-theory says the
-    flooded landscape changes type only at valleys, passes, and peaks, omitting that critical points must be non-degenerate
-    (a Morse function; plateaus or monkey saddles break the count). Minor notes: homology uses higher-dimensional
-    simplices, not just triangles; exact-sequences, cohomology, homotopy-groups, and vector-bundles are accurate.
-    Salamander story checked against ncatlab.org/nlab/show/salamander+lemma (and Bergman 2012 abstract): faithful
-    on double complexes, Snake Lemma, and 3×3 lemma, though the 6-term exact sequence links two homology objects
-    with four donor/receptor objects (not six homology groups), and the source does not specify a "fire" salamander.
-    No advice or instructions.'
+  note: 'All 8 concepts, levels, lessons, and prerequisites check out. Late-2026 four-manifolds claim verified on
+    https://github.com/openai/math/blob/main/history.md (Dec 4, 2026, family 381): six manuscripts claim infinitely
+    many exotic 4-spheres while the accompanying Lean proof establishes one, so "partial Lean proof" is accurate;
+    independent verification remains pending (a separate Dec 7 Anthropic/Alpoge Lean proof was also posted, unreviewed).
+    Minor notes: morse-theory assumes a compact smooth manifold without boundary and homotopy type; cohomology assigns
+    elements of a coefficient ring; homology uses simplices in general dimensions. Story verified on https://ncatlab.org/nlab/show/salamander+lemma
+    (Idea, Prop. 2.9 six-term exact sequence with 2 homology and 4 donor/receptor objects, Snake and 3x3 lemmas,
+    Bergman 2012 reference; animal label specifies "Fire salamander" while nLab says "salamander").'
   part: counting-holes
-  verdict: fix
+  verdict: ok
 - seal: bf0ee930ffe7
   by: ai
   'on': '2026-12-29'
