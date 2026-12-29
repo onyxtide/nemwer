@@ -1,0 +1,87 @@
+format: unit/1
+id: giant-genomes
+title: Giant genomes
+question: Why does a small fern carry 50 times more DNA than you?
+summary: "Doubled, copied, borrowed and switched: what fills plant genomes and what it does."
+
+animal:
+  model: viscacha-rat
+  name: Red viscacha rat
+  story: >-
+    The red viscacha rat carries 102 chromosomes and a giant genome for a mammal. Once thought tetraploid, studies suggest expansions of repetitive DNA elements largely drove its size.
+  source: wikipedia-plains-viscacha-rat
+  where: "Section 'Genetics'"
+  link: https://en.wikipedia.org/wiki/Plains_viscacha_rat
+
+concepts:
+  - id: genome-size
+    title: Genome size
+    summary: The amount of DNA in plant cells differs more than two-thousandfold between species. It says little about how complicated a plant is.
+    level: expert
+    needs: [genetics/chromosome]
+    aliases: [c-value]
+    sources: []
+
+  - id: jumping-genes-in-plants
+    title: Full of jumping genes
+    summary: Most of the DNA in maize and in other large plant genomes consists of mobile elements and their remains. Plants keep most of them silent.
+    level: expert
+    needs: [genome-size, genetics/transposable-element]
+    aliases: [retrotransposons]
+    sources: [jayakodi-plant-pangenomes]
+
+  - id: whole-genome-duplication
+    title: Whole genomes doubled
+    summary: All flowering plants retain traces of ancient genome doublings; most duplicate copies were lost, while some gained new roles.
+    level: expert
+    needs: [polyploidy]
+    aliases: [ancient-polyploidy]
+    sources: []
+
+  - id: pangenome
+    title: One species, many genomes
+    summary: Two maize plants can differ in thousands of genes. A pangenome collects everything that a species has.
+    level: expert
+    needs: [genome-size]
+    sources: [jayakodi-plant-pangenomes]
+
+  - id: plant-gene-switches
+    title: Switches beside the genes
+    summary: Many traits of crops changed because a switch beside a gene changed, not the gene itself. In large genomes such switches can lie far away.
+    level: expert
+    needs: [taming-plants, genetics/enhancer]
+    aliases: [cis-regulatory-elements]
+    sources: [marand-cis-regulatory-elements-plants]
+
+  - id: genes-from-strangers
+    title: Borrowed genes in plants
+    summary: "Now and then genes pass between species without sex: from hosts to parasitic plants, between grasses, and from bacteria or fungi."
+    level: expert
+    needs: [haustorium]
+    related: [genetics/horizontal-gene-transfer]
+    sources: [mariault-horizontal-gene-transfer-plants]
+
+lessons:
+  - id: why-so-much-dna
+    title: Why so much DNA?
+    short: Why so much DNA?
+    goal: Compare genomes from tiny to giant, and find out what fills the big ones.
+    teaches: [genome-size, jumping-genes-in-plants]
+
+  - id: doubled-and-different
+    title: Doubled and different
+    short: Doubled and different
+    goal: "Trace old doublings in a genome, and see why one plant can't stand for its species."
+    teaches: [whole-genome-duplication, pangenome]
+
+  - id: switches-and-strangers
+    title: Switches and strangers
+    short: Switches and strangers
+    goal: Find the switches that made our crops, and genes that came from another species.
+    teaches: [plant-gene-switches, genes-from-strangers]
+
+checkpoint:
+  id: giant-genomes-checkpoint
+  title: Read this genome
+  short: Checkpoint
+  goal: Work out from its parts how a plant genome came to be so large.

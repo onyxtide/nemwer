@@ -1,0 +1,109 @@
+format: unit/1
+id: a-place-in-the-sun
+title: A place in the sun
+question: "Why doesn't one plant win everywhere?"
+summary: "Strategies, neighbours, arrival and enemies: what decides who grows where."
+
+animal:
+  model: fruit-bat
+  name: Fruit bat
+  story: >-
+    After the 1883 eruptions sterilised Krakatau, fruit-eating birds and bats helped rebuild tropical forest by carrying seeds. Figs, attractive to both, became the most successful colonising genus.
+  source: govuk-krakatau-bats-birds
+  where: Abstract, R4D output summary
+  link: https://www.gov.uk/research-for-development-outputs/the-role-of-frugivorous-bats-and-birds-in-the-rebuilding-of-a-tropical-forest-ecosystem-krakatau-indonesia
+
+concepts:
+  - id: competition-for-light
+    title: Competing for light
+    summary: A taller plant takes light from a shorter one, hardly the other way round. So a small head start can decide everything.
+    level: advanced
+    needs: [race-for-light, canopy]
+    related: [ecology/competition]
+    sources: [briggs-inanimate-life, hughes-phytochromes]
+
+  - id: plant-strategies
+    title: Three ways to make a living
+    summary: Some plants compete in good places, some endure poor ones, and some live fast where the ground is often disturbed. Most mix the three.
+    level: advanced
+    needs: [competition-for-light]
+    aliases: [csr-strategies, ruderals]
+    sources: [shipunov-introduction-botany]
+
+  - id: leaf-economics
+    title: Cheap leaves, costly leaves
+    summary: Leaves range from thin, fast and short-lived to tough, slow and long-lasting. The same trade-off shows up in plants all over the world.
+    level: advanced
+    needs: [plant-strategies, sun-and-shade-leaves]
+    related: [biology/trade-offs]
+    aliases: [leaf-economics-spectrum]
+    sources: []
+
+  - id: plant-life-forms
+    title: Where buds wait out the bad season
+    summary: Trees hold resting buds high, herbs near soil and bulbs underground; regional mixes of life forms mirror climate.
+    level: advanced
+    needs: [node-and-bud]
+    related: [ecology/biomes]
+    aliases: [raunkiaer-life-forms]
+    sources: [shipunov-introduction-botany]
+
+  - id: nurse-plants
+    title: Nurse plants
+    summary: In deserts and on mountains, a shrub often shelters the seedlings of others. Where life is hard, help can count more than competition.
+    level: advanced
+    needs: [competition-for-light]
+    aliases: [facilitation]
+    sources: []
+
+  - id: who-gets-there-first
+    title: Who gets there first
+    summary: Which plants grow in a place also depends on which seeds arrive, and when. An early arrival can keep others out for a long time.
+    level: advanced
+    needs: [seed-dispersal]
+    related: [ecology/succession]
+    aliases: [priority-effects, seed-limitation]
+    sources: [beckman-seed-dispersal]
+
+  - id: plant-coexistence
+    title: Many kinds side by side
+    summary: Species can live together when each holds itself back more than the others, for example because its own pests and diseases gather around its adults.
+    level: advanced
+    needs: [competition-for-light, who-gets-there-first]
+    related: [ecology/niche-partitioning]
+    aliases: [janzen-connell-effect]
+    sources: []
+
+  - id: counting-plants
+    title: From seedling to grown tree
+    summary: Most seedlings die; in many long-lived plants, adult survival influences population growth more strongly than seed count.
+    level: advanced
+    needs: [who-gets-there-first]
+    related: [ecology/age-structured-model]
+    aliases: [plant-demography, self-thinning]
+    sources: [beckman-seed-dispersal]
+
+lessons:
+  - id: three-ways-to-live
+    title: Three ways to live
+    short: Three ways to live
+    goal: Race for the light, then see why some plants win by not racing at all.
+    teaches: [competition-for-light, plant-strategies, leaf-economics]
+
+  - id: climate-and-neighbours
+    title: Climate and neighbours
+    short: Climate and neighbours
+    goal: Read a climate from its plants, and see when a neighbour helps.
+    teaches: [plant-life-forms, nurse-plants]
+
+  - id: who-gets-a-place
+    title: Who gets a place
+    short: Who gets a place
+    goal: Find out how luck, enemies and a long life decide which plants stay.
+    teaches: [who-gets-there-first, plant-coexistence, counting-plants]
+
+checkpoint:
+  id: a-place-in-the-sun-checkpoint
+  title: After the fire
+  short: Checkpoint
+  goal: Predict who comes, who stays and who is pushed out in the next fifty years.
