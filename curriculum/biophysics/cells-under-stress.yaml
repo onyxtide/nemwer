@@ -1,0 +1,88 @@
+format: unit/1
+id: cells-under-stress
+title: Cells under stress
+question: How can a cell fire a harpoon?
+summary: Cells are pressed, stretched and sheared all the time. They hold out, give way, push back, and notice what is pulling at them.
+
+animal:
+  model: starlet-sea-anemone
+  name: Starlet sea anemone
+  story: The starlet sea anemone fires microscopic harpoons from pressurised stinging capsules called nematocysts. Once triggered, the coiled shaft and barbed tubule rapidly turn inside out to pierce prey.
+  source: sciencedaily-starlet-anemone-2022
+  where: News release text, three-phase discharge
+  link: https://www.sciencedaily.com/releases/2022/06/220623091226.htm
+
+concepts:
+  - id: pressurised-cells
+    title: Cells under pressure
+    summary: Plant cells and many bacteria absorb water until their wall resists, building turgor pressure several times atmospheric pressure.
+    level: core
+    needs: [osmotic-pressure, wall-tension]
+    related: [pump-and-leak, biology/bacterial-cell]
+    aliases: [turgor]
+    sources: []
+  - id: cell-stiffness
+    title: How soft is a cell?
+    summary: Many animal cells are as soft as jelly, thousands of times softer than rubber, governed by their cytoskeletal filaments.
+    level: advanced
+    needs: [tissue-stiffness, cell-biology/cytoskeleton]
+    related: [cell-biology/cell-cortex]
+    sources: [di-cellular-mechanotransduction-health-diseases, fassler-actin-cryo-em]
+  - id: viscoelasticity
+    title: Now solid, now liquid
+    summary: Pushed for a moment, a cell springs back like a solid. Pushed for longer, it slowly gives way like a thick liquid.
+    level: advanced
+    needs: [cell-stiffness, physics/viscosity]
+    related: [physics/non-newtonian-fluid]
+    aliases: [creep]
+    sources: []
+  - id: polymerisation-force
+    title: Pushing by growing
+    summary: A growing filament adds subunits when thermal jitter opens a tip gap; many together push a cell edge forwards.
+    level: advanced
+    needs: [brownian-ratchet, cell-biology/actin-filament]
+    related: [cell-biology/cell-crawling]
+    sources: [fassler-actin-cryo-em]
+  - id: dynamic-instability
+    title: Growth and collapse
+    summary: A microtubule grows for a while and then suddenly falls apart. Energy stored in it while it grew drives the collapse.
+    level: advanced
+    needs: [polymerisation-force, cell-biology/microtubule]
+    related: [cell-biology/mitotic-spindle]
+    sources: []
+  - id: mechanosensitive-channels
+    title: Channels that feel a pull
+    summary: Some channels open when the membrane around them is stretched. With them cells notice touch, flow and swelling.
+    level: advanced
+    needs: [ion-channels, membrane-tension, two-state-molecule]
+    related: [cell-biology/mechanotransduction, hair-cell-gating]
+    aliases: [piezo-channels]
+    sources: [ridone-piezo1-mechanosensitive-channels, di-cellular-mechanotransduction-health-diseases]
+
+lessons:
+  - id: cells-under-pressure
+    title: Cells under pressure
+    short: Cells under pressure
+    goal: Work out the pressure that keeps a leaf firm and loads a harpoon.
+    teaches: [pressurised-cells]
+  - id: how-soft-is-a-cell
+    title: How soft is a cell?
+    short: How soft is a cell?
+    goal: Poke a cell, quickly and slowly, and compare.
+    teaches: [cell-stiffness, viscoelasticity]
+  - id: pushing-by-growing
+    title: Pushing by growing
+    short: Pushing by growing
+    goal: See how threads push while they grow, and why some collapse.
+    teaches: [polymerisation-force, dynamic-instability]
+  - id: channels-that-feel-a-pull
+    title: Channels that feel a pull
+    short: Channels that feel a pull
+    goal: Turn a stretch into an electric signal.
+    teaches: [mechanosensitive-channels]
+
+checkpoint:
+  id: cells-under-stress-checkpoint
+  title: Ready to fire
+  short: Checkpoint
+  goal: Load, hold and release a pressurised capsule.

@@ -1,0 +1,88 @@
+format: unit/1
+id: blood-and-breath
+title: Blood and breath
+question: "Why doesn't a climbing snake faint?"
+summary: Blood and air have to go everywhere, uphill too. Pressure, flow and tension decide whether they get there.
+
+animal:
+  model: arboreal-snake
+  name: Arboreal snake
+  story: In arboreal snakes that climb vertically, the heart sits closer to the head than in aquatic snakes. Shortening the upward blood column helps keep blood flowing to the brain against gravity.
+  source: wikipedia-hemodynamics
+  where: Anatomical features section
+  link: https://en.wikipedia.org/wiki/Hemodynamics
+
+concepts:
+  - id: pressure-in-a-column
+    title: Blood has weight
+    summary: When you stand, blood pressure is higher in your feet than in your head, by the weight per unit area of the column between.
+    level: foundations
+    needs: [physics/hydrostatic-pressure]
+    aliases: [hydrostatic-blood-pressure]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: branching-vessels
+    title: Slow in the smallest vessels
+    summary: A capillary is much narrower than the aorta, but together all capillaries are far wider. So blood moves slowest in them.
+    level: core
+    needs: [physics/continuity-equation]
+    related: [ficks-law]
+    sources: []
+  - id: flow-through-a-tube
+    title: Flow through a narrow tube
+    summary: For steady laminar flow of a Newtonian fluid in a rigid tube, flow grows with the fourth power of radius.
+    level: core
+    needs: [physics/viscosity, physics/pressure]
+    related: [branching-vessels, physics/reynolds-number]
+    aliases: [poiseuilles-law, hagen-poiseuille-equation]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: wall-tension
+    title: Tension in a wall
+    summary: At the same pressure difference, a wider thin-walled vessel carries more tension; narrow tubes withstand pressures that burst wide ones.
+    level: core
+    needs: [physics/pressure]
+    related: [physics/surface-tension]
+    aliases: [laplaces-law, young-laplace-equation]
+    sources: []
+  - id: lung-surfactant
+    title: What keeps the lungs open
+    summary: Surface tension tries to close the tiny air sacs of the lung. A film called surfactant lowers it, most of all when they are small.
+    level: core
+    needs: [wall-tension, physics/surface-tension]
+    related: [chemistry/surfactant]
+    sources: []
+  - id: blood-viscosity
+    title: Blood that thins as it flows
+    summary: At low shear, red blood cells stack into chains; in faster flow they align and stretch, so blood flows more easily.
+    level: advanced
+    needs: [flow-through-a-tube]
+    related: [physics/non-newtonian-fluid]
+    aliases: [shear-thinning-of-blood]
+    sources: []
+
+lessons:
+  - id: why-snakes-dont-faint
+    title: "Why snakes don't faint"
+    short: "Why snakes don't faint"
+    goal: Work out what it takes to lift blood to the head.
+    teaches: [pressure-in-a-column]
+  - id: slow-in-the-smallest-vessels
+    title: Slow in the smallest vessels
+    short: Slow in the smallest vessels
+    goal: Follow blood from the aorta to the capillaries and see where it slows down.
+    teaches: [branching-vessels, flow-through-a-tube]
+  - id: bubbles-in-your-chest
+    title: Bubbles in your chest
+    short: Bubbles in your chest
+    goal: "Find out why the tiny air sacs of the lung don't close."
+    teaches: [wall-tension, lung-surfactant]
+  - id: blood-is-not-like-water
+    title: Blood is not like water
+    short: Blood is not like water
+    goal: See how red blood cells change the way blood flows.
+    teaches: [blood-viscosity]
+
+checkpoint:
+  id: blood-and-breath-checkpoint
+  title: A heart for a giraffe
+  short: Checkpoint
+  goal: Use pressure, flow and tension to supply a tall animal.

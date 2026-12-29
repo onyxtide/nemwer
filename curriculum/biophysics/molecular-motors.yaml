@@ -1,0 +1,94 @@
+format: unit/1
+id: molecular-motors
+title: Molecular motors
+question: How does a molecule walk?
+summary: Tiny motors carry loads, pull threads and spin inside cells. They work in the middle of the jitter, and make use of it.
+
+animal:
+  model: black-tetra
+  name: Black tetra
+  story: In black tetra pigment cells, dark granules move outwards along microtubules roughly four times farther per run than inwards, even after actin-based myosin V transport is blocked.
+  source: sheets-zebrafish-melanocytes-2006
+  where: Pages 20-21 (PDF pages 23-24)
+  link: https://digitalcollections.ohsu.edu/record/2143/files/2872_etd.pdf
+
+concepts:
+  - id: motor-steps
+    title: Eight nanometres at a time
+    summary: The motor kinesin walks along a microtubule in steps of 8 nanometres. Each step normally uses up one molecule of ATP.
+    level: core
+    needs: [cell-biology/motor-protein, thermal-yardstick]
+    related: [cell-biology/microtubule]
+    aliases: [kinesin-steps]
+    sources: [benoit-new-insights-into-mechanochemical]
+  - id: stall-force
+    title: How strong is one molecule?
+    summary: A motor slows down when it has to pull, and stops at its stall force. For kinesin that is a few piconewtons.
+    level: advanced
+    needs: [motor-steps, physics/work]
+    related: [optical-tweezers]
+    sources: [benoit-new-insights-into-mechanochemical]
+  - id: brownian-ratchet
+    title: Catching the jitter
+    summary: The jitter pushes a motor both ways. Many motors use energy to keep the steps that go the right way.
+    level: advanced
+    needs: [motor-steps, brownian-motion]
+    related: [physics/second-law-of-thermodynamics, polymerisation-force]
+    aliases: [power-stroke]
+    sources: [benoit-new-insights-into-mechanochemical]
+  - id: rotary-motors
+    title: The smallest wheels
+    summary: ATP synthase turns as protons flow down their gradient, making ATP; bacterial flagellar motors spin corkscrews by similar rotary drives.
+    level: advanced
+    needs: [motor-steps, electrochemical-gradient]
+    related: [flagellar-propulsion]
+    aliases: [atp-synthase, bacterial-flagellar-motor]
+    sources: []
+  - id: motors-in-teams
+    title: Tug of war
+    summary: Many loads carry motors that pull in opposite directions. Which team pulls, and for how long, decides where the load ends up.
+    level: advanced
+    needs: [stall-force]
+    related: [cell-biology/microtubule]
+    sources: []
+  - id: ribosome-steps
+    title: Three letters forward
+    summary: The ribosome steps along mRNA three nucleotides at a time; how it keeps frame, and occasionally slips, remains under study.
+    level: expert
+    needs: [brownian-ratchet, genetics/translation]
+    related: [kinetic-proofreading]
+    aliases: [translocation]
+    sources: [rodnina-decoding-mrna-ribosome]
+
+lessons:
+  - id: eight-nanometres-at-a-time
+    title: Eight nanometres at a time
+    short: Eight nanometres at a time
+    goal: Follow one motor step by step.
+    teaches: [motor-steps]
+  - id: tug-of-war
+    title: Tug of war
+    short: Tug of war
+    goal: Measure how strong one motor is, and see what many do together.
+    teaches: [stall-force, motors-in-teams]
+  - id: catching-the-jitter
+    title: Catching the jitter
+    short: Catching the jitter
+    goal: See how a motor gets ahead in a storm.
+    teaches: [brownian-ratchet]
+  - id: the-smallest-wheels
+    title: The smallest wheels
+    short: The smallest wheels
+    goal: Look into a wheel that makes the fuel of life.
+    teaches: [rotary-motors]
+  - id: three-letters-forward
+    title: Three letters forward
+    short: Three letters forward
+    goal: See how a ribosome keeps in step, and when it slips.
+    teaches: [ribosome-steps]
+
+checkpoint:
+  id: molecular-motors-checkpoint
+  title: Paint the fish
+  short: Checkpoint
+  goal: Move grains of colour through a skin cell.

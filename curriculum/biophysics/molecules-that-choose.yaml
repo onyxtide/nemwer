@@ -1,0 +1,95 @@
+format: unit/1
+id: molecules-that-choose
+title: Molecules that choose
+question: How does blood know where to let go of its oxygen?
+summary: Molecules decide by counting energies and chances. That is enough to take up oxygen, let it go and switch a gene on.
+
+animal:
+  model: deer-mouse
+  name: Deer mouse
+  story: Eastern deer mice live from sea level to high mountains. Highland populations carry globin gene variants linked to higher haemoglobin oxygen affinity and improved oxygen transport in thin air.
+  source: wikipedia-eastern-deer-mouse
+  where: High-elevation adaptations section
+  link: https://en.wikipedia.org/wiki/Eastern_deer_mouse
+
+concepts:
+  - id: two-state-molecule
+    title: A molecule with two shapes
+    summary: Many molecules flip between two shapes. The difference in energy, measured against the jitter, sets how much time each shape gets.
+    level: core
+    needs: [thermal-yardstick]
+    related: [physics/microstate, chemistry/equilibrium-constant]
+    aliases: [two-state-model]
+    sources: [styer-statistical-mechanics]
+  - id: binding-curve
+    title: Half full, half empty
+    summary: The more partners there are, the more binding sites are taken, until all are full. At one certain concentration half of them are taken.
+    level: core
+    needs: [two-state-molecule, chemistry/concentration]
+    related: [chemistry/langmuir-isotherm]
+    aliases: [dissociation-constant]
+    sources: []
+  - id: cooperative-binding
+    title: Help from the neighbours
+    summary: When one bound partner makes the next bind more easily, uptake becomes steep and switch-like, as in haemoglobin binding oxygen.
+    level: core
+    needs: [binding-curve]
+    related: [bistable-switch]
+    aliases: [hill-equation]
+    sources: []
+  - id: mwc-model
+    title: One switch for all sites
+    summary: In this model a protein flips as a whole between a tight and a loose shape. Partners tip the balance, so all sites change together.
+    level: advanced
+    needs: [cooperative-binding]
+    related: [ion-channels]
+    aliases: [allostery, monod-wyman-changeux-model]
+    sources: []
+  - id: dna-melting
+    title: When DNA lets go
+    summary: "Double-stranded DNA separates over a few degrees because base pairing is cooperative: neighbours stabilise each other until unzipping cascades."
+    level: advanced
+    needs: [two-state-molecule, weak-bonds, genetics/double-helix]
+    related: [genetics/pcr]
+    aliases: [helix-coil-transition]
+    sources: []
+  - id: promoter-occupancy
+    title: Counting how a gene starts
+    summary: "Statistical models estimate how often RNA polymerase occupies a gene's start by counting competing binding states with Boltzmann weights."
+    level: advanced
+    needs: [binding-curve, genetics/transcription]
+    related: [genetics/operon, chemistry/molecular-partition-function]
+    sources: []
+
+lessons:
+  - id: a-molecule-with-two-shapes
+    title: A molecule with two shapes
+    short: A molecule with two shapes
+    goal: Work out how often a molecule is open and how often it is shut.
+    teaches: [two-state-molecule]
+  - id: half-full-half-empty
+    title: Half full, half empty
+    short: Half full, half empty
+    goal: Read a binding curve and find out how tightly something holds.
+    teaches: [binding-curve]
+  - id: how-blood-lets-go
+    title: How blood lets go
+    short: How blood lets go
+    goal: See how four sites that help each other carry oxygen better than one.
+    teaches: [cooperative-binding, mwc-model]
+  - id: when-dna-lets-go
+    title: When DNA lets go
+    short: When DNA lets go
+    goal: Find out why the two strands part almost all at once.
+    teaches: [dna-melting]
+  - id: counting-how-a-gene-starts
+    title: Counting how a gene starts
+    short: Counting how a gene starts
+    goal: Predict how often a gene is read by counting places.
+    teaches: [promoter-occupancy]
+
+checkpoint:
+  id: molecules-that-choose-checkpoint
+  title: Oxygen for the mountains
+  short: Checkpoint
+  goal: Tune a molecule that takes up oxygen where the air is thin.

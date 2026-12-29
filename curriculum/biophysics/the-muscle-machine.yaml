@@ -1,0 +1,94 @@
+format: unit/1
+id: the-muscle-machine
+title: The muscle machine
+question: How can a bumblebee beat its wings faster than its nerves can fire?
+summary: Billions of tiny heads pull on threads and move a whole body. Their numbers explain why muscles are strong or fast, but not both.
+
+animal:
+  model: bumblebee
+  name: Bumblebee
+  story: Ultrafast X-ray movies taken at 5,000 frames per second captured beating bumblebee flight muscles. They oscillate by stretch activation, where pulling one muscle triggers it to contract back.
+  source: spring8-bumblebee-flight-2013
+  where: Press release body, experimental setup
+  link: https://spring8.jp/archive/en/news_publications/press_release/2013/130826/
+
+concepts:
+  - id: muscle-contraction
+    title: Filaments that slide
+    summary: In a working muscle two kinds of filament slide into each other. The filaments keep their length, but the muscle gets shorter.
+    level: core
+    needs: [cell-biology/motor-protein, cell-biology/actin-filament]
+    related: [neuroscience/action-potential]
+    aliases: [sliding-filament-theory]
+    sources: [brunello-striated-muscle-contraction]
+  - id: cross-bridge-cycle
+    title: Grab, pull, let go
+    summary: Heads of myosin grab the thin filament, pull and let go, again and again. Each round normally uses one ATP.
+    level: core
+    needs: [muscle-contraction, motor-steps]
+    related: [brownian-ratchet]
+    sources: [brunello-striated-muscle-contraction]
+  - id: force-and-length
+    title: The best length to pull
+    summary: A muscle pulls hardest at a middle length. There most heads can reach a thin filament.
+    level: core
+    needs: [cross-bridge-cycle]
+    aliases: [length-tension-relation]
+    sources: [crocini-cardiac-sarcomere-mechanics]
+  - id: force-and-velocity
+    title: Strong or fast
+    summary: The faster a muscle shortens, the less force it pulls; it typically delivers peak power near a third of top speed.
+    level: advanced
+    needs: [cross-bridge-cycle, physics/power]
+    related: [power-amplification]
+    aliases: [hills-equation-of-muscle]
+    sources: []
+  - id: stretch-activation
+    title: Wings faster than nerves
+    summary: In bumblebees a stretch makes a flight muscle pull again. So two muscles keep each other going much faster than nerves could order.
+    level: advanced
+    needs: [cross-bridge-cycle, physics/driven-oscillation]
+    related: [flapping-flight]
+    aliases: [asynchronous-flight-muscle]
+    sources: []
+  - id: thick-filament-control
+    title: Heads that sleep
+    summary: In a resting muscle many myosin heads lie folded on their filament. How load and calcium wake them is still being worked out.
+    level: expert
+    needs: [force-and-length, force-and-velocity]
+    related: [frank-starling-law]
+    aliases: [super-relaxed-state]
+    sources: [brunello-striated-muscle-contraction]
+
+lessons:
+  - id: filaments-that-slide
+    title: Filaments that slide
+    short: Filaments that slide
+    goal: See how a muscle gets shorter although nothing in it shrinks.
+    teaches: [muscle-contraction, cross-bridge-cycle]
+  - id: the-best-length-to-pull
+    title: The best length to pull
+    short: The best length to pull
+    goal: Work out where a muscle is strongest.
+    teaches: [force-and-length]
+  - id: strong-or-fast
+    title: Strong or fast
+    short: Strong or fast
+    goal: Find the speed at which a muscle gives most power.
+    teaches: [force-and-velocity]
+  - id: wings-faster-than-nerves
+    title: Wings faster than nerves
+    short: Wings faster than nerves
+    goal: See how two muscles keep each other going.
+    teaches: [stretch-activation]
+  - id: heads-that-sleep
+    title: Heads that sleep
+    short: Heads that sleep
+    goal: Look at the switch that was found in the other filament.
+    teaches: [thick-filament-control]
+
+checkpoint:
+  id: the-muscle-machine-checkpoint
+  title: Tune a muscle
+  short: Checkpoint
+  goal: Choose length, speed and load for the job.

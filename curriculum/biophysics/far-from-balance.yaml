@@ -1,0 +1,74 @@
+format: unit/1
+id: far-from-balance
+title: Far from balance
+question: What makes something alive, in the eyes of physics?
+summary: Living things are never at rest inside. Energy flows through them all the time, and that makes order, movement and accuracy possible.
+
+animal:
+  model: fire-ant
+  name: Fire ant
+  story: When floodwater enters their nests, red imported fire ants link their bodies together into a floating raft with the queen inside. A single raft can stay afloat for up to 12 days.
+  source: wikipedia-red-imported-fire-ant
+  where: Behaviour section
+  link: https://en.wikipedia.org/wiki/Red_imported_fire_ant
+
+concepts:
+  - id: non-equilibrium-steady-state
+    title: Steady, but not at rest
+    summary: A living cell can look the same for hours, but only because energy keeps flowing through it. At true balance it would be dead.
+    level: expert
+    needs: [life-and-entropy, physics/detailed-balance]
+    related: [biology/defining-life, physics/fluctuation-theorem]
+    sources: [maes-local-detailed-balance]
+  - id: cost-of-accuracy
+    title: Accuracy has a price
+    summary: More regular molecular clocks or motors dissipate more heat; thermodynamic uncertainty relations (since 2015) bound this precision–dissipation trade-off.
+    level: expert
+    needs: [non-equilibrium-steady-state, motor-steps, counting-noise]
+    related: [physics/landauers-principle, kinetic-proofreading]
+    aliases: [thermodynamic-uncertainty-relation]
+    sources: []
+  - id: active-matter
+    title: Matter that moves itself
+    summary: In flocks, swarms and cell sheets, each part spends energy to move, creating flows impossible in passive matter at rest.
+    level: expert
+    needs: [non-equilibrium-steady-state, run-and-tumble]
+    related: [physics/odd-viscosity, tissue-jamming]
+    aliases: [flocking]
+    sources: [volpe-active-matter-space]
+  - id: radical-pair-compass
+    title: A compass made of two electrons
+    summary: "Migrating birds may sense Earth's magnetic field via linked electron pairs in eye proteins; whether they do stays open."
+    level: expert
+    needs: [quantum-mechanics/spin, light-absorption]
+    related: [radical-damage]
+    aliases: [magnetoreception]
+    sources: [aiello-quantum-sensing-proteins]
+
+lessons:
+  - id: steady-but-not-at-rest
+    title: Steady, but not at rest
+    short: Steady, but not at rest
+    goal: Tell a living balance from a dead one.
+    teaches: [non-equilibrium-steady-state]
+  - id: accuracy-has-a-price
+    title: Accuracy has a price
+    short: Accuracy has a price
+    goal: Find out why a good clock has to waste energy.
+    teaches: [cost-of-accuracy]
+  - id: matter-that-moves-itself
+    title: Matter that moves itself
+    short: Matter that moves itself
+    goal: See what a crowd does when every part has its own motor.
+    teaches: [active-matter]
+  - id: a-compass-of-two-electrons
+    title: A compass of two electrons
+    short: A compass of two electrons
+    goal: Weigh the evidence for a quantum compass in birds.
+    teaches: [radical-pair-compass]
+
+checkpoint:
+  id: far-from-balance-checkpoint
+  title: Alive or not?
+  short: Checkpoint
+  goal: Judge by flows of energy what is alive, and what only looks so.
