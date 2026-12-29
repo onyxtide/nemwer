@@ -1,0 +1,107 @@
+format: unit/1
+id: speaking-to-the-processor
+title: Speaking to the processor
+question: What does a program look like to the machine that runs it?
+summary: The numbers that a processor obeys, the few places where it keeps values, and how it jumps, loops and calls a function.
+
+animal:
+  model: plainfin-midshipman
+  name: Plainfin midshipman
+  story: >-
+    This fish has no words. On summer nights the big males hum, loud enough to be heard out of the
+    water, and females follow that hum to a nest. Processors get by with very simple signals too.
+  source: jasper-plainfin-midshipman-fish-songbirds
+  where: Do fish sing?
+
+concepts:
+  - id: machine-code
+    title: Machine code
+    summary: Every instruction is a number. Some of its bits say what to do, and the others say with which values.
+    level: core
+    needs: [fetch-execute-cycle, hexadecimal]
+    aliases: [opcode]
+    sources: [kann-mips-assembly, wienand-computer-science-bottom-up]
+  - id: bit-masks
+    title: Picking out single bits
+    summary: A mask of ones and zeros lets some bits through and sets the others to zero. A shift then moves them to their place.
+    level: core
+    needs: [machine-code, logic-gate]
+    aliases: [masking, shifting]
+    sources: [wienand-computer-science-bottom-up]
+  - id: registers
+    title: Registers
+    summary: Registers are a handful of places inside the processor. Values are loaded into them from memory, worked on and stored back.
+    level: core
+    needs: [processor, memory-cell]
+    related: [memory-hierarchy]
+    sources: [kann-mips-assembly, njoroge-advanced-computer-organization]
+  - id: assembly-language
+    title: Assembly language
+    summary: Assembly language gives each machine instruction a short name, such as add. A small program turns it into numbers, nearly line by line.
+    level: core
+    needs: [machine-code, registers]
+    related: [code-generation]
+    sources: [kann-mips-assembly]
+  - id: instruction-set
+    title: The instruction set
+    summary: The instruction set is the agreement between programs and processors. Different chips can keep the same agreement, each in its own way.
+    level: core
+    needs: [machine-code]
+    aliases: [risc, instruction-set-architecture]
+    sources: [njoroge-advanced-computer-organization, wienand-computer-science-bottom-up]
+  - id: twos-complement
+    title: Numbers below zero
+    summary: To change the sign, flip all bits and add one. Then the same adder works for all numbers. Only the lowest number has no partner.
+    level: core
+    needs: [overflow, mathematics/negative-numbers]
+    related: [mathematics/floating-point-numbers]
+    sources: [wienand-computer-science-bottom-up, kann-mips-assembly]
+  - id: jumps-and-branches
+    title: Jumps
+    summary: A jump sends the processor to another instruction, a branch only if a condition holds. Choices and loops are built from these two.
+    level: core
+    needs: [assembly-language, loops]
+    related: [branch-prediction]
+    aliases: [goto]
+    sources: [kann-mips-assembly]
+  - id: procedure-calls
+    title: Calling a function
+    summary: Before the processor jumps into a function, it notes where to go on afterwards. Functions that call others keep this note on the stack.
+    level: core
+    needs: [jumps-and-branches, call-stack]
+    related: [memory-safety]
+    aliases: [return-address]
+    sources: [kann-mips-assembly, wienand-computer-science-bottom-up]
+
+lessons:
+  - id: orders-in-numbers
+    title: Orders in numbers
+    short: Orders in numbers
+    goal: Take an instruction apart, bit by bit.
+    teaches: [machine-code, bit-masks, registers]
+  - id: names-for-orders
+    title: Names for orders
+    short: Names for orders
+    goal: Read a few lines that a processor understands, and see why old programs run on new chips.
+    teaches: [assembly-language, instruction-set]
+  - id: less-than-nothing
+    title: Less than nothing
+    short: Less than nothing
+    goal: Subtract with a circuit that can only add.
+    teaches: [twos-complement]
+  - id: if-and-again
+    title: If and again
+    short: If and again
+    goal: Build a choice and a loop from jumps.
+    teaches: [jumps-and-branches]
+  - id: there-and-back-again
+    title: There and back
+    short: There and back
+    goal: Follow the processor into a function and home again.
+    teaches: [procedure-calls]
+
+checkpoint:
+  id: speaking-to-the-processor-checkpoint
+  title: Be the processor
+  short: Checkpoint
+  goal: Run ten instructions by hand and say what is in each register.

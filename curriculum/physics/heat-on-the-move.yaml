@@ -1,0 +1,70 @@
+format: unit/1
+id: heat-on-the-move
+title: Heat on the move
+question: Why does metal feel colder than wood?
+summary: "Heat has three ways to travel: from particle to particle, with moving air or water, and as radiation through empty space."
+
+animal:
+  model: common-eider
+  name: Common eider
+  story: >-
+    The common eider is a sea-duck that breeds along Arctic and northern coasts. Females pluck
+    soft eiderdown from their own breast to line the nest, creating a remarkably warm insulation
+    layer against the cold.
+  source: wikipedia-common-eider
+  where: "Lead, paragraphs 1 and 2"
+  link: https://en.wikipedia.org/wiki/Common_eider
+
+concepts:
+  - id: thermal-conduction
+    title: Conduction of heat
+    summary: "Heat passes from particle to particle through a material. Metals pass it on quickly, wool and still air slowly."
+    level: foundations
+    needs: [heat, thermal-motion]
+    related: [mathematics/heat-equation, biophysics/insulation]
+    aliases: [heat-conduction, thermal-insulation]
+    sources: [weideman-physics-9b]
+  - id: convection
+    title: Convection
+    summary: "Moving liquids and gases carry heat along. Warm air rises by itself, because it is less dense than cool air."
+    level: foundations
+    needs: [heat, buoyancy]
+    sources: [weideman-physics-9b]
+  - id: thermal-radiation
+    title: Thermal radiation
+    summary: "Everything gives off radiation because of its temperature, even through empty space. This is how the Sun warms us."
+    level: foundations
+    needs: [heat, temperature]
+    related: [electromagnetic-spectrum, quantum-mechanics/blackbody-radiation]
+    sources: [weideman-physics-9b]
+  - id: newtons-law-of-cooling
+    title: How quickly things cool
+    summary: "The bigger the difference in temperature, the faster something cools. So hot tea loses its first degrees quickly and the last ones slowly."
+    level: foundations
+    needs: [heat, temperature, thermal-conduction]
+    related: [mathematics/exponential-function]
+    aliases: [cooling-rate]
+    sources: [weideman-physics-9b]
+
+lessons:
+  - id: why-metal-feels-cold
+    title: Why metal feels cold
+    short: Why metal feels cold
+    goal: Why two things at the same temperature can feel so different.
+    teaches: [thermal-conduction]
+  - id: how-warmth-gets-to-you
+    title: How the warmth gets to you
+    short: How the warmth gets to you
+    goal: "How a campfire warms your face, and a heater the whole room."
+    teaches: [convection, thermal-radiation]
+  - id: the-race-to-room-temperature
+    title: The race to room temperature
+    short: The race to room temperature
+    goal: When to add the milk if you want your tea to stay hot.
+    teaches: [newtons-law-of-cooling]
+
+checkpoint:
+  id: heat-on-the-move-checkpoint
+  title: The warmest duvet
+  short: Checkpoint
+  goal: Use all three ways of heat to explain what makes the down of a duck so warm.

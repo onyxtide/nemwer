@@ -1,0 +1,98 @@
+format: unit/1
+id: energy
+title: Energy
+question: Where does energy go when it is used up?
+summary: "Energy can't be made or destroyed. It only changes its form, from food to motion and from motion to warmth."
+
+animal:
+  model: tammar-wallaby
+  name: Tammar wallaby
+  story: >-
+    As a tammar wallaby lands from a hop, its leg tendons stretch and store strain energy. When
+    it springs off again, elastic recoil returns much of that energy, helping faster hops stay
+    economical.
+  source: wikipedia-tammar-wallaby
+  where: "Section Locomotion, paragraphs 1 and 2"
+  link: https://en.wikipedia.org/wiki/Tammar_wallaby
+
+concepts:
+  - id: energy
+    title: Energy
+    summary: "Energy is a quantity that things can store and pass on, in forms such as motion, height, light and warmth."
+    level: foundations
+    needs: [units-of-measurement]
+    aliases: [joule]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: work
+    title: Work
+    summary: "A force does work when it moves something in its direction. Work is force times distance, and it passes energy on."
+    level: foundations
+    needs: [force, energy]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: kinetic-energy
+    title: Kinetic energy
+    summary: A moving thing has energy. At twice the speed it has four times as much.
+    level: foundations
+    needs: [work, speed, mathematics/powers]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: potential-energy
+    title: Potential energy
+    summary: A lifted weight or a stretched spring stores energy that it can give back.
+    level: foundations
+    needs: [work, weight]
+    aliases: [gravitational-potential-energy, elastic-energy]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: conservation-of-energy
+    title: Conservation of energy
+    summary: "Energy is never made or destroyed. When it seems lost, it has become something else, most often warmth."
+    level: foundations
+    needs: [kinetic-energy, potential-energy, friction]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: mechanical-advantage
+    title: Levers and other simple machines
+    summary: "A lever, ramp or pulley lets a small force do the work of a large one, but over a longer distance."
+    level: foundations
+    needs: [work]
+    related: [biophysics/levers-in-the-body, torque]
+    aliases: [lever, simple-machines]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+  - id: power
+    title: Power in physics
+    summary: Power says how quickly energy is passed on or changed. One watt is one joule each second.
+    level: foundations
+    needs: [energy, work]
+    aliases: [watt]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, moore-mechanics-map]
+
+lessons:
+  - id: the-many-faces-of-energy
+    title: The many faces of energy
+    short: The many faces of energy
+    goal: "What lunch, a lamp and a rolling stone have in common."
+    teaches: [energy, work]
+  - id: twice-as-fast
+    title: "Twice as fast, four times the energy"
+    short: Twice as fast
+    goal: Why the distance a car needs to stop grows so quickly with its speed.
+    teaches: [kinetic-energy]
+  - id: stored-for-later
+    title: Stored for later
+    short: Stored for later
+    goal: "How a swing, a spring and a waterfall store energy and give it back, and where it goes in the end."
+    teaches: [potential-energy, conservation-of-energy]
+  - id: how-a-small-force-wins
+    title: How a small force wins
+    short: How a small force wins
+    goal: "How a ramp, a lever and a pulley trade distance for force."
+    teaches: [mechanical-advantage]
+  - id: how-quickly
+    title: How quickly?
+    short: How quickly?
+    goal: "What a watt is, and how strong you are compared with a kettle."
+    teaches: [power]
+
+checkpoint:
+  id: energy-checkpoint
+  title: One hop of a wallaby
+  short: Checkpoint
+  goal: "Follow the energy through a hop, from muscle to tendon to height and back."

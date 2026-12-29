@@ -1,0 +1,90 @@
+format: unit/1
+id: soft-skins
+title: Soft skins
+question: How does a carp keep its cells soft in an icy pond?
+summary: Most cells have a skin two molecules thick that builds itself, flows, bends and heals. Its softness depends on what it is made of.
+
+animal:
+  model: carp
+  name: Carp
+  story: Common carp easily survive winter in a frozen-over pond, as long as some free water remains below the ice.
+  source: wikipedia-common-carp
+  where: Physiology and life history — Habitat section
+  link: https://en.wikipedia.org/wiki/Common_carp
+
+concepts:
+  - id: lipid-self-assembly
+    title: Sheets that build themselves
+    summary: "Lipids have a head that likes water and oily tails that don't. In water they gather by themselves into sheets and closed bubbles."
+    level: core
+    needs: [hydrophobic-effect]
+    related: [cell-biology/lipid-bilayer, chemistry/micelle]
+    aliases: [lipid-vesicle]
+    sources: [faller-membrane-biology]
+  - id: membrane-fluidity
+    title: Fluid, but not loose
+    summary: Lipids slide past each other like people in a crowd. Cold and straight tails slow them down, kinked tails keep them moving.
+    level: core
+    needs: [lipid-self-assembly, diffusion]
+    related: [cell-biology/cell-membrane]
+    aliases: [fluid-mosaic-model]
+    sources: [faller-membrane-biology]
+  - id: lipid-phases
+    title: When a membrane freezes
+    summary: In a single-lipid sheet, tails align below a transition temperature to form a gel; cholesterol broadens and softens this change.
+    level: advanced
+    needs: [membrane-fluidity]
+    related: [physics/phase-transition, chemistry/phase-diagram]
+    aliases: [gel-phase]
+    sources: [faller-membrane-biology]
+  - id: membrane-bending
+    title: The price of a bend
+    summary: A fluid bilayer has bending stiffness roughly 10 to 40 kT; curving a full bud or closed vesicle costs hundreds of kT.
+    level: advanced
+    needs: [lipid-self-assembly, thermal-yardstick]
+    related: [cell-biology/transport-vesicle]
+    aliases: [bending-modulus, membrane-curvature]
+    sources: [faller-membrane-biology]
+  - id: membrane-tension
+    title: Stretched to breaking
+    summary: A membrane bends easily but hardly stretches. It tears after a few per cent, so cells keep spare membrane in folds.
+    level: advanced
+    needs: [membrane-bending, wall-tension]
+    related: [mechanosensitive-channels]
+    sources: [faller-membrane-biology]
+  - id: lipid-domains
+    title: Are there rafts in a cell?
+    summary: Some mixtures of lipids separate into patches. Whether living cells form such rafts, and what for, is still debated.
+    level: expert
+    needs: [lipid-phases]
+    related: [phase-separation]
+    aliases: [lipid-rafts]
+    sources: [faller-membrane-biology]
+
+lessons:
+  - id: sheets-that-build-themselves
+    title: Sheets that build themselves
+    short: Sheets that build themselves
+    goal: See how a skin for a cell comes about without a builder.
+    teaches: [lipid-self-assembly]
+  - id: soft-in-the-cold
+    title: Soft in the cold
+    short: Soft in the cold
+    goal: Find out what keeps a membrane from freezing.
+    teaches: [membrane-fluidity, lipid-phases]
+  - id: the-price-of-a-bend
+    title: The price of a bend
+    short: The price of a bend
+    goal: Work out what it costs to bend and to stretch a membrane.
+    teaches: [membrane-bending, membrane-tension]
+  - id: are-there-rafts
+    title: Are there rafts in a cell?
+    short: Are there rafts in a cell?
+    goal: Weigh the evidence for patches in living membranes.
+    teaches: [lipid-domains]
+
+checkpoint:
+  id: soft-skins-checkpoint
+  title: From summer to winter
+  short: Checkpoint
+  goal: Rebuild a membrane for icy water.

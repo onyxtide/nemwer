@@ -1,0 +1,494 @@
+format: lesson/1
+id: learning-from-examples-checkpoint
+kind: checkpoint
+title: Sort the penguins
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Tell examples, features and labels apart, and choose a way to learn that fits them
+  - Name a new bird by its nearest neighbours
+  - Place a border and choose which mistakes it makes
+  - Recognise a tree by its borders, and say when it is the right choice
+
+terms:
+  - id: label
+    term: label
+    means: The right answer that belongs to an example, such as the name of the species.
+  - id: cluster
+    term: cluster
+    means: A group of examples that are similar to each other.
+
+steps:
+  - id: photo-day
+    title: Photo day
+    about: features-and-labels
+    text: >-
+      Today the whole colony is having its picture taken, sorted by species. The tortoise has to show every penguin to its
+      place, and you are its assistant.
+
+      First it pulls a card out of its box. Somebody has written one for each of the birds that they know.
+    uncited: An invented case that puts the first lesson to use
+    exercise:
+      type: label
+      ask: What is what on this card?
+      figure:
+        file: figures/bird-card.svg
+        alt: >-
+          A card with a picture of a penguin. Next to it are a flipper of 215 mm and a bill of 47 mm. Below, a name tag says
+          Gentoo. A drawing pin in the upper corner holds the whole card.
+      places:
+        - part: pin
+          name: One example
+          find: The drawing pin that holds the whole card
+          say: >-
+            The pin isn't there for a single line. It stands for everything on the card together, and the box has many such cards.
+        - part: flipper
+          name: A feature
+          find: The line for the flipper, with a small ruler
+          say: >-
+            Somebody has measured this on the bird. You can measure it on a new bird too, before you know what it is called.
+        - part: tag
+          name: The label
+          find: The name tag at the bottom
+          say: >-
+            This is what the tortoise wants to know about the birds without a card. Here, somebody who knows penguins has
+            written it down.
+      extra: [A cluster]
+      right: >-
+        The tortoise can measure every bird today. What it is missing is the bottom line, and that is what it will learn.
+      hints:
+        - Which of these is still missing when a new bird comes along?
+
+  - id: three-jobs
+    title: Six jobs before noon
+    about: kinds-of-learning
+    text: >-
+      The tortoise has a lot to learn this morning. A machine can learn with the right answers, without them, or by
+      reward.[@three-branches]
+    exercise:
+      type: sort
+      ask: Which way of learning fits each job?
+      groups:
+        - name: With the right answers
+          items:
+            - text: Name new birds, with a box of cards that say the species
+              say: Each card has its [label](#label). So the tortoise can compare every guess with the right answer.
+            - text: Guess the weight of a bird, from 200 birds that were weighed
+              say: >-
+                The right answer doesn't have to be a name. Here it is a number, and somebody has written it down 200 times.
+        - name: Without the right answers
+          items:
+            - text: Put calls together that sound alike, though nobody knows their meaning
+              say: >-
+                Nobody can say what the right piles are. The machine only sees which calls are similar, and makes
+                [clusters](#cluster) of them.
+            - text: Find out whether visitors come in a few typical sizes
+              say: >-
+                Nobody has named any groups. The question is whether there are some at all, and only the visitors themselves
+                can show it.
+        - name: By reward
+          items:
+            - text: Learn to roll over ice, with a point for each metre without a fall
+              say: >-
+                Nobody shows the tortoise the right move. It hears how well it went, and has to find out the rest by trying.
+            - text: Learn to calm a crowd, by watching how quiet it gets each time
+              say: >-
+                The quiet is a kind of point. It says how well something worked, and not what would have been the best thing
+                to do.
+      hints:
+        - For each job, ask what comes with the examples. A right answer, nothing, or only a score?
+
+  - id: the-first-guest
+    title: The first guest without a card
+    about: nearest-neighbours
+    text: >-
+      A bird without a card steps forward. Its bill is 47 mm long and 18 mm high. The tortoise looks for the most similar bird
+      in its box. It adds up the differences, as you have learned.
+    uncited: An invented case that puts the second lesson to use
+    visual:
+      type: table
+      columns: [Card, Length of the bill, Height of the bill]
+      rows:
+        - [Adélie, 40 mm, 18 mm]
+        - [Gentoo, 46 mm, 14 mm]
+        - [Chinstrap, 49 mm, 19 mm]
+      caption: Three cards from the box, made up for this puzzle.
+    exercise:
+      type: number
+      ask: How far is it to the nearest of the three cards?
+      answer: 3
+      unit: mm
+      tolerance: 0.01
+      given: {l: 47 mm, h: 18 mm, al: 40 mm, ah: 18 mm, gl: 46 mm, gh: 14 mm, cl: 49 mm, ch: 19 mm}
+      check: min(abs(al - l) + abs(ah - h), abs(gl - l) + abs(gh - h), abs(cl - l) + abs(ch - h))
+      right: >-
+        2 mm for the length and 1 mm for the height. So the guest goes to the chinstraps, although one bird fits better in
+        length and another in height.
+      wrong:
+        - answer: 1
+          say: >-
+            In length, the gentoo is only 1 mm away, that is true. But then its bill is much lower. What do you get for both
+            together?
+        - answer: 0
+          say: >-
+            The Adélie has a bill of exactly the same height. But how far away is it in length? Both differences count.
+        - answer: 5
+          say: That is the gentoo, and you have added it up correctly. Is there another card that is even closer?
+        - answer: 7
+          say: That is the way to the Adélie. Its height fits perfectly, and its length doesn't. Try the other two.
+        - answer: 2
+          say: This is the difference in length to the chinstrap. The height still has to be added.
+      otherwise: For each card, take the difference in length and the difference in height, and add them. Then look for the smallest.
+      hints:
+        - Work it out for all three cards. That makes three sums.
+
+  - id: more-voters
+    title: Ask more of them
+    about: nearest-neighbours
+    text: >-
+      Some of the cards have been mixed up, so a single neighbour may carry the wrong name. The tortoise wants to be on the
+      safe side.
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: The tortoise no longer asks only the nearest card. Now the 15 nearest ones vote.
+      items:
+        - text: How much damage one mixed-up card can do
+          goes: down
+          say: >-
+            One wrong voice among 15 is easily outvoted. This is the reason for asking several.[@odd-one]
+        - text: How far away some of the voters are
+          goes: up
+          say: >-
+            The 15th nearest card can't be closer than the first one. With too many voters, birds that aren't really similar
+            have a say as well.
+        - text: How many cards have to be kept
+          goes: same
+          say: >-
+            They all have to be kept, with one voter or with 15. Who is nearest can only be found by looking at the whole
+            box.[@go-through-all]
+      hints:
+        - Compare the nearest card with the 15th nearest one.
+
+  - id: swim-rings
+    title: Swim rings for the little ones
+    about: classification
+    text: >-
+      Before the picture, everybody takes a bath. Chicks that can't swim yet get a swim ring. The tortoise only has its scales.
+      Whoever is lighter than a certain weight gets a ring.
+
+      Heavy chicks and light grown-ups weigh about the same, so no border is perfect. A chick without a ring would be much
+      worse than a grown-up with one.
+    uncited: An invented case with invented numbers
+    exercise:
+      type: explore
+      ask: 'Place the border: fewer than 3 in 100 chicks without a ring, and fewer than 15 in 100 grown-ups with one.'
+      controls:
+        - {id: cut, label: Ring for all below, unit: kg, from: 1, to: 5, step: 0.1, start: 2}
+      values:
+        missed: 100/(1 + exp((cut - 2)*4))
+        extra: 100/(1 + exp((3.6 - cut)*4))
+      graph:
+        alt: >-
+          Two curves over the weight. The share of chicks without a ring starts high and falls to nothing. The share of
+          grown-ups with a ring starts at nothing and climbs. Both are low in a short piece around 3 kilograms.
+        x: {label: Border in kilograms, from: 1, to: 5}
+        y: {label: Out of 100, from: 0, to: 100}
+        curves:
+          - {label: Chicks without a ring, y: 100/(1 + exp((x - 2)*4)), colour: ember}
+          - {label: Grown-ups with a ring, y: 100/(1 + exp((3.6 - x)*4)), colour: blue}
+        points:
+          - {x: cut, y: missed}
+          - {x: cut, y: extra}
+      readouts:
+        - {label: Chicks without a ring, value: missed, unit: in 100}
+        - {label: Grown-ups with a ring, value: extra, unit: in 100}
+      goal: [missed < 3, extra < 15]
+      solution: {cut: 3}
+      right: >-
+        The border lies closer to the grown-ups than to the chicks. So the mistake that matters most is the rarer one, and a
+        few grown-ups look a bit silly.
+      wrong:
+        - when: missed >= 3
+          say: >-
+            Too many chicks would go into the water without a ring. They are heavier than your border. Which way does it have
+            to go, so that they are below it?
+        - when: extra >= 15
+          say: >-
+            Nearly all the chicks are safe, well done. But now a crowd of grown-ups is standing there with swim rings, and there
+            aren't enough for them. Come down a little.
+      hints:
+        - First make sure of the chicks. Then go back as far as you can.
+
+  - id: three-artists
+    title: Three machines, three maps
+    about: decision-tree
+    text: >-
+      Three machines have learned from the same birds. One asks the nearest neighbour, one draws a straight border, and one
+      grows a tree. Each has coloured in where it would say gentoo.
+    exercise:
+      type: spot
+      ask: Which map was drawn by the tree?
+      figure:
+        file: figures/three-maps.svg
+        alt: >-
+          Three small maps with the same circles and squares. In the first, one slanted line divides the map. In the second,
+          the edges of the shaded part run flat or straight up. In the third, the edge is jagged with slanted
+          pieces, and an island surrounds a single square.
+      places:
+        - part: map-line
+          find: The first map, with one slanted line
+          say: >-
+            One cut and two sides, very tidy. But a slanted line looks at both features at once. How many does a tree look at in
+            each question?
+        - part: map-boxes
+          find: The second map, with flat and upright edges
+          correct: true
+          say: >-
+            Yes. Each question cuts straight up or flat, so the areas are boxes.[@boxes] Three questions are enough for this
+            one.
+        - part: map-island
+          find: The third map, with a jagged edge and an island
+          say: >-
+            The ground around a single odd bird has gone over to its side.[@odd-one] That alone doesn't tell who drew it. But look
+            at the slanted edges. Can they come from questions about one feature at a time?
+      hints:
+        - Each question of a tree compares one feature with one number. What does that look like on a map?
+
+  - id: name-badges
+    title: Name badges
+    about: decision-tree
+    text: >-
+      The tortoise likes the tree. It asks each bird three questions in a row, with yes or no, and at the end it hands out a
+      badge. Which question comes next depends on the last answer.
+    uncited: Worked out by counting
+    exercise:
+      type: number
+      ask: How many different badges can there be at most?
+      answer: 8
+      tolerance: 0
+      given: {questions: 3}
+      check: 2^questions
+      right: >-
+        2 · 2 · 2 = 8 ends. The colony only needs three names, so several ends can carry the same one.
+      wrong:
+        - answer: 6
+          say: >-
+            Three questions with two answers each, so 3 · 2? But each answer leads to a new fork. After two questions, there
+            are already four ways. What does the third do to each of them?
+        - answer: 3
+          say: >-
+            There are three questions, and also three species. But the ends of the tree are what counts here. How many are there
+            after a single question?
+        - answer: 9
+          say: >-
+            You worked out 3 · 3. Every question has only two answers, though. How many ends are there after one question, and
+            after two?
+        - answer: 4
+          say: That is right for two questions. The third one splits each of these ends once more.
+      otherwise: Draw it. One question has two ends. At each end there is another question. Go on until there are three in a row.
+      hints:
+        - Begin with one question, and count the ends. Then hang a question on each end.
+
+  - id: stairs
+    title: A border at a slant
+    about: decision-tree
+    text: >-
+      Two groups stand on the map, and the gap between them runs at a slant. The tortoise wants to use a tree all the same. It
+      lets the tree ask many questions.
+    uncited: Follows from the way a tree asks its questions
+    exercise:
+      type: choice
+      ask: Which border can come out of this tree, and fits the birds well?
+      options:
+        - picture:
+            file: figures/border-stairs.svg
+            alt: The border climbs from the lower left to the upper right in steps, like stairs
+          correct: true
+          say: >-
+            Yes. Every question cuts flat or straight up, so a slant turns into stairs. It works, but a slanted rope would have
+            done it at once.
+        - picture:
+            file: figures/border-slant.svg
+            alt: One straight border at a slant, from the lower left to the upper right
+          say: >-
+            It would be the best border here. But the question for it would be about both features together. May a tree ask
+            that?
+        - picture:
+            file: figures/border-flat.svg
+            alt: One flat border from left to right, with birds of both kinds on each side
+          say: >-
+            A tree can draw this one, with a single question. But look at who is standing on each side. It may ask many more
+            questions, so what could it do better?
+        - picture:
+            file: figures/border-wave.svg
+            alt: A border in one long smooth curve from the lower left to the upper right
+          say: >-
+            It fits the birds. But each question compares one feature with one number. What does a border look like that is put
+            together from such cuts?
+      hints:
+        - Every single question gives a cut that is flat or straight up. Now put many of them together.
+
+  - id: how-much-to-pack
+    title: Packing for the trip
+    about: classification
+    text: >-
+      Tomorrow the tortoise rolls on to the next colony. It wants to take a machine along that is already trained. Its suitcase
+      is small, so every number that it has to carry counts.
+    exercise:
+      type: order
+      ask: Put them in order. Which machine has the fewest numbers to carry, and which has the most?
+      ends: {first: Fewest, last: Most}
+      items:
+        - text: One cut on the length of the flipper
+          value: 1
+        - text: A straight rope across the map, with its two ends
+          value: 2
+          say: >-
+            A single cut is one number, such as 206.5. For a rope, you need to know how high it lies on the left and on the
+            right.
+        - text: A tree with seven questions
+          value: 7
+          say: >-
+            Each question compares a measurement with a number of its own, so that makes seven. A rope only has two ends.
+        - text: Nearest neighbours, with 300 birds and two measurements each
+          value: 600
+          say: >-
+            Here, all the birds have to come along with their measurements. That makes 600 numbers. The seven from the tree fit
+            on a postcard.
+      right: >-
+        Once the learning is over, a border no longer needs its examples.[@border-is-enough] Only the neighbours travel with the
+        whole box.
+      hints:
+        - Which of them still needs all its examples when a new bird comes?
+
+  - id: the-unknown-colony
+    title: The unknown colony
+    about: kinds-of-learning
+    text: >-
+      In the next colony, nobody has ever named a bird. The tortoise measures 300 of them and writes home.
+    uncited: An invented case that brings the ideas together
+    exercise:
+      type: fill
+      ask: Complete its letter.
+      text: >-
+        Dear assistant, I have 300 birds with many features, but not a single [[label]]. So I looked for birds that are alike,
+        and found two [[clusters]]. What they are called, I can't [[know]]. Please send an [[expert]] who can tell me the names
+        of a few. Then I can learn the rest.
+      extra: [reward, measure]
+      right: >-
+        Without names, a machine can find groups. With a few names from somebody who knows the birds, it can go on to learn
+        which group is which.
+      wrong:
+        - tile: reward
+          gap: label
+          say: >-
+            There was no reward either. But what would have been on each card at home, below the measurements?
+        - tile: expert
+          gap: label
+          say: >-
+            There was nobody around who could help, that is true. But look at the cards at home. What is written on each of them
+            that is missing here?
+        - gap: label
+          say: It has the features. What else was on the cards at home, and is missing here?
+        - tile: label
+          gap: clusters
+          say: >-
+            That is the very thing it doesn't have. It has only found out who is similar to whom. What do you call groups like
+            that?
+        - gap: clusters
+          say: Birds that are alike lie close together on the map. What do you call such a group?
+        - tile: measure
+          gap: know
+          say: >-
+            It could measure all day long. A name isn't something that you can read off a ruler, so another word fits better.
+        - gap: know
+          say: The names aren't in its data anywhere. So what can't it do?
+        - tile: reward
+          gap: expert
+          say: >-
+            A treat would be nice after such a day. But the letter goes on with "who", so it asks for a person. Which kind of
+            person knows what a penguin is called?
+        - gap: expert
+          say: Something is missing on the cards, and the tortoise can't add it alone. Who could tell it the names?
+      hints:
+        - The first gap is for something that was at the bottom of the card on photo day.
+
+  - id: the-complaint
+    title: A complaint
+    about: decision-tree
+    challenge: true
+    text: >-
+      Back home, a penguin complains. "Why am I standing with the gentoos? I want a reason that I can check myself, with a ruler
+      and without your box of cards."
+
+      The tortoise has 300 cards with names. It may train a new machine for this.
+    exercise:
+      type: choice
+      ask: Which one fits the wish of the penguin best?
+      options:
+        - text: A tree with two or three questions
+          correct: true
+          say: >-
+            Yes. Its answer comes from a fairly short series of simple tests, and they are easy to follow.[@readable] "Your flipper is
+            longer than 206.5 mm." The penguin can measure that.
+        - text: The five nearest neighbours
+          say: >-
+            They have a reason too, and an honest one. "These five are most like you." But where would the penguin have to look
+            to check it?
+        - text: A tree that asks fifty questions in a row
+          say: >-
+            You could still check every step, and that is worth something. But it would take the whole afternoon. A tree like
+            that has often learned a lot of odd birds by heart as well.
+        - text: A machine that looks for clusters
+          say: >-
+            It could show who is similar to whom. But it doesn't use the names on the cards, so "gentoo" would never be its
+            answer. What does the penguin want to know?
+      hints:
+        - Imagine the penguin with its ruler. For which machine would that be enough?
+        - Two things matter here. The reason has to be short, and it has to do without the cards.
+
+evidence:
+  - id: three-branches
+    source: royal-society-machine-learning
+    where: Section 1.3, page 20, first column, "Branches of machine learning"
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      There are three key branches of machine learning. In supervised learning, a system learns from data that have been
+      labelled. Unsupervised learning works without labels. Reinforcement learning learns from the consequences of decisions.
+  - id: odd-one
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "k - Nearest Neighbor Classifier", text and caption of the figure
+    link: https://cs231n.github.io/classification/
+    says: >-
+      With a single nearest neighbour, one outlying point creates a small island of likely wrong predictions around it. With
+      five neighbours that vote, such irregularities are smoothed over.
+  - id: go-through-all
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "Pros and Cons of Nearest Neighbor classifier", first paragraph
+    link: https://cs231n.github.io/classification/
+    says: >-
+      The classifier only stores the training data. To classify a new example, it has to be compared with every single training
+      example.
+  - id: boxes
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Supervised methods - Classification", first paragraph of the section "Classification using a decision tree", and last paragraphs of the solution of the exercise "Why do deeper trees reduce performance?"
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/03-classification.html
+    says: >-
+      At each step, a decision tree compares a measurement to a value. A tree with a depth of two split the penguin data into
+      three simple boxes.
+  - id: border-is-enough
+    source: karpathy-cs231n-notes
+    where: Notes on linear classification, section "Parameterized mapping from images to label scores", list of things to note, point 3
+    link: https://cs231n.github.io/linear-classify/
+    says: >-
+      Once the parameters are learned, the whole training set can be discarded and only the parameters are kept.
+  - id: readable
+    source: blockeel-decision-trees
+    where: Section 2.1, last paragraph
+    link: https://doi.org/10.3389/frai.2023.1124553
+    says: >-
+      The prediction of a tree is the result of a relatively short series of tests that is easy to interpret. Because of this,
+      trees are said to be interpretable.

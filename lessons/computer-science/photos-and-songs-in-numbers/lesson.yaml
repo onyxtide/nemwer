@@ -1,0 +1,530 @@
+format: lesson/1
+id: photos-and-songs-in-numbers
+title: Photos and songs in numbers
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Explain how a photo becomes a list of numbers, and read a colour code
+  - Explain how a sound becomes a list of numbers
+  - Work out how large an uncompressed photo is
+  - Say how often a sound has to be measured, and what goes wrong with less
+
+terms:
+  - id: pixel
+    term: pixel
+    means: One small dot of a picture on a screen. It has a single colour.
+  - id: sample
+    term: sample
+    means: One measurement of a sound. It says how far the wave is from its middle at that moment.
+  - id: hertz
+    term: hertz
+    means: How many times something happens in a second, Hz for short. 100 Hz is a hundred times per second.
+
+steps:
+  - id: a-mosaic-of-light
+    title: A mosaic of light
+    text: >-
+      Stand close to a mosaic, and you see coloured stones. Take ten steps back, and there's a lamb.
+
+      A photo on a screen works in the same way. It's made of small dots, called [pixels](#pixel). There are millions of
+      them, each too small for your eye to pick out.[@pixels]
+
+      But how do you write down a single dot?
+    analogy:
+      picture: A mosaic
+      stands_for:
+        - here: one stone
+          means: one pixel, with a single colour
+        - here: ten steps back
+          means: dots so small that they run together
+        - here: more and smaller stones
+          means: a sharper picture
+      stops_working: Somebody has to lay the stones of a mosaic only once. A screen can give each dot a new colour again and again.
+    visual:
+      type: image
+      file: figures/three-grids.svg
+      alt: >-
+        The same lamb three times. Made of 8 by 8 dots it's hard to recognise. With 16 by 16 dots you can see a lamb,
+        and with 40 by 40 dots even its face and its tail.
+      caption: The more dots there are, the more you can see.
+
+  - id: three-numbers-for-a-dot
+    title: Three numbers for a dot
+    about: digital-images
+    text: >-
+      The colour of a dot is a mixture of red, green and blue. Three numbers say how strong each of them is, often
+      from 0 to 255.[@rgb] So each number fits into one byte. On the screen, they are three kinds of light.
+
+      The dot by the lamb's eye has little red, more green and most of all blue.
+    visual:
+      type: image
+      file: figures/one-dot.svg
+      alt: >-
+        A lamb made of dots. One dot on its face is marked. Next to it are three bars for the light in this dot. The
+        bar for red is low, the one for green reaches the middle, and the one for blue nearly the top.
+      caption: Every dot is a mixture of three lights.
+    exercise:
+      type: fill
+      ask: The numbers stand for red, green and blue, in this order. Which colours do you see?
+      text: >-
+        255, 0, 0 shows [[red]]. 0, 0, 0 shows [[black]]. And 255, 255, 255 shows [[white]].
+      extra: [grey, blue]
+      right: It's light and not paint. The more you add, the brighter it gets, until it's white.
+      wrong:
+        - {tile: blue, gap: red, say: "One light is on and two are off, you saw that. But which one is it? The order is red, green, blue."}
+        - {gap: red, say: "Only the first of the three numbers isn't 0, and it's as large as it can be. So one light shines alone, at full power."}
+        - {tile: white, gap: black, say: "On white paper, no paint leaves white. But here we mix light. What do you see when all the lamps are off?"}
+        - {gap: black, say: "All three numbers are 0, so none of the three lights is on. What does a dark room look like?"}
+        - {tile: black, gap: white, say: "With paint you'd be right, all colours together get very dark. But these are lamps. What happens when you switch on more of them?"}
+        - {tile: grey, gap: white, say: "You noticed that all three are equal, and that does give a shade between black and white. But these are as large as they can be."}
+        - {gap: white, say: "All three lights are on at full power. A single colour would need one light to be stronger than the others."}
+      hints:
+        - Think of three lamps in a dark room. A 0 means off, and 255 means full power.
+        - With all the lamps on, it's as bright as it can be.
+
+  - id: a-code-for-every-colour
+    title: A code for every colour
+    about: digital-images
+    text: >-
+      Websites can write the three numbers in hexadecimal, two signs for each, with a # in front. First comes red,
+      then green, then blue. The highest value is FF, which is 255.[@hex-colour]
+
+      So #FF0000 is red. Red light and green light together look yellow.[@named-colours]
+    exercise:
+      type: choice
+      ask: Which code shows the brightest yellow?
+      options:
+        - text: "#FFFF00"
+          correct: true
+          say: Yes. Red and green are at full power, and blue is off.
+        - text: "#00FFFF"
+          say: >-
+            Two lights at full power, that's the right idea. But the code begins with red, and here red is off. This
+            one mixes green and blue.
+        - text: "#888800"
+          say: >-
+            Red and green in equal parts and no blue, so it is a yellow. But 88 is only a bit more than half of FF.
+            How do you make it as bright as possible?
+        - text: "#FFFFFF"
+          say: >-
+            The two lights you need are on. But so is the third one. Blue light turns the yellow into white.
+      hints:
+        - Cut the code into three pairs, for red, green and blue.
+        - You need two of the lights at full power, and the third one off.
+
+  - id: how-large-is-a-photo
+    title: How large is a photo?
+    about: digital-images
+    text: >-
+      BMP is a format for pictures. In its simplest form, it stores 3 bytes for each dot. Nothing is made smaller, so
+      the photo is uncompressed.[@three-bytes] You can work out its size without a computer.
+
+      Take a small photo of the lamb, 800 dots wide and 600 dots high.
+    exercise:
+      type: number
+      ask: How large is the photo, in megabytes of a million bytes each?
+      answer: 1.44
+      unit: MB
+      tolerance: 3%
+      given: {dots: 800*600, each: 3 byte}
+      check: dots * each
+      right: >-
+        There are 480,000 dots, and each takes 3 bytes. That makes 1,440,000 bytes. A phone takes photos with many
+        more dots, so they'd be much larger.
+      wrong:
+        - answer: 0.48
+          say: >-
+            That's the number of dots, 480,000, and you turned it into millions correctly. But one byte per dot would
+            be enough for a single light only.
+        - answer: 0.0042
+          say: >-
+            You added the width and the height. That gives you a stripe along two sides of the photo. How many dots
+            does the whole area have?
+        - answer: 11.52
+          say: >-
+            These are megabits, and you worked them out correctly. The question is about megabytes, and a byte has
+            eight bits.
+        - above: 1000
+          say: >-
+            That looks like bytes, or like thousands of them. The steps are probably right. How many bytes are one
+            megabyte?
+      otherwise: >-
+        Take it in two steps. First, how many dots are there in 600 rows of 800? Then, how many bytes does each of
+        them take?
+      hints:
+        - Multiply the width by the height to get the number of dots.
+        - Each dot takes 3 bytes, and a megabyte is a million bytes.
+
+  - id: twice-as-sharp
+    title: Twice as sharp
+    about: digital-images
+    text: >-
+      You take the photo again with a better camera. It puts twice as many dots into each row, and there are twice as
+      many rows.
+
+      Your screen shows both photos at the same size. What is different?
+    uncited: It follows from the size of a photo, which the step before worked out.
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: The photo gets 1,600 × 1,200 dots instead of 800 × 600.
+      items:
+        - text: The size of the file
+          goes: up
+          check: {before: 800*600*3, after: 1600*1200*3}
+          say: >-
+            Twice as wide and twice as high makes four times as many dots. So the file grows to four times its size,
+            from 1.44 to 5.76 megabytes.
+        - text: The bytes for one dot
+          goes: same
+          check: {before: 3, after: 3}
+          say: >-
+            Each dot is still a mixture of three lights, with one byte for each. A sharper photo has more dots, not
+            dots with more in them.
+        - text: The size of one dot of the photo, as you see it
+          goes: down
+          check: {before: 1/800, after: 1/1600}
+          say: >-
+            More dots of the photo have to share the same area, so each one gets smaller. That's what makes the
+            picture look sharper.
+        - text: The number of different colours that a dot can show
+          goes: same
+          check: {before: 256^3, after: 256^3}
+          say: >-
+            The colours come from the three numbers of a dot, and they still go from 0 to 255. More dots don't add a
+            single new colour.
+      hints:
+        - Ask of each item whether it's about one dot or about the whole photo.
+        - Draw a small square with 2 × 2 dots, and next to it one with 4 × 4 dots.
+
+  - id: a-sound-in-dots
+    title: A sound in dots
+    about: digital-sound
+    text: >-
+      When the lamb bleats, the air trembles. The sound is a wave, and the wider it swings, the louder it is.[@wave]
+      There are no dots in it. So we make some.
+
+      A microphone turns the wave into a voltage, and a circuit measures it at regular intervals. Each measurement is
+      a [sample](#sample).[@sampling]
+    exercise:
+      type: label
+      ask: Name the four parts of the picture.
+      figure:
+        file: figures/wave-with-samples.svg
+        alt: >-
+          A wavy line runs from left to right, with round dots on it at regular distances. One dot is larger. Below
+          the line, a short bar reaches from one dot to the next. On the right, an upright bar reaches from the middle
+          line up to a dot.
+      places:
+        - part: wave
+          name: The sound itself
+          find: The long wavy line from left to right
+          say: This line has no gaps. It was there before anybody measured anything, and it's how the air trembles.
+        - part: sample
+          name: One sample
+          find: The large round dot on the wavy line
+          say: It sits on the wave at a single moment. A whole row of these is all that the computer keeps.
+        - part: gap
+          name: Time between two samples
+          find: The short flat bar below the wavy line, from one dot to the next
+          say: It runs along the picture and not up or down, so it has to do with time. It's the same between all the dots.
+        - part: height
+          name: The number that is stored
+          find: The upright bar from the middle line to a dot on the right
+          say: It goes up from the middle line, so it shows how far the wave has swung at this moment.
+      extra: [Length of the whole song]
+      right: >-
+        So a sound becomes a long list of numbers. A loudspeaker can turn this list back into a wave.
+      hints:
+        - From left to right, time goes by. Up and down, you see how far the wave swings.
+        - Which part has no gaps? That one doesn't come from the computer.
+
+  - id: how-few-is-too-few
+    title: How few is too few?
+    about: digital-sound
+    text: >-
+      Fewer samples make a smaller file. But something strange happens if there are too few. The dots then fit
+      another, slower wave, and you hear a sound that is much too low.[@alias]
+
+      Here are four swings of a wave. The line with steps is all that the computer knows of it.
+    exercise:
+      type: explore
+      ask: Find the smallest number of samples with which the steps still show four swings.
+      controls:
+        - {id: n, label: Samples, from: 5, to: 24, step: 1, start: 20}
+      values:
+        slow: abs(4 - n*round(4/n))
+        swings: slow*min(1, abs(n - 8))
+      graph:
+        alt: >-
+          A smooth wave swings up and down four times. On top of it lies a line with steps, made from the samples.
+          With many samples it follows the wave closely. With few samples it swings less often, and with 8 it's flat.
+        x: {label: Time, from: 0, to: 1}
+        y: {label: Swing of the wave, from: -1.2, to: 1.2}
+        curves:
+          - {label: The sound, y: sin(8*pi*x), colour: ink}
+          - {label: What the samples show, y: sin(8*pi*round(x*n)/n), colour: gold}
+      readouts:
+        - {label: Samples, value: n}
+        - {label: Swings in the steps, value: swings}
+      goal: n == 9
+      solution: {n: 9}
+      right: >-
+        Nine samples for four swings, so a little more than two for each. This is a law. To catch a wave, you need
+        more than two samples for every swing.[@twice]
+      wrong:
+        - when: n == 8
+          say: >-
+            Exactly two for each swing, that sounds like a good deal. But look at the steps. Each sample happened to
+            hit the wave in the middle, and nothing is left of it.
+        - when: n < 8
+          say: >-
+            The steps still swing, but count them. There are fewer than four, so the computer would play a lower
+            sound. That's too few samples.
+        - when: n > 9
+          say: >-
+            Four swings, this works. The samples are close enough. But the question is about the smallest number. Can
+            you do with fewer?
+      hints:
+        - Go down slowly, and count how often the steps swing up.
+        - Something breaks down at exactly two samples for each swing. Go to just above that.
+
+  - id: what-a-phone-lets-through
+    title: Too high to catch
+    about: digital-sound
+    text: >-
+      How often a sound swings per second is measured in [hertz](#hertz), or Hz. The more often it swings, the higher
+      it sounds.[@wave] Classic telephone sound has 8,000 samples per second, and a CD has 44,100.[@rates]
+
+      You need more than two samples for each swing. So where is the limit for the telephone?
+    exercise:
+      type: sort
+      ask: With 8,000 samples per second, which sounds can be caught?
+      groups:
+        - name: Can be caught
+          items:
+            - {text: A note on a piano at 440 Hz, say: "That gives about 18 samples for each swing, far more than enough. Lower notes get even more."}
+            - {text: A child who calls at 600 Hz, say: "It's a high voice, but there are still more than 13 samples for each swing."}
+            - {text: "A whistle at 3,000 Hz", say: "It sounds very high to you. But 8,000 divided by 3,000 is more than two, and that's what counts."}
+        - name: Too high
+          items:
+            - {text: "The hiss of an s at 6,000 Hz", say: "That's fewer than one and a half samples for each swing. That's why the s is one of the first sounds that get lost on the telephone."}
+            - {text: "A chirp at 12,000 Hz", say: "Young ears can often hear it, because human ears reach up to about 20,000 Hz. But the wave swings more often than anybody measures."}
+      hints:
+        - Divide 8,000 by the number of swings. Is it more than two?
+        - The limit is at half of 8,000.
+
+  - id: how-exact-is-a-sample
+    title: How exact is a sample?
+    about: digital-sound
+    text: >-
+      A sample has to be written down with a fixed number of bits. With 8 bits there are 256 steps between the lowest
+      and the highest value. That sounds rough, so most audio files use 16 bits.[@depth]
+
+      Twice as many bits, so twice as good?
+    exercise:
+      type: choice
+      ask: 16 bits give more steps than 8 bits. How many times as many?
+      options:
+        - text: 256 times as many
+          correct: true
+          check: 2^16/2^8 == 256
+          say: >-
+            Yes. 8 bits have 256 patterns, and 16 bits have 65,536. Each of the eight further bits doubles the number
+            once more.
+        - text: Twice as many
+          check: 2^16/2^8 == 2
+          say: >-
+            The file does get twice as large, that part is true. But remember the sheep on the wall. Already a single
+            further bit doubles the number of patterns.
+        - text: 8 times as many
+          check: 2^16/2^8 == 8
+          say: >-
+            There are 8 more bits, that's right. But they don't add up one by one. What does each of them do to the
+            number of patterns?
+        - text: 65,536 times as many
+          check: 2^16/2^8 == 65536
+          say: >-
+            That's how many steps 16 bits have in all, well worked out. But 8 bits have some too. How often do theirs
+            fit in?
+      hints:
+        - Each further bit doubles the number of patterns.
+        - Double eight times, 2, 4, 8 and so on.
+
+  - id: how-large-is-a-song
+    title: How large is a song?
+    about: digital-sound
+    challenge: true
+    text: >-
+      Now you can work out how large a song is before anybody makes it smaller. For music, there are often two sounds
+      at once, one for each ear. That's called stereo.[@song]
+
+      The song lasts 3 minutes. Each ear gets 48,000 samples per second, with 16 bits for each.
+    exercise:
+      type: number
+      ask: How many megabytes does the song take?
+      answer: 34.56
+      unit: MB
+      tolerance: 2%
+      given: {each: 16 bit, rate: 48000 Hz, time: 180 s}
+      check: 2 * each * rate * time
+      right: >-
+        In one second that's 48,000 × 2 bytes × 2 ears, so 192,000 bytes. In 180 seconds it adds up to 34.56 million.
+        The songs on your phone are often much smaller, and the next lesson shows how that works.
+      wrong:
+        - answer: 17.28
+          say: >-
+            Half of it is there. Perhaps you took a single ear, or a single byte for each sample. But there are two
+            ears, and 16 bits. How many bytes are 16 bits?
+        - answer: 276.48
+          say: >-
+            You worked in bits all the way through, and that's correct up to here. The question asks for megabytes.
+            How many bits make a byte?
+        - answer: 0.576
+          say: >-
+            That's enough for 3 seconds. The samples are counted per second, so turn the 3 minutes into seconds first.
+        - above: 1000
+          say: >-
+            That's probably the number of bytes, or of kilobytes. How many bytes fit into one megabyte?
+      otherwise: >-
+        Begin with a single second for one ear. How many bytes is that? Then add the other ear, and then all the
+        seconds.
+      hints:
+        - 16 bits are 2 bytes. Work out one second for one ear.
+        - Then multiply by 2 for the ears, and by 180 for the seconds.
+
+recap:
+  - A photo is a grid of dots, called pixels.[@pixels]
+  - Three numbers describe the colour of a dot, one each for red, green and blue.[@rgb]
+  - A sound is measured many times per second, and each measurement is a sample.[@sampling]
+  - To catch a wave, you need more than two samples for every swing.[@twice]
+  - In the simplest form of a BMP file, each dot takes 3 bytes.[@three-bytes]
+
+cards:
+  - id: what-is-a-pixel
+    concept: digital-images
+    ask: How do you write down the colour of a single dot in numbers?
+    answer: With three numbers, often from 0 to 255. They say how strong red, green and blue are in the mixture.[@rgb]
+  - id: read-0000ff
+    concept: digital-images
+    ask: "Which colour is #0000FF?"
+    answer: Blue at full power. The pairs stand for red, green and blue, and only the last one is on.[@named-colours]
+  - id: size-of-a-photo
+    concept: digital-images
+    ask: A photo has 1,000 × 1,000 dots, and each takes 3 bytes. How large is it without compression?
+    answer: 3 megabytes. That's a million dots with 3 bytes each.[@three-bytes]
+  - id: what-is-a-sample
+    concept: digital-sound
+    ask: How does a sound become a list of numbers?
+    answer: The wave is measured at regular intervals, thousands of times per second. Each measurement is a number.[@sampling]
+  - id: how-many-samples
+    concept: digital-sound
+    ask: You want to record sounds of up to 20,000 Hz. How many samples per second do you need?
+    answer: More than 40,000, more than two for each swing. That's why a CD has 44,100.[@twice]
+  - id: too-few-samples
+    concept: digital-sound
+    ask: What do you hear if a high sound is measured too rarely?
+    answer: A lower sound that was never there. The few samples fit a slower wave.[@alias]
+
+adapted_from:
+  - source: mozilla-mdn-web-docs
+    parts: the guide to digital audio concepts, with the samples, the sample rates and the size of a three-minute song
+    changes: Retold for beginners with the bleat of a lamb, with new pictures, new numbers for the graph and new exercises.
+    credit_line: Mozilla Contributors, https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+
+evidence:
+  - id: pixels
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.2, The basis of computing
+    link: https://www.bottomupcs.com/ch02.html
+    says: >-
+      Screens are made up of millions of discrete pixels. Each is too small for the human eye to distinguish, but
+      together they make a complete image.
+    quote: each too small for the human eye to distinguish but combining to make a complete image
+  - id: rgb
+    source: mozilla-mdn-web-docs
+    where: Glossary, RGB, first paragraph
+    link: https://developer.mozilla.org/en-US/docs/Glossary/RGB
+    says: >-
+      RGB describes a colour as a mixture of red, green and blue, with three numbers, typically between 0.0 and 1.0 or
+      between 0 and 255. Each says how strong its part is.
+    quote: represents colors as mixtures of three underlying components
+  - id: hex-colour
+    source: mozilla-mdn-web-docs
+    where: CSS reference, hex-color, sections Syntax and Value
+    link: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color
+    says: >-
+      A colour is written with a # and two hexadecimal signs each for red, green and blue, in this order, as in
+      #RRGGBB. Each is a number between 0 and ff, which is 255.
+  - id: named-colours
+    source: mozilla-mdn-web-docs
+    where: CSS reference, named-color, the table of standard colours
+    link: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/named-color
+    says: >-
+      The table gives a code for each name. Black is #000000, white #ffffff, red #ff0000, yellow #ffff00, blue #0000ff.
+      So yellow is full red and full green without blue.
+  - id: three-bytes
+    source: mozilla-mdn-web-docs
+    where: Image file type and format guide, section on BMP, second paragraph
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
+    says: >-
+      The simplest and most common form of a BMP file is uncompressed. Each pixel takes 3 bytes, for its red, green
+      and blue part. A few filler bytes may follow at the end of each row.
+    quote: with each pixel occupying 3 bytes representing its red, green, and blue components
+  - id: wave
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section The sound wave
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      Sound is a vibration that spreads as a wave. How far it swings goes with the loudness. The number of peaks per
+      second is the frequency, measured in hertz, and the higher it is, the higher the sound.
+  - id: sampling
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Sampling audio, second paragraph, and section Sample rates, the list of common sample rates
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      The microphone turns the sound wave into a voltage. A circuit records this voltage at regular intervals and
+      stores each as a number. Each of these moments is a sample. Among the common rates are 8,000, 44,100 and 48,000
+      samples per second, and there are higher ones.
+    quote: Each of these captured moments is a sample.
+  - id: alias
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Sample rates, the paragraphs on aliasing
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      With too few samples, a fast wave can be mistaken for a slower one, which is called aliasing. Played back, it
+      gives a much lower sound than the original.
+    quote: rapid oscillations between samples may be mistaken for a lower-frequency signal
+  - id: twice
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Sample rates, the paragraph on the Nyquist–Shannon sampling theorem and the list that explains the common rates
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      To rebuild a signal faithfully, the sample rate must be more than twice its highest frequency. Humans hear up to
+      20,000 Hz, which explains the rates of 44,100 and 48,000 samples per second.
+    quote: the sample rate must be more than twice that
+  - id: rates
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Sample rates, the list of common sample rates, and section Psychoacoustics 101 for the hissing "s"
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      Audio for telephones uses 8,000 samples per second, a compact disc 44,100 and a DVD 48,000. The hissing "s" of
+      speech has most of its energy between 4,000 and 10,000 Hz, and is usually the first to be lost in the telephone.
+  - id: depth
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Sampling audio, on the resolution, and section Samples
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      Samples with 8 bits have 256 distinct levels, which gives a small file and sound of low quality. Most audio
+      files use 16 bits for each sample.
+    quote: Most audio files use 16-bit signed integers for each sample
+  - id: song
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Audio file size and network bandwidth
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      Two channels, left and right, with 2 bytes for each sample and 48,000 samples per second make 192,000 bytes per
+      second. A song of 3 minutes takes 34.56 megabytes, uncompressed.
+    quote: a 3-minute song will take 192,000 × 180 = 34.56 MB, uncompressed

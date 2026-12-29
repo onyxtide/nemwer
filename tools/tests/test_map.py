@@ -101,6 +101,19 @@ def test_an_alias_keeps_an_old_name_alive(small):
     assert rules(small, None) == []
 
 
+def test_a_concept_that_moved_to_another_subject_is_still_found(small):
+    small.unit["concepts"][1].update(needs=["speed", "living-cell"], related=["physics/living-cell"], level="core")
+    biology(small, {**CELL, "aliases": ["physics/living-cell"]})
+    assert rules(small, None) == []
+
+
+def test_an_old_name_belongs_to_one_concept_only(small):
+    biology(small, {**CELL, "aliases": ["physics/speed"]})
+    (found,) = problems(small)
+    assert (found.rule, found.path) == ("format/same-id", "curriculum/biology/cells.yaml")
+    assert "physics/speed" in found.message
+
+
 def test_an_unknown_subject(small):
     small.unit["concepts"][1]["needs"] = ["alchemy/gold"]
     assert rules(small) == ["map/unknown-subject"]
@@ -137,6 +150,14 @@ def test_a_short_title_has_28_characters_at_most(small):
 def test_a_source_of_a_concept_must_exist(small):
     small.unit["concepts"][0]["sources"] = ["no-such-book"]
     assert rules(small) == ["source/unknown"]
+
+
+def test_a_concept_without_a_source_warns(small):
+    small.unit["concepts"][0]["sources"] = []
+    assert rules(small) == []
+    found = problems(small, "warning")
+    assert [p.rule for p in found] == ["map/no-source"]
+    assert "speed" in found[0].message
 
 
 def test_a_unit_that_is_not_listed_and_a_listed_unit_without_a_file(small):

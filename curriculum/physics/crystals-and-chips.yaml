@@ -1,0 +1,104 @@
+format: unit/1
+id: crystals-and-chips
+title: Crystals and chips
+question: How does sand become a switch?
+summary: "From rows of atoms to bands, junctions and the billions of switches in a phone."
+
+animal:
+  model: brittle-star
+  name: Brittle star
+  story: >-
+    A brittle star's skeleton is made of calcite, a crystalline calcium carbonate. Research
+    described on Wikipedia shows certain calcite arm plates form microlenses used as
+    photoreceptors.
+  source: wikipedia-brittle-star
+  where: "Sections Musculoskeletal system and Bioluminescence, paragraph 1"
+  link: https://en.wikipedia.org/wiki/Brittle_star
+
+concepts:
+  - id: crystal-lattice
+    title: Crystal lattices
+    summary: "A crystal repeats an identical group of atoms on a regular lattice, giving macroscopic single crystals flat faces and sharp angles."
+    level: core
+    needs: [chemistry/atom, mathematics/symmetry]
+    related: [chemistry/unit-cell]
+    sources: [akhmerov-open-solid-state-notes]
+  - id: bragg-diffraction
+    title: Seeing crystals with X-rays
+    summary: X-rays reflected from the layers of a crystal add up only at certain angles. These give the spacing of the layers.
+    level: core
+    needs: [crystal-lattice, wave-interference, electromagnetic-spectrum, mathematics/sine-and-cosine]
+    related: [biophysics/x-ray-crystallography]
+    aliases: [x-ray-diffraction, braggs-law]
+    sources: [akhmerov-open-solid-state-notes]
+  - id: energy-bands
+    title: Energy bands
+    summary: "In a solid the energy levels of many atoms spread into bands. A full band carries no current, a partly filled one does."
+    level: core
+    needs: [crystal-lattice, conductors-and-insulators, quantum-mechanics/energy-levels, quantum-mechanics/exclusion-principle]
+    related: [chemistry/bands-from-orbitals]
+    aliases: [band-gap, band-theory]
+    sources: [akhmerov-open-solid-state-notes, tougaard-semiconductor-physics]
+  - id: semiconductor
+    title: Semiconductors
+    summary: In a semiconductor only a small gap separates full from empty bands. Heat or light can lift electrons across it.
+    level: core
+    needs: [energy-bands, temperature]
+    aliases: [electron-hole]
+    sources: [akhmerov-open-solid-state-notes, tougaard-semiconductor-physics, wilson-introduction-physical-electronics]
+  - id: doping
+    title: Doping
+    summary: "A few foreign atoms among a million make silicon conduct far better, by adding electrons or by leaving gaps for them."
+    level: core
+    needs: [semiconductor]
+    sources: [akhmerov-open-solid-state-notes, tougaard-semiconductor-physics, wilson-introduction-physical-electronics]
+  - id: p-n-junction
+    title: The p-n junction
+    summary: "Joining p-type and n-type silicon builds an electric barrier that passes current one way, until reverse breakdown at high voltage."
+    level: core
+    needs: [doping, electric-potential]
+    related: [biophysics/diffusion]
+    aliases: [diode]
+    sources: [tougaard-semiconductor-physics, wilson-introduction-physical-electronics]
+  - id: transistor
+    title: Transistors
+    summary: "A field-effect transistor lets a tiny gate voltage switch or amplify current, forming the building block of modern computer chips."
+    level: core
+    needs: [p-n-junction, electric-field]
+    aliases: [field-effect-transistor]
+    sources: [tougaard-semiconductor-physics, wilson-introduction-physical-electronics]
+  - id: solar-cells-and-leds
+    title: Solar cells and LEDs
+    summary: "In a solar cell, light lifts electrons across the gap and drives a current. An LED does the reverse."
+    level: core
+    needs: [p-n-junction, quantum-mechanics/photon]
+    aliases: [solar-cell, light-emitting-diode]
+    sources: [tougaard-semiconductor-physics]
+
+lessons:
+  - id: row-upon-row
+    title: Row upon row
+    short: Row upon row
+    goal: "Why salt grains are little cubes, and how X-rays measure the space between atoms."
+    teaches: [crystal-lattice, bragg-diffraction]
+  - id: bands-and-gaps
+    title: Bands and gaps
+    short: Bands and gaps
+    goal: "Why copper conducts, glass doesn't, and silicon can do both."
+    teaches: [energy-bands, semiconductor]
+  - id: a-pinch-of-something-else
+    title: A pinch of something else
+    short: A pinch of something else
+    goal: How a few foreign atoms make a one-way street for current.
+    teaches: [doping, p-n-junction]
+  - id: switches-lights-and-sunshine
+    title: "Switches, lights and sunshine"
+    short: Switches and solar cells
+    goal: "What happens in a chip, a lamp and a solar panel."
+    teaches: [transistor, solar-cells-and-leds]
+
+checkpoint:
+  id: crystals-and-chips-checkpoint
+  title: A skeleton of crystals
+  short: Checkpoint
+  goal: "Use lattices, waves and bands on crystals that an animal grew, and on those in your phone."

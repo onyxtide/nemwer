@@ -1,0 +1,76 @@
+format: unit/1
+id: messages-in-starlight
+title: Messages in starlight
+question: How can we know what a star is made of if nobody has ever touched one?
+summary: Light is almost all that reaches us from the stars. Split into its colours, it tells us their heat, their ingredients and how they move.
+
+animal:
+  model: fire-beetle
+  name: Fire beetle
+  story: >-
+    Fire-chaser beetles lay eggs in freshly burnt trees. They find fires using a pair of pits
+    below their middle legs, each holding around 70 to 90 dome-shaped infrared receptors that
+    detect heat from distant flames.
+  source: natgeo-fire-chaser-beetles
+  where: Opening paragraphs on pit organs and "70 dome-shaped sensors", plus later paragraph noting "70 to 90 receptors in each pit".
+  link: https://www.nationalgeographic.com/science/article/fire-chasing-beetles-sense-infrared-radiation-from-fires-hundreds-of-kilometres-away
+
+concepts:
+  - id: star-colours
+    title: The colours of stars
+    summary: The colour of a star tells the temperature of its surface. Reddish stars are the coolest, bluish ones the hottest.
+    level: foundations
+    needs: []
+    related: [quantum-mechanics/blackbody-radiation, physics/thermal-radiation]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: invisible-sky
+    title: The invisible sky
+    summary: Radio waves, infrared light and X-rays from space show cold gas, stars hidden in dust and hot plasma, which our eyes miss.
+    level: foundations
+    needs: [physics/electromagnetic-spectrum]
+    aliases: [multiwavelength-astronomy]
+    sources: [scoles-what-do-radio-waves, openstax-astronomy-older]
+  - id: starlight-spectra
+    title: The spectrum of a star
+    summary: Spread into a rainbow, starlight shows dark lines at certain wavelengths, a kind of bar code.
+    level: foundations
+    needs: [star-colours]
+    aliases: [absorption-lines]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: star-ingredients
+    title: What stars are made of
+    summary: Each kind of atom leaves its own lines in the spectrum. They show that stars are mostly hydrogen and helium.
+    level: foundations
+    needs: [starlight-spectra, quantum-mechanics/spectral-lines]
+    related: [chemistry/chemical-element]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: motion-from-light
+    title: Coming or going?
+    summary: When a star comes towards us, its lines shift to the blue. When it moves away, they shift to the red.
+    level: foundations
+    needs: [starlight-spectra, physics/doppler-effect]
+    aliases: [radial-velocity]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+
+lessons:
+  - id: why-stars-have-colours
+    title: Why stars have colours
+    short: Why stars have colours
+    goal: Learn to read a star's temperature from its colour, and meet the light that your eyes miss.
+    teaches: [star-colours, invisible-sky]
+  - id: the-bar-code-of-a-star
+    title: The bar code of a star
+    short: The bar code of a star
+    goal: Find out what a star is made of from the gaps in its rainbow.
+    teaches: [starlight-spectra, star-ingredients]
+  - id: red-shift-blue-shift
+    title: Red shift, blue shift
+    short: Red shift, blue shift
+    goal: Tell how fast a star moves towards you or away, although it seems to stand still.
+    teaches: [motion-from-light]
+
+checkpoint:
+  id: messages-in-starlight-checkpoint
+  title: An unknown star
+  short: Checkpoint
+  goal: Tell the heat, the ingredients and the motion of a star from its light.

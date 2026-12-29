@@ -1,0 +1,89 @@
+format: unit/1
+id: how-a-flower-is-made
+title: How a flower is made
+question: How does a stem tip decide to become a flower?
+summary: From the signal in the leaves to the genes that turn rings into petals, shapes and colours.
+
+animal:
+  model: hummingbird
+  name: Hummingbird
+  story: >-
+    Hummingbirds such as the ruby-throated hummingbird pollinate bright red tubular cardinal flowers. As a bird dips its long tongue for nectar, pollen brushes onto its head and travels to the next flower.
+  source: nps-upde-wildflowers
+  where: Cardinal Flower entry
+  link: https://www.nps.gov/upde/learn/nature/wildflowers.htm
+
+concepts:
+  - id: florigen
+    title: Florigen
+    summary: When the days are right, leaves make a small protein that travels through the phloem to the shoot tip and starts the making of flowers.
+    level: advanced
+    needs: [photoperiodism, messages-in-the-phloem]
+    aliases: [flowering-locus-t]
+    sources: [gendron-photoperiodism]
+
+  - id: vernalisation
+    title: Winter before flowers
+    summary: Many plants of cool regions flower only after weeks of cold. In thale cress the cold silences a gene that had held flowering back.
+    level: advanced
+    needs: [florigen]
+    sources: [hemenway-plant-epigenetics]
+
+  - id: floral-identity
+    title: Shoot or flower?
+    summary: A few master genes turn a young bud from a shoot into a flower. When they fail, leafy shoots grow in place of flowers.
+    level: advanced
+    needs: [florigen, shoot-tip]
+    aliases: [floral-meristem]
+    sources: [kimball-biology]
+
+  - id: abc-model
+    title: The ABC model
+    summary: Three groups of genes, alone or in pairs, decide whether a ring becomes sepals, petals, stamens or carpels. Lose one, and organs turn into others.
+    level: advanced
+    needs: [floral-identity, parts-of-a-flower]
+    related: [genetics/hox-genes]
+    aliases: [floral-homeotic-genes]
+    sources: [kimball-biology]
+
+  - id: floral-symmetry
+    title: Round or two-sided
+    summary: Bilateral flowers like snapdragons express genes only on one side; without them, flowers develop radially round instead.
+    level: advanced
+    needs: [abc-model]
+    aliases: [zygomorphy, cycloidea]
+    sources: []
+
+  - id: flower-colour
+    title: Where flower colours come from
+    summary: Anthocyanins give red, purple and blue, carotenoids mostly yellow and orange. Changes in a few genes can shift the colour, and with it the visitors.
+    level: advanced
+    needs: [flowers-that-fit, plastids]
+    related: [biophysics/structural-colour]
+    aliases: [anthocyanins, pollinator-shift]
+    sources: [kimball-biology]
+
+lessons:
+  - id: time-to-flower
+    title: Time to flower
+    short: Time to flower
+    goal: Follow a message from a leaf to the tip, and see why some plants wait for winter.
+    teaches: [florigen, vernalisation]
+
+  - id: building-a-flower
+    title: Building a flower
+    short: Building a flower
+    goal: Build a flower from three groups of genes, then take one away.
+    teaches: [floral-identity, abc-model]
+
+  - id: shapes-and-colours
+    title: Shapes and colours
+    short: Shapes and colours
+    goal: "Turn a snapdragon round, change a flower's colour, and see who still visits."
+    teaches: [floral-symmetry, flower-colour]
+
+checkpoint:
+  id: how-a-flower-is-made-checkpoint
+  title: Strange flowers
+  short: Checkpoint
+  goal: Work out which genes fail in double, green and round flowers.

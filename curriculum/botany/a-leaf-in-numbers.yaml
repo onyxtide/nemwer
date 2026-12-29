@@ -1,0 +1,89 @@
+format: unit/1
+id: a-leaf-in-numbers
+title: A leaf in numbers
+question: How long does a leaf need to earn back what it cost?
+summary: "Conductance, budgets and models: how to calculate what a leaf gains and a plant grows."
+
+animal:
+  model: cicada
+  name: Cicada
+  story: >-
+    Unlike most insects, desert cicadas cool themselves by evaporative cooling—sucking extra plant sap and extruding water through pores to drop body temperature by about 5 °C.
+  source: wikipedia-cicada
+  where: Section on thermoregulation (evaporative cooling in desert cicadas)
+  link: https://en.wikipedia.org/wiki/Cicada
+
+concepts:
+  - id: leaf-conductance
+    title: How easily gas gets through
+    summary: Gas flow equals concentration difference times conductance; boundary air, parallel stomatal and cuticular paths, and leaf interior set resistance.
+    level: advanced
+    needs: [stomata, biophysics/diffusion]
+    aliases: [stomatal-conductance, boundary-layer]
+    sources: [whitewoods-leaf-air-spaces]
+
+  - id: leaf-energy-balance
+    title: The heat budget of a leaf
+    summary: Sunlight adds heat; radiation and evaporation remove it, while moving air cools or warms leaves until inputs match outputs.
+    level: advanced
+    needs: [leaf-temperature, leaf-conductance]
+    sources: [briggs-inanimate-life]
+
+  - id: photosynthesis-model
+    title: A model of photosynthesis
+    summary: "In C3 leaves, three limits compete: rubisco, light-energy supply and sugar use; the lowest sets the pace."
+    level: advanced
+    needs: [limiting-factors, rubiscos-mistake]
+    related: [biochemistry/calvin-cycle, biochemistry/photorespiration]
+    aliases: [farquhar-model, a-ci-curve]
+    sources: [johnson-photosynthesis]
+
+  - id: stomatal-models
+    title: Predicting the pores
+    summary: Short equations link the opening of the pores to photosynthesis, humidity and carbon dioxide. Climate models use them for whole continents.
+    level: advanced
+    needs: [leaf-conductance, photosynthesis-model]
+    aliases: [ball-berry-model]
+    sources: []
+
+  - id: growth-analysis
+    title: Growth as interest
+    summary: Before self-shading, young plants grow roughly proportionally to current mass—leaf area per weight times net gain per leaf area.
+    level: advanced
+    needs: [wood-from-air, leaf-economics]
+    aliases: [relative-growth-rate]
+    sources: []
+
+  - id: plant-scaling
+    title: Small plants, big plants
+    summary: Mass, leaf area and water use often scale with trunk diameter via power laws, letting one measure estimate others.
+    level: advanced
+    needs: [measuring-a-forest]
+    related: [biology/allometric-growth]
+    aliases: [plant-allometry]
+    sources: [deyoung-forest-measurements]
+
+lessons:
+  - id: gas-through-a-leaf
+    title: Gas through a leaf
+    short: Gas through a leaf
+    goal: Calculate how fast gas slips through a pore, and how warm a leaf gets.
+    teaches: [leaf-conductance, leaf-energy-balance]
+
+  - id: photosynthesis-in-equations
+    title: Photosynthesis in equations
+    short: Photosynthesis in equations
+    goal: Find the limit that rules a leaf at any moment, and predict its pores.
+    teaches: [photosynthesis-model, stomatal-models]
+
+  - id: growth-as-interest
+    title: Growth as interest
+    short: Growth as interest
+    goal: Work out how fast a plant grows, and what one trunk tells about the whole tree.
+    teaches: [growth-analysis, plant-scaling]
+
+checkpoint:
+  id: a-leaf-in-numbers-checkpoint
+  title: The payback time of a leaf
+  short: Checkpoint
+  goal: Calculate costs and gains for a leaf in the sun and one in the shade.

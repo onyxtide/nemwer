@@ -1,0 +1,81 @@
+format: unit/1
+id: when-genes-disagree
+title: When genes disagree
+question: Why do genes of the same animal have different family trees?
+summary: Each gene has a history of its own. Where their trees differ, chance or a mixing of species may be the reason, and the two can be told apart.
+
+animal:
+  model: hoatzin
+  name: Hoatzin
+  story: >-
+    In 2024 researchers analysed the genomes of 363 bird species to build a bird family tree. Even
+    with all that data, one branch stayed open: they could not confidently determine the hoatzin's
+    relationships.
+  source: australian-museum-bird-tree
+  where: One mystery remains
+  link: https://australian.museum/blog/amri-news/landmark-study-reveals-new-tree-of-life-for-all-birds-living-today/
+
+concepts:
+  - id: gene-tree-discordance
+    title: Genes that disagree
+    summary: Trees built from different genes of the same animals often differ, even when every one of them is right.
+    level: advanced
+    needs: [maximum-likelihood-tree]
+    related: [biology/incomplete-lineage-sorting]
+    sources: [hibbins-introgression-phylogenomics]
+  - id: quartet-voting
+    title: Let the genes vote
+    summary: For any four species there are three possible trees. Count how many genes back each one, and the votes add up to a species tree.
+    level: expert
+    needs: [gene-tree-discordance]
+    sources: [hibbins-introgression-phylogenomics]
+  - id: multispecies-coalescent
+    title: When ancestors overlap
+    summary: If species split in quick succession, old gene versions survive both splits and sort themselves by chance. A model predicts how often.
+    level: expert
+    needs: [gene-tree-discordance, genetics/coalescent]
+    related: [biology/incomplete-lineage-sorting]
+    sources: [hibbins-introgression-phylogenomics]
+  - id: introgression-test
+    title: Mixed, or only unlucky?
+    summary: Chance gives the two wrong trees equal numbers. If one of them is clearly more common, genes have probably crossed between species.
+    level: expert
+    needs: [multispecies-coalescent]
+    related: [genetics/gene-flow, biology/hybrid-zone]
+    aliases: [abba-baba, d-statistic]
+    sources: [hibbins-introgression-phylogenomics]
+  - id: local-ancestry
+    title: Pieces from elsewhere
+    summary: In a mixed genome, each stretch comes from one of the parent groups. The lengths of the stretches show how long ago they met.
+    level: expert
+    needs: [introgression-test, population-structure]
+    related: [genetics/crossing-over]
+    sources: [tan-genomic-analysis-admixed-populations, hibbins-introgression-phylogenomics]
+
+lessons:
+  - id: genes-that-disagree
+    title: Genes that disagree
+    short: Genes that disagree
+    goal: See why honest genes can tell different stories about the same animals.
+    teaches: [gene-tree-discordance]
+  - id: let-the-genes-vote
+    title: Let the genes vote
+    short: Let the genes vote
+    goal: Turn thousands of conflicting trees into one, and know what the vote hides.
+    teaches: [quartet-voting, multispecies-coalescent]
+  - id: mixed-or-unlucky
+    title: Mixed, or only unlucky?
+    short: Mixed, or only unlucky?
+    goal: Tell a mixing of species from chance by counting two patterns.
+    teaches: [introgression-test]
+  - id: pieces-from-elsewhere
+    title: Pieces from elsewhere
+    short: Pieces from elsewhere
+    goal: Paint a genome by where its pieces came from, and date the mixing.
+    teaches: [local-ancestry]
+
+checkpoint:
+  id: when-genes-disagree-checkpoint
+  title: The hoatzin's place
+  short: Checkpoint
+  goal: Weigh conflicting trees, and say which explanation the counts support.

@@ -1,0 +1,83 @@
+format: unit/1
+id: sharing-one-table
+title: Sharing one table
+question: Why doesn't the best competitor push out everybody else?
+summary: Lines on a graph that foretell who wins, and the ways in which rivals still manage to live side by side.
+
+animal:
+  model: small-ground-finch
+  name: Small ground finch
+  story: >-
+    The small ground finch shares the Galápagos Islands with other kinds of Darwin's finches. Their beaks differ in size
+    and shape, so each kind can eat different food, and they compete less.
+  source: frigerio-parasites-damage-birds-beaks
+  where: Paragraph before Figure 1, Figure 1, and the text on Figure 3, which names the birds that were caught
+  link: https://kids.frontiersin.org/articles/10.3389/frym.2024.1272047
+
+concepts:
+  - id: competition-model
+    title: Lines that foretell the winner
+    summary: Two equations describe two rivals. Draw where each stops growing. How the lines lie shows who wins, whether both stay, or whether the start decides.
+    level: advanced
+    needs: [competition, carrying-capacity, predator-prey-model]
+    related: [mathematics/phase-plane, mathematics/stability]
+    aliases: [lotka-volterra-competition, isocline]
+    sources: [gettysburg-ecology-for-all, best-introducing-mathematical-biology]
+
+  - id: resource-competition
+    title: Who can live on the least?
+    summary: When the same thing limits two species, the one that gets by on least usually wins. With two things in short supply, both may stay.
+    level: advanced
+    needs: [competition-model, limiting-nutrient]
+    aliases: [r-star-rule]
+    sources: [gettysburg-ecology-for-all]
+
+  - id: coexistence-theory
+    title: Two ways to stay together
+    summary: Rivals can stay together if each holds back its own kind most. The more equal they are, the less of this they need.
+    level: advanced
+    needs: [competition-model, niche-partitioning]
+    related: [botany/plant-coexistence]
+    aliases: [stabilising-mechanisms, equalising-mechanisms]
+    sources: [gettysburg-ecology-for-all, mcpeek-evolutionary-ecology-species]
+
+  - id: storage-effect
+    title: Living off good years
+    summary: Each species has years that suit it best. If seeds or old adults carry the gains through bad years, both can stay.
+    level: advanced
+    needs: [coexistence-theory, environmental-stochasticity]
+    related: [biology/dormancy]
+    sources: [gettysburg-ecology-for-all, kortessis-increasing-environmental-fluctuations-can]
+
+  - id: paradox-of-the-plankton
+    title: The riddle of the plankton
+    summary: Tiny algae share light and a few nutrients. Simple models let only a few last, yet real water holds many. Change and grazers may help.
+    level: advanced
+    needs: [resource-competition]
+    related: [neutral-biodiversity-theory]
+    sources: [gettysburg-ecology-for-all, behrenfeld-neutral-theory-plankton-biodiversity]
+
+lessons:
+  - id: lines-that-foretell-the-winner
+    title: Lines that foretell the winner
+    short: Who will win?
+    goal: Draw two lines, drop two rivals anywhere on the graph, and predict where they end up.
+    teaches: [competition-model]
+
+  - id: the-hungriest-loses
+    title: The hungriest loses
+    short: The hungriest loses
+    goal: Find the winner from what each species needs, and meet a puzzle that breaks the rule.
+    teaches: [resource-competition, paradox-of-the-plankton]
+
+  - id: how-rivals-stay-together
+    title: How rivals stay together
+    short: How rivals stay together
+    goal: Tune two rivals until both stay, first with even strength and then with good and bad years.
+    teaches: [coexistence-theory, storage-effect]
+
+checkpoint:
+  id: sharing-one-table-checkpoint
+  title: Can they share?
+  short: Checkpoint
+  goal: Decide for four pairs of rivals whether both can stay, and name the reason.

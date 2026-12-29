@@ -1,0 +1,109 @@
+format: unit/1
+id: trees-from-sequences
+title: Trees from sequences
+question: Can letters tell you who is related to whom?
+summary: From a table of differences to the most likely family tree, and to an honest answer about which branches you can trust.
+
+animal:
+  model: aardvark
+  name: Aardvark
+  story: >-
+    Aardvarks, elephants, golden moles, sea cows, hyraxes and elephant shrews look unlike one
+    another. Yet DNA sequence analyses proposed in 1998 placed them together in Afrotheria, a group
+    of African origin.
+  source: wikipedia-afrotheria
+  where: Lead; Evolutionary relationships
+  link: https://en.wikipedia.org/wiki/Afrotheria
+
+concepts:
+  - id: evolutionary-distance
+    title: How far apart?
+    summary: The same place can change twice, which hides the first change. A correction turns the differences you see into the changes that happened.
+    level: core
+    needs: [hamming-distance, sequence-alignment]
+    related: [mathematics/logarithms, genetics/mutation]
+    aliases: [jukes-cantor]
+    sources: [hendrix-applied-bioinformatics]
+  - id: distance-tree
+    title: A tree from a table
+    summary: Join the two closest sequences, treat them as one, and repeat. A refined version allows for branches that change at different speeds.
+    level: core
+    needs: [evolutionary-distance]
+    related: [biology/clade]
+    aliases: [neighbour-joining]
+    sources: [hendrix-applied-bioinformatics]
+  - id: tree-search
+    title: Too many trees
+    summary: Ten species allow 2,027,025 unrooted trees. Programs start with a good tree and keep trying small changes to it.
+    level: core
+    needs: [distance-tree]
+    related: [biology/parsimony, computer-science/computational-complexity]
+    sources: []
+  - id: rooting-a-tree
+    title: Where does the tree begin?
+    summary: Most methods say how species are joined, not where the tree begins. A relative from outside the group shows the place of the root.
+    level: core
+    needs: [distance-tree]
+    aliases: [outgroup]
+    sources: [harmon-phylogenetic-comparative-methods]
+  - id: substitution-model
+    title: Rules for change
+    summary: How often each letter turns into each other one, and whether some places change faster, written down as a model of chance.
+    level: advanced
+    needs: [evolutionary-distance]
+    related: [mathematics/markov-chains]
+    sources: [hendrix-applied-bioinformatics, harmon-phylogenetic-comparative-methods]
+  - id: maximum-likelihood-tree
+    title: The most likely tree
+    summary: For each tree, work out how likely it would produce the sequences we see. The tree with the highest value wins.
+    level: advanced
+    needs: [substitution-model, tree-search, mathematics/maximum-likelihood]
+    sources: [hendrix-applied-bioinformatics, harmon-phylogenetic-comparative-methods]
+  - id: tree-support
+    title: How sure is a branch?
+    summary: Draw columns of the alignment again and again, and build a tree each time. A branch that keeps coming back is better supported.
+    level: advanced
+    needs: [maximum-likelihood-tree]
+    related: [mathematics/bootstrap, biology/long-branch-attraction]
+    aliases: [bootstrap-support]
+    sources: []
+  - id: ancestral-sequence
+    title: Letters of an ancestor
+    summary: A tree and a model of change let us work out the most likely letters of an ancestor that nobody has ever seen.
+    level: advanced
+    needs: [maximum-likelihood-tree]
+    related: [biology/ancestral-state-reconstruction]
+    sources: [harmon-phylogenetic-comparative-methods]
+
+lessons:
+  - id: how-far-apart
+    title: How far apart are they?
+    short: How far apart are they?
+    goal: Build a family tree from nothing but a table of differences.
+    teaches: [evolutionary-distance, distance-tree]
+  - id: too-many-trees
+    title: Too many trees
+    short: Too many trees
+    goal: Search among more trees than anybody could draw, and find where the best one begins.
+    teaches: [tree-search, rooting-a-tree]
+  - id: the-most-likely-tree
+    title: The most likely tree
+    short: The most likely tree
+    goal: Compare trees by how well each one explains the letters we see.
+    teaches: [substitution-model, maximum-likelihood-tree]
+  - id: how-sure-is-a-branch
+    title: How sure is a branch
+    short: How sure is a branch?
+    goal: Give every branch a fair measure of doubt.
+    teaches: [tree-support]
+  - id: letters-of-an-ancestor
+    title: Letters of an ancestor
+    short: Letters of an ancestor
+    goal: Work out a sequence that vanished millions of years ago.
+    teaches: [ancestral-sequence]
+
+checkpoint:
+  id: trees-from-sequences-checkpoint
+  title: Cousins from Africa
+  short: Checkpoint
+  goal: Build, root and question a tree of mammals from their sequences.

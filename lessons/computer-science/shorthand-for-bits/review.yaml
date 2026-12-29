@@ -1,0 +1,205 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: shorthand-for-bits
+answers:
+- seal: b43b823e93b1
+  by: ai
+  'on': '2026-12-27'
+  step: read-this-aloud
+  answer: 1
+  right: true
+- seal: 566058be4a94
+  by: ai
+  'on': '2026-12-27'
+  note: Clear.
+  step: cut-into-fours
+  answer:
+  - '16'
+  - '10'
+  - '6'
+  right: true
+- seal: 889f28d2f20f
+  by: ai
+  'on': '2026-12-27'
+  step: digits-that-are-letters
+  answer:
+  - - '1000'
+    - '0111'
+    - '1001'
+  - - '1110'
+    - '1100'
+    - '1010'
+  right: true
+- seal: 766f33cd8367
+  by: ai
+  'on': '2026-12-27'
+  note: Small stumble. The text asks which two signs the byte is, but the controls set what each sign is worth,
+    so I set 10 and never had to say A.
+  step: two-signs-one-byte
+  answer:
+    left: 10.0
+    right: 6.0
+  right: true
+- seal: 2f4b28a2b244
+  by: ai
+  'on': '2026-12-27'
+  step: back-to-bits
+  answer:
+  - 0
+  right: true
+- seal: 2c0fc111c101
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. 2 sixteens and 15 ones make 47.
+  step: what-is-it-worth
+  answer: 47.0
+  right: true
+- seal: 35c899c63ce5
+  by: ai
+  'on': '2026-12-27'
+  note: Clear.
+  step: which-is-more
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  right: true
+- seal: 8216a1ed1c98
+  by: ai
+  'on': '2026-12-27'
+  note: Mostly clear. Line 4 speaks of the number that the report stands for, but until then the report was a row
+    of bits and not a number, so I had to think for a moment.
+  step: does-it-shrink
+  answer:
+  - down
+  - same
+  - up
+  - same
+  right: true
+- seal: 396da91b8457
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. The cuts have to start on the right, so it is 0101 and 1010, or 0x5A. Lines C to E follow correctly
+    from the wrong cut.
+  step: when-it-does-not-fit
+  answer: 1
+  right: true
+sources:
+- seal: a9e0f8e05a11
+  by: ai
+  'on': '2026-12-27'
+  note: LibreTexts page 1.2, section 1.2.4, first paragraph. The exact words are there, and they are about binary
+    numbers.
+  evidence: hard-to-read
+  verdict: supported
+- seal: 5fbeeca52fe8
+  by: ai
+  'on': '2026-12-27'
+  note: LibreTexts page 1.2, section 1.2.4, first two paragraphs. The number 1,632,134 and the groups of 4 bits
+    are there. The second paragraph also says that each group of 4 bits becomes one hexadecimal digit.
+  evidence: commas
+  verdict: supported
+- seal: af8ccc23aafa
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.2, paragraphs two to five and table 2.11. The exact words are there. E is 14 and 1110,
+    and 24 bits / 4 = 6 signs. Two small things are not in this place, and I took them as common knowledge. That
+    a byte has eight bits stands in section 1.1.3, and the short word "hex" is explained in Kann, 1.2.4.
+  evidence: sixteen-signs
+  verdict: supported
+- seal: 390eb0a0d081
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.2, fourth paragraph. That a byte takes two signs follows from the next paragraph, where
+    one sign stands for exactly four bits.
+  evidence: prefix
+  verdict: supported
+- seal: 5f174faa364d
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.2, the paragraph after table 2.11. The exact words are there. 0xAB12 is 1010 1011 0001
+    0010.
+  evidence: back
+  verdict: supported
+- seal: c001ccadb854
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.2, first paragraph, tables 2.11 and 2.12. 203 / 16 is 12, remainder 11, and the source
+    gives 0xCB. 12 x 16 + 11 = 203. That 0x10 is 16 and follows 0xF is worked out from base 16.
+  evidence: number-203
+  verdict: supported
+- seal: 468a4aaa7e82
+  by: ai
+  'on': '2026-12-27'
+  note: Chapter 2, section 1.2, first paragraph. The exact words are there, and also "Computers only ever deal in
+    binary". That people made hexadecimal up is said in the second paragraph.
+  evidence: for-humans
+  verdict: supported
+- seal: b483ed720bed
+  by: ai
+  'on': '2026-12-27'
+  note: LibreTexts page 1.2, section 1.2.4, the two paragraphs on zeros to the left. They are not the last ones
+    of the section. The source has a misprint, 1 10011 0001, but also writes 110110001, which fits our 1 1011 0001.
+    0011 0101 is 0x35. That the cuts start on the right follows from the example.
+  evidence: pad
+  verdict: supported
+reading:
+- seal: 4f4e20a75f22
+  by: ai
+  'on': '2026-12-27'
+  note: Only the second line differs, in the last place but one. The second hint nearly points at it, but the learner
+    still has to compare.
+  part: read-this-aloud
+  verdict: ok
+- seal: b3e4d1d176f9
+  by: ai
+  'on': '2026-12-27'
+  note: The picture and its description agree, and all wrong tiles get a reply that fits them.
+  part: cut-into-fours
+  verdict: ok
+- seal: 3b3bedad77b7
+  by: ai
+  'on': '2026-12-27'
+  part: digits-that-are-letters
+  verdict: ok
+- seal: 8b96f9757552
+  by: ai
+  'on': '2026-12-27'
+  part: two-signs-one-byte
+  verdict: ok
+- seal: 98aaf4d74e9f
+  by: ai
+  'on': '2026-12-27'
+  part: back-to-bits
+  verdict: ok
+- seal: 290678ea94ad
+  by: ai
+  'on': '2026-12-27'
+  part: what-is-it-worth
+  verdict: ok
+- seal: 3d281378f422
+  by: ai
+  'on': '2026-12-27'
+  note: 'First hint: "count the signs" could add that the 0x doesn''t count.'
+  part: which-is-more
+  verdict: ok
+- seal: 400a2030dda4
+  by: ai
+  'on': '2026-12-27'
+  note: '"It never sees your shorthand" is true for the sheet of paper here. A specialist will think of programs,
+    where people do type 0x9C6 and the computer turns it into bits.'
+  part: does-it-shrink
+  verdict: ok
+- seal: 29ea6dfe6482
+  by: ai
+  'on': '2026-12-27'
+  note: The last line is wrong too, but only as a result of the bad cut, and its reply says so.
+  part: when-it-does-not-fit
+  verdict: ok
+- seal: a7d0c8b85b20
+  by: ai
+  'on': '2026-12-27'
+  part: lesson
+  verdict: ok

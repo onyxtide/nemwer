@@ -1,0 +1,104 @@
+format: unit/1
+id: real-differences
+title: Real differences
+question: Which differences in a genome are real, and which are the machine's mistakes?
+summary: Everybody's genome differs from the reference. Finding where means weighing evidence, from single letters to whole missing pieces, and then asking what each change does.
+
+animal:
+  model: tasmanian-devil
+  name: Tasmanian devil
+  story: >-
+    A facial cancer spreads between Tasmanian devils through bites that transfer living cancer
+    cells. It began in one female devil. Sequencing found more than 17,000 mutations in the cancer
+    genome.
+  source: sciencedaily-tasmanian-devil-cancer-2012
+  where: Full article, paragraphs 4–9
+  link: https://www.sciencedaily.com/releases/2012/02/120216133426.htm
+
+concepts:
+  - id: variant-calling
+    title: Real or a misprint?
+    summary: At each place, compare the letters of all the reads with the reference, and decide whether the genome really differs there.
+    level: core
+    needs: [read-mapping, sequencing-coverage]
+    related: [genetics/mutation]
+    sources: [koboldt-variant-calling-best-practices, data-carpentry-genomics, galaxy-training-network]
+  - id: genotype-likelihood
+    title: Weighing the evidence
+    summary: How well do the reads fit with two old letters, one of each, or two new ones? Uncertain letters count for less.
+    level: advanced
+    needs: [variant-calling, base-quality, mapping-quality]
+    related: [mathematics/bayes-theorem, mathematics/binomial-distribution]
+    sources: []
+  - id: vcf-format
+    title: A list of differences
+    summary: "One line for each place that differs: where it is, what the reference says, what the reads say, and how sure the caller is."
+    level: core
+    needs: [variant-calling, genome-coordinates]
+    sources: [data-carpentry-genomics, galaxy-training-network]
+  - id: variant-filtering
+    title: Throwing out the doubtful
+    summary: Real differences and mistakes leave different traces. Filters drop calls with too few reads, or with support from only one direction.
+    level: core
+    needs: [vcf-format]
+    sources: [koboldt-variant-calling-best-practices, data-carpentry-genomics]
+  - id: structural-variant-calling
+    title: Pieces gone or turned round
+    summary: Large changes show up as reads that stop halfway, pairs that lie too far apart, or a coverage that suddenly halves.
+    level: advanced
+    needs: [variant-calling, long-reads]
+    related: [genetics/structural-variant]
+    sources: [mahmoud-structural-variant-calling]
+  - id: somatic-variant
+    title: Changes picked up in life
+    summary: Some changes are inherited, others appear in single cells during life. Comparing a tumour with healthy tissue from the same body tells them apart.
+    level: advanced
+    needs: [variant-filtering]
+    related: [genetics/oncogene, cell-biology/cancer-cell]
+    sources: [koboldt-variant-calling-best-practices, kim-mutational-signatures]
+  - id: mutational-signature
+    title: A diary of damage
+    summary: Sunlight, tobacco smoke and faulty repair each leave characteristic patterns of changes, so mutation counts may point to what caused them.
+    level: advanced
+    needs: [somatic-variant]
+    related: [genetics/mutation, genetics/dna-repair]
+    sources: [kim-mutational-signatures]
+  - id: variant-effect-prediction
+    title: Does this change matter?
+    summary: Programs guess the effect of a change from where it lies, what it does to the protein, and how well the place is conserved.
+    level: advanced
+    needs: [vcf-format, sequence-conservation, genetics/genetic-code]
+    sources: [monti-toward-identification-functional-sequences]
+
+lessons:
+  - id: real-or-a-misprint
+    title: Real or a misprint
+    short: Real or a misprint?
+    goal: Decide from a stack of reads whether a genome really differs.
+    teaches: [variant-calling, genotype-likelihood]
+  - id: a-list-of-differences
+    title: A list of differences
+    short: A list of differences
+    goal: Read the list that every variant caller writes, and clean it without losing the truth.
+    teaches: [vcf-format, variant-filtering]
+  - id: pieces-gone-or-turned-round
+    title: Pieces gone or turned round
+    short: Pieces gone or turned
+    goal: Find changes that are larger than any read.
+    teaches: [structural-variant-calling]
+  - id: a-tumours-diary
+    title: A tumour's diary
+    short: A tumour's diary
+    goal: Read in a list of changes what a cancer has been through.
+    teaches: [somatic-variant, mutational-signature]
+  - id: does-this-change-matter
+    title: Does this change matter
+    short: Does this change matter?
+    goal: Sort thousands of differences by how likely they are to do anything at all.
+    teaches: [variant-effect-prediction]
+
+checkpoint:
+  id: real-differences-checkpoint
+  title: The devil's cancer
+  short: Checkpoint
+  goal: Follow differences from raw reads to a short list worth a closer look.

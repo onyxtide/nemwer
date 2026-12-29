@@ -1,0 +1,98 @@
+format: unit/1
+id: how-a-web-page-appears
+title: How a web page appears
+question: What does a browser do in the second after you press Enter?
+summary: How a browser asks for a page, what it is made of, and how it turns text into something to click.
+
+animal:
+  model: orange-oakleaf
+  name: Orange oakleaf butterfly
+  story: >-
+    One wing, two looks. From below, the closed wing of this butterfly looks like a dry leaf. From
+    above, it shows bright colours. A web page also has one structure that can wear different
+    styles.
+  source: prakash-two-sides-wing-gene
+  where: Introduction, and Figure 1
+
+concepts:
+  - id: http-requests
+    title: Asking for a page
+    summary: The browser asks for an address, and the server answers with a code and the content. 200 means all is well, 404 means not found.
+    level: core
+    needs: [client-and-server, protocol-layers, domain-name-lookup]
+    aliases: [http, status-codes]
+    sources: [mozilla-mdn-web-docs, bonaventure-computer-networking]
+  - id: html-structure
+    title: The structure of a page
+    summary: "HTML marks what each piece of text is: a heading, a paragraph, a link. Elements lie inside each other and form a tree."
+    level: core
+    needs: [text-encoding, binary-trees]
+    related: [syntax-tree]
+    aliases: [html, dom]
+    sources: [mozilla-mdn-web-docs]
+  - id: css-styling
+    title: The look of a page
+    summary: Rules say which elements they apply to and how these should look. The same page can be styled for a phone and a wide screen.
+    level: core
+    needs: [html-structure]
+    aliases: [css]
+    sources: [mozilla-mdn-web-docs]
+  - id: javascript-in-the-page
+    title: A page that reacts
+    summary: A script waits for something to happen, such as a click, and then changes the tree of the page.
+    level: core
+    needs: [html-structure, functions-in-code]
+    related: [asynchronous-code]
+    aliases: [javascript, events]
+    sources: [mozilla-mdn-web-docs]
+  - id: page-rendering
+    title: From text to pixels
+    summary: The browser joins structure and styles, works out where everything goes, and then paints it.
+    level: core
+    needs: [css-styling, digital-images]
+    related: [rasterisation]
+    aliases: [render-tree]
+    sources: [mozilla-mdn-web-docs]
+  - id: cookies-and-sessions
+    title: How a page remembers you
+    summary: Each request stands alone. A cookie is a short note that the browser sends back every time, so that the server knows it is you.
+    level: core
+    needs: [http-requests, dictionaries]
+    related: [access-control]
+    aliases: [cookies]
+    sources: [mozilla-mdn-web-docs, cybok]
+  - id: web-apis
+    title: Programs that ask programs
+    summary: A program can ask a server for plain data instead of a page. It often comes as JSON, names with values that any language reads.
+    level: core
+    needs: [http-requests, dictionaries]
+    aliases: [json]
+    sources: [mozilla-mdn-web-docs]
+
+lessons:
+  - id: ask-and-you-shall-receive
+    title: Ask and receive
+    short: Ask and receive
+    goal: Read a request and its answer, line by line.
+    teaches: [http-requests]
+  - id: bones-and-clothes
+    title: Bones and clothes
+    short: Bones and clothes
+    goal: Build a small page, and dress it in two ways.
+    teaches: [html-structure, css-styling]
+  - id: click-and-change
+    title: Click and change
+    short: Click and change
+    goal: Follow a click from the script to the pixels.
+    teaches: [javascript-in-the-page, page-rendering]
+  - id: do-you-know-me
+    title: Do you know me?
+    short: Do you know me?
+    goal: See how a server recognises you, and how programs talk to it.
+    teaches: [cookies-and-sessions, web-apis]
+
+checkpoint:
+  id: how-a-web-page-appears-checkpoint
+  title: One second of the web
+  short: Checkpoint
+  goal: Put everything that happens in the right order.

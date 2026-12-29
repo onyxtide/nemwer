@@ -1,0 +1,86 @@
+format: unit/1
+id: proteins-that-fold
+title: Proteins that fold
+question: How does a protein find its shape again?
+summary: A protein starts as a loose chain and folds by itself into a working machine. Physics says which way it goes, and how fast.
+
+animal:
+  model: llama
+  name: Llama
+  story: Llamas and other camelids yield tiny single-domain antibody fragments (VHH). They resist heat better than ordinary antibodies; two of six camelid fragments tested in 1999 still bound antigen after 90 degrees Celsius.
+  source: wikipedia-single-domain-antibody
+  where: Lead and Properties sections
+  link: https://en.wikipedia.org/wiki/Single-domain_antibody
+
+concepts:
+  - id: levinthal-paradox
+    title: An impossible search
+    summary: "Trying every shape randomly would take longer than the universe's age; real proteins fold quickly along biased energy pathways."
+    level: core
+    needs: [weak-bonds]
+    related: [random-walk]
+    sources: [stollar-protein-structure]
+  - id: protein-stability
+    title: Only just stable
+    summary: Most globular proteins are only marginally stable, lying just a few kT to tens of kT below the unfolded chain.
+    level: core
+    needs: [two-state-molecule, weak-bonds, hydrophobic-effect]
+    related: [dna-melting]
+    sources: [stollar-protein-structure]
+  - id: folding-funnel
+    title: The folding funnel
+    summary: On average, free energy falls towards the native fold down a rugged funnel with local traps, guiding folding faster than random search.
+    level: core
+    needs: [levinthal-paradox, protein-stability]
+    related: [physics/potential-energy-curve, bioinformatics/structure-prediction]
+    aliases: [energy-landscape]
+    sources: []
+  - id: folding-barrier
+    title: The wait before the fold
+    summary: Many small proteins fold in one go. They wait until chance brings a few key contacts together, and then the rest follows quickly.
+    level: advanced
+    needs: [folding-funnel, chemistry/activation-energy]
+    related: [chemistry/transition-state-theory]
+    aliases: [folding-nucleus]
+    sources: []
+  - id: disordered-proteins
+    title: Proteins without a shape
+    summary: Some proteins, or long stretches, never settle into one fixed fold, sampling many shapes that let them bind diverse partners.
+    level: advanced
+    needs: [protein-stability]
+    related: [random-coil]
+    aliases: [intrinsically-disordered-proteins]
+    sources: []
+
+lessons:
+  - id: an-impossible-search
+    title: An impossible search
+    short: An impossible search
+    goal: "Work out why a protein can't try every shape."
+    teaches: [levinthal-paradox]
+  - id: only-just-stable
+    title: Only just stable
+    short: Only just stable
+    goal: Weigh up what holds a protein together and what pulls it apart.
+    teaches: [protein-stability]
+  - id: downhill-to-a-shape
+    title: Downhill to a shape
+    short: Downhill to a shape
+    goal: See how a chain can find its shape without searching.
+    teaches: [folding-funnel]
+  - id: the-wait-before-the-fold
+    title: The wait before the fold
+    short: The wait before the fold
+    goal: Read from folding times what happens in between.
+    teaches: [folding-barrier]
+  - id: proteins-without-a-shape
+    title: Proteins without a shape
+    short: Proteins without a shape
+    goal: Meet proteins that work because they stay loose.
+    teaches: [disordered-proteins]
+
+checkpoint:
+  id: proteins-that-fold-checkpoint
+  title: Cook it and cool it
+  short: Checkpoint
+  goal: Say which chains fold again after heating, and why.

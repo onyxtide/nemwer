@@ -1,0 +1,574 @@
+format: lesson/1
+id: a-view-from-above
+title: A view from above
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Read heights, hills and steep slopes from the contour lines of a map
+  - Explain how light from the ground becomes a satellite picture
+  - Tell apart three things that satellites can measure, sunlight, the heat of the surface and a radar echo
+  - Find plants in a picture with false colours
+
+terms:
+  - id: contour-line
+    term: contour line
+    means: A line on a map that joins places of the same height.
+  - id: pixel
+    term: pixel
+    means: One of the small squares that a digital picture is made of.
+  - id: infrared
+    term: infrared
+    means: Light that our eyes can't see. It lies just beyond red.
+  - id: radar
+    term: radar
+    means: A way of seeing with radio waves. The device sends out short pulses and measures what comes back.
+  - id: false-colours
+    term: false colours
+    means: Colours that a computer gives to a picture. They stand for something other than what our eyes would see.
+
+steps:
+  - id: rings-on-a-stone
+    title: Rings on a stone
+    about: contour-lines
+    text: >-
+      How can a flat map show a hill? Put a stone in a full bath and let the water out in small steps. Wherever the water
+      stops, it leaves a ring on the stone. Look down from above, and the rings are a map of the stone. Real maps use
+      [contour lines](#contour-line). Each one joins places of the same height.[@same-height]
+    visual:
+      type: model
+      model: contour-island
+      animation: press-flat
+      caption: The island sinks until it is flat. Its gold lines stay, and they still tell you where the hills were.
+    analogy:
+      picture: Water rings on a stone in the bath
+      stands_for:
+        - {here: the stone, means: the land}
+        - {here: one ring, means: one contour line}
+        - {here: the step by which the water drops, means: the difference in height from one line to the next}
+      stops_working: >-
+        No water ever stood at most contour lines. Nobody finds them in the landscape. They are worked out from measured heights
+        and exist only on the map.
+    exercise:
+      type: choice
+      ask: You walk round the island and follow one of the lines on its land, all the way. What is your walk like?
+      options:
+        - text: It stays level all the way
+          correct: true
+          say: Yes. Every place on the line has the same height, so you never go up or down.[@same-height]
+        - text: It takes you up to the hilltop
+          say: >-
+            That would be a useful path, but its height would change with every step. What do all the places on one ring of the
+            stone have in common?
+        - text: It gets steep where the next line comes close
+          say: >-
+            Close lines do mean something, and you will need that soon. But they tell you about the slope beside you, up to the next
+            line. Does the ground under your own feet rise?
+      hints:
+        - Think of the ring that the water leaves. Could the water stand higher at one end?
+
+  - id: when-lines-crowd
+    title: When lines crowd together
+    about: contour-lines
+    text: >-
+      From each contour line to the next higher one, it is always the same step.[@same-step] Say it is 20 metres. Then you can
+      see how steep the ground is, just by looking at the gaps. The closer the lines, the steeper the slope.[@close-is-steep]
+    exercise:
+      type: explore
+      ask: Build a hill that is 120 m high, with 50 m of ground from each contour line to the next. The two dots show where the lines at 20 m and 40 m run.
+      controls:
+        - {id: high, label: Height of the hill, unit: m, from: 40, to: 200, step: 20, start: 60}
+        - {id: wide, label: 'Length of the slope, seen from above', unit: m, from: 100, to: 500, step: 50, start: 450}
+      values:
+        gap: 20*wide/high
+      graph:
+        alt: >-
+          The hill from the side. A slope rises from the left and ends in a flat top. Two dots mark where it reaches 20 and 40 metres.
+          The steeper the slope, the closer the dots move together.
+        x: {label: 'Metres, seen from above', from: 0, to: 600}
+        y: {label: Height in metres, from: 0, to: 220}
+        curves:
+          - {label: The slope, y: "min(high, high*x/wide)", colour: leaf}
+        points:
+          - {x: gap, y: 20}
+          - {x: 2*gap, y: 40}
+      readouts:
+        - {label: Gap between the lines, value: gap, unit: m}
+      goal: max(abs(high - 120), abs(gap - 50)) < 1
+      solution: {high: 120, wide: 300}
+      right: >-
+        To climb 120 m you cross six steps of 20 m, and six gaps of 50 m make 300 m. A shorter slope would push the same lines closer
+        together.
+      wrong:
+        - when: high < 120
+          say: >-
+            This hill is still too low. Raise it to 120 m first, and watch the gap while you do. The lines move closer together,
+            because the slope gets steeper.
+        - when: high > 120
+          say: This hill is too high now. Bring it down to 120 m, and then look at the gap again.
+        - when: gap < 50
+          say: >-
+            The height is right, but the lines crowd too much, so this slope is too steep. Give it more room.
+        - when: gap > 50
+          say: >-
+            The height is right, but the lines are too far apart, so this slope is too gentle. How much shorter must it be?
+      hints:
+        - Set the height first, then change the length of the slope.
+        - Six steps of 20 m make 120 m. How long are six gaps of 50 m?
+
+  - id: read-the-island
+    title: Read the island
+    about: contour-lines
+    text: >-
+      Here is the island of the first step, pressed flat. The numbers are heights in metres, and 0 is the edge of the sea. Inside a
+      closed ring, the ground is either higher or lower than outside.[@inside-a-ring] The numbers tell you which.
+    exercise:
+      type: label
+      ask: Find these places on the map.
+      figure:
+        file: figures/island-map.svg
+        alt: >-
+          A contour map of an island. The outermost line is marked 0. Inside it, rings marked 60, 80 and 100 climb to a hill on the left, and there they are
+          crowded. A small ring marked 60 lies on the right.
+      places:
+        - part: summit
+          name: Highest point
+          find: The place inside the innermost ring on the left
+          say: Read the numbers on the way here from the sea. Is there a place with a larger one?
+        - part: steep
+          name: Steep slope
+          find: The place on the left, where the lines are crowded together
+          say: Look at how close the lines are here. A tiny way on the map, and you have crossed several. How hard would it be to get up here?
+        - part: gentle
+          name: Gentle slope
+          find: The place right of the highest rings, in the wide gap between 80 and 60
+          say: >-
+            The ground still falls here, from 80 m to 60 m, but it takes its time. Compare the gap with those on the other side of the hill.
+        - part: dip
+          name: Low pass between two hills
+          find: The place between the large rings on the left and the small ring on the right
+          say: >-
+            There is higher ground to the left and right. But above and below it on the map, the ground falls to the sea, so water runs off. Where would you cross the island without climbing a hill?
+        - part: coast
+          name: Beach
+          find: A place on the outermost line
+          say: This place lies on the line with the number 0. What do you find where the land has the height of the sea?
+      extra: [Lake]
+      right: No hill is drawn here, only lines. Yet you know where you would be out of breath.
+      hints:
+        - The number 0 stands for the height of the sea. Start there.
+        - Crowded lines are steep, and wide gaps are gentle.
+
+  - id: count-the-lines
+    title: Count the lines
+    about: contour-lines
+    text: >-
+      Not every line has a number, because there is no need. The step from line to line stays the same on the whole map.[@same-step] So
+      find a line that has its height written on it, and count from there.
+    exercise:
+      type: number
+      ask: >-
+        On another map, the step is 20 m. You start on the line marked 40 and climb until you stand on the sixth line above it. How high
+        are you?
+      answer: 160
+      unit: m
+      tolerance: 0.5%
+      given: {start: 40 m, lines: 6, step: 20 m}
+      check: start + lines * step
+      right: Six steps of 20 m are 120 m, and you started at 40 m. Together that makes 160 m.
+      wrong:
+        - answer: 120
+          say: This is how far you climbed, and you worked it out well. But you didn't start at the sea. How high were you at the beginning?
+        - answer: 140
+          say: >-
+            You are one line short. Perhaps you counted the line where you started as the first one. The first line above it is already
+            at 60 m.
+        - answer: 240
+          say: >-
+            You multiplied 6 by 40. But 40 m is only where you start. From line to line, the height changes by another number. Which?
+        - answer: 46
+          say: You added the six lines as if each were 1 m. Each of them takes you 20 m higher.
+        - below: 160
+          say: Try it line by line. The first line above 40 is at 60, the next at 80. Go on until you have counted six.
+        - above: 160
+          say: That is too high for six lines. Go up one at a time, and add 20 m for each. Where are you after the sixth?
+      otherwise: Start at 40 m, and add 20 m for every line that you reach.
+      hints:
+        - How high is the first line above 40 m?
+
+  - id: squares-and-numbers
+    title: Squares and numbers
+    about: earth-from-space
+    text: >-
+      Now go much higher. How does a satellite see the island? Its sensor scans the ground and breaks it up into small pieces, the
+      [pixels](#pixel). For each one it sends numbers down to the Earth. There, computers turn the numbers into colours.[@pixels] A
+      pixel can't show details that are smaller than itself.
+    visual:
+      type: image
+      file: figures/pixels.svg
+      alt: >-
+        A smiling satellite above two pictures. On the left an island with a sandy edge and a few tiny huts. On the right the same island
+        made of small squares. Its edge has steps, and the huts are gone.
+      caption: The same island twice. Each hut is smaller than a square, so the huts get lost.
+    exercise:
+      type: fill
+      ask: Follow the picture on its way down to you.
+      text: >-
+        The satellite sends down no finished photo, only [[numbers]]. Each set of them belongs to one [[pixel]]. Say it is 30 m wide. A
+        house of 10 m is [[smaller]] than that, so its light is [[mixed]] with the light from the garden round it.
+      extra: [larger, colours]
+      right: So one pixel can hold a roof, a tree and a bit of road, all in one colour. That will matter soon.
+      wrong:
+        - tile: colours
+          gap: numbers
+          say: >-
+            The picture on your screen has colours, that is right. But they are made later, on the ground. What does a sensor give when it
+            measures something?
+        - gap: numbers
+          say: Think of a thermometer or a pair of scales. What do you get when something is measured?
+        - gap: pixel
+          say: This gap needs the name of one small square of the picture.
+        - tile: larger
+          gap: smaller
+          say: Compare the two widths again. The house has 10 m and the square 30 m. Which of them fits into the other?
+        - gap: smaller
+          say: Put the house of 10 m into a square of 30 m. Does it fill the square?
+        - gap: mixed
+          say: The square gives only one answer for everything in it. So what happens to the light of the house and the light of the garden?
+      hints:
+        - A sensor measures. What comes out of a measurement?
+        - Three such houses would fit side by side into one square.
+
+  - id: three-ways-to-look
+    title: Three ways to look down
+    about: earth-from-space
+    text: >-
+      Some sensors measure sunlight that the ground reflects. Others need no Sun, because they measure the heat that land and sea
+      give off.[@two-passive] [Radar](#radar) brings its own signal. It sends down pulses and measures what comes back, so it works at
+      night and in bad weather too.[@radar-any-time]
+    visual:
+      type: image
+      file: figures/three-ways.svg
+      alt: >-
+        Three small satellites with smiling faces above the ground. To the first, sunlight comes back up from the ground. To the second,
+        heat rises in wavy lines. The third sends a signal down and gets it back.
+      caption: Sunlight, heat, and an echo of its own signal.
+    exercise:
+      type: sort
+      ask: What does a satellite measure for each of these pictures?
+      groups:
+        - name: Reflected sunlight
+          items:
+            - text: White snow and dark forest at noon
+              say: >-
+                By day, the Sun lights up the ground for free. Snow sends back most of this light and forest little, so you can tell them
+                apart.
+            - text: A photo of your town as you would see it from a plane
+              say: Your eyes work with light from the Sun that things send back. A sensor that sees like them does the same.
+        - name: Heat of land and sea
+          items:
+            - text: How warm the sea is at midnight
+              say: No sunlight at midnight, so that is out. But the sea gives off heat, also in the dark, and that shows how warm it is.[@two-passive]
+            - text: Which parts of a desert cool down first after sunset
+              say: This is a question about temperature. You can feel the answer with your hand above the sand, even in the dark.
+        - name: Echo of its own signal
+          items:
+            - text: A flooded river below storm clouds at night
+              say: >-
+                It is dark, and there are clouds in between. This needs a signal that brings its own light, so to speak, and passes through
+                bad weather.[@radar-any-time]
+            - text: Ships on the ocean on a stormy night
+              say: >-
+                Heat needs no daylight either. But here a storm lies in between, and the pulses of a radar pass through it almost without
+                trouble. Ships carry radars too.[@radar-any-time]
+      hints:
+        - First ask whether the Sun is shining. Then ask whether it is about warm and cold.
+        - Only one of the three doesn't mind night and storm.
+
+  - id: fingerprints
+    title: Light has fingerprints
+    about: earth-from-space
+    text: >-
+      How can you tell plants from water, from so far away? Every material reflects each kind of light in its own way,[@plants-and-water] almost like a
+      fingerprint.[@fingerprint] Sunlight also contains [infrared](#infrared). Plants send back about half of it, and water almost
+      none.[@plants-and-water] When researchers mapped rocks by their fingerprints, they also collected some to check.[@checked-on-the-ground]
+    exercise:
+      type: explore
+      ask: >-
+        This pixel lies on a lake shore, so it holds plants and water. The sensor finds that 30% of the infrared from the Sun comes back. How much of the
+        pixel is plants?
+      controls:
+        - {id: plants, label: Part of the pixel with plants, unit: "%", from: 0, to: 100, step: 10, start: 10}
+      values:
+        back: 0.5*plants
+      graph:
+        alt: >-
+          The infrared that comes back from the pixel, against the part that is covered with plants. It rises in a straight line from zero to
+          half. A level line marks the 30% that the sensor finds.
+        x: {label: Plants in percent of the pixel, from: 0, to: 100}
+        y: {label: Infrared that comes back in percent, from: 0, to: 60}
+        curves:
+          - {label: Your pixel, y: 0.5*x, colour: leaf}
+          - {label: What the sensor finds, y: 30 + 0*x, colour: gold}
+        points:
+          - {x: plants, y: back}
+      readouts:
+        - {label: Infrared that comes back, value: back, unit: "%"}
+      goal: abs(back - 30) < 1
+      solution: {plants: 60}
+      right: >-
+        Plants on 60% of the pixel send back half of what they get, and that is 30%. The water adds almost nothing. One number was enough here,
+        because you knew that there is nothing but plants and water.
+      wrong:
+        - when: plants < 25
+          say: >-
+            So far this pixel is nearly all water, and water swallows infrared. What would make it brighter?
+        - when: back < 28
+          say: >-
+            Still too dark. If you aimed at 30% plants, that is a natural first try. But plants send back only half of the infrared, so there must
+            be more of them.
+        - when: back > 32
+          say: >-
+            Too bright. A pixel full of plants would send back 50%, and yours should send back 30%. So more of it must be water.
+      hints:
+        - Plants send back only half of the infrared that falls on them.
+        - What would a pixel full of plants send back, and one without any?
+
+  - id: false-colours
+    title: Don't trust the colours
+    about: earth-from-space
+    text: >-
+      Nobody can see infrared. So a computer shows it in a colour that we do see, often red. The picture then has [false
+      colours](#false-colours). Other pictures use other colours.[@infrared-in-red] So always look at the key first.
+    exercise:
+      type: spot
+      ask: This drawing follows a satellite picture of the Atacama Desert in Chile. Where do plants grow?
+      figure:
+        file: figures/false-colours.svg
+        alt: >-
+          A drawing of a satellite picture. A wide pale area lies in the middle. Along its upper edge lie three small red patches with dots. On the
+          right are green hills with stripes. A key below says that red with dots means mostly infrared light.
+      places:
+        - part: hills
+          find: The green hills with stripes on the right
+          say: >-
+            Green looks like plants, and in a normal photo you would often be right. Here, the green stands for rocks, and to your eyes they would
+            look red.[@green-rocks] What does the key say?
+        - part: springs
+          find: The red patches with dots along the upper edge of the pale area
+          correct: true
+          say: >-
+            Yes. The key says that red with dots stands for infrared, and plants send back a lot of it.[@plants-and-water] Here they grow round
+            springs at the edge of a salt flat.[@red-plants]
+        - part: salt
+          find: The wide pale area in the middle
+          say: >-
+            It is the largest area, so your eyes go there first. But this is a flat of dry salt. Which part of the picture sends back the kind of light
+            that plants do?[@salt-flat]
+      hints:
+        - Read the key below the picture before you look at the picture.
+        - Which kind of light do plants send back so well?
+
+  - id: clouds-move-in
+    title: Clouds move in
+    about: earth-from-space
+    text: >-
+      A picture shows what the sensor received, and that isn't always the ground. In sunlight, clouds often look very bright, and land
+      rather dark.[@bright-clouds] The pulses of radar pass through the air almost without trouble, even in bad weather.[@radar-any-time]
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: It is noon. A thick bank of clouds moves over a dark green island, right below the satellite.
+      items:
+        - text: How much of the island you can see in a sunlight picture
+          goes: down
+          say: Thick clouds send most of the sunlight back before it reaches the island. So the picture shows their tops, and the island disappears below them.
+        - text: How bright the place of the island looks in the sunlight picture
+          goes: up
+          say: >-
+            It sounds odd, because under the clouds it gets darker. But the satellite is above them, and it sees their bright
+            side.[@bright-clouds]
+        - text: How much of the island the radar shows
+          goes: same
+          say: >-
+            For your eyes, clouds are a wall. For radar they are hardly there, so it still sees the island.[@radar-any-time]
+      hints:
+        - Look from above, where the satellite is, not from below.
+        - Which of the two kinds of picture needs the Sun?
+
+  - id: map-and-picture
+    title: A map and a picture
+    challenge: true
+    about: contour-lines
+    uncited: The island is made up. Everything that you need was shown in the earlier steps.
+    text: >-
+      Now use both at once. You have a contour map of an island where you have never been. In the west its lines crowd together, and in the east they
+      are far apart. You also have a satellite picture that shows infrared in red. In it, the east is bright red, and the west is not.
+    exercise:
+      type: choice
+      ask: You want to walk in the east. What will you find there?
+      options:
+        - text: A gentle slope, covered with plants
+          correct: true
+          say: >-
+            Yes. Wide gaps mean a gentle slope, and much infrared points to plants. The map told you about the shape and the satellite about what grows on
+            it.
+        - text: A steep slope, covered with plants
+          say: The plants are right. Now go back to the lines. Between two of them you climb 20 m or so. In the east, how much room do you have for that?
+        - text: A gentle slope of bare red rock
+          say: >-
+            You read the lines well. But the red isn't what your eyes would see. It is a colour that a computer gave to one kind of light. Who sends
+            back so much of it?
+        - text: A gentle slope down into a lake
+          say: >-
+            The slope is right. But water would look different here, because it sends back almost no infrared. What sends back a lot?
+      hints:
+        - Use the map for the shape of the land, and the picture for what covers it.
+        - In this picture, red stands for infrared.
+
+recap:
+  - A contour line joins places of the same height, so a flat map can show hills.[@same-height]
+  - Where the lines crowd together, the slope is steep.[@close-is-steep]
+  - A satellite measures the ground square by square and sends down numbers.[@pixels]
+  - It can use reflected sunlight, the heat of land and sea, or a radar echo.[@two-passive][@radar-any-time]
+  - Every material has its own fingerprint of light.[@plants-and-water] But a map of rocks made from space still needs a check on the ground.[@checked-on-the-ground]
+
+cards:
+  - id: what-a-contour-line-joins
+    concept: contour-lines
+    ask: What do all places on one contour line have in common?
+    answer: They have the same height.[@same-height]
+  - id: crowded-lines
+    concept: contour-lines
+    ask: Two slopes on the same map. How do you see which one is steeper?
+    answer: Its contour lines are closer together.[@close-is-steep]
+  - id: why-radar
+    concept: earth-from-space
+    ask: Why does radar work at night and in bad weather?
+    answer: It sends out its own signal, and that passes through the air almost without trouble.[@radar-any-time]
+  - id: plants-in-infrared
+    concept: earth-from-space
+    ask: How do plants and water differ in infrared light?
+    answer: Plants send back about half of it, and water almost nothing.[@plants-and-water]
+  - id: red-in-a-satellite-picture
+    concept: earth-from-space
+    ask: A satellite picture shows a red patch. Why can't you say yet what it is?
+    answer: The colours may be false.[@infrared-in-red] The key says which kind of light they stand for.
+
+adapted_from:
+  - source: ritter-physical-environment
+    parts: contour lines and their rules, and how a satellite scans the ground
+    changes: Rewritten in short sentences, with an island of our own.
+  - source: knudby-remote-sensing
+    parts: the kinds of sensors, and how plants and water reflect infrared
+    changes: Much shortened. The mixed pixel became an exercise.
+  - source: bohon-mapping-rocks-space
+    parts: the comparison with a fingerprint
+    changes: Used for all materials and in our own words.
+
+evidence:
+  - id: same-height
+    source: ritter-physical-environment
+    where: Section 1.3.1, Maps, under "Thematic Maps", the paragraph about topographic maps
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/01:_Essentials_of_Geography/1.03:_Tools_of_the_Geographer/1.3.01:_Maps
+    says: Topographic maps show heights with contour lines, which connect points of equal elevation, usually above sea level.
+    quote: Contour lines connect points of equal elevation above a specified reference
+  - id: same-step
+    source: ritter-physical-environment
+    where: Section 1.3.1, Maps, under "Isolines", the first paragraph and the one with the rules, and under "Thematic Maps", the paragraph about topographic maps
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/01:_Essentials_of_Geography/1.03:_Tools_of_the_Geographer/1.3.01:_Maps
+    says: >-
+      Contour lines are isolines, because they connect points of equal elevation. There is a set interval between one isoline and the next. Only some
+      contour lines have their elevation printed on them.
+    quote: there is a set interval between consecutive isolines called the isoline interval
+  - id: inside-a-ring
+    source: ritter-physical-environment
+    where: Section 1.3.1, Maps, under "Isolines", the third of the rules
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/01:_Essentials_of_Geography/1.03:_Tools_of_the_Geographer/1.3.01:_Maps
+    says: The values inside a closed isoline are either higher or smaller than those outside.
+    quote: values inside a closed isoline are either higher or smaller than those outside
+  - id: close-is-steep
+    source: ritter-physical-environment
+    where: Section 1.3.1, Maps, under "Isolines", the paragraph about gradients
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/01:_Essentials_of_Geography/1.03:_Tools_of_the_Geographer/1.3.01:_Maps
+    says: The closer the isolines, the larger the gradient. On a topographic map, closely spaced contour lines show a steeper hillslope.
+    quote: The more closely spaced the isolines, the larger is the gradient.
+  - id: pixels
+    source: ritter-physical-environment
+    where: Section 1.3.2, Aerial Photographs and Remote Sensing, under "Remote Sensing and Satellite Imagery"
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/01:_Essentials_of_Geography/1.03:_Tools_of_the_Geographer/1.3.02:_Aerial_Photographs_and_Remote_Sensing
+    says: >-
+      Satellite sensors scan the surface and break it down into pixels. The satellite transmits the digital data to receivers on the ground, where
+      they are processed into natural or false colours.
+    quote: Satellite sensors scan the surface and break it down into picture elements or pixels
+  - id: two-passive
+    source: knudby-remote-sensing
+    where: Chapter 1.1, Introduction, under "Passive sensing", "Optical sensing" and "Thermal sensing"
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/Remote_Sensing_(Knudby)/01:_Chapters/1.01:_Introduction
+    says: >-
+      Passive optical sensors measure reflected sunlight. Thermal sensors measure the thermal radiation that the Earth itself emits, and that
+      shows the temperature of its surface.
+    quote: thermal remote sensing is useful for measuring the temperature of the Earth’s surface
+  - id: radar-any-time
+    source: knudby-remote-sensing
+    where: Chapter 1.1, Introduction, under "Active sensing" and the paragraph about microwave sensing and radar
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/Remote_Sensing_(Knudby)/01:_Chapters/1.01:_Introduction
+    says: >-
+      Radar sends out its own pulses, like the radars on ships, and measures the part that is reflected. Its radiation passes through the atmosphere
+      nearly unhindered, so it can be used at any time, also at night and in bad weather. Among other things it shows ships and sea ice.
+    quote: it can thus be used anywhere at any time, including during the night and in bad weather
+  - id: fingerprint
+    source: bohon-mapping-rocks-space
+    where: Section "Studying The “Fingerprints” of Rocks", second paragraph, and the abstract
+    link: https://doi.org/10.3389/frym.2024.1368101
+    says: >-
+      Every mineral has a spectral signature of its own, almost like a fingerprint. With it, rocks can be told apart in satellite data.
+    quote: Every mineral has a unique spectral signature, which is almost like a fingerprint
+  - id: plants-and-water
+    source: knudby-remote-sensing
+    where: Chapter 1.4, EMR interactions with the Earth's atmosphere and surface, the paragraph about the signature of each surface material
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/Remote_Sensing_(Knudby)/01:_Chapters/1.04:_EMR_interactions_with_the_Earths_atmosphere_and_surface
+    says: >-
+      Each surface material reflects a certain part of each wavelength. Water reflects almost nothing in the infrared. Vegetation reflects around half of
+      the incoming infrared, except for some wavelengths that are absorbed by the water in the leaves.
+    quote: Each surface material has a unique ‘signature’ that defines what proportion of radiation is reflected for each wavelength.
+  - id: red-plants
+    source: nasa-earth-observatory
+    where: Salar de Atacama, Chile, second paragraph
+    link: https://science.nasa.gov/earth/earth-observatory/salar-de-atacama-chile-76518/
+    says: >-
+      In this false-colour picture from the Landsat 7 satellite, red indicates vegetation. Most of it grows round springs along the northern edge of the salt
+      flat.
+  - id: infrared-in-red
+    source: knudby-remote-sensing
+    where: Chapter 1.5, Visualization and manipulation of satellite images, under "Un-enhanced false-colour display"
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/Remote_Sensing_(Knudby)/01:_Chapters/1.05:_Visualization_and_manipulation_of_satellite_images
+    says: >-
+      People can't see infrared, so false-colour pictures are made to show it. They don't look like what a human would see. There are many kinds.
+      The most common one shows near-infrared light in red.
+    quote: The most common false-colour visualization is often called ‘colour-infrared’, and it displays a ‘near-infrared’ band using the red colour gun
+  - id: green-rocks
+    source: nasa-earth-observatory
+    where: Salar de Atacama, Chile, the paragraph that begins with "Around the playa"
+    link: https://science.nasa.gov/earth/earth-observatory/salar-de-atacama-chile-76518/
+    says: In this picture, green indicates rocks round the salt flat that would look red to human eyes.
+  - id: salt-flat
+    source: nasa-earth-observatory
+    where: Salar de Atacama, Chile, second and fifth paragraphs
+    link: https://science.nasa.gov/earth/earth-observatory/salar-de-atacama-chile-76518/
+    says: The wide area in the middle is a salt flat. Water that reaches it only leaves by evaporation, and the salts stay behind and form crusts.
+  - id: bright-clouds
+    source: knudby-remote-sensing
+    where: Chapter 1.5, Visualization and manipulation of satellite images, the paragraph that begins with "Things get more interesting"
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/Remote_Sensing_(Knudby)/01:_Chapters/1.05:_Visualization_and_manipulation_of_satellite_images
+    says: In a common satellite image, water is very dark, land is relatively dark and mostly green, and clouds are very bright.
+    quote: some water (very dark), land (relatively dark and largely green), and clouds (very bright)
+  - id: checked-on-the-ground
+    source: bohon-mapping-rocks-space
+    where: The section about checking the map, with the thermal emission spectrometer
+    link: https://doi.org/10.3389/frym.2024.1368101
+    says: >-
+      Maps made from satellite data need to be checked against the rocks on the ground. The researchers collected rocks where they could, measured them in
+      the laboratory, and found that the fingerprints matched.
+    quote: need to be checked to make sure the rock type we put on our map made with the satellite data match the rock type that is really on the ground

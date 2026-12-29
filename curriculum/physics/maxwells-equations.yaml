@@ -1,0 +1,72 @@
+format: unit/1
+id: maxwells-equations
+title: "Maxwell's equations"
+question: What is light a wave of?
+summary: "Four equations for all of electricity and magnetism, and the surprise that they contain light."
+
+animal:
+  model: terrier
+  name: Terrier
+  story: >-
+    As a boy, James Clerk Maxwell kept a Mustard terrier called Toby, who learned tricks for
+    home-made biscuits. Maxwell asked after Toby in letters home long before his equations of
+    electromagnetism were written.
+  source: campbell-life-maxwell
+  where: "Passages on Toby the terrier (p. 39 and letters)"
+  link: https://archive.org/details/lifeofjamesclerk00campuoft
+
+concepts:
+  - id: displacement-current
+    title: The displacement current
+    summary: "A changing electric field makes a magnetic field, just as a current does."
+    level: core
+    needs: [amperes-law, capacitance]
+    sources: [cochran-applications-maxwells-equations, weideman-physics-9c]
+  - id: maxwells-equations
+    title: "Maxwell's equations"
+    summary: "Four equations say how charges, currents and changing fields create all electric and magnetic fields."
+    level: core
+    needs: [gauss-law, faradays-law, displacement-current, mathematics/divergence, mathematics/curl]
+    sources: [cochran-applications-maxwells-equations, weideman-physics-9c]
+  - id: electromagnetic-wave
+    title: Electromagnetic waves
+    summary: Electric and magnetic fields that change can keep each other going and travel through empty space. This is light.
+    level: core
+    needs: [maxwells-equations, wave-equation, electromagnetic-spectrum]
+    sources: [cochran-applications-maxwells-equations, weideman-physics-9c]
+  - id: poynting-vector
+    title: Energy in the fields
+    summary: Electric and magnetic fields together carry energy. In a light wave it flows at right angles to both.
+    level: core
+    needs: [electromagnetic-wave, wave-intensity, mathematics/cross-product]
+    sources: [cochran-applications-maxwells-equations, weideman-physics-9c]
+  - id: radiation-pressure
+    title: The push of light
+    summary: "Light carries momentum, so it pushes on what it hits. The push is tiny but real."
+    level: core
+    needs: [poynting-vector, momentum, pressure]
+    related: [quantum-mechanics/photon-momentum]
+    sources: [cochran-applications-maxwells-equations, weideman-physics-9c]
+
+lessons:
+  - id: the-missing-piece
+    title: The missing piece
+    short: The missing piece
+    goal: How one added term completed four equations that cover all of electricity and magnetism.
+    teaches: [displacement-current, maxwells-equations]
+  - id: a-wave-of-fields-alone
+    title: A wave of fields alone
+    short: A wave of fields alone
+    goal: How four equations gave the speed of light.
+    teaches: [electromagnetic-wave]
+  - id: light-that-pushes
+    title: Light that pushes
+    short: Light that pushes
+    goal: "How light carries energy and gives a tiny push, enough to sail through space."
+    teaches: [poynting-vector, radiation-pressure]
+
+checkpoint:
+  id: maxwells-equations-checkpoint
+  title: A walk with Toby
+  short: Checkpoint
+  goal: Use the four equations to follow a wave from an aerial to your radio.

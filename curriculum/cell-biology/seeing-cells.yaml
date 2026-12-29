@@ -1,0 +1,140 @@
+format: unit/1
+id: seeing-cells
+title: Seeing cells
+question: How do you take a picture of something nearly as clear as glass and far too small to see?
+summary: >-
+  Microscopes with light and with electrons, dyes and glowing labels, and films of living cells,
+  with what each of them can't show.
+
+animal:
+  model: glass-frog
+  name: Glassfrog
+  story: >-
+    Glassfrogs sleep by day. While they rest, they hide about 89 per cent of their red blood cells
+    in the liver and turn two to three times as transparent. Researchers followed the cells in
+    living frogs with light and sound.
+  source: taboada-glassfrog-transparency
+  where: Abstract, and paragraphs 3, 4 and 7 of the main text
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC9984244/
+
+concepts:
+  - id: light-microscope
+    title: The light microscope
+    summary: >-
+      Lenses make cells look up to about a thousand times larger. In an ordinary light microscope,
+      things closer than about 200 nanometres blur into one.
+    level: foundations
+    needs: [cell-size]
+    related: [physics/resolution-limit]
+    sources: [bergtrom-cell-molecular-biology, mattaini-encyclopedia-biological-methods]
+  - id: image-contrast
+    title: Making clear cells visible
+    summary: >-
+      Most cells are nearly colourless, so a picture needs contrast. Dyes give it, and so do tricks
+      that turn delays of light into brightness.
+    level: foundations
+    needs: [light-microscope]
+    aliases: [staining, phase-contrast]
+    sources: [bergtrom-cell-molecular-biology, mattaini-encyclopedia-biological-methods]
+  - id: fluorescent-label
+    title: Fluorescent labels
+    summary: >-
+      A dye or a glowing protein fixed to one kind of molecule shows where that molecule is, also in
+      living cells.
+    level: core
+    needs: [image-contrast]
+    sources: [bergtrom-cell-molecular-biology, mattaini-encyclopedia-biological-methods]
+  - id: optical-section
+    title: Slices of light
+    summary: >-
+      Some microscopes collect light from one thin layer at a time. Stacked up, the layers give a
+      picture in three dimensions.
+    level: core
+    needs: [fluorescent-label]
+    aliases: [confocal-microscope, light-sheet-microscope]
+    sources: [mattaini-encyclopedia-biological-methods]
+  - id: super-resolution-microscopy
+    title: Beyond the light limit
+    summary: >-
+      Switching labels on and off, or shaping light, beats the 200-nanometre blur. It shows details
+      tens of nanometres wide, even in living cells.
+    level: advanced
+    needs: [fluorescent-label]
+    related: [biophysics/super-resolution]
+    aliases: [sted, palm, storm, sim]
+    sources: [valli-super-resolution-microscopy, hoogenboom-basic-principles-biological-electron-microscopy]
+  - id: electron-microscope
+    title: The electron microscope
+    summary: >-
+      Electrons have much shorter wavelengths than light. They show details down to nanometres or
+      less. Cells must be fixed or frozen first.
+    level: core
+    needs: [light-microscope]
+    related: [biophysics/cryo-em]
+    sources: [hoogenboom-basic-principles-biological-electron-microscopy, bergtrom-cell-molecular-biology]
+  - id: cryo-tomography
+    title: Molecules in their place
+    summary: >-
+      A frozen cell is thinned and pictured from many angles. A computer joins the pictures into a
+      3D view that shows large molecules in place.
+    level: advanced
+    needs: [electron-microscope]
+    related: [biophysics/cryo-em]
+    aliases: [cryo-electron-tomography]
+    sources: [schiotz-cryo-electron-tomography]
+  - id: live-imaging
+    title: Filming living cells
+    summary: >-
+      Light harms cells and fades their labels. So a film of a living cell is a trade between
+      sharpness, speed, length and light.
+    level: advanced
+    needs: [optical-section]
+    aliases: [phototoxicity]
+    sources: [mattaini-encyclopedia-biological-methods]
+  - id: image-analysis
+    title: From picture to numbers
+    summary: >-
+      A computer finds the outlines of cells and measures size, shape and brightness, so that
+      thousands can be compared by the same rule.
+    level: advanced
+    needs: [optical-section]
+    aliases: [segmentation]
+    sources: [miura-bioimage-data-analysis-workflows]
+
+lessons:
+  - id: the-lens-and-its-limit
+    title: The lens and its limit
+    short: The lens and its limit
+    goal: What an ordinary light microscope shows, how dyes and light tricks add contrast, and where light blurs.
+    teaches: [light-microscope, image-contrast]
+  - id: molecules-that-glow
+    title: Molecules that glow
+    short: Molecules that glow
+    goal: How a glowing label shows one kind of molecule, and how thin slices become a picture in 3D.
+    teaches: [fluorescent-label, optical-section]
+  - id: beyond-the-light-limit
+    title: Beyond the light limit
+    short: Beyond the light limit
+    goal: How switching glowing labels on and off, and shaping light, show details finer than an ordinary light microscope can.
+    teaches: [super-resolution-microscopy]
+  - id: seeing-with-electrons
+    title: Seeing with electrons
+    short: Seeing with electrons
+    goal: What electrons show that light can't, and what the cell pays for it.
+    teaches: [electron-microscope]
+  - id: into-a-frozen-cell
+    title: Into a frozen cell
+    short: Into a frozen cell
+    goal: How pictures from many angles show molecules in the very place where they work.
+    teaches: [cryo-tomography]
+  - id: films-and-numbers
+    title: Films and numbers
+    short: Films and numbers
+    goal: Why filming a cell changes it, and how pictures turn into measurements.
+    teaches: [live-imaging, image-analysis]
+
+checkpoint:
+  id: seeing-cells-checkpoint
+  title: Which microscope?
+  short: Checkpoint
+  goal: Choose the right way to look at a cell, and say what the picture can't show.

@@ -1,0 +1,101 @@
+format: unit/1
+id: thinking-in-steps
+title: Thinking in steps
+question: How can a machine that understands nothing solve a problem?
+summary: The few ideas that every program is made of, and why some of them stay fast when the data grows.
+
+animal:
+  model: portia-spider
+  name: Portia spider
+  story: >-
+    Portia spiders take detours to find the best angle for attacking dangerous prey, even when the
+    path takes them out of sight of it. They usually choose the best route, even walking past a
+    wrong one.
+  source: wikipedia-portia-spider
+  where: Intelligence
+  link: https://en.wikipedia.org/wiki/Portia_(spider)
+
+concepts:
+  - id: values-and-names
+    title: Names for values
+    summary: A program keeps a value, such as a number or a text, under a name, so that later steps can use it.
+    level: foundations
+    needs: []
+    related: [mathematics/variables]
+    sources: [ekmekci-python-primer-bioscientists]
+  - id: conditions-and-loops
+    title: Choices and repeats
+    summary: A program can do a step only when something is true, and repeat a step for each item in a list.
+    level: foundations
+    needs: [values-and-names]
+    related: [computer-science/algorithms, mathematics/logical-statements]
+    sources: [ekmekci-python-primer-bioscientists]
+  - id: reusable-functions
+    title: Steps you can use again
+    summary: A few steps get one name, take something in and give something back. After that you can use them without thinking about what is inside.
+    level: foundations
+    needs: [conditions-and-loops]
+    related: [mathematics/functions]
+    sources: [ekmekci-python-primer-bioscientists]
+  - id: doubling-the-data
+    title: When the data doubles
+    summary: Ask what happens to the work when the data doubles. Does it stay, double or grow fourfold? That tells you more than a stopwatch.
+    level: foundations
+    needs: [conditions-and-loops]
+    related: [computer-science/computational-complexity]
+    aliases: [running-time]
+    sources: [morin-open-data-structures]
+  - id: binary-search
+    title: Halving the search
+    summary: In a sorted list, look in the middle and drop the half that can't hold the answer. A million entries take about twenty looks.
+    level: foundations
+    needs: [doubling-the-data]
+    related: [mathematics/logarithms]
+    sources: [prezza-algorithms-massive-data, bible-open-guide-data-structures-algorithms]
+  - id: hash-table
+    title: Straight to the shelf
+    summary: A rule turns each word into the number of its shelf, so looking it up takes about the same time however many words there are.
+    level: core
+    needs: [doubling-the-data]
+    aliases: [hash-function]
+    sources: [morin-open-data-structures]
+  - id: recursion
+    title: The problem inside the problem
+    summary: Some problems hold smaller copies of themselves. A function can call itself on them, until a copy is small enough to answer at once.
+    level: core
+    needs: [reusable-functions]
+    related: [mathematics/recurrence-relations, mathematics/mathematical-induction]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+
+lessons:
+  - id: names-for-values
+    title: A name for everything
+    short: A name for everything
+    goal: Follow a small program line by line, and say what it will do before it does it.
+    teaches: [values-and-names, conditions-and-loops]
+  - id: write-it-once
+    title: Write it once, use it often
+    short: Write it once
+    goal: Turn steps that you keep repeating into one that you can trust.
+    teaches: [reusable-functions]
+  - id: when-the-data-doubles
+    title: When the data doubles
+    short: When the data doubles
+    goal: Judge a program by what it does when there is ten times more data, not by how fast it feels today.
+    teaches: [doubling-the-data, binary-search]
+  - id: straight-to-the-shelf
+    title: Straight to the right shelf
+    short: Straight to the right shelf
+    goal: Find one word among billions without looking at the others.
+    teaches: [hash-table]
+  - id: the-problem-inside-the-problem
+    title: The problem inside the problem
+    short: Problems inside problems
+    goal: Solve a big problem by trusting a smaller one.
+    teaches: [recursion]
+
+checkpoint:
+  id: thinking-in-steps-checkpoint
+  title: Plan the detour
+  short: Checkpoint
+  goal: Read, repair and speed up a small program that looks for a word in DNA.

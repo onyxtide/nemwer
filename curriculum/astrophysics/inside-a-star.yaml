@@ -1,0 +1,100 @@
+format: unit/1
+id: inside-a-star
+title: Inside a star
+question: How can we know the inside of a star that nobody can enter?
+summary: Four rules about weight, heat and light are enough to work out the inside of a star from what we see outside.
+
+animal:
+  model: emperor-penguin
+  name: Emperor penguin
+  story: >-
+    Against Antarctic cold, emperor penguins form a compact huddle of ten to several hundred
+    birds. Those upwind shuffle slowly around the edge to the sheltered side, producing a slow
+    churning motion that gives each bird a turn inside.
+  source: wikipedia-emperor-penguin
+  where: Section "Behaviour", paragraph on compact huddles (turtle formation).
+  link: https://en.wikipedia.org/wiki/Emperor_penguin
+
+concepts:
+  - id: hydrostatic-equilibrium
+    title: Hydrostatic equilibrium
+    summary: Every layer of a star carries the weight of all the gas above it. That is why the pressure rises towards the centre.
+    level: core
+    needs: [gravity-against-pressure, mathematics/derivative, physics/hydrostatic-pressure]
+    sources: [quarles-modern-astrophysics, knox-cosmology-workbook]
+  - id: central-temperature
+    title: The heat at the centre
+    summary: Mass and size alone tell us that the centre of the Sun has to be millions of degrees hot. Otherwise, it couldn't carry the weight.
+    level: core
+    needs: [hydrostatic-equilibrium, physics/ideal-gas-law]
+    sources: [quarles-modern-astrophysics]
+  - id: virial-theorem
+    title: The virial theorem
+    summary: In a ball of gas held together by gravity, heat and gravity are linked. When such a star loses energy it shrinks, and gets hotter.
+    level: core
+    needs: [hydrostatic-equilibrium, physics/internal-energy]
+    related: [physics/gravitational-potential]
+    sources: [quarles-modern-astrophysics, krumholz-notes-star-formation]
+  - id: stellar-timescales
+    title: Three clocks of a star
+    summary: Without pressure, the Sun would collapse within an hour. Without fusion, it could shine for some ten million years. Its hydrogen lasts about ten billion.
+    level: core
+    needs: [virial-theorem, lifetime-of-the-sun]
+    aliases: [kelvin-helmholtz-timescale, nuclear-timescale]
+    sources: [quarles-modern-astrophysics]
+  - id: radiative-transport
+    title: Light that carries heat
+    summary: Inside a star, light carries heat outwards from atom to atom. The harder it gets through, the steeper the temperature falls.
+    level: core
+    needs: [path-of-sunlight, central-temperature]
+    related: [physics/mean-free-path]
+    aliases: [opacity]
+    sources: [quarles-modern-astrophysics]
+  - id: stellar-convection
+    title: When a star boils
+    summary: Where the temperature falls too steeply for light alone, hot gas rises and cool gas sinks. In the Sun, this happens in the outer third.
+    level: core
+    needs: [radiative-transport, physics/convection]
+    aliases: [schwarzschild-criterion]
+    sources: [quarles-modern-astrophysics]
+  - id: stellar-structure-equations
+    title: The equations of a star
+    summary: Four equations, for mass, weight, energy and temperature, fix the whole inside of a star once its mass and its ingredients are known.
+    level: advanced
+    needs: [hydrostatic-equilibrium, radiative-transport, stellar-convection, mathematics/differential-equation]
+    sources: [quarles-modern-astrophysics, brown-stellar-physics-notes]
+  - id: polytropes
+    title: A star with a pencil
+    summary: If pressure depends only on density, one equation gives the inside of a star. Such models helped before there were computers, and still do.
+    level: advanced
+    needs: [hydrostatic-equilibrium, mathematics/differential-equation]
+    aliases: [lane-emden-equation]
+    sources: [brown-stellar-physics-notes, vogelsberger-astrophysics-2]
+
+lessons:
+  - id: carrying-the-weight
+    title: Carrying the weight
+    short: Carrying the weight
+    goal: Work out how hot the centre of the Sun must be, without ever going there.
+    teaches: [hydrostatic-equilibrium, central-temperature]
+  - id: hotter-by-losing-heat
+    title: Hotter by losing heat
+    short: Hotter by losing heat
+    goal: Meet the strangest habit of stars, and time what would happen if the fire went out.
+    teaches: [virial-theorem, stellar-timescales]
+  - id: light-or-bubbles
+    title: Light or bubbles?
+    short: Light or bubbles?
+    goal: Find out how heat gets out of a star, and where it starts to boil.
+    teaches: [radiative-transport, stellar-convection]
+  - id: build-a-star
+    title: Build a star
+    short: Build a star
+    goal: Put the rules together, and calculate a star from the centre to the surface.
+    teaches: [stellar-structure-equations, polytropes]
+
+checkpoint:
+  id: inside-a-star-checkpoint
+  title: A journey to the centre
+  short: Checkpoint
+  goal: Travel into a star, and say at each stop what it is like there and how we know.

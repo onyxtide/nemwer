@@ -1,0 +1,90 @@
+format: unit/1
+id: whose-data
+title: Whose data is it?
+question: Can a genome be shared with the world and still belong to someone?
+summary: Open data made this science possible. Genomes also say things about people and peoples, so who may use them, who is missing and who decides are part of the work.
+
+animal:
+  model: tuatara
+  name: Tuatara
+  story: >-
+    Ngātiwai hold guardianship (kaitiakitanga) over tuatara on islands off northern New Zealand, a
+    species Māori regard as taonga (treasured). The Ngātiwai Trust Board partnered in sequencing its
+    genome and co-authored the study.
+  source: smcnz-tuatara-data-sovereignty
+  where: Opening intro and Karaitiana Taiuru comment
+  link: https://www.sciencemediacentre.co.nz/2020/08/06/genomic-research-and-indigenous-data-sovereignty-expert-reaction/
+
+concepts:
+  - id: fair-data
+    title: Data others can use
+    summary: Data are useful to others when they can be found, opened, combined and used again, by people and by programs.
+    level: core
+    needs: [sample-metadata, accession-number]
+    sources: [oza-ten-simple-rules-using, abugessaisa-practical-guide-life-science-databases, turing-way, denecker-fair-bioinfo-turnkey-training]
+  - id: genomic-privacy
+    title: Can a genome be anonymous?
+    summary: A name can be removed from a file. The genome in it still points to one person, and to that person's relatives.
+    level: advanced
+    needs: [variant-calling]
+    sources: []
+  - id: controlled-access
+    title: A key instead of an open door
+    summary: Sensitive data can be lent to people who give their reasons. Or the question travels to the data, and only the answer leaves.
+    level: advanced
+    needs: [genomic-privacy]
+    aliases: [federated-analysis]
+    sources: [lu-meta-analysis-federated-learning]
+  - id: data-diversity
+    title: Who is missing?
+    summary: Most genomes in large genetic studies come from people with European ancestry. Results from them often fit everyone else less well.
+    level: advanced
+    needs: [reference-bias]
+    related: [genetics/genome-wide-association, genetics/polygenic-score]
+    sources: [cruz-importance-diversity-precision-medicine, gao-addressing-challenge-biomedical-data]
+  - id: data-sovereignty
+    title: Who decides?
+    summary: Peoples whose land, bodies or animals the data come from have a say in who uses them, and a right to share in the benefit.
+    level: advanced
+    needs: [fair-data]
+    aliases: [care-principles]
+    sources: [halmai-indigenous-data-sovereignty-genomics]
+  - id: overoptimistic-results
+    title: Too good to be true
+    summary: If you try many methods and report the best one, it will look better than it is. Saying what you tried repairs that.
+    level: advanced
+    needs: [held-out-data, null-model]
+    sources: []
+
+lessons:
+  - id: data-others-can-use
+    title: Data that others can use
+    short: Data others can use
+    goal: Share a data set so that a stranger can still use it in ten years.
+    teaches: [fair-data]
+  - id: can-a-genome-be-anonymous
+    title: Can a genome be anonymous
+    short: Can a genome be secret?
+    goal: See what a genome gives away, and how it can be studied without being handed out.
+    teaches: [genomic-privacy, controlled-access]
+  - id: who-is-missing
+    title: Who is missing
+    short: Who is missing?
+    goal: Find out for whom a result holds, and for whom nobody has checked.
+    teaches: [data-diversity]
+  - id: who-decides
+    title: Who decides
+    short: Who decides?
+    goal: Learn how a people and a laboratory agreed on the use of a genome.
+    teaches: [data-sovereignty]
+  - id: too-good-to-be-true
+    title: Too good to be true
+    short: Too good to be true
+    goal: Recognise a result that was polished, and report your own honestly.
+    teaches: [overoptimistic-results]
+
+checkpoint:
+  id: whose-data-checkpoint
+  title: A genome with guardians
+  short: Checkpoint
+  goal: Plan a study from the first sample to the shared file, fairly and openly.
