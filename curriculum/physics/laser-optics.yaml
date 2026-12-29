@@ -1,0 +1,103 @@
+format: unit/1
+id: laser-optics
+title: Laser light
+question: What can light do when all its waves march in step?
+summary: "Holograms, measuring to a fraction of a wavelength, and crystals that change the colour of light."
+
+animal:
+  model: sea-mouse
+  name: Sea mouse
+  story: >-
+    The sea mouse bears spines that gleam deep red yet flash green and blue when lit head-on.
+    Inside each spine sit hexagonal cylinders acting as photonic crystals more efficient than
+    many human-made optical fibres.
+  source: wikipedia-aphrodita-aculeata
+  where: "Section Structural coloration, paragraph 1"
+  link: https://en.wikipedia.org/wiki/Aphrodita_aculeata
+
+concepts:
+  - id: coherence
+    title: Coherence
+    summary: "Light is coherent when its waves keep in step, over time and across the beam. How well they do decides how clearly they interfere."
+    level: advanced
+    needs: [wave-interference, light-as-a-wave, mathematics/fourier-transform]
+    related: [quantum-mechanics/stimulated-emission]
+    sources: [konijnenberg-bsc-optics]
+  - id: interferometer
+    title: Interferometers
+    summary: "Split a beam, send the halves along two paths and join them again. The stripes show changes far smaller than a wavelength."
+    level: advanced
+    needs: [coherence, double-slit-interference]
+    aliases: [michelson-interferometer]
+    sources: [konijnenberg-bsc-optics]
+  - id: gaussian-beam
+    title: The shape of a laser beam
+    summary: "A laser beam is narrowest at its waist and spreads from there. The tighter the waist, the faster it spreads."
+    level: advanced
+    needs: [diffraction, coherence, electromagnetic-wave]
+    sources: [konijnenberg-bsc-optics]
+  - id: fourier-optics
+    title: A lens that calculates
+    summary: A lens sorts light by direction. So in its focus you find the fine and coarse patterns of a picture side by side.
+    level: advanced
+    needs: [diffraction, lens-equation, mathematics/fourier-transform]
+    sources: [konijnenberg-bsc-optics]
+  - id: holography
+    title: Holograms
+    summary: "A hologram records not only how bright light is but also its phase. Lit again, it brings back the whole wave."
+    level: advanced
+    needs: [interferometer, diffraction-grating]
+    sources: [konijnenberg-bsc-optics]
+  - id: nonlinear-optics
+    title: When light changes its colour
+    summary: Very strong light drives a crystal so hard that it answers out of proportion. It can then give back light of twice the frequency.
+    level: advanced
+    needs: [origin-of-refractive-index, birefringence]
+    aliases: [second-harmonic-generation]
+    sources: [konijnenberg-bsc-optics]
+  - id: photonic-crystal
+    title: Crystals for light
+    summary: "A material with a pattern as fine as the wavelength can block a range of colours, as electrons are blocked by a band gap."
+    level: expert
+    needs: [bragg-diffraction, energy-bands, electromagnetic-wave]
+    aliases: [photonic-band-gap]
+    sources: [konijnenberg-bsc-optics]
+  - id: frequency-comb
+    title: A ruler made of light
+    summary: A laser that fires short pulses at a steady rate holds thousands of evenly spaced colours. They link clocks and light.
+    level: expert
+    needs: [coherence, nonlinear-optics, mathematics/fourier-series]
+    sources: [konijnenberg-bsc-optics]
+
+lessons:
+  - id: waves-in-step
+    title: Waves in step
+    short: Waves in step
+    goal: How two beams measure changes far smaller than a wavelength of light.
+    teaches: [coherence, interferometer]
+  - id: a-lens-that-calculates
+    title: A lens that calculates
+    short: A lens that calculates
+    goal: "How a beam gets its shape, and what a lens knows about a picture."
+    teaches: [gaussian-beam, fourier-optics]
+  - id: the-whole-picture
+    title: The whole picture
+    short: The whole picture
+    goal: How a flat film can hold something with depth.
+    teaches: [holography]
+  - id: new-colours-from-a-crystal
+    title: New colours from a crystal
+    short: New colours from a crystal
+    goal: How an invisible beam becomes a bright one of half the wavelength.
+    teaches: [nonlinear-optics]
+  - id: cages-and-combs
+    title: Cages and combs for light
+    short: Cages and combs for light
+    goal: "How to trap light, and how to count its swings."
+    teaches: [photonic-crystal, frequency-comb]
+
+checkpoint:
+  id: laser-optics-checkpoint
+  title: The shimmer of a sea mouse
+  short: Checkpoint
+  goal: Use coherence and crystals for light to explain the spines of a worm.

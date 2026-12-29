@@ -1,0 +1,95 @@
+format: unit/1
+id: electricity
+title: Electricity
+question: Why can a bird sit on a power line?
+summary: "Charge, current and voltage in batteries, lamps and power lines, and why a loop has to be closed."
+
+animal:
+  model: monk-parakeet
+  name: Monk parakeet
+  story: >-
+    Monk parakeets weave huge communal stick nests on utility poles. In Florida, nests on power
+    lines caused 198 outages in one five-month span, cutting power to 10,000 people when wet
+    sticks shorted live lines.
+  source: uconn-monk-parakeets
+  where: Report summary on 198 power outages in Florida
+  link: https://today.uconn.edu/2014/09/beating-monk-parakeets-at-their-own-game/
+
+concepts:
+  - id: electric-charge
+    title: Electric charge
+    summary: "There are two kinds of charge. Like charges push each other away, and unlike ones attract."
+    level: foundations
+    needs: [force]
+    related: [chemistry/electron]
+    aliases: [static-electricity]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: conductors-and-insulators
+    title: Conductors and insulators
+    summary: "In metals some electrons move freely, so charge flows easily. In glass, rubber and dry wood it hardly moves."
+    level: foundations
+    needs: [electric-charge, chemistry/electron]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electric-current
+    title: Electric current
+    summary: Current is the flow of charge. One ampere is one coulomb each second.
+    level: foundations
+    needs: [electric-charge, conductors-and-insulators]
+    aliases: [ampere]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electric-circuit
+    title: Circuits
+    summary: "Current needs a closed loop. In a row, all parts share one current, and side by side, each has its own path."
+    level: foundations
+    needs: [electric-current]
+    aliases: [series-circuit, parallel-circuit]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: voltage
+    title: Voltage
+    summary: Voltage tells how much energy each unit of charge gives up between two points of a circuit.
+    level: foundations
+    needs: [electric-current, energy]
+    aliases: [potential-difference, volt]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electrical-resistance
+    title: Resistance
+    summary: Resistance says how strongly something hinders a current. Current is voltage divided by resistance.
+    level: foundations
+    needs: [voltage, electric-current]
+    aliases: [ohms-law, resistor]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electric-power
+    title: Electric power
+    summary: "Voltage times current gives the power of a device: how quickly it turns electrical energy into light, motion or heat."
+    level: foundations
+    needs: [power, voltage, electric-current]
+    aliases: [kilowatt-hour]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+
+lessons:
+  - id: two-kinds-of-charge
+    title: Two kinds of charge
+    short: Two kinds of charge
+    goal: Why a balloon sticks to the wall after you rub it on your hair.
+    teaches: [electric-charge, conductors-and-insulators]
+  - id: once-around
+    title: Once around the circuit
+    short: Once around the circuit
+    goal: "Why a lamp needs two wires, and why one broken bulb can darken a whole string."
+    teaches: [electric-current, electric-circuit]
+  - id: what-a-battery-does
+    title: What a battery does
+    short: What a battery does
+    goal: "How voltage, current and resistance hang together, and why a bird on a wire feels nothing."
+    teaches: [voltage, electrical-resistance]
+  - id: what-the-label-says
+    title: What the label says
+    short: What the label says
+    goal: "How much energy the things around you use, and what a kilowatt-hour is."
+    teaches: [electric-power]
+
+checkpoint:
+  id: electricity-checkpoint
+  title: The nest on the power pole
+  short: Checkpoint
+  goal: "Use circuits and voltage to explain why a bird can sit on a wire, and why its nest can put out the lights."

@@ -1,0 +1,84 @@
+format: unit/1
+id: flowing-fluids
+title: Flowing fluids
+question: How can a hole in the ground breathe?
+summary: "Why flow speeds up in narrow places, how honey differs from water, and when smooth turns wild."
+
+animal:
+  model: prairie-dog
+  name: Prairie dog
+  story: >-
+    Prairie dogs dig burrows 5 to 10 metres long with differently shaped entrance mounds. Air
+    may enter the lower dome crater and leave the higher rim crater, pulling a breeze through
+    the tunnel below.
+  source: wikipedia-prairie-dog
+  where: "Section Habitat and burrowing, paragraphs 1 and 2"
+  link: https://en.wikipedia.org/wiki/Prairie_dog
+
+concepts:
+  - id: continuity-equation
+    title: What flows in must flow out
+    summary: "Where a pipe gets narrower, water has to flow faster, because none of it gets lost."
+    level: core
+    needs: [density, speed, mathematics/area]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: bernoullis-principle
+    title: "Bernoulli's principle"
+    summary: "Along a steady stream with little friction, the pressure drops where the flow speeds up. This is conservation of energy for a fluid."
+    level: core
+    needs: [continuity-equation, pressure, conservation-of-energy]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: viscosity
+    title: Viscosity
+    summary: "Viscosity is friction inside a liquid or gas. Honey has a lot of it, water little."
+    level: foundations
+    needs: [friction, force]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: reynolds-number
+    title: The Reynolds number
+    summary: "One number compares inertia with viscosity. It tells whether a flow is smooth or wild, for a bacterium or a ship."
+    level: core
+    needs: [viscosity, density, dimensional-analysis, newtons-first-law]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: turbulence
+    title: Turbulence
+    summary: "When the Reynolds number gets large, smooth flow breaks up into eddies of many sizes."
+    level: core
+    needs: [reynolds-number]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: drag-force
+    title: Drag
+    summary: "For small and slow things, drag grows with speed. For larger and faster ones, it grows with the speed squared."
+    level: core
+    needs: [air-resistance, reynolds-number]
+    related: [biophysics/scallop-theorem]
+    aliases: [drag, viscous-drag, drag-coefficient]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+
+lessons:
+  - id: narrow-and-fast
+    title: Narrow and fast
+    short: Narrow and fast
+    goal: "Why water speeds up in a narrow hose, and what this does to its pressure."
+    teaches: [continuity-equation, bernoullis-principle]
+  - id: thick-and-thin
+    title: Thick and thin
+    short: Thick and thin
+    goal: "What honey, air and lava have in common, and one number that sorts all flows."
+    teaches: [viscosity, reynolds-number]
+  - id: when-a-flow-goes-wild
+    title: When a flow goes wild
+    short: When a flow goes wild
+    goal: Why smoke rises in a straight line and then breaks into curls.
+    teaches: [turbulence]
+  - id: the-price-of-speed
+    title: The price of speed
+    short: The price of speed
+    goal: Why going twice as fast through air takes about eight times the power.
+    teaches: [drag-force]
+
+checkpoint:
+  id: flowing-fluids-checkpoint
+  title: The breathing burrow
+  short: Checkpoint
+  goal: "Use wind, pressure and flow to explain how fresh air gets into a tunnel."

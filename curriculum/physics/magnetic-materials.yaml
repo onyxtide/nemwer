@@ -1,0 +1,93 @@
+format: unit/1
+id: magnetic-materials
+title: Magnetic materials
+question: Why is iron magnetic and copper not?
+summary: "Spins that ignore each other, line up or make waves, and what a hard disk does with them."
+
+animal:
+  model: hamster
+  name: Hamster
+  story: >-
+    Andre Geim won an Ig Nobel Prize for levitating a frog using water's weak diamagnetism. He
+    also named his pet hamster, H.A.M.S. ter Tisha, as co-author on a 2001 physics paper.
+  source: wikipedia-andre-geim
+  where: Lead and section Research
+  link: https://en.wikipedia.org/wiki/Andre_Geim
+
+concepts:
+  - id: diamagnetism
+    title: Diamagnetism
+    summary: "Every material has a weak response that pushes it away from a magnet. In a strong enough field, even water floats."
+    level: advanced
+    needs: [magnetic-moment, lenzs-law]
+    aliases: [magnetic-levitation]
+    sources: [cochran-applications-maxwells-equations]
+  - id: paramagnetism
+    title: Paramagnetism
+    summary: "Unpaired electrons act like small compass needles. A field lines them up, and warmth shakes them apart again."
+    level: advanced
+    needs: [magnetic-moment, boltzmann-distribution, quantum-mechanics/spin]
+    aliases: [curies-law]
+    sources: [cochran-applications-maxwells-equations]
+  - id: exchange-interaction
+    title: The exchange interaction
+    summary: "Neighbouring spins line up not because of their magnetic fields, but because of electric repulsion and the exclusion principle."
+    level: advanced
+    needs: [coulombs-law, quantum-mechanics/exclusion-principle, quantum-mechanics/spin]
+    sources: [cochran-applications-maxwells-equations]
+  - id: ferromagnetism
+    title: Ferromagnetism
+    summary: "Below a certain temperature the spins in iron line up by themselves, even without a field."
+    level: advanced
+    needs: [exchange-interaction, mean-field-theory, phase-transition]
+    aliases: [curie-temperature]
+    sources: [cochran-applications-maxwells-equations]
+  - id: magnetic-domains
+    title: Domains
+    summary: A piece of iron is split into regions that point in different ways. A field makes the ones that fit it grow.
+    level: advanced
+    needs: [ferromagnetism, free-energy]
+    aliases: [hysteresis]
+    sources: [cochran-applications-maxwells-equations]
+  - id: spin-waves
+    title: Ripples of spin
+    summary: "One tilted spin tips its neighbours, and a wave runs through the magnet."
+    level: advanced
+    needs: [ferromagnetism, normal-modes]
+    aliases: [magnon]
+    sources: [cochran-applications-maxwells-equations]
+  - id: spintronics
+    title: Electronics with spin
+    summary: The resistance of thin magnetic layers depends on how their spins point. Hard disks read their data this way.
+    level: expert
+    needs: [ferromagnetism, electrical-resistance, energy-bands]
+    aliases: [giant-magnetoresistance]
+    sources: [cochran-applications-maxwells-equations]
+
+lessons:
+  - id: pushed-away-pulled-in
+    title: "Pushed away, pulled in"
+    short: "Pushed away, pulled in"
+    goal: How a magnet can make a drop of water float.
+    teaches: [diamagnetism, paramagnetism]
+  - id: why-iron-is-different
+    title: Why iron is different
+    short: Why iron is different
+    goal: What makes countless spins point the same way.
+    teaches: [exchange-interaction, ferromagnetism]
+  - id: regions-and-ripples
+    title: Regions and ripples
+    short: Regions and ripples
+    goal: "Why most iron isn't a magnet, and what waves can run through one."
+    teaches: [magnetic-domains, spin-waves]
+  - id: reading-with-spin
+    title: Reading with spin
+    short: Reading with spin
+    goal: How a thin stack of metal finds a bit on a disk.
+    teaches: [spintronics]
+
+checkpoint:
+  id: magnetic-materials-checkpoint
+  title: A hamster among the authors
+  short: Checkpoint
+  goal: Use spins and fields to explain a floating top that felt the Earth turn.

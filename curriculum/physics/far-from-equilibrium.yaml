@@ -1,0 +1,86 @@
+format: unit/1
+id: far-from-equilibrium
+title: Far from equilibrium
+question: What does it cost to forget?
+summary: "Tiny particles kicked about by heat, laws that hold where nothing is at rest, and the price of erasing one bit."
+
+animal:
+  model: paddlefish
+  name: Paddlefish
+  story: >-
+    The American paddlefish hunts zooplankton in murky rivers with tens of thousands of passive
+    electroreceptors along its broad snout. Those sensors let it pick out faint bioelectric
+    signals amid natural water noise.
+  source: wikipedia-american-paddlefish
+  where: "Section Feeding ecology and physiology, paragraph 1"
+  link: https://en.wikipedia.org/wiki/American_paddlefish
+
+concepts:
+  - id: langevin-equation
+    title: Kicked by molecules
+    summary: A small particle in a liquid feels drag and random kicks. One equation with a random force describes its path.
+    level: advanced
+    needs: [drag-force, thermal-fluctuations, biophysics/brownian-motion, mathematics/wiener-process]
+    sources: [maes-local-detailed-balance]
+  - id: fluctuation-dissipation-theorem
+    title: Wobble and drag belong together
+    summary: The same molecules that slow a particle down also kick it about. Its wobbling tells how it would answer a push.
+    level: expert
+    needs: [langevin-equation, boltzmann-distribution]
+    related: [biophysics/einstein-relation]
+    aliases: [johnson-noise, linear-response]
+    sources: [maes-local-detailed-balance]
+  - id: detailed-balance
+    title: Balance in every step
+    summary: "In equilibrium each process runs as often forwards as backwards. Where this fails, something drives the system."
+    level: expert
+    needs: [boltzmann-distribution, second-law-of-thermodynamics]
+    sources: [maes-local-detailed-balance]
+  - id: fluctuation-theorem
+    title: When entropy goes down for a moment
+    summary: In small systems entropy sometimes falls for a moment. An exact formula says how rarely.
+    level: expert
+    needs: [detailed-balance, statistical-entropy]
+    aliases: [jarzynski-equality, stochastic-thermodynamics]
+    sources: [maes-local-detailed-balance]
+  - id: landauers-principle
+    title: The cost of forgetting
+    summary: "Erasing one bit must give off a least amount of heat. This saves the second law from Maxwell's demon."
+    level: expert
+    needs: [statistical-entropy, second-law-of-thermodynamics, mathematics/information-entropy]
+    aliases: [maxwells-demon]
+    sources: [maes-local-detailed-balance]
+  - id: mpemba-effect
+    title: Can hot cool faster than cold?
+    summary: Some systems reach equilibrium sooner when they start further from it. For freezing water the experiments still disagree.
+    level: expert
+    needs: [detailed-balance]
+    sources: [maes-local-detailed-balance]
+
+lessons:
+  - id: kicks-and-drag
+    title: Kicks and drag
+    short: Kicks and drag
+    goal: How watching a speck of dust tells you about a push that never came.
+    teaches: [langevin-equation, fluctuation-dissipation-theorem]
+  - id: both-ways-equally-often
+    title: Both ways equally often
+    short: Both ways equally often
+    goal: How to see from single steps whether something is in balance.
+    teaches: [detailed-balance, fluctuation-theorem]
+  - id: the-cost-of-forgetting
+    title: The cost of forgetting
+    short: The cost of forgetting
+    goal: "Why a demon that sorts molecules can't win."
+    teaches: [landauers-principle]
+  - id: can-hot-beat-cold
+    title: Can hot beat cold?
+    short: Can hot beat cold?
+    goal: "An old kitchen riddle, and what careful experiments say."
+    teaches: [mpemba-effect]
+
+checkpoint:
+  id: far-from-equilibrium-checkpoint
+  title: Noise that helps
+  short: Checkpoint
+  goal: "Use kicks, balance and information to explain how noise can help a fish find food."

@@ -1,0 +1,89 @@
+format: unit/1
+id: waves
+title: Waves
+question: What moves when a wave moves?
+summary: "Waves carry energy across the sea and along a string, while the water and the string stay behind."
+
+animal:
+  model: mallard
+  name: Mallard
+  story: >-
+    When ducklings swim single file in their mother's wake, the waves cut their drag
+    dramatically. Calculations found the first two followers experience 158% and 133% drag
+    reduction, effectively getting a forward push from the wake.
+  source: asn-ducklings-swimming
+  where: Paragraphs on first two ducklings and wave riding
+  link: https://www.advancedsciencenews.com/how-ducklings-hacked-swimming/
+
+concepts:
+  - id: wave
+    title: What a wave is
+    summary: "A wave is a disturbance that travels. It carries energy, while the water or air it passes through only moves to and fro."
+    level: foundations
+    needs: [energy]
+    aliases: [transverse-wave, longitudinal-wave]
+    sources: [weideman-physics-9b, weideman-physics-9d, martin-introductory-physics-building-models]
+  - id: frequency
+    title: Frequency
+    summary: "Frequency counts how many waves pass by, or how many swings are made, in each second."
+    level: foundations
+    needs: [wave, units-of-measurement]
+    aliases: [hertz]
+    sources: [weideman-physics-9b, weideman-physics-9d, martin-introductory-physics-building-models]
+  - id: wavelength
+    title: Wavelength
+    summary: "Wavelength is the distance from crest to crest. Multiplied by the frequency, it gives the speed of the wave."
+    level: foundations
+    needs: [frequency, speed]
+    aliases: [wave-speed]
+    sources: [weideman-physics-9b, weideman-physics-9d, martin-introductory-physics-building-models]
+  - id: wave-interference
+    title: Interference
+    summary: "Where waves meet, they add up. Crest on crest makes a higher wave, and crest on trough can cancel out."
+    level: foundations
+    needs: [wave, wavelength]
+    aliases: [interference, superposition-of-waves]
+    sources: [weideman-physics-9b, weideman-physics-9d, martin-introductory-physics-building-models]
+  - id: standing-wave
+    title: Standing waves
+    summary: "Two equal waves that run in opposite directions make a pattern that stays in place, with points that never move."
+    level: foundations
+    needs: [wave-interference]
+    aliases: [standing-waves]
+    sources: [weideman-physics-9b, weideman-physics-9d, martin-introductory-physics-building-models]
+  - id: resonance
+    title: Resonance in oscillations
+    summary: Small pushes in the right rhythm build up a large swing.
+    level: foundations
+    needs: [frequency, energy]
+    related: [driven-oscillation]
+    aliases: [natural-frequency]
+    sources: [weideman-physics-9b, weideman-physics-9d, martin-introductory-physics-building-models]
+
+lessons:
+  - id: what-travels
+    title: "What travels, and what stays"
+    short: "What travels, and what stays"
+    goal: "Why a wave crosses the whole sea, but a floating cork only bobs."
+    teaches: [wave]
+  - id: from-crest-to-crest
+    title: From crest to crest
+    short: From crest to crest
+    goal: How to find the speed of a wave from two things you can count and measure.
+    teaches: [frequency, wavelength]
+  - id: when-waves-meet
+    title: When waves meet
+    short: When waves meet
+    goal: "How two waves can add up to nothing, and how a string finds its notes."
+    teaches: [wave-interference, standing-wave]
+  - id: the-right-rhythm
+    title: The right rhythm
+    short: The right rhythm
+    goal: "How small pushes move a heavy swing, and why a glass can sing."
+    teaches: [resonance]
+
+checkpoint:
+  id: waves-checkpoint
+  title: "Riding your mother's waves"
+  short: Checkpoint
+  goal: "Use crests, troughs and interference to find the best place for a duckling behind its mother."

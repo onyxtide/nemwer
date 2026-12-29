@@ -1,0 +1,69 @@
+format: unit/1
+id: rotating-frames
+title: On a turning world
+question: Why do storms spin the other way in the south?
+summary: "Forces that come from your own motion, winds on a spinning planet, and why a thrown phone flips over."
+
+animal:
+  model: crane-fly
+  name: Crane fly
+  story: >-
+    Flies such as crane flies turn their hind wings into club-shaped halteres. Vibrating fast in
+    flight, halteres feel a sideways Coriolis force whenever the insect rotates, acting like
+    tiny built-in gyroscopes.
+  source: wikipedia-halteres
+  where: "Lead, paragraphs 1 and 2"
+  link: https://en.wikipedia.org/wiki/Halteres
+
+concepts:
+  - id: inertial-force
+    title: Forces from your own motion
+    summary: "In a frame that speeds up or turns, things seem to feel extra forces. These come from the frame, not from another thing."
+    level: core
+    needs: [frame-of-reference, newtons-first-law, centripetal-force]
+    aliases: [fictitious-force, centrifugal-force]
+    sources: [omta-geophysical-flows, weideman-physics-9ha]
+  - id: coriolis-effect
+    title: The Coriolis effect
+    summary: "On a turning Earth moving air and water drift sideways, to the right in the north and to the left in the south."
+    level: core
+    needs: [inertial-force, angular-velocity, mathematics/cross-product]
+    aliases: [coriolis-force, foucault-pendulum]
+    sources: [omta-geophysical-flows, weideman-physics-9ha]
+  - id: inertia-tensor
+    title: The inertia tensor
+    summary: A body resists turning differently about each axis. Three main axes at right angles sum it all up.
+    level: advanced
+    needs: [moment-of-inertia, angular-momentum, mathematics/eigenvalues]
+    aliases: [principal-axes]
+    sources: [omta-geophysical-flows, weideman-physics-9ha]
+  - id: euler-equations-of-rotation
+    title: The flip in the middle
+    summary: A body turns steadily about the axes with the largest and the smallest moment of inertia. About the middle one it flips over.
+    level: advanced
+    needs: [inertia-tensor, conservation-of-angular-momentum]
+    aliases: [intermediate-axis-theorem, eulers-equations]
+    sources: [omta-geophysical-flows, weideman-physics-9ha]
+
+lessons:
+  - id: the-force-that-is-not-there
+    title: "The force that isn't there"
+    short: "The force that isn't there"
+    goal: Why you are pressed into the seat when nothing pushes you.
+    teaches: [inertial-force]
+  - id: a-sideways-drift
+    title: A sideways drift
+    short: A sideways drift
+    goal: "Why winds circle, and what a pendulum in a tall hall can show about the Earth."
+    teaches: [coriolis-effect]
+  - id: the-flip-in-the-middle
+    title: The flip in the middle
+    short: The flip in the middle
+    goal: "Why a tennis racket turns over when you throw it, whatever you try."
+    teaches: [inertia-tensor, euler-equations-of-rotation]
+
+checkpoint:
+  id: rotating-frames-checkpoint
+  title: The gyroscope of a crane fly
+  short: Checkpoint
+  goal: Use turning frames to explain how a fly feels that it is turning.

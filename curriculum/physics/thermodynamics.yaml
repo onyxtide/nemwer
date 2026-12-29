@@ -1,0 +1,106 @@
+format: unit/1
+id: thermodynamics
+title: Thermodynamics
+question: Why can no engine turn all its heat into work?
+summary: "Heat, work and the one law of physics that knows the difference between yesterday and tomorrow."
+
+animal:
+  model: mine-horse
+  name: Mine horse
+  story: >-
+    Thomas Savery named his 1702 pamphlet on a steam water pump The Miner's Friend. To explain
+    its power, he compared the pump with the number of horses it could replace lifting water
+    from mines.
+  source: savery-miners-friend
+  where: Opening section comparing steam engines to horses
+  link: https://www.gutenberg.org/ebooks/46879
+
+concepts:
+  - id: irreversibility
+    title: Things that never run backwards
+    summary: Milk mixes into coffee but never separates again by itself. Most things around us happen in one direction only.
+    level: foundations
+    needs: [heat, conservation-of-energy]
+    aliases: [arrow-of-time]
+    sources: [weideman-physics-9b, styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: internal-energy
+    title: Internal energy
+    summary: "The energy of all particles inside a thing, from their motion and from the forces between them, is its internal energy."
+    level: core
+    needs: [thermal-motion, energy, kinetic-theory-of-gases]
+    sources: [weideman-physics-9b, styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: first-law-of-thermodynamics
+    title: The first law of thermodynamics
+    summary: Internal energy changes only through heat and work. This is conservation of energy with warmth counted in.
+    level: core
+    needs: [internal-energy, heat, work, conservation-of-energy]
+    aliases: [first-law]
+    sources: [weideman-physics-9b, styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: thermodynamic-process
+    title: Four ways to change a gas
+    summary: "A gas can change at fixed temperature, pressure or volume, or without any heat. The area under its curve is the work."
+    level: core
+    needs: [first-law-of-thermodynamics, ideal-gas-law, mathematics/integral]
+    aliases: [adiabatic-process, isothermal-process]
+    sources: [weideman-physics-9b, styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: heat-engine
+    title: Heat engines
+    summary: "An engine takes in heat, turns part of it into work and gives the rest to something colder. Run backwards, it is a fridge."
+    level: core
+    needs: [thermodynamic-process]
+    aliases: [heat-pump, refrigerator, steam-engine]
+    sources: [weideman-physics-9b, styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: carnot-efficiency
+    title: The best possible engine
+    summary: No engine between two temperatures can beat the one that Carnot described. The limit depends only on these temperatures.
+    level: core
+    needs: [heat-engine, temperature]
+    aliases: [carnot-cycle]
+    sources: [weideman-physics-9b, styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: second-law-of-thermodynamics
+    title: The second law of thermodynamics
+    summary: "Heat never flows from cold to hot by itself, and no engine that runs in cycles can turn heat completely into work."
+    level: core
+    needs: [irreversibility, heat-engine]
+    aliases: [second-law]
+    sources: [weideman-physics-9b, styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: entropy
+    title: Entropy and heat
+    summary: "Entropy grows whenever something can't be undone. In a system cut off from everything else, it never goes down."
+    level: core
+    needs: [second-law-of-thermodynamics, carnot-efficiency]
+    related: [chemistry/entropy, statistical-entropy]
+    sources: [weideman-physics-9b, styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: no-way-back
+    title: No way back
+    short: No way back
+    goal: How to tell whether a film is running backwards.
+    teaches: [irreversibility]
+  - id: the-energy-inside
+    title: The energy inside
+    short: The energy inside
+    goal: Why a bicycle pump gets warm.
+    teaches: [internal-energy, first-law-of-thermodynamics]
+  - id: four-ways-to-squeeze-a-gas
+    title: Four ways to squeeze a gas
+    short: Four ways to squeeze a gas
+    goal: How one drawing shows what a gas does and how much work comes out.
+    teaches: [thermodynamic-process]
+  - id: engines-and-fridges
+    title: Engines and fridges
+    short: Engines and fridges
+    goal: "How a fridge moves heat the hard way, and what no engine can ever do."
+    teaches: [heat-engine, carnot-efficiency]
+  - id: the-law-with-a-direction
+    title: The law with a direction
+    short: The law with a direction
+    goal: What a melting ice cube has to do with the arrow of time.
+    teaches: [second-law-of-thermodynamics, entropy]
+
+checkpoint:
+  id: thermodynamics-checkpoint
+  title: The work of horses
+  short: Checkpoint
+  goal: "Use heat, work and entropy to compare an animal with the first steam engines."

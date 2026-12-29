@@ -1,0 +1,86 @@
+format: unit/1
+id: warm-and-cold
+title: Warm and cold
+question: What does a thermometer measure?
+summary: "Hidden jostling inside all things. It explains temperature, why bridges have gaps, and why ice water stays at zero degrees."
+
+animal:
+  model: brush-turkey
+  name: Australian brush-turkey
+  story: >-
+    The male Australian brushturkey piles leaves, compost and earth into a mound up to 1.5
+    metres high. Rot warms the eggs, and he adds or removes litter to hold the nest near 33 to
+    35 °C.
+  source: wikipedia-australian-brushturkey
+  where: "Section Reproduction, paragraph 1"
+  link: https://en.wikipedia.org/wiki/Australian_brushturkey
+
+concepts:
+  - id: thermal-motion
+    title: Thermal motion
+    summary: The particles of every thing are always moving. What we call warmth is this hidden jostling.
+    level: foundations
+    needs: [speed, chemistry/molecule]
+    related: [biophysics/brownian-motion]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: temperature
+    title: Temperature
+    summary: "Temperature tells which way heat flows. The higher it is, the more strongly particles jostle, and absolute zero is its lowest limit."
+    level: foundations
+    needs: [thermal-motion]
+    aliases: [absolute-zero, kelvin]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: thermal-expansion
+    title: Thermal expansion
+    summary: "Most things get a little bigger when they warm up, because their particles jostle more and need more room. Water near freezing is an exception."
+    level: foundations
+    needs: [thermal-motion, temperature]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: heat
+    title: Heat
+    summary: "Heat is energy on its way from something hot to something cold. A thing contains energy, not heat."
+    level: foundations
+    needs: [energy, temperature]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: heat-capacity
+    title: Heat capacity
+    summary: Some materials need more energy than others to get one degree warmer. Water needs a lot.
+    level: foundations
+    needs: [heat]
+    aliases: [specific-heat]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: latent-heat
+    title: Latent heat
+    summary: Melting and boiling take in energy without raising the temperature. Freezing and condensing give it back.
+    level: foundations
+    needs: [heat, temperature, chemistry/states-of-matter]
+    related: [chemistry/phase-change]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: the-hidden-jostling
+    title: The hidden jostling
+    short: The hidden jostling
+    goal: "What a thermometer really measures, and why there is a lowest temperature."
+    teaches: [thermal-motion, temperature]
+  - id: room-to-grow
+    title: Room to grow
+    short: Room to grow
+    goal: "Why bridges have gaps, and why ice floats on a lake."
+    teaches: [thermal-expansion]
+  - id: slow-to-warm
+    title: "Slow to warm, slow to cool"
+    short: "Slow to warm, slow to cool"
+    goal: Why the sea is still cool in early summer and still warm in autumn.
+    teaches: [heat, heat-capacity]
+  - id: where-the-heat-hides
+    title: Where the heat hides
+    short: Where the heat hides
+    goal: Why ice water stays at zero degrees until the last bit of ice is gone.
+    teaches: [latent-heat]
+
+checkpoint:
+  id: warm-and-cold-checkpoint
+  title: A nest that heats itself
+  short: Checkpoint
+  goal: "Use heat, temperature and capacity to explain how a bird keeps its eggs warm without sitting on them."

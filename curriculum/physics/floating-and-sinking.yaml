@@ -1,0 +1,93 @@
+format: unit/1
+id: floating-and-sinking
+title: Floating and sinking
+question: Why does a steel ship float?
+summary: "Pressure, density and the push of water and air. They decide what floats, what sinks and who can walk on a pond."
+
+animal:
+  model: water-strider
+  name: Water strider
+  story: >-
+    Water striders stay afloat thanks to surface tension and water-repelling legs. MIT
+    researchers showed that rowing strokes shed swirling vortices beneath the surface,
+    transferring backward momentum to water and driving the insects forward.
+  source: mit-news-robostrider
+  where: Paragraphs on vortices and rowing motion
+  link: https://news.mit.edu/2003/robostrider
+
+concepts:
+  - id: density
+    title: Density
+    summary: Density is mass divided by volume. It tells you whether something is heavy for its size.
+    level: foundations
+    needs: [mass, mathematics/volume, mathematics/ratios]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: pressure
+    title: Pressure
+    summary: Pressure is force spread over an area. The same push hurts more through a point than through a flat hand.
+    level: foundations
+    needs: [force, mathematics/area]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: atmospheric-pressure
+    title: The pressure of the air
+    summary: The air above us has weight. At sea level it presses on every square centimetre with about ten newtons.
+    level: foundations
+    needs: [pressure, weight]
+    aliases: [air-pressure]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: hydrostatic-pressure
+    title: Pressure in liquids
+    summary: "In a liquid at rest, pressure grows with depth and pushes in all directions."
+    level: foundations
+    needs: [pressure, density, weight]
+    related: [biophysics/pressure-in-a-column]
+    aliases: [pressure-in-fluids, pascals-principle]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: buoyancy
+    title: Buoyancy
+    summary: A fluid pushes a thing up as hard as the weight of the fluid that it pushes aside.
+    level: foundations
+    needs: [hydrostatic-pressure]
+    aliases: [archimedes-principle]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: surface-tension
+    title: Surface tension at work
+    summary: "The surface of a liquid pulls itself tight, because its molecules attract each other. This rounds drops and can carry an insect."
+    level: foundations
+    needs: [force, chemistry/molecule]
+    related: [chemistry/surface-tension]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+  - id: capillary-action
+    title: Capillary action
+    summary: "A liquid that wets the walls of a narrow tube climbs up inside it. The narrower the tube, the higher it gets."
+    level: foundations
+    needs: [surface-tension]
+    sources: [weideman-physics-9b, martin-introductory-physics-building-models]
+
+lessons:
+  - id: heavy-for-its-size
+    title: Heavy for its size
+    short: Heavy for its size
+    goal: "What Archimedes needed to know about the king's crown."
+    teaches: [density]
+  - id: a-point-and-a-palm
+    title: A point and a palm
+    short: A point and a palm
+    goal: "Why snowshoes carry you, and why you don't feel the weight of the air."
+    teaches: [pressure, atmospheric-pressure]
+  - id: why-ships-float
+    title: Why a steel ship floats
+    short: Why a steel ship floats
+    goal: "How the push of deep water holds up ships, swimmers and icebergs."
+    teaches: [hydrostatic-pressure, buoyancy]
+  - id: walking-on-water
+    title: Walking on water
+    short: Walking on water
+    goal: "What carries a water strider, and what pulls a spill up into a paper towel."
+    teaches: [surface-tension, capillary-action]
+
+checkpoint:
+  id: floating-and-sinking-checkpoint
+  title: Sink or swim?
+  short: Checkpoint
+  goal: "Use density, pressure and surface tension to explain who stays on top of a pond, and why."

@@ -1,0 +1,74 @@
+format: unit/1
+id: falling
+title: Falling
+question: Would a hammer and a feather ever land together?
+summary: "Gravity pulls everything down in the same way, until the air joins in. And the pull that drops an apple also holds the Moon."
+
+animal:
+  model: wandering-salamander
+  name: Wandering salamander
+  story: >-
+    The wandering salamander climbs high into coast redwoods with no webbing or skin flaps. In a
+    wind tunnel it held a parachuting pose that slowed its vertical fall by up to ten per cent.
+  source: usf-skydiving-salamander
+  where: Opening paragraphs on wind-tunnel descent speed
+  link: https://www.usf.edu/news/2022/usf-biologist-discovers-skydiving-salamander.aspx
+
+concepts:
+  - id: weight
+    title: Weight
+    summary: "Weight is the pull of gravity on a thing. It depends on where you are, while mass does not."
+    level: foundations
+    needs: [force, mass]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: free-fall
+    title: Free fall
+    summary: "Where only gravity acts, all things in one place fall with the same acceleration, however heavy they are."
+    level: foundations
+    needs: [weight, acceleration, newtons-second-law]
+    aliases: [gravitational-acceleration]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: air-resistance
+    title: Air resistance
+    summary: "Air pushes back against anything that moves through it, and more strongly the faster and the wider it is."
+    level: foundations
+    needs: [force, speed]
+    related: [drag-force]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: terminal-velocity
+    title: Terminal velocity
+    summary: A falling thing speeds up until the push of the air equals its weight. From then on its speed stays the same.
+    level: foundations
+    needs: [free-fall, air-resistance, newtons-first-law]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: universal-gravitation
+    title: Universal gravitation
+    summary: "Every mass attracts every other. The pull grows with both masses, and at twice the distance it is four times weaker."
+    level: foundations
+    needs: [weight, mass, mathematics/powers]
+    related: [space-science/orbit-as-free-fall]
+    aliases: [gravity, gravitation, newtons-law-of-gravitation]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+
+lessons:
+  - id: the-hammer-and-the-feather
+    title: The hammer and the feather
+    short: The hammer and the feather
+    goal: "Why a heavy thing doesn't fall faster than a light one once the air is gone."
+    teaches: [weight, free-fall]
+  - id: when-air-pushes-back
+    title: When the air pushes back
+    short: When the air pushes back
+    goal: "Why raindrops don't hurt, and what a parachute changes."
+    teaches: [air-resistance, terminal-velocity]
+  - id: the-apple-and-the-moon
+    title: The apple and the Moon
+    short: The apple and the Moon
+    goal: How one law covers both the fall of an apple and the path of the Moon.
+    teaches: [universal-gravitation]
+
+checkpoint:
+  id: falling-checkpoint
+  title: A leap from the treetop
+  short: Checkpoint
+  goal: "Use weight, air and gravity to follow a small animal on its way down."

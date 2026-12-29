@@ -1,0 +1,97 @@
+format: unit/1
+id: predicting-motion
+title: Predicting motion
+question: Can you know where a ball will land before you throw it?
+summary: "Formulas and small drawings that tell where things go: thrown, pushed, stacked, sliding or on a curve."
+
+animal:
+  model: chow-chow
+  name: Wet dog
+  story: >-
+    After a swim, a wet dog does not wait for the Sun. Researchers at Georgia Tech measured that
+    a rapid shake flings off about 70 per cent of the water in a dog's fur in four seconds.
+  source: smithsonian-wet-dog-shake
+  where: Closing note citing Georgia Tech wet-dog measurement
+  link: https://www.smithsonianmag.com/innovation/how-dogs-fight-cancer-39429767/
+
+concepts:
+  - id: equations-of-motion
+    title: Equations of motion
+    summary: "With a steady acceleration, two short formulas give the velocity and the position at any later time."
+    level: core
+    needs: [acceleration, motion-graphs, mathematics/quadratic-functions, mathematics/derivative]
+    aliases: [kinematic-equations]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: projectile-motion
+    title: Projectile motion
+    summary: A thrown ball moves steadily sideways while it falls freely. Together this makes a parabola.
+    level: core
+    needs: [equations-of-motion, free-fall, mathematics/vector-components]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: relative-velocity
+    title: Adding velocities
+    summary: The velocity you see from a moving train is that over the ground minus your own.
+    level: core
+    needs: [velocity, frame-of-reference, mathematics/vectors]
+    aliases: [galilean-transformation]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: free-body-diagram
+    title: Free-body diagrams
+    summary: "Draw one thing alone, with an arrow for each force on it. Newton's second law then gives its motion."
+    level: core
+    needs: [newtons-second-law, newtons-third-law, mathematics/vector-components]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: contact-forces
+    title: Normal force and tension
+    summary: A table pushes and a rope pulls just hard enough to stop things from passing through or coming apart.
+    level: core
+    needs: [free-body-diagram]
+    aliases: [normal-force, tension]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: static-and-kinetic-friction
+    title: Friction in numbers
+    summary: "Before something slides, friction grows with the pull, up to a limit. Once it slides, friction is usually weaker."
+    level: core
+    needs: [friction, contact-forces]
+    aliases: [coefficient-of-friction]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: centripetal-force
+    title: Moving in a circle
+    summary: "To keep something on a circle, a force has to pull it towards the centre all the time."
+    level: core
+    needs: [newtons-second-law, acceleration, mathematics/circles]
+    aliases: [circular-motion, centripetal-acceleration]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+
+lessons:
+  - id: two-formulas-for-a-fall
+    title: Two formulas for a fall
+    short: Two formulas for a fall
+    goal: "How to work out where something is at any moment, from its start and its acceleration."
+    teaches: [equations-of-motion]
+  - id: two-motions-in-one
+    title: Two motions in one
+    short: Two motions in one
+    goal: Why a ball thrown sideways lands together with one that is dropped.
+    teaches: [projectile-motion, relative-velocity]
+  - id: one-thing-at-a-time
+    title: One thing at a time
+    short: One thing at a time
+    goal: "How a small drawing untangles ropes, ramps and stacked boxes."
+    teaches: [free-body-diagram, contact-forces]
+  - id: about-to-slide
+    title: About to slide
+    short: About to slide
+    goal: "Why it is harder to get a box moving than to keep it going, and how brakes use this."
+    teaches: [static-and-kinetic-friction]
+  - id: round-the-bend
+    title: Round the bend
+    short: Round the bend
+    goal: "What holds a car on a curve, and why you feel pushed outwards."
+    teaches: [centripetal-force]
+
+checkpoint:
+  id: predicting-motion-checkpoint
+  title: Shake like a wet dog
+  short: Checkpoint
+  goal: Use forces and circles to work out how fast an animal must shake to get dry.

@@ -1,0 +1,75 @@
+format: unit/1
+id: magnetism
+title: Magnetism
+question: What does a compass needle feel?
+summary: "Magnets, coils and currents. Together they turn motors, light cities and show the way north."
+
+animal:
+  model: spiny-lobster
+  name: Spiny lobster
+  story: >-
+    Spiny lobsters sometimes march across the seafloor in single-file lines more than 50
+    lobsters long. Along with ocean smells and tastes, they can navigate by detecting the
+    Earth's magnetic field.
+  source: wikipedia-spiny-lobster
+  where: "Lead, paragraph 1"
+  link: https://en.wikipedia.org/wiki/Spiny_lobster
+
+concepts:
+  - id: magnet
+    title: Magnets
+    summary: "Every magnet has a north and a south pole. Cut it in two, and each half has both again."
+    level: foundations
+    needs: [force]
+    aliases: [magnetic-poles]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: magnetic-field
+    title: Magnetic field
+    summary: "A magnet changes the space around it. This field can be drawn as lines, and a compass needle follows them."
+    level: foundations
+    needs: [magnet]
+    aliases: [compass]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electromagnet
+    title: Electromagnets
+    summary: Every electric current makes a magnetic field. Winding the wire into a coil makes it strong.
+    level: foundations
+    needs: [electric-current, magnetic-field]
+    aliases: [solenoid]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electric-motor
+    title: Electric motors
+    summary: A magnetic field pushes a wire that carries a current. A motor turns this push into rotation.
+    level: foundations
+    needs: [electromagnet, force]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+  - id: electromagnetic-induction
+    title: Electromagnetic induction
+    summary: A changing magnetic field drives a current through a closed loop of wire. Generators work this way.
+    level: foundations
+    needs: [magnetic-field, electric-current, voltage]
+    aliases: [generator, dynamo]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models]
+
+lessons:
+  - id: always-two-poles
+    title: Always two poles
+    short: Always two poles
+    goal: "What surrounds a magnet, and why nobody can hold a north pole on its own."
+    teaches: [magnet, magnetic-field]
+  - id: a-magnet-you-can-switch-off
+    title: A magnet you can switch off
+    short: A magnet you can switch off
+    goal: "How a current becomes a magnet, and what doorbells and scrapyards do with it."
+    teaches: [electromagnet]
+  - id: from-current-to-motion
+    title: From current to motion and back
+    short: Current and motion
+    goal: Why the same machine can drive a train and brake it.
+    teaches: [electric-motor, electromagnetic-induction]
+
+checkpoint:
+  id: magnetism-checkpoint
+  title: Lobsters with a compass
+  short: Checkpoint
+  goal: Use fields and poles to explain how an animal can find its way home without seeing anything.

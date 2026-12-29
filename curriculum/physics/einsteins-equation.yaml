@@ -1,0 +1,98 @@
+format: unit/1
+id: einsteins-equation
+title: "Einstein's equation"
+question: How does matter tell spacetime to bend?
+summary: "The full equation of gravity, the waves inside it, and the place where it meets quantum theory and nobody knows the way."
+
+animal:
+  model: atlantic-croaker
+  name: Fish at the waterfall
+  story: >-
+    Bill Unruh launched analogue gravity by comparing a screaming fish tumbling over a waterfall
+    with light trapped inside a black hole. Once the water flows faster than sound, no cry
+    climbs back upstream.
+  source: quanta-analogue-black-holes
+  where: "Paragraph introducing Bill Unruh's waterfall analogy"
+  link: https://www.quantamagazine.org/she-turns-fluids-into-black-holes-and-inflating-universes-20221212/
+
+concepts:
+  - id: riemann-curvature
+    title: Curvature you can feel
+    summary: Two falling things that drift apart or together reveal curvature. A tensor records this for every direction.
+    level: expert
+    needs: [metric, geodesic, mathematics/curvature-tensor]
+    related: [space-science/tidal-forces]
+    aliases: [geodesic-deviation]
+    sources: [crowell-general-relativity, basile-lectures-quantum-gravity]
+  - id: stress-energy-tensor
+    title: Everything that gravitates
+    summary: "Energy, momentum, pressure and stress all bend spacetime. One table holds them all."
+    level: expert
+    needs: [four-vectors, energy-momentum-relation, pressure, mathematics/tensors]
+    sources: [crowell-general-relativity, basile-lectures-quantum-gravity]
+  - id: einstein-field-equations
+    title: "Einstein's equation"
+    summary: "Curvature stands on one side, energy and momentum on the other. Ten linked equations say how each shapes the other."
+    level: expert
+    needs: [riemann-curvature, stress-energy-tensor]
+    sources: [crowell-general-relativity, basile-lectures-quantum-gravity]
+  - id: linearised-gravity
+    title: Ripples in spacetime
+    summary: "Where gravity is weak, the equation turns into one for waves that run at the speed of light."
+    level: expert
+    needs: [einstein-field-equations, electromagnetic-wave]
+    related: [astrophysics/gravitational-wave]
+    sources: [crowell-general-relativity, basile-lectures-quantum-gravity]
+  - id: planck-scale
+    title: Where two theories meet
+    summary: "At lengths about twenty powers of ten below the size of a proton, gravity and quantum effects should matter equally. No experiment comes close."
+    level: expert
+    needs: [gravitational-constant, dimensional-analysis, quantum-mechanics/planck-constant]
+    sources: [basile-lectures-quantum-gravity, nist-codata-constants-2022]
+  - id: quantum-gravity
+    title: An open question
+    summary: "Nobody knows yet how gravity and quantum theory fit together. There are several ideas, and no experiment has confirmed any of them."
+    level: expert
+    needs: [planck-scale, einstein-field-equations]
+    aliases: [string-theory, loop-quantum-gravity]
+    sources: [basile-lectures-quantum-gravity]
+  - id: analogue-gravity
+    title: A horizon made of water
+    summary: "Where water flows faster than its waves, nothing gets back upstream. Such flows imitate some properties of a black hole's edge."
+    level: expert
+    needs: [schwarzschild-metric, wave-equation]
+    aliases: [dumb-hole]
+    sources: [crowell-general-relativity, basile-lectures-quantum-gravity]
+
+lessons:
+  - id: drifting-apart
+    title: Drifting apart
+    short: Drifting apart
+    goal: "How two falling stones reveal what one alone can't feel."
+    teaches: [riemann-curvature]
+  - id: bend-and-be-bent
+    title: Bend and be bent
+    short: Bend and be bent
+    goal: "What stands on each side of Einstein's equation, and what it leaves out."
+    teaches: [stress-energy-tensor, einstein-field-equations]
+  - id: ripples-in-spacetime
+    title: Ripples in spacetime
+    short: Ripples in spacetime
+    goal: How shaking masses send out waves of space itself.
+    teaches: [linearised-gravity]
+  - id: where-two-theories-meet
+    title: Where two theories meet
+    short: Where two theories meet
+    goal: "Why two theories that both work don't fit together."
+    teaches: [planck-scale, quantum-gravity]
+  - id: a-horizon-made-of-water
+    title: A horizon made of water
+    short: A horizon made of water
+    goal: "What a river can teach about black holes, and what it can't."
+    teaches: [analogue-gravity]
+
+checkpoint:
+  id: einsteins-equation-checkpoint
+  title: The fish at the waterfall
+  short: Checkpoint
+  goal: "Use curvature, waves and horizons to explain why a cry never comes back."

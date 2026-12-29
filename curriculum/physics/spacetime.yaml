@@ -1,0 +1,102 @@
+format: unit/1
+id: spacetime
+title: Spacetime
+question: "What stays the same when time and length don't?"
+summary: "One picture and one invariant put clocks, rulers, speed and energy into order."
+
+animal:
+  model: newfoundland-dog
+  name: Newfoundland dog
+  story: >-
+    In Jules Verne's From the Earth to the Moon, the travellers agree to bring a large
+    Newfoundland dog aboard their projectile. Relativistic round-trip voyages inspired the
+    twin paradox, where a traveller ages less than someone at home.
+  source: verne-earth-to-moon
+  where: "Chapter XXV, Final Details"
+  link: https://www.gutenberg.org/ebooks/83
+
+concepts:
+  - id: spacetime-diagram
+    title: Spacetime diagrams
+    summary: "With space drawn sideways and time upwards, each thing becomes a line. The paths of light divide what can influence what."
+    level: core
+    needs: [motion-graphs, constant-speed-of-light, relativity-of-simultaneity]
+    aliases: [world-line, light-cone]
+    sources: [weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity]
+  - id: lorentz-transformation
+    title: The Lorentz transformation
+    summary: Two formulas turn the place and time of an event for one observer into those for another who moves past.
+    level: core
+    needs: [spacetime-diagram, time-dilation, length-contraction, mathematics/simultaneous-equations]
+    sources: [weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity]
+  - id: relativistic-velocity-addition
+    title: Adding speeds near light
+    summary: "Near the speed of light, speeds don't add up in the usual way. The sum never passes the speed of light."
+    level: core
+    needs: [lorentz-transformation, relative-velocity]
+    sources: [weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity]
+  - id: spacetime-interval
+    title: The interval
+    summary: "Observers disagree about distance and about time, but they all agree on one combination of the two."
+    level: core
+    needs: [lorentz-transformation]
+    aliases: [proper-time]
+    sources: [weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity]
+  - id: relativistic-doppler-effect
+    title: Shifted light
+    summary: "Light from a source that comes closer is shifted to shorter waves, and light from one that leaves to longer ones."
+    level: core
+    needs: [doppler-effect, lorentz-transformation]
+    aliases: [relativistic-redshift]
+    sources: [weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity]
+  - id: relativistic-momentum
+    title: Momentum near the speed of light
+    summary: "Near the speed of light momentum grows without limit, so no push can bring a mass up to that speed."
+    level: core
+    needs: [momentum, time-dilation]
+    sources: [weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity]
+  - id: energy-momentum-relation
+    title: "Energy, momentum and mass"
+    summary: "One equation ties energy, momentum and mass together. It also covers light, which has no mass."
+    level: core
+    needs: [relativistic-momentum, mass-energy-equivalence]
+    sources: [weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity]
+  - id: four-vectors
+    title: Four-vectors
+    summary: "Time and space, or energy and momentum, form one quantity with four parts. This makes laws look the same for all observers."
+    level: advanced
+    needs: [spacetime-interval, energy-momentum-relation, mathematics/inner-product]
+    sources: [weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity]
+
+lessons:
+  - id: histories-as-lines
+    title: Histories as lines
+    short: Histories as lines
+    goal: "How a drawing shows what can still be changed and what can't."
+    teaches: [spacetime-diagram]
+  - id: from-my-view-to-yours
+    title: From my view to yours
+    short: From my view to yours
+    goal: How to work out what somebody else sees who flies past you.
+    teaches: [lorentz-transformation, relativistic-velocity-addition]
+  - id: what-everyone-agrees-on
+    title: What everyone agrees on
+    short: What everyone agrees on
+    goal: "Which quantity is the same for all, and why the twin who travels comes back younger."
+    teaches: [spacetime-interval, relativistic-doppler-effect]
+  - id: towards-the-speed-of-light
+    title: Towards the speed of light
+    short: Towards the speed of light
+    goal: Why no engine is strong enough to reach the speed of light.
+    teaches: [relativistic-momentum, energy-momentum-relation]
+  - id: four-numbers-in-one
+    title: Four numbers in one
+    short: Four numbers in one
+    goal: How to write laws that everybody can agree on.
+    teaches: [four-vectors]
+
+checkpoint:
+  id: spacetime-checkpoint
+  title: The traveller in the projectile
+  short: Checkpoint
+  goal: "Use diagrams, clocks and energy for a journey close to the speed of light."
