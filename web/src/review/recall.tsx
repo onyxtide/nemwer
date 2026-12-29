@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Lesson } from '../lib/content';
 import { worksIn, type Question } from '../lib/kept';
-import { GRADES, type Grade, type Memory } from '../lib/memory';
+import type { Grade, Memory } from '../lib/memory';
 import { Inline, Words } from '../parts/words';
 import { Card, type Open } from '../player/cards';
 import { LessonHere } from '../player/here';
@@ -37,19 +37,11 @@ export function Recall({ question, lesson, memory, now, title, shown, grade, fir
     was.current = shown;
   }, [shown]);
 
-  // 1 to 4 work as long as the focus is in this question
-  const press = (event: KeyboardEvent) => {
-    const wanted = GRADES[Number(event.key) - 1];
-    if (!shown || !wanted || card || event.metaKey || event.ctrlKey || event.altKey) return;
-    event.preventDefault();
-    onGrade(wanted);
-  };
-
   const [start, ...rest] = question.ask;
   const works = worksIn(question.answer);
   return (
     <LessonHere.Provider value={lesson}>
-      <section class="recall" aria-labelledby="recall" onKeyDown={press}>
+      <section class="recall" aria-labelledby="recall">
         <div class="recall-words">
           {title && <p class="soft">{title}</p>}
           <h2 id="recall" ref={heading} tabIndex={-1}>

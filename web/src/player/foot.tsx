@@ -111,7 +111,7 @@ export function Foot({ exercise, now, last, challenge, onHint, onAgain, onNext, 
             </button>
           )}
           {now.hints < hints.length && (
-            <button type="button" class="button quiet" onClick={onHint}>
+            <button type="button" class="button quiet" aria-keyshortcuts="h" title="Show a hint (H)" onClick={onHint}>
               {now.hints ? 'Another hint' : 'Hint'}
             </button>
           )}

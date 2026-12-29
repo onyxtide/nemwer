@@ -271,6 +271,87 @@ export function prepareLesson(lesson, read, folders = {}) {
   return { lesson: visit(lesson), files: [...files] };
 }
 
+/** Splits one RFC-4180 CSV line, preserving commas inside quoted fields and unescaping doubled quotes. */
+export function parseCsvLine(line) {
+  const fields = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (quoted) {
+      if (ch === '"') {
+        if (line[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else quoted = false;
+      } else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ',') {
+      fields.push(field);
+      field = '';
+    } else field += ch;
+  }
+  fields.push(field);
+  return fields;
+}
+
+const normalizeDoi = (doi) =>
+  typeof doi === 'string'
+    ? doi
+        .trim()
+        .replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')
+        .replace(/^doi:\s*/i, '')
+        .toLowerCase()
+    : '';
+
+/** Parses a paper-list CSV string into lowercase DOI -> { pmc?, tier? }. */
+export function parsePaperMetaCsv(text, target = new Map()) {
+  const lines = text.split(/\r?\n/);
+  if (!lines.length) return target;
+  const header = parseCsvLine(lines[0]).map((name) => name.trim().toLowerCase());
+  const doiCol = header.indexOf('doi');
+  const pmcCol = header.indexOf('pmc');
+  const tierCol = header.indexOf('tier');
+  if (doiCol < 0 || (pmcCol < 0 && tierCol < 0)) return target;
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line || !line.trim()) continue;
+    const cols = parseCsvLine(line);
+    const doi = normalizeDoi(cols[doiCol]);
+    if (!doi) continue;
+    const rawPmc = pmcCol >= 0 ? (cols[pmcCol] ?? '').trim().toUpperCase() : '';
+    const pmc = /^PMC\d+$/.test(rawPmc) ? rawPmc : undefined;
+    const rawTier = tierCol >= 0 ? (cols[tierCol] ?? '').trim() : '';
+    const tier = rawTier || undefined;
+    if (!pmc && !tier) continue;
+    const prev = target.get(doi);
+    target.set(doi, { ...(prev ?? {}), ...(pmc && !prev?.pmc ? { pmc } : {}), ...(tier && !prev?.tier ? { tier } : {}) });
+  }
+  return target;
+}
+
+/** Reads every *.csv in papersDir (if present) into a map of lowercase DOI -> { pmc?, tier? }. */
+export function readPaperMeta(papersDir) {
+  const map = new Map();
+  if (!papersDir || !existsSync(papersDir)) return map;
+  for (const name of readdirSync(papersDir).sort()) {
+    if (!name.endsWith('.csv')) continue;
+    parsePaperMetaCsv(readFileSync(join(papersDir, name), 'utf8'), map);
+  }
+  return map;
+}
+
+/** Adds optional pmc and tier metadata to a source record when its DOI appears in paperMeta. */
+export function enrichSource(source, paperMeta) {
+  if (!source || !paperMeta?.size) return source;
+  const meta = paperMeta.get(normalizeDoi(source.doi));
+  if (!meta) return source;
+  const next = { ...source };
+  if (meta.pmc && !next.pmc) next.pmc = meta.pmc;
+  if (meta.tier && !next.tier) next.tier = meta.tier;
+  return next;
+}
+
 export function works(lessons) {
   const found = new Map();
   for (const lesson of lessons) {
@@ -351,10 +432,12 @@ async function run() {
     }
   }
 
+  const paperMeta = readPaperMeta(join(web, '..', 'sources', 'papers'));
   const inLessons = new Set();
   const ready = index.subjects.flatMap((subject) => subject.units.flatMap(sunsOf)).filter(isReady);
   const lessons = ready.map(({ id }) => {
-    const { lesson, files } = prepareLesson(typeset(JSON.parse(read(`lessons/${id}.json`))), read, folders);
+    const { lesson: raw, files } = prepareLesson(typeset(JSON.parse(read(`lessons/${id}.json`))), read, folders);
+    const lesson = paperMeta.size && Array.isArray(raw.sources) ? { ...raw, sources: raw.sources.map((one) => enrichSource(one, paperMeta)) } : raw;
     write(`data/lessons/${id}.json`, placeLesson(index, lesson));
     for (const file of files) {
       if (file.startsWith('models/')) inLessons.add(file.split('/')[1]);

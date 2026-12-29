@@ -24,6 +24,7 @@ export function Grades({ memory, now, chosen, onChoose }: { memory: Memory; now:
             </span>
             <strong>{capital(grade)}</strong>
             <span class="soft">{offers[grade].days === 1 ? 'tomorrow' : offers[grade].say}</span>
+            <kbd class="grade-key" aria-hidden="true">{n + 1}</kbd>
           </button>
         ))}
       </div>
