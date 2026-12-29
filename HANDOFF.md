@@ -85,7 +85,7 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Biophysics | Map as a draft in plain text | 31 | 175 | 143 | Check the summaries, then YAML | [12](https://github.com/onyxtide/nemwer/pull/12) |
 | Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 144 | 81 | Lessons of the first unit, `what-is-alive` | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
 | Cell biology | **Map merged** | 30 | 204 | 140 | Lessons of unit 1 | [17](https://github.com/onyxtide/nemwer/pull/17), merged |
-| Genetics | **Map merged.** Plan and pictures for unit 1 | 25 | 188 | 119 | Sources for the 18 concepts without one, before their lessons | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
+| Genetics | **Map merged.** Plan and pictures for unit 1 | 25 | 189 | 119 | Sources for the 18 concepts without one, before their lessons | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
 | Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
 | Bioinformatics | Map as a plan in plain text, 119 source records | 32 | 221 | 147 | Confirm 19 sources, then YAML (includes model-based / statistical phylogenetics) | [16](https://github.com/onyxtide/nemwer/pull/16) |
 | Marine biology | Units 1 to 10 as a draft, 11 to 29 as a plan, 122 source records | 29 | about 160 |  | Finish units 11 to 29 | [21](https://github.com/onyxtide/nemwer/pull/21) |

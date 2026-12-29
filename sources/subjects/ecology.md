@@ -379,11 +379,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/ecology.csv`](../papers/ecology.csv) lists 409 papers, all with a confirmed open licence. 167 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Ecology (132), Nature and Landscape Conservation (64), Global and Planetary Change (53), Ecology, Evolution, Behavior and Systematics (48), Insect Science (17), Plant Science (14), Soil Science (11), Applied Mathematics (11), Environmental Chemistry (10), Ecological Modeling (9), Oceanography (9), Genetics (7).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [Genetic Restoration of the Florida Panther](https://doi.org/10.1126/science.1192891)<br>Warren E. Johnson and others, 2010, *Science*<br>[`johnson-florida-panther-restoration`](../records/johnson-florida-panther-restoration.yaml) | [None shown](https://api.crossref.org/works/10.1126/science.1192891) | Free to read at PubMed Central as PMC6993177. |

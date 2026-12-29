@@ -16,7 +16,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 *Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts the sources that fit NonCommercial lessons only. *Papers* counts the lists of open papers.
 
 <!-- built by build.py: start -->
-1999 records and 8,773 papers, in 27 subjects.
+1989 records and 8,773 papers, in 27 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Physics](subjects/physics.md) | 72 | 9 | 593 | [Light and Matter (series)](https://www.lightandmatter.com/), [Classical Mechanics & Special Relativity for Starters](https://doi.org/10.59490/mt.273) | graduate mechanics and electrodynamics |
 | [Quantum mechanics](subjects/quantum-mechanics.md) | 30 | 4 | 140 | [Physics 9D: Modern Physics](https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics), [Atomic Physics for Everyone](https://scholarworks.smith.edu/textbooks/9/) | a full first course |
 | **Computing** | | | | | |
-| [AI and machine learning](subjects/ai-and-machine-learning.md) | 46 | 4 | 192 | [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course), [Dive into Deep Learning](https://d2l.ai/) | search, logic and planning; fairness in depth |
+| [AI and machine learning](subjects/ai-and-machine-learning.md) | 47 | 4 | 192 | [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course), [Dive into Deep Learning](https://d2l.ai/) | search, logic and planning; fairness in depth |
 | [Computer science](subjects/computer-science.md) | 76 | 3 | 127 | [Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/), [Computer Science Field Guide](https://www.csfieldguide.org.nz/) | compilers, computer graphics |
 | [Quantum computing](subjects/quantum-computing.md) | 16 | 2 | 102 | [Quantum Computing for the Quantum Curious](https://doi.org/10.1007/978-3-030-61601-4), [Understanding Quantum Information and Computation](https://arxiv.org/abs/2507.11536) | up-to-date hardware |
 | **Earth and space** | | | | | |

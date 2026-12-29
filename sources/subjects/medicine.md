@@ -187,11 +187,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/medicine.csv`](../papers/medicine.csv) lists 1,277 papers, all with a confirmed open licence. 302 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Immunology (118), Molecular Biology (86), Physiology (medical) (85), Oncology (74), Public Health, Environmental and Occupational Health (62), Clinical Neurology (62), Infectious Diseases (57), Virology (48), Epidemiology (38), Nutrition and Dietetics (34), Hematology (33), Endocrinology, Diabetes and Metabolism (33).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [TP53 copy number expansion is associated with the evolution of increased body size and an enhanced DNA damage response in elephants](https://doi.org/10.7554/eLife.11994)<br>Michael Sulak and others, 2016, *eLife*<br>[`sulak-elephant-tp53-copies`](../records/sulak-elephant-tp53-copies.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.7554/eLife.11994) | A correction has been published (10.7554/eLife.24307). Read it on the article's page. |

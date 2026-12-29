@@ -4,10 +4,10 @@ State on 27 December 2026. This page is for whoever looks after [`sources/`](../
 
 ## In short
 
-- The catalogue covers all 27 subjects: **1,999 records and 8,773 papers**. Every record says where its licence was read and what a lesson may do with the source.
+- The catalogue covers all 27 subjects: **1,989 records and 8,773 papers**. Every record says where its licence was read and what a lesson may do with the source.
 - **Papers come only from [our paper lists](../sources/papers/README.md).** On 27 December 2026 the project owner replaced the first lists with an audited one, and the check refuses the record of any other paper. Textbooks and courses don't have to be listed.
 - **59 ideas on merged maps rested only on papers outside these lists.** 50 of them have another source now, and [six have none](#ideas-without-a-source). The other three belong to ecology, and got theirs with its complete map ([52](https://github.com/onyxtide/nemwer/pull/52)).
-- **71 animal stories and four lessons still rest on such papers.** They are the next step. [What happens to them](#stories-of-animals-and-finished-lessons).
+- **53 animal stories and four lessons still rest on such papers.** They are the next step. [What happens to them](#stories-of-animals-and-finished-lessons).
 - **The six subjects that were added on 26 December have their sources, and since 27 December their maps too.** Read [what to know about them](#the-six-new-subjects) first.
 - **Three owners were asked for permission.** Both co-authors of *Fundamentals of Biochemistry* have agreed. OpenStax replied that the request is under review, and 42 records still wait for it.
 - **The licence of 757 open sources rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
@@ -29,8 +29,8 @@ State on 27 December 2026. This page is for whoever looks after [`sources/`](../
 
 The audited list doesn't have 2,295 papers of the first lists, and most classic papers were never in either, because they aren't open. So on 27 December 2026:
 
-- **275 records were deleted**, 177 at once and 98 after the ideas and stories that named them had other sources. No map, lesson or animal's story names them any more, only some older notes in `handoff/`. Git keeps them: `git log --diff-filter=D --name-only -- sources/records` shows their names.
-- **74 records stay for now** as `still_used` in [`outside.json`](../sources/papers/README.md#papers-outside-the-lists), because the story of an animal or a finished lesson still names them. Nothing new may name them.
+- **293 records were deleted**, 177 at once and 116 after the ideas and stories that named them had other sources. No map, lesson or animal's story names them any more, only some older notes in `handoff/`. Git keeps them: `git log --diff-filter=D --name-only -- sources/records` shows their names.
+- **56 records stay for now** as `still_used` in [`outside.json`](../sources/papers/README.md#papers-outside-the-lists), because the story of an animal or a finished lesson still names them. Nothing new may name them.
 - **4 records stay as `stricter_licence`.** The audited list has these papers as open ones, but the articles themselves are NonCommercial: `thanukos-adaptation-got-its-start`, `thompson-four-central-points-coevolution`, `stollar-protein-structure` and `santos-nanopore-16s-metabarcoding`.
 
 ### What happened to the ideas
@@ -168,12 +168,12 @@ These are the ideas that got a new source since 26 December 2026. Each summary w
 
 ### Stories of animals, and finished lessons
 
-- **71 of the 413 animal stories rest on a paper outside the lists**, nearly always the study in which the animal was seen doing it. They are in the five oldest maps. Six more in ecology and in microbiology and immunology got other sources with their complete maps. A new source for a story means a new independent reader, because the story and its source are sealed.
+- **53 of the 413 animal stories rest on a paper outside the lists**, nearly always the study in which the animal was seen doing it. They are in the five oldest maps. Six more in ecology and in microbiology and immunology got other sources with their complete maps. A new source for a story means a new independent reader, because the story and its source are sealed.
 - **Four finished lessons cite such papers** as evidence, all in quantum mechanics: `first-look-checkpoint`, `seeing-without-touching`, `the-cat-in-the-box` and `two-ways-that-cancel-out`. None of them adapts anything from these papers.
 
 On 27 December 2026 the project owner decided to **replace all of them**: each of these stories gets another source, another story or another animal, and the four lessons are rewritten. Sources come from the lists or from a catalogued textbook. Until its turn comes, each story and lesson stays as it is.
 
-Each of these stories has its new source by now. They come in one pull request for each subject: genetics (18 stories), cell biology (18), quantum computing (14) and quantum mechanics (21). The four lessons come last.
+Each of these stories has its new source by now. They come in one pull request for each subject: cell biology (18 stories), quantum computing (14) and quantum mechanics (21). The four lessons come last.
 
 ### In the open pull requests
 
@@ -237,12 +237,12 @@ The licence of 757 sources that lessons may adapt rests only on what the publish
 | --- | --- | --- | --- |
 | 12 | 2 | PubMed Central only has the authors' manuscript, under terms for text mining: `aroca-crevillen-neutrophils-physiology-pathology`, `evrony-single-cell-dna-sequencing`, `haidar-pharmacogenomics-preemptive-testing`, `hemenway-plant-epigenetics`, `jaeschke-acetaminophen-hepatotoxicity`, `kim-mutational-signatures`, `kubar-qm-mm-biomolecular-machines`, `marand-cis-regulatory-elements-plants`, `marshall-flagellar-length`, `paggi-molecular-docking`, `roston-isotope-effects-enzyme-hydrogen-transfer`, `tan-genomic-analysis-admixed-populations` | the publisher's page |
 | 3 | 0 | PubMed Central gave no licence: `hathaway-solar-cycle` (PMC4841188), `lyumkis-cryo-em-single-particle` (PMC6442032), `nolan-brassinosteroids` (PMC7008487) | the article's page |
-| 84 | 79 | The entry in PubMed Central names the same kind of licence. Only the article's own words are missing | the article's page, a quick look |
+| 86 | 81 | The entry in PubMed Central names the same kind of licence. Only the article's own words are missing | the article's page, a quick look |
 | 99 | 90 | Explainers from *Frontiers for Young Minds*, a journal that is CC BY as a whole | the article's page, a quick look |
 | 264 | 191 | Papers from *Annual Reviews*, nearly all without a copy in PubMed Central | the publisher's page |
 | 195 | 143 | Other papers from the lists without a copy in PubMed Central | the publisher's page, or arXiv |
 | 94 | 20 | Books and handbooks | their own pages |
-| 6 | 6 | Papers [outside the lists](#papers-outside-the-lists), which nothing new can use | |
+| 4 | 4 | Papers [outside the lists](#papers-outside-the-lists), which nothing new can use | |
 
 In the lists themselves, `licence_check` says for every paper [where its licence was confirmed](../sources/papers/README.md#columns).
 
