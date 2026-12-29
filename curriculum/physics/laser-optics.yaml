@@ -8,9 +8,9 @@ animal:
   model: sea-mouse
   name: Sea mouse
   story: >-
-    The sea mouse bears spines that gleam deep red yet flash green and blue when lit head-on.
-    Inside each spine sit hexagonal cylinders acting as photonic crystals more efficient than
-    many human-made optical fibres.
+    The sea mouse bears spines that gleam deep red yet flash green and blue when lit
+    perpendicularly. Hexagonal cylinders inside each spine act as photonic engineering more
+    efficient than many optical fibres.
   source: wikipedia-aphrodita-aculeata
   where: "Section Structural coloration, paragraph 1"
   link: https://en.wikipedia.org/wiki/Aphrodita_aculeata
@@ -22,6 +22,12 @@ concepts:
     level: advanced
     needs: [wave-interference, light-as-a-wave, mathematics/fourier-transform]
     related: [quantum-mechanics/stimulated-emission]
+    sources: [konijnenberg-bsc-optics]
+  - id: laser-operation
+    title: How a laser works
+    summary: "A laser traps stimulated emission between mirrors inside an optical cavity, pumping atoms into population inversion to build coherent light."
+    level: advanced
+    needs: [coherence, quantum-mechanics/stimulated-emission]
     sources: [konijnenberg-bsc-optics]
   - id: interferometer
     title: Interferometers
@@ -50,14 +56,14 @@ concepts:
     sources: [konijnenberg-bsc-optics]
   - id: nonlinear-optics
     title: When light changes its colour
-    summary: Very strong light drives a crystal so hard that it answers out of proportion. It can then give back light of twice the frequency.
+    summary: "High-intensity light drives a crystal out of proportion, returning light of twice the frequency."
     level: advanced
-    needs: [origin-of-refractive-index, birefringence]
+    needs: [origin-of-refractive-index, birefringence, coherence]
     aliases: [second-harmonic-generation]
     sources: [konijnenberg-bsc-optics]
   - id: photonic-crystal
     title: Crystals for light
-    summary: "A material with a pattern as fine as the wavelength can block a range of colours, as electrons are blocked by a band gap."
+    summary: A periodic pattern matching the wavelength stops certain colours; a complete gap in every direction needs high index contrast and right geometry.
     level: expert
     needs: [bragg-diffraction, energy-bands, electromagnetic-wave]
     aliases: [photonic-band-gap]
@@ -74,7 +80,7 @@ lessons:
     title: Waves in step
     short: Waves in step
     goal: How two beams measure changes far smaller than a wavelength of light.
-    teaches: [coherence, interferometer]
+    teaches: [coherence, laser-operation, interferometer]
   - id: a-lens-that-calculates
     title: A lens that calculates
     short: A lens that calculates
@@ -100,4 +106,4 @@ checkpoint:
   id: laser-optics-checkpoint
   title: The shimmer of a sea mouse
   short: Checkpoint
-  goal: Use coherence and crystals for light to explain the spines of a worm.
+  goal: "Use coherence, stimulated emission and photonic structures to explain the shimmering spines of a sea mouse."

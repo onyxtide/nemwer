@@ -6,37 +6,37 @@ summary: "Change a magnetic field and a voltage appears. Generators, transformer
 
 animal:
   model: stingray
-  name: Stingray
+  name: Yellow stingray
   story: >-
-    Stingrays settle on the seabed where their eyes miss hidden food. Using ampullae of
-    Lorenzini electroreceptors like sharks, they sense faint electrical signals in seawater from
-    prey and even potential mates.
-  source: wikipedia-stingray
-  where: Sections on feeding and electroreceptors
-  link: https://en.wikipedia.org/wiki/Stingray
+    By Faraday's law, swimming through Earth's magnetic field induces tiny electric potentials
+    across a ray or shark. In lab tests, yellow stingrays distinguished magnetic field intensity
+    and inclination angle.
+  source: wikipedia-magnetoreception
+  where: Section Electromagnetic induction
+  link: https://en.wikipedia.org/wiki/Magnetoreception
 
 concepts:
   - id: magnetic-flux
     title: Magnetic flux
-    summary: "Flux says how much of a magnetic field passes through a loop. It depends on the strength, the area and the angle."
+    summary: Magnetic flux counts how much field passes through a surface. For a flat loop in a uniform field it is field times area times tilt.
     level: core
     needs: [magnetic-field, mathematics/dot-product, mathematics/area]
     sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
   - id: faradays-law
     title: "Faraday's law"
-    summary: "The faster the flux through a loop changes, the higher the voltage around it."
+    summary: "When magnetic flux through a loop changes, a voltage per turn is induced proportional to the rate of change."
     level: core
     needs: [magnetic-flux, electromagnetic-induction, voltage, mathematics/derivative]
     sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
   - id: lenzs-law
     title: "Lenz's law"
-    summary: An induced current always opposes the change that causes it. Otherwise energy would come from nothing.
+    summary: "An induced current makes a magnetic field that opposes the change in flux producing it, ensuring energy stays conserved."
     level: core
     needs: [faradays-law, conservation-of-energy]
     sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
   - id: eddy-currents
     title: Eddy currents
-    summary: A magnet that moves past metal makes currents swirl inside it. They brake the magnet and warm the metal.
+    summary: "Changing flux induces swirling currents inside solid metals, braking motion and warming resistive conductors. Core laminations shrink them."
     level: core
     needs: [lenzs-law, electrical-resistance]
     sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
@@ -48,7 +48,7 @@ concepts:
     sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
   - id: transformer
     title: Transformers
-    summary: "Two coils around one iron core turn a high alternating voltage into a low one, or the other way round."
+    summary: Two coils sharing magnetic flux step alternating voltage up or down by their turn ratio. Low-frequency units typically use iron cores.
     level: core
     needs: [alternating-current, faradays-law, electric-power]
     sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]

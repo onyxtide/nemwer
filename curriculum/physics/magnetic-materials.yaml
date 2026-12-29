@@ -8,10 +8,11 @@ animal:
   model: hamster
   name: Hamster
   story: >-
-    Andre Geim won an Ig Nobel Prize for levitating a frog using water's weak diamagnetism. He
-    also named his pet hamster, H.A.M.S. ter Tisha, as co-author on a 2001 physics paper.
+    Andre Geim won the 2000 Ig Nobel Prize for diamagnetically levitating a frog. He named his
+    hamster H.A.M.S. ter Tisha co-author on a 2001 paper detecting Earth's rotation with a
+    levitating gyroscope.
   source: wikipedia-andre-geim
-  where: Lead and section Research
+  where: Section Research and reference 53
   link: https://en.wikipedia.org/wiki/Andre_Geim
 
 concepts:
@@ -24,14 +25,14 @@ concepts:
     sources: [cochran-applications-maxwells-equations]
   - id: paramagnetism
     title: Paramagnetism
-    summary: "Unpaired electrons act like small compass needles. A field lines them up, and warmth shakes them apart again."
+    summary: Unpaired spins act like small compasses aligned by a field and scrambled by heat; metals also show weak Pauli paramagnetism.
     level: advanced
     needs: [magnetic-moment, boltzmann-distribution, quantum-mechanics/spin]
     aliases: [curies-law]
     sources: [cochran-applications-maxwells-equations]
   - id: exchange-interaction
     title: The exchange interaction
-    summary: "Neighbouring spins line up not because of their magnetic fields, but because of electric repulsion and the exclusion principle."
+    summary: "Neighbouring spins favour parallel or antiparallel alignment not through magnetic fields, but through electric repulsion and the exclusion principle."
     level: advanced
     needs: [coulombs-law, quantum-mechanics/exclusion-principle, quantum-mechanics/spin]
     sources: [cochran-applications-maxwells-equations]
@@ -42,12 +43,25 @@ concepts:
     needs: [exchange-interaction, mean-field-theory, phase-transition]
     aliases: [curie-temperature]
     sources: [cochran-applications-maxwells-equations]
+  - id: antiferromagnetism
+    title: Opposite neighbours
+    summary: In antiferromagnets neighbouring spins cancel by pointing opposite; in ferrimagnets unequal opposite spins leave a net magnetisation.
+    level: advanced
+    needs: [exchange-interaction, mean-field-theory]
+    aliases: [ferrimagnetism]
+    sources: [cochran-applications-maxwells-equations]
   - id: magnetic-domains
     title: Domains
-    summary: A piece of iron is split into regions that point in different ways. A field makes the ones that fit it grow.
+    summary: Large magnets split into domains pointing different ways to cut external field energy; tiny nanoparticles can hold a single domain.
     level: advanced
     needs: [ferromagnetism, free-energy]
-    aliases: [hysteresis]
+    sources: [cochran-applications-maxwells-equations]
+  - id: magnetic-hysteresis
+    title: Memory in a magnet
+    summary: "Because domain walls catch on crystal defects, magnetisation lags behind the applied field; coercivity measures how hard a magnet resists reversal."
+    level: advanced
+    needs: [magnetic-domains]
+    aliases: [hysteresis, coercivity]
     sources: [cochran-applications-maxwells-equations]
   - id: spin-waves
     title: Ripples of spin
@@ -74,12 +88,12 @@ lessons:
     title: Why iron is different
     short: Why iron is different
     goal: What makes countless spins point the same way.
-    teaches: [exchange-interaction, ferromagnetism]
+    teaches: [exchange-interaction, ferromagnetism, antiferromagnetism]
   - id: regions-and-ripples
     title: Regions and ripples
     short: Regions and ripples
     goal: "Why most iron isn't a magnet, and what waves can run through one."
-    teaches: [magnetic-domains, spin-waves]
+    teaches: [magnetic-domains, magnetic-hysteresis, spin-waves]
   - id: reading-with-spin
     title: Reading with spin
     short: Reading with spin

@@ -8,17 +8,17 @@ animal:
   model: cotton-top-tamarin
   name: Monkey
   story: >-
-    In 1913 Émile Borel pictured monkeys tapping keys at random to illustrate the vast
-    timescales of statistical mechanics. With enough independent tries, even absurdly rare
-    arrangements become possible, though nature's odds are astronomical.
+    In 1913 Émile Borel pictured monkeys tapping keys at random to illustrate statistical
+    mechanics timescales. Even huge finite tries leave the probability of reversing disorder
+    astronomically small.
   source: wikipedia-infinite-monkey-theorem
-  where: "Lead, paragraph 2"
+  where: Lead (paragraph 3) and section History (Statistical mechanics)
   link: https://en.wikipedia.org/wiki/Infinite_monkey_theorem
 
 concepts:
   - id: microstate
     title: Microstates
-    summary: One and the same cup of tea can have its molecules arranged in countless ways. Each exact arrangement is a microstate.
+    summary: One cup of tea allows countless exact positions and velocities for its molecules. Each exact mechanical arrangement is a microstate.
     level: core
     needs: [thermal-motion, mathematics/combinations, mathematics/probability]
     aliases: [macrostate]
@@ -33,7 +33,7 @@ concepts:
     sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
   - id: boltzmann-distribution
     title: The Boltzmann distribution
-    summary: "States with more energy are rarer. The higher the temperature, the less this matters."
+    summary: Higher-energy microstates are exponentially rarer than lower-energy ones. Raising temperature weakens this penalty and spreads population across states.
     level: core
     needs: [statistical-entropy, temperature, mathematics/exponential-function]
     related: [biophysics/thermal-yardstick]
@@ -41,7 +41,7 @@ concepts:
     sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
   - id: equipartition-theorem
     title: An equal share for each motion
-    summary: "When it is warm enough, every way of moving or swinging holds the same energy on average."
+    summary: "When warm enough, every quadratic term in energy holds kT/2 on average; linear terms such as height or relativistic momentum hold kT."
     level: core
     needs: [boltzmann-distribution, kinetic-theory-of-gases, mathematics/gaussian-integral]
     sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
@@ -49,11 +49,11 @@ concepts:
     title: The partition function
     summary: "One sum over all states holds everything that heat can tell about a system: its energy, entropy and pressure."
     level: advanced
-    needs: [boltzmann-distribution, mathematics/derivative]
+    needs: [boltzmann-distribution, mathematics/derivative, mathematics/partial-derivative]
     sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
   - id: free-energy
     title: Free energy
-    summary: At a fixed temperature a system settles where energy minus temperature times entropy is lowest.
+    summary: "At fixed temperature, volume and particle number, a system minimises Helmholtz free energy (energy minus temperature times entropy)."
     level: advanced
     needs: [partition-function, statistical-entropy]
     related: [chemistry/gibbs-free-energy]
@@ -68,7 +68,7 @@ concepts:
     sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
   - id: thermal-fluctuations
     title: Small systems flicker
-    summary: "Energy and number wobble around their average. In small systems this shows, in large ones it can't be noticed."
+    summary: "Energy—and particle number in open systems—wobble around averages. Usually negligible in large systems, fluctuations become huge near critical points."
     level: advanced
     needs: [partition-function, mathematics/variance]
     sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]

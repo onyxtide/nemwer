@@ -2,37 +2,37 @@ format: unit/1
 id: fluid-dynamics
 title: Fluid dynamics
 question: Why is flowing water so hard to calculate?
-summary: "One equation for every storm and every breath. What it explains, and what nobody has been able to prove about it."
+summary: "One equation for every storm and every breath. What it explains, and the 2026 finite-time blowup claims awaiting review."
 
 animal:
   model: yellow-boxfish
   name: Yellow boxfish
   story: >-
-    The yellow boxfish carries a rigid, boxy carapace with openings for its mouth and fins. That
-    striking shell has long drawn attention from engineers studying drag, flow and tight turns
-    in water.
+    The yellow boxfish carries a rigid, boxy carapace that inspired car designs. Later studies
+    found the box shape actually increased drag and destabilised swimming, drawing continuing
+    debate.
   source: wikipedia-yellow-boxfish
-  where: "Section Description, paragraph 1"
+  where: Sections Description (paragraph 1) and As a model for engineering
   link: https://en.wikipedia.org/wiki/Yellow_boxfish
 
 concepts:
   - id: navier-stokes-equations
     title: The Navier-Stokes equations
-    summary: "This is Newton's second law for each small piece of a fluid, with pressure, gravity and viscosity as the forces."
+    summary: "Newton's second law for a continuous Newtonian fluid, balancing acceleration against pressure, gravity and viscosity."
     level: advanced
     needs: [newtons-second-law, viscosity, hydrostatic-pressure, continuity-equation, mathematics/partial-differential-equation]
     related: [mathematics/navier-stokes-problem]
     sources: [omta-geophysical-flows]
   - id: vorticity
     title: Vorticity
-    summary: Vorticity measures how fast each small piece of a fluid spins. A smoke ring is a tube of it.
+    summary: Vorticity equals twice the local angular velocity of each tiny piece of fluid. A smoke ring is a closed tube of it.
     level: advanced
     needs: [navier-stokes-equations, mathematics/curl, angular-velocity]
     aliases: [vortex]
     sources: [omta-geophysical-flows]
   - id: boundary-layer
     title: The boundary layer
-    summary: "Right at a surface a fluid doesn't slide. The thin layer in which it catches up with the flow decides much of the drag."
+    summary: "Under the no-slip condition, fluid sticks right at a wall. The thin layer catching up to the stream drives much drag."
     level: advanced
     needs: [navier-stokes-equations, reynolds-number, drag-force]
     aliases: [no-slip-condition]
@@ -54,7 +54,7 @@ concepts:
     sources: [omta-geophysical-flows]
   - id: energy-cascade
     title: The energy cascade
-    summary: "In turbulence big eddies pass their energy to smaller ones, until viscosity turns it into warmth."
+    summary: "In three-dimensional turbulence, big eddies pass energy to smaller ones until viscosity turns it into warmth; 2D flows cascade inversely."
     level: advanced
     needs: [turbulence, viscosity, conservation-of-energy, dimensional-analysis]
     aliases: [kolmogorov-scaling]
@@ -68,7 +68,7 @@ concepts:
     sources: [omta-geophysical-flows]
   - id: fluid-singularity
     title: Can the equations break?
-    summary: "Nobody has proved whether a smooth flow in three dimensions always stays smooth, or whether its equations can run into an infinity."
+    summary: "OpenAI (Sep 2026, forced) and Buckmaster–Alpöge (Nov 2026, unforced) claimed 3D incompressible blowup; both await peer review and Clay validation."
     level: expert
     needs: [navier-stokes-equations, vorticity]
     related: [mathematics/navier-stokes-problem]

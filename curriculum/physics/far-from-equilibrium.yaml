@@ -8,12 +8,12 @@ animal:
   model: paddlefish
   name: Paddlefish
   story: >-
-    The American paddlefish hunts zooplankton in murky rivers with tens of thousands of passive
-    electroreceptors along its broad snout. Those sensors let it pick out faint bioelectric
-    signals amid natural water noise.
-  source: wikipedia-american-paddlefish
-  where: "Section Feeding ecology and physiology, paragraph 1"
-  link: https://en.wikipedia.org/wiki/American_paddlefish
+    Paddlefish detect plankton using weak electric fields. In experiments adding controlled
+    electrical noise, optimal noise widened strike range and boosted capture rate by 50% in two
+    of four fish.
+  source: wikipedia-stochastic-resonance-neuro
+  where: "Section Animal physiology, Electroreceptors in paddlefish"
+  link: https://en.wikipedia.org/wiki/Stochastic_resonance_(sensory_neurobiology)
 
 concepts:
   - id: langevin-equation
@@ -24,7 +24,7 @@ concepts:
     sources: [maes-local-detailed-balance]
   - id: fluctuation-dissipation-theorem
     title: Wobble and drag belong together
-    summary: The same molecules that slow a particle down also kick it about. Its wobbling tells how it would answer a push.
+    summary: "In equilibrium linear response, how strongly a system resists a tiny push matches how much it flickers on its own."
     level: expert
     needs: [langevin-equation, boltzmann-distribution]
     related: [biophysics/einstein-relation]
@@ -32,7 +32,7 @@ concepts:
     sources: [maes-local-detailed-balance]
   - id: detailed-balance
     title: Balance in every step
-    summary: "In equilibrium each process runs as often forwards as backwards. Where this fails, something drives the system."
+    summary: "In equilibrium every process balances its reverse at the same rate; under time reversal, any magnetic field flips sign."
     level: expert
     needs: [boltzmann-distribution, second-law-of-thermodynamics]
     sources: [maes-local-detailed-balance]
@@ -45,7 +45,7 @@ concepts:
     sources: [maes-local-detailed-balance]
   - id: landauers-principle
     title: The cost of forgetting
-    summary: "Erasing one bit must give off a least amount of heat. This saves the second law from Maxwell's demon."
+    summary: Irreversibly erasing one unknown bit in a bath at temperature T turns at least kT ln 2 of work into heat on average.
     level: expert
     needs: [statistical-entropy, second-law-of-thermodynamics, mathematics/information-entropy]
     aliases: [maxwells-demon]
