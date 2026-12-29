@@ -21,7 +21,7 @@ concepts:
     summary: A public library holds the 3D shapes of over 200,000 proteins and nucleic acids, each as a list of atoms with coordinates.
     level: core
     needs: [sequence-database]
-    related: [biophysics/x-ray-crystallography, biophysics/cryo-em]
+    related: [biophysics/x-ray-crystallography, biophysics/cryo-em, biochemistry/amino-acid, biochemistry/peptide-chain]
     aliases: [pdb-format]
     sources: [rcsb-pdb, mehta-introduction-bioinformatics]
   - id: surface-charge
@@ -29,13 +29,14 @@ concepts:
     summary: A protein meets the world with its surface. Charges, hollows and greasy patches there hint at what it touches.
     level: core
     needs: [structure-file]
+    related: [biochemistry/tertiary-structure]
     sources: []
   - id: structure-comparison
     title: One shape on another
-    summary: Turn one shape until it lies best on another, then measure the average distance that is left. Shapes stay alike longer than sequences.
+    summary: Align two shapes by shifting and turning one onto the other, then take the root-mean-square distance left. Shapes stay alike longer than sequences.
     level: core
     needs: [structure-file]
-    related: [mathematics/rotations-in-space, mathematics/standard-deviation]
+    related: [mathematics/rotations-in-space, mathematics/standard-deviation, biochemistry/protein-families]
     aliases: [rmsd]
     sources: [abeln-introduction-protein-structure-prediction, mccoy-implications-alphafold-2-crystallographic]
   - id: homology-modelling
@@ -43,13 +44,14 @@ concepts:
     summary: If a related protein has a known shape, the new sequence can be laid on it. The closer the relative, the better the model.
     level: core
     needs: [structure-comparison, sequence-homology]
+    related: [biochemistry/protein-folding]
     sources: [mehta-introduction-bioinformatics, abeln-introduction-protein-structure-prediction]
   - id: coevolving-positions
     title: Positions that change together
-    summary: When two places in a protein touch, a change in one is often answered by a change in the other. Large families show it.
+    summary: Touching residues often change together. After accounting for shared ancestry and indirect links, large families reveal pairs likely in contact.
     level: advanced
     needs: [multiple-sequence-alignment, structure-file]
-    related: [mathematics/mutual-information, mathematics/correlation]
+    related: [mathematics/mutual-information, mathematics/correlation, biochemistry/protein-folding]
     aliases: [contact-prediction]
     sources: [mccoy-implications-alphafold-2-crystallographic]
   - id: structure-prediction
@@ -57,7 +59,7 @@ concepts:
     summary: Since 2020, programs such as AlphaFold turn a sequence and its relatives into a shape that often comes close to a measured one.
     level: advanced
     needs: [coevolving-positions, homology-modelling]
-    related: [ai-and-machine-learning/attention-mechanism]
+    related: [ai-and-machine-learning/attention-mechanism, biochemistry/shape-prediction, biochemistry/protein-folding]
     aliases: [alphafold, protein-structure-prediction]
     sources: [skinner-resurgence-magnetic-resonance-techniques, mccoy-implications-alphafold-2-crystallographic, sapoval-deep-learning-biosciences]
   - id: prediction-confidence
@@ -72,7 +74,7 @@ concepts:
     summary: Many proteins switch between shapes to do their work. One predicted shape shows one pose, and how to predict the others is still open.
     level: expert
     needs: [prediction-confidence]
-    related: [biophysics/conformational-ensemble]
+    related: [biophysics/conformational-ensemble, biochemistry/quaternary-structure]
     sources: [skinner-resurgence-magnetic-resonance-techniques, abeln-introduction-protein-structure-prediction]
 
 lessons:

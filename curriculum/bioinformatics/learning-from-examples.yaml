@@ -17,60 +17,63 @@ animal:
 concepts:
   - id: supervised-learning
     title: Learning from cases
-    summary: A program sees many examples with the right answer, and adjusts itself until it can answer new cases of the same kind.
+    summary: A program learns from labelled biological examples and adjusts itself to predict answers for new cases of the same kind.
     level: core
     needs: [conditions-and-loops]
-    related: [mathematics/linear-regression, ai-and-machine-learning/classification]
+    related: [mathematics/linear-regression, ai-and-machine-learning/classification, ai-and-machine-learning/kinds-of-learning]
     sources: [montesinos-lopez-genomic-prediction, sapoval-deep-learning-biosciences]
   - id: held-out-data
     title: The exam it hasn't seen
-    summary: A program must be tested on examples that it never learned from. Otherwise it may only have learned the answers by heart.
+    summary: Biological models must be tested on held-out examples never used in training, or they may only have memorised the data.
     level: core
     needs: [supervised-learning]
-    related: [mathematics/overfitting]
+    related: [mathematics/overfitting, ai-and-machine-learning/cross-validation, ai-and-machine-learning/test-data]
     aliases: [cross-validation]
     sources: [montesinos-lopez-genomic-prediction, sapoval-deep-learning-biosciences]
   - id: data-leakage
     title: The answer in the question
-    summary: If test examples are close relatives of training examples, the exam is too easy. Related sequences have to stay on the same side.
+    summary: If test sequences are close relatives of training sequences, the test is too easy. Homologous sequences must stay on the same side.
     level: core
     needs: [held-out-data, sequence-homology]
+    related: [ai-and-machine-learning/data-leakage]
     sources: []
   - id: shortcut-learning
     title: Right for the wrong reason
-    summary: A program takes the easiest clue that works, such as a mark on the pictures, and fails as soon as the clue is gone.
+    summary: A model may exploit a spurious lab or image clue rather than the biology, failing as soon as the clue disappears.
     level: core
     needs: [held-out-data]
-    related: [mathematics/confounding]
+    related: [mathematics/confounding, ai-and-machine-learning/shortcut-learning]
     aliases: [clever-hans-effect]
     sources: [pathak-clever-hans-shortcut-learning, pfungst-clever-hans]
   - id: precision-and-recall
     title: Finding rare things
-    summary: How many of your finds are real, and how many real ones did you find? When the thing is rare, plain accuracy tells you little.
+    summary: Precision asks which hits are real; recall asks which real hits you found. For rare genes or variants, accuracy misleads.
     level: core
     needs: [supervised-learning]
-    related: [ai-and-machine-learning/classification, mathematics/bayes-theorem]
+    related: [ai-and-machine-learning/classification, ai-and-machine-learning/precision-and-recall, mathematics/bayes-theorem]
     sources: []
   - id: regularised-regression
     title: More genes than samples
-    summary: With more genes than samples, some rule always fits. A price on large weights keeps the rule small enough to hold for new cases.
+    summary: In genomics with far more genes than samples, penalties on large weights prevent overfitting so a fitted rule generalises better.
     level: advanced
     needs: [held-out-data]
-    related: [mathematics/linear-regression, mathematics/overfitting]
+    related: [mathematics/linear-regression, mathematics/overfitting, ai-and-machine-learning/regularisation]
     aliases: [lasso, ridge-regression]
     sources: [montesinos-lopez-genomic-prediction]
   - id: random-forest
     title: A crowd of small trees
-    summary: Many simple question trees, each grown on a different part of the data, vote together. The crowd usually makes fewer mistakes than any one tree.
+    summary: Many decision trees, each built on a bootstrap sample using random subsets of features, vote together to cut variance and errors.
     level: advanced
     needs: [held-out-data]
+    related: [ai-and-machine-learning/random-forest]
     aliases: [decision-tree]
     sources: [montesinos-lopez-genomic-prediction]
   - id: convolutional-network
     title: A detector that slides
-    summary: Small detectors slide along the sequence, and layers above them combine what they find. The network learns the patterns by itself.
+    summary: Learned filters slide along DNA or protein sequences like adaptable motifs, and deeper layers combine them to detect complex patterns.
     level: advanced
     needs: [position-weight-matrix, held-out-data, ai-and-machine-learning/neural-networks]
+    related: [ai-and-machine-learning/convolutional-network]
     sources: [sapoval-deep-learning-biosciences, monti-toward-identification-functional-sequences, montesinos-lopez-genomic-prediction]
 
 lessons:

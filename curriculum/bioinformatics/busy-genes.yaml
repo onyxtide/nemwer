@@ -9,8 +9,8 @@ animal:
   name: Migratory locust
   story: >-
     Locusts switch between solitary and swarming forms in response to crowding, driven by
-    environment rather than gene changes. Between solitary and gregarious phases, expression levels
-    of 532 genes vary, including migratory locust genes.
+    environment rather than DNA sequence changes. Between solitary and gregarious phases,
+    expression levels of 532 genes vary.
   source: mcgill-hyperbook-locusts-2024
   where: Section Locust Behavioral Phase Change > Gene Expression, paragraph 1
   link: https://www.mcgill.ca/bioengineering-hyperbook/article/chemistry-superorganisms-2024/locusts
@@ -21,6 +21,7 @@ concepts:
     summary: The RNA in a sample is read in pieces, and each piece is traced back to its gene. Busy genes give more pieces.
     level: core
     needs: [read-mapping, genetics/transcription]
+    related: [genetics/noncoding-rna, biochemistry/rna-folding]
     aliases: [transcriptomics]
     sources: [mehta-introduction-bioinformatics]
   - id: expression-matrix
@@ -32,7 +33,7 @@ concepts:
     sources: [mehta-introduction-bioinformatics, amezquita-orchestrating-single-cell-analysis-bioconductor]
   - id: expression-normalisation
     title: A fair comparison
-    summary: Long genes and deeply read samples give more reads. Counts are corrected for both before anything is compared.
+    summary: Sequencing depth is scaled across samples with size factors. Gene length cancels across samples, so length correction is mainly for within-sample comparisons.
     level: core
     needs: [expression-matrix]
     related: [mathematics/proportionality]

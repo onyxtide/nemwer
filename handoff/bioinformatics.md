@@ -25,10 +25,16 @@ Updated on 2026-12-29 after turning the plain-text plan into `curriculum/bioinfo
   - Kept all promised IDs for `biophysics` (`structure-prediction`, `coevolving-positions`, `prediction-confidence`, `alternative-conformations`) and added alias `protein-structure-prediction` to `structure-prediction` so `ai-and-machine-learning/causes-and-discoveries.yaml` resolves.
 - **Wrote full-sentence summary for `letters-into-bits`**, trimmed 3 summaries to <= 25 words, and verified `structure-file` (>200,000 entries; RCSB PDB returned 265,176 on 2026-12-29), `tree-search` (`15!! = 2,027,025`), and `data-diversity`.
 
-## Known traps & licence notes
+## Known traps, scope boundaries & licence notes
 
+- **Round 1 map review fixes (2026-12-29):** 17/33 passed r1 (`review.yaml` recorded). Round 2 fixes updated 5 pre-existing Springer Nature records (`amarasinghe`, `koboldt`, `mahmoud`, `hasin`, `sapoval`) to live PMC mirrors, added `year: 2026` to `wikipedia-aurochs`, added a note on `mcgill-hyperbook-locusts-2024`, refined qualifiers/wording across the 15 flagged units, pointed `shapes-in-big-tables` animal link to `palmerpenguins/articles/examples.html`, and added `ai-and-machine-learning/` and `biochemistry/` cross-links (plus `genetics/noncoding-rna`).
+- **Scope boundaries with neighbours:**
+  - Computational RNA secondary structure prediction is bridged via `related:` links to `biochemistry/rna-folding` and `genetics/noncoding-rna` (not given a separate bioinformatics unit yet).
+  - Structure-based drug discovery and molecular docking belong to **pharmacology** / **biophysics** / **chemistry** rather than this map (ChEMBL stays in the source catalogue for future links).
+  - Machine learning fundamentals (`data-leakage`, `shortcut-learning`, `precision-and-recall`, `random-forest`, `convolutional-network`, `cross-validation`, `regularisation`, `word-embeddings`, `transformer`, `large-language-model`, `neighbour-embeddings`) are linked via `related:` to **ai-and-machine-learning**; this map narrows them to bioinformatics-specific angles (homology-aware splits, `p >> n` genomics, DNA motif filters).
 - `mehta-introduction-bioinformatics` has mistakes, so don't copy these points: it says that a positive log-odds score means "by chance" (it is the other way round), and that N50 and L50 should both be large. Its k-mer lists don't agree with each other. It gives log2(0.02/1.1) as −41 (it is about −5.8) and calls a change from 2 to 10 a two-fold one of 1. Its Benjamini–Hochberg table doesn't fit its p-values, and it lets transcription start at the start codon, where it means translation.
 - `hendrix-applied-bioinformatics` answers scripts with HTTP 403; read through a browser or search service.
+- `mcgill-hyperbook-locusts-2024` is a student essay with minor internal wording inconsistencies elsewhere on the page; verify any claim beyond the 532-gene citation (Guo et al. 2011) before lesson writing.
 - The single-cell book (`amezquita-…`) moved to `https://bioconductor.org/books/release/scrapbook/`.
 - `sauter-…`, `seshasayee-…`, and `oneil-…` are non-commercial. Never mix them with a CC BY-SA source (`openintro-statistics`, `chembl`, `chang-dartbrains`, Wikipedia) in one lesson. Zero clashes exist on the current map.
 - `abeln-introduction-protein-structure-prediction` is tagged `kind: "preprint"` (arXiv 2017 chapter, pre-AlphaFold2); cite it only in `unsettled: true` steps unless replaced with a peer-reviewed source during lesson writing.
