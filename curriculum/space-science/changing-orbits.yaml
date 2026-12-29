@@ -1,0 +1,76 @@
+format: unit/1
+id: changing-orbits
+title: Changing orbits
+question: Why do you sometimes have to slow down to catch up in orbit?
+summary: Delta-v budgets, Hohmann transfers, costly plane changes and meeting another craft safely in orbit.
+
+animal:
+  model: dragonfly
+  name: Dragonfly
+  story: >-
+    Dragonflies capture prey with a 97 per cent success rate, which may come partly from
+    interception foraging. Rather than aiming for where prey currently is, as in classical pursuit,
+    they predict its direction of motion, as in parallel navigation.
+  source: wikipedia-pursuit-predation
+  where: Section Individual pursuers > Invertebrates, paragraph 1
+  link: https://en.wikipedia.org/wiki/Pursuit_predation
+
+concepts:
+  - id: delta-v
+    title: Delta-v
+    summary: Delta-v adds up the speed changes required by each manoeuvre in a mission, serving as its currency of motion.
+    level: core
+    needs: [rocket-equation]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: hohmann-transfer
+    title: Hohmann transfer
+    summary: A two-burn elliptical path touching two circular orbits is often the cheapest way to move between them.
+    level: core
+    needs: [delta-v, orbital-energy, keplers-third-law]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: plane-change
+    title: Orbital plane change
+    summary: Tilting an orbit turns the velocity vector without changing speed, which costs least when the spacecraft moves slowest.
+    level: core
+    needs: [delta-v, mathematics/vectors]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: orbital-rendezvous
+    title: Orbital rendezvous
+    summary: To meet a craft ahead in the same orbit, drop lower to orbit faster before climbing back up at the right phase.
+    level: core
+    needs: [hohmann-transfer]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: relative-motion-in-orbit
+    title: Relative motion in orbit
+    summary: From a docking target's viewpoint, firing straight ahead pushes a chaser higher and eventually behind.
+    level: core
+    needs: [orbital-rendezvous]
+    sources: [weber-orbital-mechanics-astrodynamics]
+
+lessons:
+  - id: counting-speed-changes
+    title: Counting speed changes
+    short: Delta-v
+    goal: Add up mission manoeuvres as a single delta-v budget.
+    teaches: [delta-v]
+  - id: two-burns-to-higher
+    title: Two burns between circles
+    short: Hohmann transfer
+    goal: Compute both burns and the flight time of a Hohmann transfer.
+    teaches: [hohmann-transfer]
+  - id: turning-the-orbit
+    title: Turning the orbit
+    short: Plane change
+    goal: See why changing inclination near Earth costs huge delta-v.
+    teaches: [plane-change]
+  - id: slow-down-to-catch-up
+    title: Slow down to catch up
+    short: Rendezvous and frames
+    goal: Steer one spacecraft safely onto another using orbital phasing.
+    teaches: [orbital-rendezvous, relative-motion-in-orbit]
+
+checkpoint:
+  id: changing-orbits-checkpoint
+  title: Plan a manoeuvre
+  short: Checkpoint
+  goal: Combine transfers, plane changes and rendezvous phasing in one budget.

@@ -1,0 +1,77 @@
+format: unit/1
+id: to-other-planets
+title: To other planets
+question: How can a spacecraft gain speed from a planet without burning anything?
+summary: Patched conics, escape hyperbolas, launch windows, gravity assists and slowing into orbit around another world.
+
+animal:
+  model: steppe-tortoise
+  name: Steppe tortoise
+  story: >-
+    In September 1968 two steppe tortoises flew around the Moon and back aboard Zond 5, the first
+    successful lunar flyby and return of living animals.
+  source: siddiqi-beyond-earth
+  where: Entry 98, Zond 5 (pages 79-80)
+  link: https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf
+
+concepts:
+  - id: sphere-of-influence
+    title: Sphere of influence
+    summary: Patched conics split a trip into two-body legs, letting the dominant nearby planet or the Sun govern each leg.
+    level: core
+    needs: [two-body-problem]
+    aliases: [patched-conics]
+    sources: [weber-orbital-mechanics-astrodynamics, doody-basics-space-flight]
+  - id: hyperbolic-orbits
+    title: Hyperbolic orbits
+    summary: Above escape speed a spacecraft follows an open hyperbola, leaving or arriving with leftover hyperbolic excess speed.
+    level: core
+    needs: [escape-velocity, mathematics/conic-sections]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: launch-windows
+    title: Launch windows
+    summary: Planets line up for cheap transfers only every synodic period—roughly every 26 months for Earth and Mars.
+    level: core
+    needs: [hohmann-transfer]
+    sources: [weber-orbital-mechanics-astrodynamics, doody-basics-space-flight]
+  - id: gravity-assist
+    title: Gravity assist
+    summary: Passing behind a moving planet bends the spacecraft's path, trading a tiny bit of planetary motion for big spacecraft speed.
+    level: core
+    needs: [hyperbolic-orbits, sphere-of-influence, physics/relative-velocity]
+    sources: [weber-orbital-mechanics-astrodynamics, doody-basics-space-flight]
+  - id: orbit-insertion
+    title: Orbit insertion and aerobraking
+    summary: Aerobraking lowers an orbit with shallow atmospheric passes after capture; aerocapture replaces the burn in one pass, still untested operationally.
+    level: core
+    needs: [hyperbolic-orbits, delta-v]
+    aliases: [aerobraking]
+    sources: [doody-basics-space-flight, weber-orbital-mechanics-astrodynamics]
+
+lessons:
+  - id: switching-gravities
+    title: Switching gravities
+    short: SOI and hyperbolas
+    goal: Stitch Earth departure, solar cruise and planet arrival into patched conics.
+    teaches: [sphere-of-influence, hyperbolic-orbits]
+  - id: waiting-for-the-planets
+    title: Waiting for alignment
+    short: Launch windows
+    goal: Calculate how often planets line up for a minimum-energy trip.
+    teaches: [launch-windows]
+  - id: stealing-a-little-speed
+    title: A free push from a planet
+    short: Gravity assist
+    goal: Switch between planet and Sun frames to see how flybys add speed.
+    teaches: [gravity-assist]
+  - id: slowing-down-to-stay
+    title: Slowing down to stay
+    short: Orbit insertion
+    goal: Compare capture burns with repeated aerobraking passes.
+    teaches: [orbit-insertion]
+
+checkpoint:
+  id: to-other-planets-checkpoint
+  title: Fly to the outer worlds
+  short: Checkpoint
+  goal: Design an interplanetary route using launch windows, assists and capture.

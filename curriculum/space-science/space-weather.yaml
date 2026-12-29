@@ -1,0 +1,87 @@
+format: unit/1
+id: space-weather
+title: Space weather
+question: What would a great solar storm do to a world full of satellites and power lines?
+summary: Ionospheric disruption, swelling upper air, induced ground currents, satellite hazards, forecasting and extreme storms.
+
+animal:
+  model: lark
+  name: Lark
+  story: >-
+    During the September 1859 solar storm's aurora, an excerpt from the New Orleans Daily Picayune
+    reported that larks emerged around 1 a.m., apparently deceived by the bright night sky into
+    supposing it was day.
+  source: solarstorms-1859
+  where: Articles found section, New Orleans Daily Picayune (9 September 1859)
+  link: https://www.solarstorms.org/SS1859.html
+
+concepts:
+  - id: ionosphere
+    title: The ionosphere
+    summary: Sunlight ionises upper atmospheric layers that reflect radio waves, delay navigation signals and distort signals when turbulent.
+    level: advanced
+    needs: [physics/plasma-oscillation]
+    sources: [vasylyev-ionospheric-scintillation, noaa-space-weather, noaa-swpc-ionosphere, nasa-heliopedia]
+  - id: swelling-thermosphere
+    title: Swelling thermosphere
+    summary: Solar heating and geomagnetic storms puff up the upper air, raising drag on low satellites and hastening their decay.
+    level: advanced
+    needs: [scale-height, physics/drag-force]
+    sources: [noaa-space-weather, fisher-swift-reentry]
+  - id: induced-currents
+    title: Geomagnetically induced currents
+    summary: Rapid magnetic shifts during storms induce slow electric currents in long power lines and pipelines on the ground.
+    level: advanced
+    needs: [ring-current, physics/faradays-law]
+    sources: [noaa-space-weather, singh-space-weather-review, wikipedia-geomagnetic-storm, nasa-heliopedia]
+  - id: radiation-and-satellites
+    title: Storms and satellites
+    summary: Energetic particles charge spacecraft surfaces, penetrate electronics and cause upsets or false star-tracker readings.
+    level: advanced
+    needs: [radiation-belts, solar-energetic-particles, onboard-computers]
+    sources: [koskinen-physics-earths-radiation-belts, noaa-space-weather, wikipedia-van-allen-radiation-belt]
+  - id: space-weather-forecasting
+    title: Space-weather forecasting
+    summary: Coronagraphs and upstream Sun-Earth monitors provide hours to days of warning before arriving eruptions strike.
+    level: advanced
+    needs: [coronal-mass-ejections, dungey-cycle]
+    sources: [noaa-space-weather, singh-space-weather-review, noaa-swpc-space-weather-scales]
+  - id: extreme-solar-storms
+    title: Extreme solar storms
+    summary: Rare historic events like the 1859 storm, plus tree-ring records, reveal far harsher space weather than modern decades show.
+    level: advanced
+    needs: [space-weather-forecasting]
+    sources: [noaa-space-weather, singh-space-weather-review, wikipedia-geomagnetic-storm, noaa-swpc-space-weather-scales]
+
+lessons:
+  - id: radio-through-charged-air
+    title: Charged layers and radio
+    short: The ionosphere
+    goal: Predict how solar flares and scintillation bend or fade radio links.
+    teaches: [ionosphere]
+  - id: drag-when-the-sky-puffs
+    title: When upper air swells
+    short: Swelling thermosphere
+    goal: See how solar storms shorten low-orbit satellite lifetimes like Swift's.
+    teaches: [swelling-thermosphere]
+  - id: currents-in-the-grid
+    title: Currents in power grids
+    short: Induced currents
+    goal: Apply Faraday's law from fluctuating overhead currents to long wires below.
+    teaches: [induced-currents]
+  - id: hard-times-in-orbit
+    title: Hazards for satellites
+    short: Storms and satellites
+    goal: Distinguish surface charging, deep dielectric charging and bit flips.
+    teaches: [radiation-and-satellites]
+  - id: warnings-and-rare-giants
+    title: Forecasting extreme storms
+    short: Forecasts & extremes
+    goal: Judge how much lead time solar monitors give ahead of a Carrington-class storm.
+    teaches: [space-weather-forecasting, extreme-solar-storms]
+
+checkpoint:
+  id: space-weather-checkpoint
+  title: Brace for a storm
+  short: Checkpoint
+  goal: Assess impacts from a major solar eruption across orbits, radio and power lines.

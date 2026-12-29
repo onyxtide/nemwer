@@ -1,0 +1,81 @@
+format: unit/1
+id: whispers-across-space
+title: Whispers across space
+question: How can we hear a transmitter no stronger than a fridge light from beyond all planets?
+summary: Link budgets, Doppler tracking, radio occultation, error-correcting codes and deep-space laser links.
+
+animal:
+  model: white-bellbird
+  name: White bellbird
+  story: >-
+    Male white bellbirds sing the loudest recorded bird call, reaching around 125 decibels when
+    displaying to females. Researchers found a trade-off: as the birds' songs grew more intense,
+    their calls became shorter, likely limited by their respiratory systems.
+  source: smithsonianmag-white-bellbird-2019
+  where: Body paragraphs 6-8
+  link: https://www.smithsonianmag.com/smart-news/listen-shattering-call-worlds-loudest-known-bird-180973397/
+
+concepts:
+  - id: link-budget
+    title: Deep-space link budget
+    summary: Power spreads as distance squared; antenna gain, receiver coldness and data rate balance to keep signal above noise.
+    level: advanced
+    needs: [engineering/antenna-gain, mathematics/logarithmic-scales, mathematics/channel-capacity]
+    sources: [doody-basics-space-flight]
+  - id: radiometric-tracking
+    title: Radiometric tracking
+    summary: Round-trip signal timing gives range, while tiny Doppler shifts yield line-of-sight speed to millimetres per second.
+    level: advanced
+    needs: [signal-delay, physics/doppler-effect]
+    sources: [doody-basics-space-flight]
+  - id: radio-occultation
+    title: Radio occultation
+    summary: As a spacecraft passes behind a planet, radio waves bend through its air, revealing temperature and pressure profiles.
+    level: advanced
+    needs: [radiometric-tracking, scale-height, physics/refraction]
+    sources: [doody-basics-space-flight]
+  - id: deep-space-coding
+    title: Error-correcting coding
+    summary: Structured redundancy lets ground dishes recover faint corrupted messages near the Shannon capacity limit.
+    level: advanced
+    needs: [link-budget, mathematics/error-correcting-codes]
+    sources: [doody-basics-space-flight]
+  - id: optical-communication
+    title: Optical deep-space links
+    summary: Shorter laser wavelengths form far narrower beams than radio, carrying much higher data rates if aimed precisely.
+    level: advanced
+    needs: [link-budget, physics/diffraction]
+    sources: [nasa-small-spacecraft-technology, nasa-dsoc]
+
+lessons:
+  - id: counting-decibels
+    title: Counting faint decibels
+    short: Link budget
+    goal: Add transmitter watts, dish gain and spreading loss to test a link.
+    teaches: [link-budget]
+  - id: tracking-by-echo
+    title: Range and speed from radio
+    short: Radiometric tracking
+    goal: Read spacecraft velocity and distance straight from coherent radio echoes.
+    teaches: [radiometric-tracking]
+  - id: reading-air-through-bending
+    title: Probing air from behind
+    short: Radio occultation
+    goal: Turn radio bending delay into planetary temperature and density curves.
+    teaches: [radio-occultation]
+  - id: pulling-bits-from-noise
+    title: Rescuing faint bits
+    short: Deep-space coding
+    goal: Trade extra parity bits for clean pictures from billions of kilometres away.
+    teaches: [deep-space-coding]
+  - id: narrow-laser-beams
+    title: Beaming data with lasers
+    short: Optical communication
+    goal: Compare radio dishes with narrow, cloud-sensitive optical beams.
+    teaches: [optical-communication]
+
+checkpoint:
+  id: whispers-across-space-checkpoint
+  title: Phone home from Neptune
+  short: Checkpoint
+  goal: Size a link budget, pick coding, track orbits and sound an atmosphere.

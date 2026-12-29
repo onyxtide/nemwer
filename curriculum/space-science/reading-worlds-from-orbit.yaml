@@ -1,0 +1,87 @@
+format: unit/1
+id: reading-worlds-from-orbit
+title: Reading worlds from orbit
+question: How can you tell what a rock is made of from hundreds of kilometres away?
+summary: Remote sensing with cameras, spectra, thermal glow, radar, laser altimetry and subtle gravity pulls.
+
+animal:
+  model: wombat
+  name: Wombat
+  story: >-
+    In 1976 geographer Ernst Löffler noticed pale patches in Landsat photos of Australia's Nullarbor
+    Plain. They were bare ground around wombat warrens—animals too small to see directly.
+  source: francis-wombats-from-space
+  where: Paragraphs on Ernst Löffler (1976) and Nullarbor Plain
+  link: https://www.smithsonianmag.com/air-space-magazine/studying-wombats-from-space-180968346/
+
+concepts:
+  - id: orbital-imaging
+    title: Orbital imaging
+    summary: Aperture size, wavelength and altitude limit the smallest surface detail an orbiting camera can resolve.
+    level: core
+    needs: [physics/resolution-limit]
+    sources: [doody-basics-space-flight]
+  - id: reflectance-spectroscopy
+    title: Reflectance spectroscopy
+    summary: Minerals absorb specific wavelengths of reflected sunlight, stamping recognisable dips across visible and infrared spectra.
+    level: core
+    needs: [physics/electromagnetic-spectrum, quantum-mechanics/emission-and-absorption]
+    sources: [doody-basics-space-flight]
+  - id: thermal-infrared-mapping
+    title: Thermal infrared mapping
+    summary: Measuring how fast a surface warms and cools reveals whether it is loose dust or bare solid rock.
+    level: core
+    needs: [physics/thermal-radiation, physics/heat-capacity]
+    aliases: [thermal-inertia]
+    sources: [doody-basics-space-flight]
+  - id: planetary-radar
+    title: Planetary radar
+    summary: Radio pulses pierce thick clouds, dark nights and shallow ice, bouncing back to map topography and hidden layers.
+    level: core
+    needs: [physics/reflection]
+    sources: [blankenship-radar-europa]
+  - id: laser-altimetry
+    title: Laser altimetry
+    summary: Timing laser pulses down and back from orbit maps planetary heights down to sub-metre precision.
+    level: core
+    needs: [physics/speed-of-light]
+    sources: [doody-basics-space-flight]
+  - id: gravity-mapping
+    title: Gravity mapping
+    summary: Tiny Doppler shifts in an orbiter's radio signal betray denser and lighter rock buried beneath its path.
+    level: core
+    needs: [physics/gravitational-field, physics/doppler-effect]
+    sources: [doody-basics-space-flight]
+
+lessons:
+  - id: seeing-sharp-detail
+    title: Sharpness from orbit
+    short: Orbital imaging
+    goal: Balance altitude, lens width and wavelength when planning a camera.
+    teaches: [orbital-imaging]
+  - id: colours-of-minerals
+    title: Fingerprints in sunlight
+    short: Reflectance spectra
+    goal: Match dark absorption bands in reflected light to surface minerals.
+    teaches: [reflectance-spectroscopy]
+  - id: dust-or-bedrock
+    title: Dust or solid rock
+    short: Thermal inertia
+    goal: Use day-to-night infrared glow to separate fine dust from bedrock.
+    teaches: [thermal-infrared-mapping]
+  - id: bouncing-waves-down
+    title: Bouncing waves down
+    short: Radar and laser
+    goal: Choose between cloud-piercing radar and crisp laser altimetry.
+    teaches: [planetary-radar, laser-altimetry]
+  - id: weighing-hidden-rock
+    title: Weighing hidden rock
+    short: Gravity mapping
+    goal: Read subtle tugs on an orbiter's path to infer mass below ground.
+    teaches: [gravity-mapping]
+
+checkpoint:
+  id: reading-worlds-from-orbit-checkpoint
+  title: Pick your sensors
+  short: Checkpoint
+  goal: Select the right orbital instrument to probe composition, height and hidden mass.
