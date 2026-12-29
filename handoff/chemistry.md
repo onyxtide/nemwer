@@ -1,106 +1,58 @@
 # Handoff: chemistry
 
-State on 24 December 2026. All 327 concepts in the chemistry map now have verified `use: "adapt"` sources, and the map is
-ready for its first independent reader. Everything there is for chemistry is on this branch, `claude/project-thread-oqeico`,
-in PR #13.
+State on 29 December 2026. All outside-list paper records and Dec 24 independent review fixes for the chemistry map have been
+resolved on branch `claude/project-thread-oqeico` (PR #13). The map is ready for re-review of the 54 touched parts.
 
 ## Where it stands
 
 | Part | State |
 | --- | --- |
-| Curriculum map, `curriculum/chemistry/` | Complete draft: 63 units, 327 concepts, 229 lessons and 63 checkpoints, from atoms to open research; 327/327 concepts carry verified `use: "adapt"` sources |
-| Source records, `sources/records/` | 89 new ones (66 from `author-chemistry`, 23 added by `author-chemistry-sources`). No record of others was changed |
-| Independent reader of the map | Not done. Ready for first independent reader; the map must not be merged before it |
+| Curriculum map, `curriculum/chemistry/` | 63 units, 327 concepts, 229 lessons and 63 checkpoints; 315/327 concepts (96.3%) carry verified `use: "adapt"` sources, 12 are left empty (`sources: []`) |
+| Source records, `sources/records/` | 108 unique records used (45 concept, 63 animal); 0 outside-list papers; 0 non-`adapt` concept sources |
+| Independent reader of the map | Dec 24 review completed (`review.yaml`, untouched by hand); 54 units touched by source/review fixes need re-review via `nemwer sheet chemistry map` |
 | Lessons | None written |
 | 3D models | None made. Each unit names its animal in `animal.model` |
 
-Checks run after filling all 34 missing concept sources (24 December 2026):
+## 29 December 2026 cleanup (outside-list papers + Dec 24 review fixes)
 
-- `nemwer check chemistry`: 0 errors, 154 warnings (all `map/waiting` for unmerged maps; 0 `style/long` warnings; 0
-  `map/no-source` warnings; 0 concepts with empty `sources`), 1 open review (`review/map`).
-- `python3 sources/build.py check`: all good, 829 records, 21 subjects, 12,481 lines in the paper lists (11 generated pages
-  older than the data; rebuilt after merging, not in a subject pull request).
-- `nemwer check chemistry --require reviewed`, which the pull request runs too, will fail only until the independent map
-  reader has reviewed the map.
-
-## Audit trail
-
-- `author-chemistry`: `ca70eb84111de1029edf47bf8c40b2e2` (map draft, 66 initial source records, pre-reader repairs)
-- `author-chemistry-sources`: `00aa853b498b8937f141571c7f429198` (filled all 34 remaining concept `sources` with verified
-  `use: "adapt"` records, added 23 CC BY records, applied 3 minor summary-accuracy tweaks)
-
-## Pre-reader repairs completed
-
-- **Cross-subject duplicate titles fixed (`handoff/joining.md`):** renamed `inside-the-atom/atomic-nucleus` (`The nucleus` ->
-  `The atomic nucleus`, clashing with `cell-biology/nucleus`) and `shapes-of-molecules/resonance` (`Resonance` -> `Resonance in
-  molecules`, clashing with `mathematics/forced-oscillations`). Verified 0 concept title collisions across all 30 remote branches
-  and 65/65 cross-subject links matching existing remote subject maps (`mathematics`, `quantum-mechanics`, `cell-biology`,
-  `biology`).
-- **All 14 `style/long` warnings resolved:** trimmed 13 concept summaries to 25 words or fewer and the `decorator-crab` story in
-  `chemical-reactions.yaml` to 37 words.
-- **Numerical and factual claims verified against primary sources and open textbooks:**
-  - Verified 118 IUPAC elements, 74 per cent close packing (Wikibooks Inorganic Chemistry Ch 6), 95.63% by mass ethanol–water
-    azeotrope (Peverati 13.2), nucleus size (~10^4–10^5 times narrower; qualified for hydrogen-1 having no neutrons), Avogadro's
-    number (NIST CODATA 2022), ~10 °C doubling rule of thumb (Chem1 `dynamics-3.html`; tightened phrasing in `arrhenius-equation`),
-    BET monolayer surface area vs tennis court / football pitch (Raja & Barron 2.3: IRMOF-13 at 1702.3 m²/g), ozone destruction
-    by chlorine atoms (NOAA 2022 / EPA: thousands to >100,000), trace gases <0.1% of dry air (NASA; fixed `air-chemistry` unit
-    summary from `rare gases` to `trace gases`), pH 7 at 25 °C (Young 8.5 / Chem1 `abcon-2.html`), carbon-12 atomic weight scale
-    and isotopic fractionation/fingerprints (Chem1 `int-1.html`), ligand substitution rate range (Hillier & Wydrzynski 2008),
-    relativity in gold/mercury (Chem1 `atpt-1.html`), electric double layer thickness (Chem1 `ec-1.html`), alloy hardening
-    (Wikibooks Ch 7.2), Bartlett 1962 xenon discovery (Wikibooks Ch 9.6), and `CCO` SMILES for ethanol (PubChem CID 702).
-  - Updated `calculating-molecules/exchange-correlation-functional` to match Kaplan, Levy & Perdew (2023, Sec. II: surfeit of
-    approximations with no single best DFA) rather than asserting "hundreds".
-  - Qualified specialist edge cases: `periodic-table/outer-electrons` (helium in group 18), `ions-and-salts/ionic-crystal`,
-    `acids-and-bases/neutralisation` (salt without water), `double-bonds/pi-bond` & `e-and-z-isomers` (free twisting),
-    `handed-molecules/enantiomer` (non-superimposable mirror images) & `diastereomer` (general non-mirror-image stereoisomers),
-    `following-electrons/curved-arrows` (electrons generally), `molecules-and-light/rotational-spectrum` (polar molecules, nearly
-    even spacings), and `searching-the-landscape/machine-learned-potential` (`quantum calculations` rather than `exact`).
-- **Animal stories and `where` citations checked against primary abstracts/texts:**
-  - Fixed `functional-groups.yaml` (`striped-skunk`, Wood 1990): three of the seven major compounds are thiols (`(E)-2-butene-1-thiol`,
-    `3-methyl-1-butanethiol`, `2-quinolinemethanethiol`), not two.
-  - Replaced the unverified secondary `page 1306` note for Kekulé's speech in `aromatic-rings.yaml` with the Crossref-verified
-    report page range (`pages 1265 to 1312`).
-  - Updated `where` in `separating-molecules.yaml` (`Abstract and results`, since the 29-compound count is in results) and
-    `pollutants.yaml` (`Abstract and main text`, since ozone formation of 6PPD-quinone is in the main text).
-- **Verified `sources` added where opened pages confirmed coverage (34 concepts remain without a chosen open book yet):**
-  added `lower-chem1-general-chemistry-virtual-textbook` to `isotope-ratio`, `isotope-fractionation`, `isotopic-fingerprint`,
-  `kinetic-isotope-effect`, `electrical-double-layer`, and `relativistic-effects`; `wikibooks-inorganic-chemistry` to `alloy`,
-  `close-packing`, and `noble-gas-compounds`; and `raja-physical-methods-chemistry-nano-science` to `langmuir-isotherm`.
-
-## Remaining items to watch during lesson writing
-
-- **All 34 previously unsourced concepts now carry verified `use: "adapt"` sources** (24 December 2026, `author-chemistry-sources`).
-  No concept in `curriculum/chemistry/` has `sources: []` or any non-`adapt` (`adapt-nc` / `ask-first`) source.
-  - **Existing `use: "adapt"` records linked:** `wikibooks-inorganic-chemistry` (Ch 5.12 f-block and Ch 8.1 catalysis) for
-    `turnover-number`, `lanthanides`, and `actinides`; `lower-chem1-general-chemistry-virtual-textbook` (Ch 17.6 and `colloids.html`)
-    for `sabatier-principle`, `emulsion`, and `dyes-and-pigments`; `openstax-chemistry-older` (Chemistry 1e Ch 21.5, CC BY 4.0;
-    not `openstax-chemistry-current`, which is `ask-first`) for `isotopic-tracer`; `jonsson-essential-chemistry-biochemists` for
-    `metals-in-living-things`; and `henin-enhanced-sampling-molecular-dynamics` for `conformational-search`.
-  - **23 new pure CC BY records added (`sources/records/*.yaml`, all `use: "adapt"`):**
-    `ardila-leal-colour-synthetic-dyes`, `ay-albrecht-qsar-thyroid-ad`, `cabello-organic-chemiluminescence`,
-    `cherewyk-internal-standard-lod`, `chua-tropospheric-hydroxyl-radical`, `david-molecular-representations`,
-    `ezugbe-membrane-wastewater-treatment`, `favilli-mercury-speciation`, `gil-ramirez-catenanes-fifty-years`,
-    `kay-rise-molecular-machines`, `khan-host-guest-complexes`, `luttens-virtual-fragment-screening`,
-    `nayal-aimnet2-crystal-structure-prediction`, `ollerton-enabling-supramolecular-chemistry`,
-    `pinheiro-molecular-ml-potentials`, `qin-inner-outer-sphere-co2rr`, `rosales-martinez-puupehenone-synthesis`,
-    `strazewski-essence-systems-chemistry`, `tobias-self-driving-laboratories`, `vitova-actinide-5f-bonding`,
-    `weller-mystery-homochirality`, `yakushev-nihonium-moscovium-chemistry`, and `ye-zinc-metalloenzymes-inhibition`.
-  - **Verify before adapting:** `pinheiro-molecular-ml-potentials` is `CC-BY-3.0` (`checked_how: "publisher-deposit"` on Crossref);
-    open the RSC publisher page before adapting wording. `gil-ramirez-catenanes-fifty-years` and `kay-rise-molecular-machines`
-    state Creative Commons Attribution on PMC without a version number (`licence: "CC-BY"`). All 23 new paper records have
-    `ai_terms: "not-checked"`.
-  - **Summary accuracy tweaks applied while checking sources:**
-    - `chemistry-as-data/line-notation`: `"A molecule written as a row of letters..."` -> `"A molecule written as a short string
-      of text for a computer. In SMILES, ethanol is CCO."` (SMILES also uses digits and punctuation.)
-    - `chemistry-as-data/molecular-fingerprint`: `"Is this group there or not?"` -> `"Is this pattern there or not?"` (accurate
-      for circular and path hashed fingerprints as well as structural keys.)
-    - `molecular-recognition/interlocked-molecules`: `"No bond joins the parts"` -> `"No covalent bond joins the parts"`
-      (mechanical bonding holds the interlocked components together.)
-- **Prior checks (`author-chemistry`, 23 December 2026):** `python3 sources/build.py retractions` checked 9,973 DOIs against 74,926
-  notices (none retracted); `nemwer online --since origin/main` verified 62 of the original 66 new records live (4 external hosts
-  blocked/timed out in sandbox: `allaboutbirds.org`, `discovermagazine.com`, `montereybayaquarium.org`, `ucmp.berkeley.edu`).
-  Europe PMC checked `isRetracted=None` for 20 of the 23 newly added records; `chua-tropospheric-hydroxyl-radical` was opened
-  directly on `acp.copernicus.org`.
+- **28 concept sources cleaned** (plus 3 extra flagged by `sources/build.py check`):
+  - **16 concepts filled** with verified, HTTP-200 `use: "adapt"` sources (listed papers `de-la-vega-hernandez-molecular-pumpkins`
+    `10.3389/frym.2026.1768077`, `feringa-molecular-machines-nanocar` `10.3389/frym.2023.1275644`,
+    `kordala-zeolite-properties` `10.3390/molecules29051069` / `PMC10935046`; existing `bellouin-bounding-global-aerosol-radiative`,
+    `lower-chem1-general-chemistry-virtual-textbook`, `morsch-organic-chemistry`; US government public-domain
+    `epa-method-200-7`, `epa-method-3200`, `nist-engineering-statistics-handbook`, `cdc-how-water-treatment-works`,
+    `noaa-csl-methane-oh-2026`; CC BY / CC BY-SA open texts `chasteen-chemiluminescence`, `kaslan-chem210-general-chemistry`,
+    `wikibooks-advanced-inorganic-chemistry`, `wikibooks-structural-biochemistry`).
+  - **3 concepts trimmed** to their existing verified `adapt` source (`chemistry-as-data` -> `david-molecular-representations`,
+    `heavy-elements` -> `wikibooks-inorganic-chemistry`, `colour-and-dyes` -> `lower-chem1-general-chemistry-virtual-textbook`).
+  - **12 concepts honestly left empty (`sources: []`)** where no listed `chemistry.csv` paper or clean `adapt` open textbook was
+    found: `chemistry-as-data/chemical-space`, `chemistry-as-data/self-driving-laboratory`, `heavy-elements/superheavy-elements`,
+    `light-and-orbitals/photoredox-catalysis`, `molecular-recognition/self-assembly`,
+    `molecular-recognition/interlocked-molecules`, `molecular-recognition/systems-chemistry`,
+    `one-handed-synthesis/origin-of-homochirality`, `planning-a-synthesis/convergent-synthesis`,
+    `searching-the-landscape/conformational-search`, `searching-the-landscape/machine-learned-potential`,
+    `searching-the-landscape/crystal-structure-prediction`.
+- **48 animal stories moved off outside-list papers** onto verified, HTTP-200 non-paper sources (`is_paper == False`,
+  0 new animals needed, 0 stories >40 words; `double-bonds` reuses existing `roberts-basic-principles-organic-chemistry`,
+  `air-chemistry` adds `noaa-csl-dms-clouds-2021` for DMS-to-clouds). All replaced chemistry-only outside-list records
+  (plus orphaned `butler-north-icelandic-shelf-shells.yaml` and `schultz-kekule-celebration.yaml`) were deleted.
+- **Note on Springer Nature / unavailable narrow details:** `air-chemistry` (`blue-petrel`) drops `"16 of 20 chicks"`
+  (only in Bonadonna 2006) for UC Davis DMS-foraging + NOAA CSL clouds; `counting-states` (`midge`) drops 2021 light+sound
+  cycling (only in Springer Nature paper without PMC) for Yale Scientific 2015 thermodynamics/temperature/pressure.
+- **Dec 24 independent review fixes applied:**
+  - Concept qualifiers tightened in `periodic-table/groups-and-periods`, `chemical-names/structural-formula`,
+    `chemical-names/naming-salts`, `electrons-in-atoms/electron-affinity`, `catalysts/turnover-number`,
+    `colour-and-dyes/beer-lambert-law`, `carbonyl-chemistry/acetals-and-imines`, `solving-structures/spin-spin-coupling`,
+    `maps-of-phases/raoults-law`, `air-chemistry/ozone-layer`, `pollutants/bioaccumulation`, `pollutants/water-treatment`,
+    `green-chemistry/atom-economy`, `finding-traces/calibration-curve`, `finding-traces/internal-standard`,
+    `coordination-compounds/high-spin-and-low-spin`.
+  - Accessible/fixed story sources: `periodic-table` -> `shubinlab-tiktaalik`, `carbon-skeletons` -> `cotton-motm-muscone`,
+    `chemistry-as-data` -> `nps-romo-clarks-nutcracker`, `finding-traces` (`eaton-turkey-vulture-smell` updated to live Bay
+    Nature URL; softened `"mistake it for"`), `heavy-elements` (`"He argued that..."`, fur picks up gold-bearing sand),
+    `aromatic-rings` (blocked Berichte DOI swapped to Ovid Strunz 1993).
+  - Updated `chemical-equilibrium` (`Paul and Tatyana Ehrenfest`), `chemical-names` (`adult male Campbell's monkeys`),
+    `catalysts` (`up to 100 °C`), `ions-and-salts` (sodium alongside toxin adsorption), `planning-a-synthesis` (`Czechoslovakia`,
+    `jars`), `maps-of-phases` (`glycerol-rich body fluid`), `coordination-compounds` (1869, four species, ~6% copper).
 
 ## Agreements with other subjects
 
@@ -113,10 +65,10 @@ Checks run after filling all 34 missing concept sources (24 December 2026):
 - **Left to others:** proteins, enzymes and metabolism (biochemistry), how medicines act (pharmacology), batteries and fuel
   cells as technology (engineering), quantum theory itself (quantum mechanics), diffusion and the hydrophobic effect
   (biophysics), osmosis (cell biology).
-- **Links to other maps:** the ids used from physics, mathematics and biophysics were compared with the lists that those
-  subjects had planned on 23 December, and all were there. They become errors if a finished map leaves one out.
-- **Animals:** no two units of any subject may share one, and the check only sees what is merged. The 63 of chemistry are in the
-  unit files. Peruvian booby, wild boar, American kestrel and scaly-foot snail were held in reserve and are free again.
+- **Links to other maps:** cross-subject ids link to physics, mathematics, biophysics and marine-biology (`map/waiting` until
+  those maps are merged).
+- **Animals:** 63 unique animals in `curriculum/chemistry/`. Peruvian booby, wild boar, American kestrel and scaly-foot snail
+  were held in reserve and are free again.
 
 ## What to know about the sources
 
@@ -136,10 +88,8 @@ Checks run after filling all 34 missing concept sources (24 December 2026):
 
 ## Next steps, in order
 
-1. Give the map to one independent reader, as `docs/subject-guide.md` describes: write the sheet with
-   `uv run nemwer sheet chemistry map`, have it filled in by someone who didn't write the map, and record it with
-   `uv run nemwer record`. Follow what it finds.
-2. Compare ids and animals with the maps that have been merged by then.
-3. Run `uv run nemwer check chemistry --require reviewed`, mark the pull request ready, and have it merged.
-4. Write the lessons unit by unit, beginning with `matter`, one pull request for each unit. Each lesson needs its claims cited,
-   three independent readers and a check of its citations.
+1. Have an independent reader review the 54 touched parts of the map: write the sheet with `uv run nemwer sheet chemistry map`,
+   have it filled in by someone who didn't edit those units, and record it with `uv run nemwer record`.
+2. Re-run `uv run nemwer check chemistry --require reviewed` after merging with the latest `main`, then merge PR #13.
+3. Fill the 12 empty concept slots as suitable listed `chemistry.csv` papers or `use: "adapt"` open textbooks are catalogued,
+   and write lessons unit by unit starting with `matter`.

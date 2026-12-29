@@ -9,9 +9,7 @@ summary: >-
 animal:
   model: turkey-vulture
   name: Turkey vulture
-  story: >-
-    Natural gas has no smell, so a little ethyl mercaptan is added. An oil company noticed that
-    turkey vultures circled wherever a pipeline leaked. They find dead animals by the same smell.
+  story: "Natural gas has no smell, so a little ethyl mercaptan is added. An oil company noticed that turkey vultures circled wherever a pipeline leaked. They seem to mistake it for the smell of dead animals."
   source: eaton-turkey-vulture-smell
   where: >-
     The passage on ethyl mercaptan and gas pipelines
@@ -19,9 +17,7 @@ animal:
 concepts:
   - id: calibration-curve
     title: From known to unknown
-    summary: >-
-      Measure samples that you know, and draw a line through them. From the line, read off the one
-      you don't know.
+    summary: Measure known standards across a range and fit a curve or line. Inside that range, read off an unknown sample.
     level: core
     needs: [calibration, beer-lambert-law, mathematics/linear-regression]
     sources: [raja-physical-methods-chemistry-nano-science]
@@ -34,7 +30,8 @@ concepts:
     level: advanced
     needs: [calibration-curve, mathematics/standard-deviation]
     related: [mathematics/hypothesis-tests]
-    sources: [cherewyk-internal-standard-lod]
+    sources:
+      - epa-method-200-7
 
   - id: sample-interference
     title: When the sample interferes
@@ -48,13 +45,12 @@ concepts:
 
   - id: internal-standard
     title: A companion for the sample
-    summary: >-
-      Add a known amount of a similar substance to every sample. What happens to it also happens to
-      the one you want to measure.
+    summary: Add a known amount of a similar substance to every sample. Because it behaves like the analyte, it corrects for losses and drift.
     level: advanced
     needs: [sample-interference]
     aliases: [standard-addition]
-    sources: [cherewyk-internal-standard-lod]
+    sources:
+      - epa-method-200-7
 
   - id: atomic-spectroscopy
     title: Elements in a flame
@@ -73,7 +69,8 @@ concepts:
       mercury are far more poisonous than others.
     level: advanced
     needs: [atomic-spectroscopy, oxidation-number]
-    sources: [favilli-mercury-speciation]
+    sources:
+      - epa-method-3200
 
 lessons:
   - id: from-known-to-unknown
