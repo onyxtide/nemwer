@@ -15,14 +15,14 @@ animal:
 concepts:
   - id: force-field
     title: The rules of a simulation
-    summary: A classical force field mimics atomic forces with bond springs, angle and torsion terms, charges and curves; accuracy depends on them.
+    summary: A classical force field approximates atomic forces using bond springs, angle and torsion terms, charges and Lennard-Jones potentials; accuracy depends on them.
     level: advanced
     needs: [physics/hookes-law, physics/coulombs-law, chemistry/dispersion-force]
     related: [chemistry/machine-learned-potential]
     sources: [lemkul-gromacs-tutorials]
   - id: molecular-dynamics
     title: Step by tiny step
-    summary: The computer sums atomic forces, steps positions by one femtosecond (or two with bond constraints), and repeats to trace motion.
+    summary: The computer sums atomic forces, steps positions by typically one femtosecond (or two with bond constraints), and repeats to trace motion.
     level: advanced
     needs: [force-field, physics/newtons-second-law, physics/time-stepping]
     related: [physics/langevin-equation]
@@ -36,7 +36,7 @@ concepts:
     sources: [faller-membrane-biology]
   - id: enhanced-sampling
     title: Shortcuts over barriers
-    summary: What a protein does rarely can take longer than any simulation. A push over the barrier, corrected for afterwards, brings it within reach.
+    summary: Rare motions can outlast ordinary simulations; added bias potentials or raised temperatures (replica exchange), properly reweighted afterwards, bring them within reach.
     level: expert
     needs: [molecular-dynamics, folding-barrier]
     related: [chemistry/transition-state-theory]

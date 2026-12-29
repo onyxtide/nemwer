@@ -102,32 +102,36 @@ units:
     small solutes near room temperature; osmotic-pressure requires a semipermeable membrane.'
   part: living-in-salty-water
   verdict: ok
-- seal: cd3fad6c264b
+- seal: c070b75237e0
   by: ai
   'on': '2026-12-29'
-  note: 'Two fixes needed. (1) Story vs source: opened en.wikipedia.org/wiki/Eastern_deer_mouse (High-elevation
-    adaptations section). It never mentions living "from sea level" to high mountains, hedges the mechanism as "may
-    also indicate" rather than "linked to", and notes the recent split of western P. sonoriensis (to which high-elevation
-    Rocky Mountain studies like Storz et al. 2007 belonged) from eastern P. maniculatus. (2) mwc-model says the
-    protein flips "between a tight and a loose shape", which right after binding-curve invites learners to confuse
-    "tight" with high ligand affinity; in MWC the tense (T) state has low affinity and the relaxed (R) state has
-    high affinity—label them tense/low-affinity and relaxed/high-affinity. Minor notes: two-state-molecule involves
-    free energy; dna-melting also relies on base stacking and strand length; promoter-occupancy assumes equilibrium.'
+  note: 'All six concepts, levels, lessons, and prerequisites check out (mwc-model is well scoped with "In this
+    model" to the concerted T/R switch; promoter-occupancy is scoped to equilibrium statistical models; dna-melting
+    qualifies sharpness with strand length). Zero clinical advice or dosages. Deer mouse story matches live Wikipedia
+    "Eastern deer mouse" (CC-BY-SA-4.0, checked 2026-12-29): globin gene variants "may also indicate an increase
+    in hemoglobin-oxygen affinity and oxygen transport" in High-elevation adaptations, and the P. maniculatus /
+    P. sonoriensis split is in the Lead. Minor notes: update Place to include Lead for the species split; note in
+    lessons that cooperative-binding here describes positive cooperativity (negative cooperativity flattens the
+    curve), that long DNA melts over a few degrees whereas short oligos melt more broadly, that equilibrium MWC/promoter
+    models omit KNF-like tertiary changes and nonequilibrium transcription driving, and mention pO2 gradients (and
+    Bohr effect) when answering "where to let go".'
   part: molecules-that-choose
-  verdict: fix
-- seal: 6e780455adba
+  verdict: ok
+- seal: c0d630850e32
   by: ai
   'on': '2026-12-29'
-  note: 'folding-funnel states "Each step that brings the right parts together lowers the energy", which is scientifically
-    misleading and conflicts with folding-barrier right below it: real folding funnels are rugged with local traps,
-    strain/desolvation penalties, and an entropy-energy trade-off, so energy decreases only on average rather than
-    at every step. Revise to qualify "on average" (and free energy / funneled bias). Also checked en.wikipedia.org/wiki/Single-domain_antibody
-    (Lead and Properties sections): Wikipedia says VHH fragments are engineered from camelid heavy-chain antibodies
-    and states "two out of six single-domain antibodies survived a temperature of 90 C ... in a 1999 study" without
-    naming llamas in the text (though PubMed 10209277, van der Linden et al. 1999, confirms they were llama VHHs
-    binding at up to 90 C).'
+  note: 'All five concepts, levels, lessons, and prerequisites are sound (protein-stability range of a few to tens
+    of kT matches the standard ~5–15 kcal/mol ≈ 8–25 kBT at 298 K; folding-funnel accurately states that free energy
+    falls on average down a rugged funnel with local traps). Zero clinical advice or dosages. Llama story matches
+    live Wikipedia "Single-domain antibody" (CC-BY-SA-4.0, Lead and Properties sections; checked 2026-12-29) and
+    ref 12 (van der Linden et al. 1999, PubMed 10209277): two of six llama VHH fragments still bound antigen at
+    up to 90 C. Minor notes: soften "folds by itself" in the unit summary when writing lessons (chaperones assist
+    many proteins in cells, and this unit itself includes disordered-proteins); keep the funnel vertical axis (internal/solvent-averaged
+    energy, width = chain entropy) distinct from the 1D F(Q) barrier in folding-barrier; note levinthal-paradox
+    targets typical-length chains (not tiny peptides) and that heating often causes irreversible aggregation in
+    the checkpoint.'
   part: proteins-that-fold
-  verdict: fix
+  verdict: ok
 - seal: d1a49530e275
   by: ai
   'on': '2026-12-29'
@@ -140,17 +144,20 @@ units:
     applies to semiflexible polymers generally.'
   part: springy-molecules
   verdict: ok
-- seal: c44f12311aba
+- seal: 2d3f47750b72
   by: ai
   'on': '2026-12-29'
-  note: 'Three issues. (1) Story vs source: opened en.wikipedia.org/wiki/Common_carp. The article supports surviving
-    winter in a frozen-over pond when free water remains below the ice, but says nothing about cell membranes, lipids,
-    or "staying active in cold water" (carp become less active in winter); either cite a source covering carp homeoviscous
-    adaptation or trim the story to what the page states. (2) Place mismatch: the sheet says "Ecology and habitat
-    section", but Wikipedia puts Habitat under "Physiology and life history". (3) membrane-bending states "Bending
-    a membrane costs a few tens of kT", conflating the bending modulus (kappa ~ 10-40 kT) with the energy to curve
-    a strongly bent bud or closed vesicle (4*pi*kappa to 8*pi*kappa, i.e. hundreds of kT). Other concepts and prerequisites
-    are sound.'
+  note: 'The unit summary states "Every cell has a skin two molecules thick," which has a well-known exception without
+    a qualifier such as "usually" or "most": many archaea have tetraether lipid monolayers (one membrane-spanning
+    molecule thick), not bilayers. Change to e.g. "Most cells have a skin two molecules thick..." or "...usually
+    two molecules thick...". All six concepts, levels, lessons, and prerequisites are otherwise sound (membrane-bending
+    κ ≈ 10–40 kT gives Helfrich sphere energy 8πκ ≈ 250–1,000 kT, matching "hundreds of kT" for typical fluid bilayers;
+    lipid-phases correctly describes cholesterol broadening the transition). Zero clinical advice or dosages. Carp
+    story matches live Wikipedia "Common carp" (CC-BY-SA-4.0, Physiology and life history — Habitat; checked 2026-12-29)
+    verbatim: they "easily survive winter in a frozen-over pond, as long as some free water remains below the ice."
+    Minor notes: Wikipedia does not cover membrane lipid remodeling, so lessons will need an extra source for carp
+    homeoviscous adaptation; also note in lipid-self-assembly that double-tailed lipids form bilayers while single-tailed
+    detergents commonly form micelles, and that "heals" applies to small pores rather than large tears.'
   part: soft-skins
   verdict: fix
 - seal: 5fc2703a4e63
@@ -176,44 +183,51 @@ units:
     electroporation voltage varies with pulse duration and membrane composition.'
   part: living-voltage
   verdict: ok
-- seal: 0b6aadaf7d68
+- seal: b80998ce06ed
   by: ai
   'on': '2026-12-29'
-  note: 'Two fixes needed. (1) hodgkin-huxley-model says "Four equations for the voltage and the gates of sodium
-    and potassium channels give the shape and the speed of a nerve impulse." The four ODEs (V, m, h, n) describe
-    a space-clamped membrane patch and give only the shape (time course) of an action potential; propagation speed
-    requires coupling them to the cable equation PDE (axial current term), which appears only later in cable-equation
-    and requires mathematics/partial-differential-equation (not listed here). Qualify or drop "and the speed". (2)
-    Animal story grammar/logic: "their muscles briefly stiffen or fall over" — muscles do not fall over, the goats
-    do. Otherwise opened en.wikipedia.org/wiki/Fainting_goat (Lead, History, and Cause of "fainting" sections):
-    myotonia congenita, CLCN1, and clarifying chloride''s role in muscle excitation match, with no medical advice.
-    Minor note: patch-clamp requires a tight gigaseal for single-channel currents.'
+  note: 'All six concepts, levels, lessons, and prerequisites check out (hodgkin-huxley-model clearly separates
+    the four space-clamped ODEs for patch voltage and Na+/K+ gates from axial cable coupling needed for propagation
+    speed; channel-inactivation and bacterial-electricity are properly qualified). Zero medical advice or dosages
+    (the checkpoint matches channel defects to traces, not clinical care). Fainting goat story matches live Wikipedia
+    "Fainting goat" (CC-BY-SA-4.0, Lead, History, and Cause of "fainting"; checked 2026-12-29): inherited CLCN1
+    disorder, may stiffen or fall over when startled, clarifying chloride''s role in muscle excitation. Minor notes:
+    soften the summary ("turn this into the impulse that runs along nerves and muscles") to align with hodgkin-huxley-model
+    needing cable coupling for propagation; add "may" to "stiffen or fall over" to match the source; note HH also
+    includes a leak conductance term and that CLCN1 increases excitability by raising resting membrane resistance
+    (connecting back to cable-equation).'
   part: equations-of-a-nerve
-  verdict: fix
-- seal: e09f9e7653d9
+  verdict: ok
+- seal: 8e7bfae4eb92
   by: ai
   'on': '2026-12-29'
-  note: 'Checked Sheets (2006) OHSU PDF (2872_etd.pdf). Three story/citation fixes needed: (1) the bias applies
-    specifically during dispersion (not aggregation), which the story omits; (2) printed p. 20 reports ~5-fold longer
-    mean plus-end vs minus-end runs in controls and ~4-fold after latrunculin A treatment (which disrupts actin
-    filaments broadly rather than blocking myosin V directly), whereas the story says roughly 4-fold "even after
-    actin-based myosin V transport is blocked"; (3) Place lists PDF pages 23-24, but printed pp. 20-21 are PDF pp.
-    22-23 (concluding clause on printed p. 22 / PDF p. 24; outward = plus-end on printed p. 23 / PDF p. 25). Concepts
-    are sound; minor notes: motor-steps refers to conventional kinesin (kinesin-1) and could also link cell-biology/microtubule,
-    and rotary-motors could note Na+-driven exceptions alongside protons.'
+  note: 'All six concepts, levels, lessons, and prerequisites check out (kinesin-1 8 nm step and normally 1 ATP/step,
+    stall force of a few pN [~5–7 pN], and Na+-coupled rotary ATP synthases are all accurate and properly qualified).
+    Zero clinical advice or dosages. Black tetra story matches the live OHSU PDF (sheets-zebrafish-melanocytes-2006,
+    LicenseRef-none-shown, use: cite-only; downloaded 2026-12-29): printed p. 20 (physical PDF p. 22) reports mean
+    plus-end travel distance approximately 5-fold greater than minus-end in control melanocytes and 4-fold greater
+    after latrunculin A actin disruption, repeated on printed pp. 21–22 (PDF pp. 23–24, citing Rodionov, Yi et al.
+    2003). The Place line in this sheet is accurate. Minor note: the notes field in sources/records/sheets-zebrafish-melanocytes-2006.yaml
+    says "(PDF pp. 23-24)" for printed pp. 20–21 (off by one; actual physical PDF pages are 22–23, continuing on
+    p. 24). Also note in motors-in-teams that regulatory coordination (e.g. melanophilin) acts alongside mechanical
+    tug-of-war.'
   part: molecular-motors
-  verdict: fix
-- seal: 91b0f48be4b7
+  verdict: ok
+- seal: 257e80cf199d
   by: ai
   'on': '2026-12-29'
-  note: 'muscle-contraction says "In a working muscle ... the muscle gets shorter", leaving out isometric (constant
-    length) and eccentric (lengthening under load) contractions with no qualifier such as "when a muscle shortens".
-    Other concepts are accurate and well qualified (force-and-length could clarify active vs passive tension). Checked
-    SPring-8 2013 press release (130826): the bumblebee story matches (5,000 frames/s X-ray diffraction movies of
-    stretch activation); note adding "diffraction patterns" and "while constantly activated", and citing Fig. 1
-    caption in Place for the antagonistic DLM/DVM muscles stretching each other.'
+  note: 'All six concepts, levels, lessons, and prerequisites check out (muscle-contraction properly distinguishes
+    non-shrinking filaments from muscle shortening, holding, and lengthening under load; force-and-velocity peak
+    power near ~1/3 Vmax agrees with Hill''s hyperbola at typical a/F0 ≈ 0.25–0.3; thick-filament-control accurately
+    notes ongoing work). Zero clinical advice or dosages. Bumblebee story matches the live SPring-8 2013 press release
+    (LicenseRef-none-shown, use: cite-only; body and Fig. 1 caption, checked 2026-12-29): 5,000 frames/s X-ray diffraction
+    movies of beating bumblebee flight muscles where constantly activated antagonistic DLM and DVM muscles alternately
+    stretch each other to drive stretch-activation oscillation. Minor notes: clarify in force-and-length that it
+    refers to active force (passive tension rises at long lengths), note tiny elastic filament compliance (<1%)
+    in muscle-contraction, and contrast non-processive muscle myosin II with processive kinesin-1 when linking cross-bridge-cycle
+    to motor-steps.'
   part: the-muscle-machine
-  verdict: fix
+  verdict: ok
 - seal: 33797a88aebe
   by: ai
   'on': '2026-12-29'
@@ -296,19 +310,21 @@ units:
     chemistry/chemical-shift are useful optional needs; mention neutron SANS alongside SAXS in small-angle-scattering.'
   part: shapes-of-molecules
   verdict: ok
-- seal: 5c7d285ce3e0
+- seal: 037a912e37b3
   by: ai
   'on': '2026-12-29'
-  note: 'All six concepts are accurate and well qualified ("typical slip bonds"). However, the animal story and
-    cited source (Wikipedia Nacre, Mechanical properties section) do not fit this unit or fully support the story:
-    (1) the Mechanical properties section discusses nacre in general and never mentions abalone (which appears only
-    in Commercial sources, Jewelry, and a reference title); (2) brick-and-mortar crack deflection is a mesoscopic
-    composite-toughness story (belonging to strong-but-light / tough-tissues) and gives no single-molecule pulling,
-    AFM, optical tweezers, catch-bond, or smFRET connection, even though the checkpoint ("The secret of the glue")
-    asks for "pulls and pictures". Replace the source/story with single-molecule AFM pulling on abalone nacre organic
-    adhesive (e.g. lustrin A, Smith et al., Nature 1999) or pick a single-molecule animal example.'
+  note: 'All six concepts, levels, lessons, and prerequisites check out (optical-tweezers, atomic-force-microscope,
+    unfolding-under-force, bonds-under-force, catch-bonds "up to a point", and single-molecule-fluorescence are
+    all accurate). Zero clinical advice or dosages. Abalone story matches the live Hansma Research Group page (hansma-lab-afm-ucsb,
+    LicenseRef-none-shown, use: cite-only; checked 2026-12-29): Biophysics covers AFM single-molecule force spectroscopy
+    and Biomaterials describes AFM studies of abalone nacre finding a protein-based polymer matrix glue resisting
+    fracture (citing Smith et al. Nature 1999); the story carefully notes AFM is "also used to pull single molecules"
+    without overclaiming that page 583 states single- molecule pulls on nacre glue. Minor notes: update Place from
+    "biomineralized materials and single-molecule force spectroscopy" to the actual headings "Biophysics and Biomaterials";
+    note optical-tweezers traps slightly downstream of the beam waist due to scattering force; and note bonds-under-force
+    draws on Kramers/barrier-escape physics more broadly than folding-barrier specifically.'
   part: one-molecule-at-a-time
-  verdict: fix
+  verdict: ok
 - seal: 7cc616561cf2
   by: ai
   'on': '2026-12-29'
@@ -334,33 +350,39 @@ units:
     alongside adhesion in tissue-as-a-liquid.'
   part: patterns-and-clocks
   verdict: ok
-- seal: 3b3a97789e12
+- seal: d3bca5b28bcc
   by: ai
   'on': '2026-12-29'
-  note: 'All six concepts are sound (minor notes: concentration vs number in limits-of-sensing; approximate vs exact
-    adaptation for some ligands in sensory-adaptation; dynamic pathways exceeding ~1 bit in information-in-bits).
-    However, the great peacock moth story overclaims what Fabre (1916, Gutenberg 66762) Chapter XI supports: 6 May
-    emergence in his study and roughly forty males arriving that evening are in Chapter XI, but "drawn by traces
-    of her scent in the air" is not established there. Fabre''s naphthalene test failed to mask attraction and he
-    saw Lesser Peacocks arrive downwind against the mistral, leaving airborne scent open and doubted ("the problem
-    is still obscure"; "reflux of scented atoms ... seems to me inadmissible"). Either revise the story to match
-    Chapter XI or add a modern moth pheromone source.'
+  note: 'All six concepts, levels, lessons, and prerequisites check out (counting-noise sqrt(100)=10 and sqrt(9)=3
+    are exact; information-in-bits is well qualified as "In many experiments a single pathway passed on only about
+    one bit", consistent with Cheong et al. 2011 PMC3895446 for single-time-point pathway readouts; sensory-adaptation
+    pairing with mwc-model matches standard chemotaxis cluster models). Zero clinical advice or dosages. Great peacock
+    moth story matches Project Gutenberg eBook #66762 (Fabre 1916 English translation, public domain, Chapter XI
+    "The Great Peacock", checked 2026-12-29): female emerged on 6 May in Fabre''s study/insect-laboratory, total
+    arriving males "cannot fall far short of forty" ("here are forty lovers"), naphthaline sprinkled in the room
+    and bell-jar failed ("My artifice fails"), and Fabre ended the chapter calling "the problem... still obscure."
+    Minor notes: naphthaline was tested on a later evening of the same female''s life (before day 9), not the first
+    evening; in information-in-bits, distinguish single-time- point (~1 bit) from dynamic time-course readouts (which
+    can carry more); in sensory-adaptation, note recent nonequilibrium models refine static equilibrium MWC descriptions.'
   part: cells-that-measure
-  verdict: fix
-- seal: 00968d8f72a3
+  verdict: ok
+- seal: 0ba2f38084db
   by: ai
   'on': '2026-12-29'
-  note: 'All six concepts are sound (minor notes: mention torsion terms and ML potentials in force-field, bond constraints
-    for 2 fs timesteps in molecular-dynamics, non-biasing enhanced sampling like replica exchange, ReaxFF/polarisability
-    in qm-mm, and Bioinformatics structure-prediction / alternative-conformations cross-links in conformational-ensemble).
-    However, the Gila monster story does not match the cited PDB-101 exenatide page or Trp-cage literature: the
-    page says only that exendin-4 has "a C-terminal extension of nine amino acid residues called the Trp cage" and
-    never calls it a "compact fold" or "famous in protein-folding studies and simulations". Scientifically, the
-    classic Trp-cage simulated in folding studies (TC5b; Neidigh et al., Nat. Struct. Biol. 2002) is a 20-residue
-    engineered miniprotein derived from exendin-4 (requiring the N-terminal helix with Trp25 plus the C-terminal
-    tail), not a standalone nine-residue fold, and native exendin-4 forms only a partial/solvent-dependent cage
-    in water. Also note the PDB-101 page is heavily clinical/pharmacological (though the story itself gives no medical
-    advice).'
+  note: 'Source licence error in sources/records/pdb101-exenatide.yaml: the record marks this page licence "CC-BY-4.0"
+    and use "adapt", but its own licence_page (https://www.rcsb.org/pages/policies, checked 2026-12-29) explicitly
+    separates PDB-101 "Global Health articles" from CC-BY-4.0 "Other PDB-101 Content": Global Health articles (this
+    page''s DOI is 10.2210/rcsb_pdb/GH/DM/drugs/in/Exenatide) are copyrighted by RCSB PDB and the authors and "can
+    be reprinted with permission, with attribution, and without the right to manipulate or change content." Per
+    CONTRIBUTING.md, update pdb101-exenatide.yaml to a non-open licence and use "cite-only" (and optionally note
+    the page''s August 2023 date and individual authors Jiang, Dutta, and Ho). The story text itself matches PDB-101
+    verbatim (39-aa peptide from Heloderma suspectum salivary secretions; 9-aa C-terminal extension called the Trp
+    cage) with zero clinical advice or dosages, though PDB-101 does not mention molecular dynamics—cite an MD paper
+    when connecting the Trp-cage miniprotein (where the 9-aa extension wraps around Trp25, e.g., 20-aa TC5b) as
+    a simulation folding benchmark. All six concepts, levels, lessons, and prerequisites are sound; minor wording
+    notes: replace "curves" in force-field with van der Waals/Lennard-Jones potentials, add "typically" to the 1
+    fs / 2 fs timestep in molecular-dynamics (hydrogen mass repartitioning allows 4 fs), and note in enhanced-sampling
+    that replica-exchange methods raise temperature rather than applying a bias push.'
   part: molecules-in-a-computer
   verdict: fix
 - seal: 1d715e95e1df
