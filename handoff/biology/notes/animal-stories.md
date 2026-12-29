@@ -1,0 +1,44 @@
+# Animal stories: what the source says (verified 2026-12-23)
+- tardigrade: Tsujimoto 2016 Cryobiology 10.1016/j.cryobiol.2015.12.003 (abstract): moss collected Antarctica 1983, -20C 30.5 y; two animals + one egg recovered; one of the two and the hatchling reproduced repeatedly. Licence cc by per EPMC (check Crossref)
+- brown-rat: Born 2024 eNeuro 10.1523/ENEURO.0415-24.2024 CC BY PMC11495861: students told "bright"/"dull" rats, really random from same colony (Rosenthal & Lawson 1964); bright groups got better performance.
+- peppered-moth: Cook 2012 Biol Lett CC BY PMC3391436: melanics common in industrial revolution, rapid reversal since 1970; 4864 moths, 6 years, Majerus's garden near Coton, Cambridgeshire; birds took more melanics.
+- platypus: Jenkins 2016 Ann Sci CC BY PMC5062051: Shaw 1799 "perfect resemblance of the beak of a Duck engrafted on the head of a quadruped"; debate where in nature's order.
+- silkworm: Cavaillon & Legout 2022 Biomolecules CC BY PMC9027159: Bassi 1835 muscardine caused by a fungus; Pasteur 1865 silkworm disease, two years denied pathogen.
+- osprey: Viluksela 2024 PLoS ONE CC BY PMC11371234: feeds exclusively on fish, top predator, DDE eggshell thinning. Madliger 2016 PMC4922248 (CC BY): DDT biomagnification, bans, osprey recovery in N America.
+- three-toed-sloth: Pauli 2014 Proc B PMC3906947 (all rights reserved shown): once a week climbs down; moths, algae garden in fur; eats algae.
+- komodo-dragon: Watts 2006 Nature 10.1038/4441021a abstract.
+- dromedary: Bouaouda 2014 Physiol Rep CC BY PMC4270234.
+- cichlid: Meier 2017 Nat Commun CC BY PMC5309898: >700 species in the last 150,000 years, Lake Victoria region.
+- hippopotamus: Nikaido 1999 PNAS PMC17876 abstract.
+- bobtail-squid: Soto 2022 Microorganisms CC BY PMC9607633 (counterillumination), Pipes 2022 IJMS CC BY PMC8999011 (quorum sensing first in this system).
+- koala: Hobbs 2017 Sci Rep CC BY PMC5696478: 133 integration sites; ongoing invasion of germline.
+- leafcutter-ant: Leal-Dutra 2024 MBE CC BY-NC PMC11451569: fungal crop farmed for millions of years.
+- hallucigenia: ROM Burgess Shale page https://burgess-shale.rom.on.ca/fossils/hallucigenia-sparsa/ : Conway Morris 1977 walking on spines; Ramskold & Hou 1991 turned over; head/tail reversed; "dreamlike" name.
+- lystrosaurus: Botha-Brink 2016 Sci Rep CC BY PMC4820772: 3000+ specimens; dominated Early Triassic; bred young.
+- (our-own-branch) Hobaiter 2026 AJBA CC BY PMC13778757 on Taung and eagles; better idea: guineafowl tracks at Laetoli (Masao 2016 eLife)
+- guineafowl (our-own-branch): Masao 2016 eLife CC BY PMC5156529: Laetoli Footprint Tuff; tracks of hominins with giraffe, equid, rhinoceros, small bovids and guineafowl (?Numida).
+- canada-lynx: Kortessis 2024 R Soc Open Sci CC BY PMC11651921: 91 years of lynx and hare pelts, Hudson Bay Company. Period ~10 y: Ginzburg & Krebs 2015 PeerJ CC BY PMC4558083.
+- beaver: Brazier 2021 WIREs Water CC BY PMC7883483: dams, ponds, wetlands -> plants, species richness.
+- scarab/dung beetle: Hajji 2025 Insects CC BY PMC12111905: native beetles adapted to marsupial pellets; cattle dung piled up; 44 species from Africa and Europe since 1968, 23 established.
+- vampire-bat: Carter & Wilkinson 2013 Proc B PMC3574350 abstract: regurgitate food; food received best predictor; 64% of sharing pairs unrelated.
+- etruscan-shrew: Bukhman 2024 Sci Data CC BY PMC10850158: ~2 g; heart rate?
+- side-blotched-lizard: Friedman 2017 PLoS ONE CC BY PMC5578633.
+- muskrat: Du 2025 J Math Biol CC BY PMC12568829: 1905 five escaped from a farm near Prague; whole European continent within less than 3 decades; Skellam 1951 sqrt(area) vs years = straight line.
+- side-blotched-lizard: Friedman 2017 intro: orange beats blue, blue beats yellow, yellow beats orange; 25 years data.
+- cow: Jenner 1798 Gutenberg 29414: Case XVI Sarah Nelmes dairymaid, May 1796; Case XVII boy; not infected with smallpox.
+- starfish: Life of Elie Metchnikoff = Gutenberg 44194
+- starfish: Gutenberg 44194, O. Metchnikoff, Life of Elie Metchnikoff (1921): Messina; rose thorns from the garden under the skin of transparent starfish larvae; next morning mobile cells around them; basis of the phagocyte theory.
+- newt: Brandt 2022 J Hist Biol CC BY PMC9468045: Hilde Mangold 1921-22, >200 transplantations between differently pigmented newt embryos; small piece (dorsal lip) made a second embryo, mostly from host tissue -> "organizer"; published 1924.
+- house-sparrow: J. A. A(llen) in The Auk 17:87 (1900), archive.org jstor-4069105: storm 1 Feb 1898 Providence RI; 136 house sparrows, 72 revived, 64 perished; measured. Original: Bumpus 1899 Biological Lectures ... Session of 1897 and 1898, pp. 209-226.
+- BEAVER GIVEN TO MATHEMATICS (busy beaver). Replacement for ecosystem engineer: gopher-tortoise (check).
+- cockatoo: Wallace, Malay Archipelago, Gutenberg 2530, ch. I and "Lombock": Bali no cockatoos, Lombock many; white cockatoos among the commonest birds. Strait 15 miles wide (check).
+- pied-flycatcher: Both 2006 Nature 10.1038/nature04539 abstract: declined ~90% in two decades where food peaks early; mistimed.
+- thylacine: Newton 2021 Commun Biol CC BY PMC7794302: skulls strikingly alike with grey wolf despite 160 My of independent evolution.
+- comb-jelly: Schultz 2023 Nature CC BY PMC10232365.
+- cicada: Campbell 2015 PNAS PMC4547289 abstract; Zhou 2025 Nat Commun (CC BY?) 10.1038/s41467-025-65129-9.
+- python: Kvon 2016 Cell 10.1016/j.cell.2016.09.028 PMC5484524 abstract.
+- kakapo: Dussex 2021 Cell Genomics CC BY PMC9903828: once common, 201 left, most from an isolated island population; fewer harmful mutations than extinct mainland birds.
+- opossum: Austad & Hoffman 2018 EMPH CC BY PMC6276058: natural experiment, predator-free island vs mainland. Original Austad 1993 J Zool 229:695-708.
+- python: Kvon 2016 PMC5484524: basal snakes boa and python keep a vestigial pelvic girdle and rudimentary hindlimbs; ZRS limb enhancer; mice with snake enhancer: severe limb reduction.
+- anole: Kavanagh 2020 eLife CC BY PMC7508555: found on many Caribbean islands; some types appear repeatedly in lineages that evolved independently on different islands. Feiner 2020 eLife PMC7508556.
+- blowfly: Redi 1668/1909 archive.org experimentsongen00redi (public domain).

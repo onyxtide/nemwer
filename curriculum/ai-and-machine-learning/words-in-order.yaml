@@ -1,0 +1,94 @@
+format: unit/1
+id: words-in-order
+title: Words and numbers in order
+question: How does a machine follow a sentence, or a curve?
+summary: Forecasts from the last values, words as places in space, networks that remember, sentences that cross from one language to another, and speech that becomes text.
+
+animal:
+  model: carolina-wren
+  name: Carolina wren
+  story: >-
+    A program called BirdNET searched more than 35,000 hours of recordings from Ithaca, New York,
+    for the song of the Carolina wren. It showed how the wrens slowly recovered after a harsh winter
+    in 2015.
+  source: tuia-machine-learning-wildlife
+  where: Figure 1a and its caption
+
+concepts:
+  - id: forecasting
+    title: What comes next?
+    summary: Recent values help to guess the next. The further ahead a model looks, the more its errors usually grow. Test it on later data.
+    level: core
+    needs: [loss-function, test-data]
+    related: [recurrent-network, mathematics/chaos]
+    aliases: [time-series, autoregression]
+    sources: [zhang-dive-into-deep-learning, scikit-learn-user-guide]
+  - id: word-embeddings
+    title: Words as places
+    summary: Each word becomes a point in a space with many directions. Words that are used in a similar way end up close together.
+    level: core
+    needs: [words-as-tokens, mathematics/vectors]
+    related: [mathematics/dot-product]
+    aliases: [word2vec]
+    sources: [google-machine-learning-crash-course, zhang-dive-into-deep-learning]
+  - id: recurrent-network
+    title: A network with a memory
+    summary: It reads one piece at a time and carries a summary along. What came long ago tends to fade, so long texts are hard.
+    level: core
+    needs: [word-embeddings, vanishing-gradient]
+    aliases: [rnn]
+    sources: [karpathy-cs231n-notes, zhang-dive-into-deep-learning]
+  - id: gated-memory
+    title: What to keep, what to forget
+    summary: Small gates learn when to store something, when to use it and when to erase it. Networks with such gates remember over longer stretches.
+    level: advanced
+    needs: [recurrent-network]
+    aliases: [lstm, gru]
+    sources: [zhang-dive-into-deep-learning, emmert-streib-deep-learning-prediction]
+  - id: sequence-to-sequence
+    title: From one language to another
+    summary: One network reads the sentence, and another writes it in the new language. If everything must pass through one short summary, details get lost.
+    level: advanced
+    needs: [gated-memory, next-word-prediction]
+    aliases: [machine-translation, encoder-decoder]
+    sources: [zhang-dive-into-deep-learning, naveen-machine-translation]
+  - id: speech-recognition
+    title: From sound to text
+    summary: A network listens to short slices of sound and writes down words. Noise, accents and languages with few recordings make this harder.
+    level: advanced
+    needs: [recurrent-network]
+    related: [mathematics/fourier-transform, transformer]
+    sources: [sharrab-speech-recognition]
+
+lessons:
+  - id: what-comes-next
+    title: What comes next?
+    short: What comes next?
+    goal: How the last hours help to forecast the next, and why it gets harder further ahead.
+    teaches: [forecasting]
+  - id: words-as-places
+    title: Words as places
+    short: Words as places
+    goal: How a machine can tell that two words are related.
+    teaches: [word-embeddings]
+  - id: a-network-that-remembers
+    title: A network that remembers
+    short: A network that remembers
+    goal: How a network carries the start of a sentence to its end.
+    teaches: [recurrent-network, gated-memory]
+  - id: one-sentence-two-languages
+    title: One sentence, two languages
+    short: One sentence, two languages
+    goal: How one network reads and another writes.
+    teaches: [sequence-to-sequence]
+  - id: from-sound-to-text
+    title: From sound to text
+    short: From sound to text
+    goal: How a machine turns a voice into words, and when it struggles.
+    teaches: [speech-recognition]
+
+checkpoint:
+  id: words-in-order-checkpoint
+  title: Follow the sentence
+  short: Checkpoint
+  goal: Carry a meaning from the first word to the last.

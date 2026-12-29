@@ -1,0 +1,95 @@
+format: unit/1
+id: walking
+title: Walking
+question: How do legs carry a robot without letting it fall?
+summary: Keeping the weight above the feet, the order of the legs, a rhythm that corrects itself, walking as a series of caught falls, and who decides what in a walking robot.
+
+animal:
+  model: stick-insect
+  name: Stick insect
+  story: >-
+    When a stick insect walks slowly, what its legs feel is crucial. The signal of one leg helps to
+    decide when it steps. Some walking robots with many legs use the same trick.
+  source: ambe-multi-legged-wave-gaits
+  where: Introduction (slow walking of stick insects), section 2.2 (the signal of one leg helps to time the step) and section 4.1 (robots that feel the load on their legs)
+
+concepts:
+  - id: static-balance
+    title: Standing without falling
+    summary: Standing or walking slowly, a robot stays up while its centre of mass is above the area between the feet on the ground.
+    level: core
+    needs: [robot-parts, physics/centre-of-mass, physics/torque]
+    aliases: [support-polygon, static-stability]
+    sources: [baker-engineering-statics]
+  - id: leg-gait
+    title: The order of the legs
+    summary: A gait says which foot lifts when. In millipedes the wave of lifted legs runs forwards, in many centipedes backwards.
+    level: core
+    needs: [robot-joint, static-balance]
+    related: [biophysics/walking-as-a-pendulum]
+    aliases: [gait, metachronal-wave]
+    sources: [ambe-multi-legged-wave-gaits]
+  - id: leg-oscillator
+    title: A clock for each leg
+    summary: Each leg gets a small clock, an equation that swings by itself. No leg waits for an order at each step. Animals have something similar.
+    level: advanced
+    needs: [leg-gait, mathematics/phase-plane]
+    related: [neuroscience/central-pattern-generator]
+    sources: [ambe-multi-legged-wave-gaits]
+  - id: gait-from-feeling
+    title: A gait that nobody planned
+    summary: When a foot touches the ground, its clock restarts. In a simulation, that alone let many legs, linked only by the body, fall into step.
+    level: advanced
+    needs: [leg-oscillator]
+    related: [swarm-robotics, morphological-computation]
+    aliases: [phase-resetting, embodied-interaction]
+    sources: [ambe-multi-legged-wave-gaits]
+  - id: inverted-pendulum-walking
+    title: Falling and catching yourself
+    summary: On two legs, a walker usually tips over its standing foot like a stick on a fingertip. The next step catches it in time.
+    level: advanced
+    needs: [physics/pendulum, physics/centre-of-mass, leg-gait]
+    related: [engineering/linear-quadratic-regulator]
+    aliases: [linear-inverted-pendulum]
+    sources: [firouzi-biomechanical-models, bao-reinforcement-learning-bipedal]
+  - id: walking-in-layers
+    title: Where to go and how to step
+    summary: An upper part chooses the direction or the next footholds. A lower part moves the joints much more often each second and keeps the balance.
+    level: advanced
+    needs: [inverted-pendulum-walking, planning-layers]
+    related: [cascaded-control, robot-reinforcement-learning]
+    aliases: [hierarchical-locomotion-control]
+    sources: [bao-reinforcement-learning-bipedal]
+
+lessons:
+  - id: three-feet-down
+    title: Three feet down
+    short: Three feet down
+    goal: Why a robot on four legs can lift one foot and stay up, and when it tips.
+    teaches: [static-balance]
+  - id: which-foot-first
+    title: Which foot first?
+    short: Which foot first?
+    goal: How the order of the legs makes a gait.
+    teaches: [leg-gait]
+  - id: a-clock-in-every-leg
+    title: A clock in every leg
+    short: A clock in every leg
+    goal: How legs fall into step without a conductor.
+    teaches: [leg-oscillator, gait-from-feeling]
+  - id: fall-and-catch
+    title: Fall and catch
+    short: Fall and catch
+    goal: Why walking is falling that you stop in time.
+    teaches: [inverted-pendulum-walking]
+  - id: the-guide-and-the-feet
+    title: The guide and the feet
+    short: The guide and the feet
+    goal: How a walking robot shares the work between planning and stepping.
+    teaches: [walking-in-layers]
+
+checkpoint:
+  id: walking-checkpoint
+  title: One leg after another
+  short: Checkpoint
+  goal: Set the clocks of the legs and the place of the next step so that a robot walks and doesn't fall.

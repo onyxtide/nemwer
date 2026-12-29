@@ -22,7 +22,7 @@ A source's licence decides whether a lesson can adapt it, and which licence that
 | No open licence, including pages that are only free to read | No | |
 
 - **Why the two kinds don't mix:** CC BY-SA requires the result to allow commercial use, and the NonCommercial licences forbid it. Creative Commons explains this in its [FAQ](https://creativecommons.org/faq/).
-- **Citing is different from adapting.** Any reliable publication can be cited to back up a fact. The table is about copying or adapting its text, figures or exercises.
+- **Citing is different from adapting.** A reliable source can be cited to back up a fact, whatever its licence. The table is about copying or adapting its text, figures or exercises.
 - **Check the licence on the source's own site, for the exact edition and the exact page.** One site can hold works under different licences, a new edition can change the licence of a book, and the label in a library can be wrong. Figures inside an open book sometimes have a separate licence too. [How to check a licence](sources/libraries.md#how-to-check-a-licence) shows where to look.
 - **AI terms come on top of the licence.** Some owners want to be asked first, as OpenStax does, and some forbid AI use, as CK-12 does. The record of a source holds this in `ai_terms`.
 
@@ -37,9 +37,10 @@ Use a DOI for the link when there is one. Some owners ask for a set credit line,
 ## What a lesson may contain
 
 - **Settled knowledge.** Teach what textbooks, reviews and repeated results agree on. A preprint or a single new study can be mentioned as an open question, but not taught as fact.
-- **A source for every claim.** If no source backs it up, it doesn't go in. Before a lesson is published, `python3 sources/build.py retractions` shows whether a paper has been retracted.
+- **A source for every claim.** If no source backs it up, it doesn't go in. Papers come only from our [paper lists](sources/papers/README.md). Before a lesson is published, `python3 sources/build.py retractions` shows whether a paper has been retracted.
 - **Explanations, not instructions.** Explain how a drug, an operation or an experiment works. Leave out doses, treatment plans and step-by-step procedures, and never give medical, legal or financial advice.
 - **An expert check for medicine.** Medicine and pharmacology lessons are reviewed by someone qualified in the field before they are published.
+- **A human check when a source asks for it.** Lessons that cite or adapt a source marked `person_check: true` in its catalogue record (such as *Fundamentals of Biochemistry*) require a human accuracy review (`nemwer record ... --by person`) before publication.
 
 ## What stays out of this repository
 

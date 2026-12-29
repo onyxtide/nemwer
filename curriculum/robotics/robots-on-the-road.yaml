@@ -1,0 +1,99 @@
+format: unit/1
+id: robots-on-the-road
+title: Robots on the road
+question: What does a car need to drive by itself?
+summary: Six levels of help, four jobs in one car, choosing between waiting and going, sensors in rain and fog, and a million kilometres in a simulator.
+
+animal:
+  model: noisy-miner
+  name: Noisy miner
+  story: >-
+    Scientists counted birds at 12 roads in Australia, 20 minutes at a time. Fewer kinds of birds
+    crossed the wide roads. The noisy miner thrives near roads and drives small birds away. Cross or
+    wait? Cars must choose too.
+  source: johnson-bird-cross-road
+  where: The text on the 12 roads, the 20-minute counts and the noisy miner
+
+concepts:
+  - id: driving-automation-levels
+    title: Six levels of self-driving
+    summary: At level 0 the person drives, at level 5 the car drives itself everywhere. In between, it matters most who has to watch the road.
+    level: foundations
+    needs: [robot-autonomy]
+    aliases: [sae-levels]
+    sources: [yeong-sensor-sensor-fusion-technology]
+  - id: self-driving-pipeline
+    title: Four jobs in one car
+    summary: See what is around, know where you are, plan the way, steer and brake. A mistake at the start can spoil all the rest.
+    level: advanced
+    needs: [sensor-fusion, planning-layers]
+    related: [ai-and-machine-learning/object-detection]
+    aliases: [autonomous-vehicle, self-driving-car]
+    sources: [fayyad-sensor-fusion, hu-decisions-self-driving]
+  - id: driving-decisions
+    title: Go or wait?
+    summary: Rules decide clear cases. Where lanes merge, a car must also reckon with what others will do and how they answer its own move.
+    level: advanced
+    needs: [self-driving-pipeline, robot-states]
+    related: [mathematics/nash-equilibrium]
+    aliases: [behaviour-planning]
+    sources: [hu-decisions-self-driving]
+  - id: planning-under-uncertainty
+    title: Slow down where you can't see
+    summary: A child may stand behind the parked van. A careful car reckons with what is likely or dangerous there, slows down and looks before deciding.
+    level: advanced
+    needs: [driving-decisions, bayes-filter]
+    aliases: [pomdp, belief-space-planning]
+    sources: [hu-decisions-self-driving]
+  - id: sensors-in-bad-weather
+    title: Driving blind in the rain
+    summary: Drops and flakes swallow and scatter light, so lasers and cameras see less far. Radar, an echo of radio waves, usually copes better with rain.
+    level: advanced
+    needs: [lidar, distance-sensing, sensor-fusion]
+    related: [physics/light-scattering]
+    sources: [vargas-sensors-weather]
+  - id: driving-tests-in-simulation
+    title: A million kilometres at the desk
+    summary: Rare and dangerous moments are played through on a computer first. Test tracks and real roads follow, since no simulator knows everything.
+    level: advanced
+    needs: [driving-decisions]
+    related: [robot-simulation]
+    sources: [hu-decisions-self-driving]
+
+lessons:
+  - id: who-watches-the-road
+    title: Who watches the road?
+    short: Who watches the road?
+    goal: What the six levels promise, and what they don't.
+    teaches: [driving-automation-levels]
+  - id: see-place-plan-steer
+    title: See, place, plan, steer
+    short: See, place, plan, steer
+    goal: How four jobs work together in one car.
+    teaches: [self-driving-pipeline]
+  - id: after-you
+    title: After you!
+    short: After you!
+    goal: How a car decides at a crossing where nobody quite follows the rules.
+    teaches: [driving-decisions]
+  - id: the-parked-van
+    title: The parked van
+    short: The parked van
+    goal: How a robot chooses well when it can't see everything.
+    teaches: [planning-under-uncertainty]
+  - id: fog-ahead
+    title: Fog ahead
+    short: Fog ahead
+    goal: Which sensors fail in rain and fog, and which hold out.
+    teaches: [sensors-in-bad-weather]
+  - id: practise-the-worst
+    title: Practise the worst
+    short: Practise the worst
+    goal: How cars are tested for moments that hardly ever happen.
+    teaches: [driving-tests-in-simulation]
+
+checkpoint:
+  id: robots-on-the-road-checkpoint
+  title: The first drive
+  short: Checkpoint
+  goal: Take a self-driving car through a town, choose its sensors, and settle each tricky moment.

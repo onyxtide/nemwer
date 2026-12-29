@@ -1,0 +1,83 @@
+format: unit/1
+id: spin
+title: Spin
+question: What spins when an electron spins?
+summary: Electrons have a built-in angular momentum that nothing in daily life resembles. It turns them into tiny magnets. Many atomic nuclei have a spin too, and MRI scanners make pictures with it.
+
+animal:
+  model: tailed-frog
+  name: Tailed frog
+  story: >-
+    The tailed frog has a misleading name. What looks like the tail of the male is no tail, but
+    an extension of his cloaca, the opening at the rear. Is "spin" a misleading name too?
+  source: hilliard-comparative-vertebrate-human-anatomy
+  where: Chapter 17, section 17.4, "Amphibians"
+  link: https://pressbooks.palni.org/comparativevertebrateandhumananatomy/chapter/urogenital-system-reproduction/
+
+concepts:
+  - id: stern-gerlach
+    title: The Stern–Gerlach experiment
+    summary: An uneven magnetic field splits a beam of silver atoms in two. Each atom's magnet is found pointing one of two ways, never in between.
+    level: core
+    needs: [quantum-measurement, physics/magnetic-moment]
+    sources: [hughes-quantum-computing-curious, weideman-physics-9d, benedict-physics-atoms-molecules-photons, rioux-quantum-tutorials]
+  - id: spin
+    title: Spin
+    summary: Electrons have angular momentum of their own, which makes them magnets, though they aren't turning balls. Measured along any direction, it has two possible values.
+    level: core
+    needs: [stern-gerlach, physics/angular-momentum]
+    related: [quantum-computing/qubit]
+    aliases: [spin-one-half, electron-spin]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone, benedict-physics-atoms-molecules-photons]
+  - id: pauli-matrices
+    title: The Pauli matrices
+    summary: Three small matrices stand for the spin along three directions. They don't commute, so only one of the three can be certain at a time.
+    level: core
+    needs: [spin, observable, compatible-observables]
+    related: [quantum-computing/bloch-sphere]
+    aliases: [spin-matrices]
+    sources: [watrous-understanding-quantum-information-computation, rioux-quantum-tutorials]
+  - id: spin-precession
+    title: Spins that circle
+    summary: In a magnetic field, a spin's average direction circles around the field, unless it points along it. The stronger the field, the faster it circles.
+    level: core
+    needs: [pauli-matrices, schrodinger-equation, quantum-beats]
+    related: [physics/precession]
+    aliases: [larmor-precession]
+    sources: [weideman-physics-9d, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: magnetic-resonance
+    title: Magnetic resonance
+    summary: Radio waves in step with the circling can flip spins. MRI scanners usually build their pictures from signals that hydrogen nuclei then send back.
+    level: core
+    needs: [spin-precession, physics/resonance]
+    related: [biophysics/protein-nmr, rabi-oscillations]
+    aliases: [nmr, mri]
+    sources: [hoyos-magnetic-resonance-imaging-brain, rioux-quantum-tutorials, benedict-physics-atoms-molecules-photons]
+
+lessons:
+  - id: the-beam-that-splits-in-two
+    title: The beam that splits in two
+    short: The beam that splits in two
+    goal: What an experiment from 1922 found in a beam of silver, and why spin, proposed three years later, is the answer.
+    teaches: [stern-gerlach, spin]
+  - id: three-questions-three-matrices
+    title: Three questions, three matrices
+    short: Three questions about spin
+    goal: Why you can ask a spin about any direction, but only trust one answer at a time.
+    teaches: [pauli-matrices]
+  - id: the-spin-that-circles
+    title: The spin that circles
+    short: The spin that circles
+    goal: How a magnetic field sets the clock of a spin.
+    teaches: [spin-precession]
+  - id: seeing-with-spins
+    title: Seeing with spins
+    short: Seeing with spins
+    goal: How radio waves, circling spins and a field that differs from place to place turn into a picture of what is inside.
+    teaches: [magnetic-resonance]
+
+checkpoint:
+  id: spin-checkpoint
+  title: Which way is up?
+  short: Checkpoint
+  goal: Follow spins through magnets, fields and radio waves, and predict what is measured at the end.

@@ -1,0 +1,76 @@
+format: unit/1
+id: place-and-motion
+title: Place and motion
+question: Why can't a particle have an exact place and an exact speed?
+summary: A wave with a single wavelength fills all of space. To make a short lump you must mix many wavelengths, and that is where uncertainty comes from.
+
+animal:
+  model: horseshoe-bat
+  name: Horseshoe bat
+  story: >-
+    A horseshoe bat finds insects by echo, with two sounds in one call. A long, steady note
+    shows the beat of their wings. A short final sweep through many pitches gives a better idea
+    of where they are.
+  source: jones-bat-echolocation-calls
+  where: Section 7, second and third paragraphs, and the caption of figure 2
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC1919403/
+
+concepts:
+  - id: plane-wave
+    title: A wave with one momentum
+    summary: A particle with one exact momentum has a wave with one wavelength, equally strong everywhere. Its place is completely open.
+    level: core
+    needs: [wave-function, mathematics/complex-exponential]
+    aliases: [plane-wave-state]
+    sources: [weideman-physics-9d, fitzpatrick-introductory-quantum-mechanics]
+  - id: wave-packet
+    title: Wave packets
+    summary: Waves of many wavelengths can add up to one travelling lump. The shorter it is, the wider the spread of wavelengths it needs.
+    level: core
+    needs: [plane-wave, normalisation]
+    related: [physics/group-velocity]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+  - id: momentum-space
+    title: The same state as momenta
+    summary: The same state can be told as a wave in space or as a mixture of momenta. The Fourier transform translates between the two.
+    level: core
+    needs: [wave-packet, mathematics/fourier-transform]
+    related: [change-of-basis]
+    aliases: [momentum-representation]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+  - id: uncertainty-principle
+    title: The uncertainty principle
+    summary: Position and momentum along the same direction share a limit. Shrink the spread in place, and the minimum spread in momentum grows.
+    level: core
+    needs: [momentum-space, expectation-value]
+    related: [generalised-uncertainty]
+    aliases: [heisenberg-uncertainty-principle]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone, rioux-quantum-tutorials]
+
+lessons:
+  - id: one-pure-tone
+    title: One pure tone
+    short: One pure tone
+    goal: Why a particle with an exactly known momentum could be anywhere.
+    teaches: [plane-wave]
+  - id: building-a-lump-from-waves
+    title: Building a lump from waves
+    short: Building a lump from waves
+    goal: How endless waves add up to one short lump that moves like a particle.
+    teaches: [wave-packet]
+  - id: the-same-state-twice
+    title: The same state, told twice
+    short: The same state, told twice
+    goal: How to switch between the place story and the momentum story of one state.
+    teaches: [momentum-space]
+  - id: the-trade-off
+    title: The trade-off
+    short: The trade-off
+    goal: What Heisenberg's limit says, and why better instruments can't get around it.
+    teaches: [uncertainty-principle]
+
+checkpoint:
+  id: place-and-motion-checkpoint
+  title: Squeeze it
+  short: Checkpoint
+  goal: Predict what happens to momentum when a particle is squeezed into less space, and the other way round.

@@ -1,0 +1,101 @@
+format: unit/1
+id: how-messages-arrive
+title: How messages arrive
+question: How can a sure connection be built on a network that loses things?
+summary: "The jobs that the layers of the internet share: finding the way, sending again, and slowing down in time."
+
+animal:
+  model: american-robin
+  name: American robin
+  story: >-
+    A robin's song sounds a bit like "cheerily, cheer up, cheerily, cheer up". Some birds in noisy
+    cities sing louder or longer to be heard. Networks have their own ways to get through.
+  source: kantorek-how-do-birds-sing
+  where: Figure 1, and the section on city noise
+
+concepts:
+  - id: protocol-layers
+    title: Layers of protocols
+    summary: Each layer does its own job and leaves the rest to others. A web page needn't know if it travels by cable or radio.
+    level: core
+    needs: [network-protocol, abstraction]
+    aliases: [engineering/protocol-layers, osi-model]
+    sources: [bonaventure-computer-networking, illinois-cs341-coursebook]
+  - id: ports-and-sockets
+    title: Ports and sockets
+    summary: The address leads to a machine, the port number to a program on it. Both ends together mark one conversation, so there can be many.
+    level: core
+    needs: [ip-address, processes]
+    aliases: [udp]
+    sources: [illinois-cs341-coursebook, bonaventure-computer-networking]
+  - id: reliable-delivery
+    title: Nothing lost, nothing twice
+    summary: Number the pieces, wait for word that they arrived, and send again what is missing. So TCP makes a sure connection from an unsure one.
+    level: core
+    needs: [packet-switching, ports-and-sockets]
+    related: [mathematics/error-correcting-codes]
+    aliases: [tcp, acknowledgements]
+    sources: [bonaventure-computer-networking, illinois-cs341-coursebook]
+  - id: congestion-control
+    title: Slowing down in time
+    summary: If packets get lost, the network is probably full. TCP then slows its sender down, and carefully lets it speed up again.
+    level: core
+    needs: [reliable-delivery]
+    aliases: [sliding-window]
+    sources: [bonaventure-computer-networking, illinois-cs341-coursebook]
+  - id: routing
+    title: Finding the way
+    summary: Routers tell each other which networks they can reach. None knows the whole internet, but each passes a packet on to the next one.
+    level: core
+    needs: [ip-address, dijkstras-algorithm]
+    related: [mathematics/shortest-paths]
+    aliases: [router, bgp]
+    sources: [bonaventure-computer-networking, cybok]
+  - id: firewalls
+    title: A guard at the gate
+    summary: A firewall checks packets on their way in or out. Rules about addresses and ports decide which may pass, and which are dropped.
+    level: core
+    needs: [ports-and-sockets, routing]
+    related: [access-control, defence-in-depth]
+    aliases: [packet-filter]
+    sources: [cybok, illinois-cs341-coursebook]
+  - id: domain-name-lookup
+    title: Who knows the address?
+    summary: "No machine knows all names. For example.org, the question goes from the root to .org and on to the name's server, unless a cache remembers."
+    level: core
+    needs: [domain-names, protocol-layers]
+    aliases: [dns]
+    sources: [bonaventure-computer-networking, illinois-cs341-coursebook]
+
+lessons:
+  - id: a-job-for-each-layer
+    title: A job for each layer
+    short: A job for each layer
+    goal: Pack a message into envelopes inside envelopes.
+    teaches: [protocol-layers, ports-and-sockets]
+  - id: did-you-get-that
+    title: Did you get that?
+    short: Did you get that?
+    goal: Bring a message through a network that loses every tenth packet.
+    teaches: [reliable-delivery, congestion-control]
+  - id: the-next-step-is-enough
+    title: The next step is enough
+    short: The next step is enough
+    goal: Find a way across the world though no router knows the whole map.
+    teaches: [routing]
+  - id: who-may-pass
+    title: Who may pass?
+    short: Who may pass?
+    goal: Write rules that let the right packets in, and see what a firewall doesn't notice.
+    teaches: [firewalls]
+  - id: asking-from-the-root
+    title: Asking from the root
+    short: Asking from the root
+    goal: Follow the question for one name through the world.
+    teaches: [domain-name-lookup]
+
+checkpoint:
+  id: how-messages-arrive-checkpoint
+  title: Mend the connection
+  short: Checkpoint
+  goal: Find the layer in which something went wrong.

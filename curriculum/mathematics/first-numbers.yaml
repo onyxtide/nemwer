@@ -1,0 +1,120 @@
+format: unit/1
+id: first-numbers
+title: Numbers and how to write them
+question: How can just ten signs write endlessly many numbers?
+summary: >-
+  Counting, the place value that lets ten digits write any whole number, the four operations, numbers below
+  zero, and the two digits that computers use.
+
+animal:
+  model: baboon
+  name: Baboon
+  story: >-
+    Over 43,000 years ago, people at Border Cave in the Lebombo Mountains cut notches into a
+    baboon's leg bone. It carries 29 distinct marks and is conjectured to be a tally stick.
+  source: wikipedia-tally-stick
+  where: "Section \"Possible palaeolithic tally sticks\" (Lebombo bone)"
+  link: https://en.wikipedia.org/wiki/Tally_stick
+
+concepts:
+  - id: counting
+    title: Counting
+    summary: >-
+      Counting pairs things with the number words in order, one word for each thing. The last word says
+      how many there are.
+    level: foundations
+    needs: []
+    related: [cardinality]
+    sources: [burzynski-fundamentals-mathematics, illustrative-mathematics-k-12-math]
+  - id: place-value
+    title: Place value
+    summary: >-
+      The place of a digit says what it counts: ones, tens, hundreds. A zero keeps a place that holds
+      nothing.
+    level: foundations
+    needs: [counting]
+    sources: [burzynski-fundamentals-mathematics, illustrative-mathematics-k-12-math]
+  - id: addition
+    title: Addition and subtraction
+    summary: >-
+      Adding joins amounts, and subtracting undoes it. The order of adding never matters, but the order
+      of subtracting usually does.
+    level: foundations
+    needs: [counting]
+    sources: [burzynski-fundamentals-mathematics, pcc-open-resources-community-college-algebra]
+    aliases: [subtraction]
+  - id: multiplication
+    title: Multiplication
+    summary: >-
+      Multiplying begins as counting equal groups, such as rows of seats. Three rows of five hold as
+      many as five rows of three.
+    level: foundations
+    needs: [addition]
+    sources: [burzynski-fundamentals-mathematics, pcc-open-resources-community-college-algebra]
+  - id: division
+    title: Division
+    summary: >-
+      Dividing by a non-zero number shares out equally, or asks how often it fits into another.
+      What is left over is the remainder.
+    level: foundations
+    needs: [multiplication]
+    sources: [burzynski-fundamentals-mathematics, raji-elementary-number-theory]
+    aliases: [remainder]
+  - id: negative-numbers
+    title: Negative numbers
+    summary: >-
+      Numbers below zero lie on the other side of zero on the number line. They describe debts, depths
+      and temperatures below zero.
+    level: foundations
+    needs: [addition]
+    sources: [burzynski-fundamentals-mathematics, ellis-elementary-algebra, pcc-open-resources-community-college-algebra]
+    aliases: [number-line, absolute-value, integers]
+  - id: order-of-operations
+    title: Order of operations
+    summary: >-
+      Brackets come first, then powers (right to left), then multiplying and dividing, then adding
+      and subtracting, going left to right within those two ties. This agreement gives each
+      calculation one result.
+    level: foundations
+    needs: [multiplication, division]
+    sources: [burzynski-fundamentals-mathematics, pcc-open-resources-community-college-algebra]
+  - id: number-bases
+    title: Binary and other number bases
+    summary: Grouping by tens is a habit, not a law. Computers group by twos and need only the digits 0 and 1.
+    level: foundations
+    needs: [place-value, multiplication]
+    sources: [raji-elementary-number-theory]
+    aliases: [binary-numbers, hexadecimal-numbers]
+
+lessons:
+  - id: from-notches-to-digits
+    title: From notches to digits
+    short: From notches to digits
+    goal: How ten digits came to do the work of endless notches, and what zero is for.
+    teaches: [counting, place-value]
+  - id: left-and-right-of-zero
+    title: Left and right of zero
+    short: Left and right of zero
+    goal: Add and subtract by walking along a line, also past zero.
+    teaches: [addition, negative-numbers]
+  - id: rows-columns-leftovers
+    title: Rows, columns and leftovers
+    short: Rows, columns, leftovers
+    goal: See multiplying and dividing as one picture, read in two directions.
+    teaches: [multiplication, division]
+  - id: what-comes-first
+    title: Which step comes first?
+    short: Which step comes first?
+    goal: Why one line can seem to have two answers, and how an agreement settles it.
+    teaches: [order-of-operations]
+  - id: counting-like-a-computer
+    title: Counting like a computer
+    short: Counting like a computer
+    goal: Write numbers with only two digits, and see what stays the same in every base.
+    teaches: [number-bases]
+
+checkpoint:
+  id: first-numbers-checkpoint
+  title: The lost number system
+  short: Checkpoint
+  goal: Read, write and calculate with numbers that somebody wrote in an unusual way.

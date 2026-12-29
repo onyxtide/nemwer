@@ -1,0 +1,93 @@
+format: unit/1
+id: machines-and-us
+title: Machines and us
+question: Who decides, and who answers for it?
+summary: Who is in charge, what your data tells, what a clever answer costs, and what machines change about work.
+
+animal:
+  model: barbary-macaque
+  name: Barbary macaque
+  story: >-
+    Barbary macaques in Gibraltar groom one another. Those that groomed others more had less stress,
+    and just watching others groom seemed to relax them. Living together well takes care for others.
+  source: semple-monkeys-nice-each-other
+  where: Sections on grooming and stress
+
+concepts:
+  - id: human-oversight
+    title: A person in charge
+    summary: Somebody must be able to question, correct or stop a system. That only works if they know its limits and have the time to look.
+    level: foundations
+    needs: [automation-bias]
+    aliases: [human-in-the-loop]
+    sources: [nist-ai-risk-management-framework, poole-artificial-intelligence]
+  - id: accountability
+    title: Who answers for a mistake?
+    summary: People choose the goal, the examples and the use of a machine. So people have to answer for its mistakes, and explain its use.
+    level: foundations
+    needs: [human-oversight]
+    aliases: [responsibility]
+    sources: [poole-artificial-intelligence, nist-ai-risk-management-framework]
+  - id: privacy
+    title: What your data tells
+    summary: Systems learn from traces that people leave behind. From harmless details, they can work out something that a person never wanted to share.
+    level: foundations
+    needs: [rules-or-examples]
+    related: [computer-science/anonymisation]
+    aliases: [personal-data]
+    sources: [voloch-ai-impacting-privacy, fink-share-sensitive-data]
+  - id: energy-use
+    title: What a clever answer costs
+    summary: Training and using large models takes electricity and water, in halls full of computers. The computers need raw materials too, and end as waste.
+    level: foundations
+    needs: [neural-networks]
+    related: [computer-science/gpu]
+    aliases: [carbon-footprint]
+    sources: [di-francesco-maesa-ai-sustainable-future, bengio-international-ai-safety-report-2026]
+  - id: human-machine-teams
+    title: Better together?
+    summary: 'People and machines are good at different things. Together they can do better, but not always: a person who trusts blindly adds nothing.'
+    level: foundations
+    needs: [machine-strengths, human-oversight]
+    aliases: [hybrid-intelligence]
+    sources: [loisel-people-machines-team-up, korteling-human-artificial-intelligence, bengio-international-ai-safety-report-2026]
+  - id: machines-and-work
+    title: Will it change our work?
+    summary: Machines can take over some tasks, help with others and bring new ones. Economists still argue about how much this will change jobs and wages.
+    level: foundations
+    needs: [machine-strengths]
+    aliases: [future-of-work]
+    sources: [bengio-international-ai-safety-report-2026, royal-society-machine-learning]
+
+lessons:
+  - id: who-is-in-charge
+    title: Who is in charge?
+    short: Who is in charge?
+    goal: What it takes to stay in charge of a machine, and to answer for it.
+    teaches: [human-oversight, accountability]
+  - id: what-your-data-tells
+    title: What your data tells
+    short: What your data tells
+    goal: What a machine can find out about you, and how to share less.
+    teaches: [privacy]
+  - id: a-hungry-machine
+    title: A hungry machine
+    short: A hungry machine
+    goal: What stands behind a short answer on your screen.
+    teaches: [energy-use]
+  - id: better-together
+    title: Better together?
+    short: Better together?
+    goal: How to share a task between a person and a machine, and when that helps.
+    teaches: [human-machine-teams]
+  - id: machines-and-jobs
+    title: Machines and jobs
+    short: Machines and jobs
+    goal: What machines may change about work, and what nobody knows yet.
+    teaches: [machines-and-work]
+
+checkpoint:
+  id: machines-and-us-checkpoint
+  title: Decide with care
+  short: Checkpoint
+  goal: Choose what a machine should do, what a person should do, and who answers for it.

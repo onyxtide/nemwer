@@ -1,0 +1,111 @@
+format: unit/1
+id: messages-between-defenders
+title: Messages between defenders
+question: How do billions of cells agree on what to do?
+summary: Immune cells talk with small proteins. This chapter reads their messages, follows them to the genes, and shows how an alarm is called off.
+
+animal:
+  model: basset-hound
+  name: Basset hound
+  story: >-
+    Dogs get itchy skin from allergies, just as people do. One medicine for them blocks a relay called JAK
+    inside their cells. So messages between defenders matter to dogs too.
+  source: koh-cd8-t-cell-subsets
+  where: The part on T cells in allergic skin disease, with oclacitinib
+  link: https://doi.org/10.1038/s12276-023-01105-x
+
+concepts:
+  - id: cytokine
+    title: Cytokine
+    summary: A small protein with which defenders send orders. The same message can mean different things to different cells.
+    level: core
+    needs: [white-blood-cell, cell-biology/cell-signalling]
+    related: [cell-biology/signal-receptor]
+    sources: [kaiser-microbiology, kany-cytokines-inflammatory-disease]
+
+  - id: chemokine
+    title: Chemokine
+    summary: A cytokine that works like a scent. Defenders crawl to where it is strongest.
+    level: core
+    needs: [cytokine]
+    related: [leukocyte-homing, cell-biology/chemotaxis]
+    sources: [kaiser-microbiology]
+
+  - id: interleukin-1
+    title: Interleukin 1
+    summary: One of the first alarms. It opens blood vessels, calls in helpers and tells the brain to start a fever.
+    level: advanced
+    needs: [cytokine, inflammation, fever]
+    related: [inflammasome]
+    sources: [fields-structural-basis-il-1, kaiser-microbiology]
+
+  - id: tumour-necrosis-factor
+    title: TNF
+    summary: The main alarm of a sudden inflammation. It makes vessel walls sticky, so that defenders stop there. Too much of it harms the whole body.
+    level: advanced
+    needs: [cytokine, inflammation]
+    related: [interleukin-1]
+    sources: [kaiser-microbiology, kimball-biology, jang-role-tumor-necrosis-factor]
+
+  - id: interleukin-6
+    title: Interleukin 6
+    summary: It carries the alarm from one spot to the whole body. The liver, the marrow and your B cells all listen to it.
+    level: advanced
+    needs: [cytokine]
+    related: [fever]
+    sources: [grebenciucova-interleukin-6-interface-human, kaiser-microbiology]
+
+  - id: interleukin-10
+    title: Interleukin 10
+    summary: The message that tells defenders to calm down. People who are born without it get a badly inflamed gut early in life.
+    level: advanced
+    needs: [cytokine, inflammation]
+    related: [regulatory-t-cell]
+    sources: [carlini-multifaceted-nature-il-10]
+
+  - id: jak-stat-pathway
+    title: From message to gene
+    summary: Many cytokines use the same short relay. A receptor wakes up JAK, JAK marks STAT, and STAT goes to the nucleus and switches genes on.
+    level: advanced
+    needs: [cytokine, genetics/transcription-factor]
+    related: [cell-biology/stats-and-smads]
+    sources: [hu-jak-stat-signaling-pathway]
+
+  - id: resolution-of-inflammation
+    title: Calling off the alarm
+    summary: Inflammation doesn't just fade. Eaters clear away dead defenders, and that very meal turns them from fighters into repairers.
+    level: advanced
+    needs: [inflammation, phagocyte]
+    related: [cell-biology/dead-cell-clearance]
+    sources: [kourtzelis-phagocytosis-apoptotic-cells-resolution]
+
+lessons:
+  - id: small-words
+    title: Small words with big effects
+    short: Small words, big effects
+    goal: Send the right message to bring the right cells.
+    teaches: [cytokine, chemokine]
+
+  - id: from-spot-to-body
+    title: From one spot to the whole body
+    short: From spot to whole body
+    goal: Follow an alarm from a splinter to your brain.
+    teaches: [tumour-necrosis-factor, interleukin-1, interleukin-6]
+
+  - id: a-short-relay
+    title: A short relay
+    short: A short relay
+    goal: Pass a message from the surface of a cell to its genes in three steps.
+    teaches: [jak-stat-pathway]
+
+  - id: calling-off-the-alarm
+    title: Calling off the alarm
+    short: Calling off the alarm
+    goal: Find out what has to happen before a wound can heal.
+    teaches: [interleukin-10, resolution-of-inflammation]
+
+checkpoint:
+  id: messages-between-defenders-checkpoint
+  title: Keep the balance
+  short: Checkpoint
+  goal: Send messages so that the germ goes and the body heals.

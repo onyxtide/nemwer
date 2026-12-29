@@ -1,0 +1,99 @@
+format: unit/1
+id: populations
+title: Populations
+question: What happened to two thousand reindeer?
+summary: How to count living things that move, why numbers rise and fall, and what puts a limit to growth.
+
+animal:
+  model: reindeer
+  name: Reindeer
+  story: >-
+    On St. Paul Island in the Bering Sea, a herd of reindeer grew to about 2,000 by 1938. By 1950, hardly any were
+    left. On St. George Island, the boom was far smaller. Why they differed so much is unknown.
+  source: kimball-biology
+  where: 17.3B Principles of Population Growth, the graph and the text under "Intraspecific Competition"
+  link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.03%3A_The_Growth_of_Populations/17.3B%3A_Principles_of_Population_Growth
+
+concepts:
+  - id: population-size
+    title: Population size
+    summary: Nobody can count every fish. Biologists count samples, or mark some animals and see how many of them turn up again.
+    level: core
+    needs: []
+    related: [mathematics/sampling]
+    aliases: [biology/population-size, mark-and-recapture]
+    sources: [fieberg-statistics-ecologists, wilson-conservation-biology-sub-saharan-africa]
+
+  - id: population-change
+    title: How numbers change
+    summary: Births and newcomers add to a population. Deaths and departures take away. The balance says whether it grows or shrinks.
+    level: core
+    needs: [population-size]
+    sources: [kimball-biology]
+
+  - id: survivorship
+    title: Survivorship
+    summary: Do most die young, as oysters do, or old, as people do? A curve of who is still alive at each age shows it.
+    level: core
+    needs: [population-size, biology/many-or-few-young]
+    aliases: [biology/survivorship, survivorship-curve]
+    sources: [kimball-biology]
+
+  - id: unlimited-growth
+    title: Growth without limits
+    summary: With plenty of food and room, a population grows by the same share each year, so it grows faster and faster.
+    level: core
+    needs: [population-change]
+    related: [mathematics/exponential-function]
+    aliases: [biology/unlimited-growth, exponential-growth]
+    sources: [kimball-biology, chasnov-mathematical-biology]
+
+  - id: carrying-capacity
+    title: Carrying capacity
+    summary: How many of a species a place can support in the long run. Growth often slows near it, but some shoot past and crash.
+    level: core
+    needs: [unlimited-growth]
+    related: [mathematics/logistic-equation]
+    aliases: [biology/carrying-capacity, logistic-growth]
+    sources: [kimball-biology, chasnov-mathematical-biology]
+
+  - id: density-dependence
+    title: Density dependence
+    summary: Where many live close together, food can run short and diseases can spread, so growth often slows. In tiny groups, more company can help.
+    level: core
+    needs: [carrying-capacity]
+    aliases: [biology/density-dependence]
+    sources: [kimball-biology, wilson-conservation-biology-sub-saharan-africa]
+
+  - id: human-population
+    title: Human population
+    summary: It took until about 1800 for people to reach one billion. Now we are over eight billion, and growth is slowing.
+    level: core
+    needs: [unlimited-growth, survivorship]
+    aliases: [biology/human-population]
+    sources: [kimball-biology]
+
+lessons:
+  - id: counting-what-moves
+    title: Counting what moves
+    short: Counting what moves
+    goal: Estimate how many there are when you can't see them all, and find out what makes the number rise or fall.
+    teaches: [population-size, population-change, survivorship]
+
+  - id: growth-and-its-brakes
+    title: Growth and its brakes
+    short: Growth and its brakes
+    goal: Predict how a population grows when there is plenty, and what slows it down.
+    teaches: [unlimited-growth, carrying-capacity, density-dependence]
+
+  - id: eight-billion-of-us
+    title: Eight billion of us
+    short: Eight billion of us
+    goal: Read the past and the likely future of our own numbers from births, deaths and ages.
+    teaches: [human-population]
+
+checkpoint:
+  id: populations-checkpoint
+  title: The herd on the island
+  short: Checkpoint
+  goal: Predict what a population will do next from its numbers and its food.

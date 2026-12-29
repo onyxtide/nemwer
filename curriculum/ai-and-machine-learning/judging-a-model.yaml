@@ -1,0 +1,89 @@
+format: unit/1
+id: judging-a-model
+title: Judging a model
+question: Which model should you trust?
+summary: Fair tests, the right number for the task, honest chances, and the middle between too simple and too nervous.
+
+animal:
+  model: mandacaia-bee
+  name: Mandaçaia bee
+  story: >-
+    Guards of the mandaçaia bee check who may enter the nest. In one study they let in 49 per cent
+    of their nestmates and 42 per cent of strangers. Those who judge need to be judged too.
+  source: da-silva-stingless-bee-gatekeepers
+  where: Figure 3 and the text about it
+
+concepts:
+  - id: cross-validation
+    title: Everyone takes a turn
+    summary: Split the data into parts, and test on each part once after training on the others. The average tells you more than a single split.
+    level: core
+    needs: [test-data, generalisation]
+    aliases: [k-fold]
+    sources: [scikit-learn-user-guide, karpathy-cs231n-notes, arlot-cross-validation]
+  - id: hyperparameter-tuning
+    title: Settings that aren't learned
+    summary: Some settings, such as the depth of a tree, are chosen before training. Compare them on separate data, and save the test for the end.
+    level: core
+    needs: [cross-validation]
+    related: [bayesian-optimisation]
+    aliases: [grid-search, random-search]
+    sources: [scikit-learn-user-guide, karpathy-cs231n-notes]
+  - id: precision-and-recall
+    title: Caught or missed
+    summary: Precision asks how many alarms were real, recall how many real cases were found. Improving one often makes the other worse.
+    level: core
+    needs: [false-alarms-and-misses, accuracy-trap]
+    aliases: [f1-score]
+    sources: [google-machine-learning-crash-course]
+  - id: roc-curve
+    title: Where does yes begin?
+    summary: A model gives a score, and you choose from where on it means yes. The ROC curve shows the result of every such choice.
+    level: core
+    needs: [precision-and-recall]
+    aliases: [decision-threshold, area-under-the-curve]
+    sources: [google-machine-learning-crash-course]
+  - id: probability-calibration
+    title: Does 70 per cent mean 70?
+    summary: Of all cases that a model calls 70 per cent likely, about 70 in a hundred should come true. Many models aren't that honest.
+    level: core
+    needs: [softmax, mathematics/probability]
+    related: [uncertainty-estimation]
+    aliases: [reliability-diagram]
+    sources: [scikit-learn-user-guide]
+  - id: bias-variance-trade-off
+    title: Too simple or too nervous
+    summary: A very simple model keeps missing the pattern in the same way. A very flexible one changes with each sample. Good models often lie between.
+    level: core
+    needs: [cross-validation, mathematics/variance]
+    related: [generalisation-puzzle]
+    aliases: [underfitting]
+    sources: [poole-artificial-intelligence, zhang-dive-into-deep-learning, scikit-learn-user-guide]
+
+lessons:
+  - id: take-turns
+    title: Take turns
+    short: Take turns
+    goal: How to use every example for a fair test, and choose good settings.
+    teaches: [cross-validation, hyperparameter-tuning]
+  - id: caught-or-missed
+    title: Caught or missed?
+    short: Caught or missed?
+    goal: How to choose the number that fits the task.
+    teaches: [precision-and-recall, roc-curve]
+  - id: how-sure-is-sure
+    title: How sure is sure?
+    short: How sure is sure?
+    goal: How to check whether a model's chances are honest.
+    teaches: [probability-calibration]
+  - id: too-simple-too-nervous
+    title: Too simple, too nervous
+    short: Too simple, too nervous
+    goal: How to tell which way a model fails, and what helps.
+    teaches: [bias-variance-trade-off]
+
+checkpoint:
+  id: judging-a-model-checkpoint
+  title: Pick the model
+  short: Checkpoint
+  goal: Choose between models, and defend your choice with the right test.

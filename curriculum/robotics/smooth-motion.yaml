@@ -1,0 +1,74 @@
+format: unit/1
+id: smooth-motion
+title: Smooth motion
+question: How does a robot move quickly and still gently?
+summary: A way with a timetable, speeds that rise and fall gently, one formula for the whole way, and gliding through many points.
+
+animal:
+  model: red-kangaroo
+  name: Red kangaroo
+  story: >-
+    The red kangaroo hops on powerful hind legs, and its big tail helps it to keep its balance. A
+    robot arm that hopped like that would spill every glass. It has to start and stop gently.
+  source: frijns-kangaroos-forearms
+  where: The text on hind legs and tail
+
+concepts:
+  - id: trajectory-planning
+    title: A way with a timetable
+    summary: A path says where to go. A trajectory also says when to be where, and so how fast.
+    level: core
+    needs: [robot-joint, physics/velocity]
+    related: [inverse-kinematics, trajectory-optimisation]
+    aliases: [robot-trajectory]
+    sources: [hauser-robotic-systems, sakai-pythonrobotics]
+  - id: velocity-profile
+    title: Speed up, cruise, slow down
+    summary: On a long way, the joint gathers speed, keeps it, and brakes in time. The plan must respect the motor's top speed and top acceleration.
+    level: core
+    needs: [trajectory-planning, physics/acceleration]
+    aliases: [trapezoidal-profile]
+    sources: [hauser-robotic-systems]
+  - id: polynomial-trajectory
+    title: One formula for the whole way
+    summary: A smooth formula joins the start and the end. Its numbers are chosen so that place, speed and acceleration fit at both.
+    level: core
+    needs: [trajectory-planning, physics/acceleration]
+    related: [mathematics/interpolation]
+    aliases: [cubic-trajectory, quintic-trajectory]
+    sources: [sakai-pythonrobotics, hauser-robotic-systems]
+  - id: motion-queue
+    title: Points in between
+    summary: The robot gets a list of points and glides from one to the next. New points can be added while it is still moving.
+    level: core
+    needs: [velocity-profile, polynomial-trajectory]
+    aliases: [via-points]
+    sources: [hauser-robotic-systems]
+
+lessons:
+  - id: path-plus-timetable
+    title: A path plus a timetable
+    short: A path plus a timetable
+    goal: What a robot needs to know besides the way.
+    teaches: [trajectory-planning]
+  - id: gently-off-gently-on
+    title: Speed up, cruise, slow down
+    short: Speed up, cruise, slow down
+    goal: How a motor moves fast without breaking its limits.
+    teaches: [velocity-profile]
+  - id: one-formula
+    title: One formula, no spills
+    short: One formula, no spills
+    goal: How one smooth formula carries a full glass from start to end.
+    teaches: [polynomial-trajectory]
+  - id: past-many-points
+    title: Past many points
+    short: Past many points
+    goal: How a robot glides through a list of points without stopping at each.
+    teaches: [motion-queue]
+
+checkpoint:
+  id: smooth-motion-checkpoint
+  title: Carry the full glass
+  short: Checkpoint
+  goal: Plan a motion that carries a full glass from one table to another without spilling.

@@ -1,0 +1,79 @@
+format: unit/1
+id: finding-and-sorting
+title: Finding and sorting
+question: How do you find one name among a million in twenty looks?
+summary: Two ways to search, two ways to sort, and a first idea of what makes one better than the other.
+
+animal:
+  model: conservation-dog
+  name: Conservation dog
+  story: >-
+    Trained dogs sniff out the droppings of koalas. One dog can find up to 19 samples before a team
+    of people alone finds a single one. How you search makes all the difference.
+  source: burrows-animals-helping-animals-how
+  where: The text above Figure 2
+
+concepts:
+  - id: linear-search
+    title: Looking at one after the other
+    summary: Check each item until you find the right one. In the worst case, you look at them all.
+    level: foundations
+    needs: [lists-in-programs, loops]
+    sources: [bible-open-guide-data-structures-algorithms]
+  - id: binary-search
+    title: Halving the search
+    summary: In a sorted list, look in the middle and throw away the half that can't hold the item. A million items take about twenty looks.
+    level: foundations
+    needs: [linear-search]
+    related: [binary-search-trees, mathematics/logarithms]
+    sources: [bible-open-guide-data-structures-algorithms, cp-algorithms]
+  - id: counting-steps
+    title: Counting steps
+    summary: To compare two algorithms, count their steps and not the seconds. Seconds depend on the machine.
+    level: foundations
+    needs: [linear-search]
+    related: [big-o-notation]
+    aliases: [comparisons]
+    sources: [bible-open-guide-data-structures-algorithms, erickson-algorithms]
+  - id: selection-sort
+    title: Smallest first
+    summary: Look for the smallest item left, put it next in line, and start again. However the list looks at first, the comparisons are equally many.
+    level: foundations
+    needs: [loops, counting-steps]
+    related: [heapsort]
+    sources: [bible-open-guide-data-structures-algorithms]
+  - id: insertion-sort
+    title: Each in its place
+    summary: Take one item after the other and slide it into its place, like cards in a hand. A nearly ordered list is quick.
+    level: foundations
+    needs: [loops, counting-steps]
+    related: [merge-sort]
+    sources: [bible-open-guide-data-structures-algorithms]
+
+lessons:
+  - id: one-by-one
+    title: One by one
+    short: One by one
+    goal: Search without any order, and count what it costs.
+    teaches: [linear-search, counting-steps]
+  - id: cut-it-in-half
+    title: Cut it in half
+    short: Cut it in half
+    goal: Find a name among a million in about twenty looks.
+    teaches: [binary-search]
+  - id: smallest-first
+    title: Smallest first
+    short: Smallest first
+    goal: Sort a row of cards by finding the smallest again and again, and count the looks.
+    teaches: [selection-sort]
+  - id: a-hand-of-cards
+    title: A hand of cards
+    short: A hand of cards
+    goal: Slide each card into its place, and see which hands take the least work.
+    teaches: [insertion-sort]
+
+checkpoint:
+  id: finding-and-sorting-checkpoint
+  title: Search party
+  short: Checkpoint
+  goal: Choose the right search and the right order of work for each task.

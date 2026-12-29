@@ -1,0 +1,91 @@
+format: unit/1
+id: frames-and-poses
+title: Frames and poses
+question: How do you tell a robot where something is, and which way it faces?
+summary: Own axes for every part, a position with a direction, and one table of numbers that turns and shifts at once.
+
+animal:
+  model: acoel-worm
+  name: Acoel worm
+  story: >-
+    In the dark between grains of sand, this tiny worm feels which way is up. A little ball rolls
+    around in a chamber of fluid and touches sensing cells. They tell the worm how its body is
+    turned.
+  source: ballentine-life-sand-grains
+  where: Fig. 1F and the text under "What Do Meiofauna Have in Common?"
+
+concepts:
+  - id: coordinate-frame
+    title: Everyone has their own axes
+    summary: A frame is a starting point with axes. The room, the robot and its hand each have one. In each, a cup has different numbers.
+    level: core
+    needs: [robot, mathematics/coordinates]
+    related: [physics/frame-of-reference]
+    aliases: [reference-frame]
+    sources: [hauser-robotic-systems, ben-ari-elements-of-robotics]
+  - id: robot-pose
+    title: Position and direction together
+    summary: A pose says where something is and which way it is turned. On a floor that takes three numbers, in space at least six.
+    level: core
+    needs: [coordinate-frame, mathematics/angles]
+    related: [dead-reckoning, engineering/degrees-of-freedom]
+    sources: [hauser-robotic-systems, ben-ari-elements-of-robotics]
+  - id: rigid-transform
+    title: From one frame to another
+    summary: Turn by one angle, then shift by one step, and the numbers of the hand become the numbers of the room.
+    level: core
+    needs: [robot-pose, mathematics/rotations-in-space]
+    related: [mathematics/change-of-basis]
+    aliases: [rotation-matrix]
+    sources: [hauser-robotic-systems, ben-ari-elements-of-robotics]
+  - id: homogeneous-transform
+    title: Turning and shifting in one go
+    summary: One larger matrix holds a turn and a shift together. A chain of joints then becomes a chain of multiplications.
+    level: core
+    needs: [rigid-transform, mathematics/matrix-multiplication]
+    aliases: [homogeneous-coordinates]
+    sources: [hauser-robotic-systems]
+  - id: frame-tree
+    title: A family tree of frames
+    summary: "Room, robot, arm, hand, cup: each hangs on the one before. Walk along the tree to any other, and undo each step you take backwards."
+    level: core
+    needs: [homogeneous-transform]
+    related: [robot-messages]
+    aliases: [transform-tree]
+    sources: [ros-2-documentation]
+  - id: euler-angles
+    title: Three turns in the right order
+    summary: Three turns about axes reach any direction. Their order matters. In some positions two axes line up, and one way of turning is lost.
+    level: core
+    needs: [rigid-transform]
+    related: [unit-quaternion]
+    aliases: [roll-pitch-yaw, gimbal-lock]
+    sources: [hauser-robotic-systems, ben-ari-elements-of-robotics]
+
+lessons:
+  - id: the-same-cup-three-times
+    title: The same cup, three times
+    short: The same cup, three times
+    goal: Why one cup has different numbers for the room, the robot and its hand.
+    teaches: [coordinate-frame, robot-pose]
+  - id: turn-then-shift
+    title: Turn, then shift
+    short: Turn, then shift
+    goal: How to change the numbers of one frame into those of another.
+    teaches: [rigid-transform]
+  - id: one-table-for-everything
+    title: One table for everything
+    short: One table for everything
+    goal: How a single matrix turns and shifts, and how a tree of frames uses it.
+    teaches: [homogeneous-transform, frame-tree]
+  - id: mind-the-order
+    title: Mind the order
+    short: Mind the order
+    goal: Why turning a book twice can end in two different ways.
+    teaches: [euler-angles]
+
+checkpoint:
+  id: frames-and-poses-checkpoint
+  title: Where is the cup?
+  short: Checkpoint
+  goal: Follow a cup through the frames of the room, the robot and the hand.

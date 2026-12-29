@@ -1,0 +1,88 @@
+format: unit/1
+id: lists-stacks-queues
+title: Lists, stacks and queues
+question: When should the last one in be the first one out?
+summary: Four ways to keep things in a row, and what each of them makes easy or slow.
+
+animal:
+  model: veined-octopus
+  name: Veined octopus
+  story: >-
+    Veined octopuses carry coconut shells around as mobile homes and as armour. An octopus has even
+    been seen stacking several shells on top of each other to take them along.
+  source: schnell-how-intelligent-octopus-or
+  where: The part on tools, and Figure 3
+
+concepts:
+  - id: abstract-data-types
+    title: What it does, not how
+    summary: An abstract data type says which operations there are and what they promise. A data structure is one way to keep the promise.
+    level: core
+    needs: [abstraction]
+    aliases: [interface]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: arrays
+    title: Arrays
+    summary: An array keeps items of the same size side by side. So the place of item number 1,000 can be worked out in one step.
+    level: core
+    needs: [main-memory, big-o-notation]
+    related: [cache-friendly-code]
+    sources: [bible-open-guide-data-structures-algorithms, morin-open-data-structures]
+  - id: dynamic-arrays
+    title: Arrays that grow
+    summary: When an array is full, copy everything into a larger one, often twice as large. This happens so rarely that adding stays cheap on average.
+    level: core
+    needs: [arrays, amortised-analysis]
+    aliases: [resizable-array]
+    sources: [morin-open-data-structures]
+  - id: linked-lists
+    title: Linked lists
+    summary: Each item knows where the next one is. Adding in the middle is easy, but to reach an item you have to walk there.
+    level: core
+    needs: [arrays]
+    aliases: [pointers]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: stacks
+    title: Stacks
+    summary: In a stack, the last item in is the first one out, as with plates. That is how an undo button works.
+    level: core
+    needs: [abstract-data-types, arrays]
+    related: [call-stack]
+    aliases: [last-in-first-out]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: queues
+    title: Queues
+    summary: In a queue, the first item in is the first one out, as at a till.
+    level: core
+    needs: [abstract-data-types, linked-lists]
+    related: [cpu-scheduling]
+    aliases: [first-in-first-out]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+
+lessons:
+  - id: promise-and-keeping-it
+    title: A promise and how to keep it
+    short: Promise and keeping it
+    goal: Separate what a list can do from the way it is stored.
+    teaches: [abstract-data-types, arrays]
+  - id: when-the-shelf-is-full
+    title: When the shelf is full
+    short: When the shelf is full
+    goal: Let an array grow without copying everything each time.
+    teaches: [dynamic-arrays]
+  - id: a-chain-of-items
+    title: A chain of items
+    short: A chain of items
+    goal: Insert and remove by changing an arrow or two.
+    teaches: [linked-lists]
+  - id: plates-and-tills
+    title: Plates and tills
+    short: Plates and tills
+    goal: "Decide who is next: the last to arrive, or the first."
+    teaches: [stacks, queues]
+
+checkpoint:
+  id: lists-stacks-queues-checkpoint
+  title: Which one would you take?
+  short: Checkpoint
+  goal: Match each job with the structure that makes it quick.

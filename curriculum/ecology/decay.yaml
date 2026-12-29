@@ -1,0 +1,79 @@
+format: unit/1
+id: decay
+title: Decay
+question: Why does a leaf vanish in months while a log lasts for decades?
+summary: What sets the speed of rot, how a whole web lives on dead matter, and what stays behind in soil and bog.
+
+animal:
+  model: moss-mite
+  name: Moss mite
+  story: >-
+    A square metre of forest floor can hold up to 500,000 moss mites. They wear armour like tiny tanks, and some roll
+    into a ball when attacked. They chew dead leaves into small pieces, which fungi and bacteria break down.
+  source: barreto-oribatid-mites
+  where: Abstract, and under "Who Are the Oribatid Mites?", "Defensive Mechanisms" and "Why Are Oribatid Mites Important?"
+  link: https://kids.frontiersin.org/articles/10.3389/frym.2020.545263
+
+concepts:
+  - id: decomposition-rate
+    title: How fast things rot
+    summary: Decay is fastest where it's warm and moist. Often the same share of what is left vanishes each year, so piles shrink ever more slowly.
+    level: core
+    needs: [decomposer, leaf-litter-breakdown]
+    related: [mathematics/exponential-function]
+    sources: [harmon-coarse-woody-detritus-carbon, barreto-decomposition-in-peatlands]
+
+  - id: litter-quality
+    title: Easy and hard to digest
+    summary: Thin leaves full of nutrients rot fast. Thick, sturdy leaves and wood have few nutrients and are hard to digest, so they take far longer.
+    level: core
+    needs: [decomposition-rate]
+    sources: [joly-bizarre-role-soil-animals, barreto-decomposition-in-peatlands]
+
+  - id: detritus-food-web
+    title: The web that starts with the dead
+    summary: Much of what plants make dies uneaten and feeds a web of its own. Microbes and soil animals eat the dead, and hunters eat them.
+    level: core
+    needs: [soil-food-web, decomposition-rate]
+    aliases: [brown-food-web]
+    sources: [erktan-soil-ecologists-detectives-discovering, potapov-feeding-habits-multifunctional-classification]
+
+  - id: soil-organic-matter
+    title: What stays in the soil
+    summary: Remains of plants, animals and microbes at every stage of decay. They darken the soil, hold water and store a great deal of carbon.
+    level: core
+    needs: [decomposition-rate, soil-layers]
+    aliases: [humus]
+    sources: [noordwijk-soils-carbon-stores-sinks, kimball-biology]
+
+  - id: peat
+    title: Peat
+    summary: In soaked ground without oxygen, dead moss and other plants pile up faster than they rot. Over thousands of years, layers can grow metres thick.
+    level: core
+    needs: [decomposition-rate, wetland]
+    sources: [quadra-healing-peatlands, barreto-decomposition-in-peatlands]
+
+lessons:
+  - id: the-speed-of-rot
+    title: The speed of rot
+    short: The speed of rot
+    goal: Predict which leaf disappears first, and turn a rotting log into a curve.
+    teaches: [decomposition-rate, litter-quality]
+
+  - id: the-second-food-web
+    title: The second food web
+    short: The second food web
+    goal: Build the web that starts with a dead leaf, and join it to the one you know.
+    teaches: [detritus-food-web]
+
+  - id: what-stays-behind
+    title: What stays behind
+    short: What stays behind
+    goal: Find out why some remains last for thousands of years.
+    teaches: [soil-organic-matter, peat]
+
+checkpoint:
+  id: decay-checkpoint
+  title: Which one rots first?
+  short: Checkpoint
+  goal: Put five things in five places, and rank how long each will last.

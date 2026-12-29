@@ -1,0 +1,75 @@
+format: unit/1
+id: from-simulation-to-reality
+title: From simulation to reality
+question: Why does a robot that shines on the computer stumble in the real world?
+summary: A practice world made of equations, the gap to the real one, practising in many odd worlds, and the last lessons on the real machine.
+
+animal:
+  model: delta-smelt
+  name: Delta smelt
+  story: >-
+    Fish raised in the easy life of a hatchery often do less well in the wild. Scientists try to
+    make the delta smelt tougher before they set it free. Robots trained in a simulator have the
+    same trouble.
+  source: finger-wimpy-fish
+  where: The text on hatchery fish that become "wimpy"
+
+concepts:
+  - id: robot-simulation
+    title: A practice world
+    summary: Equations of motion, contact and light make a world where a robot can fall a thousand times unharmed, and faster than in real time.
+    level: advanced
+    needs: [arm-dynamics, collision-detection]
+    related: [engineering/digital-twin]
+    aliases: [physics-simulator]
+    sources: [hauser-robotic-systems, han-deep-reinforcement-manipulation]
+  - id: reality-gap
+    title: The gap to the real world
+    summary: No simulator gets friction, delays and light quite right. A robot may even learn to use the simulator's mistakes, and then it fails outside.
+    level: advanced
+    needs: [robot-simulation, robot-reinforcement-learning, ai-and-machine-learning/generalisation]
+    related: [ai-and-machine-learning/distribution-shift]
+    aliases: [sim-to-real-gap, sim-to-real]
+    sources: [han-deep-reinforcement-manipulation, bao-reinforcement-learning-bipedal]
+  - id: domain-randomisation
+    title: Practise in many odd worlds
+    summary: In each round, the friction, weights and colours are a little different. What works in all of them may work in the real world too.
+    level: advanced
+    needs: [reality-gap]
+    aliases: [dynamics-randomisation]
+    sources: [capuano-robot-learning-tutorial, han-deep-reinforcement-manipulation]
+  - id: learning-transfer-to-robots
+    title: The last lesson is real
+    summary: Skills from the simulator are a head start. Often a few tries on the real robot, or a small correction on top, finish the job.
+    level: advanced
+    needs: [reality-gap]
+    aliases: [residual-learning, fine-tuning-on-robots]
+    sources: [hua-learning-for-a-robot, bao-reinforcement-learning-bipedal]
+
+lessons:
+  - id: fall-a-thousand-times
+    title: Fall a thousand times
+    short: Fall a thousand times
+    goal: What a simulated robot can practise, and what is missing there.
+    teaches: [robot-simulation]
+  - id: the-floor-is-different
+    title: The floor is different
+    short: The floor is different
+    goal: Why a robot trained on the computer trips in the real world.
+    teaches: [reality-gap]
+  - id: many-odd-worlds
+    title: Many odd worlds
+    short: Many odd worlds
+    goal: How a world that keeps changing makes a robot sturdier.
+    teaches: [domain-randomisation]
+  - id: the-last-lesson
+    title: The last lesson
+    short: The last lesson
+    goal: How a little real practice completes what the simulator began.
+    teaches: [learning-transfer-to-robots]
+
+checkpoint:
+  id: from-simulation-to-reality-checkpoint
+  title: Out of the computer
+  short: Checkpoint
+  goal: Prepare a walking robot in simulation, try it on real gravel, and finish its training there.
