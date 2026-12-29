@@ -33,17 +33,17 @@ units:
     OA books (no PMC mirrors exist). No SA/NC mixing.'
   part: libraries-of-life
   verdict: ok
-- seal: e3bfc58f48a3
+- seal: 465c929ce29f
   by: ai
   'on': '2026-12-29'
-  note: 'Cited record amarasinghe-long-read-sequencing-analysis (Genome Biology, DOI 10.1186/s13059-020-1935-5,
-    used by long-reads) still sets link to https://doi.org/10.1186/s13059-020-1935-5 instead of its live PMC mirror
-    https://pmc.ncbi.nlm.nih.gov/articles/PMC7006217/ (HTTP 200; licence_page already uses PMC7006217). Also qualify
-    sequencing-read (most or large genomes), since long-read machines can span small viral, plasmid or organelle
-    genomes end to end. Poodle story verified verbatim on live JCVI page (Shadow 2003, Tasha 2004, 10,562 SINE differences;
-    no 1.5x or piece count). Note: coverage-gaps has sources empty.'
+  note: 'Both r2 fixes verified. amarasinghe-long-read-sequencing-analysis now links to live PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC7006217/
+    (Genome Biol. 2020;21:30, DOI 10.1186/s13059-020-1935-5, CC-BY-4.0, opened live). sequencing-read is now qualified
+    ("rarely read a large genome from end to end"), accurately allowing long reads to span small viral/organelle
+    genomes. All seven summaries, levels, needs, and lesson goals are sound; standard poodle story verified live
+    on JCVI (Shadow 2003, Tasha 2004, 10,562 SINE differences). No SA/NC mixing. Minor note: coverage-gaps still
+    has sources empty.'
   part: reading-in-scraps
-  verdict: fix
+  verdict: ok
 - seal: cb5c65ef10ab
   by: ai
   'on': '2026-12-29'
@@ -76,17 +76,17 @@ units:
     is non-peer-reviewed arXiv lecture notes.'
   part: searching-the-library
   verdict: ok
-- seal: c6db964dd92c
+- seal: eda9f1902593
   by: ai
   'on': '2026-12-29'
-  note: 'In position-weight-matrix, describing the matrix as a table of how often each letter occurs at each position
-    defines a position frequency matrix (PFM), not a PWM, which converts frequencies into log-odds weights against
-    background; sharpen the summary so it stays true for specialists. All other concepts, levels, needs and goals
-    are solid, with no Mehta start-codon/transcription error. Pufferfish story verified live on EurekAlert 614431
-    (HTTP 200; consider quoting junk DNA or noting teleost genome duplication). Note: hidden-markov-model and viterbi-algorithm
-    have sources empty.'
+  note: 'r2 fix verified: position-weight-matrix now distinguishes log-odds weights against background frequencies
+    from raw letter counts (a PFM). Minor specialist note: PWMs typically add pseudocounts before converting frequencies
+    to log-odds. All six concepts, levels, needs, and lesson goals are accurate, with zero missing graph links or
+    level inversions. Pufferfish story verified live on EurekAlert 614431 (365 million bases vs 3 billion in humans,
+    far less "junk DNA"; consider quoting junk DNA and noting teleost genome duplication in lessons). No SA/NC mixing.
+    Minor note: hidden-markov-model and viterbi-algorithm still have sources empty.'
   part: finding-genes
-  verdict: fix
+  verdict: ok
 - seal: 3a695e2e0dbc
   by: ai
   'on': '2026-12-29'
@@ -108,40 +108,41 @@ units:
     Nature DOI issues.'
   part: trees-from-sequences
   verdict: ok
-- seal: d9140aa671f4
+- seal: a2e3d4970128
   by: ai
   'on': '2026-12-29'
-  note: 'Two fixes needed. First, Antarctic krill''s claim (largest assembled for any animal so far) is outdated
-    as of August 2024: the South American lungfish (Lepidosiren paradoxa) genome was assembled at about 91 billion
-    bases (87.2 Gb deposited; PMC11514621, Nature 2024), surpassing krill''s 48 Gb (Wikipedia still writes 48 GB);
-    reframe as largest when assembled in 2023. Second, amarasinghe-long-read-sequencing-analysis (assembly-repeats,
-    DOI 10.1186/s13059-020-1935-5) must link to PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC7006217/ (HTTP
-    200). No Mehta N50/L50 error; complete-genome has sources empty.'
+  note: 'Both r2 fixes verified. amarasinghe-long-read-sequencing-analysis now links to live PMC7006217 (opened
+    live). Antarctic krill story is now properly anchored ("the largest assembled for an animal when published in
+    2023"), avoiding conflict with the 2024 South American lungfish assembly (Lepidosiren paradoxa, 87.2 Gb deposited
+    / ~91 Gb estimated, PMC11514621); Wikipedia Biology > Genome still calls krill largest to date and writes "48
+    GB", 70% to 92.45% repetitive DNA, DNA transposons. All eight concepts, levels, needs, and goals are sound (garg
+    already uses PMC8040228). No SA/NC mixing. Minor note: complete-genome has sources empty.'
   part: putting-a-genome-together
-  verdict: fix
-- seal: a09c02041ffb
+  verdict: ok
+- seal: b8bad1b90579
   by: ai
   'on': '2026-12-29'
-  note: 'Cited record koboldt-variant-calling-best-practices (Genome Medicine, DOI 10.1186/s13073-020-00791-w, mapping-quality)
-    still sets link to https://doi.org/10.1186/s13073-020-00791-w instead of live PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC7586657/
-    (HTTP 200; already in licence_page). Minor: burrows-wheeler-transform slightly overstates (puts equal letters
-    next to each other; prefer often groups equal letters into runs), and wikipedia-aurochs.yaml omits the year
-    field unlike other Wikipedia records. Aurochs story verified verbatim in Domestication paragraph 1 on live Wikipedia
-    (HTTP 200). prezza-algorithms-massive-data is arXiv lecture notes.'
+  note: 'All r2 fixes verified. koboldt-variant-calling-best-practices now links to live PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC7586657/
+    (Genome Med. 2020;12:91, DOI 10.1186/s13073-020-00791-w, CC-BY-4.0, opened live). burrows-wheeler-transform
+    is softened to "often groups equal letters into runs". wikipedia-aurochs.yaml now includes year: 2026. All eight
+    concepts, levels, needs, and lesson goals are accurate. Aurochs Wikipedia page opened live (Domestication P1
+    truncated after "1,225", corroborated via search snippet and primary paper PMC4620651: 6,750-year-old British
+    bone, 81 cattle genomes, 1,225 SNP panel, British/Irish shared variants). No SA/NC mixing. Minor note: prezza-algorithms-massive-data
+    is arXiv lecture notes.'
   part: placing-reads
-  verdict: fix
-- seal: e0fc6704b74f
+  verdict: ok
+- seal: f78baabe4f96
   by: ai
   'on': '2026-12-29'
-  note: 'Two cited Springer Nature journal records still use doi.org links instead of live PMC mirrors (both HTTP
-    200 and already in licence_page): koboldt-variant-calling-best-practices (variant-calling, variant-filtering,
-    somatic-variant; DOI 10.1186/s13073-020-00791-w) must link to https://pmc.ncbi.nlm.nih.gov/articles/PMC7586657/,
-    and mahmoud-structural-variant-calling (structural-variant-calling; DOI 10.1186/s13059-019-1828-7) must link
-    to https://pmc.ncbi.nlm.nih.gov/articles/PMC6868818/. Tasmanian devil story verified live on ScienceDaily (HTTP
-    200, paragraphs 4, 6 and 9; source hedges analyses suggest one female, DFT1). Minor: soften mutational-signature
-    can tell; genotype-likelihood has sources empty.'
+  note: 'All r2 fixes verified. Both Springer Nature mirrors opened live: koboldt-variant-calling-best-practices
+    links to PMC7586657/ (Genome Med. 2020;12:91, CC-BY-4.0) and mahmoud-structural-variant-calling links to https://pmc.ncbi.nlm.nih.gov/articles/PMC6868818/
+    (Genome Biol. 2019;20:246, DOI 10.1186/s13059-019-1828-7, CC-BY-4.0). mutational-signature is appropriately
+    hedged ("characteristic patterns... may point to what caused them"). All eight concepts, levels, needs, and
+    goals are accurate, with no medical advice. Tasmanian devil story verified live on ScienceDaily (bites, >17,000
+    mutations; source hedges "analyses suggest" one female origin). No SA/NC mixing. Minor note: genotype-likelihood
+    has sources empty.'
   part: real-differences
-  verdict: fix
+  verdict: ok
 - seal: '814859224882'
   by: ai
   'on': '2026-12-29'
@@ -153,108 +154,109 @@ units:
     OSCA URL returns HTTP 200.'
   part: thousands-of-questions
   verdict: ok
-- seal: 41a148b3f55a
+- seal: 8673c03a4d32
   by: ai
   'on': '2026-12-29'
-  note: 'Animal link https://allisonhorst.github.io/palmerpenguins/ states 344 penguins and links to vignette(examples),
-    but does not show 342 bill measurements or Simpson''s paradox. Verified both independently via articles/examples.html
-    (plot titled Simpson''s paradox) and penguins.csv (342 complete, overall r = -0.235; Adelie +0.391, Chinstrap
-    +0.654, Gentoo +0.643). Point link/where to articles/examples.html (or include CSV). Also tighten pca-plot:
-    carry most of the differences overstates high-dimensional omics PCA (prefer the largest share). Minor: simpsons-paradox
-    needs no profile-similarity; no SA/NC mixing.'
+  note: 'Both r2 fixes verified. Animal link now points first to https://allisonhorst.github.io/palmerpenguins/articles/examples.html
+    (opened live; exact sections "Bill length vs. depth" and "Simpson''s paradox, omitting species in graph above:",
+    each warning "Removed 2 rows") alongside the package home page https://allisonhorst.github.io/palmerpenguins/
+    (opened live; confirms 344 penguins across Adelie, Chinstrap, and Gentoo). pca-plot is tightened to "carry the
+    largest share of the variance". All six concepts, levels, needs, and goals are sound; no SA/NC mixing (lesson
+    4 uses CC-BY-SA-3.0 alone). Minor notes: examples.html shows plot code rather than correlation values in prose;
+    simpsons-paradox does not strictly require profile-similarity.'
   part: shapes-in-big-tables
-  verdict: fix
-- seal: db97b840b4ca
+  verdict: ok
+- seal: fa412a270c36
   by: ai
   'on': '2026-12-29'
-  note: Two fixes needed. First, expression-normalisation says counts are corrected for both gene length and sequencing
-    depth before anything is compared; this contradicts DESeq2/edgeR differential-expression practice, where length
-    cancels when comparing the same gene across samples and raw counts plus size factors are used (length correction
-    is for within-sample comparisons). Second, the locust story says including migratory locust genes (not verbatim
-    in McGill Hyperbook, which names LmigTO1) and gene changes (prefer DNA sequence changes); that student essay
-    also contradicts itself on LmigTO1 direction.
+  note: 'All r2 fixes verified. expression-normalisation now accurately separates across-sample depth scaling with
+    size factors (gene length cancels across samples) from within-sample length correction. Minor specialist note:
+    strong isoform-usage shifts can alter effective transcript length across samples (handled via length offsets),
+    and size factors also account for composition bias. Locust story removes "including migratory locust genes"
+    and replaces "gene changes" with "DNA sequence changes", matching live McGill Hyperbook Gene Expression P1;
+    mcgill-hyperbook-locusts-2024.yaml notes internal wording inconsistencies (specifically LmigTO1 direction; PMC3033386
+    confirms 532 came from earlier studies, while Guo et al. 2011 found 1,444 DE genes). New rna-seq related links
+    (genetics/noncoding-rna, biochemistry/rna-folding) exist. No SA/NC mixing.'
   part: busy-genes
-  verdict: fix
-- seal: a19f86e358f0
+  verdict: ok
+- seal: 7109c395e59c
   by: ai
   'on': '2026-12-29'
-  note: 'Source rule breach: hasin-multi-omics-approaches-disease (10.1186/s13059-017-1215-1, Genome Biology / Springer
-    Nature, PMC5418815) uses https://doi.org/10.1186/s13059-017-1215-1 in link: instead of the PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC5418815/.
-    Minor scientific/source notes: enrichment-analysis should specify comparison against a background gene universe
-    (not an arbitrary random list); biological-network "a few points have very many lines" is affected by study
-    bias and ongoing debate on strict scale-freeness; koutrouli-guide-conquer-biological-network is tier 2 (Frontiers)
-    with notice: correction (check before writing lessons); jendoubi and maleki are tier 2; dessimoz-gene-ontology-handbook
-    is a Springer book (10.1007/978-1-4939-3743-1, no PMC copy); Mehta 1.6 only mentions GO in passing (dessimoz
-    carries it) and misstates Fisher''s exact single-point hypergeometric formula as "at least 10" rather than "exactly
-    10". Yak story verified live at ScienceDaily (paragraphs 5–6 match; note P6 specifies "orthologous genes", and
-    record metadata sets institution: ScienceDaily rather than BGI Shenzhen).'
+  note: 'All r2 fixes verified. hasin-multi-omics-approaches-disease now links to live PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC5418815/
+    (Genome Biol. 2017;18:83, DOI 10.1186/s13059-017-1215-1, CC-BY-4.0, opened live). enrichment-analysis specifies
+    "expected from the background set of tested genes". biological-network drops strict scale-freeness and notes
+    study bias ("Degree varies widely, though well-studied proteins appear disproportionately connected"). All eight
+    concepts, levels, needs, and goals are sound. Yak story verified live on ScienceDaily P5-P6 (orthologous genes,
+    hypoxia and nutrition metabolism, positive selection and rapid evolution). No SA/NC mixing. Minor notes carried
+    for lesson writers: koutrouli is tier 2 (Frontiers) with a published correction; jendoubi and maleki are tier
+    2; abugessaisa and dessimoz are Springer OA books with no PMC mirror.'
   part: from-genes-to-meaning
-  verdict: fix
-- seal: dc44853b75bc
+  verdict: ok
+- seal: 731d6530383c
   by: ai
   'on': '2026-12-29'
-  note: 'Source rule breach: sapoval-deep-learning-biosciences (10.1038/s41467-022-29268-7, Nature Communications
-    / Springer Nature, PMC8976012) uses https://doi.org/10.1038/s41467-022-29268-7 in link: instead of https://pmc.ncbi.nlm.nih.gov/articles/PMC8976012/
-    (used in supervised-learning, held-out-data, convolutional-network). Cross-subject overlap: five concept IDs
-    match ai-and-machine-learning verbatim (data-leakage, shortcut-learning, precision-and-recall, random-forest,
-    convolutional-network) plus held-out-data ≈ cross-validation and regularised-regression ≈ regularisation, with
-    zero cross-links to them; convolutional-network needs ai-and-machine-learning/neural-networks while skipping
-    ai-and-machine-learning/convolutional-network. Link those concepts and narrow summaries to bioinformatics-specific
-    angles (e.g. homology-aware splits, p >> n genomics, DNA motif filters). Minor: random-forest "grown on a different
-    part of the data" omits bootstrap sampling and random feature subsets; data-leakage and precision-and-recall
-    have no sources yet; pathak is tier 2 (Frontiers); pfungst-clever-hans is cite-only (fine for citation, no text
-    reuse). Clever Hans story verified live in Project Gutenberg #33936, Chapter II, section B / I. "Problems solved
-    by tapping" (49 tests without knowledge, 8% right; 42 with knowledge, 98% right; "in 100" rounds per cent).'
+  note: 'All r2 repairs verified. `sapoval-deep-learning-biosciences` now points to the live PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC8976012/
+    (HTTP 200; DOI 10.1038/s41467-022-29268-7, Nature Communications 13:1728, CC BY 4.0 confirmed on page; minor
+    housekeeping: `checked_on` is still 2026-12-23 and `ai_terms: not-checked`). All 8 concepts link to existing
+    `ai-and-machine-learning/` targets (`classification`, `kinds-of-learning`, `cross-validation`, `test-data`,
+    `data-leakage`, `shortcut-learning`, `precision-and-recall`, `regularisation`, `random-forest`, `neural-networks`,
+    `convolutional-network`); `convolutional-network` needs `ai-and-machine-learning/neural-networks` (foundations).
+    Summaries are narrowed to biological/genomic contexts, and `random-forest` accurately cites bootstrap samples
+    and random feature subsets (lesson-writing note: specify feature subsampling at each split, voting for classification
+    vs averaging for regression, and tie to p >> n biological examples; `data-leakage` and `precision-and-recall`
+    remain `sources: []` as tracked in `handoff/bioinformatics.md`). Animal story verified verbatim against Project
+    Gutenberg `pg33936.txt` (HTTP 200, Chapter II / section "B. EXPERIMENTAL RESULTS" / "_I. Problems solved by
+    tapping_"): 49 tests without knowledge (8% right) and 42 with knowledge (98% right). No advice, doses, or unsafe
+    instructions.'
   part: learning-from-examples
-  verdict: fix
-- seal: 469beae7a495
+  verdict: ok
+- seal: 9fb554577625
   by: ai
   'on': '2026-12-29'
-  note: 'Source rule breach: sapoval-deep-learning-biosciences (10.1038/s41467-022-29268-7, PMC8976012) uses doi.org
-    instead of the PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC8976012/ in structure-prediction. Minor accuracy/qualifier
-    notes: structure-comparison describes RMSD as "average distance" rather than root-mean-square distance and omits
-    centroid translation before rotation; coevolving-positions should note direct-coupling/phylogeny correction
-    (contacts vs indirect/interface couplings). Preprint & source caveats: abeln-introduction-protein-structure-prediction
-    (arXiv:1712.00407, CC BY 4.0, not peer reviewed) is a 2017 pre-AlphaFold2 chapter whose abstract says general
-    structure prediction "remains unsolved"—use only for background RMSD/template modelling/single-fold limits,
-    never as current state of the art; skinner-resurgence-magnetic-resonance-techniques (PMC12686250) carries audit:
-    recent, few citations; mehta-introduction-bioinformatics 1.7 covers PDB/mmCIF and homology modelling cleanly
-    (CC BY 4.0); surface-charge has no sources yet; consider linking biochemistry/amino-acid or protein-folding.
-    Verified live: RCSB PDB currently holds 265,176 entries ("over 200,000" is true). All four promised biophysics
-    IDs (structure-prediction, coevolving-positions, prediction-confidence, alternative-conformations) exist here,
-    and cross-subject links resolve (biophysics/x-ray-crystallography and cryo-em are advanced, fine as related:).
-    Rock hyrax story verified live at University of Liverpool press release (P2 and P5–6 exact).'
+  note: 'All r2 repairs verified. `structure-comparison` defines RMSD accurately as the root-mean-square distance
+    left after shifting (centroid translation) and turning (rotation) one shape onto the other, and correctly notes
+    that structures stay conserved longer than sequences. `coevolving-positions` includes both phylogeny (`shared
+    ancestry`) and direct-coupling (`indirect links`) caveats. Seven concepts carry verified `biochemistry/` cross-links
+    (`amino-acid`, `peptide-chain`, `tertiary-structure`, `protein-families`, `protein-folding`, `shape-prediction`,
+    `quaternary-structure`), alongside `biophysics/`, `mathematics/`, and `ai-and-machine-learning/attention-mechanism`.
+    `structure-file` (>200,000 entries) checked live against RCSB PDB holdings API (265,176 entries on 2026-12-29).
+    All prerequisites precede this unit with valid levels; `surface-charge` remains `sources: []` as tracked. Animal
+    story verified live at University of Liverpool news release (HTTP 200): P2 covers >100 mammalian species, P5
+    covers myoglobin surface electrical charge, and P6 (rendered as pull-quote before duplicated body P7) covers
+    the common amphibious ancestor of modern sea cows, hyraxes and elephants in shallow African waters ~65 Myr ago.
+    No advice or doses.'
   part: from-letters-to-shapes
-  verdict: fix
-- seal: cf05310a9272
+  verdict: ok
+- seal: b0c8b998229a
   by: ai
   'on': '2026-12-29'
-  note: 'Scientific overstatements: amplicon-sequencing says 16S rRNA has "parts that never change" (they are strongly
-    conserved, not invariant—primer bias still occurs) and "gives each kind a name tag" (short-read 16S often resolves
-    only to genus, cannot separate many closely related species, and copy-number variation/heterogeneity exist);
-    metagenome-assembled-genome says "whole genomes" rather than draft/partial (and potentially contaminated) bins
-    assessed for completeness and contamination. Animal where: mismatch: EurekAlert termite release (https://www.eurekalert.org/news-releases/809985)
-    supports every fact in the story, but "165 specimens", "about 71 million letters", and ">500 genes... cellulose
-    and hemicellulose" are in body paragraphs 7–9, not "paragraphs 5–8". Sources are policy-compliant (mirete is
-    tier 2 MDPI Microorganisms, PMC12114606; compositional-data and contamination-controls have no sources yet).
-    Note rarefaction subsampling debate for lessons.'
+  note: 'All r2 repairs verified. `amplicon-sequencing` states that a shared gene has strongly conserved and variable
+    parts and notes short reads often resolve only to genus. `metagenome-assembled-genome` describes draft or partial
+    genome bins checked for completeness and contamination. Other summaries stay careful (`shotgun-metagenomics`
+    states functional potential "could do"; lesson-writing note: mention ongoing debate over rarefaction as a normalisation
+    method alongside collector curves, and source `compositional-data` and `contamination-controls` as tracked in
+    `handoff/bioinformatics.md`). All prerequisite IDs precede this unit with matching levels. Animal story verified
+    live at EurekAlert release 809985 (HTTP 200): counting from the article body beginning "WALNUT CREEK, CA ---"
+    (skipping the 2-line image caption), body P7 states contents from 165 specimens yielded ~71 million letters
+    of fragmented genetic code from the P3 hindgut, and body P9 states more than 500 genes for cellulose and hemicellulose
+    deconstruction in P3 alone (note: `where:` says "Full article, paragraphs 7–9", matching body paragraphs 7–9).
+    No advice or doses.'
   part: who-lives-here
-  verdict: fix
-- seal: 29d1864fabc0
+  verdict: ok
+- seal: c9ada6e5f042
   by: ai
   'on': '2026-12-29'
-  note: 'Math inaccuracy: photo-identification says "The pattern of distances between spots stays the same when
-    a picture is turned or enlarged"—distances scale when enlarged; distance ratios and triangle angles stay invariant
-    under rotation and scaling (matching Groth''s algorithm in the NASA Spinoff article). Animal story & where:
-    errors at https://spinoff.nasa.gov/Spinoff2009/er_1.html: (1) where: says "Originating Technology/NASA Contribution,
-    paragraphs 4–6", but that section has only 3 paragraphs; the whale shark spot-pattern and >90% claims are in
-    "Partnership", paragraphs 1–3. (2) Partnership P3 qualifies "When a match between photographs is made, the algorithm
-    ranks the correct shark as the first of all possible matches more than 90 percent of the time"; the story omits
-    "When a match is made". Minor: image-filter weighted-neighbourhood description excludes non-linear filters (e.g.
-    median); photo-identification has no sources yet; miura is a Springer book (10.1007/978-3-030-22386-1, no PMC
-    copy); nasa-spinoff-whale-shark-2009 has ai_terms: unclear (fine to cite, avoid adapting text).'
+  note: 'All r2 repairs verified. `photo-identification` accurately uses distance ratios and triangle angles invariant
+    to 2D rotation and scaling (lesson-writing note: mention 3D body curvature and camera perspective slightly distort
+    those invariants, which is why the whale-shark software relaxed precision; `photo-identification` remains `sources:
+    []` as tracked). All other concepts (`digital-image` through `object-tracking`), prerequisites, levels, and
+    cross-links (`mathematics/convolution`, `mathematics/similarity`, `physics/resolution-limit`, `biophysics/super-resolution`)
+    are accurate and well ordered. Animal story verified live at NASA Spinoff 2009 `er_1.html` (HTTP 200), section
+    `Partnership`, paragraphs 1–3: unique white spots compared to fingerprints (P1), modified Hubble Groth star-mapping
+    algorithm (P2), and verbatim "When a match between photographs is made, the algorithm ranks the correct shark
+    as the first of all possible matches more than 90 percent of the time" (P3). No advice or doses.'
   part: measuring-pictures
-  verdict: fix
+  verdict: ok
 - seal: a54eee81c45f
   by: ai
   'on': '2026-12-29'
@@ -279,19 +281,19 @@ units:
     thousands of single cells at once; gene readouts in every cell type).'
   part: one-cell-at-a-time
   verdict: ok
-- seal: ef9cce5c62e1
+- seal: d3dbe633ec0c
   by: ai
   'on': '2026-12-29'
-  note: 'Source rule breach: sapoval-deep-learning-biosciences (10.1038/s41467-022-29268-7, PMC8976012) uses doi.org
-    instead of the PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC8976012/ in regulatory-sequence-model. Minor
-    scientific/where: notes: methylation-data should note in lessons that standard bisulfite conversion turns unmethylated
-    C to U/T and cannot distinguish 5mC from 5hmC (and enzymatic conversion alternatives exist); Labrador story
-    verified live at UC San Diego Today (105 Labrador retrievers, non-linear aging vs humans slowing by age seven),
-    but where: "Opening body" is too narrow since "105 Labrador retrievers" and "by seven years old, dog aging slows"
-    are down around paragraphs 10 and 12. All other sources clean; cross-subject links (genetics/dna-methylation)
-    resolve cleanly.'
+  note: 'All r2 repairs verified. Labrador animal source verified live at UC San Diego Today (HTTP 200): `where:
+    Opening body, paragraphs 10 and 12` matches the article when skipping the two photo captions — opening body
+    P2 describes methyl group patterns in dog and human genomes, body P10 reports blood samples from 105 Labrador
+    retrievers, and body P12 reports rapid aging when young slowing by age seven (not 1:7). All 7 concepts, prerequisites
+    (including `genetics/dna-methylation`, advanced), and levels are accurate and properly ordered (lesson-writing
+    note for `methylation-data`: bisulfite conversion cannot distinguish 5mC from 5hmC, and enzymatic/nanopore alternatives
+    exist; `open-chromatin` lists `peak-calling` as a pedagogical sequence rather than a strict biological prerequisite).
+    No advice or doses.'
   part: open-pages
-  verdict: fix
+  verdict: ok
 - seal: 984802f2f4af
   by: ai
   'on': '2026-12-29'
@@ -315,20 +317,20 @@ units:
     Outbreak Lineages", classifies SARS-CoV-2 lineages, "It is named after the pangolin") and connects to lineage-names.'
   part: trees-with-dates
   verdict: ok
-- seal: a557d9a9362c
+- seal: f70eababe4a9
   by: ai
   'on': '2026-12-29'
-  note: 'Precision & story qualifier fixes: (1) demographic-inference says "differences within a single genome are
-    enough to estimate how many ancestors lived at each time"—clarify "single diploid genome" (comparing its two
-    chromosome copies, as in PSMC) and "effective population size" rather than literal headcount; also note nucleotide-diversity
-    depends on mutation rate as well as population size and history. (2) Vaquita story verified live at UCLA Newsroom
-    (https://newsroom.ucla.edu/releases/endangered-vaquita-porpoise-is-not-doomed), but drops "immediately" from
-    "if gillnet fishing ends immediately" (P4, 50-year recovery forecast), which matters for the conservation claim;
-    and where: "Opening body" misses that "fewer strongly deleterious mutations" and "tens of thousands of years"
-    appear down in paragraphs 8 and 10. Sources clean (dutheil is a Springer book, 10.1007/978-1-0716-0199-0, no
-    PMC copy; tan PMC10871708; lewanski PMC10796009).'
+  note: 'All r2 repairs verified. `demographic-inference` accurately specifies differences within a single diploid
+    genome to estimate effective population size over time and warns that the result rests on modelling assumptions
+    (e.g., mutation rate, generation time, panmixia). Lesson-writing note: keep the `rare-variants-and-old-crowds`
+    goal phrased carefully so it does not conflate effective population size with census headcount. All other concepts,
+    prerequisites (including `genetics/coalescent`, expert, and `genetics/crossing-over`, foundations), and levels
+    are accurate and ordered. Vaquita story verified live at UCLA Newsroom (HTTP 200, published 5 May 2022): `where:
+    Opening body, paragraphs 8 and 10` matches — P1 gives 10 or fewer remaining, P4 gives 20 genomes and "if gillnet
+    fishing ends immediately, the vaquita has a very high chance of recovery", P8 reports fewer strongly deleterious
+    mutations, and P10 states tens of thousands of years with low genetic diversity. No advice or doses.'
   part: histories-in-genomes
-  verdict: fix
+  verdict: ok
 - seal: 06cd0a587b9a
   by: ai
   'on': '2026-12-29'
@@ -362,19 +364,20 @@ units:
     thousands of single cells, 37 cell types rooted in a single stem cell group).'
   part: cells-in-time-and-place
   verdict: ok
-- seal: 97402338a326
+- seal: f9324cc9ad0a
   by: ai
   'on': '2026-12-29'
-  note: 'Source rule breach: sapoval-deep-learning-biosciences (10.1038/s41467-022-29268-7, PMC8976012) uses doi.org
-    instead of the PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC8976012/ in sequence-embedding. Minor accuracy/linking
-    notes: sequence-embedding needs supervised-learning even though protein/genomic embeddings are usually trained
-    self-supervised; add related: links to ai-and-machine-learning/word-embeddings (sequence-embedding) and ai-and-machine-learning/transformer
-    / large-language-model (protein-language-model); model-benchmarking has no sources yet. Good hedging throughout
-    (zero-shot "may do harm", generative design "only a laboratory can show", genomic LMs "disputed"). Japanese
-    great tit story verified live at Uppsala University press release (Opening body: ABC = "scan for danger", D
-    = "come here", ABC-D -> approach and scan, D-ABC -> do not respond).'
+  note: 'All r2 repairs verified. All cross-links exist on disk and match levels: `sequence-embedding` needs `[profile-similarity,
+    ai-and-machine-learning/neural-networks]` (foundations) and relates to `supervised-learning`, `mathematics/vectors`,
+    and `ai-and-machine-learning/word-embeddings`; `protein-language-model` needs `[sequence-embedding, ai-and-machine-learning/attention-mechanism]`
+    (advanced) and relates to `self-supervised-learning`, `transformer`, and `large-language-model`; `generative-protein-design`
+    relates to `biochemistry/de-novo-design`; `genomic-language-model` relates to `ai-and-machine-learning/large-language-model`.
+    `sapoval` PMC mirror (`PMC8976012`) verified live. Lesson-writing note: `sequence-embedding` often reflects
+    homology/fold as well as function, and `model-benchmarking` remains `sources: []` as tracked. Animal story verified
+    live at Uppsala University press release (HTTP 200, Opening body): ABC ("scan for danger"), D ("come here"),
+    ABC-D (approach and scan), reversed D-ABC (do not respond). No advice or doses.'
   part: language-of-proteins
-  verdict: fix
+  verdict: ok
 - seal: a05da96d7372
   by: ai
   'on': '2026-12-29'
@@ -390,26 +393,18 @@ units:
 - seal: f57a331c3bfa
   by: ai
   'on': '2026-12-29'
-  note: 'Compared live publisher TOCs of two standard textbooks: Arthur Lesk, Introduction to Bioinformatics (5th
-    ed., Oxford University Press, 2019; beginner: Ch 1–10 incl. Ch 5 Structural bioinformatics and drug discovery,
-    Ch 7 AI/ML, Ch 8–9 Systems biology/metabolic pathways) and Jonathan Pevsner, Bioinformatics and Functional Genomics
-    (3rd ed., Wiley-Blackwell, 2015; later years: Parts I–III incl. Ch 10 Bioinformatic approaches to RNA, Ch 12–13
-    Proteomics/protein structure, Ch 14 Functional genomics, Ch 15–21 Genomes & human disease), plus Durbin, Eddy,
-    Krogh & Mitchison, Biological Sequence Analysis (CUP, 1998, Ch 10 RNA structure analysis). Whole-map gaps and
-    fixes: (1) Computational RNA secondary structure prediction & ncRNA bioinformatics (Pevsner Ch 10; Durbin Ch
-    10) is absent—biochemistry/rna-folding and genetics/noncoding-rna exist, yet this map neither teaches algorithmic
-    folding/covariation nor links to them. (2) Structure-based drug discovery / molecular docking / cheminformatics
-    (Lesk Ch 5; ChEMBL is listed in sources/subjects/bioinformatics.md) has no unit here and is not in biophysics
-    (which has only molecular-dynamics)—either add a unit/concepts or document ownership. (3) Biochemistry has zero
-    links from this map despite structure-file/surface-charge, peptide-spectrum, and metabolic-reconstruction relying
-    on amino acids, peptide chains, protein folding, and metabolic pathways. (4) Unlinked overlap with ai-and-machine-learning:
-    learning-from-examples repeats 5 exact concept IDs (data-leakage, shortcut-learning, precision-and-recall, random-forest,
-    convolutional-network), embedding-plots omits neighbour-embeddings, and language-of-proteins omits word-embeddings/transformer.
-    (5) Fixing two Springer Nature journal records (hasin PMC5418815, sapoval PMC8976012) to use PMC mirror URLs
-    resolves 5 units at once; note 6 Springer books (10.1007/978-...) have no PMC copy. Positive checks: all 4 promised
-    biophysics IDs exist in from-letters-to-shapes, all Part 2 cross-subject links resolve on disk, zero outside.json/OpenStax
-    ask-first/CK-12/watchlist journals, and zero CC BY-SA + NC mixing inside any concept or lesson. (Minor ordering
-    note: measuring-pictures places foundations concepts at unit 21, and fair-data is core at unit 32—acceptable
-    for standalone tracks.)'
+  note: 'All r2 ownership and cross-link repairs verified against `handoff/bioinformatics.md` and `curriculum/`.
+    Compared all 32 units against two live-opened standard textbooks: Arthur Lesk, *Introduction to Bioinformatics*
+    (5th ed., OUP, 2019 — beginner) and Jonathan Pevsner, *Bioinformatics and Functional Genomics* (3rd ed., Wiley-Blackwell,
+    2015 — advanced undergraduate / beginning graduate). Core coverage aligns across both books (intro/computing,
+    databases, pairwise/BLAST/MSA, phylogenetics, NGS/assembly/mapping/variants, RNA-seq and expression, proteomics,
+    protein structure, functional genomics, metagenomics, population and comparative genomics), plus modern units
+    (single-cell/spatial, bioimage analysis, ML, protein and genomic LMs, FAIR/privacy/sovereignty). Scope boundaries
+    noted in `handoff/bioinformatics.md` are properly bridged: RNA secondary structure prediction links via `busy-genes.yaml`
+    to `biochemistry/rna-folding` and `genetics/noncoding-rna`; docking/structure-based drug discovery is assigned
+    to pharmacology/biophysics/chemistry; all 17 `ai-and-machine-learning/` links (including `neighbour-embeddings`
+    in `one-cell-at-a-time.yaml`) and all 11 `biochemistry/` links (including `weighing-proteins`, `metabolic-models`,
+    `de-novo-design`, and `from-letters-to-shapes` structural links) exist on disk. Cross-subject prerequisites
+    across all 7 reviewed units exist with valid level ordering.'
   part: map
-  verdict: fix
+  verdict: ok
