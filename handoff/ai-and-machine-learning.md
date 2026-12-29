@@ -1,6 +1,6 @@
 # Handoff: AI and machine learning
 
-State on 27 December 2026. The map is complete, and the first unit has its lessons. The subject's sign is a small neural network.
+State on 28 December 2026. The map is complete, and the first two units have their lessons. The subject's sign is a small neural network.
 
 ## What is there
 
@@ -13,7 +13,14 @@ State on 27 December 2026. The map is complete, and the first unit has its lesso
 | Advanced | `borders-curves-and-doubt`, `paying-attention`, `growing-a-language-model`, `from-words-to-deeds`, `learning-without-teachers`, `machines-that-invent`, `learning-to-play-and-win`, `networks-for-shapes`, `opening-the-black-box`, `sturdy-and-discreet`, `fair-machines`, `safe-machines`, `behind-the-machines` |
 | Expert | `why-does-it-work`, `brains-and-machines`, `causes-and-discoveries` |
 
-**Lessons so far:** the first unit, `machines-that-seem-clever`, with four lessons and a checkpoint: `what-counts-as-clever`, `told-or-shown`, `can-you-tell`, `easy-for-whom` and `machines-that-seem-clever-checkpoint`. A mechanical tortoise runs through all of them, after the machines of W. Grey Walter. In the lessons it is a drawing.
+**Lessons so far:** two units, each with four lessons and a checkpoint. A mechanical tortoise runs through all of them, after the machines of W. Grey Walter. In the lessons it is a drawing.
+
+| Unit | Lessons | What runs through it |
+| --- | --- | --- |
+| `machines-that-seem-clever` | `what-counts-as-clever`, `told-or-shown`, `can-you-tell`, `easy-for-whom`, `machines-that-seem-clever-checkpoint` | The tortoise finds out what machines find easy and hard |
+| `learning-from-examples` | `name-that-penguin`, `ask-the-neighbours`, `draw-the-border`, `twenty-questions`, `learning-from-examples-checkpoint` | The tortoise learns to tell three species of penguin apart, from a list with 344 birds |
+
+The third unit can build on what the second one has shown: a tree with too many questions names new birds a little worse, a rare species loses every vote when many neighbours are asked, a smoke alarm trades false alarms for misses, and a duck still gets the name of a penguin.
 
 `curriculum/ai-and-machine-learning/review.yaml` keeps what the independent readers wrote. Their small remarks often name what a lesson should add.
 One to settle before its lesson is written: in `memorised-data`, only the noise has a price. Removing copies usually costs nothing.
@@ -52,16 +59,19 @@ The readers or the textbooks name them, and the map doesn't teach them yet:
 
 - The field moves fast. Teach what textbooks and reviews agree on. Newer claims can only appear as open questions, in a step with `unsettled: true`.
 - Leave out rankings of products and companies. They are out of date within months.
-- The readers of the first unit marked these things most often. Write them right from the start:
+- The readers of the first two units marked these things most often. Write them right from the start:
   - a summary or a claim that says a little more than its source, or a place that is off by one paragraph
   - "you" or "everybody" for seeing, hearing or walking. Many learners can't do one of these, so write "many people" or "for a waiter".
   - a reply to a wrong answer that names the right one, or that says where another word belongs
   - a wrong answer that is tempting for a good reason, while its reply doesn't meet that reason
+  - a general reply (`otherwise`) that leads somebody straight back to the same wrong number
+  - two tiles of a word puzzle that could change places, and a card to sort that fits a second group as well
+  - a word such as "many", "usually" or "tries to" that the source has, and the recap or the card has lost
 - In a drawing with numbers on its parts, keep each named group outside of groups that are moved or scaled. Otherwise the test page puts the numbers beside the picture.
 - Attacks on models appear only so that a learner sees why defences work. No lesson says how to carry one out.
 
 ## Next steps, in order
 
 1. Read [the subject guide](../docs/subject-guide.md), [the format](../docs/format.md) and [CONTRIBUTING.md](../CONTRIBUTING.md). They win over everything here.
-2. Write the second unit, `learning-from-examples`, after the pattern of `machines-that-seem-clever`.
-3. It, `finding-a-way-by-search` and `a-network-learns` lend themselves best to pieces that a learner can play with: dots to sort, a maze to search, a small network to train.
+2. Write the third unit, `right-or-wrong`, after the pattern of the first two.
+3. `finding-a-way-by-search` and `a-network-learns` lend themselves best to pieces that a learner can play with: a maze to search, a small network to train.
