@@ -55,6 +55,18 @@ units:
     Sources clean.'
   part: who-eats-whom
   verdict: ok
+- seal: 716b0a13ba17
+  by: ai
+  'on': '2026-12-29'
+  note: 'Accurate concepts, valid cross-subject links (`microbiology-and-immunology/microbe`, `microbiology-and-immunology/virus`,
+    `ecology/nitrogen-cycle`), and compliant CC BY / CC BY-SA 3.0 sources (no NC mixing). Giant larvacean story
+    matches Wikipedia `Larvacean` (HTTP 200) in ''House'' and ''Ecological impact'', with two minor precision tweaks
+    worth making: the page says houses "can reach over one meter in giant larvaceans" (without saying "wide") and
+    "some species able to concentrate food up to 1000 times" (not exclusively giant larvaceans). Also fix US spelling
+    "Specialized" -> "Specialised" in `nitrogen-fixation-at-sea`, and note `marine-microbes` lists `needs: [phytoplankton]`
+    even though bacteria and archaea are broader than phytoplankton-dependent heterotrophs.'
+  part: a-drop-of-sea-water
+  verdict: ok
 - seal: a668bfa345ae
   by: ai
   'on': '2026-12-29'
@@ -111,19 +123,14 @@ units:
 - seal: cd26176db092
   by: ai
   'on': '2026-12-29'
-  note: 'Source compliance fix required: seagrass-meadows and nursery-grounds cite lima-seagrass-ecosystem-services
-    (doi 10.1007/s10750-023-05244-0, Hydrobiologia, Springer Nature). Its link points directly to doi.org -> link.springer.com,
-    which returns an unreadable JS bot-challenge page (/_fs-ch-...), and Europe PMC returns 0 hits (no PMC mirror
-    exists). Replace this Springer journal record with a readable listed open review or open textbook (per the Springer
-    Nature PMC-mirror rule). Scientific content, incoming ref ecology/fresh-water.yaml -> marine-biology/marshes-and-mangroves,
-    and blue-carbon hedge are all solid; macreadie-future-blue-carbon-science properly uses PMC6728345 (HTTP 200),
-    and its Nov 2019 correction (10.1038/s41467-019-13126-0, PMC6841697, HTTP 200) only fixes author affiliation
-    24. Minor notes: in fine organic-rich mud, oxygen often penetrates only millimetres unless bioturbated; marshes
-    include rushes/sedges/succulents as well as grasses. Atlantic marsh fiddler crab story and where (Section ''Distribution'')
-    verified live (HTTP 200) on https://en.wikipedia.org/wiki/Minuca_pugnax (note Wikipedia specifies "bare areas
-    of the marshes caused by human disruption" and "possibly due to climate change").'
+  note: 'Springer record `lima-seagrass-ecosystem-services` removed and replaced on `seagrass-meadows` and `nursery-grounds`
+    with `cullen-unsworth-secret-gardens-under` (`10.3389/frym.2018.00002`, present in `sources/papers/marine-biology.csv:104`).
+    Verified live: Crossref API (HTTP 200) confirms Frontiers for Young Minds vol. 6 (Feb 2018), CC-BY-4.0, no `update-to`/`updated-by`;
+    article page (`kids.frontiersin.org`, HTTP 200) confirms CC BY and covers flowering plants (angiosperms), anchoring
+    roots, food for turtles/dugongs/manatees, shelter from predators, and young cod nursery grounds. `macreadie-future-blue-carbon-science`
+    stays on `PMC6728345` (HTTP 200). Licences compatible (`CC-BY-4.0`, `CC-BY-SA-3.0`, PD; no NC mixing).'
   part: mud-marsh-and-mangrove
-  verdict: fix
+  verdict: ok
 - seal: ee1535cd8dd8
   by: ai
   'on': '2026-12-29'
@@ -165,22 +172,16 @@ units:
     Sources clean (haddock, martini, freer, calleja, clements, durkin, webb, zakem; CC-BY-4.0).'
   part: nowhere-to-hide
   verdict: ok
-- seal: 8d63ba90abdf
+- seal: f72da103e3f3
   by: ai
   'on': '2026-12-29'
-  note: 'Scientific fix: hydrothermal-vents states seawater "erupts mineral-rich at up to about 350 °C", which understates
-    the maximum vent temperature. WHOI (https://www.whoi.edu/ocean-learning-hub/ocean-topics/how-the-ocean-works/seafloor-below/hydrothermal-vents/)
-    notes black smokers typically measure around 350 °C but fluids reach 400 °C (NOAA agrees: "over 700 °F" / "up
-    to 400 °C"; supercritical vents reach 401-407 °C with brief pulses to 464 °C). Revise to "often around 350 °C
-    (and over 400 °C at the hottest vents)" or "up to about 400 °C". Also note before lesson writing: life-under-pressure
-    has sources: [] (map/no-source warning—attach a catalogue source); chemosynthesis mentions only "bacteria" (archaea
-    also perform chemosynthesis); deep-sea-mining pairs tier-1 snelgrove with tier-2 miller (Frontiers in Marine
-    Science). Incoming refs to marine-biology/chemosynthesis preserved (biology/origin-of-life.yaml, microbiology-and-immunology/microbes-that-run-the-planet.yaml).
-    Yeti crab story and where (Lead; ''Taxonomy''; ''Biology — Feeding'') verified live (HTTP 200) on https://en.wikipedia.org/wiki/Kiwa_(crustacean);
-    note ''Taxonomy'' hedges claw-waving as "suspected to increase the flow" whereas ''Biology — Feeding'' states
-    it firmly.'
+  note: '`hydrothermal-vents` revised to "near 350 °C, and over 400 °C at hottest vents", accurately reflecting
+    black smoker typical and peak vent fluid temperatures. `chemosynthesis` now includes both bacteria and archaea.
+    `related: [earth-science/hydrothermal-vents]` resolves. Minor notes for lesson writing: align lesson 2 (`gardens-in-the-dark`)
+    goal wording ("How bacteria power") to "bacteria and archaea" or "microbes", and attach a catalogue source to
+    `life-under-pressure` (`sources: []`).'
   part: the-deep-sea-floor
-  verdict: fix
+  verdict: ok
 - seal: 911d476219c9
   by: ai
   'on': '2026-12-29'
@@ -196,38 +197,33 @@ units:
     belcher, stige).'
   part: frozen-seas
   verdict: ok
-- seal: a2e6e7d5c3ee
+- seal: f99d761be379
   by: ai
   'on': '2026-12-29'
-  note: 'Three items to fix: (1) Source mirror compliance: all six concepts rely on erbe-exploring-animal-behavior-through-sound
-    (Springer Nature OA book, doi 10.1007/978-3-030-97540-1), whose link and licence_page redirect to link.springer.com
-    and hit an unreadable JS bot-challenge page (/_fs-ch-...). It is a book (not on PMC); check/point to an open
-    repository mirror (OAPEN 20.500.12657/60833 and DOAB 20.500.12854/96211 exist in search, though both returned
-    HTTP 403 to automated fetch here) or add a readable non-Springer backup source. (2) Pistol shrimp story drops
-    the distance qualifier on "shock waves up to 80 kilopascals": https://en.wikipedia.org/wiki/Alpheidae (''Snapping
-    mechanics'', HTTP 200) specifies "up to 80 kilopascals (12 psi) at a distance of 4 cm (1.6 in) from the claw"
-    (essential in an acoustics unit!) and states the light flash is "not visible to the naked eye". (3) Precision:
-    sound-under-water says "about five times faster in water than in air"; seawater (~1,480-1,500 m/s) vs air (~343
-    m/s at 20 °C) is 4.3-4.4x (NOAA writes "over four times faster")—revise to "over four times faster" or "about
-    4.5 times faster". Also note: sonar-equation omits directivity index/detection threshold (passive form), and
-    noise-in-the-sea pairs erbe book with tier-2 erbe-ship-noise-marine-mammals.'
+  note: 'All three r1 items addressed and verified live: (1) readable public-domain NOAA backups added to every
+    concept alongside `erbe-exploring-animal-behavior-through-sound` (left untouched since shared with `zoology`):
+    `noaa-sound-in-the-ocean` (`oceanservice.noaa.gov/facts/sound.html`, HTTP 200, updated 09/23/26) and `noaa-understanding-ocean-sound`
+    (`fisheries.noaa.gov/insight/understanding-sound-ocean`, HTTP 200), both `LicenseRef-public-domain` with `use:
+    adapt` (disclaimer HTTP 200); (2) `pistol-shrimp` story now includes "at 4 cm" on 80 kilopascals and "invisible
+    to the naked eye", verified against Wikipedia `Alpheidae` (HTTP 200, ''Snapping mechanics'': "up to 80 kilopascals
+    (12 psi) at a distance of 4 cm" and "not visible to the naked eye"; minor note: 25 m/s is the bubble''s ejection
+    speed); (3) `sound-under-water` revised to "over four times faster" (matches NOAA NOS PEIS fact sheet). Minor
+    lesson-author notes: `erbe` remains the main backing for click-delay echolocation mechanics and the decibel
+    sonar equation (`burnham` backs humpback song shift), while NOAA Fisheries simplifies sound speed to "because
+    water is denser than air" (note lower compressibility/bulk modulus in the lesson); optionally point NOAA `licence_page`
+    fields to their NOS/Fisheries disclaimers instead of `weather.gov/disclaimer`.'
   part: a-sea-of-sound
-  verdict: fix
-- seal: 49abff852c4c
+  verdict: ok
+- seal: bbdc6a00a093
   by: ai
   'on': '2026-12-29'
-  note: '`warm-bodied-fish` inverts the current literature hedge: it states regional endothermy widens thermal range
-    while calling faster swimming uncertain. Harding et al. (2021, Functional Ecology 35:1951-1959) analysed 89
-    biologging studies and found the opposite: regionally endothermic fishes cruised ~1.6x faster than ectotherms
-    (accounting for mass and temperature) but did not occupy broader thermal ranges (though later 2025 mako thermoregulation
-    work, PMC12586780, keeps both hypotheses active). Hedge thermal-range expansion and avoid calling faster cruising
-    merely uncertain. Also add catalogue sources for `warm-bodied-fish` and `cost-of-swimming` (both `sources: []`).
-    Otherwise solid: `cost-of-swimming` is accurate (Schmidt-Nielsen cost of transport), `magnetic-navigation` correctly
-    uses the PMC mirror (`lohmann-magnetic-maps` -> https://pmc.ncbi.nlm.nih.gov/articles/PMC8918461/), and the
-    European eel story matches the GOV.UK press release (HTTP 200) verbatim (26 large females tagged off the Azores
-    in Dec 2018/2019; 6 reached the Sargasso Sea; final 2,500 km leg).'
+  note: '`warm-bodied-fish` hedge fixed: "~1.6× faster cruising, while broader thermal ranges stay debated" matches
+    Harding et al. (2021, *Functional Ecology* 35:1951-1959; endothermic fishes cruised ~1.6× faster accounting
+    for mass and temperature, rather than occupying broader thermal niches). Minor notes: `warm-bodied-fish` and
+    `cost-of-swimming` remain `sources: []` (add catalogue sources before lesson writing); `govuk-european-eel-sargasso`
+    carries `LicenseRef-own-terms` (OGL v3.0, `use: adapt`; attribute as public sector information).'
   part: long-journeys
-  verdict: fix
+  verdict: ok
 - seal: 8f549f3d52bf
   by: ai
   'on': '2026-12-29'
@@ -240,32 +236,16 @@ units:
     the dominant female disappears.'
   part: growing-up-at-sea
   verdict: ok
-- seal: 716b0a13ba17
+- seal: 9bc808edd93c
   by: ai
   'on': '2026-12-29'
-  note: 'Accurate concepts, valid cross-subject links (`microbiology-and-immunology/microbe`, `microbiology-and-immunology/virus`,
-    `ecology/nitrogen-cycle`), and compliant CC BY / CC BY-SA 3.0 sources (no NC mixing). Giant larvacean story
-    matches Wikipedia `Larvacean` (HTTP 200) in ''House'' and ''Ecological impact'', with two minor precision tweaks
-    worth making: the page says houses "can reach over one meter in giant larvaceans" (without saying "wide") and
-    "some species able to concentrate food up to 1000 times" (not exclusively giant larvaceans). Also fix US spelling
-    "Specialized" -> "Specialised" in `nitrogen-fixation-at-sea`, and note `marine-microbes` lists `needs: [phytoplankton]`
-    even though bacteria and archaea are broader than phytoplankton-dependent heterotrophs.'
-  part: a-drop-of-sea-water
-  verdict: ok
-- seal: 3b729f1375d5
-  by: ai
-  'on': '2026-12-29'
-  note: '`sinking-cells` states "Tiny cells sink slowly because drag beats weight", which is physically imprecise:
-    at steady terminal sinking speed, drag plus buoyancy balance net weight (drag cannot exceed weight while moving
-    steadily downward). Tiny cells sink slowly because Stokes drag scales with radius while net weight scales with
-    radius cubed, yielding a high drag-to-weight ratio and very low terminal velocity. Reword accordingly. Also
-    consider putting `physics/reynolds-number` (and `biophysics/diffusion` for `feeding-by-diffusion`) in `needs:`
-    rather than only `related:`, and add catalogue sources to `sinking-cells`, `feeding-by-diffusion` and `chance-encounters`
-    (all `sources: []`). Copepod story matches Wikipedia `Copepod` (HTTP 200) in ''Behavior'' and ''Ecology'' verbatim
-    (dominant zooplankton, some scientists propose largest animal biomass on Earth, myelinated nerves in fast mm-scale
-    escape jumps, low Reynolds number / high relative viscosity).'
+  note: '`sinking-cells` physically corrected: at steady terminal sinking, drag and buoyancy balance weight; Stokes
+    drag scales with radius (at fixed speed, low Re, spherical approximation) while net weight scales with radius
+    cubed, giving very low terminal velocity (∝ r²). Minor notes: `sinking-cells`, `feeding-by-diffusion`, and `chance-encounters`
+    remain `sources: []`; note the low-Re sphere assumption in the lesson and consider whether `physics/reynolds-number`
+    or `biophysics/diffusion` should sit in `needs:`.'
   part: water-like-honey
-  verdict: fix
+  verdict: ok
 - seal: 8844c97c480a
   by: ai
   'on': '2026-12-29'
@@ -278,18 +258,16 @@ units:
     and `whale-pump` (`sources: []`).'
   part: the-carbon-pump
   verdict: ok
-- seal: ef067b8b1664
+- seal: 98fcd90f0304
   by: ai
   'on': '2026-12-29'
-  note: '`animal.where` ("Lead and section ''Impact on Newfoundland'', paragraphs 1 and 2") omits where "The fishery
-    reopened in 2024" actually appears on Wikipedia `Collapse of the Atlantic northwest cod fishery` (HTTP 200):
-    section ''Later developments (2000–2024)''. Update `where:` to include that section. The remaining animal claims
-    match verbatim (northern cod fell to 1% of historic levels; 1992 moratorium; para 2 of ''Impact on Newfoundland''
-    gives over 35,000 workers across over 400 communities, while para 1 gives ~37,000). Concepts, levels, `needs:`/`related:`
-    links and licences are all sound (`return-of-the-whales` is properly hedged with "several", though `sources:
-    []`).'
+  note: '`animal.where` updated to `"Lead; ''Impact on Newfoundland'' (paras 1–2); ''Later developments (2000–2024)''"`.
+    Verified live on Wikipedia `Collapse of the Atlantic northwest cod fishery` (HTTP 200): Lead covers 1% and 1992
+    moratorium; ''Impact on Newfoundland'' para 2 gives over 35,000 workers across over 400 coastal communities;
+    ''Later developments (2000–2024)'' confirms the 2024 reopening (18,000-ton TAC). Minor note: `return-of-the-whales`
+    remains `sources: []`.'
   part: how-many-fish
-  verdict: fix
+  verdict: ok
 - seal: 99d8e348f095
   by: ai
   'on': '2026-12-29'
@@ -312,60 +290,48 @@ units:
     note other invasion drivers beyond absent predators in `invaders`.'
   part: what-we-leave-behind
   verdict: ok
-- seal: b45a11eee8bc
+- seal: c9b2b654b151
   by: ai
   'on': '2026-12-29'
-  note: '`parasites-at-sea` overstates scope: "In estuaries and reefs, parasite biomass can rival major predators."
-    Kuris et al. (2008, Nature 454:515-518) documented parasite biomass exceeding top predators in three Pacific-coast
-    estuaries (and later work found high biomass in ponds, lakes and intertidal barnacle hosts), not generally across
-    coral reefs. Narrow to estuaries (or cite reef-specific biomass evidence). `finding-the-culprit` is properly
-    hedged ("including a 2025 bacterial proposal still under study": Prentice et al. Aug 2025 Nature Ecology & Evolution
-    9:1739-1751 proposed Vibrio pectenicida FHCF-3, with ongoing 2026 scrutiny); note the cited review `hewson-sea-star-wasting-lessons`
-    (Jan 2025 Annual Review of Marine Science) predates that August 2025 paper. Cleaner wrasse story matches Wikipedia
-    (HTTP 200) ''Cleaning'' paras 1-2 verbatim (dance-like swim, ectoparasites/dead tissue from skin, gills and
-    mouth, lower antibody responses in Egypt). Sources are all CC BY / CC BY-SA 4.0 (no NC mixing).'
+  note: '`parasites-at-sea` accurately narrowed from "estuaries and reefs" to "estuaries studied on the Pacific
+    coast" (matching Kuris et al. 2008, *Nature* 454:515-518, where parasite biomass exceeded top predators in three
+    Pacific-coast estuaries; "can rival" is safely conservative). Minor note: `hewson-sea-star-wasting-lessons`
+    (Jan 2025) predates the Aug 2025 bacterial proposal mentioned in `finding-the-culprit`, so keep claims hedged
+    and check current status when drafting the lesson.'
   part: when-the-sea-falls-ill
-  verdict: fix
-- seal: 39534fbc7dd1
+  verdict: ok
+- seal: 816c0689d857
   by: ai
   'on': '2026-12-29'
-  note: '`first-sea-animals` states "Over 500 million years ago, oxygen levels and new skeletons reshaped Cambrian
-    seas into the first complex animal communities." Two issues: (1) complex macroscopic marine communities (the
-    Ediacaran biota, ~575-541 Ma) appeared before Cambrian biomineralised skeletons (~538 Ma); (2) the causal role
-    of rising oxygen in driving the Cambrian explosion remains actively debated rather than settled fact. Hedge
-    oxygen''s role and acknowledge Ediacaran precursors. Also add catalogue sources for `how-a-body-plan-changes`,
-    `new-species-in-an-open-sea` and `hotspots-of-sea-life` (`sources: []`). Coelacanth story matches Wikipedia
-    `Coelacanth` (HTTP 200) Lead and ''Discovery'' verbatim (thought extinct ~66 Ma, living specimen caught off
-    South Africa in Dec 1938, closer to lungfish and tetrapods than to ray-finned fishes).'
+  note: '`first-sea-animals` now acknowledges complex Ediacaran life preceding Cambrian shelled seas over 500 Ma
+    and hedges rising oxygen''s causal role as debated. Minor notes: unit `summary:` and lesson 1 goal still refer
+    only to Cambrian oceans/seas (mention Ediacaran precursors when writing the lesson); `how-a-body-plan-changes`,
+    `new-species-in-an-open-sea`, and `hotspots-of-sea-life` remain `sources: []`.'
   part: sea-through-time
-  verdict: fix
-- seal: d5efe0909395
+  verdict: ok
+- seal: 3dfaa9718226
   by: ai
   'on': '2026-12-29'
-  note: 'Stale lesson ID: `forty-million-genes` ("Cataloguing ocean genes") reflects an older catalog size, whereas
-    `ocean-genomes` correctly describes "hundreds of millions of microbial gene groups" (KMAP Global Ocean Gene
-    Catalog 1.0 reports 308.6M / >317M clusters, Laiolo et al. 2024). Rename the lesson ID to avoid misleading lesson
-    authors. Minor polish on the killer whale story: NOAA''s June 2, 2025 addendum (HTTP 200) says the SMM Taxonomy
-    Committee "provisionally designated" two subspecies (O. o. rectipinnus and O. o. ater) after narrowly falling
-    short of the 2/3 majority for species status; adding "provisionally" tightens it, and the >300,000-year divergence
-    and 2024 proposal match verbatim. Also add a source for `cryptic-species` (`sources: []`) and pair `laiolo-global-ocean-genome`
-    (`foundations`, Frontiers for Young Minds) with an expert-level primary review when building the lesson.'
+  note: 'Stale lesson ID `forty-million-genes` renamed to `ocean-genes` with zero remaining references under `curriculum/`
+    (outside recorded r1 `review.yaml` history). Killer whale story adds "provisionally", verified verbatim on NOAA
+    Fisheries June 2, 2025 addendum (HTTP 200: "provisionally designated" *O. o. rectipinnus* and *O. o. ater*).
+    `ocean-genomes` verified live against `laiolo-global-ocean-genome` (`10.3389/frym.2023.1052361`, HTTP 200: 317.5M
+    gene clusters, ~half categorized). Minor notes: unit `summary:` says "millions" ("hundreds of millions" is sharper);
+    `cryptic-species` remains `sources: []`; pair `laiolo` (`foundations`) with an expert-level primary review during
+    lesson writing; `culture-at-sea` relies solely on Springer OA book `erbe-exploring-animal-behavior-through-sound`.'
   part: one-kind-or-two
-  verdict: fix
+  verdict: ok
 - seal: 78df3dae7f0f
   by: ai
   'on': '2026-12-29'
-  note: 'Source-rule violation: `environmental-dna` cites `cevik-environmental-dna-biodiversity` (10.1007/s10531-025-03112-y,
-    Biodiversity and Conservation, Springer Nature) with direct `doi.org` link and no PMC mirror; both Europe PMC
-    (hitCount: 0) and PubMed/PMC (count: 0) confirm no PMC copy exists, unlike `lohmann-magnetic-maps` (PMC8918461).
-    Drop it (keeping Elsevier CC BY 4.0 `ruppert-past-present-future-perspectives`) or replace with an open non-Springer
-    / PMC-mirrored review. (Also confirm policy for Springer books such as `cardille-cloud-based-remote-sensing-google`,
-    10.1007/978-3-031-26588-4.) Add `related: [ecology/environmental-dna]` since both subjects use bare ID `environmental-dna`.
-    Southern elephant seal story matches Australian Antarctic Division (HTTP 200; `cite-only` is fine for an animal
-    story told in own words) verbatim: IMOS CTD tags on heads, dives to 1,800 m off Cape Darnley, East Antarctica,
-    winter data confirming a fourth source of Antarctic Bottom Water.'
+  note: 'Springer record `cevik-environmental-dna-biodiversity` dropped from `environmental-dna` (zero remaining
+    references in `curriculum/marine-biology/` outside recorded r1 `review.yaml`; note `ecology/counting-nature.yaml`
+    still lists it). `ruppert-past-present-future-perspectives` (`10.1016/j.gecco.2019.e00547`) verified live via
+    Crossref API (HTTP 200, Elsevier, CC-BY-4.0 `vor`, no `update-to`/`updated-by`). `related: [genetics/pcr, genetics/dna-sequencing,
+    ecology/environmental-dna]` resolves cleanly. Minor note: `cardille-cloud-based-remote-sensing-google` (`10.1007/978-3-031-26588-4`,
+    Springer OA book) is paired with non-Springer `purkis-remote-sensing-ocean-biosphere`.'
   part: clues-from-the-sea
-  verdict: fix
+  verdict: ok
 - seal: 585de7c9fea1
   by: ai
   'on': '2026-12-29'
@@ -391,26 +357,22 @@ units:
     and `size-spectrum` (`sources: []`).'
   part: open-questions
   verdict: ok
-- seal: b5cd7d545037
+- seal: 560c97342b95
   by: ai
   'on': '2026-12-29'
-  note: 'Compared all 29 units against Castro & Huber, *Marine Biology* (12th ed., McGraw-Hill, 18 chapters) and
-    Levinton, *Marine Biology: Function, Biodiversity, Ecology* (5th ed., Oxford University Press, 8 parts). Coverage
-    is impressively broad across physics/chemistry, plankton, food webs, invertebrates, fishes, marine mammals/birds,
-    coastal/reef/kelp/midwater/deep/polar habitats, bioacoustics, migration, larvae, fluid mechanics, carbon pump,
-    fisheries, climate, pollution, disease, deep time, genomics, observing tools, modelling and open questions.
-    Ownership checks pass: `ecology` keeps `keystone-species` and `trophic-cascade` (only linked via `related:`);
-    all 13 incoming cross-subject links and all outgoing cross-subject links resolve; zero forward `needs:` or level
-    inversions; zero duplicate DOIs, outside-list papers, OpenStax `ask-first`, CK-12, watchlist journals, or SA+NC
-    mixing in part 2 (`sources/build.py check`: 2660 records ok). Two map-level fixes warranted: (1) Progression
-    — `a-drop-of-sea-water` (marine microbes, microbial loop, viruses, mixotrophs, N fixation) sits at unit #18
-    after coral reefs, kelp, deep sea, polar seas, sound, migration and larvae, whereas Castro & Huber (Ch. 5) and
-    Levinton introduce microbes immediately alongside plankton/pelagic production; move it (and consider moving
-    `growing-up-at-sea` from #17) earlier before habitat units. (2) Cross-subject de-duplication & completeness
-    — 7 concepts reuse bare IDs from sibling subjects (`upwelling`, `el-nino`, `overturning-circulation`, `hydrothermal-vents`,
-    `marine-heatwaves` in `earth-science/`; `environmental-dna`, `paradox-of-the-plankton` in `ecology/`) without
-    linking to them via `related:`. Also note 18 `map/no-source` warnings remain across the map (16 in part 2) and
-    marine reptiles (sea snakes, marine iguanas, sea turtles; cf. Castro & Huber Ch. 9) get only a brief mention
-    in `return-to-the-sea`.'
+  note: 'Both r1 map fixes verified: (1) `a-drop-of-sea-water` moved to unit #5 (after `the-drifters` and `who-eats-whom`,
+    before `life-without-bones` and all habitat units), matching the sequence of Castro & Huber, *Marine Biology*
+    (12th ed., McGraw-Hill; microbial world before invertebrates, fishes, and ecosystems) and Levinton, *Marine
+    Biology: Function, Biodiversity, Ecology* (5th ed., Oxford University Press; plankton/bacteria/archaea/microbial
+    loop before benthic and coastal habitats); (2) all 7 sibling-ID concepts now carry explicit `related:` links
+    (`upwelling`, `el-nino`, `overturning-circulation`, `hydrothermal-vents`, `marine-heatwaves` -> `earth-science/`;
+    `environmental-dna`, `paradox-of-the-plankton` -> `ecology/`). All 13 incoming cross-subject refs and all outgoing
+    `needs:`/`related:` resolve with zero forward `needs:` and zero level inversions. Catalogue audit across all
+    29 units (145 unique sources): zero outside-list papers, zero duplicate DOIs, zero OpenStax `ask-first`, zero
+    CK-12, zero watchlist journals, and zero CC BY-SA + NC mixing (`sources/build.py check` exit 0: 2663 records).
+    Minor notes: 18 `map/no-source` concepts remain across the map (11 in r2 units); marine reptiles (sea snakes,
+    marine iguanas) receive only brief mention (cf. Castro & Huber Ch. 9); `growing-up-at-sea` (#18) could optionally
+    move earlier; three Springer OA books (`erbe`, `cardille`, `ohiggins`) remain behind a JS challenge to automated
+    HTTP clients.'
   part: map
-  verdict: fix
+  verdict: ok
