@@ -1,0 +1,124 @@
+format: unit/1
+id: how-many-fish
+title: How many fish?
+question: How many fish can we take and still have fish tomorrow?
+summary: >-
+  From collapsed cod stocks to marine reserves and aquaculture: how fisheries science estimates
+  harvests and tries to rebuild populations.
+
+animal:
+  model: atlantic-cod
+  name: Atlantic cod
+  story: >-
+    Northern cod off Newfoundland fell to about one per cent of historic levels. In 1992 Canada halted
+    the fishery, affecting over 35,000 workers across more than 400 coastal communities. The fishery
+    reopened in 2024.
+  source: wikipedia-atlantic-cod-collapse
+  where: Lead and section 'Impact on Newfoundland', paragraphs 1 and 2
+  link: https://en.wikipedia.org/wiki/Collapse_of_the_Atlantic_northwest_cod_fishery
+
+concepts:
+  - id: overfishing
+    title: Overfishing
+    summary: >-
+      Taking fish faster than young ones replace them shrinks populations, alters fish sizes and can
+      collapse entire fisheries.
+    level: core
+    needs: []
+    sources: [orth-fish-fishing-conservation, dormann-marine-ecology-notes, pauli-fishing-can-turn-big]
+  - id: trawling-and-bycatch
+    title: Trawling and bycatch
+    summary: >-
+      Heavy nets scrape sea-floor habitats and scoop up unintended species such as sharks, turtles,
+      seabirds and unwanted fish.
+    level: core
+    needs: []
+    sources: [orth-fish-fishing-conservation]
+  - id: fish-population-growth
+    title: Fish population growth
+    summary: >-
+      Small populations grow slowly for lack of parents; crowded ones slow as food runs short, peaking in
+      the middle.
+    level: advanced
+    needs: []
+    related: [ecology/carrying-capacity, ecology/density-dependence, mathematics/logistic-equation]
+    sources: [orth-fish-fishing-conservation]
+  - id: sustainable-yield
+    title: Sustainable yield
+    summary: >-
+      Models look for the largest yearly catch a stock can replace without shrinking, though real seas
+      rarely sit still.
+    level: advanced
+    needs: [fish-population-growth, mathematics/quadratic-functions]
+    sources: [orth-fish-fishing-conservation, pennino-math-protect-fish]
+  - id: stock-and-recruitment
+    title: Stock and recruitment
+    summary: >-
+      How many young fish join a population depends on both adult numbers and unpredictable ocean
+      survival.
+    level: advanced
+    needs: [fish-population-growth, marine-larvae]
+    sources: [orth-fish-fishing-conservation]
+  - id: marine-reserves
+    title: Marine reserves
+    summary: >-
+      Protected patches of sea stop fishing so populations and habitats can recover, sometimes spilling
+      fish into nearby waters.
+    level: core
+    needs: [overfishing]
+    sources: [nocito-marine-protected-areas, ohiggins-ecosystem-based-management]
+  - id: fish-farming
+    title: Fish farming
+    summary: >-
+      Aquaculture raises fish, shellfish and seaweed in coastal pens or ponds, easing some wild catch
+      pressure while bringing its own trade-offs.
+    level: core
+    needs: []
+    sources: [dorbcastel-fish-algae-oysters-winning, dormann-marine-ecology-notes]
+  - id: return-of-the-whales
+    title: The return of the whales
+    summary: >-
+      Since commercial whaling largely halted, several depleted whale populations have rebounded strongly,
+      showing recovery is possible.
+    level: core
+    needs: [overfishing]
+    sources: []
+
+lessons:
+  - id: when-the-cod-disappeared
+    title: When the cod disappeared
+    short: When the cod disappeared
+    goal: >-
+      How overfishing and destructive gear can empty even vast fishing grounds.
+    teaches: [overfishing, trawling-and-bycatch]
+  - id: the-most-you-can-take
+    title: The most you can take
+    short: The most you can take
+    goal: >-
+      Use growth curves to estimate sustainable yield and see where models stumble.
+    teaches: [fish-population-growth, sustainable-yield]
+  - id: parents-and-children
+    title: Parents and children
+    short: Parents and children
+    goal: >-
+      Why spawning stock alone cannot always predict how many young fish survive.
+    teaches: [stock-and-recruitment]
+  - id: leave-some-sea-alone
+    title: Leave some sea alone
+    short: Leave some sea alone
+    goal: >-
+      What happens when fishing stops inside reserves or after hunting bans.
+    teaches: [marine-reserves, return-of-the-whales]
+  - id: farms-in-the-sea
+    title: Farms in the sea
+    short: Farms in the sea
+    goal: >-
+      How multi-species farming pairs fish, algae and shellfish to cut waste.
+    teaches: [fish-farming]
+
+checkpoint:
+  id: how-many-fish-checkpoint
+  title: Manage a fishery
+  short: Checkpoint
+  goal: >-
+    Set safe catch limits and protected zones for a changing stock.

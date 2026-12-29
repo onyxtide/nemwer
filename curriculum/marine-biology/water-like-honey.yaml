@@ -1,0 +1,96 @@
+format: unit/1
+id: water-like-honey
+title: Water like honey
+question: Why does water feel like honey to a copepod?
+summary: >-
+  At tiny scales water resists motion like syrup, changing how small creatures swim, filter, sink and
+  bump into food or mates.
+
+animal:
+  model: copepod
+  name: Copepod
+  story: >-
+    Copepods dominate zooplankton, and some researchers propose they hold the largest animal biomass on
+    Earth. Though water feels sticky at their size, rapid millimetre-scale escape jumps rely partly on
+    myelinated nerves.
+  source: wikipedia-copepod
+  where: Sections 'Behavior' and 'Ecology'
+  link: https://en.wikipedia.org/wiki/Copepod
+
+concepts:
+  - id: reynolds-number-at-sea
+    title: Reynolds number at sea
+    summary: >-
+      One ratio compares momentum with viscosity. For a whale momentum wins; for a copepod or cell, water
+      feels sticky like honey.
+    level: advanced
+    needs: []
+    related: [physics/reynolds-number, physics/viscosity]
+    sources: [mayor-marine-copepods-wildebeest-ocean]
+  - id: feeding-currents
+    title: Feeding currents
+    summary: >-
+      Small swimmers sweep viscous water towards themselves to detect and seize passing cells before they
+      drift away.
+    level: advanced
+    needs: [reynolds-number-at-sea, zooplankton]
+    sources: [mayor-marine-copepods-wildebeest-ocean]
+  - id: sinking-cells
+    title: Sinking cells
+    summary: >-
+      Tiny cells sink slowly because drag beats weight. Size, shape and spines shape how long they stay in
+      sunlit water.
+    level: advanced
+    needs: [reynolds-number-at-sea, phytoplankton, mathematics/powers]
+    sources: []
+  - id: feeding-by-diffusion
+    title: Feeding by diffusion
+    summary: >-
+      Microscopic cells get nutrients mainly by diffusion. Their high surface-to-volume ratio helps small
+      cells win in poor seas.
+    level: advanced
+    needs: [phytoplankton, nutrients-in-the-sea]
+    related: [biophysics/diffusion, biophysics/surface-and-volume]
+    sources: []
+  - id: chance-encounters
+    title: Chance encounters
+    summary: >-
+      In sparse water, meeting food or a mate depends on swimming speed, detection range and random
+      collision odds.
+    level: advanced
+    needs: []
+    related: [mathematics/probability]
+    sources: []
+
+lessons:
+  - id: stopping-without-brakes
+    title: Stopping without brakes
+    short: Stopping without brakes
+    goal: >-
+      Why a copepod halts instantly when it stops rowing, and how it draws food close.
+    teaches: [reynolds-number-at-sea, feeding-currents]
+  - id: how-not-to-sink
+    title: How not to sink
+    short: How not to sink
+    goal: >-
+      Why cell size and shape govern how fast phytoplankton fall out of the light.
+    teaches: [sinking-cells]
+  - id: small-cells-eat-first
+    title: Small cells eat first
+    short: Small cells eat first
+    goal: >-
+      Why diffusion gives tiny cells an edge when ocean nutrients are scarce.
+    teaches: [feeding-by-diffusion]
+  - id: meeting-by-chance
+    title: Meeting by chance
+    short: Meeting by chance
+    goal: >-
+      How speed and range set encounter rates in the vast, dilute ocean.
+    teaches: [chance-encounters]
+
+checkpoint:
+  id: water-like-honey-checkpoint
+  title: Shrink to a millimetre
+  short: Checkpoint
+  goal: >-
+    Predict how swimming, sinking and feeding change when size drops a thousandfold.
