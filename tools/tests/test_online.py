@@ -155,6 +155,27 @@ def test_a_link_to_the_exact_place_is_opened_too(ask, small):
     assert found[0].path == "lessons/physics/drop-a-stone/lesson.yaml"
 
 
+def test_a_publisher_503_is_a_warning_while_crossref_still_succeeds(ask, small):
+    springer_url = "https://link.springer.com/article/10.1000/bridges.12"
+    small.lesson["evidence"][0]["link"] = springer_url
+    registry = Registry()
+    registry.answers[springer_url] = (503, None)
+    found = ask(registry)
+    assert said(found) == [("warning", "source/not-checked")]
+    assert found[0].path == "lessons/physics/drop-a-stone/lesson.yaml"
+    assert "503" in found[0].message
+    assert found.answered is True
+    assert (found.dois_total, found.dois_checked, found.dois_unchecked) == (1, 1, 0)
+
+    # A link-only source returning 503 is also a warning, not an error.
+    small.lesson["evidence"][0]["link"] = None
+    registry = Registry()
+    registry.answers["https://link.springer.com/book/10.1007/978-3-030-00000-0"] = (503, None)
+    found = ask(registry, doi=None, link="https://link.springer.com/book/10.1007/978-3-030-00000-0")
+    assert said(found) == [("warning", "source/not-checked")]
+    assert "503" in found[0].message
+
+
 def test_only_sources_in_use_are_asked_about(ask, small):
     small.source("never-used", use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", doi="10.1000/unused")
     assert ask(Registry()) == []

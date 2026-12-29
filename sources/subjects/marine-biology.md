@@ -5,7 +5,7 @@ The ocean and the life in it: currents and chemistry, plankton, fish, whales and
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 14 | 3 | 0 | 0 | 420 |
+| 14 | 3 | 0 | 0 | 415 |
 
 **Taught in other subjects:** animals on land ([Zoology](zoology.md)); microbes in general ([Microbiology and immunology](microbiology-and-immunology.md)); physics of fluids ([Physics](physics.md)); the ocean as water ([Earth science](earth-science.md)).
 
@@ -174,9 +174,9 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/marine-biology.csv`](../papers/marine-biology.csv) lists 420 papers, all with a confirmed open licence. 204 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/marine-biology.csv`](../papers/marine-biology.csv) lists 415 papers, all with a confirmed open licence. 204 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Oceanography (105), Ecology (95), Aquatic Science (68), Atmospheric Science (17), Pollution (12), Management, Monitoring, Policy and Law (12), Global and Planetary Change (11), Nature and Landscape Conservation (11), Ecology, Evolution, Behavior and Systematics (9), Earth-Surface Processes (8), Molecular Biology (8), Paleontology (7).
+Largest branches: Oceanography (103), Ecology (95), Aquatic Science (65), Atmospheric Science (17), Pollution (12), Management, Monitoring, Policy and Law (12), Global and Planetary Change (11), Nature and Landscape Conservation (11), Ecology, Evolution, Behavior and Systematics (9), Earth-Surface Processes (8), Molecular Biology (8), Paleontology (7).
 
 ## Not for anything new
 
