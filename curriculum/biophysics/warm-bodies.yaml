@@ -1,0 +1,93 @@
+format: unit/1
+id: warm-bodies
+title: Warm bodies
+question: How can a fish be warm in a cold sea?
+summary: A living body is a warm thing in a cooler world. Follow the energy in, the heat out, and the price of keeping order.
+
+animal:
+  model: opah
+  name: Opah
+  story: The opah circulates warmed blood throughout its body. Inside its gills, vessels carrying warm blood outwards wind around vessels bringing cold blood back, trapping heat by counter-current exchange.
+  source: noaa-opah-warm-blood-2015
+  where: Gills Show Unusual Design section
+  link: https://www.fisheries.noaa.gov/feature-story/warm-blood-makes-opah-agile-predator
+
+concepts:
+  - id: energy-budget
+    title: An energy budget
+    summary: The energy in food leaves the body again as heat, work or waste, or stays in new tissue and stores. None gets lost.
+    level: foundations
+    needs: [physics/conservation-of-energy]
+    related: [biology/energy-for-life]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: ways-to-lose-heat
+    title: Four ways to lose heat
+    summary: A body loses heat to what it touches, to moving air or water, by radiation, and by evaporating water.
+    level: foundations
+    needs: [physics/heat]
+    related: [physics/thermal-conduction, physics/convection, physics/thermal-radiation, biology/body-temperature]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: insulation
+    title: Fur, feathers and fat
+    summary: Still air conducts heat about twenty times worse than water. Fur and feathers hold such air, and fat slows heat down as well.
+    level: core
+    needs: [ways-to-lose-heat, physics/thermal-conduction]
+    related: [surface-and-volume]
+    sources: []
+  - id: countercurrent-exchange
+    title: Heat that turns back
+    summary: Warm blood on its way out passes heat to cold blood that flows back beside it. So the heat stays in the body.
+    level: core
+    needs: [ways-to-lose-heat]
+    related: [cell-biology/osmosis]
+    aliases: [heat-exchanger]
+    sources: []
+  - id: q10
+    title: How warmth speeds up life
+    summary: "Within an organism's normal range, many biological reaction rates roughly double or triple for each ten-degree Celsius rise."
+    level: core
+    needs: [chemistry/activation-energy]
+    related: [biology/body-temperature, chemistry/arrhenius-equation]
+    aliases: [temperature-coefficient]
+    sources: []
+  - id: life-and-entropy
+    title: Order at a price
+    summary: Living things keep local order by releasing heat and waste, increasing outside entropy more so the second law holds.
+    level: core
+    needs: [energy-budget, physics/second-law-of-thermodynamics]
+    related: [physics/entropy, biology/signs-of-life, non-equilibrium-steady-state]
+    aliases: [negative-entropy]
+    sources: []
+
+lessons:
+  - id: where-your-food-goes
+    title: Where your food goes
+    short: Where your food goes
+    goal: Follow the energy of a meal through your body.
+    teaches: [energy-budget]
+  - id: four-ways-to-get-cold
+    title: Four ways to get cold
+    short: Four ways to get cold
+    goal: See how heat leaves a body, and how fur, feathers and fat slow it down.
+    teaches: [ways-to-lose-heat, insulation]
+  - id: heat-that-turns-back
+    title: Heat that turns back
+    short: Heat that turns back
+    goal: Find the trick that lets a fish stay warm in cold water.
+    teaches: [countercurrent-exchange]
+  - id: how-warmth-speeds-up-life
+    title: How warmth speeds up life
+    short: How warmth speeds up life
+    goal: Use one number to say what ten degrees do to a body.
+    teaches: [q10]
+  - id: order-at-a-price
+    title: Order at a price
+    short: Order at a price
+    goal: "See why life doesn't break the second law."
+    teaches: [life-and-entropy]
+
+checkpoint:
+  id: warm-bodies-checkpoint
+  title: A day at sea
+  short: Checkpoint
+  goal: Keep an animal warm, and account for all its energy.

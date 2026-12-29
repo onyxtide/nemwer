@@ -1,0 +1,84 @@
+format: unit/1
+id: numbers-all-the-way
+title: Numbers all the way
+question: How can numbers see and read?
+summary: How pictures and words become numbers, and how many small calculations together find a pattern in them.
+
+animal:
+  model: annas-hummingbird
+  name: Anna's hummingbird
+  story: >-
+    Of 94 kinds of bird in one comparison, Anna's hummingbird saw the least detail. It can tell
+    apart fewer than five pairs of stripes in one degree of view, a wedge-tailed eagle 143. Every
+    picture has its limit of detail.
+  source: caves-visual-acuity-birds
+  where: Results, "Acuity across birds"
+
+concepts:
+  - id: pictures-as-numbers
+    title: Pictures as numbers
+    summary: A picture is a grid of small squares, each with numbers for its red, green and blue. This grid is all that a machine gets.
+    level: foundations
+    needs: []
+    related: [mathematics/coordinates]
+    aliases: [pixel]
+    sources: [karpathy-cs231n-notes]
+  - id: words-as-tokens
+    title: Words as pieces
+    summary: A text is cut into small pieces called tokens, and each gets a number. A token can be a word or a part of one.
+    level: foundations
+    needs: []
+    related: [subword-tokenisation]
+    aliases: [token, tokenisation]
+    sources: [google-machine-learning-crash-course, zhang-dive-into-deep-learning]
+  - id: artificial-neuron
+    title: The artificial neuron
+    summary: 'A tiny calculation: multiply each input by a weight, add everything up, and pass on a signal. Nerve cells gave the idea, but do more.'
+    level: foundations
+    needs: [features-and-labels]
+    related: [neuroscience/neuron]
+    aliases: [weight]
+    sources: [pregowska-artificial-neural-network, speelman-opening-black-box, van-der-burg-introduction-deep-learning]
+  - id: learning-by-small-corrections
+    title: Learning by small corrections
+    summary: The machine guesses, measures how wrong it was, and changes each weight a little in the better direction. Then it repeats this, very many times.
+    level: foundations
+    needs: [artificial-neuron]
+    related: [mathematics/gradient-descent]
+    aliases: [training]
+    sources: [speelman-opening-black-box]
+  - id: neural-networks
+    title: Neural networks
+    summary: Many artificial neurons in layers, where each layer works with what the one before it found. With many layers, people call it deep learning.
+    level: foundations
+    needs: [artificial-neuron, learning-by-small-corrections]
+    aliases: [mathematics/neural-networks, neural-network, deep-learning]
+    sources: [google-machine-learning-crash-course, speelman-opening-black-box, van-der-burg-introduction-deep-learning]
+
+lessons:
+  - id: what-a-machine-gets
+    title: What a machine gets to see
+    short: What a machine sees
+    goal: How a photo and a sentence turn into numbers.
+    teaches: [pictures-as-numbers, words-as-tokens]
+  - id: one-tiny-decision
+    title: One tiny decision
+    short: One tiny decision
+    goal: How a single artificial neuron weighs its inputs.
+    teaches: [artificial-neuron]
+  - id: a-little-less-wrong
+    title: A little less wrong
+    short: A little less wrong
+    goal: How many tiny corrections add up to learning.
+    teaches: [learning-by-small-corrections]
+  - id: layer-upon-layer
+    title: Layer upon layer
+    short: Layer upon layer
+    goal: What many simple neurons can do together.
+    teaches: [neural-networks]
+
+checkpoint:
+  id: numbers-all-the-way-checkpoint
+  title: From picture to answer
+  short: Checkpoint
+  goal: Follow a picture through a small network, from the first number to the answer.

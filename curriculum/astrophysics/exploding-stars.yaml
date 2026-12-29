@@ -1,0 +1,103 @@
+format: unit/1
+id: exploding-stars
+title: When stars blow up
+question: How can a star that falls in on itself blow itself apart?
+summary: "Two very different engines make supernovae: a core that collapses, and a white dwarf that burns in seconds. How to tell them apart, and what they leave behind."
+
+animal:
+  model: crab
+  name: Crab
+  story: >-
+    In 1054, Chinese astronomers recorded a guest star visible in daytime for nearly a month. Its
+    expanding wreck is the Crab Nebula, powered from within by a rapidly spinning neutron star.
+  source: nasa-science-website
+  where: Page "Messier 1 (The Crab Nebula)", paragraphs on the 1054 guest star and central neutron star.
+  link: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/
+
+concepts:
+  - id: massive-star-winds
+    title: Winds driven by light
+    summary: The light of very massive stars pushes their outer layers away. Some lose all their hydrogen before they explode.
+    level: advanced
+    needs: [mass-decides, physics/radiation-pressure]
+    aliases: [wolf-rayet-stars, line-driven-winds]
+    sources: [quarles-modern-astrophysics]
+  - id: core-collapse
+    title: One second to collapse
+    summary: An iron core that grows too heavy falls in within about a second. It becomes a neutron star or a black hole.
+    level: advanced
+    needs: [advanced-burning, chandrasekhar-limit]
+    aliases: [iron-core-collapse]
+    sources: [muller-core-collapse-supernovae, quarles-modern-astrophysics]
+  - id: neutrino-driven-explosion
+    title: Blown up by neutrinos
+    summary: The shock from the new neutron star stalls. In most models, neutrinos from inside heat the gas behind it and set it moving again.
+    level: expert
+    needs: [core-collapse, physics/shock-wave]
+    related: [physics/neutrino]
+    aliases: [supernova-mechanism]
+    sources: [muller-core-collapse-supernovae]
+  - id: supernova-types
+    title: Two families of supernovae
+    summary: "Supernovae are sorted by their spectra: type II shows hydrogen, type I doesn't. Only type Ia comes from a white dwarf."
+    level: advanced
+    needs: [supernovae, kinds-of-spectra, massive-star-winds]
+    aliases: [supernova-classification]
+    sources: [quarles-modern-astrophysics, muller-core-collapse-supernovae]
+  - id: thermonuclear-supernovae
+    title: A white dwarf in flames
+    summary: Fusion races through a white dwarf and tears it apart within seconds. Whether a normal star or another white dwarf triggers it is debated.
+    level: advanced
+    needs: [chandrasekhar-limit, type-ia-supernovae-as-candles, mass-transfer]
+    aliases: [type-ia-progenitors]
+    sources: [quarles-modern-astrophysics]
+  - id: novae
+    title: A flash on the surface
+    summary: Hydrogen from a partner piles up on a white dwarf until it fuses in a flash. The star survives, and can do it again.
+    level: core
+    needs: [mass-transfer, white-dwarfs, gamow-peak]
+    aliases: [classical-novae]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: supernova-light-curves
+    title: The long glow
+    summary: Radioactive nickel from the explosion decays to cobalt and then to iron. For months, this energy keeps the debris shining.
+    level: advanced
+    needs: [supernova-types, physics/half-life]
+    aliases: [nickel-56-decay]
+    sources: [quarles-modern-astrophysics, muller-core-collapse-supernovae]
+  - id: supernova-remnants
+    title: The wreck of a star
+    summary: The debris rushes out at thousands of kilometres a second and sweeps up gas. The shell glows for tens of thousands of years.
+    level: advanced
+    needs: [supernova-types]
+    related: [physics/shock-wave]
+    aliases: [sedov-taylor-phase]
+    sources: [quarles-modern-astrophysics]
+
+lessons:
+  - id: stripped-before-the-end
+    title: Stripped before the end
+    short: Stripped before the end
+    goal: Find out how light alone can blow away the coat of a star.
+    teaches: [massive-star-winds]
+  - id: one-second-to-collapse
+    title: One second to collapse
+    short: One second to collapse
+    goal: Follow the last second of a giant star, and the riddle of how a fall becomes an explosion.
+    teaches: [core-collapse, neutrino-driven-explosion]
+  - id: two-engines
+    title: Two engines
+    short: Two engines
+    goal: Tell the two kinds of supernova apart, and both of them from a nova.
+    teaches: [supernova-types, thermonuclear-supernovae, novae]
+  - id: the-long-glow
+    title: The long glow
+    short: The long glow
+    goal: Read from the fading light what an explosion has made.
+    teaches: [supernova-light-curves, supernova-remnants]
+
+checkpoint:
+  id: exploding-stars-checkpoint
+  title: The guest star
+  short: Checkpoint
+  goal: Identify an old supernova from its light, its spectrum and its remnant.

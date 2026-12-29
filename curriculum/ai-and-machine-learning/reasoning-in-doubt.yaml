@@ -1,0 +1,76 @@
+format: unit/1
+id: reasoning-in-doubt
+title: Reasoning in doubt
+question: What should you do when nothing is certain?
+summary: Clues that shift the odds, nets of causes, states that you can't see, and choices that weigh chance against value.
+
+animal:
+  model: streaked-shearwater
+  name: Streaked shearwater
+  story: >-
+    Streaked shearwaters fly and drift over the sea with a small logger on their backs. From their
+    tracks, researchers estimate winds and currents that are seldom measured there. What you can't
+    see leaves traces.
+  source: harcourt-animal-borne-telemetry
+  where: Figures 4 to 6 and the text about them
+
+concepts:
+  - id: naive-bayes
+    title: Naive, but useful
+    summary: 'Each word in an email shifts the chance of spam. Within each group, the method treats words as independent: wrong, but often good enough.'
+    level: core
+    needs: [classification, mathematics/bayes-theorem]
+    related: [mathematics/independent-events]
+    aliases: [spam-filter]
+    sources: [scikit-learn-user-guide, poole-artificial-intelligence]
+  - id: bayesian-network
+    title: A net of causes and clues
+    summary: Draw what depends directly on what, and give each part its chances. A clue in one place then changes what you should believe in another.
+    level: core
+    needs: [mathematics/conditional-probability, mathematics/bayes-theorem]
+    related: [mathematics/joint-distribution, causal-discovery]
+    aliases: [belief-network]
+    sources: [poole-artificial-intelligence]
+  - id: hidden-markov-model
+    title: States that you can't see
+    summary: You hear steps in the dark and work out where somebody is. The model follows a hidden state through the traces that it leaves.
+    level: core
+    needs: [bayesian-network, mathematics/markov-chains]
+    related: [speech-recognition]
+    aliases: [filtering]
+    sources: [poole-artificial-intelligence]
+  - id: expected-utility
+    title: Choose with the odds
+    summary: Weigh each outcome by its chance and by how much it matters to you. Sometimes the best choice is to find out more first.
+    level: core
+    needs: [mathematics/expected-value]
+    aliases: [decision-theory, value-of-information]
+    sources: [poole-artificial-intelligence]
+
+lessons:
+  - id: is-it-spam
+    title: Is it spam?
+    short: Is it spam?
+    goal: How many weak clues add up to a decision.
+    teaches: [naive-bayes]
+  - id: a-net-of-clues
+    title: A net of clues
+    short: A net of clues
+    goal: How one clue changes what you believe about other things, and what it leaves alone.
+    teaches: [bayesian-network]
+  - id: steps-in-the-dark
+    title: Steps in the dark
+    short: Steps in the dark
+    goal: How to follow something that you can't see.
+    teaches: [hidden-markov-model]
+  - id: take-the-umbrella
+    title: Take the umbrella?
+    short: Take the umbrella?
+    goal: How to choose well when you don't know what will happen.
+    teaches: [expected-utility]
+
+checkpoint:
+  id: reasoning-in-doubt-checkpoint
+  title: Decide in the fog
+  short: Checkpoint
+  goal: Combine clues, and choose well without being certain.

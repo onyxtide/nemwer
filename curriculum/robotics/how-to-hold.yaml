@@ -1,0 +1,108 @@
+format: unit/1
+id: how-to-hold
+title: Hold, push, fit in
+question: How does a robot handle things without dropping, tipping or jamming them?
+summary: A hold against every push, a good spot on a thing you have never seen, and learning from thousands of tries. Then pushing without gripping, a peg in a hole, and turning a thing between the fingers.
+
+animal:
+  model: chinese-pond-mussel
+  name: Chinese pond mussel
+  story: >-
+    The tiny young of this mussel clamp themselves to the gills of fish in high numbers. With fish
+    that people moved, they travelled to new continents. It takes a firm hold in the right place.
+  source: babic-chinese-pond-mussels
+  where: The text on larvae on gills and the spread to new continents
+
+concepts:
+  - id: force-closure
+    title: A hold against every push
+    summary: The fingers sit so that they can balance any push or twist, if they can press hard enough. Where they touch and friction decide that.
+    level: advanced
+    needs: [gripper, joint-torques-from-force, physics/static-equilibrium, physics/friction]
+    aliases: [form-closure, grasp-stability]
+    sources: [hua-learning-for-a-robot]
+  - id: grasp-pose
+    title: Where to put the hand
+    summary: A good grasp is a place and a direction for the hand. Often many are equally good, but the arm must be able to reach.
+    level: advanced
+    needs: [force-closure, robot-pose, inverse-kinematics]
+    related: [learned-grasping]
+    aliases: [grasp-planning]
+    sources: [wolf-diffusion-manipulation, hua-learning-for-a-robot]
+  - id: known-and-unknown-objects
+    title: Known cups and strange things
+    summary: With a model of a thing, the robot can look up a grasp. For things it has never seen, it must judge from the picture.
+    level: advanced
+    needs: [grasp-pose]
+    aliases: [model-based-grasping, model-free-grasping]
+    sources: [kleeberger-learning-grasping]
+  - id: learned-grasping
+    title: Learning from a thousand tries
+    summary: Show a network many grasps that worked or failed. It then scores new ones, even in a messy box of things it has never seen.
+    level: advanced
+    needs: [known-and-unknown-objects, ai-and-machine-learning/convolutional-network]
+    related: [robot-reinforcement-learning, reality-gap]
+    aliases: [bin-picking]
+    sources: [platt-grasp-learning, han-deep-reinforcement-manipulation]
+  - id: slide-or-tip
+    title: Slide, stay or tip over
+    summary: Push a box gently, and friction holds it. Push harder, and it slides, or it tips over if the hand sits too high.
+    level: core
+    needs: [physics/friction, physics/torque]
+    related: [collective-pushing, static-balance]
+    aliases: [pushing-without-grasping]
+    sources: [baker-engineering-statics]
+  - id: fit-into-a-hole
+    title: The peg and the hole
+    summary: A peg in a hole can only slide along it and turn. For these moves the robot sets the speed, for all others the force.
+    level: advanced
+    needs: [force-control, slide-or-tip]
+    related: [impedance-control, operational-space-control]
+    aliases: [hybrid-force-position-control, peg-in-hole]
+    sources: [asada-introduction-robotics]
+  - id: in-hand-manipulation
+    title: Turning it between the fingers
+    summary: A skilled hand turns a thing without putting it down. One robot hand practised this in a simulated world, and then did it for real.
+    level: advanced
+    needs: [force-closure]
+    related: [robot-reinforcement-learning, reality-gap, robot-touch]
+    aliases: [dexterous-manipulation, object-reorientation]
+    sources: [han-deep-reinforcement-manipulation]
+
+lessons:
+  - id: a-hold-that-holds
+    title: A hold that holds
+    short: A hold that holds
+    goal: How to place fingers so that a thing stays put, and why they must also press hard enough.
+    teaches: [force-closure]
+  - id: which-side-of-the-mug
+    title: Which side of the mug?
+    short: Which side of the mug?
+    goal: How a robot chooses among many good places for its hand.
+    teaches: [grasp-pose, known-and-unknown-objects]
+  - id: the-messy-box
+    title: The messy box
+    short: The messy box
+    goal: How a robot learned to pick strange things from a heap.
+    teaches: [learned-grasping]
+  - id: push-dont-lift
+    title: Push, don't lift
+    short: Push, don't lift
+    goal: Why a pushed box slides, stays or tips over, and where to push it.
+    teaches: [slide-or-tip]
+  - id: into-the-hole
+    title: Into the hole
+    short: Into the hole
+    goal: Why a robot steers some directions and only feels its way in the others.
+    teaches: [fit-into-a-hole]
+  - id: between-the-fingers
+    title: Between the fingers
+    short: Between the fingers
+    goal: How a robot hand learned to turn a thing without dropping it.
+    teaches: [in-hand-manipulation]
+
+checkpoint:
+  id: how-to-hold-checkpoint
+  title: Empty the box
+  short: Checkpoint
+  goal: Find good grasps for a heap of things, and take them out one by one.

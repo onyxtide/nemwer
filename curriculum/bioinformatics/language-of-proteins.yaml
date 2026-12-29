@@ -1,0 +1,85 @@
+format: unit/1
+id: language-of-proteins
+title: The language of proteins
+question: Can a program learn the grammar of life just by reading?
+summary: Programs that learned from texts by filling in blanks do the same with proteins and DNA. What they have understood, and how to test it, is an open question.
+
+animal:
+  model: japanese-tit
+  name: Japanese tit
+  story: >-
+    For the Japanese great tit, ABC calls mean "scan for danger" and D calls mean "come here".
+    Played as ABC-D, birds approach and scan; reversed to D-ABC, they do not respond.
+  source: uppsala-japanese-tit-syntax
+  where: Opening body
+  link: https://www.uu.se/en/press/press-releases/2016/2016-03-08-syntax-is-not-unique-to-human-language---the-japanese-great-tits-speak-in-phrases-too
+
+concepts:
+  - id: sequence-embedding
+    title: Letters as points
+    summary: A network turns each sequence into a long list of numbers. Sequences with similar jobs end up close together.
+    level: advanced
+    needs: [profile-similarity, ai-and-machine-learning/neural-networks]
+    related: [supervised-learning, mathematics/vectors, ai-and-machine-learning/word-embeddings]
+    sources: [chandra-transformer-based-deep-learning, li-progress-opportunities-foundation-models, sapoval-deep-learning-biosciences]
+  - id: protein-language-model
+    title: Filling in the blanks
+    summary: Hide some letters in millions of proteins, and train a network to guess them. To do so it must learn what proteins are like.
+    level: expert
+    needs: [sequence-embedding, ai-and-machine-learning/attention-mechanism]
+    related: [ai-and-machine-learning/self-supervised-learning, ai-and-machine-learning/transformer, ai-and-machine-learning/large-language-model]
+    sources: [chandra-transformer-based-deep-learning, li-progress-opportunities-foundation-models]
+  - id: zero-shot-variant-scoring
+    title: Surprise as a score
+    summary: If the model finds a changed letter very unlikely, the change may do harm. No example of harm was needed to learn this.
+    level: expert
+    needs: [protein-language-model, variant-effect-prediction]
+    sources: [qiu-artificial-intelligence-aided-protein, li-progress-opportunities-foundation-models]
+  - id: generative-protein-design
+    title: Writing new proteins
+    summary: Turned round, such models can propose sequences that never existed. Only a laboratory can show whether they fold and work.
+    level: expert
+    needs: [protein-language-model, structure-prediction]
+    related: [biochemistry/de-novo-design]
+    sources: [qiu-artificial-intelligence-aided-protein, yelmen-overview-deep-generative-models]
+  - id: genomic-language-model
+    title: Reading whole genomes
+    summary: The same idea applied to DNA has to deal with long distances and little punctuation. How much such models understand is disputed.
+    level: expert
+    needs: [protein-language-model, regulatory-sequence-model]
+    related: [ai-and-machine-learning/large-language-model]
+    sources: [li-progress-opportunities-foundation-models]
+  - id: model-benchmarking
+    title: A fair race
+    summary: To compare programs, everyone needs the same tasks and hidden answers. A simple old method has to be in the race as well.
+    level: expert
+    needs: [data-leakage, protein-language-model]
+    sources: []
+
+lessons:
+  - id: letters-as-points
+    title: Letters as points in space
+    short: Letters as points
+    goal: See how a sequence becomes a point, and what it means to be near it.
+    teaches: [sequence-embedding]
+  - id: filling-in-the-blanks
+    title: Filling in the blanks
+    short: Filling in the blanks
+    goal: Guess hidden letters as the model does, and use its surprise as a measure.
+    teaches: [protein-language-model, zero-shot-variant-scoring]
+  - id: writing-new-proteins
+    title: Writing new proteins
+    short: Writing new proteins
+    goal: Follow a model that writes instead of reading, and ask what would prove it right.
+    teaches: [generative-protein-design, genomic-language-model]
+  - id: a-fair-race
+    title: A fair race
+    short: A fair race
+    goal: Design a contest that a program can't win by accident.
+    teaches: [model-benchmarking]
+
+checkpoint:
+  id: language-of-proteins-checkpoint
+  title: Grammar or guesswork?
+  short: Checkpoint
+  goal: Decide from the evidence what a language model of proteins has really learned.

@@ -1,0 +1,115 @@
+format: unit/1
+id: when-defence-misfires
+title: When defence misfires
+question: Why would your body fight a crumb of dust?
+summary: The same tools that save you can be aimed at pollen, at a new kidney or at your own cells. This chapter explains the mistakes, not how to treat them.
+
+animal:
+  model: house-dust-mite
+  name: House dust mite
+  story: >-
+    House dust mites are among the main causes of allergy all year round. Proteins from them can damage the
+    lining of the airways. In some people the alarm meant for worms then goes off.
+  source: ogulur-type-2-immunity-allergic
+  where: The parts on house dust mites and on allergens that cut proteins
+  link: https://doi.org/10.1038/s41423-025-01261-2
+
+concepts:
+  - id: mast-cell
+    title: Mast cell
+    summary: A guard in your skin and in your gut, packed with histamine. One signal empties it, and the spot swells and itches within minutes.
+    level: advanced
+    needs: [white-blood-cell, inflammation]
+    related: [body-barriers]
+    sources: [mcdonnell-ige-ige-receptors-anti, kaiser-microbiology]
+
+  - id: ige-and-allergy
+    title: IgE and allergy
+    summary: IgE sits on mast cells like a loaded trap. In many allergies it fits something harmless, such as pollen, and the trap snaps shut.
+    level: advanced
+    needs: [mast-cell, antibody-class]
+    sources: [mcdonnell-ige-ige-receptors-anti, kaiser-microbiology]
+
+  - id: delayed-allergy
+    title: An allergy that comes late
+    summary: Some allergies come from T cells instead of IgE. These need a day or two to gather, so a poison ivy rash comes late.
+    level: advanced
+    needs: [t-cell, inflammation]
+    related: [ige-and-allergy]
+    sources: [kimball-biology, kaiser-microbiology]
+
+  - id: immune-complex
+    title: Clumps that get stuck
+    summary: Antibodies and their targets form small clumps, which are normally cleared away. When there are too many, they lodge in small vessels and inflame them.
+    level: advanced
+    needs: [antibody, complement, inflammation]
+    related: [autoimmune-damage]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: type-2-immunity
+    title: The defence against worms
+    summary: A worm is too big to eat. So this kind of defence uses slime, itching and cramps to throw it out. Allergies use them too.
+    level: advanced
+    needs: [cytokine, helper-t-cell-types]
+    related: [ige-and-allergy, parasitic-worms]
+    sources: [ogulur-type-2-immunity-allergic]
+
+  - id: helminth-regulation
+    title: Worms that calm us down
+    summary: Worms release molecules that quieten our defences. Researchers study how they do it, because it shows where the brakes are.
+    level: advanced
+    needs: [parasitic-worms, regulatory-t-cell]
+    sources: [maizels-regulation-immunity-allergy-helminth, white-regulatory-tcells-helminth-infection]
+
+  - id: autoimmune-damage
+    title: When self is the target
+    summary: Now and then T cells or antibodies aim at parts of your own body. Which part it is decides which illness follows.
+    level: advanced
+    needs: [self-tolerance, antibody]
+    related: [regulatory-t-cell]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: graft-rejection
+    title: Why a new organ is attacked
+    summary: The cells of almost any other person wear other name tags. To your T cells they look like infected cells, and so they attack.
+    level: advanced
+    needs: [mhc-diversity, t-cell]
+    sources: [eibensteiner-superhero-immune-cellswhy-does, kimball-biology]
+
+  - id: superantigen
+    title: Superantigen
+    summary: A poison, usually bacterial, that ties T cells to other cells without a fitting piece. Far too many wake, and messages flood the body.
+    level: advanced
+    needs: [exotoxin, co-stimulation]
+    sources: [kaiser-microbiology]
+
+lessons:
+  - id: a-trap-for-pollen
+    title: A trap for pollen
+    short: A trap for pollen
+    goal: Find out why a defence against worms makes us sneeze.
+    teaches: [mast-cell, ige-and-allergy, type-2-immunity]
+
+  - id: not-every-allergy-sneezes
+    title: Not every allergy sneezes
+    short: Not every allergy sneezes
+    goal: Tell reactions apart by how fast they come and by what does the harm.
+    teaches: [delayed-allergy, immune-complex]
+
+  - id: worms-and-brakes
+    title: Worms and brakes
+    short: Worms and brakes
+    goal: See what holds the immune system back, and what happens without it.
+    teaches: [helminth-regulation, autoimmune-damage]
+
+  - id: stranger-or-storm
+    title: A stranger or a storm
+    short: A stranger or a storm
+    goal: Tell apart a precise attack on a stranger and an alarm without aim.
+    teaches: [graft-rejection, superantigen]
+
+checkpoint:
+  id: when-defence-misfires-checkpoint
+  title: What went wrong?
+  short: Checkpoint
+  goal: Name the part of the defence that made the mistake.

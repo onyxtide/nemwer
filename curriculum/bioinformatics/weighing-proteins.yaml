@@ -1,0 +1,83 @@
+format: unit/1
+id: weighing-proteins
+title: Weighing proteins
+question: How can you name a protein by weighing its pieces?
+summary: Proteins can't be copied like DNA. Instead they are cut up and weighed, and a program works out which proteins the weights belong to.
+
+animal:
+  model: gigantopithecus
+  name: Gigantopithecus
+  story: >-
+    This extinct giant ape is known only from teeth and four lower jaws. In 2019, sequencing dentine
+    and enamel proteins from a molar supported placing orangutans as its closest living relatives.
+  source: wikipedia-gigantopithecus
+  where: Lead paragraph 1 and Section Discovery > Classification > G. blacki, paragraphs 2–3
+  link: https://en.wikipedia.org/wiki/Gigantopithecus
+
+concepts:
+  - id: peptide-spectrum
+    title: Weighing the pieces
+    summary: A protein is cut into short pieces, and a machine weighs them and their fragments. The weights form a pattern of peaks.
+    level: core
+    needs: []
+    related: [chemistry/mass-spectrum, genetics/translation, biochemistry/weighing-proteins]
+    sources: [galaxy-training-network]
+  - id: spectrum-search
+    title: Name that piece
+    summary: A program works out the peaks that each known protein would give, and looks for the best match to the peaks that were measured.
+    level: core
+    needs: [peptide-spectrum, sequence-database]
+    aliases: [peptide-identification]
+    sources: [galaxy-training-network]
+  - id: target-decoy
+    title: Decoys in the list
+    summary: Nonsense proteins are mixed into the library on purpose. The number of matches to them shows how many of the others are false.
+    level: advanced
+    needs: [spectrum-search, false-discovery-rate]
+    sources: [galaxy-training-network]
+  - id: protein-inference
+    title: Pieces that fit two puzzles
+    summary: Many pieces occur in more than one protein. The program has to decide which proteins were there, and sometimes can't.
+    level: advanced
+    needs: [spectrum-search]
+    sources: []
+  - id: protein-quantification
+    title: How much was there?
+    summary: Taller peaks mean more protein, but each piece flies differently. So the same piece is compared between samples, not with other pieces.
+    level: advanced
+    needs: [protein-inference]
+    sources: []
+  - id: metabolomics
+    title: Peaks without names
+    summary: The small molecules of a cell leave peaks too. Most of those peaks can't be given a name yet.
+    level: advanced
+    needs: [peptide-spectrum]
+    sources: [souza-computational-methods-processing-interpreting, jendoubi-approaches-integrating-metabolomics-multi]
+
+lessons:
+  - id: weighing-the-pieces
+    title: Weighing the pieces
+    short: Weighing the pieces
+    goal: Read the pattern that a piece of protein leaves on a scale for molecules.
+    teaches: [peptide-spectrum]
+  - id: name-that-peptide
+    title: Name that piece
+    short: Name that piece
+    goal: Match peaks with a library, and count your mistakes with the help of decoys.
+    teaches: [spectrum-search, target-decoy]
+  - id: pieces-that-fit-two-puzzles
+    title: Pieces that fit two puzzles
+    short: Pieces that fit twice
+    goal: Go from pieces to proteins, and from peaks to amounts, without claiming too much.
+    teaches: [protein-inference, protein-quantification]
+  - id: peaks-without-names
+    title: Peaks without names
+    short: Peaks without names
+    goal: See what is in a cell besides genes and proteins, and how much of it is still unknown.
+    teaches: [metabolomics]
+
+checkpoint:
+  id: weighing-proteins-checkpoint
+  title: The giant ape's tooth
+  short: Checkpoint
+  goal: Name an old protein from its peaks, and say how sure you are.

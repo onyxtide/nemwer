@@ -1,0 +1,86 @@
+format: unit/1
+id: light-in-matter
+title: Light in matter
+question: Why is glass clear and metal shiny?
+summary: "What countless small charges do to a wave: they slow it, turn it back, split it or swallow it."
+
+animal:
+  model: glasswing-butterfly
+  name: Glasswing butterfly
+  story: >-
+    Glasswing butterfly wings are clear yet barely glint from any angle. Researchers found tiny
+    pillars 400 to 600 nanometres tall arranged at irregular heights and spacings, cancelling
+    reflection better than neat rows.
+  source: kit-glasswing-butterfly
+  where: "Paragraphs on nanopillar height, spacing and simulations"
+  link: https://www.kit.edu/kit/english/pi_2015_037_nature--low-reflection-wings-make-butterflies-nearly-invisible.php
+
+concepts:
+  - id: fields-in-matter
+    title: Fields inside materials
+    summary: Countless small charges and magnets in a material respond to a field. Averaged fields take care of them all at once.
+    level: advanced
+    needs: [dielectric, magnetic-moment, maxwells-equations]
+    aliases: [displacement-field, permeability]
+    sources: [cochran-applications-maxwells-equations, konijnenberg-bsc-optics]
+  - id: origin-of-refractive-index
+    title: Why light slows down in glass
+    summary: "Light makes the electrons in glass swing, and these send out waves of their own. The sum of all waves runs behind."
+    level: advanced
+    needs: [fields-in-matter, driven-oscillation, refraction, dipole-radiation]
+    aliases: [lorentz-oscillator-model]
+    sources: [cochran-applications-maxwells-equations, konijnenberg-bsc-optics]
+  - id: fresnel-equations
+    title: How much is reflected
+    summary: "These formulas tell what share of the light a surface sends back, for each angle and each polarisation."
+    level: advanced
+    needs: [fields-in-matter, electromagnetic-wave, polarisation, refraction]
+    aliases: [brewsters-angle, reflectance]
+    sources: [konijnenberg-bsc-optics]
+  - id: birefringence
+    title: Two rays from one
+    summary: "In some crystals the speed of light depends on its polarisation. Look through one, and you see double."
+    level: advanced
+    needs: [origin-of-refractive-index, polarisation, crystal-lattice]
+    aliases: [double-refraction]
+    sources: [cochran-applications-maxwells-equations, konijnenberg-bsc-optics]
+  - id: skin-depth
+    title: How deep a wave gets into metal
+    summary: "A wave fades inside a metal within a short distance. For radio waves, the higher the frequency, the shorter it is."
+    level: advanced
+    needs: [electromagnetic-wave, electrical-resistance, eddy-currents]
+    sources: [cochran-applications-maxwells-equations, konijnenberg-bsc-optics]
+  - id: waveguide
+    title: Waves in a pipe
+    summary: A hollow pipe or glass fibre carries waves only in certain patterns; overly long waves cannot pass through a pipe.
+    level: advanced
+    needs: [electromagnetic-wave, standing-wave, total-internal-reflection]
+    sources: [cochran-applications-maxwells-equations]
+
+lessons:
+  - id: a-crowd-of-tiny-charges
+    title: A crowd of tiny charges
+    short: A crowd of tiny charges
+    goal: How light gets slower without any part of it slowing down.
+    teaches: [fields-in-matter, origin-of-refractive-index]
+  - id: what-bounces-back
+    title: What bounces back
+    short: What bounces back
+    goal: Why a window becomes a mirror at a flat angle and at night.
+    teaches: [fresnel-equations]
+  - id: seeing-double
+    title: Seeing double
+    short: Seeing double
+    goal: How a clear crystal makes two pictures out of one.
+    teaches: [birefringence]
+  - id: stopped-by-metal-led-by-a-pipe
+    title: "Stopped by metal, led by a pipe"
+    short: Stopped by metal
+    goal: "Why a microwave oven has a mesh in its door, and how signals travel in fibres."
+    teaches: [skin-depth, waveguide]
+
+checkpoint:
+  id: light-in-matter-checkpoint
+  title: Wings like glass
+  short: Checkpoint
+  goal: Use reflection and refraction to explain how a butterfly can be nearly invisible.

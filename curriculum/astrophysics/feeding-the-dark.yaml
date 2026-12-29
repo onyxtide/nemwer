@@ -1,0 +1,100 @@
+format: unit/1
+id: feeding-the-dark
+title: Feeding the dark
+question: How can something black outshine a whole galaxy?
+summary: Gas on its way into a black hole gets hot and shines, better than any fusion. From small X-ray stars to quasars that we see across most of the universe.
+
+animal:
+  model: sand-lizard
+  name: Lizard
+  story: >-
+    In 1929 Cuno Hoffmeister discovered a variable object in Lacerta, the Lizard, naming it BL
+    Lac. In 1968 John Schmitt matched it to a radio source, revealing the prototype of bright
+    active galaxy cores.
+  source: steinicke-variable-galaxies
+  where: Section "BW Tau and BL Lac - the first two".
+  link: http://www.klima-luft.de/steinicke/AGN/vargal/vargal2000.htm
+
+concepts:
+  - id: accretion-power
+    title: Better than fusion
+    summary: Gas that falls towards a black hole can turn about a tenth of its mass into light. Hydrogen fusion manages less than one per cent.
+    level: advanced
+    needs: [neutron-stars, event-horizon, physics/gravitational-potential]
+    aliases: [accretion-efficiency]
+    sources: [armitage-lecture-notes-accretion-disk, quarles-cosmology]
+  - id: eddington-limit
+    title: When light pushes back
+    summary: If a body shines too brightly, its light pushes away the gas that feeds it. This limits how fast a black hole usually grows.
+    level: advanced
+    needs: [accretion-power, physics/radiation-pressure]
+    aliases: [eddington-luminosity]
+    sources: [armitage-lecture-notes-accretion-disk, krumholz-notes-star-formation]
+  - id: accretion-discs
+    title: A whirlpool of gas
+    summary: Gas that falls in with some spin forms a disc. Friction passes the spin outwards, so the gas drifts inwards and heats up.
+    level: advanced
+    needs: [accretion-power, star-forming-discs]
+    related: [physics/viscosity]
+    sources: [armitage-lecture-notes-accretion-disk, quarles-cosmology]
+  - id: x-ray-binaries
+    title: Stars that shine in X-rays
+    summary: A neutron star or black hole that takes gas from a partner star shines in X-rays. The first known black hole was found like this.
+    level: advanced
+    needs: [accretion-discs, mass-transfer]
+    sources: [openstax-astronomy-older]
+  - id: quasars
+    title: Quasars
+    summary: A quasar is a galaxy's core in which a giant black hole swallows gas. It can outshine all the stars of its galaxy.
+    level: advanced
+    needs: [accretion-discs, cosmological-redshift, black-hole-sizes]
+    aliases: [active-galactic-nuclei]
+    sources: [openstax-astronomy-older, quarles-cosmology]
+  - id: agn-unified-model
+    title: One beast, many faces
+    summary: Many kinds of active galaxies may be the same thing, seen from different sides. Edge-on, a ring of dust hides the middle.
+    level: advanced
+    needs: [quasars]
+    sources: [cackett-reverberation-mapping-active-galactic]
+  - id: reverberation-mapping
+    title: Echoes of light
+    summary: When a quasar flickers, the gas around it answers days or weeks later. Delay and speed of the gas give the black hole's mass.
+    level: advanced
+    needs: [quasars, line-profiles]
+    sources: [cackett-reverberation-mapping-active-galactic]
+  - id: relativistic-jets
+    title: Beams from the dark
+    summary: Some black holes fire two narrow jets, almost as fast as light. A jet aimed at us looks brighter, and can seem to outrun light.
+    level: advanced
+    needs: [quasars, physics/relativistic-doppler-effect]
+    related: [physics/synchrotron-radiation]
+    aliases: [blazars, superluminal-motion]
+    sources: [quarles-cosmology]
+
+lessons:
+  - id: better-than-fusion
+    title: Better than fusion
+    short: Better than fusion
+    goal: Find out how much light falling gas can make, and what stops a black hole from eating faster.
+    teaches: [accretion-power, eddington-limit]
+  - id: a-whirlpool-of-gas
+    title: A whirlpool of gas
+    short: A whirlpool of gas
+    goal: See how gas gets rid of its spin, and why it glows in X-rays.
+    teaches: [accretion-discs, x-ray-binaries]
+  - id: the-brightest-lights
+    title: The brightest lights
+    short: The brightest lights
+    goal: Explain a point of light that outshines a galaxy, and why it looks different from each side.
+    teaches: [quasars, agn-unified-model]
+  - id: echoes-and-jets
+    title: Echoes and jets
+    short: Echoes and jets
+    goal: Weigh a black hole with an echo, and see through a trick that seems to beat light.
+    teaches: [reverberation-mapping, relativistic-jets]
+
+checkpoint:
+  id: feeding-the-dark-checkpoint
+  title: What powers this light?
+  short: Checkpoint
+  goal: Decide for five bright sources what feeds them, and how heavy the monster in the middle is.

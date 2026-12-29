@@ -1,0 +1,111 @@
+format: unit/1
+id: build-of-a-bacterium
+title: The build of a bacterium
+question: How does something so small keep its shape, stick, swim and survive?
+summary: "Mesh, coat, hooks, propeller and tough shell: the parts of a bacterium and what each one is good for."
+
+animal:
+  model: bluespine-unicornfish
+  name: Bluespine unicornfish
+  story: >-
+    A giant lives in this fish. Its gut is full of bacteria called Epulopiscium, each about as big as a
+    human hair is wide. They help the fish to digest brown seaweed.
+  source: tietbohl-unique-bellyful-extraordinary-gut
+  where: The part on what was found in the stomachs of the fish
+  link: https://doi.org/10.3389/frym.2020.00058
+
+concepts:
+  - id: bacterial-shape
+    title: Shape and size
+    summary: Balls, rods and spirals, most of them tiny and a few huge. Many rods build their wall along the sides, guided by a protein.
+    level: core
+    needs: [bacterial-cell]
+    related: [cell-biology/prokaryotic-cytoskeleton]
+    sources: [kaiser-microbiology, wang-mreb-bacterial-shape, tietbohl-unique-bellyful-extraordinary-gut]
+
+  - id: peptidoglycan
+    title: The mesh that holds a cell
+    summary: A net of sugar chains tied together by short peptides, around almost every bacterium. Without it, water would flow in until most of them burst.
+    level: core
+    needs: [bacterial-cell, cell-biology/osmosis]
+    related: [gram-stain, cell-biology/bacterial-envelope]
+    sources: [kaiser-microbiology, turner-diversity-of-peptidoglycan]
+
+  - id: outer-membrane
+    title: Outer membrane
+    summary: A second skin over the thin wall of Gram-negative bacteria. It keeps many poisons out, and that includes some antibiotics.
+    level: core
+    needs: [peptidoglycan, gram-stain]
+    related: [cell-biology/bacterial-envelope]
+    sources: [kaiser-microbiology, avila-calderon-outer-membrane-vesicles]
+
+  - id: capsule
+    title: Capsule
+    summary: A slimy coat around some bacteria, usually made of sugars. It holds water, and it makes them hard for immune cells to grab.
+    level: core
+    needs: [bacterial-cell]
+    related: [phagocyte]
+    sources: [kaiser-microbiology, gao-bacterial-capsules-occurrence-mechanism]
+
+  - id: pilus
+    title: Pili
+    summary: "Thin hairs of protein on many bacteria. They work like grappling hooks: they hold on to surfaces, and some of them pull the cell along."
+    level: core
+    needs: [bacterial-cell]
+    related: [genetics/conjugation, biofilm]
+    sources: [kaiser-microbiology, chang-biogenesis-functionality-sortase-assembled]
+
+  - id: bacterial-flagellum
+    title: Flagellum
+    summary: A long, stiff spiral that a motor in the cell membrane turns like a ship's screw. It pushes the bacterium through water.
+    level: core
+    needs: [bacterial-cell]
+    related: [biophysics/bacterial-flagellar-motor]
+    sources: [kaiser-microbiology, nakamura-flagella-driven-motility-bacteria]
+
+  - id: run-and-tumble
+    title: Run and tumble
+    summary: Many bacteria swim straight, tumble, and swim off in a new direction. When things get better they tumble less often, and so they find food.
+    level: core
+    needs: [bacterial-flagellum]
+    related: [cell-biology/chemotaxis]
+    sources: [kaiser-microbiology, colin-multiple-functions-flagellar-motility]
+
+  - id: endospore
+    title: Endospore
+    summary: When food runs out, some bacteria pack their genes into a tough shell. It can outlast boiling water and wake up years later.
+    level: core
+    needs: [bacterial-cell, biology/dormancy]
+    related: [dormant-bacteria]
+    sources: [kaiser-microbiology]
+
+lessons:
+  - id: the-net-around-the-cell
+    title: The net around the cell
+    short: The net around the cell
+    goal: Find out why a bacterium doesn't burst.
+    teaches: [bacterial-shape, peptidoglycan]
+
+  - id: coats-and-hooks
+    title: Coats and hooks
+    short: Coats and hooks
+    goal: Dress a bacterium for a hard life outside.
+    teaches: [outer-membrane, capsule, pilus]
+
+  - id: steering-without-a-map
+    title: Steering without a map
+    short: Steering without a map
+    goal: Bring a swimmer to its food when it can only go straight or tumble.
+    teaches: [bacterial-flagellum, run-and-tumble]
+
+  - id: the-tough-shell
+    title: The tough shell
+    short: The tough shell
+    goal: See how some bacteria sit out the worst times.
+    teaches: [endospore]
+
+checkpoint:
+  id: build-of-a-bacterium-checkpoint
+  title: Build your own bacterium
+  short: Checkpoint
+  goal: Choose the right parts for each place to live.

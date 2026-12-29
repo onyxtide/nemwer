@@ -1,0 +1,101 @@
+format: unit/1
+id: the-drifters
+title: The drifters
+question: Where is the grass of the sea?
+summary: >-
+  Most life in the open sea drifts, and most of it is tiny. Yet it makes most sea food and roughly
+  half Earth's annual oxygen.
+
+animal:
+  model: lions-mane-jellyfish
+  name: Lion's mane jellyfish
+  story: >-
+    One of the largest known jellyfish, it drifts with ocean currents. An 1865 Massachusetts specimen
+    cited by Agassiz reportedly had 36.6-metre tentacles, though missing details and uncertain identity
+    draw scepticism.
+  source: wikipedia-lions-mane-jellyfish
+  where: Lead (Ref 3 Agassiz 1865); Description (Ref 8 McClain 2015)
+  link: https://en.wikipedia.org/wiki/Lion%27s_mane_jellyfish
+
+concepts:
+  - id: plankton
+    title: Plankton
+    summary: >-
+      Everything alive that drifts because it cannot swim against the currents, from microbes to
+      jellyfish.
+    level: foundations
+    needs: []
+    aliases: [drifters]
+    sources: [webb-introduction-oceanography, dormann-marine-ecology-notes]
+  - id: zooplankton
+    title: Zooplankton
+    summary: >-
+      Plankton that eats. Some of these animals drift all their lives, others only while they are young.
+    level: foundations
+    needs: [plankton]
+    sources: [webb-introduction-oceanography, dormann-marine-ecology-notes, mayor-marine-copepods-wildebeest-ocean]
+  - id: phytoplankton
+    title: Phytoplankton
+    summary: >-
+      Drifting cells that live on light. They make most marine food and about half of the oxygen produced
+      on Earth each year.
+    level: foundations
+    needs: [plankton, light-in-the-sea]
+    related: [ecology/primary-production]
+    aliases: [microalgae, diatoms]
+    sources: [webb-introduction-oceanography]
+  - id: nutrients-in-the-sea
+    title: Nutrients in the sea
+    summary: >-
+      Nitrogen, phosphorus, iron and more. Life near the surface uses them up, and they come back from the
+      deep.
+    level: foundations
+    needs: [phytoplankton]
+    related: [ecology/limiting-nutrient]
+    aliases: [nitrate, phosphate]
+    sources: [webb-introduction-oceanography]
+  - id: plankton-blooms
+    title: Plankton blooms
+    summary: >-
+      When light and nutrients come together, phytoplankton multiply within days and colour the sea, often
+      in spring.
+    level: core
+    needs: [phytoplankton, nutrients-in-the-sea, layers-of-the-sea]
+    aliases: [spring-bloom]
+    sources: [webb-introduction-oceanography]
+  - id: harmful-blooms
+    title: Harmful algal blooms
+    summary: >-
+      Some blooms make poisons or use up the oxygen, and this can harm fish, seabirds and people.
+    level: core
+    needs: [plankton-blooms]
+    related: [ecology/eutrophication]
+    aliases: [red-tide]
+    sources: [glibert-red-tides-florida]
+
+lessons:
+  - id: life-adrift
+    title: Life adrift
+    short: Life adrift
+    goal: >-
+      Who lives in the open water without ever choosing the way.
+    teaches: [plankton, zooplankton]
+  - id: the-grass-of-the-sea
+    title: The grass of the sea
+    short: The grass of the sea
+    goal: >-
+      How cells too small to see feed almost everything in the ocean.
+    teaches: [phytoplankton, nutrients-in-the-sea]
+  - id: when-the-sea-turns-green
+    title: When the sea turns green
+    short: When the sea turns green
+    goal: >-
+      Why the sea can change colour within days, and when that is bad news.
+    teaches: [plankton-blooms, harmful-blooms]
+
+checkpoint:
+  id: the-drifters-checkpoint
+  title: A year in the plankton
+  short: Checkpoint
+  goal: >-
+    Follow light, nutrients and drifters through the seasons.

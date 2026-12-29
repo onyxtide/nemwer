@@ -1,0 +1,92 @@
+format: unit/1
+id: thieves-and-hunters
+title: Thieves and hunters
+question: Why would a plant eat an animal?
+summary: "Traps, taps and cheats: plants that take from animals, from neighbours and from fungi."
+
+animal:
+  model: monito-del-monte
+  name: Monito del monte
+  story: >-
+    In southern Andean forests, the palm-sized marsupial monito del monte feeds on sticky mistletoe berries. Its droppings carry the seeds onto new branches, spreading the parasite.
+  source: natgeo-mistletoe-monito
+  where: Paragraphs describing Dromiciops gliroides and mistletoe berries
+  link: https://www.nationalgeographic.com/science/article/mistletoe-science-species-cancer
+
+concepts:
+  - id: carnivorous-plants
+    title: Plants that catch animals
+    summary: Pitfall, sticky, snap and suction traps digest small animals, supplying mainly nitrogen and phosphorus rather than energy.
+    level: advanced
+    needs: [plants-that-steal, nitrogen-for-plants]
+    aliases: [pitcher-plants, sundews, bladderworts]
+    sources: []
+
+  - id: cost-of-carnivory
+    title: When hunting pays
+    summary: Traps are poor at photosynthesis. Hunting pays where light and water are plentiful but nutrients are scarce, as in many bogs.
+    level: advanced
+    needs: [carnivorous-plants, light-response]
+    sources: []
+
+  - id: hemiparasites
+    title: Half-thieves
+    summary: Mistletoe and yellow rattle are green and make sugar, but take water and minerals from another plant.
+    level: advanced
+    needs: [plants-that-steal]
+    sources: [dalzell-cuscuta]
+
+  - id: holoparasites
+    title: Full thieves
+    summary: Broomrapes and rafflesias make no food of their own and get everything from their hosts. Dodders come close.
+    level: advanced
+    needs: [hemiparasites]
+    sources: [dalzell-cuscuta]
+
+  - id: haustorium
+    title: The tap
+    summary: Parasitic plants form haustoria that invade host stems or roots and tap their pipes; parasitism evolved roughly a dozen times.
+    level: advanced
+    needs: [hemiparasites, xylem]
+    sources: [shen-between-plant-signaling, dalzell-cuscuta]
+
+  - id: finding-a-host
+    title: Finding a host
+    summary: The seeds of some parasites sprout only when they sense signals from a root nearby. A dodder seedling grows towards the smell of its victim.
+    level: advanced
+    needs: [haustorium, other-plant-hormones]
+    aliases: [striga]
+    sources: [dalzell-cuscuta]
+
+  - id: mycoheterotrophs
+    title: Cheating the fungus
+    summary: Some pale plants live on fungi, which in turn get their sugar from trees. The ghost pipe is one of them.
+    level: advanced
+    needs: [ectomycorrhiza, holoparasites]
+    aliases: [ghost-pipe]
+    sources: [briggs-inanimate-life]
+
+lessons:
+  - id: traps-and-why-they-pay
+    title: Traps, and why they pay
+    short: Traps, and why they pay
+    goal: Compare four kinds of trap, and work out where hunting is worth its price.
+    teaches: [carnivorous-plants, cost-of-carnivory]
+
+  - id: tapping-a-neighbour
+    title: Tapping a neighbour
+    short: Tapping a neighbour
+    goal: Tell half-thieves from full thieves, and look at the organ that they share.
+    teaches: [hemiparasites, holoparasites, haustorium]
+
+  - id: finding-and-cheating
+    title: Finding and cheating
+    short: Finding and cheating
+    goal: See how a seedling hunts for a host, and how a ghostly plant lives on borrowed sugar.
+    teaches: [finding-a-host, mycoheterotrophs]
+
+checkpoint:
+  id: thieves-and-hunters-checkpoint
+  title: Thief, hunter or neither?
+  short: Checkpoint
+  goal: Judge from leaves, roots and soil how an unknown plant makes its living.

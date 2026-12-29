@@ -1,0 +1,97 @@
+format: unit/1
+id: best-possible-motion
+title: The best possible motion
+question: How do you find the best of all motions, and find it again ten times a second?
+summary: Motions as something to improve, rolling the ball again and again, holding all moments at once, valleys that aren't the deepest, and a robot that plans while it runs.
+
+animal:
+  model: giant-clam
+  name: Giant clam
+  story: >-
+    The giant clam needs sunlight for the algae in its flesh, but too much of it burns. Mirror cells
+    throw back harmful ultraviolet light. The clam has to balance the two, as a good motion balances
+    speed and care.
+  source: rossbach-giant-clams
+  where: Fig. 1B and the text on iridocytes and UV light
+
+concepts:
+  - id: trajectory-optimisation
+    title: A motion that gets better and better
+    summary: Say what makes a motion good, such as little time or energy and no crashes. Then change it bit by bit until nothing helps.
+    level: expert
+    needs: [trajectory-planning, arm-dynamics, mathematics/gradient-descent]
+    related: [path-shortcutting, mathematics/optimal-control]
+    aliases: [optimal-robot-motion]
+    sources: [hauser-robotic-systems]
+  - id: shooting-method
+    title: Shoot, look, correct
+    summary: Choose all motor commands, work out where they lead, and correct them, like someone who keeps throwing at a basket until the ball goes in.
+    level: expert
+    needs: [trajectory-optimisation]
+    related: [engineering/linear-quadratic-regulator]
+    aliases: [single-shooting, iterative-lqr, differential-dynamic-programming]
+    sources: [hauser-robotic-systems]
+  - id: direct-transcription
+    title: All moments at once
+    summary: Treat every moment of the motion as its own unknown and demand that each follows from the last. Gaps are allowed at first, then close.
+    level: expert
+    needs: [trajectory-optimisation]
+    related: [shooting-method]
+    aliases: [collocation]
+    sources: [hauser-robotic-systems]
+  - id: motion-local-minimum
+    title: A valley, but not the deepest
+    summary: Going downhill leads to the next valley, and not always to the lowest. So the start decides. Many tries or random trees give good starts.
+    level: expert
+    needs: [shooting-method, rapidly-exploring-random-tree]
+    related: [potential-field]
+    sources: [hauser-robotic-systems]
+  - id: best-cost-from-everywhere
+    title: A map of the best that is left
+    summary: Note for every state what the best way on costs. Then each step is easy to choose. An arm has far too many states.
+    level: expert
+    needs: [trajectory-optimisation, planning-in-many-dimensions, mathematics/partial-derivative, grid-search]
+    related: [a-star-search]
+    aliases: [hamilton-jacobi-bellman-equation, cost-to-go]
+    sources: [hauser-robotic-systems]
+  - id: nonlinear-mpc
+    title: Plan, take one step, plan again
+    summary: The robot plans the best motion for the next few seconds, does only the first bit, looks again, and starts over. Plans must be quick.
+    level: expert
+    needs: [shooting-method, engineering/model-predictive-control, real-time-deadline]
+    related: [walking-in-layers]
+    aliases: [nonlinear-model-predictive-control]
+    sources: [hauser-robotic-systems, sakai-pythonrobotics, schwenzer-model-predictive-control]
+
+lessons:
+  - id: what-is-a-good-motion
+    title: What is a good motion?
+    short: What is a good motion?
+    goal: How a wish such as fast and gentle becomes a number that can shrink.
+    teaches: [trajectory-optimisation]
+  - id: throw-again
+    title: Throw again
+    short: Throw again
+    goal: How to improve a motion by trying it out in your head.
+    teaches: [shooting-method]
+  - id: close-the-gaps
+    title: Close the gaps
+    short: Close the gaps
+    goal: How a motion full of gaps grows together into a true one.
+    teaches: [direct-transcription]
+  - id: the-wrong-valley
+    title: The wrong valley
+    short: The wrong valley
+    goal: Why the start decides, and what it would take to be sure.
+    teaches: [motion-local-minimum, best-cost-from-everywhere]
+  - id: plan-while-running
+    title: Plan while running
+    short: Plan while running
+    goal: How a robot replans so often that it can deal with surprises.
+    teaches: [nonlinear-mpc]
+
+checkpoint:
+  id: best-possible-motion-checkpoint
+  title: Swing it up
+  short: Checkpoint
+  goal: Swing a hanging pole up until it stands, with a motor that is too weak to lift it in one go.

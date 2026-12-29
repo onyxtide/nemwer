@@ -1,0 +1,95 @@
+format: unit/1
+id: never-solve-it-twice
+title: Never solve it twice
+question: When is the best next step also the best plan?
+summary: Taking what looks best, trying everything with care, and remembering what you have already worked out.
+
+animal:
+  model: blacktip-shark
+  name: Blacktip shark
+  story: >-
+    Blacktip sharks near Miami were fatter than those farther away, and showed signs of eating more
+    saturated fat. More food close by isn't always better food. The easiest next bite can be a poor
+    plan.
+  source: rangel-urban-living-affects-nutrition
+  where: Abstract
+
+concepts:
+  - id: greedy-algorithms
+    title: Greedy algorithms
+    summary: Always take what looks best now, and never look back. Sometimes this provably gives the best plan, and often it doesn't.
+    level: core
+    needs: [big-o-notation, selection-sort]
+    related: [minimum-spanning-tree, dijkstras-algorithm]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: huffman-codes
+    title: Short codes for common letters
+    summary: Give common letters short codes and rare ones long codes. To find the best ones, join the two rarest again and again.
+    level: core
+    needs: [greedy-algorithms, heaps, bit-patterns]
+    related: [data-compression]
+    aliases: [huffman-coding]
+    sources: [erickson-algorithms]
+  - id: backtracking
+    title: Backtracking
+    summary: Build a solution step by step. As soon as it can't work any more, undo the last step and try the next choice.
+    level: core
+    needs: [recursion, growth-rates]
+    related: [ai-and-machine-learning/constraint-satisfaction, depth-first-search]
+    aliases: [n-queens]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: memoisation
+    title: Remembering answers
+    summary: If a recursive algorithm asks the same question many times, write down each answer. Millions of calls can shrink to a few hundred.
+    level: core
+    needs: [recursion, dictionaries]
+    aliases: [memoization, caching-results]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: dynamic-programming
+    title: Dynamic programming
+    summary: Describe the answer by answers to smaller problems, and solve these in an order in which nothing is missing. Each one is solved only once.
+    level: core
+    needs: [memoisation]
+    related: [mathematics/recurrence-relations]
+    aliases: [mathematics/dynamic-programming]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms, cp-algorithms]
+  - id: edit-distance
+    title: How different are two words?
+    summary: Count the fewest letters to insert, delete or replace to turn one word into another. From FOOD to MONEY it takes four.
+    level: core
+    needs: [dynamic-programming]
+    related: [string-matching]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+
+lessons:
+  - id: grab-the-best
+    title: Grab the best
+    short: Grab the best
+    goal: Find out when taking the best piece first is right, and when it fails.
+    teaches: [greedy-algorithms]
+  - id: short-codes-for-common-letters
+    title: Short codes for common letters
+    short: Short codes, common letters
+    goal: Squeeze a text without losing a letter.
+    teaches: [huffman-codes]
+  - id: one-step-back
+    title: One step back
+    short: One step back
+    goal: Place queens on a chessboard so that none attacks another.
+    teaches: [backtracking]
+  - id: write-it-down
+    title: Write it down
+    short: Write it down
+    goal: Turn a hopeless search into a quick one by keeping what you found.
+    teaches: [memoisation, dynamic-programming]
+  - id: from-food-to-money
+    title: From FOOD to MONEY
+    short: From FOOD to MONEY
+    goal: Fill in a small table that a spelling checker could use.
+    teaches: [edit-distance]
+
+checkpoint:
+  id: never-solve-it-twice-checkpoint
+  title: Greedy, careful or clever?
+  short: Checkpoint
+  goal: Pick the method that gives the best plan in the least time.

@@ -1,0 +1,102 @@
+format: unit/1
+id: how-hormones-give-orders
+title: How hormones give orders
+question: How can one small molecule do so many jobs?
+summary: "Receptors, brakes and relays: what happens between a hormone and the growth that follows."
+
+animal:
+  model: gall-wasp
+  name: Oak gall wasp
+  story: >-
+    Around 70 species of oak gall wasps live in Britain. Each species makes oak leaves, buds or acorns grow into its own distinctive gall around the developing larva.
+  source: rhs-oak-gall-wasps
+  where: "Section 'Symptoms'"
+  link: https://www.rhs.org.uk/biodiversity/oak-gall-wasps
+
+concepts:
+  - id: polar-auxin-transport
+    title: One-way streets for auxin
+    summary: Exporter proteins sit on one side of a cell. Their position decides which way auxin flows and where it piles up.
+    level: advanced
+    needs: [auxin]
+    aliases: [pin-proteins]
+    sources: [kimball-biology, martin-arevalillo-auxin-matrix]
+
+  - id: auxin-perception
+    title: How auxin is read
+    summary: "Auxin works like glue: it holds a repressor to the protein that marks it for destruction. With the repressor gone, genes switch on."
+    level: advanced
+    needs: [auxin]
+    related: [cell-biology/ubiquitin-proteasome-system]
+    sources: [martin-arevalillo-auxin-matrix]
+
+  - id: della-proteins
+    title: Letting go of the brake
+    summary: DELLA proteins hold growth back until gibberellin has them destroyed. In many short wheats the brake no longer lets go.
+    level: advanced
+    needs: [gibberellin, auxin-perception]
+    aliases: [green-revolution-genes]
+    sources: [kimball-biology]
+
+  - id: aba-signalling
+    title: How a pore gets the message
+    summary: Abscisic acid makes its receptor grab an enzyme that kept a kinase off. The kinase then opens channels, ions leave, and the pore closes.
+    level: advanced
+    needs: [abscisic-acid, how-stomata-open]
+    sources: []
+
+  - id: waking-a-seed
+    title: "The seed's decision"
+    summary: Abscisic acid keeps a seed asleep and gibberellin wakes it. Cold, light and time shift the balance until the root breaks through.
+    level: advanced
+    needs: [aba-signalling, della-proteins, seeds-that-wait]
+    aliases: [dormancy-release]
+    sources: [sajeev-seed-dormancy-germination]
+
+  - id: cytokinin-signalling
+    title: A relay of phosphate
+    summary: The cytokinin receptor passes a phosphate group from protein to protein into the nucleus. Bacteria use relays of the same family.
+    level: advanced
+    needs: [cytokinin]
+    aliases: [two-component-system]
+    sources: [zhang-hormone-transport]
+
+  - id: brassinosteroid-signalling
+    title: Steroids at the door
+    summary: Animals read most steroids inside the cell, plants read theirs at its surface. A chain of proteins then passes the order on to the genes.
+    level: advanced
+    needs: [other-plant-hormones]
+    related: [cell-biology/signal-receptor]
+    sources: [nolan-brassinosteroids]
+
+  - id: hormone-crosstalk
+    title: Hormones in conversation
+    summary: Many genes listen to several hormones and to light. So a plant can weigh growth against defence.
+    level: advanced
+    needs: [della-proteins, other-plant-hormones]
+    sources: [spoel-salicylic-acid]
+
+lessons:
+  - id: one-way-streets
+    title: One-way streets
+    short: One-way streets
+    goal: Steer auxin through a row of cells, and see how a cell reads it.
+    teaches: [polar-auxin-transport, auxin-perception]
+
+  - id: brakes-and-locks
+    title: Brakes and locks
+    short: Brakes and locks
+    goal: Release the brake on a stem, close a pore, and wake a seed.
+    teaches: [della-proteins, aba-signalling, waking-a-seed]
+
+  - id: relays-and-conversations
+    title: Relays and conversations
+    short: Relays and conversations
+    goal: Pass a message from the surface to the genes, and see how hormones overrule each other.
+    teaches: [cytokinin-signalling, brassinosteroid-signalling, hormone-crosstalk]
+
+checkpoint:
+  id: how-hormones-give-orders-checkpoint
+  title: "The plant that won't listen"
+  short: Checkpoint
+  goal: Find out which step is broken in plants that ignore a hormone.

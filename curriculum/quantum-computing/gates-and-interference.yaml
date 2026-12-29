@@ -1,0 +1,83 @@
+format: unit/1
+id: gates-and-interference
+title: Gates and interference
+question: How can you compute with something that changes when you look?
+summary: The moves that change a qubit, the hidden signs of amplitudes, and how paths that cancel leave the right answer behind.
+
+animal:
+  model: neon-tetra
+  name: Neon tetra
+  story: >-
+    The blue stripe of a neon tetra is made by interference. Stacks of thin plates in its skin
+    reflect light, and the waves add up for some colours and cancel for others. When the spacing
+    changes, so does the colour.
+  source: yoshioka-neon-tetra-colour
+  where: Abstract, and section 1 (Introduction), fourth paragraph
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3024824/
+
+concepts:
+  - id: quantum-gate
+    title: Quantum gates
+    summary: A gate changes the amplitudes of a qubit in a fixed way. Every quantum gate can be undone.
+    level: foundations
+    needs: [qubit]
+    sources: [hughes-quantum-computing-curious, watrous-understanding-quantum-information-computation]
+  - id: quantum-circuit
+    title: Quantum circuits
+    summary: A plan of gates and measurements, read from left to right. Each line is a qubit, and each box is a gate.
+    level: foundations
+    needs: [quantum-gate, qubit-measurement]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: hadamard-gate
+    title: The Hadamard gate
+    summary: It turns a 0 or a 1 into an equal superposition. Used twice, it brings back the state that it started from.
+    level: foundations
+    needs: [quantum-gate, qubit-measurement]
+    sources: [hughes-quantum-computing-curious, watrous-understanding-quantum-information-computation]
+  - id: phase
+    title: Phase
+    summary: An amplitude has a direction and a size, such as a minus sign. Measurement hides it, and later gates show only differences between amplitudes.
+    level: foundations
+    needs: [hadamard-gate]
+    aliases: [relative-phase]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: interference-in-circuits
+    title: Interference in a circuit
+    summary: When several paths lead to the same result, their amplitudes add. Equal signs make the result likelier, and opposite signs cancel.
+    level: foundations
+    needs: [phase, quantum-circuit, quantum-mechanics/quantum-interference]
+    related: [physics/wave-interference]
+    sources: [hughes-quantum-computing-curious, watrous-understanding-quantum-information-computation]
+
+lessons:
+  - id: a-move-for-a-qubit
+    title: A move for a qubit
+    short: A move for a qubit
+    goal: What a quantum gate does, and why every one of them can be undone.
+    teaches: [quantum-gate]
+  - id: reading-a-circuit
+    title: Reading a circuit
+    short: Reading a circuit
+    goal: How to read a quantum circuit like a score.
+    teaches: [quantum-circuit]
+  - id: the-coin-that-remembers
+    title: The coin that remembers
+    short: The coin that remembers
+    goal: Why one Hadamard gate gives chance, and two give certainty.
+    teaches: [hadamard-gate]
+  - id: the-hidden-sign
+    title: The hidden sign
+    short: The hidden sign
+    goal: How two states with the same chances can still be different.
+    teaches: [phase]
+  - id: paths-that-cancel
+    title: Paths that cancel
+    short: Paths that cancel
+    goal: How a circuit makes wrong answers disappear.
+    teaches: [interference-in-circuits]
+
+checkpoint:
+  id: gates-and-interference-checkpoint
+  title: Make it cancel
+  short: Checkpoint
+  goal: Read circuits and predict their results, with signs that add up and signs that cancel.

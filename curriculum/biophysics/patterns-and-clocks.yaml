@@ -1,0 +1,88 @@
+format: unit/1
+id: patterns-and-clocks
+title: Patterns and clocks
+question: How can cells make a pattern when nobody is in charge?
+summary: Simple rules between neighbours, repeated many times, make switches, clocks, patterns and flowing tissues.
+
+animal:
+  model: ocellated-lizard
+  name: Ocellated lizard
+  story: As the ocellated lizard Timon lepidus grows, its skin scales flip between green and black depending on their neighbours, creating labyrinthine patterns described as a living cellular automaton.
+  source: sciencedaily-ocellated-lizard-2022
+  where: Labyrinths of scales section
+  link: https://www.sciencedaily.com/releases/2022/01/220127114348.htm
+
+concepts:
+  - id: bistable-switch
+    title: A switch that remembers
+    summary: Positive feedback lets a cell settle into either of two stable states and stay there after the signal fades.
+    level: advanced
+    needs: [cooperative-binding, mathematics/systems-of-differential-equations, mathematics/stability]
+    related: [genetics/operon, cell-biology/cell-differentiation]
+    aliases: [positive-feedback, hysteresis]
+    sources: [best-introducing-mathematical-biology]
+  - id: biological-oscillator
+    title: How a cell keeps time
+    summary: A product that shuts off its own making, but late, can rise and fall again and again. Many clocks in cells work like this.
+    level: advanced
+    needs: [biology/negative-feedback, mathematics/systems-of-differential-equations]
+    related: [mathematics/bifurcations]
+    aliases: [delayed-negative-feedback]
+    sources: [best-introducing-mathematical-biology]
+  - id: synchronisation
+    title: Cells that beat together
+    summary: Clocks that feel each other, even weakly, can fall into step, as long as their own speeds are not too different.
+    level: advanced
+    needs: [biological-oscillator]
+    related: [mathematics/synchronisation, physics/driven-oscillation]
+    sources: []
+  - id: tissue-as-a-liquid
+    title: Tissues that flow
+    summary: Mixed cells can sort themselves out like oil and water. Cells that hold each other tightly end up inside, the others around them.
+    level: advanced
+    needs: [cell-stiffness, viscoelasticity, physics/surface-tension]
+    related: [cell-biology/anchoring-junction]
+    aliases: [differential-adhesion, cell-sorting]
+    sources: [wu-tissue-morphogenesis]
+  - id: living-automaton
+    title: A lizard that computes
+    summary: "An ocellated lizard's scales switch green or black by neighbours, turning continuous skin physics into discrete cellular-automaton rules."
+    level: expert
+    needs: [mathematics/reaction-diffusion, mathematics/cellular-automata]
+    related: [cell-biology/turing-pattern]
+    sources: [milinkovitch-reaction-diffusion-skin-patterns]
+  - id: tissue-jamming
+    title: When cells get stuck
+    summary: A cell sheet can flow like a liquid or lock like a solid; cell shape often marks the shift in models.
+    level: expert
+    needs: [tissue-as-a-liquid]
+    related: [physics/jamming, active-matter]
+    sources: []
+
+lessons:
+  - id: a-switch-that-remembers
+    title: A switch that remembers
+    short: A switch that remembers
+    goal: Build a memory out of a molecule that helps itself.
+    teaches: [bistable-switch]
+  - id: how-a-cell-keeps-time
+    title: How a cell keeps time
+    short: How a cell keeps time
+    goal: Make a clock from a delay, and let many clocks fall into step.
+    teaches: [biological-oscillator, synchronisation]
+  - id: tissues-that-flow
+    title: Tissues that flow
+    short: Tissues that flow
+    goal: See how cells sort themselves out, and when they get stuck.
+    teaches: [tissue-as-a-liquid, tissue-jamming]
+  - id: a-lizard-that-computes
+    title: A lizard that computes
+    short: A lizard that computes
+    goal: Follow the rules by which scales change colour.
+    teaches: [living-automaton]
+
+checkpoint:
+  id: patterns-and-clocks-checkpoint
+  title: Write the rules
+  short: Checkpoint
+  goal: Choose rules for neighbours, and predict the pattern.

@@ -1,0 +1,94 @@
+format: unit/1
+id: strong-but-light
+title: Strong but light
+question: How can a body be strong without being heavy?
+summary: Bones, shells and joints are built from weak and brittle stuff. Their shape and their inner structure make them strong, tough and smooth.
+
+animal:
+  model: hero-shrew
+  name: Hero shrew
+  story: In 1917, Herbert Lang reported seeing a barefoot man weighing roughly 160 pounds balance on one leg atop a hero shrew for several minutes, after which the shrew walked away.
+  source: allen-scutisorex-1917
+  where: Page 782 (PDF page 14)
+  link: https://archive.org/details/bulletin-american-museum-natural-history-37-769-784
+
+concepts:
+  - id: levers-in-the-body
+    title: Levers in the body
+    summary: Most muscles pull close to a joint, so they have to pull several times harder than the load they move.
+    level: foundations
+    needs: [physics/torque]
+    related: [physics/mechanical-advantage]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: tissue-stiffness
+    title: How stiff tissues are
+    summary: Stiffness tells how strongly a material resists being stretched. Bone is more than a million times stiffer than brain.
+    level: core
+    needs: [physics/hookes-law]
+    related: [cell-stiffness]
+    aliases: [youngs-modulus-of-tissues]
+    sources: []
+  - id: hollow-bones
+    title: Why long bones are hollow
+    summary: When a bone bends, its outer layers carry most of the load. So a tube is stiffer than a solid rod of the same weight.
+    level: core
+    needs: [tissue-stiffness]
+    related: [levers-in-the-body]
+    sources: []
+  - id: tough-tissues
+    title: Hard, but not brittle
+    summary: Bone and shell join hard mineral with a little soft protein. Cracks have to turn and branch in it, and so many of them stop.
+    level: core
+    needs: [tissue-stiffness]
+    related: [unfolding-under-force]
+    aliases: [fracture-toughness]
+    sources: []
+  - id: joint-lubrication
+    title: How joints glide
+    summary: Cartilage is full of water. Under load the water inside carries most of the weight, so the surfaces glide with very little friction.
+    level: core
+    needs: [tissue-stiffness, physics/friction]
+    related: [physics/pressure]
+    aliases: [cartilage]
+    sources: []
+  - id: bones-that-adapt
+    title: Bones that adapt
+    summary: Bone is rebuilt all the time. It gets stronger where it is loaded and is lost where the load is missing, as in astronauts.
+    level: core
+    needs: [tissue-stiffness]
+    related: [cell-biology/mechanotransduction]
+    aliases: [wolffs-law]
+    sources: [di-cellular-mechanotransduction-health-diseases]
+
+lessons:
+  - id: a-hard-way-to-hold-a-bag
+    title: A hard way to hold a bag
+    short: A hard way to hold a bag
+    goal: Work out how hard your arm pulls when you hold something.
+    teaches: [levers-in-the-body]
+  - id: from-brain-to-bone
+    title: From brain to bone
+    short: From brain to bone
+    goal: Compare how stiff the parts of a body are, and how to measure it.
+    teaches: [tissue-stiffness]
+  - id: why-long-bones-are-hollow
+    title: Why long bones are hollow
+    short: Why long bones are hollow
+    goal: See why the middle of a bone can be left out.
+    teaches: [hollow-bones]
+  - id: why-shells-rarely-shatter
+    title: Why shells rarely shatter
+    short: Why shells rarely shatter
+    goal: See how a little soft glue stops a crack.
+    teaches: [tough-tissues]
+  - id: joints-and-bones-at-work
+    title: Joints and bones at work
+    short: Joints and bones at work
+    goal: Find out why joints glide, and how bone answers to its load.
+    teaches: [joint-lubrication, bones-that-adapt]
+
+checkpoint:
+  id: strong-but-light-checkpoint
+  title: Build a better leg
+  short: Checkpoint
+  goal: Use levers, stiffness, shape and toughness together.

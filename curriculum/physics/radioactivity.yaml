@@ -1,0 +1,81 @@
+format: unit/1
+id: radioactivity
+title: Radioactivity
+question: Are bananas radioactive?
+summary: "Nuclei that change by pure chance, what they send out, and the energy in splitting and joining them."
+
+animal:
+  model: przewalski-horse
+  name: "Przewalski's horse"
+  story: >-
+    In 1998, twelve years after the Chernobyl disaster, Przewalski's horses were introduced into
+    the Exclusion Zone. A wild population still grazes there today, showing how wildlife
+    persists in a landscape shaped by radioactivity.
+  source: wikipedia-chernobyl-exclusion-zone
+  where: "Section Post-1991: Independent Ukraine"
+  link: https://en.wikipedia.org/wiki/Chernobyl_exclusion_zone
+
+concepts:
+  - id: radioactivity
+    title: Radioactivity
+    summary: "Some atomic nuclei are unstable. Without any cause from outside, they change and send out radiation."
+    level: foundations
+    needs: [chemistry/atomic-nucleus, chemistry/isotope]
+    aliases: [radioactive-decay]
+    sources: [pdg-review-particle-physics]
+  - id: ionising-radiation
+    title: Ionising radiation
+    summary: "Alpha, beta and gamma rays can knock electrons out of atoms. They differ in how far they get."
+    level: foundations
+    needs: [radioactivity, chemistry/ion]
+    related: [biophysics/absorbed-dose]
+    aliases: [alpha-radiation, beta-radiation, gamma-radiation]
+    sources: [pdg-review-particle-physics]
+  - id: half-life
+    title: Half-life
+    summary: "Nobody can say when one nucleus will decay. Of many, half are gone after a fixed time, the half-life."
+    level: foundations
+    needs: [radioactivity, mathematics/probability]
+    sources: [pdg-review-particle-physics]
+  - id: radiometric-dating
+    title: Dating with radioactivity
+    summary: The share of a radioactive substance that has decayed tells the age of a rock or a bone.
+    level: foundations
+    needs: [half-life]
+    related: [chemistry/radiocarbon-dating]
+    sources: [pdg-review-particle-physics]
+  - id: nuclear-fission
+    title: Nuclear fission
+    summary: "A heavy nucleus such as uranium can split in two, and this sets energy free. Nuclear power stations use it."
+    level: foundations
+    needs: [chemistry/atomic-nucleus, mass-energy-equivalence]
+    sources: [pdg-review-particle-physics]
+  - id: nuclear-fusion
+    title: Nuclear fusion
+    summary: Light nuclei can join into a heavier one and set energy free. This powers the Sun.
+    level: foundations
+    needs: [chemistry/atomic-nucleus, mass-energy-equivalence, electric-charge]
+    sources: [pdg-review-particle-physics]
+
+lessons:
+  - id: nuclei-that-change
+    title: Nuclei that change
+    short: Nuclei that change
+    goal: "What is really going on in a banana, a rock and a smoke detector."
+    teaches: [radioactivity, ionising-radiation]
+  - id: half-of-what-is-left
+    title: Half of what is left
+    short: Half of what is left
+    goal: How pure chance makes a clock that can date the oldest rocks.
+    teaches: [half-life, radiometric-dating]
+  - id: splitting-and-joining
+    title: Splitting and joining
+    short: Splitting and joining
+    goal: Why both splitting heavy nuclei and joining light ones sets energy free.
+    teaches: [nuclear-fission, nuclear-fusion]
+
+checkpoint:
+  id: radioactivity-checkpoint
+  title: The horses of Chernobyl
+  short: Checkpoint
+  goal: Use half-lives and radiation to follow what has changed around the power station since 1986.

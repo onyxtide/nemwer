@@ -1,0 +1,76 @@
+format: unit/1
+id: the-rocket-equation
+title: The rocket equation
+question: Why is a rocket on the pad almost all propellant?
+summary: The exponential cost of speed, specific impulse, optimal staging, nozzles and launch losses.
+
+animal:
+  model: bar-tailed-godwit
+  name: Bar-tailed godwit
+  story: >-
+    Bar-tailed godwits nesting in Alaska migrate non-stop across the Pacific to New Zealand, the
+    longest known non-stop bird flight. Before departing, they build the greatest fat loads of any
+    migratory bird studied, shrinking their digestive organs to do so.
+  source: wikipedia-bar-tailed-godwit
+  where: Lead paragraph and section Distribution and migration, paragraph 1
+  link: https://en.wikipedia.org/wiki/Bar-tailed_godwit
+
+concepts:
+  - id: rocket-equation
+    title: The rocket equation
+    summary: Tsiolkovsky's equation ties speed change to exhaust speed and the logarithm of initial to final mass ratio.
+    level: core
+    needs: [rocket-thrust, physics/conservation-of-momentum, mathematics/logarithms]
+    sources: [niemeyer-rocket-propulsion-notes, soler-fundamentals-aerospace-engineering]
+  - id: specific-impulse
+    title: Specific impulse
+    summary: Specific impulse measures thrust per weight-flow of propellant, letting engineers compare engine efficiency in seconds.
+    level: core
+    needs: [exhaust-speed]
+    sources: [niemeyer-rocket-propulsion-notes, soler-fundamentals-aerospace-engineering]
+  - id: mass-ratio-and-staging
+    title: Mass ratio and staging
+    summary: Because mass ratio grows exponentially with speed gain, splitting a rocket into stages keeps launch mass practical.
+    level: core
+    needs: [rocket-equation, rocket-staging]
+    sources: [niemeyer-rocket-propulsion-notes, soler-fundamentals-aerospace-engineering]
+  - id: nozzle-flow
+    title: Rocket nozzle flow
+    summary: A converging-diverging nozzle accelerates hot gas past sound speed, converting thermal energy into directed exhaust momentum.
+    level: core
+    needs: [exhaust-speed, engineering/converging-diverging-nozzle]
+    sources: [niemeyer-rocket-propulsion-notes, soler-fundamentals-aerospace-engineering]
+  - id: ascent-losses
+    title: Ascent losses
+    summary: Gravity pull, air drag and steering turns force real rockets to spend more speed change than orbital speed alone.
+    level: core
+    needs: [getting-to-orbit, physics/drag-force]
+    sources: [niemeyer-rocket-propulsion-notes, weber-orbital-mechanics-astrodynamics]
+
+lessons:
+  - id: the-tyranny-of-mass
+    title: The rocket equation
+    short: Equation and Isp
+    goal: See why doubling speed demands far more than twice the propellant.
+    teaches: [rocket-equation, specific-impulse]
+  - id: beating-the-exponential
+    title: Beating the exponential
+    short: Mass ratio and staging
+    goal: Split a single heavy rocket into stages and watch launch mass drop.
+    teaches: [mass-ratio-and-staging]
+  - id: accelerating-gas
+    title: Accelerating exhaust gas
+    short: Nozzle flow
+    goal: Trace gas flow through the throat and bell of a rocket nozzle.
+    teaches: [nozzle-flow]
+  - id: paying-for-gravity-and-air
+    title: Gravity and drag losses
+    short: Ascent losses
+    goal: Budget the extra speed needed to fight gravity and air during climb.
+    teaches: [ascent-losses]
+
+checkpoint:
+  id: the-rocket-equation-checkpoint
+  title: Budget a launch
+  short: Checkpoint
+  goal: Calculate mass ratios, staging gains, nozzle physics and ascent losses.

@@ -1,0 +1,124 @@
+format: unit/1
+id: cities-of-coral
+title: Cities of coral
+question: How can a crowded city stand in an empty sea?
+summary: >-
+  Coral reefs are built by animals in nutrient-poor water. Partnerships keep them alive, and heat
+  breaks the most important one.
+
+animal:
+  model: parrotfish
+  name: Parrotfish
+  story: >-
+    Parrotfish scrape algae from coral and rock using beak-like teeth, grind the rubble between throat
+    teeth and excrete it as coral sand. One humphead parrotfish can produce 90 kilograms of sand each
+    year.
+  source: wikipedia-parrotfish
+  where: Sections 'Description' and 'Biology'
+  link: https://en.wikipedia.org/wiki/Parrotfish
+
+concepts:
+  - id: coral-animals
+    title: Corals are animals
+    summary: >-
+      A coral is a colony of small animals called polyps. Each has a mouth and tentacles, like a tiny
+      anemone.
+    level: foundations
+    needs: [stinging-animals]
+    aliases: [polyp, coral-colony]
+    sources: [dormann-marine-ecology-notes]
+  - id: reef-building
+    title: Building a reef
+    summary: >-
+      Stony corals lay down limestone beneath them. Waves, fish, urchins and sponges wear it away, so
+      reefs grow where building wins.
+    level: core
+    needs: [coral-animals]
+    related: [ecology/ecosystem-engineer]
+    aliases: [bioerosion, calcification]
+    sources: [dormann-marine-ecology-notes, webb-introduction-oceanography]
+  - id: coral-partners
+    title: The algae inside corals
+    summary: >-
+      Algae live inside the cells of corals. They pass on food made with light, and get shelter and
+      nutrients in return.
+    level: core
+    needs: [coral-animals, phytoplankton]
+    related: [ecology/mutualism, cell-biology/endosymbiosis]
+    aliases: [zooxanthellae, symbiodiniaceae]
+    sources: [jacobovitz-coral-dinoflagellate-symbiosis, bhattacharya-host-coral-bleaching-response, dormann-marine-ecology-notes]
+  - id: coral-bleaching
+    title: Coral bleaching
+    summary: >-
+      Under heat stress, corals lose their algae and turn white. A bleached coral is still alive, yet it
+      goes hungry and may die.
+    level: core
+    needs: [coral-partners]
+    sources: [smith-marine-heatwaves, bhattacharya-host-coral-bleaching-response, dormann-marine-ecology-notes]
+  - id: atolls
+    title: Atolls
+    summary: >-
+      Rings of coral in the open ocean. Darwin worked out that they grow upwards while an old volcano
+      sinks beneath them.
+    level: core
+    needs: [reef-building, sea-floor]
+    aliases: [fringing-reef, barrier-reef]
+    sources: [webb-introduction-oceanography, kench-effects-environmental-climatic-changes]
+  - id: partners-on-the-reef
+    title: Partners on the reef
+    summary: >-
+      Clownfish live among the stinging tentacles of an anemone, and both gain from it. Reefs are full of
+      such partnerships.
+    level: core
+    needs: [stinging-animals]
+    related: [ecology/mutualism]
+    aliases: [clownfish-and-anemone]
+    sources: [goulet-clownfish-anemones, rossbach-giant-clams]
+  - id: reef-recycling
+    title: Nothing is wasted on a reef
+    summary: >-
+      Reefs thrive in poor water because microbes and sponges recycle dissolved food quickly before it
+      drifts away.
+    level: advanced
+    needs: [coral-partners, nutrients-in-the-sea, sponges]
+    aliases: [sponge-loop, darwins-paradox]
+    sources: [nelson-microbial-interactions-dissolved-organic]
+
+lessons:
+  - id: a-city-built-by-animals
+    title: A city built by animals
+    short: A city built by animals
+    goal: >-
+      How colonies of tiny coral polyps lay down limestone skeletons that grow into huge reefs.
+    teaches: [coral-animals, reef-building]
+  - id: the-gardener-in-the-cell
+    title: The gardener in the cell
+    short: The gardener in the cell
+    goal: >-
+      Why a coral keeps algae inside its cells, and what heat does to the partnership.
+    teaches: [coral-partners, coral-bleaching]
+  - id: rings-in-the-sea
+    title: Rings in the sea
+    short: Rings in the sea
+    goal: >-
+      How Darwin explained coral islands with a lagoon in the middle.
+    teaches: [atolls]
+  - id: living-together
+    title: Living together
+    short: Living together
+    goal: >-
+      Who helps whom on a crowded reef, and what each side gets.
+    teaches: [partners-on-the-reef]
+  - id: nothing-is-wasted
+    title: Nothing is wasted
+    short: Nothing is wasted
+    goal: >-
+      How so much life can stand in water with so little food.
+    teaches: [reef-recycling]
+
+checkpoint:
+  id: cities-of-coral-checkpoint
+  title: City planning
+  short: Checkpoint
+  goal: >-
+    Use builders, partners and recyclers to explain why one reef thrives and another fades.

@@ -1,0 +1,83 @@
+format: unit/1
+id: how-rockets-fly
+title: How rockets fly
+question: What does a rocket push against in empty space?
+summary: Jet thrust without air, why rockets carry their own oxidiser, staging and reaching orbit safely.
+
+animal:
+  model: nautilus
+  name: Chambered nautilus
+  story: >-
+    The chambered nautilus swims by jet propulsion, drawing water into and out of its living chamber
+    through its hyponome. Jet propulsion is generally inefficient, yet the nautilus is particularly
+    efficient among jet-propelled animals such as squid and jellyfish.
+  source: wikipedia-nautilus
+  where: Section Physiology > Buoyancy and movement, paragraph 1
+  link: https://en.wikipedia.org/wiki/Nautilus
+
+concepts:
+  - id: rocket-thrust
+    title: Rocket thrust
+    summary: Throwing mass backwards pushes a rocket forwards, so rockets work in vacuum without air to push against.
+    level: foundations
+    needs: []
+    related: [physics/conservation-of-momentum]
+    sources: [niemeyer-rocket-propulsion-notes, soler-fundamentals-aerospace-engineering]
+  - id: propellants
+    title: Propellants and oxidisers
+    summary: Because space has no oxygen, chemical rockets carry both fuel and oxidiser onboard as propellants.
+    level: foundations
+    needs: [rocket-thrust]
+    sources: [niemeyer-rocket-propulsion-notes, doody-basics-space-flight]
+  - id: exhaust-speed
+    title: Exhaust speed
+    summary: Faster exhaust produces more push from the same mass of propellant, reducing how much propellant a rocket needs.
+    level: foundations
+    needs: [rocket-thrust]
+    sources: [niemeyer-rocket-propulsion-notes, soler-fundamentals-aerospace-engineering]
+  - id: rocket-staging
+    title: Rocket staging
+    summary: Dropping empty tanks and engines in stages stops the rocket from hauling dead weight all the way to orbit.
+    level: foundations
+    needs: [propellants]
+    sources: [niemeyer-rocket-propulsion-notes, soler-fundamentals-aerospace-engineering]
+  - id: reusable-rockets
+    title: Reusable rockets
+    summary: Landing and reflying spent stages cuts hardware waste, though it requires extra propellant and sturdy structures.
+    level: foundations
+    needs: [rocket-staging]
+    sources: [doody-basics-space-flight]
+  - id: getting-to-orbit
+    title: Getting to orbit
+    summary: Reaching orbit is mostly about gaining sideways speed, not just climbing above the atmosphere.
+    level: foundations
+    needs: [rocket-staging, orbit-as-free-fall]
+    sources: [doody-basics-space-flight, niemeyer-rocket-propulsion-notes]
+
+lessons:
+  - id: pushing-nothing
+    title: Pushing against nothing
+    short: Rocket thrust
+    goal: Explain how recoil moves a rocket forward in the vacuum of space.
+    teaches: [rocket-thrust]
+  - id: carrying-your-own-air
+    title: Carrying your own air
+    short: Propellants and speed
+    goal: See why space rockets pack oxidiser and why exhaust speed matters.
+    teaches: [propellants, exhaust-speed]
+  - id: dropping-the-empty-parts
+    title: Dropping the empty parts
+    short: Staging and reuse
+    goal: Weigh the benefits of dropping spent stages against bringing them back to land.
+    teaches: [rocket-staging, reusable-rockets]
+  - id: sideways-to-stay-up
+    title: Sideways to stay up
+    short: Getting to orbit
+    goal: Follow a launch curving from vertical climb into horizontal orbital speed.
+    teaches: [getting-to-orbit]
+
+checkpoint:
+  id: how-rockets-fly-checkpoint
+  title: From pad to orbit
+  short: Checkpoint
+  goal: Trace thrust, exhaust, staging and sideways speed through a complete launch.

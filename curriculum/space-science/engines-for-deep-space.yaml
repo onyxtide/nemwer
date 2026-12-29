@@ -1,0 +1,82 @@
+format: unit/1
+id: engines-for-deep-space
+title: Engines for deep space
+question: How can a push as light as a sheet of paper reach the asteroids?
+summary: Chemical engine cycles, electric thrusters, slow spiral paths, solar sails and nuclear propulsion concepts.
+
+animal:
+  model: ballooning-spider
+  name: Ballooning spider
+  story: >-
+    Linyphiid spiders can lift off without wind by releasing splayed silk threads in
+    atmospheric-strength electric fields. Researchers showed switching these fields on and off
+    triggers ballooning and lift, suggesting spiders detect and use electric fields.
+  source: bristol-news-spider-ballooning-2018
+  where: Article body, paragraphs 5, 8-10, 12
+  link: https://www.bristol.ac.uk/news/2018/july/spiders-electric-fields-.html
+
+concepts:
+  - id: engine-cycles
+    title: Liquid engine cycles
+    summary: Gas-generator, expander and staged-combustion cycles trade pump efficiency, pressure and mechanical complexity.
+    level: advanced
+    needs: [nozzle-flow]
+    sources: [niemeyer-rocket-propulsion-notes]
+  - id: electric-propulsion
+    title: Electric propulsion
+    summary: Electric and magnetic fields accelerate ionised propellant far faster than combustion, yielding tiny thrust with remarkable efficiency.
+    level: advanced
+    needs: [specific-impulse, physics/electric-field]
+    aliases: [ion-engine]
+    sources: [nasa-small-spacecraft-technology, nasa-smallsat-in-space-propulsion]
+  - id: low-thrust-spirals
+    title: Low-thrust spirals
+    summary: Continuous gentle thrust spirals slowly outwards instead of kicking abruptly, raising required delta-v while slashing propellant mass.
+    level: advanced
+    needs: [electric-propulsion, delta-v, orbital-energy]
+    sources: [nasa-small-spacecraft-technology, nasa-smallsat-in-space-propulsion]
+  - id: solar-sails
+    title: Solar sails
+    summary: Large mirror-thin sails catch steady momentum from reflected sunlight, changing orbits without carrying propellant.
+    level: advanced
+    needs: [physics/radiation-pressure]
+    sources: [nasa-small-spacecraft-technology, nasa-smallsat-in-space-propulsion]
+  - id: nuclear-propulsion
+    title: Nuclear thermal propulsion
+    summary: A compact fission reactor heats a light propellant directly to raise exhaust speed without chemical combustion limits.
+    level: advanced
+    needs: [specific-impulse, physics/nuclear-fission]
+    sources: [niemeyer-rocket-propulsion-notes, nasa-space-nuclear-propulsion]
+
+lessons:
+  - id: how-turbopumps-feed
+    title: How engines feed themselves
+    short: Engine cycles
+    goal: Compare open gas-generator exhaust against closed staged combustion.
+    teaches: [engine-cycles]
+  - id: whisper-of-ions
+    title: High-speed ion beams
+    short: Electric propulsion
+    goal: Weigh low thrust against huge specific impulse for deep-space missions.
+    teaches: [electric-propulsion]
+  - id: spiralling-outward
+    title: Spiralling outward
+    short: Low-thrust spirals
+    goal: Contrast impulsive Hohmann burns with continuous gentle spiral transfers.
+    teaches: [low-thrust-spirals]
+  - id: sailing-on-photons
+    title: Sailing on sunlight
+    short: Solar sails
+    goal: Tilt a reflective sail to spiral inward towards the Sun or outward past Earth.
+    teaches: [solar-sails]
+  - id: heating-without-burning
+    title: Heating without burning
+    short: Nuclear propulsion
+    goal: See why separating heat source from light exhaust boosts efficiency.
+    teaches: [nuclear-propulsion]
+
+checkpoint:
+  id: engines-for-deep-space-checkpoint
+  title: Choose the engine
+  short: Checkpoint
+  goal: Match chemical, electric, solar-sail and nuclear propulsion to mission profiles.

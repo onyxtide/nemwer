@@ -1,0 +1,82 @@
+format: unit/1
+id: one-species-many-genomes
+title: One species, many genomes
+question: Can one genome stand for a whole species?
+summary: Members of a species don't all have the same genes. Working with many genomes at once changes the maps we use, the questions we ask and the mistakes we make.
+
+animal:
+  model: mediterranean-mussel
+  name: Mediterranean mussel
+  story: >-
+    Scientists sequenced a Mediterranean mussel genome and 14 more individuals, finding 45,000 core
+    genes plus about 15,000 dispensable genes. Those extra genes can be completely missing in some
+    mussels.
+  source: iim-csic-mussel-pangenome
+  where: Opening body
+  link: https://iim.csic.es/en/sequencing-of-the-mussel-genome-reveals-a-system-of-genes-that-could-explain-its-great-immune-resistance/
+
+concepts:
+  - id: core-and-accessory-genes
+    title: Genes that some do without
+    summary: The core is what every member of a species has. The rest is found in some and missing in others, and can be much larger.
+    level: advanced
+    needs: [gene-prediction, orthologs-and-paralogs]
+    related: [genetics/horizontal-gene-transfer]
+    sources: [tettelin-pangenome, matthews-gentle-introduction-pangenomics]
+  - id: open-pangenome
+    title: Does the list ever end?
+    summary: Each new genome may add genes that were never seen before. If that never stops, the species has an open pangenome.
+    level: advanced
+    needs: [core-and-accessory-genes, rarefaction]
+    aliases: [pangenome]
+    sources: [tettelin-pangenome, matthews-gentle-introduction-pangenomics]
+  - id: reference-bias
+    title: The pull of the reference
+    summary: Reads that look like the reference are placed more easily than others. So what is different is seen less often than it should be.
+    level: advanced
+    needs: [read-mapping, variant-calling]
+    sources: [matthews-gentle-introduction-pangenomics]
+  - id: whole-genome-alignment
+    title: Blocks that moved
+    summary: Genomes of related species share long blocks with the same genes in the same order. Between them, blocks have moved, turned or vanished.
+    level: advanced
+    needs: [seed-and-extend, scaffolding]
+    related: [genetics/structural-variant]
+    aliases: [synteny]
+    sources: [dutheil-statistical-population-genomics, galaxy-training-network, hendrix-applied-bioinformatics]
+  - id: genome-graph
+    title: A map with side roads
+    summary: Instead of one line of letters, a network holds many genomes. Where they differ, the road forks and joins again.
+    level: expert
+    needs: [reference-bias, de-bruijn-graph, whole-genome-alignment]
+    related: [mathematics/networks]
+    aliases: [variation-graph]
+    sources: [matthews-gentle-introduction-pangenomics]
+
+lessons:
+  - id: genes-that-some-do-without
+    title: Genes that some do without
+    short: Genes some do without
+    goal: Count the genes of a species, and find out whether the list ever ends.
+    teaches: [core-and-accessory-genes, open-pangenome]
+  - id: the-pull-of-the-reference
+    title: The pull of the reference
+    short: Pull of the reference
+    goal: Measure how much a map hides about genomes that differ from it.
+    teaches: [reference-bias]
+  - id: blocks-that-moved
+    title: Blocks that moved
+    short: Blocks that moved
+    goal: Compare whole genomes and see how their chapters were shuffled.
+    teaches: [whole-genome-alignment]
+  - id: a-map-with-side-roads
+    title: A map with side roads
+    short: A map with side roads
+    goal: Place reads on a map that shows many genomes at once.
+    teaches: [genome-graph]
+
+checkpoint:
+  id: one-species-many-genomes-checkpoint
+  title: Fifteen mussels
+  short: Checkpoint
+  goal: Describe a species by all its genomes instead of one, and say what changes.

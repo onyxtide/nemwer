@@ -1,0 +1,95 @@
+format: unit/1
+id: your-bodys-defenders
+title: Your body's defenders
+question: How does your body know what doesn't belong in it?
+summary: "A first tour of the immune system: who is on guard, what counts as foreign, and why you get hot and sleepy when you are ill."
+
+animal:
+  model: rhizocephalan-barnacle
+  name: Rhizocephalan barnacle
+  story: >-
+    This strange cousin of the shrimp hides inside a crab. The crab doesn't throw it out. It even cares for
+    the stranger's eggs as if they were its own.
+  source: waiho-zombie-alert-how-does
+  where: Abstract
+  link: https://doi.org/10.3389/frym.2020.00094
+
+concepts:
+  - id: immune-system
+    title: Immune system
+    summary: All the cells and organs that protect your body from germs. They have to find an invader among trillions of your own cells.
+    level: foundations
+    needs: [germ-theory]
+    sources: [nicholson-immune-system, louwe-innate-immune-system-fights]
+
+  - id: white-blood-cell
+    title: White blood cell
+    summary: The cells of your immune system. Some eat germs, some make weapons against them, and some remember them for years.
+    level: foundations
+    needs: [immune-system]
+    related: [cell-biology/stem-cell]
+    sources: [nicholson-immune-system, kaiser-microbiology]
+
+  - id: self-and-foreign
+    title: Self and foreign
+    summary: Your defenders must attack germs and leave your own body, your food and your helpful microbes alone.
+    level: foundations
+    needs: [immune-system]
+    related: [self-tolerance]
+    sources: [lundy-immune-system-sickness-health, louwe-innate-immune-system-fights]
+
+  - id: antigen
+    title: Antigen
+    summary: A shape that some of your white blood cells can recognise exactly, such as a bit of a germ's coat.
+    level: foundations
+    needs: [self-and-foreign, white-blood-cell]
+    related: [antibody]
+    sources: [kaiser-microbiology]
+
+  - id: innate-and-adaptive
+    title: Fast and slow defence
+    summary: One part of your defence is there from birth and strikes within hours. The other learns each germ, takes days, and remembers it.
+    level: foundations
+    needs: [white-blood-cell, antigen]
+    related: [immune-memory, pattern-recognition]
+    sources: [louwe-innate-immune-system-fights, nicholson-immune-system]
+
+  - id: fever
+    title: Fever
+    summary: Your brain turns the heating up when immune cells report germs. Many germs grow more slowly in the heat, and your defenders work faster.
+    level: foundations
+    needs: [immune-system, biology/body-temperature]
+    related: [biology/homeostasis]
+    sources: [kaiser-microbiology]
+
+  - id: sleep-and-defence
+    title: Sleep and defence
+    summary: Germs make you sleepy, and sleep helps your defence. In one study people who slept little caught a cold far more often.
+    level: foundations
+    needs: [immune-system]
+    sources: [hadjimarkou-good-nights-sleep-strengthens, besedovsky-sleep-immune-crosstalk]
+
+lessons:
+  - id: who-is-on-guard
+    title: Who is on guard?
+    short: Who is on guard?
+    goal: Meet the cells that patrol your blood.
+    teaches: [immune-system, white-blood-cell]
+
+  - id: a-stranger-in-the-crab
+    title: A stranger in the crab
+    short: A stranger in the crab
+    goal: Tell a stranger from a friend, first quickly and then precisely.
+    teaches: [self-and-foreign, antigen, innate-and-adaptive]
+
+  - id: hot-and-sleepy
+    title: Hot and sleepy
+    short: Hot and sleepy
+    goal: Find out what a fever and a long sleep are good for.
+    teaches: [fever, sleep-and-defence]
+
+checkpoint:
+  id: your-bodys-defenders-checkpoint
+  title: Seven days of a cold
+  short: Checkpoint
+  goal: Put the events of a cold in order and say who is at work.
