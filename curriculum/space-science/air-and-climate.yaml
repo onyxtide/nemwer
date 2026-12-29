@@ -1,0 +1,86 @@
+format: unit/1
+id: air-and-climate
+title: Air and climate
+question: Why is it cold on a mountain top, although it is closer to the Sun?
+summary: Energy balance, greenhouse models, scale height, temperature profiles, circulation cells and alien clouds.
+
+animal:
+  model: bar-headed-goose
+  name: Bar-headed goose
+  story: >-
+    Bar-headed geese cross the Himalayas non-stop in as little as seven hours. Among 91 tagged
+    birds, they spent 95 per cent of their time below 5,784 metres; one reached 7,290 metres,
+    breathing thin air via high-affinity haemoglobin.
+  source: wikipedia-bar-headed-goose
+  where: Section Ecology (para 2) and Physiology and morphology (para 1)
+  link: https://en.wikipedia.org/wiki/Bar-headed_goose
+
+concepts:
+  - id: equilibrium-temperature
+    title: Equilibrium temperature
+    summary: Balancing absorbed sunlight against outgoing blackbody glow gives a bare planet's baseline temperature.
+    level: core
+    needs: [physics/thermal-radiation, quantum-mechanics/blackbody-radiation]
+    related: [earth-science/energy-budget]
+    sources: [quarles-astrobiology]
+  - id: greenhouse-model
+    title: One-layer greenhouse model
+    summary: An atmosphere transparent to sunlight yet opaque to infrared warms the ground above its equilibrium temperature.
+    level: core
+    needs: [equilibrium-temperature, greenhouse-effect]
+    sources: [quarles-astrobiology]
+  - id: scale-height
+    title: Atmospheric scale height
+    summary: Air pressure drops exponentially with altitude over one scale height, controlled by temperature, gravity and gas mass.
+    level: core
+    needs: [physics/barometric-formula, mathematics/exponential-function]
+    sources: [quarles-astrobiology]
+  - id: temperature-profile
+    title: Temperature profiles
+    summary: Convection cools rising air aloft, while ultraviolet absorption by gases such as ozone creates warm upper inversions.
+    level: core
+    needs: [scale-height, physics/convection]
+    related: [chemistry/ozone-layer]
+    sources: [quarles-astrobiology]
+  - id: atmospheric-circulation
+    title: Planetary circulation
+    summary: Uneven solar heating drives rising air at the equator, while planetary spin deflects winds into circulation cells.
+    level: core
+    needs: [physics/convection, physics/coriolis-effect]
+    related: [earth-science/hadley-cell, earth-science/wind-belts]
+    sources: [fletcher-belt-zone-circulation, read-jupiter-saturn-weather]
+  - id: clouds-on-other-worlds
+    title: Clouds on other worlds
+    summary: "Different temperatures condense different vapours: water on Earth, acid on Venus, ammonia on Jupiter and methane on Titan."
+    level: core
+    needs: [temperature-profile]
+    related: [chemistry/phase-diagram]
+    sources: [read-jupiter-saturn-weather, nasa-science-solar-system]
+
+lessons:
+  - id: balancing-sunlight
+    title: Sunlight in, heat out
+    short: Balance and greenhouse
+    goal: Calculate equilibrium temperature and add one infrared-blocking layer.
+    teaches: [equilibrium-temperature, greenhouse-model]
+  - id: thinning-air-upwards
+    title: Thinning air with height
+    short: Scale height and profile
+    goal: Explain why air thins exponentially and cools as you climb.
+    teaches: [scale-height, temperature-profile]
+  - id: winds-of-a-spinning-globe
+    title: Global wind belts
+    short: Atmospheric circulation
+    goal: Combine rising warm air with rotation to sketch Hadley-style cells.
+    teaches: [atmospheric-circulation]
+  - id: strange-rain-and-clouds
+    title: Clouds beyond water
+    short: Clouds on other worlds
+    goal: Match temperature curves to condensation levels across four planets.
+    teaches: [clouds-on-other-worlds]
+
+checkpoint:
+  id: air-and-climate-checkpoint
+  title: Model an alien sky
+  short: Checkpoint
+  goal: Predict temperatures, scale heights, wind cells and cloud decks on a new planet.

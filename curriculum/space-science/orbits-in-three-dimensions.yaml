@@ -1,0 +1,86 @@
+format: unit/1
+id: orbits-in-three-dimensions
+title: Orbits in three dimensions
+question: Which six numbers tell you where a satellite will be tomorrow?
+summary: Reference frames, Keplerian orbital elements, state vectors, Kepler's equation, ground tracks and Lambert's problem.
+
+animal:
+  model: sooty-shearwater
+  name: Sooty shearwater
+  story: >-
+    Individual non-breeding sooty shearwaters in the Pacific completed a figure-of-eight migration
+    totalling 64,000 km (~40,000 miles), while breeding birds covered 29,000 km.
+  source: massgov-sooty-shearwater
+  where: Life cycle and behavior, paragraph 2
+  link: https://www.mass.gov/info-details/sooty-shearwater
+
+concepts:
+  - id: reference-frames-in-space
+    title: Reference frames in space
+    summary: Inertial frames track motion against distant stars, while rotating frames spin alongside a planet or orbiting pair.
+    level: advanced
+    needs: [two-body-problem]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: orbital-elements
+    title: Orbital elements
+    summary: Six Keplerian numbers fix an orbit's size, shape, tilt, orientation in space and where the spacecraft sits right now.
+    level: advanced
+    needs: [keplers-first-law, reference-frames-in-space]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: state-vectors
+    title: Orbital state vectors
+    summary: Position and velocity vectors carry the exact same six pieces of information as orbital elements and convert both ways.
+    level: advanced
+    needs: [orbital-elements, mathematics/cross-product]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: keplers-equation
+    title: Kepler's equation
+    summary: No simple formula gives position directly from time, so numerical root-finding solves Kepler's equation.
+    level: advanced
+    needs: [keplers-second-law, mathematics/root-finding]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: ground-tracks
+    title: Ground tracks
+    summary: Earth turns eastward underneath an orbiting satellite, shifting each pass westward across a world map.
+    level: advanced
+    needs: [orbital-elements, satellite-orbits]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: lamberts-problem
+    title: Lambert's problem
+    summary: Given two positions and a flight time, Lambert's problem finds the transfer orbit connecting them.
+    level: advanced
+    needs: [keplers-equation, state-vectors, launch-windows]
+    sources: [weber-orbital-mechanics-astrodynamics]
+
+lessons:
+  - id: six-numbers-in-space
+    title: Six numbers for an orbit
+    short: Frames and elements
+    goal: Place an orbit in 3D space using inertial frames and classical elements.
+    teaches: [reference-frames-in-space, orbital-elements]
+  - id: vectors-to-elements
+    title: Position and velocity
+    short: State vectors
+    goal: Convert position and speed vectors into orbital shape and tilt.
+    teaches: [state-vectors]
+  - id: where-is-it-at-time-t
+    title: Finding position over time
+    short: Kepler's equation
+    goal: Solve Kepler's transcendental equation to propagate a satellite forward.
+    teaches: [keplers-equation]
+  - id: paths-across-earth
+    title: Paths over a turning Earth
+    short: Ground tracks
+    goal: Read inclination, period and eccentricity straight from a ground track.
+    teaches: [ground-tracks]
+  - id: aiming-for-a-date
+    title: Hitting a moving target
+    short: Lambert's problem
+    goal: Connect departure and arrival points across fixed flight times.
+    teaches: [lamberts-problem]
+
+checkpoint:
+  id: orbits-in-three-dimensions-checkpoint
+  title: Navigate in 3D
+  short: Checkpoint
+  goal: Switch frames, convert elements and state vectors, propagate and aim transfers.

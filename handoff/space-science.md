@@ -1,69 +1,47 @@
 # Handoff: space science
 
-State on 23 December 2026. Work stopped before the map was written, because the project moves to another model. This page says what is here, what isn't, and what to do next. The rules are in [CONTRIBUTING.md](../CONTRIBUTING.md) and [the guide for a subject](../docs/subject-guide.md), and they win over this page.
+State on 29 December 2026. The complete curriculum map (`curriculum/space-science/map.yaml` and 56 unit files) is built and passes `nemwer check` (0 errors) and `sources/build.py check` (exit 0). No independent map review has been recorded yet, and no lessons exist yet. The rules are in [CONTRIBUTING.md](../CONTRIBUTING.md) and [the guide for a subject](../docs/subject-guide.md), and they win over this page.
 
 ## What is done
 
-- **188 new source records** in `sources/records/`. `python3 sources/build.py check` finds nothing wrong with them. `python3 sources/build.py retractions` found no retracted paper on this day.
-  - Sources for the 56 animal stories.
-  - 112 open reviews and explainers from the catalogue's paper lists, and 16 more papers found outside them, for topics the catalogue covers thinly: heat shields, electric engines, low-thrust paths, orbit determination, optical links, currents in power grids, planetary protection, technosignatures.
-  - Four general sources for beginners and engineers: `doody-basics-space-flight`, `nasa-science-solar-system`, `noaa-space-weather`, `nasa-small-spacecraft-technology`.
-- **A plan of the whole subject** in [space-science-map-plan.md](space-science-map-plan.md): 56 units (13 foundations, 17 core, 19 advanced, 7 expert) with question, animal and story, concept ids with what they need, how the lessons share them, and which records cover them.
+- **Complete map in `curriculum/space-science/`** (`complete: true`):
+  - **56 units**, **306 concepts** (`foundations`: 66, `core`: 97, `advanced`: 105, `expert`: 38), **257 lessons**, and 56 checkpoints.
+  - All 56 unit animals are unique and disjoint from all 787 merged animals across 19 subjects on `main` and all 29 planned `marine-biology` animals in `handoff/animals.md`.
+  - All **24 incoming `space-science/*` IDs** referenced on `main` and all **30 announced IDs** are preserved (`keplers-third-law` is `core`, matching `astrophysics/masses-from-orbits`).
+  - Dropped **`plate-tectonics`** and **`isostasy`** (moved to `earth-science` per `handoff/who-teaches-what.md`); linked to `earth-science/plate-tectonics` and `earth-science/isostasy` instead.
+  - Renamed unit 47's comparative `snowball-earth` concept to **`planetary-snowball-states`** (`related: [earth-science/snowball-earth]`) to avoid `map/taught-twice` against `earth-science/snowball-earth`.
+  - Updated `biology/carbon-cycle` to `ecology/carbon-cycle` per `handoff/who-teaches-what.md`.
+  - Preserved cross-subject links to `astrophysics/` (`star-colours`, `fusion-in-the-sun`, `stellar-temperature`, `hydrostatic-equilibrium`, `proton-proton-chain`, `cno-cycle`, `planet-migration`, `cosmic-ray-acceleration`, `protoplanetary-discs`, `dust-growth`, `streaming-instability`, `core-accretion`), `physics/`, `earth-science/`, `biology/`, `ecology/`, `genetics/`, `chemistry/`, `mathematics/`, `quantum-mechanics/`, `robotics/`, unmerged `engineering/` (9 warnings until merged), and `marine-biology/chemosynthesis` (1 warning until PR #21 merges).
+- **Source record cleanup (`sources/records/`)** — `sources/papers/outside.json` untouched:
+  - Deleted **59 outside-list paper/review/preprint records** flagged by `sources/build.py check` (30 animal sources + 29 topic papers/reviews).
+  - Deleted **47 branch-added Springer Nature journal review records with no PMC copy** (0/47 found in `sources/papers/*.csv` or Europe PMC) to avoid dead Springer Nature URLs during the outage through Jan 3, 2027.
+  - Kept **82 Dec-23 records**: 33 branch Springer-with-PMC reviews (all updated to HTTP-200 `https://pmc.ncbi.nlm.nih.gov/articles/<pmc>/` URLs), 20 non-Springer listed papers, and 29 non-paper records.
+  - Updated **7 `main` Springer records** cited by this map (`guimond-water-versus-land-temperate`, `hathaway-solar-cycle`, `hein-satellite-navigation`, `juhl-microgravity-musculoskeletal`, `patel-red-risks-mars`, `sitnov-magnetotail-activity`, `verscharen-solar-wind`) to their live HTTP-200 PMC mirror URLs (40 Springer records pointed to PMC total).
+  - Added **59 new live-verified Dec-29 non-journal open-page records**: 30 animal story replacements (Wikipedia `CC-BY-SA-4.0`, NASA, university/museum/news pages opened live and verified verbatim) and 29 topic pages (NASA, NOAA, ESA, Wikipedia). Net new records vs `origin/main`: **141**.
+  - Zero `ask-first` (OpenStax *Astronomy 2e*, Laczniak) or `forbidden` (CK-12) records cited. Zero CC BY-SA + NC mixing in any concept.
+- **Review sheet generated** at `build/sheets/space-science/map.md` (gitignored, ready for independent readers).
 
 ## What is unfinished or unchecked
 
-- **There is no map.** `curriculum/space-science/` doesn't exist, and `nemwer check space-science` says so. No independent reader has seen the plan.
-- **There are no lessons.**
-- The concept summaries in the plan were not compared with sources. The animal stories were, by the author only.
-- **Ids and needs in the plan** were only checked for this: every id is used once, every need inside this subject exists, and every record that is named exists. Levels, circles and the order of lessons were not checked by a tool.
-- **28 records with `use: adapt` rest on the licence that the publisher registered**, because the article's own page refused to open or wasn't tried. They say `checked_how: publisher-deposit`. Read the page before you adapt their text. The Annual Reviews papers are among them.
-- `neil-chambered-nautilus` and `clark-great-gray-owls` say `index-only`: their CC BY licence was read in Europe PMC, not at the publisher.
-- Several papers behind animal stories were read only in the abstract. Their notes say so.
-- Most notes on the reviews are based on title and abstract. Open the paper before you cite it.
-- For the web pages with all rights reserved, only the copyright notice was read, not what they say about AI. Their `ai_terms` is `not-checked`, and they are `cite-only`.
+- **Independent map review is still pending** (`review/map` todo). Because 56 units is long, split `build/sheets/space-science/map.md` across fresh independent readers and record results with `nemwer record space-science <form.yaml> --by ai`.
+- **No lessons exist yet.**
+- Concept summaries in the map have not yet been checked line-by-line against every full-text paper before lesson authoring; open each source and verify `where` and `says` before writing lessons.
+- `cudl-rosa-ursina-title-page` (`CC-BY-NC-4.0`, `use: adapt-nc`) is used solely as a citation on unit 9's `animal.source` (never mixed into any concept or CC BY-SA lesson).
+- `koskinen-physics-earths-radiation-belts` is a Springer Nature open-access **monograph/book** (no PMC copy); kept for plasma and radiation-belt concepts pending Springer recovery after Jan 3, 2027.
+- Annual Reviews papers (`10.1146/annurev-*`) remain listed in Crossref/CSV, though automated HTTP reads are refused by the publisher; read them in a browser or pair with open sources when writing lessons.
+- Four kept Dec-23 non-paper animal pages (`cdfw-grunion`, `cnsa-yutu-2`, `rogan-golden-record`, `subaru-ammonite`) were verified verbatim via browse on 29 Dec 2026, though bare Python `urllib` timed out or reset from this VM. `bas-arctic-tern-migration` returned HTTP 202 to HEAD and verified verbatim via browse.
+- `bas-arctic-tern-migration`, `ucsd-comparative-placentation-armadillo`, `smithsonianmag-white-bellbird-2019`, `ibe-csic-painted-lady-2024`, `guardian-eclipse-animal-behavior-2024`, `spaceflightnow-esa-cluster-dawn-chorus-2001`, `eurekalert-oxford-harris-hawk-2019`, `improbable-bion-m1-geckos-2016`, `mcgill-hyperbook-starlings-math-2024`, `ucr-news-great-gray-owls-2022`, `uiuc-news-click-beetles-2021`, `solarstorms-1859`, `massgov-sooty-shearwater`, `emory-news-flamingos-2017`, `bristol-news-spider-ballooning-2018`, `berkeley-news-agama-lizards-2012`, `esa-bepicolombo` are `cite-only` (all rights reserved or none shown) and may only be cited, never adapted.
+- **Titan ocean update:** Petricca et al. (*Nature*, Dec 2025, `10.1038/s41586-025-09818-x`) challenged a global subsurface ocean on Titan; unit 29 (`titan`) hedges this honestly and cites `wikipedia-titan-moon` (which covers the debate).
+- **Swift observatory:** re-entered Earth's atmosphere on 4 November 2026; unit 38's animal story cites the updated 4 Nov 2026 NASA blog post (`fisher-swift-reentry`).
+- **Factual corrections applied on 29 Dec 2026 from live animal pages:** Pompeii worm vents capped at 50 °C (not outdated 80 °C); flamingo stance is hammock/sling-like (not locking bones); Bion-M1 geckos: four of five played with the collar; lorikeets chirped and swooped en masse (omitting unverified nest-boxes detail); bar-headed geese: 95% of time below 5,784 m (max 7,290 m); sooty shearwater: non-breeding 64,000 km (omitting "on average").
+- **Meteorite dichotomy:** Wikipedia meteorite pages checked do not cover the NC-CC dichotomy explicitly; `meteorite-dichotomy` cites `lee-aqueous-alteration-chondrites` (PMC11794400) as a starting point and needs dedicated review once Springer recovers or a listed non-Springer review is added.
+- **Human body in space:** units 12, 48 and 56 explain physiology and research only — no medical advice, doses or limits.
+- **NASA material:** may say "uses NASA material", never "according to NASA"; no NASA logos.
+- **OpenStax Astronomy:** only `openstax-astronomy-older` (LibreTexts CC BY 4.0 copy) is used; current *Astronomy 2e* (`ask-first`) is not used.
 
-### Gaps in the sources
+## Next steps
 
-- NASA SP-2011-593, *Coming Home*, on re-entry: a working link was not found.
-- Attitude control: no good open textbook was found.
-- Low-energy transfers between three bodies, and unit 51 on how the planets moved: no open review yet.
-- Titan's ocean is disputed since a paper in Nature of December 2025, `10.1038/s41586-025-09818-x`. It has no record and wasn't read.
-- `fueten-introduction-planetary-science`, the catalogue's best start for planets, was not used. Its site refused automated reading, and we didn't look for a way around that. A person can open it in a browser.
-
-## Agreements with other subjects
-
-None of these maps was merged when this was written, so check the ids again with `uv run nemwer find <word>`.
-
-These ids were announced to other subjects, so keep them:
-
-> seasons, moon-phases, eclipses, keplers-first-law, keplers-second-law, keplers-third-law, orbital-energy, escape-velocity, orbit-as-free-fall, weightlessness, tidal-forces, roche-limit, orbital-resonance, lagrange-points, rocket-equation, solar-nebula, snow-line, solar-cycle, helioseismology, solar-dynamo, solar-wind, charged-particle-gyration, frozen-in-field, alfven-waves, magnetic-reconnection, habitable-zone, biosignatures, drake-equation, nice-model, grand-tack
-
-| Subject | It teaches | Space science teaches |
-| --- | --- | --- |
-| Astrophysics | `protoplanetary-discs`, `dust-growth`, `streaming-instability`, `core-accretion`, `planet-migration` (advanced), fusion in the Sun, `hydrostatic-equilibrium`, `cosmic-ray-acceleration` | how our own Solar System formed (core), `nice-model` and `grand-tack` (expert) |
-| Physics | gravitation, `debye-shielding`, `plasma-oscillation`, `magnetohydrodynamics`, `adiabatic-invariant` | orbits, escape velocity, tides, gyration and drifts, frozen-in field, Alfvén waves, reconnection |
-| Engineering (agreed the same day) | `feedback`, `sensor`, `actuator`, `redundancy`, `single-point-of-failure`, `fail-safe`, `stress`, `strain`, `youngs-modulus` (foundations); `pid-control`, `mach-number`, `converging-diverging-nozzle`, `antenna`, `antenna-gain`, `modulation`, `digital-modulation`, `heat-pipe`, `cooling-fin`, `failure-rate`, `fault-tree` (core); `state-space-model`, `kalman-filter` (advanced) | rockets, orbits, entry and landing, spacecraft power and heat, attitude control, orbit determination, link budget of deep-space links |
-| Biology | what life is, `prebiotic-chemistry`, `rna-world`, `protocell`, `last-universal-common-ancestor`, `first-oxygen`, `carbon-cycle` | the planet's side: where life could begin, biosignatures, habitable worlds |
-| Mathematics | ellipses, vectors, least squares, optimal control, error-correcting codes | their use in space |
-
-The 56 animals in the plan are reserved for this subject. No two units of any subjects may share one. Given back for others: northern-bald-ibis, giraffe, opae-ula, money-spider.
-
-## Next steps, in this order
-
-1. Decide on this pull request. The records are useful on their own, and `handoff/` can be deleted once it has been used.
-2. Look at the maps of other subjects that have been merged since, and correct ids in the plan.
-3. Turn the plan into `curriculum/space-science/map.yaml` and 56 unit files, as [the format](../docs/format.md#the-map) shows. Check each summary against a source while writing. Titles have at most 60 characters, short titles 28, questions about 25 words, stories 40 and concept summaries 25.
-4. Run `uv run nemwer check space-science` until it finds no errors. A need that another map doesn't have yet is only a warning.
-5. Give the map sheet to fresh independent readers. It will be long, and `nemwer record` accepts forms that are only partly filled, so it can be split between several. Wait for all of them, change everything in one go, and hand out a new sheet for what changed.
-6. Open the map as a pull request of its own.
-7. Then the lessons, unit by unit, starting with `our-place-in-space`. Read the licence page of each source again before adapting it.
-
-## Traps
-
-- **NASA material:** a lesson may say that it uses NASA material, but not "according to NASA". No logos.
-- **OpenStax Astronomy:** the older text gives facts only, no wording. The current edition is `ask-first`, and there was no answer about AI use yet.
-- **NonCommercial sources** (`barth-astronomy-educators`, `fischer-astrobiology`, `gaia-star-catalogue`, `george-introduction-orbital-mechanics`, `tatum-celestial-mechanics`) only fit lessons marked NonCommercial.
-- **Missions change.** Look up the current state of each one. The Swift observatory re-entered the atmosphere on 4 November 2026.
-- **The body in space:** units 12, 48 and 56 explain what happens and give no advice, doses or limits to follow.
-- Springer answers "too many requests" after about 80 pages at once. Leave a few seconds between them. Some sites refuse automated reading, among them Annual Reviews, PNAS, Royal Society, ScienceDirect and Wiley. Use another source, and don't go around the refusal.
-- `sources/build.py record <doi>` only knows papers in the catalogue's lists. For others, write the record by hand.
+1. Hand `build/sheets/space-science/map.md` to independent map readers (split into manageable chunks) and record reviews with `nemwer record space-science <form.yaml> --by ai`.
+2. Fix any findings from the independent review, regenerate a targeted sheet for changed units, and re-review.
+3. Merge PR #20 once map review passes, then rebuild `sources/` catalogue pages after merging.
+4. Author lessons unit by unit starting with `our-place-in-space`, reading each source's licence page again before adapting text.

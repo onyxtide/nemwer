@@ -1,0 +1,89 @@
+format: unit/1
+id: anatomy-of-a-spacecraft
+title: Anatomy of a spacecraft
+question: How do you keep a machine alive for years where nobody can repair it?
+summary: Power, thermal control, lightweight structures, harsh environment hazards, hardened computers and attitude pointing.
+
+animal:
+  model: northern-flicker
+  name: Northern flicker
+  story: >-
+    In 1995 northern flickers poked roughly 200 holes in the foam tank of shuttle Discovery. The
+    stack rolled back to repair it, delaying launch until July.
+  source: nasa-sts-70
+  where: Section 'Launch Highlights'
+  link: https://www.nasa.gov/mission/sts-70/
+
+concepts:
+  - id: spacecraft-power
+    title: Spacecraft power
+    summary: Arrays, batteries and radioisotope generators must cover peak loads, eclipses and years of slow degradation.
+    level: core
+    needs: [power-in-space]
+    sources: [nasa-small-spacecraft-technology, doody-basics-space-flight]
+  - id: thermal-control
+    title: Thermal control
+    summary: In vacuum heat moves mainly by conduction and radiation, so blankets, coatings, louvres and radiators balance hot and cold.
+    level: core
+    needs: [physics/thermal-radiation]
+    related: [engineering/heat-pipe]
+    sources: [nasa-small-spacecraft-technology, doody-basics-space-flight, wikipedia-spacecraft-thermal-control]
+  - id: spacecraft-structure
+    title: Spacecraft structures
+    summary: Frames must survive intense launch shaking and acceleration while keeping mass low enough for the launcher.
+    level: core
+    needs: [kinds-of-spacecraft]
+    related: [engineering/stress, engineering/strain]
+    sources: [nasa-small-spacecraft-technology, doody-basics-space-flight]
+  - id: space-environment
+    title: The space environment
+    summary: Vacuum outgassing, atomic oxygen, charging, micrometeoroids and radiation all age materials and electronics in orbit.
+    level: core
+    needs: [space-radiation]
+    sources: [nasa-small-spacecraft-technology]
+  - id: onboard-computers
+    title: Onboard computers
+    summary: Spacecraft guard against cosmic-ray bit flips with radiation-hardened parts, error-correcting memory and backup computers.
+    level: core
+    needs: [space-radiation]
+    related: [engineering/redundancy, mathematics/error-correcting-codes]
+    sources: [nasa-small-spacecraft-technology, doody-basics-space-flight]
+  - id: pointing-a-spacecraft
+    title: Pointing a spacecraft
+    summary: Cameras, antennas and solar panels each demand accurate orientation, kept steady by sensors and internal actuators.
+    level: core
+    needs: [kinds-of-spacecraft]
+    sources: [nasa-small-spacecraft-technology, doody-basics-space-flight]
+
+lessons:
+  - id: powering-the-bus
+    title: Powering the bus
+    short: Spacecraft power
+    goal: Size solar panels and batteries across sunlit and shadowed orbits.
+    teaches: [spacecraft-power]
+  - id: hot-sun-cold-shadow
+    title: Hot sun, cold shadow
+    short: Thermal control
+    goal: Keep electronics comfortable where there is no air to carry heat away.
+    teaches: [thermal-control]
+  - id: built-to-survive-launch
+    title: Built for launch and void
+    short: Structure and environment
+    goal: Protect a lightweight frame from shaking, vacuum and charging.
+    teaches: [spacecraft-structure, space-environment]
+  - id: computers-under-radiation
+    title: Computers under radiation
+    short: Onboard computers
+    goal: Handle single-event bit flips when a reboot button is far away.
+    teaches: [onboard-computers]
+  - id: keeping-aim
+    title: Keeping aim in space
+    short: Pointing a spacecraft
+    goal: Connect pointing accuracy to sharp images and strong radio links.
+    teaches: [pointing-a-spacecraft]
+
+checkpoint:
+  id: anatomy-of-a-spacecraft-checkpoint
+  title: Keep the craft alive
+  short: Checkpoint
+  goal: Diagnose power, heat, radiation and pointing faults on a deep-space probe.

@@ -1,0 +1,88 @@
+format: unit/1
+id: disturbed-orbits
+title: Disturbed orbits
+question: Why does no satellite stay on the orbit it was given?
+summary: Orbital perturbations, Earth's equatorial bulge, air drag, sunlight pressure, station-keeping and space debris.
+
+animal:
+  model: swift
+  name: Swift
+  story: >-
+    NASA's Swift observatory was named after the bird for how quickly it turns. Nearly 22 years
+    after launch, rising drag brought it back into Earth's atmosphere on 4 November 2026.
+  source: fisher-swift-reentry
+  where: Updated article header and opening two paragraphs (4 Nov 2026)
+  link: https://science.nasa.gov/blogs/swift/2026/11/02/nasas-swift-observatory-to-re-enter-atmosphere/
+
+concepts:
+  - id: orbital-perturbations
+    title: Orbital perturbations
+    summary: Real orbits slowly drift away from perfect ellipses under non-spherical gravity, drag, sunlight pressure and distant bodies.
+    level: advanced
+    needs: [orbital-elements]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: earths-bulge-and-orbits
+    title: Earth's bulge and sun-sync
+    summary: Earth's equatorial bulge twists inclined orbital planes, letting sun-synchronous satellites keep the same local solar time.
+    level: advanced
+    needs: [orbital-perturbations, physics/precession]
+    aliases: [sun-synchronous-orbit]
+    sources: [weber-orbital-mechanics-astrodynamics, wikipedia-sun-synchronous-orbit]
+  - id: drag-in-orbit
+    title: Orbital drag
+    summary: Thin upper air drains orbital energy, shrinking orbits until satellites sink faster and eventually re-enter.
+    level: advanced
+    needs: [orbital-perturbations, orbital-energy, physics/drag-force]
+    sources: [weber-orbital-mechanics-astrodynamics, fisher-swift-reentry]
+  - id: sunlight-pressure-on-orbits
+    title: Radiation pressure drift
+    summary: Sunlight reflects off wide panels and lightweight satellites, slowly nudging eccentricity and orientation.
+    level: advanced
+    needs: [orbital-perturbations, physics/radiation-pressure]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: station-keeping
+    title: Station-keeping
+    summary: Regular small thruster burns counter drifts so satellites stay inside narrow assigned orbital boxes.
+    level: advanced
+    needs: [orbital-perturbations, delta-v]
+    sources: [doody-basics-space-flight]
+  - id: space-debris
+    title: Space debris
+    summary: Fragments and dead craft crowd busy orbits at hypervelocity; collisions multiply debris faster than drag clears high shells.
+    level: advanced
+    needs: [drag-in-orbit]
+    related: [robotics/satellite-capture]
+    sources: [nasa-small-spacecraft-technology, wikipedia-kessler-syndrome]
+
+lessons:
+  - id: when-ellipses-drift
+    title: When ellipses drift
+    short: Orbital perturbations
+    goal: Classify periodic wobbles versus steady long-term drifts in real orbits.
+    teaches: [orbital-perturbations]
+  - id: riding-the-bulge
+    title: Riding Earth's bulge
+    short: Sun-synchronous orbits
+    goal: Match altitude and inclination so nodal drift tracks the Sun all year.
+    teaches: [earths-bulge-and-orbits]
+  - id: spiral-down-in-thin-air
+    title: Slowing to re-entry
+    short: Drag in orbit
+    goal: Resolve the paradox that drag actually speeds a shrinking satellite up.
+    teaches: [drag-in-orbit]
+  - id: nudged-by-light-and-burns
+    title: Holding position
+    short: Light pressure, station-keep
+    goal: Combine solar radiation drift with periodic station-keeping budgets.
+    teaches: [sunlight-pressure-on-orbits, station-keeping]
+  - id: crowded-shells
+    title: Crowded shells of debris
+    short: Space debris
+    goal: See why debris self-clears low orbits quickly yet lingers for centuries higher up.
+    teaches: [space-debris]
+
+checkpoint:
+  id: disturbed-orbits-checkpoint
+  title: Keep an orbit honest
+  short: Checkpoint
+  goal: Identify dominant perturbations, station-keeping needs and debris risk by altitude.

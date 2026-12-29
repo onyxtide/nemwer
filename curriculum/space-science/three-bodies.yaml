@@ -1,0 +1,82 @@
+format: unit/1
+id: three-bodies
+title: Three bodies
+question: Are there places in space where a spacecraft can almost stand still?
+summary: The circular restricted three-body problem, Lagrange points, the Jacobi constant, halo orbits and low-energy paths.
+
+animal:
+  model: flamingo
+  name: Flamingo
+  story: >-
+    Flamingos balance on one leg with little muscle effort using a passively engaged gravitational
+    stay apparatus. Gravity and anatomy hold the stance like a hammock or sling rather than locking
+    bones; even cadavers stay upright on one leg.
+  source: emory-news-flamingos-2017
+  where: Sections 'A firmer foundation for flamingos' and following section
+  link: https://news.emory.edu/stories/2017/05/flamingo-research-shows-birds-use-one-legged-stance-relax
+
+concepts:
+  - id: restricted-three-body-problem
+    title: Restricted three-body problem
+    summary: Adding a second large body removes closed-form solutions, leaving gravity and centrifugal force balanced inside a rotating frame.
+    level: advanced
+    needs: [two-body-problem, reference-frames-in-space, physics/inertial-force]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: lagrange-points
+    title: Lagrange points
+    summary: "Five equilibrium points rotate alongside two orbiting bodies: three collinear saddles and two triangular points."
+    level: advanced
+    needs: [restricted-three-body-problem]
+    related: [astrophysics/mass-transfer]
+    sources: [weber-orbital-mechanics-astrodynamics, wikipedia-lagrange-point]
+  - id: jacobi-constant
+    title: The Jacobi constant
+    summary: Although energy and momentum vary alone, one combined quantity stays fixed, carving out forbidden zones a craft cannot cross.
+    level: advanced
+    needs: [restricted-three-body-problem, orbital-energy]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: halo-orbits
+    title: Halo orbits
+    summary: Looping three-dimensional orbits around L1 or L2 give clear lines of sight and sunlight with modest station-keeping.
+    level: advanced
+    needs: [lagrange-points, station-keeping]
+    sources: [weber-orbital-mechanics-astrodynamics, wikipedia-lagrange-point]
+  - id: low-energy-transfers
+    title: Low-energy transfers
+    summary: Careful paths riding sensitive manifolds between Lagrange gateways save delta-v at the cost of much longer flights.
+    level: advanced
+    needs: [halo-orbits, jacobi-constant, physics/deterministic-chaos]
+    sources: [weber-orbital-mechanics-astrodynamics, wikipedia-interplanetary-transport-network]
+
+lessons:
+  - id: three-bodies-in-a-spin
+    title: Two pulls and a spin
+    short: Three-body problem
+    goal: Map the effective potential shared by two massive worlds in a rotating frame.
+    teaches: [restricted-three-body-problem]
+  - id: five-quiet-spots
+    title: Five balance points
+    short: Lagrange points
+    goal: Locate L1 through L5 and tell stable triangles from unstable saddles.
+    teaches: [lagrange-points]
+  - id: doors-that-open
+    title: Forbidden zones
+    short: Jacobi constant
+    goal: Watch zero-velocity curves open gateways between Earth and Moon as energy rises.
+    teaches: [jacobi-constant]
+  - id: loops-around-nothing
+    title: Orbiting empty space
+    short: Halo orbits
+    goal: See why telescopes like Webb circle Sun-Earth L2 instead of sitting still.
+    teaches: [halo-orbits]
+  - id: taking-the-slow-highway
+    title: Slow low-energy routes
+    short: Low-energy transfers
+    goal: Trade months of travel time for big propellant savings near Lagrange saddles.
+    teaches: [low-energy-transfers]
+
+checkpoint:
+  id: three-bodies-checkpoint
+  title: Ride the saddles
+  short: Checkpoint
+  goal: Use Lagrange points, Jacobi gateways and halo orbits to plan a mission.

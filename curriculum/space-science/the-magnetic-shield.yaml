@@ -1,0 +1,94 @@
+format: unit/1
+id: the-magnetic-shield
+title: The magnetic shield
+question: How does Earth's magnetic field let in energy from the Sun at all?
+summary: Magnetopause, bow shock, the Dungey cycle, substorms, ring current, radiation belts and other magnetospheres.
+
+animal:
+  model: slingshot-spider
+  name: Slingshot spider
+  story: >-
+    Ray spiders (Theridiosoma) fuse their orb web into four rays and pull it into a cone under
+    tension. When prey nears, the spider releases the line, slingshotting itself and the web at over
+    4.1 m/s.
+  source: wikipedia-theridiosoma
+  where: Behaviour section and lead sentence
+  link: https://en.wikipedia.org/wiki/Theridiosoma
+
+concepts:
+  - id: magnetopause
+    title: The magnetopause
+    summary: Dynamic solar-wind pressure balances Earth's magnetic pressure at the magnetopause, flattening the dayside and stretching a long tail.
+    level: advanced
+    needs: [earths-magnetic-shield, physics/magnetohydrodynamics]
+    sources: [trattner-reconnection-magnetopause, koskinen-physics-earths-radiation-belts, wikipedia-magnetosphere, nasa-heliopedia]
+  - id: bow-shock
+    title: The bow shock
+    summary: Supersonic solar wind slows abruptly across a standing bow shock ahead of the magnetopause, heating plasma inside the magnetosheath.
+    level: advanced
+    needs: [magnetopause, alfven-waves, physics/shock-wave]
+    sources: [plaschke-jets-collisionless-shocks, koskinen-physics-earths-radiation-belts, wikipedia-magnetosphere]
+  - id: dungey-cycle
+    title: The Dungey cycle
+    summary: Southward solar-wind field reconnects at the dayside, stretches tailward, reconnects again and drives plasma and energy back towards Earth.
+    level: advanced
+    needs: [magnetic-reconnection, magnetopause]
+    sources: [trattner-reconnection-magnetopause, sitnov-magnetotail-activity, wikipedia-geomagnetic-storm, nasa-heliopedia]
+  - id: substorms
+    title: Auroral substorms
+    summary: Stored tail energy erupts periodically, hurling plasma earthward and brightening sweeping auroral displays across polar skies.
+    level: advanced
+    needs: [dungey-cycle, aurora]
+    sources: [sitnov-magnetotail-activity, wikipedia-geomagnetic-storm, nasa-heliopedia]
+  - id: ring-current
+    title: The ring current
+    summary: Energy-dependent drifts carry ions westward and electrons eastward around Earth, weakening surface magnetic fields during storms.
+    level: advanced
+    needs: [particle-drifts, magnetic-mirror, substorms]
+    sources: [koskinen-physics-earths-radiation-belts, wikipedia-magnetosphere, wikipedia-geomagnetic-storm]
+  - id: radiation-belts
+    title: Radiation belts
+    summary: Earth's dipole traps energetic electrons and protons in the Van Allen belts, bouncing between hemispheres while drifting around.
+    level: advanced
+    needs: [particle-drifts, magnetic-mirror]
+    aliases: [van-allen-belts]
+    sources: [koskinen-physics-earths-radiation-belts, wikipedia-van-allen-radiation-belt, nasa-heliopedia]
+  - id: other-magnetospheres
+    title: Other magnetospheres
+    summary: Mercury's tiny shield, Jupiter's vast spinning bubble and Mars's crustal patches show how diverse planetary cavities can be.
+    level: advanced
+    needs: [magnetopause, planetary-dynamo]
+    sources: [koskinen-physics-earths-radiation-belts, wikipedia-magnetosphere]
+
+lessons:
+  - id: border-and-shock
+    title: Boundary and bow shock
+    short: Magnetopause & bow shock
+    goal: Balance wind push against dipole pressure to place the shock and boundary.
+    teaches: [magnetopause, bow-shock]
+  - id: opening-the-door
+    title: Opening the magnetic door
+    short: The Dungey cycle
+    goal: See why a southward interplanetary field unlocks solar-wind energy.
+    teaches: [dungey-cycle]
+  - id: tail-snaps-and-rings
+    title: Substorms and ring current
+    short: Substorms & ring current
+    goal: Link tail explosions to bright auroras and drifting storm-time currents.
+    teaches: [substorms, ring-current]
+  - id: trapped-in-the-belts
+    title: Trapped radiation belts
+    short: Radiation belts
+    goal: Explain how Earth holds shells of fast particles in stable orbits.
+    teaches: [radiation-belts]
+  - id: bubbles-around-other-worlds
+    title: Other planets' shields
+    short: Other magnetospheres
+    goal: Compare Mercury, Earth, Jupiter and Mars inside the solar wind.
+    teaches: [other-magnetospheres]
+
+checkpoint:
+  id: the-magnetic-shield-checkpoint
+  title: Map the magnetosphere
+  short: Checkpoint
+  goal: Trace solar-wind energy from bow shock through reconnection to belts and auroras.
