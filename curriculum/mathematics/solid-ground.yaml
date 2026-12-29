@@ -22,8 +22,8 @@ concepts:
   - id: completeness
     title: A line without gaps
     summary: >-
-      The real numbers have no gaps: numbers that all stay below some bound have a smallest such bound.
-      The fractions alone don't have this property.
+      The real numbers have no gaps: every nonempty set of real numbers that stays below some
+      bound has a smallest upper bound. The fractions alone don't have this property.
     level: core
     needs: [irrational-numbers, sets, quantifiers]
     sources: [lebl-basic-analysis, zakon-mathematical-analysis-1]
@@ -31,8 +31,8 @@ concepts:
   - id: epsilon-delta
     title: Tolerances
     summary: >-
-      Name any tolerance for the output, however small. A function has a limit if some closeness of the
-      input always keeps to it.
+      Name any tolerance for the output, however small. A function has a limit if some closeness
+      of the input (excluding the point itself) always keeps to it.
     level: core
     needs: [limits, quantifiers, inequalities]
     sources: [lebl-basic-analysis, zakon-mathematical-analysis-1]
@@ -48,8 +48,8 @@ concepts:
   - id: compactness
     title: Compactness
     summary: >-
-      On a closed and bounded range, a continuous function reaches a highest and a lowest value.
-      Compactness is the property behind this.
+      On a nonempty, closed and bounded set in Euclidean space, a real-valued continuous function
+      reaches a highest and a lowest value. Compactness is the property behind this.
     level: advanced
     needs: [cauchy-sequences, continuity]
     sources: [lebl-basic-analysis, zakon-mathematical-analysis-1, tuzhilin-gromov-hausdorff-distance]
@@ -68,14 +68,14 @@ concepts:
       For limits, all you need is a distance that obeys a few rules. Then points, words, shapes or
       functions can come close to each other.
     level: advanced
-    needs: [compactness]
+    needs: [epsilon-delta, cauchy-sequences]
     sources: [lebl-basic-analysis, zakon-mathematical-analysis-1, tuzhilin-gromov-hausdorff-distance]
     aliases: [metric-space]
   - id: contraction-mapping-theorem
     title: Maps that shrink distances
     summary: >-
-      If a map of a complete space shrinks all distances by a fixed factor, exactly one point stays put.
-      Repeating the map leads there.
+      If a map of a nonempty complete space into itself shrinks all distances by a fixed factor
+      strictly below 1, exactly one point stays put. Repeating the map leads there.
     level: advanced
     needs: [metric-spaces, existence-and-uniqueness]
     sources: [lebl-basic-analysis]
