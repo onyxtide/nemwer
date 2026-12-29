@@ -16,7 +16,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 *Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts the sources that fit NonCommercial lessons only. *Papers* counts the lists of open papers.
 
 <!-- built by build.py: start -->
-2580 records and 8,750 papers, in 27 subjects.
+2810 records and 8,750 papers, in 27 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |
@@ -29,9 +29,9 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Computer science](subjects/computer-science.md) | 76 | 3 | 126 | [Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/), [Computer Science Field Guide](https://www.csfieldguide.org.nz/) | compilers, computer graphics |
 | [Quantum computing](subjects/quantum-computing.md) | 16 | 2 | 102 | [Quantum Computing for the Quantum Curious](https://doi.org/10.1007/978-3-030-61601-4), [Understanding Quantum Information and Computation](https://arxiv.org/abs/2507.11536) | up-to-date hardware |
 | **Earth and space** | | | | | |
-| [Astrophysics](subjects/astrophysics.md) | 65 | 10 | 271 | [Modern Astrophysics (ASTR 4410)](https://saturnaxis.github.io/ModernAstro/home.html), [Cosmology (ASTR 3220)](https://saturnaxis.github.io/Cosmology/home.html) | introductory astronomy, galaxies |
+| [Astrophysics](subjects/astrophysics.md) | 69 | 10 | 271 | [Modern Astrophysics (ASTR 4410)](https://saturnaxis.github.io/ModernAstro/home.html), [Cosmology (ASTR 3220)](https://saturnaxis.github.io/Cosmology/home.html) | introductory astronomy, galaxies |
 | [Earth science](subjects/earth-science.md) | 56 | 16 | 283 | [Physical Geology](https://opentextbc.ca/physicalgeology2ed/), [Atmospheric Processes and Phenomena](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena) | minerals and weather at university level |
-| [Space science](subjects/space-science.md) | 16 | 5 | 370 | [Introduction to Planetary Science](https://ecampusontario.pressbooks.pub/ersc1p94), [Orbital Mechanics & Astrodynamics](https://orbital-mechanics.space) | the Sun and space weather for beginners |
+| [Space science](subjects/space-science.md) | 74 | 6 | 370 | [Introduction to Planetary Science](https://ecampusontario.pressbooks.pub/ersc1p94), [Orbital Mechanics & Astrodynamics](https://orbital-mechanics.space) | the Sun and space weather for beginners |
 | **Chemistry** | | | | | |
 | [Biochemistry](subjects/biochemistry.md) | 21 | 11 | 814 | [Enzymes: principles and biotechnological applications](https://doi.org/10.1042/bse0590001), [Understanding biochemistry: structure and function of nucleic acids](https://doi.org/10.1042/ebc20180038) | a full textbook that isn't NonCommercial |
 | [Biophysics](subjects/biophysics.md) | 30 | 5 | 423 | [Mathematics for Biomedical Physics](https://digitalcommons.wayne.edu/cgi/viewcontent.cgi?article=1000&context=oa_textbooks), [Introducing Mathematical Biology](https://sheffield.pressbooks.pub/introducingmathematicalbiology/) | a general textbook |
@@ -43,16 +43,16 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Cell biology](subjects/cell-biology.md) | 20 | 7 | 594 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
 | [Ecology](subjects/ecology.md) | 53 | 5 | 406 | [Conservation Biology in Sub-Saharan Africa](https://www.openbookpublishers.com/books/10.11647/obp.0177), [BIS 2B: Introduction to Biology - Ecology and Evolution](https://bio.libretexts.org/Courses/University_of_California_Davis/BIS_2B%3A_Introduction_to_Biology_-_Ecology_and_Evolution) | a full university textbook |
 | [Genetics](subjects/genetics.md) | 24 | 6 | 468 | [Online Open Genetics](https://bio.libretexts.org/Bookshelves/Genetics/Online_Open_Genetics_(Nickle_and_Barrette-Ng)), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | human genetics, genome work since 2016 |
-| [Marine biology](subjects/marine-biology.md) | 16 | 3 | 415 | [Introduction to Oceanography](https://rwu.pressbooks.pub/webboceanography/), [Our World Ocean: Understanding the Most Important Ecosystem on Earth](https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)) | animals and their habitats |
+| [Marine biology](subjects/marine-biology.md) | 47 | 3 | 415 | [Introduction to Oceanography](https://rwu.pressbooks.pub/webboceanography/), [Our World Ocean: Understanding the Most Important Ecosystem on Earth](https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)) | animals and their habitats |
 | [Microbiology and immunology](subjects/microbiology-and-immunology.md) | 18 | 4 | 760 | [Microbiology](https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)), [The immune system](https://doi.org/10.1042/ebc20160017) | fungi and protists for beginners |
 | [Neuroscience](subjects/neuroscience.md) | 10 | 5 | 659 | [Neuroscience: Canadian 2nd Edition Open Textbook](https://pressbooks.claremont.edu/neurosciencecdn2), [On Becoming a Neuroscientist](https://colorado.pressbooks.pub/neuroscience) | cells and molecules beyond the basics |
-| [Zoology](subjects/zoology.md) | 37 | 6 | 441 | [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/), [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | invertebrates |
+| [Zoology](subjects/zoology.md) | 38 | 6 | 441 | [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/), [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | invertebrates |
 | **Medicine** | | | | | |
 | [Medicine](subjects/medicine.md) | 31 | 13 | 1,274 | [Applied Human Anatomy](https://vtechworks.lib.vt.edu/bitstream/handle/10919/112091/Applied_Human_Anatomy.pdf.pdf), [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/) | diseases by organ system |
 | [Pharmacology](subjects/pharmacology.md) | 12 | 3 | 265 | [IUPHAR/BPS Guide to PHARMACOLOGY](https://www.guidetopharmacology.org/), [ClinPGx (PharmGKB)](https://www.clinpgx.org/) | a textbook on how drugs work |
 | **Applied sciences** | | | | | |
 | [Agriculture](subjects/agriculture.md) | 21 | 5 | 372 | [Introduction to Soil Science](https://doi.org/10.31274/isudp.2025.201), [Introduction to Animal Science](https://bio.libretexts.org/Courses/Aurora_University/Introduction_to_Animal_Science) | food science, general crop science |
-| [Engineering](subjects/engineering.md) | 59 | 5 | 599 | [Mechanics Map (statics and dynamics)](https://www.mechanicsmap.org/), [Essential Mechanics: Statics and Strength of Materials with MATLAB and Octave](https://repository.rit.edu/ritbooks/3/) | fluid mechanics, materials science |
+| [Engineering](subjects/engineering.md) | 63 | 5 | 599 | [Mechanics Map (statics and dynamics)](https://www.mechanicsmap.org/), [Essential Mechanics: Statics and Strength of Materials with MATLAB and Octave](https://repository.rit.edu/ritbooks/3/) | fluid mechanics, materials science |
 | [Robotics](subjects/robotics.md) | 13 | 7 | 120 | [Elements of Robotics](https://doi.org/10.1007/978-3-319-62533-1), [Robotic Systems](https://motion.cs.illinois.edu/RoboticSystems/) | walking robots, the mathematics of arms at a middle level |
 <!-- built by build.py: end -->
 
