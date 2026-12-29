@@ -1,6 +1,6 @@
 # Handoff: biochemistry
 
-Updated 29 December 2026 on branch `claude/project-thread-n8t9e1` (after merging `origin/main`).
+Updated 29 December 2026 on branch `claude/project-thread-fungzg` (after merging `origin/main`).
 Start with [docs/subject-guide.md](../docs/subject-guide.md) and
 [sources/subjects/biochemistry.md](../sources/subjects/biochemistry.md), then read this page.
 
@@ -15,10 +15,10 @@ Start with [docs/subject-guide.md](../docs/subject-guide.md) and
 
 ## What changed on 29 December 2026
 
-- Merged `origin/main` cleanly into `claude/project-thread-n8t9e1` (picking up `biology`, `cell-biology`, `genetics`,
+- Merged `origin/main` cleanly into `claude/project-thread-fungzg` (picking up `biology`, `cell-biology`, `genetics`,
   and `quantum-mechanics`, plus the audited-paper policy in `sources/build.py`).
 - Added **40 new source records** in `sources/records/` (none outside the audited paper lists, none watchlisted, none in `outside.json`):
-  - **17 listed paper records** (15 Tier 1, 2 Tier 2 where no Tier 1 fit, all CC BY, verified via Europe PMC XML / PMC / Crossref):
+  - **23 listed paper records** (21 Tier 1, 2 Tier 2 where no Tier 1 fit, all CC BY, verified via Europe PMC XML / PMC / Crossref):
     - Existing map-referenced listed papers (8): `buren-biosynthesis-nitrogenase-cofactors`, `gilbert-mrna-regulation-rna-modifications`, `hoffman-mechanism-radical-initiation-radical`, `kastritis-enzymatic-complexes-across-scales`, `lai-understanding-biochemistry-hormones-message` (`recent, few citations` — paired with `ahern-biochemistry`), `mele-oxidoreductases-metal-cofactors-functioning`, `omini-tca-cycle-malate-dehydrogenase`, `smiles-new-developments-ampk-mtorc1`.
     - Replacement concept papers (9): `naidu-keap1-cysteine-based-sensor`, `dodson-nrf2-plays-critical-role`, `minervini-pvhl-neglected-functions-tale`, `vazquez-cancer-metabolism-glance`, `wang-harnessing-yeast-saccharomyces-cerevisiae`, `zotchev-inter-species-horizontal-transfer`, `qiu-artificial-intelligence-aided-protein`, `beck-designing-de-novo-tim` (`recent, few citations` — paired with `jakubowski-fundamentals-biochemistry`), `bhambhani-diversity-chemical-structures-biological` (Tier 2 MDPI, `alkaloids`).
     - Animal-story listed papers (6): `burley-electron-microscopy-holdings-protein` (Springer w/ `PMC9715422` link), `bordon-animal-poisons-venoms-medicines` (Tier 2 Frontiers, `PMC7396678`), `bhattacharya-host-coral-bleaching-response` (`PMC12835581`), `lorenzo-orts-molecular-mechanisms-underpinning` (`PMC11088918`), `borodina-biology-ergothioneine-antioxidant-nutraceutical` (`PMC7653990`), `lopes-ferreira-blessing-disguise-fish` (`frym.2023.892781`).
