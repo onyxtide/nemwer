@@ -218,18 +218,6 @@ units:
     advice.'
   part: secrets-and-remainders
   verdict: ok
-- seal: b4560d82cc7c
-  by: ai
-  'on': '2026-12-29'
-  note: 'Clear, accurate summaries (church-turing carefully hedged with "As far as anyone knows"), valid needs,
-    good progression into advanced, engaging question and lessons. Minor: algorithms must terminate in finitely
-    many steps; p-versus-np means polynomial time and polynomial-size certificates for yes-answers; randomised-algorithms
-    error reduction via repetition requires one-sided error or success probability strictly above 1/2. Hare story
-    verified against Wikipedia "Cycle detection" (lead and "Floyd''s tortoise and hare": pointers step by 2 and
-    1 and meet on a cycle; note any deterministic sequence on a finite set always loops, and Wikipedia flags Knuth''s
-    attribution to Floyd as possibly apocryphal).'
-  part: what-can-be-computed
-  verdict: ok
 - seal: 212a9c8384f5
   by: ai
   'on': '2026-12-29'
@@ -443,15 +431,16 @@ units:
     (genus and connectivity also appear in the heat trace).'
   part: hearing-shapes
   verdict: ok
-- seal: f8ed58c4ea90
+- seal: 347d67c7ad83
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, prerequisites, lessons, and levels (all valid and ordered). Opened Wikipedia "Butterfly
-    effect" (History section, citing Lorenz 1963): the sea gull remark and "most recent evidence seems to favor
-    the sea gulls" match verbatim (note Wikipedia is a tertiary source). Small remarks: logistic-map needs 0 <=
-    r <= 4; chaos should mention boundedness alongside exponential divergence; cellular-automata Game of Life needs
-    an infinite grid for full computation; strange-attractors contain dense unstable periodic orbits; solitons shift
-    phase after colliding.'
+  note: 'All 8 concepts are clear, accurately scoped, and taught in dependency order. The cross-subject need `computer-science/algorithms`
+    exists in `computer-science/exact-steps.yaml` (foundations) with no level drop or cycle and makes pedagogical
+    sense for cellular automata; the YAML also links `computer-science/turing-machines` under `related`, and no
+    internal references to `what-can-be-computed` remain. Gull story verified in Wikipedia “Butterfly effect” (section
+    “History”, quoting Lorenz 1963, ref. 13: a sea gull''s flap and “the most recent evidence seems to favor the
+    sea gulls”). Small optional precisions: `logistic-map` stays in [0, 1] for growth factor up to 4; Game of Life
+    builds a universal computer on an unbounded grid.'
   part: order-and-chaos
   verdict: ok
 - seal: 7378adcce5c1
@@ -464,30 +453,20 @@ units:
     interpolation assumes distinct x-values; iterative-methods rely on sparsity/structure and often preconditioning.'
   part: numbers-in-a-machine
   verdict: ok
-- seal: 39adb89fe9a7
+- seal: 5365b6c21938
   by: ai
   'on': '2026-12-29'
-  note: 'All seven summaries are true and carefully hedged (linear-programming uses "usually"; optimisation-duality
-    states finite-optimum strong duality and "Under mild assumptions" for shadow prices), levels fit, and all prerequisite
-    IDs exist in order. calculus-of-variations is properly stated for a smooth local integrand and twice-differentiable
-    unconstrained interior best curve; note it implicitly assumes fixed (or natural) endpoints and also covers local
-    extrema, and watch out in the lesson that the brachistochrone integrand sqrt((1+(y'')^2)/(2gy)) is singular
-    at y = 0 with y''(0) = infinity, so smoothness holds on (0, b] (or in parametric form). Other small notes: in
-    convexity, "line segment" is sharper than "line" (an infinite secant line dips below y = x^2 outside the two
-    points), a global minimum need not be unique or exist, and expected-value is only needed for Jensen''s inequality
-    (extrema is more direct); gradient-descent assumes differentiability and can settle in local minima or saddle
-    points when non-convex; optimisation-duality also extends to convex problems (e.g. under Slater''s condition);
-    optimal-control''s Bellman principle assumes standard additive, time-consistent costs and Markovian dynamics;
-    optimal-transport implicitly assumes equal total mass, a metric cost d(x, y) (or its p-th power), and finite
-    first moments for p = 1 as well (otherwise an extended metric). Checked the great snipe story live in McLaren
-    (2015), https://dare.uva.nl/document/2/155424 (HTTP 200): Chapter 2 (McLaren et al. 2014, printed p. 33 / PDF
-    p. 35), abstract (printed p. 34 / PDF p. 36), Results and Fig. 2.5 (printed pp. 44-45 / PDF pp. 46-47), Discussion
-    (printed pp. 44-46), and Methods (printed p. 49 / PDF p. 51, explicitly invoking calculus of variations / optimal
-    control / Zermelo 1931): all claims match (6,000 km non-stop, Scandinavia to West Africa, 33 seasons 1979-2011,
-    detours into supportive winds beat straight full-compensation tracks, especially in strong/variable flow; uniform
-    flow has straight optimal paths). Note a minor internal date typo in the thesis itself (p. 44 text says Aug
-    23, 2009 / "Figure 5", Fig. 2.5 caption says August 30, 2010), and the UvA-DARE cover page carries a restrictive
-    redistribution notice (facts only; do not copy text or figures). No medical/legal/financial advice.'
+  note: 'All 7 concepts are accurately qualified (notably `linear-programming` “usually”, `optimisation-duality`
+    finite optimum and mild assumptions, `calculus-of-variations` smooth integrand and twice-differentiable unconstrained
+    interior curve, and `optimal-transport` p>=1 with finite moments) and ordered cleanly across lessons. The cross-subject
+    need `computer-science/dynamic-programming` exists in `computer-science/never-solve-it-twice.yaml` (core) with
+    no level drop or cycle and fits Bellman''s principle of optimality directly; no internal refs to moved CS/AI
+    units remain. Great snipe story verified in McLaren (2015), `dare.uva.nl/document/2/155424` (Ch. 2 abstract,
+    printed p. 34 / PDF p. 36, and Results/Fig. 2.5, printed pp. 44–45 / PDF pp. 46–47), cross-checked with the
+    published paper (J. R. Soc. Interface 2014, 11:20140588): 6,000 km Scandinavia–West Africa, 33 seasons (1979–2011),
+    control theory benchmark detouring into high flow support vs. constant-track full compensation. Small notes:
+    `optimal-control` assumes time-additive costs; finite first moments also apply to p=1 optimal transport; in
+    YAML, `gradient-descent` carries alias `stochastic-gradient-descent`, which is a separate concept ID in `ai-and-machine-learning`.'
   part: best-choice
   verdict: ok
 - seal: 2d97aa8d95d8
@@ -500,19 +479,6 @@ units:
     rightly omitted here); overfitting should separate validation from final test data; survival-analysis assumes
     non-informative censoring.'
   part: learning-from-data
-  verdict: ok
-- seal: 476ac6366f9c
-  by: ai
-  'on': '2026-12-29'
-  note: 'All summaries, levels (core through expert), prerequisites and guards ("non-polynomial activation", "closed
-    and bounded set", "only earlier ones when predicting text", "often do well") are accurate and well calibrated.
-    Minor notes: universal-approximation assumes continuous (or locally bounded piecewise continuous) non-polynomial
-    activation and uniform approximation; kernel-methods requires a positive semi-definite kernel and computes inner
-    products in feature space (adding inner-product to needs would help); neural-networks also adds biases; attention-mechanism
-    acts on tokens (dot-product would help); backpropagation needs differentiability or subgradients. Tench story
-    checked in Brendel (2019) Medium post (section "BagNet"): matches (typically recognized by fingers on a greenish
-    background because most photos show fishermen holding the fish as a trophy).'
-  part: machines-that-learn
   verdict: ok
 - seal: 22682dd0b28e
   by: ai
@@ -528,16 +494,20 @@ units:
     Section 1 as well as Section 2.1 (the 1972 ESS origin is in Section 1, Hawk–Dove in Section 2.1).'
   part: games
   verdict: ok
-- seal: ae849ef7417e
+- seal: 2c0d7c8ee57f
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, prerequisites, lessons, and levels (all valid and ordered). Opened Reznikova & Ryabko
-    2012 PDF (IEEE IT Society Newsletter, PDF pp. 1-3 / printed pp. 17-19): red wood ants in binary-tree syrup mazes,
-    L/R fork = 1 bit, and estimated rate a ~1 minute per bit across three ant species match (note: society newsletter
-    talk transcript, not itself peer-reviewed, though it cites peer-reviewed papers). Small remarks: data-compression
-    requires uniquely decodable codes; relative-entropy is asymmetric; channel-capacity assumes memoryless/ergodic
-    channels with long blocks; maximum-entropy uses differential entropy on R with positive variance; kolmogorov-complexity
-    is up to an additive constant.'
+  note: 'All 8 concepts are true, single-idea, and taught in dependency order. The cross-subject need `computer-science/halting-problem`
+    exists in `computer-science/what-no-program-can-do.yaml` (core) with no level drop or cycle and is the right
+    prerequisite for uncomputability of Kolmogorov complexity; no internal refs to moved CS/AI units remain. Wood
+    ant story verified in Reznikova & Ryabko (2012), `reznikova.net/nlet.pdf`, PDF pp. 1–3 (printed pp. 17–19):
+    red wood ants (Formica rufa group), binary-tree maze with syrup, 1 bit per fork, timed scout-forager contact,
+    about 1 minute per bit (reported for three ant species). Small optional precisions: `information-entropy` assumes
+    independent coin tosses; `data-compression` holds per symbol for uniquely decodable lossless codes; `channel-capacity`
+    applies to memoryless (or stationary ergodic) channels using long blocks; `maximum-entropy` gives the bell curve
+    for differential entropy on the real line with positive variance; `kolmogorov-complexity` is relative to a fixed
+    universal language; `finite-fields` could be a helpful `related` link for non-binary `error-correcting-codes`
+    such as Reed–Solomon.'
   part: what-is-information
   verdict: ok
 - seal: e29e3b4e1e11
@@ -733,14 +703,19 @@ units:
     unreviewed). Story verified on https://math.ucr.edu/home/baez/week269.html (Varro 36 BC, Hales 1999).'
   part: packing-and-tiling
   verdict: ok
-- seal: e729d9df57c3
+- seal: 6a30517613e8
   by: ai
   'on': '2026-12-29'
-  note: 'All 8 concepts, levels, lessons, and prerequisites check out; incompleteness-theorems (consistent, machine-checkable,
-    covers arithmetic) and continuum-hypothesis ("if consistent") are stated precisely. Minor note: the story''s
-    "Hydra" is a mythological creature used in a graph-theoretic game, framed accurately in prose. Story verified
-    on https://en.wikipedia.org/wiki/Goodstein%27s_theorem (lead describes Kirby and Paris 1982 hydra game, Hercules
-    always winning, unprovable in Peano arithmetic).'
+  note: 'All 8 concepts are accurate, well-qualified (`continuum-hypothesis` “if consistent”, `axiomatic-set-theory`
+    “nearly all of mathematics”), and ordered cleanly across lessons. The cross-subject need `computer-science/halting-problem`
+    exists in `computer-science/what-no-program-can-do.yaml` (core) with no level drop or cycle and supports the
+    computability proof path to Gödel''s incompleteness theorems; no internal refs to moved CS/AI units remain.
+    Hydra story verified in Wikipedia “Goodstein''s theorem” (lead): Kirby and Paris (1982) introduced the hydra
+    game, proved Hercules always wins regardless of strategy, and showed this is unprovable in Peano arithmetic.
+    Small notes: Gödel''s second theorem technically needs slightly stronger arithmetic than Robinson''s Q (e.g.
+    Peano arithmetic) and a standard provability predicate; `axiom-of-choice` lists `non-measurable-sets` as a need
+    (acyclic since `measuring-sets` introduces AC informally via Vitali/Banach–Tarski earlier); `proof-assistants`
+    could also link `first-order-logic` directly rather than only `incompleteness-theorems`.'
   part: logic-and-infinity
   verdict: ok
 - seal: 966e272dccee
@@ -805,22 +780,26 @@ units:
     or specify the swallowtail animal species. No advice or instructions.'
   part: shapes-from-equations
   verdict: ok
-- seal: fd990a48b3bf
+- seal: 7dcdd75f9b56
   by: ai
   'on': '2026-12-29'
-  note: 'Compared all 65 units against OpenStax Prealgebra 2e (Marecek, Anthony-Smith, Mathis, 2020; openstax.org/books/prealgebra-2e/pages/preface)
-    and The Princeton Companion to Mathematics (Gowers et al., 2008; LoC TOC catdir.loc.gov/catdir/toc/ecip0818/2008020450.html).
-    Coverage from basic arithmetic through research topics is remarkably complete, and all prerequisites in split
-    3/3 resolve cleanly across the 463 concepts without forward-unit or cyclic links. No missing topic blocks following
-    the existing units, so verdict is ok. Observations for improvement: (1) pure-math omissions from PCM Part IV
-    include operator algebras (C*- and von Neumann algebras, IV.19), geometric/combinatorial group theory (free
-    groups, presentations, IV.11), and quaternions/normed division algebras (III.78, hinted at in symmetries-that-flow);
-    (2) from Prealgebra 2e, subtraction and commutative/associative laws lack standalone slugs (presumably folded
-    into addition/negative-numbers/distributive-law); (3) core-level units counting-further (#45), solid-ground
-    (#46), patterns-of-symmetry (#51), and other-geometries (#53) sit very late in the list, after advanced PDEs,
-    optimization, and ML — reordering earlier would match standard curricula; (4) non-measurable-sets (#47) references
-    the axiom of choice 13 units before logic-and-infinity (#60) defines it; (5) what-can-be-computed, what-is-information,
-    learning-from-data, and machines-that-learn overlap Nemwer''s separate Computer science and AI and machine learning
-    subjects.'
+  note: 'All 63 units (448 concepts) match `curriculum/mathematics/map.yaml` and disk in exact order, with zero
+    dangling internal needs, zero forward unit-order needs, zero level drops, and zero cycles across mathematics,
+    computer science, and AI. Moved CS (`what-can-be-computed`) and AI (`machines-that-learn`) units and concepts
+    are gone from mathematics with zero leftover internal refs; all cross-subject links (`computer-science/algorithms`,
+    `computer-science/dynamic-programming`, `computer-science/halting-problem`, plus `related` `computer-science/turing-machines`
+    and `computer-science/dynamic-programming`) resolve to existing CS concepts and match `handoff/who-teaches-what.md`.
+    Compared against OpenStax Prealgebra 2e (Chs. 1–11: whole numbers, algebraic language, integers, fractions,
+    decimals, percents, real-number properties, linear equations, geometry, polynomials, graphs) and Thomas A. Garrity,
+    All the Math You Missed, 2nd ed. (Cambridge University Press, Chs. 1–20 + App. A: linear algebra, real and vector
+    calculus, point-set topology, Stokes and differential forms, curvature, geometry, countability/AC, elementary/algebraic/analytic
+    number theory, algebra, complex analysis, Lebesgue integration, Fourier analysis, DEs, combinatorics/probability,
+    algorithms [delegated to CS], category theory, equivalence relations): every major area is covered cleanly.
+    Minor remarks only: in Prealgebra 2e, prime factorisation precedes fraction addition (here `parts-of-a-whole`
+    is unit 2 and `building-blocks` unit 3); the implicit function theorem has no standalone concept (though `inverse-function-theorem`
+    and `implicit-differentiation` appear); and in YAML, `learning-from-data/overfitting` carries aliases `cross-validation`,
+    `regularisation`, and `bias-variance-trade-off` that match separate concept IDs in `ai-and-machine-learning`
+    (same for `gradient-descent`''s alias `stochastic-gradient-descent`), while `sizes/scaling-laws` shares an ID
+    with the unrelated neural scaling laws concept in AI.'
   part: map
   verdict: ok
