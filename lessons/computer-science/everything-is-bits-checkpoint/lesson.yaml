@@ -1,0 +1,477 @@
+format: lesson/1
+id: everything-is-bits-checkpoint
+title: What do these bits mean?
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+kind: checkpoint
+
+outcomes:
+  - Read the same bits as a number, a letter or a colour, and say why you need to know which one is meant
+  - Work out how much space a text, a photo or a sound takes
+  - Choose how often and how exactly to measure a sound
+  - Judge what compression can save, and what it can't
+
+terms:
+  - id: sample
+    term: sample
+    means: One measurement of a sound, written down as a number.
+  - id: lossless
+    term: lossless
+    means: Compression that gives back every single bit of the original.
+
+steps:
+  - id: a-phone-in-the-straw
+    title: A phone in the straw
+    about: byte
+    text: >-
+      While cleaning the barn, you find an old phone in the straw. It still works, but it only shows bits. There are
+      files on it, too, and none of them has a name.
+
+      The first byte on the screen is 0100 0001.
+    visual:
+      type: image
+      file: figures/old-phone.svg
+      alt: A lamb looks at an old phone with keys that sticks in the straw. On its small screen stand the bits 0100 0001.
+      caption: What does the old phone want to tell you?
+    exercise:
+      type: choice
+      ask: What does this byte mean?
+      options:
+        - text: The bits alone don't tell you
+          correct: true
+          say: >-
+            Yes. It could be the number 65, the letter A, some green in a dot or a moment of a sound. You have to know
+            what kind of file it is.[@context]
+        - text: The number 65
+          say: >-
+            You read it well, 64 + 1 is 65. It may be the number of sheep in the barn. But is that the only thing for
+            which people use the number 65?
+        - text: The letter A
+          say: >-
+            In ASCII, 65 is the capital A, so this would fit into a text. But you don't know yet whether this file is
+            a text at all.
+        - text: A little red
+          say: >-
+            In a photo, it could say how strong one of the lights in a dot is. But nothing on the screen tells you
+            that this is a photo.
+      hints:
+        - What did you do with a byte in the lessons before? There was more than one thing.
+        - Could two different programs show you two different things for this byte?
+
+  - id: one-byte-three-ways
+    title: One byte, three ways
+    about: hexadecimal
+    text: >-
+      On the back of the phone somebody has scratched the word "text". So the first file is a message, and its bytes
+      are signs in ASCII. The capital A has the number 65.[@capitals]
+
+      The next byte is 0100 1000.
+    exercise:
+      type: fill
+      ask: Read this byte in three ways.
+      text: >-
+        In hexadecimal, the byte is [[0x48]]. As a number, it's [[72]]. And in a text, it's the letter [[H]].
+      extra: ["0x84", "48", G]
+      right: >-
+        Three ways to say the same eight bits. 64 + 8 is 72, and H comes seven steps after A.
+      wrong:
+        - {tile: "0x84", gap: "0x48", say: "Both signs are right, only their places aren't. The left half of the byte is 0100. Which sign is that?"}
+        - {gap: "0x48", say: "Two signs with 0x in front, that's what a byte looks like in hexadecimal. Read each half of the byte on its own."}
+        - {tile: "48", gap: "72", say: "You read 0x48 as if the 4 stood for four tens. But in hexadecimal, this place counts sixteens."}
+        - {gap: "72", say: "Here you need an everyday number. Add up what the bits are worth that are on. There are only two of them."}
+        - {tile: G, gap: H, say: "Very close. A has the number 65. Count the steps from 65 up to the number of this byte, and go as many letters further."}
+        - {gap: H, say: "In a text, every number stands for a sign. This gap needs a letter, and A is number 65."}
+      hints:
+        - The two halves are 0100 and 1000. Each half becomes one sign.
+        - The bits that are on are worth 64 and 8.
+
+  - id: a-hundred-ear-tags
+    title: A hundred ear tags
+    about: bit-patterns
+    text: >-
+      The second file is a list of all the sheep on the farm. There are 100, and each has a pattern of bits of its
+      own. All the patterns have the same length.
+
+      Memory was expensive back then, so nobody wasted a bit.
+    uncited: The farm is made up, and the rest is counting.
+    exercise:
+      type: number
+      ask: How many bits does each sheep need at least?
+      answer: 7
+      tolerance: 0
+      check: ceil(log2(100))
+      right: >-
+        Seven bits make 128 patterns, enough for 100 sheep, and 28 are left for lambs. Six bits make only 64.
+      wrong:
+        - answer: 6
+          say: >-
+            Six bits make 64 patterns. That's a good start, but 36 sheep would go without a tag. How many patterns do
+            you get with one more bit?
+        - answer: 8
+          say: >-
+            A whole byte would do, and it's how many programs would solve it. But it has 256 patterns, far more than
+            there are sheep. Would something smaller do as well?
+        - answer: 50
+          say: >-
+            You divided by 2, as if every bit served two sheep. But the bits of a tag work together. How many patterns
+            do two bits make? And three?
+        - answer: 100
+          say: >-
+            One bit for each sheep is what you need for a list of who is in the barn. Here every sheep needs a pattern
+            of its own. How fast does the number of patterns grow?
+      otherwise: Double, starting at 2, until you reach at least 100. How many times did you write down a number?
+      hints:
+        - Each further bit doubles the number of patterns.
+        - "Go on with this row: 2, 4, 8, 16. Which place is the first with at least 100?"
+
+  - id: old-list-or-new-list
+    title: Old list or new list?
+    about: text-encoding
+    text: >-
+      The third file comes from a newer phone. It's a text as well, but some of its bytes can't be signs of ASCII.
+      ASCII has only the numbers from 0 to 127.[@ascii-128]
+
+      The file is written in UTF-8. There, bigger numbers become two to four bytes, and each of these is 128 or
+      more.[@utf8-rules]
+    exercise:
+      type: sort
+      ask: Which bytes can be a sign of ASCII?
+      groups:
+        - name: Can be a sign of ASCII
+          items:
+            - {text: "0x41", say: "That's 4 × 16 + 1 = 65, the letter A. You met it on the screen of the phone."}
+            - {text: "0x7A", say: "It has a letter in it, which looks suspicious. But 7 × 16 + 10 is 122, and that's still below 128."}
+            - {text: "0x39", say: "3 × 16 + 9 = 57. In ASCII, that's the sign 9."}
+        - name: Can't be one
+          items:
+            - {text: "0xC3", say: "12 sixteens are 192 already, far beyond 127. So this byte is part of a longer sign."}
+            - {text: "0x80", say: "It has no letter, so it looks harmless. But 8 × 16 is 128, just one too many."}
+            - {text: "0xE2", say: "14 sixteens and 2 make 226. Such a byte only makes sense together with its neighbours."}
+      hints:
+        - Work out how much the left sign is worth. It counts sixteens.
+        - 127 is 0x7F. Which bytes go beyond it?
+
+  - id: ten-seconds-of-whistling
+    title: Ten seconds of whistling
+    about: digital-sound
+    text: >-
+      The phone has a recorder too, and you whistle a tune for the lamb. It lasts 10 seconds. The highest note is at
+      3,500 Hz, and there is room for just 80,000 bytes.
+
+      Each [sample](#sample) should tell at least 200 levels of the sound apart. To catch a sound, you need more than
+      two samples for each swing.[@twice]
+    exercise:
+      type: explore
+      ask: Set the recorder so that the recording is good enough and still fits.
+      controls:
+        - {id: rate, label: Samples per second, from: 2000, to: 16000, step: 1000, start: 4000}
+        - {id: bits, label: Bits for each sample, from: 1, to: 16, step: 1, start: 4}
+      values:
+        highest: rate/2
+        levels: 2^bits
+        size: 10*rate*bits/8
+      graph:
+        alt: >-
+          A smooth wave shows a thousandth of a second of the highest note. A line with steps shows what the recorder
+          keeps of it. With more samples, the steps get narrower, and with more bits, they fit the height of the wave
+          better.
+        x: {label: Time in thousandths of a second, from: 0, to: 1}
+        y: {label: Swing of the wave, from: -1.2, to: 1.2}
+        curves:
+          - {label: The whistle, y: sin(7*pi*x), colour: ink}
+          - label: The recording
+            y: 2*round((sin(7*pi*round(x*rate/1000)/(rate/1000)) + 1)/2*(2^bits - 1))/(2^bits - 1) - 1
+            colour: gold
+      readouts:
+        - {label: "Sounds must stay below, in Hz", value: highest}
+        - {label: Levels, value: levels}
+        - {label: Size in bytes, value: size}
+      goal: [highest > 3500, levels >= 200, size <= 80000]
+      solution: {rate: 8000, bits: 8}
+      right: >-
+        8,000 samples per second with 8 bits each. It fits exactly, and there is no other way to do it.
+      wrong:
+        - when: size > 80000
+          say: >-
+            More samples and more bits do make a better recording. But this one doesn't fit into the phone. Where can
+            you save something, and still catch the highest note and enough levels?
+        - when: highest == 3500
+          say: >-
+            It fits. But 7,000 is exactly twice 3,500, and you need more than that. With exactly two samples for each
+            swing, they can all hit the wave in the middle, and nothing is left of it.
+        - when: highest < 3500
+          say: >-
+            It fits. But the highest note swings 3,500 times per second, and you measure too rarely for it. It would
+            turn into a lower sound.
+        - when: levels < 200
+          say: >-
+            The highest note is caught, and it fits. But the levels are too few, so the sound gets rough. How many
+            bits do you need for at least 200 patterns?
+      hints:
+        - Start with the samples per second. Half of them must be more than 3,500.
+        - Then add bits until there are at least 200 levels. Don't go further than you must.
+
+  - id: which-file-is-which
+    title: Which file is which?
+    about: digital-images
+    text: >-
+      There are five more files on the phone. You know what is in them, but not which one is which. You only see how
+      large they are.
+
+      Nothing is compressed. A text takes one byte for each English letter,[@utf8-rules] and a coloured dot takes
+      3.[@three-bytes]
+    exercise:
+      type: order
+      ask: Put the files in order of size.
+      ends: {first: Smallest, last: Largest}
+      items:
+        - text: Icon of 32 × 32 dots, only black or white
+          value: 32*32/8
+        - text: "Letter with 2,000 signs, in English"
+          value: 2000
+          say: >-
+            Black or white is just one bit for each dot. So the 1,024 dots take 1,024 bits, and that's 128 bytes. The
+            letter takes a whole byte for each sign.
+        - text: Icon of 32 × 32 dots, in colour
+          value: 32*32*3
+          say: >-
+            There are only 1,024 dots, about half as many as the letter has signs. But each dot takes 3 bytes, which
+            makes 3,072.
+        - text: "One second of sound, 8,000 samples with 8 bits"
+          value: 8000
+          say: >-
+            One second is over quickly, but it takes 8,000 numbers of one byte each. The little icon in colour has
+            only 1,024 × 3.
+        - text: "Photo of 1,000 × 1,000 dots, in colour"
+          value: 1000*1000*3
+          say: >-
+            A million dots with 3 bytes each make 3 megabytes. You could store more than six minutes of this sound in
+            the same space.
+      right: >-
+        In bytes, these are 128, 2,000, 3,072, 8,000 and 3,000,000. How large a file is depends on what's in it, and
+        on how you write it down.
+      hints:
+        - Work out the bytes for each file. Eight bits make one byte.
+        - Black or white takes a single bit. How many bytes are 1,024 bits?
+
+  - id: a-sheep-in-the-fog
+    title: A sheep in the fog
+    about: data-compression
+    text: >-
+      Two photos are left, both with 800 × 600 dots. In one, a sheep stands in front of a forest, and every leaf looks
+      different. In the other, it stands in thick fog, and large areas have exactly the same grey.
+
+      You use the same [lossless](#lossless) compression for both. It shortens what repeats.[@shorthand]
+    exercise:
+      type: predict
+      ask: You go from the photo of the forest to the photo of the fog. What changes?
+      change: Fog in place of the forest, with the same number of dots and the same compression.
+      items:
+        - text: The size before the compression
+          goes: same
+          check: {before: 800*600*3, after: 800*600*3}
+          say: >-
+            There seems to be less in the picture. But without compression, every dot takes its 3 bytes, whether it
+            shows a leaf or fog.
+        - text: The size after the compression
+          goes: down
+          say: >-
+            Large areas of the same grey are like wide stripes in a scarf. They can be written down in very few bytes.
+        - text: The number of bytes that the compression saves
+          goes: up
+          say: >-
+            Both start at the same size, and the fog ends up smaller. So it saves more. In the forest, hardly anything
+            repeats.
+        - text: The number of dots after unpacking
+          goes: same
+          check: {before: 800*600, after: 800*600}
+          say: >-
+            A smaller file might make you think that the picture shrinks. But lossless compression gives back
+            everything, dot by dot.
+      hints:
+        - Before the compression, only the number of dots counts.
+        - In which of the two photos does the same thing come again and again?
+
+  - id: the-colour-of-the-tag
+    title: The colour of the tag
+    about: hexadecimal
+    text: >-
+      A note on the phone says, "The tag of the lamb has the colour #00C800." In such a code, two signs each stand for
+      red, green and blue, in this order.[@hex-colour]
+
+      Somebody has tried to work out what it looks like.
+    exercise:
+      type: spot
+      ask: Which line is wrong?
+      lines:
+        - text: The code has three pairs, 00, C8 and 00.
+          say: >-
+            The code is cut in the right way, two signs for each kind of light. The # only shows that a colour is
+            coming.
+        - text: Red and blue are 00, so these lights are off.
+          say: This is right. The first pair is red, the last one is blue, and 0 means no light.
+        - text: C8 is 12 + 8, so green has a strength of 20.
+          correct: true
+          check: 12*16 + 8 == 20
+          say: >-
+            Yes. The C counts sixteens, so it's 12 × 16 + 8 = 200. With 200 out of 255, the tag is a strong green and
+            not nearly black.
+        - text: Whatever its strength, the tag has some shade of green.
+          say: >-
+            That's true, and you don't even have to work anything out. Only the pair in the middle isn't zero.
+      hints:
+        - Check each line on its own. Where is something calculated?
+        - What does the left sign of a pair count?
+
+  - id: five-signs-eight-bytes
+    title: Five signs, eight bytes
+    about: text-encoding
+    text: >-
+      The last message is damaged, and you can't read it any more. But you do know two things. It had 5 signs, and it
+      took 8 bytes in UTF-8.
+
+      Remember that a Greek letter usually takes 2 bytes and an emoji such as 😀 takes 4.[@greek-and-emoji]
+    exercise:
+      type: choice
+      ask: Which of these can it have been?
+      options:
+        - text: lamb😀
+          correct: true
+          check: 4*1 + 4 == 8
+          say: Yes. Four English letters take 4 bytes, and the emoji takes another 4.
+        - text: sheep
+          check: 5*1 == 8
+          say: >-
+            Five signs, that fits. But they are all in ASCII, so they'd take 5 bytes. Some of the signs must have been
+            more expensive.
+        - text: Γεια!
+          check: 4*2 + 1 == 8
+          say: >-
+            The four Greek letters do take 8 bytes. But there's an exclamation mark behind them, and it counts too.
+            How many bytes does it take?
+        - text: Ωmega
+          check: 2 + 4*1 == 8
+          say: >-
+            Five signs, and one of them takes more than a byte. That's the right idea. How many bytes are there in all?
+      hints:
+        - Work out the bytes for each of them. All have five signs.
+        - If all five signs were in ASCII, it would be 5 bytes. Which sign adds exactly 3 more?
+
+  - id: a-film-through-the-line
+    title: A film through the line
+    about: data-compression
+    challenge: true
+    text: >-
+      Finally, you want to send a film of the lamb to a friend, live. Each picture has 800 × 600 dots with 3 bytes
+      each, and there are 25 pictures in every second. There is no sound.
+
+      Your line carries 40 megabits per second. Remember that files are measured in bytes.
+    exercise:
+      type: number
+      ask: How many times smaller must compression make the film, so that it just fits through?
+      answer: 7.2
+      tolerance: 1%
+      given: {picture: 800*600*3 byte, rate: 25 / s, line: 40 megabit/s}
+      check: picture * rate / line
+      right: >-
+        The film has 36 megabytes per second, and that's 288 megabits. Divided by 40, it's 7.2. That's a lot, and it's
+        one reason to compress with loss, as films on the web are.[@lossy-used]
+      wrong:
+        - answer: 0.9
+          say: >-
+            36 divided by 40, so it would fit even without any compression. That would be wonderful. But 36 what, and
+            40 what?
+        - answer: 0.288
+          say: >-
+            That's a single picture. It would fit through easily, but there are 25 of them in every second.
+        - answer: 288
+          say: >-
+            That's how many megabits the film has per second, and it's the hardest part. How often do the 40 of your
+            line fit into it?
+        - answer: 57.6
+          say: >-
+            You turned bytes into bits twice. Once is enough. The film is measured in bytes and the line in bits, so
+            only one of them changes.
+        - answer: 2.4
+          say: >-
+            That would be right with 1 byte for each dot. But each dot is a mixture of three lights.
+      otherwise: >-
+        Take one step at a time. How many bytes does one picture have? Then one second of film? Then turn that into
+        bits, and compare it with the line.
+      hints:
+        - One picture has 1.44 megabytes. How many megabytes are 25 of them?
+        - 36 megabytes are 288 megabits. Your line carries 40 per second.
+
+adapted_from:
+  - source: kann-mips-assembly
+    parts: the question what the byte 01000001 means, from section 1.8
+    changes: Told as a story about an old phone, with other possible answers. All other exercises are new.
+
+evidence:
+  - id: context
+    source: kann-mips-assembly
+    where: Section 1.8, Context
+    link: https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Introduction_To_MIPS_Assembly_Language_Programming_(Kann)/01%3A_Introduction/1.08%3A_Context
+    says: >-
+      The byte 01000001 could be the number 65, the letter A in ASCII, another kind of number or an address. The bits
+      alone don't tell you, because data only has a meaning in its context.
+    quote: The answer is you have no idea!
+  - id: capitals
+    source: kann-mips-assembly
+    where: Section 1.3, Character Representation, the paragraph on patterns in upper case and lower case letters
+    link: https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/Introduction_To_MIPS_Assembly_Language_Programming_(Kann)/01%3A_Introduction/1.03%3A_Character_Representation
+    says: A is 0100 0001, which is 65, and B is 0100 0010, which is 66. Each new letter is one more.
+  - id: ascii-128
+    source: wienand-computer-science-bottom-up
+    where: Chapter 2, section 1.1.3.1, ASCII, second paragraph
+    link: https://www.bottomupcs.com/ch02.html
+    says: ASCII is a 7-bit code, so there are 128 available codes.
+  - id: utf8-rules
+    source: python-documentation
+    where: Unicode guide, section Encodings, the rules for UTF-8
+    link: https://docs.python.org/3/howto/unicode.html
+    says: >-
+      In UTF-8, a number below 128, which is a sign of ASCII, is one byte with the same value. A number of 128 or more
+      becomes two, three or four bytes, and each of these is between 128 and 255.
+    quote: where each byte of the sequence is between 128 and 255
+  - id: twice
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Sample rates, the paragraph on the Nyquist–Shannon sampling theorem
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: To rebuild a signal faithfully, the sample rate must be more than twice its highest frequency.
+    quote: the sample rate must be more than twice that
+  - id: three-bytes
+    source: mozilla-mdn-web-docs
+    where: Image file type and format guide, section on BMP, second paragraph
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types
+    says: >-
+      The simplest and most common form of a BMP file is uncompressed. Each pixel takes 3 bytes, for its red, green
+      and blue part.
+    quote: with each pixel occupying 3 bytes representing its red, green, and blue components
+  - id: shorthand
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Audio compression basics, first paragraph
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: General tools such as zip usually work by replacing repeating sequences of data with a shorter form.
+    quote: usually work by replacing repeating sequences of data with a shorthand representation
+  - id: hex-colour
+    source: mozilla-mdn-web-docs
+    where: CSS reference, hex-color, sections Syntax and Value
+    link: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hex-color
+    says: >-
+      A colour is written with a # and two hexadecimal signs each for red, green and blue, in this order. Each is a
+      number between 0 and ff, which is 255.
+  - id: greek-and-emoji
+    source: mozilla-mdn-web-docs
+    where: TextEncoder, encodeInto() method, section Buffer sizing
+    link: https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder/encodeInto
+    says: >-
+      Greek is among the scripts that take about twice as many bytes in UTF-8 as signs of ASCII. Signs beyond the
+      first 65,536, usually mathematical symbols, emojis and historical scripts, take 4 bytes.
+  - id: lossy-used
+    source: mozilla-mdn-web-docs
+    where: Compression in HTTP, section File format compression, on lossy compression
+    link: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression
+    says: Video formats on the web are lossy, and so is the image format JPEG. Lossy methods are usually more efficient than lossless ones.
+    quote: Video formats on the Web are lossy

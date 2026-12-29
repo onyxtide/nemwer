@@ -1,0 +1,553 @@
+/* A small version of STIX Two Math. It keeps the font's rules for formulas, and is only loaded where one stands. */
+@font-face {
+  font-family: 'STIX Two Math';
+  src: url('../fonts/stix-two-math.woff2') format('woff2');
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-color: var(--nw-line) transparent;
+}
+
+:root {
+  --size: 1.1875rem; /* the text of lessons, which has a slider in the settings */
+  --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --foot-colour: #070f20;
+}
+:root[data-look='light'] {
+  --foot-colour: #0b1730;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: clip;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+p {
+  text-wrap: pretty;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+main:focus {
+  outline: none;
+}
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* --- rooms --- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--nw-page);
+  margin-inline: auto;
+  padding-inline: var(--nw-side);
+}
+
+/* the upper part of a page, with the horizon as its lower edge */
+.sky {
+  position: relative;
+  overflow: clip;
+  background: var(--nw-sky);
+}
+.horizon {
+  position: absolute;
+  top: calc(100% - var(--ground, 60px));
+  inset-inline: -70vw;
+  height: 1200px;
+  background: var(--nw-ground);
+  border-radius: 50% 50% 0 0 / 110px 110px 0 0;
+}
+@media (max-width: 759px) {
+  .horizon {
+    inset-inline: -70px;
+    border-radius: 50% 50% 0 0 / 56px 56px 0 0;
+  }
+}
+.above {
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding-block: 34px;
+}
+.section + .section {
+  padding-top: 26px;
+}
+.title {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 650;
+  font-variation-settings: normal;
+  letter-spacing: normal;
+}
+.page-title {
+  font-size: clamp(2.125rem, 4.6vw, 3.5rem);
+  line-height: 1.07;
+}
+.soft {
+  color: var(--nw-ink-soft);
+}
+.small {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.line {
+  border-top: 1.5px solid var(--nw-line);
+}
+
+/* --- things to tap --- */
+
+:focus-visible {
+  outline: 2.5px solid var(--nw-action);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 27px;
+  background: var(--nw-action);
+  color: var(--nw-on-action);
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent) inset, 0 2px 10px color-mix(in srgb, var(--nw-action) 16%, transparent);
+  transition: scale 0.16s ease-out, translate 0.16s ease-out, opacity 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out, filter 0.2s ease-out;
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .button {
+    transition-timing-function: linear(0, 0.45 16%, 1.06 44%, 0.98 70%, 1);
+  }
+}
+.button:active:not(:disabled) {
+  scale: 0.97;
+}
+.button.small {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-radius: 24px;
+  font-size: 1rem;
+}
+.button.wide {
+  padding-inline: 38px;
+}
+.button.quiet {
+  background: var(--nw-sky);
+  color: var(--nw-action);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nw-edge) 32%, transparent);
+}
+.sky .button.quiet,
+.button.ground {
+  background: var(--nw-ground);
+  color: var(--nw-action);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nw-edge) 32%, transparent);
+}
+.button.bare {
+  background: none;
+  color: var(--nw-action);
+  box-shadow: none;
+}
+.button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nw-action);
+  font-weight: 650;
+  text-align: start;
+  text-decoration: none;
+  transition: opacity 0.16s ease-out, text-decoration-color 0.16s ease-out;
+}
+.link:hover,
+.foot a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.link:active {
+  opacity: 0.78;
+}
+
+.round {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  transition: scale 0.16s ease-out, background-color 0.18s ease-out;
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .round {
+    transition-timing-function: linear(0, 0.45 16%, 1.06 44%, 0.98 70%, 1);
+  }
+}
+.round:active:not(:disabled) {
+  scale: 0.93;
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    filter: brightness(1.06);
+    box-shadow: 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent) inset, 0 6px 20px color-mix(in srgb, var(--nw-action) 28%, transparent);
+  }
+  .button.quiet:not(:disabled):hover,
+  .sky .button.quiet:not(:disabled):hover,
+  .button.ground:not(:disabled):hover {
+    filter: none;
+    background: color-mix(in srgb, var(--nw-sky-high) 85%, var(--nw-action) 10%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nw-action) 42%, transparent), 0 4px 14px color-mix(in srgb, #040914 14%, transparent);
+  }
+  .button.bare:not(:disabled):hover {
+    filter: none;
+    background: color-mix(in srgb, var(--nw-action) 10%, transparent);
+    box-shadow: none;
+  }
+  .round:not(:disabled):hover {
+    background: color-mix(in srgb, currentColor 11%, transparent);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .button:not(:disabled):not(.bare):hover {
+    translate: 0 -1px;
+  }
+}
+
+/* --- copy citation control --- */
+
+.copy-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-cite-btn {
+  min-height: 48px;
+  transition: color 0.18s ease-out, opacity 0.16s ease-out;
+}
+.copy-cite-btn[data-copied] {
+  color: var(--nw-ink);
+}
+.copy-cite-btn[data-failed] {
+  color: var(--nw-ember-text);
+}
+.copy-cite-tip {
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+  white-space: nowrap;
+}
+.copy-cite-tip:not(:empty) {
+  opacity: 1;
+}
+
+/* --- pill scrollers with non-clipping focus space and edge fades --- */
+
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  padding-block: 6px;
+  margin-block: -6px;
+  --fade-size: 2rem;
+  scroll-padding-inline: var(--fade-size);
+}
+@supports (animation-timeline: scroll()) {
+  .pills:not(.saved-pills) {
+    --fade-dir: right;
+    --fade-start-pos: 0;
+    --fade-end-pos: 100%;
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation: nw-fade-start linear both, nw-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+  .pills:not(.saved-pills):dir(rtl) {
+    --fade-dir: left;
+    --fade-start-pos: 100%;
+    --fade-end-pos: 0;
+  }
+}
+@keyframes nw-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+@keyframes nw-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+.pill {
+  flex: none;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--nw-sky);
+  color: var(--nw-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  scroll-snap-align: start;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nw-edge) 24%, transparent);
+  transition: scale 0.16s ease-out, background-color 0.18s ease-out, color 0.18s ease-out, box-shadow 0.18s ease-out;
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .pill {
+    transition-timing-function: linear(0, 0.45 16%, 1.06 44%, 0.98 70%, 1);
+  }
+}
+.pill:active {
+  scale: 0.96;
+}
+@media (hover: hover) {
+  .pill:not([aria-pressed='true']):not([aria-current]):hover {
+    background: color-mix(in srgb, var(--nw-sky-high) 82%, var(--nw-action) 12%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nw-edge) 48%, transparent);
+  }
+}
+.pill[aria-pressed='true'],
+.pill[aria-current] {
+  background: var(--nw-action);
+  color: var(--nw-on-action);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--nw-action) 26%, transparent);
+}
+
+/* --- small helpers --- */
+
+.icon {
+  flex: none;
+  display: inline-block;
+  line-height: 0;
+}
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}
+.sign {
+  color: var(--nw-blue);
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: var(--nw-action);
+  color: var(--nw-on-action);
+  font-weight: 650;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* What depends on this browser's memory waits until that was read, but only for somebody who has been here before. */
+[data-back]:not([data-ready]) .wait {
+  visibility: hidden;
+}
+
+.busy {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 3px;
+  background: var(--nw-gold);
+  transform-origin: left;
+  animation: busy 1.4s 0.15s both ease-out;
+}
+@keyframes busy {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* --- directional View Transitions --- */
+
+@keyframes nw-vt-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+@keyframes nw-vt-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes nw-vt-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes nw-vt-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+@keyframes nw-vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes nw-vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still])::view-transition-group(root) {
+    animation-duration: 220ms;
+    animation-timing-function: var(--ease);
+  }
+  html:not([data-still]):active-view-transition-type(forward)::view-transition-old(root) {
+    animation: nw-vt-out-left 200ms var(--ease) both;
+  }
+  html:not([data-still]):active-view-transition-type(forward)::view-transition-new(root) {
+    animation: nw-vt-in-right 220ms var(--ease) both;
+  }
+  html:not([data-still]):active-view-transition-type(backward)::view-transition-old(root) {
+    animation: nw-vt-out-right 200ms var(--ease) both;
+  }
+  html:not([data-still]):active-view-transition-type(backward)::view-transition-new(root) {
+    animation: nw-vt-in-left 220ms var(--ease) both;
+  }
+  html:not([data-still]):active-view-transition-type(fade)::view-transition-old(root) {
+    animation: nw-vt-fade-out 180ms ease-out both;
+  }
+  html:not([data-still]):active-view-transition-type(fade)::view-transition-new(root) {
+    animation: nw-vt-fade-in 210ms ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+html[data-still]::view-transition-group(root),
+html[data-still]::view-transition-old(root),
+html[data-still]::view-transition-new(root) {
+  animation: none !important;
+}
+
+/* "Less movement" in the settings does the same as the setting of the device */
+[data-still] *,
+[data-still] *::before,
+[data-still] *::after {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,0 +1,68 @@
+format: unit/1
+id: the-wave-function
+title: The wave function
+question: What is it that waves?
+summary: "One function holds everything the theory says about a particle: where it may be found, how likely that is, and what many measurements give on average."
+
+animal:
+  model: tiger
+  name: Tiger
+  story: >-
+    In George Gamow's tale of 1939, tigers leap at Mr Tompkins's elephant from all sides at
+    once. There is only one, says the professor, but it is spread around the elephant, like an
+    electron around an atom's core.
+  source: gamow-more-uncertainty
+  where: Page 139 (page n34 of the scan)
+  link: https://archive.org/details/sim_discovery-uk_1939-03_2_12/page/n34/mode/1up
+
+concepts:
+  - id: wave-function
+    title: The wave function
+    summary: The state of a particle gives an amplitude, a complex number, for every place. This function of place is the wave function.
+    level: core
+    needs: [superposition, matter-waves, mathematics/complex-numbers]
+    related: [state-vector]
+    aliases: [psi]
+    sources: [weideman-physics-9d, raven-atomic-physics-everyone, benedict-physics-atoms-molecules-photons]
+  - id: position-probability
+    title: Where the particle may be
+    summary: The square of the wave function's size shows where the particle is likely to be found. It gives the chance for each bit of length.
+    level: core
+    needs: [wave-function, born-rule, mathematics/probability-density]
+    sources: [weideman-physics-9d, benedict-physics-atoms-molecules-photons]
+  - id: normalisation
+    title: Normalisation
+    summary: The particle is certain to be found somewhere, so all its chances add up to one. This fixes the overall size of the wave function.
+    level: core
+    needs: [position-probability, mathematics/integral]
+    sources: [weideman-physics-9d, fitzpatrick-introductory-quantum-mechanics]
+  - id: expectation-value
+    title: Average and spread of many results
+    summary: A single result can't be predicted, but the average of many can, and so can their spread. Both follow from the wave function.
+    level: core
+    needs: [position-probability, mathematics/expected-value, mathematics/standard-deviation]
+    aliases: [quantum-uncertainty]
+    sources: [weideman-physics-9d, rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+
+lessons:
+  - id: a-wave-of-maybes
+    title: A wave of maybes
+    short: A wave of maybes
+    goal: How to read from a wave where a particle is likely to turn up.
+    teaches: [wave-function, position-probability]
+  - id: it-must-be-somewhere
+    title: It must be somewhere
+    short: It must be somewhere
+    goal: How one simple demand fixes the size of every wave function.
+    teaches: [normalisation]
+  - id: the-average-of-many-tries
+    title: The average of many tries
+    short: The average of many tries
+    goal: How to predict the average and the spread of results that nobody can predict one by one.
+    teaches: [expectation-value]
+
+checkpoint:
+  id: the-wave-function-checkpoint
+  title: Read the wave
+  short: Checkpoint
+  goal: Read places, chances, averages and spreads from wave functions that you haven't seen before.

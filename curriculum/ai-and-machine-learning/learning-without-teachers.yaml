@@ -1,0 +1,108 @@
+format: unit/1
+id: learning-without-teachers
+title: Learning without a teacher
+question: What can you learn when labels are rare?
+summary: Squeezing and unfolding, hiding and guessing, pictures that meet words, a few labels that go far, and small models that learn from big ones.
+
+animal:
+  model: sea-dragon
+  name: Sea dragon
+  story: >-
+    Computers tell single animals apart in photos of more than 50 species, from sea dragons to
+    zebras. To do so, they must learn what makes two pictures show the same animal.
+  source: tuia-machine-learning-wildlife
+  where: Box 1, on Wildbook
+
+concepts:
+  - id: autoencoder
+    title: Squeeze and unfold
+    summary: A network squeezes a picture into a few numbers and then rebuilds it from them. All that it needs must fit through the narrow part.
+    level: advanced
+    needs: [backpropagation, kinds-of-learning]
+    related: [mathematics/principal-component-analysis]
+    aliases: [latent-space]
+    sources: [lippe-uva-deep-learning-tutorials, neuromatch-deep-learning]
+  - id: self-supervised-learning
+    title: Hide a piece and guess
+    summary: Cover a part of a picture or a text, and let the network guess it. The data holds the answer, so nobody has to label.
+    level: advanced
+    needs: [transfer-learning, softmax]
+    related: [next-word-prediction]
+    aliases: [masked-language-model]
+    sources: [neuromatch-deep-learning, zhang-dive-into-deep-learning]
+  - id: contrastive-learning
+    title: Same or different?
+    summary: Two views of the same picture should land close together, and views of different pictures far apart. So a network learns what to look for.
+    level: advanced
+    needs: [self-supervised-learning, data-augmentation]
+    sources: [neuromatch-deep-learning, lippe-uva-deep-learning-tutorials]
+  - id: vision-language-model
+    title: Pictures meet words
+    summary: Pictures with captions teach a network to bring both into one space. Joined to a language model, it can answer questions about a picture.
+    level: advanced
+    needs: [contrastive-learning, large-language-model]
+    aliases: [multimodal-model, clip]
+    sources: [wang-multi-modal-pre-trained-models, zhang-dive-into-deep-learning, zhao-survey-large-language-models]
+  - id: semi-supervised-learning
+    title: A few labels go far
+    summary: 'Few examples have labels. One way to use the rest: a model labels those that it is surest of, and trains again.'
+    level: advanced
+    needs: [kinds-of-learning, softmax]
+    related: [k-means]
+    aliases: [self-training]
+    sources: [scikit-learn-user-guide]
+  - id: active-learning
+    title: Ask about the right ones
+    summary: Labels cost time. So the machine picks the examples that would teach it most, and asks a person to label only those.
+    level: advanced
+    needs: [semi-supervised-learning]
+    related: [exploration-and-exploitation]
+    sources: [poole-artificial-intelligence, scikit-learn-user-guide]
+  - id: few-shot-learning
+    title: A handful can be enough
+    summary: A network practises with many small tasks until it learns how to learn. For a similar task, a handful of examples can be enough.
+    level: advanced
+    needs: [transfer-learning, nearest-neighbours]
+    related: [in-context-learning]
+    aliases: [meta-learning]
+    sources: [lippe-uva-deep-learning-tutorials]
+  - id: knowledge-distillation
+    title: A small pupil of a big model
+    summary: A big model answers many questions, and a small one learns to answer like it. The small one runs faster and needs less memory.
+    level: advanced
+    needs: [softmax, neural-networks]
+    related: [quantisation]
+    sources: [karpathy-cs231n-notes, google-machine-learning-crash-course, bengio-international-ai-safety-report-2026]
+
+lessons:
+  - id: squeeze-and-unfold
+    title: Squeeze and unfold
+    short: Squeeze and unfold
+    goal: How a network learns what matters in a picture by rebuilding it.
+    teaches: [autoencoder]
+  - id: hide-and-guess
+    title: Hide and guess
+    short: Hide and guess
+    goal: How data can be its own teacher.
+    teaches: [self-supervised-learning, contrastive-learning]
+  - id: pictures-meet-words
+    title: Pictures meet words
+    short: Pictures meet words
+    goal: How a machine links what it sees with what it reads.
+    teaches: [vision-language-model]
+  - id: a-few-labels-go-far
+    title: A few labels go far
+    short: A few labels go far
+    goal: How a machine gets by with few labels, and which ones it should ask for.
+    teaches: [semi-supervised-learning, active-learning]
+  - id: a-handful-can-be-enough
+    title: A handful can be enough
+    short: A handful can be enough
+    goal: How a network can learn from very little, or from another network.
+    teaches: [few-shot-learning, knowledge-distillation]
+
+checkpoint:
+  id: learning-without-teachers-checkpoint
+  title: No labels left
+  short: Checkpoint
+  goal: Choose a way to learn from data that nobody has labelled.

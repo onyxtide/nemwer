@@ -1,0 +1,86 @@
+format: unit/1
+id: wild-weather
+title: Wild weather
+question: How does a calm, hot afternoon turn into a thunderstorm?
+summary: What drives thunderstorms, lightning, tornadoes and hurricanes, and how a forecast is made.
+
+animal:
+  model: snowy-owl
+  name: Snowy owl
+  story: >-
+    Every December, people count the winter birds in the national parks of the United States. Sometimes they
+    meet a surprise: a snowy owl from the Arctic, pushed south during strong storms.
+  source: rodhouse-monitoring-migrators-tracking-animals
+  where: The part on the Christmas Bird Count
+
+concepts:
+  - id: thunderstorm
+    title: Thunderstorms
+    summary: Warm, moist air shoots up. Its vapour turns to water and gives off heat, which drives it higher, usually until falling rain chokes the storm.
+    level: foundations
+    needs: [cloud-formation, rain-and-snow]
+    related: [physics/latent-heat, physics/buoyancy]
+    sources: [noaa-jetstream, nugent-atmospheric-processes]
+
+  - id: lightning
+    title: Lightning and thunder
+    summary: "Ice crystals and soft hail collide in the cloud and pull charges apart. A giant spark evens them out, and hot air bursts: thunder."
+    level: foundations
+    needs: [thunderstorm]
+    related: [physics/electric-charge]
+    aliases: [thunder]
+    sources: [noaa-jetstream, nugent-atmospheric-processes]
+
+  - id: tornado
+    title: Tornado
+    summary: A narrow, violently spinning column of air that reaches from a thunderstorm down to the ground.
+    level: foundations
+    needs: [thunderstorm]
+    sources: [noaa-jetstream, nugent-atmospheric-processes]
+
+  - id: tropical-cyclone
+    title: Hurricanes and typhoons
+    summary: A turning system of thunderstorms, hundreds of kilometres wide, that feeds on warm sea water. Its name depends on its place and its wind speed.
+    level: foundations
+    needs: [thunderstorm, sea-and-heat, wind]
+    aliases: [hurricane, typhoon]
+    sources: [noaa-jetstream, webb-introduction-oceanography]
+
+  - id: storm-surge
+    title: Storm surge
+    summary: The winds of a hurricane or another great storm push the sea against the coast and flood the land. This is often the greatest danger.
+    level: foundations
+    needs: [tropical-cyclone]
+    sources: [noaa-jetstream, webb-introduction-oceanography]
+
+  - id: weather-forecast
+    title: How a forecast is made
+    summary: Measurements from all over the world feed a computer model of the air. The further ahead it looks, the less sure it is.
+    level: foundations
+    needs: [wind]
+    sources: [holmberg-predicting-future]
+
+lessons:
+  - id: the-life-of-a-storm
+    title: The life of a storm
+    short: The life of a storm
+    goal: Build a thunderstorm, and see what ends it.
+    teaches: [thunderstorm, lightning]
+
+  - id: air-that-spins
+    title: Air that spins
+    short: Air that spins
+    goal: Compare a tornado with a hurricane, and find out what each of them feeds on.
+    teaches: [tornado, tropical-cyclone, storm-surge]
+
+  - id: tomorrow-in-numbers
+    title: Tomorrow in numbers
+    short: Tomorrow in numbers
+    goal: Turn today's measurements into tomorrow's weather.
+    teaches: [weather-forecast]
+
+checkpoint:
+  id: wild-weather-checkpoint
+  title: What kind of storm?
+  short: Checkpoint
+  goal: Tell from its size, its life and its fuel which storm you are looking at.

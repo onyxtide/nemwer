@@ -1,0 +1,69 @@
+format: unit/1
+id: tables-and-keys
+title: Tables and keys
+question: How can one question search a million records?
+summary: Data in rows and columns, a key for each row, and questions that a database can answer.
+
+animal:
+  model: barrel-jellyfish
+  name: Barrel jellyfish
+  story: >-
+    Researchers put together sightings of barrel jellyfish from 1875 to 2019. In one large
+    collection, almost 150 years of notes could answer a question that no single note could.
+  source: leoni-some-jellyfish-like-it
+  where: Fishing for information
+
+concepts:
+  - id: data-tables
+    title: Data in tables
+    summary: A table has one row for each thing and one column for each fact about it. Every column holds one kind of value.
+    level: foundations
+    related: [relational-model]
+    aliases: [records]
+    sources: [davies-crystal-ball-data-science, postgresql-documentation]
+  - id: primary-key
+    title: A key for each row
+    summary: A primary key is a value, or a few together, that no two rows share. So a row can always be told from all others.
+    level: foundations
+    needs: [data-tables]
+    related: [database-index]
+    sources: [postgresql-documentation]
+  - id: foreign-key
+    title: Rows that point to rows
+    summary: A row can name the key of a row in another table. Declare this, and the database makes sure that the other row really exists.
+    level: foundations
+    needs: [primary-key]
+    related: [joins]
+    aliases: [referential-integrity]
+    sources: [postgresql-documentation]
+  - id: simple-queries
+    title: Asking a table
+    summary: In SQL, you say which columns and which rows you want, and the database works out how to find them.
+    level: foundations
+    needs: [data-tables, conditionals]
+    related: [aggregation]
+    aliases: [sql, select]
+    sources: [postgresql-documentation, davies-crystal-ball-data-science]
+
+lessons:
+  - id: rows-and-columns
+    title: Rows and columns
+    short: Rows and columns
+    goal: Turn a messy list into a table that can answer questions.
+    teaches: [data-tables]
+  - id: no-two-alike
+    title: "No two alike"
+    short: "No two alike"
+    goal: Give each row a key, and let tables point to each other.
+    teaches: [primary-key, foreign-key]
+  - id: ask-the-table
+    title: Ask the table
+    short: Ask the table
+    goal: Ask for exactly the rows you need.
+    teaches: [simple-queries]
+
+checkpoint:
+  id: tables-and-keys-checkpoint
+  title: Lost and found
+  short: Checkpoint
+  goal: Repair a table, and get three answers out of it.

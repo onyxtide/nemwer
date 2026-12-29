@@ -1,0 +1,101 @@
+format: unit/1
+id: the-fine-print-of-atoms
+title: The fine print of atoms
+question: What do atomic clocks count?
+summary: Look closely, and one spectral line turns out to be several. Spins, nuclei and outside fields all leave their mark, and one of these marks defines the second.
+
+animal:
+  model: rooster
+  name: Rooster
+  story: >-
+    A clock inside each rooster tells him when dawn is near, but each clock runs at its own
+    speed. In a group, the others wait until the top rooster has crowed. This unit has better
+    clocks: atoms.
+  source: shimmura-highest-ranking-rooster
+  where: Page 1, abstract and first paragraph; page 2, "All roosters have different ..."
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC4512148/
+
+concepts:
+  - id: spin-orbit-coupling
+    title: Magnets in motion
+    summary: Seen from a moving electron, the charged nucleus makes a magnetic field. So the energy depends on how the spin is turned to the orbit.
+    level: advanced
+    needs: [hydrogen-atom, spin, addition-of-angular-momentum, degenerate-perturbation-theory]
+    related: [physics/spintronics]
+    sources: [benedict-physics-atoms-molecules-photons, rioux-quantum-tutorials]
+  - id: fine-structure
+    title: Fine structure
+    summary: Spin–orbit coupling and other effects of relativity split the levels of hydrogen by only about one part in a hundred thousand.
+    level: advanced
+    needs: [spin-orbit-coupling]
+    related: [dirac-equation, lamb-shift]
+    aliases: [fine-structure-constant]
+    sources: [benedict-physics-atoms-molecules-photons, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: term-symbols
+    title: Atomic term symbols
+    summary: In light atoms, electron spins and orbits couple into total angular momentum. A short term symbol records those combined quantum numbers.
+    level: advanced
+    needs: [addition-of-angular-momentum, electron-shells, spin-orbit-coupling]
+    aliases: [russell-saunders-coupling, ls-coupling]
+    sources: [raven-atomic-physics-everyone, rioux-quantum-tutorials]
+  - id: hunds-rules
+    title: Hund's rules
+    summary: For a light atom's ground configuration, Hund's empirical rules usually pick out the lowest level. Excited states and heavy atoms show exceptions.
+    level: advanced
+    needs: [term-symbols]
+    sources: [raven-atomic-physics-everyone, rioux-quantum-tutorials]
+  - id: zeeman-effect
+    title: Split by a magnet
+    summary: A magnetic field splits one spectral line into several. How far apart they lie tells how strong the field is, even on the Sun.
+    level: advanced
+    needs: [fine-structure]
+    related: [spin-precession]
+    sources: [fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: stark-effect
+    title: Stretched by a field
+    summary: An electric field shifts the levels of every atom. States of hydrogen that share an energy even split in proportion to the field.
+    level: advanced
+    needs: [degenerate-perturbation-theory, hydrogen-atom, parity]
+    related: [physics/electric-dipole]
+    sources: [rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics, likharev-quantum-mechanics]
+  - id: hyperfine-structure
+    title: The clock in caesium
+    summary: Many nuclei are tiny magnets too, and split the levels once more. Such a pair of levels in caesium defines the second.
+    level: advanced
+    needs: [fine-structure]
+    related: [ramsey-interferometry, physics/units-of-measurement]
+    aliases: [atomic-clock]
+    sources: [raven-atomic-physics-everyone, rioux-quantum-tutorials, fitzpatrick-introductory-quantum-mechanics]
+
+lessons:
+  - id: magnets-in-motion
+    title: Magnets in motion
+    short: Magnets in motion
+    goal: Why the famous line of sodium, the glow of old street lamps, is really two lines.
+    teaches: [spin-orbit-coupling, fine-structure]
+  - id: reading-the-code-of-an-atom
+    title: Term symbols and Hund's rules
+    short: Term symbols and Hund
+    goal: How a short code sums up an atom's electrons, and when Hund's empirical rules predict its ground level.
+    teaches: [term-symbols, hunds-rules]
+  - id: split-by-a-magnet
+    title: Split by a magnet
+    short: Split by a magnet
+    goal: How the light of an atom gives away the magnetic field around it.
+    teaches: [zeeman-effect]
+  - id: stretched-by-a-field
+    title: Stretched by a field
+    short: Stretched by a field
+    goal: What an electric field does to atoms, and why hydrogen reacts more strongly.
+    teaches: [stark-effect]
+  - id: the-clock-in-caesium
+    title: The clock in caesium
+    short: The clock in caesium
+    goal: How the magnet inside a nucleus came to define the second.
+    teaches: [hyperfine-structure]
+
+checkpoint:
+  id: the-fine-print-of-atoms-checkpoint
+  title: Split the line
+  short: Checkpoint
+  goal: Explain why a line splits, into how many parts, and what the splitting reveals.

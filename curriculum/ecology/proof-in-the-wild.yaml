@@ -1,0 +1,82 @@
+format: unit/1
+id: proof-in-the-wild
+title: Proof in the wild
+question: How do you prove anything in a forest that never stands still?
+summary: Studies longer than a career, shortcuts through space, and why an answer that is true here can be wrong next door.
+
+animal:
+  model: tree-swallow
+  name: Tree swallow
+  story: >-
+    Tree swallows nest in boxes, so scientists can easily look into their nests. Some groups have been followed for
+    many years. Being so easy to study, these birds are a model animal like the mouse, but in the wild.
+  source: miller-tree-swallows-teach-biology
+  where: Under "What Makes Tree Swallows Great for Science?"
+  link: https://kids.frontiersin.org/articles/10.3389/frym.2024.1274157
+
+concepts:
+  - id: long-term-study
+    title: Studies that outlive their founders
+    summary: In Panama, every tree on 50 hectares has been counted again and again for decades. Such patience shows slow change and rare events.
+    level: expert
+    needs: [field-sampling, population-change]
+    sources: [condit-thirty-years-forest-census, miller-tree-swallows-teach-biology]
+
+  - id: space-for-time
+    title: Space instead of time
+    summary: Can't wait a hundred years? Compare a cool place with a warm one today. This works only if the two differ in little else.
+    level: expert
+    needs: [long-term-study, range-shift, biology/experimental-design]
+    related: [mathematics/confounding]
+    aliases: [space-for-time-substitution]
+    sources: [lovell-space-for-time-substitutions]
+
+  - id: context-dependence
+    title: It depends, but on what?
+    summary: The same newcomer ruins one lake and hardly matters in the next. Sometimes the place changes the effect, and sometimes only the methods differ.
+    level: expert
+    needs: [invasive-species, community-assembly]
+    related: [mathematics/confounding]
+    sources: [catford-context-dependence-ecology]
+
+  - id: evidence-synthesis
+    title: Adding up the studies
+    summary: One study can mislead. Search for all of them by fixed rules and weigh them together, and ask which ones may never have been published.
+    level: expert
+    needs: [context-dependence]
+    related: [mathematics/meta-analysis, biology/reproducibility]
+    aliases: [systematic-review]
+    sources: [carlson-evaluating-meta-analysis, sutherland-what-works-conservation]
+
+  - id: decline-effect
+    title: The shrinking effect
+    summary: Early studies sometimes find the strongest effects. Over 91 studies of fish behaviour in more acidic water, the effect shrank, though experts argue how much.
+    level: expert
+    needs: [evidence-synthesis]
+    related: [mathematics/statistical-power, marine-biology/ocean-acidification]
+    sources: [clements-decline-effect-ocean-acidification]
+
+lessons:
+  - id: patience-or-a-shortcut
+    title: Patience or a shortcut?
+    short: Patience or a shortcut?
+    goal: Choose between waiting thirty years and comparing places, and find the trap in each.
+    teaches: [long-term-study, space-for-time]
+
+  - id: it-depends
+    title: It depends
+    short: It depends
+    goal: Take apart two studies that contradict each other, and find out why both may be right.
+    teaches: [context-dependence]
+
+  - id: ninety-one-studies
+    title: Ninety-one studies
+    short: Ninety-one studies
+    goal: Add up study after study, watch a famous effect melt away, and find out why not everybody agrees.
+    teaches: [evidence-synthesis, decline-effect]
+
+checkpoint:
+  id: proof-in-the-wild-checkpoint
+  title: How sure can we be?
+  short: Checkpoint
+  goal: Judge a bold claim about nature from ten studies that disagree.

@@ -1,0 +1,94 @@
+format: unit/1
+id: robots-that-follow-words
+title: Robots that follow words
+question: Can a robot do what you say, in a kitchen that it has never seen?
+summary: Many good answers at once, whole chunks of movement, one model for pictures, words and hands, sharing what robots have learned, and plans made of sentences.
+
+animal:
+  model: tarsier
+  name: Tarsier
+  story: >-
+    On Sulawesi, tarsier pairs sing duets at dawn. When she speeds up her song, he speeds up his. A
+    robot that follows words has to listen and answer as well.
+  source: clink-tarsier-songs
+  where: The abstract and the text on duets at dawn and on speeding up
+
+concepts:
+  - id: averaging-trap
+    title: Left or right, but never the middle
+    summary: Half the teachers pass the tree on the left, half on the right. Both ways work. A learner that takes the average hits the tree.
+    level: expert
+    needs: [imitation-learning, mathematics/probability-density]
+    aliases: [multimodal-demonstrations]
+    sources: [capuano-robot-learning-tutorial]
+  - id: diffusion-policy
+    title: A movement out of the noise
+    summary: Start with a random scribble of a movement and clean it up in many small steps, guided by the camera. Each run picks one way.
+    level: expert
+    needs: [averaging-trap, ai-and-machine-learning/diffusion-model]
+    related: [trajectory-optimisation]
+    sources: [wolf-diffusion-manipulation]
+  - id: action-chunking
+    title: A whole phrase, not single letters
+    summary: Instead of one tiny move at a time, the robot plans a whole stretch. Small slips pile up less, but surprises are noticed later.
+    level: expert
+    needs: [compounding-errors]
+    related: [nonlinear-mpc]
+    aliases: [action-chunks]
+    sources: [capuano-robot-learning-tutorial]
+  - id: vision-language-action-model
+    title: Pictures and words in, movement out
+    summary: A model that knows many pictures and texts learns to move a robot. In a strange kitchen, it may still know what a cup is.
+    level: expert
+    needs: [action-chunking, ai-and-machine-learning/transformer, ai-and-machine-learning/large-language-model]
+    related: [diffusion-policy]
+    aliases: [vla]
+    sources: [capuano-robot-learning-tutorial]
+  - id: shared-robot-experience
+    title: Learning from other robots
+    summary: One robot collects little experience. Many laboratories put theirs together, although their robots have different arms. One shared model can learn from all of them.
+    level: expert
+    needs: [vision-language-action-model, learning-transfer-to-robots]
+    aliases: [cross-embodiment-data, robot-foundation-model]
+    sources: [capuano-robot-learning-tutorial]
+  - id: language-model-planning
+    title: Plans made of sentences
+    summary: A language model splits a wish into steps. It knows how such things usually go, not what this robot can do. Every step needs checking.
+    level: expert
+    needs: [planning-layers, behaviour-tree, ai-and-machine-learning/large-language-model]
+    related: [ai-and-machine-learning/automated-planning, robot-safety]
+    aliases: [task-planning-with-language-models]
+    sources: [zhao-multimodal-decision-making, wang-language-model-agents]
+
+lessons:
+  - id: around-the-tree
+    title: Around the tree
+    short: Around the tree
+    goal: Why the average of two good ways can be a bad one.
+    teaches: [averaging-trap]
+  - id: a-scribble-becomes-a-move
+    title: A scribble becomes a move
+    short: A scribble becomes a move
+    goal: How a robot finds one good movement in pure noise.
+    teaches: [diffusion-policy]
+  - id: a-second-at-a-time
+    title: A second at a time
+    short: A second at a time
+    goal: Why robots plan whole chunks of movement.
+    teaches: [action-chunking]
+  - id: pick-up-the-blue-cup
+    title: Pick up the blue cup
+    short: Pick up the blue cup
+    goal: How words, pictures and movements meet in one model.
+    teaches: [vision-language-action-model, shared-robot-experience]
+  - id: tidy-the-kitchen
+    title: Tidy the kitchen
+    short: Tidy the kitchen
+    goal: What a language model can plan for a robot, and what has to be checked.
+    teaches: [language-model-planning]
+
+checkpoint:
+  id: robots-that-follow-words-checkpoint
+  title: The unknown kitchen
+  short: Checkpoint
+  goal: Guide a robot through a kitchen that it has never seen, and tell which of its steps you would trust.

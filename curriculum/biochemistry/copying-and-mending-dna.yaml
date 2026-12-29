@@ -1,0 +1,125 @@
+format: unit/1
+id: copying-and-mending-dna
+title: Copying and mending DNA
+question: How does a cell copy billions of letters with so few mistakes?
+summary: The machine that copies DNA, the checks it makes, and the crews that repair damage every day.
+
+animal:
+  model: shrew
+  name: "Shrew"
+  story: "In Hart and Setlow's 1974 UV-repair table, short-lived shrews (1-year lifespan) scored 8 in DNA repair effectiveness. Cows (30 years) scored 43, elephants (60 years) 47, and humans (70 years) 50."
+  source: kimball-biology
+  where: "Section 13.01, Aging, Hart & Setlow 1974 table"
+  link: https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/13%3A_Aging/13.01%3A_Aging
+
+concepts:
+  - id: dna-polymerase
+    title: DNA polymerase
+    summary: DNA polymerase adds matching letters to a strand, only at its 3′ end. It can't start from nothing, so it needs a short starting piece.
+    level: core
+    needs: [dna-backbone, genetics/dna-replication]
+    aliases: [primer]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: replication-fork
+    title: The machine at the fork
+    summary: One enzyme opens the helix, and polymerases copy both strands. One new strand grows in one go, the other in short pieces.
+    level: core
+    needs: [dna-polymerase]
+    aliases: [okazaki-fragments, helicase, replisome]
+    sources: [minchin-nucleic-acids, ahern-biochemistry]
+  - id: topoisomerases
+    title: Untwisting DNA
+    summary: Opening the helix winds the DNA ahead of it tighter. Topoisomerases cut the DNA, let it relax and close it again.
+    level: core
+    needs: [replication-fork]
+    related: [biophysics/dna-supercoiling]
+    sources: [ahern-biochemistry]
+  - id: proofreading
+    title: Polymerase proofreading
+    summary: Many DNA polymerases check each new base pair and snip out a mismatched nucleotide immediately using 3′ to 5′ exonuclease activity.
+    level: core
+    needs: [dna-polymerase]
+    sources: [ahern-biochemistry]
+  - id: mismatch-repair
+    title: Mismatch repair
+    summary: After copying, a separate mismatch-repair crew spots mispaired bases missed by proofreading, cuts out a short stretch of the new strand and refills it.
+    level: core
+    needs: [proofreading]
+    sources: [ahern-biochemistry]
+  - id: attacks-on-dna
+    title: What water, oxygen and light do
+    summary: Water knocks bases off DNA and turns C into U. Oxygen alters G. Ultraviolet light links two neighbouring pyrimidines on a strand.
+    level: core
+    needs: [dna-backbone]
+    related: [genetics/dna-damage, biophysics/radical-damage]
+    aliases: [deamination, depurination, thymine-dimer]
+    sources: [ahern-biochemistry]
+  - id: base-excision-repair
+    title: Base excision repair
+    summary: Glycosylases pluck out a single damaged base such as deaminated C. Other enzymes nick the backbone, replace the nucleotide and seal the gap.
+    level: core
+    needs: [attacks-on-dna, dna-polymerase]
+    related: [genetics/dna-repair]
+    aliases: [dna-glycosylase]
+    sources: [ahern-biochemistry]
+  - id: nucleotide-excision-repair
+    title: Nucleotide excision repair
+    summary: When bulky lesions distort the helix, this crew cuts out a whole oligonucleotide stretch around the bulge. Polymerase and ligase rebuild it.
+    level: core
+    needs: [attacks-on-dna, dna-polymerase]
+    related: [genetics/dna-repair]
+    sources: [ahern-biochemistry]
+  - id: photolyase
+    title: Repair by light
+    summary: The enzyme photolyase uses blue light to undo damage from ultraviolet light. Plants, bacteria and many animals have it, but humans don't.
+    level: core
+    needs: [attacks-on-dna]
+    aliases: [photoreactivation]
+    sources: [ahern-biochemistry]
+  - id: non-homologous-end-joining
+    title: Gluing broken ends
+    summary: When both strands break, non-homologous end joining reconnects the broken ends quickly without a template, though short deletions or insertions often result.
+    level: core
+    needs: [attacks-on-dna, dna-polymerase]
+    aliases: [nhej, double-strand-break-repair]
+    sources: [ahern-biochemistry]
+  - id: homologous-recombination-repair
+    title: Copying a repair template
+    summary: Homologous recombination repair finds an undamaged matching DNA molecule and copies the missing stretch accurately to mend a double-strand break.
+    level: core
+    needs: [attacks-on-dna, dna-polymerase]
+    related: [genetics/homologous-recombination]
+    sources: [ahern-biochemistry]
+
+lessons:
+  - id: the-copying-machine
+    title: The copying machine
+    short: The copying machine
+    goal: Put the parts of the fork in place, and see why one strand is made in pieces.
+    teaches: [dna-polymerase, replication-fork, topoisomerases]
+  - id: checking-every-letter
+    title: Checking every letter
+    short: Checking every letter
+    goal: How a cell gets down to about one mistake in a billion letters.
+    teaches: [proofreading, mismatch-repair]
+  - id: mending-one-strand
+    title: Mending one strand
+    short: Mending one strand
+    goal: What damages DNA every day, and how excision repair uses the other strand to fix it.
+    teaches: [attacks-on-dna, base-excision-repair, nucleotide-excision-repair]
+  - id: repair-by-light
+    title: Repair by light
+    short: Repair by light
+    goal: How photolyase uses blue light to undo UV damage directly.
+    teaches: [photolyase]
+  - id: when-both-strands-break
+    title: When both strands break
+    short: Both strands broken
+    goal: Two ways out of the worst damage, one fast and one careful.
+    teaches: [non-homologous-end-joining, homologous-recombination-repair]
+
+checkpoint:
+  id: copying-and-mending-dna-checkpoint
+  title: Repair shop
+  short: Checkpoint
+  goal: Choose the right tool for every kind of mistake and damage.

@@ -1,0 +1,558 @@
+format: lesson/1
+id: name-that-penguin
+title: Name that penguin
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Say what an example, a feature and a label are, and find them in a list
+  - Tell which column is the label, once you know the question
+  - Name three ways to learn from examples, and choose the one that fits
+  - Say what a machine can find out without any labels, and what it can't
+
+terms:
+  - id: feature
+    term: feature
+    means: Something about an example that you can measure or note down, such as the length of a flipper.
+  - id: label
+    term: label
+    means: The right answer that belongs to an example, such as the name of the species.
+  - id: cluster
+    term: cluster
+    means: A group of examples that are similar to each other.
+
+steps:
+  - id: a-new-job
+    title: A new job on the ice
+    about: features-and-labels
+    text: >-
+      The mechanical tortoise has a new job. On three islands off Antarctica, people have measured penguins of three
+      species: Adélie, chinstrap and gentoo.[@penguin-list] Now the tortoise should learn to tell them apart.
+
+      It has never seen a penguin. All it gets is a list. So what do people measure on a bird?[@penguin-list]
+    exercise:
+      type: label
+      ask: Give each mark the name of what it measures.
+      figure:
+        file: figures/measured.svg
+        alt: >-
+          A penguin stands on a pair of scales and looks to the right. A tortoise machine watches it. Two
+          arrows at the bill, one arrow at the flipper and the dial of the scales mark one size each.
+      places:
+        - part: bill-length
+          name: Length of the bill
+          find: The arrow that runs forward from the face to the tip
+          say: This arrow runs from the face to the tip. If the number gets larger, what about the bird gets longer?
+        - part: bill-height
+          name: Height of the bill
+          find: The short upright arrow in front of the face
+          say: This one is short and runs up and down. It tells whether something is thick or thin, not how far it reaches.
+        - part: flipper
+          name: Length of the flipper
+          find: The long arrow at the side of the body
+          say: This is the longest of the arrows. Which part of a penguin hangs down beside the body, and helps it to swim?
+        - part: mass
+          name: Weight
+          find: The dial under the feet
+          say: This one doesn't measure a length at all. What do you find out when somebody stands on it?
+      extra: [Age]
+      right: Four numbers for one bird. They will do for a start, and you will see how far they get.
+      hints:
+        - Two of the arrows are at the bill. One runs along it and one across it.
+        - The dial belongs to a pair of scales.
+
+  - id: one-bird-one-row
+    title: One bird, one row
+    about: features-and-labels
+    text: >-
+      Here are three birds from the real list.[@first-rows] Each row is one example. What was measured about it is a
+      [feature](#feature). The right answer, here the species, is the [label](#label).[@features-and-label]
+    visual:
+      type: table
+      columns: [Species, Bill length, Flipper length]
+      rows:
+        - [Adélie, 39.1 mm, 181 mm]
+        - [Adélie, 39.5 mm, 186 mm]
+        - [Adélie, 40.3 mm, 195 mm]
+      caption: Three of 344 birds.
+    exercise:
+      type: fill
+      ask: The tortoise writes in its notebook. Complete the sentences.
+      text: >-
+        Every penguin that somebody has measured is one [[example]]. The length of its flipper is a [[feature]]. The name
+        of its species is the [[label]], because that is what I want to know about the next bird.
+      extra: [rule, question]
+      right: One row, some features, one label. Most lists that machines learn from can be read like this.
+      wrong:
+        - tile: rule
+          gap: example
+          say: >-
+            A rule would say how to tell a species. A row in the list doesn't do that. It only shows a single case. What do
+            we call a case that you can learn from?
+        - gap: example
+          say: This gap is for the whole bird, with everything that is known about it. The other words name a part of its row.
+        - tile: label
+          gap: feature
+          say: >-
+            A label is written in the list as well, true. But the flipper isn't the answer that the tortoise is after. It is
+            something that helps to find the answer.
+        - gap: feature
+          say: The length of a flipper can be measured on every bird, also on one that nobody has named. Which word fits that?
+        - tile: feature
+          gap: label
+          say: >-
+            The species is something about the bird, so I see why. But here it is the thing that the tortoise wants to find
+            out. The answer has a word of its own.
+        - tile: question
+          gap: label
+          say: Nearly. "Which species is it?" is the question. The name of the species is what you say to that question.
+        - gap: label
+          say: This gap is for the right answer, the one that is still missing when a new bird arrives.
+      hints:
+        - One word stands for the whole row, and two for parts of it.
+
+  - id: which-one-is-the-label
+    title: It depends on the question
+    about: features-and-labels
+    text: >-
+      Is the species always the label? In one course, a program learns to guess the height of a bill from the weight of the
+      bird. Then the height is the label.[@height-as-label]
+
+      So you can't tell from the list alone. You have to know the question.
+    exercise:
+      type: sort
+      ask: Each card names something to guess, and then something else. Is the second thing a feature or the label?
+      groups:
+        - name: A feature
+          items:
+            - text: 'To guess the weight of a bird: its species'
+              say: >-
+                It was the label a moment ago. Now the weight is the answer, and the species is something that helps to
+                guess it.
+            - text: 'To guess the price of a flat: how many rooms it has'
+              say: You can count the rooms before anybody knows the price. That is what makes them useful for a guess.
+            - text: 'To guess the rain of tomorrow: how damp the air is today'
+              say: You know it today, and it may give you a clue about tomorrow. The answer itself is still open.
+        - name: The label
+          items:
+            - text: 'To guess the weight of a bird: what the scales showed'
+              say: This is exactly what the machine should say in the end. So here, the scales give the right answer.
+            - text: 'To guess the price of a flat: what a buyer paid for it'
+              say: This is a number, and numbers often are features. But it is the number that the question asks for.
+            - text: 'To guess the rain of tomorrow: whether it really rained on that day'
+              say: >-
+                Nobody can know this on the evening before. In an old list of days it is written down, as the right answer
+                for each of them.
+      hints:
+        - Which of the two would you still be missing when a new case comes along?
+        - A label is what the machine should say. A feature is what it may look at.
+
+  - id: count-the-features
+    title: Everything but the answer
+    about: features-and-labels
+    text: >-
+      The list has 344 birds and 7 columns. They hold the species, the island, the length and the height of the bill, the
+      length of the flipper, the weight, and the sex of the bird.[@seven-columns]
+    exercise:
+      type: number
+      ask: The tortoise should guess the species, and it may look at everything else. How many features does each bird have?
+      answer: 6
+      tolerance: 0
+      given: {columns: 7, answers: 1}
+      check: columns - answers
+      right: >-
+        Seven columns, and one of them is the answer. The island counts too. A feature doesn't have to be a number that you
+        measure on the bird.
+      wrong:
+        - answer: 7
+          say: >-
+            There are seven columns, that is right. But the species is one of them. If the tortoise could look at that one,
+            what would be left to guess?
+        - answer: 4
+          say: >-
+            You counted everything that is measured with a ruler or on the scales. What else does the list say about a bird?
+            It doesn't have to be a number.
+        - answer: 5
+          say: >-
+            What else does the list say about a bird? A feature doesn't have to be a part of its body. Where it lives can give a
+            clue as well.
+        - answer: 344
+          say: That is how many birds there are, so it is the number of rows. The features are in the columns.
+        - above: 7
+          say: Each feature has a column of its own, and there are only seven columns in all.
+      otherwise: Go through the columns one by one. Leave out the one that the tortoise should guess.
+      hints:
+        - Which of the columns is the label?
+
+  - id: three-ways
+    title: Three ways to learn
+    text: >-
+      Somebody has to know the species before they can write it in the list. What if nobody does?
+
+      There are three main ways for a machine to learn: with the right answers, without them, and by
+      reward.[@three-branches] The first is called supervised learning, the second unsupervised learning and the third
+      reinforcement learning.[@three-branches]
+    visual:
+      type: image
+      file: figures/spice-shelf.svg
+      alt: >-
+        A kitchen in three parts. On the left, spice jars with names on them. In the middle, jars without names, put
+        together in two groups. On the right, a bowl of soup, with a smiling guest and a star behind it.
+      caption: Three ways to get to know spices.
+    analogy:
+      picture: You get to know the spices in a new kitchen
+      stands_for:
+        - {here: jars with their names on them, means: learning with the right answers}
+        - {here: "jars without names, that you group by smell", means: learning without the right answers}
+        - {here: "cooking, and seeing whether the guests ask for more", means: learning by reward}
+      stops_working: >-
+        You know what food is, and why somebody smiles. For a machine, even a reward is only a number.[@reward-number]
+
+  - id: which-way-fits
+    title: What do the examples tell you?
+    about: kinds-of-learning
+    text: >-
+      Which way fits depends on what comes with your examples. Is there an answer for each of them? Is there none? Or do
+      you only hear, after some tries, how well it went?
+    uncited: Leads into the exercise and repeats the step before it
+    exercise:
+      type: sort
+      ask: Which way of learning fits?
+      groups:
+        - name: With the right answers
+          items:
+            - text: Photos of leaves, each with the name of the tree
+              say: Somebody who knows trees has named every leaf. So each guess can be compared with the right answer.
+            - text: Old weather reports, and the rain that fell the day after
+              say: >-
+                No teacher sat down to name anything here. But the next day brought the right answer all by itself.
+        - name: Without the right answers
+          items:
+            - text: A million songs, to be put together by how they sound
+              say: >-
+                Nobody says which style a song is, or how many styles there are. There are only the songs, and how alike they
+                are.
+            - text: Photos of a trip, to be sorted into piles that look alike
+              say: You know what is in your photos. The machine gets no word about it, only the photos themselves.
+        - name: By reward
+          items:
+            - text: A robot dog that gets a point for each metre without a fall
+              say: Nobody tells it how to move its legs. It has to try, and the points tell it how well that went.
+            - text: A chess program that hears at the end whether it has won
+              say: >-
+                No one says after each move whether it was a good one. There is only the result, and the program has to work
+                out the rest.
+      hints:
+        - Look for an answer that belongs to each single example.
+        - 'A reward isn''t an answer. It says "well done", but not what would have been right.'
+
+  - id: the-storm
+    title: The storm takes the names
+    about: kinds-of-learning
+    text: >-
+      A storm has blown away the column with the names. What is left are the flippers of ten birds, invented for this
+      puzzle. A machine can still put together what is similar. Such a group is called a [cluster](#cluster).[@clusters]
+
+      One way to find clusters is to look for the middle of each one.[@middle] You have two flags for that.
+    exercise:
+      type: explore
+      ask: Move the flags until all the birds together are as near to a flag as possible.
+      controls:
+        - {id: first, label: First flag, unit: mm, from: 180, to: 225, step: 1, start: 182}
+        - {id: second, label: Second flag, unit: mm, from: 180, to: 225, step: 1, start: 196}
+      values:
+        small: min(abs(184-first), abs(184-second)) + min(abs(187-first), abs(187-second)) + min(abs(190-first), abs(190-second)) + min(abs(191-first), abs(191-second)) + min(abs(195-first), abs(195-second))
+        large: min(abs(211-first), abs(211-second)) + min(abs(214-first), abs(214-second)) + min(abs(217-first), abs(217-second)) + min(abs(218-first), abs(218-second)) + min(abs(221-first), abs(221-second))
+        total: small + large
+        lower: min(first, second)
+        upper: max(first, second)
+      graph:
+        alt: >-
+          Ten points on a line, one for each bird. Five of them lie between 184 and 195 mm, and five between 211 and 221 mm.
+          A roof line above them touches the ground at the two flags. Its height shows how far each place is from the
+          nearest flag.
+        x: {label: Length of the flipper in mm, from: 180, to: 225}
+        y: {label: Way to the nearest flag in mm, from: 0, to: 45}
+        curves:
+          - {label: Way to the nearest flag, y: 'min(abs(x-first), abs(x-second))', colour: gold}
+        points:
+          - {x: 184, y: 0}
+          - {x: 187, y: 0}
+          - {x: 190, y: 0}
+          - {x: 191, y: 0}
+          - {x: 195, y: 0}
+          - {x: 211, y: 0}
+          - {x: 214, y: 0}
+          - {x: 217, y: 0}
+          - {x: 218, y: 0}
+          - {x: 221, y: 0}
+          - {x: first, y: 0, label: "1"}
+          - {x: second, y: 0, label: "2"}
+      readouts:
+        - {label: All the ways together, value: total, unit: mm}
+      goal: total < 36
+      solution: {first: 190, second: 217}
+      right: >-
+        One flag for each cluster, near its middle. You found the two groups without a single name. But what the birds in them
+        are called, the list no longer says.
+      wrong:
+        - when: upper < 203
+          say: >-
+            Both flags stand among the birds with short flippers. Those are well looked after now. But who is near the others?
+        - when: lower > 203
+          say: >-
+            Both flags stand among the birds with long flippers. That is one flag too many there. Where are the birds that
+            have a long way to go?
+        - when: large > 20
+          say: >-
+            One flag for each group is a good plan. The birds with long flippers still have too far to go. Move their flag,
+            and watch whether the number falls.
+        - when: total > 35
+          say: >-
+            The birds with long flippers are fine now. With the others, there is still something to gain. Try to find the
+            middle of their group.
+      hints:
+        - How many groups do you see on the line? How many flags do you have?
+        - Put each flag into the middle of a group, and then move it step by step.
+
+  - id: over-the-ice
+    title: Points for a good step
+    about: kinds-of-learning
+    text: >-
+      Now the tortoise wants to cross a sheet of slippery ice. Nobody can tell it the right steps. But it gets a point for
+      each metre, and loses ten when it slips.
+
+      In learning by reward, a machine tries to find out what its choices lead to, and to pick those that bring the most
+      reward.[@learn-from-reward]
+    exercise:
+      type: order
+      ask: Put one round of learning in order. It begins with a look at the ice.
+      ends: {first: First, last: Last}
+      items:
+        - text: It senses where it stands and how smooth the ice is
+        - text: It chooses a step
+          say: >-
+            It could choose with its eyes closed, but then it could only guess. What it knows about the ice should help it to
+            decide.
+        - text: It has moved a metre, or it has slipped, and the points change
+          say: The points depend on what it did. So there has to be a step before there can be any points for it.
+        - text: It becomes more likely to do again what brought points
+          say: >-
+            How would it know that something was worth doing again? It has to find that out first, and only the points can
+            tell it.
+      right: >-
+        Sense, choose, get a reward, and on to the next round.[@reward-number] No round comes with the right answer. The
+        tortoise only hears how well it went.
+      hints:
+        - You can't get points for a step that you haven't taken yet.
+
+  - id: sixty-moves
+    title: Which move was it?
+    about: kinds-of-learning
+    text: >-
+      A chess program learns by reward. A game takes 60 moves, and in the end it wins. Which of its moves deserves the
+      praise? This is one of the things that make learning by reward hard.[@credit]
+    exercise:
+      type: choice
+      ask: The program gets one point for the win. What can it be sure of now?
+      options:
+        - text: That its 60 moves, all together, led to a win
+          correct: true
+          say: >-
+            Yes, and no more than that. One brilliant move may have won the game, and ten weak ones may have gone
+            unpunished. The point is the same.
+        - text: That each of its moves was a good one
+          say: >-
+            It did win with these moves, that is true. But a side can win although it made mistakes, as long as the other
+            side makes bigger ones. Did anybody praise a single move?
+        - text: That its last move was the best one
+          say: >-
+            The praise came right after the last move, so it feels like that. But the game may have been decided long
+            before. What did the point say about move 20?
+        - text: That it will win again if it plays the same moves
+          say: >-
+            If the other side did the same again, it would. But the other side can choose as well. The point only tells about
+            the game that is over.
+      hints:
+        - Think of all 60 moves. What did the program hear about each single one?
+
+  - id: without-the-names
+    title: What the names are worth
+    about: kinds-of-learning
+    text: >-
+      Labels made by people are expensive, and there is plenty of data without them.[@labels-dear] So it is a fair question
+      what you lose without them.
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: The tortoise has a list of 344 birds. Now somebody cuts off the column with the species.
+      items:
+        - text: How well it can see which birds have a similar size
+          goes: same
+          say: >-
+            Bills, flippers and weights are all still there. For finding similar birds, the machine never needed the names.
+        - text: How well it can tell you what a new bird is called
+          goes: down
+          say: >-
+            It may still say "this one belongs to the second group". But the word "gentoo" isn't in its list any more, so it
+            can't come out of it.
+        - text: The work for penguin experts, if the next list has no names either
+          goes: down
+          say: >-
+            For the first list, somebody had to name each bird. Without names, a person with a ruler is enough. That is a good
+            reason to learn without labels where it works.
+      hints:
+        - Which columns are still in the list?
+
+  - id: five-piles
+    title: Five piles of songs
+    about: kinds-of-learning
+    challenge: true
+    text: >-
+      A music service has a million songs. Nobody has written down their style. A machine listens to them and puts them into
+      five piles, so that similar songs lie together.
+    exercise:
+      type: spot
+      ask: The boss is delighted and tells everybody about it. In which line do they claim too much?
+      lines:
+        - text: '"Nobody had to name a single song for this."'
+          say: This is true. The machine only compared how the songs sound. No song came with an answer.
+        - text: '"Songs in the same pile sound alike in some way."'
+          say: >-
+            That is how the piles were made, so this holds. In which way they are alike is another question. It could be the
+            speed, or the loudness.
+        - text: '"So the machine has found out which songs are jazz."'
+          correct: true
+          say: >-
+            Yes. It has found piles, and no names. One pile may be mostly jazz, or mostly slow songs from every style. Somebody
+            has to listen and find out.
+        - text: '"If we ask for six piles instead of five, it can make those too."'
+          say: >-
+            It sounds odd, but it can. You had two flags for the birds because somebody chose two. A method like that has to be
+            told how many groups to look for.[@middle]
+      hints:
+        - What did the machine get, and what did it never get?
+        - Look for a line that needs a name from somewhere.
+
+recap:
+  - Each example has features, and often a label, which is the right answer.[@features-and-label]
+  - Which column is the label depends on the question that you ask.[@height-as-label]
+  - Machines learn with the right answers, without them, or by reward.[@three-branches]
+  - Without labels, a machine can find groups of similar examples.[@clusters]
+  - A reward says how well it went. It doesn't say which step was the good one.[@credit]
+
+cards:
+  - id: feature-and-label
+    concept: features-and-labels
+    ask: A machine should name the species of a penguin from its size. What is the feature, and what is the label?
+    answer: The size is a feature. The species is the label, because it is the right answer.[@features-and-label]
+  - id: label-by-question
+    concept: features-and-labels
+    ask: Can the weight of a bird be a label?
+    answer: Yes, when the weight is what you want to guess. The question decides which column is the label.[@height-as-label]
+  - id: three-ways-named
+    concept: kinds-of-learning
+    ask: Name three ways in which a machine can learn.
+    answer: With the right answers (supervised), without them (unsupervised), and by reward (reinforcement learning).[@three-branches]
+  - id: without-labels
+    concept: kinds-of-learning
+    ask: What can a machine still find when nobody has named the examples?
+    answer: Clusters, which are groups of examples that are similar to each other.[@clusters]
+  - id: trouble-with-reward
+    concept: kinds-of-learning
+    ask: A chess program wins after 60 moves and gets one point. What does it still not know?
+    answer: Which of its moves deserve the credit for the win.[@credit]
+
+adapted_from:
+  - source: van-der-burg-introduction-deep-learning
+    parts: The list of penguins in the episode "Classification by a neural network using Keras"
+    changes: Three rows and three columns, with a tortoise as the one who learns.
+  - source: smola-dive-into-deep-learning
+    parts: The chess game of 60 moves from the introduction
+    changes: Turned into a question with answers of our own.
+
+evidence:
+  - id: penguin-list
+    source: van-der-burg-introduction-deep-learning
+    where: Episode 2, "Classification by a neural network using Keras", section "1. Formulate/outline the problem"
+    link: https://carpentries-lab.github.io/deep-learning-intro/2-keras.html
+    says: >-
+      The data set holds measurements of three species of penguins on three islands in the Palmer Archipelago, Antarctica.
+      Measured were the length of the flipper, the length and the width of the beak, the body mass and the sex. The goal is
+      to predict the species.
+  - id: first-rows
+    source: van-der-burg-introduction-deep-learning
+    where: Episode 2, section "2. Identify inputs and outputs", part "Inspecting the data", the first three rows of the table and the text below it
+    link: https://carpentries-lab.github.io/deep-learning-intro/2-keras.html
+    says: >-
+      The first three birds are Adélie penguins from the island Torgersen, with bills of 39.1, 39.5 and 40.3 mm and flippers
+      of 181, 186 and 195 mm. The list has 344 samples.
+  - id: seven-columns
+    source: van-der-burg-introduction-deep-learning
+    where: Episode 2, section "2. Identify inputs and outputs", part "Inspecting the data", the table and the text below it
+    link: https://carpentries-lab.github.io/deep-learning-intro/2-keras.html
+    says: >-
+      There are 344 samples and 7 columns: species, island, length and depth of the bill, length of the flipper, body mass and
+      sex. All columns but the species can be used as features to predict the species, so there are 6 features.
+  - id: features-and-label
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "Data", first paragraph
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      A dataset is a collection of examples. Each example carries attributes called features. In supervised problems it also
+      has a target, which is called the label.
+  - id: height-as-label
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Supervised methods - Regression", section "The penguins dataset"
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/02-regression.html
+    says: >-
+      In this example, the body mass of the penguins is the feature and the depth of the bill is the label. The labels are
+      the "answers" that the model learns to predict.
+  - id: three-branches
+    source: royal-society-machine-learning
+    where: Section 1.3, page 20, first column, "Branches of machine learning"
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      There are three key branches of machine learning. In supervised learning, the data have labels. Unsupervised learning
+      is learning without labels. Reinforcement learning focuses on learning from experience, with a reward.
+  - id: learn-from-reward
+    source: royal-society-machine-learning
+    where: Section 1.3, page 20, first column, last point of the list
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      In reinforcement learning, an agent interacts with its environment and tries to get as much reward as it can. Its goal is
+      to learn the consequences of its decisions, and to use this to find strategies that bring the most reward.
+  - id: reward-number
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "Reinforcement Learning and Agents", first paragraph
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      At each step, the agent receives an observation, selects an action, and receives a reward, which is a single number,
+      while the environment moves on to a new state.
+  - id: credit
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "Reinforcement Learning and Agents", paragraph on three challenges
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      Credit assignment is a challenge of reinforcement learning. When a chess game ends in a win or a loss after 60 moves,
+      which earlier move deserves the credit or the blame?
+  - id: clusters
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Unsupervised methods - Clustering", sections "Unsupervised learning" and "Clustering"
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/05-clustering.html
+    says: >-
+      In unsupervised learning, the algorithm gets no labels and tries to find its own patterns in the data. Clustering
+      groups data points that are similar to each other.
+  - id: middle
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Unsupervised methods - Clustering", section "K-means clustering", first paragraph
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/05-clustering.html
+    says: >-
+      K-means clustering tries to find the centre of each cluster, as the point with the smallest distance to all points in
+      the cluster. It has to be told how many clusters to look for.
+  - id: labels-dear
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "Unsupervised and Self-Supervised Learning", first sentence
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: Labels made by people are expensive and fit only one task, while raw text, images and measurements are abundant.

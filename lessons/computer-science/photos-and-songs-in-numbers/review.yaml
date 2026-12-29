@@ -1,0 +1,256 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: photos-and-songs-in-numbers
+answers:
+- seal: e223c619b7ab
+  by: ai
+  'on': '2026-12-27'
+  step: three-numbers-for-a-dot
+  answer:
+  - red
+  - black
+  - white
+  right: true
+- seal: cb8e24b2b538
+  by: ai
+  'on': '2026-12-27'
+  note: Clear.
+  step: a-code-for-every-colour
+  answer:
+  - 0
+  right: true
+- seal: 399fbd2c0b6a
+  by: ai
+  'on': '2026-12-27'
+  step: how-large-is-a-photo
+  answer: 1.44
+  right: true
+- seal: 00754ca44b08
+  by: ai
+  'on': '2026-12-27'
+  note: Clear.
+  step: twice-as-sharp
+  answer:
+  - up
+  - same
+  - down
+  - same
+  right: true
+- seal: 4db76a1fd9c0
+  by: ai
+  'on': '2026-12-27'
+  note: In the drawing, three parts have a pointer line, but the long wavy line has none. The question was still
+    clear from the words.
+  step: a-sound-in-dots
+  answer:
+  - The sound itself
+  - One sample
+  - Time between two samples
+  - The number that is stored
+  right: true
+- seal: cebe93bcf4d8
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. The jump from 3 swings at 7 samples to 0 at 8 samples is surprising, and the text of the step doesn't
+    explain it.
+  step: how-few-is-too-few
+  answer:
+    n: 9.0
+  right: true
+- seal: 4d19687f0a64
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. The limit is just below 4,000 Hz.
+  step: what-a-phone-lets-through
+  answer:
+  - - A note on a piano at 440 Hz
+    - A child who calls at 600 Hz
+    - A whistle at 3,000 Hz
+  - - A chirp at 12,000 Hz
+    - The hiss of an s at 6,000 Hz
+  right: true
+- seal: d8391c2c89af
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. 65,536 / 256 = 256. Answer B is the number of steps itself, so it is easy to pick by mistake.
+  step: how-exact-is-a-sample
+  answer:
+  - 0
+  right: true
+- seal: 33b50869a869
+  by: ai
+  'on': '2026-12-27'
+  note: As with the photo, I took 1 MB as 1,000,000 bytes. With 1,048,576 bytes it would be about 32.96 MB.
+  step: how-large-is-a-song
+  answer: 34.56
+  right: true
+sources:
+- seal: 045bdbf5fd3b
+  by: ai
+  'on': '2026-12-27'
+  note: Opened chapter 2 online. Section 1.1.2 has the exact words. The same paragraph says that any image can be
+    broken up into millions of individual dots. It doesn't call this a grid, but the recap means the same.
+  evidence: pixels
+  verdict: supported
+- seal: 0aaddd687eee
+  by: ai
+  'on': '2026-12-27'
+  note: 'Read the glossary page, last modified on Dec 18, 2025. The first paragraph has the exact words, the three
+    numbers, both typical ranges, and that each number gives the intensity of its colour. Remark: the page doesn''t
+    say that these are three kinds of light on the screen, which stands behind the mark. I took that as common knowledge.'
+  evidence: rgb
+  verdict: supported
+- seal: a145463b1111
+  by: ai
+  'on': '2026-12-27'
+  note: 'Reference page on MDN, sections Syntax and Value. The order comes from the form #RRGGBB, and the highest
+    value is ff (255). Remark: this is one of four forms. The page also has #RGB and two forms with transparency,
+    which our summary doesn''t mention. The lesson says "can", which fits.'
+  evidence: hex-colour
+  verdict: supported
+- seal: 9f1a8b4ead51
+  by: ai
+  'on': '2026-12-27'
+  note: 'Reference page on MDN, first table under Standard colors. All five codes are there as we give them. Yellow
+    is #ffff00, so full red and full green without blue. Remark: the table is headed "RGB hex value", but which
+    pair stands for which colour is explained only on the page for hex-color.'
+  evidence: named-colours
+  verdict: supported
+- seal: 5438c22f6ae6
+  by: ai
+  'on': '2026-12-27'
+  note: MDN, Image file type and format guide, section BMP. The exact words stand in the paragraph that begins with
+    “BMP theoretically supports”. It is the second one when the warning box isn't counted. 1,000 × 1,000 × 3 bytes
+    are 3,000,000 bytes, or 3 megabytes, and these rows need no filler bytes.
+  evidence: three-bytes
+  verdict: supported
+- seal: 7479fc5ce891
+  by: ai
+  'on': '2026-12-27'
+  note: Digital audio concepts on MDN, section The sound wave. Amplitude goes with loudness, frequency with pitch,
+    and the frequency is the number of peaks per second in hertz.
+  evidence: wave
+  verdict: supported
+- seal: d8f82c0e4844
+  by: ai
+  'on': '2026-12-27'
+  note: MDN, Digital audio concepts, Sampling audio, second paragraph, and the list in Sample rates. The exact words
+    stand there. The lowest rate in the list is 8,000 per second, so “thousands of times per second” is right.
+  evidence: sampling
+  verdict: supported
+- seal: 79dadceb5433
+  by: ai
+  'on': '2026-12-27'
+  note: Opened the guide, section Sample rates. The paragraph on aliasing has the exact words, and the next one
+    says that you hear a much lower sound than the original.
+  evidence: alias
+  verdict: supported
+- seal: 56d18f5b2b19
+  by: ai
+  'on': '2026-12-27'
+  note: Digital audio concepts on MDN, section Sample rates. The theorem, the exact words and the list that explains
+    the common rates are there. Nine samples for four swings are 2.25 each, and eight would be exactly two, so nine
+    is the smallest number.
+  evidence: twice
+  verdict: supported
+- seal: 92f7689ff2af
+  by: ai
+  'on': '2026-12-27'
+  note: MDN, Digital audio concepts, the list in Sample rates, and Psychoacoustics 101 for the “s”. Two remarks.
+    The source gives 8,000 for the telephony standard G.711, and our summary leaves the standard out. The sentence
+    “You need more than two samples for each swing” stands behind the last mark. The same section of the source
+    says it, in the paragraph on the Nyquist–Shannon theorem, but the place names only the list.
+  evidence: rates
+  verdict: supported
+- seal: f4a416b4660b
+  by: ai
+  'on': '2026-12-27'
+  note: Opened the guide, sections Sampling audio and Samples. 256 levels, really low quality and the exact words
+    are there. The source doesn't say outright that most files use 16 bits because 8 bits sound rough, but it says
+    that 8 bits are rarely used today.
+  evidence: depth
+  verdict: supported
+- seal: 82a8aced244d
+  by: ai
+  'on': '2026-12-27'
+  note: 'Digital audio concepts on MDN, section Audio file size and network bandwidth. The sums are right, 192,000
+    bytes per second and 34.56 MB. Remark: this section says only "left and right". That each ear can hear its own
+    channel is in the section Audio channels and frames, which could be added to the place.'
+  evidence: song
+  verdict: supported
+reading:
+- seal: a8f7bdbd149b
+  by: ai
+  'on': '2026-12-27'
+  part: a-mosaic-of-light
+  verdict: ok
+- seal: 05d8ee5e7951
+  by: ai
+  'on': '2026-12-27'
+  note: The bars fit the marked dot, about 47, 127 and 214, and their names stand below them, so it works without
+    colours. "Which colours do you see?" could be "Which colours are these?", for those who can't see them.
+  part: three-numbers-for-a-dot
+  verdict: ok
+- seal: 6f481bc8c469
+  by: ai
+  'on': '2026-12-27'
+  note: '"Hexadecimal" is used without a link or a reminder. That is fine if the lesson about bytes explains it,
+    which this sheet doesn''t show. The exercise can be solved without it.'
+  part: a-code-for-every-colour
+  verdict: ok
+- seal: 380b5530eacb
+  by: ai
+  'on': '2026-12-27'
+  note: 800 x 600 x 3 = 1,440,000 bytes, so 1.44 MB is right. Whoever answers with 480,000 forgot the 3 bytes, but
+    reads that the steps are probably right. A reply of its own would be better there. The same goes for a slip
+    of the decimal point, such as 14.4.
+  part: how-large-is-a-photo
+  verdict: ok
+- seal: 3f1387df8312
+  by: ai
+  'on': '2026-12-27'
+  part: twice-as-sharp
+  verdict: ok
+- seal: bf432fc0dc7c
+  by: ai
+  'on': '2026-12-27'
+  part: a-sound-in-dots
+  verdict: ok
+- seal: 82b763373e7c
+  by: ai
+  'on': '2026-12-27'
+  note: I checked the readout for every setting from 5 to 24. It agrees with the steps, and 9 is the smallest with
+    four swings.
+  part: how-few-is-too-few
+  verdict: ok
+- seal: 7f92cc73aab5
+  by: ai
+  'on': '2026-12-27'
+  note: The step before says that too few samples give a false, lower sound. Here the s gets "lost" instead. Both
+    are true, because telephones filter out what is too high before they measure, but an attentive learner may wonder.
+    Half a sentence would settle it. The second hint gives the limit away, which is allowed.
+  part: what-a-phone-lets-through
+  verdict: ok
+- seal: 0d6d1505f9c6
+  by: ai
+  'on': '2026-12-27'
+  note: '"Remember the sheep on the wall" points to something outside this lesson. The next sentence says what is
+    meant, so nobody gets stuck. Strictly, 8 bits give 256 levels with 255 steps between them, so "256 levels" would
+    be safer.'
+  part: how-exact-is-a-sample
+  verdict: ok
+- seal: 9ead9d21bce1
+  by: ai
+  'on': '2026-12-27'
+  note: The numbers and all the wrong answers work out. The question could repeat that a megabyte is a million bytes
+    here, as the photo step does, because 32.96 is outside the tolerance.
+  part: how-large-is-a-song
+  verdict: ok
+- seal: bb88b202bd8b
+  by: ai
+  'on': '2026-12-27'
+  note: 'Recap, words and cards follow from the steps, and the sums are right. In the card on 20,000 Hz, "That''s
+    why a CD has 44,100" skips a link: people hear up to about 20,000 Hz. Half a sentence on that would help. The
+    rule explains why it is more than 40,000, not why it is exactly 44,100.'
+  part: lesson
+  verdict: ok

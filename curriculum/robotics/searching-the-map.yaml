@@ -1,0 +1,92 @@
+format: unit/1
+id: searching-the-map
+title: Searching the map
+question: How does a robot find a good way without looking everywhere?
+summary: A good guess that saves work, obstacles made fatter, corners that see each other, rooms cut into cells, and hills and valleys that pull the robot along.
+
+animal:
+  model: black-footed-ferret
+  name: Black-footed ferret
+  story: >-
+    Black-footed ferrets are endangered. Trained dogs find their droppings by smell, even where
+    people can't see them. Scientists learn from them. A nose tells the dog where to look first,
+    just as a good guess tells a search.
+  source: burrows-animals-helping-animals-how
+  where: Fig. 2 and the text on finding scat by smell
+
+concepts:
+  - id: search-heuristic
+    title: A good guess saves work
+    summary: Guess how far it still is to the goal, as if nothing were in the way. Never guess too long, and the answer stays right.
+    level: core
+    needs: [grid-search, computer-science/dijkstras-algorithm]
+    related: [ai-and-machine-learning/heuristic-search]
+    aliases: [admissible-heuristic]
+    sources: [ben-ari-elements-of-robotics, hauser-robotic-systems]
+  - id: a-star-search
+    title: A-star search
+    summary: Add the way so far to the guess for the rest, and continue from the smallest sum. That often leaves much of the map unsearched.
+    level: core
+    needs: [search-heuristic]
+    related: [mathematics/shortest-paths]
+    aliases: [a-star, a-star-algorithm]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+  - id: obstacle-inflation
+    title: Fatter obstacles
+    summary: A round robot isn't a dot. Make every obstacle fatter by the robot's radius, and you can plan as if it were one.
+    level: core
+    needs: [grid-map, obstacle-avoidance]
+    related: [configuration-obstacle]
+    aliases: [growing-obstacles]
+    sources: [hauser-robotic-systems]
+  - id: visibility-graph
+    title: Corners that see each other
+    summary: Around straight-edged obstacles, a shortest way bends only at corners. Join start, goal and all corners that see each other, and search that net.
+    level: core
+    needs: [a-star-search, mathematics/networks]
+    related: [obstacle-inflation]
+    aliases: [visibility-road-map]
+    sources: [hauser-robotic-systems, sakai-pythonrobotics]
+  - id: cell-decomposition
+    title: A room cut into cells
+    summary: Cut the free space into simple pieces in which you can go straight. The robot walks from piece to piece through the shared edges.
+    level: core
+    needs: [a-star-search, mathematics/networks]
+    related: [mathematics/convexity]
+    sources: [hauser-robotic-systems]
+  - id: potential-field
+    title: Pulled and pushed
+    summary: The goal pulls, obstacles push, and the robot rolls downhill. It is quick, but it can get stuck in a hollow that isn't the goal.
+    level: core
+    needs: [obstacle-avoidance, mathematics/gradient-descent]
+    related: [sampling-based-planning]
+    aliases: [artificial-potential-field]
+    sources: [sanchez-ibanez-path-planning-autonomous-mobile, hauser-robotic-systems]
+
+lessons:
+  - id: guess-first
+    title: Guess first
+    short: Guess first
+    goal: How a guess that is never too long steers a search.
+    teaches: [search-heuristic, a-star-search]
+  - id: from-corner-to-corner
+    title: From corner to corner
+    short: From corner to corner
+    goal: Why a shortest way touches corners, and how a robot that isn't a dot stays clear of them.
+    teaches: [obstacle-inflation, visibility-graph]
+  - id: room-by-room
+    title: Room by room
+    short: Room by room
+    goal: How cutting the free space into cells makes planning easy.
+    teaches: [cell-decomposition]
+  - id: roll-downhill
+    title: Roll downhill
+    short: Roll downhill
+    goal: How pushes and pulls guide a robot, and where it gets stuck.
+    teaches: [potential-field]
+
+checkpoint:
+  id: searching-the-map-checkpoint
+  title: Robot in the warehouse
+  short: Checkpoint
+  goal: Choose the search that suits a warehouse, and find a short way while looking at as few squares as you can.

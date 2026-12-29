@@ -1,0 +1,109 @@
+format: unit/1
+id: when-slopes-give-way
+title: When slopes give way
+question: Why does a slope that stood for centuries suddenly give way?
+summary: How slopes move, what holds them and what sets them off, and how landslides are watched from above.
+
+animal:
+  model: kamchatka-bear
+  name: Kamchatka bear
+  story: >-
+    In 2007, a landslide buried part of the Valley of the Geysers in Kamchatka and blocked its river. People
+    expected that salmon could no longer reach the upper river, and that the bears would have to look for food
+    elsewhere.
+  source: nasa-earth-observatory
+  where: Landslide Buries Valley of the Geysers
+  link: https://earthobservatory.nasa.gov/images/7789/landslide-buries-valley-of-the-geysers
+
+concepts:
+  - id: kinds-of-landslides
+    title: Fall, slide or flow?
+    summary: Rock and soil can fall through the air, slide down as one mass, or flow like a thick liquid. Many landslides do more than one.
+    level: core
+    needs: [landslide]
+    aliases: [rockfall, debris-flow, slump]
+    sources: [earle-physical-geology]
+
+  - id: slope-stability
+    title: What holds a slope
+    summary: Gravity pulls down along the slope, and the strength of the ground holds against it. Water that fills the gaps takes strength away.
+    level: core
+    needs: [landslide]
+    related: [physics/friction]
+    sources: [earle-physical-geology]
+
+  - id: pore-pressure
+    title: When water pushes back
+    summary: Water in the gaps of rock and soil pushes the grains apart. When its pressure rises, friction drops, and slopes or faults slip more easily.
+    level: core
+    needs: [slope-stability, fault]
+    related: [physics/pressure]
+    aliases: [effective-stress]
+    sources: [earle-physical-geology, johnson-introduction-geology]
+
+  - id: landslide-triggers
+    title: What sets a landslide off?
+    summary: Often it is water from rain or melting snow. Earthquakes, eruptions, digging, or rivers that cut into the slope can do it, too.
+    level: core
+    needs: [pore-pressure, earthquake, erosion]
+    sources: [earle-physical-geology, johnson-introduction-geology]
+
+  - id: roots-that-hold
+    title: Roots that hold
+    summary: Roots hold shallow soil together and fasten it to firmer ground. Plants also draw water from the soil, which often makes a slope steadier.
+    level: core
+    needs: [slope-stability, pore-pressure, soil]
+    aliases: [root-reinforcement]
+    sources: [masi-root-reinforcement-slope-stability]
+
+  - id: landslide-dam
+    title: When a landslide blocks a river
+    summary: A landslide can dam a river, and a lake grows behind it. When the water breaks through, it can flood the valley below.
+    level: core
+    needs: [landslide, flood]
+    sources: [nasa-earth-observatory]
+
+  - id: slopes-watched-from-above
+    title: Slopes watched from above
+    summary: Radar on a plane or satellite can measure a slope that creeps by centimetres. That helps to understand when a slow slide may speed up.
+    level: core
+    needs: [landslide, earth-from-space]
+    aliases: [insar]
+    sources: [nasa-earth-observatory]
+
+lessons:
+  - id: every-way-down
+    title: Every way down
+    short: Every way down
+    goal: Let rock, soil and mud loose on one slope, and tell the kinds of landslide apart by how they move.
+    teaches: [kinds-of-landslides]
+
+  - id: before-it-slides
+    title: Before it slides
+    short: Before it slides
+    goal: Balance pull against strength, then add water and let its pressure rise.
+    teaches: [slope-stability, pore-pressure]
+
+  - id: the-last-push
+    title: The last push
+    short: The last push
+    goal: Plant a slope or leave it bare, then let rain and an earthquake test it.
+    teaches: [landslide-triggers, roots-that-hold]
+
+  - id: a-river-blocked
+    title: A river blocked
+    short: A river blocked
+    goal: Block a river with a landslide, and watch the lake behind it rise.
+    teaches: [landslide-dam]
+
+  - id: an-inch-a-day
+    title: An inch a day
+    short: An inch a day
+    goal: Compare radar pictures from different days, and find the part of a slow slide that moves fastest.
+    teaches: [slopes-watched-from-above]
+
+checkpoint:
+  id: when-slopes-give-way-checkpoint
+  title: After the slide
+  short: Checkpoint
+  goal: "Take an old landslide apart: what held the slope, what weakened it, and how did it move?"

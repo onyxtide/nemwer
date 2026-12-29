@@ -1,0 +1,570 @@
+format: lesson/1
+id: getting-to-know-the-earth-checkpoint
+title: Explore an unknown place
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+kind: checkpoint
+
+outcomes:
+  - Find a place from its address, and work out how far away it is
+  - Read the shape of an island from a contour map, and what covers it from a satellite picture
+  - Say what a map distorts, and choose the picture that answers a question
+  - Follow water, heat and light through an island and across the border of the Earth
+
+terms:
+  - id: latitude
+    term: latitude
+    means: How far north or south of the equator a place lies, as an angle from 0° to 90°.
+  - id: longitude
+    term: longitude
+    means: How far east or west of the line through Greenwich a place lies, as an angle from 0° to 180°.
+  - id: infrared
+    term: infrared
+    means: Light that our eyes can't see. It lies just beyond red.
+
+steps:
+  - id: where-the-shark-is
+    title: The shark has found something
+    about: latitude-and-longitude
+    text: >-
+      Welcome on board! A tiger shark with a sensor has been circling one spot in the Pacific for weeks. There must be an island, and
+      nobody on your crew has ever been there.
+
+      The sensor says 12° S, 130° W. The first number is the [latitude](#latitude), counted from the equator, and the second the
+      [longitude](#longitude), counted from Greenwich.[@prime-choice]
+    exercise:
+      type: spot
+      ask: Which island on the chart is it? This chart and its islands are made up.
+      figure:
+        file: figures/chart.svg
+        alt: >-
+          A sea chart with a grid of lines 10° apart. The equator is marked 0°, and the lines below it 10° S and 20° S. The upright lines run from
+          150° west on the left to 110° west on the right. Four small islands lie on the chart.
+      places:
+        - part: north
+          find: The island a little above the first line north of the equator, at 130° W
+          say: >-
+            The distance from the equator is right, and so is the longitude. Now look at the letter behind the 12. On which side of the equator
+            should the island be?
+        - part: south
+          find: The island a little below the 10° line south of the equator, at 130° W
+          correct: true
+          say: Yes. It lies 12° below the equator, on the line of 130° W. Set the sails!
+        - part: east
+          find: The island a little below the 10° line south of the equator, at 110° W
+          say: >-
+            The latitude is right. For the longitude, read the numbers at the top. West longitude grows to the left, away from Greenwich. Which line is
+            130?
+        - part: far-south
+          find: The island below the 20° line south of the equator, at 130° W
+          say: You found the right line for 130° W. But this island lies further south than 20°. How far below the equator is 12°?
+      hints:
+        - S means south of the equator, so look below the line of 0°.
+        - The island lies a little beyond the 10° line, because its latitude is 12°.
+
+  - id: days-at-sea
+    title: Days at sea
+    about: latitude-and-longitude
+    text: >-
+      Your ship is at 3° S, 130° W, so the island lies straight south of you. One degree of latitude has 60 minutes, and each of them is 1.85 km
+      long.[@minute-length] That makes 111 km for a degree.
+    exercise:
+      type: number
+      ask: The ship covers 333 km a day. How many days does the trip to the island at 12° S take?
+      answer: 3
+      unit: d
+      tolerance: 2%
+      given: {there: 12, here: 3, degree: 111 km, speed: 333 km/d}
+      check: (there - here) * degree / speed
+      right: From 3° S to 12° S are 9 degrees, and 9 × 111 km is 999 km. At 333 km a day, that takes three days.
+      wrong:
+        - answer: 5
+          say: >-
+            You added 3 and 12, and that would be right if the ship were north of the equator. But both places are south of it. How many degrees lie
+            between them?
+        - answer: 4
+          say: >-
+            This is the time from the equator to the island. Your ship has already done the first 3 degrees.
+        - answer: 9
+          say: These are the degrees, and you counted them well. Now, how many of them does the ship cover in one day?
+        - answer: 999
+          say: This is the way in kilometres, and it is right. The ship covers 333 of them each day. So how many days?
+        - below: 3
+          say: Too quick for this ship. In one day it covers 333 km, and that is three degrees. How many degrees are there to go?
+        - above: 3
+          say: You would be there sooner. Count the degrees between 3° S and 12° S, and see how many the ship covers in a day.
+      otherwise: Count the degrees between the two places first. Then turn them into kilometres, and the kilometres into days.
+      hints:
+        - How many degrees lie between 3° S and 12° S?
+        - How many degrees does the ship cover in one day?
+
+  - id: straight-north
+    title: A trip straight north
+    about: latitude-and-longitude
+    text: >-
+      You have arrived. While the others look for a place to land, the captain already thinks about the way home, straight north along the
+      same line.
+    exercise:
+      type: predict
+      ask: What happens to each of these on the way?
+      change: The ship sails from the island at 12° S straight north to the equator.
+      items:
+        - text: The number of its latitude
+          goes: down
+          check: {before: 12, after: 0}
+          say: Latitude counts from the equator, so it shrinks to 0° when you get there. North or south doesn't matter for that.
+        - text: The number of its longitude
+          goes: same
+          say: >-
+            The ship moves a lot, so a change would be a fair guess. But longitude only changes when you go east or west, and this ship does
+            neither.
+        - text: The width of one degree of longitude
+          goes: up
+          check: {before: 111*cos(12*pi/180), after: 111}
+          say: The lines that run from pole to pole are furthest apart at the equator, so each degree gets a little wider on the way.[@meridians-meet]
+        - text: The length of one degree of latitude
+          goes: same
+          say: This is the reliable one. The lines of latitude are evenly spaced, so a degree stays about 111 km long.[@parallels-even]
+      hints:
+        - Picture the grid on a globe. Which lines meet somewhere, and which never do?
+
+  - id: chart-on-the-wall
+    title: The chart on the wall
+    about: map-projection
+    text: >-
+      The chart on the wall of your cabin is a Mercator map, the standard at sea.[@mercator-directions] A second island is drawn on it, close to the
+      North Pole. On this chart, it looks exactly as large as yours.
+    exercise:
+      type: fill
+      ask: Complete the note for the next crew.
+      text: >-
+        You can steer by this chart, because it keeps the [[directions]] right. But don't believe the sizes. The island near the pole is really much
+        [[smaller]] than ours. To compare the two on paper, take [[an equal-area map]].
+      extra: [distances, larger, a larger chart]
+      right: >-
+        The chart stretches everything that lies far from the equator.[@mercator-stretch] So the island near the pole only looks as large as yours.
+      wrong:
+        - tile: distances
+          gap: directions
+          say: >-
+            Distances would be useful, but this chart stretches them more and more towards the poles. What does it keep, so that sailors like it?
+        - gap: directions
+          say: Think of somebody at the wheel with a compass. What do they need to read from the chart?
+        - tile: larger
+          gap: smaller
+          say: >-
+            The chart does change its size, you are right about that. But does it blow up things near the pole, or shrink them?
+        - gap: smaller
+          say: This gap compares the real islands. The chart has stretched one of them a lot. What does that mean for its real size?
+        - tile: a larger chart
+          gap: an equal-area map
+          say: On a larger chart, both islands get larger, and they still look the same size. You need another kind of map.
+        - gap: an equal-area map
+          say: This gap needs a kind of map. Which one was made to keep sizes right?
+      hints:
+        - The chart was made for steering.
+        - Near the poles, this chart stretches the most.
+
+  - id: four-look-alikes
+    title: Four look-alikes
+    about: map-projection
+    text: >-
+      The crew makes a game of it. Somebody draws four islands on a Mercator chart, all of them equally large on the paper. The further from the equator,
+      the more this map stretches.[@mercator-stretch]
+    visual:
+      type: image
+      file: figures/four-islands.svg
+      alt: >-
+        A Mercator chart with four islands that look equally large. One lies at 75° north, one at 40° north, one at 12° south just below the equator, and
+        one at 60° south.
+      caption: On paper, they are all the same size.
+    exercise:
+      type: order
+      ask: Order the islands by their real size, from smallest to largest.
+      ends: {first: Smallest, last: Largest}
+      items:
+        - {text: "The island at 75° N", value: cos(75*pi/180)^2}
+        - text: "The island at 60° S"
+          value: cos(60*pi/180)^2
+          say: >-
+            Both lie far from the equator, one in the north and one in the south. The side doesn't matter. At 75° the chart stretches more than at 60°. What does that mean for the real size?
+        - text: "The island at 40° N"
+          value: cos(40*pi/180)^2
+          say: The chart stretches this island too, but less than the one at 60° S. So more of what you see is real.
+        - text: "The island at 12° S"
+          value: cos(12*pi/180)^2
+          say: So close to the equator, the chart is nearly right. The others have all been stretched more. Are they really larger or smaller than they look?
+      right: >-
+        The further from the equator, the more an island was stretched, and the smaller it really is. At 75° areas are drawn about fifteen times as large as they are.
+      hints:
+        - First find the island that the chart has stretched the most.
+        - Look only at how far each one is from the equator.
+
+  - id: the-old-map
+    title: An old map in a bottle
+    about: contour-lines
+    text: >-
+      What luck! On the beach lies a bottle with a contour map of your island. The numbers are heights, in steps of 40 metres.[@same-step] Inside a
+      closed ring, the ground is higher or lower, and the numbers tell you which.[@inside-a-ring] Where it turns from up to down, the same height comes twice.
+    exercise:
+      type: label
+      ask: Read the map before you start to walk. What is in these places?
+      figure:
+        file: figures/crater-map.svg
+        alt: >-
+          A contour map of a round island. From the outside in, lines are marked 0, 80, 200, again 200, and then 160, with one more ring inside. The lines are
+          crowded in the upper left and far apart in the lower right.
+      places:
+        - part: hollow
+          name: Hollow
+          find: The place in the innermost ring, inside the one marked 160
+          say: >-
+            Many rings usually mean a peak. But read the numbers on the way in. They climb to 200, and then they fall to 160. What does the ground do here?
+        - part: steep
+          name: Steep slope
+          find: The place in the upper left, where the lines are crowded
+          say: The lines are much closer together here than elsewhere. So you gain a lot of height over a short way.
+        - part: gentle
+          name: Gentle slope
+          find: The place in the lower right, where the lines are far apart
+          say: There is plenty of room between the lines here. You walk a long way for each 40 metres.
+        - part: shore
+          name: Shore
+          find: The place on the outermost line, at the bottom
+          say: Look at the number of this line. Which height does the sea have?
+      extra: [Highest peak]
+      right: This island is an old volcano. You climb up to its rim, and from there it goes down again into the hollow.
+      hints:
+        - Read the numbers from the sea to the middle, one after the other.
+        - Do the numbers keep rising all the way in?
+
+  - id: five-walks
+    title: Five walks
+    about: contour-lines
+    text: >-
+      The next morning, five people set out from the shore, each on their own. In the evening they compare notes. Nobody could measure a height. But
+      everybody counted the contour lines on the map that they crossed, and each step is 40 metres.[@same-step]
+    exercise:
+      type: order
+      ask: Where did they end up? Order the walks by the height of the place where they stopped.
+      ends: {first: Lowest, last: Highest}
+      items:
+        - {text: "Followed the shore for five kilometres", value: 0}
+        - text: "Crossed 4 lines up, then 3 lines down"
+          value: 40
+          say: >-
+            Even the longest walk along the shore stays at 0 metres, because the shore is one single line. This one is a line higher in the end.
+        - text: "Crossed 2 lines up"
+          value: 80
+          say: Up counts, and down counts back. 4 up and 3 down leave only 1. This walk has 2.
+        - text: "Crossed 5 lines up, then 2 lines down"
+          value: 120
+          say: This walk went over the rim and into the hollow. 5 up and 2 down leave 3, and that is more than 2.
+        - text: "Crossed 4 lines up"
+          value: 160
+          say: >-
+            It didn't get as far up as the one with 5 lines. But that one went down again afterwards. Where did each of them stop?
+      right: What counts is only up minus down, so 0, 1, 2, 3 and 4 lines. How far they walked makes no difference.
+      hints:
+        - For each walk, take the lines down away from the lines up.
+        - Which walk never crossed a line?
+
+  - id: lake-in-the-hollow
+    title: The lake in the hollow
+    about: earth-system
+    text: >-
+      In the hollow lies a lake. Rain brings 8 units of water a month, and each month a tenth of the water seeps away through the
+      rock. For years, the lake has held 80 units, because as much leaves as comes in.[@steady-state]
+    exercise:
+      type: explore
+      ask: The crew wants to pump some water up to the camp. How much can they take each month so that the lake settles at 50 units?
+      controls:
+        - {id: take, label: Water that the crew takes, unit: units a month, from: 0, to: 8, step: 0.5, start: 1}
+      values:
+        settles: 10*(8 - take)
+      graph:
+        alt: >-
+          The water in the lake over sixty months. It starts at 80 units, falls quickly at first and then more and more slowly, until it levels off. A
+          straight line marks 50 units.
+        x: {label: Months, from: 0, to: 60}
+        y: {label: Water in the lake, from: 0, to: 100}
+        curves:
+          - {label: The lake, y: settles + (80 - settles)*exp(-x/10), colour: blue}
+          - {label: What we want, y: 50 + 0*x, colour: gold}
+      readouts:
+        - {label: The lake settles at, value: settles, unit: units}
+      goal: abs(settles - 50) < 2
+      solution: {take: 3}
+      right: >-
+        At 50 units, 5 seep away each month. Rain brings 8, so 3 are left for the crew. The lake doesn't run dry, it finds a new
+        balance.[@new-state]
+      wrong:
+        - when: settles < 1
+          say: The crew takes all the rain, and the lake goes on seeping away until nothing is left. How much must stay for the lake?
+        - when: settles < 50
+          say: >-
+            This is too much, and the lake sinks below 50. How much seeps away each month at 50 units? The crew can only have the rest of the
+            rain.
+        - when: settles > 50
+          say: >-
+            The lake can spare more than this. It settles where the water that leaves matches the rain, and it still holds more than 50.
+      hints:
+        - How much seeps away each month when the lake holds 50 units?
+        - Rain must cover both, what seeps away and what the crew takes.
+
+  - id: three-things-on-the-table
+    title: Three ways to an answer
+    about: earth-from-space
+    text: >-
+      The crew has many questions. The contour map lies on the table. And you can ask for new satellite pictures, one kind in [infrared](#infrared) light and one
+      kind from radar. Everybody has a question, but not everybody looks in the right place.
+    exercise:
+      type: sort
+      ask: Where do you look for the answer to each question?
+      groups:
+        - name: Contour map
+          items:
+            - text: On which side is the climb to the rim easiest?
+              say: This is about how steep the ground is. Where can you see how fast the height changes from place to place?
+            - text: How deep is the hollow below the rim?
+              say: Depth is the difference between two heights. Where do you find the height of the rim, and that of the ground below it?
+        - name: Infrared picture
+          items:
+            - text: Where along the lake do the plants begin?
+              say: >-
+                You look for the edge between plants and water. It stands out in a picture where plants look bright and water looks dark.[@plants-and-water]
+            - text: Which ponds are overgrown with water plants, and which are open water?
+              say: You want to tell plants from water. Which kind of light comes back from plants, but hardly from water?[@plants-and-water]
+        - name: Radar picture
+          items:
+            - text: Is there a ship in the bay on a stormy night?
+              say: It is dark, and the clouds are thick. You need something that brings its own signal.[@radar-any-time]
+            - text: What shape is the beach now, while thick clouds hang over it?
+              say: An old map can't tell you what the beach is like now. Which of the two satellite pictures can be taken in bad weather too?[@radar-any-time]
+      hints:
+        - Is the question about heights, about plants, or about something in the dark or below clouds?
+
+  - id: another-key
+    title: Another key
+    about: earth-from-space
+    text: >-
+      A new satellite picture of your island arrives. The person who made it likes blue, so in this picture the computer shows infrared in blue. You want to
+      camp in the forest tonight, below the trees.
+    exercise:
+      type: spot
+      ask: Choose the place where the forest is.
+      figure:
+        file: figures/blue-forest.svg
+        alt: >-
+          A drawn satellite picture of a pale round island in a dark sea. In its middle is a dark spot, on the upper left a red strip with lines, on
+          the right a wide blue area with dots. Key: blue with dots, mostly infrared light.
+      places:
+        - part: rock
+          find: The red strip with lines on the upper left
+          say: >-
+            In many pictures red does stand for plants, so your memory is good. But each picture has its own key. What does this one say?
+        - part: forest
+          find: The wide blue area with dots on the right
+          correct: true
+          say: >-
+            Yes. Blue looks like water, but the key says infrared, and plants send back a lot of it.[@plants-and-water] Sleep well below the trees!
+        - part: lake
+          find: The round dark spot in the middle
+          say: >-
+            Dark can look like deep forest, I see why. But plants are bright in infrared, and this spot sends back almost nothing. What lies in the hollow of
+            this island?
+      hints:
+        - Read the key first. Which light does the blue stand for?
+        - What sends back a lot of infrared, plants or water?
+
+  - id: across-the-border
+    title: Across the border
+    about: earth-system
+    text: >-
+      At night you lie below the trees and look at the stars. The island is full of comings and goings, from rock to water, from water to air, from air to
+      life.[@constant-cycling] But does anything come in from outside, or leave the Earth?
+    exercise:
+      type: choice
+      pick: many
+      ask: Which of these cross the border between the Earth and space? Choose all that do.
+      options:
+        - text: The sunlight that warms the beach
+          correct: true
+          say: Yes. Sunlight is energy, and it comes in from outside all the time.[@open-closed]
+        - text: The heat that the warm Earth radiates
+          correct: true
+          say: Yes. Energy doesn't only come in. The Earth also radiates it back out to space.[@open-closed]
+        - text: The rain that fills the lake
+          say: >-
+            It does fall from the sky, so the idea makes sense. But its water rose into the air from the sea or the land before. Did it ever leave the Earth?
+        - text: The carbon dioxide that the trees take in
+          say: >-
+            This crosses a border, but a smaller one, from the air to life. Both belong to the Earth. What comes from further away, or goes there?
+      hints:
+        - Two of the four are matter. Two are energy.
+        - Think of the garden in the sealed jar, from the first lesson. What could get through the glass?
+
+  - id: check-the-shark
+    title: Check the shark
+    challenge: true
+    about: latitude-and-longitude
+    text: >-
+      Before you leave, you want to know whether the shark was right about the longitude. You have two clocks. One is set by the Sun, and here on the island it shows
+      noon. The other keeps Greenwich time. The Earth turns by 15° in an hour.[@two-clocks]
+    visual:
+      type: image
+      file: figures/two-clocks.svg
+      alt: >-
+        Two clocks above the sea. The left one shows Sun time on the island, 12:00. The right one shows Greenwich time, 20:40. Below them the tiger shark with
+        its gold sensor swims in the water.
+      caption: The shark looks quite sure of itself.
+    exercise:
+      type: number
+      ask: "Greenwich time is 20:40. How many degrees west of Greenwich do the clocks put you?"
+      answer: 130
+      unit: °
+      tolerance: 0.5%
+      given: {hours: 8, minutes: 40, turn: 15 °}
+      check: (hours + minutes/60) * turn
+      right: >-
+        8 hours make 120°, and 40 minutes are two thirds of an hour, so 10° more. Together that is 130° W. The shark was right!
+      wrong:
+        - answer: 120
+          say: The 8 full hours are right, and they make 120°. But the clock shows 40 minutes more. How far does the Earth turn in those?
+        - answer: 126
+          say: >-
+            You wrote 8 hours and 40 minutes as 8.4 hours. An hour has 60 minutes and not 100. Which part of an hour are 40 minutes?
+        - answer: 310
+          say: >-
+            You used the whole time in Greenwich. But what counts is how far the two clocks are apart, and here it is already 12:00.
+        - below: 130
+          say: Start with the full hours. From 12:00 to 20:00 are 8 of them, and each stands for 15°. Then add the 40 minutes.
+        - above: 130
+          say: Start with the 8 full hours, and they make 120°. Then 40 minutes are left, and a whole hour would add 15°. Which part of an hour are they?
+      otherwise: Find the time between 12:00 and 20:40. Then give each hour 15°, and the minutes their share.
+      hints:
+        - How many hours and minutes lie between 12:00 and 20:40?
+        - 40 minutes are two thirds of an hour. What are two thirds of 15°?
+
+adapted_from:
+  - source: webb-introduction-oceanography
+    parts: latitude, longitude, the two clocks and the Mercator map
+    changes: Turned into tasks for a made-up island, with drawings of our own.
+  - source: ritter-physical-environment
+    parts: contour lines, steady states, and what crosses the border of the Earth
+    changes: Turned into tasks for a made-up island, with drawings of our own.
+  - source: knudby-remote-sensing
+    parts: radar, and how plants and water reflect infrared
+    changes: Turned into tasks for a made-up island, with drawings of our own.
+
+evidence:
+  - id: prime-choice
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, first paragraph, and the paragraphs that begin with "Longitude measures" and "As you move east and west"
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      Longitude is measured east or west of the prime meridian, at 0°. Today that is the line through Greenwich in England. It has also
+      been in Rome, Copenhagen, Paris and other places, because its position is fairly arbitrary, unlike that of the equator, from which latitude counts. Lines of longitude come together near the poles.
+    quote: unlike the equator, the prime meridian’s location is fairly arbitrary
+  - id: minute-length
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, the paragraph that begins with "One degree of latitude"
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: One degree of latitude has 60 minutes. One minute of latitude is one nautical mile, and that is 1.85 km.
+    quote: One minute of latitude equals one nautical mile
+  - id: meridians-meet
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, the paragraph that begins with "As you move east and west"
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      Lines of longitude are called meridians. They come together near the poles. A minute of latitude is always one nautical mile, but
+      a minute of longitude gets shorter from the equator to the poles, where its length is zero.
+    quote: they converge as they near the poles
+  - id: parallels-even
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, first paragraph
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: Lines of equal latitude are always the same distance apart.
+    quote: Lines of equal latitude are always the same distance apart
+  - id: mercator-directions
+    source: webb-introduction-oceanography
+    where: Section 2.4, Map Projections, the paragraph about the Mercator projection
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.04:_Map_Projections
+    says: A Mercator projection preserves directions. That makes it good for navigation and the standard for navigational charts.
+    quote: This projection is good for navigation as directions are preserved
+  - id: mercator-stretch
+    source: webb-introduction-oceanography
+    where: Section 2.4, Map Projections, the paragraph about the Mercator projection
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.04:_Map_Projections
+    says: >-
+      On a Mercator map, latitude and longitude are straight lines that cross at right angles. The distance between lines of longitude
+      shrinks towards the poles in reality, but stays the same on the map. This exaggerates distances and areas at high latitudes.
+    quote: This exaggerates distances, and thus area, at high latitudes.
+  - id: same-step
+    source: ritter-physical-environment
+    where: Section 1.3.1, Maps, under "Isolines", the first paragraph and the one with the rules, and under "Thematic Maps", the paragraph about topographic maps
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/01:_Essentials_of_Geography/1.03:_Tools_of_the_Geographer/1.3.01:_Maps
+    says: >-
+      Contour lines are isolines, because they connect points of equal elevation. There is a set interval between one isoline and the next. Only some
+      contour lines have their elevation printed on them.
+    quote: there is a set interval between consecutive isolines called the isoline interval
+  - id: inside-a-ring
+    source: ritter-physical-environment
+    where: Section 1.3.1, Maps, under "Isolines", the third of the rules
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/01:_Essentials_of_Geography/1.03:_Tools_of_the_Geographer/1.3.01:_Maps
+    says: The values inside a closed isoline are either higher or smaller than those outside.
+    quote: values inside a closed isoline are either higher or smaller than those outside
+  - id: steady-state
+    source: ritter-physical-environment
+    where: Section 2.3.4, System Regulation
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/02:_The_Earth_System/2.03:_Natural_Systems/2.3.04:_System_Regulation
+    says: >-
+      A steady state is reached when as much enters a system as leaves it. Then the amount that is stored in it stays the same.
+    quote: >-
+      A steady-state equilibrium is reached when the rates of system inputs and outputs are equal, and the amount of material
+      stored in the system is constant over time.
+  - id: new-state
+    source: ritter-physical-environment
+    where: Section 2.3.4, System Regulation
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/02:_The_Earth_System/2.03:_Natural_Systems/2.3.04:_System_Regulation
+    says: When something puts a long-term stress on a system, such as a change of climate, the system moves towards a new state.
+    quote: it will seek to establish a new state
+  - id: plants-and-water
+    source: knudby-remote-sensing
+    where: Chapter 1.4, EMR interactions with the Earth's atmosphere and surface, the paragraph about the signature of each surface material
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/Remote_Sensing_(Knudby)/01:_Chapters/1.04:_EMR_interactions_with_the_Earths_atmosphere_and_surface
+    says: >-
+      Each surface material reflects a certain part of each wavelength. Water reflects almost nothing in the infrared. Vegetation reflects around half of
+      the incoming infrared, except for some wavelengths that are absorbed by the water in the leaves.
+    quote: Each surface material has a unique ‘signature’ that defines what proportion of radiation is reflected for each wavelength.
+  - id: radar-any-time
+    source: knudby-remote-sensing
+    where: Chapter 1.1, Introduction, under "Active sensing" and the paragraph about microwave sensing and radar
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/Remote_Sensing_(Knudby)/01:_Chapters/1.01:_Introduction
+    says: >-
+      Radar sends out its own pulses, like the radars on ships, and measures the part that is reflected. Its radiation passes through the atmosphere
+      nearly unhindered, so it can be used at any time, also at night and in bad weather. Among other things it shows ships and sea ice.
+    quote: it can thus be used anywhere at any time, including during the night and in bad weather
+  - id: constant-cycling
+    source: ritter-physical-environment
+    where: Section 2.3.1, Components of the Earth System, second paragraph
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/02:_The_Earth_System/2.03:_Natural_Systems/2.3.01:_Components_of_the_Earth_System
+    says: Energy and mass move all the time between the hydrosphere, lithosphere, atmosphere and biosphere.
+    quote: There is a constant cycling of energy and mass between the hydrosphere, lithosphere, atmosphere, and biosphere
+  - id: open-closed
+    source: ritter-physical-environment
+    where: Section 2.3.2, Types of Systems, under "Open Systems" and "Closed Systems"
+    link: https://geo.libretexts.org/Bookshelves/Geography_(Physical)/The_Physical_Environment_(Ritter)/02:_The_Earth_System/2.03:_Natural_Systems/2.3.02:_Types_of_Systems
+    says: >-
+      All the spheres are open systems, because they exchange energy and mass. The Earth as a whole is a closed system. Sunlight comes
+      in and radiation goes back out, but virtually no mass is exchanged with space, except for an occasional meteorite.
+    quote: Virtually no mass is exchanged between the Earth system and the rest of the universe (except for an occasional meteorite).
+  - id: two-clocks
+    source: webb-introduction-oceanography
+    where: Section 2.2, Latitude and Longitude, the paragraph that begins with "Measuring longitude" and the end of the next one
+    link: https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Oceanography_(Webb)/02:_Getting_our_Bearings/2.02:_Latitude_and_Longitude
+    says: >-
+      The Earth turns 360° in 24 hours, so 15° in one hour. For each hour of time difference between two places there are 15° of
+      longitude. A ship could keep one clock on Greenwich time and set another to local time each day by the Sun.
+    quote: The time difference can be used to calculate longitude.
