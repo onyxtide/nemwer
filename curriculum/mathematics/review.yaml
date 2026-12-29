@@ -388,32 +388,28 @@ units:
     7, and printed page 8 is PDF page 8.'
   part: laws-of-change
   verdict: ok
-- seal: 4ea7b5a45ee8
+- seal: 6eb8a4a60b53
   by: ai
   'on': '2026-12-29'
-  note: 'In `laplace-transform`, the stated hypothesis ("continuous functions of exponential order with piecewise-continuous
-    derivative on bounded intervals") only suffices for the first derivative (`L{f''}(s) = s L{f}(s) - f(0)` on
-    `[0, ∞)` for `Re(s) > a`, as an improper Riemann integral; William F. Trench, Elementary Differential Equations,
-    Theorem 8.3.1, https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_%28Trench%29/08%3A_Laplace_Transforms/8.03%3A_Solution_of_Initial_Value_Problems),
-    not for "derivatives" (plural) and multiple "initial values" as needed for this unit''s second-order equations.
-    For `f^(n)` (`n >= 2`), `f, f'', ..., f^(n-1)` must all be continuous on `[0, ∞)` and of exponential order,
-    with `f^(n)` piecewise continuous on bounded intervals (Trench, Theorem 8.3.2; Boyce & DiPrima, Corollary 6.2.2).
-    Under the current hypothesis alone, `f(t) = |t - 1|` (`t >= 0`, continuous, `|t - 1| <= e^t`, `f''` piecewise
-    continuous) gives `s^2 L{f}(s) - s f(0) - f''(0) = 2 e^(-s) != 0 = L{f''''}(s)` (missing the jump term at `t
-    = 1`), and even smooth bounded `f(t) = sin(e^(t^2))` (exponential order `0`, `f''` continuous on bounded intervals)
-    has `L{f''''}(s)` diverging for every `s > 0` because `2 T e^(T^2 - s T) cos(e^(T^2))` oscillates unboundedly
-    as `T -> ∞`. Also note in the same rewrite: domain `[0, ∞)`, valid for `Re(s)` large enough (`Re(s) > a`), multiplication
-    by `s^n` minus `s`-weighted initial values, and "solve algebraically" applies to linear constant-coefficient
-    ODEs (matching the precision of `second-order-linear-equations` and `systems-of-differential-equations`). Minor
-    `ok` remarks on the rest: `second-order-linear-equations`, `systems-of-differential-equations`, `phase-plane`
-    (autonomous systems), `stability` (correctly qualified with "usually"), lessons, and checkpoint are accurate;
-    in `forced-oscillations`, heavy damping removes the resonance peak and slow forcing (`ω -> 0`) tends to static
-    deflection rather than cancelling. Shark story verified in the downloaded PDF (`sharks.pdf`, p. 1): the 12%
-    to 36% Adriatic jump, Umberto D''Ancona (spelled "Humberto" in the PDF), Vito Volterra, and coupled periodic
-    cycles all match (with "sharks" as shorthand for non-edible fish-eating fish; pp. 2-3 show fishing shifts the
-    cycle averages).'
+  note: 'Checked laplace-transform against William F. Trench, Elementary Differential Equations with Boundary Value
+    Problems (LibreTexts), Defs. 8.1.4-8.1.5 and Thm. 8.3.1: the singular statement ("turns that derivative into
+    s times the transform minus the initial value") matches L(f'') = sL(f) - f(0) under continuity and exponential
+    order of f on [0, ∞) and piecewise continuity of f'' on every bounded subinterval [0, T]. Trench states real
+    s > s_0; the same integration-by-parts proof holds for complex Re(s) > s_0 as an improper Riemann integral (even
+    when f'' is not of exponential order, e.g. f(t) = sin(e^(t^2))). Minor notes: the summary states the derivative
+    rule rather than the integral definition, "on bounded subintervals" means every [0, T], and higher derivatives
+    need extra continuity/exponential-order hypotheses and initial-value terms (Trench Thm. 8.3.2). Other concepts
+    check out: second-order-linear-equations, systems-of-differential-equations (with jordan-normal-form already
+    in an earlier unit), and stability ("usually" covers non-hyperbolic equilibria; optionally note Lyapunov vs
+    asymptotic stability). Minor remarks: forced-oscillations assumes light damping (for γ ≥ ω_0/√2 there is no
+    resonance peak, and for ω ≪ ω_0 the response is quasi-static rather than cancelling); phase-plane''s "closed
+    loops are cycles" strictly applies to autonomous trajectories without equilibria (homoclinic/heteroclinic loops
+    are not periodic). Opened the shark story source (Harvard Math, "Notes on Sharks and Food Fish", 2003, p. 1,
+    sharks.pdf): WWI Adriatic drop in fishing, 12% to 36% in some instances, D''Ancona asking Volterra, and coupled
+    periodic cycles all match (the PDF has a typo "Humberto" for the historically correct "Umberto" D''Ancona, verified
+    via Annual Reviews/arXiv, and notes "sharks" denotes non-edible fish-eating fish).'
   part: swings-and-cycles
-  verdict: fix
+  verdict: ok
 - seal: 5f810d2e68fd
   by: ai
   'on': '2026-12-29'
