@@ -1,0 +1,95 @@
+format: unit/1
+id: radiation-and-cells
+title: Radiation and cells
+question: What happens when a fast particle hits a cell?
+summary: Fast particles and gamma rays leave little energy, but in the wrong places. Follow it from a track in water to the fate of a cell.
+
+animal:
+  model: brine-shrimp
+  name: Brine shrimp
+  story: In the Apollo 16 and 17 Biostack experiments, brine shrimp eggs (Artemia salina) struck by single cosmic heavy ions developed abnormalities and proved the most sensitive organisms tested.
+  source: baatout-radiobiology-textbook
+  where: Chapter 10 (Space Radiobiology), Section 10.5, page 523
+  link: https://elib.dlr.de/197761/1/ME-SBA-2023-Space_Radiobiology-Hellweg-Beblo-Vranesevic-Rettberg-NUR-Chapter-978-3-031-18810-7_10.pdf
+
+concepts:
+  - id: absorbed-dose
+    title: Energy per kilogram
+    summary: "The dose is the energy that radiation leaves in each kilogram. It hardly warms the body: what counts is where the energy lands."
+    level: core
+    needs: [physics/ionising-radiation]
+    related: [physics/heat-capacity]
+    aliases: [gray, sievert]
+    sources: [baatout-radiobiology-textbook]
+  - id: radical-damage
+    title: Broken by water
+    summary: Much of the damage by X-rays goes through water. Radiation splits it, and the pieces, called radicals, attack the DNA close by.
+    level: core
+    needs: [absorbed-dose]
+    related: [genetics/dna-repair, chemistry/radical]
+    aliases: [radiolysis-of-water]
+    sources: [baatout-radiobiology-textbook]
+  - id: non-ionising-radiation
+    title: "Light that can't ionise"
+    summary: Radio-wave and microwave photons carry too little energy to ionise molecules; their known tissue effect at high power is heating.
+    level: core
+    needs: [physics/electromagnetic-spectrum, quantum-mechanics/photon]
+    related: [light-absorption]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: linear-energy-transfer
+    title: Thin and dense tracks
+    summary: Heavy particles leave their energy in short, dense tracks. The breaks in the DNA lie close together and are harder to repair.
+    level: advanced
+    needs: [radical-damage]
+    related: [physics/radioactivity]
+    aliases: [let]
+    sources: [baatout-radiobiology-textbook]
+  - id: cell-survival-curve
+    title: How many cells survive
+    summary: On a logarithmic scale, cell survival after X-rays curves downwards with dose; at low doses, repair offsets much damage.
+    level: advanced
+    needs: [radical-damage, mathematics/logarithmic-scales]
+    related: [linear-energy-transfer]
+    aliases: [linear-quadratic-model]
+    sources: [baatout-radiobiology-textbook]
+  - id: low-dose-question
+    title: What do small doses do?
+    summary: Effects of very small doses are too tiny to measure directly; safety rules assume linear risk down to zero, still debated.
+    level: expert
+    needs: [cell-survival-curve]
+    related: [mathematics/statistical-power]
+    aliases: [linear-no-threshold-model]
+    sources: [baatout-radiobiology-textbook]
+
+lessons:
+  - id: energy-per-kilogram
+    title: Energy per kilogram
+    short: Energy per kilogram
+    goal: See why a dose that hardly warms can still do harm.
+    teaches: [absorbed-dose]
+  - id: broken-by-water
+    title: Broken by water
+    short: Broken by water
+    goal: Follow the damage from water to DNA.
+    teaches: [radical-damage]
+  - id: light-that-cant-ionise
+    title: "Light that can't ionise"
+    short: "Light that can't ionise"
+    goal: Sort rays by what one photon can do.
+    teaches: [non-ionising-radiation]
+  - id: tracks-through-a-cell
+    title: Tracks through a cell
+    short: Tracks through a cell
+    goal: Compare thin and dense tracks, and count the cells that survive.
+    teaches: [linear-energy-transfer, cell-survival-curve]
+  - id: what-do-small-doses-do
+    title: What do small doses do?
+    short: What do small doses do?
+    goal: See why an important question has no simple answer yet.
+    teaches: [low-dose-question]
+
+checkpoint:
+  id: radiation-and-cells-checkpoint
+  title: A journey through space
+  short: Checkpoint
+  goal: Judge what different rays do to living things on the way.

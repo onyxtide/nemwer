@@ -1,0 +1,93 @@
+format: unit/1
+id: cells-that-measure
+title: Cells that measure
+question: How few molecules can a living thing notice?
+summary: Cells have to judge the world from a few random hits. Physics sets how well this can be done, and what it costs.
+
+animal:
+  model: great-peacock-moth
+  name: Great peacock moth
+  story: "When a female great peacock moth emerged on 6 May in Jean-Henri Fabre's study, roughly forty males arrived that evening. After sprinkling naphthaline failed to stop them, Fabre left the cause open."
+  source: fabre-life-of-the-caterpillar
+  where: Chapter XI (The Great Peacock)
+  link: https://www.gutenberg.org/ebooks/66762
+
+concepts:
+  - id: counting-noise
+    title: Noise from small numbers
+    summary: When events happen at random, counts scatter. A count of a hundred typically varies by about ten, and a count of nine by about three.
+    level: core
+    needs: [mathematics/poisson-distribution]
+    related: [mathematics/standard-deviation]
+    aliases: [shot-noise, poisson-noise]
+    sources: []
+  - id: gene-expression-noise
+    title: Twins that differ
+    summary: Two cells with the same genes, side by side, hold different amounts of a protein. One reason is that genes are read in random bursts.
+    level: advanced
+    needs: [counting-noise, genetics/transcription]
+    related: [promoter-occupancy]
+    aliases: [transcriptional-bursting]
+    sources: [hebenstreit-transcriptional-bursting-fundamentals-novel]
+  - id: limits-of-sensing
+    title: How well can a cell smell?
+    summary: A cell counts molecules that happen to reach it. Diffusion and its short measuring time limit how exactly it can know their number.
+    level: advanced
+    needs: [counting-noise, diffusion-time, binding-curve]
+    related: [run-and-tumble]
+    aliases: [berg-purcell-limit]
+    sources: []
+  - id: sensory-adaptation
+    title: Forgetting on purpose
+    summary: Bacteria reset their tumbling rate in steady smells, keeping sensitivity to small changes across weak and strong backgrounds.
+    level: advanced
+    needs: [run-and-tumble, mwc-model]
+    related: [biology/negative-feedback]
+    aliases: [perfect-adaptation]
+    sources: []
+  - id: information-in-bits
+    title: Bits for a cell
+    summary: Information theory measures how well a cell can tell signals apart. In many experiments a single pathway passed on only about one bit.
+    level: expert
+    needs: [limits-of-sensing, gene-expression-noise, mathematics/mutual-information, mathematics/channel-capacity]
+    sources: []
+  - id: kinetic-proofreading
+    title: Paying for accuracy
+    summary: By spending energy on an extra step that hardly runs backwards, a cell gets a second chance to throw out a wrong partner.
+    level: expert
+    needs: [binding-curve, thermal-yardstick, genetics/translation]
+    related: [cost-of-accuracy, genetics/dna-replication]
+    sources: [rodnina-decoding-mrna-ribosome]
+
+lessons:
+  - id: noise-from-small-numbers
+    title: Noise from small numbers
+    short: Noise from small numbers
+    goal: See why chance matters so much in a cell.
+    teaches: [counting-noise, gene-expression-noise]
+  - id: how-well-can-a-cell-smell
+    title: How well can a cell smell?
+    short: How well can a cell smell?
+    goal: Work out how exactly a cell can count.
+    teaches: [limits-of-sensing]
+  - id: forgetting-on-purpose
+    title: Forgetting on purpose
+    short: Forgetting on purpose
+    goal: See why a good nose gets used to things.
+    teaches: [sensory-adaptation]
+  - id: bits-for-a-cell
+    title: Bits for a cell
+    short: Bits for a cell
+    goal: Measure in bits what a cell learns from a signal.
+    teaches: [information-in-bits]
+  - id: paying-for-accuracy
+    title: Paying for accuracy
+    short: Paying for accuracy
+    goal: Find out how cells make fewer mistakes than binding alone allows.
+    teaches: [kinetic-proofreading]
+
+checkpoint:
+  id: cells-that-measure-checkpoint
+  title: Find the source
+  short: Checkpoint
+  goal: Design a cell that follows a faint trail.

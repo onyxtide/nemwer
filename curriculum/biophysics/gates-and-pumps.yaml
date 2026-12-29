@@ -1,0 +1,89 @@
+format: unit/1
+id: gates-and-pumps
+title: Gates and pumps
+question: How can a cell keep salt out and still let it in?
+summary: A film of oil keeps salts apart. Proteins make holes and turnstiles in it, and some of them push uphill.
+
+animal:
+  model: shore-crab
+  name: Shore crab
+  story: In 1957, Jens Christian Skou identified the sodium-potassium pump as an ATP-splitting enzyme in leg nerves of the shore crab Carcinus maenas, earning a share of the 1997 Nobel Prize in Chemistry.
+  source: miamioh-crab-lab
+  where: Chronicles of Neuroscience Discoveries in Crustaceans
+  link: https://sites.miamioh.edu/thecrablab/crabs/
+
+concepts:
+  - id: membrane-energy-barrier
+    title: The wall of oil
+    summary: "Moving an ion into a membrane's oily core costs tens of kT, so ions rarely cross a bare bilayer alone."
+    level: core
+    needs: [thermal-yardstick, lipid-self-assembly, cell-biology/membrane-permeability]
+    related: [physics/dielectric]
+    aliases: [born-energy]
+    sources: [faller-membrane-biology]
+  - id: electrochemical-gradient
+    title: Two pushes on an ion
+    summary: A difference in concentration and a voltage both push ions through a membrane. Together they decide which way the ions go.
+    level: core
+    needs: [diffusion, physics/voltage, chemistry/ion]
+    related: [nernst-potential]
+    aliases: [electrochemical-potential]
+    sources: [faller-membrane-biology]
+  - id: ion-channels
+    title: A hole for ions
+    summary: An open channel provides a water-filled pore through which millions of ions per second flow passively down their gradient.
+    level: core
+    needs: [membrane-energy-barrier, electrochemical-gradient, cell-biology/membrane-protein]
+    related: [cell-biology/passive-transport, neuroscience/neurotransmitter]
+    sources: [faller-membrane-biology]
+  - id: ion-selectivity
+    title: How a channel picks its ion
+    summary: In potassium channels, backbone oxygen atoms replace water around potassium; smaller sodium fits less favourably, so it mostly stays out.
+    level: advanced
+    needs: [ion-channels, charge-screening]
+    aliases: [selectivity-filter]
+    sources: []
+  - id: alternating-access
+    title: Two doors, never both open
+    summary: A transporter opens to one side at a time, never both together; with energy input it can pump uphill.
+    level: advanced
+    needs: [ion-channels, two-state-molecule]
+    related: [cell-biology/sodium-potassium-pump, cell-biology/coupled-transport]
+    aliases: [membrane-transporter]
+    sources: [alam-human-abc-transporters]
+  - id: pump-and-leak
+    title: Pumping against bursting
+    summary: Trapped macromolecules draw in water by osmosis; animal cells pump sodium out continuously to offset leaks and avoid bursting.
+    level: advanced
+    needs: [alternating-access, osmotic-pressure, cell-biology/sodium-potassium-pump]
+    related: [pressurised-cells]
+    aliases: [donnan-effect, cell-volume]
+    sources: []
+
+lessons:
+  - id: the-wall-of-oil
+    title: The wall of oil
+    short: The wall of oil
+    goal: "See why salt can't cross a membrane, and what would push it."
+    teaches: [membrane-energy-barrier, electrochemical-gradient]
+  - id: a-hole-that-chooses
+    title: A hole that chooses
+    short: A hole that chooses
+    goal: Find out how a pore lets one ion through and keeps another out.
+    teaches: [ion-channels, ion-selectivity]
+  - id: two-doors-never-both-open
+    title: Two doors, never both open
+    short: Two doors, never both open
+    goal: Build a pump out of two doors and some energy.
+    teaches: [alternating-access]
+  - id: how-not-to-burst
+    title: How not to burst
+    short: How not to burst
+    goal: See why an animal cell has to pump all its life.
+    teaches: [pump-and-leak]
+
+checkpoint:
+  id: gates-and-pumps-checkpoint
+  title: The leaky boat
+  short: Checkpoint
+  goal: Balance leaks and pumps so that a cell stays alive.

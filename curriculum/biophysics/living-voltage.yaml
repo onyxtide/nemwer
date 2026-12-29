@@ -1,0 +1,94 @@
+format: unit/1
+id: living-voltage
+title: Living voltage
+question: How does an electric eel make hundreds of volts?
+summary: Every living cell is a tiny battery. A few ions moved across a thin film make its voltage, and thousands of cells in a row make a shock.
+
+animal:
+  model: electric-eel
+  name: Electric eel
+  story: Electric eels stun prey with shocks reaching 860 volts, a feat studied since 1775 that helped inspire the battery. In 2019 they were reclassified into three distinct species.
+  source: wikipedia-electric-eel
+  where: Lead section
+  link: https://en.wikipedia.org/wiki/Electric_eel
+
+concepts:
+  - id: membrane-capacitance
+    title: A film that stores charge
+    summary: A membrane is a thin insulator between two salty liquids, so opposite charges gather on its two sides. A few ions already make a voltage.
+    level: core
+    needs: [lipid-self-assembly, physics/capacitance]
+    related: [cell-biology/lipid-bilayer]
+    sources: []
+  - id: nernst-potential
+    title: The balance point of an ion
+    summary: For each ion there is a voltage at which its two pushes cancel. It depends on how much of the ion is inside and outside.
+    level: core
+    needs: [electrochemical-gradient, mathematics/logarithms]
+    related: [chemistry/nernst-equation, physics/boltzmann-distribution]
+    aliases: [equilibrium-potential, reversal-potential]
+    sources: []
+  - id: goldman-equation
+    title: A vote among ions
+    summary: The resting voltage of a cell lies between the balance points of its ions, closest to the ion that crosses most easily.
+    level: core
+    needs: [nernst-potential, ion-channels]
+    related: [neuroscience/resting-potential, cell-biology/membrane-potential]
+    aliases: [goldman-hodgkin-katz-equation]
+    sources: []
+  - id: membrane-circuit
+    title: A cell as a circuit
+    summary: Channels act like resistors, gradients like batteries and the membrane like a capacitor. So the voltage follows a change with a delay.
+    level: core
+    needs: [membrane-capacitance, nernst-potential, physics/electric-circuit, physics/electrical-resistance]
+    related: [mathematics/first-order-linear-equations]
+    aliases: [membrane-time-constant]
+    sources: []
+  - id: cells-in-series
+    title: Batteries in a row
+    summary: "An electric eel's organ stacks thousands of flat cells in series; each adds roughly a tenth of a volt together."
+    level: core
+    needs: [goldman-equation, physics/voltage]
+    related: [neuroscience/action-potential]
+    aliases: [electrocyte]
+    sources: []
+  - id: electroporation
+    title: Holes made by voltage
+    summary: A short pulse of about one volt across a membrane can open small holes in it. If the pulse is mild, they close again.
+    level: advanced
+    needs: [membrane-circuit, membrane-tension]
+    related: [membrane-energy-barrier]
+    sources: [campelo-recent-advancements-electroporation-technologies]
+
+lessons:
+  - id: a-film-that-stores-charge
+    title: A film that stores charge
+    short: A film that stores charge
+    goal: Work out how few ions it takes to make a voltage.
+    teaches: [membrane-capacitance]
+  - id: the-balance-point-of-an-ion
+    title: The balance point of an ion
+    short: The balance point of an ion
+    goal: Find the voltage at which an ion stops drifting.
+    teaches: [nernst-potential]
+  - id: a-vote-among-ions
+    title: A vote among ions
+    short: A vote among ions
+    goal: Predict the voltage of a cell from what leaks through it.
+    teaches: [goldman-equation]
+  - id: a-cell-as-a-circuit
+    title: A cell as a circuit
+    short: A cell as a circuit
+    goal: Draw a cell as a circuit and see why its voltage lags behind.
+    teaches: [membrane-circuit]
+  - id: thousands-of-cells-in-a-row
+    title: Thousands of cells in a row
+    short: Thousands of cells in a row
+    goal: "Build up an eel's shock, and see what a voltage does to a membrane."
+    teaches: [cells-in-series, electroporation]
+
+checkpoint:
+  id: living-voltage-checkpoint
+  title: Build an eel
+  short: Checkpoint
+  goal: Get from ions to hundreds of volts.
