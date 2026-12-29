@@ -7,22 +7,22 @@ summary: A film of a protein can be computed, step by tiny step. The hard part i
 animal:
   model: gila-monster
   name: Gila monster
-  story: Exendin-4, a 39-amino-acid peptide isolated from Gila monster saliva, includes a compact nine-residue C-terminal fold called the Trp-cage, famous in protein-folding studies and simulations.
+  story: Exendin-4 is a 39-amino-acid peptide originally isolated from the salivary secretions of the Gila monster (Heloderma suspectum). Its C-terminal extension of nine amino acid residues is called the Trp cage.
   source: pdb101-exenatide
-  where: Introduction and structure notes
+  where: Lead text and structure discussion
   link: https://pdb101.rcsb.org/global-health/diabetes-mellitus/drugs/incretins/drug/exenatide/exenatide
 
 concepts:
   - id: force-field
     title: The rules of a simulation
-    summary: A classical force field mimics atomic forces with springs, charges and simple curves; simulations are only as good as these.
+    summary: A classical force field mimics atomic forces with bond springs, angle and torsion terms, charges and curves; accuracy depends on them.
     level: advanced
     needs: [physics/hookes-law, physics/coulombs-law, chemistry/dispersion-force]
     related: [chemistry/machine-learned-potential]
     sources: [lemkul-gromacs-tutorials]
   - id: molecular-dynamics
     title: Step by tiny step
-    summary: The computer sums forces on every atom, advances them by one or two femtoseconds, and repeats to trace motion.
+    summary: The computer sums atomic forces, steps positions by one femtosecond (or two with bond constraints), and repeats to trace motion.
     level: advanced
     needs: [force-field, physics/newtons-second-law, physics/time-stepping]
     related: [physics/langevin-equation]

@@ -50,7 +50,7 @@ All 31 animals are disjoint from merged `curriculum/*/*.yaml` and `handoff/anima
 | glowing-molecules | crystal-jelly | `wikipedia-aequorea-victoria` |
 | radiation-and-cells | brine-shrimp | `baatout-radiobiology-textbook` |
 | shapes-of-molecules | turkey | `rcsb-pdb` (2VT4) |
-| one-molecule-at-a-time | abalone | `wikipedia-nacre` |
+| one-molecule-at-a-time | abalone | `hansma-lab-afm-ucsb` |
 | crowds-and-droplets | sandcastle-worm | `wikipedia-phragmatopoma-californica` |
 | patterns-and-clocks | ocellated-lizard | `sciencedaily-ocellated-lizard-2022` |
 | cells-that-measure | great-peacock-moth | `fabre-life-of-the-caterpillar` |
