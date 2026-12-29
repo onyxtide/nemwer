@@ -7,11 +7,12 @@ Start with [docs/subject-guide.md](../docs/subject-guide.md) and
 ## In short
 
 - **Written:** the whole curriculum map in [curriculum/biochemistry/](../curriculum/biochemistry/). It has 38 units,
-  249 concepts, 124 lessons planned by title and goal, and one real animal with a verified story for each unit.
+  254 concepts, 126 lessons planned by title and goal, and one real animal with a verified story for each unit.
 - **Not written:** any lesson. No lesson was begun.
 - **Checks pass cleanly:** `python3 sources/build.py check` exits 0, and `nemwer check biochemistry` exits 0 with
-  **0 errors**, 61 warnings (`56 map/waiting` for unmerged maps + `5 map/no-source`), and `1 review/map` todo.
-- **Pending:** fresh independent map review (`nemwer sheet biochemistry map`), merging into `main`, then writing lessons.
+  **0 errors**, 64 warnings (`59 map/waiting` for unmerged maps + `5 map/no-source`), and `1 review/map` todo.
+- **Pending:** r2 independent re-review of the 23 repaired parts (`build/sheets/biochemistry/map-r2.md`), merging into `main`, then writing lessons.
+- **Ordering note from r1 review:** `vitamins-and-metals` sits at unit 30, after units 12 and 20–22 introduce NAD/FAD/CoA, PLP and folate; kept in place for r2 to preserve passed unit seals, and consider moving it earlier if a structural pass is done later.
 
 ## What changed on 29 December 2026
 

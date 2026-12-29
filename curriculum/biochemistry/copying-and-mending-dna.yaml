@@ -35,27 +35,39 @@ concepts:
     related: [biophysics/dna-supercoiling]
     sources: [ahern-biochemistry]
   - id: proofreading
-    title: Checking each letter
-    summary: Many polymerases cut out a wrong letter as soon as they have added it. A second system finds most of the mistakes that are left.
+    title: Polymerase proofreading
+    summary: Many DNA polymerases check each new base pair and snip out a mismatched nucleotide immediately using 3′ to 5′ exonuclease activity.
     level: core
     needs: [dna-polymerase]
-    aliases: [mismatch-repair]
+    sources: [ahern-biochemistry]
+  - id: mismatch-repair
+    title: Mismatch repair
+    summary: After copying, a separate mismatch-repair crew spots mispaired bases missed by proofreading, cuts out a short stretch of the new strand and refills it.
+    level: core
+    needs: [proofreading]
     sources: [ahern-biochemistry]
   - id: attacks-on-dna
     title: What water, oxygen and light do
-    summary: Water knocks bases off DNA and turns C into U. Oxygen changes G. Ultraviolet light ties two neighbouring letters together.
+    summary: Water knocks bases off DNA and turns C into U. Oxygen alters G. Ultraviolet light links two neighbouring pyrimidines on a strand.
     level: core
     needs: [dna-backbone]
     related: [genetics/dna-damage, biophysics/radical-damage]
     aliases: [deamination, depurination, thymine-dimer]
     sources: [ahern-biochemistry]
-  - id: excision-repair
-    title: Snip out one letter, or a stretch
-    summary: One repair crew takes out a single faulty base. Another looks for bulges and cuts out a whole stretch. A polymerase fills the gap.
+  - id: base-excision-repair
+    title: Base excision repair
+    summary: Glycosylases pluck out a single damaged base such as deaminated C. Other enzymes nick the backbone, replace the nucleotide and seal the gap.
     level: core
     needs: [attacks-on-dna, dna-polymerase]
     related: [genetics/dna-repair]
-    aliases: [base-excision-repair, nucleotide-excision-repair, dna-glycosylase]
+    aliases: [dna-glycosylase]
+    sources: [ahern-biochemistry]
+  - id: nucleotide-excision-repair
+    title: Nucleotide excision repair
+    summary: When bulky lesions distort the helix, this crew cuts out a whole oligonucleotide stretch around the bulge. Polymerase and ligase rebuild it.
+    level: core
+    needs: [attacks-on-dna, dna-polymerase]
+    related: [genetics/dna-repair]
     sources: [ahern-biochemistry]
   - id: photolyase
     title: Repair by light
@@ -64,13 +76,19 @@ concepts:
     needs: [attacks-on-dna]
     aliases: [photoreactivation]
     sources: [ahern-biochemistry]
-  - id: joining-broken-ends
-    title: When both strands break
-    summary: Cells can glue the broken ends together and may lose letters. Or proteins search a matching DNA molecule and copy the missing part from it.
+  - id: non-homologous-end-joining
+    title: Gluing broken ends
+    summary: When both strands break, non-homologous end joining reconnects the broken ends quickly without a template, though short deletions or insertions often result.
     level: core
-    needs: [excision-repair]
+    needs: [attacks-on-dna, dna-polymerase]
+    aliases: [nhej, double-strand-break-repair]
+    sources: [ahern-biochemistry]
+  - id: homologous-recombination-repair
+    title: Copying a repair template
+    summary: Homologous recombination repair finds an undamaged matching DNA molecule and copies the missing stretch accurately to mend a double-strand break.
+    level: core
+    needs: [attacks-on-dna, dna-polymerase]
     related: [genetics/homologous-recombination]
-    aliases: [double-strand-break-repair, end-joining]
     sources: [ahern-biochemistry]
 
 lessons:
@@ -83,17 +101,22 @@ lessons:
     title: Checking every letter
     short: Checking every letter
     goal: How a cell gets down to about one mistake in a billion letters.
-    teaches: [proofreading]
+    teaches: [proofreading, mismatch-repair]
   - id: mending-one-strand
     title: Mending one strand
     short: Mending one strand
-    goal: What damages DNA every day, and how the other strand saves the message.
-    teaches: [attacks-on-dna, excision-repair, photolyase]
+    goal: What damages DNA every day, and how excision repair uses the other strand to fix it.
+    teaches: [attacks-on-dna, base-excision-repair, nucleotide-excision-repair]
+  - id: repair-by-light
+    title: Repair by light
+    short: Repair by light
+    goal: How photolyase uses blue light to undo UV damage directly.
+    teaches: [photolyase]
   - id: when-both-strands-break
     title: When both strands break
     short: Both strands broken
     goal: Two ways out of the worst damage, one fast and one careful.
-    teaches: [joining-broken-ends]
+    teaches: [non-homologous-end-joining, homologous-recombination-repair]
 
 checkpoint:
   id: copying-and-mending-dna-checkpoint
