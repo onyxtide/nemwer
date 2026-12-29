@@ -1,0 +1,103 @@
+format: unit/1
+id: open-pages
+title: Switches and open pages
+question: If every cell has the same text, how do you see which pages are open?
+summary: Cells read only part of their genome. Reads pile up where DNA is open, marked or held by a protein, and the piles show how genes are switched.
+
+animal:
+  model: labrador
+  name: Labrador
+  story: >-
+    Chemical marks on DNA from 105 Labrador retrievers change with age. Matched against human DNA,
+    they show that dogs age fast when young and slow down by age seven, so one dog year is not seven
+    human years.
+  source: ucsd-dog-years-methylation
+  where: Opening body, paragraphs 10 and 12
+  link: https://today.ucsd.edu/story/how-old-is-your-dog-in-human-years-scientists-develop-better-method-than-multiply-by-7
+
+concepts:
+  - id: peak-calling
+    title: Where reads pile up
+    summary: Fish out the DNA that a certain protein holds, and read it. Places where many more reads land than chance would allow are its sites.
+    level: advanced
+    needs: [read-mapping, null-model, false-discovery-rate]
+    related: [genetics/enhancer]
+    aliases: [chip-seq]
+    sources: [galaxy-training-network, sande-computational-approaches-understand-transcription, monti-toward-identification-functional-sequences]
+  - id: open-chromatin
+    title: The open pages
+    summary: Most DNA is packed away. An enzyme can cut or tag only the open parts, so reads from them show what is in use.
+    level: advanced
+    needs: [peak-calling]
+    related: [cell-biology/chromatin]
+    aliases: [atac-seq]
+    sources: [sande-computational-approaches-understand-transcription, monti-toward-identification-functional-sequences, galaxy-training-network]
+  - id: motif-discovery
+    title: The key to a switch
+    summary: If the same short pattern turns up in many peaks, it may be the place where the protein grips. Chance must be ruled out.
+    level: advanced
+    needs: [peak-calling, position-weight-matrix]
+    aliases: [transcription-factor-binding-site]
+    sources: [hendrix-applied-bioinformatics, sande-computational-approaches-understand-transcription]
+  - id: methylation-data
+    title: Marks on the letters
+    summary: A chemical step changes plain C letters but not marked ones. Compared with the reference, each read then shows where the marks were.
+    level: advanced
+    needs: [variant-calling, genetics/dna-methylation]
+    aliases: [bisulfite-sequencing]
+    sources: [zhu-methylation-data-analysis-interpretation]
+  - id: epigenetic-clock
+    title: A clock in the marks
+    summary: Some marks come and go so steadily with age that a program can estimate an animal's age from them. What drives the clock is open.
+    level: advanced
+    needs: [methylation-data, regularised-regression]
+    related: [cell-biology/cellular-senescence, biology/ageing]
+    sources: [zhu-methylation-data-analysis-interpretation]
+  - id: chromatin-contact-map
+    title: Who touches whom
+    summary: Pieces of DNA that touch in the folded genome are joined and read in pairs. A map of the pairs shows loops and neighbourhoods.
+    level: advanced
+    needs: [read-mapping]
+    related: [cell-biology/chromatin]
+    aliases: [hi-c]
+    sources: [sultana-chromatin-insulators-gene-regulation]
+  - id: regulatory-sequence-model
+    title: A program that reads switches
+    summary: Networks trained on thousands of experiments predict from letters alone where DNA is open, and what a single changed letter would do.
+    level: expert
+    needs: [convolutional-network, open-chromatin]
+    related: [genetics/enhancer]
+    sources: [monti-toward-identification-functional-sequences, sapoval-deep-learning-biosciences]
+
+lessons:
+  - id: where-reads-pile-up
+    title: Where reads pile up
+    short: Where reads pile up
+    goal: Find the places in a genome that are in use, and the piles that are only noise.
+    teaches: [peak-calling, open-chromatin]
+  - id: the-key-to-a-switch
+    title: The key to a switch
+    short: The key to a switch
+    goal: Find the short pattern that a protein looks for, among thousands of sequences.
+    teaches: [motif-discovery]
+  - id: marks-on-the-letters
+    title: Marks on the letters
+    short: Marks on the letters
+    goal: Read chemical marks from DNA, and estimate an age from them.
+    teaches: [methylation-data, epigenetic-clock]
+  - id: who-touches-whom
+    title: Who touches whom
+    short: Who touches whom?
+    goal: Work out how a genome is folded, from nothing but pairs of reads.
+    teaches: [chromatin-contact-map]
+  - id: a-program-that-reads-switches
+    title: A program that reads switches
+    short: Reading switches
+    goal: Ask a trained network what a change in a switch would do, and test its answer.
+    teaches: [regulatory-sequence-model]
+
+checkpoint:
+  id: open-pages-checkpoint
+  title: Which pages are open?
+  short: Checkpoint
+  goal: Use several kinds of reads to explain why a gene is busy in one cell and quiet in another.

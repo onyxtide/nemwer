@@ -1,0 +1,113 @@
+format: unit/1
+id: histories-in-genomes
+title: Histories written in genomes
+question: Can a handful of genomes tell whether a species will survive?
+summary: A genome remembers how many ancestors it had, who mixed with whom, and what was favoured. Here is how to read those memories, and where they blur.
+
+animal:
+  model: vaquita
+  name: Vaquita
+  story: >-
+    By 2022 ten or fewer vaquitas remained. Twenty genomes showed this porpoise lived in small
+    numbers for tens of thousands of years with fewer strongly harmful mutations, giving a very high
+    chance of recovery if gillnet fishing ends immediately.
+  source: ucla-vaquita-genomes
+  where: Opening body, paragraphs 8 and 10
+  link: https://newsroom.ucla.edu/releases/endangered-vaquita-porpoise-is-not-doomed
+
+concepts:
+  - id: nucleotide-diversity
+    title: How varied is a species?
+    summary: Take two copies of the same stretch at random, and count how often their letters differ. Large and old populations tend to have more.
+    level: advanced
+    needs: [variant-filtering]
+    related: [genetics/hardy-weinberg, biology/variation]
+    aliases: [heterozygosity]
+    sources: [dutheil-statistical-population-genomics]
+  - id: runs-of-homozygosity
+    title: Long stretches without a difference
+    summary: When parents are related, their child inherits the same long stretch twice. The length of such runs shows how recent the shared ancestor was.
+    level: advanced
+    needs: [nucleotide-diversity]
+    related: [genetics/linkage-disequilibrium]
+    sources: [dutheil-statistical-population-genomics]
+  - id: population-structure
+    title: Groups without labels
+    summary: Small differences in how common variants are let a program sort genomes into groups. The groups depend on who was sampled, not on nature alone.
+    level: advanced
+    needs: [pca-plot, nucleotide-diversity]
+    related: [genetics/gene-flow]
+    aliases: [admixture]
+    sources: [dutheil-statistical-population-genomics, tan-genomic-analysis-admixed-populations]
+  - id: site-frequency-spectrum
+    title: Rare variants and old crowds
+    summary: Count how many variants are seen once, twice, and so on. Too many rare ones point to growth, too few to a loss of numbers.
+    level: advanced
+    needs: [nucleotide-diversity]
+    related: [genetics/genetic-drift]
+    sources: [dutheil-statistical-population-genomics]
+  - id: selection-scan
+    title: Traces of selection
+    summary: When a useful variant spreads fast, it carries its neighbours along and leaves a stretch with little variety. History alone can imitate that.
+    level: advanced
+    needs: [site-frequency-spectrum, null-model]
+    related: [genetics/selection-coefficient, genetics/linkage-disequilibrium]
+    sources: [dutheil-statistical-population-genomics]
+  - id: demographic-inference
+    title: The size of a lost crowd
+    summary: Differences within a single diploid genome help estimate effective population size over time. The result rests on modelling assumptions.
+    level: expert
+    needs: [site-frequency-spectrum, genetics/coalescent]
+    aliases: [psmc]
+    sources: [dutheil-statistical-population-genomics]
+  - id: population-simulation
+    title: Worlds in the computer
+    summary: Let thousands of made-up populations live in the computer, with or without an event, and see which of them end up like the real one.
+    level: expert
+    needs: [demographic-inference]
+    sources: [dutheil-statistical-population-genomics]
+  - id: ancestral-recombination-graph
+    title: Every stretch has its own tree
+    summary: Crossing over gives each stretch of a genome its own family tree. One network holds them all, and new programs can estimate it.
+    level: expert
+    needs: [demographic-inference, genetics/crossing-over]
+    aliases: [tree-sequence]
+    sources: [lewanski-era-arg-introduction-ancestral, dutheil-statistical-population-genomics]
+
+lessons:
+  - id: how-varied-is-a-species
+    title: How varied is a species
+    short: How varied is a species?
+    goal: Measure variety in a few genomes, and see traces of related parents.
+    teaches: [nucleotide-diversity, runs-of-homozygosity]
+  - id: groups-without-labels
+    title: Groups without labels
+    short: Groups without labels
+    goal: Find groups in genomes, and say what they do and don't mean.
+    teaches: [population-structure]
+  - id: rare-variants-and-old-crowds
+    title: Rare variants and old crowds
+    short: Rare variants, old crowds
+    goal: Estimate the numbers of a species long before anyone counted it.
+    teaches: [site-frequency-spectrum, demographic-inference]
+  - id: traces-of-selection
+    title: Traces of selection
+    short: Traces of selection
+    goal: Look for genes that evolution has favoured, and rule out what only looks like it.
+    teaches: [selection-scan]
+  - id: worlds-in-the-computer
+    title: Worlds in the computer
+    short: Worlds in the computer
+    goal: Test a claim about the past by letting it happen a thousand times.
+    teaches: [population-simulation]
+  - id: every-stretch-has-its-tree
+    title: Every stretch has its own tree
+    short: Every stretch has a tree
+    goal: Follow one genome back through many family trees at once.
+    teaches: [ancestral-recombination-graph]
+
+checkpoint:
+  id: histories-in-genomes-checkpoint
+  title: Ten vaquitas
+  short: Checkpoint
+  goal: Read from a few genomes what happened to a species, and what might happen next.

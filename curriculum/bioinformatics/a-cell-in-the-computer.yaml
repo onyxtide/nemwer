@@ -1,0 +1,87 @@
+format: unit/1
+id: a-cell-in-the-computer
+title: A cell in the computer
+question: Could you tell what a microbe eats from its genome?
+summary: If you know the parts of a cell, you can try to run it. Some models need only the parts list, others need numbers that nobody has measured.
+
+animal:
+  model: sharpshooter
+  name: Glassy-winged sharpshooter
+  story: >-
+    This insect feeds on watery plant sap with few nutrients. Sequencing two bacteria living inside
+    it showed they share the work: one carries pathways for vitamins, the other carries genes for
+    essential amino acids.
+  source: ucdavis-sharpshooter-symbiosis
+  where: Opening body
+  link: https://www.ucdavis.edu/news/sharpshooters-secret-three-way-symbiosis
+
+concepts:
+  - id: metabolic-reconstruction
+    title: From genes to reactions
+    summary: Each enzyme gene in a genome stands for a reaction. Put together, they give a map of what a microbe can make and eat.
+    level: advanced
+    needs: [function-transfer, pathway-database]
+    sources: [tettelin-pangenome, sauter-introduction-systems-biology]
+  - id: flux-balance-analysis
+    title: Everything in must come out
+    summary: Inside a growing cell nothing piles up, so what is made must be used. This rule and a goal, such as growth, predict the traffic.
+    level: advanced
+    needs: [metabolic-reconstruction]
+    related: [mathematics/linear-programming, mathematics/linear-systems, biochemistry/metabolic-models]
+    sources: [tettelin-pangenome, sauter-introduction-systems-biology]
+  - id: gene-essentiality
+    title: Take one away
+    summary: Remove one gene from the model, and see whether it can still grow. Experiments then show where the model is wrong.
+    level: advanced
+    needs: [flux-balance-analysis]
+    related: [genetics/mutation]
+    sources: []
+  - id: regulatory-network-inference
+    title: Who controls whom?
+    summary: From thousands of snapshots of busy genes, programs guess which gene controls which. Being busy together is not yet proof of control.
+    level: advanced
+    needs: [guilt-by-association, regularised-regression]
+    related: [genetics/enhancer, mathematics/causal-inference]
+    sources: [sande-computational-approaches-understand-transcription]
+  - id: parameter-identifiability
+    title: Too many knobs
+    summary: A model with many unknown numbers can fit the data in many ways. Some of the numbers can never be found from such data.
+    level: expert
+    needs: [mathematics/differential-equation]
+    related: [mathematics/bayesian-inference]
+    sources: [wieland-structural-practical-identifiability]
+  - id: whole-cell-model
+    title: The whole cell at once
+    summary: A few models try to follow every gene and molecule of a small cell through its life. They show above all what is still unknown.
+    level: expert
+    needs: [flux-balance-analysis, parameter-identifiability]
+    related: [cell-biology/minimal-cell]
+    sources: []
+
+lessons:
+  - id: what-a-microbe-can-make
+    title: What can this microbe make?
+    short: What a microbe can make
+    goal: Turn a list of genes into a map of meals and products.
+    teaches: [metabolic-reconstruction]
+  - id: everything-in-must-come-out
+    title: Everything in must come out
+    short: In must come out
+    goal: Predict how a microbe grows from one simple rule of book-keeping.
+    teaches: [flux-balance-analysis, gene-essentiality]
+  - id: who-controls-whom
+    title: Who controls whom
+    short: Who controls whom?
+    goal: Guess the wiring of a cell from snapshots, and see why the guess is hard to prove.
+    teaches: [regulatory-network-inference]
+  - id: too-many-knobs
+    title: Too many knobs
+    short: Too many knobs
+    goal: Find out when a model explains something, and when it only has enough knobs to fit.
+    teaches: [parameter-identifiability, whole-cell-model]
+
+checkpoint:
+  id: a-cell-in-the-computer-checkpoint
+  title: Two bacteria, one insect
+  short: Checkpoint
+  goal: Read from two small genomes how their owners live together.
