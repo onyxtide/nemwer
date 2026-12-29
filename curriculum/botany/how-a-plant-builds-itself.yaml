@@ -8,15 +8,15 @@ animal:
   model: spruce-budworm
   name: Eastern spruce budworm
   story: >-
-    In spring, young eastern spruce budworm caterpillars mine and kill the unopened buds of spruce and fir trees before they flush, stripping the new shoot tips.
+    Early-instar eastern spruce budworm caterpillars mine and kill spruce and fir buds before they flush; late instars chew off needles at their bases.
   source: wikipedia-eastern-spruce-budworm
-  where: Section on tree damage and feeding
-  link: https://en.wikipedia.org/wiki/Eastern_spruce_budworm
+  where: "Section 'Interactions with humans > Pest of forests'"
+  link: https://en.wikipedia.org/wiki/Choristoneura_fumiferana
 
 concepts:
   - id: embryo-patterning
     title: First divisions of the embryo
-    summary: In thale cress, the first unequal division separates main embryo lineage from basal cells, with auxin marking top and bottom.
+    summary: After Arabidopsis zygote division, auxin first moves upward into the apical cell, then reverses downward towards the developing root pole.
     level: advanced
     needs: [double-fertilisation, auxin]
     sources: [martin-arevalillo-auxin-matrix]
@@ -56,11 +56,18 @@ concepts:
 
   - id: plant-regeneration
     title: Whole plants from pieces
-    summary: "Wounded cells can regain youthful potential to form roots or shoots; grafting succeeds when two plants' vascular pipes join."
+    summary: Near a wound, plant cells can regain youthful potential to form callus, new roots, shoots or whole embryos.
     level: advanced
-    needs: [hormone-balance, vascular-cambium]
+    needs: [hormone-balance]
     related: [cell-biology/regeneration]
-    aliases: [callus, grafting]
+    aliases: [callus]
+    sources: [hunziker-vascular-stem-cells, kimball-biology]
+
+  - id: grafting
+    title: Joining two plants
+    summary: Grafting succeeds when two cut stems reconnect their vascular pipes; most monocots lack vascular cambium and graft poorly.
+    level: advanced
+    needs: [vascular-cambium]
     sources: [hunziker-vascular-stem-cells, kimball-biology]
 
   - id: useful-cell-death
@@ -84,11 +91,17 @@ lessons:
     goal: Balance the loop that keeps a shoot tip young, and meet the quiet centre of a root.
     teaches: [shoot-stem-cells, root-stem-cells]
 
-  - id: veins-grafts-and-useful-deaths
-    title: Veins, grafts and useful deaths
-    short: Veins, grafts, useful deaths
-    goal: Watch veins find their way, join two plants, and see why some cells must die.
-    teaches: [vein-patterning, plant-regeneration, useful-cell-death]
+  - id: veins-and-regeneration
+    title: Veins and regeneration
+    short: Veins and regeneration
+    goal: Watch veins find their way, and see how wounded cells rebuild new organs.
+    teaches: [vein-patterning, plant-regeneration]
+
+  - id: grafts-and-useful-deaths
+    title: Grafts and useful deaths
+    short: Grafts and useful deaths
+    goal: Join two plants' pipes, and see why some cells must die to serve the plant.
+    teaches: [grafting, useful-cell-death]
 
 checkpoint:
   id: how-a-plant-builds-itself-checkpoint
