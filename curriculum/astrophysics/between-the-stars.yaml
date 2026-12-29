@@ -1,0 +1,97 @@
+format: unit/1
+id: between-the-stars
+title: Between the stars
+question: Is the space between the stars really empty?
+summary: The space between the stars holds gas and dust, thinner than any vacuum on the Earth. It dims, reddens and glows, and new stars come from it.
+
+animal:
+  model: pelican
+  name: Pelican
+  story: >-
+    The Pelican Nebula is a glowing cloud of gas and dust shaped by star formation. Light from
+    young energetic stars is slowly transforming its cold gas into hot gas, gradually reshaping
+    its outline.
+  source: nasa-science-website
+  where: "Page \"APOD: 2015 November 17 - The Pelican Nebula in Gas, Dust, and Stars\", Explanation."
+  link: https://science.nasa.gov/image-article/apod-2015-november-17-the-pelican-nebula-in-gas-dust-and-stars/
+
+concepts:
+  - id: interstellar-medium
+    title: Thinner than nothing
+    summary: The gas between the stars ranges from cold clouds to plasma of millions of degrees. Thin hot gas can balance dense cold gas.
+    level: core
+    needs: [physics/ideal-gas-law]
+    related: [physics/pressure]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older, krumholz-notes-star-formation]
+  - id: hydrogen-21-cm-line
+    title: The radio line of hydrogen
+    summary: When the electron in a hydrogen atom flips its spin, a radio wave 21 centimetres long goes out. It maps cold gas across the galaxy.
+    level: core
+    needs: [interstellar-medium, quantum-mechanics/spin]
+    aliases: [h-i-line]
+    sources: [quarles-modern-astrophysics, condon-essential-radio-astronomy, mcclure-griffiths-atomic-hydrogen-milky]
+  - id: dust-extinction
+    title: Dust in the way
+    summary: Dust between the stars dims their light, and blue light more than red. So a star behind dust looks fainter and redder than it is.
+    level: core
+    needs: [magnitudes, physics/light-scattering]
+    aliases: [interstellar-reddening]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: interstellar-magnetic-fields
+    title: Magnetic fields between the stars
+    summary: Dust grains line up with magnetic fields and polarise starlight. This shows the direction of fields a hundred thousand times weaker than the Earth's.
+    level: advanced
+    needs: [dust-extinction, physics/polarisation]
+    related: [physics/magnetic-field, space-science/frozen-in-field]
+    aliases: [faraday-rotation]
+    sources: [krumholz-notes-star-formation]
+  - id: ionised-nebulae
+    title: Glowing nebulae
+    summary: Hot young stars strip electrons off the hydrogen around them. When electron and proton meet again, the gas glows, often in red.
+    level: core
+    needs: [interstellar-medium, quantum-mechanics/emission-and-absorption]
+    aliases: [h-ii-regions, stromgren-sphere]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older, krumholz-notes-star-formation]
+  - id: molecular-clouds
+    title: Molecular clouds
+    summary: In cold, dark clouds, atoms join to molecules. The clouds are found through carbon monoxide, because cold molecular hydrogen hardly shines.
+    level: core
+    needs: [interstellar-medium, dust-extinction]
+    aliases: [giant-molecular-clouds]
+    sources: [krumholz-notes-star-formation, quarles-modern-astrophysics, chevance-molecular-cloud-lifecycle]
+  - id: interstellar-molecules
+    title: Chemistry in the cold
+    summary: Hundreds of kinds of molecules have been found in space, alcohol among them. Many form on the icy surface of dust grains.
+    level: core
+    needs: [molecular-clouds]
+    related: [chemistry/molecule]
+    aliases: [astrochemistry]
+    sources: [quarles-modern-astrophysics, krumholz-notes-star-formation]
+
+lessons:
+  - id: thinner-than-nothing
+    title: Thinner than nothing
+    short: Thinner than nothing
+    goal: Find out what fills the space between the stars, and how a whisper of hydrogen maps the galaxy.
+    teaches: [interstellar-medium, hydrogen-21-cm-line]
+  - id: a-curtain-of-dust
+    title: A curtain of dust
+    short: A curtain of dust
+    goal: Learn to see through dust, and find out what it says about magnetic fields.
+    teaches: [dust-extinction, interstellar-magnetic-fields]
+  - id: lamps-in-the-fog
+    title: Lamps in the fog
+    short: Lamps in the fog
+    goal: See why some nebulae glow red, and what lights them.
+    teaches: [ionised-nebulae]
+  - id: cold-kitchens
+    title: Cold kitchens
+    short: Cold kitchens
+    goal: Visit the coldest places in the galaxy, where molecules and stars are made.
+    teaches: [molecular-clouds, interstellar-molecules]
+
+checkpoint:
+  id: between-the-stars-checkpoint
+  title: What lies in between?
+  short: Checkpoint
+  goal: Work out what a beam of starlight has passed through on its way to us.

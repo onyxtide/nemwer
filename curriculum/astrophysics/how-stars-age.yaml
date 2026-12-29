@@ -1,0 +1,99 @@
+format: unit/1
+id: how-stars-age
+title: How stars age
+question: What will the Sun look like in five billion years?
+summary: A star changes when its fuel runs low, first slowly and then in leaps. How to read its age, and what it gives back at the end.
+
+animal:
+  model: butterfly
+  name: Butterfly
+  story: >-
+    The Butterfly Nebula spans more than two light years. Its glowing wings are the outer layers
+    of a dying star once about five times the Sun's mass, expelled over roughly 2,200 years.
+  source: nasa-science-website
+  where: Page "Butterfly Emerges from Stellar Demise in Planetary Nebula NGC 6302", opening paragraphs.
+  link: https://science.nasa.gov/asset/hubble/butterfly-emerges-from-stellar-demise-in-planetary-nebula-ngc-6302/
+
+concepts:
+  - id: main-sequence-lifetime
+    title: How long a star burns hydrogen
+    summary: Lifetime is fuel divided by power. The Sun gets about ten billion years, a star of ten solar masses only some 25 million.
+    level: core
+    needs: [mass-luminosity-relation, stellar-timescales]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: star-cluster-ages
+    title: The age of a star cluster
+    summary: The stars of a cluster were born at about the same time. The heaviest ones that still burn hydrogen in their cores tell its age.
+    level: core
+    needs: [main-sequence-lifetime, hr-diagram]
+    aliases: [main-sequence-turnoff, isochrones]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: red-giant-branch
+    title: How a star swells
+    summary: When a star's core runs out of hydrogen, it shrinks, and hydrogen burns in a shell around it. The outside swells and cools.
+    level: core
+    needs: [main-sequence-lifetime, red-giants]
+    aliases: [subgiant-branch, shell-burning]
+    sources: [quarles-modern-astrophysics, brown-stellar-physics-notes]
+  - id: helium-flash
+    title: The helium flash
+    summary: In a star like the Sun, the helium core can't expand as it heats up. So helium burning starts in a runaway, hidden deep inside.
+    level: core
+    needs: [red-giant-branch, triple-alpha, stellar-thermostat, quantum-mechanics/degeneracy-pressure]
+    aliases: [horizontal-branch]
+    sources: [quarles-modern-astrophysics, brown-stellar-physics-notes]
+  - id: asymptotic-giant-branch
+    title: A giant for the second time
+    summary: With a carbon-oxygen core, a Sun-like star swells again. It pulses, forms dust and sheds most of its outer layers.
+    level: core
+    needs: [helium-flash]
+    aliases: [agb-stars, thermal-pulses]
+    sources: [quarles-modern-astrophysics]
+  - id: planetary-nebulae
+    title: Planetary nebulae
+    summary: The bare hot core lights up the gas that a dying star has lost. The shell fades within some ten thousand years.
+    level: core
+    needs: [asymptotic-giant-branch, white-dwarfs]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: stellar-populations
+    title: Old stars, young stars
+    summary: Each generation of stars adds heavier elements to the gas. So most of the oldest stars hold very few of them, and young ones more.
+    level: core
+    needs: [stardust, star-cluster-ages]
+    aliases: [metallicity]
+    sources: [quarles-modern-astrophysics, matteucci-chemical-evolution-milky-way]
+  - id: s-process
+    title: The slow neutron process
+    summary: In ageing giants, nuclei catch neutrons one by one and decay in between. About half of all nuclei heavier than iron are made like this.
+    level: advanced
+    needs: [asymptotic-giant-branch, physics/beta-decay]
+    aliases: [slow-neutron-capture]
+    sources: [lugaro-s-process, arcones-origin-elements]
+
+lessons:
+  - id: how-old-is-a-cluster
+    title: How old is a cluster?
+    short: How old is a cluster?
+    goal: Read the age of a crowd of stars from the ones that are missing.
+    teaches: [main-sequence-lifetime, star-cluster-ages]
+  - id: swelling-up
+    title: Swelling up
+    short: Swelling up
+    goal: Find out why a star grows when its core shrinks.
+    teaches: [red-giant-branch, helium-flash]
+  - id: the-last-breaths-of-a-star
+    title: The last breaths of a star
+    short: The last breaths of a star
+    goal: Watch a giant lose its coat, and see what lights it up.
+    teaches: [asymptotic-giant-branch, planetary-nebulae]
+  - id: ash-for-new-stars
+    title: Ash for new stars
+    short: Ash for new stars
+    goal: Trace the tin and the lead on the Earth back to giants that died long ago.
+    teaches: [stellar-populations, s-process]
+
+checkpoint:
+  id: how-stars-age-checkpoint
+  title: The Sun's diary
+  short: Checkpoint
+  goal: Put the future of the Sun in order, and say what drives each change.

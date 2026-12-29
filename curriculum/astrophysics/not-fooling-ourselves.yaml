@@ -1,0 +1,105 @@
+format: unit/1
+id: not-fooling-ourselves
+title: Not fooling ourselves
+question: How do you know that a signal from space is real?
+summary: Data can deceive, and so can hopes. The tricks with which astronomers tell a discovery from noise, from chance and from their own wishes.
+
+animal:
+  model: goby
+  name: Small fish
+  story: >-
+    Arthur Eddington pictured an ichthyologist casting a net and declaring no sea creature is
+    shorter than two inches. When told small fish slip through, the expert dismissed anything
+    uncatchable. Our tools shape what we find.
+  source: eddington-philosophy-physical-science
+  where: Passage from The Philosophy of Physical Science (1939), p. 16 (source says "ichthyologist", not "goby").
+  link: https://mathshistory.st-andrews.ac.uk/Biographies/Eddington/quotations/
+
+concepts:
+  - id: signal-to-noise
+    title: Signal and noise
+    summary: Light arrives in single grains, so every measurement jitters. Four times the exposure makes the signal stand out twice as well.
+    level: core
+    needs: [long-exposure, mathematics/normal-distribution]
+    related: [mathematics/poisson-distribution]
+    aliases: [photon-noise]
+    sources: [barth-astronomy-educators, condon-essential-radio-astronomy]
+  - id: look-elsewhere-effect
+    title: If you search long enough
+    summary: If you look in a million places, a one-in-a-million chance will turn up. So a find must be judged by the whole search.
+    level: advanced
+    needs: [signal-to-noise]
+    related: [physics/statistical-significance, mathematics/multiple-comparisons]
+    aliases: [false-alarm-probability]
+    sources: [wikipedia-look-elsewhere-effect]
+  - id: selection-effects
+    title: What the net misses
+    summary: We see bright stars much farther away than faint ones. So a list of the brightest stars is full of rare giants.
+    level: core
+    needs: [flux-and-luminosity, planets-are-common]
+    related: [mathematics/sampling]
+    aliases: [malmquist-bias]
+    sources: [shah-hubble-constant, openstax-astronomy-older]
+  - id: photometric-redshifts
+    title: Redshift from colours
+    summary: The colours of a galaxy in a few filters give a rough redshift. This works for millions of galaxies, but is sometimes badly wrong.
+    level: advanced
+    needs: [cosmological-redshift, galaxy-colours]
+    related: [ai-and-machine-learning/classification]
+    sources: [group-cosmology-fundamental-physics-euclid]
+  - id: period-finding
+    title: Rhythms in the gaps
+    summary: Days and clouds leave gaps in the data, and gaps create false rhythms. Special methods can often find the true period all the same.
+    level: advanced
+    needs: [variable-stars, mathematics/fourier-transform]
+    related: [mathematics/least-squares]
+    aliases: [lomb-scargle-periodogram]
+    sources: [wikipedia-least-squares-spectral-analysis]
+  - id: correlated-noise
+    title: A restless star
+    summary: Spots and seething gas change a star's light and speed, and can look like a planet. Good models of this unrest tell them apart.
+    level: advanced
+    needs: [period-finding, stellar-wobble, mathematics/bayesian-inference]
+    aliases: [gaussian-processes, stellar-jitter]
+    sources: [aigrain-gaussian-process-regression-astronomical]
+  - id: blind-analysis
+    title: Results in a sealed envelope
+    summary: People tend to stop checking when a result looks right. So some teams hide their result from themselves until the method is fixed.
+    level: advanced
+    needs: [selection-effects]
+    sources: [shah-hubble-constant, wikipedia-blinded-experiment]
+  - id: cosmic-variance
+    title: Only one universe
+    summary: We have only one universe to look at. On the largest scales there is so little to average that better instruments don't help.
+    level: advanced
+    needs: [cmb-power-spectrum]
+    related: [mathematics/sampling]
+    sources: [knox-cosmology-workbook, efstathiou-challenges-cdm-cosmology]
+
+lessons:
+  - id: counting-photons
+    title: Counting photons
+    short: Counting photons
+    goal: Find a faint star in the noise, and learn when to distrust your luck.
+    teaches: [signal-to-noise, look-elsewhere-effect]
+  - id: what-the-net-misses
+    title: What the net misses
+    short: What the net misses
+    goal: See how the way you look decides what you find.
+    teaches: [selection-effects, photometric-redshifts]
+  - id: rhythms-in-the-gaps
+    title: Rhythms in the gaps
+    short: Rhythms in the gaps
+    goal: Find the true rhythm of a star in data full of holes and unrest.
+    teaches: [period-finding, correlated-noise]
+  - id: only-one-universe
+    title: Only one universe
+    short: Only one universe
+    goal: Protect a result from your own wishes, and find out where the limits of measuring lie.
+    teaches: [blind-analysis, cosmic-variance]
+
+checkpoint:
+  id: not-fooling-ourselves-checkpoint
+  title: Real or not?
+  short: Checkpoint
+  goal: Judge six claimed discoveries, and say what would convince you.

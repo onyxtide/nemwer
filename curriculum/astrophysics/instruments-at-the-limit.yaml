@@ -1,0 +1,83 @@
+format: unit/1
+id: instruments-at-the-limit
+title: Seeing at the limit
+question: How can a telescope see a planet beside a star a billion times brighter?
+summary: "The tricks behind the sharpest pictures and the finest measurements: waves added up by computer, stars hidden behind tiny discs, and mirrors that only work at a glancing angle."
+
+animal:
+  model: norway-lobster
+  name: Lobster
+  story: >-
+    Lobster eyes consist of parallel square pores arranged on a sphere that reflect light towards
+    its centre. ESA's Einstein Probe copies this wide-field X-ray design, observing almost the
+    entire night sky in three orbits.
+  source: esa-einstein-probe-factsheet
+  where: Opening paragraphs and section "Lobster-eye optics of Einstein Probe".
+  link: https://www.esa.int/articles/about-us/directorates/science/einstein-probe-factsheet
+
+concepts:
+  - id: aperture-synthesis
+    title: Pictures from many dishes
+    summary: Each pair of dishes measures one fine or coarse pattern in the sky. A computer adds up thousands of such patterns to make a picture.
+    level: advanced
+    needs: [telescope-arrays, mathematics/fourier-transform]
+    related: [physics/interferometer]
+    aliases: [radio-interferometry]
+    sources: [condon-essential-radio-astronomy, eisenhauer-advances-optical-infrared-interferometry, quarles-modern-astrophysics]
+  - id: x-ray-mirrors
+    title: Mirrors for X-rays
+    summary: X-rays go straight into a mirror, but glance off at a very flat angle. So X-ray telescopes are nested tubes of mirrors.
+    level: advanced
+    needs: [atmospheric-windows, light-gathering]
+    related: [physics/reflection]
+    aliases: [grazing-incidence]
+    sources: [openstax-astronomy-older]
+  - id: coronagraphs
+    title: Hiding a star
+    summary: A small mask inside the telescope blocks the light of a star. Then faint planets or dust beside it can show up.
+    level: advanced
+    needs: [direct-imaging, adaptive-optics]
+    related: [physics/diffraction]
+    aliases: [high-contrast-imaging]
+    sources: [wikipedia-coronagraph]
+  - id: precision-spectrographs
+    title: Measuring a walking pace
+    summary: The best spectrographs notice when a star's speed changes by less than one metre per second. People walk faster than that.
+    level: advanced
+    needs: [radial-velocity-curves]
+    sources: [mayor-distant-planets-big-promises]
+  - id: space-astrometry
+    title: Gaia's map
+    summary: From space, the Gaia satellite measured the places and parallaxes of about 1.5 billion stars. It is the best map of our galaxy.
+    level: advanced
+    needs: [parallax]
+    aliases: [gaia-satellite]
+    sources: [gaia-star-catalogue]
+
+lessons:
+  - id: one-picture-from-many-dishes
+    title: One picture from many dishes
+    short: One picture, many dishes
+    goal: Build a sharp picture from single waves, dish by dish.
+    teaches: [aperture-synthesis]
+  - id: mirrors-for-x-rays
+    title: Mirrors for X-rays
+    short: Mirrors for X-rays
+    goal: Catch light that goes straight through ordinary mirrors.
+    teaches: [x-ray-mirrors]
+  - id: hiding-a-star
+    title: Hiding a star
+    short: Hiding a star
+    goal: Switch off a star, and see what was hiding in its glare.
+    teaches: [coronagraphs]
+  - id: measuring-almost-nothing
+    title: Measuring almost nothing
+    short: Measuring almost nothing
+    goal: Find out how to measure the speed of a walker and the width of a coin, both from light years away.
+    teaches: [precision-spectrographs, space-astrometry]
+
+checkpoint:
+  id: instruments-at-the-limit-checkpoint
+  title: Design an instrument
+  short: Checkpoint
+  goal: Choose the right trick for four targets that no ordinary telescope can manage.

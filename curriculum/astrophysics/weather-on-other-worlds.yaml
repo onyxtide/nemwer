@@ -1,0 +1,90 @@
+format: unit/1
+id: weather-on-other-worlds
+title: Weather on other worlds
+question: What is the weather like on a planet that we can't even see?
+summary: A planet's size, its mass and the light that passes through its air tell us what it is made of, how hot it is, and whether it still keeps its air.
+
+animal:
+  model: red-fox
+  name: Fox
+  story: >-
+    In the constellation Vulpecula, the Little Fox, 63 light years away, the Jupiter-sized planet
+    HD 189733b orbits its star in just over two days. Hubble studied starlight filtered through
+    its upper atmosphere during transits.
+  source: esa-hubble-images
+  where: Press release heic0807, paragraphs on HD 189733b, Vulpecula, 63 light years and transit.
+  link: https://esahubble.org/news/heic0807/
+
+concepts:
+  - id: transit-depth
+    title: The depth of a dip
+    summary: The missing share of light is the planet's area divided by the star's. The Earth would dim the Sun by less than a ten-thousandth.
+    level: core
+    needs: [planet-transits, stellar-radii]
+    related: [mathematics/ratios]
+    sources: [openstax-astronomy-older, morris-how-discover-planet-orbiting]
+  - id: minimum-mass
+    title: Heavier than it looks?
+    summary: A star's wobble gives only the least mass of its planet, because we don't know how the orbit is tilted. A transit settles it.
+    level: core
+    needs: [stellar-wobble, radial-velocity-curves, masses-from-orbits]
+    sources: [openstax-astronomy-older, mayor-distant-planets-big-promises]
+  - id: planet-density
+    title: Gas, water or rock?
+    summary: Mass divided by volume gives a planet's density. It tells gas from rock, but quite different recipes can give the same number.
+    level: core
+    needs: [transit-depth, minimum-mass]
+    related: [physics/density]
+    aliases: [mass-radius-relation]
+    sources: [openstax-astronomy-older, zuckerman-are-there-other-earths]
+  - id: transmission-spectroscopy
+    title: Light through foreign air
+    summary: During a transit, some starlight passes through the planet's air. Each gas takes out its own colours, and the planet looks larger in them.
+    level: advanced
+    needs: [transit-depth, kinds-of-spectra]
+    sources: [turbet-review-possible-planetary-atmospheres]
+  - id: phase-curves
+    title: Day side, night side
+    summary: As a planet circles its star, we see its day side and its night side in turn. The changing glow maps heat and winds.
+    level: advanced
+    needs: [planet-transits, quantum-mechanics/blackbody-radiation]
+    aliases: [secondary-eclipse]
+    sources: [wikipedia-phase-curve-astronomy]
+  - id: atmospheric-escape
+    title: Air that gets lost
+    summary: Strong light from the star heats a close planet's upper air until it streams away. Some planets may lose their whole gas coat.
+    level: advanced
+    needs: [planet-density]
+    related: [space-science/escape-velocity]
+    aliases: [photoevaporation]
+    sources: [wikipedia-atmospheric-escape]
+  - id: exoplanet-demographics
+    title: The gap among the planets
+    summary: Close to their stars, planets of about 1.5 to 2 Earth radii are rare. Perhaps some planets kept their gas and others lost it.
+    level: advanced
+    needs: [planets-are-common, atmospheric-escape]
+    aliases: [radius-valley]
+    sources: [wikipedia-radius-valley]
+
+lessons:
+  - id: size-mass-recipe
+    title: Size, mass, recipe
+    short: Size, mass, recipe
+    goal: Weigh and measure a planet that nobody can see, and guess what it is made of.
+    teaches: [transit-depth, minimum-mass, planet-density]
+  - id: light-through-foreign-air
+    title: Light through foreign air
+    short: Light through foreign air
+    goal: Read the gases, the heat and the winds of another world.
+    teaches: [transmission-spectroscopy, phase-curves]
+  - id: the-gap-among-the-planets
+    title: The gap among the planets
+    short: The gap among the planets
+    goal: Find the missing planets, and the reason why they are missing.
+    teaches: [atmospheric-escape, exoplanet-demographics]
+
+checkpoint:
+  id: weather-on-other-worlds-checkpoint
+  title: A forecast for another world
+  short: Checkpoint
+  goal: Say what a planet is made of and what its weather is like, from four measurements.

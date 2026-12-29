@@ -1,0 +1,83 @@
+format: unit/1
+id: turning-sky
+title: The turning sky
+question: Why do some stars never set?
+summary: "What you can see without any instrument: how the sky turns, why it changes with the seasons, and how to find your way in it."
+
+animal:
+  model: bogong-moth
+  name: Bogong moth
+  story: >-
+    Every year, Bogong moths fly more than 1,000 kilometres through the dark to cool caves in
+    Australia's Snowy Mountains that they have never visited. A 2025 Lund University study showed
+    they navigate using the stars of the Milky Way.
+  source: lund-bogong-moth-compass
+  where: Opening paragraphs, on the 2025 star-compass study and migration.
+  link: https://www.lunduniversity.lu.se/article/migrating-moth-uses-earths-magnetic-field-compass
+
+concepts:
+  - id: daily-turn
+    title: The daily turn of the sky
+    summary: The Earth turns once a day, so the stars seem to circle around two fixed points, the celestial poles.
+    level: foundations
+    needs: []
+    related: [physics/frame-of-reference]
+    sources: [openstax-astronomy-older]
+  - id: circumpolar-stars
+    title: Stars that never set
+    summary: Stars close enough to the celestial pole circle around it without touching the horizon. How many do so depends on your latitude.
+    level: foundations
+    needs: [daily-turn]
+    sources: [openstax-astronomy-older, tatum-celestial-mechanics]
+  - id: seasonal-stars
+    title: The stars of each season
+    summary: As the Earth travels around the Sun, its night side faces a different part of the sky each month.
+    level: foundations
+    needs: [daily-turn]
+    related: [space-science/seasons]
+    sources: [openstax-astronomy-older]
+  - id: constellations
+    title: Constellations
+    summary: A constellation is an area of the sky with a name. Its stars look close together, but can lie at very different distances from us.
+    level: foundations
+    needs: []
+    sources: [openstax-astronomy-older]
+  - id: sky-coordinates
+    title: Addresses on the sky
+    summary: Right ascension and declination give each star an address, as longitude and latitude do for places on the Earth.
+    level: foundations
+    needs: [daily-turn]
+    related: [mathematics/coordinates]
+    aliases: [right-ascension, declination, celestial-sphere]
+    sources: [openstax-astronomy-older, tatum-celestial-mechanics]
+  - id: axial-precession
+    title: The slow wobble of the Earth
+    summary: The Earth's axis swings around once in about 26,000 years, so the pole star changes over the millennia.
+    level: foundations
+    needs: [circumpolar-stars]
+    related: [physics/precession]
+    aliases: [precession-of-the-equinoxes]
+    sources: [openstax-astronomy-older, tatum-celestial-mechanics]
+
+lessons:
+  - id: the-sky-that-turns
+    title: The sky that turns
+    short: The sky that turns
+    goal: Find out why stars rise, set or never set, and what that says about where you stand.
+    teaches: [daily-turn, circumpolar-stars]
+  - id: a-sky-for-every-season
+    title: A sky for every season
+    short: A sky for every season
+    goal: Read the month from the stars, and see why a constellation is only a pattern from here.
+    teaches: [seasonal-stars, constellations]
+  - id: an-address-for-every-star
+    title: An address for every star
+    short: An address for each star
+    goal: Find any star with two numbers, and learn why these numbers slowly change.
+    teaches: [sky-coordinates, axial-precession]
+
+checkpoint:
+  id: turning-sky-checkpoint
+  title: Where on Earth are you?
+  short: Checkpoint
+  goal: Read the sky over an unknown place, and work out where and when you are.

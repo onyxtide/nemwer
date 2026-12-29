@@ -1,77 +1,37 @@
 # Astrophysics: where the work stands
 
-State of 23 December 2026. Work stopped in the middle of the curriculum map. No lesson exists yet.
+State of 29 December 2026. The full curriculum map is built in `curriculum/astrophysics/` (`complete: true`): 44 units, 306 concepts, 156 lessons and 44 checkpoints, from the turning sky to cosmic inflation. No lesson exists yet, and independent map review has not yet been run.
 
-## In short
+## What was built
 
-- The whole map is drafted as text: 44 units, 306 concepts, 156 lessons and 44 checkpoints, from the turning sky to cosmic inflation.
-- It is **not** in the format of the repository yet, so `curriculum/astrophysics/` doesn't exist and `nemwer check` has never seen it.
-- Nobody but its author has read it, and most of its facts have not been checked against a source.
+- `curriculum/astrophysics/map.yaml` (`complete: true`) and 44 unit YAML files (`format: unit/1`).
+- **40** new paper/review/preprint records added via `sources/build.py record <doi>` strictly from `sources/papers/*.csv` (35 non-Springer + 5 Springer Nature with live HTTP-200 PMC mirror URLs: `bond`, `chevance`, `euclid`, `pons`, `turbet`).
+- **74** new non-journal source records added in `sources/records/` (verified live HTTP 200 on 29 December 2026): open/public-domain books (`strabo-geography-volume-3`, `chambers-vestiges-natural-history-creation`), NASA/ESA/ALMA/university/museum pages, and CC-BY-SA-4.0 Wikipedia articles.
+- Removed `sources/records/bono-cepheids-distance-indicators-stellar.yaml` (not on `origin/main`; Springer Nature DOI `10.1007/s00159-024-00153-0` with no PMC mirror).
+- Dropped from concept `sources:` the 18 draft papers not present in `sources/papers/*.csv`, the 6 missing shorthand records (`BE`, `BI`, `CD`, `CP`, `KA`, `MB`), and the 25 Springer Nature papers without a PMC mirror; replaced gaps with verified live non-journal sources (0 concepts left without a source, 0 CC BY-SA + NC mixes).
 
-## What is here
+## Checks and updates completed
 
-| File | What it holds |
-| --- | --- |
-| [`astrophysics/units-01-10.txt`](astrophysics/units-01-10.txt) | foundations |
-| [`astrophysics/units-11-20.txt`](astrophysics/units-11-20.txt) | core |
-| [`astrophysics/units-21-35.txt`](astrophysics/units-21-35.txt) | advanced |
-| [`astrophysics/units-36-44.txt`](astrophysics/units-36-44.txt) | expert. The roughest part: written down last, from notes |
-| [`astrophysics/sources.md`](astrophysics/sources.md) | what the short source names in the drafts stand for |
-| [`astrophysics/animals.md`](astrophysics/animals.md) | the source behind each animal, and what it says |
-| [`astrophysics/parse.py`](astrophysics/parse.py) | reads the drafts into Python and counts words. Run it inside that folder |
-| [`astrophysics/crossref.py`](astrophysics/crossref.py) | looks up many DOIs at once, with a neutral client name |
-| [`sources/records/bono-cepheids-distance-indicators-stellar.yaml`](../sources/records/bono-cepheids-distance-indicators-stellar.yaml) | the one new source record |
+- **Word limits:** All 4 stories over 40 words (`light-leaving-a-star`, `exploding-stars`, `crowds-of-stars`, `not-fooling-ourselves`) and all 4 concept summaries at 26 words (`asymptotic-giant-branch`, `excitation-and-ionisation`, `specific-intensity`, `gamma-ray-burst-afterglows`) were trimmed cleanly (all stories ≤ 39 words, all summaries ≤ 25 words).
+- **Animal stories:** Every unit's animal is unique across all 711 merged unit animals on `main` and all 32 planned `bioinformatics` animals. Every story and `where:` note was verified against a live HTTP-200 non-journal source (`olm` unsupported ending removed; `fire-beetle` avoids the 1924/1925 Coalinga date conflict; `red-fox` omits methane; `whooper-swan`, `little-egret`, `goby`, `brown-trout` note source wording accurately).
+- **Late-2026 factual updates:**
+  - `black-hole-mergers`: updated to **490** signals through **GWTC-6.0** (LIGO Lab Caltech release, 16 December 2026).
+  - `early-galaxies`: updated to **MoM-z14** (~280 Myr after the Big Bang; NASA Science release, 28 January 2026).
+  - `time-domain-surveys`: updated for the start of Rubin Observatory's 10-year LSST in June 2026 (Rubin release, 30 June 2026).
+  - `fast-blue-optical-transients`: notes **AT2024wpp** ("the Whippet") black-hole accretion interpretation while keeping FBOT origins hedged (UC Berkeley release, 16 December 2025).
+  - `evolving-dark-energy`, `s8-tension`, `hubble-tension`, `pulsar-timing-arrays`: hedged to match 2025–2026 status (DESI DR2, KiDS-Legacy vs DES Y6, TDCOSMO-2026, IPTA DR3 ongoing).
+  - `neutron-stars`: roughly 20 to 25 km wide.
+- **Cross-subject links:** Fixed `mathematics/classification` → `ai-and-machine-learning/classification` (foundations). All 4 `chemistry/`, 100 `physics/`, 14 `quantum-mechanics/`, and 34 `mathematics/` refs match merged maps with zero level mismatches. The 13 `space-science/` refs remain `map/waiting` warnings until `space-science` merges. All 9 IDs promised to `space-science` are preserved (`star-colours`, `starlight-spectra`, `fusion-in-the-sun`, `stellar-temperature`, `hydrostatic-equilibrium`, `proton-proton-chain`, `cno-cycle`, `planet-migration` [advanced], `cosmic-ray-acceleration`).
+- **Incoming `physics` refs:** Added `black-hole` alias on `event-horizon` and `gravitational-wave` alias on `gravitational-wave-strain` (`missing-mass` already has `dark-matter`).
 
-The drafts use one line for each thing:
+## Notes / pre-existing caveats
 
-```
-== unit-id | Title
-? question          = summary
-@ animal model | name | source record | link
-~ where the source says it        > story
-* concept-id | title | level (f, c, a, e) | needs | related | aliases | sources
-  summary
-- lesson-id | title | short title (empty: same as the title) | teaches
-  goal
-! checkpoint title | goal
-```
+- Ten pre-existing Springer Nature records on `main` are still referenced by `curriculum/astrophysics/` without PMC links (`abbott-gravitational-wave-prospects`, `amaro-seoane-astrophysics-lisa`, `arcones-origin-elements`, `garcia-asteroseismology-solar-type-stars`, `matteucci-chemical-evolution-milky-way`, `metzger-kilonovae`, `muller-core-collapse-supernovae`, `noebauer-monte-carlo-radiative-transfer`, `petroff-fast-radio-bursts`, `shah-hubble-constant`); left untouched per `AGENTS.md` (don't modify others' records).
+- `openstax-astronomy-older`, `nasa-science-website`, and `nasa-black-hole-spin-iron-line` carry `ai_terms: "unclear"` and should follow `sources/README.md` NASA/OpenStax rules when writing lessons. The current OpenStax *Astronomy 2e* (`ask-first`) and CK-12 are not used anywhere.
+- Draft files in `handoff/astrophysics/` remain in place until the map PR is merged.
 
-## Done
+## Next steps
 
-- The course is planned against the tables of contents of the open textbooks in the catalogue, mainly `quarles-modern-astrophysics`, `quarles-cosmology` and `knox-cosmology-workbook`.
-- Every animal has a source that was opened, and the facts found there are in `animals.md`.
-- A quick script found no concept or lesson id used twice, every concept taught by exactly one lesson, and no need inside the subject that is harder than its concept or comes too late.
-
-## Unfinished or unchecked
-
-- **Facts.** The summaries of concepts were largely written from general knowledge. The sources beside them were chosen by title and table of contents, and most of the papers were not opened. By the rules of this repository each claim has to be found in a source. Start with the numbers.
-- **Stories.** They were written after the sources were read, and nobody has compared the wording again. The one of the olm ends with a claim that its source doesn't make. Some last sentences compare the animal with a star or the universe; that comparison is ours. The `where` texts need a second look too.
-- **Records.** About 80 papers and nearly all animal sources still need a record. `sources/build.py record <doi>` makes one for papers of the list. It names this project in its request to Crossref; `crossref.py` doesn't.
-- **No source yet:** `fast-blue-optical-transients`, `time-domain-surveys`, `early-galaxies`. Weak ones: `sunyaev-zeldovich-effect`, `ram-pressure-stripping`, `long-gamma-ray-bursts`, `lithium-problem`, `matter-antimatter-asymmetry`, `blind-analysis`, `look-elsewhere-effect`.
-- **Length.** Four stories are over 40 words (light-leaving-a-star, exploding-stars, crowds-of-stars, not-fooling-ourselves), and four summaries are at 26 words where 25 is better. `parse.py` lists them.
-- **Links to other subjects** follow the plans of those subjects. Only quantum mechanics had a merged map when this was written, so check every `physics/…`, `mathematics/…`, `space-science/…` and `chemistry/…` id again.
-- Recent results that may change: `pulsar-timing-arrays`, `evolving-dark-energy`, `s8-tension`, `hubble-tension`, `black-hole-mergers`, `early-galaxies`.
-
-## Agreed with other subjects
-
-- **Space science** teaches the Solar System, orbits, tides, helioseismology, the solar cycle, space weather, habitable zones and life beyond Earth. It tells how our own planets formed and moved. Astrophysics teaches how planets form in general.
-- These ids were promised to space science and should stay: `star-colours`, `starlight-spectra`, `fusion-in-the-sun`, `stellar-temperature`, `hydrostatic-equilibrium`, `proton-proton-chain`, `cno-cycle`, `planet-migration`, `cosmic-ray-acceleration`. In the draft `planet-migration` is advanced, not expert as first announced.
-- **Physics** teaches relativity, nuclei and particles, and leaves telescopes and black holes to astrophysics.
-- **Quantum mechanics** teaches black bodies, spectral lines, tunnelling and degeneracy pressure.
-- **Mathematics** teaches statistics, including Bayesian inference. Its ids were confirmed as final by its author.
-- **Neuroscience** leaves the jumping spider to astrophysics, and **bioinformatics** has `portia-spider`, hence the id `zebra-jumping-spider`.
-
-## Next steps, in order
-
-1. Make the missing source records, first for the papers that a concept really needs.
-2. Check each summary against its source while you turn the drafts into `curriculum/astrophysics/map.yaml` and one file for each unit. `parse.py` already reads them, so a short script can write the files. Its `checkpoint` ids are `<unit>-checkpoint`.
-3. Run `uv run nemwer check astrophysics` and `python3 sources/build.py check`, and repair.
-4. Give the map to independent readers, as the [subject guide](../docs/subject-guide.md#independent-readers) says. A filled sheet may cover only some units, so several readers can share the map.
-5. Open the map as a pull request of its own, and delete this folder's drafts once it is merged.
-6. Write the lessons unit by unit, beginning with `turning-sky`.
-
-## Worth knowing
-
-- The current OpenStax *Astronomy 2e* must not be used while its permission is open. The older text and `creighton-survey-astronomy` (the same text, adapted) have unclear terms for AI use: fine as a pointer in the map, a last resort in lessons.
-- `quarles-cosmology` has only headings for most of its last chapters. Use `knox-cosmology-workbook` and the reviews for cosmology.
-- Several publishers' sites refuse automated reading. PubMed, arXiv, Springer, PLOS and Crossref worked. If a site refuses, take another source.
+1. Run independent map review (`docs/subject-guide.md#independent-readers`) and apply any revisions.
+2. Merge PR for `curriculum/astrophysics/` and rebuild generated source pages (`python3 sources/build.py`).
+3. Verify each concept summary line-by-line against primary textbook/paper sections as lessons are written, starting with `turning-sky`.

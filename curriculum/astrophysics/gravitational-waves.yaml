@@ -1,0 +1,103 @@
+format: unit/1
+id: gravitational-waves
+title: Listening to spacetime
+question: How do you measure a shift smaller than an atomic nucleus?
+summary: Since 2015 we can hear black holes and neutron stars merge. How the detectors work, and what a short rising tone tells about events more than a billion light years away.
+
+animal:
+  model: raven
+  name: Raven
+  story: >-
+    LIGO detectors are so sensitive they catch local disturbances too. At LIGO Hanford in 2017,
+    puzzling data blips turned out to be thirsty ravens pecking ice off pipes leading into the
+    facility.
+  source: livescience-ligo-ravens
+  where: Opening paragraphs on the April 2018 APS report of thirsty ravens at LIGO Hanford.
+  link: https://www.livescience.com/62356-ravens-mess-with-ligo-data.html
+
+concepts:
+  - id: gravitational-wave-strain
+    title: A stretch in space
+    summary: A gravitational wave stretches space one way and squeezes it the other. Four kilometres change by less than a hundredth of a proton's width.
+    level: advanced
+    needs: [physics/curved-spacetime, physics/wave]
+    related: [physics/linearised-gravity]
+    aliases: [gravitational-wave]
+    sources: [barish-gravitational-wavesa-new-window, speziale-introduction-gravitational-wave-theory, amaro-seoane-astrophysics-lisa]
+  - id: gravitational-wave-detectors
+    title: Rulers made of light
+    summary: Laser light runs to and fro in two long arms. When one arm gets longer than the other, the light at the exit changes.
+    level: advanced
+    needs: [gravitational-wave-strain, physics/wave-interference]
+    related: [physics/interferometer]
+    aliases: [ligo]
+    sources: [thorne-gravitational-wave-detectorspast-present, bond-interferometer-techniques-gravitational-wave, abbott-gravitational-wave-prospects]
+  - id: chirp-mass
+    title: The rising tone
+    summary: As two black holes spiral together, the tone of their waves rises. How quickly it rises gives a mix of both masses, the chirp mass.
+    level: advanced
+    needs: [gravitational-wave-strain, binary-stars, mathematics/derivative]
+    aliases: [inspiral]
+    sources: [barish-gravitational-wavesa-new-window, speziale-introduction-gravitational-wave-theory]
+  - id: matched-filtering
+    title: Finding a tune in the noise
+    summary: Most signals are weaker than the noise. Computers compare the data with many thousands of calculated tunes until one fits.
+    level: advanced
+    needs: [gravitational-wave-detectors, chirp-mass]
+    related: [mathematics/fourier-transform]
+    sources: [abbott-gravitational-wave-prospects, collaboration-gwtc-6-0-introduction]
+  - id: black-hole-mergers
+    title: When black holes merge
+    summary: Since 2015, gravitational-wave catalogues have grown to 490 signals through GWTC-6.0, including black holes heavier than single-star collapse typically predicts.
+    level: advanced
+    needs: [chirp-mass, event-horizon]
+    aliases: [binary-black-holes]
+    sources: [collaboration-gwtc-6-0-introduction, ligo-gwtc6-news]
+  - id: source-localisation
+    title: Where did it come from?
+    summary: One detector hardly knows where a wave came from. Several of them compare arrival times and narrow it down to a patch of sky.
+    level: advanced
+    needs: [gravitational-wave-detectors]
+    sources: [abbott-gravitational-wave-prospects]
+  - id: standard-sirens
+    title: A distance without a ladder
+    summary: The tune of a merger tells how strong the wave was at the start. Compared with what arrives, this gives the distance without any ladder.
+    level: advanced
+    needs: [chirp-mass, standard-candles, hubble-lemaitre-law]
+    sources: [shah-hubble-constant, abbott-gravitational-wave-prospects]
+  - id: pulsar-timing-arrays
+    title: A net of pulsars
+    summary: Very slow waves shift pulsar ticks slightly early or late. Since 2023, several arrays have reported evidence (around 2–4.5 sigma), working towards combined confirmation.
+    level: expert
+    needs: [millisecond-pulsars, gravitational-wave-strain]
+    related: [mathematics/correlation]
+    aliases: [nanohertz-gravitational-waves]
+    sources: [taylor-catching-gravitational-waves-galaxy]
+
+lessons:
+  - id: a-ruler-made-of-light
+    title: A ruler made of light
+    short: A ruler made of light
+    goal: Feel how small the stretch is, and see how light can still measure it.
+    teaches: [gravitational-wave-strain, gravitational-wave-detectors]
+  - id: the-rising-tone
+    title: The rising tone
+    short: The rising tone
+    goal: Hear two black holes merge, and find their tune in the noise.
+    teaches: [chirp-mass, matched-filtering]
+  - id: what-the-mergers-tell
+    title: What the mergers tell
+    short: What the mergers tell
+    goal: Find out how heavy, how far away and where the source of a wave was.
+    teaches: [black-hole-mergers, source-localisation, standard-sirens]
+  - id: a-net-of-pulsars
+    title: A net of pulsars
+    short: A net of pulsars
+    goal: Use dead stars as clocks, and catch waves that take years to pass.
+    teaches: [pulsar-timing-arrays]
+
+checkpoint:
+  id: gravitational-waves-checkpoint
+  title: What made this wave?
+  short: Checkpoint
+  goal: Read masses, distance and place from a signal that lasts less than a second.

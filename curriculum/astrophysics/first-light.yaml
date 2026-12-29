@@ -1,0 +1,97 @@
+format: unit/1
+id: first-light
+title: The first light
+question: What can a nearly uniform glow tell us about everything?
+summary: In its first minutes the universe made the lightest elements, and after 380,000 years it became clear. Both have left traces that we can measure today.
+
+animal:
+  model: wood-frog
+  name: Wood frog
+  story: >-
+    North American wood frogs freeze solid in winter, with urea and glucose protecting their
+    cells. In natural hibernation they remain frozen for about 193 consecutive days on average,
+    then thaw and survive in spring.
+  source: wikipedia-wood-frog
+  where: Section "Cold tolerance", on 193 ± 11 consecutive days frozen and cryoprotectants.
+  link: https://en.wikipedia.org/wiki/Wood_frog
+
+concepts:
+  - id: thermal-history
+    title: A soup that cools
+    summary: Run backwards, the universe gets hotter and hotter, until atoms, nuclei and even protons fall apart. Each drop in temperature opened a new chapter.
+    level: advanced
+    needs: [scale-factor, big-bang, cosmic-eras]
+    sources: [knox-cosmology-workbook]
+  - id: freeze-out
+    title: When particles lose touch
+    summary: Particles that meet often stay in balance. When space grows faster than they can meet, their number freezes at its last value.
+    level: advanced
+    needs: [thermal-history]
+    aliases: [decoupling]
+    sources: [knox-cosmology-workbook]
+  - id: cosmic-neutrino-background
+    title: Neutrinos from the first second
+    summary: About one second after the Big Bang, neutrinos stopped meeting anything. They still fill all space, but nobody has caught one yet.
+    level: advanced
+    needs: [freeze-out, physics/neutrino]
+    sources: [knox-cosmology-workbook]
+  - id: big-bang-nucleosynthesis
+    title: The first elements
+    summary: In the first minutes, about a quarter of ordinary matter became helium. The traces of deuterium tell how much ordinary matter there is.
+    level: advanced
+    needs: [freeze-out, physics/nuclear-binding-energy]
+    sources: [knox-cosmology-workbook, arcones-origin-elements]
+  - id: recombination
+    title: When the fog lifted
+    summary: When the universe had cooled to about 3,000 kelvin, electrons and nuclei joined to atoms. From then on, light could travel freely.
+    level: advanced
+    needs: [thermal-history, cosmic-microwave-background, excitation-and-ionisation]
+    aliases: [last-scattering]
+    sources: [knox-cosmology-workbook]
+  - id: acoustic-peaks
+    title: Sound in the early universe
+    summary: Before there were atoms, gravity pulled gas together and light pushed it apart. The result was sound waves, which left their mark.
+    level: advanced
+    needs: [recombination, physics/standing-wave]
+    aliases: [baryon-acoustic-waves]
+    sources: [knox-cosmology-workbook, efstathiou-challenges-cdm-cosmology]
+  - id: cmb-power-spectrum
+    title: The sound of the beginning
+    summary: In the oldest light, spots of about one degree stand out. Their size and strength tell the shape of space and what it contains.
+    level: advanced
+    needs: [acoustic-peaks, curvature-of-space, mathematics/fourier-transform]
+    sources: [knox-cosmology-workbook, efstathiou-challenges-cdm-cosmology]
+  - id: cmb-polarisation
+    title: Light with a direction
+    summary: When the oldest light last met electrons, it became slightly polarised. The pattern confirms the sound waves and dates the first stars.
+    level: advanced
+    needs: [recombination, physics/polarisation]
+    sources: [knox-cosmology-workbook]
+
+lessons:
+  - id: a-soup-that-cools
+    title: A soup that cools
+    short: A soup that cools
+    goal: Cool the universe step by step, and see what freezes out of the soup.
+    teaches: [thermal-history, freeze-out, cosmic-neutrino-background]
+  - id: the-first-elements
+    title: The first elements
+    short: The first elements
+    goal: Cook helium in three minutes, and find out why there was no time for more.
+    teaches: [big-bang-nucleosynthesis]
+  - id: when-the-fog-lifted
+    title: When the fog lifted
+    short: When the fog lifted
+    goal: Watch the universe become clear, and see what the last touch did to the light.
+    teaches: [recombination, cmb-polarisation]
+  - id: the-sound-of-the-beginning
+    title: The sound of the beginning
+    short: The sound of the beginning
+    goal: Hear the young universe ring, and read its recipe from the notes.
+    teaches: [acoustic-peaks, cmb-power-spectrum]
+
+checkpoint:
+  id: first-light-checkpoint
+  title: Date the early universe
+  short: Checkpoint
+  goal: Put the first 380,000 years in order, with the trace that each step has left.

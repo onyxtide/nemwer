@@ -1,0 +1,81 @@
+format: unit/1
+id: cosmic-messengers
+title: Cosmic messengers
+question: What can give one tiny particle the punch of a thrown ball?
+summary: Particles, gamma rays and neutrinos rain on us from space, some with huge energies. How nature speeds them up, and how we trace them back.
+
+animal:
+  model: horsefly
+  name: Horsefly
+  story: >-
+    On 15 October 1991, Utah's Fly's Eye cosmic-ray camera—named after an insect's compound
+    eye—caught the Oh-My-God particle: a cosmic ray carrying the energy of a baseball thrown at
+    about 100 kilometres per hour.
+  source: wikipedia-oh-my-god-particle
+  where: Lead and section "Comparisons", on Fly's Eye, 15 October 1991, and baseball energy.
+  link: https://en.wikipedia.org/wiki/Oh-My-God_particle
+
+concepts:
+  - id: cosmic-ray-spectrum
+    title: The knee and the ankle
+    summary: Cosmic rays get rarer and rarer towards high energies. Two bends in the curve, the knee and the ankle, hint at different sources.
+    level: expert
+    needs: [mathematics/logarithmic-scales]
+    sources: [wikipedia-cosmic-ray]
+  - id: cosmic-ray-acceleration
+    title: Ping-pong with a shock
+    summary: Magnetic fields bounce particles to and fro across a shock, like a ball between two walls that approach each other. Each crossing adds energy.
+    level: expert
+    needs: [cosmic-ray-spectrum, supernova-remnants, physics/shock-wave]
+    aliases: [fermi-acceleration]
+    sources: [wikipedia-fermi-acceleration]
+  - id: inverse-compton-scattering
+    title: Light with a push
+    summary: A fast electron can hit a photon and pass on some of its energy. That turns radio waves or light into X-rays and gamma rays.
+    level: expert
+    needs: [physics/synchrotron-radiation, relativistic-jets]
+    sources: [cao-ultra-high-energy-gamma]
+  - id: gamma-ray-astronomy
+    title: Gamma rays from the extremes
+    summary: Gamma rays show where particles are sped up. The most energetic ones make flashes in our air that telescopes on the ground can see.
+    level: expert
+    needs: [inverse-compton-scattering, cosmic-ray-acceleration]
+    aliases: [cherenkov-telescopes]
+    sources: [cao-ultra-high-energy-gamma]
+  - id: ultra-high-energy-cosmic-rays
+    title: The particles with the greatest punch
+    summary: A few single nuclei carry the energy of a hard-thrown ball. The oldest light slows them down, so their unknown sources can't be very far.
+    level: expert
+    needs: [cosmic-ray-acceleration, cosmic-microwave-background]
+    aliases: [gzk-cutoff]
+    sources: [wikipedia-ultra-high-energy-cosmic-ray, wikipedia-oh-my-god-particle]
+  - id: neutrino-astronomy
+    title: Messengers that keep their way
+    summary: Neutrinos fly straight through gas, dust and magnetic fields. IceCube at the South Pole has found signs of some from active galaxies.
+    level: expert
+    needs: [physics/neutrino, quasars, gamma-ray-astronomy]
+    aliases: [icecube]
+    sources: [kurahashi-high-energy-extragalactic-neutrino]
+
+lessons:
+  - id: the-knee-and-the-ankle
+    title: The knee and the ankle
+    short: The knee and the ankle
+    goal: Read a curve with two bends, and play ping-pong with a shock.
+    teaches: [cosmic-ray-spectrum, cosmic-ray-acceleration]
+  - id: light-from-fast-electrons
+    title: Light from fast electrons
+    short: Light from fast electrons
+    goal: See how electrons turn faint light into gamma rays.
+    teaches: [inverse-compton-scattering, gamma-ray-astronomy]
+  - id: messengers-that-keep-their-way
+    title: Messengers that keep their way
+    short: Messengers without detours
+    goal: Compare a messenger that loses its way with one that never does.
+    teaches: [ultra-high-energy-cosmic-rays, neutrino-astronomy]
+
+checkpoint:
+  id: cosmic-messengers-checkpoint
+  title: Trace it back
+  short: Checkpoint
+  goal: Find the likely source of three messengers from their energy and direction.
