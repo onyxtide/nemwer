@@ -5,7 +5,7 @@ Soil and water, crops and plant breeding, seeds, farm animals, pests, food, fore
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 20 | 5 | 0 | 0 | 375 |
+| 20 | 5 | 0 | 0 | 372 |
 
 **Taught in other subjects:** how plants work ([Botany](botany.md)); animals in the wild ([Zoology](zoology.md)); human diet and health ([Medicine](medicine.md)); genetics itself ([Genetics](genetics.md)); how ecosystems work ([Ecology](ecology.md)).
 
@@ -122,11 +122,10 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 | [Meta-analysis shows positive effects of plant diversity on microbial biomass and respiration](https://doi.org/10.1038/s41467-019-09258-y)<br>Chen Chen and others, 2019, *Nature Communications*<br>[`chen-plant-diversity-microbial-biomass`](../records/chen-plant-diversity-microbial-biomass.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC6430801) | More kinds of plants, more life in the soil: a comparison of many studies. |
 | [Perspectives on improving photosynthesis to increase crop yield](https://doi.org/10.1093/plcell/koae132)<br>Roberta Croce and others, 2024, *The Plant Cell*<br>[`croce-improving-photosynthesis`](../records/croce-improving-photosynthesis.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC11449117) |  |
 | [Root Reinforcement in Slope Stability Models: A Review](https://doi.org/10.3390/geosciences11050212)<br>Elena Benedetta Masi, Samuele Segoni and Veronica Tofani, 2021, *Geosciences*<br>[`masi-root-reinforcement-slope-stability`](../records/masi-root-reinforcement-slope-stability.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3390/geosciences11050212) | How the roots of plants strengthen a slope against shallow landslides, and what models make of it. |
-| [Soil erosion modelling: A global review and statistical analysis](https://doi.org/10.1016/j.scitotenv.2021.146494)<br>Pasquale Borrelli and others, 2021, *The Science of The Total Environment*<br>[`borrelli-soil-erosion-modelling-global`](../records/borrelli-soil-erosion-modelling-global.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1016/j.scitotenv.2021.146494) | What models of soil erosion can do, and how rarely they are checked against measurements. |
 | [Soils as Carbon Stores and Sinks: Expectations, Patterns, Processes, and Prospects of Transitions](https://doi.org/10.1146/annurev-environ-112621-083121)<br>Meine van Noordwijk and others, 2023, *Annual Review of Environment and Resources*<br>[`noordwijk-soils-carbon-stores-sinks`](../records/noordwijk-soils-carbon-stores-sinks.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1146/annurev-environ-112621-083121) | How soils store carbon, and what can be expected of them. |
 
 ## More papers
 
-[`papers/agriculture.csv`](../papers/agriculture.csv) lists 375 papers, all with a confirmed open licence. 46 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/agriculture.csv`](../papers/agriculture.csv) lists 372 papers, all with a confirmed open licence. 46 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Food Science (75), Soil Science (57), Plant Science (46), Forestry (39), Agronomy and Crop Science (38), Molecular Biology (19), Small Animals (12), Nutrition and Dietetics (10), Genetics (9), Animal Science and Zoology (9), Ecology (7), Ecology, Evolution, Behavior and Systematics (6).
+Largest branches: Food Science (75), Soil Science (55), Plant Science (46), Forestry (39), Agronomy and Crop Science (37), Molecular Biology (19), Small Animals (12), Nutrition and Dietetics (10), Genetics (9), Animal Science and Zoology (9), Ecology (7), Ecology, Evolution, Behavior and Systematics (6).

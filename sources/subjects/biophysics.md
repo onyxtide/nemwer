@@ -5,7 +5,7 @@ The physics of living things: membranes, proteins and molecular machines, forces
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 12 | 5 | 0 | 1 | 425 |
+| 12 | 5 | 0 | 1 | 423 |
 
 **Taught in other subjects:** reactions and metabolism ([Biochemistry](biochemistry.md)); cells as a whole ([Cell biology](cell-biology.md)); general physics ([Physics](physics.md)); medical imaging in practice ([Medicine](medicine.md)); circuits of nerve cells ([Neuroscience](neuroscience.md)).
 
@@ -125,9 +125,9 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/biophysics.csv`](../papers/biophysics.csv) lists 425 papers, all with a confirmed open licence. 8 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/biophysics.csv`](../papers/biophysics.csv) lists 423 papers, all with a confirmed open licence. 8 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Molecular Biology (130), Biophysics (103), Structural Biology (53), Cell Biology (27), Atomic and Molecular Physics, and Optics (15), Cardiology and Cardiovascular Medicine (14), Physical and Theoretical Chemistry (11), Cellular and Molecular Neuroscience (7), Biomedical Engineering (6), Drug Discovery (5), Biomaterials (3), Cancer Research (3).
+Largest branches: Molecular Biology (130), Biophysics (101), Structural Biology (53), Cell Biology (27), Atomic and Molecular Physics, and Optics (15), Cardiology and Cardiovascular Medicine (14), Physical and Theoretical Chemistry (11), Cellular and Molecular Neuroscience (7), Biomedical Engineering (6), Drug Discovery (5), Biomaterials (3), Cancer Research (3).
 
 ## Not for anything new
 

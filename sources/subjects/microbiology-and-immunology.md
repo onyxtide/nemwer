@@ -5,7 +5,7 @@ Bacteria, archaea, viruses, fungi and protists, how microbes live together and r
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 18 | 4 | 0 | 2 | 762 |
+| 18 | 4 | 0 | 2 | 760 |
 
 **Taught in other subjects:** diseases in people ([Medicine](medicine.md)); medicines against germs ([Pharmacology](pharmacology.md)); how epidemics spread ([Ecology](ecology.md)); the origin of life, and what counts as alive ([Biology](biology.md)); CRISPR and gene transfer ([Genetics](genetics.md)); how plants defend themselves ([Botany](botany.md)).
 
@@ -409,6 +409,6 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/microbiology-and-immunology.csv`](../papers/microbiology-and-immunology.csv) lists 762 papers, all with a confirmed open licence. 142 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/microbiology-and-immunology.csv`](../papers/microbiology-and-immunology.csv) lists 760 papers, all with a confirmed open licence. 142 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Molecular Biology (168), Immunology (148), Genetics (72), Virology (69), Infectious Diseases (49), Ecology (43), Microbiology (32), Parasitology (27), Epidemiology (23), Plant Science (16), Public Health, Environmental and Occupational Health (15), Ecology, Evolution, Behavior and Systematics (11).
+Largest branches: Molecular Biology (168), Immunology (148), Genetics (72), Virology (68), Infectious Diseases (49), Ecology (43), Microbiology (32), Parasitology (27), Epidemiology (22), Plant Science (16), Public Health, Environmental and Occupational Health (15), Ecology, Evolution, Behavior and Systematics (11).

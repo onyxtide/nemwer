@@ -5,7 +5,7 @@ Bits and logic gates, algorithms and data structures, what can be computed and h
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 76 | 3 | 1 | 3 | 127 |
+| 76 | 3 | 1 | 3 | 126 |
 
 **Taught in other subjects:** information theory, graph theory and the number theory behind codes ([Mathematics](mathematics.md)); electronics and how chips are made ([Engineering](engineering.md)); qubits and quantum algorithms ([Quantum computing](quantum-computing.md)); machine learning ([AI and machine learning](ai-and-machine-learning.md)).
 
@@ -267,6 +267,6 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/computer-science.csv`](../papers/computer-science.csv) lists 127 papers, all with a confirmed open licence. 9 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/computer-science.csv`](../papers/computer-science.csv) lists 126 papers, all with a confirmed open licence. 9 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Information Systems (34), Computer Networks and Communications (22), Software (14), Computer Science Applications (11), Theoretical Computer Science (9), Computational Theory and Mathematics (8), Artificial Intelligence (6), Computer Graphics and Computer-Aided Design (6), Human-Computer Interaction (5), Hardware and Architecture (4), Information Systems and Management (2), Molecular Biology (1).
+Largest branches: Information Systems (33), Computer Networks and Communications (22), Software (14), Computer Science Applications (11), Theoretical Computer Science (9), Computational Theory and Mathematics (8), Artificial Intelligence (6), Computer Graphics and Computer-Aided Design (6), Human-Computer Interaction (5), Hardware and Architecture (4), Information Systems and Management (2), Molecular Biology (1).
