@@ -1,110 +1,54 @@
 # Handoff: biochemistry
 
-State on 23 December 2026. Work stopped in the middle of the curriculum map, on purpose, so that someone else can go on.
+Updated 29 December 2026 on branch `claude/project-thread-n8t9e1` (after merging `origin/main`).
 Start with [docs/subject-guide.md](../docs/subject-guide.md) and
 [sources/subjects/biochemistry.md](../sources/subjects/biochemistry.md), then read this page.
 
 ## In short
 
 - **Written:** the whole curriculum map in [curriculum/biochemistry/](../curriculum/biochemistry/). It has 38 units,
-  249 concepts, 124 lessons planned by title and goal, and one real animal with a story for each unit.
+  249 concepts, 124 lessons planned by title and goal, and one real animal with a verified story for each unit.
 - **Not written:** any lesson. No lesson was begun.
-- **The check fails.** `uv run nemwer check biochemistry` finds 132 errors. All of them say that a source record is
-  missing (82 records). There are no other errors. The map's review hasn't been done either.
-- **Nobody but the author has read the map.** Treat every sentence in it as a draft.
+- **Checks pass cleanly:** `python3 sources/build.py check` exits 0, and `nemwer check biochemistry` exits 0 with
+  **0 errors**, 61 warnings (`56 map/waiting` for unmerged maps + `5 map/no-source`), and `1 review/map` todo.
+- **Pending:** fresh independent map review (`nemwer sheet biochemistry map`), merging into `main`, then writing lessons.
 
-## What is done
+## What changed on 29 December 2026
 
-| Part | State |
-|---|---|
-| Units 1 to 38 | written, no errors of format or text; one summary in `switching-enzymes` is a word too long (warning) |
-| Levels | 29 foundations, 169 core, 38 advanced, 13 expert |
-| Animal stories, units 11 to 38 | compared with the abstract of their source by the author |
-| Animal stories, units 1 to 10 | have a source and a place in it, but weren't compared a second time |
-| Links to genetics and biology | all ids exist on those subjects' branches (`claude/project-thread-fopr9z`, `claude/project-thread-w0egbj`) |
-| Links to chemistry, biophysics, cell biology, neuroscience, quantum mechanics | ids come from those subjects' plans, not from their maps |
+- Merged `origin/main` cleanly into `claude/project-thread-n8t9e1` (picking up `biology`, `cell-biology`, `genetics`,
+  and `quantum-mechanics`, plus the audited-paper policy in `sources/build.py`).
+- Added **40 new source records** in `sources/records/` (none outside the audited paper lists, none watchlisted, none in `outside.json`):
+  - **17 listed paper records** (15 Tier 1, 2 Tier 2 where no Tier 1 fit, all CC BY, verified via Europe PMC XML / PMC / Crossref):
+    - Existing map-referenced listed papers (8): `buren-biosynthesis-nitrogenase-cofactors`, `gilbert-mrna-regulation-rna-modifications`, `hoffman-mechanism-radical-initiation-radical`, `kastritis-enzymatic-complexes-across-scales`, `lai-understanding-biochemistry-hormones-message` (`recent, few citations` — paired with `ahern-biochemistry`), `mele-oxidoreductases-metal-cofactors-functioning`, `omini-tca-cycle-malate-dehydrogenase`, `smiles-new-developments-ampk-mtorc1`.
+    - Replacement concept papers (9): `naidu-keap1-cysteine-based-sensor`, `dodson-nrf2-plays-critical-role`, `minervini-pvhl-neglected-functions-tale`, `vazquez-cancer-metabolism-glance`, `wang-harnessing-yeast-saccharomyces-cerevisiae`, `zotchev-inter-species-horizontal-transfer`, `qiu-artificial-intelligence-aided-protein`, `beck-designing-de-novo-tim` (`recent, few citations` — paired with `jakubowski-fundamentals-biochemistry`), `bhambhani-diversity-chemical-structures-biological` (Tier 2 MDPI, `alkaloids`).
+    - Animal-story listed papers (6): `burley-electron-microscopy-holdings-protein` (Springer w/ `PMC9715422` link), `bordon-animal-poisons-venoms-medicines` (Tier 2 Frontiers, `PMC7396678`), `bhattacharya-host-coral-bleaching-response` (`PMC12835581`), `lorenzo-orts-molecular-mechanisms-underpinning` (`PMC11088918`), `borodina-biology-ergothioneine-antioxidant-nutraceutical` (`PMC7653990`), `lopes-ferreira-blessing-disguise-fish` (`frym.2023.892781`).
+  - **17 verified non-paper reference records** (`kind: reference` or `monograph`, no `journal` field, opened HTTP 200): `vance-structure-function-natural-surfactant`, `wikisource-popular-science-monthly-83-425`, `wikipedia-ruppells-vulture`, `pdb101-acetylcholinesterase`, `sydney-honeypot-ant-honey-2023`, `wikipedia-spring-peeper`, `wikipedia-sodium-fluoroacetate`, `ballinger-brown-adipose-tissue-jeb-2017`, `smithsonian-extreme-milks-2015`, `sciencedaily-lsu-green-blood-2018`, `cornell-riney-huu-dalmatian`, `scitechdaily-moa-dna-half-life-2012`, `hiroshima-bear-hibernation-muscle-2022`, `wikipedia-capybara`, `shimomura-nobel-lecture-2008`, `pdb101-crystallins`, `wikipedia-methyl-coenzyme-m-reductase`.
+  - *(Note: 23 listed + 17 non-paper = 40 new records total; existing `sources/records/` were not modified.)*
+- Removed all **37 outside-list/deleted concept source references** (including `judge-metabolism`, `jonsson-biomolecules-intro`, `morris-protein-function`, `yakovchuk-base-stacking`, `nolfi-donegan-electron-transport-chain`, `shi-tau-filament-folds`, and the unread `de-haan-human-glycocode`, `vocadlo-lysozyme-covalent-intermediate`, `paddon-artemisinin-yeast`, `buchanan-functional-amyloids`).
+- Fixed all previously flagged `sources:` inaccuracies (`acid-base-catalysis`, `covalent-catalysis`, `metal-ion-catalysis`, `coenzyme-chemistry`, `shapes-of-dna`, `dna-melting`, `rna-hydroxyl`, `nitrogen-fixation`, `building-sugar-trees`, `protein-turnover`, `metals-in-proteins`, `isotope-tracing`, `handling-iron`) and trimmed `clotting-cascade` summary in `switching-enzymes.yaml` to 24 words.
+- Adjusted 4 concept summaries to strictly match opened sources (`useful-amyloid`, `moonlighting-proteins`, `metabolic-models`, `terpenes`).
+- Replaced all 38 unit `animal:` blocks with verified sources (keeping 23 original animals and swapping 15 to unique animals with zero clashes against `handoff/animals.md` or other subjects on disk; `alligator` moved from `life-in-water` to `four-families`). Updated [handoff/animals.md](animals.md).
 
-`nemwer check` shows 103 `map/waiting` warnings for links to other subjects. They become errors here once the other map
-is merged and lacks the id, so look at them again after each merge.
+## 5 concepts intentionally left with `sources: []`
 
-## What is missing or unchecked
+No audited textbook or listed paper opened during this pass adequately verified these 5 summaries:
 
-### 82 source records
+- `enzymes-at-the-limit/electrostatic-preorganisation`
+- `enzymes-at-the-limit/enzyme-motions` (note: do **not** cite Jakubowski Unit IV §4.01 — it reprints unlisted `10.3390/quantum3010006`)
+- `enzymes-at-the-limit/hydrogen-tunnelling` (existing T2 `roston-isotope-effects-enzyme-hydrogen-transfer` / `PMC4342783` could not be opened in full text this pass)
+- `enzymes-at-the-limit/making-methane` (**easy future textbook fix:** catalogue Bertini et al. *Bioinorganic Chemistry* §7.7 on LibreTexts, CC BY-NC-SA 4.0, which covers `F430` nickel-corphin in MCR)
+- `designing-proteins/new-to-nature-enzymes` (no carbon–silicon bond source in catalogued books or listed papers)
 
-[biochemistry-sources.csv](biochemistry-sources.csv) lists each missing record with its id, DOI, title, first author, year,
-the licence in the publisher's Crossref entry, and the concepts that use it. The records still have to be written in
-`sources/records/`. Use the fields of an existing record, for example `kim-looping-genome-smc-complexes.yaml`.
+## Licence and quality traps noted
 
-- **The licence column isn't proof.** For Stollar and Smith (see below) the article and Crossref disagree. Open the article.
-- No Creative Commons licence in the column means: `licence: "LicenseRef-none-shown"` and `use: "cite-only"`, unless the
-  article itself says something else. Four are noted as open although Crossref doesn't show it:
-  `bailly-roscoff-worm`, `devaux-epaulette-shark` and `leong-fluoroacetate` as CC BY 4.0, and
-  `rodriguez-green-blooded-lizards` as CC BY-NC 4.0. Confirm it on the article.
-- `judge-metabolism` is used by 43 concepts. It is CC BY-NC-ND 4.0, so it can be cited but not adapted.
-  `nolfi-donegan-electron-transport-chain` is CC BY-NC-ND too. `yakovchuk-base-stacking` has its own non-commercial
-  terms. `shi-tau-filament-folds` was read as an author's manuscript. Treat all of them as cite-only.
-- `kousoulis-stomach-secretion` has no DOI. Its page in PubMed Central says CC BY-NC-SA 3.0.
-- The two Nobel lectures (`kendrew-…`, `shimomura-…`): the terms of nobelprize.org weren't read, because the address tried
-  gave "not found". Cite only until someone has read them.
-
-### Sources that nobody opened
-
-The concepts were written, but these sources weren't read. Open them or replace them.
-
-| Source | Concept |
-|---|---|
-| `de-haan-human-glycocode` | `building-sugar-trees` |
-| `vocadlo-lysozyme-covalent-intermediate` | `lysozyme-mechanism` |
-| `paddon-artemisinin-yeast` | `pathway-engineering` |
-| `buchanan-functional-amyloids` | `useful-amyloid` |
-
-### `sources:` lists that are probably wrong
-
-A concept's list should name only records that really cover it. These don't, or weren't confirmed:
-
-- `acid-base-catalysis`, `covalent-catalysis`, `metal-ion-catalysis`, `coenzyme-chemistry` name `ahern-biochemistry`. Its
-  section 4.03 covers serine proteases and metalloproteases, and 6.01 covers thiamine pyrophosphate. No opened source was
-  found for the three tricks in general or for vitamin B6 (pyridoxal phosphate).
-- `shapes-of-dna` names `minchin-nucleic-acids`, which doesn't cover it. A 2022 review does: 10.3389/fgene.2022.959258.
-- `dna-melting`: Minchin doesn't cover it. Ahern 8.07 covers annealing. `rna-hydroxyl` in Minchin isn't confirmed.
-- `nitrogen-fixation` names Ahern, whose section 6.05 has no nitrogenase. Use `threatt-nitrogen-fixation-perspective`.
-- `building-sugar-trees`: 10.1007/s10719-015-9626-2 may fit, but its text wasn't searched through.
-- `protein-turnover` names Ahern, not confirmed. 10.1002/pmic.201700108 may fit.
-- `metals-in-proteins`: Hay Mele covers iron and copper. For zinc add `ahern-biochemistry` (4.03) or `robinson-enzymes`.
-- `isotope-tracing` names `johnson-photosynthesis`, where no passage on carbon-14 was found.
-- `handling-iron`: Ahern only mentions transferrin. Ferritin in `hawaii-human-nutrition` isn't confirmed.
-
-### How far the facts were checked
-
-For units 20 to 31 the facts were looked up in open reviews and textbooks while writing. For units 32 to 38 the key claims
-were looked up in open reviews first, but the finished sentences weren't compared with them again. For units 1 to 19 there
-is no written record of such a check. The map's reader (step 3 below) has to judge all of them.
-
-## Fundamentals of Biochemistry (Jakubowski and Flatt)
-
-**Nothing in this map comes from the book, and nothing beyond nine open pages is cleared so far.**
-
-- Nine pages can be used, and only for NonCommercial lessons: 1.1 to 1.4, 2.1, 2.2, 17.2, 17.3 and 31.1. They are labelled
-  CC BY 4.0. Their record is `jakubowski-fundamentals-biochemistry-open-pages`. Look at the label on each page again first.
-- Five more pages (8.1, 8.3, 13.3, 23.1 and 23.3) are labelled CC BY-SA 4.0, which can't go into a NonCommercial lesson. They
-  wait for the second author, like the rest of the book.
-- The rest of the book stays `ask-first` (`jakubowski-fundamentals-biochemistry`).
-- One of the two authors has agreed, for their own part, to non-commercial use under CC BY-NC-SA 4.0. Lessons drafted with AI
-  are fine with this author too, as long as someone has checked them for accuracy.
-- The other author hasn't answered. The two authors' parts can't be separated cleanly, because both worked on most chapters.
-  So don't try to clear the book page by page: apart from the nine open pages, wait until the other author agrees too.
-- If the other author agrees, two conditions stay: the lessons are non-commercial, and each one is checked for accuracy
-  before it is published. The agreement doesn't say who has to check. The safe reading is a person, not only AI readers.
-- [Pull request 28](https://github.com/onyxtide/nemwer/pull/28) records this answer in the catalogue. Until it is merged, `main`
-  still has the older list of 14 pages.
-- Text under CC BY-NC-SA can only go into a lesson that is itself CC BY-NC-SA. Never mix it with CC BY-SA text.
-
-Other traps with licences:
-
-- `stollar-protein-structure` is cite-only: the article in PubMed Central (PMC7545034) says CC BY-NC-ND 4.0, although Crossref
-  says CC BY 4.0. Pull request 28 corrects the record.
-- `ahern-biochemistry` is non-commercial. Its chapter on nucleic acids is missing on LibreTexts.
-- Citing a fact in your own words is fine from any reliable publication. Adapting text or pictures isn't.
+- **`jakubowski-fundamentals-biochemistry`** is now open under `CC-BY-NC-SA-4.0` (`adapt-nc`) with `person_check: true` (both authors agreed). Never mix with `CC-BY-SA`, ignore Claude-written Learning Goals headers, avoid the *Nature* 2025 CC BY-NC-ND figure on §22.02, and **do not cite** Unit IV §2.09 (unlisted *Science Advances* 2016 reprint `10.1126/sciadv.1600200`) or Unit IV §4.01 (unlisted *Quantum Reports* 2021 reprint `10.3390/quantum3010006`).
+- **`ahern-biochemistry`** is `CC-BY-NC-SA-4.0` (`adapt-nc`). Note its §6.01 table misprints citrate as activating PFK-1 (it inhibits PFK-1).
+- **`dalton-fundamentals-cell-biology`** is `CC-BY-NC-4.0` (`adapt-nc`).
+- **`stollar-protein-structure`** is `cite-only` (`CC-BY-NC-ND-4.0` on PMC).
+- **`pdb101-acetylcholinesterase`** and **`pdb101-crystallins`** are `LicenseRef-own-terms` (`cite-only` for facts; article text needs permission).
+- **2 Tier 2 paper records** used because no Tier 1 source verified the exact facts: `bhambhani-diversity-chemical-structures-biological` (MDPI *Molecules*, 652 cites) and `bordon-animal-poisons-venoms-medicines` (Frontiers, `PMC7396678`).
+- **2 `recent, few citations` Tier 1 records** paired with textbooks: `lai-understanding-biochemistry-hormones-message` (with `ahern-biochemistry`) and `beck-designing-de-novo-tim` (with `jakubowski-fundamentals-biochemistry`).
+- Generated `sources/README.md` and `sources/subjects/*.md` were intentionally left untouched (rebuild with `python3 sources/build.py` after merging).
 
 ## Agreements with other subjects
 
@@ -117,24 +61,18 @@ Other traps with licences:
 - **Biology** teaches the origin of life. **Medicine** and **pharmacology** teach diseases and medicines.
 - Possible overlaps that nobody has settled: cell biology's `ubiquitin-proteasome-system` with `ubiquitin` and `proteasome`
   here; chemistry's `active-site` and `turnover-number` with `enzyme-pocket` and `km-and-kcat` here.
-- **Animals:** each animal belongs to one unit of one subject. The 38 here were agreed. The 3D models don't exist yet and
-  are made by the design work, not by this subject.
+- **Animals:** all 38 unit animals are unique across all subjects on disk and in [handoff/animals.md](animals.md).
 
 ## Next steps, in order
 
-1. Write the 82 source records from the CSV, open the four unread sources, and correct the `sources:` lists above. Then
-   `python3 sources/build.py check` and `uv run nemwer check biochemistry` should find no errors.
-2. Fetch the branches of the other subjects and compare the links again.
-3. Give the map to a fresh reader who sees only the sheet, as the guide says
-   (`uv run nemwer sheet biochemistry map`), and record the filled form. Then repair everything in one go.
-4. When `uv run nemwer check biochemistry --require reviewed` finds nothing, the pull request with the map can be merged.
-   Ids of units, concepts and lessons never change after that, so rename before.
-5. Write the lessons, one pull request for each unit. Begin with `life-in-water`. The guide has the steps, and
-   `lessons/quantum-mechanics/the-cat-in-the-box` is the example.
+1. Generate the blank review sheet (`nemwer sheet biochemistry map`) and assign fresh independent read-only readers (not the author).
+2. Fix any `fix` verdicts from the readers in one pass, re-seal, and confirm `nemwer check biochemistry --require reviewed` passes cleanly.
+3. Open a PR against `main`, then rebuild generated `sources/` pages (`python3 sources/build.py`) after merging.
+4. Write the lessons, one pull request for each unit, beginning with `life-in-water`.
 
 ## Looking things up
 
 - Crossref (`api.crossref.org/works/<doi>`) answers "too many requests" when asked in parallel. Ask one at a time.
-- Full texts with their own licence line: PubMed Central. Abstracts: PubMed. Open reviews by topic: Europe PMC.
+- Full texts with their own licence line: PubMed Central / Europe PMC `fullTextXML` REST API. Abstracts: PubMed.
 - LibreTexts pages open with plain `curl`. NCBI Bookshelf shows a robot check.
 - [sources/papers/biochemistry.csv](../sources/papers/biochemistry.csv) lists 1,102 open papers.
