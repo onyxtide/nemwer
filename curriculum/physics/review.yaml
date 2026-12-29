@@ -2,18 +2,19 @@
 format: map-review/1
 subject: physics
 units:
-- seal: bd35031fe899
+- seal: 6f02ebb8abee
   by: ai
   'on': '2026-12-29'
-  note: 'Animal story says "laser-scanned" and "leg-bone width". The cited IBTimes UK article (opened) only says
-    "digitally scanning each of her bones" and "leg bone circumference" (matching the unit''s Place field), and
-    the primary open-access paper (Brassey, Maidment & Barrett 2015, Biology Letters 11:20140984, PMC4387493, CC-BY-4.0)
-    confirms photogrammetry rather than laser scanning and femoral/humeral circumferences rather than width. The
-    story also omits the 95% prediction interval (1,082–2,256 kg) in a unit on measurement uncertainty, and the
-    IBTimes report blurs the paper''s convex-hull result ("combined both techniques", "95% accurate"). Consider
-    citing PMC4387493 directly and noting that ontogenetic correction brings the methods into agreement (1,823–2,158
-    kg). Minor concept note: in units-of-measurement, some SI base units depend on more than one defining constant
-    (e.g. kilogram uses h, c and Δν_Cs).'
+  note: 'Animal story checked live at ibtimes.co.uk (2015, cite-only): confirms nearly complete Sophie skeleton
+    at London''s Natural History Museum, digital bone scanning, ~1,560 kg headline/lead estimate (body once rounds
+    to 1,500 kg), and 2,355-3,751 kg from leg-bone circumference. Levels, progression, and needs (incl. mathematics/unit-conversion,
+    scientific-notation, estimation) are sound. Fix source mappings: nist-codata-constants-2022 (a table of physical
+    constants) is appropriate for units-of-measurement but misattached to orders-of-magnitude, physical-model, and
+    law-of-physics; remove it there. Also note nist-engineering-statistics-handbook covers Section 2.3.6 (Instrument
+    Calibration over a Regime, mpc36.htm), which is narrower than general measurement uncertainty (martin-introductory-physics-building-models
+    covers it, or add a general uncertainty section). Minor polish: units-of-measurement could note dimensional
+    quantities (since pure dimensionless numbers have no unit) and measurement-uncertainty could say continuous/physical
+    measurements.'
   part: measuring-the-world
   verdict: fix
 - seal: e3017206f8c2
@@ -24,15 +25,17 @@ units:
     motion without acceleration or rotation; motion-graphs describes the 1D signed components of velocity and acceleration.'
   part: describing-motion
   verdict: ok
-- seal: ad8d059ed29d
+- seal: 6d8263189dea
   by: ai
   'on': '2026-12-29'
-  note: newtons-first-law and newtons-second-law omit that they hold only in inertial (non-accelerating) frames
-    of reference; in accelerating or rotating frames objects accelerate without a net force (frame-of-reference
-    is already taught in describing-motion). newtons-second-law also assumes constant mass (generally F_net = dp/dt),
-    and newtons-third-law can add "on the other body". Newton's Law III horse-and-stone passage verified on Wikisource
-    (Motte 1846 edition; Newton writes "a horse", not "draught horse", and the 1687 Latin date comes from the source
-    record rather than the excerpt page).
+  note: 'Animal story checked live via Wikisource (Motte 1846 translation, Axioms or Laws of Motion, Law III): Newton
+    illustrates Law III with a horse drawing a stone on a rope. Levels, needs, and progression are sound. Fix newtons-second-law
+    summary: "net force equals momentum''s rate" omits "of change" and is unclear/imprecise; say "the rate of change
+    of momentum" (and ideally note a closed system or fixed-mass body, since open variable-mass systems like rockets
+    require thrust/momentum flux accounting). Fix newtons-third-law summary: "These two forces never cancel" should
+    say "never cancel on the same body" (or "on either body"), since they do sum to zero as internal forces of the
+    combined system; optionally note Law III excludes field-momentum exchange in magnetic interactions between moving
+    charges.'
   part: forces
   verdict: fix
 - seal: 800be5dc3d71
@@ -75,15 +78,19 @@ units:
     gravity.'
   part: floating-and-sinking
   verdict: ok
-- seal: 231a449484e6
+- seal: 39dc71ded465
   by: ai
   'on': '2026-12-29'
-  note: 'heat-capacity says "Some materials need more energy than others to get one degree warmer", which describes
-    specific heat capacity (per unit mass), not total heat capacity of an object (an extensive quantity). Qualify
-    as equal masses of different materials (or name specific heat capacity) and consider adding mass and temperature
-    to its needs. latent-heat also omits "for a pure substance at constant pressure" (and above the critical point
-    boiling vanishes). Australian brush-turkey story verified on Wikipedia (Reproduction, para 1; the bird checks
-    mound temperature with its beak). Minor note: quantum zero-point motion persists near absolute zero.'
+  note: 'Animal story checked live via Wikipedia Australian brushturkey (Section Reproduction, paragraph 1): matches
+    dominant male, leaves/compost/earth mound 1-1.5 m high, composting heat, and adding/removing material to hold
+    33-35 C. Levels and source compliance (weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium, both
+    CC-BY-SA-4.0) are fine; latent-heat qualifier ("pure substance at constant pressure") is strong. Fix heat-capacity:
+    the title is "Heat capacity" (extensive, C = Q/dT), but the summary defines *specific* heat capacity ("Equal
+    masses..."), and needs omits heat (currently [temperature, mass]). Add heat to needs and either distinguish
+    heat capacity from specific heat capacity in the summary or retitle accordingly. Minor polish: temperature says
+    "how fast molecules jiggle" (strictly average kinetic energy, since light molecules move faster at the same
+    T, and negative Kelvin exists in bounded-energy systems); thermal-expansion stems from anharmonic interatomic
+    potentials.'
   part: warm-and-cold
   verdict: fix
 - seal: 647c36e0abe9
@@ -97,21 +104,21 @@ units:
     by conduction/convection rather than T^4 radiation.'
   part: heat-on-the-move
   verdict: ok
-- seal: b846d3ab3e91
+- seal: 26b7a9e634a2
   by: ai
   'on': '2026-12-29'
-  note: 'Cited source https://www.advancedsciencenews.com/how-ducklings-hacked-swimming/ could not be opened directly
-    (browse returned blocked; only search snippets were seen). Moreover, checking the open-access primary study
-    (Yuan et al. 2021, Journal of Fluid Mechanics 928, R2, and Ellingsen 2022 Focus summary, JFM 932, F1, both opened
-    on Cambridge Core) shows two issues in the story: (1) the 158% and 133% figures refer to wave drag (wave resistance),
-    not total drag — viscous drag remains, so total drag need not become a net forward push; (2) neither the ASN
-    snippets nor Yuan et al.''s abstract specifically attribute this calculation to mallard ducklings (Yuan et al.
-    model generic ducklings/goslings and show a Canada goose brood; Fish 1994/1995 studied mallard metabolic effort).
-    Recommend citing the CC-BY-4.0 JFM paper directly and saying "wave drag". Minor notes: wave describes mechanical
-    waves (EM waves need no medium), wavelength times frequency gives phase speed in a uniform medium, and superposition
-    assumes linear waves.'
+  note: 'All summaries are accurate and well qualified (mechanical waves vs light, uniform medium and phase speed,
+    linear waves, opposite equal waves for standing waves). Sources weideman-physics-9b, weideman-physics-9d (Ch.
+    1 sound/waves review, Ch. 7 matter waves), and martin-introductory-physics-building-models are CC-BY-SA-4.0
+    and valid. Replaced animal source popsci-ig-nobel-ducklings checked live at popsci.com (2022, cite-only, not
+    in concept sources): Section "Physics: keeping your ducks in a row" confirms Fish, Yuan et al. won the 2022
+    Ig Nobel Prize and found ducklings ride waves generated by the mother duck to reduce drag via drafting (minor
+    paraphrase: PopSci says "in formation"/"ducks in a row" and "flow that occurs behind" rather than literally
+    "single file"/"wake", accurately omitting interference claims from the story itself). Needs and progression
+    are valid. Minor polish: "heights" in wave-interference could say "displacements" to cover longitudinal and
+    EM waves.'
   part: waves
-  verdict: fix
+  verdict: ok
 - seal: 0fed239b6fb6
   by: ai
   'on': '2026-12-29'
@@ -132,41 +139,44 @@ units:
     an idealised thin paraxial lens ignoring aberrations.'
   part: light-and-images
   verdict: ok
-- seal: 5bdd0be6efbe
+- seal: 23bf341f4e1e
   by: ai
   'on': '2026-12-29'
-  note: 'polarisation states "A polarising filter lets only one of them through", which misleads learners: a linear
-    polariser transmits the component of any polarisation along its transmission axis (Malus''s law), not solely
-    waves already aligned with it. Also light-as-a-wave says "Light is a wave whose length is less than a thousandth
-    of a millimetre" without qualifying "visible light", which sits awkwardly beside electromagnetic-spectrum three
-    lines later (infrared and radio waves are much longer). Eurasian blue tit story verified on Wikipedia (Description,
-    paras 1–2; Place lists only paragraph 1, though UV vision and the chick comparison are in paragraph 2). Minor
-    notes: prism colour separation relies on dispersion, and perceived colours such as magenta are not single wavelengths;
-    light-scattering describes Rayleigh scattering (larger droplets scatter all wavelengths alike).'
+  note: 'All summaries are accurate and well qualified (299,792,458 m/s exact in empty space, "No signal is known
+    to travel faster", linear polariser component along axis, Rayleigh vs larger cloud-droplet scattering). Animal
+    story checked live via Wikipedia Eurasian blue tit (Section Description, paragraphs 1-2): sexes look similar
+    to humans, male crown is brighter/more intense blue under UV light, and blue tits see UV to tell males, females,
+    and chicks apart. Sources weideman-physics-9b (CC-BY-SA-4.0) and konijnenberg-bsc-optics 2nd ed. (CC-BY-4.0)
+    are compliant; needs and progression are valid. Minor notes: frequency rather than wavelength stays constant
+    across media when defining colour in light-as-a-wave; electromagnetic-spectrum omits microwaves and could note
+    X-rays and gamma rays overlap in wavelength (distinguished by origin).'
   part: colours-of-light
-  verdict: fix
-- seal: 870d7a1c7c66
+  verdict: ok
+- seal: fd8c3b6eb2fa
   by: ai
   'on': '2026-12-29'
-  note: 'Animal story claims outages happened "when wet sticks shorted live lines", but the cited UConn Today article
-    (opened) never mentions "wet sticks"; it says the birds cut sticks from "live trees" and that nests "bridge
-    the gap between live electrical lines, [and] short the lines out". (198 outages in five months and 10,000 people
-    affected match the source.) Remove "wet" or cite a source that states it. Minor concept notes: electric-circuit
-    combines closed-loop rules with series/parallel paths (consider splitting if separate exercises are wanted)
-    and assumes steady DC; voltage also covers energy supplied by a source and exists on open circuits (so needing
-    electric-current first is slightly backwards); electrical-resistance assumes ohmic behaviour (constant R); electric-power
-    V*I applies to DC or instantaneous AC (RMS AC needs power factor).'
+  note: 'Animal story checked live at today.uconn.edu (2014, cite-only, not in concept sources): confirms monk parakeets
+    cut sticks from live trees for communal nests on utility poles bridging live lines, causing 198 outages in one
+    five-month period affecting 10,000 people. Sources (weideman-physics-9c, martin-introductory-physics-building-models)
+    are compliant; ohm/DC-power/metal-conductor qualifiers are strong. Fix voltage summary: it says "how much energy
+    each unit of charge gives up between two points of a circuit", which only describes loads and contradicts the
+    lesson titled "What a battery does" (batteries/sources supply energy to charges, and electrostatic voltage exists
+    without current); say "gains or gives up" / "is transferred per unit charge". Minor polish: electric-circuit
+    should qualify "steady current needs a closed loop" (transient charging/capacitive AC do not need a continuous
+    conductive loop).'
   part: electricity
   verdict: fix
-- seal: c7b19935ae63
+- seal: 17a8ba0d8b02
   by: ai
   'on': '2026-12-29'
-  note: 'electromagnetic-induction says "A changing magnetic field drives a current through a closed loop of wire.
-    Generators work this way." Most generators spin a coil in a steady magnetic field; what induces a voltage (emf)
-    is a changing magnetic flux through the loop (from a varying field or moving/rotating the loop), which drives
-    a current if the circuit is closed. Also, the spiny lobster facts match Wikipedia, but the cited Place ("Lead,
-    paragraph 1") is wrong: the passage is in section Ecology, paragraph 1. Minor note: Earth''s geographic north
-    pole is near a magnetic south pole.'
+  note: 'Unit YAML summaries, levels, needs, and animal story are sound: checked live via Wikipedia Spiny lobster
+    (Section Ecology, paragraph 1), which confirms single-file lines over 50 lobsters long, navigation by ocean
+    smells/tastes, and navigation by Earth''s magnetic field. Sources (weideman-physics-9c, martin-introductory-physics-building-models)
+    are compliant. Fix source record sources/records/wikipedia-spiny-lobster.yaml: its notes field incorrectly states
+    "Lead describes spiny lobsters migrating in lines of over 50 and navigating by detecting Earth''s magnetic field",
+    whereas the Lead only covers taxonomy/naming; the passage is in Section Ecology, paragraph 1 (unit YAML where
+    field is already correct). Minor polish: electromagnetic-induction uses "magnetic flux" before induction introduces
+    magnetic-flux (gloss briefly), and electric-motor could note current having a component across the field.'
   part: magnetism
   verdict: fix
 - seal: e2f5ff88f307
@@ -215,20 +225,18 @@ units:
     to uniform circular motion.'
   part: predicting-motion
   verdict: ok
-- seal: d48f0ba7f5e5
+- seal: 319421e0c6b0
   by: ai
   'on': '2026-12-29'
-  note: 'potential-energy-curve has a sign error: "The steepness of a potential energy curve is the force" omits
-    the minus sign — force is the negative slope (F = -dU/dx), pointing downhill. Also "hills can''t be passed without
-    enough energy" holds classically (quantum tunnelling is an exception). shell-theorem should specify a spherically
-    symmetric shell (and holds for inverse-square forces). Small notes: work-energy-theorem holds strictly for a
-    point particle (for deformable bodies, total K change needs work of internal forces too); gravitational-field
-    drops "per kilogram" in "9.8 newtons"; gravitational-potential should state energy per kilogram relative to
-    a chosen zero. Eurasian griffon vulture story verified on Wikipedia (Physiology, para 1; the page says "soaring"
-    without explicitly mentioning "rising air", uses "basal metabolic rate", and says heart rate returns to resting
-    within ten minutes).'
+  note: 'All summaries are accurate and carefully qualified ("For a point particle", "Classically", "relative to
+    a chosen zero", "For inverse-square forces"). Animal story checked live via Wikipedia Eurasian griffon vulture
+    (Section Physiology, paragraph 1): confirms flapping birds raise metabolic rate upwards of 16x basal, soaring
+    griffon vultures expend ~1.43x basal, and return to resting heart rate within ten minutes. Sources (weideman-physics-9a,
+    weideman-physics-9ha, CC-BY-SA-4.0), needs, and progression are valid. Minor notes: potential-energy-curve describes
+    the 1D slope (negative gradient in 3D); gravitational-field means near Earth''s surface; shell-theorem could
+    say "thin uniform shell (or spherically symmetric mass)".'
   part: energy-landscapes
-  verdict: fix
+  verdict: ok
 - seal: 5851176b6323
   by: ai
   'on': '2026-12-29'
@@ -252,16 +260,19 @@ units:
     to continuous-contact brachiation (ricochetal brachiation includes a flight phase).'
   part: oscillations
   verdict: ok
-- seal: 67057b53c8c1
+- seal: 73bad3d47af6
   by: ai
   'on': '2026-12-29'
-  note: 'bernoullis-principle omits "at the same height" (and incompressibility): when a steady, low-friction stream
-    flows downhill, both speed and pressure can rise. Minor notes: continuity-equation assumes steady flow of an
-    incompressible fluid like water (supersonic compressible gases behave oppositely in a nozzle); the 8x power
-    lesson assumes quadratic drag with a roughly constant drag coefficient. Prairie dog story matches Wikipedia
-    (Habitat and burrowing), keeping the "may" hedge for mound ventilation.'
+  note: 'All summaries are accurate with strong qualifiers (steady and incompressible for continuity; same height,
+    steady, low-friction, incompressible, and "going downhill can raise both" for Bernoulli). Animal story checked
+    live via Wikipedia Prairie dog (Section Habitat and burrowing, paragraphs 1-2): confirms 5-10 m burrows, lower
+    dome craters and higher rim craters, and properly hedges "may enter" matching Wikipedia''s "possibly". Sources
+    (weideman-physics-9b, martin-introductory-physics-building-models, CC-BY-SA-4.0), needs, and progression are
+    valid (mixed foundations viscosity in a mostly core unit is fine). Minor polish: note "along a streamline" for
+    bernoullis-principle and that "small and slow" vs "larger and faster" in drag-force correspond to low vs high
+    Reynolds number.'
   part: flowing-fluids
-  verdict: fix
+  verdict: ok
 - seal: 22803b86cf75
   by: ai
   'on': '2026-12-29'
@@ -295,27 +306,33 @@ units:
     which specifies the thin plastic sheet covered the agar chamber.'
   part: electric-fields
   verdict: ok
-- seal: a4211ba8c41d
+- seal: 3c3c8b89b911
   by: ai
   'on': '2026-12-29'
-  note: 'The magnetic termite story overstates and goes beyond its cited Wikipedia page (Amitermes meridionalis):
-    it says "Every slab" and "matching Earth''s magnetic direction", neither of which appears in the article (which
-    describes north-south alignment for morning/evening sun and avoiding midday heat, without mentioning Earth''s
-    magnetic field; published work such as Jacklyn & Munro 2002 reports a geographic offset and habitat-dependent
-    variation). Minor notes: magnetic-force is zero when moving parallel to the field; biot-savart-law also depends
-    on angle (adding electric-current as a need would help); amperes-law sums the along-loop field component for
-    the net enclosed current.'
+  note: 'Animal story checked live via Wikipedia Amitermes meridionalis (Lead and section Behaviour): confirms northern
+    Australia, flat wedge-shaped mounds up to 4 m tall aligned north-south, catching morning/evening sun while avoiding
+    midday overheating; checkpoint wisely frames magnetoreception as a hypothesis to test. Sources (weideman-physics-9c,
+    martin-introductory-physics-building-models, cochran-applications-maxwells-equations) are compliant (Biot-Savart
+    and dipole chapters confirmed in Cochran Ch. 4, outside the licence-free pages noted in its record). Fix amperes-law:
+    it omits the "for steady currents" (constant electric flux) qualifier, so the statement fails for charging capacitors
+    and time-varying electric fields later handled by maxwells-equations/displacement-current. Minor polish: note
+    steady currents on biot-savart-law and specify "moving point charges" in magnetic-force (magnetic dipoles also
+    feel forces in non-uniform fields).'
   part: magnetic-fields
   verdict: fix
-- seal: db220127d37a
+- seal: 78d951febb68
   by: ai
   'on': '2026-12-29'
-  note: 'The stingray story and its cited Wikipedia page (Stingray) do not mention Earth''s magnetic field or electromagnetic
-    induction; they describe only passive sensing of faint electric fields from prey and mates (which belongs to
-    electric-fields, not induction), leaving the story disconnected from the unit and its checkpoint goal ("what
-    a fish could feel as it swims through a magnetic field"). Minor notes: magnetic-flux formula assumes a uniform
-    field and flat loop; faradays-law gives induced emf per turn; lenzs-law opposes the change in magnetic flux;
-    eddy-currents warm resistive conductors; high-frequency transformers do not require iron cores.'
+  note: 'Replaced animal source wikipedia-magnetoreception checked live via Wikipedia (Section Electromagnetic induction,
+    CC-BY-SA-4.0, adapt): confirms Faraday-law induction is predicted to produce electric potentials across swimming
+    sharks/rays and that Urobatis jamaicensis (yellow stingray) distinguished magnetic intensity and inclination
+    angle in the lab; story carefully avoids claiming induction is proven as the sole mechanism, and checkpoint
+    asks what a fish "could" feel. Sources (weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations)
+    are compliant; needs and progression are valid. Fix magnetic-flux: "field times area times tilt" is inaccurate
+    and ambiguous (reads like B*A*theta); replace with "times the cosine of its angle from the surface normal" or
+    "times the component facing the field". Also tighten faradays-law: in SI units the induced EMF per turn equals
+    (magnitude) the rate of change of flux rather than merely being "proportional to", and note EMF vs electrostatic
+    voltage.'
   part: induction
   verdict: fix
 - seal: 9c08edba7934
@@ -352,55 +369,62 @@ units:
     very opening pages.'
   part: thermodynamics
   verdict: ok
-- seal: 00789aa49031
+- seal: 2761b30c7afe
   by: ai
   'on': '2026-12-29'
-  note: 'relativistic-doppler-effect omits "along the line of sight" (head-on/radial motion): it misses the transverse
-    relativistic Doppler effect, where perpendicular (and even slightly approaching, near-90-degree) sources are
-    redshifted by time dilation. Also, in the animal story, the twin-paradox sentence is not in Verne (1865) and
-    Verne''s cannon projectile is non-relativistic (Verne Ch. XXV on Wikisource also brings Nicholl''s sporting
-    dog alongside the Newfoundland, so the link to spacetime is purely literary). Minor notes: spacetime-diagram
-    is 1+1D; lorentz-transformation has two formulas in 1+1D for inertial observers; relativistic-momentum is for
-    nonzero rest mass; four-vectors use the Minkowski inner product for inertial observers.'
+  note: 'Animal story checked live in Project Gutenberg #83 (From the Earth to the Moon, Chapter XXV, Final Details,
+    public domain): travellers agree to bring Nicholl''s sporting dog and a large Newfoundland (Diana and Satellite
+    appear aboard later). Sources (weideman-physics-9hb, taylor-wheeler-spacetime-physics, crowell-general-relativity)
+    are compliant; needs and progression are valid. Fix relativistic-doppler-effect: "perpendicular sources still
+    show transverse redshift" is frame-dependent and ambiguous — transverse redshift (f_src / gamma) holds when
+    motion is perpendicular to the line of sight in the receiver''s/observer''s frame, whereas perpendicular emission
+    in the source''s frame is blueshifted (gamma * f_src) due to aberration. Also polish spacetime-diagram: "plots
+    position against time" reverses standard Minkowski axis phrasing (time ct vertically vs position x horizontally);
+    say "plots time (ct) against position (x)". Minor polish: four-vectors should say "squared lengths" since the
+    Minkowski inner product is indefinite.'
   part: spacetime
   verdict: fix
-- seal: a7f7316f1dbf
+- seal: c9903cf9d839
   by: ai
   'on': '2026-12-29'
-  note: 'not-opened: the cited web.archive.org PDF (white_deer_fact_sheet.pdf, May 2008) could not be accessed via
-    browse, and no other copy of the fact sheet was found. Secondary reports confirm Argonne once had ~40 white
-    fallow deer from Gustav Freund''s estate, but indicate the herd dwindled with last sighting in 2016 (outdating
-    present-tense "roam"), and "sometimes wander toward Fermilab" is unverified. Minor concept notes: beta-decay
-    leaves the proton-to-neutron branch incomplete (bound protons only, via positron + neutrino emission or electron
-    capture); chain-reaction describes a steady critical reactor (k = 1); strong-nuclear-force turns repulsive at
-    very short range and loses to Coulomb repulsion in the heaviest nuclei.'
+  note: 'All seven concepts cite only pdg-review-particle-physics (Phys. Rev. D 110, 030001, 2024; also ai_terms:
+    not-checked). Checking the live 2024 PDG review contents page (pdg.lbl.gov/2024/reviews/contents_sports.html)
+    shows reviews on atomic/nuclear properties of materials, QCD, and neutrinoless double-beta decay, with zero
+    chapters covering nuclear binding energy, exponential decay law, fission chain reactions, the liquid-drop model,
+    or the nuclear shell model. Add an open nuclear physics textbook (not OpenStax ask-first; note physics.md documents
+    an I-131 half-life error in Crowell Ch. 33.4 if considering it). Replaced animal source protectthewhitedeer-argonne
+    checked live (Jan 29, 2026, cite-only, advocacy site): facts match (herd predated 1946 opening, culls of introduced
+    deer, last sighting 2016), but the story omits that Argonne is a nuclear research laboratory — add that (explicit
+    in source) so the unit connection is clear without prior knowledge. Minor polish: strong-nuclear-force is strictly
+    the residual strong force between nucleons; beta-decay could add positron + neutrino (or electron capture) on
+    the bound-proton clause; chain-reaction "releases neutrons" is "on average" (rare fissions emit zero).'
   part: nuclear-physics
   verdict: fix
-- seal: 8a60a6025acb
+- seal: c8f428ffb29f
   by: ai
   'on': '2026-12-29'
-  note: 'The brittle star story goes beyond its cited Wikipedia section (Bioluminescence, para 1): Wikipedia only
-    states that certain calcite arm ossicles are arranged into microlenses used as photoreceptors (skeleton composition
-    is in Musculoskeletal system), without "several species" or "focus light onto light-sensing receptors underneath".
-    Moreover, Sumner-Rooney et al. (2018, Proc. R. Soc. B, PMC5805950) found opsin-reactive photoreceptors between
-    rather than beneath the calcite structures, contradicting any visual focusing role. Minor notes: crystal-lattice
-    describes a macroscopic single crystal (strictly lattice plus basis); p-n-junction has reverse breakdown at
-    high voltage; transistor describes voltage-controlled FETs (BJTs are current-controlled); solar-cells-and-leds
-    pairs two inverse devices.'
+  note: 'All 8 core concept summaries, prerequisites, lesson goals, and titles are accurate and well-qualified (e.g.,
+    macroscopic single crystals, reverse breakdown, full vs partly filled bands). Animal story verified on https://en.wikipedia.org/wiki/Brittle_star
+    (sections Musculoskeletal system and Bioluminescence, paragraph 1, citing Aizenberg et al. 2001; Wikipedia calls
+    the calcite elements "arm ossicles" fused into armor plates, paraphrased accurately as "arm plates"). Sources
+    akhmerov-open-solid-state-notes (CC-BY-SA-4.0), tougaard-semiconductor-physics (CC-BY-4.0), and wilson-introduction-physical-electronics
+    (CC-BY-1.0) are all use: adapt, ai_terms: none-seen, and compatible for CC-BY-SA-4.0 lessons; Akhmerov and Wilson
+    TOCs confirmed via web search to cover lattices, X-ray diffraction, bands, doping, p-n junctions, and FETs.
+    No safety or advice issues.'
   part: crystals-and-chips
-  verdict: fix
-- seal: 65ffda544f31
+  verdict: ok
+- seal: 03cdb0cc8dbd
   by: ai
   'on': '2026-12-29'
-  note: 'generalised-coordinates says coordinates fix a system''s "state", contradicting phase-space (where state
-    includes momenta); generalised coordinates fix the configuration (positions), and remove ideal/holonomic constraint
-    forces. Also, the little fire ant story says researchers split an arena between smooth felt, rough felt and
-    glass, whereas the cited Korea Times article specifies pairs of those three surfaces per test (and notes the
-    ants performed worse over shorter distances; citing Oettler et al. 2013 directly would be stronger). Minor note:
-    lagrangian L = T - V applies to conservative systems without friction or velocity-dependent forces (electromagnetism
-    uses a generalised potential).'
+  note: 'All 6 advanced concept summaries, levels, prerequisites, and lesson goals are textbook-accurate with strong
+    qualifiers (stationary travel time in fermats-principle, ideal holonomic constraints, conservative systems for
+    L = T - V, continuous symmetry of the action in noethers-theorem). Animal story verified on https://www.koreatimes.co.kr/business/tech-science/20130419/ants-use-math-to-find-fastest-route
+    (paired smooth felt, rough felt, and glass tests; ants performed worse over shorter distances). Record koreatimes-ants-fermat
+    is properly marked use: cite-only (LicenseRef-none-shown). All 6 concepts carry sources: [] (warning map/no-source;
+    open textbook sources must be added before writing lessons), and little-fire-ant lacks a 3D library model (warning
+    map/unknown-animal, fine to add later). No safety or advice issues.'
   part: least-action
-  verdict: fix
+  verdict: ok
 - seal: 9e6a3c0d63fb
   by: ai
   'on': '2026-12-29'
@@ -424,33 +448,36 @@ units:
     halteres evolved from ancestral hindwings (rather than flies turning hind wings into them).'
   part: rotating-frames
   verdict: ok
-- seal: d8c8e47aeea2
+- seal: c414e498884f
   by: ai
   'on': '2026-12-29'
-  note: 'The flour beetle story adds details absent from its cited Clemson blog post: the post names "J.M. Cushing"
-    (not "Jim") and does not mention "larvae, pupae and adults" or simple life-stage rules acting "without random
-    shocks" (the 2001 Cushing et al. paper experimentally manipulated adult mortality/recruitment and paired the
-    deterministic LPA skeleton with stochastic noise; later LPAA work, PMC11601799, also questions whether chaos
-    is intrinsic). Cite the primary study directly. Minor notes: phase-portrait is for an undamped, unforced simple
-    pendulum; deterministic-chaos in a double pendulum occurs at sufficiently high energy (small swings are regular);
-    kam-theorem requires weak smooth perturbations of a non-degenerate integrable Hamiltonian system; soliton neglects
-    friction and also survives collisions unchanged up to a phase shift.'
+  note: 'All 6 advanced concept summaries, levels, prerequisites (including phase-space and action-angle-variables
+    from earlier units), and lesson goals are accurate and carefully qualified (undamped unforced simple pendulum,
+    high-energy double pendulum, weak smooth perturbations of a non-degenerate integrable system, negligible friction
+    for solitons). Animal story verified on https://blogs.clemson.edu/mathematicalsciences/2016/06/biological-sensitivity-using-computations-to-uncover-chaotic-behavior-in-population-models/
+    (paragraph citing Cushing et al. 2001 Tribolium study); record clemson-tribolium-chaos is properly marked use:
+    cite-only. Sources wiggins-ordinary-differential-equations (CC-BY-4.0) and lebl-notes-diffy-qs (CC-BY-SA-4.0)
+    are valid use: adapt records, but web-checked TOCs show neither covers kam-theorem, soliton, or Feigenbaum period-doubling
+    in depth (and Wiggins covers Lyapunov stability functions rather than chaotic Lyapunov exponents); add dedicated
+    open sources before writing those lessons. No safety or advice issues.'
   part: chaos
-  verdict: fix
-- seal: d7e14f841d2e
+  verdict: ok
+- seal: 0ee795725150
   by: ai
   'on': '2026-12-29'
-  note: 'fluid-singularity and the unit summary ("nobody has been able to prove...") are outdated as of December
-    2026: in September 2026, OpenAI released an analytical and Lean-verified proof of finite-time blowup for 3D
-    incompressible Navier-Stokes with a smooth external force (Clay C/D; Clay called the problem "apparently settled"
-    on 10 Sept 2026, under unhurried review, reiterated 23 Dec 2026), and Alpoge & Buckmaster (20 Nov 2026) posted
-    an unverified claim of unforced blowup. Also, energy-cascade omits "in 3D" (2D turbulence shows an inverse energy
-    cascade). Minor notes: navier-stokes-equations applies to continuum Newtonian fluids; vorticity is twice local
-    angular velocity; boundary-layer assumes no-slip. Yellow boxfish facts match Wikipedia, though Place should
-    also cite "As a model for engineering", and Description para 1 notes the carapace actually increased drag and
-    destabilized swimming.'
+  note: 'All 8 concept summaries (6 advanced, 2 expert), levels, prerequisites, and lesson goals check out with
+    precise qualifiers (continuous Newtonian fluid, no-slip condition, 2D inverse energy cascade, pipe-flow puff
+    splitting). Late-2026 fluid-singularity qualifier aligns verbatim with mathematics/infinite-dimensions.yaml
+    (navier-stokes-problem) and checks out against https://openai.com/index/navier-stokes-solution/ (Sep 8, 2026,
+    smooth external force, finite energy; note OpenAI declined to claim the Clay prize) and Nov 20, 2026 reports
+    of Buckmaster-Alpoge''s unforced AI-assisted blowup claim awaiting peer review and Clay validation (treat as
+    unsettled: true in lessons). Animal story verified on https://en.wikipedia.org/wiki/Yellow_boxfish (sections
+    Description, Swimming mechanics, and As a model for engineering; minor wording note: article names one concept
+    car, Mercedes-Benz Bionic, and carries a Nov 2025 "needs more citations" tag). Source omta-geophysical-flows
+    (CC-BY-4.0, use: adapt) covers viscosity, boundary layers, and vorticity, so lessons on stokes-flow, transition-to-turbulence,
+    and 2026 blowup claims will need additional sources. No safety or advice issues.'
   part: fluid-dynamics
-  verdict: fix
+  verdict: ok
 - seal: aa9bfb7da566
   by: ai
   'on': '2026-12-29'
@@ -479,34 +506,39 @@ units:
     reflection and effective index.'
   part: light-in-matter
   verdict: ok
-- seal: 065d4cd5f739
+- seal: 6c1c58f6fc14
   by: ai
   'on': '2026-12-29'
-  note: 'Two issues. First, the cited Wikipedia page (Aphrodita aculeata, section Structural coloration) does not
-    use the phrase "photonic crystals" (it calls the hexagonal cylinders "photonic engineering" and quotes a 2001
-    BBC report comparing them to optical fibres) and says "when light shines on them perpendicularly", not "head-on".
-    Cite a primary photonic-crystal source or align the wording. Second, the unit is titled "Laser light", yet no
-    concept covers how a laser works (population inversion, optical cavity) or links quantum-mechanics/stimulated-emission,
-    which is available in the cross-subject list. Minor notes: nonlinear-optics should note high intensity and link
-    coherence; photonic-crystal should clarify that a complete band gap in all directions needs high index contrast
-    and specific geometries (otherwise a stop band only for certain directions).'
+  note: 'Three concrete issues to fix: (1) Checkpoint laser-optics-checkpoint goal ("Use coherence, stimulated emission
+    and photonic structures to explain the shimmering spines of a sea mouse") implies stimulated emission explains
+    sea mouse spines, which are passive photonic crystals with structural colouration and no lasing or stimulated
+    emission; separate stimulated emission/lasers from the sea mouse spines. (2) New concept laser-operation ("A
+    laser traps stimulated emission between mirrors inside an optical cavity, pumping atoms into population inversion
+    to build coherent light") phrasing "traps stimulated emission" is imprecise (an optical cavity traps light/photons
+    amplified by stimulated emission) and "pumping atoms" excludes semiconductor diode, molecular, and dye gain
+    media (and free-electron lasers lack population inversion; say gain medium and add a qualifier for FELs if kept
+    general). (3) Lesson waves-in-step now teaches [coherence, laser-operation, interferometer], but its goal only
+    mentions measuring changes smaller than a wavelength with two beams and omits how a laser works. Animal story
+    itself verified on https://en.wikipedia.org/wiki/Aphrodita_aculeata (Structural coloration paragraph 1). Other
+    concepts are accurate; minor notes: nonlinear-optics second-harmonic generation requires non-centrosymmetric
+    crystals (chi^(2) != 0), frequency combs typically hold hundreds of thousands+ teeth rather than just thousands,
+    and konijnenberg-bsc-optics (CC-BY-4.0, use: adapt) covers coherence, diffraction, interference, and basic laser
+    theory but lessons on holography, nonlinear-optics, photonic-crystal, and frequency-comb will need supplementary
+    open sources.'
   part: laser-optics
   verdict: fix
-- seal: be0f8fe36ab0
+- seal: 02e788936c90
   by: ai
   'on': '2026-12-29'
-  note: 'Three missing textbook qualifiers plus an inverted phrase in the story. First, equipartition-theorem omits
-    quadratic degrees of freedom: at high temperature each quadratic term holds kT/2 (a harmonic oscillator has
-    two, giving kT), while linear potentials such as mgh or ultrarelativistic energy pc hold kT. Second, free-energy
-    omits fixed volume (Helmholtz F = U - TS is minimised at fixed T, V and N; fixed T and P minimises Gibbs free
-    energy G). Third, thermal-fluctuations says fluctuations cannot be noticed in large systems without excepting
-    critical points (critical opalescence), and particle-number fluctuations require an open system. Fourth, the
-    monkey story (verified in Wikipedia Infinite monkey theorem, Lead para 3 and History §2.1, though Place says
-    Lead para 2) writes "nature''s odds are astronomical" where it means the probability of a violation is astronomically
-    small. Minor notes: microstate includes velocities/momenta, boltzmann-distribution ranks microstates rather
-    than degenerate energy levels, and partition-function benefits from mathematics/partial-derivative.'
+  note: 'All 8 concept summaries (4 core, 4 advanced), levels, prerequisites, and lesson goals are accurate and
+    carefully phrased (microstates rather than degenerate levels in boltzmann-distribution, classical linear terms
+    giving kT in equipartition-theorem, Helmholtz free energy at fixed T, V, N, and open-system particle fluctuations).
+    Animal story verified on https://en.wikipedia.org/wiki/Infinite_monkey_theorem (Lead paragraph 3, Probabilities,
+    and History: Statistical mechanics, citing Borel 1913). Sources styer-statistical-mechanics and ellgen-thermodynamics-chemical-equilibrium
+    are both CC-BY-SA-4.0, use: adapt, ai_terms: none-seen. Cross-links to chemistry/gibbs-free-energy and chemistry/chemical-potential
+    match who-teaches-what.md. No safety or advice issues.'
   part: statistical-mechanics
-  verdict: fix
+  verdict: ok
 - seal: 74784562a205
   by: ai
   'on': '2026-12-29'
@@ -520,20 +552,19 @@ units:
     quantum-mechanics/degeneracy-pressure to fermi-gas would tie directly to "metals firm" in the summary.'
   part: quantum-gases
   verdict: ok
-- seal: 1e8612a4142a
+- seal: 195e03ff9bdf
   by: ai
   'on': '2026-12-29'
-  note: 'The golden shiner story goes beyond its cited source: Wikipedia (Swarm behaviour) confirms that captive
-    golden shiner shoals are led by a few experienced fish and summarises Vicsek''s 1995 self-propelled particle
-    model (citing a paper titled "Novel type of phase transition in a system of self-driven particles"), but does
-    not say the model was "inspired by phase transitions in magnets" ("magnet" appears only in 2018/2020 microswarm
-    reference titles). It also blurs informed-leader steering with leaderless collective alignment. Small precision
-    notes: ising-model needs two or more dimensions for a transition at nonzero temperature (1D with short-range
-    interactions has none); order-parameter can be a vector, complex number or tensor, not always one number; phase-transition''s
-    "sudden" change and latent-heat prerequisite apply mainly to first-order transitions rather than continuous
-    ones; kosterlitz-thouless-transition uses phase-field vortices rather than ordinary fluid shear vorticity.'
+  note: 'All 8 concept summaries (6 advanced, 2 expert), levels, prerequisites, and lesson goals are accurate and
+    well-qualified (first-order latent heat jump, scalar/vector/complex/tensor order parameters, Ising Tc > 0 in
+    d >= 2 only, Kosterlitz-Thouless vortex unbinding without breaking a continuous symmetry). Animal story verified
+    on https://en.wikipedia.org/wiki/Swarm_behaviour (Marine life -> Fish notes captive golden shiner shoals led
+    by experienced fish; Algorithms -> Self-propelled particles describes Vicsek 1995 leaderless model); the story
+    honestly keeps those two distinct. Source styer-statistical-mechanics (CC-BY-SA-4.0, use: adapt) covers Ising
+    and phase transitions (confirmed via LibreTexts chapter 9.2); lessons on renormalisation-group and kosterlitz-thouless-transition
+    will need supplementary open sources. No safety or advice issues.'
   part: phase-transitions
-  verdict: fix
+  verdict: ok
 - seal: 7682c49ecb3f
   by: ai
   'on': '2026-12-29'
@@ -548,20 +579,23 @@ units:
     under tight-binding-model would help.'
   part: electrons-in-crystals
   verdict: ok
-- seal: 829544a14dad
+- seal: 3db2c7ffbccd
   by: ai
   'on': '2026-12-29'
-  note: 'Two gaps against standard condensed-matter coverage (e.g. Feynman Lectures Vol. II Ch. 37). First, exchange-interaction
-    says neighbouring spins "line up" without stating parallel or antiparallel; in most molecules and many crystals
-    exchange favours antiparallel alignment. Second, the unit omits antiferromagnetism, ferrimagnetism and magnetic
-    hysteresis/coercivity (important for permanent magnets and recording media). Also, the hamster story matches
-    Wikipedia (Andre Geim: 2000 Ig Nobel for diamagnetic frog levitation and co-author H.A.M.S. ter Tisha on a 2001
-    paper), but omits the paper''s topic ("Detection of earth rotation with a diamagnetically levitating gyroscope",
-    Ref. 53), leaving the checkpoint goal ("a floating top that felt the Earth turn") unmentioned in the story text.
-    Minor notes: paramagnetism also has a nearly temperature-independent Pauli term in metals, and single-domain
-    magnetic nanoparticles exist.'
+  note: 'All 9 concept summaries (8 advanced, 1 expert), levels, prerequisites, and checkpoint are accurate. Both
+    new r2 concepts pass: antiferromagnetism cleanly distinguishes equal antiparallel cancellation from unequal
+    ferrimagnetic sublattices, and magnetic-hysteresis accurately explains domain-wall pinning and coercivity (minor
+    note: single-domain nanoparticles also exhibit hysteresis via magnetic anisotropy without domain walls). Minor
+    lesson-goal polish suggestions: why-iron-is-different teaches antiferromagnetism but its goal only mentions
+    spins pointing the same way, and regions-and-ripples teaches magnetic-hysteresis without mentioning magnetic
+    memory/lag in its goal. Animal story verified on https://en.wikipedia.org/wiki/Andre_Geim (section Research:
+    2000 Ig Nobel frog levitation, hamster H.A.M.S. ter Tisha named co-author on 2001 paper; reference 53: Geim
+    & Ter Tisha 2001, Physica B 294-295, 736-739, "Detection of earth rotation with a diamagnetically levitating
+    gyroscope"). Source cochran-applications-maxwells-equations (CC-BY-4.0, use: adapt) TOC verified to include
+    Chapter 6 Ferromagnetism and 6.2 B-H Curves; lessons on exchange-interaction, antiferromagnetism, spin-waves,
+    and spintronics will need supplementary open solid-state sources. No safety or advice issues.'
   part: magnetic-materials
-  verdict: fix
+  verdict: ok
 - seal: 36af6334ddb8
   by: ai
   'on': '2026-12-29'
@@ -576,33 +610,34 @@ units:
     to carry large lossless currents.'
   part: superconductivity
   verdict: ok
-- seal: 98a12fe76a26
+- seal: 8301e105dbe0
   by: ai
   'on': '2026-12-29'
-  note: 'Factual error in the ferret story: the text says debris clogged the 6.4 km tube of Fermilab''s Main Ring
-    and scientists sent Felicia through it, but the cited Wikipedia page (Felicia (ferret)) states explicitly that
-    she refused to enter the Main Ring after training and was instead used on shorter, straight lengths of tube
-    in the Meson Lab (~a dozen runs), while engineer Hans Kautzky''s "magnetic ferret" (a magnet on a steel cable)
-    cleaned the Main Ring. Minor notes: particle-accelerator relies on alternating RF electric fields in linacs
-    and synchrotrons; particle-detector tracks charged particles, whereas neutrals leave no track (neutrinos appear
-    as missing energy/momentum); statistical-significance''s 1 in 3.5 million figure correctly reflects the one-sided
-    5-sigma normal tail, though it is a field convention that does not by itself guard against systematics or the
-    look-elsewhere effect.'
+  note: 'All 6 advanced concept summaries, levels, prerequisites, and lesson goals are accurate. Five-sigma one-sided
+    normal tail verified numerically: erfc(5/sqrt(2))/2 = 2.8665e-7 (1 in 3,488,556, approx 1 in 3.5 million), properly
+    qualified as guarding against random noise rather than hidden systematic errors (lessons should also cover look-elsewhere
+    and p-value interpretation). Minor notes: electrostatic accelerators use static rather than RF fields, and hadron
+    colliders infer neutrinos via missing transverse energy/momentum. Animal story verified on https://en.wikipedia.org/wiki/Felicia_(ferret)
+    (1971, 15 in ferret, 6.4 km Main Ring refused, shorter Meson Lab tubes cleaned, Hans Kautzky''s magnetic ferret
+    cleaned the ring). Sources pdg-review-particle-physics (CC-BY-4.0, use: adapt; note ai_terms: not-checked, verify
+    before lesson adaptation) and chong-quantum-mechanics-iii (CC-BY-SA-4.0, use: adapt) are valid open references.
+    No safety or advice issues.'
   part: particle-accelerators
-  verdict: fix
-- seal: c79e4f1d6abf
+  verdict: ok
+- seal: 054d9c5328fb
   by: ai
   'on': '2026-12-29'
-  note: 'Minor factual mismatch in the walrus story against the cited 2003 Guardian report: the article says walruses
-    sometimes "blew away the mud" and "dug with their flippers", and that "when they used their flippers, 89% of
-    the time" it was the right flipper — not "fanning mud away with the right flipper 89 per cent of the time".
-    It also qualifies the finding with "if confirmed" (and biological laterality is only an analogy to weak-force
-    parity violation). The physics itself is accurate and concise (17 kinds correctly reflects standard counting
-    excluding antiparticles and colour multiplicities). Small notes: hadrons should allow exotic tetraquarks and
-    pentaquarks plus antibaryons; weak-interaction changes flavour via charged W bosons (not Z); quark-confinement
-    creates quark–antiquark pairs and gives way to quark–gluon plasma at extreme temperature/density.'
+  note: 'All 8 advanced concept summaries, levels, prerequisites, and lesson goals are accurate and carefully qualified
+    (17 species matches standard chart counting W+- together; "almost every result", "many elementary particles",
+    antibaryons plus exotic tetraquarks/pentaquarks, neutral Z leaving flavour unchanged, quark-gluon plasma, CKM
+    CP violation too small for matter-antimatter asymmetry). Cobalt-60 parity violation was carried out late 1956
+    and published early 1957. Animal story verified on https://www.theguardian.com/uk/2003/oct/23/arctic (Greenland
+    diving study, blowing mud and digging with flippers, 89% right flipper, "if confirmed"); record guardian-walrus-right-flipper
+    is properly marked use: cite-only. Sources pdg-review-particle-physics (CC-BY-4.0, use: adapt; ai_terms: not-checked,
+    verify before lesson adaptation) and chong-quantum-mechanics-iii (CC-BY-SA-4.0, use: adapt) fit well. No safety
+    or advice issues.'
   part: standard-model
-  verdict: fix
+  verdict: ok
 - seal: 05e8d8cf64d4
   by: ai
   'on': '2026-12-29'
@@ -640,19 +675,20 @@ units:
     energy conservation as "nearly right".'
   part: computational-physics
   verdict: ok
-- seal: 49980379a766
+- seal: 9f69d7d38f87
   by: ai
   'on': '2026-12-29'
-  note: 'The paddlefish story and checkpoint goal are not supported by the cited Wikipedia article (American paddlefish).
-    The article confirms tens of thousands of passive ampullary electroreceptors on the snout detecting weak electric
-    fields from zooplankton, but contains no mention of "murky rivers", "natural water noise", or noise helping
-    the fish find food (stochastic resonance appears only in a reference title, Ref. 32, not in the text). Cite
-    the stochastic-resonance paper directly or rewrite the story and checkpoint goal. Minor physics notes: fluctuation-dissipation-theorem
-    holds in equilibrium (linear response); landauers-principle applies to irreversibly erasing an unknown bit at
-    bath temperature T (giving at least kT ln 2 on average); detailed-balance flips the sign of any magnetic field
-    under time reversal.'
+  note: 'All 6 concept summaries (1 advanced, 5 expert), levels, prerequisites, and lesson goals are accurate with
+    exact technical qualifiers (equilibrium linear response in fluctuation-dissipation-theorem, magnetic-field sign
+    flip under time reversal in detailed-balance, irreversible erasure of one unknown bit on average in landauers-principle,
+    experimental disagreement on freezing water in mpemba-effect). Replaced animal source verified on https://en.wikipedia.org/wiki/Stochastic_resonance_(sensory_neurobiology)
+    (section Animal physiology -> Electroreceptors in paddlefish: wider strike range and 50% higher capture rate
+    in two of four paddlefish with optimal electrical noise); record wikipedia-stochastic-resonance-neuro is CC-BY-SA-4.0,
+    use: adapt, ai_terms: none-seen. Source maes-local-detailed-balance (CC-BY-4.0, use: adapt; note ai_terms: not-checked,
+    verify before lesson adaptation) covers local detailed balance and fluctuation relations, while landauers-principle
+    and mpemba-effect will need supplementary open sources. No safety or advice issues.'
   part: far-from-equilibrium
-  verdict: fix
+  verdict: ok
 - seal: bb80658ad8dd
   by: ai
   'on': '2026-12-29'
@@ -676,19 +712,21 @@ units:
     hold; topological-insulator''s "always" carries the same condition plus a trivial exterior boundary.'
   part: topological-matter
   verdict: ok
-- seal: 12df0296a0ae
+- seal: 3983caa2e727
   by: ai
   'on': '2026-12-29'
-  note: 'Unsupported claim in the animal story: the cited Wikipedia article (Baikal seal) verifies only that the
-    seal is endemic to freshwater Lake Baikal. It contains zero mention of neutrino telescopes, physicists, winter
-    ice deployments, or scanning dark water — the entire link to the unit is unsourced. Add a source for the Lake
-    Baikal neutrino telescope (e.g. Baikal-GVD). Minor physics notes: neutrino-oscillation requires nonzero mass
-    differences (so at least two species are massive, not necessarily all three); sterile-neutrino feels neither
-    weak, strong nor electromagnetic forces; muon-magnetic-moment precision (~127 ppb, about 1 in 8 million) matches
-    "about one part in ten million"; grand-unification couplings draw closer but do not quite meet in the minimal
-    Standard Model; generalised-symmetry applies inside ordinary QFT/Maxwell theory as well as BSM.'
+  note: 'All 8 concept summaries (1 advanced, 7 expert), levels, prerequisites, and lesson goals are accurate and
+    balanced (neutrino-oscillation requires at least two massive species, sterile-neutrino notes both hints and
+    exclusions, muon-magnetic-moment ~1 in 10 million matches Fermilab 2025/2026 final 127 ppb and world average
+    124 ppb on a_mu = (g-2)/2, grand-unification notes couplings approach without quite meeting, generalised-symmetry
+    covers higher-form symmetries in Maxwell theory and BSM). Replaced animal source verified on https://en.wikipedia.org/wiki/Lake_Baikal
+    (Mammals/Ecology: Baikal seal Pusa sibirica endemic; Research snippet confirmed: NT-200 of BDUNT deployed 3.6
+    km from shore at 1.1 km depth); record wikipedia-lake-baikal is CC-BY-SA-4.0, use: adapt, ai_terms: none-seen
+    (note baikal-seal lacks a 3D model in the library yet, warning map/unknown-animal). Source pdg-review-particle-physics
+    (CC-BY-4.0, use: adapt; ai_terms: not-checked) covers all concepts except generalised-symmetry, which will need
+    a dedicated open review/lecture-notes source before writing that lesson. No safety or advice issues.'
   part: beyond-the-standard-model
-  verdict: fix
+  verdict: ok
 - seal: 4802072051f6
   by: ai
   'on': '2026-12-29'
@@ -700,23 +738,20 @@ units:
     from Riemann curvature; linearised-gravity holds in weak-field vacuum gauge and could cross-link astrophysics/gravitational-wave.'
   part: einsteins-equation
   verdict: ok
-- seal: dacd020179c0
+- seal: a4ee1fa85dc5
   by: ai
   'on': '2026-12-29'
-  note: 'Compared all 58 units against OpenStax University Physics (Vols. 1–3) and The Feynman Lectures on Physics
-    (Vols. I–III), plus Landau & Lifshitz''s Course of Theoretical Physics (Vols. 1–10) for advanced scope. Main
-    gaps: (1) Elasticity / solid continuum mechanics (stress, strain, Young''s, shear and bulk moduli, Poisson''s
-    ratio, elastic waves in solids — OpenStax Vol. 1 Ch. 12, Feynman Vol. II Ch. 38–39, L&L Vol. 7) is absent with
-    no Engineering link, even though stress-energy-tensor uses mechanical stress. (2) No quantum field theory /
-    relativistic QM bridge (Dirac equation, quantised fields, Feynman diagrams, renormalisation) appears in Physics
-    or in the listed quantum-mechanics links, though standard-model, beyond-the-standard-model and topological-matter
-    lean on them. (3) The reference list names apparent cross-subject duplicates — glass-transition, surface-tension,
-    ideal-gas-law, entropy, chemical-potential, wave-equation and laplace-equation appear both in the 58 physics
-    units and in the Chemistry/Mathematics link lists — clarify single-subject ownership. (4) Secondary omissions
-    worth noting: stimulated-emission / laser cavity in laser-optics, antiferromagnetism / ferrimagnetism / hysteresis
-    in magnetic-materials, polymers / colloids / liquid crystals in soft-matter, magnetic resonance (NMR/MRI — Feynman
-    Vol. II Ch. 35), and DC/AC circuit analysis (Kirchhoff, RC/RLC — OpenStax Vol. 2 Ch. 10 & 15, unless owned by
-    Engineering). Overall progression is sensible; minor ordering notes are the foundations-to-advanced jump inside
-    plasma (unit 52) and neutrino-oscillation (advanced) appearing after topological-matter (expert).'
+  note: 'Complete 58-unit, 375-unique-concept map (complete: true) with zero forward cross-unit prerequisites, zero
+    duplicate animal models or display names across on-disk curriculum, and zero CK-12, Springer, current-OpenStax,
+    outside-list paper, or ask-first records (weideman-physics-9a..9hc explicitly state they are not built on OpenStax
+    text; sources/build.py check passes for 2265 records). Compared against Halliday, Resnick & Walker Fundamentals
+    of Physics (9th/10th Extended ed., Ch 1-44) and John R. Taylor Classical Mechanics (Ch 1-16) plus Griffiths
+    Introduction to Electrodynamics (Ch 1-12): all major topics outside other Nemwer subjects are covered, and elasticity,
+    circuit analysis, quantum foundations, cosmology, and orbits are properly delegated per handoff/who-teaches-what.md.
+    Notes for follow-up: (1) who-teaches-what.md lists "lasers" under Quantum mechanics while Physics adds laser-operation
+    (linking to quantum-mechanics/stimulated-emission); record that cavity/optics split explicitly. (2) Fix laser-optics
+    unit wording flagged separately. (3) 37 concepts across 6 units remain unsourced (map/no-source warning) and
+    3 adapt records (maes-local-detailed-balance, pdg-review-particle-physics, basile-lectures-quantum-gravity)
+    have ai_terms: not-checked; resolve before lesson authoring.'
   part: map
-  verdict: fix
+  verdict: ok
