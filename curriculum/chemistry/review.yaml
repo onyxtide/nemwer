@@ -46,15 +46,16 @@ units:
     atomic-nucleus says "tens of thousands of times narrower", which spans roughly 10^4 (heavy) to 10^5 (hydrogen).'
   part: inside-the-atom
   verdict: ok
-- seal: 21048d660f5a
+- seal: 47d61bcb1adb
   by: ai
   'on': '2026-12-29'
-  note: Checked concepts, levels, needs, lessons, and the Shubin Lab Tiktaalik page. metals-and-nonmetals states
-    "The nonmetals stand at the top right" without noting hydrogen at the top left (and not all metals are bendable
-    at room temperature, e.g. mercury). Also, the Shubin Lab page confirms the 2004 Canadian Arctic discovery of
-    a 375-million-year-old transitional fish, but does not itself state that it was expected beforehand.
+  note: 'Concepts are accurate, beginner-friendly, and properly qualified ("tend to", "often", "usually", "same
+    main group", covering He and transition metals). Prerequisites are valid and ordered cleanly. Opened shubinlab.uchicago.edu/research-2-2/:
+    confirms Tiktaalik roseae is a 375-million-year-old fossil fish found in the Canadian Arctic in 2004 bridging
+    lobe-finned fish and tetrapods (Place matches). Minor note: lesson 1 can mention Mendeleev originally ordered
+    mainly by atomic mass before Moseley switched to atomic number.'
   part: periodic-table
-  verdict: fix
+  verdict: ok
 - seal: da10ca413290
   by: ai
   'on': '2026-12-29'
@@ -109,39 +110,38 @@ units:
     element".'
   part: counting-atoms
   verdict: ok
-- seal: 7eacfe5b4fc0
+- seal: c01cf376a05d
   by: ai
   'on': '2026-12-29'
-  note: Checked concepts, levels, needs, lessons, and Robert Boyle's Philosophical Works (1738), vol. 2, Pneumatics,
-    section 114 (p. 541, Internet Archive full text), which verbatim confirms the viper in the exhausted receiver
-    with a conspicuous bubble moving to and fro in the aqueous humour of one eye. However, gas-laws states "Half
-    the space means double the pressure" without "at constant temperature and fixed amount" (false for rapid/adiabatic
-    compression) and omits "fixed amount" for Charles's law and the ideal-gas limit. gas-solubility states "less
-    when the liquid is warm" without "usually" (exceptions include He in water above ~30 C, several gases in organic
-    solvents, and reactive gases such as HCl and NH3).
+  note: 'Charles''s law in `gas-laws` ("warming raises volume proportionally at constant pressure") and `ideal-gas-law`
+    ("in step with the number of moles and the temperature") omit "absolute (kelvin)" temperature; proportionality
+    fails in Celsius or Fahrenheit, a common beginner trap. Also specify ideal/low-pressure conditions in `ideal-gas-law`
+    and soften "describe them all" in Summary. Checked Boyle (1738) Vol. 2 OCR text on archive.org (philosophica02boyl1738):
+    Pneumatics, Physico-mechanical Experiments, section 114, p. 541 confirms a viper in the exhausted receiver had
+    "a conspicuous bubble moving to and fro, in the aqueous humour of one of its eyes". Prerequisites are valid.'
   part: gases
   verdict: fix
-- seal: 45e49b13da97
+- seal: b887bb5744fc
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and the FAU Biophysics Group release (5 Apr 2018), which backs
-    the king penguin 2D-liquid radial distribution analysis. However, phase-change omits "for a pure substance at
-    constant pressure" and says all heat goes into "pulling the particles apart", which is inaccurate for ice melting
-    (liquid water is denser; heat breaks and distorts hydrogen bonds). Similarly, Lesson 1 says "boiling soup never
-    gets hotter", though dissolved solutes concentrate as water boils off. Small note: structure-of-liquids says
-    "a few neighbours", whereas simple liquids such as argon have ~12.'
+  note: 'Concepts and qualifiers ("At constant pressure, a pure substance") are accurate and prerequisites are valid.
+    Opened bio.physik.fau.de/2018/04/05/structural-organisation-and-dynamics-in-king-penguin-colonies/: confirms
+    nestless king penguins keep pecking distance, aerial images analysed with the radial distribution function resemble
+    a 2D liquid (Place matches). Minor notes: in `structure-of-liquids`, "its nearest neighbours" is more precise
+    than "a few neighbours" (simple liquids average ~10–12); `phase-diagram` applies to a pure substance at equilibrium
+    and can hint at the supercritical region taught later in maps-of-phases.'
   part: liquids-and-solids
-  verdict: fix
-- seal: 5387eeea5e6b
+  verdict: ok
+- seal: 48923b58877e
   by: ai
   'on': '2026-12-29'
-  note: Checked concepts, levels, needs, lessons, and the Cornell Lab Acorn Woodpecker Life History page. atomic-size
-    states period and group trends without "usually"/"generally", omitting well-known exceptions such as Ga being
-    smaller than Al (d-block contraction), Hf ~ Zr (lanthanide contraction), and transition-metal dips. electron-configuration
-    omits Hund's rule and notes on Madelung/Aufbau exceptions (e.g. Cr, Cu); electron-affinity should specify "first"
-    electron affinity, the IUPAC sign convention (positive when released), and the Cl > F anomaly. Story is mostly
-    backed, though the source says "nuts—primarily acorns" and notes woodpeckers reuse old holes as well as drilling
-    new ones.
+  note: The acorn woodpecker story states "drill a hole for every acorn, 50,000 and more in a single tree", whereas
+    Cornell Lab of Ornithology (allaboutbirds.org/guide/Acorn_Woodpecker/lifehistory, section Food) says they store
+    "nuts—primarily acorns" in individually drilled holes in "one or more storage trees" (granaries holding upwards
+    of 50,000 nuts) and reuse old holes each year. Revise the story to match the source. Also soften Summary's "strict
+    rules" and note in `electron-configuration` that roughly twenty d- and f-block elements depart from the simple
+    Madelung filling order, not just "a few". `electron-affinity` sign convention is clearly stated and Cl > F >
+    Br > I > At holds (At ~233 kJ/mol, Leimbach 2020; Au ~223 kJ/mol). Prerequisites are valid.
   part: electrons-in-atoms
   verdict: fix
 - seal: e5e33aea34b2
@@ -166,19 +166,17 @@ units:
     dispersion forces.'
   part: forces-between-molecules
   verdict: ok
-- seal: a3b1774250af
+- seal: 3fc897ba855b
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and the Froglife article (28 Sep 2018), which backs the crab-eating
-    frog adapting between freshwater and 75% seawater within hours by changing urea levels. However, colligative-properties
-    omits osmotic pressure (the property directly relevant to the frog story) and omits that these rules apply to
-    dilute solutions of non-volatile solutes (volatile solutes like ethanol can lower boiling point; concentrated
-    electrolytes deviate), and to solvents generally rather than only water. solubility states "like dissolves like"
-    with no qualifier despite sparingly soluble salts such as AgCl and BaSO4. Small notes: concentration is per
-    litre of solution; dissolving also covers gases, liquids, and solid solutions; electrolyte includes molecular
-    acids that ionise in water.'
+  note: 'Concepts are accurate and well qualified ("often", AgCl exception, "dilute solutions of non-volatile solutes").
+    Prerequisites are valid. Opened froglife.org/2018/09/28/croaking-science-frogs-toads-at-the-coast/: confirms
+    the crab-eating frog lives in fresh water and 75% seawater and switches within hours by rapidly changing tissue
+    urea (Place says body paragraph 3; it is body paragraph 2 beneath the subheading). Minor notes: clarify in `concentration`
+    that molarity is moles per litre of solution, and in `electrolyte` that polar acids such as HCl also ionise
+    in water and molten/non-aqueous electrolytes exist.'
   part: solutions
-  verdict: fix
+  verdict: ok
 - seal: 43b9271f4613
   by: ai
   'on': '2026-12-24'
@@ -203,30 +201,29 @@ units:
     Lesson 4 could say "practically gone" after several half-lives.'
   part: reaction-rates
   verdict: ok
-- seal: 47216dcc2b76
+- seal: 40088c5b4d84
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, Chong (Physics LibreTexts 12.3), and Wikipedia ''Ehrenfest model''.
-    Two issues: (1) haber-bosch-process relies on "a catalyst", but catalyst is not taught until the next unit (catalysts);
-    moving catalysts before chemical-equilibrium (it only needs reaction-rate and activation-energy) and adding
-    catalyst to needs resolves the forward reference. (2) le-chateliers-principle states the shift rule with no
-    qualifier for exceptions (e.g. adding inert gas at constant volume, or adding excess N2 at constant P/T in Haber-Bosch
-    when x_N2 > 0.5). Small notes: dynamic-equilibrium needs a closed system at constant T; K strictly uses activities
-    and depends on equation balancing; Ehrenfest Wikipedia writes "dog-flea model" (Tatiana) without explaining
-    two dogs sharing fleas, and LibreTexts (Tatyana) uses two boxes A and B.'
+  note: 'Concepts are accurate and properly qualified (`le-chateliers-principle` notes the inert-gas-at-constant-volume
+    exception; `haber-bosch-process` handles rate vs yield accurately). Prerequisites are valid. Opened both LibreTexts
+    Chong §12.3 and en.wikipedia.org/wiki/Ehrenfest_model: confirms Paul and Tatyana/Tatiana Ehrenfest proposed
+    the 1907 dog–flea diffusion model fluctuating around N/2 (Place matches). Minor notes: Summary''s "stop halfway"
+    is idiomatic (equilibria need not sit at 50/50); `dynamic-equilibrium` holds in a closed system; `equilibrium-constant`
+    depends on balanced stoichiometry.'
   part: chemical-equilibrium
-  verdict: fix
-- seal: 22542f598692
+  verdict: ok
+- seal: 4aa77a5a22e4
   by: ai
   'on': '2026-12-29'
-  note: Checked concepts, levels, needs, lessons, Smithsonian Magazine (5 May 2015), and Bristol MOTM (H2O2, Sep
-    2006), which together back separate chambers, H2O2/hydroquinones, catalases and peroxidases as catalysts, and
-    spray up to 100 C. However, active-site states "The rest of it only holds this spot in place", which is overstated
-    for homogeneous catalysts, active supports (metal-support interactions), and enzyme scaffolds/allostery. Also,
-    catalyst-deactivation describes only solid metal catalysts (poisoning, coking, sintering) without saying so,
-    omitting homogeneous and enzyme deactivation.
+  note: 'Concepts are accurate: `turnover-number` correctly separates industrial lifetime TON from enzymology''s
+    per-second k_cat, and `catalyst-deactivation` restricts poisoning, coking, and sintering to solid metal catalysts.
+    Opened both smithsonianmag.com/smart-news/machine-gun-bug-180955150/ (separate chambers, peroxide/hydroquinones,
+    catalase and "peroxidise", 100 °C spray) and chm.bris.ac.uk/motm/h2o2/h2o2h.htm (catalases and peroxidases named
+    as catalysts); Place matches. Minor notes: remind learners a catalyst leaves equilibrium position unchanged,
+    mention industrial turnover frequency (TOF), and note the secondary Bristol MotM link has no separate record
+    in sources/records/.'
   part: catalysts
-  verdict: fix
+  verdict: ok
 - seal: bb8d378727cd
   by: ai
   'on': '2026-12-29'
@@ -237,117 +234,108 @@ units:
     can go below 0 or above 14; salts of weak acids or bases do not give strictly pH 7 neutral solutions.'
   part: acids-and-bases
   verdict: ok
-- seal: d87a581c0aa4
+- seal: 35e7a3a400cd
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and the NOAA Ocean Acidification page (updated 7 Oct 2026), which
-    backs sea butterflies (pteropods) making calcium carbonate shells and severe shell dissolution observed in the
-    Southern Ocean. However, buffer omits that it resists only small additions of strong acid or base when weak
-    acid and conjugate base are in comparable amounts (and the summary exaggerates "against all comers", hiding
-    finite buffer capacity). solubility-product says "more ions than it allows" instead of the ion product (with
-    stoichiometric powers) exceeding K_sp. Small note: titration-curve also runs acid-into-base, with smaller jumps
-    for weak acids and multiple jumps for polyprotic acids.'
+  note: 'Concepts are accurate and `carbonate-system` is well placed at advanced level. Opened noaa.gov/education/resource-collections/ocean-coasts/ocean-acidification:
+    section "Impacts of ocean acidification on shell builders" confirms calcium carbonate shells and severe dissolution
+    already found in Southern Ocean sea butterflies (Place matches). Minor notes: adding `equilibrium-constant`
+    as a need on `acid-dissociation-constant` would help; `titration-curve` also covers adding acid to base and
+    polyprotic/very weak curves; `solubility-product` is temperature-dependent and supersaturation can briefly delay
+    precipitation.'
   part: buffers-and-solubility
-  verdict: fix
-- seal: 3c292d8aa2ab
+  verdict: ok
+- seal: 561f34ee4437
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and the Ampere Archives article (Blondel & Wolff, 2011), which
-    backs Galvani''s frogs on brass hooks on an iron railing, weaker single-metal contractions, and Volta''s challenge
-    leading to the battery. Three fixes: (1) electrode-potential says "The difference of two gives the voltage of
-    a cell" without specifying standard conditions (1 M / 1 bar, 298 K), the standard hydrogen electrode, and E_cathode
-    - E_anode (non-standard cells obey the Nernst equation). (2) galvanic-cell omits the salt bridge or ion path
-    required for sustained current. (3) corrosion describes only iron rusting rather than metal oxidation generally
-    (e.g. protective oxide on aluminium). Small note: electrolysis drives non-spontaneous redox reactions generally,
-    not always literally reversing the same cell reaction.'
+  note: 'Concepts are accurate (`galvanic-cell` includes "or ion path"; cathode minus anode matches standard reduction
+    potentials). Prerequisites are valid. Opened ampere-archives.fr/histoire-electricite/parcours-historique/galvani-volta/galvani/eng:
+    section "Muscular contractions with no source of electricity!" confirms brass hooks on an iron railing, far
+    weaker single-metal contractions in Galvani''s lab, and Volta''s challenge leading to the battery (Place matches).
+    Minor notes: specify standard reduction potentials in `electrode-potential`, note equal splitting of homonuclear
+    bonds in `oxidation-number`, and phrase `electrolysis` as driving a reaction in its non-spontaneous direction.'
   part: redox-and-cells
-  verdict: fix
-- seal: c72ca417b6fb
+  verdict: ok
+- seal: 21285700db02
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and the Max Planck Institute of Animal Behavior abstract (22
-    Nov 2024), which backs patas monkeys as the only primate genus paralleling humans in sweating and endurance
-    (evaporative cooling is standard physics). However, free-energy-and-equilibrium says "How far it can fall fixes
-    the equilibrium constant", conflating delta G (from an arbitrary starting mixture, which falls to zero at equilibrium)
-    with the standard Gibbs free energy change delta G^0 (which fixes K via delta G^0 = -RT ln K). Small notes:
-    gibbs-free-energy assumes no non-PV work and uses enthalpy rather than heat loosely; coupled-reactions share
-    a common intermediate.'
+  note: '`free-energy-and-equilibrium` says "Reactions run downhill in free energy until it reaches zero at equilibrium",
+    which falsely tells learners that G = 0 at equilibrium. Free energy G reaches a minimum, while its slope / reaction
+    free energy change (Δ_r G) reaches zero; revise to "to a minimum, where ΔG = 0" (or "until its change, ΔG, reaches
+    zero"). Opened ab.mpg.de/events/39782/2736: event abstract (22 Nov 2024) confirms patas monkeys are the only
+    primate genus paralleling humans in sweating and endurance (Place matches). Minor notes: Summary''s "never back"
+    holds under the same conditions; `gibbs-free-energy` combines enthalpy and entropy; `coupled-reactions` shares
+    a common intermediate and only needs net ΔG < 0.'
   part: direction-of-change
   verdict: fix
-- seal: 9a679f27a499
+- seal: f96d7fd61512
   by: ai
   'on': '2026-12-29'
-  note: Checked concepts, levels, needs, lessons, and the NPS scientist profile (2018, updated 2022), which backs
-    lead poisoning as the main killer of wild California condors and UC Santa Cruz blood isotope analyses attributing
-    80% of poisoning events to lead ammunition. However, isotopic-fingerprint lists only isotope-fractionation in
-    needs yet cites lead—whose isotopic signatures (as in the condor story) come primarily from radiogenic U/Th
-    decay in ore sources, not mass fractionation. Also, isotope-fractionation lacks "usually" (equilibrium fractionation
-    concentrates heavy isotopes in stiffer bonds, and inverse kinetic effects exist), and radiocarbon-dating omits
-    its ~50,000-year limit and calibration for variable atmospheric C-14 and marine reservoir effects.
+  note: 'Concepts are accurate and well qualified ("often", "usually", radiogenic lead ores, radiocarbon calibration
+    and marine reservoirs). Prerequisites are valid. Opened nps.gov/articles/alacia-welch-profile.htm: section "On
+    saving the California condor..." confirms lead poisoning from lead ammunition is the main cause of mortality
+    and UC Santa Cruz isotope analyses trace 80% of poisoning events to lead ammunition (Place matches). Minor notes:
+    D/H and radiogenic systems vary far more than a few per mil; equilibrium fractionation also occurs alongside
+    kinetic; `isotopic-tracer` tracks labelled isotopes rather than individual atoms.'
   part: isotopes-as-clues
-  verdict: fix
-- seal: 42222e8c206b
+  verdict: ok
+- seal: 5dd8741fb86b
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and Bristol MOTM (Muscone and Civetone), which confirms civetone
-    is a 17-carbon ring from the African civet and that until the mid-1920s chemists believed rings over 8 atoms
-    could not exist. However, the story adds "he among them" about Ruzicka personally sharing that belief, which
-    is not stated in the cited Bristol page. Also, skeletal-formula says every corner and end is a carbon atom with
-    implicit hydrogens, omitting that line ends labelled with heteroatoms are not carbon and H atoms on heteroatoms
-    are drawn explicitly; ring-strain should mention transannular/torsional strain in medium rings (8-11 carbons).
-    Small note: IUPAC prefers "constitutional isomer" alongside "structural isomer".'
+  note: 'Concepts are accurate, including medium-ring transannular strain (8–11 carbons) and nearly strain-free
+    cyclohexane chairs. Prerequisites are valid. Opened chm.bris.ac.uk/motm/muscone/musconejs.htm: confirms Ružička
+    determined civetone is (9Z)-1-cycloheptadec-9-enone (17-carbon ring ketone, C17H30O) and that until the mid-1920s
+    chemists believed rings over eight atoms could not exist (Place matches). Minor notes: civetone is a key molecule
+    of civet musk rather than the whole scent literally being a bare ring of 17 carbons; note rotation in `conformation`
+    is free mainly around unhindered acyclic single bonds.'
   part: carbon-skeletons
-  verdict: fix
-- seal: 6ca979de2751
+  verdict: ok
+- seal: f3e4ba36a667
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and the dvm360 article (1 Apr 2013; note its vet treatment recipe
-    is rightly omitted from the map). Two fixes: (1) naming-organic-molecules says "The longest chain gives the
-    stem", omitting that it must be the longest chain containing the principal functional group (and that rings
-    can be the parent). (2) alcohols-and-thiols says alcohols "like water" without qualifying that only short-chain
-    alcohols are water-soluble, and omits that the OH sits on a saturated carbon (unlike phenols or carboxylic acids).
-    Small notes: dvm360 notes composition varies among skunk species and does not restrict the 7 major components
-    explicitly to striped skunks in that paragraph, nor state the O-for-S alcohol swap; distinguish amines from
-    amides; neighbour groups modulate functional-group reactivity.'
+  note: 'Concepts are accurate (`on saturated carbon` excludes phenols/enols from alcohols; short chains dissolve
+    in water). Prerequisites are valid, and no veterinary treatment advice from the source appears in the unit.
+    Opened dvm360.com/view/skunk-spray-toxicosis-odiferous-tale: section "A SKUNK''S LINE OF DEFENSE" confirms seven
+    major volatile components including three thiols (Place matches; (E)-2-butene-1-thiol, 3-methyl-1-butanethiol,
+    and 2-quinolinemethanethiol all become alcohols if S is replaced by O). Minor notes: reactivity depends somewhat
+    on neighbouring groups/conjugation; keep basic amines distinct from weak aromatic amines and non-basic amides;
+    vinegar is specifically dilute aqueous acetic (ethanoic) acid.'
   part: functional-groups
-  verdict: fix
-- seal: 45181eb13a8a
+  verdict: ok
+- seal: 901be29ede9e
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and the North Slope Borough age estimation page, which backs
-    L- to D-aspartic acid racemisation in bowhead eye lenses giving ages over 100 years and at least one over 200
-    (the page focuses on the inner lens nucleus and uses L/D, with a minor caption typo "(R)"). However, chirality
-    states "A carbon atom with four different groups is enough", which fails for meso compounds (e.g. meso-tartaric
-    acid has two such carbons yet is achiral). Specify a single tetrahedral stereocentre and note chiral molecules
-    need not have a stereocentre (e.g. allenes, helices). Small notes: r-and-s-labels should say clockwise/anticlockwise
-    from priority 1->2->3; racemic mixtures have zero net optical rotation.'
+  note: 'Concepts are accurate (`meso compounds stay achiral` handles multi-centre cases; `racemisation` fits at
+    advanced level). Prerequisites are valid. Opened north-slope.org/.../bowhead-whale-population-studies/age-estimation/:
+    confirms L- to D-aspartic acid racemisation in the bowhead eye lens gives ages over 100 years and at least one
+    over 200 (Place matches). Minor notes: prefer "exactly one" tetrahedral carbon in `chirality` (and note axial/helical
+    chirality in lessons); prefer "clockwise / anticlockwise" in `r-and-s-labels`; specify a non-racemic sample
+    in `optical-activity`; specify the inner lens nucleus for the whale story, and warn lesson writers not to copy
+    the source page''s "(R)" caption typo or its claim that D/L names map directly to optical rotation sign.'
   part: handed-molecules
-  verdict: fix
-- seal: 789fddddd4bd
+  verdict: ok
+- seal: 29bf9e51a5a1
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and the Smithsonian National Zoo article (1 Jan 1996), which
-    confirms brown-headed cowbirds remove one host egg in approximately 60-70% of parasitized nests (removing it
-    before laying, amusingly closer to SN1 timing than SN2). However, nucleophile-and-electrophile states "an electrophile
-    lacks [a pair of electrons]", which is false for full-octet neutral electrophiles such as alkyl halides and
-    carbonyls (say "can accept a pair of electrons"), and should qualify "Most polar reactions of carbon" (radical
-    and pericyclic reactions differ). Small notes: curved-arrows tracks electron pairs (fishhooks come later); SN2
-    inverts 3D configuration without always flipping R/S; mention tertiary steric limits for SN2 and note elimination-reaction
-    lightly combines E1/E2.'
+  note: 'Concepts are accurate ("In most polar carbon reactions", arrows track electrons not atoms). Prerequisites
+    are valid. Opened nationalzoo.si.edu/migratory-birds/news/brown-headed-cowbirds-buffalo-birds-modern-scourge:
+    confirms cowbirds remove one host egg in approximately 60–70% of parasitized nests before laying their own (found
+    in paragraph 4 of "Portrait of a Parasite", not paragraph 6; removal before laying actually echoes SN1). Minor
+    notes: clarify double-headed electron-pair arrows vs radical fishhook arrows; SN2 spatial inversion does not
+    always flip R/S label; `elimination-reaction` covers β-elimination specifically.'
   part: following-electrons
-  verdict: fix
-- seal: 1a3615a9fdb2
+  verdict: ok
+- seal: 9957e9fe40bb
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and Chemistry LibreTexts (Roberts & Caserio, section 5.7), which
-    confirms pure cis-11-tetradecenyl ethanoate is ineffective for the European corn borer unless 4% to 7% trans
-    isomer is present. However, markovnikovs-rule omits any qualifier such as "usually" or "in simple ionic additions",
-    leaving out classic exceptions: anti-Markovnikov HBr addition with peroxides (radical pathway), hydroboration-oxidation,
-    electron-withdrawing substituents (e.g. CF3-CH=CH2), and carbocation rearrangements. Clarify it compares H atoms
-    on the two alkene carbons. Small notes: e-and-z-isomers would benefit from r-and-s-labels or atomic-number in
-    needs for CIP ranking; unit question overlaps with handed-molecules; partial hydrogenation yields trans fats.'
+  note: 'Concepts are accurate; `markovnikovs-rule` cleanly states "In simple ionic additions", "usually", and lists
+    peroxides, hydroboration, and rearrangements. Opened Roberts & Caserio (1977) §5.7 on Chemistry LibreTexts:
+    confirms the European corn borer primary sex attractant is ineffective pure and needs 4–7% of the trans isomer
+    (Place matches). Minor notes: adding `r-and-s-labels` as a need for `e-and-z-isomers` would supply CIP priority
+    ranking; `pi-bond` prevents free twisting at ordinary temperatures; electron-withdrawing groups on an alkene
+    can also reverse Markovnikov regioselectivity.'
   part: double-bonds
-  verdict: fix
+  verdict: ok
 - seal: f334a21fa7ee
   by: ai
   'on': '2026-12-29'
@@ -358,17 +346,18 @@ units:
     bond order 0 (no covalent bond), though ultra-weak van der Waals dimers exist at millikelvin temperatures.'
   part: molecular-orbitals
   verdict: ok
-- seal: 516fbdb2d91c
+- seal: 2ef798e01b43
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, Ovid (Strunz, Dreaming 1993), and Discover Magazine (23 Feb 2023).
-    Both sources back the story (note Discover says the armadillo lizard curls into a protective armadillo-like
-    ball biting its tail; Strunz gives Kekule''s speech in Berichte 1890, 23, pp. 1302-1311 and notes scholarly
-    debate). Two chemistry fixes: (1) aromaticity states "A flat ring whose electrons run all the way round is unusually
-    stable" without the 4n+2 count, contradicting antiaromatic 4n rings (e.g. cyclobutadiene) before huckels-rule
-    qualifies it. (2) huckels-rule omits "monocyclic" (polycyclic aromatics such as pyrene with 16 pi electrons
-    do not obey global 4n+2). Small notes: conjugation also involves lone pairs/empty p orbitals and needs coplanar
-    overlap; cyclooctatetraene avoids antiaromaticity by twisting out of plane.'
+  note: '`aromaticity` omits "monocyclic" and "fully" conjugated, and states "Rings with 4n are unstable and antiaromatic"
+    without restricting to flat, monocyclic, fully conjugated rings (cyclohexa-1,3-diene is cyclic/conjugated with
+    4 π electrons yet non-aromatic; cyclooctatetraene with 8 π electrons twists into a non-aromatic tub; polycyclic
+    pyrene with 16 π electrons is aromatic). In `huckels-rule`, mark "2, 6 or 10" and "4 or 8" as examples (4n +
+    2 / 4n continues). Opened discovermagazine.com/why-do-snakes-eat-themselves-44627 (under "Strange Snake Behaviors":
+    Ouroborus cataphractus coils and bites its tail into a "protective armadillo-like ball", not "ring", and omits
+    Kekulé) and Strunz 1993 on ovid.com (DOI 10.1037/h0094386), confirming Kekulé''s 1890 dream account (Berichte
+    23, 1302–1311 within the pp. 1265–1312 report; note Strunz has no separate record in sources/records/). Prerequisites
+    are valid.'
   part: aromatic-rings
   verdict: fix
 - seal: f5b266294160
@@ -383,30 +372,33 @@ units:
     leaf green reflectance.'
   part: colour-and-dyes
   verdict: ok
-- seal: a56737056ef2
+- seal: da09ce94d447
   by: ai
   'on': '2026-12-29'
-  note: 'Checked concepts, levels, needs, lessons, and Bristol MOTM (Octanal, May 2011), which confirms crested
-    auklets emit a strong tangerine-like scent of aldehydes led by octanal during the breeding season. However,
-    acetals-and-imines bundles two distinct transformations (acetal formation with alcohols via hemiacetals, and
-    imine formation with primary amines via carbinolamines) that warrant separate practice; it also omits that these
-    apply to aldehydes and ketones (typically under acid catalysis), not carboxylic acid derivatives, and says "two
-    alcohols" replace oxygen rather than two alkoxy (-OR) groups or an =NR group with loss of water. Small notes:
-    enolate requires an alpha-hydrogen and can also react at oxygen; aldol-reaction forms beta-hydroxy carbonyls
-    that often dehydrate; an aldehyde''s terminal carbonyl carbon also bears a hydrogen.'
+  note: 'All five concepts, prerequisites, levels, and lesson goals are sound and ordered cleanly. Checked the crested
+    auklet story against University of Bristol Molecule of the Month (May 2011, section "So why the perfumed bird,
+    anyway?"): matches breeding-season tangerine scent from a mixture of even-carbon aldehydes led by octanal (more
+    than twice the next most abundant). Minor nuances for lesson text: acetal formation strictly requires acid catalysis
+    whereas strong acid stalls imine formation by protonating the amine (and IUPAC Gold Book includes ketals under
+    acetals); acyl substitution usually proceeds via a tetrahedral intermediate; class I aldolases act via an enamine
+    intermediate rather than a free enolate; naming nucleophile-and-electrophile on nucleophilic-addition would
+    be optional polish.'
   part: carbonyl-chemistry
-  verdict: fix
-- seal: 3d2989a05ddc
+  verdict: ok
+- seal: 420f4eb9a4b7
   by: ai
   'on': '2026-12-29'
-  note: 'Four concept summaries omit standard exceptions. degree-of-unsaturation says "rings or double bonds" and
-    omits triple bonds (each counts as two). mass-spectrum says "sorted by mass" instead of mass-to-charge ratio
-    (m/z), and "broken up" without "often" (soft ionisation keeps molecules intact). infrared-spectrum implies every
-    bond absorbs IR, omitting the dipole-change rule (homonuclear bonds like N2/O2 are IR-inactive). chemical-shift
-    says "each hydrogen or carbon nucleus", omitting that 12C is NMR-silent (only 13C/active-spin nuclei respond)
-    and equivalent nuclei share one signal. The unit question says "shape" where these methods mainly give connectivity/structure.
-    Story checked on Wikipedia (Epibatidine): backed, though only extract/analgesic effect was documented in 1974,
-    Myers was a herpetologist rather than a chemist, and the page notes natural-origin controversy.'
+  note: 'Two issues need fixing. (1) infrared-spectrum says "Bonds whose dipole changes as they vibrate absorb infrared
+    light... Homonuclear bonds like N2 stay silent." IR activity depends on a change in the whole molecule''s dipole
+    moment during a vibrational mode, not merely an individual bond''s dipole (CO2''s symmetric stretch is IR-inactive),
+    and homonuclear bonds are not universally silent—only homonuclear diatomic molecules (e.g. N2, O2) and centrosymmetric
+    stretches stay silent, while an unsymmetrical alkene''s C=C bond (e.g. propene, ~1650 cm-1) absorbs IR weakly.
+    (2) The poison frog story says "Researchers first documented this toxin" without ever naming epibatidine, leaving
+    "this toxin" without an antecedent. Checked Wikipedia''s Epibatidine article (lead and History): nearly 3,000
+    Ecuadorian frog skins (1974–1979), under 1 mg extract left by 1991, and structure elucidated in 1992 all match;
+    note the lead also cautions that natural occurrence remains controversial because of the tiny sample and contamination
+    concerns. Minor notes: degree-of-unsaturation assumes standard organic valences, soft MS methods mostly keep
+    molecular or adduct ions intact, and chemical-shift could clarify "chemically equivalent" nuclei.'
   part: solving-structures
   verdict: fix
 - seal: c167ac63826e
@@ -419,64 +411,69 @@ units:
     rearing for ten years before Harvard arrest, implying the Czech colony came to Harvard).'
   part: planning-a-synthesis
   verdict: ok
-- seal: 7fd67843d791
+- seal: 4a8860694c7e
   by: ai
   'on': '2026-12-29'
-  note: 'chemiluminescence says "leaves a molecule with too much energy, and part of it comes out as light", which
-    omits electronic excitation and non-thermal emission (as worded it also describes incandescent flames). woodward-hoffmann-rules
-    says symmetry decides which reactions "run" with heat or light, whereas it decides which concerted pathways
-    are symmetry-allowed or forbidden (stepwise paths and thermodynamics still matter). photoredox-catalysis restricts
-    catalysts to "a dye" and "passes single electrons on", omitting common transition-metal catalysts (e.g. Ru/Ir
-    complexes) and electron acceptance. diels-alder-reaction omits hetero-Diels-Alder and alkyne dienophiles. Story
-    checked on UF/IFAS IN609: backed (worth noting the 2 red + 11 pairs pattern is specific to the genus Phrixothrix).'
+  note: 'Two specificity issues need fixing. (1) diels-alder-reaction says "A diene and a double bond..." without
+    specifying a conjugated diene, which is required for the [4+2] cycloaddition. (2) The railroad worm story attributes
+    two red head light organs and eleven pairs of yellowish-green body lights to "the railroad worm, a beetle" generally;
+    checked UF/IFAS IN609 (Description section, Larvae and Females): the page uses "railroad-worms" for the family
+    Phengodidae broadly (noting Zarhipis glows greenish-yellow only) and assigns the two red medial head organs
+    plus 11 pairs of yellowish-green body organs specifically to the genus Phrixothrix (larvae and larviform females).
+    Name Phrixothrix (or qualify "some railroad worms"). Remaining concepts, prerequisites, levels, and Woodward-Hoffmann
+    qualifiers are accurate.'
   part: light-and-orbitals
   verdict: fix
-- seal: 2c4dc59cb0d1
+- seal: 851482d5a8a3
   by: ai
   'on': '2026-12-29'
-  note: 'symmetry-operation lists turn, reflection and inversion without "such as", omitting identity (E) and improper
-    rotation (Sn, needed for tetrahedral molecules like CH4). Lesson 2 describes character tables as "a small table
-    of ones and minus ones", which omits 0, 2, 3 and complex characters in groups with degenerate representations
-    (such as C3v, Td and Oh). Minor: symmetry-adapted-orbitals also requires comparable energy to mix appreciably,
-    and symmetry-and-spectra predicts allowed versus forbidden fundamentals rather than intensities. Story checked
-    on Caltech news release: backed (reorganisation occurs within the first two days).'
+  note: 'Checked Caltech news release (15 June 2015) on moon jelly ephyrae: arm reorganization without regeneration
+    matches, but the source explicitly states about 15% of injured animals do NOT resymmetrize (and fail to develop
+    into normal medusae). The story says unconditionally "It moves the others until they are evenly spaced. Within
+    a few days, it is symmetrical again"—add a qualifier such as "Usually" or "In most cases" (source notes within
+    the first two days). Also tighten symmetry-and-spectra: symmetry tells which fundamental vibrations are symmetry-allowed
+    to absorb IR light, not whether a band is strong enough to detect or its frequency. Minor notes: character-table
+    covers all irreps of the group (including degenerate rows E/T), and symmetry-adapted-orbitals could also note
+    energy/overlap requirements for mixing. Prerequisites and levels are sound.'
   part: molecular-symmetry
   verdict: fix
-- seal: 0b503d563875
+- seal: f2079ba8edfe
   by: ai
   'on': '2026-12-29'
-  note: 'colour-of-complexes attributes complex colour solely to d-d transitions, omitting charge-transfer bands
-    (e.g. d0 MnO4-) and intraligand transitions (such as the porphyrin ring in turacin itself). coordination-geometry
-    states six ligands form an octahedron and four a tetrahedron or square without "usually" (omitting trigonal
-    prisms and other coordination numbers, and VSEPR alone does not explain square-planar d8). ligand says "gives
-    a pair of electrons" (coordinate sharing) and omits pi/sigma-bond and acceptor ligands. chelate-effect omits
-    strained-ring exceptions. Story checked on Wikipedia (Turacin): backed (1869, four species isolated, 6% copper
-    complexed to uroporphyrin III).'
+  note: 'Concepts, qualifiers ("usually", "many", "Strained rings are exceptions"), prerequisites, and levels are
+    accurate and well-ordered. Checked Wikipedia''s Turacin lead: Arthur Herbert Church discovered turacin in 1869,
+    isolated it from four species of turaco (detected in twelve), and it is ~6% copper complexed to uroporphyrin
+    III—all match. Copper porphyrin colour derives from intense conjugated porphyrin pi-to-pi* (Soret/Q) ligand
+    transitions rather than weak d-d bands; cite a spectroscopy source when writing that lesson. Minor notes: coordination-geometry
+    is more exact with "six donor atoms" (coordination number 6) than "six ligands" because of polydentate ligands,
+    and ligand-field theory accounts for covalent contributions beyond pure crystal-field splitting.'
   part: coordination-compounds
-  verdict: fix
-- seal: cea4b7a3d8d3
+  verdict: ok
+- seal: 34b146153f28
   by: ai
   'on': '2026-12-29'
-  note: 'electron-transfer-reaction describes only outer-sphere (Marcus) transfer, omitting inner-sphere transfer
-    through a bridging ligand. frost-diagram says "energy" rather than free energy relative to the element at a
-    specified pH, and should note it shows thermodynamic (not kinetic) stability. hard-and-soft-acids-and-bases
-    omits polarisability/low charge ("large, soft ones") and includes neutral soft species, not only ions; Lesson
-    2 also conflates gold''s nobility (reduction potential) with HSAB (which explains sulfide vs oxide ores). Story
-    checked on Wikipedia (Tunicate): backed (+3 vanadium in acidic vacuoles with sulfuric acid, up to 10^7x seawater).'
+  note: 'All five concepts, prerequisites, levels, and lesson goals are accurate and well-qualified (especially
+    Frost diagram thermodynamic vs kinetic stability and neutral soft ligands in HSAB). Checked Wikipedia''s Tunicate
+    page (section "Physiology and internal anatomy"): concentration of vanadium up to ten million times seawater
+    levels and storage at +3 inside acidic vanadocyte vacuoles containing sulfuric acid (pH < 2) match verbatim.
+    Minor notes: Frost diagrams also assume fixed temperature and standard activities; HSAB includes borderline
+    species and steric/covalent exceptions; and the source notes the function of vanadium accumulation (thought
+    to deter predation, metal vs low pH unclear) is still unsettled, matching the unit''s exploratory framing.'
   part: transition-metals-at-work
-  verdict: fix
-- seal: 5719db95d086
+  verdict: ok
+- seal: 34a9fcbde952
   by: ai
   'on': '2026-12-29'
-  note: 'electron-deficient-bonds says diborane has "too few electrons for a pair between any two neighbours"; it
-    should say "between every pair of neighbours", because the four terminal B-H bonds are ordinary two-centre two-electron
-    bonds. acidic-and-basic-oxides omits neutral oxides (CO, NO, N2O) and insoluble oxides. inert-pair-effect says
-    "heavy elements" instead of heavy p-block elements (ns2 pair) and would benefit from needing electron-configuration.
-    Minor: silicates could note "usually four" oxygen atoms (high-pressure mantle silicates can be six-coordinate).
-    Story checked on Max Planck Euplectella PDF: backed (at least seven hierarchical levels of bioglass fibres,
-    layers and filaments).'
+  note: 'Concepts, prerequisites, levels, and lesson goals are accurate and well-qualified (e.g. amphoteric/neutral/insoluble
+    oxides, "tend to" for inert pair, "most chemists" pre-1962). Checked the Max Planck Research in Brief PDF (4/2005,
+    1 PDF page corresponding to magazine pp. 6–7): deep-sea glass sponge Euplectella ("Venus'' flower basket") builds
+    its bioglass cage on at least seven hierarchical levels of fibres, organic-glued layers, and woven filaments.
+    Minor notes: specify Euplectella (Venus'' flower basket) rather than implying all glass sponges share seven
+    levels; note the PDF contains a typo calling the glass layers "a few millimeters thick" (do not repeat that
+    number in lessons); note high-pressure 6-coordinated silicates (e.g. stishovite) as an exception to tetrahedral
+    SiO4; and note relativistic 6s stabilisation plus weaker bond energies contribute to the inert-pair effect.'
   part: main-group-elements
-  verdict: fix
+  verdict: ok
 - seal: 4cb7897366bd
   by: ai
   'on': '2026-12-29'
@@ -489,29 +486,30 @@ units:
     — so "two calcareous layers" is more exact; Wikipedia Pearl lacks a standalone source record).'
   part: crystals
   verdict: ok
-- seal: 07f3fe31190e
+- seal: 65b450caf063
   by: ai
   'on': '2026-12-29'
-  note: bands-from-orbitals says "A gap between a full and an empty band stops the current", omitting semiconductors
-    (a small gap still allows conduction when warmed, illuminated or doped). metallic-bond says "metals bend" without
-    qualifying brittle metals (e.g. Bi, Sb, alpha-Mn) and sits awkwardly beside crystals/crystal-defect saying mistakes
-    let metals bend. carbon-nanostructures implies fullerenes are made purely from hexagon sheets, omitting the
-    pentagons needed to close a cage. In the animal citation, Place cites slides 14-17, whereas chitons eating rock,
-    Lowenstam (1962) magnetite radula and hand-magnet attraction appear on slides 15-18 of MIT 12.007 Lecture 15.
-    Story itself is backed.
+  note: 'Concepts, prerequisites, levels, and lesson goals are accurate and nicely qualified ("often slide", "some
+    are brittle"). Checked MIT OCW 12.007 Lecture 15 PDF (slides 15–18): chitons eat rock with two rows of teeth
+    on a tongue-like radula, discovered by Heinz Lowenstam (1962) to be capped with magnetite (Fe3O4) attracted
+    to a hand magnet—matches all details (note biologically chitons scrape algae/endoliths off rock, and magnetite
+    is a ferrimagnetic mixed-valence oxide rather than a metal). Minor notes: bands-from-orbitals should explicitly
+    mention partially filled or overlapping bands for metals, and alloy describes solid-solution strengthening (precipitation
+    hardening also occurs and not all alloys are harder than every component).'
   part: bonds-to-bands
-  verdict: fix
-- seal: 6ebc72ae72b1
+  verdict: ok
+- seal: 84b2c31551f1
   by: ai
   'on': '2026-12-29'
-  note: 'cross-coupling specifies "A palladium catalyst", omitting other widely used cross-coupling catalysts such
-    as nickel, copper and iron ("often palladium" fixes this). oxidative-addition bundles both oxidative addition
-    and its reverse (reductive elimination) into one concept without naming reductive elimination; they are distinct
-    steps that learners usually practise separately. Minor: catalytic-cycle says "each round makes one molecule"
-    (some make polymer chains or multiple equivalents); the honeyguide analogy is loose because the bird receives
-    wax rather than leaving unchanged. Story checked on University of Cambridge news release: backed.'
+  note: 'All seven concepts, prerequisites, levels, and lesson goals are accurate and appropriately qualified ("often
+    palladium, or nickel, copper or iron", "often most stable" for 18e-). Checked University of Cambridge research
+    news (22 July 2016): Yao honey hunters in Mozambique''s Niassa National Reserve use the "brrr-hm" call to recruit
+    wild greater honeyguides to bees'' nests, yielding honey for people and wax for the birds—exact match. Note
+    for lessons: the honeyguide analogy is a matchmaker sharing the spoils rather than a strictly unchanged catalyst;
+    the 18-electron rule extends beyond carbon ligands (with 16e- square-planar d8 catalysts as key exceptions);
+    cross-coupling also covers C-N/C-O bonds; and C-H activation also proceeds via CMD or sigma-bond metathesis.'
   part: metal-carbon-bonds
-  verdict: fix
+  verdict: ok
 - seal: 30b85ff0135f
   by: ai
   'on': '2026-12-24'
@@ -522,17 +520,17 @@ units:
     mention modern e.r. alongside e.e. in lessons).'
   part: one-handed-synthesis
   verdict: ok
-- seal: a7ca1ffa06ff
+- seal: c689145892eb
   by: ai
   'on': '2026-12-29'
-  note: lanthanide-contraction says "From lanthanum to lutetium, the atoms get smaller" without specifying Ln3+
-    ions; neutral metallic radii jump sharply larger at europium and ytterbium (a classic exception), and relativistic
-    effects also contribute alongside poor 4f shielding. Also, the animal name "Himalayan marmot" is not in the
-    cited Time article (1996), which only mentions "marmots" on a Himalayan expedition on Pakistan's Dansar plain
-    and attributes the fur-sand claim to Minaro tribesmen; the Herodotus Book III chapter 102 reference in Place
-    is likewise absent from the Time piece.
+  note: 'All five concepts, prerequisites, levels, and lesson goals are accurate and notably careful (lanthanide-contraction
+    correctly notes poor 4f shielding, relativistic contribution [~10%], and neutral metallic radius jumps at Eu
+    and Yb; superheavy-elements qualifies "often lasting seconds or less"). Checked Time article "Golden Ants" (9
+    December 1996, whole article): Herodotus''s gold-digging ants, Michel Peissel''s proposal on Pakistan''s Dansar
+    plain, marmots whose fur picks up gold-bearing sand, and the ancient Persian "mountain ant" etymology all match—good
+    use of "proposed" and "arguing" since that etymology is disputed outside the article.'
   part: heavy-elements
-  verdict: fix
+  verdict: ok
 - seal: 9df10f104cd2
   by: ai
   'on': '2026-12-29'
@@ -544,37 +542,42 @@ units:
     water).'
   part: maps-of-phases
   verdict: ok
-- seal: d15cd2c5c582
+- seal: a971ed601446
   by: ai
   'on': '2026-12-29'
-  note: 'heat-capacity-of-molecules says "In a cool gas, molecules fly and turn while vibrations stay frozen", omitting
-    monatomic gases (no rotation or vibration), light H2 (rotation also freezes out below ~100 K), and low-frequency
-    vibrations active near room temperature (e.g. I2). real-gas says "cold and squeezed", whereas high pressure
-    alone causes strong positive deviation (Z > 1) even when hot. Minor: absolute-entropy would benefit from needing
-    physics/heat-capacity (and phase-change), molecular-partition-function assumes separable modes, and equilibrium-from-levels
-    needs a common energy zero (delta E0). Story checked on Yale Scientific (2015): backed.'
+  note: 'All six concepts, prerequisites, levels, and lesson goals are accurate and well-ordered. Verified characteristic
+    temperatures: H2 rotational temperature is ~85.3 K (consistent with stopping below ~100 K) and I2 vibrational
+    temperature is ~308 K (waking near room temperature). Checked Yale Scientific Magazine (18 Jan 2015, sections
+    "The Power of Ten" and "Unanswered Questions"): Nicholas Ouellette''s laboratory midge swarms show collective
+    macroscopic properties analogous to thermodynamic temperature and pressure emerging at about ten midges—exact
+    match (keep the article''s caveat that midges are active agents, not passive particles). Minor notes: molecular-partition-function
+    factorisation is approximate, equilibrium-from-levels assumes ideal gases, and "cool diatomics also turn" could
+    briefly be phrased more clearly against the H2 cryogenic note.'
   part: counting-states
-  verdict: fix
-- seal: 81d8a3e287d3
+  verdict: ok
+- seal: 61c045a2d134
   by: ai
   'on': '2026-12-29'
-  note: 'rotational-spectrum says "Polar turning molecules take up microwaves at nearly even spacings, giving bond
-    lengths very accurately"; that applies to linear and symmetric-top rotors, whereas asymmetric tops (such as
-    H2O and SO2) have irregular spectra, and individual bond lengths in polyatomic molecules require moments of
-    inertia from isotopologues. Minor: molecular-vibrations could note diatomics only stretch (no bend), and raman-scattering
-    depends on a polarisability change. Story checked on Texas A&M Stories (2019): backed.'
+  note: 'All five concepts, prerequisites, levels, and lesson goals are accurate and well-scoped (rotational-spectrum
+    correctly restricts even spacings to linear and symmetric-top polar microwave rotors and notes asymmetric tops
+    and isotopologues; excited-state-fates qualifies "mostly wins"). Checked Texas A&M Stories (6 February 2019):
+    North American flying squirrels fluoresce pink under UV light whereas American red and grey squirrels do not,
+    and the function remains a mystery—exact match. Minor notes: Franck-Condon also governs emission band shapes,
+    "glow at once" refers to nanosecond fluorescence, and Raman scattering requires a change in polarisability.'
   part: molecules-and-light
-  verdict: fix
-- seal: 4a6ce60270f6
+  verdict: ok
+- seal: f36375e72868
   by: ai
   'on': '2026-12-29'
-  note: 'kinetic-isotope-effect says "If the whole reaction slows down, this bond breaks in the slowest step", omitting
-    secondary KIEs (no cleavage of that bond), pre-equilibrium effects and inverse KIEs (kH/kD < 1). steady-state-approximation
-    says "made slowly", though a reactive intermediate can be formed fast as long as it is consumed even faster
-    (d[I]/dt ~ 0); it needs elementary-step/rate-law more than rate-determining-step. elementary-step says "a chain
-    of such steps" ("sequence" avoids confusion with chain reactions). Minor: summary "highest pass" is usually
-    true relative to the lowest resting state; transition-state-theory omits tunnelling and recrossing. Story checked
-    on WCS Newsroom (2013): backed.'
+  note: 'Two issues need fixing. (1) steady-state-approximation says "A short-lived intermediate consumed faster
+    than it forms stays near a tiny constant amount." That confuses rate constant with rate: if consumption actually
+    exceeded formation, [I] would drop rather than stay constant. In the steady-state approximation (IUPAC Gold
+    Book / Atkins), a high removal rate constant keeps [I] very small so that, after a brief induction period, its
+    rate of formation approximately equals its rate of consumption (d[I]/dt ~ 0). (2) The unit summary says "The
+    highest pass sets the pace" without a qualifier such as "Often"—it fails when intermediates lie lower than reactants
+    (energetic span), with competing pathways, or with comparable barriers (rate-determining-step itself is properly
+    qualified). Checked WCS Newsroom release (31 Oct 2013): 150 km (93 mi), 6,000-year-old migration, and Trapper''s
+    Point bottleneck match; consider specifying the Path of the Pronghorn herd rather than all Wyoming pronghorns.'
   part: over-the-pass
   verdict: fix
 - seal: 04f62c0e78f4
@@ -587,17 +590,18 @@ units:
     (Piliocolobus kirkii): backed.'
   part: surfaces
   verdict: ok
-- seal: 3558a841ebfd
+- seal: 6ca85a9697fa
   by: ai
   'on': '2026-12-29'
-  note: 'Citation location error: Place cites "Section on Secretions and Glands", whereas stenusin in UF/IFAS IN271
-    PDF actually appears under "Structure and Function" (the story itself is backed verbatim). Also several summaries
-    omit well-known exceptions: colloid-stability omits steric (polymer) stabilisation; emulsion says "surfactant"
-    rather than "emulsifier" (Pickering emulsions and proteins stabilise drops too); liquid-crystal omits disc-shaped
-    molecules and "on average"; micelle omits non-spherical/reverse micelles; colloid should specify "too small
-    to see individually with the naked eye" and include bubbles (foams).'
+  note: 'All six concepts, prerequisites, levels, and lesson goals are accurate and clear (micelle includes reverse
+    micelles; emulsion includes protein/solid emulsifiers; colloid-stability correctly separates electrostatic salt
+    screening from steric coatings). Checked UF/IFAS EENY114/IN271 PDF (page 4, section "Structure and Function"):
+    glands of adult Stenus rove beetles release stenusin, a surfactant that lets them skim over fresh water to regain
+    dry land—exact match (minor note: specify "adult Stenus"; also the source record''s notes field mistakenly cites
+    section "Secretions and Glands" instead of "Structure and Function"). Minor chemistry notes: LCD switching requires
+    polarisers alongside voltage, and non-voltage-switched liquid crystals exist.'
   part: soft-matter
-  verdict: fix
+  verdict: ok
 - seal: 38aba25490a7
   by: ai
   'on': '2026-12-24'
@@ -679,15 +683,18 @@ units:
     checked on University of York COP26 case study (2021): backed.'
   part: green-chemistry
   verdict: ok
-- seal: cb581bd98c83
+- seal: 4c0ce0056919
   by: ai
   'on': '2026-12-29'
-  note: 'chain-growth-polymerisation omits ring-opening (e.g. lactide, ethylene oxide), coordination (Ziegler-Natta)
-    and living polymerisations (where chains do not hit full length immediately). polymer-recycling says "Melting
-    a plastic again" without noting thermosets cannot be melted. step-growth-polymerisation says "two reactive ends",
-    omitting 3+ functional monomers that form networks/thermosets. glass-transition applies to amorphous regions
-    (distinct from melting Tm). Minor: molar-mass-distribution applies to synthetic/most polymers (some biopolymers
-    are monodisperse). Story checked on USU Extension (2021): backed.'
+  note: 'Two precision issues need fixing. (1) polymer-recycling says "Melting degrades thermoplastics" without
+    qualifying "repeated" (or "gradually"): thermoplastics are by definition melt-processable, and the recycling
+    limit is cumulative chain scission/thermal degradation over repeated melts. (2) chain-growth-polymerisation
+    ends with "Living chains keep growing," which uses undefined specialist jargon and reads as if all chain-growth
+    chains stay active; clarify "In living variants, chains keep active ends and continue growing when more monomer
+    is added." Checked USU Extension fact sheet (May 2021, section "Polyester Bees (Colletes spp.)"): waterproof
+    abdominal-secretion burrow liner described as one of the first discovered bioplastics matches (note the page
+    implies polyester via the common name "Polyester Bees" without explicitly stating the ester chemistry). Remaining
+    concepts, prerequisites, and levels are sound.'
   part: polymers
   verdict: fix
 - seal: 85553eb3578c
@@ -701,19 +708,17 @@ units:
     (1823-1825, 1824 paper; note the hull-fouling twist; Copper sheathing has no standalone source record).'
   part: electrodes-at-work
   verdict: ok
-- seal: 8b8ba88c6ee1
+- seal: 9b8fcaf52b56
   by: ai
   'on': '2026-12-29'
-  note: 'molecular-machines lists interlocked-molecules as a strict prerequisite, though famous molecular machines
-    such as Feringa''s rotary alkene motors and molecular switches are not mechanically interlocked. self-assembly
-    describes only thermodynamic equilibrium assembly, omitting kinetic trapping and out-of-equilibrium/dissipative
-    assembly, and does not strictly require host-guest-chemistry. host-guest-chemistry says "weak forces" rather
-    than non-covalent forces (which can collectively bind very tightly, and omits ion-dipole binding as in crown
-    ethers). systems-chemistry is broader than self-replicating fuel-driven mixtures (e.g. dynamic combinatorial
-    libraries). Story checked on LibreTexts Ocean Sciences 14.5: backed (suction cup is a light analogy for reversible
-    binding).'
+  note: 'All five concepts, prerequisites, levels, and lesson goals are accurate and up to date (self-assembly covers
+    equilibrium, kinetic trapping, and fuel-driven states; systems chemistry fits as an expert capstone). Checked
+    LibreTexts Segar 6e section 14.5 ("Adaptations of Fins"): remora''s modified dorsal fin acts as a head suction
+    cup to ride sharks, manta rays, and other large ocean animals, detaching to feed—exact match (note suction is
+    a macroscopic mechanical analogy for reversible binding). Minor notes: some hosts are clefts/tweezers rather
+    than hollow cavities, and rotaxane rings need bulky stoppers to prevent dethreading.'
   part: molecular-recognition
-  verdict: fix
+  verdict: ok
 - seal: 00147b350e77
   by: ai
   'on': '2026-12-24'
