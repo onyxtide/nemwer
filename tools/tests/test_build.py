@@ -8,7 +8,7 @@ from nemwer.build import build, index_json, lesson_json
 from nemwer.repo import Repo
 
 from conftest import write_yaml
-from test_models import ANIMAL, MODEL, POLISH
+from test_models import ANIMAL, MODEL, POLISH, seen_from
 
 
 def built(small) -> dict:
@@ -110,7 +110,6 @@ def test_a_fill_text_brings_its_tiles(small):
         "text": "It falls [[faster]] and [[faster]] until it [[lands]].",
         "extra": ["slower"],
         "right": "Yes.",
-        "otherwise": "Read it aloud.",
     }
     exercise = step(built(small), "in-order")["exercise"]
     assert exercise["gaps"] == ["faster", "faster", "lands"]
@@ -128,7 +127,7 @@ def test_values_keep_their_order(small):
         "goal": "abs(d - 45) < 1",
         "solution": {"t": 3},
         "right": "Yes.",
-        "otherwise": "No.",
+        "wrong": [{"when": "t < 3", "say": "No."}],
     }
     exercise = step(built(small), "in-order")["exercise"]
     assert exercise["values"] == [{"name": "s", "formula": "t^2"}, {"name": "d", "formula": "10*s/2"}]
@@ -160,12 +159,13 @@ def test_the_only_concept_of_a_lesson_is_filled_in(small):
     assert "about" not in step(lesson, "look-down")
 
 
-def test_an_order_is_a_plain_list(small):
+def test_an_order_keeps_its_replies_and_leaves_out_the_values(small):
     small.exercise("in-order")["items"][0] = {"text": "Top mark", "value": 1}
-    small.exercise("in-order")["items"][1] = {"text": "Middle mark", "value": 2}
+    small.exercise("in-order")["items"][1] = {"text": "Middle mark", "value": 2, "say": "Later."}
     small.exercise("in-order")["items"][2] = {"text": "Bottom mark", "value": 3}
     items = step(built(small), "in-order")["exercise"]["items"]
-    assert [item[0]["content"][0]["text"] for item in items] == ["Top mark", "Middle mark", "Bottom mark"]
+    assert [item["text"][0]["content"][0]["text"] for item in items] == ["Top mark", "Middle mark", "Bottom mark"]
+    assert items[1]["say"][0]["content"][0]["text"] == "Later." and set(items[0]) == {"text"}
 
 
 def test_the_folder_for_the_app(small, tmp_path):
@@ -196,22 +196,22 @@ def test_the_animal_of_a_unit_brings_its_story_and_its_source(small):
     assert animal["source"]["title"] == "Open Book" and animal["source"]["licence"] == "CC-BY-4.0"
 
 
-def test_an_animal_comes_with_everything_it_needs_to_come_alive(small, tmp_path):
+def test_an_animal_comes_with_everything_it_needs_to_be_polished(small, tmp_path):
     small.save()
     folder = small.root / "assets" / "models" / "blue-ibis"
     write_yaml(folder / "model.yaml", {**MODEL, **ANIMAL})
-    for name in ("model.glb", "poster.webp", "alive.webp"):
-        (folder / name).write_bytes(b"x")
+    (folder / "poster.webp").write_bytes(b"x")
+    (folder / "model.glb").write_bytes(seen_from([1.2, 1, 11], [0, 0, 0, 1]))
     out = tmp_path / "out"
     build(Repo(small.root), out)
     model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
     assert (model["kind"], model["polish"]) == ("animal", POLISH)
-    assert model["alive"] == "models/blue-ibis/alive.webp" and not {"alive_turn", "stages"} & set(model)
-    for name in ("alive-turn.webp", "stages.webp"):
-        (folder / name).write_bytes(b"x")
+    assert model["view"] == {"orbit": [0, 90, 10], "target": [1.2, 1, 1], "field": 34.38}
+    assert "stages" not in model
+    (folder / "stages.webp").write_bytes(b"x")
     build(Repo(small.root), out)
     model = json.loads((out / "index.json").read_text())["models"]["blue-ibis"]
-    for name in ("file", "poster", "alive", "alive_turn", "stages"):
+    for name in ("file", "poster", "stages"):
         assert (out / model[name]).is_file(), name
 
 

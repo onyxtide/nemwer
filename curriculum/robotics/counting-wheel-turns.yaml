@@ -1,0 +1,71 @@
+format: unit/1
+id: counting-wheel-turns
+title: Counting wheel turns
+question: How does a robot know how far it has driven?
+summary: Two wheels, a counter on each and some geometry give a position. Small errors grow with every metre.
+
+animal:
+  model: laboratory-rat
+  name: Laboratory rat
+  story: >-
+    In a rat's brain, some cells tell how fast it moves, others which way it faces. With the
+    starting place and the time, that is enough to know where it is now. A robot adds up its way
+    too.
+  source: moser-grid-cells
+  where: The text on speed cells, head direction cells and the starting place, and Fig. 2
+
+concepts:
+  - id: wheel-encoder
+    title: Counting turns of a wheel
+    summary: A sensor counts small slices of each wheel turn. With the size of the wheel, the count becomes a distance.
+    level: foundations
+    needs: [sense-decide-act]
+    related: [mathematics/circles]
+    aliases: [encoder]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+  - id: differential-drive
+    title: Steering with two wheels
+    summary: Two wheels, two motors. At equal speed it goes straight, at different speeds it curves, equally fast in opposite directions it turns on the spot.
+    level: foundations
+    needs: [robot-parts]
+    related: [nonholonomic-constraint]
+    sources: [ben-ari-elements-of-robotics]
+  - id: dead-reckoning
+    title: Dead reckoning
+    summary: From its last place, the robot adds how far and in which direction it has moved. It needs no landmarks, only its own sensors.
+    level: foundations
+    needs: [wheel-encoder, differential-drive]
+    related: [engineering/inertial-navigation, mathematics/sine-and-cosine]
+    aliases: [odometry]
+    sources: [ben-ari-elements-of-robotics]
+  - id: odometry-drift
+    title: Errors that grow
+    summary: Wheels slip and measurements are never exact, so the reckoned place drifts from the true one. A small error in direction does most harm.
+    level: foundations
+    needs: [dead-reckoning]
+    related: [landmark-localisation, loop-closure]
+    aliases: [drift]
+    sources: [ben-ari-elements-of-robotics]
+
+lessons:
+  - id: two-motors-any-direction
+    title: Two motors, any direction
+    short: Two motors, any direction
+    goal: How counted wheel turns become a distance, and how two wheels go straight, curve and turn on the spot.
+    teaches: [differential-drive, wheel-encoder]
+  - id: where-did-i-go
+    title: Where did I go?
+    short: Where did I go?
+    goal: How a robot adds up its own steps to know its place.
+    teaches: [dead-reckoning]
+  - id: a-tiny-angle-a-big-mistake
+    title: A tiny angle, a big mistake
+    short: A tiny angle, a big mistake
+    goal: Why a wrong direction hurts more than a wrong distance, and what helps.
+    teaches: [odometry-drift]
+
+checkpoint:
+  id: counting-wheel-turns-checkpoint
+  title: Drive a square
+  short: Checkpoint
+  goal: Drive a square on paper, predict where the robot thinks it is, and compare.

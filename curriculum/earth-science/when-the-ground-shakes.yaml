@@ -1,0 +1,97 @@
+format: unit/1
+id: when-the-ground-shakes
+title: When the ground shakes
+question: Why does the ground jump after centuries of quiet?
+summary: How earthquakes happen, how their size is measured, and why nobody can name the day of the next one.
+
+animal:
+  model: sea-snail
+  name: Sea snail
+  story: >-
+    In November 2016 an earthquake near Kaikōura in New Zealand pushed the sea floor along the coast up by half
+    a metre to two metres. Sea snails and crayfish were left above the tide.
+  source: nasa-earth-observatory
+  where: Powerful Earthquake Exposes New Land near Kaikōura
+  link: https://earthobservatory.nasa.gov/images/89206/powerful-earthquake-exposes-new-land-near-kaikoura
+
+concepts:
+  - id: fault
+    title: Fault
+    summary: A break in the rock along which the two sides have moved past each other.
+    level: foundations
+    needs: [layers-of-the-earth]
+    sources: [earle-physical-geology]
+
+  - id: earthquake
+    title: Earthquake
+    summary: Plates move, but the rock at a stuck fault only bends. When the fault slips at last, the rock springs back and sends out shaking.
+    level: foundations
+    needs: [fault, seismic-waves, plate-tectonics]
+    related: [physics/friction]
+    sources: [earle-physical-geology]
+
+  - id: earthquake-size
+    title: How big is an earthquake?
+    summary: Magnitude tells how much energy the whole earthquake released. Intensity tells how strongly it was felt in one place.
+    level: foundations
+    needs: [earthquake]
+    related: [mathematics/logarithmic-scales]
+    aliases: [magnitude, intensity]
+    sources: [earle-physical-geology]
+
+  - id: soft-ground
+    title: Soft ground
+    summary: Loose ground shakes harder than solid rock. If it is also wet, it can lose its strength for a while, and buildings sink or tilt.
+    level: foundations
+    needs: [earthquake]
+    related: [pore-pressure]
+    aliases: [liquefaction]
+    sources: [earle-physical-geology]
+
+  - id: tsunami
+    title: Tsunami
+    summary: Most tsunamis start when an earthquake moves the sea floor and all the water above. The wave is low at sea, tall at the coast.
+    level: foundations
+    needs: [earthquake]
+    related: [physics/wave]
+    sources: [earle-physical-geology, webb-introduction-oceanography, noaa-jetstream]
+
+  - id: earthquake-chances
+    title: Chances, not dates
+    summary: Nobody can name the day of the next earthquake. But the history of a fault shows how likely one is in the coming decades.
+    level: foundations
+    needs: [earthquake]
+    related: [mathematics/probability]
+    aliases: [earthquake-forecast]
+    sources: [earle-physical-geology]
+
+lessons:
+  - id: stuck-and-slipping
+    title: Stuck and slipping
+    short: Stuck and slipping
+    goal: Bend the rock beside a fault until it gives way.
+    teaches: [fault, earthquake]
+
+  - id: how-big-was-it
+    title: How big was it?
+    short: How big was it?
+    goal: Tell apart the size of an earthquake and what people felt, and see why the ground under a house matters.
+    teaches: [earthquake-size, soft-ground]
+
+  - id: a-wave-from-below
+    title: A wave from below
+    short: A wave from below
+    goal: Follow a tsunami from the deep sea to the beach.
+    teaches: [tsunami]
+
+  - id: chances-not-dates
+    title: Chances, not dates
+    short: Chances, not dates
+    goal: See what the past of a fault can tell about its future, and what it can't.
+    teaches: [earthquake-chances]
+
+checkpoint:
+  id: when-the-ground-shakes-checkpoint
+  title: After the shaking
+  short: Checkpoint
+  goal: Work out from reports, records and the ground what kind of earthquake it was.

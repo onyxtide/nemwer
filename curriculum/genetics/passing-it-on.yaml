@@ -1,0 +1,100 @@
+format: unit/1
+id: passing-it-on
+title: Passing it on
+question: How can a trait skip a generation and come back?
+summary: How parents hand traits to their young in pairs of alleles, why some alleles hide, and how to work out the chances.
+
+animal:
+  model: white-mouse
+  name: White mouse
+  story: >-
+    Lucien Cuénot crossed grey mice with white ones, and all the young were grey. When those had
+    young, 72 of 270 were white again. His report of 1902 was the first to find Mendel's rule in
+    an animal.
+  source: nicholas-pioneers-mendelian-inheritance-animals
+  where: The entry for 1902, on Lucien Cuénot
+  link: https://omia.org/key_articles/pmia
+
+concepts:
+  - id: trait
+    title: Traits
+    summary: A feature in which individuals can differ, such as coat colour. Some differences are inherited, some come from the surroundings, and many from both.
+    level: foundations
+    needs: []
+    aliases: [character, characteristic]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: gene
+    title: Genes
+    summary: A gene is a unit of inheritance, passed from parents to young. Genes don't blend like paint, so a trait can hide and come back.
+    level: foundations
+    needs: [trait]
+    aliases: [heredity, inheritance]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: allele
+    title: Alleles
+    summary: Alleles are versions of the same gene. Animals and plants usually carry two copies of a gene, and the two can be alike or different.
+    level: foundations
+    needs: [gene]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: dominance
+    title: Dominant and recessive
+    summary: A dominant allele shows even beside a different one, which it hides. The hidden one is called recessive. In many pairs, though, both alleles show.
+    level: foundations
+    needs: [allele]
+    aliases: [dominant, recessive]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: genotype-and-phenotype
+    title: Genotype and phenotype
+    summary: The genotype is the set of alleles an individual carries, the phenotype what can be seen or measured. One phenotype can hide several genotypes.
+    level: foundations
+    needs: [dominance]
+    aliases: [genotype, phenotype, homozygous, heterozygous]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: segregation
+    title: How alleles part
+    summary: When egg and sperm cells form, the two copies of a gene part, so each cell gets one. Usually, both have the same chance.
+    level: foundations
+    needs: [allele]
+    aliases: [law-of-segregation, mendels-first-law]
+    sources: [nickle-online-open-genetics]
+  - id: punnett-square
+    title: Punnett squares
+    summary: A table of the possible eggs and sperm shows which genotypes the young can have, and how likely each one is.
+    level: foundations
+    needs: [segregation, genotype-and-phenotype, mathematics/probability]
+    aliases: [monohybrid-cross]
+    sources: [nickle-online-open-genetics]
+  - id: test-cross
+    title: Test crosses
+    summary: An individual with the dominant trait is paired with one that shows the recessive trait. Any young with the recessive trait reveal a hidden allele.
+    level: foundations
+    needs: [punnett-square]
+    sources: [nickle-online-open-genetics]
+
+lessons:
+  - id: the-colour-that-came-back
+    title: The colour that came back
+    short: The colour that came back
+    goal: Why parents' traits don't mix like paint, and what is passed on instead.
+    teaches: [trait, gene]
+  - id: hidden-but-not-gone
+    title: Hidden, but not gone
+    short: Hidden, but not gone
+    goal: How a mouse can look grey and still carry an allele for white.
+    teaches: [allele, dominance, genotype-and-phenotype]
+  - id: one-in-four
+    title: One in four
+    short: One in four
+    goal: How to predict what the young will look like, and why about one in four is white.
+    teaches: [segregation, punnett-square]
+  - id: what-is-this-mouse-hiding
+    title: What is this grey mouse hiding?
+    short: What is this mouse hiding?
+    goal: How one clever cross reveals an allele that you can't see.
+    teaches: [test-cross]
+
+checkpoint:
+  id: passing-it-on-checkpoint
+  title: The mouse family
+  short: Checkpoint
+  goal: Use alleles, dominance and chances together, to solve the riddles of a mouse family that is new to you.

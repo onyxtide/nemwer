@@ -1,6 +1,7 @@
 /** A round of reviews: which questions come, in which order, and what the page says about it. */
-import { dayOf, sayWhen } from './day';
+import { sayWhen } from './day';
 import { coming, type Due } from './learn';
+import { daysUntil } from './memory';
 import type { State } from './state';
 import { capital, list, small } from './text';
 
@@ -29,8 +30,8 @@ export function practice(state: State, ideas: [string, string], most = 6): Due[]
 
 /** For every idea of a round, the share of its questions that are done. One that comes back today is not. */
 export function progress(state: State, cards: Due[], now: number): Record<string, number> {
-  const dues = new Map(coming(state).map(({ key, memory }) => [key, memory.due]));
-  const done = ({ key }: Due) => dayOf(dues.get(key) ?? 0) > dayOf(now);
+  const memories = new Map(coming(state).map(({ key, memory }) => [key, memory]));
+  const done = ({ key }: Due) => daysUntil(memories.get(key) ?? { due: 0 }, now) > 0;
   return Object.fromEntries(
     [...new Set(cards.map(({ lesson }) => lesson))].map((id) => {
       const its = cards.filter(({ lesson }) => lesson === id);

@@ -9,8 +9,7 @@ from mathutils import Vector
 
 @dataclass
 class Camera:
-    """Where the camera stands. The raw stone, the polished stone and the living animal of a figure share one camera,
-    so that the living animal appears exactly where the stone was"""
+    """Where the camera stands. All pictures of a figure and its 3D file share one camera, so that one can fade into the next"""
 
     target: tuple  # the point it looks at
     distance: float
@@ -103,21 +102,3 @@ def stone_lamps(camera):
 def shoot(path):
     bpy.context.scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
-
-
-def walk_round(paths, size=(500, 625), samples=44):
-    """as many views as there are paths. The figure stands still, the camera and the lamps walk round it"""
-    s = bpy.context.scene
-    centre = group("walk")
-    bpy.context.view_layer.update()
-    for o in list(bpy.data.objects):
-        if o.type in ("LIGHT", "CAMERA"):
-            here = o.matrix_world.copy()
-            o.parent = centre
-            o.matrix_world = here
-    s.render.resolution_x, s.render.resolution_y = size
-    s.cycles.samples = samples
-    s.render.use_persistent_data = True
-    for i, path in enumerate(paths):
-        centre.rotation_euler = (0, 0, -2 * math.pi * i / len(paths))
-        shoot(path)

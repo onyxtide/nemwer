@@ -38,7 +38,7 @@ function bare(exercise: Exercise): Blocks {
       return exercise.text.map((block) => (block.type === 'paragraph' ? { ...block, content: block.content.map(fill) } : block.type === 'list' ? { ...block, items: block.items.map((item) => item.map(fill)) } : block));
     }
     case 'order':
-      return items(exercise.items.map(inside));
+      return items(exercise.items.map((item) => inside(item.text)));
     case 'sort':
       return items(exercise.groups.map((group) => [text(`${group.name}: `), ...group.items.flatMap((item, n) => [...(n ? [text(', ')] : []), ...inside(item.text)])]));
     case 'label':

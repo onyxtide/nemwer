@@ -1,0 +1,110 @@
+format: unit/1
+id: a-sea-of-air
+title: A sea of air
+question: What is the wind, and what pushes it?
+summary: What air is made of, how it lies in layers, and why it never stays still.
+
+animal:
+  model: black-footed-albatross
+  name: Black-footed albatross
+  story: >-
+    These albatrosses followed a research ship off California. They can fly for kilometres without a wingbeat,
+    because they draw energy from the wind above the waves.
+  source: nasa-earth-observatory
+  where: "Earth Expeditions: Finding Nature at Sea During NASA's S-MODE Field Campaign"
+  link: https://science.nasa.gov/blogs/earth-expeditions/2022/11/03/finding-nature-at-sea-during-nasas-s-mode-field-campaign/
+
+concepts:
+  - id: atmosphere
+    title: Air
+    summary: Mostly nitrogen and oxygen, held to the Earth by gravity. About half of the air lies in the lowest six kilometres.
+    level: foundations
+    needs: []
+    aliases: [air-composition]
+    sources: [nugent-atmospheric-processes, noaa-jetstream]
+
+  - id: air-pressure
+    title: Air pressure
+    summary: The air above you has weight and presses on everything. The higher you climb, the less air lies above you, and the lower the pressure.
+    level: foundations
+    needs: [atmosphere]
+    related: [physics/atmospheric-pressure]
+    aliases: [barometer]
+    sources: [ritter-physical-environment, noaa-jetstream]
+
+  - id: layers-of-the-atmosphere
+    title: Layers of the air
+    summary: Weather happens in the lowest layer, where it usually gets colder as you climb. Above it lies the stratosphere, which its ozone warms.
+    level: foundations
+    needs: [atmosphere]
+    related: [chemistry/ozone-layer]
+    aliases: [troposphere, stratosphere]
+    sources: [nugent-atmospheric-processes, noaa-jetstream]
+
+  - id: wind
+    title: Wind
+    summary: Air is pushed from higher to lower pressure. The greater the difference over the same distance, the stronger the wind.
+    level: foundations
+    needs: [air-pressure]
+    related: [physics/pressure]
+    sources: [noaa-jetstream, ritter-physical-environment]
+
+  - id: sea-breeze
+    title: Sea breeze
+    summary: On a calm, sunny day the land warms faster than the sea. Warm air rises there, and cooler air flows in from the water.
+    level: foundations
+    needs: [wind, sea-and-heat]
+    related: [physics/convection]
+    aliases: [land-breeze]
+    sources: [noaa-jetstream, ritter-physical-environment]
+
+  - id: valley-wind
+    title: Winds of the mountains
+    summary: On a sunny day, slopes warm the air beside them, and it flows up. At night it cools, gets heavier and flows back down.
+    level: foundations
+    needs: [sea-breeze]
+    aliases: [mountain-wind]
+    sources: [ritter-physical-environment]
+
+  - id: winds-that-bend
+    title: Why the wind bends
+    summary: "Because the Earth turns, large winds and ocean currents bend: to the right north of the equator, to the left south of it."
+    level: foundations
+    needs: [wind, ocean-currents]
+    related: [physics/coriolis-effect]
+    aliases: [coriolis-deflection]
+    sources: [noaa-jetstream, ritter-physical-environment]
+
+  - id: wind-belts
+    title: Winds round the world
+    summary: Air rises near the equator and sinks in the subtropics, and that keeps the trade winds blowing. Farther away, winds from the west are common.
+    level: foundations
+    needs: [winds-that-bend]
+    related: [space-science/atmospheric-circulation]
+    aliases: [trade-winds, westerlies]
+    sources: [noaa-jetstream, ritter-physical-environment]
+
+lessons:
+  - id: the-air-above-you
+    title: The air above you
+    short: The air above you
+    goal: Climb through the air, watch the pressure fall, and find out where the weather ends.
+    teaches: [atmosphere, air-pressure, layers-of-the-atmosphere]
+
+  - id: why-the-wind-blows
+    title: Why the wind blows
+    short: Why the wind blows
+    goal: Warm a beach, then a mountain slope, and make winds that turn round at night.
+    teaches: [wind, sea-breeze, valley-wind]
+
+  - id: sailing-round-the-world
+    title: Sailing round the world
+    short: Sailing round the world
+    goal: Let the turning Earth bend the wind, then choose a route on which it is behind you.
+    teaches: [winds-that-bend, wind-belts]
+
+checkpoint:
+  id: a-sea-of-air-checkpoint
+  title: Which way does it blow?
+  short: Checkpoint
+  goal: Tell from land, sea and Sun which way the wind will blow.

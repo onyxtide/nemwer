@@ -1,0 +1,100 @@
+format: unit/1
+id: growing-a-language-model
+title: Growing a language model
+question: What turns a pile of text into a helpful model?
+summary: Pieces of words, a very long read, growth that follows a curve, and lessons in being helpful.
+
+animal:
+  model: vicuna
+  name: Vicuña
+  story: >-
+    The vicuña shares its name with a language model. Vicuna grew out of another one, called LLaMA,
+    through more training on conversations that people had shared.
+  source: zhao-survey-large-language-models
+  where: Section on the LLaMA model family
+
+concepts:
+  - id: subword-tokenisation
+    title: How to cut words well
+    summary: Common words stay whole, and rare ones are built from parts. The parts are learned from texts, so a rare language needs more pieces.
+    level: advanced
+    needs: [words-as-tokens, next-word-prediction]
+    aliases: [byte-pair-encoding]
+    sources: [zhang-dive-into-deep-learning]
+  - id: large-language-model
+    title: Large language models
+    summary: Usually a large transformer. It has read a huge amount of text to guess the next piece, and many other skills come along with it.
+    level: advanced
+    needs: [transformer, subword-tokenisation]
+    aliases: [llm]
+    sources: [zhao-survey-large-language-models, huggingface-llm-course, google-machine-learning-crash-course]
+  - id: scaling-laws
+    title: What growing brings
+    summary: When model, text and computing grow together, the error falls along a smooth curve. The curve can't tell which new skills will appear.
+    level: advanced
+    needs: [large-language-model, mathematics/scaling-laws]
+    related: [parallel-training]
+    sources: [zhao-survey-large-language-models, zhang-dive-into-deep-learning]
+  - id: text-generation
+    title: Pick the next word
+    summary: The likeliest piece every time often makes a dull story that repeats itself. A setting called temperature gives less likely pieces more of a chance.
+    level: advanced
+    needs: [large-language-model, softmax]
+    related: [hallucination]
+    aliases: [sampling-temperature, beam-search]
+    sources: [huggingface-llm-course, zhao-survey-large-language-models, zhang-dive-into-deep-learning]
+  - id: instruction-tuning
+    title: Learn to follow
+    summary: A model that was only trained on texts continues whatever you type. Many examples of tasks with answers teach it to do what you ask.
+    level: advanced
+    needs: [large-language-model, transfer-learning]
+    sources: [zhao-survey-large-language-models]
+  - id: learning-from-human-feedback
+    title: Taught by preferences
+    summary: People compare answers, a second model learns what they prefer, and the language model is trained to score well with it.
+    level: advanced
+    needs: [instruction-tuning, reinforcement-learning]
+    related: [alignment]
+    aliases: [rlhf, reward-model]
+    sources: [zhao-survey-large-language-models, simonini-deep-reinforcement-learning-class]
+  - id: low-rank-adaptation
+    title: A small change is enough
+    summary: Leave the billions of weights as they are, and add the product of two slim tables. Only these are trained, which is cheap.
+    level: advanced
+    needs: [instruction-tuning, mathematics/matrices]
+    related: [mathematics/singular-value-decomposition]
+    aliases: [lora]
+    sources: [mao-lora-large-language-models, zhang-dive-into-deep-learning]
+
+lessons:
+  - id: cut-the-words
+    title: Cut the words
+    short: Cut the words
+    goal: How a machine chooses its pieces of words.
+    teaches: [subword-tokenisation]
+  - id: a-very-long-read
+    title: A very long read
+    short: A very long read
+    goal: How a large language model is trained, and what more text and computing bring.
+    teaches: [large-language-model, scaling-laws]
+  - id: pick-the-next-word
+    title: Pick the next word
+    short: Pick the next word
+    goal: How chance makes a text livelier, and riskier.
+    teaches: [text-generation]
+  - id: learn-to-help
+    title: Learn to help
+    short: Learn to help
+    goal: How a model learns to do what people ask.
+    teaches: [instruction-tuning, learning-from-human-feedback]
+  - id: a-small-change
+    title: A small change
+    short: A small change
+    goal: How to teach a huge model something new with few numbers.
+    teaches: [low-rank-adaptation]
+
+checkpoint:
+  id: growing-a-language-model-checkpoint
+  title: From text to helper
+  short: Checkpoint
+  goal: Put the steps in order that turn a pile of text into a helpful model.

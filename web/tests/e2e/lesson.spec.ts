@@ -1,6 +1,8 @@
 import { CAT } from './example.ts';
 import { expect, memory, test } from './nemwer.ts';
 
+/** For tests that play a whole lesson. They take 20 to 30 seconds on GitHub, as much as a test normally gets. */
+const LONG = 90_000;
 const ORDER = ['The detector clicks', 'The hammer falls', 'The flask breaks', 'Sleepy fumes fill the box', 'The cat falls asleep'];
 
 async function solveAll(page: import('@playwright/test').Page, { wrong = false, known = false, skipMeet = false } = {}) {
@@ -122,6 +124,7 @@ async function solveAll(page: import('@playwright/test').Page, { wrong = false, 
 }
 
 test('plays the whole cat lesson with wrong and right answers, hints and saving', async ({ page }) => {
+  test.setTimeout(LONG);
   await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /Shut the box/ }).click();
   await expect(page.getByRole('button', { name: 'Open the box' })).toBeVisible();
@@ -136,6 +139,24 @@ test('plays the whole cat lesson with wrong and right answers, hints and saving'
   expect(saved.lessons[CAT].done).toEqual(expect.any(Number));
   expect(saved.hints.length).toBeGreaterThan(0);
   expect(saved.kept.length).toBe(1);
+});
+
+test('after a wrong answer somebody quick can type at once, even when the device is slow', async ({ page }) => {
+  await page.addInitScript(() => {
+    const own = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (work) => own(() => setTimeout(() => work(performance.now()), 150));
+  });
+  await page.goto(`/learn/${CAT}#square-rule`, { waitUntil: 'networkidle' });
+  const field = page.locator('.field');
+  await field.fill('60');
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await field.click();
+  await field.press('ControlOrMeta+a');
+  await field.pressSequentially('36', { delay: 120 });
+  await expect(field).toHaveValue('36');
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  await expect(page.locator('.answer-title')).toHaveText('Right');
 });
 
 test('picks up a lesson where somebody left off', async ({ page }) => {
@@ -157,6 +178,7 @@ test('I already know this passes when every question is answered right on the fi
 });
 
 test('I already know this offers the lesson when a question is missed', async ({ page }) => {
+  test.setTimeout(LONG);
   await page.goto(`/learn/${CAT}?known`, { waitUntil: 'networkidle' });
   await solveAll(page, { wrong: true, known: true });
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Some of it is still new to you');

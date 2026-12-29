@@ -27,7 +27,7 @@ A free, game-like learning platform for everyone. It should feel as playful as b
 | 22 Dec | Astrophysics and space science join the list, which makes 21 subjects. |
 | 22 Dec | All subjects are made in parallel by many agents. Mario turned down a pilot with two subjects first. |
 | 23 Dec | Colours and mood: blue and gold, with the dark look as Mario's favourite. Mario also likes the small quizzes in each chapter and how the sources are shown. |
-| 23 Dec | Figures: "stone that comes alive", in place of the first, balloon-like 3D models. Each chapter has an animal of raw stone, every idea learned polishes a part, and with the last idea the living animal steps out. |
+| 23 Dec | Figures: "stone that comes alive", in place of the first, balloon-like 3D models. Each chapter has an animal of raw stone, every idea learned polishes a part, and with the last idea the living animal steps out. (Changed on 25 December: it stays a figurine.) |
 | 23 Dec | Everybody sees the dark look first. Light is one tap away. |
 | 23 Dec | The app needs a profile with progress, hints and things that people save and want to remember. |
 | 23 Dec | No adverts. Two ways to donate: Ko-fi and PayPal. Mario told OpenStax that there is no commercial use. |
@@ -36,6 +36,18 @@ A free, game-like learning platform for everyone. It should feel as playful as b
 | 23 Dec | The cat lesson explains why the detector in the box doesn't already count as a look at the atom. |
 | 23 Dec | The agents for the subjects work at the effort level "Extra", not "Max". |
 | 23 Dec | Work stops here, everything goes to GitHub, and another model takes over. |
+| 25 Dec | Work goes on. The unit "A first look at the quantum world" is the pattern for all other units and courses, and the design stays as it is. |
+| 25 Dec | The animal of a chapter stays a figurine of blue glass and gold, also when the chapter is finished. No living animal with fur, feathers or skin. |
+| 25 Dec | Interactive first: something to move, turn or try before a graph or a photo, wherever that explains the idea better. |
+| 25 Dec | The kinds of exercises are spread evenly, so that multiple choice is one of many. |
+| 25 Dec | Every wrong answer gets a reply of its own. It says why it is wrong and leads on, and carries some of the theory. |
+| 25 Dec | The website and the Android app grow together, from one code base. |
+| 25 Dec | Next: repair the known faults of the repository, then launch the website on Firebase with nemwer.com from Cloudflare. |
+| 26 Dec | Six subjects join the list, which makes 27: computer science, AI and machine learning, earth science, ecology, microbiology and immunology, and robotics. |
+| 26 Dec | For a new subject, strong sources come first. They are catalogued and their licences checked before any lesson is made. |
+| 26 Dec | The 11 ecology chapters of biology move to ecology, and its 8 chapters on microbes and immunity to microbiology and immunology. |
+| 29 Dec | Code switches from Apache 2.0 to the [MIT + No Capture License (MITNC-1.1)](../LICENSE) (source-available, copyright Mario Kade). Lessons, curriculum maps and written content stay CC BY-SA 4.0 / CC BY-NC-SA 4.0. |
+| 29 Dec | Steer away from Claude: repository agent rules live in [AGENTS.md](../AGENTS.md) (`CLAUDE.md` removed), Claude-specific skill names removed from docs, and Claude removed from git contributors. |
 
 ## How Mario likes to work
 

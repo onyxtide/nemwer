@@ -1,0 +1,80 @@
+format: unit/1
+id: wild-diseases
+title: Diseases in the wild
+question: Where does a germ hide between two outbreaks?
+summary: Where germs last, how they jump to new hosts, and why who meets whom helps decide what happens next.
+
+animal:
+  model: flying-fox
+  name: Grey-headed flying fox
+  story: >-
+    Grey-headed flying foxes can carry the Hendra virus. It can be deadly to humans and other animals, but the bats
+    themselves don't seem ill. Bats also pollinate plants, spread seeds and eat pest insects.
+  source: betke-do-bats-get-sick
+  where: Abstract, the paragraph before Box 1, and Figure 1C
+  link: https://kids.frontiersin.org/articles/10.3389/frym.2026.1591982
+
+concepts:
+  - id: reservoir-host
+    title: Where a germ stays at home
+    summary: A reservoir is where a germ lasts, and from where it reaches others. Its hosts may stay healthy, as bats often do, or fall ill.
+    level: advanced
+    needs: [parasitism, sir-model]
+    related: [biology/coevolution]
+    sources: [betke-do-bats-get-sick]
+
+  - id: spillover
+    title: Jumping to a new host
+    summary: Germs often jump between species, and people pass theirs to animals too. Most jumps fizzle out, because the germ spreads badly in its new host.
+    level: advanced
+    needs: [reservoir-host, basic-reproduction-number]
+    related: [microbiology-and-immunology/virus-emergence]
+    aliases: [zoonosis]
+    sources: [holmes-ecology-viral-emergence]
+
+  - id: contact-network
+    title: Who meets whom
+    summary: Animals don't mix like peas in a soup. Families, dens and a few very sociable ones shape who meets whom, and how a disease travels.
+    level: advanced
+    needs: [sir-model]
+    related: [mathematics/networks, mathematics/random-graphs]
+    sources: [silk-wildlife-disease-network-models]
+
+  - id: shared-places-and-disease
+    title: Meeting places
+    summary: Bees can leave germs on a flower for the next visitor. Who visits which flower, and how often, helps decide how far they spread.
+    level: advanced
+    needs: [contact-network, pollination-service]
+    sources: [page-plant-pollinator-pathogen-interactions]
+
+  - id: disease-and-extinction
+    title: Can a disease wipe out a species?
+    summary: In a shrinking population, contacts get rare and a disease often fades. It is dangerous if other species bring it back, or if few remain.
+    level: advanced
+    needs: [reservoir-host, basic-reproduction-number, small-population-trap]
+    sources: [silk-wildlife-disease-network-models, wilson-conservation-biology-sub-saharan-africa]
+
+lessons:
+  - id: the-healthy-carrier
+    title: Where germs hide
+    short: Where germs hide
+    goal: Follow a germ from its quiet home to a new host, and count the barriers in its way.
+    teaches: [reservoir-host, spillover]
+
+  - id: who-meets-whom
+    title: Who meets whom?
+    short: Who meets whom?
+    goal: Change the web of contacts and watch the same germ race, crawl or stop.
+    teaches: [contact-network, shared-places-and-disease]
+
+  - id: disease-on-the-edge
+    title: Disease on the edge
+    short: Disease on the edge
+    goal: Find out when a disease can finish off a species, and when it burns out first.
+    teaches: [disease-and-extinction]
+
+checkpoint:
+  id: wild-diseases-checkpoint
+  title: Protect a rare pack
+  short: Checkpoint
+  goal: Plan how to shield a small wild population from a disease next door.

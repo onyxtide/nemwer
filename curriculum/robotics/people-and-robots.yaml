@@ -1,0 +1,91 @@
+format: unit/1
+id: people-and-robots
+title: What people see in robots
+question: Why do we thank a machine?
+summary: Faces in things, robots that look almost human, too much and too little trust, guessing what a person will do next, and good manners in a corridor.
+
+animal:
+  model: bonobo
+  name: Bonobo
+  story: >-
+    When the bonobo Zeta wanted to be groomed, she touched Puffy gently with both hands. Puffy had
+    to work out what Zeta wanted, and soon began to groom her. Robots that live with people need
+    some of that skill.
+  source: roberts-primate-friends
+  where: The text on the video of Puffy and Zeta at Wamba
+
+concepts:
+  - id: anthropomorphism
+    title: Seeing a person in a thing
+    summary: How human a robot looks is up to its makers. That we give it feelings and wishes happens in our heads, even with plain boxes.
+    level: foundations
+    needs: [social-robot]
+    related: [neuroscience/face-patches]
+    aliases: [humanlikeness]
+    sources: [phillips-humanlikeness, henschel-social-robots]
+  - id: uncanny-valley
+    title: Almost human and a little creepy
+    summary: "Mori's idea: we like robots more as they look more human, until they look almost human. Then they often seem strange and make us uneasy."
+    level: advanced
+    needs: [anthropomorphism]
+    sources: [seaborn-weird-uncanny, henschel-social-robots]
+  - id: trust-in-robots
+    title: Too much and too little trust
+    summary: Trust a robot too little, and you don't let it help. Trust it too much, and you stop watching. Trust should fit its skill.
+    level: advanced
+    needs: [robot-safety, robot-autonomy]
+    related: [driving-automation-levels]
+    aliases: [over-trust]
+    sources: [campagna-trust-robots]
+  - id: human-intent-prediction
+    title: What will you do next?
+    summary: "A helper hands you the screwdriver before you ask. A robot can try that too: it compares what you do with what people usually want."
+    level: advanced
+    needs: [mathematics/bayes-theorem, robot-camera]
+    related: [movement-intention, inverse-reinforcement-learning]
+    aliases: [intention-inference]
+    sources: [hoffman-human-intent]
+  - id: socially-aware-navigation
+    title: Good manners in the corridor
+    summary: The shortest way may run right between two people talking. A polite robot keeps its distance, slows down, and comes from where you see it.
+    level: advanced
+    needs: [obstacle-avoidance, planning-layers, social-robot]
+    related: [human-intent-prediction]
+    aliases: [social-navigation]
+    sources: [gao-socially-aware-navigation]
+  - id: who-is-asked-about-robots
+    title: Whom do we ask?
+    summary: Most studies ask people from a few rich countries, and often students. What they like in a robot may not suit everybody.
+    level: advanced
+    needs: [anthropomorphism]
+    related: [mathematics/sampling-bias]
+    aliases: [weird-samples]
+    sources: [seaborn-weird-uncanny]
+
+lessons:
+  - id: a-face-in-the-box
+    title: A face in the box
+    short: A face in the box
+    goal: Why we see somebody where there is only a machine.
+    teaches: [anthropomorphism]
+  - id: almost-human
+    title: Almost human
+    short: Almost human
+    goal: Why a robot can be too much like us, and who was asked about it.
+    teaches: [uncanny-valley, who-is-asked-about-robots]
+  - id: how-much-trust
+    title: How much trust?
+    short: How much trust?
+    goal: Why both too much and too little trust cause trouble.
+    teaches: [trust-in-robots]
+  - id: may-i-pass
+    title: May I pass?
+    short: May I pass?
+    goal: How a robot guesses what people want and gets past them politely.
+    teaches: [human-intent-prediction, socially-aware-navigation]
+
+checkpoint:
+  id: people-and-robots-checkpoint
+  title: The new helper
+  short: Checkpoint
+  goal: Shape a robot for a hospital corridor, so that people trust it exactly as much as they should.

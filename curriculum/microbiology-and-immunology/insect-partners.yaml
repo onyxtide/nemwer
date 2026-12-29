@@ -1,0 +1,95 @@
+format: unit/1
+id: insect-partners
+title: Partners inside insects
+question: Can a bacterium decide who has children?
+summary: Insects feed, house and inherit bacteria. Some of these guests are vital, some bend the rules of reproduction, and some stop viruses.
+
+animal:
+  model: tsetse-fly
+  name: Tsetse fly
+  story: >-
+    This fly can't live well without a bacterium named Wigglesworthia. The mother houses it in special cells
+    and hands it on to her young. A second guest, Sodalis, travels in her milk.
+  source: gupta-dynamics-insectmicrobiome-interaction-influence
+  where: Table of symbionts and the part on how they are passed on
+  link: https://doi.org/10.3389/fmicb.2020.01357
+
+concepts:
+  - id: bacteriocyte
+    title: Cells built for guests
+    summary: Some insects grow special cells whose only job is to house bacteria. The host feeds them there and keeps their number in check.
+    level: advanced
+    needs: [microbial-symbiosis]
+    related: [cell-biology/cell-differentiation]
+    sources: [luan-insect-bacteriocytes-adaptation-development]
+
+  - id: symbiont-inheritance
+    title: Passing partners on
+    summary: Partners can come with the egg, with milk or from outside. Those that come from the mother usually do best when she does well.
+    level: advanced
+    needs: [microbial-symbiosis, bacteriocyte]
+    related: [biology/evolution-of-cooperation]
+    sources: [gupta-dynamics-insectmicrobiome-interaction-influence]
+
+  - id: cytoplasmic-incompatibility
+    title: Wolbachia's trick
+    summary: In many insects, many eggs die if only the father carries Wolbachia. So infected mothers have more young, and the bacterium spreads.
+    level: advanced
+    needs: [microbial-symbiosis, symbiont-inheritance]
+    related: [genetics/genetic-conflict]
+    sources: [hochstrasser-molecular-biology-cytoplasmic-incompatibility]
+
+  - id: vector-competence
+    title: Why some insects carry germs
+    summary: Two mosquitoes may bite the same person, and only one passes the germ on. The microbes in their guts help to decide it.
+    level: advanced
+    needs: [disease-vector, microbiome]
+    sources: [cansado-utrilla-microbiome-mosquito-vectorial]
+
+  - id: wolbachia-against-viruses
+    title: Mosquitoes with a bodyguard
+    summary: With certain strains of Wolbachia, mosquitoes pass on fewer viruses. In field tests they were set free to replace the others or shrink their numbers.
+    level: advanced
+    needs: [cytoplasmic-incompatibility, vector-competence]
+    related: [genetics/gene-drive]
+    sources: [wang-gene-drive-symbiont-technologies]
+
+  - id: from-germ-to-helper
+    title: From germ to helper
+    summary: A plant germ that travels by insect gains if the insect thrives. Some have become useful to their carriers.
+    level: advanced
+    needs: [disease-vector, biology/natural-selection]
+    related: [biology/virulence-trade-off]
+    sources: [berasategui-plant-pathogens-moonlighting-beneficial]
+
+  - id: passing-guests
+    title: Guests that only pass through
+    summary: Not every microbe in a gut lives there. Some leave within hours, and yet they can matter to the insect.
+    level: advanced
+    needs: [microbiome]
+    sources: [ravenscraft-transient-microbes-insects-fleeting]
+
+lessons:
+  - id: a-room-for-a-guest
+    title: A room for a guest
+    short: A room for a guest
+    goal: Tell lodgers for life from guests who are only passing through.
+    teaches: [bacteriocyte, symbiont-inheritance, passing-guests]
+
+  - id: the-wolbachia-trick
+    title: The Wolbachia trick
+    short: The Wolbachia trick
+    goal: Work out who has young with whom, and why the bacterium wins.
+    teaches: [cytoplasmic-incompatibility]
+
+  - id: what-an-insect-passes-on
+    title: What an insect passes on
+    short: What an insect passes on
+    goal: Find out how guests change which germs an insect spreads, and how a germ can become a helper.
+    teaches: [vector-competence, wolbachia-against-viruses, from-germ-to-helper]
+
+checkpoint:
+  id: insect-partners-checkpoint
+  title: Whose side is the guest on?
+  short: Checkpoint
+  goal: Judge who gains in each partnership.

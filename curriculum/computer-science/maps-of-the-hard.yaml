@@ -1,0 +1,107 @@
+format: unit/1
+id: maps-of-the-hard
+title: Maps of the hard
+question: What do we really know about the limits of computing?
+summary: "The world of complexity classes: what more time and memory buy, what a clever judge can learn, and why proofs are so hard."
+
+animal:
+  model: anatolian-crested-newt
+  name: Anatolian crested newt
+  story: >-
+    The Anatolian crested newt pushed another species, the Balkan crested newt, back. Genes left
+    behind still show where the border used to be. Here too, borders are drawn from indirect
+    evidence.
+  source: prins-moving-hybrid-zones-when
+  where: Figure 3, and the text around it
+
+concepts:
+  - id: space-complexity
+    title: What memory can do
+    summary: With little memory you can still use a lot of time. So polynomial memory is enough for everything in NP, and perhaps for much more.
+    level: expert
+    needs: [np-completeness, space-usage]
+    aliases: [pspace]
+    sources: [aspnes-computational-complexity]
+  - id: hierarchy-theorems
+    title: More time, more power
+    summary: Give a machine clearly more time, and it can solve problems that it couldn't before. The proof uses the same trick as the halting problem.
+    level: expert
+    needs: [polynomial-time, halting-problem]
+    aliases: [time-hierarchy]
+    sources: [aspnes-computational-complexity]
+  - id: polynomial-hierarchy
+    title: Is there an answer to every move?
+    summary: Is there a move so that for every reply there is a move? Each turn seems to make problems harder, but nobody has proved it.
+    level: expert
+    needs: [np-completeness]
+    related: [mathematics/first-order-logic]
+    sources: [aspnes-computational-complexity]
+  - id: randomised-classes
+    title: What luck adds
+    summary: Problems that can be solved quickly with rare mistakes form the class BPP. Many experts believe that it is the same as P.
+    level: expert
+    needs: [las-vegas-and-monte-carlo, polynomial-time]
+    aliases: [bpp]
+    sources: [aspnes-computational-complexity]
+  - id: interactive-proofs
+    title: Convincing by question and answer
+    summary: A judge with little time questions somebody all-knowing who may lie. With random questions, the judge can check everything that polynomial memory can solve.
+    level: expert
+    needs: [randomised-classes, space-complexity]
+    related: [zero-knowledge-proofs]
+    sources: [aspnes-computational-complexity]
+  - id: checkable-proofs
+    title: Proofs checked by a glance
+    summary: Proofs for NP problems can be rewritten so that a glance at random places is enough. False claims fail at least half the time.
+    level: expert
+    needs: [interactive-proofs, approximation-algorithms, np-completeness]
+    aliases: [pcp-theorem]
+    sources: [aspnes-computational-complexity]
+  - id: circuit-lower-bounds
+    title: Counting gates
+    summary: Nearly all functions need huge circuits, because there are far more functions than small circuits. Yet nobody has proved this for any problem in NP.
+    level: expert
+    needs: [logic-gate, np-completeness]
+    related: [mathematics/probabilistic-method]
+    aliases: [circuit-complexity]
+    sources: [aspnes-computational-complexity]
+  - id: relativisation
+    title: Why old tricks fail
+    summary: Give all machines the same helper. With one, P equals NP, with another it doesn't. So proofs that allow any helper can't settle this question.
+    level: expert
+    needs: [hierarchy-theorems, p-versus-np]
+    aliases: [oracle-machines]
+    sources: [aspnes-computational-complexity]
+
+lessons:
+  - id: more-time-more-memory
+    title: More time, more memory
+    short: More time, more memory
+    goal: Find out what is known for certain, and what is only believed.
+    teaches: [space-complexity, hierarchy-theorems]
+  - id: move-and-reply
+    title: Move and reply
+    short: Move and reply
+    goal: Climb a ladder of ever harder questions.
+    teaches: [polynomial-hierarchy]
+  - id: the-judge-and-the-wizard
+    title: The judge and the wizard
+    short: The judge and the wizard
+    goal: Learn the truth from somebody who may lie.
+    teaches: [randomised-classes, interactive-proofs]
+  - id: a-glance-is-enough
+    title: A glance is enough
+    short: A glance is enough
+    goal: Check a long proof by looking at a few places.
+    teaches: [checkable-proofs]
+  - id: why-it-is-so-hard
+    title: Why is it so hard to prove?
+    short: Why is it hard to prove?
+    goal: See why the best known tricks can't answer P versus NP.
+    teaches: [circuit-lower-bounds, relativisation]
+
+checkpoint:
+  id: maps-of-the-hard-checkpoint
+  title: Draw the map
+  short: Checkpoint
+  goal: Put the classes in their places, and mark what nobody knows.

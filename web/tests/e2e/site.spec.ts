@@ -1,11 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import { alex, CAT } from './example.ts';
-import { expect, memory, test } from './nemwer.ts';
+import { expect, memory, onPhone, test } from './nemwer.ts';
 
 const require = createRequire(import.meta.url);
 const AXE_SOURCE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const onPhone = () => test.info().project.name === 'phone';
 
 async function checkAccessibility(page: import('@playwright/test').Page) {
   await page.addScriptTag({ content: AXE_SOURCE });
@@ -17,6 +17,99 @@ async function checkAccessibility(page: import('@playwright/test').Page) {
     result.violations.map((v) => `${v.id} (${v.impact}): ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
   ).toEqual([]);
 }
+
+async function assertHeroControlsUncovered(page: import('@playwright/test').Page, label: string) {
+  const selectors = ['.home-title', '.home-cta a >> nth=0', '.home-cta a >> nth=1', '.home-try-sources'];
+  for (const selector of selectors) {
+    const locator = page.locator(selector);
+    await locator.scrollIntoViewIfNeeded();
+    const box = await locator.boundingBox();
+    expect(box, `${label}: missing box for ${selector}`).not.toBeNull();
+    const cx = box!.x + box!.width / 2;
+    const cy = box!.y + box!.height / 2;
+    const hit = await page.evaluate(
+      ({ x, y, sel }) => {
+        const el = document.elementFromPoint(x, y);
+        const index = sel.includes('>> nth=') ? Number(sel.split('>> nth=')[1]) : 0;
+        const base = sel.split(' >> nth=')[0]!;
+        const target = document.querySelectorAll(base)[index];
+        return {
+          ok: Boolean(el && target && (el === target || target.contains(el))),
+          hitTag: el?.tagName ?? null,
+          hitClass: el?.getAttribute('class') ?? null,
+          coveredByScene: Boolean(el?.closest('.home-ring, .home-sun-disc, .home-scene')),
+        };
+      },
+      { x: cx, y: cy, sel: selector },
+    );
+    expect(hit.coveredByScene, `${label}: ${selector} covered by ${hit.hitTag}.${hit.hitClass}`).toBe(false);
+    expect(hit.ok, `${label}: ${selector} center hit ${hit.hitTag}.${hit.hitClass}`).toBe(true);
+  }
+}
+
+test('home hero text and buttons stay uncovered and mobile sun sits below sources', async ({ page }) => {
+  mkdirSync(join('build', 'e2e'), { recursive: true });
+  if (onPhone()) {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await assertHeroControlsUncovered(page, 'phone 390x844');
+    const sourcesBox = await page.locator('.home-try-sources').boundingBox();
+    const sunBox = await page.locator('.home-sun-disc').boundingBox();
+    expect(sourcesBox).not.toBeNull();
+    expect(sunBox).not.toBeNull();
+    expect(sunBox!.y, 'mobile sun disc must sit below .home-try-sources').toBeGreaterThan(sourcesBox!.y + sourcesBox!.height);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: join('build', 'e2e', 'home-hero-phone.png') });
+    return;
+  }
+
+  for (const size of [
+    { width: 1280, height: 800, file: 'home-hero-desktop1280.png' },
+    { width: 1440, height: 900, file: 'home-hero-desktop1440.png' },
+  ]) {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await assertHeroControlsUncovered(page, `desktop ${size.width}x${size.height}`);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: join('build', 'e2e', size.file) });
+  }
+});
+
+test('the home page promises the lessons that are there', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const { subjects } = (await (await page.request.get('/data/shelf.json')).json()) as { subjects: { title: string; ready: number }[] };
+  const begun = subjects.filter((one) => one.ready);
+  const lessons = begun.reduce((sum, one) => sum + one.ready, 0);
+  await expect(page.locator('.home-intro .lead')).toContainText(`The first ${lessons} are ready.`);
+  await expect(page.locator('.home-subject')).toHaveCount(subjects.length);
+  for (const one of begun) await expect(page.locator('.home-subject', { hasText: one.title })).toContainText(`${one.ready} lesson`);
+  await expect(page.locator('.home-subject.later')).toHaveCount(subjects.length - begun.length);
+  await expect(page.getByText(`of ${subjects.length} subjects have lessons so far. The others are being written.`)).toBeVisible();
+});
+
+test('search engines get every page with something to learn or to read, or nothing at all', async ({ page }) => {
+  const hidden = (html: string) => html.includes('<meta name="robots" content="noindex" />');
+  const read = async (path: string) => (await page.request.get(path)).text();
+  // the pages that belong to one person, and a subject that has no lesson yet
+  const { subjects } = JSON.parse(await read('/data/shelf.json')) as { subjects: { id: string; ready: number }[] };
+  const plans = subjects.filter((one) => !one.ready).map((one) => `/subjects/${one.id}`);
+  for (const path of ['/today', '/review', '/profile', '/settings', ...plans]) expect(hidden(await read(path)), path).toBe(true);
+
+  const robots = await read('/robots.txt');
+  if (robots.includes('Disallow: /')) {
+    expect(hidden(await read('/'))).toBe(true);
+    return;
+  }
+  expect(robots).toContain('Sitemap: https://nemwer.com/sitemap.xml');
+  const listed = [...(await read('/sitemap.xml')).matchAll(/<loc>https:\/\/nemwer\.com(.*?)<\/loc>/g)].map(([, path]) => path!);
+  expect(listed).toEqual(expect.arrayContaining(['/', '/subjects', `/learn/${CAT}`]));
+  for (const path of listed) {
+    const answer = await page.request.get(path);
+    expect(answer.status(), path).toBe(200);
+    const html = await answer.text();
+    expect(hidden(html), path).toBe(false);
+    expect(html, path).toContain(`<link rel="canonical" href="https://nemwer.com${path}" />`);
+  }
+});
 
 test('home page interactive demos work end to end', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
@@ -36,7 +129,7 @@ test('home page interactive demos work end to end', async ({ page }) => {
   await page.getByRole('button', { name: 'Source 2' }).click();
   await expect(page.getByText('What does it take to solve the measurement problem?')).toBeVisible();
 
-  // Slide the 8 ideas to polish and wake the cat
+  // Slide the 8 ideas to polish the cat
   await page.locator('#home-ideas').fill('8');
   await expect(page.getByText('All 8 ideas.')).toBeVisible();
 });
@@ -121,7 +214,7 @@ test('small pages render real content and 404 search works', async ({ page, open
 
   await page.goto('/licences', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Licences');
-  await expect(page.getByText('Apache License 2.0')).toBeVisible();
+  await expect(page.getByText('MIT + No Capture License (MITNC-1.1)')).toBeVisible();
 
   await page.goto('/privacy', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy');
@@ -170,11 +263,32 @@ test('support page shows plain donation links and interactive gift slider', asyn
 
 test('3D box viewer loads cleanly under the page security policy', async ({ page }) => {
   await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
+  test.skip(!(await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl2')))), 'this browser has no 3D on this computer, as Firefox on GitHub');
+  const picture = await page.locator('.box').boundingBox();
   await page.getByRole('button', { name: 'Turn it in 3D' }).click();
+  await expect(page.getByRole('button', { name: 'Show the picture' })).toBeVisible({ timeout: 25_000 });
   await expect(page.locator('model-viewer')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Back to the pictures' })).toBeVisible();
-  await page.getByRole('button', { name: 'Back to the pictures' }).click();
+  // the figure stands exactly where its picture was, and nothing on the page jumps
+  expect(await page.locator('model-viewer').boundingBox()).toEqual(picture);
+  const [hint, buttons] = await Promise.all([page.getByText('Drag it to turn it').boundingBox(), page.locator('.box-actions').boundingBox()]);
+  expect(hint!.y + hint!.height <= buttons!.y || buttons!.y + buttons!.height <= hint!.y, 'the buttons lie on the words under the figure').toBe(true);
+  // the lid follows the button in 3D too
+  const moment = () => page.locator('model-viewer').evaluate((one) => (one as HTMLElement & { currentTime: number }).currentTime);
+  expect(await moment()).toBe(0);
+  await page.getByRole('button', { name: 'Shut the box for an hour' }).click();
+  await expect.poll(moment, { timeout: 25_000 }).toBeCloseTo(2.1);
+  await page.getByRole('button', { name: 'Open the box' }).click();
+  await expect.poll(async () => ['0.0', '5.2'].includes((await moment()).toFixed(1)), { timeout: 25_000 }).toBe(true); // awake or asleep
+  await page.getByRole('button', { name: 'Show the picture' }).click();
   await expect(page.getByRole('button', { name: 'Shut the box for an hour' })).toBeVisible();
+  await expect(page.locator('model-viewer'), 'it is kept for the next time').toHaveCount(1);
+});
+
+test('the dots under a term with two words have no gap', async ({ page }) => {
+  await page.goto(`/learn/${CAT}`, { waitUntil: 'networkidle' });
+  const term = page.locator('.term', { hasText: 'thought experiment' }).first();
+  await expect(term).toBeVisible();
+  expect(await term.evaluate((one) => getComputedStyle(one).textDecorationSkipInk)).toBe('none');
 });
 
 test('narrow desktop header at 760px keeps today counter on one line with no overflow', async ({ page }) => {

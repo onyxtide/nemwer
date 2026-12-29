@@ -1,12 +1,13 @@
-/** The home page: explain Nemwer by letting people try it — lower the sun, shut the box, check a source, wake the cat. */
-import { useEffect, useRef, useState } from 'preact/hooks';
+/** The home page: explain Nemwer by letting people try it — lower the sun, shut the box, check a source, polish the cat. */
+import { useRef, useState } from 'preact/hooks';
 import type { Get } from '../app/data';
 import { isLight } from '../app/frame';
 import { shelf } from '../app/router';
 import { IN_APP, REPOSITORY, SUPPORT_IS_OPEN } from '../app/site';
 import { ready } from '../app/store';
-import type { Subject } from '../lib/content';
+import type { Model, Subject } from '../lib/content';
 import { to } from '../lib/routes';
+import { count, soFar } from '../lib/text';
 import { Animal } from '../parts/animal';
 import { bull } from '../parts/figures';
 import { Icon } from '../parts/icon';
@@ -15,22 +16,19 @@ import { Box } from '../player/box';
 
 interface Data {
   cat: Subject['units'][number]['animal'] | null;
+  box: Model | null;
 }
 
 export const frame = 'site';
 
 export async function load({ get }: { get: Get }): Promise<Data> {
-  try {
-    const qm = await get<Subject>('subjects/quantum-mechanics');
-    return { cat: qm.units[0]?.animal ?? null };
-  } catch {
-    return { cat: null };
-  }
+  const [qm, box] = await Promise.all([get<Subject>('subjects/quantum-mechanics').catch(() => null), get<Model | null>('box').catch(() => null)]);
+  return { cat: qm?.units[0]?.animal ?? null, box };
 }
 
 export const head = () => ({
   title: 'Nemwer: real knowledge, free for everyone',
-  about: 'Short, playful lessons in 21 subjects, from the first steps to university level. Every fact shows where it comes from.',
+  about: 'Short, playful lessons in which every fact shows where it comes from. The first ones are ready. We are building courses from mathematics to robotics and medicine, each from the first steps to graduate level.',
 });
 
 // Kasten and Young (1989) air mass formula and Rayleigh scattering colours (design/source/screens/p_web.py)
@@ -92,7 +90,7 @@ const STAGE_NOTES = [
   'Five parts are polished.',
   'Six parts are polished.',
   'Only the ears and the eyes are left.',
-  'The eyes open, and it wakes up.',
+  'Its eyes light up. The cat is complete.',
 ];
 
 const DEPTH = [
@@ -102,19 +100,13 @@ const DEPTH = [
   { name: 'Expert', text: 'For a grain of dust in ordinary air, a superposition is gone after about 10⁻³¹ seconds. The best vacuum stretches that to 10⁻¹⁴.' },
 ];
 
-export default function Home({ data: { cat } }: { data: Data }) {
+export default function Home({ data: { cat, box } }: { data: Data }) {
   const [sunH, setSunH] = useState(24);
   const [asked, setAsked] = useState(false);
   const [pick, setPick] = useState<number | null>(null);
   const [srcIndex, setSrcIndex] = useState(0);
   const [ideas, setIdeas] = useState(3);
-  const [awake, setAwake] = useState(false);
-  const wakeTimer = useRef<number | null>(null);
   const drag = useRef<{ y: number; h: number } | null>(null);
-
-  useEffect(() => () => {
-    if (wakeTimer.current !== null) clearTimeout(wakeTimer.current);
-  }, []);
 
   const light = ready.value && isLight();
   const colours = paintSky(sunH, light);
@@ -123,6 +115,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
   const won = Boolean(chosen?.[2]);
   const startHref = shelf.value?.start ? to.lesson(shelf.value.start.lesson.id) : '/subjects';
   const subjects = shelf.value?.subjects ?? [];
+  const lessons = subjects.reduce((sum, one) => sum + one.ready, 0);
   const work = WORKS[srcIndex]!;
 
   const moveSun = (next: number) => {
@@ -131,24 +124,18 @@ export default function Home({ data: { cat } }: { data: Data }) {
     if (clamped <= 0.5) setAsked(true);
   };
 
-  const setStage = (n: number) => {
-    if (wakeTimer.current !== null) clearTimeout(wakeTimer.current);
-    setIdeas(n);
-    setAwake(false);
-    if (n === 8) wakeTimer.current = window.setTimeout(() => setAwake(true), 700);
-  };
-
-  const sunBottom = 120 + sunH * 13.2;
   const sunShift = Math.pow(Math.max(0, 1 - sunH / 24), 1.3).toFixed(3);
   const stageSay = ideas === 0 ? 'Raw stone' : ideas === 8 ? 'All 8 ideas' : `${ideas} of 8 ideas`;
 
   return (
     <>
       <div class="sky first home-hero" style={{ background: colours.sky }}>
-        <div class="wrap above home-hero-grid">
+        <div class="wrap home-hero-grid">
           <div class="home-intro">
             <h1 class="home-title">Real knowledge, free for everyone</h1>
-            <p class="lead">Short, playful lessons in 21 subjects, from the first steps to graduate level. Every fact shows where it comes from.</p>
+            <p class="lead">
+              Short, playful lessons in which every fact shows where it comes from. The first {lessons} are ready. We are building {subjects.length} subjects, from the first steps to graduate level.
+            </p>
             <div class="home-cta">
               <a class="button wide" href={startHref}>
                 Start learning
@@ -215,7 +202,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
           </div>
 
           <div class="home-scene">
-            <div class="home-sun-orbit" aria-hidden="true" style={{ left: `calc(50% - ${sunShift} * min(220px, 30vw))`, bottom: `${sunBottom}px` }}>
+            <div class="home-sun-orbit" aria-hidden="true" style={{ left: `calc(50% - ${sunShift} * min(220px, 30vw))`, '--sun-h': sunH }}>
               <span class="home-ring r4" style={{ background: colours.r4 }} />
               <span class="home-ring r3" style={{ background: colours.r3 }} />
               <span class="home-ring r2" style={{ background: colours.r2 }} />
@@ -228,7 +215,10 @@ export default function Home({ data: { cat } }: { data: Data }) {
                   event.currentTarget.setPointerCapture?.(event.pointerId);
                 }}
                 onPointerMove={(event) => {
-                  if (drag.current) moveSun(drag.current.h - (event.clientY - drag.current.y) / 13.2);
+                  if (drag.current) {
+                    const scale = window.innerWidth <= 759 ? 7.2 : 13.2;
+                    moveSun(drag.current.h - (event.clientY - drag.current.y) / scale);
+                  }
                 }}
                 onPointerUp={() => (drag.current = null)}
                 onPointerCancel={() => (drag.current = null)}
@@ -246,19 +236,21 @@ export default function Home({ data: { cat } }: { data: Data }) {
         <ul class="home-subjects">
           {subjects.map((one) => (
             <li key={one.id}>
-              <a class="home-subject" href={to.map(one.id)}>
+              <a class={`home-subject ${one.ready ? '' : 'later'}`} href={to.map(one.id)}>
                 <Sign subject={one.id} size={58} />
                 <span>{one.title}</span>
+                {one.ready > 0 && <small class="soft">{count(one.ready, 'lesson')}</small>}
               </a>
             </li>
           ))}
         </ul>
+        <p class="soft subjects-note">{soFar(subjects)}</p>
       </section>
 
       <section id="lesson" class="wrap home-section home-split">
         <div class="home-box-card">
           <div class="home-box-stage">
-            <Box />
+            <Box model={box ?? undefined} early={false} />
           </div>
         </div>
         <div class="home-split-words">
@@ -278,7 +270,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
           <div class="home-split-words">
             <h2 class="home-h2">Every fact shows where it comes from</h2>
             <p class="lead">Tap a number in any lesson. You see the work behind it, the exact place, and what we took from it.</p>
-            <p class="lead">Lessons are free to copy, change and share under CC BY-SA 4.0. The code is open too.</p>
+            <p class="lead">Lessons are free to copy, change and share under CC BY-SA 4.0. The code is source-available under MITNC-1.1.</p>
             <p class="home-links">
               <a class="link" href="/sources">
                 See all sources
@@ -325,8 +317,8 @@ export default function Home({ data: { cat } }: { data: Data }) {
       {cat && (
         <section class="wrap home-section home-split">
           <div class="home-split-words">
-            <h2 class="home-h2">Learn, and the stone comes alive</h2>
-            <p class="lead">Every chapter has an animal of raw stone, each with a true story. Every idea you learn polishes a part. With the last one, it wakes up.</p>
+            <h2 class="home-h2">Learn, and the stone begins to shine</h2>
+            <p class="lead">Every chapter has an animal of raw stone, each with a true story. Every idea you learn polishes a part, until a figurine of blue glass and gold stands in your profile.</p>
             <div class="home-stages-control">
               <label class="home-try-label" for="home-ideas">
                 Try it: learn eight ideas
@@ -346,7 +338,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
                   step="1"
                   value={ideas}
                   aria-valuetext={stageSay}
-                  onInput={(event) => setStage(Number(event.currentTarget.value))}
+                  onInput={(event) => setIdeas(Number(event.currentTarget.value))}
                 />
               </label>
               <p aria-live="polite" class="home-stage-note">
@@ -356,7 +348,7 @@ export default function Home({ data: { cat } }: { data: Data }) {
           </div>
           <div class="home-cat-stage">
             <div class="home-cat-shadow" aria-hidden="true" />
-            <Animal animal={cat} now={{ known: ideas, total: 8, awake }} class="home-cat-figure" />
+            <Animal animal={cat} now={{ known: ideas, total: 8, whole: ideas === 8 }} class="home-cat-figure" />
           </div>
         </section>
       )}

@@ -6,11 +6,13 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = join(web, 'dist');
-const { draw, Missing, SITE, SUPPORT_IS_OPEN } = await import(join(web, 'build', 'server', 'server.js'));
+/** In the app every address shows the same empty page, and the program in it draws the rest (scripts/app.mjs). */
+const APP = process.env.VITE_APP === '1';
+const dist = join(web, APP ? 'dist-app' : 'dist');
+const { draw, Missing, SITE, SUPPORT_IS_OPEN } = await import(pathToFileURL(join(web, 'build', 'server', 'server.js')).href); // Windows needs an address, not a path
 
 /** While the site is not open to everybody yet, search engines stay out. */
 const LAUNCHED = process.env.NEMWER_LAUNCHED === '1';
@@ -90,6 +92,13 @@ const write = (name, text) => {
   mkdirSync(dirname(join(dist, name)), { recursive: true });
   writeFileSync(join(dist, name), text);
 };
+
+if (APP) {
+  const { head } = await draw('/today', read);
+  write('index.html', fill({ html: '', data: {}, head }, '/today'));
+  console.log('one page for the app');
+  process.exit();
+}
 
 const listed = [];
 const pages = await addresses();

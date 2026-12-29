@@ -459,6 +459,24 @@
   grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
   gap: 18px 10px;
 }
+@media (min-width: 1200px) {
+  .groups-of-subjects {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0 10px;
+    margin-right: -34px;
+  }
+  .area {
+    grid-column: span var(--across);
+    margin-right: 34px;
+  }
+  .area[data-large='true'] {
+    grid-row: span 2;
+  }
+  .area ul {
+    grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  }
+}
 .tile-of-subject {
   display: flex;
   flex-direction: column;

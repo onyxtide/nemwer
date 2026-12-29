@@ -13,6 +13,7 @@ import { Aloud } from './aloud';
 import { Bar } from './bar';
 import { Card, type Open } from './cards';
 import { Done, NotYet, type Before } from './done';
+import { type Held, holdFocus, passFocus } from './focus';
 import { Foot } from './foot';
 import { LessonHere } from './here';
 import { Keep } from './keep';
@@ -72,7 +73,10 @@ export function Player({ lesson, known }: { lesson: Lesson; known: boolean }) {
   }, [over, step.id]);
 
   const result = now?.result;
+  const retried = useRef(false);
   useLayoutEffect(() => {
+    if (retried.current) question.current?.focus(); // at once, or it takes the first letter from somebody who types quickly
+    retried.current = false;
     if (!result) return;
     main.current?.focus({ preventScroll: true });
     // the panel must not hide the answer that it speaks about
@@ -81,6 +85,16 @@ export function Player({ lesson, known }: { lesson: Lesson; known: boolean }) {
     const room = answer.top - 12 - document.querySelector<HTMLElement>('.bar')!.offsetHeight;
     if (covered > 0) scrollBy({ top: Math.min(covered, room), behavior: calm() ? 'auto' : 'smooth' });
   }, [result]);
+
+  const held = useRef<Held | null>(null);
+  const answer = (draft: Draft) => {
+    held.current = holdFocus(document.getElementById('exercise')!);
+    update(put(now!, draft));
+  };
+  useLayoutEffect(() => {
+    passFocus(held.current, document.getElementById('exercise') ?? document.body, main.current);
+    held.current = null;
+  }, [now?.draft]);
 
   const go = (name: string) => {
     setNews(null);
@@ -126,8 +140,8 @@ export function Player({ lesson, known }: { lesson: Lesson; known: boolean }) {
     if (opened.hints === exercise!.hints?.length) foot.current?.querySelector<HTMLElement>('.hints')?.focus(); // the button is gone
   };
   const retry = () => {
+    retried.current = true;
     update(again(exercise!, now!));
-    requestAnimationFrame(() => question.current?.focus({ preventScroll: false }));
   };
 
   const cards = useMemo<Cards>(
@@ -157,7 +171,7 @@ export function Player({ lesson, known }: { lesson: Lesson; known: boolean }) {
             </Bar>
             <div class="wrap strip-place">{news && <Strip news={news} onStart={() => go(steps[0]!.id)} onClose={() => setNews(null)} />}</div>
             <div class="step-place wait">
-              <StepView key={step.id} step={step} now={now} known={known} put={(draft: Draft) => update(put(now!, draft))} onCheck={check} heading={heading} question={question} />
+              <StepView key={step.id} step={step} now={now} known={known} put={answer} onCheck={check} heading={heading} question={question} />
             </div>
             {lesson.credit_lines.length > 0 && (
               <div class="wrap credits">

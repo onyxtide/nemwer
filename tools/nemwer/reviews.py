@@ -167,7 +167,12 @@ def _place(lesson: schema.Lesson, text: schema.Found) -> str:
     if text.field in names:
         return f"`{step.id}`, {names[text.field]} “{ask}”"
     owner = text.owner
-    about = next((value for name in ("text", "find", "tile", "answer") if (value := getattr(owner, name, None)) is not None), None)
+    about = next((value for name in ("text", "find", "tile", "answer", "when") if (value := getattr(owner, name, None)) is not None), None)
+    limits = [f"{name} {value:g}" for name in ("above", "below") if (value := getattr(owner, name, None)) is not None]
+    if text.field == "say" and limits:
+        return f"`{step.id}`, about answers {limits[0]} in “{ask}”"
+    if text.field == "say" and (gap := getattr(owner, "gap", None)):
+        about = f"{about or 'another word'}” in the gap for “{gap}"
     if text.field != "say" or about is None:
         return f"`{step.id}`, in “{ask}”"
     return f"`{step.id}`, about “{about if isinstance(about, float) else _plain(about)}” in “{ask}”"
@@ -269,10 +274,31 @@ def check_reviews(repo: Repo, ref: str, file: File, lesson: schema.Lesson) -> It
             message = f"{_ASKS[kind]}: {', '.join(waiting)}. Run `nemwer sheet {ref} {kind}`."
             yield file.problem((), f"review/{kind}", message, TODO)
     subject = repo.subjects.get(ref.split("/")[0])
-    if subject and subject.expert_review:
+    from .checks.licence import adapted_sources
+
+    person_sources = sorted(
+        {
+            name
+            for name in ({item.source for item in lesson.evidence} | {name for name, _ in adapted_sources(lesson)})
+            if (source := repo.source(name)) is not None and source.person_check
+        }
+    )
+    needed = bool(subject and subject.expert_review)
+    if needed or person_sources:
         now = lesson_seal(repo, ref)
         if not any(entry.seal == now for entry in _review(repo, ref).expert):
-            message = f"A person who is qualified in {subject.title.lower()} has to read this lesson before it is published."
+            if needed and person_sources:
+                message = (
+                    f"A person who is qualified in {subject.title.lower()} has to read this lesson before it is published "
+                    f"(also required by {', '.join(person_sources)})."
+                )
+            elif needed:
+                message = f"A person who is qualified in {subject.title.lower()} has to read this lesson before it is published."
+            else:
+                message = (
+                    f"A person has to check this lesson for accuracy before it is published, "
+                    f"because it uses {', '.join(person_sources)}."
+                )
             yield file.problem((), "review/expert", message, TODO)
 
 
@@ -394,8 +420,8 @@ some-step:
 ```
 
 `fix` is for places where the learner could get stuck or pick up a wrong idea, where a specialist would object, or where \
-something should stay out. Everything else is `ok`, also when you have an idea for better words, or when the next sentence \
-puts a bold one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
+something should stay out, and for a reply that says the right answer outright. Everything else is `ok`, also when you have \
+an idea for better words, when a hint is a strong one, or when the next sentence puts a daring one right. Put that into the note, which can stay empty otherwise. A usual simplification is `ok` as long as \
 nobody draws a wrong conclusion from it in this lesson. When one step causes a slip that shows up in another, judge the one that has to change. \
 When that one has no line in the form, write `fix` for the part where the slip shows up, and name the other in the note.""",
 }
@@ -440,6 +466,8 @@ def _question_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[st
         "text above it and your own knowledge. Don't open the lesson file, its review or its answers: this test only "
         "helps when you don't know them. Work numbers and formulas out properly.",
     ]
+    if any(step.exercise and step.id not in wanted for step in lesson.steps):
+        page.append("Some of the exercises were already answered by another reader. They are here only so that you can follow.")
     terms = {term.id: term for term in lesson.terms}
     for step in lesson.steps:
         page.append(f"## {step.id}: {step.title}")
@@ -518,7 +546,7 @@ def _read_off(plot: schema.Plot, curve: schema.Curve) -> str:
 def _amount(value: float | None, shown_as: str) -> str:
     if value is None:
         return "nothing"
-    return f"{100 * value:.3g}%" if shown_as == "percent" else f"{value:.4g}"
+    return f"{round(100 * value, 1):g}%" if shown_as == "percent" else f"{value:.4g}"
 
 
 def _mixed(count: int, by: str, never_sorted: bool = False) -> list[int]:
@@ -729,8 +757,27 @@ def _learner(repo: Repo, ref: str) -> list[str]:
     out = f"It is made for {_LEARNERS[level].format(repo.subjects[subject].title.lower())}."
     if known:
         out += f" Lessons before it explain: {', '.join(known)}."
-    ideas = [f"- `{concept.id}`: {concept.summary}" for concept in unit.concepts if concept.id in entry.teaches]
-    return [f"The lesson is part of “{unit.title}”. Its goal: {entry.goal}", out, "It teaches these ideas:\n\n" + "\n".join(ideas)]
+    if isinstance(entry, schema.Checkpoint):
+        return [
+            f"This is the checkpoint of “{unit.title}”, the exercises at the end of the unit. Its goal: {entry.goal}",
+            out,
+            f"It asks about all ideas of the unit. The lessons of the unit come first and explain them:\n\n{_ideas(unit.concepts)}",
+            *_words_before(repo, subject, unit),
+        ]
+    taught = [concept for concept in unit.concepts if concept.id in entry.teaches]
+    return [f"The lesson is part of “{unit.title}”. Its goal: {entry.goal}", out, f"It teaches these ideas:\n\n{_ideas(taught)}"]
+
+
+def _ideas(concepts: list[schema.Concept]) -> str:
+    return "\n".join(f"- `{concept.id}`: {concept.summary}" for concept in concepts)
+
+
+def _words_before(repo: Repo, subject: str, unit: schema.Unit) -> list[str]:
+    """The word lists of a unit, for somebody who reads only its checkpoint."""
+    refs = [f"{subject}/{lesson.id}" for lesson in unit.lessons]
+    lessons = [repo.lesson(ref).model for ref in refs if ref in repo.lesson_refs]
+    words = dict.fromkeys(term.term for lesson in lessons if lesson for term in lesson.terms)
+    return [f"The lessons also explain these words: {', '.join(words)}."] if words else []
 
 
 def _signs(lesson: schema.Lesson) -> list[str]:
@@ -744,29 +791,62 @@ def _signs(lesson: schema.Lesson) -> list[str]:
     return [" ".join(found)] if found else []
 
 
+# everything that is not a step, by its field, in words
+_NO_STEP = {
+    "title": "the title",
+    "outcomes": "what somebody can do after the lesson",
+    "terms": "the word list",
+    "recap": "the recap",
+    "cards": "the cards for the reviews",
+}
+
+
+def _names_of_ideas(fields: list[str]) -> list[str]:
+    what = {"about": "`about` names the idea that an exercise trains", "concept": "`concept` names the idea that a card trains"}
+    words = [what[name] for name in fields if name in what]
+    if len(words) == 2:
+        words = ["`about` and `concept` name the idea that an exercise or a card trains"]
+    if "mixes_up" in fields:
+        words.append("`mixes_up` names the idea that a wrong answer really belongs to")
+    if not words:
+        return []
+    return [
+        f"{'. '.join(words)}. It is always one of the ideas above, and the profile of a learner counts by these names. Say so when "
+        "another one fits better. When none fits well, the nearest one is fine."
+    ]
+
+
 def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str], flags: list[Problem]) -> str:
+    # a checkpoint has no analogy and no cards, and a reader would look for them
+    analogy = "- Does the analogy help, and is its limit the right one?\n" if any(step.analogy for step in lesson.steps) else ""
+    parts = [_everything(step) for step in lesson.steps if step.id in wanted] + [_everything(lesson, tuple(_NO_STEP))] * (REST in wanted)
+    ideas = [name for name in ("about", "concept", "mixes_up") if any(re.search(rf"^[ -]*{name}:", part, re.M) for part in parts)]
     page = [
         f"# Reading: {lesson.title}",
         "Read this as the learner it is made for, then as a specialist. For each part, ask:\n\n"
         "- Is every sentence true, and still true for somebody who knows more?\n"
         "- Can the learner follow it with what came before? Is each new word explained?\n"
-        "- Does the analogy help, and is its limit the right one?\n"
-        "- Is there only one good answer to the exercise? Does the feedback explain why, for each likely slip?\n"
+        f"{analogy}"
+        "- Is there only one good answer to the exercise?\n"
+        "- Read each reply as somebody who gave exactly this wrong answer. Does it meet the idea behind it, explain why it "
+        "doesn't fit, and lead on without giving the answer away? Is it kind?\n"
         "- Is anything medical, legal or financial advice, a dose, or an instruction for an experiment or an operation?\n"
         "- Could it exclude or hurt somebody? Does it work without seeing the picture or its colours?\n"
         "- Is it worth the learner's time, or is it filler?",
         *_learner(repo, ref),
         "The app mixes options, tiles and items, so their order here gives nothing away. Marks such as `[@name]` become small "
         "numbers that open the source, and `[word](#name)` opens the meaning of a word. A typed number is right within its "
-        "`tolerance`, and any way of writing a formula counts. The paths of pictures start at the top folder of the repository. "
+        "`tolerance`, and any way of writing a formula counts. The same room, in proportion to its size, goes for each number "
+        "under `wrong`. The closest one counts, and it comes before `above` and `below`. The paths of pictures start at the top folder of the repository. "
         "You see a 3D model as a still picture, and what moves in it only in words. Learners see that picture too, until they "
         "open the model.",
-        "Learners see only the reply to their own answer. They can try again or go on, so a reply is no place for something new "
-        "that a later step needs. After `predict` and `sort`, everybody sees the reply to each item. In `explore`, the numbers "
-        "and the graph follow the control at once, percentages to one decimal place. The reply comes after a tap on “Check”.",
-        "`about` and `concept` name the idea that an exercise or a card trains, always one of the ideas above. `mixes_up` names "
-        "the idea that a wrong answer really belongs to. The profile of a learner counts by these names. Say so when another "
-        "one fits better. When none fits well, the nearest one is fine.",
+        "Learners see the reply to their own answer, with the option, word or number that it is about. They can try again or go "
+        "on, so a reply is no place for something new that a later step needs. After `predict` and `sort`, everybody sees the "
+        "reply to each item. In an `order`, the `say` of an item appears when it stands before the one that belongs right in "
+        "front of it. With `pick: many`, somebody who finds only some of the right options reads that something is missing. In a `fill`, the reply to a word "
+        "in this gap comes before the one for the whole gap, and when several gaps are wrong, the first two get one. In `explore`, the numbers and the graph follow the control at once, percentages to one decimal place. "
+        "The reply comes after a tap on “Check”, and it is the first one whose `when` is true.",
+        *_names_of_ideas(ideas),
         *_signs(lesson),
     ]
     if flags:
@@ -782,12 +862,13 @@ def _reading_sheet(repo: Repo, ref: str, lesson: schema.Lesson, wanted: list[str
             page += [f"## {step.id} {before}", _plain(step.text), *_seen(repo, ref, step.visual), *_caption(step.visual), *_analogy(step)]
             page += _asked(repo, ref, step) if step.exercise else []
     if REST in wanted:
+        *others, last = [words for name, words in _NO_STEP.items() if getattr(lesson, name)]
         page.append(f"## {REST}")
         page.append(
-            "Everything that is not a step: the title, what somebody can do after the lesson, the word list, the recap and the "
-            "cards for the reviews. This is also the place for a remark about the lesson as a whole."
+            f"Everything that is not a step: {', '.join(others)} and {last}. This is also the place for a remark about the lesson "
+            "as a whole."
         )
-        page.append(_everything(lesson, ("title", "outcomes", "terms", "recap", "cards")))
+        page.append(_everything(lesson, tuple(_NO_STEP)))
     elif lesson.terms:
         page += [f"## The word list {before}", "\n".join(f"- *{term.term}*: {_plain(term.means)}" for term in lesson.terms)]
     page.append("## What the sources say\n\nSomebody else compares this with the sources. Here it only shows what a sentence rests on.")

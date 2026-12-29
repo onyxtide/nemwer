@@ -63,6 +63,14 @@ describe('the way through a round', () => {
   });
 });
 
+describe('a round shortly before midnight', () => {
+  it('does not lift what was forgotten, and lifts the rest', () => {
+    const late = new Date('2026-12-23T23:55:00').getTime();
+    const cards = { 'a/a#1': { concept: 'a/x', due: late + 600_000, last: late }, 'b/b#1': { concept: 'b/x', due: late + 300_000, last: late } };
+    expect(progress({ ...emptyState(), cards }, ['a/a#1', 'b/b#1'].map((key) => card(key)), late)).toEqual({ 'a/a': 0, 'b/b': 1 });
+  });
+});
+
 describe('what the sky says', () => {
   it.each([
     [0, false, 'Every sun is up'],

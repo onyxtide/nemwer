@@ -1,5 +1,5 @@
-/** Your animals: awake animals you can turn around, stones in progress, and raw stones waiting in other chapters. */
-import { useEffect, useRef, useState } from 'preact/hooks';
+/** Your animals: finished figurines that you can turn round, stones in progress, and raw stones waiting in other chapters. */
+import { useEffect, useState } from 'preact/hooks';
 import { source } from '../app/data';
 import { shelf } from '../app/router';
 import { clock, state } from '../app/store';
@@ -8,67 +8,16 @@ import { chapter } from '../lib/learn';
 import { to } from '../lib/routes';
 import { count } from '../lib/text';
 import { byline, published } from '../lib/works';
-import { Animal } from '../parts/animal';
+import { Animal, looksLike } from '../parts/animal';
 import { Icon } from '../parts/icon';
 import { Sheet } from '../parts/sheet';
 import { Sign } from '../parts/sign';
+import { Turnable } from '../player/solid';
 
 interface Entry {
   subject: Subject;
   unit: Unit;
   now: ReturnType<typeof chapter>;
-}
-
-const SIDES = ['the front', 'the right', 'behind', 'the left'];
-
-function Turntable({ folder, name }: { folder: string; name: string }) {
-  const [frame, setFrame] = useState(0);
-  const drag = useRef<{ x: number; start: number } | null>(null);
-  const turn = (next: number) => setFrame(((next % 24) + 24) % 24);
-  const side = SIDES[Math.floor(((frame + 3) % 24) / 6)]!;
-  const col = frame % 6;
-  const row = Math.floor(frame / 6);
-
-  return (
-    <div class="turn-wrap">
-      <div
-        class="turn-stage"
-        role="img"
-        aria-label={`${name}, seen from ${side}`}
-        onPointerDown={(event) => {
-          drag.current = { x: event.clientX, start: frame };
-          event.currentTarget.setPointerCapture?.(event.pointerId);
-        }}
-        onPointerMove={(event) => {
-          if (drag.current) turn(drag.current.start + Math.round((event.clientX - drag.current.x) / 11));
-        }}
-        onPointerUp={() => (drag.current = null)}
-        onPointerCancel={() => (drag.current = null)}
-      >
-        <img
-          src={`${folder}/alive-turn.webp`}
-          alt=""
-          draggable={false}
-          width="3000"
-          height="2500"
-          style={{ transform: `translate(${(-col * 100) / 6}%, ${-row * 25}%)` }}
-        />
-      </div>
-      <label class="turn-slider" for="animal-turn">
-        <span class="small soft">Turn</span>
-        <input
-          id="animal-turn"
-          type="range"
-          min="0"
-          max="23"
-          step="1"
-          value={frame}
-          aria-valuetext={`Seen from ${side}`}
-          onInput={(event) => turn(Number(event.currentTarget.value))}
-        />
-      </label>
-    </div>
-  );
 }
 
 function FigureSheet({ entry, onClose }: { entry: Entry; onClose(): void }) {
@@ -83,17 +32,20 @@ function FigureSheet({ entry, onClose }: { entry: Entry; onClose(): void }) {
 
   const animal = details?.animal ?? entry.unit.animal;
   const link = details?.animal.link ?? details?.animal.source.link;
-  const canTurn = entry.now.awake && animal.figure?.turn;
+  const { figure } = animal;
+  const picture = <Animal animal={animal} now={entry.now} class="story-animal" />;
 
   return (
     <Sheet title={animal.name} onClose={onClose}>
-      {canTurn ? (
-        <Turntable folder={animal.figure!.folder} name={animal.name} />
+      {figure && entry.now.whole ? (
+        <div class="figure-turn">
+          <Turnable model={{ type: 'model', model: animal.model, file: `${figure.folder}/model.glb`, alt: looksLike(animal, entry.now), ...(figure.view ? { view: figure.view } : {}) }} picture={picture} />
+        </div>
       ) : (
-        <Animal animal={animal} now={entry.now} class="story-animal" />
+        picture
       )}
       <p class="small soft figure-status">
-        {entry.now.awake ? `Awake, ${entry.now.known} of ${count(entry.now.total, 'idea')}` : `${entry.now.known} of ${count(entry.now.total, 'idea')}`}
+        {entry.now.whole ? `Complete, ${entry.now.known} of ${count(entry.now.total, 'idea')}` : `${entry.now.known} of ${count(entry.now.total, 'idea')}`}
       </p>
       {details && (
         <>
@@ -143,7 +95,7 @@ export function AnimalsView({ begun }: { begun: Subject[] }) {
   );
   const active = entries
     .filter(({ now }) => now.begun)
-    .sort((a, b) => Number(b.now.awake) - Number(a.now.awake) || b.now.known / (b.now.total || 1) - a.now.known / (a.now.total || 1));
+    .sort((a, b) => Number(b.now.whole) - Number(a.now.whole) || b.now.known / (b.now.total || 1) - a.now.known / (a.now.total || 1));
   const waiting = entries.filter(({ now }) => !now.begun);
 
   return (
@@ -156,18 +108,18 @@ export function AnimalsView({ begun }: { begun: Subject[] }) {
               Your profile
             </a>
             <h1 class="page-title">Your animals</h1>
-            <p class="lead soft">Every chapter has one, of raw stone. Each idea you learn polishes a part. With the last one, it wakes up.</p>
+            <p class="lead soft">Every chapter has one, of raw stone. Each idea you learn polishes a part, until a figurine of blue glass and gold stands here.</p>
           </div>
           {active.length > 0 && (
             <div class="animals-stage wait">
               {active.map((entry) => {
                 const { unit, now } = entry;
-                const subtitle = now.awake ? 'Awake' : `${now.known} of ${count(now.total, 'idea')}`;
+                const subtitle = now.whole ? 'Complete' : `${now.known} of ${count(now.total, 'idea')}`;
                 return (
                   <button
                     key={`${entry.subject.id}/${unit.id}`}
                     type="button"
-                    class={`animal-spot ${now.awake ? 'is-awake' : ''}`}
+                    class={`animal-spot ${now.whole ? 'is-whole' : ''}`}
                     onClick={() => setPicked(entry)}
                   >
                     {unit.animal.figure ? (

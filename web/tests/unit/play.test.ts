@@ -13,7 +13,7 @@ const choice: Choice = {
   ],
 };
 const number: NumberAnswer = { type: 'number', ask: say('How many?'), answer: 36, tolerance: 0.5, right: say('Yes'), otherwise: say('No') };
-const fill: Fill = { type: 'fill', ask: say('Fill'), text: [], gaps: ['a', 'b'], tiles: ['a', 'b', 'c'], right: say('Yes'), otherwise: say('No') };
+const fill: Fill = { type: 'fill', ask: say('Fill'), text: [], gaps: ['a', 'b'], tiles: ['a', 'b', 'c'], right: say('Yes') };
 const predict: Predict = { type: 'predict', ask: say('What?'), change: say('More'), items: [{ text: say('x'), goes: 'up', say: say('because') }, { text: say('y'), goes: 'down', say: say('therefore') }] };
 
 describe('one attempt', () => {
