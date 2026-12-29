@@ -1,0 +1,104 @@
+format: unit/1
+id: from-text-to-machine-code
+title: From text to machine code
+question: How does a program turn what you write into what a chip obeys?
+summary: The stages of a compiler, from single letters to a tree, and from the tree to quick machine code.
+
+animal:
+  model: greater-wax-moth
+  name: Greater wax moth
+  story: >-
+    A wax moth becomes itself in stages: egg, larva, pupa, moth. Each looks quite unlike the one
+    before. A program also changes its form several times until it can run.
+  source: silva-galleria-mellonella-moth-ally
+  where: The section on the life cycle, and Figure 1
+
+concepts:
+  - id: lexing
+    title: From letters to words
+    summary: "The first stage groups letters into words of the language, called tokens: a name, a number, a bracket. Regular expressions describe them."
+    level: advanced
+    needs: [regular-expressions]
+    related: [text-encoding]
+    aliases: [tokens, scanner]
+    sources: [brown-architecture-open-source-applications]
+  - id: parsing
+    title: Finding the structure
+    summary: "A parser checks the tokens against the grammar. It finds out what belongs together: in 1 + 2 × 3, the 2 and the 3."
+    level: advanced
+    needs: [lexing, context-free-grammars, recursion]
+    related: [pushdown-automata]
+    aliases: [parser]
+    sources: [brown-architecture-open-source-applications]
+  - id: syntax-tree
+    title: The program as a tree
+    summary: The result is a tree without brackets and commas. The next stages walk through this tree and no longer through the text.
+    level: advanced
+    needs: [parsing, tree-traversal]
+    related: [html-structure]
+    aliases: [abstract-syntax-tree]
+    sources: [brown-architecture-open-source-applications, abelson-sicp]
+  - id: type-checking
+    title: Checking before running
+    summary: Rules give each part of the tree a type, from the leaves up. Many languages can even work out types that nobody wrote down.
+    level: advanced
+    needs: [syntax-tree, static-and-dynamic-types]
+    related: [type-soundness]
+    aliases: [type-inference]
+    sources: [wadler-programming-language-foundations-agda, klabnik-rust-programming-language]
+  - id: intermediate-code
+    title: A language in between
+    summary: Many compilers first translate the tree into a simple language of their own. Many languages can lead into it, and many chips out of it.
+    level: advanced
+    needs: [syntax-tree, assembly-language]
+    aliases: [intermediate-representation]
+    sources: [brown-architecture-open-source-applications]
+  - id: compiler-optimisation
+    title: Doing the same with less
+    summary: A compiler removes work that nobody needs, such as a sum whose result is never used or already known. The result stays the same.
+    level: advanced
+    needs: [intermediate-code, graph-representation, cache-friendly-code]
+    sources: [brown-architecture-open-source-applications]
+  - id: code-generation
+    title: Writing for the chip
+    summary: The last stage picks instructions and decides which values may stay in the few registers. The rest has to wait in memory.
+    level: advanced
+    needs: [compiler-optimisation, assembly-language, registers]
+    related: [mathematics/graph-colouring]
+    aliases: [register-allocation]
+    sources: [brown-architecture-open-source-applications, abelson-sicp]
+  - id: just-in-time-compilation
+    title: Compiling while it runs
+    summary: Many systems start by interpreting, and watch which parts run most often. Only these are compiled, with what was learned on the way.
+    level: advanced
+    needs: [code-generation, interpreters]
+    aliases: [jit]
+    sources: [brown-architecture-open-source-applications]
+
+lessons:
+  - id: words-and-sentences
+    title: Words and sentences
+    short: Words and sentences
+    goal: Turn a line of code into a tree by hand.
+    teaches: [lexing, parsing, syntax-tree]
+  - id: does-it-make-sense
+    title: Does it make sense?
+    short: Does it make sense?
+    goal: Find a mistake without running the program.
+    teaches: [type-checking]
+  - id: less-work-same-result
+    title: Less work, same result
+    short: Less work, same result
+    goal: Make a program faster, and prove to yourself that it still does the same.
+    teaches: [intermediate-code, compiler-optimisation, code-generation]
+  - id: learning-on-the-run
+    title: Learning on the run
+    short: Learning on the run
+    goal: Decide what is worth compiling while the program is already running.
+    teaches: [just-in-time-compilation]
+
+checkpoint:
+  id: from-text-to-machine-code-checkpoint
+  title: Build a tiny compiler
+  short: Checkpoint
+  goal: Bring one small formula all the way from text to instructions.

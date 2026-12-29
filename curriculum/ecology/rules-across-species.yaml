@@ -1,0 +1,83 @@
+format: unit/1
+id: rules-across-species
+title: Rules across all species
+question: Is there one rule for mice, elephants and sea spiders?
+summary: The search for laws that hold for everything alive, from how many fit into a place to where on Earth a species has to stop.
+
+animal:
+  model: giant-sea-spider
+  name: Giant sea spider
+  story: >-
+    Around Antarctica, some sea spiders grow into giants. In icy water, a body runs slowly and needs little, and cold
+    water also holds more oxygen. Both may help. The Southern Ocean is rich in sea spider species, too.
+  source: convey-antarctic-environmental-change
+  where: Section "Biodiversity patterns", under "Marine"
+  link: https://doi.org/10.1126/sciadv.aaz0888
+
+concepts:
+  - id: size-and-abundance
+    title: Many small, few large
+    summary: On the whole, large animals are rarer than small ones. Yet each kind may use roughly equal energy, as large bodies are thriftier per kilogram.
+    level: expert
+    needs: [population-size, energy-pyramid]
+    related: [biology/metabolic-scaling, mathematics/scaling-laws]
+    aliases: [energy-equivalence-rule]
+    sources: [vasseur-organism-size-ecosystem, kappus-introduction-ecology]
+
+  - id: size-and-temperature
+    title: Giants of the cold
+    summary: In some groups the largest species live in the coldest seas. Slow bodies and plenty of oxygen may explain it, but the question is open.
+    level: expert
+    needs: [size-and-abundance, tolerance-range]
+    related: [biology/metabolic-theory-of-ecology]
+    aliases: [polar-gigantism]
+    sources: [convey-antarctic-environmental-change]
+
+  - id: species-range-limit
+    title: Why stop here?
+    summary: Every species ends somewhere. An old idea says cold stops it on the harsh side and rivals on the mild side. That holds only sometimes.
+    level: expert
+    needs: [tolerance-range, competition, range-shift]
+    related: [genetics/gene-flow]
+    aliases: [range-limit]
+    sources: [chen-niche-theory-species-range, feeley-plants-animals-on-the-move]
+
+  - id: interactions-towards-the-equator
+    title: Is life rougher in the tropics?
+    summary: In many places, hunters attack more often near the equator, as an old idea foretold. There are exceptions, and the reasons are still being studied.
+    level: expert
+    needs: [latitudinal-gradient, species-interactions]
+    sources: [hargreaves-geographic-gradients-species, galiana-biotic-interactions-biogeography]
+
+  - id: abundance-and-range
+    title: Common here, common everywhere
+    summary: Species that are numerous in one place tend to live in many. So when a bird vanishes from many villages, its numbers have usually shrunk.
+    level: expert
+    needs: [rare-species, metapopulation]
+    aliases: [abundance-occupancy-relationship]
+    sources: [mccomb-monitoring-animal-populations]
+
+lessons:
+  - id: mice-and-elephants
+    title: Mice and elephants
+    short: Mice and elephants
+    goal: Find the line that links the size of mammals to their numbers, then ask why some giants live in the coldest seas.
+    teaches: [size-and-abundance, size-and-temperature]
+
+  - id: where-species-stop
+    title: Where species stop
+    short: Where species stop
+    goal: Climb a mountain and walk to the equator, asking at each step what holds a species back.
+    teaches: [species-range-limit, interactions-towards-the-equator]
+
+  - id: common-and-rare
+    title: Common and rare
+    short: Common and rare
+    goal: Use a map with dots and no numbers to estimate how a bird is doing.
+    teaches: [abundance-and-range]
+
+checkpoint:
+  id: rules-across-species-checkpoint
+  title: Law or habit?
+  short: Checkpoint
+  goal: Test five general rules of ecology, and say where each of them breaks.

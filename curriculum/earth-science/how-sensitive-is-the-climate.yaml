@@ -1,0 +1,100 @@
+format: unit/1
+id: how-sensitive-is-the-climate
+title: How sensitive is the climate?
+question: How much warmer does it get if carbon dioxide doubles, and why is that so hard to say?
+summary: The feedbacks that strengthen or weaken warming, and the numbers that sum them up.
+
+animal:
+  model: ringed-seal
+  name: Ringed seal
+  story: >-
+    From a plane over the Arctic, a scientist once saw puzzling circles with holes in the thin, young sea ice.
+    Perhaps seals had made the holes to breathe. Perhaps it was warmer water from below.
+  source: nasa-earth-observatory
+  where: Curious Circles in Arctic Sea Ice
+  link: https://science.nasa.gov/earth/earth-observatory/curious-circles-in-arctic-sea-ice-92030/
+
+concepts:
+  - id: climate-feedback
+    title: Changes that feed themselves
+    summary: Warming changes things that change the warming in turn. Some strengthen it. The strongest brake is that a warmer Earth sends out more heat.
+    level: advanced
+    needs: [radiative-forcing, albedo]
+    related: [ecology/positive-feedback]
+    aliases: [planck-feedback]
+    sources: [rose-climate-laboratory]
+
+  - id: water-vapour-feedback
+    title: Warm air, more vapour
+    summary: Warm air can hold more water vapour, and vapour is a greenhouse gas. So it strengthens warming that something else has started.
+    level: advanced
+    needs: [climate-feedback, humidity]
+    sources: [rose-climate-laboratory]
+
+  - id: cloud-feedback
+    title: The riddle of the clouds
+    summary: Clouds shade the ground, but they also hold heat in. How they change in a warmer world is where climate models differ most.
+    level: advanced
+    needs: [climate-feedback, kinds-of-clouds]
+    sources: [rose-climate-laboratory]
+
+  - id: climate-sensitivity
+    title: One number for the warming
+    summary: How much the Earth warms in the long run if carbon dioxide doubles. Other numbers ask how much each tonne of carbon adds.
+    level: advanced
+    needs: [climate-feedback, ocean-heat-uptake]
+    aliases: [equilibrium-climate-sensitivity]
+    sources: [jeevanjee-holistic-view-climate-sensitivity, rose-climate-laboratory]
+
+  - id: energy-imbalance
+    title: More comes in than goes out
+    summary: "Averaged over years, the Earth takes in more energy than it gives off: about one watt per square metre, twice as much as around 2000."
+    level: advanced
+    needs: [energy-budget, radiative-forcing]
+    sources: [loeb-observational-assessment-changes]
+
+  - id: polar-amplification
+    title: Why the Arctic warms faster
+    summary: Ice melts, the dark sea takes in more sunlight, and the warm air stays near the ground. So the Arctic warms faster than the rest.
+    level: advanced
+    needs: [climate-feedback, sea-ice, temperature-inversion]
+    aliases: [arctic-amplification]
+    sources: [taylor-arctic-amplification, gorodetskaya-polar-amplification-stronger-warming]
+
+  - id: vegetation-feedback
+    title: Plants that change the weather
+    summary: Plants mostly cool and moisten the air, change how much sunlight is thrown back, and slow the wind. So new plants mean new weather.
+    level: advanced
+    needs: [climate-feedback, evapotranspiration]
+    sources: [miralles-vegetation-climate-feedbacks]
+
+lessons:
+  - id: brakes-and-boosters
+    title: Brakes and boosters
+    short: Brakes and boosters
+    goal: Warm a planet, and switch its feedbacks on one by one.
+    teaches: [climate-feedback, water-vapour-feedback]
+
+  - id: the-riddle-of-the-clouds
+    title: The riddle of the clouds
+    short: The riddle of the clouds
+    goal: Move clouds up and down, and see whether they warm or cool.
+    teaches: [cloud-feedback]
+
+  - id: what-if-it-doubles
+    title: What if it doubles?
+    short: What if it doubles?
+    goal: Double the carbon dioxide, and read three different answers.
+    teaches: [climate-sensitivity, energy-imbalance]
+
+  - id: ice-and-leaves
+    title: Ice and leaves
+    short: Ice and leaves
+    goal: Take away the ice in the north and the forest in the south.
+    teaches: [polar-amplification, vegetation-feedback]
+
+checkpoint:
+  id: how-sensitive-is-the-climate-checkpoint
+  title: Put a number on it
+  short: Checkpoint
+  goal: Build the sensitivity of a planet out of its feedbacks.

@@ -1,0 +1,103 @@
+format: unit/1
+id: random-roads
+title: Random roads
+question: How do you find a way through a space that is far too big to search?
+summary: Why grids drown in many dimensions, throwing dots at random, roads and trees that grow through the unknown, and what chance can promise.
+
+animal:
+  model: squirrel-treefrog
+  name: Squirrel treefrog
+  story: >-
+    Since 2011, scientists have hung plastic pipes in trees and counted the treefrogs that rest
+    inside. Nobody can search every branch. Thousands of small samples show which frogs rest there,
+    and in which season.
+  source: carlson-treefrogs-pipes
+  where: The text on pipes, the year 2011 and the counts
+
+concepts:
+  - id: planning-in-many-dimensions
+    title: Why grids drown
+    summary: Ten steps for one joint are few. For six joints, ten steps each make a million positions. Every further joint makes it ten times more.
+    level: advanced
+    needs: [configuration-space, grid-search]
+    related: [mathematics/exponential-growth, computer-science/computational-complexity]
+    aliases: [curse-of-dimensionality-in-planning]
+    sources: [hauser-robotic-systems]
+  - id: sampling-based-planning
+    title: Testing dots at random
+    summary: Pick positions at random and test them. Test the short ways between them, and keep what is free. Nobody has to draw all blocked positions.
+    level: advanced
+    needs: [planning-in-many-dimensions, collision-detection]
+    related: [mathematics/monte-carlo-method]
+    sources: [hauser-robotic-systems]
+  - id: probabilistic-roadmap
+    title: A net of random roads
+    summary: First build a net of dots and links through the free space. Then answer one question after another on that net, like a road map.
+    level: advanced
+    needs: [sampling-based-planning, a-star-search]
+    related: [visibility-graph]
+    aliases: [prm]
+    sources: [hauser-robotic-systems, sakai-pythonrobotics]
+  - id: rapidly-exploring-random-tree
+    title: A tree that grows into the unknown
+    summary: Pick a random dot, find the nearest twig, and let it grow a little that way. Big empty spaces pull the tree the most.
+    level: advanced
+    needs: [sampling-based-planning]
+    aliases: [rrt, rrt-connect]
+    sources: [hauser-robotic-systems, sakai-pythonrobotics]
+  - id: probabilistic-completeness
+    title: What chance can promise
+    summary: If a way has some room around it, enough dots almost surely find it. Narrow gaps take longest. Without a way, the search never knows.
+    level: advanced
+    needs: [probabilistic-roadmap, rapidly-exploring-random-tree, mathematics/probability]
+    aliases: [narrow-passage]
+    sources: [hauser-robotic-systems]
+  - id: path-shortcutting
+    title: Cutting the corners
+    summary: The first way found is crooked. Take two points on it, and if the straight way between them is free, use it. Then repeat.
+    level: advanced
+    needs: [sampling-based-planning]
+    related: [trajectory-optimisation]
+    aliases: [shortcutting]
+    sources: [hauser-robotic-systems]
+  - id: rewiring-tree
+    title: A tree that rewires itself
+    summary: When a new twig gives an older one a shorter way, the tree rewires. The longer it grows, the better its way becomes.
+    level: advanced
+    needs: [rapidly-exploring-random-tree]
+    related: [path-shortcutting]
+    aliases: [rrt-star, asymptotically-optimal-planning]
+    sources: [hauser-robotic-systems, sakai-pythonrobotics]
+
+lessons:
+  - id: a-million-squares
+    title: A million squares
+    short: A million squares
+    goal: Why a grid that works for a floor fails for an arm.
+    teaches: [planning-in-many-dimensions]
+  - id: throw-some-dots
+    title: Throw some dots
+    short: Throw some dots
+    goal: How random positions, joined by links, become a road map.
+    teaches: [sampling-based-planning, probabilistic-roadmap]
+  - id: grow-a-tree
+    title: Grow a tree
+    short: Grow a tree
+    goal: How a tree of random twigs finds a way through empty space.
+    teaches: [rapidly-exploring-random-tree]
+  - id: the-gap-in-the-wall
+    title: The gap in the wall
+    short: The gap in the wall
+    goal: What a random search can promise, and why narrow gaps are hard.
+    teaches: [probabilistic-completeness]
+  - id: cut-the-corners
+    title: Cut the corners
+    short: Cut the corners
+    goal: How a crooked way becomes shorter, and how a tree gets better while it grows.
+    teaches: [path-shortcutting, rewiring-tree]
+
+checkpoint:
+  id: random-roads-checkpoint
+  title: The piano in the corridor
+  short: Checkpoint
+  goal: Bring a piano around a corner with a tree of random moves, then make the way shorter.

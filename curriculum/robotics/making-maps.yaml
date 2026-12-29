@@ -1,0 +1,75 @@
+format: unit/1
+id: making-maps
+title: Making maps
+question: How does a robot draw a map of a place it has never seen?
+summary: Different kinds of maps, squares that are probably free, the edge of the unknown, and a way that covers every corner.
+
+animal:
+  model: hawksbill-turtle
+  name: Hawksbill turtle
+  story: >-
+    Scientists explored the coast of Costa Rica for new feeding grounds of the critically endangered
+    hawksbill turtle. They measured each turtle and put a tag on a flipper. Each place they explore
+    fills in a bit more of the map.
+  source: taylor-sea-turtles-journey
+  where: The text on new feeding grounds and tagging
+
+concepts:
+  - id: kinds-of-robot-maps
+    title: Which map for which job?
+    summary: A map can be a grid of squares, a list of landmarks, a net like a metro map, or a cloud of dots.
+    level: core
+    needs: [grid-map, coordinate-frame, landmark-localisation]
+    aliases: [topological-map, point-cloud-map]
+    sources: [al-tawil-visual-slam-robotics, ben-ari-elements-of-robotics]
+  - id: occupancy-grid
+    title: Probably free, probably blocked
+    summary: Each square holds the chance that it's blocked. From a known place, a beam lowers the squares it crosses and raises the one it hits.
+    level: core
+    needs: [grid-map, lidar, robot-pose, mathematics/bayes-theorem]
+    related: [probabilistic-localisation]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+  - id: frontier-exploration
+    title: Go where the map ends
+    summary: The frontier is the edge between known free ground and the unknown. Drive there, look around, and repeat until no edge within reach is left.
+    level: core
+    needs: [occupancy-grid]
+    related: [multi-robot-coverage]
+    aliases: [frontier-algorithm]
+    sources: [ben-ari-elements-of-robotics]
+  - id: coverage-path
+    title: Every corner once
+    summary: Vacuum cleaners and lawn mowers must pass over all of the floor, not just reach a goal. Good plans leave out nothing and repeat little.
+    level: core
+    needs: [cell-decomposition]
+    related: [multi-robot-coverage]
+    aliases: [coverage-path-planning]
+    sources: [sakai-pythonrobotics]
+
+lessons:
+  - id: metro-map-or-city-map
+    title: Metro map or city map?
+    short: Metro map or city map?
+    goal: Which kind of map helps with which job.
+    teaches: [kinds-of-robot-maps]
+  - id: a-map-of-maybes
+    title: A map of maybes
+    short: A map of maybes
+    goal: How uncertain measurements add up to a clear map.
+    teaches: [occupancy-grid]
+  - id: to-the-edge-of-the-map
+    title: To the edge of the map
+    short: To the edge of the map
+    goal: How a robot decides where to look next.
+    teaches: [frontier-exploration]
+  - id: leave-nothing-out
+    title: Leave nothing out
+    short: Leave nothing out
+    goal: How to cover a whole floor and repeat little.
+    teaches: [coverage-path]
+
+checkpoint:
+  id: making-maps-checkpoint
+  title: Map the old cellar
+  short: Checkpoint
+  goal: Explore an unknown cellar, draw its map, and then sweep it.

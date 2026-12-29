@@ -1,0 +1,90 @@
+format: unit/1
+id: many-small-robots
+title: Many small robots
+question: How can simple robots do together what none can do alone?
+summary: No boss, only neighbours. Messages left on the ground, a box pushed by many, a group that carries on when some fail, and one that can grow.
+
+animal:
+  model: acacia-ant
+  name: Acacia ant
+  story: >-
+    Each acacia ant is small. Together, the ants defend their tree against animals that eat plants.
+    The tree pays with nectar, food parcels and a home. A crowd of simple robots can get a big job
+    done, too.
+  source: gijsman-ants-acacias
+  where: The text on Pseudomyrmex ants and acacias
+
+concepts:
+  - id: swarm-robotics
+    title: Swarms of robots
+    summary: Many simple robots work without a leader. What the group does comes out of the rules that each one follows.
+    level: foundations
+    needs: [reactive-behaviour]
+    related: [decentralised-robot-control]
+    aliases: [robot-swarm]
+    sources: [ben-ari-elements-of-robotics, schranz-swarm-robotic-behaviors-applications]
+  - id: local-interaction
+    title: Only the neighbours
+    summary: Each robot reacts only to what is close, as birds in a flock do. Yet the whole swarm can gather, spread out or move together.
+    level: foundations
+    needs: [swarm-robotics]
+    related: [robot-formation]
+    aliases: [flocking]
+    sources: [duan-animal-collective-behaviors-swarm, schranz-swarm-robotic-behaviors-applications]
+  - id: stigmergy
+    title: Messages in the ground
+    summary: Many ants leave a scent that others follow, and a busy path smells stronger. Robots can leave marks too, and so talk without meeting.
+    level: foundations
+    needs: [local-interaction]
+    aliases: [pheromone-trail]
+    sources: [ben-ari-elements-of-robotics]
+  - id: collective-pushing
+    title: Pushing together
+    summary: Robots push wherever the big box hides the lamp at the goal. Nobody gives orders or talks, yet the box usually goes the right way.
+    level: foundations
+    needs: [swarm-robotics, robot-states]
+    aliases: [collective-transport, occlusion-based-pushing]
+    sources: [ben-ari-elements-of-robotics, schranz-swarm-robotic-behaviors-applications]
+  - id: swarm-robustness
+    title: Losing some, carrying on
+    summary: A swarm usually goes on when a few robots break, because none of them is special. The work often takes only a little longer.
+    level: foundations
+    needs: [swarm-robotics]
+    aliases: [redundancy]
+    sources: [ben-ari-elements-of-robotics, schranz-swarm-robotic-behaviors-applications]
+  - id: swarm-scalability
+    title: More robots, same rules
+    summary: If ten robots can't finish the job, add ten more with the same rules. That helps until they get in each other's way.
+    level: foundations
+    needs: [local-interaction]
+    related: [swarm-robustness]
+    aliases: [scalability]
+    sources: [ben-ari-elements-of-robotics, schranz-swarm-robotic-behaviors-applications]
+
+lessons:
+  - id: nobody-is-the-boss
+    title: Nobody is the boss
+    short: Nobody is the boss
+    goal: How a few rules about neighbours make a crowd act as one.
+    teaches: [swarm-robotics, local-interaction]
+  - id: a-note-on-the-floor
+    title: A note on the floor
+    short: A note on the floor
+    goal: How ants and robots find a short way with marks that they leave behind.
+    teaches: [stigmergy]
+  - id: push-from-the-shadow
+    title: Push from the shadow
+    short: Push from the shadow
+    goal: How robots that can't see the goal behind a box still bring the box there.
+    teaches: [collective-pushing]
+  - id: two-down-forty-to-go
+    title: Two down, forty to go
+    short: Two down, forty to go
+    goal: Why a swarm survives what stops a single robot, and how it can grow.
+    teaches: [swarm-robustness, swarm-scalability]
+
+checkpoint:
+  id: many-small-robots-checkpoint
+  title: Clean up together
+  short: Checkpoint
+  goal: Give each robot of a swarm the same few rules, so that the group tidies a floor.

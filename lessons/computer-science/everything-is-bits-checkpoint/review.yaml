@@ -1,0 +1,231 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: everything-is-bits-checkpoint
+answers:
+- seal: 34009024183d
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. A, C and D are all possible readings, so only B is left.
+  step: a-phone-in-the-straw
+  answer:
+  - 0
+  right: true
+- seal: 9c07ef2f7cff
+  by: ai
+  'on': '2026-12-27'
+  step: one-byte-three-ways
+  answer:
+  - '0x48'
+  - '72'
+  - H
+  right: true
+- seal: 595fa107101a
+  by: ai
+  'on': '2026-12-27'
+  step: a-hundred-ear-tags
+  answer: 7.0
+  right: true
+- seal: fee265738948
+  by: ai
+  'on': '2026-12-27'
+  step: old-list-or-new-list
+  answer:
+  - - '0x39'
+    - '0x7A'
+    - '0x41'
+  - - '0xE2'
+    - '0x80'
+    - '0xC3'
+  right: true
+- seal: e43cea4bc8eb
+  by: ai
+  'on': '2026-12-27'
+  step: ten-seconds-of-whistling
+  answer:
+    rate: 8000.0
+    bits: 8.0
+  right: true
+- seal: 8afa4ea4be84
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. The text doesn't say how many bits a black or white dot takes. I took 1 bit, so 128 bytes. The order
+    stays the same with 1 byte for each dot.
+  step: which-file-is-which
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  right: true
+- seal: 54c3f85ffedd
+  by: ai
+  'on': '2026-12-27'
+  step: a-sheep-in-the-fog
+  answer:
+  - same
+  - down
+  - up
+  - same
+  right: true
+- seal: 2b7cbec920f3
+  by: ai
+  'on': '2026-12-27'
+  step: the-colour-of-the-tag
+  answer: 2
+  right: true
+- seal: 7ce356437473
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. The four take 9, 8, 5 and 6 bytes.
+  step: five-signs-eight-bytes
+  answer:
+  - 0
+  right: true
+- seal: 04c060e0d962
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. 36 million bytes are 288 million bits in every second, and 288 / 40 = 7.2.
+  step: a-film-through-the-line
+  answer: 7.2
+  right: true
+sources:
+- seal: 8ee5da76dbef
+  by: ai
+  'on': '2026-12-27'
+  note: Opened section 1.8 on LibreTexts. The exact words are there, with the number 65, the letter A, a floating
+    point number and an address. A bit of green and a moment of a sound aren't among its examples, but they fall
+    under its rule that data without a context is never meaningful.
+  evidence: context
+  verdict: supported
+- seal: fa6624d9a820
+  by: ai
+  'on': '2026-12-27'
+  note: Opened section 1.3 on LibreTexts. It gives 0100 0001 for A, 0100 0010 for B, and one more for each new letter.
+    The numbers 65 and 66 are worked out, and the sums are right.
+  evidence: capitals
+  verdict: supported
+- seal: eb3c03ca9105
+  by: ai
+  'on': '2026-12-27'
+  note: Opened chapter 2 online. The second paragraph of section 1.1.3.1 has the 7 bits and the 128 codes. So the
+    numbers go from 0 to 127.
+  evidence: ascii-128
+  verdict: supported
+- seal: ded07879e286
+  by: ai
+  'on': '2026-12-27'
+  note: Unicode HOWTO in the Python documentation, section Encodings. Both rules and the exact words are there.
+    The same section says that ASCII text is also valid UTF-8. English letters are below 128, so they take one byte
+    each.
+  evidence: utf8-rules
+  verdict: supported
+- seal: 1b516eae4964
+  by: ai
+  'on': '2026-12-27'
+  note: Opened the guide, section Sample rates. The paragraph on the theorem has the exact words. The case in the
+    lesson falls under it.
+  evidence: twice
+  verdict: supported
+- seal: 5aaaee60a1b6
+  by: ai
+  'on': '2026-12-27'
+  note: 'Image guide on MDN, section BMP, the paragraph after the warning. The exact words are there. Remark: the
+    source says this of the simplest form of BMP. I read "a coloured dot takes 3" as a rule for the files in this
+    story, not for every uncompressed picture.'
+  evidence: three-bytes
+  verdict: supported
+- seal: ad6144910f6b
+  by: ai
+  'on': '2026-12-27'
+  note: Opened the guide. The first paragraph of Audio compression basics has the exact words, about general tools
+    such as zip.
+  evidence: shorthand
+  verdict: supported
+- seal: a651274f8a83
+  by: ai
+  'on': '2026-12-27'
+  note: 'Reference page on MDN, sections Syntax and Value. #00C800 has the form #RRGGBB, so the claim fits. Remark:
+    the page also has shorter forms and forms with transparency, which our summary doesn''t mention.'
+  evidence: hex-colour
+  verdict: supported
+- seal: 01d3e9e6a2da
+  by: ai
+  'on': '2026-12-27'
+  note: TextEncoder, encodeInto() on MDN, section Buffer sizing. Greek has a ratio of about 2, and signs outside
+    the BMP, such as emojis, take 4 bytes in UTF-8. The number 65,536 is not written there, but it follows from
+    the range that ends at U+FFFF.
+  evidence: greek-and-emoji
+  verdict: supported
+- seal: 571a14a8db0d
+  by: ai
+  'on': '2026-12-27'
+  note: Compression in HTTP on MDN, section File format compression, the second point of the list and the sentence
+    before the note. The exact words are there. The sum is right, 36 × 8 = 288 and 288 / 40 = 7.2.
+  evidence: lossy-used
+  verdict: supported
+reading:
+- seal: a99121fa0cec
+  by: ai
+  'on': '2026-12-27'
+  part: a-phone-in-the-straw
+  verdict: ok
+- seal: 5d1158fccc10
+  by: ai
+  'on': '2026-12-27'
+  part: one-byte-three-ways
+  verdict: ok
+- seal: b706b736de51
+  by: ai
+  'on': '2026-12-27'
+  note: The reply to 6 asks about "one more bit", which nearly says 7. "How many do you get if you double once more?"
+    would leave a little more to do.
+  part: a-hundred-ear-tags
+  verdict: ok
+- seal: f43895301a85
+  by: ai
+  'on': '2026-12-27'
+  part: old-list-or-new-list
+  verdict: ok
+- seal: 398d7a2cb816
+  by: ai
+  'on': '2026-12-27'
+  note: Of all the settings, only 8,000 samples with 8 bits fit, and every other one gets a reply that is true for
+    it. "There is no other way to do it" holds only for this recorder with its steps of 1,000. In general, 7,500
+    samples with 8 bits would do as well, so "no other setting here fits" would be exact. "Levels of the sound"
+    can be mistaken for loudness. The lesson on sound speaks of steps between the lowest and the highest value.
+  part: ten-seconds-of-whistling
+  verdict: ok
+- seal: fce4d3bfd990
+  by: ai
+  'on': '2026-12-27'
+  note: It trains counting bytes across text, pictures and sound, so `byte` may fit better than `digital-images`.
+  part: which-file-is-which
+  verdict: ok
+- seal: 118229bf0f1d
+  by: ai
+  'on': '2026-12-27'
+  part: a-sheep-in-the-fog
+  verdict: ok
+- seal: 225802a98070
+  by: ai
+  'on': '2026-12-27'
+  part: the-colour-of-the-tag
+  verdict: ok
+- seal: 686087eeb89b
+  by: ai
+  'on': '2026-12-27'
+  part: five-signs-eight-bytes
+  verdict: ok
+- seal: ea0180741321
+  by: ai
+  'on': '2026-12-27'
+  note: The numbers work out. "Megabit" is not among the words that the lessons explain, so "40 megabits, or 40
+    million bits" would help. Most of the work is bytes against bits, so `byte` may fit better than `data-compression`.
+  part: a-film-through-the-line
+  verdict: ok
+- seal: 04c55f12d905
+  by: ai
+  'on': '2026-12-27'
+  part: lesson
+  verdict: ok

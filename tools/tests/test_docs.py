@@ -13,6 +13,7 @@ from nemwer.build import index_json, lesson_json
 from nemwer.checks import check_lesson, figures, models
 from nemwer.checks.figures import DARK, ROLES
 from nemwer.cli import _parser
+from nemwer.preview import PLAYER
 from nemwer.problems import ERROR, FLAG
 from nemwer.repo import Repo
 
@@ -138,6 +139,14 @@ def test_the_colours_are_the_ones_that_are_checked():
         assert f"| `{name}` | `{light}` | `{DARK[name]}` |" in page
 
 
+def test_the_test_page_uses_these_colours_too():
+    dark, light = re.findall(r":root[^{]*\{([^}]*)\}", (PLAYER / "player.css").read_text(encoding="utf-8"))
+    colours = [dict(re.findall(r"--nw-([a-z-]+): (#[0-9a-f]{6});", block)) for block in (dark, light)]
+    # a role that is the same in both modes is written only once
+    assert colours[0] == {name: value.lower() for name, value in DARK.items()}
+    assert {**colours[0], **colours[1]} == {name: value.lower() for name, value in ROLES.items()}
+
+
 def test_the_limits_for_files_are_the_ones_that_are_checked():
     page = words_of("format.md")
     assert f"at most {figures.SVG_LIMIT // 1000} kB" in page
@@ -154,8 +163,6 @@ def test_the_limits_for_the_animal_of_a_unit_are_the_ones_that_are_checked():
     part = page[page.index("### The animal of a unit") :]
     assert "{} × {}".format(*models.ANIMAL_POSTER) in part
     assert f"at least {models.FEWEST_PARTS} parts" in part
-    assert models.VIEWS == (6, 4) and "six across and four down" in part
-    assert f"at most {models.LARGEST_TURN // 1_000_000} MB" in part
     assert f"at most {schema.Animal.TEXTS['story'].soft} words" in page
 
 
@@ -191,7 +198,7 @@ def test_every_command_on_a_page_exists():
 
 def test_the_guide_names_every_subject():
     page = words_of("subject-guide.md")
-    table = page[page.index("## Skills for each subject") :].casefold()
+    table = page[page.index("## Tools and open databases by subject") :].casefold()
     subjects = yaml.safe_load((ROOT / "curriculum" / "subjects.yaml").read_text(encoding="utf-8"))["subjects"]
     missing = [subject["title"] for subject in subjects if subject["title"].casefold() not in table]
     assert not missing
@@ -213,7 +220,7 @@ def test_everything_in_the_data_is_explained(small):
     small.save()
     animal = small.root / "assets" / "models" / "blue-ibis"
     write_yaml(animal / "model.yaml", {**MODEL, **ANIMAL, "not_to_scale": "A real one is 60 cm tall."})
-    (animal / "alive-turn.webp").write_bytes(b"")
+    (animal / "stages.webp").write_bytes(b"")
     repo = Repo(small.root)
     lesson, index = lesson_json(repo, REF), index_json(repo, {REF: "ready"})
     facts = keys_of([{key: value for key, value in source.items() if key != "evidence"} for source in lesson["sources"]])

@@ -5,6 +5,7 @@
 const MAX_LENGTH = 2000;
 const MAX_DEPTH = 60;
 const CLOSE = 1e-9;
+const REST = 1e-14; // of the larger part: what rounding can leave behind when two parts cancel
 
 export const CONSTANTS = { pi: Math.PI, e: Math.E };
 
@@ -33,6 +34,12 @@ function choose(n, k) {
   return result;
 }
 
+/** sin(pi) is 0, and not 1.2e-16, because pi has only 16 digits here. */
+const exact = (turn) => (angle) => {
+  const value = turn(angle);
+  return Math.abs(value) <= REST * Math.abs(angle) ? 0 : value;
+};
+
 // name: [function, fewest arguments, most arguments]
 const FUNCTIONS = {
   sqrt: [Math.sqrt, 1, 1],
@@ -41,9 +48,9 @@ const FUNCTIONS = {
   ln: [Math.log, 1, 1],
   log10: [Math.log10, 1, 1],
   log2: [Math.log2, 1, 1],
-  sin: [Math.sin, 1, 1],
-  cos: [Math.cos, 1, 1],
-  tan: [Math.tan, 1, 1],
+  sin: [exact(Math.sin), 1, 1],
+  cos: [exact(Math.cos), 1, 1],
+  tan: [exact(Math.tan), 1, 1],
   asin: [Math.asin, 1, 1],
   acos: [Math.acos, 1, 1],
   atan: [Math.atan, 1, 1],
@@ -209,8 +216,10 @@ function work(tree, where) {
   if (kind === "call") return finite(FUNCTIONS[tree[1]][0](...tree.slice(2).map((part) => work(part, where))));
   const left = work(tree[1], where);
   const right = work(tree[2], where);
-  if (kind === "+") return finite(left + right);
-  if (kind === "-") return finite(left - right);
+  if (kind === "+" || kind === "-") {
+    const value = finite(kind === "+" ? left + right : left - right);
+    return Math.abs(value) <= REST * Math.max(Math.abs(left), Math.abs(right)) ? 0 : value;
+  }
   if (kind === "*") return finite(left * right);
   if (kind === "/") return finite(left / right);
   if (kind === "^") return finite(left ** right);

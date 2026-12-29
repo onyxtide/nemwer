@@ -6,8 +6,10 @@
     python3 sources/build.py record <doi>   start a record for a paper from the paper lists
     python3 sources/build.py retractions    look for our papers in the public list of retracted papers
 
-Written by hand:  records/*.yaml, subjects/*.json and papers/*.csv
+Written by hand:  records/*.yaml, subjects/*.json, papers/*.csv and papers/outside.json
 Generated:        subjects/*.md and the table in README.md
+
+Papers come only from the lists in papers/. outside.json names the few records that are an exception.
 """
 import csv
 import datetime
@@ -26,7 +28,7 @@ RECORDS, SUBJECTS, PAPERS, README = HERE / "records", HERE / "subjects", HERE / 
 
 FIELDS = ["id", "title", "edition", "authors", "et_al", "editors", "institution", "journal", "volume", "issue",
           "pages", "year", "kind", "subjects", "level", "link", "doi", "licence", "licence_note", "licence_page",
-          "checked_on", "checked_how", "ai_terms", "use", "notes"]
+          "checked_on", "checked_how", "ai_terms", "use", "person_check", "notes"]
 REQUIRED = ["id", "title", "authors", "kind", "subjects", "level", "link", "licence", "licence_page",
             "checked_on", "checked_how", "ai_terms", "use"]
 KINDS = {"textbook", "monograph", "course", "lecture-notes", "handbook", "reference", "review", "paper", "preprint",
@@ -36,8 +38,9 @@ CHECKED_HOW = {"own-site", "publisher-deposit", "index-only"}
 AI_TERMS = {"none-seen", "allowed-noncommercial", "not-checked", "unclear", "ask-first", "forbidden"}
 USES = ["adapt", "adapt-nc", "ask-first", "cite-only"]
 SUBJECT_KEYS = {"id", "title", "group", "covers", "leaves_to", "gaps", "watch_out", "start_here", "work_packages"}
-PAPER_COLUMNS = ["title", "first_author", "year", "journal", "doi", "licence", "licence_check", "notice", "kind",
-                 "branch", "topic", "tier", "cited_by"]
+PAPER_COLUMNS = ["title", "first_author", "year", "journal", "doi", "pmc", "licence", "licence_check", "notice", "audit",
+                 "kind", "main_subject", "branch", "topic", "tier", "cited_by"]
+OUTSIDE = ("stricter_licence", "still_used")  # the two groups in papers/outside.json, see papers/README.md
 
 # Licences whose text can go into CC BY-SA 4.0 lessons, and those that only fit NonCommercial ones.
 # CC BY-SA 1.0 is missing on purpose: it has no way to move to a later version.
@@ -85,8 +88,8 @@ def write_record(record):
 
 
 def read_all(errors):
-    """Returns records, subjects and papers, and adds a line to errors for every file that can't be read."""
-    records, subjects, papers = {}, {}, {}
+    """Returns records, subjects, papers and exceptions, and adds a line to errors for every file that can't be read."""
+    records, subjects, papers, outside = {}, {}, {}, {}
     for path in sorted(RECORDS.glob("*.yaml")):
         try:
             records[path.stem] = read_record(path)
@@ -109,11 +112,25 @@ def read_all(errors):
             if reader.fieldnames != PAPER_COLUMNS:
                 errors.append(f"papers/{name}.csv: the columns should be {', '.join(PAPER_COLUMNS)}")
                 papers[name] = []
-    return records, subjects, papers
+    try:
+        outside = json.loads((PAPERS / "outside.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as problem:
+        errors.append(f"papers/outside.json: can't be read ({problem})")
+    if set(outside) != set(OUTSIDE):
+        errors.append(f"papers/outside.json: it needs the lists {' and '.join(OUTSIDE)}")
+        outside = {group: [] for group in OUTSIDE}
+    return records, subjects, papers, outside
 
 
 def is_paper(record):
-    return "journal" in record or record["kind"] in ("paper", "preprint")
+    """Articles and preprints. Books, courses and reports don't count, and neither do lecture notes on arXiv."""
+    return ("journal" in record or record["kind"] in ("paper", "preprint")
+            or record["kind"] == "review" and "arxiv.org/" in record["link"])
+
+
+def by_doi(papers):
+    """The line of every listed paper, by its DOI."""
+    return {row["doi"].lower(): row for rows in papers.values() for row in rows}
 
 
 # Checking -----------------------------------------------------------------------------------------------------
@@ -139,7 +156,7 @@ def check_record(name, record, subjects):
         if not isinstance(record[key], list) or not record[key] or not all(isinstance(x, str) for x in record[key]):
             yield f"{key} has to be a list of texts"
             return
-    for key in ("et_al", "editors"):
+    for key in ("et_al", "editors", "person_check"):
         if key in record and record[key] is not True:
             yield f"{key} is either true or left out"
     for key, allowed in (("kind", KINDS), ("level", LEVELS), ("checked_how", CHECKED_HOW), ("ai_terms", AI_TERMS),
@@ -174,7 +191,32 @@ def check_record(name, record, subjects):
         yield "say in licence_note what the terms allow"
 
 
-def check(records, subjects, papers):
+def same_licence(listed, recorded):
+    """The lists don't always know the version of a licence. Then the record can add it."""
+    return recorded == listed or listed == "CC-BY" and re.fullmatch(r"CC-BY-\d\.\d(-[A-Z]+)?", recorded) is not None
+
+
+def check_lists(records, papers, outside):
+    """Papers come only from the lists. Yields one message per record that breaks this rule."""
+    listed = by_doi(papers)
+    exceptions = dict.fromkeys(name for group in OUTSIDE for name in outside[group])
+    for name, record in records.items():
+        if any(key not in record for key in REQUIRED):
+            continue  # check_record says what is missing
+        row = listed.get(record.get("doi", "").lower())
+        if row and name in exceptions:
+            yield f"papers/outside.json: \"{name}\" is in the paper lists, so take it out of this file"
+        elif row and not same_licence(row["licence"], record["licence"]):
+            yield f"records/{name}.yaml: the licence is {record['licence']}, but the paper lists say {row['licence']}"
+        elif not row and name not in exceptions and is_paper(record):
+            yield (f"records/{name}.yaml: this paper isn't in the paper lists, and papers come only from them. "
+                   "See sources/papers/README.md")
+    for name in exceptions:
+        if name not in records:
+            yield f"papers/outside.json: there is no record \"{name}\""
+
+
+def check(records, subjects, papers, outside):
     errors = []
     for name, record in records.items():
         errors += [f"records/{name}.yaml: {problem}" for problem in check_record(name, record, subjects)]
@@ -185,6 +227,7 @@ def check(records, subjects, papers):
             if value and value in seen:
                 errors.append(f"records/{name}.yaml: same {key} as {seen[value]}")
             seen.setdefault(value, name)
+    errors += check_lists(records, papers, outside)
 
     for name, subject in subjects.items():
         where = f"subjects/{name}.json"
@@ -200,11 +243,22 @@ def check(records, subjects, papers):
                 errors.append(f"{where}: there is no record \"{source}\"")
             elif records[source].get("use") != "adapt":
                 errors.append(f"{where}: \"{source}\" can't go into CC BY-SA lessons, so it can't be listed there")
+            elif source in outside["still_used"]:
+                errors.append(f"{where}: \"{source}\" isn't in the paper lists, so nothing new may start from it")
 
+    listed, places = by_doi(papers), {}
+    for name, rows in papers.items():
+        for row in rows:
+            places.setdefault(row["doi"].lower(), set()).add(name)
     for name, rows in papers.items():
         for number, row in enumerate(rows, 2):
+            where = f"papers/{name}.csv, line {number}"
             if not row["doi"] or not OPEN.fullmatch(row["licence"] or ""):
-                errors.append(f"papers/{name}.csv, line {number}: every paper needs a DOI and an open licence")
+                errors.append(f"{where}: every paper needs a DOI and an open licence")
+            elif row["main_subject"] not in places[row["doi"].lower()]:
+                errors.append(f"{where}: the paper is missing from the list of its main subject, {row['main_subject']}")
+            elif row != listed[row["doi"].lower()]:
+                errors.append(f"{where}: another list says something else about https://doi.org/{row['doi']}")
     return errors
 
 
@@ -255,13 +309,16 @@ def source_table(records):
     return lines
 
 
-def subject_page(subject, subjects, records, papers):
+def subject_page(subject, subjects, records, papers, outside):
     name = subject["id"]
     mine = [record for record in records.values() if name in record["subjects"]]
     mine.sort(key=lambda r: (LEVELS.index(r["level"]), r["subjects"][0] != name, r["title"].lower()))
+    leaving = [record for record in mine if record["id"] in outside["still_used"]]
+    mine = [record for record in mine if record not in leaving]
     books = {use: [r for r in mine if r["use"] == use and not is_paper(r)] for use in USES}
     chosen = [r for r in mine if is_paper(r) and r["use"] == "adapt"]
-    link_only = books["cite-only"] + [r for r in mine if is_paper(r) and r["use"] == "cite-only"]
+    for use in USES[1:]:  # papers that aren't open follow the books with the same limits
+        books[use] += [r for r in mine if is_paper(r) and r["use"] == use]
     rows = papers[name]
     explainers = sum(row["kind"].startswith("explainer") for row in rows)
     branches = Counter(row["branch"] for row in rows if row["branch"]).most_common(12)
@@ -270,8 +327,8 @@ def subject_page(subject, subjects, records, papers):
             f"# {subject['title']}", "", subject["covers"], "",
             "| Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only "
             "| Papers |", "| --- | --- | --- | --- | --- |",
-            f"| {len(books['adapt'])} | {len(books['adapt-nc'])} | {len(books['ask-first'])} | {len(link_only)} "
-            f"| {len(rows):,} |", "",
+            f"| {len(books['adapt'])} | {len(books['adapt-nc'])} | {len(books['ask-first'])} "
+            f"| {len(books['cite-only'])} | {len(rows):,} |", "",
             "**Taught in other subjects:** " + "; ".join(
                 f"{item['topic'][0].lower() if item['topic'][1:2].islower() else item['topic'][0]}{item['topic'][1:]} "
                 f"([{subjects[item['subject']]['title']}]({item['subject']}.md))" for item in subject["leaves_to"]) + ".",
@@ -295,7 +352,8 @@ def subject_page(subject, subjects, records, papers):
             ("For NonCommercial lessons only", "A lesson that adapts one of these has to be CC BY-NC-SA 4.0, and can't "
              "also adapt a CC BY-SA source.", books["adapt-nc"]),
             ("Ask first", "Don't adapt these until the owner has said yes or the licence is clear.", books["ask-first"]),
-            ("Link only", "State the facts in our own words and cite them. Reuse no text or pictures.", link_only)):
+            ("Link only", "State the facts in our own words and cite them. Reuse no text or pictures.",
+             books["cite-only"])):
         if found:
             page += [f"## {title}", "", text, ""] + source_table(found) + [""]
     page += ["## Papers to begin with", "",
@@ -307,10 +365,15 @@ def subject_page(subject, subjects, records, papers):
                 "which are good for analogies and first lessons." if explainers else ".")
              + " [How the lists were made](../papers/README.md).", "",
              "Largest branches: " + ", ".join(f"{branch} ({count})" for branch, count in branches) + ".", ""]
+    if leaving:
+        page += ["## Not for anything new", "",
+                 "These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names "
+                 "each of them, so its record stays until something else has taken its place. "
+                 "[More about them](../papers/README.md#papers-outside-the-lists).", ""] + source_table(leaving) + [""]
     return "\n".join(page)
 
 
-def readme_table(subjects, records, papers):
+def readme_table(subjects, records, papers, outside):
     """The part of README.md between the two markers."""
     everything = {row["doi"] for rows in papers.values() for row in rows}
     lines = [f"{len(records)} records and {len(everything):,} papers, in {len(subjects)} subjects.", "",
@@ -318,11 +381,13 @@ def readme_table(subjects, records, papers):
     groups = {}
     for subject in subjects.values():
         groups.setdefault(subject["group"], []).append(subject)
-    for group in ("Maths and physics", "Astronomy and space", "Chemistry", "Life sciences", "Medicine",
+    for group in ("Maths and physics", "Computing", "Earth and space", "Chemistry", "Life sciences", "Medicine",
                   "Applied sciences"):
         lines.append(f"| **{group}** | | | | | |")
         for subject in groups.pop(group, []):
-            count = Counter(r["use"] for r in records.values() if subject["id"] in r["subjects"] and not is_paper(r))
+            count = Counter(r["use"] for r in records.values()
+                            if subject["id"] in r["subjects"] and r["id"] not in outside["still_used"]
+                            and (r["use"] == "adapt-nc" or not is_paper(r)))
             first = ", ".join(f"[{cell(records[source]['title'])}]({records[source]['link']})"
                               for source in subject["start_here"][:2])
             lines.append(f"| [{subject['title']}](subjects/{subject['id']}.md) | {count['adapt']} | {count['adapt-nc']} "
@@ -332,17 +397,17 @@ def readme_table(subjects, records, papers):
     return "\n".join(lines)
 
 
-def pages(records, subjects, papers):
+def pages(records, subjects, papers, outside):
     """Returns {path: text} for everything that is generated."""
     order = sorted(subjects)
-    result = {SUBJECTS / f"{name}.md": subject_page(subjects[name], subjects, records, papers) for name in order}
+    result = {SUBJECTS / f"{name}.md": subject_page(subjects[name], subjects, records, papers, outside) for name in order}
     text = README.read_text(encoding="utf-8")
     start, end = "<!-- built by build.py: start -->", "<!-- built by build.py: end -->"
     if text.count(start) != 1 or text.count(end) != 1:
         raise SystemExit(f"README.md has to hold each marker once: {start} and {end}")
     before, rest = text.split(start)
     after = rest.split(end)[1]
-    result[README] = f"{before}{start}\n{readme_table(subjects, records, papers)}\n{end}{after}"
+    result[README] = f"{before}{start}\n{readme_table(subjects, records, papers, outside)}\n{end}{after}"
     return result
 
 
@@ -365,30 +430,47 @@ def make_id(author, title):
     return "-".join(words[:5])
 
 
+def listed_authors(names):
+    """The authors in a line of the lists, such as "Ada Wing and others (editors)", and what a record adds to them."""
+    without = re.sub(r" \(editors?\)$", "", names)
+    more = {"editors": without != names or None, "et_al": without.endswith(" and others") or None}
+    authors = re.sub(r" and others$", "", without).split(" and ")
+    return [" ".join(reversed(author.split(", "))) for author in authors], more
+
+
 def new_record(doi, records, papers):
     doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", doi.strip()).lower()
     for record in records.values():
         if record.get("doi", "").lower() == doi:
             raise SystemExit(f"There is a record already: records/{record['id']}.yaml")
-    found = {name: row for name, rows in papers.items() for row in rows if row["doi"] == doi}
-    if not found:
-        raise SystemExit("This paper is not in the lists. Check its licence on its own page and write the record by hand.")
-    row = next(iter(found.values()))
+    row = by_doi(papers).get(doi)
+    if not row:
+        raise SystemExit("This paper isn't in the paper lists, and papers come only from them. Choose one that is, or a "
+                         "book or course. See sources/papers/README.md.")
+    lists = [name for name, rows in papers.items() if row in rows]
     data = crossref(doi) or {}
-    authors = [" ".join(filter(None, (a.get("given"), a.get("family")))) or a.get("name", "")
-               for a in data.get("author", [])] or [row["first_author"].replace(" and others", "")]
+    authors, more = listed_authors(row["first_author"])
+    named = [" ".join(filter(None, (a.get("given"), a.get("family")))) or a.get("name", "")
+             for a in data.get("author", [])]
+    if named:
+        authors, more = named[:10], {"et_al": len(named) > 10 or None}
     date = (data.get("published-print") or data.get("published") or {}).get("date-parts", [[None]])[0][0]
-    kind = "review" if row["kind"] in ("tutorial",) or row["kind"].startswith("explainer") else row["kind"].replace(" ", "-")
+    kind = {"explainer for young readers": "review", "tutorial": "review", "research paper": "paper", "comment": "paper",
+            "book": "monograph"}.get(row["kind"], row["kind"].replace(" ", "-"))
+    arxiv = doi.startswith("10.48550/arxiv.")
     record = {
-        "id": make_id(authors[0], row["title"]), "title": row["title"], "authors": authors[:10],
-        "et_al": len(authors) > 10 or (not data and row["first_author"].endswith(" and others")) or None,
-        "journal": row["journal"], "volume": data.get("volume"), "issue": data.get("issue"), "pages": data.get("page"),
-        "year": date or int(row["year"]), "kind": kind, "subjects": list(found),
-        "level": "foundations" if row["kind"].startswith("explainer") else "advanced", "link": f"https://doi.org/{doi}",
+        "id": make_id(authors[0], row["title"]), "title": row["title"], "authors": authors, **more,
+        "journal": None if row["kind"] in ("book", "preprint") else row["journal"], "volume": data.get("volume"),
+        "issue": data.get("issue"), "pages": data.get("page"), "year": date or int(row["year"]), "kind": kind,
+        "subjects": sorted(lists, key=lambda name: name != row["main_subject"]),
+        "level": "foundations" if row["kind"].startswith("explainer") else "advanced",
+        "link": doi.replace("10.48550/arxiv.", "https://arxiv.org/abs/") if arxiv else f"https://doi.org/{doi}",
         "doi": doi, "licence": row["licence"], "ai_terms": "not-checked", "use": "adapt",
         "checked_on": datetime.date.today().isoformat()}
-    if row["licence_check"] == "publisher deposit":
+    if row["licence_check"].startswith("publisher deposit"):
         record.update(licence_page=f"https://api.crossref.org/works/{doi}", checked_how="publisher-deposit")
+    elif row["licence_check"] == "full text at PMC" and row["pmc"]:
+        record.update(licence_page=f"https://pmc.ncbi.nlm.nih.gov/articles/{row['pmc']}", checked_how="own-site")
     else:
         record.update(licence_page=record["link"], checked_how="own-site")
     if row["notice"]:
@@ -398,10 +480,12 @@ def new_record(doi, records, papers):
     write_record(record)
     print(f"Wrote records/{record['id']}.yaml. Before you use it:")
     if not data:
-        print("- api.crossref.org can't be reached from here, so add the other authors, the volume and the pages by hand.")
+        print("- api.crossref.org can't be reached from here, so add the other authors, the volume and the pages by hand")
     print("- open the article, and check that its page shows the same licence and no retraction")
+    if row["audit"]:
+        print(f"- mind what the audit of the lists says about it: {row['audit']}")
     print("- see what the page says about AI, and set ai_terms")
-    print("- put the main subject first, set the level, and add a note that says what the paper is good for")
+    print("- set the level, and add a note that says what the paper is good for")
 
 
 # Retractions ----------------------------------------------------------------------------------------------------
@@ -444,18 +528,18 @@ def main(arguments):
     if command not in ("build", "check", "record", "retractions") or len(arguments) > (2 if command == "record" else 1):
         raise SystemExit(__doc__)
     errors = []
-    records, subjects, papers = read_all(errors)
+    records, subjects, papers, outside = read_all(errors)
     if command == "record":
         if len(arguments) != 2:
             raise SystemExit("Give the DOI of the paper: python3 sources/build.py record <doi>")
         return new_record(arguments[1], records, papers)
     if command == "retractions":
         return retractions(records, papers)
-    errors += check(records, subjects, papers)
+    errors += check(records, subjects, papers, outside)
     if errors:
         print("\n".join(errors))
         raise SystemExit(f"\n{len(errors)} problem{'s' if len(errors) > 1 else ''} to fix.")
-    built = pages(records, subjects, papers)
+    built = pages(records, subjects, papers, outside)
     old = [path for path, text in built.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
     if command == "check":
         print(f"All good: {len(records)} records, {len(subjects)} subjects, "

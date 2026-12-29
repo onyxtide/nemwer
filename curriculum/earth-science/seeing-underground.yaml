@@ -1,0 +1,112 @@
+format: unit/1
+id: seeing-underground
+title: Seeing underground
+question: How do you look kilometres into the ground without digging?
+summary: Echoes, weight, magnetism and electric current as eyes for what lies below.
+
+animal:
+  model: protoceratops
+  name: Protoceratops
+  story: >-
+    This dinosaur was one of the first ever found in the Gobi Desert. Before later trips, fossil hunters studied
+    satellite images in light that no eye can see. They showed which bare rock might be worth the drive.
+  source: nasa-earth-observatory
+  where: Finding Fossils from Space
+  link: https://science.nasa.gov/earth/earth-observatory/finding-fossils-from-space/
+
+concepts:
+  - id: reflection-seismology
+    title: Echoes from the deep
+    summary: A thump at the surface sends waves down. Where rock changes, some come back. Travel time and wave speed tell how deep that is.
+    level: advanced
+    needs: [p-and-s-waves]
+    related: [physics/reflection]
+    aliases: [seismic-reflection]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: gravity-anomaly
+    title: Heavy ground, light ground
+    summary: Dense rock below you pulls a tiny bit harder. So small differences in gravity show where the ground is heavy and where it is light.
+    level: advanced
+    needs: [layers-of-the-earth, isostasy]
+    related: [physics/density]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: geoid
+    title: A sea without waves
+    summary: Without wind and tides, the sea wouldn't be a smooth ball. Where there's more mass, water piles up. Surveyors use this level on land, too.
+    level: advanced
+    needs: [gravity-anomaly]
+    related: [physics/gravity]
+    sources: [nasa-earth-observatory]
+
+  - id: magnetic-survey
+    title: Rock that moves a compass
+    summary: Rock rich in magnetite changes the Earth's magnetic field a little. Planes or people on foot measure that and map hidden rock and ore.
+    level: advanced
+    needs: [earths-magnetic-field, rock-forming-minerals]
+    related: [physics/magnetic-field]
+    aliases: [magnetic-anomaly]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: resistivity-survey
+    title: Current through the ground
+    summary: Send a current into the ground, and measure the voltage between two rods. Wet or salty ground conducts better than dry rock.
+    level: advanced
+    needs: [aquifer]
+    related: [physics/electric-charge]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: ground-penetrating-radar
+    title: Radar into the ground
+    summary: Short pulses of radio waves come back from pipes, tunnels and layers, usually in the first few metres. Archaeologists use them too.
+    level: advanced
+    needs: [weather-radar]
+    related: [physics/reflection]
+    sources: [oldenburg-geophysics-practicing-geoscientists]
+
+  - id: seismic-tomography
+    title: A scan of the Earth
+    summary: Waves from many earthquakes cross the mantle. Where they arrive early, the rock is mostly cold and stiff. So you can see sinking plates.
+    level: advanced
+    needs: [p-and-s-waves, subduction]
+    sources: [earle-physical-geology]
+
+  - id: satellite-gravimetry
+    title: Weighing water from space
+    summary: Since 2002, pairs of satellites have measured how the pull of the Earth changes from month to month. That shows where water has gone.
+    level: advanced
+    needs: [gravity-anomaly, earth-from-space]
+    aliases: [grace]
+    sources: [chen-applications-challenges-grace-grace, humphrey-using-satellite-based-terrestrial]
+
+lessons:
+  - id: a-thump-and-an-echo
+    title: A thump and an echo
+    short: A thump and an echo
+    goal: Hit the ground, wait for the echo, and draw the layers below.
+    teaches: [reflection-seismology, ground-penetrating-radar]
+
+  - id: pull-and-current
+    title: Pull, compass and current
+    short: Pull, compass and current
+    goal: Look for heavy rock with a balance, for ore with a compass, and for water with a battery.
+    teaches: [gravity-anomaly, magnetic-survey, resistivity-survey]
+
+  - id: a-scan-of-the-earth
+    title: A scan of the Earth
+    short: A scan of the Earth
+    goal: Use a hundred earthquakes to find a sunken plate.
+    teaches: [seismic-tomography]
+
+  - id: two-satellites-and-the-rain
+    title: A bumpy sea and the rain
+    short: A bumpy sea and the rain
+    goal: Calm the sea and see which bumps remain, then follow two satellites over a wet and a dry country.
+    teaches: [geoid, satellite-gravimetry]
+
+checkpoint:
+  id: seeing-underground-checkpoint
+  title: What lies below?
+  short: Checkpoint
+  goal: Choose the right method for four hidden things, and find them.

@@ -1,0 +1,107 @@
+format: unit/1
+id: software-that-lasts
+title: Software that lasts
+question: How can a thousand people change one program without breaking it?
+summary: "The habits that keep large programs healthy: ask what is needed, remember every change, test each one, and tidy up all the time."
+
+animal:
+  model: blue-crab
+  name: Blue crab
+  story: >-
+    A crab's shell can't grow. Before a crab moults, a new layer forms under the old shell, and only
+    then does it shed the old one. In software too, the new part should be there before the old one
+    goes.
+  source: ling-soft-shell-crabs
+  where: To grow is to molt
+
+concepts:
+  - id: what-users-need
+    title: What do people need?
+    summary: Before you build, ask who will use it, what they need and what stands in their way. Invented users, drawn from real ones, can help.
+    level: core
+    needs: [decomposition]
+    related: [usability]
+    aliases: [requirements, personas]
+    sources: [turing-way]
+  - id: planning-in-small-steps
+    title: Planning in small steps
+    summary: You can plan everything first, or build a small part, show it and plan again. The second way suits needs that may change.
+    level: core
+    needs: [what-users-need]
+    aliases: [agile, waterfall]
+    sources: [turing-way]
+  - id: version-control
+    title: Version control
+    summary: Every change is kept, with who made it and why. People can work side by side, join their changes, and return to any earlier state.
+    level: core
+    needs: [file-systems]
+    related: [topological-order]
+    aliases: [git, commits]
+    sources: [blischak-version-control-git, irving-research-software-engineering-python]
+  - id: automated-tests
+    title: Tests that run by themselves
+    summary: A test runs a piece of a program and compares the result with what it should be. Many tests together show what a change broke.
+    level: core
+    needs: [debugging]
+    aliases: [unit-tests]
+    sources: [irving-research-software-engineering-python, klabnik-rust-programming-language]
+  - id: refactoring
+    title: Tidying without changing
+    summary: Improve the inside of a program so that it does exactly the same as before. Tests warn you when something got lost.
+    level: core
+    needs: [automated-tests]
+    aliases: [technical-debt]
+    sources: [irving-research-software-engineering-python, klabnik-rust-programming-language]
+  - id: code-review
+    title: A second pair of eyes
+    summary: Before a change is taken in, somebody else reads it. This finds mistakes, and it spreads knowledge about the program.
+    level: core
+    needs: [version-control]
+    sources: [rokem-ten-simple-rules-scientific, irving-research-software-engineering-python]
+  - id: modularity
+    title: Parts that fit together
+    summary: Split a system so that each part has one job and a small, clear border. Then one part can change without the others noticing.
+    level: core
+    needs: [abstraction, decomposition]
+    related: [abstract-data-types]
+    aliases: [software-architecture, coupling]
+    sources: [brown-architecture-open-source-applications, abelson-sicp, davies-blueprints]
+  - id: continuous-integration
+    title: Checked at every step
+    summary: Each time somebody hands in a change, a server builds the program and runs all tests. Mistakes show up while they are still small.
+    level: core
+    needs: [automated-tests, version-control]
+    sources: [irving-research-software-engineering-python, brown-architecture-open-source-applications]
+
+lessons:
+  - id: ask-before-you-build
+    title: Ask before you build
+    short: Ask before you build
+    goal: Find out what is really needed, and choose what to build first.
+    teaches: [what-users-need, planning-in-small-steps]
+  - id: a-memory-for-changes
+    title: A memory for changes
+    short: A memory for changes
+    goal: Go back in time, and join the work of two people.
+    teaches: [version-control]
+  - id: safe-to-change
+    title: Safe to change
+    short: Safe to change
+    goal: Write a test first, and then tidy up without fear.
+    teaches: [automated-tests, refactoring]
+  - id: small-parts-clear-borders
+    title: Small parts, clear borders
+    short: Small parts, clear borders
+    goal: Cut a program where the cut hurts least.
+    teaches: [modularity]
+  - id: four-eyes-and-a-server
+    title: Four eyes and a server
+    short: Four eyes and a server
+    goal: Catch mistakes while they are still small, with a colleague and a machine.
+    teaches: [code-review, continuous-integration]
+
+checkpoint:
+  id: software-that-lasts-checkpoint
+  title: Rescue the project
+  short: Checkpoint
+  goal: Bring a messy program back into shape, step by step.

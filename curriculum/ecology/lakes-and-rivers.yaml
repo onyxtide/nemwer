@@ -1,0 +1,87 @@
+format: unit/1
+id: lakes-and-rivers
+title: Lakes and rivers at work
+question: Why do many lakes turn over in autumn?
+summary: How lakes sort themselves into layers and mix again, how rivers live on leaves, and what dams, green scum and brown water do to them.
+
+animal:
+  model: river-shrimp
+  name: River shrimp
+  story: >-
+    Many river shrimps hatch in rivers, drift to the sea as larvae and come back while they are young. Some kinds, such
+    as Atya, can even climb past dams. But fewer usually live above a dam than below it.
+  source: chan-dam-induced-river-fragmentation
+  where: Section I (Introduction), on amphidromy, and section IV.(4), on decapods
+  link: https://doi.org/10.1111/brv.70032
+
+concepts:
+  - id: lake-stratification
+    title: Lake layers
+    summary: In summer, warm, light water floats on cold, heavy water in many deeper lakes. The two hardly mix, and the depths can lack oxygen.
+    level: core
+    needs: [lake-zones]
+    related: [physics/density]
+    aliases: [thermocline]
+    sources: [kimball-biology, woolway-lakes-hot-water]
+
+  - id: lake-turnover
+    title: Turnover
+    summary: In autumn, cooling surface water grows heavier and sinks. Many lakes then mix, and oxygen reaches the depths. Some mix again in spring.
+    level: core
+    needs: [lake-stratification]
+    sources: [kimball-biology]
+
+  - id: stream-food-base
+    title: Rivers run on leaves
+    summary: Leaves and wood from the banks feed many streams. Microbes grow on them like peanut butter on a cracker, and insects eat both.
+    level: core
+    needs: [running-water, leaf-litter-breakdown]
+    aliases: [detritus]
+    sources: [colon-gaud-plant-litter-stream-bugs, kimball-biology]
+
+  - id: river-connectivity
+    title: Rivers cut by dams
+    summary: Many fish, shrimps and snails need both river and sea in their lives. Dams block the way, change floods, and hold back sand and mud.
+    level: core
+    needs: [floodplain, reservoir, migration]
+    sources: [chan-dam-induced-river-fragmentation, schmutz-riverine-ecosystem-management]
+
+  - id: harmful-bloom
+    title: Green scum
+    summary: With too many nutrients and warm water, cyanobacteria can multiply until the lake looks like green paint. Some of them make poisons.
+    level: core
+    needs: [eutrophication, lake-stratification]
+    aliases: [harmful-algal-bloom]
+    sources: [lehman-harmful-algal-blooms, song-harmful-cyanobacterial-blooms]
+
+  - id: lake-browning
+    title: Brown water
+    summary: Many northern lakes are turning brown like tea, as more remains of plants and iron wash in. Less light then reaches the depths.
+    level: core
+    needs: [lake-zones, primary-production]
+    sources: [kritzberg-browning-of-freshwaters]
+
+lessons:
+  - id: a-lake-in-layers
+    title: A lake in layers
+    short: A lake in layers
+    goal: Stack warm and cold water, and find out when a lake mixes and why its animals need that.
+    teaches: [lake-stratification, lake-turnover]
+
+  - id: rivers-run-on-leaves
+    title: Rivers run on leaves
+    short: Rivers run on leaves
+    goal: Follow food and fish along a river, and see what a dam breaks.
+    teaches: [stream-food-base, river-connectivity]
+
+  - id: when-water-changes-colour
+    title: When water changes colour
+    short: When water changes colour
+    goal: Find out why one lake turns green and another brown.
+    teaches: [harmful-bloom, lake-browning]
+
+checkpoint:
+  id: lakes-and-rivers-checkpoint
+  title: Diagnose the water
+  short: Checkpoint
+  goal: Use temperature, oxygen, colour and fallen leaves to say what is going on in three lakes and a dammed river.

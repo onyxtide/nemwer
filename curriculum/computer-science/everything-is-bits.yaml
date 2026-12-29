@@ -1,0 +1,99 @@
+format: unit/1
+id: everything-is-bits
+title: Everything is bits
+question: How can two signs hold a letter, a photo and a song?
+summary: Letters, pictures and sounds, all written with nothing but ones and zeros, and the short ways to read them.
+
+animal:
+  model: lamb
+  name: Lamb
+  story: >-
+    Two bleats, one from the left and one from the right. Lambs only 48 hours old, who could neither
+    see nor smell the ewes, mostly walked to their mother's. One choice out of two is one bit.
+  source: siwiaszczyk-baa-baa-can-sheep
+  where: How do scientists test whether sheep recognise each other, and Figure 1
+
+concepts:
+  - id: bit-patterns
+    title: Patterns of bits
+    summary: A bit is a 0 or a 1. Each further bit doubles the number of patterns, so eight bits give 256.
+    level: foundations
+    needs: [mathematics/powers]
+    related: [quantum-computing/bit]
+    sources: [wienand-computer-science-bottom-up, kann-mips-assembly]
+  - id: byte
+    title: Bytes
+    summary: Eight bits make a byte, which can hold a number from 0 to 255. Memory and files are measured in bytes.
+    level: foundations
+    needs: [bit-patterns, mathematics/number-bases]
+    aliases: [kilobyte, megabyte]
+    sources: [wienand-computer-science-bottom-up, kann-mips-assembly]
+  - id: hexadecimal
+    title: Hexadecimal numbers
+    summary: One hexadecimal digit, from 0 to F, stands for four bits. So two digits write a whole byte.
+    level: foundations
+    needs: [byte]
+    sources: [kann-mips-assembly, wienand-computer-science-bottom-up]
+  - id: text-encoding
+    title: Letters as numbers
+    summary: Each character has an agreed number. ASCII has 128 of them, Unicode aims to cover every script, and UTF-8 turns its numbers into bytes.
+    level: foundations
+    needs: [byte]
+    aliases: [ascii, unicode, utf-8]
+    sources: [wienand-computer-science-bottom-up, python-documentation, klabnik-rust-programming-language]
+  - id: digital-images
+    title: Pictures made of pixels
+    summary: A photo is stored as a grid of small dots called pixels. Usually three numbers say how much red, green and blue each one shows.
+    level: foundations
+    needs: [byte]
+    aliases: [pixels]
+    sources: [mozilla-mdn-web-docs, hanrahan-math-behind-movies]
+  - id: digital-sound
+    title: Sound as a row of numbers
+    summary: A sound wave is measured thousands of times a second. The list of measurements is enough to play it again.
+    level: foundations
+    needs: [byte]
+    related: [mathematics/sampling-theorem]
+    aliases: [sampling-rate]
+    sources: [mozilla-mdn-web-docs]
+  - id: data-compression
+    title: Smaller files
+    summary: Lossless compression uses what repeats, and gives back every bit. Lossy compression also drops details that people hardly notice, as many photos and songs do.
+    level: foundations
+    needs: [digital-images, digital-sound]
+    related: [huffman-codes]
+    aliases: [lossless-compression, lossy-compression]
+    sources: [mozilla-mdn-web-docs, prezza-algorithms-massive-data]
+
+lessons:
+  - id: two-signs-are-enough
+    title: Two signs are enough
+    short: Two signs are enough
+    goal: See how quickly a handful of ones and zeros can count, and why eight of them make a byte.
+    teaches: [bit-patterns, byte]
+  - id: shorthand-for-bits
+    title: A shorthand for bits
+    short: A shorthand for bits
+    goal: Read long rows of bits at a glance, four at a time.
+    teaches: [hexadecimal]
+  - id: from-letters-to-numbers
+    title: From letters to numbers
+    short: From letters to numbers
+    goal: Find out how any alphabet, and even an emoji, fits into bytes.
+    teaches: [text-encoding]
+  - id: photos-and-songs-in-numbers
+    title: Photos and songs in numbers
+    short: Photos and songs
+    goal: Cut a picture into dots and a sound into moments, and write both down as numbers.
+    teaches: [digital-images, digital-sound]
+  - id: less-is-enough
+    title: Less is enough
+    short: Less is enough
+    goal: Shrink a file, and find out what can come back and what is gone for good.
+    teaches: [data-compression]
+
+checkpoint:
+  id: everything-is-bits-checkpoint
+  title: What do these bits mean?
+  short: Checkpoint
+  goal: Read the same bits as a number, a letter, a colour and a sound.

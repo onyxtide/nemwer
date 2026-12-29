@@ -18,7 +18,7 @@ You don't have to learn this by heart. `uv run nemwer check` names the line, say
 | `assets/models/<model>/` | [the 3D library](#3d-models), shared by all subjects | anybody adds, nobody changes another's |
 | `sources/records/<source>.yaml` | one source with its licence, explained in [`sources/`](../sources/) | anybody adds |
 
-Ids use lower case letters, digits and hyphens, such as `the-cat-in-the-box`. Once an id is in `main` it stays, even when you rewrite everything behind it, because learners keep their progress, their saved things and their notes under it. This goes for concepts, lessons, steps, terms, cards and 3D models. A concept that needs a better id keeps the old one in its `aliases`. The checks compare each branch with `main` and tell you what is gone.
+Ids use lower case letters, digits and hyphens, such as `the-cat-in-the-box`. Once an id is in `main` it stays, even when you rewrite everything behind it, because learners keep their progress, their saved things and their notes under it. This goes for concepts, lessons, steps, terms, cards and 3D models. A concept that needs a better id, or that moves to another subject, keeps the old one in its `aliases`. The checks compare each branch with `main` and tell you what is gone.
 
 ## Writing YAML
 
@@ -116,7 +116,7 @@ checkpoint:
   goal: Use water, light and air together.
 ```
 
-Every unit has an animal. It stands on the page of the unit as raw stone, each concept that is learned polishes a part of it, and with the last one it comes alive.
+Every unit has an animal. It stands on the page of the unit as raw stone, each concept that is learned polishes a part of it, and in the end a figurine of blue glass and gold stands there.
 
 | Field of the `animal` | What it means |
 | --- | --- |
@@ -130,7 +130,7 @@ Every unit has an animal. It stands on the page of the unit as raw stone, each c
 | `level` | `foundations` (for somebody without training in the subject), `core` (first years of university), `advanced` (later years), `expert` (graduate level and specialists) |
 | `needs` | what a learner must know first: concepts of this subject by their id, or `mathematics/powers` for another subject. Name only the direct ones |
 | `related` | worth a look, but not needed |
-| `aliases` | other names, so that a search finds it. An id that had to be renamed goes here too |
+| `aliases` | other names, so that a search finds it. An id that had to be renamed goes here too, and `biology/food-web` when the concept came from another subject |
 | `sources` | records of sources that cover the concept |
 
 | Field of a lesson | What it means |
@@ -171,7 +171,7 @@ The level of a lesson is that of its hardest concept. The checks follow `needs` 
 | `unsettled` | `true` when the step is about an open question. Only such a step can cite a preprint |
 | `uncited` | why a step needs no source. Each step has a citation or this |
 
-A lesson needs at least four exercises of three types besides the challenge, and at least one for each concept it teaches. A lesson at the levels foundations and core needs an analogy.
+A lesson needs at least four exercises of three types besides the challenge, and at least one for each concept it teaches. [How to spread the types](exercises.md) has its own rules, which the checks count: at most a quarter of one type, never the same twice in a row, and five types with a word puzzle from eight exercises on. A lesson at the levels foundations and core needs an analogy.
 
 ### An analogy
 
@@ -239,6 +239,8 @@ visual:
 ```
 
 `highlight` names parts and `animation` a movement from the [description of the model](#3d-models). `uv run nemwer find 3D cat` searches the models that exist.
+
+Some learners never open the model and see only its still picture. When something moves, let the caption say what happens.
 
 ### Sources of a lesson
 
@@ -313,10 +315,13 @@ Draw your own in SVG. They are small, sharp on every screen, and their parts can
 | `wash` | `#E3EEFA` | `#14264A` | soft areas |
 | `blue` | `#2F7FD6` | `#4F9AE8` | the main thing |
 | `gold` | `#E0A02C` | `#E9B44C` | the second thing, light, energy |
-| `on-gold` | `#0B1730` | `#0B1730` | text and lines on gold |
+| `white` | `#FFFFFF` | `#F7F3EA` | only what is really white, such as snow, bone or a white mouse |
+| `on-gold` | `#0B1730` | `#0B1730` | text and lines on gold and on white |
 | `ember` | `#C2452D` | `#E0664C` | heat, danger, the thing to notice |
 | `leaf` | `#0F8A73` | `#2BA58C` | living things |
 | `violet` | `#7656C9` | `#9C80E6` | anything else |
+
+`white` stays light in both modes, and `on-gold` stays dark. So give a white thing an outline in `on-gold`. In light mode the line shows it, and in dark mode the filling does.
 
 Never let a colour carry the meaning alone. Add a label, a pattern or a shape.
 
@@ -354,7 +359,7 @@ Characters are friendly and drawn with care, never silly. They may be sleepy, cu
 
 ### The animal of a unit
 
-It starts as raw stone and ends alive, so it needs more than other models. All these animals are made with one recipe, so that they look like a family. Subject threads choose the animals and don't make them.
+It starts as raw stone and ends as a figurine of blue glass and gold. It stays a figurine: there is no version with fur, feathers or skin. All these animals are made with one recipe, so that they look like a family. Subject threads choose the animals and don't make them.
 
 ```yaml
 format: model/1
@@ -368,7 +373,6 @@ made_by: Nemwer
 made_with: Blender
 ```
 
-- `polish` names at least 9 parts of `model.glb`, in the order in which they are polished. The eyes come last. Each part has a name of its own, and none lies inside another. `model.glb` shows the polished animal, and the app itself makes a part look like raw stone.
-- `poster.webp` is upright here, 1000 × 1250, and shows the polished animal.
-- `alive.webp` shows the living animal, also 1000 × 1250 with a transparent background and at most 300 kB. Both pictures and the model share one camera and one place to stand, so that the living animal appears exactly where the stone was.
-- `alive-turn.webp` is optional and lets the living animal turn. It holds 24 views on one transparent sheet, six across and four down, at most 1 MB.
+- `polish` names at least 9 parts of `model.glb`, in the order in which they are polished. The eyes come last, because they light up when the unit is finished. Each part has a name of its own, and none lies inside another. `model.glb` shows the polished animal, and the app itself makes a part look like raw stone.
+- `poster.webp` is upright here, 1000 × 1250, and shows the polished animal. The model starts at the same camera, so that the 3D figurine can take the place of the picture without a jump.
+- `stages.webp` is optional and shows how far the stone is polished, so that a list or a map needs no 3D file. It holds small pictures of 400 × 500 on one transparent sheet, six in a row, at most 500 kB. The first is the raw stone, and each of the others has one part more polished, in the order of `polish`.

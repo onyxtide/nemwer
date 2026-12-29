@@ -1,0 +1,260 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: ask-the-neighbours
+answers:
+- seal: a0e1da355553
+  by: ai
+  'on': '2026-12-27'
+  step: no-tag-yet
+  answer: 0
+  right: true
+- seal: 7791ca096a9c
+  by: ai
+  'on': '2026-12-27'
+  step: ask-next-door
+  answer:
+  - 0
+  right: true
+- seal: 1c11caa57b68
+  by: ai
+  'on': '2026-12-27'
+  note: 'More than one setting works: 5, 7, 8 and 9 all give both birds the right name. The question does not say
+    which one to give, so I took the smallest.'
+  step: odd-neighbour
+  answer:
+    k: 5.0
+  right: true
+- seal: 92ee72308439
+  by: ai
+  'on': '2026-12-27'
+  step: horse-or-car
+  answer:
+  - 0
+  right: true
+- seal: 9a946ad48002
+  by: ai
+  'on': '2026-12-27'
+  step: how-far-apart
+  answer: 7.0
+  right: true
+- seal: c038075cc228
+  by: ai
+  'on': '2026-12-28'
+  note: Nothing unclear. For line 2, I read "how much say is left" as its share of the sum, because the difference
+    in bill height itself stays the same.
+  step: grams-take-over
+  answer:
+  - up
+  - down
+  - same
+  right: true
+- seal: 7b2506c6a9e4
+  by: ai
+  'on': '2026-12-27'
+  step: step-by-step
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  right: true
+- seal: cab87474062c
+  by: ai
+  'on': '2026-12-28'
+  step: quick-and-slow
+  answer:
+  - rule
+  - example
+  - quick
+  - slow
+  right: true
+- seal: e2eb40924e51
+  by: ai
+  'on': '2026-12-28'
+  step: what-counts-as-near
+  answer:
+  - - 'To find a ripe avocado: how soft it is'
+    - 'To find a book that you will like: what it is about'
+    - 'To find a horse in a photo: the outline of the animal'
+  - - 'To find a horse in a photo: the colour of the background'
+    - 'To find a book that you will like: how many letters its title has'
+    - 'To find a ripe avocado: the number on its sticker'
+  right: true
+- seal: 785d47cb4b68
+  by: ai
+  'on': '2026-12-27'
+  step: three-chinstraps
+  answer: 5.0
+  right: true
+sources:
+- seal: 80e0b0e732db
+  by: ai
+  'on': '2026-12-28'
+  note: Opened section 1.6, second paragraph. It names the principle as finding a "predefined number of training
+    samples closest in distance to the new point" and predicting the label from these. Both claims say the same
+    in simpler words.
+  evidence: closest
+  verdict: supported
+- seal: 66902e2d2166
+  by: ai
+  'on': '2026-12-28'
+  note: Opened neighbors.html. Section 1.6, second paragraph, says that these methods simply “remember” all of their
+    training data, and section 1.6.2, first paragraph, that they don't attempt to construct a general internal model
+    but simply store instances. The source adds that the data may be put into a fast index first, so “that is all”
+    holds for the simple machine of the lesson.
+  evidence: remember
+  verdict: supported
+- seal: be8e7b784a2e
+  by: ai
+  'on': '2026-12-28'
+  note: Opened section 1.6.2. The first paragraph has the simple majority vote, the second says that k is an integer
+    specified by the user. The claims follow. These two paragraphs don't give the reason for several voters. That
+    one odd example can't decide alone follows from the majority vote, and the third paragraph says that a larger
+    k suppresses noise.
+  evidence: vote
+  verdict: supported
+- seal: 93696b4337dc
+  by: ai
+  'on': '2026-12-28'
+  note: Opened section 1.6.2, third paragraph. The optimal k is "highly data-dependent", and a larger k suppresses
+    noise but makes the boundaries less distinct. The claim follows.
+  evidence: best-k
+  verdict: supported
+- seal: 72611aff7b5a
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the section "k - Nearest Neighbor Classifier". The caption says that outliers create "small islands
+    of likely incorrect predictions" with one neighbour, and that five neighbours smooth over these irregularities.
+    The text calls higher k more resistant to outliers.
+  evidence: odd-one
+  verdict: supported
+- seal: dd1382cce357
+  by: ai
+  'on': '2026-12-28'
+  note: 'Opened the section "Nearest Neighbor Classifier". All numbers match: 60,000 tiny images, 10 classes, 50,000
+    for training and 10,000 for testing, 38.6% right, and 10% for guessing at random.'
+  evidence: tiny-photos
+  verdict: supported
+- seal: 239c0ffb621c
+  by: ai
+  'on': '2026-12-28'
+  note: 'Opened the first link, section "Nearest Neighbor Classifier", with the figure, its caption and the two
+    paragraphs after it. They give 5,000 training images for every label, a red car as the nearest image to the
+    horse head, "presumably due to the strong black background", and neighbours found by "pixel-wise difference".
+    In the figure, row 8 shows both pictures on black. Remarks: the source says that the horse "would in this case
+    be mislabeled as a car", where the lesson says that the machine called it a car. The last sentence of `what-counts-as-near`
+    has no mark. It follows from the sentence before it, and the same page says so later, where it treats images
+    that lie near each other because of their background.'
+  evidence: horse
+  verdict: supported
+- seal: 592694a00660
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the last paragraph of "Pros and Cons of Nearest Neighbor classifier". Images near each other are
+    "much more a function of the general color distribution of the images, or the type of background rather than
+    their semantic identity". The paragraph doesn't mention the horse, but the general rule fits it. That the dark
+    dots outnumber the others can only be seen in the earlier figure, row 8.
+  evidence: background
+  verdict: supported
+- seal: e24d76f4b685
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the paragraph on comparing two images. "One of the simplest possibilities is to compare the images
+    pixel by pixel and add up all the differences." The source treats images as vectors, so the sentence on penguins
+    is a fair use of the same sum.
+  evidence: add-up
+  verdict: supported
+- seal: cb3ad2b44269
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the course page, paragraph “The choice of distance”. It calls the L2 or Euclidean distance “another
+    common choice” and describes it as squaring the differences, adding them up and taking the square root. For
+    differences of 5 and 2 that gives 5.385, and their sum is 7.
+  evidence: straight-line
+  verdict: supported
+- seal: cf5a3e3a175e
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the page “Normalization”. The first paragraph, the last benefit and the recommendation say what our
+    summary says. The page speaks about models in general, and in that point about the weights they learn. It never
+    mentions neighbours or distances, so the step to “near” is our own, but it follows from adding up the differences.
+  evidence: same-scale
+  verdict: supported
+- seal: 29d8d5811efd
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the course page. The first section gives the 50,000 training images, and the first paragraph of “Pros
+    and Cons” says that training takes no time, that each test example is compared with every single training example,
+    and that deep networks are the other extreme.
+  evidence: go-through-all
+  verdict: supported
+reading:
+- seal: 66842483193c
+  by: ai
+  'on': '2026-12-28'
+  part: no-tag-yet
+  verdict: ok
+- seal: 03a8aceeb5ee
+  by: ai
+  'on': '2026-12-28'
+  part: ask-next-door
+  verdict: ok
+- seal: ee24b3601bad
+  by: ai
+  'on': '2026-12-28'
+  note: Worked through for every k. 5, 7, 8 and 9 reach the goal, and each reply fits the numbers that it is shown
+    for.
+  part: odd-neighbour
+  verdict: ok
+- seal: c347bd62dc65
+  by: ai
+  'on': '2026-12-28'
+  note: The text already says that both pictures were dark all around, so the question is easy. The replies are
+    good.
+  part: horse-or-car
+  verdict: ok
+- seal: d629a487aec5
+  by: ai
+  'on': '2026-12-28'
+  part: how-far-apart
+  verdict: ok
+- seal: a76ffe95f87f
+  by: ai
+  'on': '2026-12-28'
+  note: The sum from the step before makes all three answers easy to work out, and the reply about the bird itself
+    clears up that only the numbers have changed.
+  part: grams-take-over
+  verdict: ok
+- seal: 4b78c3fb5f42
+  by: ai
+  'on': '2026-12-28'
+  part: step-by-step
+  verdict: ok
+- seal: b92a3813a5d0
+  by: ai
+  'on': '2026-12-28'
+  note: 'Only one set of tiles fits. Clever indexes can spare a machine a part of the comparisons, but "the whole
+    list" is a usual simplification here. Small thing: "a" in front of the first gap already rules out "example"
+    and "exact".'
+  part: quick-and-slow
+  verdict: ok
+- seal: b164fc0a2ab7
+  by: ai
+  'on': '2026-12-28'
+  note: The outline of a horse also changes with how it stands and from where it is seen. As a comparison with the
+    background, the reply holds.
+  part: what-counts-as-near
+  verdict: ok
+- seal: 1aa62154625a
+  by: ai
+  'on': '2026-12-28'
+  note: The reply to 4 comes very close to the answer with "Try one more neighbour", but the learner still has to
+    count.
+  part: three-chinstraps
+  verdict: ok
+- seal: 05979f90347b
+  by: ai
+  'on': '2026-12-28'
+  part: lesson
+  verdict: ok

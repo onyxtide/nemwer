@@ -1,6 +1,6 @@
 # Libraries, pictures, data and tools
 
-Where to look for more sources, and what each site allows. Everything here was read on the sites' own pages on 22 and 23 December 2026, unless it says otherwise. Books, picture collections and databases that already have a record are on the [subject pages](README.md#subjects).
+Where to look for more sources, and what each site allows. Everything here was read on the sites' own pages between 22 and 26 December 2026, unless it says otherwise. Books, picture collections and databases that already have a record are on the [subject pages](README.md#subjects).
 
 - [How to check a licence](#how-to-check-a-licence)
 - [Textbooks and courses](#textbooks-and-courses)
@@ -22,7 +22,7 @@ Read the licence on the exact page you want to adapt. When a label, a cover and 
 | LibreTexts | `https://commons.libretexts.org/api/v1/commons/book/<library>-<number of the cover page>/licensereport` lists the licence of every page. LibreTexts sets these labels itself, so compare them with the original book too |
 | TU Delft | The book's own page. Two editions of the same book can have different licences |
 | arXiv | The licence link on the paper's page, or `rightsList` at `https://api.datacite.org/dois/10.48550/arXiv.<number>`. arXiv's search API doesn't show it. Most papers have the default licence, which allows no reuse |
-| Journal articles | The article's own page, or `https://api.crossref.org/works/<doi>`. If Crossref shows only a "tdm" licence, the article is not open: that one covers text mining |
+| Journal articles | The article's own page or its full text. For an article in PubMed Central, `https://pmc-oa-opendata.s3.amazonaws.com/PMC<number>.1/PMC<number>.1.json` shows the licence as `license_code`. `https://api.crossref.org/works/<doi>` shows what the publisher registered, which is nearly always right but not always. If either shows only a "tdm" licence, that copy is not open: it covers text mining |
 | Wikimedia Commons | The page of each single file |
 | Pictures inside a book or paper | The caption and the credits page. Pictures often come from somewhere else and keep their own licence |
 
@@ -46,10 +46,14 @@ Two rules of Creative Commons are easy to miss:
 | [OpenLearn](https://www.open.edu/openlearn/about-openlearn/frequently-asked-questions-on-openlearn) | CC BY-NC-SA, with exceptions | Free courses of the Open University |
 | [TU Delft OPEN](https://books.open.tudelft.nl/) | Each edition has its own | Engineering, physics and mathematics, often CC BY 4.0 |
 | [SCOAP3 Books](https://scoap3.org/scoap3-books/) | Each book has its own | More than 90 books on particle physics |
+| [Open Book Publishers](https://www.openbookpublishers.com/) | Each book has its own, often CC BY 4.0 | Books by researchers. The licence stands on the first pages of the book, and Crossref doesn't show it for every book |
+| [The Carpentries](https://carpentries.org/) | CC BY 4.0, code MIT | Workshops on Python, R, the Unix shell and machine learning. Each lesson has its own licence page, such as [this one](https://swcarpentry.github.io/shell-novice/LICENSE.html) |
 | [Illustrative Mathematics](https://illustrativemathematics.org/licensing-information) | First edition CC BY 4.0, newest course (v.360) CC BY-NC 4.0 | All of school mathematics |
 | CK-12 | Its own | **Don't use it.** The [licence](https://www.ck12info.org/curriculum-materials-license) forbids AI use |
 
 ## Papers
+
+**Maps and lessons take papers only from [our own lists](papers/README.md).** The services below help you to read a listed paper, to check its licence and to look for corrections.
 
 | Service | What it gives | Good to know |
 | --- | --- | --- |
@@ -64,15 +68,15 @@ Two rules of Creative Commons are easy to miss:
 | [Semantic Scholar](https://www.semanticscholar.org/product/api/license) | Search, summaries and links between papers | Lessons have to credit it by name. Part of its data is NonCommercial |
 | [AGRIS](https://www.fao.org/agris/agris-ods) | The index of agriculture and food research of the United Nations | Its open data set is CC BY 4.0, but each article keeps its own licence |
 
-**Journals that explain well.** These are open and written for learners: *Frontiers for Young Minds* (for children and teenagers), the "Understanding Biochemistry" articles in [*Essays in Biochemistry*](https://portlandpress.com/essaysbiochem/pages/instructions_to_authors_of_understanding_biochemistry_articles) (for students starting university) and [*SciPost Physics Lecture Notes*](https://scipost.org/SciPostPhysLectNotes) (for graduate students).
+**Journals that explain well.** These are open and written for learners: *Frontiers for Young Minds* (for children and teenagers), the "Understanding Biochemistry" articles in [*Essays in Biochemistry*](https://portlandpress.com/essaysbiochem/pages/instructions_to_authors_of_understanding_biochemistry_articles) (for students starting university), [*Distill*](https://distill.pub/journal/) (machine learning, with drawings that move) and [*SciPost Physics Lecture Notes*](https://scipost.org/SciPostPhysLectNotes) (for graduate students).
 
 **Journals where all or nearly all articles are CC BY:** SciPost Physics, [*Quantum*](https://quantum-journal.org/instructions/authors/), [*PRX Quantum*](https://journals.aps.org/prxquantum/about), the Living Reviews journals, EMS Surveys, Acta Numerica, Probability Surveys, the PLOS journals, eLife, [PeerJ](https://peerj.com/about/policies-and-procedures), Bioinformatics, Open Biology, F1000Research, Wellcome Open Research.
 
 **Journals where every article is different:** Nature Communications, Science Advances, Nucleic Acids Research, Genome Biology, BMC Biology, BMC Medicine, Chemical Science, RSC Advances, npj Quantum Information, New Phytologist, The Plant Cell, Physics Reports. Half of their articles or more are NonCommercial, NoDerivatives or not open at all.
 
-These two lists rest on OpenAlex's labels for 2024 to 2026, so check the article itself.
+These two lists rest on OpenAlex's labels for 2024 to 2026, so check the article itself. Every article in [*Theory of Computing*](https://theoryofcomputing.org/copyright.html) has a Creative Commons licence too, and the article says which.
 
-**[Annual Reviews](https://www.annualreviews.org/page/authors/editorial-policies)** opened most of its volumes from 2023 to 2025 under CC BY 4.0. The 2026 volumes are CC BY-NC-ND 4.0, so they can only be cited.
+**[Annual Reviews](https://www.annualreviews.org/page/authors/editorial-policies)** opened most of its volumes from 2023 to 2025 under CC BY 4.0. For the 2026 volumes it announced CC BY-NC-ND 4.0, which allows citing only. Some articles of 2026 show CC BY 4.0 on their own page all the same, so read the line on the article.
 
 **[StatPearls](https://www.ncbi.nlm.nih.gov/sites/books/n/statpearls/contributors)** is CC BY-NC-ND 4.0, so it can only be cited too.
 
@@ -90,6 +94,7 @@ These two lists rest on OpenAlex's labels for 2024 to 2026, so check the article
 | [PhET](https://phet.colorado.edu/en/licensing/html) | CC BY 4.0 for versions published before 29 March 2026 | Newer versions are for non-commercial teaching only, and a site with adverts counts as commercial. The credit has to stand close to the simulation, and the PhET logo has to stay visible |
 | [astroEDU](https://astroedu.iau.org/en/about) | CC BY 4.0 | Classroom activities, each checked by a scientist and a teacher |
 | [PhyloPic](https://www.phylopic.org/) | Each picture has its own | 13,370 silhouettes of animals, plants and other living things |
+| [CDC Public Health Image Library](https://phil.cdc.gov/) | Each picture has its own, mostly public domain | Germs under the microscope and the history of public health. Show the pictures unchanged and name CDC |
 | [Biodiversity Heritage Library](https://about.biodiversitylibrary.org/help/copyright-and-reuse) | Old books in the public domain, newer ones nearly always CC BY-NC-SA 4.0 | Historic drawings of plants and animals. Look at the copyright note of the volume |
 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Licensing) | Each file has its own | Check who made the file and whether the source given for it is real |
 | [H5P](https://h5p.org/licensing) | Examples CC BY 4.0, most of the code MIT | Ready-made types of quiz and interactive video. One part of the PHP code is under the GPL |
@@ -104,6 +109,15 @@ These two lists rest on OpenAlex's labels for 2024 to 2026, so check the article
 | [ChEMBL](https://www.ebi.ac.uk/chembl/) | CC BY-SA 3.0 | How strongly molecules act on their targets |
 | [World Register of Marine Species](https://www.marinespecies.org/about.php) | Text CC BY, most pictures CC BY-NC-SA | Checked names of marine species |
 | [GBIF](https://www.gbif.org/terms) | CC0, CC BY or CC BY-NC, by data set | Where species have been seen. Filter out CC BY-NC for open lessons, and [cite the DOI](https://www.gbif.org/citation-guidelines) of the download |
+| [OBIS](https://manual.obis.org/) | CC0, CC BY or CC BY-NC, by data set | Where species of the sea have been seen. Filter it like GBIF |
+| [NEON](https://www.neonscience.org/data-samples/guidelines-policies/publishing-research-outputs) | CC0 | Long series of measurements from field sites in the United States. Its teaching pages have another licence, so leave those out |
+| [Our World in Data](https://ourworldindata.org/faqs) | CC BY 4.0 for its own work | Charts on climate, energy, land and living things. Data from others keep the terms of their source, which stands under each chart |
+| [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) | Public domain | Maps of the world, for drawing our own |
+| [GEBCO](https://www.gebco.net/data-products/gridded-bathymetry-data) | Public domain | Heights and depths of the whole planet, with a set credit line |
+| [Macrostrat](https://macrostrat.org/about) | CC BY 4.0 | Geological maps and columns of rock. Name the original source too |
+| [Global Volcanism Program](https://volcano.si.edu/gvp_termsofuse.cfm) | CC0, unless a page says otherwise | Volcanoes and their eruptions. Many photographs belong to others |
+| [ECMWF](https://apps.ecmwf.int/datasets/licences/general/) | CC BY 4.0, with terms of its own | Weather data. The credit has to be prominent |
+| [SILVA](https://www.arb-silva.de/silva-license-information/) and [BacDive](https://bacdive.dsmz.de/) | CC BY 4.0 | Ribosomal RNA from all of life, and facts about strains of bacteria |
 | [Gaia](https://www.cosmos.esa.int/web/gaia-users/license) | CC BY-NC 3.0 IGO | Positions and distances of stars. NonCommercial lessons only |
 | [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html) | None shown | Planets around other stars. It asks for a set acknowledgement |
 
@@ -111,10 +125,12 @@ These two lists rest on OpenAlex's labels for 2024 to 2026, so check the article
 
 | Organisation | What it allows |
 | --- | --- |
-| [CDC](https://www.cdc.gov/other/agencymaterials.html), [USDA](https://www.usda.gov/policies-and-links), [NOAA Ocean Service](https://oceanservice.noaa.gov/about/disclaimer.html), [National Human Genome Research Institute](https://www.genome.gov/about-nhgri/Policies-Guidance/Copyright) | Mostly public domain, because the United States government wrote it. Pictures can belong to someone else |
+| [CDC](https://www.cdc.gov/other/agencymaterials.html), [USDA](https://www.usda.gov/policies-and-links), [NOAA Ocean Service](https://oceanservice.noaa.gov/about/disclaimer.html), [National Weather Service](https://www.weather.gov/disclaimer), [US Geological Survey](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits), [National Human Genome Research Institute](https://www.genome.gov/about-nhgri/Policies-Guidance/Copyright) | Mostly public domain, because the United States government wrote it. Pictures can belong to someone else. CDC asks that a lesson names it, says that it doesn't endorse the lesson, keeps the meaning unchanged, and says that the original is free on its site. Nobody may change what the Weather Service wrote and then present it as official |
 | [MedlinePlus](https://medlineplus.gov/about/using/usingcontent/) | The government's own pages are public domain. The medical encyclopedia and the drug pages are not |
 | [FAO](https://www.fao.org/contact-us/terms/en/) | Publications since 1 July 2024 are CC BY 4.0. Earlier ones have CC IGO 3.0 licences, so check each one. Its web pages are for non-commercial use, and its photos must not be changed without permission |
 | [WHO](https://www.who.int/about/policies/publishing/copyright) | CC BY-NC-SA 3.0 IGO, so NonCommercial lessons only |
+| [European Commission](https://commission.europa.eu/legal-notice_en) | CC BY 4.0, unless a page says otherwise |
+| [IPCC](https://www.ipcc.ch/copyright/), [World Meteorological Organization](https://cloudatlas.wmo.int/en/copyright.html) | Not open. State the facts in our own words and cite them |
 
 ## Reading these sites from a script or an agent
 
@@ -128,6 +144,9 @@ These two lists rest on OpenAlex's labels for 2024 to 2026, so check the article
 | Source | Why |
 | --- | --- |
 | OpenStax *Pharmacology for Nurses*, *Nutrition for Nurses*, *Introduction to Behavioral Neuroscience* | LibreTexts labels them CC BY 4.0, but the Open Textbook Library lists them as CC BY-NC-SA, and OpenStax wants to be asked about AI |
+| OpenStax *Introduction to Computer Science*, *Principles of Data Science*, *Foundations of Information Systems* | LibreTexts labels them CC BY 4.0, but OpenStax publishes its books under CC BY-NC-SA, as the [preface of the last one](https://openstax.org/books/foundations-information-systems/pages/preface) says, and wants to be asked about AI |
+| CircuitVerse, *Interactive Book* | It treats a commercial textbook on digital design as public domain |
+| Met Office | Under the Open Government Licence, but its [terms](https://www.metoffice.gov.uk/policies/tandc) forbid robots, deep links and page scraping |
 | Wakim and Grewal, *Human Biology* | Contains CK-12 text |
 | Hammack, *Book of Proof*; Shoup, *A Computational Introduction to Number Theory and Algebra* | NoDerivatives licences |
 | Zakon, *Mathematical Analysis II*, except chapter 6 | The publisher opens only that chapter |
@@ -142,7 +161,7 @@ These two lists rest on OpenAlex's labels for 2024 to 2026, so check the article
 Good candidates whose licence nobody has confirmed. Read their own pages before you use them:
 
 - **Physics and computing:** Topology in Condensed Matter (topocondmat.org), *Mathematics for Quantum Physics* (TU Delft), QuTiP tutorials, PennyLane Codebook, SIMBAD, Stellarium, WorldWide Telescope, Learn Astropy, *Open Journal of Astrophysics*
-- **Chemistry and life sciences:** PubChem, UniProt, Proteopedia, IUPAC Gold Book, EMBL-EBI Training, Animal Diversity Web, OBIS, CGIAR
+- **Chemistry and life sciences:** PubChem, UniProt, Proteopedia, IUPAC Gold Book, EMBL-EBI Training, Animal Diversity Web, CGIAR
 - **Medicine:** the open part of the NCBI Bookshelf, SEER Training, Radiopaedia, LITFL
-- **Pictures:** NIH BioArt, Bioicons, SciDraw, Z-Anatomy, the European Space Agency's general picture archive
+- **Pictures:** NIH BioArt (its start page calls more than 2,000 drawings free, but the terms stand on the page of each drawing), Bioicons, SciDraw, Z-Anatomy, the European Space Agency's general picture archive
 - **Books and exercises:** the Directory of Open Access Books, OpenStax *Organic Chemistry*, the question bank of LibreTexts (ADAPT), the WeBWorK Open Problem Library, Numbas, STACK

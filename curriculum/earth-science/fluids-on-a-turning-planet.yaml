@@ -1,0 +1,121 @@
+format: unit/1
+id: fluids-on-a-turning-planet
+title: Fluids on a turning planet
+question: Why do air and sea move in great whirls and waves?
+summary: The rules that hold for the ocean and the air alike, from waves as large as a continent to whirls you can sail through.
+
+animal:
+  model: pacific-white-sided-dolphin
+  name: Pacific white-sided dolphin
+  story: >-
+    A research ship was looking for fronts off California, the borders between different waters. Pods of these
+    dolphins swam up to it, played in its bow wave and leapt from side to side.
+  source: nasa-earth-observatory
+  where: Finding Nature at Sea During NASA's S-MODE Field Campaign, on NASA's blog Earth Expeditions
+  link: https://science.nasa.gov/blogs/earth-expeditions/2022/11/03/finding-nature-at-sea-during-nasas-s-mode-field-campaign/
+
+concepts:
+  - id: planetary-vorticity
+    title: Spin that comes from the Earth
+    summary: "The turning Earth gives water spin: most at the poles, none at the equator. Water moved north or stretched usually changes its own spin."
+    level: advanced
+    needs: [geostrophic-wind]
+    related: [physics/vorticity]
+    sources: [omta-geophysical-flows]
+
+  - id: thermal-wind
+    title: Why the wind grows with height
+    summary: Between warm and cold air, the difference in pressure usually grows with height. So the wind gets stronger, up to the jet stream.
+    level: advanced
+    needs: [geostrophic-wind, jet-stream]
+    sources: [nugent-atmospheric-processes]
+
+  - id: baroclinic-instability
+    title: Where storms get their strength
+    summary: Warm air climbs over cold air, and stored energy turns into wind. So a small bend between them can grow into a storm within days.
+    level: advanced
+    needs: [thermal-wind, mid-latitude-cyclone]
+    aliases: [cyclogenesis]
+    sources: [nugent-atmospheric-processes]
+
+  - id: rossby-waves
+    title: Waves as large as continents
+    summary: The jet stream swings north and south in a few huge bends around the globe. They steer highs, lows and the weather for days.
+    level: advanced
+    needs: [jet-stream, planetary-vorticity]
+    aliases: [planetary-waves]
+    sources: [noaa-jetstream, nakamura-large-scale-eddy-mean]
+
+  - id: atmospheric-blocking
+    title: When the weather gets stuck
+    summary: Sometimes a bend in the jet stream grows very large and stops moving. Then the weather stays the same for days or weeks.
+    level: advanced
+    needs: [rossby-waves, mid-latitude-cyclone]
+    aliases: [eddy-mean-flow]
+    sources: [nakamura-large-scale-eddy-mean]
+
+  - id: internal-waves
+    title: Waves inside the sea
+    summary: Where light water lies on heavy water, waves travel inside the sea, hardly visible from above. When they break, they stir the deep.
+    level: advanced
+    needs: [pycnocline, wind-waves, tide-at-the-coast]
+    sources: [mathur-internal-waves-nonuniformly-stratified]
+
+  - id: ocean-eddies
+    title: Rings in the sea
+    summary: Bends in great currents can pinch off and become whirls a hundred kilometres wide or more. They carry warm water into cold and the reverse.
+    level: advanced
+    needs: [ocean-gyres, baroclinic-instability]
+    aliases: [mesoscale-eddy, warm-core-ring]
+    sources: [webb-introduction-oceanography]
+
+  - id: submesoscale-eddies
+    title: Small whirls that matter
+    summary: Whirls and sharp fronts between 200 metres and 20 kilometres wide link the great currents to the smallest turbulence.
+    level: advanced
+    needs: [ocean-eddies, pycnocline]
+    related: [physics/energy-cascade]
+    sources: [taylor-submesoscale-dynamics-upper-ocean]
+
+lessons:
+  - id: stretch-and-spin
+    title: Stretch and spin
+    short: Stretch and spin
+    goal: Stretch a column of water, move it north, and find out when it spins faster and when the two cancel out.
+    teaches: [planetary-vorticity]
+
+  - id: higher-and-faster
+    title: Higher and faster
+    short: Higher and faster
+    goal: Put warm air beside cold air, climb to where the wind is strongest, and follow its huge bends around the globe.
+    teaches: [thermal-wind, rossby-waves]
+
+  - id: a-storm-wakes-up
+    title: A storm wakes up
+    short: A storm wakes up
+    goal: Put a small bend on the border between warm and cold air, and find out what makes it grow.
+    teaches: [baroclinic-instability]
+
+  - id: stuck-weather
+    title: Stuck weather
+    short: Stuck weather
+    goal: Make a bend in the jet stream so large that it stops.
+    teaches: [atmospheric-blocking]
+
+  - id: under-a-calm-sea
+    title: Under a calm sea
+    short: Under a calm sea
+    goal: Look for waves that hardly show at the surface, and see what they do when they break.
+    teaches: [internal-waves]
+
+  - id: a-ring-breaks-away
+    title: A ring breaks away
+    short: A ring breaks away
+    goal: Let the Gulf Stream bend until a ring breaks away, then look for the small whirls at its edge.
+    teaches: [ocean-eddies, submesoscale-eddies]
+
+checkpoint:
+  id: fluids-on-a-turning-planet-checkpoint
+  title: One set of rules
+  short: Checkpoint
+  goal: Explain a map of wind and currents with a few rules.

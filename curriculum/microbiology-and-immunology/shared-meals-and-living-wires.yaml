@@ -1,0 +1,103 @@
+format: unit/1
+id: shared-meals-and-living-wires
+title: Shared meals and living wires
+question: Can a bacterium breathe with metal, or through a wire made of its sisters?
+summary: Microbes eat each other's leftovers, trade vitamins and send electricity through mud. Together they do what none can do alone.
+
+animal:
+  model: bristle-worm
+  name: Bristle worm
+  story: >-
+    Bristle worms dig through the seabed and pump water into it. That brings oxygen into places that usually
+    have none. But what do microbes breathe where no worm digs?
+  source: cardona-gutierrez-secrets-seafloor-tiny
+  where: The part called Masters of Bioturbation
+  link: https://doi.org/10.3389/frym.2026.1663746
+
+concepts:
+  - id: cross-feeding
+    title: Living on leftovers
+    summary: What one bacterium throws away or leaks feeds the next. Whole communities hang together through such meals.
+    level: advanced
+    needs: [metabolic-diversity, syntrophy]
+    related: [ecology/mutualism]
+    sources: [mckinlay-bacterial-cross-feeding]
+
+  - id: shared-vitamins
+    title: Trading vitamins
+    summary: Many microbes need vitamin B12, but only some make it. The others depend on what these give away.
+    level: advanced
+    needs: [cross-feeding]
+    related: [uncultured-majority]
+    sources: [alvarez-aponte-corrinoid-model-dissecting]
+
+  - id: sharing-the-tough-food
+    title: Cutting up tough sugars
+    summary: "Seaweed and plant fibres are long chains of sugar. Some bacteria have a full tool set for one kind: grab, cut and haul in."
+    level: advanced
+    needs: [metabolic-diversity]
+    related: [short-chain-fatty-acids]
+    sources: [mckee-polysaccharide-degradation-bacteroidetes-mechanisms]
+
+  - id: extracellular-electron-transfer
+    title: Breathing outside the cell
+    summary: Where there is no oxygen, some bacteria pass their spent electrons on to metals outside, such as the iron in rust. Proteins lead them out.
+    level: advanced
+    needs: [redox-ladder, outer-membrane]
+    related: [cell-biology/membrane-potential]
+    sources: [gralnick-electron-transfer-beyond-outer]
+
+  - id: cable-bacteria
+    title: Cable bacteria
+    summary: Thousands of cells form one long thread in the mud. One end takes electrons from sulphide, and the other end gives them to oxygen.
+    level: advanced
+    needs: [extracellular-electron-transfer]
+    sources: [geerlings-cable-bacteria, otte-sharing-electrons-extraordinary-friendship]
+
+  - id: nitrification
+    title: A meal of ammonia
+    summary: Some microbes live by turning ammonia into nitrite and nitrate. They need oxygen for it.
+    level: advanced
+    needs: [redox-ladder, ecology/nitrogen-cycle]
+    related: [soil-recyclers]
+    sources: [sun-interplay-carbon-nitrogen-cycling]
+
+  - id: denitrification
+    title: Breathing nitrate
+    summary: Where oxygen is missing, some microbes breathe nitrate instead. They turn it into gases and so send nitrogen back into the air.
+    level: advanced
+    needs: [nitrification]
+    sources: [zakem-where-do-ocean-microbes, sun-interplay-carbon-nitrogen-cycling]
+
+  - id: methane-eaters
+    title: Methane eaters
+    summary: Some bacteria and archaea live on methane. They catch much of this strong greenhouse gas before it reaches the air.
+    level: advanced
+    needs: [methane-cycle]
+    related: [ecology/carbon-cycle]
+    sources: [guerrero-cruz-methanotrophs-discoveries-environmental, chadwick-comparative-genomics-reveals-electron]
+
+lessons:
+  - id: nobody-eats-alone
+    title: Nobody eats alone
+    short: Nobody eats alone
+    goal: Follow the food from one microbe to the next and see what breaks if one is missing.
+    teaches: [cross-feeding, shared-vitamins, sharing-the-tough-food]
+
+  - id: electricity-in-the-mud
+    title: Electricity in the mud
+    short: Electricity in the mud
+    goal: Build a living wire from food to oxygen.
+    teaches: [extracellular-electron-transfer, cable-bacteria]
+
+  - id: gases-in-and-out
+    title: Gases in and out
+    short: Gases in and out
+    goal: Trace how microbes change the air by what they breathe and eat.
+    teaches: [nitrification, denitrification, methane-eaters]
+
+checkpoint:
+  id: shared-meals-and-living-wires-checkpoint
+  title: Keep the community fed
+  short: Checkpoint
+  goal: Find the missing partner in each community.

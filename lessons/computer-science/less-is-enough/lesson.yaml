@@ -1,0 +1,552 @@
+format: lesson/1
+id: less-is-enough
+title: Less is enough
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Explain how a file can get smaller although nothing is lost
+  - Tell which files shrink well and which hardly do
+  - Say what lossy compression throws away, and when that's a bad idea
+
+terms:
+  - id: lossless
+    term: lossless
+    means: Compression that gives back every single bit of the original.
+  - id: lossy
+    term: lossy
+    means: Compression that leaves out some of the details. They can't be brought back.
+
+steps:
+  - id: a-knitting-pattern
+    title: A knitting pattern
+    text: >-
+      A striped scarf has 60 stitches in each row. Nobody would write the word "white" 25 times. A pattern says
+      25 white, 10 blue, 25 white.
+
+      A file can shorten what repeats in the same way.[@shorthand] Take one byte for the number and one for the
+      colour. Then this row fits into 6 bytes instead of 60.
+    analogy:
+      picture: A knitting pattern
+      stands_for:
+        - here: one stitch
+          means: one dot of a picture, or one letter of a text
+        - here: "25 white"
+          means: a short way to write what repeats
+        - here: knitting the scarf from the pattern
+          means: unpacking the file
+      stops_working: >-
+        Two people may knit the same pattern a little differently. Unpacking a file has to give the same result every
+        time.
+    visual:
+      type: image
+      file: figures/scarf.svg
+      alt: >-
+        A knitted scarf with 25 white stitches, 10 blue ones and 25 white ones in each row. Below it stands the short
+        way to write a row, 25 white, 10 blue, 25 white.
+      caption: Sixty stitches, but only three things to write down.
+    exercise:
+      type: number
+      ask: Another row has 10 white, 5 blue, 30 white, 5 blue and 10 white stitches. How many bytes does it take in short form?
+      answer: 10
+      tolerance: 0
+      check: 5*2
+      right: >-
+        Five stripes, and 2 bytes for each. Whoever has the short form can knit the row again, stitch for stitch.
+      wrong:
+        - answer: 60
+          say: >-
+            That's one byte for each stitch, as in the long form. But the pattern doesn't list the stitches. What does
+            it list instead?
+        - answer: 5
+          say: >-
+            You counted the stripes, and there are five. But if you only wrote "5 stripes", could anybody knit them?
+            Each one needs a number and a colour.
+        - answer: 4
+          say: >-
+            There are only two colours, so you put the stripes of the same colour together. Then you'd know how much
+            wool you need, but not where the stripes go.
+        - answer: 6
+          say: >-
+            That was the first scarf, with three stripes. This row has more of them. Count the stripes from left to
+            right.
+      otherwise: Count the stripes in the row from left to right. Each of them takes one byte for the number and one for the colour.
+      hints:
+        - The short form lists stripes, not stitches. How many stripes are there?
+        - Each stripe takes 2 bytes.
+
+  - id: when-it-backfires
+    title: When it backfires
+    text: >-
+      Making a file smaller is called compression. This one is [lossless](#lossless), because you can knit the same
+      row from the short form.
+
+      But a wild scarf changes its colour more often. Each stripe takes 2 bytes, even if it's only one stitch wide.
+      The long form always takes 60. So how many stripes are too many?
+    uncited: The scarf is made up, and everything follows from counting its bytes.
+    exercise:
+      type: explore
+      ask: Find the largest number of stripes with which the short form still saves something.
+      controls:
+        - {id: stripes, label: Stripes in the row, from: 1, to: 60, step: 1, start: 3}
+      values:
+        short: 2*stripes
+        saved: 60 - short
+      graph:
+        alt: >-
+          One line shows the size of the short form. It climbs by 2 bytes with every stripe. The other line is flat at
+          60 bytes, the size of the long form. The two lines cross.
+        x: {label: Stripes, from: 0, to: 60}
+        y: {label: Bytes, from: 0, to: 120}
+        curves:
+          - {label: Short form, y: 2*x, colour: blue}
+          - {label: Long form, y: "60", colour: ember}
+        points:
+          - {x: stripes, y: short}
+      readouts:
+        - {label: Short form in bytes, value: short}
+        - {label: Bytes saved, value: saved}
+      goal: stripes == 29
+      solution: {stripes: 29}
+      right: >-
+        With 29 stripes you still save 2 bytes. If every stitch had another colour than the one before, the short form
+        would take 120 bytes. That's twice as much as without the trick.
+      wrong:
+        - when: stripes == 30
+          say: >-
+            So close. Here both forms take exactly 60 bytes. You don't lose anything, but you don't save anything
+            either.
+        - when: stripes > 30
+          say: >-
+            Look at the bytes you save. The number is below zero, so the short form is longer than the long one. Go
+            back to where it still pays off.
+        - when: stripes < 29
+          say: >-
+            The short form saves something here, that's right. But the row can take more stripes. Go on until you save
+            almost nothing.
+      hints:
+        - Look for the place where the two lines meet.
+        - At the meeting point you save nothing at all. You want to be just before it.
+
+  - id: what-shrinks
+    title: What shrinks, and what doesn't?
+    text: >-
+      A program such as zip looks for things that repeat, and writes them in a shorter way.[@shorthand] So it depends
+      on the file how much there is to gain.
+
+      Think of a file as a scarf. Is it knitted in wide stripes, or does it change with every stitch?
+    exercise:
+      type: sort
+      ask: Which of these files will shrink a lot with zip?
+      groups:
+        - name: Shrinks a lot
+          items:
+            - {text: "A drawing with large areas of one colour, stored dot by dot", say: "The same dot comes again and again, as in a scarf with wide stripes."}
+            - {text: A list with the same address 500 times, say: "Once the address is written down, the program only has to say \"that one again\"."}
+            - {text: A table that is mostly zeros, say: "Zeros look like nothing, but each one takes up space. In a long row of them, \"200 zeros\" is much shorter."}
+        - name: Hardly shrinks
+          items:
+            - {text: The recording of a storm, say: "It rushes and crackles, and no moment is quite like another. Sound is noisy, so zip hardly finds anything that repeats exactly."}
+            - {text: A file that is zipped already, say: "What repeated is in short form by now. So there is hardly anything left to shorten in a second round."}
+            - {text: A long row of random bits, say: "It's as if somebody tossed a coin for every bit. Nothing repeats on purpose, and nothing tells you what comes next."}
+      hints:
+        - Ask whether you could describe the file in fewer words to somebody on the phone.
+        - Is there anything in it that comes again in exactly the same way?
+
+  - id: short-codes-for-frequent-letters
+    title: Short codes for frequent letters
+    text: >-
+      There's a second trick, and it works even if nothing repeats in a row. Some letters are more frequent than
+      others. In ASCII, each takes a whole byte. But why not give the most frequent one a very short code?[@short-codes]
+
+      Here is a set of codes for the magic word abracadabra.
+    visual:
+      type: table
+      caption: Codes for the word abracadabra
+      columns: [Letter, How often, Code]
+      rows:
+        - [a, "5", "1"]
+        - [b, "2", "010"]
+        - [r, "2", "011"]
+        - [c, "1", "000"]
+        - [d, "1", "001"]
+    exercise:
+      type: number
+      ask: How many bits does the word abracadabra take with these codes?
+      answer: 23
+      tolerance: 0
+      check: 5*1 + 2*3 + 2*3 + 1*3 + 1*3
+      right: >-
+        With one byte for each letter, it would be 88 bits. So the word shrinks to about a quarter. A real file also
+        has to keep the table of codes, and that pays off in longer texts.
+      wrong:
+        - answer: 88
+          say: >-
+            That's 11 letters with 8 bits each, as in ASCII. It's the size before the trick. Now use the codes in the
+            table.
+        - answer: 33
+          say: >-
+            You gave every letter 3 bits. That's right for four of them. But one letter has a shorter code, and it
+            comes five times.
+        - answer: 13
+          say: >-
+            You added up the lengths of the five codes. But some of the letters come more than once, and each time
+            their code has to be written again.
+        - answer: 11
+          say: >-
+            One bit for every letter would be lovely. But one bit can only tell two letters apart, and here there are
+            five.
+      otherwise: >-
+        Go through the table row by row. Multiply how often the letter comes by the number of bits in its code. Then
+        add up.
+      hints:
+        - The letter a comes five times and takes 1 bit each time.
+        - All other letters take 3 bits each. How many of them are in the word?
+
+  - id: reading-without-gaps
+    title: Reading without gaps
+    text: >-
+      The codes have different lengths, and there are no gaps between them. Can you still tell where a letter ends?
+
+      Yes, because the codes were chosen with care. None of them is the beginning of another one.[@prefix-free] So as
+      soon as you recognise a code, the letter is finished, and the next one starts.
+    visual:
+      type: table
+      caption: The same codes again
+      columns: [Letter, Code]
+      rows:
+        - [a, "1"]
+        - [b, "010"]
+        - [r, "011"]
+        - [c, "000"]
+        - [d, "001"]
+    exercise:
+      type: choice
+      ask: Which word is 0000111010?
+      options:
+        - text: crab
+          correct: true
+          say: Yes. 000 is c, 011 is r, 1 is a, and 010 is b.
+        - text: drab
+          say: >-
+            The end is right, and only the first letter is off. Look at the first three bits once more. The d ends
+            with a 1.
+        - text: card
+          say: >-
+            You have the c, and that's a good start. But after 000 comes a 0. The letter a would have to be a 1
+            on its own.
+        - text: bard
+          say: >-
+            All these letters are in the table, but the row begins with 000. Which letter is that? Start there and go
+            on from left to right.
+      hints:
+        - Read from the left. Stop as soon as the bits are a code from the table.
+        - The first three bits are 000. Take them away, and go on with the rest.
+
+  - id: throw-something-away
+    title: Throw something away
+    text: >-
+      For photos, that's not enough. So a JPEG file goes further. Our eyes see fine differences in colour less well
+      than in brightness, so it keeps the colours more roughly.[@jpeg-eyes]
+
+      This is [lossy](#lossy) compression. The file gets much smaller, but what was dropped can't be brought
+      back.[@lossy-gone]
+    visual:
+      type: image
+      file: figures/there-and-back.svg
+      alt: >-
+        Two rows. Without loss, a picture of a lamb goes into a box, and exactly the same picture comes out. With
+        loss, the box is much smaller, and the lamb that comes out has lost its details.
+      caption: Without loss, you get everything back. With loss, the box is much smaller.
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: You save a photo of the lamb as a JPEG with very low quality.
+      items:
+        - text: The size of the new file, compared with the original
+          goes: down
+          say: >-
+            That's what it's for. Everything that is left out doesn't have to be stored. The lower the quality, the
+            smaller the file.
+        - text: The fine details you can see in it
+          goes: down
+          say: >-
+            With high quality you'd hardly notice anything. But at very low quality, so much is left out that small
+            curls of wool run together.
+        - text: The original photo that you keep in another folder
+          goes: same
+          say: >-
+            The program writes a new file and leaves the old one alone. That's lucky, because nobody can work out the
+            lost details from the small file.
+      hints:
+        - What did the program do with the fine details? Did it put them somewhere?
+        - Which of these belongs to the new file, and which to the old one?
+
+  - id: one-song-four-files
+    title: One song, four files
+    text: >-
+      Zip finds little to shorten in sound, but there are methods made for it.[@made-to-measure] Without loss, they
+      often shrink a song to 40 to 50 percent. With loss, it can be 5 to 20 percent, and most listeners hardly
+      notice.[@song-sizes]
+
+      Here is one song in four files. The two compressed ones come from the one with 48,000 samples per second.
+    exercise:
+      type: order
+      ask: Put the four files in order of size.
+      ends: {first: Smallest, last: Largest}
+      items:
+        - text: With loss
+          value: 34.56*0.2
+        - text: Without loss
+          value: 34.56*0.5
+          say: >-
+            Without loss, every bit has to come back, so the file stays larger. With loss, a program may drop what
+            you'd hardly hear.
+        - text: "Full size, 48,000 samples per second"
+          value: 34.56
+          say: >-
+            Lossless doesn't mean that the file stays large. It still gets smaller, to about half of the full size.
+        - text: "Full size, 96,000 samples per second"
+          value: 69.12
+          say: Both are stored as they are. But twice as many samples per second make a file twice as large.
+      right: For a song of three minutes, that's roughly 7, 17, 35 and 69 megabytes. The first one can be even smaller.
+      hints:
+        - Which file has to keep more, one that may lose something or one that may not?
+        - More samples per second mean more numbers to store.
+
+  - id: which-one-for-what
+    title: Which one for what?
+    text: >-
+      Both ways have their place. So ask yourself what would happen if a small part of the file were missing.
+
+      And if you want to work on a picture or a sound again later, keep an original without loss.[@dont-edit]
+    exercise:
+      type: fill
+      ask: Which kind fits? Complete the sentences.
+      text: >-
+        A contract has to come back letter for letter, so its compression must be [[lossless]]. For fifty holiday
+        photos to a friend, [[lossy]] compression is fine, and it usually saves more space. But the details it drops are
+        [[gone for good]].
+      extra: [still in the file]
+      right: So keep the originals of the photos you care about, and send the small ones.
+      wrong:
+        - {tile: lossy, gap: lossless, say: "It would make the file smaller, that's true. But what if a zero in the price is left out? In a text, there are no details that nobody notices."}
+        - {gap: lossless, say: "This gap asks for a kind of compression. Every letter of the contract counts, so which kind gives everything back?"}
+        - {tile: lossless, gap: lossy, say: "It would work, and nothing would be missing. But you'd save much less. Would your friend notice a tiny change in one of fifty photos?"}
+        - {gap: lossy, say: "This gap asks for a kind of compression. Which one makes photos much smaller, because it may leave something out?"}
+        - {tile: still in the file, gap: gone for good, say: "It would be nice if they were only hidden. But then the file couldn't be so small. What was left out was never written down."}
+        - {gap: gone for good, say: "This gap is about the details that were dropped. Think of the lamb that came out of the small box. Can anybody give it back its curls?"}
+      hints:
+        - What would happen to a contract if some of it were left out?
+        - Two of the gaps ask for a kind of compression. The third asks what happened to the details.
+
+  - id: zip-it-again
+    title: Zip it again?
+    text: >-
+      Somebody has an idea. If a zip program makes a file smaller, why not use it again and again, until almost
+      nothing is left?
+
+      Follow the thought from line to line.
+    exercise:
+      type: spot
+      ask: In which line does the thought go wrong?
+      lines:
+        - text: I zip a text of 100 kilobytes, and it shrinks to 40.
+          say: >-
+            This can really happen. Texts often repeat themselves a lot, and more than half of their size can be wasted
+            space.[@text-waste]
+        - text: When I unzip it, every letter is there again.
+          say: Zip compresses without loss, so this is right. You get back the same text, letter for letter.
+        - text: So if I zip the small file again, it shrinks to 16.
+          correct: true
+          say: >-
+            Yes, here. What repeats is in short form already.[@shorthand] So a second round usually brings nothing,
+            and the file may even grow a little.[@twice-zipped]
+        - text: Sending 40 kilobytes is faster than sending 100.
+          say: >-
+            That's right, and it's one of the main reasons for compression. The line has fewer bits to carry.
+      hints:
+        - Ask in each line what the zip program can still find to shorten.
+        - What does a file look like when everything that repeats has been taken out?
+
+  - id: the-impossible-program
+    title: The impossible program
+    challenge: true
+    text: >-
+      An advertisement says, "Our program makes every file smaller, without any loss!" Can that be true?
+
+      Test it with all the files of exactly three bits. Shorter files have one or two bits, because an empty file
+      doesn't count. Two files must never get the same short form, or you couldn't tell them apart when you unpack
+      them.
+    uncited: Everything here follows from counting the patterns.
+    exercise:
+      type: number
+      ask: At least how many of the three-bit files can't get a shorter form of their own?
+      answer: 2
+      tolerance: 0
+      check: 2^3 - (2^1 + 2^2)
+      right: >-
+        There are 8 files with three bits, but only 2 + 4 = 6 shorter ones. So at least 2 are left over. It's the same
+        for longer files, and no lossless program can shrink them all.
+      wrong:
+        - answer: 0
+          say: >-
+            So you'd trust the advertisement? Then all of them need a shorter form, and all of these must be
+            different. Count how many shorter files there are.
+        - answer: 4
+          say: >-
+            You gave the two-bit files away, and there are four of them. But the files with a single bit are shorter
+            as well. How many more places do they give you?
+        - answer: 6
+          say: >-
+            That's how many shorter files there are, and it's the key to the puzzle. Now, how many three-bit files
+            want one of these places?
+        - answer: 1
+          say: >-
+            Perhaps you gave one of them the empty file. That's clever, but here it doesn't count. How many places are
+            left without it?
+      otherwise: >-
+        Count two things. How many patterns do three bits have? And how many patterns with one or two bits are there
+        together?
+      hints:
+        - Three bits have 8 patterns. Those are the files that want a place.
+        - One bit has 2 patterns, and two bits have 4. Those are the places.
+
+recap:
+  - Lossless compression can write what repeats in a shorter way,[@shorthand] and it gives back every bit.[@lossless-back]
+  - Frequent letters can get short codes, and rare ones longer codes.[@short-codes]
+  - Lossy compression drops some of the details, and they are gone for good.[@lossy-gone]
+  - Photos, films and songs are often lossy,[@lossy-used] because that usually saves more space.[@lossy-better]
+  - A file that is compressed already hardly gets any smaller.[@twice-zipped]
+
+cards:
+  - id: lossless-or-lossy
+    concept: data-compression
+    ask: What is the difference between lossless and lossy compression?
+    answer: Lossless gives back every bit.[@lossless-back] Lossy drops details for good,[@lossy-gone] and usually makes smaller files.[@lossy-better]
+  - id: why-files-shrink
+    concept: data-compression
+    ask: How can a file shrink without any loss?
+    answer: What repeats is written in a shorter way,[@shorthand] and frequent letters get shorter codes.[@short-codes]
+  - id: codes-without-gaps
+    concept: data-compression
+    ask: Codes of different lengths stand next to each other without a gap. How can you still read them?
+    answer: No code is the beginning of another one. So you always know when a letter is complete.[@prefix-free]
+  - id: zip-a-zip
+    concept: data-compression
+    ask: What happens when you zip a zipped file?
+    answer: Usually you gain nothing, and the file may even grow a little.[@twice-zipped]
+  - id: keep-the-original
+    concept: data-compression
+    ask: Why keep an original without loss if you want to edit a photo?
+    answer: What lossy compression has dropped can't be brought back, and saving with loss again may drop even more.[@dont-edit]
+
+adapted_from:
+  - source: mozilla-mdn-web-docs
+    parts: the explanation of lossy and lossless compression in the glossary
+    changes: Retold for beginners with a scarf and a lamb, with new pictures, new numbers and new exercises.
+    credit_line: Mozilla Contributors, https://developer.mozilla.org/en-US/docs/Glossary/Lossy_compression
+  - source: prezza-algorithms-massive-data
+    parts: the codes for the word abracadabra in example 1.2.11
+    changes: The codes are unchanged. The explanation is new, and the building of the codes is left out.
+
+evidence:
+  - id: shorthand
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Audio compression basics, first paragraph
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      General tools such as zip usually work by replacing repeating sequences of data with a shorter form. Sound is
+      noisy and rarely has exactly repeated bytes, so such tools find it hard to compress.
+    quote: usually work by replacing repeating sequences of data with a shorthand representation
+  - id: short-codes
+    source: prezza-algorithms-massive-data
+    where: Section 1.2, first paragraph, page 7, and section 1.2.2, Prefix-free codes, example 1.2.11, pages 9 and 10
+    link: https://arxiv.org/abs/2301.00754
+    says: >-
+      A text in ASCII takes 1 byte per character. In abracadabra, a appears 5 times, b and r twice each, c and d once
+      each. A Huffman code for it is c = 000, d = 001, b = 010, r = 011, a = 1. The most frequent character gets the
+      shortest code, and the word takes 23 bits.
+    quote: Note that the most frequent character gets indeed the shortest code.
+  - id: prefix-free
+    source: prezza-algorithms-massive-data
+    where: Section 1.2.2, Prefix-free codes, definition 1.2.7 and remark 1.2.10, page 9
+    link: https://arxiv.org/abs/2301.00754
+    says: >-
+      In a prefix-free code, no character's code is the beginning of another one. So the codes can be put next to each
+      other, and the text can still be reconstructed.
+  - id: lossless-back
+    source: mozilla-mdn-web-docs
+    where: Glossary, Lossless compression, first paragraph
+    link: https://developer.mozilla.org/en-US/docs/Glossary/Lossless_compression
+    says: Lossless compression allows the original data to be perfectly reconstructed from the compressed data.
+    quote: allows the original data to be perfectly reconstructed from the compressed data
+  - id: lossy-gone
+    source: mozilla-mdn-web-docs
+    where: Glossary, Lossy compression, first paragraph and last paragraph
+    link: https://developer.mozilla.org/en-US/docs/Glossary/Lossy_compression
+    says: >-
+      Lossy compression drops part of the data, which may lower the quality. It can't be undone, and the content can't
+      be brought back to its original state. An example at the end shows how much smaller the file gets.
+    quote: once lossy compression of the content has been performed, the content cannot be restored to its original state
+  - id: dont-edit
+    source: mozilla-mdn-web-docs
+    where: Glossary, Lossy compression, last two sentences of the first paragraph, and Digital audio concepts, the use cases for lossless audio
+    link: https://developer.mozilla.org/en-US/docs/Glossary/Lossy_compression
+    says: >-
+      Content that has been compressed with loss should generally not be edited further. Lossless audio is used for
+      editing, because compressing again what was compressed already loses more quality.
+    quote: content that has undergone lossy compression should generally not be further edited
+  - id: lossy-used
+    source: mozilla-mdn-web-docs
+    where: Glossary, Lossy compression, second paragraph
+    link: https://developer.mozilla.org/en-US/docs/Glossary/Lossy_compression
+    says: >-
+      Lossy compression is widely used in image formats such as JPEG, and in audio and video formats such as MP3 and
+      MP4.
+  - id: lossy-better
+    source: mozilla-mdn-web-docs
+    where: Compression in HTTP, section File format compression, the sentence before the note
+    link: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression
+    says: Lossy methods are usually more efficient than lossless ones.
+    quote: Lossy compression algorithms are usually more efficient than loss-less ones.
+  - id: made-to-measure
+    source: mozilla-mdn-web-docs
+    where: Compression in HTTP, section File format compression, first paragraph, and Digital audio concepts, section Audio compression basics, first paragraph
+    link: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression
+    says: >-
+      Sound and video take a lot of space, so engineers designed compression methods for exactly this purpose. General
+      tools such as zip find it hard to compress sound, because it rarely has exactly repeated bytes.
+    quote: Engineers designed the optimized compression algorithm used by file formats designed for this specific purpose
+  - id: jpeg-eyes
+    source: mozilla-mdn-web-docs
+    where: Glossary, JPEG, second paragraph
+    link: https://developer.mozilla.org/en-US/docs/Glossary/JPEG
+    says: >-
+      JPEG stores the colour information with less resolution than the brightness, because human eyes see differences
+      in colour less sharply than differences in brightness.
+    quote: taking advantage of the human visual system's lower acuity for color differences than for luminance
+  - id: song-sizes
+    source: mozilla-mdn-web-docs
+    where: Digital audio concepts, section Audio compression basics, second and third paragraph
+    link: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts
+    says: >-
+      Lossless compression of audio usually gives a file of 40 to 50 percent of the original size, and modern lossy
+      compression can give 5 to 20 percent, depending on the sound. The loss is usually difficult to notice for the
+      average listener.
+    quote: lossless compression algorithms usually output a file 40-50% of the original uncompressed size
+  - id: text-waste
+    source: mozilla-mdn-web-docs
+    where: Compression in HTTP, section File format compression, first paragraph
+    link: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression
+    says: Every kind of data has some redundancy, which is wasted space. In a text it can typically be as much as 60 percent.
+    quote: text can typically have as much as 60% redundancy
+  - id: twice-zipped
+    source: mozilla-mdn-web-docs
+    where: Compression in HTTP, section File format compression, the note after the two categories
+    link: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression
+    says: >-
+      It usually brings nothing to compress files a second time. Often it does harm, because the extra parts that the
+      method adds can weigh more than the gain, and the file gets larger.
+    quote: it usually provides nothing to compress them a second time
