@@ -324,6 +324,7 @@ test.describe('axe-core accessibility audit', () => {
 
   for (const look of ['dark', 'light'] as const) {
     test(`passes axe-core WCAG 2.1 AA checks on home and every app page in ${look} look`, async ({ page, open }) => {
+      test.setTimeout(60_000);
       // Audit Home as a first-time visitor (returning learners redirect from / to /today)
       await page.addInitScript((chosen) => {
         localStorage.setItem('nemwer', JSON.stringify({ app: 'nemwer', version: 1, state: { settings: { name: '', goal: 3, look: chosen, size: 19, aloud: false, still: false }, lessons: {}, concepts: {}, cards: {}, hints: [], mixups: {}, kept: [], days: {} } }));

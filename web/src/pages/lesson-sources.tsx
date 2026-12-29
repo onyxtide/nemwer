@@ -7,7 +7,8 @@ import type { Lesson, Source } from '../lib/content';
 import { sayDate } from '../lib/day';
 import { to } from '../lib/routes';
 import { capital, small } from '../lib/text';
-import { byline, licence, published } from '../lib/works';
+import { byline, licence, pmcUrl, published } from '../lib/works';
+import { CopyCitation } from '../parts/copy-citation';
 import { Icon } from '../parts/icon';
 import { Inline } from '../parts/words';
 import { Licence } from '../player/cards';
@@ -47,6 +48,7 @@ function Entry({ lesson, source, open, fact, onTap }: { lesson: Lesson; source: 
   const places = [...new Set(shown.map((one) => one.where).filter(Boolean))];
   const quotes = shown.map((one) => one.quote).filter(Boolean);
   const link = shown.find((one) => one.link)?.link ?? source.link;
+  const pmc = pmcUrl(source.pmc);
   return (
     <li class="work" id={`source-${source.number}`} data-open={open}>
       <h2>
@@ -108,6 +110,13 @@ function Entry({ lesson, source, open, fact, onTap }: { lesson: Lesson; source: 
               <span class="hidden">, in a new tab</span>
             </a>
           )}
+          {pmc && (
+            <a class="link" href={pmc} target="_blank" rel="noopener">
+              Read on PubMed Central <Icon name="open-outside" size={22} />
+              <span class="hidden">, in a new tab</span>
+            </a>
+          )}
+          <CopyCitation work={source} />
           <Keep words item={{ kind: 'source', lesson: lesson.id, ref: source.id, words: source.title }} />
         </p>
       </div>

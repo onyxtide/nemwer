@@ -6,7 +6,7 @@ import { act, change, clock, ready, state } from '../app/store';
 import { subjectOf, sunsOf } from '../lib/content';
 import { cardFor } from '../lib/kept';
 import { clearMixUp, coming, review, undoReview, type Due } from '../lib/learn';
-import type { Grade } from '../lib/memory';
+import { GRADES, type Grade } from '../lib/memory';
 import { sayWhen } from '../lib/day';
 import { againWords, downWords, practice, progress, round, skyWords } from '../lib/round';
 import { to } from '../lib/routes';
@@ -138,6 +138,34 @@ export default function Review() {
     setGrade(null);
     setUndo(null);
   };
+
+  const keyRef = useRef({ open: false, lesson: null as unknown, question: null as unknown, shown: false, grade: null as Grade | null, onGrade, setShown });
+  useLayoutEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const current = keyRef.current;
+      if (!current.open || !current.lesson || !current.question) return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (document.querySelector('dialog[open]')) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (current.shown) {
+        if (current.grade) return;
+        const wanted = GRADES[Number(event.key) - 1];
+        if (!wanted) return;
+        event.preventDefault();
+        current.onGrade(wanted);
+        return;
+      }
+      if (event.key === ' ' || event.key === 'Enter') {
+        if (target instanceof HTMLElement && target.closest('button, a, summary, [role="button"]')) return;
+        event.preventDefault();
+        current.setShown(true);
+      }
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, []);
+  keyRef.current = { open, lesson, question, shown, grade, onGrade, setShown };
 
   // two ideas that somebody could tell apart each time are no longer mixed up
   const apart = over && sitting!.pair !== null && cards.length > 0 && !Object.values(grades).includes('forgot');
