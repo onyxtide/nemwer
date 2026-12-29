@@ -1,0 +1,93 @@
+format: unit/1
+id: plant-immunity
+title: Plant immunity
+question: How does a plant fight a disease without blood cells?
+summary: Every cell defends itself, with guards at the door, guards inside and a warning to the rest.
+
+animal:
+  model: alpaca
+  name: Alpaca
+  story: >-
+    Scientists built tiny antibody fragments from llamas and alpacas into a plant immune receptor. Tobacco plants carrying these hybrid 'pikobodies' could resist matching viral invaders.
+  source: yale-scientific-plant-animal-hybrids
+  where: Main article, paragraphs on pikobodies
+  link: https://www.yalescientific.org/2023/11/plant-animal-hybrids
+
+concepts:
+  - id: plant-pathogens
+    title: Who makes plants ill
+    summary: Fungi and water moulds cause most plant diseases, and bacteria, viruses and tiny worms many others. Some kill cells first, others feed on living ones.
+    level: advanced
+    needs: []
+    related: [ecology/parasitism]
+    aliases: [necrotroph, biotroph]
+    sources: [ngou-plant-immune-system, briggs-inanimate-life]
+
+  - id: pattern-triggered-immunity
+    title: Guards at the door
+    summary: Receptors on the cell surface notice molecules that many microbes share. The cell then strengthens its wall and makes defence substances.
+    level: advanced
+    needs: [plant-pathogens]
+    related: [microbiology-and-immunology/pattern-recognition]
+    sources: [ngou-plant-immune-system]
+
+  - id: effector-triggered-immunity
+    title: Guards inside
+    summary: Microbes slip proteins into the cell to disarm it. Receptors inside notice these or the harm they do, and raise a stronger alarm.
+    level: advanced
+    needs: [pattern-triggered-immunity]
+    aliases: [resistance-genes, nlr-receptors, botany/plant-immunity]
+    sources: [ngou-plant-immune-system]
+
+  - id: hypersensitive-response
+    title: Giving up a few cells
+    summary: Cells around an attacker often die quickly. This can stop microbes that need living cells, but may help those that feed on dead ones.
+    level: advanced
+    needs: [effector-triggered-immunity, useful-cell-death]
+    sources: [ngou-plant-immune-system]
+
+  - id: systemic-acquired-resistance
+    title: Warned in every leaf
+    summary: After a local infection the whole plant can stay on guard for weeks. Salicylic acid and signals that travel are needed for this.
+    level: advanced
+    needs: [effector-triggered-immunity, other-plant-hormones]
+    sources: [spoel-salicylic-acid]
+
+  - id: antiviral-silencing
+    title: Shredding viruses
+    summary: Plants cut up the RNA of viruses and use the pieces to find more of it. Many viruses carry a protein that blocks this.
+    level: advanced
+    needs: [plant-pathogens, genetics/rna-interference]
+    sources: [zhan-plant-small-rnas]
+
+  - id: durable-resistance
+    title: Resistance that lasts
+    summary: A single strong resistance gene is often overcome within a few years. Several together, or genes with small effects, usually hold longer.
+    level: advanced
+    needs: [effector-triggered-immunity]
+    sources: [singh-wheat-disease-resistance]
+
+lessons:
+  - id: who-makes-plants-ill
+    title: Who makes plants ill?
+    short: Who makes plants ill?
+    goal: Meet the attackers, and the guards that notice them at the door.
+    teaches: [plant-pathogens, pattern-triggered-immunity]
+
+  - id: spies-and-sacrifice
+    title: Spies and sacrifice
+    short: Spies and sacrifice
+    goal: See how microbes slip past the guards, and what a plant gives up to stop them.
+    teaches: [effector-triggered-immunity, hypersensitive-response]
+
+  - id: alarms-that-last
+    title: Alarms that last
+    short: Alarms that last
+    goal: Warn the whole plant, shred a virus, and find out why resistance in fields breaks down.
+    teaches: [systemic-acquired-resistance, antiviral-silencing, durable-resistance]
+
+checkpoint:
+  id: plant-immunity-checkpoint
+  title: Sick or safe?
+  short: Checkpoint
+  goal: Follow an infection step by step, and say where this plant can stop it.
