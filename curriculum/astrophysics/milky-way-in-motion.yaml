@@ -1,0 +1,101 @@
+format: unit/1
+id: milky-way-in-motion
+title: The Milky Way in motion
+question: How do you read the past of a galaxy from the paths of its stars?
+summary: Gaia has measured where more than a billion stars are and how many of them move. Their paths show a black hole, old collisions and a disc that still trembles.
+
+animal:
+  model: roman-snail
+  name: Snail
+  story: >-
+    Plotting Milky Way stars' height above the galactic plane against their vertical speed
+    revealed a snail shell-like pattern in Gaia data—evidence of a close encounter roughly 300 to
+    900 million years ago.
+  source: esa-gaia-turbulent-life
+  where: Opening paragraphs describing the snail shell-like pattern and the 300-900 million year encounter.
+  link: https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-hints-at-our-galaxy-s-turbulent-life
+
+concepts:
+  - id: galactic-structure
+    title: Thin disc, thick disc, halo
+    summary: The Milky Way has a thin disc, a thicker one of older stars, a bar in the middle, and a wide halo around it all.
+    level: core
+    needs: [sun-in-the-galaxy, stellar-populations]
+    aliases: [thick-disc, galactic-bulge]
+    sources: [quarles-cosmology]
+  - id: differential-rotation
+    title: A wheel that shears
+    summary: The inner parts of the galaxy take less time for a turn than the outer ones. Stars near the Sun give this away.
+    level: advanced
+    needs: [galactic-structure, rotation-curves]
+    aliases: [oort-constants]
+    sources: [quarles-cosmology, bovy-dynamics-astrophysics-galaxies]
+  - id: disc-stability
+    title: When a disc breaks into clumps
+    summary: Spin and random motion keep a disc of gas or stars smooth. If it is too heavy and too calm, it breaks into clumps.
+    level: advanced
+    needs: [differential-rotation, jeans-mass]
+    aliases: [toomre-criterion]
+    sources: [bovy-dynamics-astrophysics-galaxies, krumholz-notes-star-formation]
+  - id: stellar-epicycles
+    title: Small loops on a big circle
+    summary: Stars don't move on perfect circles. On their way around the galaxy they swing in and out, and up and down through the disc.
+    level: advanced
+    needs: [differential-rotation, physics/harmonic-oscillator]
+    aliases: [epicyclic-frequency]
+    sources: [bovy-dynamics-astrophysics-galaxies]
+  - id: phase-spiral
+    title: Gaia's snail
+    summary: Near the Sun, the heights and speeds of stars form a spiral. Something disturbed the disc some hundred million years ago.
+    level: expert
+    needs: [stellar-epicycles, physics/phase-space]
+    sources: [esa-gaia-turbulent-life]
+  - id: galactic-centre-black-hole
+    title: Four million suns
+    summary: Stars race around an invisible point in the centre of our galaxy, one of them in 16 years. It has about four million solar masses.
+    level: advanced
+    needs: [masses-from-orbits, black-hole-sizes]
+    aliases: [sagittarius-a-star]
+    sources: [quarles-cosmology]
+  - id: stellar-streams
+    title: Rivers of stars
+    summary: Tides pull star clusters and small galaxies apart, and their stars spread out along the orbit. These thin rivers trace the pull of dark matter.
+    level: advanced
+    needs: [dynamical-friction]
+    related: [space-science/tidal-forces]
+    sources: [bonaca-stellar-streams-gaia-era]
+  - id: galactic-archaeology
+    title: Swallowed galaxies
+    summary: Stars keep the ingredients of their birth. Many halo stars came from a galaxy that ours swallowed some ten billion years ago.
+    level: advanced
+    needs: [stellar-populations, stellar-epicycles]
+    aliases: [gaia-enceladus]
+    sources: [matteucci-chemical-evolution-milky-way]
+
+lessons:
+  - id: a-wheel-that-shears
+    title: A wheel that shears
+    short: A wheel that shears
+    goal: Find out how our galaxy is built, how it turns, and what keeps it from falling into clumps.
+    teaches: [galactic-structure, differential-rotation, disc-stability]
+  - id: stars-that-bob
+    title: Stars that bob up and down
+    short: Stars that bob
+    goal: Follow the Sun on its wavy path, and find the trace of an old collision.
+    teaches: [stellar-epicycles, phase-spiral]
+  - id: four-million-suns
+    title: Four million suns
+    short: Four million suns
+    goal: Weigh the black hole in the centre of our galaxy with the orbit of one star.
+    teaches: [galactic-centre-black-hole]
+  - id: swallowed-galaxies
+    title: Swallowed galaxies
+    short: Swallowed galaxies
+    goal: Pick out the stars that were born in another galaxy.
+    teaches: [stellar-streams, galactic-archaeology]
+
+checkpoint:
+  id: milky-way-in-motion-checkpoint
+  title: The galaxy's family album
+  short: Checkpoint
+  goal: Work out from the motions of stars what the Milky Way has swallowed, and what sits in its middle.

@@ -1,0 +1,103 @@
+format: unit/1
+id: galaxies-up-close
+title: Galaxies up close
+question: Why do some galaxies have arms?
+summary: Galaxies differ in shape, colour and motion. What these three say about how galaxies live, and about the matter that we don't see.
+
+animal:
+  model: tadpole
+  name: Tadpole
+  story: >-
+    The Tadpole Galaxy trails a tail of stars and gas over 280,000 light years long. Strong
+    gravity from a small, blue hit-and-run galaxy pulled it out; that intruder still shines
+    through the Tadpole's disc.
+  source: nasa-science-website
+  where: "Page \"The Tadpole Galaxy: Distorted Victim of Cosmic Collision\", opening paragraphs."
+  link: https://science.nasa.gov/asset/hubble/the-tadpole-galaxy-distorted-victim-of-cosmic-collision/
+
+concepts:
+  - id: hubble-sequence
+    title: Hubble's tuning fork
+    summary: Edwin Hubble sorted galaxies into ellipticals, spirals and barred spirals, on a diagram like a tuning fork. It sorts by looks, not by age.
+    level: core
+    needs: [galaxy-types]
+    aliases: [galaxy-classification]
+    sources: [quarles-cosmology, openstax-astronomy-older]
+  - id: galaxy-colours
+    title: Blue discs, red balls
+    summary: Galaxies that still make stars look blue, because young hot stars outshine the rest. Galaxies that have stopped look red.
+    level: core
+    needs: [stellar-populations, hubble-sequence]
+    aliases: [red-sequence, blue-cloud]
+    sources: [quarles-cosmology, vogelsberger-astrophysics-2]
+  - id: galaxy-luminosity-function
+    title: Few giants, many dwarfs
+    summary: Faint galaxies are far more common than bright ones. Yet much of all starlight comes from galaxies about as bright as the Milky Way.
+    level: core
+    needs: [hubble-sequence, flux-and-luminosity]
+    aliases: [schechter-function]
+    sources: [quarles-cosmology, vogelsberger-astrophysics-2]
+  - id: rotation-curves
+    title: Too fast to hold
+    summary: Far outside the visible disc, gas circles as fast as further in. So the mass keeps growing with distance, although the light has ended.
+    level: core
+    needs: [missing-mass, hydrogen-21-cm-line, masses-from-orbits]
+    aliases: [flat-rotation-curves]
+    sources: [quarles-cosmology, bovy-dynamics-astrophysics-galaxies, green-dark-matter-astrophysics-cosmology]
+  - id: tully-fisher-relation
+    title: Fast galaxies are bright
+    summary: The faster a spiral galaxy turns, the more light it sends out. Its turning speed therefore gives away its distance.
+    level: core
+    needs: [rotation-curves, distance-modulus]
+    sources: [quarles-cosmology]
+  - id: spiral-arms
+    title: Traffic jams of stars
+    summary: In many spirals the arms are like traffic jams. Stars and gas move through them, and the crowded gas forms new stars there.
+    level: core
+    needs: [hubble-sequence]
+    related: [physics/wave]
+    aliases: [density-waves]
+    sources: [quarles-cosmology, bovy-dynamics-astrophysics-galaxies]
+  - id: elliptical-galaxies
+    title: Galaxies that swarm
+    summary: In elliptical galaxies, stars fly in all directions like bees in a swarm. How fast they fly tells how much mass holds them.
+    level: core
+    needs: [hubble-sequence, virial-theorem]
+    aliases: [velocity-dispersion, fundamental-plane]
+    sources: [quarles-cosmology, bovy-dynamics-astrophysics-galaxies]
+  - id: galaxy-mergers
+    title: When two become one
+    summary: When two large spirals merge, tides pull out long tails and stir up the orbits. The result is often an elliptical galaxy.
+    level: core
+    needs: [galaxy-collisions, elliptical-galaxies]
+    related: [space-science/tidal-forces]
+    aliases: [starbursts]
+    sources: [quarles-cosmology, openstax-astronomy-older]
+
+lessons:
+  - id: sorting-galaxies
+    title: Sorting galaxies
+    short: Sorting galaxies
+    goal: Sort galaxies by shape, colour and brightness, and see which of these says something about their lives.
+    teaches: [hubble-sequence, galaxy-colours, galaxy-luminosity-function]
+  - id: too-fast-to-hold
+    title: Too fast to hold
+    short: Too fast to hold
+    goal: Weigh a galaxy by its spin, and find that most of it is missing.
+    teaches: [rotation-curves, tully-fisher-relation]
+  - id: traffic-jams-of-stars
+    title: Traffic jams of stars
+    short: Traffic jams of stars
+    goal: Find out why spiral arms don't wind up, and what holds a galaxy that hardly turns.
+    teaches: [spiral-arms, elliptical-galaxies]
+  - id: when-two-become-one
+    title: When two become one
+    short: When two become one
+    goal: Follow a collision that takes a billion years, from the first tail to the last.
+    teaches: [galaxy-mergers]
+
+checkpoint:
+  id: galaxies-up-close-checkpoint
+  title: A galaxy's life story
+  short: Checkpoint
+  goal: Read from pictures and speeds what has happened to four galaxies.

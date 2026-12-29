@@ -1,0 +1,96 @@
+format: unit/1
+id: stars-that-breathe
+title: Stars that breathe
+question: What can a trembling star tell us?
+summary: Many stars swell and shrink like a chest that breathes. Their rhythm tells us how far away they are, how dense, how old, and what goes on in their cores.
+
+animal:
+  model: golden-mole
+  name: Desert golden mole
+  story: >-
+    Grant's desert golden mole lives among loose Namib dunes dotted with clumps of dune grass. At
+    night it runs across the surface and dips beneath the sand, using its seismic sensitivity to
+    detect vibrations and locate prey.
+  source: adw-eremitalpa-granti
+  where: Sections "Habitat" and "Behavior", on dune grass and seismic sensitivity.
+  link: https://animaldiversity.org/accounts/Eremitalpa_granti/
+
+concepts:
+  - id: variable-stars
+    title: Stars that change
+    summary: Some stars change their brightness because a partner hides them, others because they swell and shrink. The shape of the light curve tells which.
+    level: core
+    needs: [magnitudes, eclipsing-binaries]
+    aliases: [light-curves]
+    sources: [kafka-what-are-variable-stars, quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: period-luminosity-relation
+    title: Slow stars are bright stars
+    summary: Cepheids are giant stars that pulse. The slower the pulse, the brighter the star, so its rhythm gives away its power and its distance.
+    level: core
+    needs: [variable-stars, distance-modulus]
+    aliases: [cepheids, leavitt-law]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: period-density-relation
+    title: Dense stars tremble faster
+    summary: A pulsing star rings like a bell. The denser it is on average, the shorter its period.
+    level: core
+    needs: [variable-stars, stellar-timescales]
+    related: [physics/speed-of-light, physics/sound]
+    sources: [quarles-modern-astrophysics]
+  - id: kappa-mechanism
+    title: The engine of a pulsation
+    summary: In some layers, squeezed gas becomes harder for light to pass. The trapped heat pushes the layer out again, and keeps the star pulsing.
+    level: core
+    needs: [variable-stars, radiative-transport]
+    aliases: [instability-strip]
+    sources: [quarles-modern-astrophysics]
+  - id: stellar-spin-down
+    title: Spots, spin and age
+    summary: Dark spots on its surface show how fast a star turns. Stars like the Sun slow down with age, so their spin is a clock.
+    level: core
+    needs: [variable-stars]
+    related: [space-science/solar-cycle, physics/angular-momentum]
+    aliases: [gyrochronology]
+    sources: [garcia-asteroseismology-solar-type-stars]
+  - id: asteroseismology
+    title: The music of stars
+    summary: Sound waves make stars like the Sun tremble in thousands of notes. Their pitch and spacing give the star's mass, size and age.
+    level: advanced
+    needs: [period-density-relation, physics/standing-wave]
+    related: [space-science/helioseismology]
+    sources: [garcia-asteroseismology-solar-type-stars, quarles-modern-astrophysics]
+  - id: mixed-modes
+    title: Listening to a giant's core
+    summary: In red giants, some notes reach down into the core. They show whether it burns helium yet, and how fast it spins.
+    level: advanced
+    needs: [asteroseismology, red-giant-branch]
+    aliases: [gravity-modes]
+    sources: [garcia-asteroseismology-solar-type-stars]
+
+lessons:
+  - id: a-star-with-a-heartbeat
+    title: A star with a heartbeat
+    short: A star with a heartbeat
+    goal: Take the pulse of a star, and find out how far away it is.
+    teaches: [variable-stars, period-luminosity-relation]
+  - id: what-keeps-the-beat
+    title: What keeps the beat
+    short: What keeps the beat
+    goal: Find the valve that keeps a star swelling and shrinking.
+    teaches: [period-density-relation, kappa-mechanism]
+  - id: how-a-star-shows-its-age
+    title: How a star shows its age
+    short: How a star shows its age
+    goal: Tell the age of a star from its spots and its spin.
+    teaches: [stellar-spin-down]
+  - id: the-music-of-stars
+    title: The music of stars
+    short: The music of stars
+    goal: Hear what the notes of a star say about its heart.
+    teaches: [asteroseismology, mixed-modes]
+
+checkpoint:
+  id: stars-that-breathe-checkpoint
+  title: Diagnose a star
+  short: Checkpoint
+  goal: Read the pulse of three stars, and say what is going on inside.
