@@ -1,0 +1,91 @@
+format: unit/1
+id: fats-and-membranes
+title: Fats and membranes
+question: Why is butter solid and olive oil liquid?
+summary: How the shape of small oily molecules decides how a membrane behaves, and what gets through it.
+
+animal:
+  model: cold-water-fish
+  name: "Cold-water fish"
+  story: "Fish living under Arctic ice keep their cell membranes fluid with high levels of unsaturated fatty acids. Fish moving between warm and cold waters adjust those fats to match the temperature."
+  source: bergtrom-cell-molecular-biology
+  where: "Section 16.2, Functional Factors Affecting Membrane Fluidity"
+  link: https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Basic_Cell_and_Molecular_Biology_(Bergtrom)/16%3A_Membrane_Structure/16.02%3A_Plasma_Membrane_Structure
+
+concepts:
+  - id: fatty-acids
+    title: Straight and kinked tails
+    summary: Saturated fatty acids are straight and pack closely, as in butter. A double bond usually makes a kink, and fats rich in kinks stay liquid.
+    level: core
+    needs: [lipids]
+    aliases: [saturated-fat, unsaturated-fat]
+    sources: [cockcroft-mammalian-lipids, watson-biological-membranes]
+  - id: phospholipids
+    title: Phospholipids
+    summary: Often built on glycerol, a phospholipid has a polar phosphate head and usually two oily tails. In water they form bilayers.
+    level: core
+    needs: [fatty-acids, water-loving-and-water-fearing]
+    related: [cell-biology/lipid-bilayer, biophysics/lipid-self-assembly]
+    sources: [watson-biological-membranes, cockcroft-mammalian-lipids]
+  - id: cholesterol-in-membranes
+    title: Cholesterol in the membrane
+    summary: Cholesterol slips its stiff rings between the tails of animal membranes. It makes a fluid membrane tighter and keeps it from setting solid.
+    level: core
+    needs: [phospholipids]
+    related: [biophysics/membrane-fluidity]
+    sources: [watson-biological-membranes, cockcroft-mammalian-lipids]
+  - id: sphingolipids
+    title: Sphingolipids
+    summary: Sphingolipids are built on the molecule sphingosine in place of glycerol. The insulation around nerve fibres is rich in them.
+    level: core
+    needs: [phospholipids]
+    related: [neuroscience/myelin]
+    aliases: [ceramide, sphingomyelin, glycolipid]
+    sources: [cockcroft-mammalian-lipids]
+  - id: membrane-adaptation
+    title: Membranes for warm and cold
+    summary: Many fish, bacteria and plants change the fatty acids in their membranes when it gets colder, so that the membranes stay fluid.
+    level: core
+    needs: [fatty-acids, phospholipids]
+    related: [biophysics/membrane-fluidity]
+    aliases: [homeoviscous-adaptation]
+    sources: [ahern-biochemistry]
+  - id: glucose-transporters
+    title: Doors for glucose
+    summary: GLUT carriers move glucose downhill without ATP. Sodium-coupled SGLT transporters in gut and kidney pull it uphill with sodium ions.
+    level: core
+    needs: [phospholipids, sugars, shape-and-function]
+    related: [cell-biology/passive-transport, biophysics/alternating-access]
+    aliases: [glut, facilitated-diffusion]
+    sources: [watson-biological-membranes, ahern-biochemistry]
+  - id: abc-transporters
+    title: Pumps that run on ATP
+    summary: ABC transporters split ATP to move molecules across a membrane. Some of them throw foreign substances out of the cell.
+    level: core
+    needs: [glucose-transporters, paying-with-atp]
+    related: [cell-biology/sodium-potassium-pump]
+    aliases: [abc-transporter, active-transport]
+    sources: [alam-human-abc-transporters]
+
+lessons:
+  - id: butter-and-oil
+    title: Butter and oil
+    short: Butter and oil
+    goal: How one bend in a molecule decides what lies solid on your plate, and how membranes form.
+    teaches: [fatty-acids, phospholipids]
+  - id: membranes-for-every-weather
+    title: Membranes for every weather
+    short: For every weather
+    goal: How cells keep their membranes neither too stiff nor too loose.
+    teaches: [cholesterol-in-membranes, sphingolipids, membrane-adaptation]
+  - id: doors-and-pumps
+    title: Doors and pumps
+    short: Doors and pumps
+    goal: How sugar gets into a cell, and how unwanted guests are thrown out.
+    teaches: [glucose-transporters, abc-transporters]
+
+checkpoint:
+  id: fats-and-membranes-checkpoint
+  title: Build a membrane
+  short: Checkpoint
+  goal: Choose the right lipids and doors for cells in cold, heat and trouble.
