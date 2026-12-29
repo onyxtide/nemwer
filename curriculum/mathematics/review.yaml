@@ -388,36 +388,30 @@ units:
     7, and printed page 8 is PDF page 8.'
   part: laws-of-change
   verdict: ok
-- seal: 3035d34055b1
+- seal: 4ea7b5a45ee8
   by: ai
   'on': '2026-12-29'
-  note: 'One mathematical error in laplace-transform: piecewise continuity plus exponential order guarantees that
-    the Laplace transform exists, not that derivatives turn into multiplication minus initial values. Counterexample:
-    the unit step f(t) = u(t - 1) is piecewise continuous and of exponential order with F(s) = e^(-s)/s, so sF(s)
-    - f(0) = e^(-s), whereas its classical derivative f''(t) = 0 for t != 1 gives L{f''} = 0 != e^(-s) (a jump discontinuity
-    adds a jump term, or a Dirac delta distributionally). For L{f''} = sF(s) - f(0), f must be continuous on [0,
-    infinity) and of exponential order with f'' piecewise continuous on every bounded interval [0, A] (and for the
-    n-th derivative rule L{f^(n)} = s^n F(s) - s^(n-1)f(0) - ... - f^(n-1)(0), f through f^(n-1) must be continuous
-    of exponential order with f^(n) piecewise continuous on every [0, A]; see L. Green, Ordinary Differential Equations,
-    s. 6.7, Mathematics LibreTexts, and Wikipedia "Laplace transform", Properties and theorems). Other checks: second-order-linear-equations
-    is true (minor: add "second-order" in the prose, note positive leading coefficient/inertia is implicit, and
-    note that the underdamped case both swings and settles); systems-of-differential-equations is true for explicit
-    first-order systems x'' = Ax (minor: say "first-order" to exclude singular DAEs, say "non-diagonalisable over
-    C (defective)" since real matrices with complex eigenvalues are diagonalisable over C and do not need generalised
-    eigenvectors; keeping diagonalisation as the core need is fine while jordan-normal-form exists in directions-that-stay
-    as advanced); forced-oscillations is reasonable as an analogy (minor: large buildup needs light damping with
-    peak at w_0*sqrt(1 - 2*zeta^2), and for slow sinusoidal forcing w << w_0 the response tracks static deflection
-    F_0/w_0^2 rather than cancelling, unlike w >> w_0); phase-plane is true (minor: specify autonomous systems and
-    closed loops containing no equilibria); stability is true ("usually" covers non-hyperbolic equilibria; minor:
-    Lyapunov stability vs asymptotic stability). All 6 prerequisite IDs exist in earlier units (imaginary-numbers,
-    adding-up-change, directions-that-stay, hills-and-valleys, laws-of-change). Shark source link opens cleanly
-    (HTTP 200, application/pdf, 48469 bytes, Spring 2003); page 1 verifies the WWI drop in Adriatic fishing, "percentage
-    of sharks changing from 12% to 36% in some instances", D''Ancona (spelled "Humberto" in the handout; the map
-    rightly uses "Umberto") asking Volterra, and the two Lotka-Volterra equations giving closed curves in the FS-plane
-    (minor: the handout uses "sharks" as shorthand for "non-edible fish-eating fish"; it also writes "appropriately
-    chosen" constants on p. 1 even though any positive k1..k4 give closed curves in the first quadrant, and claims
-    sharks were thrown back on p. 1 while modelling -lambda*S on p. 2, which the map wisely omits). No advice or
-    experimental instructions.'
+  note: 'In `laplace-transform`, the stated hypothesis ("continuous functions of exponential order with piecewise-continuous
+    derivative on bounded intervals") only suffices for the first derivative (`L{f''}(s) = s L{f}(s) - f(0)` on
+    `[0, ∞)` for `Re(s) > a`, as an improper Riemann integral; William F. Trench, Elementary Differential Equations,
+    Theorem 8.3.1, https://math.libretexts.org/Bookshelves/Differential_Equations/Elementary_Differential_Equations_with_Boundary_Value_Problems_%28Trench%29/08%3A_Laplace_Transforms/8.03%3A_Solution_of_Initial_Value_Problems),
+    not for "derivatives" (plural) and multiple "initial values" as needed for this unit''s second-order equations.
+    For `f^(n)` (`n >= 2`), `f, f'', ..., f^(n-1)` must all be continuous on `[0, ∞)` and of exponential order,
+    with `f^(n)` piecewise continuous on bounded intervals (Trench, Theorem 8.3.2; Boyce & DiPrima, Corollary 6.2.2).
+    Under the current hypothesis alone, `f(t) = |t - 1|` (`t >= 0`, continuous, `|t - 1| <= e^t`, `f''` piecewise
+    continuous) gives `s^2 L{f}(s) - s f(0) - f''(0) = 2 e^(-s) != 0 = L{f''''}(s)` (missing the jump term at `t
+    = 1`), and even smooth bounded `f(t) = sin(e^(t^2))` (exponential order `0`, `f''` continuous on bounded intervals)
+    has `L{f''''}(s)` diverging for every `s > 0` because `2 T e^(T^2 - s T) cos(e^(T^2))` oscillates unboundedly
+    as `T -> ∞`. Also note in the same rewrite: domain `[0, ∞)`, valid for `Re(s)` large enough (`Re(s) > a`), multiplication
+    by `s^n` minus `s`-weighted initial values, and "solve algebraically" applies to linear constant-coefficient
+    ODEs (matching the precision of `second-order-linear-equations` and `systems-of-differential-equations`). Minor
+    `ok` remarks on the rest: `second-order-linear-equations`, `systems-of-differential-equations`, `phase-plane`
+    (autonomous systems), `stability` (correctly qualified with "usually"), lessons, and checkpoint are accurate;
+    in `forced-oscillations`, heavy damping removes the resonance peak and slow forcing (`ω -> 0`) tends to static
+    deflection rather than cancelling. Shark story verified in the downloaded PDF (`sharks.pdf`, p. 1): the 12%
+    to 36% Adriatic jump, Umberto D''Ancona (spelled "Humberto" in the PDF), Vito Volterra, and coupled periodic
+    cycles all match (with "sharks" as shorthand for non-edible fish-eating fish; pp. 2-3 show fishing shifts the
+    cycle averages).'
   part: swings-and-cycles
   verdict: fix
 - seal: 5f810d2e68fd
