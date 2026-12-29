@@ -1,0 +1,94 @@
+format: unit/1
+id: a-leaf-at-work
+title: A leaf at work
+question: If your skin were green, could you live on light?
+summary: How light, air, water and heat set the pace of a leaf, and how a whole crown shares the sun.
+
+animal:
+  model: emerald-sea-slug
+  name: Emerald sea slug
+  story: >-
+    The sea slug Elysia chlorotica slurps chloroplasts from the algae it eats and stores them inside its body. Under light, it can survive months without eating.
+  source: smithsonian-green-sea-slug
+  where: Paragraphs 2 and 3
+  link: https://www.smithsonianmag.com/smart-news/green-sea-slug-steals-photosynthesizing-power-algae-it-eats-180954147/
+
+concepts:
+  - id: light-response
+    title: More light, up to a point
+    summary: In dim light, extra light boosts photosynthesis linearly; in bright light the curve flattens as other steps limit speed.
+    level: core
+    needs: [food-from-light]
+    aliases: [light-saturation, light-compensation-point]
+    sources: [johnson-photosynthesis, kimball-biology]
+
+  - id: limiting-factors
+    title: Limiting factors in photosynthesis
+    summary: "Light, carbon dioxide or warmth: whichever is scarcest sets the pace of photosynthesis. More of the others then hardly helps."
+    level: core
+    needs: [light-response]
+    sources: [johnson-photosynthesis, briggs-inanimate-life]
+
+  - id: too-much-light
+    title: Too much light
+    summary: "Light that a leaf can't use can damage it. Plants turn much of the surplus into heat, and repair what breaks every day."
+    level: core
+    needs: [light-response]
+    aliases: [photoprotection, photoinhibition]
+    sources: [croce-improving-photosynthesis]
+
+  - id: water-for-carbon
+    title: Paying with water
+    summary: Open pores let carbon dioxide in but far more water out. For each molecule gained, many plants lose hundreds.
+    level: core
+    needs: [transpiration]
+    aliases: [water-use-efficiency]
+    sources: [briggs-inanimate-life, dietz-drought-crop-yield]
+
+  - id: leaf-temperature
+    title: Cool leaves in hot sun
+    summary: Sunlight heats a leaf. Evaporating water, moving air and a small or divided shape cool it.
+    level: core
+    needs: [transpiration]
+    sources: [briggs-inanimate-life]
+
+  - id: sun-and-shade-leaves
+    title: Sun leaves and shade leaves
+    summary: Sun leaves are typically smaller and thicker for intense light; shade leaves grow thinner and broader to catch scarce photons.
+    level: core
+    needs: [light-response, leaf-layers]
+    related: [biology/phenotypic-plasticity]
+    sources: [bellairs-plant-anatomy-physiology]
+
+  - id: canopy
+    title: A roof of leaves
+    summary: In dense stands, top leaves receive surplus light while lower ones starve; steeper upper leaves distribute light more evenly.
+    level: core
+    needs: [sun-and-shade-leaves]
+    aliases: [leaf-area-index]
+    sources: [croce-improving-photosynthesis]
+
+lessons:
+  - id: how-much-light-is-enough
+    title: How much light is enough?
+    short: How much light is enough?
+    goal: Turn up the light on a leaf, and see where the gain stops and the harm begins.
+    teaches: [light-response, limiting-factors, too-much-light]
+
+  - id: paying-with-water
+    title: Paying with water
+    short: Paying with water
+    goal: Work out what a leaf pays in water for its carbon, and how it keeps cool.
+    teaches: [water-for-carbon, leaf-temperature]
+
+  - id: sun-shade-and-crowns
+    title: Sun, shade and crowns
+    short: Sun, shade and crowns
+    goal: Compare leaves from the top and the bottom of one tree, and see how a crown shares light.
+    teaches: [sun-and-shade-leaves, canopy]
+
+checkpoint:
+  id: a-leaf-at-work-checkpoint
+  title: A greenhouse in summer
+  short: Checkpoint
+  goal: Decide what limits the plants at dawn, at noon and behind a cloud.

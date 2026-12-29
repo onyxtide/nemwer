@@ -1,0 +1,88 @@
+format: unit/1
+id: the-physics-of-shape
+title: The physics of shape
+question: What makes a leaf flat and a sunflower spiral?
+summary: Walls that creep, cells that feel stress, and simple rules that grow into patterns.
+
+animal:
+  model: postman-butterfly
+  name: Postman butterfly
+  story: >-
+    Postman butterflies (Heliconius erato) have an innate preference for certain passionflower leaf shapes, yet can reverse it through learning—driving passionflower leaf diversity.
+  source: frontiers-news-butterfly-leaf-shape
+  where: Lead paragraphs on Heliconius erato leaf-shape learning
+  link: https://www.frontiersin.org/news/2016/08/05/butterflies-use-differences-in-leaf-shape-to-distinguish-between-plants
+
+concepts:
+  - id: wall-loosening
+    title: How a wall gives way
+    summary: In a growing cell, turgor stretches the wall. Expansins, helped by acid, loosen the grip between its threads, and the wall creeps without falling apart.
+    level: expert
+    needs: [growth-by-swelling, cell-wall]
+    aliases: [expansins, acid-growth]
+    sources: [cosgrove-plant-cell-wall-loosening]
+
+  - id: guided-fibres
+    title: Hoops around a cell
+    summary: Cellulose laid like hoops round a barrel keeps a cell from getting fat, so it gets long. Microtubules inside guide the machines that spin it.
+    level: expert
+    needs: [cell-wall, wall-loosening]
+    related: [cell-biology/microtubule]
+    aliases: [cellulose-microfibrils]
+    sources: [delmer-plant-cell-wall]
+
+  - id: mechanical-feedback
+    title: Cells that feel the strain
+    summary: Microtubules tend to line up with the greatest stress, and the wall is strengthened there. So shape makes stress, and stress guides shape.
+    level: expert
+    needs: [guided-fibres]
+    sources: []
+
+  - id: snap-and-burst
+    title: Plants as springs
+    summary: Plants store elastic tension slowly and release it rapidly to snap flytraps, fling spores or burst pods.
+    level: expert
+    needs: [fast-movers, cell-wall]
+    related: [biophysics/power-amplification]
+    aliases: [explosive-dispersal]
+    sources: [ohlendorf-engineering-plant-forms]
+
+  - id: spiral-models
+    title: Where the spirals come from
+    summary: Each forming leaf draws auxin and inhibits nearby starts; simple models with this rule reproduce natural leaf spirals.
+    level: expert
+    needs: [leaf-arrangement, polar-auxin-transport]
+    aliases: [phyllotaxis-models]
+    sources: []
+
+  - id: leaf-shape-models
+    title: Why leaves have lobes
+    summary: Uneven edge growth shapes leaves; models show small shifts in a few genes turn smooth margins toothed or lobed.
+    level: expert
+    needs: [leaf-polarity, spiral-models]
+    sources: [nakayama-leaf-development]
+
+lessons:
+  - id: walls-that-creep
+    title: Walls that creep
+    short: Walls that creep
+    goal: Loosen a wall under pressure, and see why the cell grows long and not fat.
+    teaches: [wall-loosening, guided-fibres]
+
+  - id: shape-makes-stress
+    title: Shape makes stress
+    short: Shape makes stress
+    goal: Follow stress through a growing tip, and see how plants turn it into sudden speed.
+    teaches: [mechanical-feedback, snap-and-burst]
+
+  - id: spirals-and-lobes
+    title: Spirals and lobes
+    short: Spirals and lobes
+    goal: Change one rule at a time, and watch spirals and leaf shapes come out.
+    teaches: [spiral-models, leaf-shape-models]
+
+checkpoint:
+  id: the-physics-of-shape-checkpoint
+  title: Grow it in a model
+  short: Checkpoint
+  goal: Predict the shape that comes out when one rule is changed.
