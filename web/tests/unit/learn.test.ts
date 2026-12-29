@@ -343,3 +343,16 @@ it('never changes the state it was given', () => {
   learn.spend(before, 20, now);
   expect(before).toEqual(copy);
 });
+
+describe('weekly rhythm', () => {
+  it('counts days with ideas or reviews across the last 7 local days only', () => {
+    let state = emptyState();
+    expect(learn.weekRhythm(state, now)).toEqual({ days: 0, recent: [false, false, false, false, false, false, false] });
+    state = learn.finish(state, cat, now - 6 * DAY);
+    state = learn.review(state, 'qm/cat#what', 'good', now - 2 * DAY);
+    state = learn.review(state, 'qm/cat#what', 'good', now);
+    state = learn.spend(state, 300, now - DAY); // time alone does not count as an idea/review
+    state.days['2026-12-10'] = { ideas: 2, reviews: 3, right: 3, seconds: 600 }; // older than 7 days
+    expect(learn.weekRhythm(state, now)).toEqual({ days: 3, recent: [true, false, false, false, true, false, true] });
+  });
+});

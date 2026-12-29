@@ -223,6 +223,8 @@ export interface Work {
   issue?: string;
   pages?: string;
   doi?: string;
+  pmc?: string;
+  tier?: string;
   link?: string;
   licence?: string;
   checked_on?: string;

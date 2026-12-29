@@ -41,3 +41,19 @@ export function licence(id: string | undefined): { name: string; link?: string; 
   const zero = /^CC0-(\d\.\d)$/.exec(id!)?.[1];
   return zero ? { name: `CC0 ${zero}`, link: `https://creativecommons.org/publicdomain/zero/${zero}/`, open: true } : { name: id!, open: true };
 }
+
+/** PubMed Central full-text URL for a PMC identifier (e.g. PMC12823444). */
+export function pmcUrl(pmc: string | undefined): string | undefined {
+  const clean = pmc?.trim().toUpperCase();
+  return clean && /^PMC\d+$/.test(clean) ? `https://pmc.ncbi.nlm.nih.gov/articles/${clean}/` : undefined;
+}
+
+/** Plain-text citation suitable for copying to the clipboard. */
+export function formatCitation(work: Work): string {
+  const who = byline(work, true);
+  const where = published(work);
+  const doi = work.doi?.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
+  const identifier = doi ? `https://doi.org/${doi}` : work.link;
+  const pmc = pmcUrl(work.pmc) ? ` (${work.pmc!.trim().toUpperCase()})` : '';
+  return [who ? `${who}.` : '', `${work.title}.`, where ? `${where}.` : '', identifier ? `${identifier}${pmc}` : pmc.trim()].filter(Boolean).join(' ');
+}

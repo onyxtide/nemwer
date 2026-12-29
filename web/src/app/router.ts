@@ -33,6 +33,51 @@ export async function prepare(path: string, get: Get = source.get): Promise<View
   }
 }
 
+export type Direction = 'forward' | 'backward' | 'fade';
+
+const ROUTE_DEPTH: Record<Route['name'], number> = {
+  home: 0,
+  today: 1,
+  subjects: 1,
+  review: 1,
+  profile: 1,
+  sources: 1,
+  support: 1,
+  privacy: 1,
+  licences: 1,
+  lost: 1,
+  settings: 2,
+  map: 2,
+  lesson: 3,
+  'lesson-sources': 4,
+};
+
+export function routeDepth(route: Route): number {
+  if (route.name === 'profile' && route.params.part) return 2;
+  return ROUTE_DEPTH[route.name];
+}
+
+export function directionBetween(from: Route | null, next: Route, viaPopstate = false): Direction {
+  if (viaPopstate) return 'backward';
+  if (!from) return 'fade';
+  const before = routeDepth(from);
+  const after = routeDepth(next);
+  if (after > before) return 'forward';
+  if (after < before) return 'backward';
+  return 'fade';
+}
+
+const canTransition = () =>
+  typeof document !== 'undefined' &&
+  typeof document.startViewTransition === 'function' &&
+  typeof CSS !== 'undefined' &&
+  typeof CSS.supports === 'function' &&
+  CSS.supports('selector(:active-view-transition-type(forward))') &&
+  !document.documentElement.hasAttribute('data-still') &&
+  !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const settleDom = () => new Promise<void>((resolve) => queueMicrotask(() => queueMicrotask(resolve)));
+
 const POSITIONS = 'nemwer-positions';
 let positions: Record<string, number> = {};
 let key = '';
@@ -47,22 +92,50 @@ const write = () => {
   }
 };
 
-function arrive(next: View, url: URL, top: number | null): void {
-  batch(() => {
-    view.value = next;
-    place.value = decodeURIComponent(url.hash.slice(1));
-    query.value = url.search;
-    busy.value = false;
-  });
-  document.title = next.page.head(next.data, next.route.params).title;
-  requestAnimationFrame(() => {
+function arrive(next: View, url: URL, top: number | null, viaPopstate = false): void {
+  const prev = view.value?.route ?? null;
+  const dir = directionBetween(prev, next.route, viaPopstate);
+
+  const updateDom = () => {
+    batch(() => {
+      view.value = next;
+      place.value = decodeURIComponent(url.hash.slice(1));
+      query.value = url.search;
+      busy.value = false;
+    });
+    document.title = next.page.head(next.data, next.route.params).title;
+  };
+
+  const scrollAndFocus = () => {
     const goal = place.value && next.route.name !== 'lesson' ? document.getElementById(place.value) : null;
     if (top === null && goal) goal.scrollIntoView();
     else scrollTo(0, top ?? 0);
     // a screen reader starts to read the new page, unless somebody quick is in it already
     const main = document.querySelector<HTMLElement>('main');
     if (!main?.contains(document.activeElement)) main?.focus({ preventScroll: true });
-  });
+  };
+
+  if (!prev || !canTransition()) {
+    updateDom();
+    requestAnimationFrame(scrollAndFocus);
+    return;
+  }
+
+  try {
+    const vt = document.startViewTransition({
+      update: async () => {
+        updateDom();
+        await settleDom();
+        scrollAndFocus();
+      },
+      types: [dir],
+    });
+    vt.ready.catch(() => {});
+    vt.finished.catch(() => {});
+  } catch {
+    updateDom();
+    requestAnimationFrame(scrollAndFocus);
+  }
 }
 
 export async function open(href: string, { replace = false } = {}): Promise<void> {
@@ -80,7 +153,7 @@ export async function open(href: string, { replace = false } = {}): Promise<void
     write();
     if (!replace) key = String(Date.now());
     history[replace ? 'replaceState' : 'pushState']({ key }, '', url);
-    arrive(next, url, null);
+    arrive(next, url, null, false);
   } catch {
     location.assign(url); // a new version of the site is out, or there is no connection
   }
@@ -147,7 +220,7 @@ export function startRouter(): void {
     const mine = ++turn;
     try {
       const next = await prepare(url.pathname);
-      if (mine === turn) arrive(next, url, top);
+      if (mine === turn) arrive(next, url, top, true);
     } catch {
       location.reload();
     }
