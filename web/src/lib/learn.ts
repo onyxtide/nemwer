@@ -4,7 +4,7 @@
  */
 import type { Lesson, LessonCard, Start, Unit } from './content';
 import { isReady, sunsOf } from './content';
-import { dayOf } from './day';
+import { addDays, dayOf } from './day';
 import { daysUntil, fresh, isDue, isMastered, rate, type Grade, type Memory } from './memory';
 import { emptyDay, type CardRecord, type DayRecord, type Kept, type LessonRecord, type MixUp, type State } from './state';
 
@@ -185,6 +185,16 @@ export function today(state: State, now: number, more = Infinity): { ideas: numb
   const ideas = state.days[dayOf(now)]?.ideas ?? 0;
   const goal = Math.min(state.settings.goal, ideas + more);
   return { ideas, goal, left: Math.max(0, goal - ideas), up: ideas >= goal };
+}
+
+/** Days learned (an idea finished or a review done) across the last 7 local days, oldest to today. */
+export function weekRhythm(state: State, now: number): { days: number; recent: boolean[] } {
+  const todayKey = dayOf(now);
+  const recent = Array.from({ length: 7 }, (_, idx) => {
+    const entry = state.days[addDays(todayKey, idx - 6)];
+    return Boolean(entry && (entry.ideas > 0 || entry.reviews > 0));
+  });
+  return { days: recent.filter(Boolean).length, recent };
 }
 
 export interface Next {

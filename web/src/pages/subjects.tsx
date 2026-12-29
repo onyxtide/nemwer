@@ -1,6 +1,6 @@
 /** All subjects, and a search over everything that they teach. */
 import { signal } from '@preact/signals';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { loadBegun, next } from '../app/learner';
 import { source } from '../app/data';
 import { shelf } from '../app/router';
@@ -23,11 +23,23 @@ const AREAS = ['Maths and physics', 'Computing', 'Medicine', 'Life sciences', 'C
 const PLACES = 8;
 const MOST = 40;
 
+type Status = 'all' | 'ready' | 'mapped';
+const STATUSES: { value: Status; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'ready', label: 'Ready to learn' },
+  { value: 'mapped', label: 'Mapped' },
+];
+
 // the words stay when somebody comes back from what they found
 const asked = signal('');
 const entries = signal<Entry[] | null>(null);
 const load = () => {
   if (!entries.value) source.get<Entry[]>('search').then((all) => (entries.value = all), () => {});
+};
+
+const isTyping = (target: EventTarget | null) => {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
 };
 
 const lessonIn = (entry: Entry) => (entry.kind === 'lesson' ? entry.id : entry.kind === 'idea' ? entry.within : undefined);
@@ -80,12 +92,46 @@ export default function Subjects() {
   useEffect(() => {
     if (asked.value) load();
   }, []);
+  const searchBox = useRef<HTMLInputElement>(null);
   const [area, choose] = useState('');
+  const [status, setStatus] = useState<Status>('all');
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (event.key === '/' && !isTyping(event.target)) {
+        event.preventDefault();
+        load();
+        searchBox.current?.focus();
+      } else if (event.key === 'Escape' && (document.activeElement === searchBox.current || asked.value)) {
+        if (asked.value) {
+          event.preventDefault();
+          asked.value = '';
+        }
+      }
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, []);
+
   const subjects = shelf.value?.subjects ?? [];
-  const areas = [...new Set([...AREAS, ...subjects.map((one) => one.area)])].map((name) => ({ name, subjects: subjects.filter((one) => one.area === name) })).filter((one) => one.subjects.length);
+  const matchesStatus = (one: ShelfSubject) => (status === 'ready' ? one.ready > 0 : status === 'mapped' ? one.units > 0 && one.ready === 0 : true);
+  const areas = [...new Set([...AREAS, ...subjects.map((one) => one.area)])]
+    .map((name) => ({ name, subjects: subjects.filter((one) => one.area === name && matchesStatus(one)) }))
+    .filter((one) => one.subjects.length > 0);
+  const allAreas = [...new Set([...AREAS, ...subjects.map((one) => one.area)])].filter((name) => subjects.some((one) => one.area === name));
   const begun = new Set(Object.keys(state.value.lessons).map(subjectOf));
+  const learnedBySubject = new Map<string, number>();
+  for (const [id, record] of Object.entries(state.value.lessons)) {
+    if (record.done !== undefined && !record.checkpoint) {
+      const subj = subjectOf(id);
+      learnedBySubject.set(subj, (learnedBySubject.get(subj) ?? 0) + 1);
+    }
+  }
   const lesson = next.value;
   const words = asked.value.trim();
+  const visibleSubjects = areas.reduce((sum, one) => sum + (area && one.name !== area ? 0 : one.subjects.length), 0);
 
   return (
     <>
@@ -99,12 +145,14 @@ export default function Subjects() {
                 <span class="hidden">Search subjects and ideas</span>
               </label>
               <input
+                ref={searchBox}
                 id="search"
                 type="search"
                 value={asked.value}
                 placeholder="A word, an idea, a subject"
                 autocomplete="off"
                 enterkeyhint="search"
+                aria-keyshortcuts="/"
                 onFocus={load}
                 onInput={(event) => {
                   load();
@@ -131,39 +179,73 @@ export default function Subjects() {
           <Results words={words} subjects={subjects} />
         ) : (
           <>
-            <div class="pills areas" role="group" aria-label="Areas">
-              <button type="button" class="pill" aria-pressed={!area} onClick={() => choose('')}>
-                All
-              </button>
-              {areas.map(({ name }) => (
-                <button type="button" class="pill" aria-pressed={area === name} onClick={() => choose(name)}>
-                  {name}
+            <div class="subjects-filters">
+              <div class="pills subjects-status" role="group" aria-label="Status">
+                {STATUSES.map(({ value, label }) => (
+                  <button key={value} type="button" class="pill" aria-pressed={status === value} onClick={() => setStatus(value)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div class="pills areas" role="group" aria-label="Areas">
+                <button type="button" class="pill" aria-pressed={!area} onClick={() => choose('')}>
+                  All areas
                 </button>
-              ))}
+                {allAreas.map((name) => (
+                  <button key={name} type="button" class="pill" aria-pressed={area === name} onClick={() => choose(name)}>
+                    {name}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div class="groups-of-subjects">
-              {areas.map(({ name, subjects: some }) => (
-                <section
-                  class="area line"
-                  data-off={area !== '' && area !== name}
-                  data-large={some.length > PLACES}
-                  style={{ '--tiles': some.length, '--across': some.length > PLACES ? Math.ceil(some.length / 2) : some.length }}
+            {visibleSubjects === 0 ? (
+              <div class="subjects-empty">
+                <p class="soft" role="status">No subjects match this filter yet.</p>
+                <button
+                  type="button"
+                  class="button quiet small"
+                  onClick={() => {
+                    setStatus('all');
+                    choose('');
+                  }}
                 >
-                  <h2>{name}</h2>
-                  <ul>
-                    {some.map((one) => (
-                      <li>
-                        <a class={`tile-of-subject ${one.ready ? '' : 'later'}`} href={to.map(one.id)}>
-                          <Sign subject={one.id} size={56} begun={begun.has(one.id)} />
-                          {one.title}
-                          {one.ready > 0 && <span class="soft">{count(one.ready, 'lesson')}</span>}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
+                  Show all subjects
+                </button>
+              </div>
+            ) : (
+              <div class="groups-of-subjects" data-filtered={status !== 'all' || area !== '' ? 'true' : undefined}>
+                {areas.map(({ name, subjects: some }) => (
+                  <section
+                    key={name}
+                    class="area line"
+                    data-off={area !== '' && area !== name}
+                    data-large={status === 'all' && some.length > PLACES}
+                    style={{ '--tiles': some.length, '--across': some.length > PLACES ? Math.ceil(some.length / 2) : some.length }}
+                  >
+                    <h2>{name}</h2>
+                    <ul>
+                      {some.map((one) => {
+                        const learned = learnedBySubject.get(one.id) ?? 0;
+                        return (
+                          <li key={one.id}>
+                            <a class={`tile-of-subject ${one.ready ? '' : 'later'}`} href={to.map(one.id)}>
+                              <Sign subject={one.id} size={56} begun={begun.has(one.id)} />
+                              {one.title}
+                              {one.ready > 0 ? (
+                                <span class="soft">{count(one.ready, 'lesson')}</span>
+                              ) : one.units > 0 ? (
+                                <span class="soft">{count(one.units, 'chapter')} planned</span>
+                              ) : null}
+                              {learned > 0 && <span class="tile-learned">{learned} learned</span>}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            )}
             <p class="soft subjects-note">{soFar(subjects)}</p>
           </>
         )}

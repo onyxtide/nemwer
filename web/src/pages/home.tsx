@@ -64,13 +64,21 @@ const SKY_ASK: [text: string, say: string, right: boolean][] = [
   ['The ground soaked it up', 'This light has not touched the ground yet. Think about what it crosses on the way to your eyes.', false],
 ];
 
-const WORKS = [
+const WORKS: {
+  title: string;
+  authors: string;
+  says: string;
+  licence: string;
+  url: string;
+  pmcUrl?: string;
+}[] = [
   {
     title: 'Probing quantum mechanics with nanoparticle matter-wave interferometry',
     authors: 'Sebastian Pedalino and five colleagues. Nature, 2026.',
     says: 'They saw interference with sodium particles of more than 7,000 atoms, and no sign that quantum theory breaks down with size.',
     licence: 'CC BY 4.0',
     url: 'https://doi.org/10.1038/s41586-025-09917-9',
+    pmcUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12823444/',
   },
   {
     title: 'What does it take to solve the measurement problem?',
@@ -307,6 +315,11 @@ export default function Home({ data: { cat, box } }: { data: Data }) {
                 <a class="link" href={work.url} target="_blank" rel="noopener">
                   Open the original <Icon name="open-outside" size={18} />
                 </a>
+                {work.pmcUrl && (
+                  <a class="link" href={work.pmcUrl} target="_blank" rel="noopener">
+                    Read on PubMed Central <Icon name="open-outside" size={18} />
+                  </a>
+                )}
                 <span class="soft">{work.licence}</span>
               </p>
             </div>
