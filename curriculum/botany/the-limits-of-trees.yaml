@@ -1,0 +1,85 @@
+format: unit/1
+id: the-limits-of-trees
+title: The limits of trees
+question: How does a tree die of thirst?
+summary: Pipes close to breaking, pores that weigh gain against risk, and how high a tree can grow.
+
+animal:
+  model: mountain-pine-beetle
+  name: Mountain pine beetle
+  story: >-
+    Healthy pines push out invading mountain pine beetles with plentiful resin. Older trees and drought-stressed pines produce less resin, letting beetle outbreaks kill whole stands.
+  source: nps-romo-diseases-pests
+  where: Mountain pine beetle section
+  link: https://www.nps.gov/romo/learn/nature/diseasesandpests.htm
+
+concepts:
+  - id: vulnerability-curves
+    title: How much pull a pipe can take
+    summary: These curves plot lost hydraulic flow as xylem tension rises; tension at 50% loss compares species drought resistance.
+    level: expert
+    needs: [embolism]
+    sources: []
+
+  - id: hydraulic-safety-margin
+    title: Living close to the edge
+    summary: Trees in wet and dry climates alike often operate near cavitation tension, leaving many forests vulnerable during drought.
+    level: expert
+    needs: [vulnerability-curves]
+    sources: []
+
+  - id: optimal-stomata
+    title: The best opening
+    summary: "Stomatal optimisation models treat water like currency: pores open until extra carbon no longer pays the water or failure risk."
+    level: expert
+    needs: [stomatal-models, hydraulic-safety-margin]
+    aliases: [stomatal-optimisation]
+    sources: []
+
+  - id: how-drought-kills
+    title: Thirst or hunger?
+    summary: Drought kills via failing water pipes or closed-pore carbon starvation; studied dying trees more often show hydraulic failure.
+    level: expert
+    needs: [hydraulic-safety-margin, starch-for-the-night]
+    aliases: [carbon-starvation, hydraulic-failure]
+    sources: []
+
+  - id: height-limits
+    title: "Why trees don't reach the clouds"
+    summary: Higher leaves experience stronger water pull and stay smaller, making less sugar—limiting coast redwoods to roughly 120–130 metres estimated.
+    level: expert
+    needs: [cohesion-tension, vulnerability-curves]
+    sources: []
+
+  - id: carbon-dioxide-and-forests
+    title: Will more carbon dioxide feed the forests?
+    summary: In field experiments extra carbon dioxide at first speeds up growth. How long that lasts depends on nutrients, water and how long the trees live.
+    level: expert
+    needs: [forest-carbon, photosynthesis-model]
+    aliases: [co2-fertilisation]
+    sources: []
+
+lessons:
+  - id: pipes-under-tension
+    title: Pipes under tension
+    short: Pipes under tension
+    goal: Raise the tension in a branch until it fails, and see how close real trees live to that point.
+    teaches: [vulnerability-curves, hydraulic-safety-margin]
+
+  - id: thirst-or-hunger
+    title: Thirst or hunger?
+    short: Thirst or hunger?
+    goal: Run a tree through a drought, and find out what kills it first.
+    teaches: [optimal-stomata, how-drought-kills]
+
+  - id: tall-trees-and-rich-air
+    title: Tall trees and rich air
+    short: Tall trees and rich air
+    goal: Work out why trees stop growing taller, and how long extra carbon dioxide helps.
+    teaches: [height-limits, carbon-dioxide-and-forests]
+
+checkpoint:
+  id: the-limits-of-trees-checkpoint
+  title: Will this forest make it?
+  short: Checkpoint
+  goal: Use curves, margins and models to judge three forests in a dry decade.

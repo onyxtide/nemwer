@@ -1,0 +1,97 @@
+format: unit/1
+id: electrodynamics
+title: Electrodynamics
+question: How does a wire let go of a radio wave?
+summary: "Potentials, distant fields and shaken charges: how electric and magnetic fields travel, and why they are one."
+
+animal:
+  model: black-ghost-knifefish
+  name: Black ghost knifefish
+  story: >-
+    The nocturnal black ghost knifefish emits a weak electric field around its body. Using
+    electric receptors along its skin, it navigates and hunts small prey in dark water where
+    sight fails.
+  source: wikipedia-black-ghost-knifefish
+  where: Lead and section Electricity
+  link: https://en.wikipedia.org/wiki/Black_ghost_knifefish
+
+concepts:
+  - id: laplace-equation
+    title: Potentials in empty space
+    summary: "Without charge, the potential equals the average around it, so static electric fields alone cannot trap a charge."
+    level: advanced
+    needs: [electric-potential, gauss-law, mathematics/laplace-equation]
+    aliases: [earnshaws-theorem, image-charges]
+    sources: [cochran-applications-maxwells-equations]
+  - id: multipole-expansion
+    title: Seen from far away
+    summary: "From far away a cloud of charge looks like a point, then like a dipole, then like finer patterns that fade ever faster."
+    level: advanced
+    needs: [laplace-equation, electric-dipole, mathematics/legendre-polynomials]
+    aliases: [quadrupole]
+    sources: [cochran-applications-maxwells-equations]
+  - id: vector-potential
+    title: The vector potential
+    summary: "Every magnetic field can be written as the curl of another field. This makes many problems easier, and quantum theory needs it."
+    level: advanced
+    needs: [amperes-law, maxwells-equations, mathematics/curl]
+    sources: [cochran-applications-maxwells-equations]
+  - id: gauge-freedom
+    title: Gauge freedom
+    summary: Different potentials can describe exactly the same fields. The freedom to choose is called a gauge.
+    level: advanced
+    needs: [vector-potential, electric-potential]
+    aliases: [gauge-transformation, gauge-symmetry]
+    sources: [cochran-applications-maxwells-equations]
+  - id: retarded-potential
+    title: News travels at the speed of light
+    summary: "A field far away shows where a charge was, not where it is now, because the news needs time to arrive."
+    level: advanced
+    needs: [vector-potential, maxwells-equations, speed-of-light, mathematics/greens-function]
+    sources: [cochran-applications-maxwells-equations]
+  - id: dipole-radiation
+    title: How charges radiate
+    summary: "A charge that is shaken sends out waves. An aerial does this, most strongly at right angles to its length."
+    level: advanced
+    needs: [retarded-potential, electric-dipole, poynting-vector]
+    aliases: [antenna, larmor-formula]
+    sources: [cochran-applications-maxwells-equations]
+  - id: electromagnetic-field-tensor
+    title: Two fields in one
+    summary: Electric and magnetic fields are parts of one object. What is purely electric for you is partly magnetic for somebody who moves past.
+    level: advanced
+    needs: [four-vectors, maxwells-equations, mathematics/matrices]
+    sources: [cochran-applications-maxwells-equations]
+
+lessons:
+  - id: no-resting-place
+    title: No resting place
+    short: No resting place
+    goal: Why no arrangement of charges can hold another one in mid-air.
+    teaches: [laplace-equation]
+  - id: seen-from-far-away
+    title: Seen from far away
+    short: Seen from far away
+    goal: How a complicated thing gets simple with distance.
+    teaches: [multipole-expansion]
+  - id: the-field-behind-the-field
+    title: The field behind the field
+    short: The field behind the field
+    goal: Why physicists use a field that nobody can measure directly.
+    teaches: [vector-potential, gauge-freedom]
+  - id: news-from-a-charge
+    title: News from a charge
+    short: News from a charge
+    goal: How a shaken electron makes a wave that crosses space.
+    teaches: [retarded-potential, dipole-radiation]
+  - id: two-fields-in-one
+    title: Two fields in one
+    short: Two fields in one
+    goal: Why magnetism is electricity seen by somebody who moves.
+    teaches: [electromagnetic-field-tensor]
+
+checkpoint:
+  id: electrodynamics-checkpoint
+  title: A fish that feels with its field
+  short: Checkpoint
+  goal: Use potentials and dipoles to explain how a fish feels things in the dark.

@@ -1,0 +1,86 @@
+format: unit/1
+id: quantum-gases
+title: Quantum gases
+question: What does a gas do near absolute zero?
+summary: "Two rules for sharing a state make two kinds of crowd. One keeps metals firm, the other makes light and frozen gases act as one."
+
+animal:
+  model: moorish-gecko
+  name: Arcetri gecko
+  story: >-
+    While teaching in Florence between 1924 and 1926, Enrico Fermi wrote his famous paper on
+    particles obeying Pauli's exclusion principle. His friend Franco Rasetti recalled they spent
+    days talking physics and catching geckos.
+  source: informatore-fermi-firenze
+  where: Section Tra trattati di fisica e… gechi
+  link: https://informatorecoopfi.it/storie/testimonianze/enrico-fermi-il-periodo-fiorentino-del-nobel-per-la-fisica/
+
+concepts:
+  - id: fermi-dirac-distribution
+    title: The Fermi-Dirac distribution
+    summary: Fermions fill the lowest states one by one. Warmth stirs only those near the top.
+    level: advanced
+    needs: [boltzmann-distribution, chemical-potential, quantum-mechanics/exclusion-principle]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: bose-einstein-distribution
+    title: The Bose-Einstein distribution
+    summary: "Any number of bosons can share a state. The more there are in it, the more likely another one joins."
+    level: advanced
+    needs: [boltzmann-distribution, chemical-potential, quantum-mechanics/bosons-and-fermions]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: planck-distribution
+    title: Counting light
+    summary: "Planck's formula follows when the light in a hot box is treated as a gas of photons whose number isn't fixed."
+    level: advanced
+    needs: [bose-einstein-distribution, quantum-mechanics/blackbody-radiation, quantum-mechanics/photon]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: fermi-gas
+    title: Electrons as a gas
+    summary: The electrons in a metal act like a gas packed so tightly that only a few of them can take up heat.
+    level: advanced
+    needs: [fermi-dirac-distribution, conductors-and-insulators, heat-capacity]
+    related: [quantum-mechanics/degeneracy-pressure]
+    aliases: [fermi-energy]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: debye-model
+    title: How cold crystals store heat
+    summary: "Near absolute zero the heat capacity of a crystal falls with the cube of the temperature, because few vibrations can be excited."
+    level: advanced
+    needs: [bose-einstein-distribution, heat-capacity, normal-modes, quantum-mechanics/quantum-harmonic-oscillator]
+    aliases: [einstein-model]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: bose-einstein-condensation
+    title: All in one state
+    summary: Below a certain temperature a large share of all bosons gathers in the lowest state and acts as one.
+    level: advanced
+    needs: [bose-einstein-distribution, quantum-mechanics/matter-waves]
+    related: [quantum-mechanics/laser-cooling]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: two-kinds-of-crowd
+    title: Two kinds of crowd
+    short: Two kinds of crowd
+    goal: Why some particles keep their distance and others crowd together.
+    teaches: [fermi-dirac-distribution, bose-einstein-distribution]
+  - id: a-gas-of-light
+    title: A gas of light
+    short: A gas of light
+    goal: How counting photons gives the glow of a hot oven.
+    teaches: [planck-distribution]
+  - id: heat-in-cold-solids
+    title: Heat in cold solids
+    short: Heat in cold solids
+    goal: Why metals and crystals almost stop storing heat near absolute zero.
+    teaches: [fermi-gas, debye-model]
+  - id: all-in-one-state
+    title: All in one state
+    short: All in one state
+    goal: What happens when a cloud of atoms forgets that it is many.
+    teaches: [bose-einstein-condensation]
+
+checkpoint:
+  id: quantum-gases-checkpoint
+  title: Fermi and the geckos
+  short: Checkpoint
+  goal: Use both kinds of crowd to work out what a cold gas does.

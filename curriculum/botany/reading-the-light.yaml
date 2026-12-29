@@ -1,0 +1,87 @@
+format: unit/1
+id: reading-the-light
+title: Reading the light
+question: "How does a plant know that it's May?"
+summary: Pigments that see colour, a clock that keeps time, and how the two together read the calendar.
+
+animal:
+  model: dark-eyed-junco
+  name: Dark-eyed junco
+  story: >-
+    In winter in Alberta, William Rowan gave captive juncos electric light further into the night for three months, imitating longer spring days, to test whether day length drives seasonal change.
+  source: junco-project-chapter-1
+  where: "Chapter 1, section on William Rowan's winter light experiment"
+  link: https://juncoproject.org/view-download/chapter1/index.html
+
+concepts:
+  - id: phytochrome
+    title: Phytochrome
+    summary: "This pigment switches between two forms: red light turns it on, far-red turns it off, and darkness slowly reverts it."
+    level: advanced
+    needs: []
+    aliases: [red-far-red-switch]
+    sources: [hughes-phytochromes]
+
+  - id: shade-avoidance
+    title: Out of the shade
+    summary: Leaves absorb red light but transmit far-red. Many sun-loving plants detecting low red relative to far-red stretch their stems.
+    level: advanced
+    needs: [phytochrome, race-for-light]
+    sources: [hughes-phytochromes, martin-arevalillo-auxin-matrix]
+
+  - id: blue-light-receptors
+    title: Seeing blue
+    summary: Phototropins steer bending, the movement of chloroplasts and the opening of pores. Cryptochromes slow the stem and help to set the clock.
+    level: advanced
+    needs: [bending-to-light]
+    related: [how-stomata-open]
+    aliases: [phototropin, cryptochrome]
+    sources: [kimball-biology, laosuntisuk-plant-circadian-rhythms]
+
+  - id: greening
+    title: Out of the dark
+    summary: In darkness many eudicot seedlings grow long and pale with a closed hook; light slows the stem, opens leaves and triggers greening.
+    level: advanced
+    needs: [phytochrome, blue-light-receptors]
+    aliases: [photomorphogenesis, etiolation]
+    sources: [kimball-biology, hughes-phytochromes]
+
+  - id: plant-circadian-clock
+    title: The inner clock
+    summary: Feedback loops of genes cycle roughly every 24 hours, continuing in darkness while light and temperature reset the rhythm.
+    level: advanced
+    needs: [daily-movements]
+    sources: [laosuntisuk-plant-circadian-rhythms]
+
+  - id: photoperiodism
+    title: Telling the season by the night
+    summary: Many plants flower only—or much earlier—when nights cross a certain length, comparing light against their inner clock.
+    level: advanced
+    needs: [plant-circadian-clock, phytochrome]
+    aliases: [day-length, short-day-plants, long-day-plants]
+    sources: [gendron-photoperiodism]
+
+lessons:
+  - id: red-and-far-red
+    title: Red and far-red
+    short: Red and far-red
+    goal: Flip a switch with two colours, and see how a plant feels its neighbours before they shade it.
+    teaches: [phytochrome, shade-avoidance]
+
+  - id: blue-light-and-greening
+    title: Blue light and greening
+    short: Blue light and greening
+    goal: Bring a pale seedling into the light, and follow what each colour tells it.
+    teaches: [blue-light-receptors, greening]
+
+  - id: clocks-and-seasons
+    title: Clocks and seasons
+    short: Clocks and seasons
+    goal: "Run a plant's clock in the dark, and use it to read the season."
+    teaches: [plant-circadian-clock, photoperiodism]
+
+checkpoint:
+  id: reading-the-light-checkpoint
+  title: Fooled by a lamp
+  short: Checkpoint
+  goal: Predict what street lamps, a flash at midnight and a green shade do to plants.

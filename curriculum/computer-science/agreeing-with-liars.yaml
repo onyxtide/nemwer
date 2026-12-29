@@ -1,0 +1,81 @@
+format: unit/1
+id: agreeing-with-liars
+title: Agreeing with liars
+question: How can strangers keep one list if some of them cheat?
+summary: Why agreement can be impossible, how it is reached all the same, and what it costs when some machines lie.
+
+animal:
+  model: scarlet-kingsnake
+  name: Scarlet kingsnake
+  story: >-
+    The scarlet kingsnake isn't venomous, but it looks very much like the coral snake, which is.
+    Hunters stay away from both. You can't always tell from outside who gives a false signal.
+  source: arun-bright-colors-eat-me
+  where: Batesian mimicry, and Figure 1
+
+concepts:
+  - id: flp-impossibility
+    title: Agreement can't be guaranteed
+    summary: If messages can take any time and one machine may fail, no method without chance always decides. There is some run that hesitates for ever.
+    level: expert
+    needs: [consensus, partial-failure]
+    related: [halting-problem]
+    sources: [aspnes-theory-distributed-systems]
+  - id: failure-detectors
+    title: Suspecting the silent
+    summary: A detector names machines that seem dead, and may be wrong for a while. If it gets better and most machines work, agreement becomes possible.
+    level: expert
+    needs: [flp-impossibility]
+    related: [leader-election]
+    sources: [aspnes-theory-distributed-systems]
+  - id: paxos
+    title: Paxos
+    summary: First ask a majority to ignore older proposals, and take over the newest they accepted. Any two majorities share a machine, so one value wins.
+    level: expert
+    needs: [consensus, leader-election, flp-impossibility]
+    related: [replication]
+    aliases: [quorum]
+    sources: [aspnes-theory-distributed-systems]
+  - id: byzantine-generals
+    title: Some of them lie
+    summary: A faulty machine may tell everyone something different. Without signatures, more than two thirds must be honest for the honest ones to agree.
+    level: expert
+    needs: [consensus, digital-signatures]
+    aliases: [byzantine-fault-tolerance]
+    sources: [aspnes-theory-distributed-systems, cybok]
+  - id: proof-of-work
+    title: Votes that cost work
+    summary: Where anybody can join, votes can be faked. So each new page needs a costly puzzle solved, and the list with the most work counts.
+    level: expert
+    needs: [byzantine-generals, cryptographic-hash]
+    related: [mathematics/probability]
+    aliases: [bitcoin, blockchain]
+    sources: [aspnes-theory-distributed-systems, cybok]
+
+lessons:
+  - id: waiting-for-ever
+    title: Waiting for ever
+    short: Waiting for ever
+    goal: Follow a vote that never ends, and find the smallest help that ends it.
+    teaches: [flp-impossibility, failure-detectors]
+  - id: ask-the-majority
+    title: Ask the majority
+    short: Ask the majority
+    goal: Reach a decision that survives failures.
+    teaches: [paxos]
+  - id: the-lying-general
+    title: The lying general
+    short: The lying general
+    goal: Find out how many liars a group can bear.
+    teaches: [byzantine-generals]
+  - id: pages-that-cost-work
+    title: Pages that cost work
+    short: Pages that cost work
+    goal: See how strangers keep one list, and at what price.
+    teaches: [proof-of-work]
+
+checkpoint:
+  id: agreeing-with-liars-checkpoint
+  title: Hold the vote
+  short: Checkpoint
+  goal: Choose a way to agree for friends, for a company and for strangers.

@@ -77,16 +77,11 @@ const rest = (page) => page.evaluate(() => Promise.allSettled(document.getAnimat
 async function open3D(page) {
   const button = page.getByRole("button", { name: "Turn it in 3D" });
   if (!(await button.count())) return null;
-  await page.evaluate(() => {
-    window.model = new Promise((done) => {
-      const tell = (word) => (event) => event.target.localName === "model-viewer" && done(word);
-      document.addEventListener("load", tell("opened"), true);
-      document.addEventListener("error", tell("failed"), true);
-      setTimeout(done, 30_000, "too slow");
-    });
-  });
   await button.click();
-  const model = await page.evaluate(() => window.model);
+  const model = await Promise.race([
+    page.waitForSelector(".solid[data-solid=true]", { timeout: 30_000 }).then(() => "opened"),
+    page.getByRole("button", { name: "Try again" }).waitFor({ timeout: 30_000 }).then(() => "failed"),
+  ]).catch(() => "too slow");
   await page.waitForTimeout(500); // the picture fades out
   return model;
 }

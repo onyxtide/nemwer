@@ -1,0 +1,86 @@
+format: unit/1
+id: electrons-in-atoms
+title: Electrons in their places
+question: Why do elements come back in families?
+summary: "Electrons fill an atom by general rules. From these rules you can read how large it is, and what it gives or takes."
+
+animal:
+  model: acorn-woodpecker
+  name: Acorn woodpecker
+  story: "Acorn woodpeckers store nuts, primarily acorns, in granaries holding upwards of 50,000 nuts across one or more trees, reusing old holes. As acorns dry, birds move them to smaller holes. Electrons have fixed places too, two per orbital."
+  source: cornell-acorn-woodpecker
+  where: >-
+    Food
+
+concepts:
+  - id: electron-configuration
+    title: Electron configuration
+    summary: "Electrons fill lower-energy orbitals first, spreading with parallel spins before pairing. Roughly twenty d- and f-block elements depart from simple filling order."
+    level: core
+    needs: [outer-electrons, quantum-mechanics/atomic-orbitals, quantum-mechanics/exclusion-principle]
+    related: [quantum-mechanics/electron-shells]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry, young-introductory-chemistry-online]
+
+  - id: effective-nuclear-charge
+    title: Effective nuclear charge
+    summary: >-
+      The pull that an outer electron really feels. The electrons further in hide part of the
+      nucleus from it.
+    level: core
+    needs: [electron-configuration]
+    related: [physics/coulombs-law]
+    aliases: [shielding]
+    sources: [eames-general-chemistry-supplement, lower-chem1-general-chemistry-virtual-textbook, landskron-inorganic-coordination-chemistry]
+
+  - id: atomic-size
+    title: The size of atoms
+    summary: "Atoms usually grow smaller across a period and larger down a group. Exceptions appear in the d block and beyond."
+    level: core
+    needs: [effective-nuclear-charge]
+    aliases: [atomic-radius]
+    sources: [eames-general-chemistry-supplement, lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry]
+
+  - id: ionisation-energy
+    title: Ionisation energy
+    summary: >-
+      The energy it takes to pull an electron off an atom in a gas. It jumps up when an inner shell
+      is opened.
+    level: core
+    needs: [effective-nuclear-charge, ion]
+    sources: [hutchinson-concept-development-studies-chemistry, barron-chemistry-main-group-elements, eames-general-chemistry-supplement]
+
+  - id: electron-affinity
+    title: Electron affinity
+    summary: "Energy change when a gaseous atom gains one electron (positive if released). Halogens release most, though chlorine beats fluorine."
+    level: core
+    needs: [effective-nuclear-charge, ion]
+    sources: [barron-chemistry-main-group-elements, eames-general-chemistry-supplement]
+
+lessons:
+  - id: a-place-for-every-electron
+    title: A place for every electron
+    short: A place for each electron
+    goal: >-
+      How to fill an atom with electrons, and why the periodic table has its odd shape.
+    teaches: [electron-configuration]
+
+  - id: the-pull-that-is-left
+    title: The pull that is left
+    short: The pull that is left
+    goal: >-
+      Why an atom with more electrons can be smaller.
+    teaches: [effective-nuclear-charge, atomic-size]
+
+  - id: giving-and-taking-electrons
+    title: Giving and taking electrons
+    short: Giving and taking electrons
+    goal: >-
+      How much it costs to take an electron away, and what an atom gains with another.
+    teaches: [ionisation-energy, electron-affinity]
+
+checkpoint:
+  id: electrons-in-atoms-checkpoint
+  title: Who is who in the table?
+  short: Checkpoint
+  goal: >-
+    Recognise elements from the numbers of their electrons.

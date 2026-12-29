@@ -1,0 +1,93 @@
+format: unit/1
+id: never-still
+title: Never still
+question: Why does nothing inside a cell ever hold still?
+summary: Heat keeps every molecule moving. Follow this jitter from a single grain in water to the way oxygen reaches your cells.
+
+animal:
+  model: hellbender
+  name: Hellbender
+  story: Adult hellbenders have largely non-functional lungs. Instead, they absorb up to 95 per cent of their oxygen through loose, wrinkled folds of skin running along both sides of the body.
+  source: smithsonian-zoo-hellbender
+  where: Fun Facts section
+  link: https://nationalzoo.si.edu/animals/hellbender
+
+concepts:
+  - id: brownian-motion
+    title: Brownian motion
+    summary: A tiny grain in water jitters without end, because the water molecules around it hit it unevenly from all sides.
+    level: foundations
+    needs: [physics/thermal-motion]
+    aliases: [jitter]
+    sources: []
+  - id: random-walk
+    title: A walk without a plan
+    summary: Many steps in random directions lead away from the start, but slowly. Four times as many steps typically take you only twice as far.
+    level: foundations
+    needs: [brownian-motion]
+    related: [mathematics/random-walks]
+    aliases: [drunkards-walk]
+    sources: []
+  - id: diffusion
+    title: Diffusion
+    summary: Random motion spreads particles from where there are many to where there are few, although no single particle knows the way.
+    level: foundations
+    needs: [random-walk]
+    related: [cell-biology/osmosis]
+    sources: []
+  - id: diffusion-time
+    title: The time diffusion takes
+    summary: Ten times the distance takes diffusion about a hundred times as long. It is quick across a cell and far too slow across a body.
+    level: core
+    needs: [diffusion]
+    related: [biology/exchange-surfaces, surface-and-volume]
+    aliases: [mean-square-displacement]
+    sources: []
+  - id: ficks-law
+    title: "Fick's law"
+    summary: Through a thin layer, the flow by diffusion grows with the difference in concentration and with the area, and shrinks with the thickness.
+    level: core
+    needs: [diffusion, chemistry/concentration]
+    related: [biology/exchange-surfaces, mathematics/heat-equation]
+    sources: [wadehra-mathematics-biomedical-physics]
+  - id: thermal-yardstick
+    title: The energy of the jitter
+    summary: Thermal motion hands out energy in portions of about kT. What costs much less happens all the time, what costs far more hardly ever.
+    level: core
+    needs: [brownian-motion, physics/boltzmann-distribution]
+    related: [physics/equipartition-theorem, chemistry/activation-energy]
+    aliases: [kt, thermal-energy]
+    sources: [styer-statistical-mechanics]
+
+lessons:
+  - id: the-dance-of-the-grains
+    title: The dance of the grains
+    short: The dance of the grains
+    goal: Find out what makes a tiny grain in water move without end.
+    teaches: [brownian-motion]
+  - id: a-walk-without-a-plan
+    title: A walk without a plan
+    short: A walk without a plan
+    goal: See how far chance alone can take you.
+    teaches: [random-walk]
+  - id: from-many-to-few
+    title: From many to few
+    short: From many to few
+    goal: See how particles spread out although nothing steers them.
+    teaches: [diffusion]
+  - id: why-you-need-a-heart
+    title: Why you need a heart
+    short: Why you need a heart
+    goal: Work out where diffusion is fast enough, and where a body needs a pump.
+    teaches: [diffusion-time, ficks-law]
+  - id: the-energy-of-the-jitter
+    title: The energy of the jitter
+    short: The energy of the jitter
+    goal: Learn the yardstick that tells which events are common in a cell and which are rare.
+    teaches: [thermal-yardstick]
+
+checkpoint:
+  id: never-still-checkpoint
+  title: Could you breathe through your skin?
+  short: Checkpoint
+  goal: Use jitter, random walks and diffusion to judge what skin can do.

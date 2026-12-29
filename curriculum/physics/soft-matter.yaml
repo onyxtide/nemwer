@@ -1,0 +1,75 @@
+format: unit/1
+id: soft-matter
+title: Soft matter
+question: Is ketchup a liquid?
+summary: "Sauces, sand and glass break the tidy line between liquid and solid."
+
+animal:
+  model: banana-slug
+  name: Banana slug
+  story: >-
+    Banana slug slime sits squarely in the world of soft matter. Made of mucin proteins swollen
+    with water, it is neither a simple liquid nor a solid, behaving instead like a liquid
+    crystal.
+  source: wikipedia-banana-slug
+  where: "Section Description, paragraph on mucus"
+  link: https://en.wikipedia.org/wiki/Banana_slug
+
+concepts:
+  - id: non-newtonian-fluid
+    title: Liquids that change their flow
+    summary: "Ketchup gets thinner when shaken, and a thick mix of starch and water gets hard when hit."
+    level: advanced
+    needs: [viscosity]
+    related: [biophysics/viscoelasticity]
+    aliases: [shear-thinning, shear-thickening]
+  - id: granular-matter
+    title: Granular matter
+    summary: Sand pours like a liquid and carries you like a solid. Its grains are far too heavy for thermal motion to move.
+    level: advanced
+    needs: [static-and-kinetic-friction, thermal-motion]
+    aliases: [angle-of-repose]
+  - id: jamming
+    title: Stuck in a crowd
+    summary: "Grains, foams or droplets turn rigid when packed tightly enough, although no order appears."
+    level: expert
+    needs: [granular-matter, phase-transition]
+  - id: glass-transition
+    title: The riddle of glass
+    summary: "A cooled liquid can become so slow that it counts as solid, while its molecules stay in disorder. Why is still debated."
+    level: expert
+    needs: [viscosity, phase-transition]
+    related: [chemistry/glass-transition]
+  - id: odd-viscosity
+    title: Fluids that push sideways
+    summary: "In fluids made of spinning parts, a flow can cause a force at right angles to it, without using up any energy."
+    level: expert
+    needs: [viscosity, navier-stokes-equations]
+
+lessons:
+  - id: thin-when-shaken
+    title: "Thin when shaken, hard when hit"
+    short: Thin when shaken
+    goal: "Why some liquids can't decide how thick they are."
+    teaches: [non-newtonian-fluid]
+  - id: a-solid-that-pours
+    title: A solid that pours
+    short: A solid that pours
+    goal: "Why sand runs through an hourglass and then suddenly doesn't."
+    teaches: [granular-matter, jamming]
+  - id: the-riddle-of-glass
+    title: The riddle of glass
+    short: The riddle of glass
+    goal: What makes a liquid stop flowing without becoming a crystal.
+    teaches: [glass-transition]
+  - id: fluids-that-push-sideways
+    title: Fluids that push sideways
+    short: Fluids that push sideways
+    goal: What a crowd of spinning things does to a flow.
+    teaches: [odd-viscosity]
+
+checkpoint:
+  id: soft-matter-checkpoint
+  title: The glue of a slug
+  short: Checkpoint
+  goal: Use solids that flow and liquids that hold to explain how a slug climbs a wall.

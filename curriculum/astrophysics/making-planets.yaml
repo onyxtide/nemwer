@@ -1,0 +1,96 @@
+format: unit/1
+id: making-planets
+title: Making planets
+question: How does dust turn into a planet?
+summary: Planets grow in discs around young stars, from grains finer than flour to giants. On the way there are hurdles that nobody has fully explained.
+
+animal:
+  model: caddisfly
+  name: Caddisfly
+  story: >-
+    Many aquatic caddisfly larvae build portable protective cases with silk, strengthened by
+    gravel, sand, twigs or bits of plants. Planets likewise begin from small grains sticking
+    together into larger bodies.
+  source: wikipedia-caddisfly
+  where: Lead, second paragraph, on aquatic larvae building protective cases with silk.
+  link: https://en.wikipedia.org/wiki/Caddisfly
+
+concepts:
+  - id: protoplanetary-discs
+    title: Where planets are born
+    summary: Young stars are circled by discs of gas and dust. The gas is gone after a few million years, so giant planets must form quickly.
+    level: advanced
+    needs: [star-forming-discs]
+    aliases: [minimum-mass-solar-nebula]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: dust-growth
+    title: Dust that sticks
+    summary: Tiny grains stick when they touch, and grow to pebbles. Larger ones bounce off each other or break.
+    level: advanced
+    needs: [protoplanetary-discs]
+    aliases: [bouncing-barrier, fragmentation-barrier]
+    sources: [wikipedia-protoplanetary-disk]
+  - id: drift-barrier
+    title: A headwind for pebbles
+    summary: Gas in the disc orbits a little more slowly than pebbles do. This headwind robs them of speed, and they drift towards the star.
+    level: advanced
+    needs: [dust-growth, physics/drag-force]
+    aliases: [radial-drift, metre-size-barrier]
+    sources: [wikipedia-streaming-instability]
+  - id: streaming-instability
+    title: Stronger in a bunch
+    summary: Pebbles in a bunch feel less headwind, like cyclists in a group. The bunch grows until its own gravity pulls it together.
+    level: advanced
+    needs: [drift-barrier]
+    aliases: [planetesimal-formation]
+    sources: [wikipedia-streaming-instability]
+  - id: core-accretion
+    title: A rush for gas
+    summary: A core of about ten Earth masses pulls in gas faster and faster and becomes a giant. Smaller cores keep only a thin coat.
+    level: advanced
+    needs: [streaming-instability]
+    related: [space-science/snow-line]
+    aliases: [giant-planet-formation]
+    sources: [wikipedia-nebular-hypothesis]
+  - id: planet-migration
+    title: Planets on the move
+    summary: A young planet stirs up waves in the disc, and their pull shifts its orbit. This may have brought some giants close to their stars.
+    level: advanced
+    needs: [core-accretion, physics/angular-momentum]
+    related: [space-science/orbital-resonance]
+    sources: [wikipedia-planetary-migration]
+  - id: disc-gaps
+    title: Rings and gaps
+    summary: Radio telescopes show rings and gaps in many discs around young stars. Some were probably cleared by planets that we can't see yet.
+    level: advanced
+    needs: [planet-migration, telescope-arrays]
+    aliases: [disc-substructures]
+    sources: [alma-hl-tau-rings, wikipedia-protoplanetary-disk]
+
+lessons:
+  - id: dust-that-sticks
+    title: Dust that sticks
+    short: Dust that sticks
+    goal: Find out how grains find each other, and why pebbles stop growing.
+    teaches: [protoplanetary-discs, dust-growth]
+  - id: stronger-in-a-bunch
+    title: Stronger in a bunch
+    short: Stronger in a bunch
+    goal: Save a pebble from falling into its star.
+    teaches: [drift-barrier, streaming-instability]
+  - id: a-rush-for-gas
+    title: A rush for gas
+    short: A rush for gas
+    goal: "Beat the clock: make a Jupiter before the gas is gone."
+    teaches: [core-accretion]
+  - id: planets-on-the-move
+    title: Planets on the move
+    short: Planets on the move
+    goal: See how a planet shifts its orbit, and find hidden planets from the gaps they leave.
+    teaches: [planet-migration, disc-gaps]
+
+checkpoint:
+  id: making-planets-checkpoint
+  title: From dust to Jupiter
+  short: Checkpoint
+  goal: Bring a grain of dust past every hurdle to a planet, and say which step is least certain.

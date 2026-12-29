@@ -1,0 +1,257 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: less-is-enough
+answers:
+- seal: 2bf24673c702
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. Five stripes with 2 bytes each.
+  step: a-knitting-pattern
+  answer: 10.0
+  right: true
+- seal: 0cbaa9705aab
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. With 30 stripes nothing is saved any more.
+  step: when-it-backfires
+  answer:
+    stripes: 29.0
+  right: true
+- seal: f17d83814f6f
+  by: ai
+  'on': '2026-12-27'
+  note: E took some thought. The text up to here doesn't say how zip does with sound. I reasoned that a storm is
+    mostly noise, so hardly anything repeats.
+  step: what-shrinks
+  answer:
+  - - A table that is mostly zeros
+    - A list with the same address 500 times
+    - A drawing with large areas of one colour, stored dot by dot
+  - - A long row of random bits
+    - The recording of a storm
+    - A file that is zipped already
+  right: true
+- seal: '446746964904'
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. 5 x 1 + 6 x 3 = 23.
+  step: short-codes-for-frequent-letters
+  answer: 23.0
+  right: true
+- seal: 62a1db0bd193
+  by: ai
+  'on': '2026-12-27'
+  step: reading-without-gaps
+  answer:
+  - 0
+  right: true
+- seal: b87380dcad48
+  by: ai
+  'on': '2026-12-27'
+  note: Clear. In line 2, I took "it" as the new file.
+  step: throw-something-away
+  answer:
+  - down
+  - down
+  - same
+  right: true
+- seal: dddaf0ee17be
+  by: ai
+  'on': '2026-12-27'
+  step: one-song-four-files
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  right: true
+- seal: f2d5cd9842af
+  by: ai
+  'on': '2026-12-27'
+  note: Clear.
+  step: which-one-for-what
+  answer:
+  - lossless
+  - lossy
+  - gone for good
+  right: true
+- seal: 5d7d216c4f8a
+  by: ai
+  'on': '2026-12-27'
+  step: zip-it-again
+  answer: 2
+  right: true
+- seal: 67c433abcdaf
+  by: ai
+  'on': '2026-12-27'
+  step: the-impossible-program
+  answer: 2.0
+  right: true
+sources:
+- seal: 932b586ac827
+  by: ai
+  'on': '2026-12-27'
+  note: 'Digital audio concepts on MDN, section Audio compression basics, first paragraph. The exact words are there.
+    Remark: the source says that such tools "usually" work this way. Our summary keeps the word, but the text of
+    what-shrinks leaves it out. I read that sentence as a general description, not as "always".'
+  evidence: shorthand
+  verdict: supported
+- seal: dfe633efdefa
+  by: ai
+  'on': '2026-12-27'
+  note: PDF from arXiv, version 15, printed pages 7, 9 and 10. One byte per character in ASCII, the frequencies,
+    the five codes and the exact words are there. The sum is right, 5 × 1 + 6 × 3 = 23 bits.
+  evidence: short-codes
+  verdict: supported
+- seal: b1772f371094
+  by: ai
+  'on': '2026-12-27'
+  note: Version 15 of the PDF, page 9. Definition 1.2.7, remark 1.2.10 and the sentence between them say all of
+    this.
+  evidence: prefix-free
+  verdict: supported
+- seal: 4e5db4084bc0
+  by: ai
+  'on': '2026-12-27'
+  note: Glossary page on MDN, first paragraph. The exact words are there.
+  evidence: lossless-back
+  verdict: supported
+- seal: 61400631f347
+  by: ai
+  'on': '2026-12-27'
+  note: 'Glossary page on MDN, first and last paragraph, and the picture between them. The exact words are there.
+    Remark: "much smaller" rests on one example, a PNG picture that shrinks from 198K to less than 62K. The text
+    speaks of JPEG.'
+  evidence: lossy-gone
+  verdict: supported
+- seal: 6e46fb5c6e85
+  by: ai
+  'on': '2026-12-27'
+  note: 'MDN Glossary, Lossy compression, first paragraph, and Digital audio concepts, the use cases for lossless
+    audio in Audio compression basics. The exact words stand there. Remark: the source says only of sound that compressing
+    again loses more. For a photo it follows from the glossary, which speaks of any content and says that lossy
+    compression discards data.'
+  evidence: dont-edit
+  verdict: supported
+- seal: 179b9c1e6d42
+  by: ai
+  'on': '2026-12-27'
+  note: Glossary page on MDN, second paragraph. JPEG, MP3 and MP4 are named there, and the source says "widely used".
+  evidence: lossy-used
+  verdict: supported
+- seal: 094cb460c5ff
+  by: ai
+  'on': '2026-12-27'
+  note: Compression in HTTP on MDN, the sentence right before the note. The exact words are there. I read "more
+    efficient" as a smaller result, which fits the section.
+  evidence: lossy-better
+  verdict: supported
+- seal: 95e22d71d044
+  by: ai
+  'on': '2026-12-27'
+  note: 'Read both pages. Compression in HTTP, File format compression, first paragraph, has the exact words and
+    says that audio and video use a lot of space. Digital audio concepts, Audio compression basics, first paragraph,
+    says that sound rarely has exactly repeated bytes and is difficult to compress with tools like zip. Remark:
+    the links here lead only to the first page and the home page. The second page is linked under song-sizes.'
+  evidence: made-to-measure
+  verdict: supported
+- seal: fcf90c122387
+  by: ai
+  'on': '2026-12-27'
+  note: Opened the glossary page. The second paragraph has the exact words. That lossless compression is “not enough”
+    for photos isn't in the source, but I read it as a transition.
+  evidence: jpeg-eyes
+  verdict: supported
+- seal: f9eb6f4bd7aa
+  by: ai
+  'on': '2026-12-27'
+  note: 'Read Digital audio concepts, Audio compression basics. The second paragraph has the exact words, 40-50%
+    without loss and 5-20% with modern lossy methods, depending on the complexity of the audio. The third says that
+    the loss is usually difficult for the average listener to discern. Remark: the lesson says "most listeners hardly
+    notice" and leaves out this "usually". I read it as the same meaning in simpler words.'
+  evidence: song-sizes
+  verdict: supported
+- seal: f98691ce0230
+  by: ai
+  'on': '2026-12-27'
+  note: Opened the guide. The first paragraph of File format compression has the exact words. From 100 to 40 kilobytes
+    is 60 percent less, which fits.
+  evidence: text-waste
+  verdict: supported
+- seal: 69baf311210b
+  by: ai
+  'on': '2026-12-27'
+  note: 'Compression in HTTP on MDN, the note at the end of section File format compression. The exact words are
+    there. Remark: the source says that the file can get larger, but not by how much. "A little" is our addition.'
+  evidence: twice-zipped
+  verdict: supported
+reading:
+- seal: b42cdd60bd15
+  by: ai
+  'on': '2026-12-27'
+  note: That the long form takes one byte for each stitch is only implied by "instead of 60". Saying it once would
+    help here and in the next step.
+  part: a-knitting-pattern
+  verdict: ok
+- seal: 4e18dfccf349
+  by: ai
+  'on': '2026-12-27'
+  part: when-it-backfires
+  verdict: ok
+- seal: b2452090eebf
+  by: ai
+  'on': '2026-12-27'
+  note: Each item fits only one group, and each reply says why. The reply about the zipped file already gives the
+    thought that zip-it-again asks for later. That can pass as practice.
+  part: what-shrinks
+  verdict: ok
+- seal: 68de1d087100
+  by: ai
+  'on': '2026-12-27'
+  note: '"ASCII" is used as if it were known, but the sheet doesn''t name it among what came before. The sentence
+    still works, because it says that each letter takes a byte.'
+  part: short-codes-for-frequent-letters
+  verdict: ok
+- seal: 920cc5081989
+  by: ai
+  'on': '2026-12-27'
+  part: reading-without-gaps
+  verdict: ok
+- seal: 99987585b39c
+  by: ai
+  'on': '2026-12-27'
+  note: The text only says that the colours are kept more roughly, but the second item asks about fine details.
+    The picture and the hint help. A few words in the text, that JPEG also drops fine details, would close the gap.
+  part: throw-something-away
+  verdict: ok
+- seal: 6b4bdda34de6
+  by: ai
+  'on': '2026-12-27'
+  note: 'One clear order, the sizes are right, and each reply fits the mix-up behind it. Ideas for the words: "to
+    40 to 50 percent" stumbles, "to between 40 and 50 percent of its size" reads better. "Full size" stands on two
+    files of different size, so "Uncompressed" would be clearer.'
+  part: one-song-four-files
+  verdict: ok
+- seal: 52a009db48d0
+  by: ai
+  'on': '2026-12-27'
+  part: which-one-for-what
+  verdict: ok
+- seal: 4d6dcdf7c278
+  by: ai
+  'on': '2026-12-27'
+  note: The sorting step has already said that a zipped file hardly shrinks. As a repetition in a new form it is
+    still worth it.
+  part: zip-it-again
+  verdict: ok
+- seal: 3f541a33938f
+  by: ai
+  'on': '2026-12-27'
+  part: the-impossible-program
+  verdict: ok
+- seal: 9e43e95b86fc
+  by: ai
+  'on': '2026-12-27'
+  note: '"Compression" is a central word, but it is missing from the word list.'
+  part: lesson
+  verdict: ok

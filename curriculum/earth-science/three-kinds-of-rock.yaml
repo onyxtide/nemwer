@@ -1,0 +1,96 @@
+format: unit/1
+id: three-kinds-of-rock
+title: Three kinds of rock
+question: How can a mountain turn into sand, and the sand into a mountain again?
+summary: Rock from melt, rock from grains, shells and drying water, rock changed by heat and pressure, and how each becomes the others.
+
+animal:
+  model: coelophysis
+  name: Coelophysis
+  story: >-
+    More than 200 million years ago, this small dinosaur lived in what is now Arizona. Wind carried ash there
+    from distant volcanoes. Minerals from the ash crept into fallen trees and grew as crystals. Today the wood
+    is stone.
+  source: nasa-earth-observatory
+  where: Petrified Forest National Park, Arizona
+  link: https://science.nasa.gov/earth/earth-observatory/petrified-forest-national-park-arizona-40563/
+
+concepts:
+  - id: igneous-rock
+    title: Rock from melt
+    summary: Melted rock that has cooled and set. Slow cooling deep down usually grows large crystals, fast cooling at the surface only tiny ones or none.
+    level: foundations
+    needs: [mineral]
+    aliases: [igneous-rock-texture]
+    sources: [earle-physical-geology]
+
+  - id: sedimentary-rock
+    title: Rock from grains
+    summary: Pieces of older rock settle in layers. The weight above presses them together, and minerals from water glue them into new rock.
+    level: foundations
+    needs: [mineral]
+    aliases: [sandstone]
+    sources: [earle-physical-geology]
+
+  - id: rocks-from-life
+    title: Rock from living things
+    summary: Most limestone began as the shells and skeletons of sea creatures. Coal began as plants in swamps.
+    level: foundations
+    needs: [sedimentary-rock]
+    aliases: [limestone, coal]
+    sources: [earle-physical-geology]
+
+  - id: rock-from-drying-water
+    title: Rock from drying water
+    summary: Where a lake or a shallow sea dries up, its salts stay behind as rock. From sea water, gypsum usually comes before rock salt.
+    level: foundations
+    needs: [sedimentary-rock]
+    related: [chemistry/precipitation]
+    aliases: [evaporite, rock-salt]
+    sources: [earle-physical-geology]
+
+  - id: metamorphic-rock
+    title: Rock that has changed
+    summary: Heat, pressure and hot water can turn one rock into another without melting it. Limestone becomes marble in this way.
+    level: foundations
+    needs: [mineral, rocks-from-life]
+    aliases: [marble]
+    sources: [earle-physical-geology, newville-earth-recycles]
+
+  - id: rock-cycle
+    title: Rock cycle
+    summary: Any kind of rock can become any other. The Earth's heat lifts and melts rock, and sunlight drives the water that wears it down.
+    level: foundations
+    needs: [igneous-rock, sedimentary-rock, metamorphic-rock]
+    sources: [earle-physical-geology, newville-earth-recycles]
+
+lessons:
+  - id: born-from-melt
+    title: Born from melt
+    short: Born from melt
+    goal: Read from the size of its crystals how fast a rock has cooled.
+    teaches: [igneous-rock]
+
+  - id: from-sand-and-shells
+    title: From sand and shells
+    short: From sand and shells
+    goal: Turn loose grains, old shells and a drying lake into solid rock.
+    teaches: [sedimentary-rock, rocks-from-life, rock-from-drying-water]
+
+  - id: squeezed-and-baked
+    title: Squeezed and baked
+    short: Squeezed and baked
+    goal: See what heat and pressure do to a rock that never melts.
+    teaches: [metamorphic-rock]
+
+  - id: round-and-round
+    title: Round and round
+    short: Round and round
+    goal: Send a grain of sand once through the whole cycle.
+    teaches: [rock-cycle]
+
+checkpoint:
+  id: three-kinds-of-rock-checkpoint
+  title: A pebble's life story
+  short: Checkpoint
+  goal: Pick up a pebble and tell what it has been through.

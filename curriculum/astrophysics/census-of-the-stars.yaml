@@ -1,0 +1,103 @@
+format: unit/1
+id: census-of-the-stars
+title: A census of the stars
+question: How do you measure a star that is only a point of light?
+summary: Brightness, distance and colour are enough to find a star's power, temperature and size, and to sort all stars in one diagram.
+
+animal:
+  model: harbour-seal
+  name: Harbour seal
+  story: >-
+    At sea, harbour seals cannot rely on distant landmarks. Research cited by BBC Earth suggests
+    some seals can distinguish individual stars and that harbour seals may use the night sky to
+    orient themselves.
+  source: bbc-earth-seal-facts
+  where: Key facts and navigation paragraph on harbour seals distinguishing stars.
+  link: https://www.bbcearth.com/factfiles/animals/mammals/seal
+
+concepts:
+  - id: flux-and-luminosity
+    title: Flux and luminosity
+    summary: Luminosity is a star's whole light power. Flux is the share that lands on a square metre here, and falls with the distance squared.
+    level: core
+    needs: [brightness-and-distance]
+    related: [physics/power]
+    aliases: [inverse-square-law-of-light]
+    sources: [quarles-modern-astrophysics]
+  - id: magnitudes
+    title: The magnitude scale
+    summary: "Astronomers count brightness backwards: a star that is five magnitudes lower sends us a hundred times more light."
+    level: core
+    needs: [flux-and-luminosity, mathematics/logarithms]
+    related: [mathematics/logarithmic-scales]
+    aliases: [apparent-magnitude]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: distance-modulus
+    title: Absolute magnitude
+    summary: A star's absolute magnitude is its magnitude seen from ten parsecs. Compared with the magnitude we see, it gives the distance.
+    level: core
+    needs: [magnitudes, parsec]
+    aliases: [absolute-magnitude]
+    sources: [quarles-modern-astrophysics]
+  - id: stellar-temperature
+    title: Effective temperature
+    summary: A star shines much like a black body. Its effective temperature is that of a black body giving off as much light per square metre.
+    level: core
+    needs: [star-colours, flux-and-luminosity, quantum-mechanics/blackbody-radiation]
+    aliases: [colour-index, stefan-boltzmann-law]
+    sources: [quarles-modern-astrophysics]
+  - id: stellar-radii
+    title: How large is a star?
+    summary: Luminosity and temperature together give the size of a star. At the same temperature, a star of four times the luminosity is twice as wide.
+    level: core
+    needs: [stellar-temperature]
+    sources: [quarles-modern-astrophysics]
+  - id: kinds-of-spectra
+    title: Three kinds of spectrum
+    summary: Hot dense gas shines in all colours, hot thin gas only in bright lines. Cooler gas in front takes out the same lines.
+    level: core
+    needs: [starlight-spectra, quantum-mechanics/emission-and-absorption]
+    aliases: [kirchhoffs-laws-of-spectroscopy]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: spectral-types
+    title: Letters for the stars
+    summary: The letters O, B, A, F, G, K and M sort stars by their lines, from hottest to coolest. The Sun has type G.
+    level: core
+    needs: [kinds-of-spectra, stellar-temperature]
+    aliases: [harvard-classification]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: hr-diagram
+    title: The Hertzsprung–Russell diagram
+    summary: Plot luminosity against temperature, and most stars fall on one band, the main sequence. Giants lie above it, white dwarfs below.
+    level: core
+    needs: [spectral-types, stellar-radii]
+    aliases: [main-sequence, colour-magnitude-diagram]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+
+lessons:
+  - id: how-bright-is-bright
+    title: How bright is bright?
+    short: How bright is bright?
+    goal: Turn the brightness of a star into its power, and learn why astronomers count backwards.
+    teaches: [flux-and-luminosity, magnitudes, distance-modulus]
+  - id: the-size-of-a-point
+    title: The size of a point
+    short: The size of a point
+    goal: Work out how large a star is, although no picture shows more than a dot.
+    teaches: [stellar-temperature, stellar-radii]
+  - id: letters-for-the-stars
+    title: Letters for the stars
+    short: Letters for the stars
+    goal: Read a spectrum the way Annie Cannon did, and give the star its letter.
+    teaches: [kinds-of-spectra, spectral-types]
+  - id: the-map-of-all-stars
+    title: The map of all stars
+    short: The map of all stars
+    goal: Place stars in the most famous diagram of astronomy, and see what its pattern means.
+    teaches: [hr-diagram]
+
+checkpoint:
+  id: census-of-the-stars-checkpoint
+  title: Who is who?
+  short: Checkpoint
+  goal: Match five stars with their places in the diagram, from their light alone.

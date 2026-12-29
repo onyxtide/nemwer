@@ -1,0 +1,94 @@
+format: unit/1
+id: nuclear-physics
+title: Inside the nucleus
+question: Why do both splitting and joining nuclei give energy?
+summary: "A strong force with a short reach explains which nuclei last, how others decay and how a reactor stays steady."
+
+animal:
+  model: fallow-deer
+  name: White fallow deer
+  story: >-
+    A herd of white fallow deer lived at Argonne National Laboratory, a nuclear research
+    laboratory, from before its 1946 opening. After culls of introduced deer, the last sighting
+    was in 2016.
+  source: protectthewhitedeer-argonne
+  where: Section on Argonne National Laboratory and The End of an Era
+  link: https://protectthewhitedeer.com/a-case-of-mistaken-identity
+
+concepts:
+  - id: strong-nuclear-force
+    title: The force that holds nuclei
+    summary: This residual strong force binds protons and neutrons; it turns repulsive at tiny distances and loses to electric repulsion in the heaviest nuclei.
+    level: core
+    needs: [chemistry/atomic-nucleus, coulombs-law, fundamental-forces]
+    aliases: [nuclear-force]
+    sources: [cappellaro-applied-nuclear-physics]
+  - id: nuclear-binding-energy
+    title: Binding energy
+    summary: "A nucleus has less mass than its separate parts. The difference is the energy that binds it, and per particle it is largest near iron."
+    level: core
+    needs: [strong-nuclear-force, mass-energy-equivalence]
+    aliases: [mass-defect]
+    sources: [cappellaro-applied-nuclear-physics]
+  - id: decay-law
+    title: The law of decay
+    summary: In each moment every nucleus of a kind has the same chance to decay. From this alone the exponential curve follows.
+    level: core
+    needs: [half-life, mathematics/exponential-function, mathematics/separable-equations]
+    aliases: [becquerel]
+    sources: [cappellaro-applied-nuclear-physics]
+  - id: beta-decay
+    title: Beta decay
+    summary: "A neutron becomes a proton emitting an electron and antineutrino, or a bound proton becomes a neutron via positron emission or electron capture."
+    level: core
+    needs: [radioactivity, neutrino, antimatter]
+    sources: [cappellaro-applied-nuclear-physics]
+  - id: chain-reaction
+    title: Chain reactions
+    summary: Fission releases neutrons on average that can trigger others. A steady critical reactor keeps on average one neutron starting the next fission.
+    level: core
+    needs: [nuclear-fission]
+    aliases: [nuclear-reactor]
+    sources: [walet-nuclear-particle-physics]
+  - id: liquid-drop-model
+    title: A nucleus as a drop
+    summary: "A nucleus behaves in part like a drop of liquid, with a surface that pulls it together and a charge that pushes it apart."
+    level: advanced
+    needs: [nuclear-binding-energy, surface-tension, coulombs-law]
+    aliases: [semi-empirical-mass-formula]
+    sources: [cappellaro-applied-nuclear-physics, walet-nuclear-particle-physics]
+  - id: nuclear-shell-model
+    title: Shells in the nucleus
+    summary: "Nuclei with certain magic numbers of protons or neutrons are unusually stable, because their levels come in shells."
+    level: advanced
+    needs: [liquid-drop-model, quantum-mechanics/exclusion-principle, quantum-mechanics/energy-levels, quantum-mechanics/spin]
+    aliases: [magic-numbers]
+    sources: [cappellaro-applied-nuclear-physics, walet-nuclear-particle-physics]
+
+lessons:
+  - id: a-short-reach
+    title: "Strong, with a short reach"
+    short: "Strong, with a short reach"
+    goal: Why the parts of a nucleus weigh more than the whole.
+    teaches: [strong-nuclear-force, nuclear-binding-energy]
+  - id: chance-and-change
+    title: Chance and change
+    short: Chance and change
+    goal: How a law without any memory gives such a smooth curve.
+    teaches: [decay-law, beta-decay]
+  - id: one-leads-to-the-next
+    title: One leads to the next
+    short: One leads to the next
+    goal: How a nuclear power station keeps a reaction steady.
+    teaches: [chain-reaction]
+  - id: drops-and-shells
+    title: Drops and shells
+    short: Drops and shells
+    goal: "Two pictures of the nucleus that both work, and where each one fails."
+    teaches: [liquid-drop-model, nuclear-shell-model]
+
+checkpoint:
+  id: nuclear-physics-checkpoint
+  title: The white deer
+  short: Checkpoint
+  goal: "Use binding energy, decay and chain reactions to tell what was studied behind the fence."

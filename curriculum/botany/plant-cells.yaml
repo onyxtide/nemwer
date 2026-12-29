@@ -1,0 +1,89 @@
+format: unit/1
+id: plant-cells
+title: Plant cells
+question: How can a plant stand up without bones?
+summary: "Walls, water pressure and coloured bags: what makes a plant cell different from yours."
+
+animal:
+  model: giant-panda
+  name: Giant panda
+  story: >-
+    Giant pandas have a carnivore-like digestive system yet eat bamboo almost exclusively, 20 to 40 pounds a day. Gut microbes help them break down bamboo's tough cellulose.
+  source: natgeo-panda-bamboo-microbes
+  where: "Section 'The Panda's Powerful Gut'"
+  link: https://www.nationalgeographic.com/animals/article/130910-panda-poop-might-help-turn-plants-into-fuel
+
+concepts:
+  - id: plant-cell-parts
+    title: What is special in a plant cell
+    summary: "Three things set most plant cells apart from ours: a wall around them, a large vacuole full of sap, and plastids such as chloroplasts."
+    level: core
+    needs: [cell-biology/cell, cell-biology/organelle]
+    aliases: [vacuole]
+    sources: [bellairs-plant-anatomy-physiology, shipunov-introduction-botany]
+
+  - id: plastids
+    title: Plastids
+    summary: Chloroplasts belong to a family of organelles that can change into one another. Others store starch or colour flowers and fruits.
+    level: core
+    needs: [plant-cell-parts]
+    related: [cell-biology/chloroplast, cell-biology/endosymbiosis]
+    aliases: [amyloplast, chromoplast]
+    sources: [bellairs-plant-anatomy-physiology, shipunov-introduction-botany]
+
+  - id: cell-wall
+    title: The cell wall
+    summary: Cellulose fibres sit in a softer matrix of sugars, shaping the cell while letting water and small molecules pass.
+    level: core
+    needs: [plant-cell-parts]
+    aliases: [cellulose, pectin]
+    sources: [delmer-plant-cell-wall, bellairs-plant-anatomy-physiology]
+
+  - id: turgor
+    title: Turgor
+    summary: Water entering a solute-rich cell presses it against its wall like air in a tyre; losing pressure causes wilting.
+    level: core
+    needs: [cell-wall, cell-biology/osmosis]
+    related: [biophysics/osmotic-pressure]
+    aliases: [turgor-pressure]
+    sources: [bellairs-plant-anatomy-physiology, kimball-biology]
+
+  - id: plasmodesmata
+    title: Channels between plant cells
+    summary: Fine channels run through the walls and join neighbouring cells. Sugar, signals and even some proteins can pass.
+    level: core
+    needs: [cell-wall]
+    sources: [bellairs-plant-anatomy-physiology]
+
+  - id: simple-cell-types
+    title: Three simple kinds of cell
+    summary: Thin-walled parenchyma does most metabolism; collenchyma supports growing parts; thick-walled sclerenchyma strengthens tissues, often after cell death.
+    level: core
+    needs: [cell-wall]
+    aliases: [parenchyma, collenchyma, sclerenchyma]
+    sources: [bellairs-plant-anatomy-physiology, shipunov-introduction-botany]
+
+lessons:
+  - id: what-is-in-a-plant-cell
+    title: What is in a plant cell
+    short: What is in a plant cell
+    goal: Find the three things that your own cells lack, and see what they do.
+    teaches: [plant-cell-parts, plastids]
+
+  - id: walls-and-pressure
+    title: Walls and pressure
+    short: Walls and pressure
+    goal: See how water and a strong wall together make a soft plant stiff.
+    teaches: [cell-wall, turgor]
+
+  - id: connected-cells
+    title: Connected cells
+    short: Connected cells
+    goal: See how cells share what they have, and how three simple kinds divide the work.
+    teaches: [plasmodesmata, simple-cell-types]
+
+checkpoint:
+  id: plant-cells-checkpoint
+  title: The wilted lettuce
+  short: Checkpoint
+  goal: Explain crisp, wilted and cooked vegetables with walls, water and pressure.

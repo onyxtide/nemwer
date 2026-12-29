@@ -1,0 +1,93 @@
+format: unit/1
+id: ways-to-say-it
+title: Ways to say it
+question: Why are there so many programming languages?
+summary: Different ways to think about a program, and what a language checks and does for you.
+
+animal:
+  model: black-phoebe
+  name: Black phoebe
+  story: >-
+    Blackbirds learn their song from adults. A black phoebe can sing without anybody's help. There
+    is more than one way to come by a song, and more than one way to write a program.
+  source: kantorek-how-do-birds-sing
+  where: Figure 2
+
+concepts:
+  - id: programming-paradigms
+    title: Styles of programming
+    summary: You can write a program as steps that change values, as objects that send messages, or as functions that compute. Each makes other things easy.
+    level: core
+    needs: [functions-in-code, loops]
+    sources: [abelson-sicp, klabnik-rust-programming-language]
+  - id: objects-and-classes
+    title: Objects and classes
+    summary: An object holds data together with the functions that belong to it. A class is the plan by which such objects are made.
+    level: core
+    needs: [programming-paradigms, dictionaries, abstraction]
+    aliases: [object-oriented-programming]
+    sources: [swaroop-byte-of-python, davies-blueprints, klabnik-rust-programming-language]
+  - id: inheritance
+    title: One call, many answers
+    summary: Several classes can build on one parent or keep one promise. The same call then works for all, and each answers in its own way.
+    level: core
+    needs: [objects-and-classes]
+    related: [abstract-data-types, modularity]
+    aliases: [polymorphism, interfaces, subclass]
+    sources: [swaroop-byte-of-python, davies-blueprints, klabnik-rust-programming-language]
+  - id: higher-order-functions
+    title: Functions as values
+    summary: Hand one function to another, or get one back as a result. One general tool then does many jobs, such as sorting by any rule.
+    level: core
+    needs: [functions-in-code]
+    related: [scope, lambda-calculus, mathematics/composite-functions]
+    aliases: [closures, functional-programming]
+    sources: [abelson-sicp, klabnik-rust-programming-language]
+  - id: interpreters
+    title: A program that runs programs
+    summary: An interpreter reads a program and does what it says. The heart of a small one is short, because it calls itself for every part.
+    level: core
+    needs: [recursion, binary-trees, higher-order-functions]
+    related: [scope, universal-machine, syntax-tree]
+    sources: [abelson-sicp]
+  - id: static-and-dynamic-types
+    title: Types
+    summary: A type says what kind of value something is. Some languages check types before the program runs, others only when a value is used.
+    level: core
+    needs: [program-variables]
+    related: [type-checking]
+    aliases: [type-systems]
+    sources: [klabnik-rust-programming-language, abelson-sicp, busbee-programming-fundamentals]
+
+lessons:
+  - id: three-ways-to-write-it
+    title: Three ways to write it
+    short: Three ways to write it
+    goal: See one small task solved in three styles.
+    teaches: [programming-paradigms, objects-and-classes]
+  - id: cats-and-dogs-answer
+    title: Cats and dogs answer
+    short: Cats and dogs answer
+    goal: Give one order to many kinds of objects, and predict what each of them does.
+    teaches: [inheritance]
+  - id: functions-that-take-functions
+    title: Functions that take functions
+    short: Functions on functions
+    goal: Build tools that build tools.
+    teaches: [higher-order-functions]
+  - id: a-tiny-language
+    title: A tiny language
+    short: A tiny language
+    goal: Write a small program that runs other programs.
+    teaches: [interpreters]
+  - id: what-kind-of-thing-is-it
+    title: What kind of thing is it?
+    short: What kind of thing is it?
+    goal: Catch a mistake before the program has even started.
+    teaches: [static-and-dynamic-types]
+
+checkpoint:
+  id: ways-to-say-it-checkpoint
+  title: The right tongue
+  short: Checkpoint
+  goal: Match a task with a style, and say what the language should check.

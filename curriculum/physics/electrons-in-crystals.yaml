@@ -1,0 +1,96 @@
+format: unit/1
+id: electrons-in-crystals
+title: Electrons in crystals
+question: How can an electron pass millions of atoms without hitting one?
+summary: "Waves that fit a pattern glide through it. Where they don't, metals end and riddles begin."
+
+animal:
+  model: yellow-paper-wasp
+  name: Yellow paper wasp
+  story: >-
+    Yellow paper wasps (Polistes wattii) build flat hexagonal combs from wood pulp. When a
+    five-sided cell slips in, they pair it with a seven-sided cell to keep the sheet straight,
+    mirroring defects in graphene.
+  source: the-hindu-wasps-nest-geometry
+  where: Paragraphs on pentagon-heptagon pairs and graphene
+  link: https://www.thehindu.com/sci-tech/energy-and-environment/wasps-nest-geometry-pentagon-heptagon-ashoka-university/article67030895.ece
+
+concepts:
+  - id: reciprocal-lattice
+    title: The lattice of waves
+    summary: "Every crystal has a second lattice, made of the waves that fit its pattern. X-ray pictures show this one."
+    level: advanced
+    needs: [crystal-lattice, bragg-diffraction, mathematics/fourier-series]
+    aliases: [brillouin-zone]
+    sources: [akhmerov-open-solid-state-notes]
+  - id: phonon
+    title: Sound in packets
+    summary: "The vibrations of a crystal come in packets, as light does. They carry sound, and in insulators most of the heat."
+    level: advanced
+    needs: [normal-modes, crystal-lattice, wave-dispersion, quantum-mechanics/quantum-harmonic-oscillator]
+    related: [debye-model]
+    sources: [akhmerov-open-solid-state-notes, styer-statistical-mechanics]
+  - id: bloch-theorem
+    title: Waves that fit the pattern
+    summary: "In a perfect crystal an electron is a wave that repeats with the lattice. The regular atoms don't scatter it at all."
+    level: advanced
+    needs: [reciprocal-lattice, energy-bands, quantum-mechanics/schrodinger-equation]
+    sources: [akhmerov-open-solid-state-notes]
+  - id: tight-binding-model
+    title: Hopping from atom to atom
+    summary: "Electrons that can hop from atom to atom form a band. The easier they hop, the wider the band."
+    level: advanced
+    needs: [bloch-theorem, energy-bands]
+    sources: [akhmerov-open-solid-state-notes]
+  - id: effective-mass
+    title: Effective mass
+    summary: "Inside a crystal an electron answers a push as if it had another mass, set by the curve of its band."
+    level: advanced
+    needs: [bloch-theorem, group-velocity, newtons-second-law, mathematics/second-derivative]
+    sources: [akhmerov-open-solid-state-notes]
+  - id: fermi-surface
+    title: The Fermi surface
+    summary: The surface between filled and empty electron waves decides how a metal conducts.
+    level: advanced
+    needs: [fermi-gas, reciprocal-lattice, bloch-theorem]
+    sources: [akhmerov-open-solid-state-notes]
+  - id: mott-insulator
+    title: Stuck by their own repulsion
+    summary: "Some materials should conduct, yet their electrons block each other's way. Plain band theory misses this."
+    level: expert
+    needs: [tight-binding-model, coulombs-law]
+    aliases: [hubbard-model]
+    sources: [akhmerov-open-solid-state-notes]
+
+lessons:
+  - id: the-crystals-second-lattice
+    title: "The crystal's second lattice"
+    short: "The crystal's second lattice"
+    goal: How to read the bright spots in an X-ray picture.
+    teaches: [reciprocal-lattice]
+  - id: sound-in-packets
+    title: Sound in packets
+    short: Sound in packets
+    goal: Why vibrations in a crystal travel as packets that carry sound and heat.
+    teaches: [phonon]
+  - id: waves-that-fit
+    title: Waves that fit
+    short: Waves that fit
+    goal: How an electron slips through a forest of atoms.
+    teaches: [bloch-theorem, tight-binding-model]
+  - id: heavier-or-lighter
+    title: Heavier or lighter than itself
+    short: Heavier or lighter
+    goal: How a crystal changes what a push can do.
+    teaches: [effective-mass, fermi-surface]
+  - id: a-traffic-jam-of-electrons
+    title: A traffic jam of electrons
+    short: A traffic jam of electrons
+    goal: When a metal on paper turns out to be an insulator.
+    teaches: [mott-insulator]
+
+checkpoint:
+  id: electrons-in-crystals-checkpoint
+  title: A nest of hexagons
+  short: Checkpoint
+  goal: Use lattices and waves on the pattern that wasps and carbon atoms share.

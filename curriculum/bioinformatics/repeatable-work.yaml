@@ -1,0 +1,102 @@
+format: unit/1
+id: repeatable-work
+title: Work that can be repeated
+question: Could a stranger get your result from your files?
+summary: "Good habits that make an analysis easy to check: tidy tables, typed commands, a history of changes, and the same tools everywhere."
+
+animal:
+  model: swamp-sparrow
+  name: Swamp sparrow
+  story: >-
+    Young swamp sparrows copy the most popular local songs, matching them more than 98% of the time.
+    Passed from generation to generation, some song types may persist for 500 years or more.
+  source: duke-swamp-sparrow-song-traditions
+  where: Article body
+  link: https://www.sciencedaily.com/releases/2018/06/180620094815.htm
+
+concepts:
+  - id: tidy-data
+    title: A table a machine can read
+    summary: One row for each thing you measured, one column for each property, and one value in each box. Then any program can read it.
+    level: foundations
+    needs: []
+    sources: [data-carpentry-genomics]
+  - id: sample-metadata
+    title: Data about the data
+    summary: Who took the sample, when, where and how. Without such notes, even perfect data can't answer a question.
+    level: foundations
+    needs: [tidy-data]
+    sources: [data-carpentry-genomics, oza-ten-simple-rules-using]
+  - id: command-line
+    title: Typing to a computer
+    summary: Instead of clicking, you type what the computer should do. The same line can then be kept, shared and repeated on a thousand files.
+    level: foundations
+    needs: []
+    sources: [data-carpentry-genomics, hendrix-applied-bioinformatics, lee-happy-belly-bioinformatics]
+  - id: version-control
+    title: A diary of changes
+    summary: A program keeps every saved version of your files, with who changed what and why, so that you can always go back.
+    level: foundations
+    needs: [command-line]
+    aliases: [git]
+    sources: [blischak-version-control-git]
+  - id: software-environment
+    title: The same tools everywhere
+    summary: The result can depend on the version of each tool. An environment writes the versions down, or packs the tools up with the analysis.
+    level: core
+    needs: [command-line]
+    aliases: [container]
+    sources: [turing-way, denecker-fair-bioinfo-turnkey-training]
+  - id: workflow
+    title: A recipe that runs itself
+    summary: Steps are listed with what each one needs, so a machine runs them in order and repeats only what changed.
+    level: core
+    needs: [command-line]
+    aliases: [pipeline]
+    sources: [galaxy-training-network, data-carpentry-genomics]
+  - id: code-testing
+    title: Trust, but test
+    summary: Give your program small problems with known answers, and let it try them again after every change.
+    level: core
+    needs: [reusable-functions]
+    sources: [turing-way, irving-research-software-engineering-python]
+  - id: computational-notebook
+    title: Text, code and results together
+    summary: A document that holds the explanation, the code and its results side by side. It must run from top to bottom to prove anything.
+    level: core
+    needs: [conditions-and-loops]
+    aliases: [jupyter]
+    sources: [turing-way]
+
+lessons:
+  - id: a-table-a-machine-can-read
+    title: A table a machine can read
+    short: A tidy table
+    goal: Turn a messy table into one that nobody has to guess about.
+    teaches: [tidy-data, sample-metadata]
+  - id: typing-to-a-computer
+    title: Typing to a computer
+    short: Typing to a computer
+    goal: Join small commands together to do in a second what takes a day by hand.
+    teaches: [command-line]
+  - id: a-diary-of-changes
+    title: A diary of changes
+    short: A diary of changes
+    goal: Go back to any earlier version of your work, and see who changed what.
+    teaches: [version-control]
+  - id: the-same-result-elsewhere
+    title: The same result somewhere else
+    short: Same result elsewhere
+    goal: Pack an analysis so that it gives the same answer on another computer.
+    teaches: [software-environment, workflow]
+  - id: trust-but-test
+    title: Trust, but test
+    short: Trust, but test
+    goal: Find out that your program is wrong before somebody else does.
+    teaches: [code-testing, computational-notebook]
+
+checkpoint:
+  id: repeatable-work-checkpoint
+  title: Could a stranger do it?
+  short: Checkpoint
+  goal: Repair a small analysis until somebody else can run it and get the same answer.

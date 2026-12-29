@@ -1,0 +1,84 @@
+format: unit/1
+id: phase-space
+title: Phase space
+question: Can you see every possible motion at once?
+summary: "A single point holds the whole state of a system. Watching clouds of such points shows what motion can and can't do."
+
+animal:
+  model: tabby-cat
+  name: "Arnold's cat"
+  story: >-
+    In 1967 Vladimir Arnold and André Avez illustrated chaos on a torus by stretching and
+    folding the outline of a cat. The area stays constant while the picture mixes across the
+    whole square.
+  source: wikipedia-arnolds-cat-map
+  where: Lead and section Name
+  link: https://en.wikipedia.org/wiki/Arnold%27s_cat_map
+
+concepts:
+  - id: hamiltonian-mechanics
+    title: Hamiltonian mechanics
+    summary: "The energy, written with positions and momenta, gives linked equations that carry a system forward in time."
+    level: advanced
+    needs: [euler-lagrange-equation, momentum, mathematics/partial-derivative]
+    related: [quantum-mechanics/hamiltonian]
+    aliases: [hamiltons-equations]
+  - id: phase-space
+    title: Phase space
+    summary: "Each point of phase space is a full state, with all positions and momenta. The paths of a system never cross there."
+    level: advanced
+    needs: [hamiltonian-mechanics, mathematics/phase-plane]
+  - id: liouvilles-theorem
+    title: "Liouville's theorem"
+    summary: "A cloud of starting points keeps its volume in phase space as it moves, however much it is stretched and folded."
+    level: advanced
+    needs: [phase-space, mathematics/divergence]
+  - id: poisson-bracket
+    title: Poisson brackets
+    summary: "One operation tells how any quantity changes along the motion, and which ones are conserved."
+    level: advanced
+    needs: [hamiltonian-mechanics]
+    related: [quantum-mechanics/commutator]
+  - id: canonical-transformation
+    title: Canonical transformations
+    summary: "Some changes of positions and momenta keep the form of Hamilton's equations. A good one makes a hard problem easy."
+    level: advanced
+    needs: [poisson-bracket]
+  - id: action-angle-variables
+    title: Action and angle
+    summary: "For a repeating motion there are variables in which one stays fixed and the other grows steadily, like the hand of a clock."
+    level: advanced
+    needs: [canonical-transformation, harmonic-oscillator]
+  - id: adiabatic-invariant
+    title: What slow changes leave alone
+    summary: "When you shorten a pendulum slowly, its energy divided by its frequency stays nearly the same."
+    level: advanced
+    needs: [action-angle-variables, pendulum]
+
+lessons:
+  - id: a-point-that-knows-everything
+    title: A point that knows everything
+    short: A point for every state
+    goal: How one point can hold the past and the future of a machine.
+    teaches: [hamiltonian-mechanics, phase-space]
+  - id: a-cloud-that-keeps-its-size
+    title: A cloud that keeps its size
+    short: A cloud that keeps its size
+    goal: Why many possible states can be stretched but never squeezed together.
+    teaches: [liouvilles-theorem]
+  - id: better-variables
+    title: Better variables
+    short: Better variables
+    goal: How to look at a problem from the side where it is easy.
+    teaches: [poisson-bracket, canonical-transformation]
+  - id: slowly-does-it
+    title: Slowly does it
+    short: Slowly does it
+    goal: What stays the same when a system changes slowly.
+    teaches: [action-angle-variables, adiabatic-invariant]
+
+checkpoint:
+  id: phase-space-checkpoint
+  title: The stretched cat
+  short: Checkpoint
+  goal: "Use phase space to follow a picture that is stretched, cut and put back together."

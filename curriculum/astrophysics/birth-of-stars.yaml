@@ -1,0 +1,100 @@
+format: unit/1
+id: birth-of-stars
+title: The birth of stars
+question: Why doesn't a gas cloud turn into one giant star?
+summary: How a cold cloud gives way to its own weight, breaks into pieces and wastes most of its gas, and why small stars are by far the most common.
+
+animal:
+  model: tarantula
+  name: Tarantula
+  story: >-
+    The Tarantula Nebula owes its name to bright patches of gas resembling spider legs. Those
+    filaments stretch around hot, massive stars—making 30 Doradus, 170,000 light years away, what
+    ESO calls a monstrous stellar factory.
+  source: eso-images
+  where: Press release eso0650, opening paragraphs on the name and "monstrous stellar factory".
+  link: https://www.eso.org/public/news/eso0650/
+
+concepts:
+  - id: jeans-mass
+    title: When a cloud gives way
+    summary: A cloud collapses when its gravity beats its pressure. The colder and denser the gas, the less of it is needed.
+    level: advanced
+    needs: [star-birth, virial-theorem, molecular-clouds]
+    aliases: [jeans-instability]
+    sources: [quarles-modern-astrophysics, krumholz-notes-star-formation]
+  - id: free-fall-collapse
+    title: Falling without support
+    summary: Without pressure, a cloud falls in within a time that depends only on its density. The dense middle gets there first.
+    level: advanced
+    needs: [jeans-mass]
+    aliases: [free-fall-time, inside-out-collapse]
+    sources: [quarles-modern-astrophysics, krumholz-notes-star-formation]
+  - id: fragmentation
+    title: Many stars from one cloud
+    summary: As a cool cloud gets denser, ever smaller pieces can collapse on their own. This ends when the gas traps its heat.
+    level: advanced
+    needs: [jeans-mass]
+    sources: [quarles-modern-astrophysics, krumholz-notes-star-formation]
+  - id: initial-mass-function
+    title: How many stars of each mass?
+    summary: For each star like the Sun or heavier, many lighter ones are born. The mix is almost the same all over our galaxy.
+    level: advanced
+    needs: [fragmentation]
+    related: [mathematics/logarithmic-scales]
+    aliases: [salpeter-slope]
+    sources: [krumholz-notes-star-formation, quarles-modern-astrophysics]
+  - id: star-forming-discs
+    title: Too much spin
+    summary: A cloud that shrinks spins faster, like a skater pulling in the arms. So most gas first settles in a disc around the young star.
+    level: advanced
+    needs: [free-fall-collapse, physics/conservation-of-angular-momentum]
+    sources: [quarles-modern-astrophysics, krumholz-notes-star-formation]
+  - id: protostars
+    title: Protostars
+    summary: A young star shines before fusion starts, with heat from gas that falls onto it and from its own shrinking.
+    level: advanced
+    needs: [star-forming-discs, virial-theorem]
+    aliases: [hayashi-track, pre-main-sequence-stars]
+    sources: [quarles-modern-astrophysics, krumholz-notes-star-formation]
+  - id: stellar-feedback
+    title: How young stars stop the flow
+    summary: Jets, light and winds from young stars blow the rest of the cloud away. So most of its gas never becomes stars.
+    level: advanced
+    needs: [protostars, ionised-nebulae]
+    sources: [krumholz-notes-star-formation, chevance-molecular-cloud-lifecycle]
+  - id: star-formation-law
+    title: A very slow factory
+    summary: Where galaxies hold more gas, they form more stars. Yet only about one per cent of a cloud turns into stars in each free-fall time.
+    level: advanced
+    needs: [molecular-clouds, free-fall-collapse]
+    aliases: [kennicutt-schmidt-law, star-formation-efficiency]
+    sources: [krumholz-notes-star-formation]
+
+lessons:
+  - id: when-a-cloud-gives-way
+    title: When a cloud gives way
+    short: When a cloud gives way
+    goal: Work out how much gas it takes to make a star, and how long the fall lasts.
+    teaches: [jeans-mass, free-fall-collapse]
+  - id: many-stars-from-one-cloud
+    title: Many stars from one cloud
+    short: Many stars from one cloud
+    goal: See a cloud break into pieces, and count the stars of each size.
+    teaches: [fragmentation, initial-mass-function]
+  - id: too-much-spin
+    title: Too much spin
+    short: Too much spin
+    goal: Find out why a cloud can't fall straight in, and what a star looks like before it burns.
+    teaches: [star-forming-discs, protostars]
+  - id: wasteful-nurseries
+    title: Wasteful nurseries
+    short: Wasteful nurseries
+    goal: See why a galaxy full of gas makes only a few stars a year.
+    teaches: [stellar-feedback, star-formation-law]
+
+checkpoint:
+  id: birth-of-stars-checkpoint
+  title: Run a star nursery
+  short: Checkpoint
+  goal: Decide which clouds will collapse, how many stars they make, and when it stops.

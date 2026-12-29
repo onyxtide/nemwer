@@ -1,0 +1,96 @@
+format: unit/1
+id: how-mountains-wear-away
+title: How mountains wear away
+question: Where does a mountain go when it wears away?
+summary: How rock breaks and rots, how water, wind and ice carry it off, and how it turns into soil.
+
+animal:
+  model: oreodont
+  name: Oreodont
+  story: >-
+    Oreodonts, mammals that looked a little like sheep, walked across South Dakota when savannah replaced the
+    forests there. Mud and ash buried their world. Later, erosion cut it open into the spires and canyons of the
+    Badlands.
+  source: nasa-earth-observatory
+  where: Badlands National Park
+  link: https://earthobservatory.nasa.gov/images/88628/badlands-national-park
+
+concepts:
+  - id: weathering
+    title: Weathering
+    summary: Frost, roots, salt, water and air break and rot rock on the spot.
+    level: foundations
+    needs: [rock-forming-minerals]
+    related: [chemistry/acid-rain]
+    sources: [earle-physical-geology]
+
+  - id: erosion
+    title: Erosion
+    summary: Water, wind, ice and gravity pick up the broken pieces and carry them away.
+    level: foundations
+    needs: [weathering]
+    sources: [earle-physical-geology]
+
+  - id: deposition
+    title: Deposition
+    summary: Where water or wind slows down, it drops its load. Large grains settle first, and the finest mud last.
+    level: foundations
+    needs: [erosion]
+    aliases: [sedimentation]
+    sources: [earle-physical-geology]
+
+  - id: landslide
+    title: Landslides
+    summary: A slope gives way when gravity beats the strength that holds it. Steeper slopes and water in the ground make that more likely.
+    level: foundations
+    needs: [weathering]
+    related: [physics/friction]
+    aliases: [mass-wasting]
+    sources: [earle-physical-geology]
+
+  - id: soil-creep
+    title: The slow crawl of a slope
+    summary: "Soil creeps downhill by millimetres to centimetres a year. Frost can help: it lifts the grains, and they settle lower. Tree trunks may bend."
+    level: foundations
+    needs: [landslide]
+    aliases: [solifluction]
+    sources: [earle-physical-geology]
+
+  - id: soil
+    title: Soil
+    summary: "Broken rock, rotted plants, water, air and life together. It forms slowly: a thick soil often needs thousands of years."
+    level: foundations
+    needs: [weathering]
+    related: [ecology/ecosystem]
+    sources: [earle-physical-geology, ritter-physical-environment]
+
+lessons:
+  - id: rock-falls-apart
+    title: Rock falls apart
+    short: Rock falls apart
+    goal: Break a rock with frost and roots, and rot it with rain.
+    teaches: [weathering]
+
+  - id: carried-off-and-dropped
+    title: Carried off and dropped
+    short: Carried off and dropped
+    goal: Send grains down a river, and see which of them settle first.
+    teaches: [erosion, deposition]
+
+  - id: when-a-slope-gives-way
+    title: When a slope gives way
+    short: When a slope gives way
+    goal: Load, steepen and soak a slope until it gives way, and see how even a quiet slope crawls.
+    teaches: [landslide, soil-creep]
+
+  - id: ground-that-lives
+    title: Ground that lives
+    short: Ground that lives
+    goal: Build soil from rock, and see why it takes so long.
+    teaches: [soil]
+
+checkpoint:
+  id: how-mountains-wear-away-checkpoint
+  title: Where did the mountain go?
+  short: Checkpoint
+  goal: Follow a mountain from its summit to the sea, grain by grain.

@@ -1,0 +1,101 @@
+format: unit/1
+id: universe-in-equations
+title: The universe in equations
+question: How can one equation describe the whole universe?
+summary: If the universe looks the same everywhere, a single number can describe how it grows. What follows from that for its past, its shape and its future.
+
+animal:
+  model: inchworm
+  name: Inchworm
+  story: >-
+    Geometer moth caterpillars—also called inchworms—move in loops that look as if they measure
+    the ground. Their Greek root means earth-measurer. Cosmologists similarly measure the
+    universe's changing size with one scale factor.
+  source: wikipedia-geometer-moth
+  where: Lead and section "Caterpillars", on the names inchworm and earth-measurer.
+  link: https://en.wikipedia.org/wiki/Geometer_moth
+
+concepts:
+  - id: cosmological-principle
+    title: The same everywhere
+    summary: On the largest scales, the universe looks the same from every place and in every direction. So far this assumption fits what we see.
+    level: advanced
+    needs: [expanding-universe]
+    aliases: [homogeneity-and-isotropy]
+    sources: [knox-cosmology-workbook, quarles-cosmology]
+  - id: scale-factor
+    title: One number for everything
+    summary: The scale factor compares distances between far galaxies with those of today. When it was one half, they were half as far apart.
+    level: advanced
+    needs: [cosmological-principle, cosmological-redshift]
+    sources: [knox-cosmology-workbook]
+  - id: curvature-of-space
+    title: The shape of space
+    summary: Space could be curved like the surface of a ball or a saddle, but in three dimensions. Measurements show that it is almost perfectly flat.
+    level: advanced
+    needs: [scale-factor]
+    related: [physics/curved-spacetime, mathematics/spherical-geometry]
+    aliases: [flat-universe]
+    sources: [knox-cosmology-workbook]
+  - id: friedmann-equation
+    title: The equation of the universe
+    summary: This equation links how fast space grows with what it contains and how it is curved. It resembles the energy of a stone thrown upwards.
+    level: advanced
+    needs: [scale-factor, curvature-of-space, mathematics/differential-equation, physics/conservation-of-energy]
+    aliases: [critical-density]
+    sources: [knox-cosmology-workbook, quarles-cosmology]
+  - id: cosmic-eras
+    title: Radiation, matter, dark energy
+    summary: As space grows, radiation thins out faster than matter, and dark energy hardly at all. So each has ruled the universe in its turn.
+    level: advanced
+    needs: [friedmann-equation, recipe-of-the-universe]
+    sources: [knox-cosmology-workbook]
+  - id: cosmological-distances
+    title: More than one distance
+    summary: In a growing universe, brightness and size give different distances. Very far galaxies even look larger on the sky again.
+    level: advanced
+    needs: [scale-factor, flux-and-luminosity]
+    aliases: [luminosity-distance, angular-diameter-distance]
+    sources: [knox-cosmology-workbook]
+  - id: cosmic-horizons
+    title: How far can we see?
+    summary: Light has had only 13.8 billion years to reach us. But space grew meanwhile, so the visible edge is now 46 billion light years away.
+    level: advanced
+    needs: [cosmological-distances]
+    aliases: [particle-horizon, observable-universe]
+    sources: [knox-cosmology-workbook]
+  - id: cosmic-acceleration
+    title: Faster and faster
+    summary: Far supernovae are fainter than a slowing growth would make them. For some five billion years the growth has been speeding up.
+    level: advanced
+    needs: [cosmic-eras, type-ia-supernovae-as-candles, cosmological-distances]
+    aliases: [dark-energy]
+    sources: [knox-cosmology-workbook, openstax-astronomy-older]
+
+lessons:
+  - id: one-number-for-everything
+    title: One number for everything
+    short: One number for everything
+    goal: Describe the growth of all space with a single number.
+    teaches: [cosmological-principle, scale-factor]
+  - id: the-equation-of-the-universe
+    title: The equation of the universe
+    short: The equation of the universe
+    goal: Throw a stone and a universe upwards, and see which of them comes back.
+    teaches: [curvature-of-space, friedmann-equation, cosmic-eras]
+  - id: how-far-is-far
+    title: How far is far?
+    short: How far is far?
+    goal: Find out why one galaxy can have several distances, and all of them are right.
+    teaches: [cosmological-distances, cosmic-horizons]
+  - id: faster-and-faster
+    title: Faster and faster
+    short: Faster and faster
+    goal: Follow the evidence that surprised everybody in 1998.
+    teaches: [cosmic-acceleration]
+
+checkpoint:
+  id: universe-in-equations-checkpoint
+  title: Run the universe backwards
+  short: Checkpoint
+  goal: Choose what a universe contains, and predict its past and its future.

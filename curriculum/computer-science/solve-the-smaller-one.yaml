@@ -1,0 +1,113 @@
+format: unit/1
+id: solve-the-smaller-one
+title: Solve the smaller one
+question: How can something be explained by itself without going in circles?
+summary: Functions that call themselves, and algorithms that split a problem until it is easy.
+
+animal:
+  model: gnu
+  name: Gnu
+  story: >-
+    The free software GNU shares its name with this animal. The letters stand for "GNU's Not Unix",
+    and the GNU in there stands for the same again, without end. A useful recursion needs a place to
+    stop.
+  source: fogel-producing-open-source-software
+  where: Chapter 1, section on the history, footnote 8 (introduction.html)
+
+concepts:
+  - id: scope
+    title: Names that stay inside
+    summary: Names made inside a function usually count only there. Outside, nobody knows them, and each call starts with fresh ones.
+    level: core
+    needs: [functions-in-code]
+    related: [higher-order-functions, call-stack]
+    aliases: [local-variables]
+    sources: [swaroop-byte-of-python, abelson-sicp]
+  - id: recursion
+    title: Recursion
+    summary: To solve a problem, solve a smaller one of the same kind, and trust that this works. The smallest case is solved directly.
+    level: core
+    needs: [functions-in-code, scope]
+    related: [mathematics/recurrence-relations]
+    sources: [erickson-algorithms, abelson-sicp, bible-open-guide-data-structures-algorithms]
+  - id: call-stack
+    title: The pile of unfinished calls
+    summary: Every call that waits for another keeps its values in a frame. The frames pile up, and the last one opened finishes first.
+    level: core
+    needs: [recursion]
+    related: [stacks]
+    aliases: [stack-frame]
+    sources: [bible-open-guide-data-structures-algorithms]
+  - id: divide-and-conquer
+    title: Divide and conquer
+    summary: Split a problem into parts that don't depend on each other, solve each in the same way, and join the answers.
+    level: core
+    needs: [recursion, big-o-notation]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: merge-sort
+    title: Merge sort
+    summary: Sort each half, then merge the two like two sorted piles of cards. The work grows only a little faster than the list.
+    level: core
+    needs: [divide-and-conquer, insertion-sort]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: quicksort
+    title: Quicksort
+    summary: Pick one item, put the smaller ones before it and the larger ones after it, and do the same with both sides.
+    level: core
+    needs: [divide-and-conquer, insertion-sort]
+    related: [randomised-quicksort]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: quickselect
+    title: The middle without sorting
+    summary: To find the middle value, split around one item as in quicksort. Then go on only with the side where the middle must lie.
+    level: core
+    needs: [quicksort]
+    related: [mathematics/mean-and-median]
+    aliases: [selection-problem]
+    sources: [erickson-algorithms]
+  - id: recursion-trees
+    title: Trees of calls
+    summary: Draw every call as a node with its work written in it. Add up the levels, and you have the total.
+    level: core
+    needs: [divide-and-conquer, growth-rates]
+    related: [mathematics/geometric-series, mathematics/recurrence-relations]
+    aliases: [master-theorem]
+    sources: [erickson-algorithms, lehman-mathematics-computer-science]
+
+lessons:
+  - id: names-that-stay-inside
+    title: Names that stay inside
+    short: Names that stay inside
+    goal: Predict what a function can see, and what it leaves untouched.
+    teaches: [scope]
+  - id: trust-the-smaller-one
+    title: Trust the smaller one
+    short: Trust the smaller one
+    goal: Write a definition that uses itself and still comes to an end.
+    teaches: [recursion, call-stack]
+  - id: split-and-join
+    title: Split and join
+    short: Split and join
+    goal: Sort a long list by never comparing more than two items at once.
+    teaches: [divide-and-conquer, merge-sort]
+  - id: smaller-left-larger-right
+    title: Smaller left, larger right
+    short: Smaller left, larger right
+    goal: Sort around one item, and see when this gets slow.
+    teaches: [quicksort]
+  - id: only-one-side
+    title: Only one side
+    short: Only one side
+    goal: Find the middle of a long list without putting it in order.
+    teaches: [quickselect]
+  - id: adding-up-the-calls
+    title: Adding up the calls
+    short: Adding up the calls
+    goal: Read the cost of a recursive algorithm from a picture.
+    teaches: [recursion-trees]
+
+checkpoint:
+  id: solve-the-smaller-one-checkpoint
+  title: Down and back up
+  short: Checkpoint
+  goal: Follow recursive calls to the smallest case and back.

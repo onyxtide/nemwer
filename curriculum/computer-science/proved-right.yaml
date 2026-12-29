@@ -1,0 +1,102 @@
+format: unit/1
+id: proved-right
+title: Proved right
+question: How can you be sure of a program that must never fail?
+summary: Saying exactly what a program should do, proving that it does and that it ends, and hunting for mistakes where a proof is too much.
+
+animal:
+  model: mesosaurus
+  name: Mesosaurus
+  story: >-
+    Mesosaurus was long thought to live only in water. Then researchers measured its backbone, bone
+    by bone. It lay in between, so the animal probably spent time on land too. Even a well-known
+    claim deserves an exact check.
+  source: demarco-was-mesosaurus-aquatic-animal
+  where: Abstract, and the section on its backbone
+
+concepts:
+  - id: program-specification
+    title: What exactly should it do?
+    summary: Before you prove a program right, write down what right means. A sort must put items in order, and must not lose or add any.
+    level: advanced
+    needs: [automated-tests, mathematics/logical-statements]
+    related: [mathematics/first-order-logic]
+    aliases: [formal-specification]
+    sources: [pierce-software-foundations]
+  - id: loop-invariants
+    title: What stays true in a loop
+    summary: Find a statement that is true before the loop, and that no round can break. Then it is still true at the end.
+    level: advanced
+    needs: [loops, program-specification, mathematics/mathematical-induction]
+    aliases: [invariants]
+    sources: [lehman-mathematics-computer-science, pierce-software-foundations]
+  - id: termination
+    title: Does it ever end?
+    summary: Find a whole number that gets smaller in each round and can't fall below zero. Then the loop must end.
+    level: advanced
+    needs: [loop-invariants]
+    related: [halting-problem]
+    aliases: [loop-variant]
+    sources: [lehman-mathematics-computer-science, pierce-software-foundations]
+  - id: hoare-logic
+    title: Reasoning about programs
+    summary: If this is true before and the program ends, that is true after. Each kind of instruction has a rule, and the rules join up.
+    level: expert
+    needs: [loop-invariants, termination, operational-semantics]
+    aliases: [hoare-triple]
+    sources: [pierce-software-foundations]
+  - id: model-checking
+    title: Trying every state
+    summary: A tool runs through every state that a small model of a program can reach. It finds rare races, but states soon become too many.
+    level: expert
+    needs: [program-specification, breadth-first-search, state-machine, race-conditions]
+    related: [sat-solvers]
+    aliases: [state-explosion]
+    sources: [mckenney-parallel-programming, cybok]
+  - id: verified-software
+    title: Programs with a proof
+    summary: A compiler and the core of an operating system have been proved right. A proof is only as good as its specification and its assumptions.
+    level: expert
+    needs: [hoare-logic, mathematics/proof-assistants]
+    related: [compiler-optimisation]
+    aliases: [verified-compiler]
+    sources: [pierce-software-foundations]
+  - id: fuzzing
+    title: Throwing nonsense at a program
+    summary: Feed a program huge numbers of odd inputs, and keep those that reach new parts. This finds mistakes, but never shows that none is left.
+    level: expert
+    needs: [automated-tests, memory-safety, randomised-algorithms]
+    sources: [cybok]
+
+lessons:
+  - id: say-what-you-want
+    title: Say what you want
+    short: Say what you want
+    goal: Notice how much a short wish leaves open.
+    teaches: [program-specification]
+  - id: true-in-every-round
+    title: "True in every round"
+    short: "True in every round"
+    goal: Prove a loop right with one well-chosen sentence and one shrinking number.
+    teaches: [loop-invariants, termination]
+  - id: true-before-true-after
+    title: "True before, true after"
+    short: "True before, true after"
+    goal: Join small rules into a proof about a whole program.
+    teaches: [hoare-logic]
+  - id: every-single-state
+    title: Every single state
+    short: Every single state
+    goal: Let a machine look where nobody would.
+    teaches: [model-checking, fuzzing]
+  - id: trusting-the-proof
+    title: Trusting the proof
+    short: Trusting the proof
+    goal: Ask what is left to doubt when a program is proved right.
+    teaches: [verified-software]
+
+checkpoint:
+  id: proved-right-checkpoint
+  title: Would you fly with it?
+  short: Checkpoint
+  goal: Choose how to check a program by what depends on it.

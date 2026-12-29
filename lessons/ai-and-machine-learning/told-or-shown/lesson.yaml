@@ -1,0 +1,564 @@
+format: lesson/1
+id: told-or-shown
+title: Told or shown?
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Tell a machine that follows written rules from one that has learned from examples
+  - Choose between rules and examples for an everyday task, and give a reason
+  - Put the steps of learning from examples in order
+  - Name what learning from examples costs
+
+terms:
+  - id: machine-learning
+    term: machine learning
+    means: Showing a machine examples, so that it finds the pattern in them, and nobody writes a rule for each case.
+  - id: label
+    term: label
+    means: A note on an example that says what it is, such as "cat" or "no cat".
+  - id: wake-word
+    term: wake word
+    means: The word that tells a phone or a speaker that you are talking to it.
+
+steps:
+  - id: what-makes-an-l
+    title: What makes an L an L?
+    text: >-
+      A friend from far away has never seen our letters. You explain one on the phone: an L is an upright line, with a
+      shorter flat line at its foot.[@letter-l]
+
+      That sounds complete. Now your friend looks at some handwriting, and follows your rule to the letter.
+    exercise:
+      type: spot
+      ask: Which mark do you read as an L, although the rule says no?
+      figure:
+        file: figures/letters.svg
+        alt: >-
+          Four cards. A is an upright line with a short flat foot to the right. B leans to the right, with a wavy foot to
+          the right. C is an upright line with a flat line on top. D is an upright line whose foot curls to the left.
+      places:
+        - part: neat
+          find: Card A, an upright line with a short flat line at its foot
+          say: You read it as an L, and so does the rule. They agree here. Look for a mark where they don't.
+        - part: leaning
+          find: Card B, a line that leans to the right, with a wavy line at its foot
+          correct: true
+          say: >-
+            Yes. It isn't upright, and its foot isn't flat, so the rule says no. You read it all the same, because you
+            know letters in many shapes.
+        - part: tee
+          find: Card C, an upright line with a flat line on top
+          say: The rule says no, that is right. But would you read this one as an L? Look where the flat line sits.
+        - part: hook
+          find: Card D, an upright line that curls to the left at its foot
+          say: >-
+            It comes close. Its foot is curled and not flat, so the rule says no. But the foot also points to the left,
+            and that makes it a different letter for you too.
+      hints:
+        - First find the marks that you would read as an L. There are two.
+        - Which of those two breaks the rule?
+
+  - id: two-ways
+    title: Two ways to cook
+    text: >-
+      Here are two ways to get a machine to do something. You can tell it: write down rules, step by step. Or you can
+      show it: give it many examples, and let it find the pattern in them.[@rules-and-examples]
+
+      The second way is called [machine learning](#machine-learning).[@ml]
+    visual:
+      type: image
+      file: figures/two-ways.svg
+      alt: >-
+        On the left, a tortoise machine reads a sheet with the word "Rules" and a numbered list. On the right, the same
+        machine looks at three handwritten cards: two twos with a tick, and a seven with a cross.
+      caption: On the left it is told, on the right it is shown.
+    analogy:
+      picture: Learning to cook
+      stands_for:
+        - {here: a recipe, means: rules}
+        - {here: watching somebody cook many times, means: examples}
+        - {here: cooking the dish in your own kitchen, means: a case that wasn't among the examples}
+      stops_working: >-
+        You might need to watch only two or three times. A machine may need thousands of examples, just for one
+        digit.[@handwritten-two] And a cook can explain each step. The reasons of a machine can be hard to
+        read.[@hard-to-read]
+
+  - id: which-way-was-it
+    title: Which way was it?
+    text: >-
+      From outside, you often can't see which way a machine was made. A filter for unwanted e-mail could follow written
+      rules, or it could learn from examples. Many of them do keep learning.[@spam]
+
+      So look at what people gave to the machine.
+    exercise:
+      type: sort
+      ask: Was the machine told, or was it shown?
+      groups:
+        - name: Told, with a rule
+          items:
+            - text: '"When the fridge door opens, switch on the light"'
+              say: This says what to do in one exact case. Somebody thought of the case and wrote it down.
+            - text: '"If the basket is empty, hide the button for paying"'
+              say: >-
+                A shop has thousands of visitors, but this isn't a pile of examples. It is one sentence that covers all
+                of them.
+            - text: '"After three wrong codes, wait for a minute"'
+              say: The number three may come from experience. But the machine didn't find it, because a person set it.
+        - name: Shown, with examples
+          items:
+            - text: Thousands of handwritten twos from different people
+              say: >-
+                Nobody has written down what a two looks like. The machine gets the twos themselves, and has to find
+                what they share.[@handwritten-two]
+            - text: The songs that you skipped, and those that you played to the end
+              say: >-
+                Nobody has written down your taste. The machine only gets what you did, and has to work out by itself
+                what you like.
+            - text: Recordings of laughter and of other sounds
+              say: >-
+                These are cases, not instructions. What all the laughs have in common is left for the machine to find.
+      hints:
+        - A rule says what to do. An example is a case, and says nothing about what to do.
+
+  - id: when-telling-is-better
+    title: When telling is better
+    text: >-
+      Learning sounds grand, and still it isn't always the best way. Take an online shop. Somebody adds a lamp, and the
+      lamp goes into their basket. People can write such rules for every event that they expect.[@online-shop]
+
+      When you can write rules that always work, you don't need machine learning.[@rules-suffice]
+    exercise:
+      type: choice
+      ask: For which job would you write a rule, without collecting any examples?
+      options:
+        - text: Work out the change at a till
+          correct: true
+          say: >-
+            Yes. The money you get minus the price, every time. This rule works for every customer, and it never has to
+            guess.
+        - text: Tell from a photo whether a cake is burnt
+          say: >-
+            "Too brown means burnt" sounds like a good rule. But how brown is too brown, in which light? And what about
+            a chocolate cake? You would soon be writing exceptions.
+        - text: Notice in a recording that somebody is laughing
+          say: >-
+            Most people notice it at once, so it feels simple. Now try to write down how laughter sounds, for every voice and in
+            every room. What would the first line of your rule say?
+      hints:
+        - For which job could you write down each step, so that a stranger always gets it right?
+        - Try to think of an exception for each of them.
+
+  - id: hello-kettle
+    title: The rule that nobody can write
+    text: >-
+      Some phones listen for a [wake word](#wake-word). The microphone records the sound as about 16,000 numbers each
+      second. Which rule finds the word in them, for every voice, in every room? Nobody knows how to write it.[@no-rule-for-sound]
+
+      But people who listen to a recording can easily tell. So thousands of recordings are collected, each with a
+      [label](#label): yes or no.[@sound-labels]
+    visual:
+      type: image
+      file: figures/hello-kettle.svg
+      alt: >-
+        Two people say "Hello, kettle" to a kettle with a face. The sound of each is drawn as a jagged line, and the two
+        lines look very different.
+      caption: The same words, and two very different sounds. The kettle is made up.
+
+  - id: be-the-machine
+    title: Now you are the machine
+    text: >-
+      A learning machine is like a box with knobs. Training turns the knobs, bit by bit, so that its answers fit the
+      examples better.[@knobs]
+
+      Today you are the machine, and you have one knob, your limit. What is wider counts as an apple. Your examples are
+      the widths of 50 plums and 50 apples, made up for this puzzle.
+    exercise:
+      type: explore
+      ask: Turn the knob until as few fruits as possible are in the wrong group.
+      controls:
+        - id: limit
+          label: Your limit
+          unit: cm
+          from: 4
+          to: 8
+          step: 0.25
+          start: 4.75
+      values:
+        plums: round(50*(1 - 1/(1 + exp(-(limit - 5)/0.3))))
+        apples: round(50/(1 + exp(-(limit - 7)/0.3)))
+        wrong: plums + apples
+      graph:
+        alt: >-
+          Two hills side by side. The plums are most common at a width of 5 cm, and the apples at 7 cm. Between them the
+          two hills overlap a little. A point on the bottom line shows your limit.
+        x: {label: Width in cm, from: 3, to: 9}
+        y: {label: How common, from: 0, to: 1.2}
+        curves:
+          - {label: Plums, y: 4*exp(-(x - 5)/0.3)/(1 + exp(-(x - 5)/0.3))^2, colour: violet}
+          - {label: Apples, y: 4*exp(-(x - 7)/0.3)/(1 + exp(-(x - 7)/0.3))^2, colour: ember}
+        points:
+          - {x: limit, y: 0, label: Your limit}
+      readouts:
+        - {label: Plums taken for apples, value: plums}
+        - {label: Apples taken for plums, value: apples}
+        - {label: Wrong in all, value: wrong}
+      goal: wrong < 5
+      solution: {limit: 6}
+      right: >-
+        Nobody told you the limit. You found it from the examples, and that is learning.[@knobs] Some fruits are still
+        wrong, because a wide plum can be as wide as a small apple.
+      wrong:
+        - when: limit < 5
+          say: >-
+            Most plums are wider than this, so they count as apples. Move your limit up, away from the hill of the plums.
+        - when: limit > 7
+          say: >-
+            Most apples are narrower than this, so they count as plums. Move your limit down, away from the hill of the
+            apples.
+        - when: limit < 6
+          say: >-
+            You catch nearly every apple this way. But look at the plums: the wider ones end up among the apples. In
+            which direction would you lose fewer in all?
+        - when: limit > 6
+          say: >-
+            Nearly all plums are in the right group now. But the smaller apples lie below your limit, and they count as
+            plums. Try to find a balance.
+      hints:
+        - Watch the last number. It adds up both kinds of mistakes.
+        - Look for the valley between the two hills.
+
+  - id: learning-to-read-a-two
+    title: How it learns to read a 2
+    text: >-
+      Real machines do the same with more knobs. Even a small program for a wake word has about a hundred
+      thousand.[@many-knobs] At the start, they are set at random, and the machine knows nothing.[@random-start]
+
+      How does such a machine learn to read a handwritten 2?
+    exercise:
+      type: order
+      ask: Put the steps in order. Here, people finish their part before the machine begins.
+      ends: {first: First, last: Last}
+      items:
+        - text: 'People label thousands of pictures: a 2, or not a 2'
+        - text: The machine looks at a picture and guesses
+          say: >-
+            People get the pictures and their labels ready first. With a label on each picture, every guess can be
+            checked at once.
+        - text: Its guess is compared with the label
+          say: You can't compare a guess before there is one. First the machine has to commit itself.
+        - text: After a wrong guess, its knobs are turned a little
+          say: >-
+            How would it know that the guess was wrong? Something has to tell it so, and that happens before any knob
+            moves.
+        - text: After many rounds, it is right almost every time
+          say: >-
+            This is what all the work is for, so it can't come earlier. A single turn of the knobs changes very
+            little.
+      right: >-
+        Guess, compare, turn, over and over.[@handwritten-two] Each turn is only a small one, so it takes many
+        rounds.[@knobs]
+      hints:
+        - What do people have to get ready, so that a machine can learn from it?
+        - Then a small circle begins, with guessing, comparing and turning.
+
+  - id: in-one-breath
+    title: Side by side
+    text: Here are both ways again, side by side. Four words have fallen out.
+    uncited: Repeats what the steps before it have shown
+    exercise:
+      type: fill
+      ask: Put the words back.
+      text: >-
+        One way is that a person works out the [[rule]] and writes it down. In machine learning, people collect
+        [[examples]] instead, and the machine finds the [[pattern]] in them. Then it can use what it has found for a
+        case that is [[new]].
+      extra: [exact, screws]
+      right: Both ways end with a machine that can act. The difference is who works out how.
+      wrong:
+        - tile: pattern
+          gap: rule
+          say: >-
+            A pattern is close, because a rule often describes one. But here somebody works something out and writes it
+            down. What did you give to your friend on the phone?
+        - gap: rule
+          say: Think of the friend on the phone. What did you give them, so that they could find an L?
+        - tile: rule
+          gap: examples
+          say: >-
+            People don't have to find a rule for this at all. Think of the handwritten twos. What was it that people
+            collected?
+        - gap: examples
+          say: Think of the handwritten twos and the recordings. This word fits both of them.
+        - tile: rule
+          gap: pattern
+          say: >-
+            You could say that it finds a kind of rule. But what exactly is it looking for in all those twos, although
+            no two are the same?
+        - gap: pattern
+          say: What do all handwritten twos have in common, although no two are the same? This gap is for that.
+        - tile: exact
+          gap: new
+          say: >-
+            A case can be exact, and still be one that the machine knows already. The point of learning is to deal with
+            something that wasn't among the examples.
+        - gap: new
+          say: If the machine only met cases that it knows already, it wouldn't have to learn. What kind of case is it for?
+      hints:
+        - Two of the words name what people give to the machine.
+
+  - id: fewer-mistakes
+    title: How good did it get?
+    text: >-
+      How good has learning from examples become? In one contest, programs had to say what is on a picture. By the rules
+      of the contest, learning machines got 72% right in 2010, and 96% in 2015. At this task, they had overtaken people.
+      At recognising things in general, people were still well ahead.[@picture-contest]
+    exercise:
+      type: number
+      ask: How many times as many mistakes did they make in 2010 as in 2015?
+      answer: 7
+      tolerance: 0.1
+      given: {before: 72, after: 96}
+      check: (100 - before)/(100 - after)
+      right: >-
+        From 28 mistakes in 100 pictures down to 4. When nearly everything is right, it often helps to look at the
+        mistakes that are left.
+      wrong:
+        - answer: 1.33
+          say: >-
+            You compared the right answers, 96 and 72. That makes the progress look small. The question is about the
+            mistakes. How many in 100 were wrong each time?
+        - answer: 24
+          say: >-
+            That is how many more pictures in 100 they got right, and it is a good start. But "how many times" asks you
+            to divide, and to look at the mistakes.
+        - answer: 4
+          say: >-
+            So many in 100 were still wrong in 2015. You are halfway. How many were wrong in 2010, and how many times
+            does 4 fit into that?
+        - answer: 28
+          say: >-
+            So many in 100 were wrong in 2010. Now do the same for 2015, and compare the two.
+        - answer: 0.143
+          say: >-
+            The right two numbers, but the other way round. You found which part of the old mistakes is left. The
+            question starts from 2010, when there were more of them.
+        - below: 1
+          say: Fewer mistakes in 2015 means that the number for 2010 is larger. Divide the larger one by the smaller one.
+      otherwise: >-
+        Count the mistakes instead of the right answers. Out of 100 pictures, how many were wrong in 2010, and how many
+        in 2015?
+      hints:
+        - If 72 of 100 are right, how many are wrong?
+        - Do the same for 96, and then divide.
+
+  - id: price-of-showing
+    title: What showing costs
+    text: >-
+      Learning from examples has its price. Some ways of learning need a lot of examples with labels, and making those
+      takes time and money.[@labels-cost] And it can be hard to put what the machine has learned into words that people
+      understand.[@hard-to-read]
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: >-
+        A machine reads house numbers by rules that people wrote. The team replaces it with one that learns from
+        labelled pictures.
+      items:
+        - text: How many labelled pictures the team needs
+          goes: up
+          say: >-
+            The rules came out of people's heads. The new machine finds out what a 7 looks like only from pictures that
+            somebody has labelled.
+        - text: How easily the team can say why it read a 7
+          goes: down
+          say: >-
+            Before, they could point to the rule that was used. Now the reason may be spread over many knobs, and that
+            makes it hard to explain.[@spread-out]
+        - text: The number that is really on the door
+          goes: same
+          say: >-
+            The door doesn't care how the machine was made. That is useful, because both machines can be tested on the
+            same doors.
+      hints:
+        - Where did the first machine get its knowledge from, and where does the second one get it?
+
+  - id: car-park
+    title: Your advice, please
+    challenge: true
+    text: >-
+      A car park wants to do without tickets. A camera takes a photo of the number plate when a car comes in, in rain,
+      snow and darkness. The driver pays for some hours. In the end, the machine checks whether the time has run out.
+    uncited: An invented case to think about
+    exercise:
+      type: choice
+      ask: For which part of the job would you collect examples?
+      options:
+        - text: For reading the plate, but not for checking the time
+          correct: true
+          say: >-
+            Yes. Dirt, snow and shadows make each photo different, and nobody can list all cases. But whether the time
+            has run out is one comparison, and a rule always gets it right.
+        - text: For checking the time, but not for reading the plate
+          say: >-
+            Plates have clear letters, so rules look tempting. But think of mud, snow and headlights. And for the time,
+            is there anything that needs to be learned?
+        - text: For both, because a machine that learns is always better
+          say: >-
+            One of the two parts does gain from examples. But could you write a rule for the other that is never wrong?
+            Then there is nothing left to learn.
+        - text: For neither, because rules are more reliable
+          say: >-
+            A rule that fits every case is reliable, you are right. Try to write one for a plate that is half covered
+            with snow. For which of the two parts does a perfect rule exist?
+      hints:
+        - Look at each part on its own. Could you write a rule that always works?
+        - A machine can use rules for one part of its job and examples for another.
+
+recap:
+  - You can tell a machine what to do with rules, or show it examples and let it find the pattern.[@rules-and-examples]
+  - When you can write rules that always work, you don't need machine learning.[@rules-suffice]
+  - Learning turns many knobs, a little each time, so that the answers fit the examples better.[@knobs]
+  - Showing has a price. It can take many labelled examples,[@labels-cost] and what was learned can be hard to explain.[@hard-to-read]
+
+cards:
+  - id: told-and-shown
+    concept: rules-or-examples
+    ask: Name two ways to get a machine to do something.
+    answer: Write rules for it, or show it examples and let it find the pattern. The second is machine learning.[@rules-and-examples]
+  - id: when-rules-are-enough
+    concept: rules-or-examples
+    ask: When don't you need machine learning?
+    answer: When people can write rules that always work, as for the change at a till.[@rules-suffice]
+  - id: what-a-label-is
+    concept: rules-or-examples
+    ask: What is a label, for example on a recording for a wake word?
+    answer: A note that says what the example is, such as "yes, the word is in it".[@sound-labels]
+  - id: guess-compare-turn
+    concept: rules-or-examples
+    ask: What does a machine do, over and over, to learn from labelled examples?
+    answer: It guesses, and the guess is compared with the label.[@handwritten-two] Then its knobs are turned a little, so that the answers fit better.[@knobs]
+  - id: price-of-examples
+    concept: rules-or-examples
+    ask: Name two things that learning from examples can cost.
+    answer: Time and money for many labelled examples.[@labels-cost] And what the machine has learned can be hard to explain.[@hard-to-read]
+
+adapted_from:
+  - source: smola-dive-into-deep-learning
+    parts: The online shop, the wake word and the knobs from the introduction
+    changes: Shortened and retold in simpler words. The knob became a puzzle with plums and apples.
+  - source: royal-society-machine-learning
+    parts: The description of the letter L in section 1.7, and the comparison of rules and examples in section 1.3
+    changes: The description of the letter became a rule on the phone, with a drawing of our own.
+  - source: sejnowski-power-of-learning
+    parts: The example with the handwritten 2
+    changes: Retold as steps to put in order.
+
+evidence:
+  - id: letter-l
+    source: royal-society-machine-learning
+    where: Section 1.7, page 29, the example on handwriting recognition
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: One vertical line at a right angle to a shorter horizontal line is very likely to be an L.
+  - id: rules-and-examples
+    source: royal-society-machine-learning
+    where: Section 1.3, page 19, first column, first paragraph
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      Traditional programming relies on hard-coded rules that say step by step how to solve a problem. A machine learning
+      system is set a task and given a large amount of data, as examples of how the task can be done or to find patterns
+      in. It then learns how best to reach the desired output.
+  - id: ml
+    source: royal-society-machine-learning
+    where: Section 1.1, page 16, first column, second and third paragraphs
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      Machine learning is the technology that allows systems to learn directly from examples, data and experience, rather
+      than following pre-programmed rules.
+    quote: Machine learning is the technology that allows systems to learn directly from examples, data, and experience.
+  - id: spam
+    source: royal-society-machine-learning
+    where: Section 1.3, page 20, second column, last paragraph, on online learning systems
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: Many systems that detect unwanted e-mail keep learning while they are in use, from new messages and from feedback of their users.
+  - id: handwritten-two
+    source: sejnowski-power-of-learning
+    where: Section "Learning Brains and Learning Machines", on recognising handwritten digits
+    link: https://www.frontiersin.org/articles/10.3389/frym.2026.1689717/full
+    says: >-
+      To learn to recognise a handwritten 2, a network gets thousands of examples by different people, which people have
+      labelled as a 2 or not. It answers yes or no. After a wrong answer, the strengths of its connections are adjusted.
+      This is repeated until it is right almost every time.
+  - id: online-shop
+    source: smola-dive-into-deep-learning
+    where: Introduction, first paragraph
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      For an online shop, programmers can spell out rules that map every event they expect to an action. When a customer
+      adds an item to the basket, the program makes an entry for it.
+  - id: rules-suffice
+    source: smola-dive-into-deep-learning
+    where: Introduction, first paragraph
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: When you can devise rules that work every time, you should not be worrying about machine learning.
+  - id: no-rule-for-sound
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "A Motivating Example"
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      A microphone in a phone records roughly 16,000 numbers each second. Nobody knows how to write by hand a rule that
+      maps them reliably to yes or no for a wake word, across voices, accents, rooms and noise.
+  - id: sound-labels
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "A Motivating Example"
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      People can easily label examples themselves. So thousands of short recordings are collected, each with a label that
+      says whether it contains the wake word.
+  - id: knobs
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "A Motivating Example"
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      The behaviour of the program depends on adjustable numbers, which act like knobs. Training is a loop in which the
+      data guide the knobs to useful values. They are adjusted a little at a time, so that the answers fit the labels
+      better.
+  - id: many-knobs
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "A Motivating Example", after the figure "A typical training process"
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: The small model that listens for a wake word on a phone has roughly a hundred thousand parameters.
+  - id: random-start
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "A Motivating Example", step 1 of the list
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: Training starts with random values, so at first the model knows nothing.
+  - id: picture-contest
+    source: royal-society-machine-learning
+    where: Section 1.3, page 19, first column, second paragraph
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      In one contest for labelling images, the accuracy of machine learning rose from 72% in 2010 to 96% in 2015, more
+      than people reached at this task. At recognising things in general, people were still considerably better.
+  - id: labels-cost
+    source: royal-society-machine-learning
+    where: Page 30, first point under "Limitations of existing approaches"
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      Some approaches rely on large amounts of labelled data. Creating or choosing these can take many resources and much
+      time.
+  - id: hard-to-read
+    source: royal-society-machine-learning
+    where: Page 30, fourth point under "Limitations of existing approaches"
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      It is a challenge to present the knowledge inside a learning system in a form that people can easily understand.
+  - id: spread-out
+    source: royal-society-machine-learning
+    where: Box 5, page 111, and page 94 on hard-coded rules
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      In a neural network, information is spread out over the whole network, with complicated patterns in the strengths of
+      its connections. So it is difficult to explain why a result came out. Not all learning methods work like this.
+      Hard-coded rules are easier to interpret.

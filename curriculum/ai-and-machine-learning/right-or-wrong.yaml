@@ -1,0 +1,76 @@
+format: unit/1
+id: right-or-wrong
+title: Right or wrong?
+question: How good is a machine's guess?
+summary: An honest test, two kinds of mistake, and why 99 per cent can be worthless.
+
+animal:
+  model: great-spotted-cuckoo
+  name: Great spotted cuckoo
+  story: >-
+    Great spotted cuckoos lay eggs in magpies' nests. Researchers added model eggs. Young magpies
+    rarely threw one out, but more than half of those aged five or more did. Telling right from
+    wrong seems to take practice.
+  source: martinez-egg-rejection
+  where: Section "Older Females Are Smarter When It Comes To Spotting Foreign Eggs"
+
+concepts:
+  - id: test-data
+    title: Keep some examples back
+    summary: Testing a model on examples that it has already seen is like an exam with known questions. Keep some aside until the end.
+    level: foundations
+    needs: [features-and-labels]
+    aliases: [training-set, test-set, validation-set]
+    sources: [google-machine-learning-crash-course, karpathy-cs231n-notes]
+  - id: generalisation
+    title: Doing well on something new
+    summary: A good model also works on examples that it has never met. One that only learns by heart fails in the real exam.
+    level: foundations
+    needs: [test-data]
+    related: [mathematics/overfitting]
+    aliases: [generalization]
+    sources: [google-machine-learning-crash-course, davies-crystal-ball-data-science]
+  - id: false-alarms-and-misses
+    title: False alarms and misses
+    summary: A spam filter can hide a real letter or let rubbish through. Both are mistakes, and it depends on the task which one is worse.
+    level: foundations
+    needs: [classification]
+    aliases: [false-positive, false-negative, confusion-matrix]
+    sources: [google-machine-learning-crash-course]
+  - id: accuracy-trap
+    title: The trap of 99 per cent
+    summary: If one case in a hundred is special, a model that never finds any is right 99 times out of a hundred, and useless.
+    level: foundations
+    needs: [false-alarms-and-misses, mathematics/percentages]
+    aliases: [accuracy, class-imbalance]
+    sources: [google-machine-learning-crash-course]
+  - id: baselines
+    title: Better than what?
+    summary: Compare a model with the simplest guess, such as always naming the most common group. Only what it adds to that counts.
+    level: foundations
+    needs: [test-data, classification]
+    aliases: [baseline-model]
+    sources: [scikit-learn-user-guide, van-der-burg-introduction-deep-learning]
+
+lessons:
+  - id: an-honest-exam
+    title: An honest exam
+    short: An honest exam
+    goal: Why a model must be tested on examples that it has never seen.
+    teaches: [test-data, generalisation]
+  - id: two-kinds-of-mistake
+    title: Two kinds of mistake
+    short: Two kinds of mistake
+    goal: Why one number can hide the mistakes that matter.
+    teaches: [false-alarms-and-misses, accuracy-trap]
+  - id: better-than-guessing
+    title: Better than guessing?
+    short: Better than guessing?
+    goal: How to find out whether a model has learned anything.
+    teaches: [baselines]
+
+checkpoint:
+  id: right-or-wrong-checkpoint
+  title: Judge the judge
+  short: Checkpoint
+  goal: Test a machine fairly, and see through a number that sounds good.

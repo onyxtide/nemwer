@@ -1,0 +1,75 @@
+format: unit/1
+id: made-for-people
+title: Made for people
+question: Why do you push a door that says pull?
+summary: What makes a program easy to use, for everybody, and how a chart tells the truth.
+
+animal:
+  model: longnose-butterflyfish
+  name: Longnose butterflyfish
+  story: >-
+    Divers who count fish easily spot the longnose butterflyfish, because it is bright yellow and
+    has a long, unusual nose. What stands out is found first, on a reef and on a screen.
+  source: baker-tracking-nemo-how-divers
+  where: The section on visual search
+
+concepts:
+  - id: usability
+    title: Easy to use
+    summary: Can people reach their goal, how much effort does it take, and do they like it? The users decide whether a design is good.
+    level: core
+    needs: [what-users-need]
+    aliases: [human-computer-interaction, user-interface]
+    sources: [cybok, mozilla-mdn-web-docs]
+  - id: accessibility
+    title: Usable by everybody
+    summary: Some people listen to a page, use only the keyboard, or can't tell red from green. A page made with them in mind helps everybody.
+    level: core
+    needs: [usability, html-structure]
+    aliases: [screen-reader, alt-text]
+    sources: [mozilla-mdn-web-docs]
+  - id: data-visualisation
+    title: Charts that tell the truth
+    summary: Eyes compare lengths and positions well, areas and colours less well. A good chart uses this, and doesn't mislead.
+    level: core
+    needs: [mathematics/histograms, mathematics/coordinates]
+    related: [mathematics/correlation]
+    aliases: [charts]
+    sources: [schloss-information-visualization, davies-crystal-ball-data-science]
+  - id: colour-maps
+    title: Colours for numbers
+    summary: A rainbow of colours shows edges where there are none, and some people can't read it. Better scales usually change evenly from dark to light.
+    level: core
+    needs: [data-visualisation, digital-images]
+    related: [accessibility]
+    sources: [crameri-misuse-of-colour, schloss-information-visualization]
+  - id: virtual-reality
+    title: Virtual reality
+    summary: Each eye gets its own picture, and both change whenever the head turns. The scene seems to stand still, and feels almost real.
+    level: core
+    needs: [usability, coordinate-transformations]
+    related: [neuroscience/depth-perception]
+    sources: [penn-making-reality-virtual-how]
+
+lessons:
+  - id: whose-fault-is-it
+    title: Whose fault is it?
+    short: Whose fault is it?
+    goal: Find the mistake in the design, and not in the person.
+    teaches: [usability, accessibility]
+  - id: charts-that-dont-lie
+    title: Charts that don't lie
+    short: Charts that don't lie
+    goal: Say more with a chart, and hide less.
+    teaches: [data-visualisation, colour-maps]
+  - id: fooling-the-eyes
+    title: Fooling the eyes
+    short: Fooling the eyes
+    goal: See how two flat pictures become a place.
+    teaches: [virtual-reality]
+
+checkpoint:
+  id: made-for-people-checkpoint
+  title: Mend the design
+  short: Checkpoint
+  goal: Improve a screen and a chart so that everybody can use them.

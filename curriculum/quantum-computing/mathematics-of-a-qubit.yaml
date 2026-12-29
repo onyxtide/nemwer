@@ -1,0 +1,90 @@
+format: unit/1
+id: mathematics-of-a-qubit
+title: The mathematics of one qubit
+question: How do you write down a qubit, and where does it point?
+summary: Kets, matrices and a sphere on which every state of a qubit is a point, so that each gate becomes a turn.
+
+animal:
+  model: porcupinefish
+  name: Porcupinefish
+  story: >-
+    A porcupinefish in danger takes in water and swells up. Its spines, which normally lie flat
+    against the body, stick out on all sides. The state of a qubit is like one such spine on a ball.
+  source: florida-museum-porcupinefish
+  where: Section "Biology", under "Distinctive Features"
+
+concepts:
+  - id: ket-notation
+    title: Kets and state vectors
+    summary: A qubit is written as a column of two complex amplitudes, or as a sum of kets. Their squared sizes add up to one.
+    level: core
+    needs: [qubit, quantum-mechanics/born-rule, mathematics/complex-numbers, mathematics/vectors]
+    related: [quantum-mechanics/state-vector]
+    aliases: [dirac-notation]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: measuring-in-any-basis
+    title: Measuring in any basis
+    summary: Any two perpendicular states can serve as the two answers of a measurement. The inner product gives the amplitude of each.
+    level: core
+    needs: [ket-notation, measurement-basis, mathematics/inner-product]
+    related: [quantum-mechanics/change-of-basis]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: unitary-matrices
+    title: Gates are unitary matrices
+    summary: A gate multiplies the column of amplitudes by a matrix. It has to keep the total chance at one, which makes the matrix unitary.
+    level: core
+    needs: [ket-notation, quantum-gate, mathematics/matrix-multiplication, mathematics/unitary-matrix]
+    related: [quantum-mechanics/unitary-evolution]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: pauli-gates
+    title: The gates X, Y and Z
+    summary: X swaps the two amplitudes, Z changes the sign of the second one, and Y does both, up to a phase.
+    level: core
+    needs: [unitary-matrices, phase]
+    related: [quantum-mechanics/pauli-matrices]
+    sources: [watrous-understanding-quantum-information-computation]
+  - id: bloch-sphere
+    title: The Bloch sphere
+    summary: Each state of a qubit is a point on a sphere, once a global phase that nobody can measure is left out.
+    level: core
+    needs: [ket-notation, phase]
+    sources: [watrous-understanding-quantum-information-computation, hughes-quantum-computing-curious]
+  - id: rotation-gates
+    title: Rotation gates
+    summary: Every gate on one qubit turns the Bloch sphere about some axis. Rotation gates do this by any angle about a fixed axis.
+    level: core
+    needs: [bloch-sphere, pauli-gates, mathematics/sine-and-cosine]
+    sources: [wong-introduction-classical-quantum-computing, ibm-quantum-learning]
+
+lessons:
+  - id: a-qubit-on-paper
+    title: A qubit on paper
+    short: A qubit on paper
+    goal: How to write a qubit as two numbers, and read the chances from them.
+    teaches: [ket-notation]
+  - id: a-basis-for-every-question
+    title: A basis for every question
+    short: A basis for every question
+    goal: How to work out the chances for any way of measuring a qubit.
+    teaches: [measuring-in-any-basis]
+  - id: gates-are-matrices
+    title: Gates are matrices
+    short: Gates are matrices
+    goal: How a small table of numbers changes a qubit, and why it must be unitary.
+    teaches: [unitary-matrices, pauli-gates]
+  - id: an-arrow-on-a-sphere
+    title: An arrow on a sphere
+    short: An arrow on a sphere
+    goal: How to see any state of a qubit as a point on a ball.
+    teaches: [bloch-sphere]
+  - id: turning-the-arrow
+    title: Turning the arrow
+    short: Turning the arrow
+    goal: How gates turn the sphere, and how two turns make a third.
+    teaches: [rotation-gates]
+
+checkpoint:
+  id: mathematics-of-a-qubit-checkpoint
+  title: Which way does it point?
+  short: Checkpoint
+  goal: Move between kets, matrices and the Bloch sphere, and predict what a measurement gives.

@@ -1,0 +1,89 @@
+format: unit/1
+id: bigger-eyes
+title: Bigger eyes
+question: How do you see something that is too faint for any eye?
+summary: Telescopes are buckets for light and rulers for detail. What limits them, and how astronomers get around it.
+
+animal:
+  model: zebra-jumping-spider
+  name: Jumping spider
+  story: >-
+    Two astronomers once teased jumping spiders with laser pointers. Biologist Nathan Morehouse
+    noted their principal eyes work like a Galilean telescope, and calculated that jumping spiders
+    have sharp enough vision to make out the Moon.
+  source: miller-spider-vision
+  where: Final third of the article, paragraphs on the Galilean telescope and the laser-pointer discussion.
+  link: https://www.uc.edu/news/articles/2018/10/uc-to-study-spider-vision-around-globe.html
+
+concepts:
+  - id: light-gathering
+    title: Collecting light
+    summary: A telescope is a bucket for light. A mirror twice as wide collects four times as much light.
+    level: foundations
+    needs: []
+    related: [mathematics/area]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: long-exposure
+    title: Long exposures
+    summary: A camera adds up the light of minutes or hours, so it shows things that are far too faint for the eye.
+    level: foundations
+    needs: [light-gathering]
+    sources: [openstax-astronomy-older, barth-astronomy-educators]
+  - id: angular-resolution
+    title: Sharpness
+    summary: Even a perfect telescope blurs a point a little. A wider mirror or a shorter wavelength makes the picture sharper.
+    level: foundations
+    needs: [light-gathering]
+    related: [physics/resolution-limit]
+    aliases: [resolving-power]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: telescope-arrays
+    title: Many telescopes as one
+    summary: Telescopes that stand far apart can work together. Their picture is as sharp as that of one telescope as wide as the whole group.
+    level: foundations
+    needs: [angular-resolution]
+    aliases: [interferometry]
+    sources: [scoles-what-do-radio-waves, openstax-astronomy-older, condon-essential-radio-astronomy]
+  - id: atmospheric-seeing
+    title: Why stars twinkle
+    summary: Pockets of warm and cool air bend starlight to and fro. That makes stars twinkle and blurs their pictures.
+    level: foundations
+    needs: []
+    related: [physics/refraction]
+    aliases: [twinkling]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: adaptive-optics
+    title: Adaptive optics
+    summary: A thin mirror changes its shape hundreds of times a second or more, and undoes most of the blur made by the air.
+    level: foundations
+    needs: [atmospheric-seeing]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: atmospheric-windows
+    title: Windows in the air
+    summary: The air lets visible light and many radio waves through, but stops X-rays and most infrared light. That's one reason for telescopes in space.
+    level: foundations
+    needs: [physics/electromagnetic-spectrum]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+
+lessons:
+  - id: a-bucket-for-light
+    title: A bucket for light
+    short: A bucket for light
+    goal: See why astronomers want wide mirrors and long nights.
+    teaches: [light-gathering, long-exposure]
+  - id: how-sharp-can-it-get
+    title: How sharp can it get?
+    short: How sharp can it get?
+    goal: Find the limit of every telescope, and the trick that gets around it.
+    teaches: [angular-resolution, telescope-arrays]
+  - id: looking-up-through-a-river
+    title: Looking up through a river
+    short: Looking up through a river
+    goal: Find out what the air does to starlight, and how to undo it or leave it behind.
+    teaches: [atmospheric-seeing, adaptive-optics, atmospheric-windows]
+
+checkpoint:
+  id: bigger-eyes-checkpoint
+  title: Choose your telescope
+  short: Checkpoint
+  goal: Pick the right telescope and the right place for four different targets.

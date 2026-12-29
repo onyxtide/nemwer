@@ -1,0 +1,99 @@
+format: unit/1
+id: strong-gravity
+title: At the edge of a black hole
+question: What happens to light that just fails to escape?
+summary: Close to a black hole, light runs in circles and space itself is dragged along. What theory predicts there, and what has already been seen.
+
+animal:
+  model: brown-trout
+  name: Trout
+  story: >-
+    Physicist Andrew Hamilton pictures a black hole as a waterfall of space flowing inward. Light
+    rays act like fish swimming fiercely against the current; inside the horizon, space falls
+    faster than they can swim.
+  source: hamilton-inside-black-holes
+  where: Page "A Black Hole is a Waterfall of Space" (source speaks of "fishes", not "trout").
+  link: https://jila.colorado.edu/~ajsh/insidebh/waterfall.html
+
+concepts:
+  - id: magnetorotational-instability
+    title: How gas finds its way in
+    summary: Magnetic fields tie neighbouring rings of gas together like springs. The inner ring loses spin to the outer one, and the flow becomes turbulent.
+    level: expert
+    needs: [accretion-discs, physics/magnetohydrodynamics]
+    related: [space-science/frozen-in-field]
+    sources: [armitage-lecture-notes-accretion-disk]
+  - id: innermost-stable-orbit
+    title: The last safe orbit
+    summary: Around a black hole without spin, no orbit closer than three times the horizon's radius is stable. Gas that gets there soon falls in.
+    level: expert
+    needs: [accretion-discs, physics/schwarzschild-metric]
+    sources: [quarles-cosmology, armitage-lecture-notes-accretion-disk]
+  - id: photon-ring
+    title: The ring of light
+    summary: At 1.5 times the horizon's radius, light can circle a black hole without spin. Such light makes a thin bright ring around the shadow.
+    level: expert
+    needs: [black-hole-shadow, light-deflection, physics/geodesic]
+    aliases: [photon-sphere]
+    sources: [wikipedia-photon-sphere]
+  - id: kerr-black-holes
+    title: Space that turns
+    summary: A spinning black hole drags space around with it. Gas that circles in the same direction can get closer before it falls in.
+    level: expert
+    needs: [innermost-stable-orbit]
+    aliases: [frame-dragging, ergosphere]
+    sources: [quarles-cosmology]
+  - id: relativistic-iron-line
+    title: The spin in a spectral line
+    summary: Iron in the disc glows in X-rays at one energy. Speed and gravity smear this line out, and its shape hints at the hole's spin.
+    level: expert
+    needs: [kerr-black-holes, line-profiles]
+    aliases: [x-ray-reflection]
+    sources: [nasa-black-hole-spin-iron-line]
+  - id: blandford-znajek-process
+    title: Power from spin
+    summary: Magnetic fields that thread a spinning black hole can draw energy from its spin. This probably powers many jets.
+    level: expert
+    needs: [kerr-black-holes, relativistic-jets]
+    sources: [wikipedia-blandford-znajek-process]
+  - id: no-hair-theorem
+    title: Do black holes have hair?
+    summary: "In theory, three numbers describe a black hole that has settled: mass, spin and electric charge. The ringing after a merger tests this."
+    level: expert
+    needs: [kerr-black-holes, black-hole-mergers]
+    sources: [quarles-cosmology]
+  - id: hawking-radiation
+    title: Black holes that evaporate
+    summary: In theory, black holes glow faintly and slowly lose mass, the small ones fastest. Nobody has seen this glow yet.
+    level: expert
+    needs: [event-horizon, quantum-mechanics/blackbody-radiation]
+    related: [physics/analogue-gravity]
+    sources: [quarles-cosmology]
+
+lessons:
+  - id: how-gas-finds-its-way-in
+    title: How gas finds its way in
+    short: How gas finds its way in
+    goal: Follow gas on its last turns around a black hole.
+    teaches: [magnetorotational-instability, innermost-stable-orbit]
+  - id: the-ring-of-light
+    title: The ring of light
+    short: The ring of light
+    goal: Aim a ray of light so that it just misses, and see where it goes.
+    teaches: [photon-ring]
+  - id: space-that-turns
+    title: Space that turns
+    short: Space that turns
+    goal: Measure the spin of a black hole, and see what it can power.
+    teaches: [kerr-black-holes, relativistic-iron-line, blandford-znajek-process]
+  - id: do-black-holes-have-hair
+    title: Do black holes have hair?
+    short: Do black holes have hair?
+    goal: Find out how little there is to know about a black hole, and what theory says about its end.
+    teaches: [no-hair-theorem, hawking-radiation]
+
+checkpoint:
+  id: strong-gravity-checkpoint
+  title: Interview a black hole
+  short: Checkpoint
+  goal: Find out mass, spin and diet of a black hole from the light around it.
