@@ -1,0 +1,94 @@
+format: unit/1
+id: sound-and-hearing
+title: Sound and hearing
+question: How does an ear pull a sound apart into its notes?
+summary: Ears catch trembling air, pass it into water and sort it by pitch. With sound too high to hear, we can look into a body.
+
+animal:
+  model: katydid
+  name: Katydid
+  story: "The rainforest katydid Copiphora gorgonensis packs a working ear under a millimetre long on its leg: two eardrums, a force-boosting lever plate, and a fluid-filled vesicle like a simplified cochlea."
+  source: livescience-katydid-ears-2012
+  where: Main article text
+  link: https://www.livescience.com/24808-katydid-ears-similar-human.html
+
+concepts:
+  - id: ear-as-a-lever
+    title: Getting sound into water
+    summary: Airborne sound reflects off water; the eardrum concentrates force from a large area onto a small window, raising pressure.
+    level: core
+    needs: [physics/wave-impedance, physics/pressure]
+    related: [physics/mechanical-advantage]
+    aliases: [middle-ear, impedance-matching]
+    sources: [garrett-understanding-acoustics]
+  - id: place-map
+    title: A map of notes
+    summary: High notes shake one end of the cochlea most, low notes the other end. So each place along it stands for a pitch.
+    level: core
+    needs: [physics/resonance, physics/frequency]
+    related: [neuroscience/receptive-field]
+    aliases: [tonotopy, basilar-membrane]
+    sources: []
+  - id: ultrasound-echoes
+    title: Pictures made of echoes
+    summary: Part of a sound comes back wherever it meets a different tissue. The delay of each echo tells how deep the border lies.
+    level: core
+    needs: [physics/echo, physics/wave-impedance]
+    aliases: [ultrasound-imaging]
+    sources: [thapaliya-ultrasound-physics-application-medicine]
+  - id: depth-or-detail
+    title: Depth or detail
+    summary: Ultrasound of a higher pitch shows finer detail, but it fades sooner in the body. So every picture is a compromise.
+    level: core
+    needs: [ultrasound-echoes, physics/wavelength]
+    related: [physics/resolution-limit]
+    aliases: [attenuation]
+    sources: [thapaliya-ultrasound-physics-application-medicine]
+  - id: hair-cell-gating
+    title: Channels on a string
+    summary: When the bundle of a hair cell tilts, fine threads between its hairs pull channels open. That takes only millionths of a second.
+    level: advanced
+    needs: [mechanosensitive-channels, place-map]
+    related: [channel-gating]
+    aliases: [tip-links, gating-spring]
+    sources: []
+  - id: cochlear-amplifier
+    title: An ear that pushes back
+    summary: Hair cells feed energy back into the vibration and make faint sounds stronger and sharper. How exactly they do this is still debated.
+    level: expert
+    needs: [hair-cell-gating, physics/driven-oscillation]
+    aliases: [otoacoustic-emissions]
+    sources: []
+
+lessons:
+  - id: getting-sound-into-water
+    title: Getting sound into water
+    short: Getting sound into water
+    goal: Find out what the small bones in your ear are good for.
+    teaches: [ear-as-a-lever]
+  - id: a-map-of-notes
+    title: A map of notes
+    short: A map of notes
+    goal: See how a coiled tube sorts high from low.
+    teaches: [place-map]
+  - id: looking-with-sound
+    title: Looking with sound
+    short: Looking with sound
+    goal: Turn echoes into a picture, and choose the right pitch for it.
+    teaches: [ultrasound-echoes, depth-or-detail]
+  - id: channels-on-a-string
+    title: Channels on a string
+    short: Channels on a string
+    goal: Follow a tremble smaller than an atom into a nerve signal.
+    teaches: [hair-cell-gating]
+  - id: an-ear-that-pushes-back
+    title: An ear that pushes back
+    short: An ear that pushes back
+    goal: Look at the evidence that ears add energy to what they hear.
+    teaches: [cochlear-amplifier]
+
+checkpoint:
+  id: sound-and-hearing-checkpoint
+  title: Listen like a katydid
+  short: Checkpoint
+  goal: Take a sound from the air to a signal.

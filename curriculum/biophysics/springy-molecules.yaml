@@ -1,0 +1,90 @@
+format: unit/1
+id: springy-molecules
+title: Springy molecules
+question: How can a thread thinner than a hair stop a flying insect?
+summary: Long molecules curl, bend, twist and pull back. Most of their springiness comes from chance and not from strained bonds.
+
+animal:
+  model: darwins-bark-spider
+  name: "Darwin's bark spider"
+  story: "Discovered in Madagascar in 2009, Darwin's bark spider strings bridge lines up to 25 metres across rivers. Its silk reaches 1.6 GPa tensile strength, the toughest biological material studied."
+  source: wikipedia-darwins-bark-spider
+  where: Lead section
+  link: https://en.wikipedia.org/wiki/Darwin%27s_bark_spider
+
+concepts:
+  - id: random-coil
+    title: Crumpled by chance
+    summary: A long, loose chain curls up like a random walk. A chain with four times as many links is only about twice as wide.
+    level: core
+    needs: [random-walk]
+    related: [chemistry/polymer]
+    aliases: [freely-jointed-chain]
+    sources: [styer-statistical-mechanics]
+  - id: entropic-spring
+    title: A spring made of chance
+    summary: A stretched flexible polymer pulls back mainly because far more conformations are crumpled than straight, even without strained bonds.
+    level: core
+    needs: [random-coil, physics/statistical-entropy]
+    related: [physics/hookes-law, tendons-as-springs]
+    aliases: [rubber-elasticity]
+    sources: [styer-statistical-mechanics]
+  - id: persistence-length
+    title: How stiff is a thread?
+    summary: Below its persistence length a chain bends little; above it, directions decorrelate—roughly 50 nanometres for DNA in typical salt.
+    level: advanced
+    needs: [random-coil, thermal-yardstick]
+    related: [cell-biology/cytoskeleton]
+    aliases: [bending-stiffness-of-dna]
+    sources: []
+  - id: worm-like-chain
+    title: The worm-like chain
+    summary: This model treats DNA as a thread that bends smoothly. It predicts how steeply the pull rises when the thread is almost straight.
+    level: advanced
+    needs: [persistence-length, entropic-spring]
+    related: [optical-tweezers]
+    sources: []
+  - id: dna-supercoiling
+    title: Twist and coil
+    summary: "When the ends of DNA can't turn, extra twist makes it coil around itself, like a rubber band that is twisted too far."
+    level: advanced
+    needs: [persistence-length, genetics/double-helix]
+    related: [genetics/dna-replication]
+    aliases: [supercoil]
+    sources: []
+  - id: dna-packing
+    title: A shell full of DNA
+    summary: Some double-stranded DNA phages pack their genome so tightly that internal capsid pressure reaches tens of atmospheres.
+    level: advanced
+    needs: [persistence-length, charge-screening]
+    related: [biology/virus-structure, osmotic-pressure]
+    aliases: [viral-packaging]
+    sources: []
+
+lessons:
+  - id: springs-made-of-chance
+    title: Springs made of chance
+    short: Springs made of chance
+    goal: Find out why a chain with no strained bond still pulls back.
+    teaches: [random-coil, entropic-spring]
+  - id: how-stiff-is-dna
+    title: How stiff is DNA?
+    short: How stiff is DNA?
+    goal: Read the stiffness of DNA from the way it bends and pulls.
+    teaches: [persistence-length, worm-like-chain]
+  - id: twist-and-coil
+    title: Twist and coil
+    short: Twist and coil
+    goal: See what happens when DNA is wound too far.
+    teaches: [dna-supercoiling]
+  - id: a-shell-full-of-dna
+    title: A shell full of DNA
+    short: A shell full of DNA
+    goal: Work out what it takes to press DNA into a virus.
+    teaches: [dna-packing]
+
+checkpoint:
+  id: springy-molecules-checkpoint
+  title: Stop a flying insect
+  short: Checkpoint
+  goal: Choose the chains for a thread that gives way without breaking.
