@@ -214,7 +214,7 @@ test('small pages render real content and 404 search works', async ({ page, open
 
   await page.goto('/licences', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Licences');
-  await expect(page.getByText('Apache License 2.0')).toBeVisible();
+  await expect(page.getByText('MIT + No Capture License (MITNC-1.1)')).toBeVisible();
 
   await page.goto('/privacy', { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy');

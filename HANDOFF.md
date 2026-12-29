@@ -25,7 +25,7 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 
 ## First hour
 
-1. Read [handoff/decisions.md](handoff/decisions.md), then [CLAUDE.md](CLAUDE.md) (the rules for every agent, whatever its name), then [CONTRIBUTING.md](CONTRIBUTING.md) (which sources can be used, and what never goes into a lesson). CONTRIBUTING wins over everything else.
+1. Read [handoff/decisions.md](handoff/decisions.md), then [AGENTS.md](AGENTS.md) (the rules for every agent, whatever its name), then [CONTRIBUTING.md](CONTRIBUTING.md) (which sources can be used, and what never goes into a lesson). CONTRIBUTING wins over everything else.
 2. Set up. You need [uv](https://docs.astral.sh/uv/), Node 20 or newer, and git.
 
    ```sh
@@ -199,4 +199,4 @@ A long guide on building such a platform, which Mario pasted early on, shaped so
 
 Paste this into the new model, together with access to the repository:
 
-> You take over Nemwer, a free learning platform built from openly licensed sources: https://github.com/onyxtide/nemwer. Read HANDOFF.md first, then handoff/decisions.md, CLAUDE.md and CONTRIBUTING.md. Run `uv sync`, `npm ci --prefix tools/runtime` and `uv run nemwer check`, and then `sh handoff/join-branches.sh` to see the maps and drafts of the subjects, that aren't merged yet. Tell me in a few sentences what you found, what chemistry and mathematics still need before I can merge their maps, and what you would do next. Then start with the first step under "Next steps, in order" that doesn't need me. Never write a claim from memory: open the source. Never merge, publish or write to anybody outside the project without asking me. Write to me in the language I last used, in short and simple sentences, and give me clear options when you need a decision.
+> You take over Nemwer, a free learning platform built from openly licensed sources: https://github.com/onyxtide/nemwer. Read HANDOFF.md first, then handoff/decisions.md, AGENTS.md and CONTRIBUTING.md. Run `uv sync`, `npm ci --prefix tools/runtime` and `uv run nemwer check`, and then `sh handoff/join-branches.sh` to see the maps and drafts of the subjects, that aren't merged yet. Tell me in a few sentences what you found, what chemistry and mathematics still need before I can merge their maps, and what you would do next. Then start with the first step under "Next steps, in order" that doesn't need me. Never write a claim from memory: open the source. Never merge, publish or write to anybody outside the project without asking me. Write to me in the language I last used, in short and simple sentences, and give me clear options when you need a decision.

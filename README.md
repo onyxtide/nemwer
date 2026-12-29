@@ -62,7 +62,7 @@ Do you know a good open textbook, or have you found a mistake? [Open an issue](h
 
 | What | Licence |
 | --- | --- |
-| Code | [Apache License 2.0](LICENSE) |
+| Code | [MIT + No Capture License (MITNC-1.1)](LICENSE) |
 | Lessons, curriculum, source catalogue and other written content | [CC BY-SA 4.0](LICENSE-CONTENT) |
 
 You can reuse and change the content, including commercially, as long as you credit Nemwer and share your version under the same licence. A lesson adapted from a source that forbids commercial use is the exception: it is marked CC BY-NC-SA 4.0 and cannot be used commercially.
