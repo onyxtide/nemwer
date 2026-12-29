@@ -5,7 +5,7 @@ The ocean and the life in it: currents and chemistry, plankton, fish, whales and
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 16 | 3 | 0 | 5 | 415 |
+| 16 | 3 | 0 | 6 | 415 |
 
 **Taught in other subjects:** animals on land ([Zoology](zoology.md)); microbes in general ([Microbiology and immunology](microbiology-and-immunology.md)); physics of fluids ([Physics](physics.md)); the ocean as water ([Earth science](earth-science.md)).
 
@@ -94,6 +94,7 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 | [Manta rays' food-capturing mechanism may hold key to better filtration systems](https://www.sciencedaily.com/releases/2018/09/180926140848.htm)<br>Oregon State University, 2018<br>[`sciencedaily-manta-ray-filtration`](../records/sciencedaily-manta-ray-filtration.yaml) | [All rights reserved](https://www.sciencedaily.com/terms.htm) | Oregon State University press release (29 Sep 2018) on manta ray ricochet separation filtering particles smaller than pore size with minimal clogging. |
 | [New record: World's oldest animal is 507 years old](https://web.archive.org/web/20131108112456/http://sciencenordic.com/new-record-world%E2%80%99s-oldest-animal-507-years-old)<br>Lise Brix, 2013<br>[`brix-oldest-animal-507`](../records/brix-oldest-animal-507.yaml) | [All rights reserved](https://web.archive.org/web/20131108112456/http://sciencenordic.com/new-record-world%E2%80%99s-oldest-animal-507-years-old) | ScienceNordic, 6 November 2013. Tells how the clam was counted twice. The Internet Archive keeps the page. |
 | [Secrets of the Venus' Flower Basket](https://www.mpikg.mpg.de/1568722/Euplectella.pdf)<br>Max Planck Institute of Colloids and Interfaces, 2005<br>[`max-planck-venus-flower-basket`](../records/max-planck-venus-flower-basket.yaml) | [None shown](https://www.mpikg.mpg.de/1568722/Euplectella.pdf) | Max Planck Research in Brief sheet (2005) on Peter Fratzl's work with Euplectella: at least seven hierarchical levels built from bioglass fibres and organic interlayers. |
+| [A Green Sea Slug Steals Power From Algae](https://www.smithsonianmag.com/smart-news/green-sea-slug-steals-photosynthesizing-power-algae-it-eats-180954147/)<br>Smithsonian Magazine, 2015<br>[`smithsonian-green-sea-slug`](../records/smithsonian-green-sea-slug.yaml) | [All rights reserved](https://www.smithsonianmag.com/smart-news/green-sea-slug-steals-photosynthesizing-power-algae-it-eats-180954147/) | News article (4 February 2015) on Elysia chlorotica storing algal chloroplasts and surviving months without food under light. |
 
 ## Papers to begin with
 

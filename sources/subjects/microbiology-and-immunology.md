@@ -5,7 +5,7 @@ Bacteria, archaea, viruses, fungi and protists, how microbes live together and r
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 18 | 4 | 0 | 2 | 760 |
+| 18 | 4 | 0 | 3 | 760 |
 
 **Taught in other subjects:** diseases in people ([Medicine](medicine.md)); medicines against germs ([Pharmacology](pharmacology.md)); how epidemics spread ([Ecology](ecology.md)); the origin of life, and what counts as alive ([Biology](biology.md)); CRISPR and gene transfer ([Genetics](genetics.md)); how plants defend themselves ([Botany](botany.md)).
 
@@ -99,6 +99,7 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 | Source | Licence | Notes |
 | --- | --- | --- |
 | [Epidemiology and Prevention of Vaccine-Preventable Diseases](https://www.cdc.gov/pinkbook/hcp/table-of-contents/index.html)<br>Centers for Disease Control and Prevention, 14th ed.<br>[`cdc-pink-book`](../records/cdc-pink-book.yaml) | [Its own terms](https://www.cdc.gov/other/agencymaterials.html) | The "Pink Book", for professionals: how each disease works, how common it was and is, and what its vaccine does. Cite the facts and leave out schedules, doses and warnings. |
+| [Plant-Animal Hybrids](https://www.yalescientific.org/2023/11/plant-animal-hybrids)<br>Yale Scientific Magazine, 2023<br>[`yale-scientific-plant-animal-hybrids`](../records/yale-scientific-plant-animal-hybrids.yaml) | [All rights reserved](https://www.yalescientific.org/2023/11/plant-animal-hybrids) | Article (November 2023) describing engineered 'pikobody' immune receptors combining llama and alpaca antibody fragments into tobacco plants. |
 | [Computational methods for 16S metabarcoding studies using Nanopore sequencing data](https://doi.org/10.1016/j.csbj.2020.01.005)<br>Andres Santos and others, 2020, *Computational and Structural Biotechnology Journal*<br>[`santos-nanopore-16s-metabarcoding`](../records/santos-nanopore-16s-metabarcoding.yaml) | [CC BY-NC-ND 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC7013242) | Which microbes live together in a sample, read from one gene with nanopore sequencing. |
 
 ## Papers to begin with
