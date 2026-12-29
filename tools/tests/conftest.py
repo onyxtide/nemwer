@@ -114,7 +114,10 @@ LESSON = {
                 "given": {"g": "9.8 m/s^2", "t": "2 s"},
                 "check": "g*t^2/2",
                 "right": "Half of 9.8 times 4 is 19.6.",
-                "wrong": [{"answer": 39.2, "say": "You left out the one half."}],
+                "wrong": [
+                    {"answer": 39.2, "say": "You left out the one half."},
+                    {"answer": 9.8, "say": "That fits a time of 1 second and the whole of g, or you forgot the square."},
+                ],
                 "otherwise": "Square the time first.",
             },
         },
@@ -143,9 +146,12 @@ LESSON = {
                 "type": "order",
                 "ask": "Sort the marks from slowest to fastest.",
                 "hints": ["Where has the stone been falling for the longest time?"],
-                "items": ["Top mark", "Middle mark", "Bottom mark"],
+                "items": [
+                    "Top mark",
+                    {"text": "Middle mark", "say": "The stone has fallen for longer here than at the top."},
+                    {"text": "Bottom mark", "say": "The stone gets faster all the way, so the last mark comes last."},
+                ],
                 "right": "The stone gets faster all the way.",
-                "otherwise": "Think about how long it has been falling.",
             },
         },
         {
@@ -180,7 +186,10 @@ LESSON = {
                 },
                 "check": "integrate(g*x, x, 0, t)",
                 "right": "Speed grows evenly, so distance grows with the square.",
-                "wrong": [{"answer": "g*t^2", "say": "The one half is missing."}],
+                "wrong": [
+                    {"answer": "g*t^2", "say": "The one half is missing."},
+                    {"answer": "g*t", "say": "That is the speed, not the distance."},
+                ],
                 "otherwise": "Try it for one second.",
             },
         },
@@ -281,14 +290,15 @@ class SmallRepo:
         write_yaml(self.lesson_dir / "lesson.yaml", self.lesson)
 
     def problems(self, level: str | None = None, rule: str = "") -> list:
-        """Everything the checks say about the lesson, leaving out the reviews it still needs."""
+        """Everything the checks say about the lesson, leaving out the reviews it still needs, and that nothing in it moves."""
         from nemwer.checks import check_lesson
         from nemwer.repo import Repo
 
         self.save()
         repo = Repo(self.root)
         found = check_lesson(repo, "physics/drop-a-stone", reviews=False)
-        return [p for p in found if (level is None or p.level == level) and p.rule.startswith(rule)]
+        left_out = set() if rule else {"style/nothing-to-move"}
+        return [p for p in found if (level is None or p.level == level) and p.rule.startswith(rule) and p.rule not in left_out]
 
     def rules(self, level: str | None = "error") -> list[str]:
         return [p.rule for p in self.problems(level)]

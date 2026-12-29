@@ -1,0 +1,521 @@
+format: lesson/1
+id: twenty-questions
+title: Twenty questions
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Pick the question that tells you most
+  - Follow a new example through a tree of questions to its name
+  - Describe how a machine grows such a tree from examples
+  - Say why more questions aren't always better
+
+terms:
+  - id: decision-tree
+    term: decision tree
+    means: A tree of simple questions. The answers lead from one question to the next, and in the end to a name.
+  - id: leaf
+    term: leaf
+    means: An end of the tree, where no more questions are asked and a name is given.
+
+steps:
+  - id: guess-the-animal
+    title: Guess the animal
+    text: >-
+      Somebody is thinking of one of these eight animals. You may only ask questions that can be answered with yes or no, and
+      you want to be sure of the animal as soon as possible.
+    uncited: A guessing game with a drawing of our own
+    visual:
+      type: image
+      file: figures/eight-animals.svg
+      alt: >-
+        Eight cards with animals. A penguin, a cat, an owl, a whale, a rabbit, a duck, a dog and a parrot.
+      caption: One of them it is.
+    exercise:
+      type: choice
+      ask: Which question should you ask first?
+      options:
+        - text: Is it a bird?
+          correct: true
+          say: >-
+            Yes. Four are birds and four aren't. Whatever the answer is, half of the animals are out of the game.
+        - text: Is it the whale?
+          say: >-
+            With a bit of luck, you would be done at once. But most of the time you hear a no. How many animals are left then?
+        - text: Is it a cat or a dog?
+          say: >-
+            This is better than asking for one animal. A yes leaves two. But a no is more likely, and it leaves six. Is there
+            a question that helps you just as much either way?
+        - text: Does it have two eyes?
+          say: >-
+            A fair question, but you know the answer already. It is yes for all eight of them. What have you learned then?
+      hints:
+        - For each question, count how many animals are left after a yes, and how many after a no.
+
+  - id: two-questions
+    title: Two questions for three species
+    text: >-
+      A machine can learn like this too. For each new bird, the tortoise asks "Is the flipper longer than the first line?" If
+      yes, it says gentoo. If not, it asks "Is the bill shorter than the second line?" Yes means Adélie, and no means chinstrap.
+
+      Here are twelve invented birds: Adélies (A), chinstraps (C) and gentoos (G).
+    uncited: A puzzle with invented birds
+    exercise:
+      type: explore
+      ask: Move both lines so that all twelve birds get the right name.
+      controls:
+        - {id: first, label: 'First line, for the flipper', unit: mm, from: 180, to: 230, step: 2, start: 190}
+        - {id: second, label: 'Second line, for the bill', unit: mm, from: 36, to: 52, step: 1, start: 50}
+      values:
+        early: >-
+          min(max(181 - first, 0), 1) + min(max(190 - first, 0), 1) + min(max(186 - first, 0), 1) + min(max(197 - first, 0), 1)
+          + min(max(188 - first, 0), 1) + min(max(196 - first, 0), 1) + min(max(201 - first, 0), 1) + min(max(192 - first, 0), 1)
+        late: min(max(first - 211, 0), 1) + min(max(first - 216, 0), 1) + min(max(first - 221, 0), 1) + min(max(first - 227, 0), 1)
+        side: >-
+          min(max(38 - second, 0), 1) + min(max(40 - second, 0), 1) + min(max(41 - second, 0), 1) + min(max(42 - second, 0), 1)
+          + min(max(second - 46, 0), 1) + min(max(second - 47, 0), 1) + min(max(second - 49, 0), 1) + min(max(second - 51, 0), 1)
+      graph:
+        alt: >-
+          A map with twelve birds. The gentoos stand at the top, with the longest flippers. Below them are the Adélies on the
+          left, with short bills, and the chinstraps on the right. One line runs flat across the map, and the other runs
+          straight up to it.
+        x: {label: Length of the bill in mm, from: 35, to: 53}
+        y: {label: Length of the flipper in mm, from: 175, to: 230}
+        curves:
+          - {label: First line, y: first, colour: ember}
+          - {label: Second line, y: 'min(first, 175 + max(x - second, 0)*2000)', colour: blue}
+        points:
+          - {x: 37.2, y: 181, label: A}
+          - {x: 39, y: 190, label: A}
+          - {x: 40.4, y: 186, label: A}
+          - {x: 41.2, y: 197, label: A}
+          - {x: 46.1, y: 188, label: C}
+          - {x: 47.6, y: 196, label: C}
+          - {x: 49.8, y: 201, label: C}
+          - {x: 51, y: 192, label: C}
+          - {x: 43.8, y: 211, label: G}
+          - {x: 45.6, y: 216, label: G}
+          - {x: 48.3, y: 221, label: G}
+          - {x: 50.6, y: 227, label: G}
+      readouts:
+        - {label: Others above the first line, value: early}
+        - {label: Gentoos below the first line, value: late}
+        - {label: Wrong side of the second line, value: side}
+      goal: [early < 0.5, late < 0.5, side < 0.5]
+      solution: {first: 206, second: 44}
+      right: >-
+        Two questions, and three species are apart. Each question asks about one measurement only. So the borders of such a map
+        always run flat or straight up.
+      wrong:
+        - when: early > 0
+          say: >-
+            The first line is too low. At least one bird that isn't a gentoo has a longer flipper than that, and so it is
+            called one. Look for the gap below the gentoos.
+        - when: late > 0
+          say: >-
+            The first line is too high. At least one gentoo has a flipper that is shorter than that. So it slips through to the
+            second question, which was never meant for it.
+        - when: second < 42
+          say: >-
+            The first line is fine. But some Adélies have a longer bill than your second line, and they are called chinstraps
+            now. Give them a little more room.
+        - when: second > 46
+          say: >-
+            The first line is fine. But some chinstraps have a shorter bill than your second line, and so they are called
+            Adélies. Which way should it go?
+      hints:
+        - Start with the first line. It only has to separate the gentoos from all the others.
+        - Look for the widest gap between the A and the C.
+
+  - id: follow-the-bird
+    title: Follow the bird
+    text: >-
+      Written down like this, it is called a [decision tree](#decision-tree). At each step it compares one measurement with a
+      number, and goes left or right, until it comes to a [leaf](#leaf) with a name.[@compare-number] The first question here is the one that a
+      machine found for the real penguins.[@first-question] We have made up the second.
+    analogy:
+      picture: The game of twenty questions
+      stands_for:
+        - {here: the animal that you have in mind, means: the new example}
+        - {here: each question, means: a place where the tree branches}
+        - {here: the answer, means: the branch that you take}
+        - {here: the guess at the end, means: a leaf}
+      stops_working: >-
+        In the game, you think up each question on the way. A tree is finished before the new bird comes, and everybody is
+        asked the same first question.
+    exercise:
+      type: spot
+      ask: A new bird has a flipper of 214 mm and a bill of 48 mm. At which leaf does it end up?
+      figure:
+        file: figures/penguin-tree.svg
+        alt: >-
+          A tree that grows downwards. The top asks if the flipper is up to 206.5 mm long. No leads to Gentoo, on the right.
+          Yes leads to the question if the bill is up to 43 mm long. There, yes leads to Adélie, on the left, and no to
+          Chinstrap.
+      places:
+        - part: leaf-adelie
+          find: The leaf on the left, Adélie
+          say: >-
+            To get here, a bird needs a yes twice. Try the first question again. Is a flipper of 214 mm up to 206.5 mm long?
+        - part: leaf-chinstrap
+          find: The leaf in the middle, Chinstrap
+          say: >-
+            The long bill would fit. But does the tree ever ask this bird about its bill? Begin at the top, with the flipper.
+        - part: leaf-gentoo
+          find: The leaf on the right, Gentoo
+          correct: true
+          say: >-
+            Yes. Already the first answer is a no, and it leads straight to a leaf. The bill was never asked about.
+      hints:
+        - Begin at the top, and only take one branch at a time.
+        - Is 214 more or less than 206.5?
+
+  - id: how-many-questions
+    title: How many questions?
+    text: >-
+      A good question splits what is left into two halves. Then the number of animals goes down quickly. Eight become four,
+      then two, then one, so three questions were enough.
+    uncited: Worked out by counting
+    exercise:
+      type: number
+      ask: Now there are 100 animals. How many good yes-or-no questions do you need, to be sure in every case?
+      answer: 7
+      tolerance: 0
+      given: {animals: 100}
+      check: ceil(log2(animals))
+      right: >-
+        Seven questions can tell 128 things apart, because 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128. With twenty questions, it is more
+        than a million. That is why the game works.
+      wrong:
+        - answer: 6
+          say: >-
+            So close. Six questions are enough for 64 animals, if each one splits them evenly. With 100, some of them would
+            still be left in twos.
+        - answer: 50
+          say: >-
+            100 divided by 2 is 50, but that is only what is left after the first question. Halve it again, and count the
+            halvings.
+        - answer: 99
+          say: >-
+            That is how many you may need if you ask "Is it the whale?", "Is it the cat?" and so on. What if each question
+            took away half of them?
+        - answer: 100
+          say: >-
+            One question for each animal would do it, but it is the slowest way there is. What if each question took away half
+            of them?
+        - below: 6
+          say: >-
+            Try it with 5 questions. You double 1 five times and get 32. So only 32 animals can be told apart. That isn't
+            enough yet.
+      otherwise: Halve 100 again and again, and round up when it doesn't come out even. How often until only one is left?
+      hints:
+        - 100, 50, 25, 13. How does it go on?
+        - Or start at the other end, and double 1 until you get past 100.
+
+  - id: grow-a-tree
+    title: How a tree grows
+    text: >-
+      Nobody writes the questions for the machine. It finds them in its examples, and it always goes about it in the same way.
+    exercise:
+      type: order
+      ask: Put the steps in order. At first, all the named birds are in one big pile.
+      ends: {first: First, last: Last}
+      items:
+        - text: Try out many possible questions on the whole pile
+        - text: Keep the question that separates the names best
+          say: >-
+            You only know which question is the best after you have tried them. So the trying comes first.
+        - text: Split the pile in two, by the answer to it
+          say: >-
+            To split the birds, you need a question. The machine has to settle on one before that.
+        - text: Do the same again with each of the two piles
+          say: >-
+            There have to be two piles before you can go on with each of them. Which step makes two out of one?
+        - text: Stop when a pile holds only one species
+          say: >-
+            That happens at the very end. As long as names are mixed in a pile, it goes back to trying out questions.
+      right: >-
+        Try, keep, split, and again.[@grow] It is a small set of rules, and a new tree comes out for every list of examples.
+      hints:
+        - The first question of the tree is found with all the birds together.
+        - One of the steps repeats the ones before it.
+
+  - id: allowed-questions
+    title: What may a tree ask?
+    text: >-
+      In the usual kind of tree, each question compares one feature with one number.[@compare-number] The tortoise gets a new
+      list, this time with apples and pears. For each fruit it has the weight, the height and the width.
+    exercise:
+      type: sort
+      ask: Which of these questions can the tree of the tortoise ask?
+      groups:
+        - name: It can ask this
+          items:
+            - text: Is it heavier than 180 grams?
+              say: One feature from the list, one number, and yes or no. That is all it needs.
+            - text: Is it up to 9 centimetres tall?
+              say: The height is in the list, and 9 is a number to compare it with.
+            - text: Is it wider than 7 centimetres?
+              say: The width is in the list as well. Any number will do, and the machine looks for the best one.
+        - name: It can't ask this
+          items:
+            - text: Is it taller than it is wide?
+              say: >-
+                A clever question for pears! But it compares two features with each other. Add the difference to the list as a
+                new feature, and the tree can ask for it.
+            - text: Does it taste sweet?
+              say: Nobody has written down the taste. A tree can only ask about what is in its list.
+            - text: Is it shaped like a pear?
+              say: >-
+                This would be the answer already. The list only has three numbers, and none of them is called "shape".
+      hints:
+        - Look for one of the three features and for one number.
+
+  - id: deeper-and-deeper
+    title: Deeper and deeper
+    text: >-
+      In one course, a tree for the real penguins could ask two questions in a row. It was tested on birds
+      that it had never met, and named about 98% of them right.[@two-levels] So why not ask even more?
+    exercise:
+      type: predict
+      ask: What happened to each of these?
+      change: In the same course, the tree was allowed to ask five questions in a row.
+      items:
+        - text: How many of the birds in its own list it named right
+          goes: up
+          say: >-
+            With enough questions, it can make a small box around every odd bird. The tree of the course named every single bird
+            from its own list right.[@deeper]
+        - text: How many of the birds that it had never met it named right
+          goes: down
+          say: >-
+            Slightly down, and that seems odd at first. It had asked very special questions, which only fitted the birds in its
+            list.[@deeper]
+        - text: How many birds were in its list
+          goes: same
+          say: >-
+            The list stayed as it was. So the later questions had to be found with smaller and smaller piles of birds.
+      hints:
+        - More questions can fit the list better. Do they also fit birds that aren't in it?
+
+  - id: another-tree
+    title: The tree that changed its mind
+    text: >-
+      The tortoise adds three new penguins to its long list and grows its tree again. The first question used to be about the
+      flipper. Now it is about the bill, and everything below has changed too.
+    exercise:
+      type: choice
+      ask: What is the most likely reason?
+      options:
+        - text: Two questions were almost equally good, and three birds tipped the balance
+          correct: true
+          say: >-
+            Yes. A small change in the examples can give a completely different tree. That is one of the weak points of
+            trees.[@unstable]
+        - text: The first tree was wrong
+          say: >-
+            It is a natural thought. But two different trees can both name birds well. So what else could have changed the mind
+            of the machine?
+        - text: The three birds belong to a new species
+          say: >-
+            The tortoise only has the names from its list, so a new species would need a new name there. Does it really take
+            something so special for another first question?
+        - text: The machine picks its questions by chance
+          say: >-
+            Some machines leave a little to chance, so this isn't silly. But here the questions come from the examples, and the
+            examples have changed a little. When would a little be enough?
+      hints:
+        - Think of a vote that ends 50 to 49. How many people have to change their minds?
+
+  - id: notes-of-the-tortoise
+    title: Notes on a tree
+    text: >-
+      The tortoise is proud of its tree. It writes down how it works, for the next tortoise.
+    uncited: Brings the ideas of this lesson together
+    exercise:
+      type: fill
+      ask: Complete the notes.
+      text: >-
+        Begin at the top. Each question compares one feature with a [[number]]. The answer shows you the next [[question]], or a
+        [[leaf]] with a name. And don't let the tree grow too deep, or it learns its own [[examples]] by heart.
+      extra: [neighbour, rope]
+      right: Short, clear, and good enough for any tortoise.
+      wrong:
+        - tile: neighbour
+          gap: number
+          say: >-
+            Comparing with a neighbour is another way to learn. A tree doesn't look at other birds any more. What stood behind
+            "up to" in its questions?
+        - gap: number
+          say: Think of the first question for the penguins. The flipper was compared with 206.5. What is that?
+        - tile: leaf
+          gap: question
+          say: It can happen, but it is named at the end of this sentence. What comes as long as the tree isn't finished?
+        - gap: question
+          say: Follow a bird down the tree. It has given its first answer. What does it meet next?
+        - tile: rope
+          gap: leaf
+          say: >-
+            The rope was a border that you could lay at a slant. This gap is for a part of the tree, the one that holds a
+            name.
+        - gap: leaf
+          say: It is a part of a real tree too, out at the end of a twig.
+        - gap: examples
+          say: >-
+            With five questions in a row, the tree fitted one group of birds very well, and others a little less. What is in
+            its list?
+      hints:
+        - Follow a bird from the top to the bottom, and name what you meet.
+
+  - id: who-is-speaking
+    title: Who is speaking?
+    text: >-
+      A tree can tell you how it came to its answer. It only made a fairly short series of simple tests.[@readable] Three
+      machines have each named a penguin. One asks the nearest neighbours, one has drawn a straight border, and one has grown a
+      tree. Now they give their reasons.
+    exercise:
+      type: sort
+      ask: Which machine gives this reason?
+      groups:
+        - name: Neighbours
+          items:
+            - text: '"The five birds most like you are mostly chinstraps."'
+              say: It points to other birds and counts them. That is a vote.
+            - text: '"One moment, I have to go through my whole list first."'
+              say: Only one of the three still needs all its examples when a new bird comes in.
+        - name: Border
+          items:
+            - text: '"My line climbs at a slant, and you are above it."'
+              say: >-
+                It gives a side as its reason, and no other bird is mentioned. The questions of the usual tree can't make a
+                slanted line.
+            - text: '"One straight cut is enough for me, and it uses both measurements at once."'
+              say: That is a rope across the map. The usual tree looks at one measurement at a time.
+        - name: Tree
+          items:
+            - text: '"Your flipper is short and your bill is long, so you are a chinstrap."'
+              say: Two answers, one after the other, and then the name. You could check it with a ruler.
+            - text: '"Your first answer was enough. I didn''t need your bill."'
+              say: Only here, the next question depends on the last answer. So some birds are done early.
+      hints:
+        - Listen for votes, for sides, and for questions one after the other.
+
+  - id: the-best-tree
+    title: Always the best question
+    challenge: true
+    text: >-
+      The machine takes the best question at every step. Somebody explains what follows from this.
+    exercise:
+      type: spot
+      ask: Which line claims too much?
+      lines:
+        - text: At every step, the machine takes the question that looks best right now.
+          say: This is just how a tree grows. The machine tries out questions, and keeps the one that separates the names best.
+        - text: It doesn't check which questions this will leave for later.
+          say: >-
+            True, it only looks at the pile in front of it. This is important, so keep it in mind for the other lines.
+        - text: So the finished tree has as few questions as possible.
+          correct: true
+          say: >-
+            Yes. There is no guarantee for that.[@no-guarantee] A question that looks second best now may make all the later
+            ones easier. Somebody who always takes the street that points at the tower may still make a detour.
+        - text: Still, people use this method. It is quick and usually gives good trees.
+          say: >-
+            That is fair. Finding the very best tree is a really hard problem, and a good tree today is often worth more.
+      hints:
+        - Can a step that looks best now turn out badly later?
+        - Look for a line that promises something about the whole tree.
+
+recap:
+  - A decision tree asks simple questions, one after the other, until it comes to a name.[@compare-number]
+  - The machine finds the questions itself. It keeps the one that separates the names best, splits the pile, and goes on.[@grow]
+  - A tree with too many questions fits its own list very well, and new examples a little less.[@deeper]
+  - You can read a tree and see how it came to its answer.[@readable]
+  - The best question at every step doesn't always give the shortest tree.[@no-guarantee]
+
+cards:
+  - id: how-a-tree-names
+    concept: decision-tree
+    ask: How does a decision tree name a new bird?
+    answer: It asks one question after the other. Each compares a measurement with a number, until it comes to a name.[@compare-number]
+  - id: which-question-first
+    concept: decision-tree
+    ask: Which question does a machine put at the top of its tree?
+    answer: The one that separates the names of all its examples best.[@grow]
+  - id: too-deep
+    concept: decision-tree
+    ask: Why isn't a tree with more questions always better?
+    answer: It asks special questions that only fit its own examples, so it may name new ones a little worse.[@deeper]
+  - id: why-trees-are-liked
+    concept: decision-tree
+    ask: What can you do with a tree that is harder with some other machines?
+    answer: Read how it came to its answer. It only made a fairly short series of simple tests.[@readable]
+  - id: shortest-tree
+    concept: decision-tree
+    ask: The machine takes the best question at every step. Is the tree then as short as possible?
+    answer: Not always. It doesn't look ahead, so there is no guarantee.[@no-guarantee]
+
+adapted_from:
+  - source: carpentries-machine-learning-scikit-learn
+    parts: The tree for the penguins with its first question, and the comparison of two and five questions in a row
+    changes: Retold in simpler words, with invented birds for the puzzle and a drawing of our own.
+  - source: blockeel-decision-trees
+    parts: How a tree is grown from examples, and why it can be read
+    changes: Turned into steps to put in order, with piles of birds.
+
+evidence:
+  - id: compare-number
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Supervised methods - Classification", section "Classification using a decision tree", first paragraph
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/03-classification.html
+    says: >-
+      Decision trees are similar to flow diagrams. At each step they compare a measurement to a value, and move left or right
+      down the tree until a classification is reached.
+  - id: first-question
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Supervised methods - Classification", section "Classification using a decision tree", paragraph after the second drawing of the tree
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/03-classification.html
+    says: The first question for the penguins is whether the length of the flipper is up to 206.5 mm.
+  - id: two-levels
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Supervised methods - Classification", section "Classification using a decision tree", the result of the score
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/03-classification.html
+    says: With a depth of two, the model reports an accuracy of about 98% on the test data.
+  - id: deeper
+    source: carpentries-machine-learning-scikit-learn
+    where: Episode "Supervised methods - Classification", solutions of the exercises "Tuning the max_depth hyperparameter" and "Why do deeper trees reduce performance?"
+    link: https://carpentries-incubator.github.io/machine-learning-novice-sklearn/03-classification.html
+    says: >-
+      A depth of two performs slightly better on the test data than greater depths. With a depth of five, the tree uses very
+      specific questions and boundaries that classify every point of the training data correctly.
+  - id: grow
+    source: blockeel-decision-trees
+    where: Section 2.2, "Recursive partitioning", second, third and fifth paragraphs
+    link: https://doi.org/10.3389/frai.2023.1124553
+    says: >-
+      The test that tells most about the answer is chosen from a set of candidates, the data are split by its outcome, and this
+      is repeated for each part until no further splitting is needed or possible. A part in which all have the same name needs
+      no more splitting.
+  - id: readable
+    source: blockeel-decision-trees
+    where: Section 2.1, last paragraph, and section 7, first paragraph
+    link: https://doi.org/10.3389/frai.2023.1124553
+    says: >-
+      The prediction of a tree is the result of a relatively short series of tests that is easy to interpret. Because of this,
+      trees are said to be interpretable. With deep neural networks, it is much more challenging to get out something that
+      people can interpret.
+  - id: no-guarantee
+    source: blockeel-decision-trees
+    where: Section 2.1, paragraph on additional criteria, section 2.2, fourth paragraph, and the start of section 4
+    link: https://doi.org/10.3389/frai.2023.1124553
+    says: >-
+      Choosing the most informative test aims at short trees, but nothing guarantees the shortest possible one. The method is
+      very fast and generally yields good results. Finding the smallest tree is a hard problem.
+  - id: unstable
+    source: scikit-learn-user-guide
+    where: Section 1.10, "Decision Trees", list of disadvantages, second point
+    link: https://scikit-learn.org/stable/modules/tree.html
+    says: >-
+      Decision trees can be unstable, because small variations in the data might result in a completely different tree being
+      generated.

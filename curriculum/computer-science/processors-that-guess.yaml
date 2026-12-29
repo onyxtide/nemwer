@@ -1,0 +1,95 @@
+format: unit/1
+id: processors-that-guess
+title: Processors that guess
+question: Why does a processor start work before it knows whether it is needed?
+summary: How chips work on many instructions at once, guess what comes next, and keep several caches in agreement.
+
+animal:
+  model: pavlovs-dog
+  name: Pavlov's dog
+  story: >-
+    Pavlov's dogs learned that a bell meant food. Over time, they drooled at the bell, before any
+    food had come. Processors also learn from what happened before, and prepare early.
+  source: khoo-pavlovs-dog-rats-using
+  where: How cues and contexts control you, and Figure 1
+
+concepts:
+  - id: pipelining
+    title: The assembly line
+    summary: While one instruction is carried out, the next is decoded and a third one fetched. None gets quicker, but more finish in the same time.
+    level: advanced
+    needs: [fetch-execute-cycle, machine-code]
+    sources: [severance-high-performance-computing, njoroge-advanced-computer-organization]
+  - id: pipeline-hazards
+    title: When the line has to wait
+    summary: An instruction may need a result that isn't ready, or follow a choice that is still open. Then the line stalls, unless there's a shortcut.
+    level: advanced
+    needs: [pipelining, registers]
+    aliases: [stall]
+    sources: [njoroge-advanced-computer-organization, severance-high-performance-computing]
+  - id: branch-prediction
+    title: Guessing the way
+    summary: The processor remembers how each choice went, often bets on the same again, and works ahead. If it was wrong, that work is thrown away.
+    level: advanced
+    needs: [pipeline-hazards, state-machine]
+    related: [side-channels]
+    aliases: [speculative-execution]
+    sources: [njoroge-advanced-computer-organization, severance-high-performance-computing]
+  - id: superscalar-execution
+    title: Several at a time
+    summary: With more than one adder and multiplier, a chip can start several instructions at the same tick, as long as they don't need each other.
+    level: advanced
+    needs: [pipelining]
+    related: [data-parallelism]
+    sources: [severance-high-performance-computing, njoroge-advanced-computer-organization]
+  - id: out-of-order-execution
+    title: Out of order
+    summary: What is ready may overtake what is waiting. In the end, the results are put back in order, so the program doesn't notice.
+    level: advanced
+    needs: [superscalar-execution, pipeline-hazards]
+    related: [topological-order]
+    sources: [severance-high-performance-computing, njoroge-advanced-computer-organization]
+  - id: cache-coherence
+    title: Caches that agree
+    summary: Each core has a cache of its own. Before one of them changes a line, the others usually drop their copies, which would be outdated.
+    level: advanced
+    needs: [cpu-cache, threads]
+    related: [consistency-models]
+    aliases: [snooping]
+    sources: [wienand-computer-science-bottom-up, severance-high-performance-computing]
+  - id: memory-ordering
+    title: Who saw it first?
+    summary: Two cores can see each other's changes in a different order. Barriers are instructions that force an order where it matters.
+    level: advanced
+    needs: [cache-coherence, out-of-order-execution, locks]
+    related: [logical-clocks]
+    aliases: [memory-barrier]
+    sources: [mckenney-parallel-programming, wienand-computer-science-bottom-up]
+
+lessons:
+  - id: the-assembly-line
+    title: The assembly line
+    short: The assembly line
+    goal: Keep the line moving, and see what stops it.
+    teaches: [pipelining, pipeline-hazards]
+  - id: betting-on-the-past
+    title: Betting on the past
+    short: Betting on the past
+    goal: Guess like a processor, and measure how often you are right.
+    teaches: [branch-prediction]
+  - id: overtaking-allowed
+    title: Overtaking allowed
+    short: Overtaking allowed
+    goal: Reorder a program so that nobody notices.
+    teaches: [superscalar-execution, out-of-order-execution]
+  - id: one-truth-many-copies
+    title: One truth, many copies
+    short: One truth, many copies
+    goal: Keep the copies of several cores in agreement.
+    teaches: [cache-coherence, memory-ordering]
+
+checkpoint:
+  id: processors-that-guess-checkpoint
+  title: Beat the clock
+  short: Checkpoint
+  goal: Rearrange a short program so that the chip never waits.

@@ -197,7 +197,7 @@ export function drawing(svg, name) {
     .replace(/href="#([^"]+)"/g, (_, id) => `href="#${name}-${id}"`);
 }
 
-const AS_THEY_ARE = new Set(['tex', 'mathml', 'svg', 'file', 'poster', 'alive', 'alive_turn', 'doi', 'link', 'id', 'quote', 'credit_line', 'credit_lines']);
+const AS_THEY_ARE = new Set(['tex', 'mathml', 'svg', 'file', 'poster', 'doi', 'link', 'id', 'quote', 'credit_line', 'credit_lines']);
 const PIECES = new Set(['text', 'strong', 'emphasis', 'maths', 'cite', 'term', 'gap']);
 
 /** Real quotes and apostrophes instead of the straight ones that the files are written with. `before` is the sign in front of the text. */
@@ -259,7 +259,7 @@ export function prepareLesson(lesson, read, folders = {}) {
         const { file, ...rest } = made;
         return { ...rest, svg: drawing(read(file), file.split('/').at(-1).replace('.svg', '')) };
       }
-      for (const key of ['file', 'poster', 'alive', 'alive_turn']) {
+      for (const key of ['file', 'poster']) {
         if (typeof made[key] !== 'string') continue;
         files.add(made[key]);
         const [place, model, name] = made[key].split('/');
@@ -286,13 +286,12 @@ export function works(lessons) {
 
 const ICONS = ['favicon/favicon.ico', 'favicon/favicon.svg', ...['apple-touch-icon', 'app-icon-192', 'app-icon-512', 'app-icon-maskable-512'].map((name) => `app-icon/${name}.png`)];
 
-/** Small pictures of an animal: one for each stage, because a page shows one or two of them, and the living one. */
+/** Small pictures of an animal: one for each stage, because a page shows one or two of them. The finished one stands larger, so it comes from the poster. */
 async function animalPictures(files, parts, to) {
   const { data, info } = await sharp(files['stages.webp']).raw().toBuffer({ resolveWithObject: true });
   const save = (picture, name) => picture.webp({ quality: 82, effort: 5 }).toFile(join(to, name)); // 6 takes a hundred times longer
-  await Promise.all(cuts(info.width, info.height, parts).map((place, n) => save(sharp(data, { raw: info }).extract(place), `stage-${n}.webp`)));
-  await save(sharp(files['alive.webp']).resize({ width: 600 }), 'alive-small.webp');
-  for (const name of ['alive.webp', 'alive-turn.webp']) if (files[name]) copyFileSync(files[name], join(to, name));
+  await Promise.all(cuts(info.width, info.height, parts).slice(0, parts).map((place, n) => save(sharp(data, { raw: info }).extract(place), `stage-${n}.webp`)));
+  await save(sharp(files['poster.webp']).resize({ width: 640 }), `stage-${parts}.webp`);
 }
 
 /** Writes the 3D library. What is there already stays, because the name of a folder changes with its files. */
@@ -307,7 +306,8 @@ async function writeModels(index, folders, filesOf, inLessons, out) {
     const half = `${to}.half`;
     rmSync(half, { recursive: true, force: true });
     mkdirSync(half, { recursive: true });
-    if (inLessons.has(name)) for (const file of ['model.glb', 'poster.webp']) copyFileSync(files[file], join(half, file));
+    copyFileSync(files['model.glb'], join(half, 'model.glb'));
+    if (inLessons.has(name)) copyFileSync(files['poster.webp'], join(half, 'poster.webp'));
     if (model.figure) await animalPictures(files, model.figure.parts, half);
     renameSync(half, to);
   }
@@ -346,8 +346,8 @@ async function run() {
   for (const [name, model] of Object.entries(index.models)) {
     const files = filesOf(name);
     folders[name] = folderOf(name, Object.keys(files).sort().map((file) => readFileSync(files[file])));
-    if (animals.has(name) && files['stages.webp'] && files['alive.webp']) {
-      model.figure = { folder: `/${folders[name]}`, parts: model.polish.length, ...(files['alive-turn.webp'] ? { turn: true } : {}) };
+    if (animals.has(name) && files['stages.webp'] && files['poster.webp'] && files['model.glb']) {
+      model.figure = { folder: `/${folders[name]}`, parts: model.polish.length, ...(model.view ? { view: model.view } : {}) };
     }
   }
 
@@ -364,6 +364,9 @@ async function run() {
   });
 
   await writeModels(index, folders, filesOf, inLessons, out);
+  // the box of the cat, which stands on the home page too
+  const box = index.models['schrodinger-cat'];
+  write('data/box.json', box && inLessons.has('schrodinger-cat') ? { type: 'model', model: 'schrodinger-cat', file: `/${folders['schrodinger-cat']}/model.glb`, view: box.view } : null);
   write('data/shelf.json', shelf(index));
   write('data/search.json', searchEntries(index));
   write('data/works.json', works(lessons));

@@ -2,6 +2,7 @@
 
 .home-hero .horizon {
   --ground: 92px;
+  z-index: 1;
 }
 .home-hero-grid {
   display: flex;
@@ -10,6 +11,8 @@
   gap: 0 40px;
 }
 .home-intro {
+  position: relative;
+  z-index: 3;
   flex: 1 1 440px;
   min-width: 0;
   align-self: flex-start;
@@ -102,6 +105,8 @@
 }
 .home-sun-orbit {
   position: absolute;
+  z-index: 0;
+  bottom: calc(120px + var(--sun-h, 24) * 13.2px);
   width: 0;
   height: 0;
 }
@@ -176,6 +181,14 @@
   font-size: 1rem;
   line-height: 1.25;
   font-weight: 550;
+}
+.home-subject.later {
+  color: var(--nw-ink-soft);
+}
+.home-subject small {
+  margin-top: -6px;
+  font-size: 0.9375rem;
+  font-weight: 400;
 }
 @media (hover: hover) {
   .home-subject:hover span {
@@ -423,6 +436,9 @@
 @media (max-width: 759px) {
   .home-scene {
     height: 360px;
+  }
+  .home-sun-orbit {
+    bottom: calc(74px + var(--sun-h, 24) * 7.2px);
   }
   .home-hero .horizon {
     --ground: 44px;

@@ -57,6 +57,25 @@ def test_only_the_expert_may_still_be_missing(run, small):
     assert code == 0 and "drop-a-stone: reviewed" in said
 
 
+def test_a_source_with_person_check_blocks_ready_until_person_signs(run, small, tmp_path):
+    small.source("checked-book", use="adapt", licence="CC-BY-4.0", ai_terms="allowed-noncommercial", kind="textbook", person_check=True)
+    small.lesson["evidence"][0]["source"] = "checked-book"
+    small.save()
+    review_everything(small)
+    assert run("check", REF, "--require", "reviewed")[0] == 0
+    code, said = run("check", REF, "--require", "ready")
+    assert code == 1 and "review/expert" in said and "checked-book" in said and "drop-a-stone: reviewed" in said
+    sheet_text = run("sheet", REF, "expert")[1]
+    filled = yaml.safe_load(sheet_text.split("```yaml\n")[-1].split("```")[0])
+    filled.update(name="Dr A. Reader", role="Biochemist")
+    path = tmp_path / "expert.yaml"
+    path.write_text(yaml.safe_dump(filled))
+    assert run("record", REF, path, "--by", "ai")[0] == 2
+    assert run("record", REF, path, "--by", "person")[0] == 0
+    code, said = run("check", REF, "--require", "ready")
+    assert code == 0 and "drop-a-stone: ready" in said
+
+
 def test_a_problem_says_where_it_is_and_what_to_do(run, small):
     small.exercise("how-far")["answer"] = 21
     small.save()
@@ -356,14 +375,57 @@ def test_a_retracted_source_fails(run, registry):
 def test_without_the_network_it_says_that_nothing_was_checked(run, registry):
     registry["now"] = (0, None)
     code, said = run("online")
+    assert code == 2 and "None of the 1 DOIs could be checked" in said
+
+
+def test_without_the_network_for_plain_links_it_says_nothing_could_be_checked(run, small, monkeypatch):
+    from nemwer import online
+
+    small.source("open-book", use="cite-only", licence="LicenseRef-none-shown", ai_terms="none-seen", kind="web", title="Quiet site", link="https://quiet.example.org/page")
+    small.save()
+    ask = online.check_sources
+    monkeypatch.setattr(online, "check_sources", lambda *args, **more: ask(*args, **more, fetch=lambda *_: (0, None)))
+    code, said = run("online")
     assert code == 2 and "Nothing could be checked" in said
 
 
-@pytest.mark.parametrize("status", [403, 405])
-def test_a_refusal_is_only_a_warning(run, registry, status):
+@pytest.mark.parametrize("status", [429, 403, 500])
+def test_when_all_dois_fail_to_check_online_stops(run, registry, status):
     registry["now"] = (status, None)
     code, said = run("online")
+    assert code == 2 and "None of the 1 DOIs could be checked" in said
+
+
+@pytest.mark.parametrize("status", [403, 405])
+def test_a_refusal_from_a_plain_link_is_only_a_warning(run, small, monkeypatch, status):
+    from nemwer import online
+
+    small.source("open-book", use="cite-only", licence="LicenseRef-none-shown", ai_terms="none-seen", kind="web", title="Quiet site", link="https://quiet.example.org/page")
+    small.save()
+    ask = online.check_sources
+    monkeypatch.setattr(online, "check_sources", lambda *args, **more: ask(*args, **more, fetch=lambda *_: (status, None)))
+    code, said = run("online")
     assert code == 0 and "source/not-checked" in said and "Nothing could be checked" not in said
+
+
+@pytest.mark.parametrize(("quiet", "code", "words"), [(1, 0, "1 of 10 DOIs were not checked"), (2, 2, "Only 8 of 10 DOIs could be checked")])
+def test_when_too_many_dois_were_not_checked_online_stops(run, small, monkeypatch, quiet, code, words):
+    from nemwer import online
+    from test_online import GOOD
+
+    names = [f"paper-{n}" for n in range(10)]
+    for name in names:
+        small.source(name, use="adapt", licence="CC-BY-4.0", ai_terms="none-seen", kind="paper", title="Falling from bridges", authors=["Ada Müller"], year=2019, doi=f"10.1000/{name}")
+    small.unit["concepts"][0]["sources"] = names
+    small.save()
+    ask = online.check_sources
+
+    def answer(url, *_):
+        return (429, None) if any(url.endswith(name) for name in names[:quiet]) else (200, {"message": GOOD})
+
+    monkeypatch.setattr(online, "check_sources", lambda *args, **more: ask(*args, **more, fetch=answer))
+    ended, said = run("online")
+    assert ended == code and words in said
 
 
 def test_one_silent_host_does_not_fail_when_another_answered(run, small, monkeypatch):

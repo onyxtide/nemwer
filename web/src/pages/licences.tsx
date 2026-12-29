@@ -1,4 +1,4 @@
-/** Open licences for Nemwer's lessons, code, fonts and brand. */
+/** Licences for Nemwer's lessons, code, fonts and brand. */
 import { IN_APP, REPOSITORY } from '../app/site';
 import { Icon } from '../parts/icon';
 
@@ -6,7 +6,7 @@ export const frame = 'site';
 
 export const head = () => ({
   title: 'Licences - Nemwer',
-  about: 'Open licences for the lessons, code, drawings, and fonts used on Nemwer.',
+  about: 'Licences for the lessons, code, drawings, and fonts used on Nemwer.',
 });
 
 export default function LicencesPage() {
@@ -15,7 +15,7 @@ export default function LicencesPage() {
       <div class="sky first">
         <div class="wrap above page-top">
           <h1 class="page-title">Licences</h1>
-          <p class="lead soft">You can copy, share and build on Nemwer’s lessons and code under open licences.</p>
+          <p class="lead soft">You can copy, share and build on Nemwer’s lessons under open licences, and on its code under MITNC-1.1.</p>
         </div>
         <div class="horizon" />
       </div>
@@ -42,11 +42,11 @@ export default function LicencesPage() {
         <section class="line info-section">
           <h2 class="title">Code</h2>
           <p>
-            The website, checks, lesson player and build scripts are licensed under the{' '}
-            <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">
-              Apache License 2.0
+            The website, checks, lesson player and build scripts are source-available under the{' '}
+            <a href="https://github.com/the-shop/mitnc/blob/v1.1/LICENSE" target="_blank" rel="noopener">
+              MIT + No Capture License (MITNC-1.1)
             </a>
-            .
+            . Anyone other than an Excluded Party may use, modify, share and sell the code freely, including commercially.
           </p>
           {!IN_APP && (
             <p>
@@ -89,7 +89,7 @@ export default function LicencesPage() {
         <section class="line info-section">
           <h2 class="title">Name, logo and brand figure</h2>
           <p>
-            The Nemwer name, the Nemwer logo, and the Nemwer stone bull figure are not covered by the Creative Commons or Apache licences above.
+            The Nemwer name, the Nemwer logo, and the Nemwer stone bull figure are not covered by the Creative Commons or MITNC-1.1 licences above.
           </p>
         </section>
       </div>

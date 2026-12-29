@@ -3,7 +3,7 @@
  * subjects, and people who have learned something already. The tests of the pages use it, and so can you to look at a
  * page:  node tests/e2e/example.ts some/folder  writes all of it there.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chapterFile, placeLesson, prepareLesson, searchEntries, shelf, subjectFile, typeset } from '../../scripts/content.mjs';
@@ -88,7 +88,9 @@ const CARDS: Record<string, [string, string]> = {
   'Electrons make waves': ['Electrons go through two slits, one at a time. What builds up on the screen?', 'Bright and dark stripes, the pattern that waves make.'],
   Vectors: ['An arrow goes 3 to the right and 4 up. How long is it?', '5. Square both, add them and take the root: 9 + 16 = 25.'],
 };
-const full = prepareLesson(typeset(read(`../build/app/lessons/${CAT}.json`)), (name: string) => readFileSync(join(web, '..', 'build', 'app', name), 'utf8')).lesson;
+const models = join(web, 'public', 'models'); // the build puts them there, with a mark in each name
+const folders = Object.fromEntries((existsSync(models) ? readdirSync(models) : []).map((name) => [name.replace(/-[0-9a-f]{8}$/, ''), `models/${name}`]));
+const full = prepareLesson(typeset(read(`../build/app/lessons/${CAT}.json`)), (name: string) => readFileSync(join(web, '..', 'build', 'app', name), 'utf8'), folders).lesson;
 const written = ({ id, title, teaches }: any) => {
   const [ask, answer] = CARDS[title] ?? [`What do you know about ${title}?`, 'That it is part of this example.'];
   const unit = index.subjects.flatMap(({ units }: any) => units).find(({ lessons }: any) => lessons.some((one: any) => one.id === id)).id;
@@ -113,8 +115,11 @@ const dayName = (at: number) => {
   return [day.getFullYear(), day.getMonth() + 1, day.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 };
 
+/** When a test with a learner begins. What the pages say depends on the day, so no test may run into midnight. */
+export const EVENING = new Date('2026-12-23T18:30:00').getTime();
+
 /** What somebody knows: for each idea the days until it comes back, 0 for today, and how many cards it has. */
-export function learner(known: [title: string, days: number, cards: number][], now = Date.now()) {
+export function learner(known: [title: string, days: number, cards: number][], now = EVENING) {
   const state: any = { ...empty, lessons: {}, concepts: {}, cards: {} };
   known.forEach(([title, days, cards], n) => {
     const at = now - (known.length + 5 - n) * DAY;
@@ -131,7 +136,7 @@ export function learner(known: [title: string, days: number, cards: number][], n
 }
 
 /** Alex has learned for three weeks: 15 ideas, three of them sinking, some mistakes and some things to keep. */
-export function alex(now = Date.now()) {
+export function alex(now = EVENING) {
   const state = learner(
     [['The cat in the box', 0, 3], ['Electrons make waves', 0, 1], ['Vectors', 0, 1], ['Slopes', 1, 2], ['Cell membranes', 1, 1], ['Light comes in packets', 4, 3], ['How leaves catch light', 6, 3], ['Atoms and elements', 5, 3], ['Powers', 16, 3], ['What a gene is', 12, 3], ['Newton’s second law', 14, 3], ['Waves in water', 40, 3], ['The water cycle', 34, 3], ['Powers of ten', 2, 2], ['Angles', 9, 2]],
     now,
@@ -162,5 +167,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeFileSync(join(out, name), text);
   };
   for (const [name, value] of Object.entries(files)) write(`data/${name}.json`, JSON.stringify(value));
-  write('alex.json', saved(alex()));
+  write('alex.json', saved(alex(Date.now())));
 }

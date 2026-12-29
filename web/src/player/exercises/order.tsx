@@ -25,7 +25,7 @@ export function OrderParts({ exercise, now, put }: Props<Order>) {
                 </span>
               ) : (
                 <button type="button" class="tile" data-mark={mark} disabled={over} onClick={() => put(placed.filter((one) => one !== item))}>
-                  <Inline blocks={exercise.items[item]!} />
+                  <Inline blocks={exercise.items[item]!.text} />
                   <Said mark={mark} />
                   {!over && <span class="hidden">. Take it out again</span>}
                 </button>
@@ -39,7 +39,7 @@ export function OrderParts({ exercise, now, put }: Props<Order>) {
         <div class="tiles" role="group" aria-label={`Choose number ${placed.length + 1}`}>
           {left.map((item) => (
             <button key={item} type="button" class="tile" onClick={() => put([...placed, item])}>
-              <Inline blocks={exercise.items[item]!} />
+              <Inline blocks={exercise.items[item]!.text} />
             </button>
           ))}
         </div>

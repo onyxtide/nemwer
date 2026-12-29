@@ -1,0 +1,82 @@
+format: unit/1
+id: how-many-are-enough
+title: How many are enough?
+question: Why can a species be doomed while hundreds are still alive?
+summary: Why small groups fail together, how bad years add up, and how ecologists calculate the chance that a population lives on.
+
+animal:
+  model: african-wild-dog
+  name: African wild dog
+  story: >-
+    African wild dogs raise their young together. A pack needs enough adults to guard its land and to bring food for
+    everybody. When too few are left, the whole pack can fail, even if each dog is healthy.
+  source: wilson-conservation-biology-sub-saharan-africa
+  where: Section 8.7.2
+  link: https://doi.org/10.11647/OBP.0177
+
+concepts:
+  - id: allee-effect
+    title: Too few to thrive
+    summary: Below a certain number, some animals do worse, not better. They can't find mates, hunt as a team or guard each other.
+    level: advanced
+    needs: [density-dependence]
+    related: [small-population-trap]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: environmental-stochasticity
+    title: Good years and bad years
+    summary: Weather, fire and disease strike everybody at once. So even a large population can be driven down by a run of bad years.
+    level: advanced
+    needs: [demographic-stochasticity]
+    related: [mathematics/variance]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: population-viability-analysis
+    title: The odds of survival
+    summary: A computer plays a population's future thousands of times, with luck and bad years. The share of runs that end at zero shows the risk.
+    level: advanced
+    needs: [environmental-stochasticity, age-structured-model]
+    related: [mathematics/monte-carlo-method, genetics/effective-population-size]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: minimum-viable-population
+    title: The smallest safe number
+    summary: The number needed to have, say, a 95 per cent chance of lasting a hundred years. It differs between species, so no number fits all.
+    level: advanced
+    needs: [population-viability-analysis, allee-effect]
+    related: [genetics/genetic-rescue]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: sensitivity-analysis
+    title: Which lever moves most?
+    summary: Changing one birth or death rate at a time shows which matters most. In a model of loggerhead turtles, large juveniles mattered more than eggs.
+    level: advanced
+    needs: [age-structured-model]
+    related: [mathematics/partial-derivative, mathematics/eigenvalues]
+    aliases: [elasticity]
+    sources: [caswell-sensitivity-analysis-matrix-methods, wilson-conservation-biology-sub-saharan-africa]
+
+lessons:
+  - id: safety-in-numbers
+    title: Safety in numbers
+    short: Safety in numbers
+    goal: Find the point below which a pack can't hold on, and watch what bad years do to it.
+    teaches: [allee-effect, environmental-stochasticity]
+
+  - id: a-thousand-futures
+    title: A thousand futures
+    short: A thousand futures
+    goal: Run a population into the future again and again, and read its risk from the results.
+    teaches: [population-viability-analysis, minimum-viable-population]
+
+  - id: eggs-or-adults
+    title: Eggs or adults?
+    short: Eggs or adults?
+    goal: Work out which age group a turtle rescue should protect first.
+    teaches: [sensitivity-analysis]
+
+checkpoint:
+  id: how-many-are-enough-checkpoint
+  title: Save the last pack
+  short: Checkpoint
+  goal: Choose between four rescue plans for a small population, and defend your choice with numbers.

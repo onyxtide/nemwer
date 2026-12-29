@@ -1,0 +1,647 @@
+format: lesson/1
+id: what-a-look-changes
+title: What a look changes
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Say what one measurement tells you about a photon, before it and after it
+  - Predict when asking the same question again surely gives the same answer
+  - Explain how a different question in between makes an old answer uncertain
+  - Name what is still argued about when a photon "decides"
+
+terms:
+  - id: photon
+    term: photon
+    means: The smallest portion of light. A detector finds a whole one or none.
+  - id: measurement
+    term: measurement
+    means: A check that gives one definite answer. A filter can do it, and nobody has to watch.
+  - id: polarising-filter
+    term: polarising filter
+    means: A thin film with a direction of its own. The closer light swings to that direction, the more likely each photon gets through.
+  - id: swing-direction
+    term: swing direction
+    means: The direction in which light swings, straight across its path. Physicists call it polarisation.
+  - id: collapse
+    term: collapse
+    means: The jump in the theory from a superposition to the one state that fits the answer you found.
+
+steps:
+  - id: ask-a-photon
+    title: Ask a photon a question
+    text: >-
+      When you ask a friend something, the answer is usually there already. Is it the same with a
+      [photon](#photon)?
+
+      Polarised sunglasses have [polarising filters](#polarising-filter) in them.[@sunglasses] Such a filter asks
+      each photon a question, here "Upright?". The photon gets through, or it is stopped.[@yes-or-no] That is
+      a [measurement](#measurement).
+    visual:
+      type: image
+      file: figures/sunglasses.svg
+      alt: >-
+        The sun sends out a photon, drawn as a small smiling ball. It flies towards a round filter with upright
+        lines. Behind the filter sits a blue cat with sunglasses.
+      caption: The lines show the direction of the filter. This one is upright.
+    exercise:
+      type: choice
+      ask: An upright filter lets half of the light of a lamp through. What happens to a single photon from the lamp?
+      options:
+        - text: It gets through whole, or not at all
+          correct: true
+          say: Yes. There is no such thing as part of a photon.[@no-fraction] So half of the light means about half of the photons.[@half-of-the-light]
+        - text: Half of the photon gets through
+          say: >-
+            I see why: half of the light gets through, so why not half of each photon? But a photon is the smallest
+            portion of light, and nobody ever finds part of one. What else could be halved?
+        - text: It gets through, but weaker
+          say: >-
+            The light behind the filter really is weaker, so that is a fair guess. But weaker light means fewer photons.
+            Picture a crowd at a gate: half of the people get in, each of them whole.
+      hints:
+        - A photon is the smallest portion of light. Can there be half of one?
+
+  - id: tea-or-coffee
+    title: Ask again right away
+    text: >-
+      Right behind the first filter stands a second one, turned the same way. A photon that got through the first
+      is sure to get through the second.[@same-again]
+
+      Whatever it was like before, its [swing direction](#swing-direction) is now lined up with the filter.[@lined-up]
+      This direction lies straight across the path, and doesn't say where the photon flies.[@across-the-path]
+    visual:
+      type: image
+      file: figures/twice.svg
+      alt: >-
+        A photon flies through two round filters in a row, both with upright lines. Behind each filter, a round sign
+        with an upright double arrow shows how the photon swings.
+      caption: The round signs show how the photon swings, seen from the front.
+    analogy:
+      picture: '"Tea or coffee?"'
+      stands_for:
+        - here: a friend who hasn't made up their mind
+          means: a photon before the first filter
+        - here: your question, and the answer "tea"
+          means: the first filter, and the photon getting through
+        - here: asking again right away, and hearing "tea" again
+          means: the second filter, turned the same way
+      stops_working: >-
+        A friend can change their mind for any reason, but a photon follows exact chances. And your friend still wants
+        tea after a question about something else. A photon may not.
+
+  - id: turn-the-filter
+    title: Turn the second filter
+    text: >-
+      Now turn the second filter a little. The next answer is open again. The more you turn it, the smaller the
+      amplitude for getting through. Its square is the chance.[@angle-rule]
+
+      At a quarter turn, which is 90°, nothing gets through.[@angle-rule]
+    visual:
+      type: table
+      columns: [The second filter is turned by, A photon gets through]
+      rows:
+        - ["0°", "100%"]
+        - ["30°", "75%"]
+        - ["45°", "50%"]
+        - ["60°", "25%"]
+        - ["90°", "0%"]
+      caption: The chance for photons that got through a first, upright filter.[@angle-rule]
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: >-
+        Behind the second filter stands a third one, always turned like the second. You turn both from 30° to 60°. The
+        first one stays upright.
+      items:
+        - text: The chance that a photon gets through the second filter
+          goes: down
+          check: {before: cos(pi/6)^2, after: cos(pi/3)^2}
+          say: >-
+            It falls from 75% to 25%. The further the filter is turned away from the direction of the photon, the harder
+            it is to get through.
+        - text: The amplitude for getting through the second filter
+          goes: down
+          check: {before: cos(pi/6), after: cos(pi/3)}
+          say: The chance is the square of the amplitude. When the chance falls, the size of the amplitude has fallen too.
+        - text: The chance at the third filter, for photons that got through the second
+          goes: same
+          say: >-
+            One more filter sounds like one more hurdle. But these photons are lined up with the second filter, and the
+            third asks the same question. So it stays at 100%.[@same-again]
+      hints:
+        - Read the lines for 30° and 60° in the table.
+        - The third filter asks the same question as the second, right after it.
+
+  - id: one-look
+    title: What one look can't tell
+    text: >-
+      One photon gets through a filter. Now it is lined up with the filter. But what was its chance just before? You
+      can't tell from one photon. It may have been certain to get through, or very lucky.[@one-answer]
+    exercise:
+      type: choice
+      pick: many
+      ask: A single photon got through an upright filter. Which of these could have been its chance?
+      keep_order: true
+      options:
+        - text: "100%"
+          correct: true
+          check: 1 > 0
+          say: This fits. The photon may have been lined up with the filter already.
+        - text: "50%"
+          correct: true
+          check: 0.5 > 0
+          say: This fits. The photon may have been slanted by 45°.
+        - text: "1%"
+          correct: true
+          check: 0.01 > 0
+          say: This fits too. Unlikely things happen now and then.
+        - text: "0%"
+          check: 0 > 0
+          say: >-
+            One photon tells you little, but not nothing. This one got through, and a chance of 0% means that it never
+            could. So this is the one value that you can rule out.
+      hints:
+        - Which chances allow the photon to get through at all?
+        - Even something unlikely can happen once.
+
+  - id: many-photons
+    title: Ask many photons
+    text: >-
+      To learn the chance, prepare many photons in the same way and ask each of them once. Then count.[@many-copies]
+
+      Asking the same photon again doesn't help. If it got through, it only repeats its answer.[@same-again] If it was
+      stopped, the filter may have swallowed it.[@filter-swallows]
+    exercise:
+      type: number
+      ask: >-
+        You prepare 1,000 photons in the same way, and 640 get through a filter. What size does the amplitude for
+        getting through have?
+      answer: 0.8
+      tolerance: 0.02
+      check: sqrt(640/1000)
+      right: 640 of 1,000 is 0.64, and 0.8 × 0.8 = 0.64. More photons would make the estimate better.
+      wrong:
+        - answer: 0.64
+          say: >-
+            Right so far, that is the chance. The amplitude lies one step behind it, because the chance is its square.
+            Which number, multiplied by itself, gives 0.64?
+        - answer: 0.32
+          say: >-
+            You halved the chance. But the chance is a number times itself, not a number doubled. 0.32 × 0.32 is only
+            about 0.1, so try a larger one.
+        - answer: 0.41
+          say: >-
+            You squared, so you know how the two belong together. Only the direction is off: 0.64 already is a square.
+            Which number was squared to get it?
+        - answer: 640
+          say: >-
+            That is what you counted, and it is where you start. An amplitude belongs to a chance, and a chance is a
+            part of the whole. What part of 1,000 is 640?
+        - answer: 80
+          say: >-
+            You found the right digits. But the size of an amplitude is never larger than 1. Write 64% as 0.64 first,
+            and then look for the number behind it.
+        - below: 0
+          say: >-
+            An amplitude can be negative, and its square would be the same. But the question asks only for the size, and
+            a size has no sign.
+        - above: 1
+          say: >-
+            An amplitude larger than 1 would mean a chance of more than 100%. Turn the count into a part of 1,000 first.
+            Which number, multiplied by itself, gives that part?
+      otherwise: >-
+        Not there yet, but you can feel your way. Turn the count into a chance first, which gives 0.64. Then try
+        numbers. Is 0.7 × 0.7 too small? Is 0.9 × 0.9 too large?
+      hints:
+        - 640 of 1,000 is a chance of 0.64.
+        - Try 0.7 × 0.7 and 0.9 × 0.9.
+
+  - id: another-question
+    title: A different question in between
+    text: >-
+      You can measure a table again and again, and its length stays the same. A photon can change when you look.[@ruler]
+
+      This one got through an upright filter. Next it gets through a slanted one, turned by 45°. Now it is lined up with the
+      slanted filter. "Upright?" is a toss-up again.[@slanted-again]
+    visual:
+      type: image
+      file: figures/in-between.svg
+      alt: >-
+        A photon flies through an upright filter, then through a slanted one. The round sign after the first filter has an
+        upright double arrow, the one after the second a slanted one. What a third, upright filter does is marked with
+        a question mark.
+      caption: The new answer replaces the old one.
+    exercise:
+      type: sort
+      ask: A photon has just got through an upright filter. Is it certain what happens at the last filter on each card?
+      groups:
+        - name: You know what happens
+          items:
+            - text: An upright filter comes next
+              say: Yes, it gets through. It is the same question, asked again right away.[@same-again]
+            - text: A filter turned by 90° comes next
+              say: Yes, it is stopped. At 90° the chance is 0%.[@angle-rule]
+        - name: It is a toss-up
+          items:
+            - text: A filter turned by 45° comes next
+              say: At 45° the chance is 50%.[@angle-rule]
+            - text: It gets through a filter turned by 45°, and then an upright one comes
+              say: The slanted filter has replaced the old answer. Upright and slanted are 45° apart, so the chance is 50%.[@slanted-again]
+      hints:
+        - Look at the last filter that the photon got through. How far is the next one turned from it?
+        - The table in the step "Turn the second filter" covers all four cases.
+
+  - id: light-from-nowhere
+    title: One more filter, and more light
+    text: >-
+      Put a flat filter, turned by 90°, behind an upright one. No light gets through. Now slide a slanted filter
+      between them. Suddenly there is light behind the last one.[@three-filters]
+
+      The slanted filter doesn't make light. It asks a different question, and that wipes out the old answer.
+    visual:
+      type: image
+      file: figures/three-filters.svg
+      alt: >-
+        Two rows. Above, light passes an upright filter and is stopped by a flat one. Below, a slanted filter stands
+        between the two, and some light comes out behind the flat filter. The beam gets thinner at each filter.
+      caption: You can see this with three polarising films.[@three-filters]
+    exercise:
+      type: explore
+      ask: >-
+        The first filter is upright and the last one flat. Turn the middle one so that as much light as possible gets
+        through the last.
+      controls:
+        - id: turn
+          label: Angle of the middle filter
+          unit: °
+          from: 0
+          to: 90
+          step: 5
+          start: 0
+      values:
+        first: cos(turn*pi/180)^2
+        second: cos((90 - turn)*pi/180)^2
+        both: first*second
+      graph:
+        alt: >-
+          The chance that a photon from the first filter gets through the middle one and the last one. It is zero at 0°,
+          rises to a rounded top halfway, and falls back to zero at 90°.
+        x: {label: Angle of the middle filter, from: 0, to: 90}
+        y: {label: Chance, from: 0, to: 0.4, as: percent}
+        curves:
+          - {label: At the end, y: cos(x*pi/180)^2*cos((90 - x)*pi/180)^2, colour: blue}
+        points:
+          - {x: turn, y: both}
+      readouts:
+        - {label: Through the middle filter, value: first, as: percent}
+        - {label: Then through the last filter, value: second, as: percent}
+        - {label: At the end, value: both, as: percent}
+      goal: both > 0.249
+      solution: {turn: 45}
+      right: >-
+        Halfway, at 45°. Half of the photons from the first filter get through the middle one, and half of these through
+        the last. So 25% of them come out at the end.
+      wrong:
+        - when: turn < 2
+          say: >-
+            Now the middle filter asks the same question as the first, so it changes nothing. The light reaches the last
+            one upright, and a flat filter stops all of it. What if the middle one asked something new?
+        - when: turn > 88
+          say: >-
+            Flat like the last one, that sounds helpful. But now the middle filter itself stops everything, because the
+            light arrives upright. Turn it only part of the way.
+        - when: turn < 45
+          say: >-
+            You are on the right track. Most photons pass the middle filter, but behind it they are still closer to
+            upright than to flat. So the last one stops too many. Turn a little further.
+        - when: turn > 45
+          say: >-
+            The last filter lets most of the light pass now, because it arrives closer to flat than to upright. But fewer
+            photons get through the middle filter. Turn it back a little, and watch the number at the end.
+      hints:
+        - Close to 0° the last filter stops nearly everything. Close to 90° the middle one does.
+        - Which angle is just as far from upright as from flat?
+
+  - id: when-to-trust
+    title: When a repeat is safe
+    text: >-
+      The same question is sure to give the same answer only if nothing happens in between. Some crystal plates, for
+      example, turn the [swing direction](#swing-direction) of light.[@crystal-plate]
+
+      And the photon still has to be there. A solid can swallow it: one of its electrons takes up the
+      photon.[@swallowed] Then there is nobody left to ask.
+    exercise:
+      type: fill
+      ask: When is a repeat safe? Complete the rules.
+      text: >-
+        A photon got through an upright filter. It is sure to get through a second upright filter right behind it if
+        [[nothing]] happens in between. A crystal plate can [[turn]] its swing direction. A slanted filter [[replaces]]
+        the old answer, and a sheet of black card [[swallows]] the photon.
+      extra: [repeats, splits]
+      right: >-
+        The same question gives the same answer only if the photon is left alone. Whatever turns it, asks it something
+        else or swallows it ends that certainty.
+      wrong:
+        - tile: repeats
+          gap: replaces
+          say: >-
+            A filter does repeat the old answer when it asks the same question. But this one is slanted, so it asks
+            something new. What becomes of the old answer then?
+        - tile: splits
+          gap: swallows
+          say: >-
+            Half of it stays, half of it goes on? That can't happen, because a photon is the smallest portion of light.
+            So the card can only take it whole.
+        - gap: nothing
+          say: >-
+            This gap says when you can trust a repeat. Think of the friend with the tea. When are you sure to hear the
+            same answer again?
+        - gap: turn
+          say: >-
+            The photon comes out of the crystal whole, but it no longer swings upright. So what can the plate do with a
+            direction?
+        - gap: replaces
+          say: >-
+            A slanted filter asks a question of its own. Behind it, the photon is lined up with that filter. Does
+            "upright" still hold then?
+        - gap: swallows
+          say: >-
+            Behind black card it stays dark. The photon has not been turned, and nobody has asked it anything. Where has
+            it gone?
+      hints:
+        - Ask for each sentence whether the photon is still there, and how it swings.
+        - What did the slanted filter do to the answer "upright" two steps ago?
+
+  - id: the-jump
+    title: What happens in that moment?
+    unsettled: true
+    text: >-
+      Before a look, the theory has a superposition of the possible answers. Right after it, only the state that fits
+      the answer is left. This jump is called [collapse](#collapse).[@collapse-rule]
+
+      Physicists still argue about it. Does something really happen to the photon? Do we only update what we
+      know?[@still-argued] Or is there no jump at all?[@no-jump]
+    exercise:
+      type: sort
+      ask: What is settled, and what is still argued about?
+      groups:
+        - name: Settled
+          items:
+            - text: How to work out the chance of an answer
+              say: >-
+                Square the size of the amplitude. This rule gives the right chances, whatever somebody thinks about the
+                jump.
+            - text: Whether an immediate repeat gives the same answer
+              say: >-
+                It does, as long as the photon is still there and nothing turns it in between. Polarising filters show
+                it.[@same-again]
+        - name: Still argued about
+          items:
+            - text: Whether the jump is a real event
+              say: >-
+                Some say that it isn't one, and that only our knowledge changes. You can use the rule and still wonder
+                what it says about the world.[@still-argued]
+            - text: Whether there is a jump at all
+              say: >-
+                Some descriptions are said to do without it. In the one with "many worlds", for example, the state branches
+                instead. Critics say that such descriptions need other assumptions in its place.[@no-jump]
+      hints:
+        - Two of these you have already used to predict what filters do.
+
+  - id: small-turns
+    title: Many small turns
+    challenge: true
+    text: >-
+      A photon has got through an upright filter. Three more follow, each turned 30° further than the one before. So
+      the last one lies flat, at 90°. A turn of 30° lets a photon through with a chance of 75%.[@angle-rule]
+    exercise:
+      type: number
+      ask: How likely is it that the photon gets through all three? A whole number of percent is enough.
+      answer: 42.2
+      unit: "%"
+      tolerance: 0.5
+      check: cos(pi/6)^2*cos(pi/6)^2*cos(pi/6)^2
+      right: >-
+        0.75 × 0.75 × 0.75 is about 0.42. A single flat filter would have stopped every photon. With small turns, 42%
+        come through! The lesson "Seeing without touching" uses this trick.
+      wrong:
+        - answer: 0
+          say: >-
+            With a single flat filter you would be right, because a turn by 90° stops every photon. But each small turn
+            lines the photon up anew, and the next filter is only 30° away.
+        - answer: 25
+          say: >-
+            Perhaps you took away 25 three times, as if each filter stopped a quarter of all 100 photons. But the second
+            filter meets only the 75 that are left. What is 75% of those?
+        - answer: 75
+          say: >-
+            That is right for the first of the three. The photons that are left meet two more filters, and each lets
+            through 75% of what arrives.
+        - answer: 56.25
+          say: Two filters done, and both done right. One more is still to come. What is 75% of 56.25%?
+        - answer: 0.42
+          say: You worked it out, and only the form is missing. As a percentage, 0.5 is 50%. What is your number?
+        - above: 75
+          say: >-
+            The first of the three already lets only 75% through, and the next two can't bring any photon back. So it has to
+            be less than that.
+      otherwise: >-
+        Follow 100 photons. The first of the three filters lets 75 of them through. Take 75% of these, and then 75%
+        again.
+      hints:
+        - Each filter only cares about the one before it.
+        - Start with 100 photons. How many are left after each filter?
+
+recap:
+  - A measurement gives one definite answer. Nobody can tell from it how likely the answer was.[@one-answer]
+  - A photon that got through a filter is sure to get through a second one, turned the same way, right behind it.[@same-again]
+  - Many photons, prepared in the same way, show you the chance.[@many-copies]
+  - A different question in between can make the old answer uncertain again.[@slanted-again]
+  - Whether the jump at a measurement is a real event is still argued about.[@still-argued]
+
+cards:
+  - id: same-question-twice
+    concept: quantum-measurement
+    ask: A photon gets through a polarising filter. Right behind it stands a second one, turned the same way. What happens?
+    answer: The photon gets through for certain. The same question, asked right away, gives the same answer.[@same-again]
+  - id: what-one-answer-says
+    concept: quantum-measurement
+    ask: One photon gets through a filter. What do you know about its chance just before?
+    answer: Only that it wasn't zero. To learn the chance, you need many photons prepared in the same way.[@one-answer][@many-copies]
+  - id: count-to-amplitude
+    concept: quantum-measurement
+    ask: You prepare 100 photons in the same way, and 49 get through a filter. Roughly what size does the amplitude have?
+    answer: 0.7. The chance is about 0.49, and 0.7 × 0.7 = 0.49.[@many-copies]
+  - id: slanted-in-between
+    concept: quantum-measurement
+    ask: A photon gets through an upright filter and then through one turned by 45°. Is it sure to get through an upright one now?
+    answer: No, it is a toss-up again. The filter in between has replaced the old answer.[@slanted-again]
+  - id: what-collapse-means
+    concept: quantum-measurement
+    ask: What do physicists call "collapse", and what about it is still open?
+    answer: The jump from a superposition to the state that fits the answer. Whether it is a real event is still argued about.[@collapse-rule][@still-argued]
+
+adapted_from:
+  - source: rioux-quantum-tutorials
+    parts: the experiments with two and three polarising films, and the rule for the chance
+    changes: Told step by step in everyday words, with new drawings, a table of chances and exercises.
+  - source: hughes-quantum-computing-curious
+    parts: the comparison with measuring an object, and what one result can say about the state before
+    changes: Moved from electrons to photons and shortened, with new exercises.
+
+evidence:
+  - id: sunglasses
+    source: mercatelli-polarizing-filters-road-sports
+    where: Introduction, the paragraphs on reflected light and on polarizing filters, and the abstract for the ten pairs
+    link: https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2023.1236473/full
+    says: >-
+      Light reflected by water is horizontally polarized to a large part. Glasses with vertical polarizing filters reduce or
+      block it. The article measures ten pairs of sports sunglasses, five of them polarized.
+    quote: the glare can be reduced by wearing glasses with vertical polarizing filters
+  - id: half-of-the-light
+    source: rioux-quantum-tutorials
+    where: Section 7.13, The Three-Polarizer Paradox, the first two paragraphs, and further down the polarizers as measurement operators
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.13%3A_The_Three-Polarizer_Paradox
+    says: >-
+      When unpolarized light meets a vertical polarizer, 50% of the light comes out, and it is then vertically
+      polarized. The page treats the polarizers as measurement operators.
+    quote: 50% of the light emerges vertically polarized
+  - id: no-fraction
+    source: crowell-light-matter
+    where: Section 34.2, page 971, the paragraph that starts with "Since the energy of a photon is hf"
+    link: https://archive.org/details/lm_20220102
+    says: >-
+      A beam of light can only have the energy of one photon, two photons, three photons and so on. There is no fraction of
+      a photon.
+    quote: there is no such thing as a fraction of a photon
+  - id: yes-or-no
+    source: rioux-quantum-tutorials
+    where: Section 7.12, Polarized Light and Quantum Mechanics, under "Quantum Mechanical Analysis"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.12%3A_Polarized_Light_and_Quantum_Mechanics
+    says: >-
+      A photon that meets a polarizer either passes it or doesn't. Quantum theory gives the probability that it passes. The
+      polarizer is described as a measurement.
+    quote: quantum mechanics can only predict the probability that a vertically polarized photon will pass
+  - id: same-again
+    source: rioux-quantum-tutorials
+    where: Section 7.12, Polarized Light and Quantum Mechanics, under "Quantum Mechanical Analysis", the first of the two definite outcomes
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.12%3A_Polarized_Light_and_Quantum_Mechanics
+    says: >-
+      A vertically polarized photon passes a second filter that is also vertical with a probability of one.
+    quote: It is certain that a vertically polarized photon will pass a vertically polarized filter.
+  - id: lined-up
+    source: rioux-quantum-tutorials
+    where: Section 7.12, Polarized Light and Quantum Mechanics, under "Quantum Mechanical Analysis"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.12%3A_Polarized_Light_and_Quantum_Mechanics
+    says: >-
+      The light that arrives at the first polarizer is unpolarized. The photons that pass a vertical polarizer are
+      vertically polarized.
+    quote: the photons that pass the vertical polarizer are vertically polarized
+  - id: across-the-path
+    source: konijnenberg-bsc-optics
+    where: Section 4.1, Polarisation States and Jones Vectors, first two paragraphs, pages 93 and 94
+    link: https://books.open.tudelft.nl/home/catalog/view/174/319/559
+    says: >-
+      Light is an electromagnetic wave. Its electric field swings in a certain direction, which is called its polarisation. In a
+      plane wave this direction is always perpendicular to the direction in which the light travels.
+  - id: angle-rule
+    source: rioux-quantum-tutorials
+    where: Section 7.12, Polarized Light and Quantum Mechanics, under "Quantum Mechanical Analysis"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.12%3A_Polarized_Light_and_Quantum_Mechanics
+    says: >-
+      For a photon polarized at the angle $\theta$ to a filter, the amplitude for passing is $\cos\theta$ and the
+      probability is $\cos^2\theta$. This gives 1 for 0°, 1/2 for 45° and 0 for 90°. For 30° it gives 3/4, and for
+      60° 1/4.
+  - id: one-answer
+    source: hughes-quantum-computing-curious
+    where: Section 2.1.2, page 9, and exercise 5 on pages 14 and 15, with its answer on page 139
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      After a measurement the qubit is no longer in a superposition but in one definite state. The amplitudes before can't be
+      found from a single qubit. The exercise lists four different states, and all of them could have come before one and the
+      same result.
+    quote: you would not be able to find α or β from a single qubit
+  - id: many-copies
+    source: hughes-quantum-computing-curious
+    where: Section 2.1.2, page 9, and for the square of the amplitude section 2.1.1, page 8
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      To find the amplitudes, create many qubits in the same quantum state, and count how many collapse into each of the two
+      results. The chance of a result is the square of the size of its amplitude.
+    quote: we need to create many qubits which are in the same quantum state
+  - id: filter-swallows
+    source: konijnenberg-bsc-optics
+    where: Section 4.2, Creating and Manipulating Polarisation States, second paragraph, page 96
+    link: https://books.open.tudelft.nl/home/catalog/view/174/319/559
+    says: >-
+      Polarised light can be made by taking away the light that is polarised across the wanted direction. One way is a dichroic
+      crystal, a material that absorbs this light. Reflection or a grid of wires are other ways.
+    quote: a material which absorbs light polarised perpendicular
+  - id: ruler
+    source: hughes-quantum-computing-curious
+    where: Section 4.4 on the effect of measurement, pages 35 and 36 with figure 4.9
+    link: https://link.springer.com/content/pdf/10.1007/978-3-030-61601-4.pdf
+    says: >-
+      Nobody expects the length of an object to change when it is measured with a ruler. An electron is different. When its
+      sideways spin is measured in between, its upright spin, which was certain before, becomes a 50% chance again.
+    quote: By measuring the electron, we fundamentally changed its state.
+  - id: slanted-again
+    source: rioux-quantum-tutorials
+    where: Section 7.11, Polarized Light and Quantum Superposition, paragraph after the quotation from Dirac
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.11%3A_Polarized_Light_and_Quantum_Superposition
+    says: >-
+      Light behind a polarizer at 45° is diagonally polarized. When it meets a second polarizer that stands vertical or
+      horizontal, 50% of the photons are transmitted.
+    quote: 50% of the photons are transmitted
+  - id: three-filters
+    source: rioux-quantum-tutorials
+    where: Section 7.12, Polarized Light and Quantum Mechanics, the opening paragraph, and under "Three Polarizer Paradox" and "Quantum Mechanical Analysis"
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.12%3A_Polarized_Light_and_Quantum_Mechanics
+    says: >-
+      Two polarizing films at 90° to each other stop the light. With a third film at 45° between them, some light gets
+      through the last one. Of the photons that pass the first film, 25% pass the other two. Such films are easy to
+      get and cheap.
+    quote: >-
+      If a third polarizer is sandwiched between the two opposed polarizers at a 45° angle some light gets through the
+      last polarizer.
+  - id: crystal-plate
+    source: konijnenberg-bsc-optics
+    where: Section 4.2.5 on half-wave plates, page 101, and section 4.2.1 on wave plates, page 98
+    link: https://books.open.tudelft.nl/home/catalog/view/174/319/559
+    says: >-
+      A half-wave plate is a crystal that light travels through. An important use of it is to change the direction of
+      linearly polarised light.
+    quote: >-
+      An important application of the half-wave plate is to change the orientation of linearly polarised light.
+  - id: swallowed
+    source: crowell-light-matter
+    where: Section 34.2 on the photoelectric effect, pages 968 to 970
+    link: https://archive.org/details/lm_20220102
+    says: >-
+      In the photoelectric effect a photon strikes the surface of a solid. An electron in the metal absorbs the photon,
+      receives its energy, and can be knocked out.
+  - id: collapse-rule
+    source: hance-solve-measurement-problem
+    where: Section 2, the list of axioms, above all axioms 4 and 5
+    says: >-
+      In a measurement, the state of the system is updated to the one that corresponds to the outcome. This is called
+      the collapse postulate. Born's rule gives the probability of each outcome.
+    quote: the state of the system is updated to the eigenvector that corresponds to the measurement outcome
+  - id: still-argued
+    source: hance-solve-measurement-problem
+    where: Section 5.3 on wave functions as epistemic states
+    says: >-
+      Some argue that the wave function describes knowledge, and that the collapse is not a physical process but an
+      update of our knowledge. The two sides of this argument have not moved much since the debate between Einstein and
+      Bohr.
+    quote: is merely an update of our knowledge about the system
+  - id: no-jump
+    source: hance-solve-measurement-problem
+    where: Section 5.5 on many worlds
+    says: >-
+      The many-worlds interpretation and similar approaches are often said to need no collapse. In them the wave function
+      branches instead. The authors object that such approaches need other assumptions in its place, but they don't call them
+      wrong.
+    quote: because they do not require the Collapse Postulate

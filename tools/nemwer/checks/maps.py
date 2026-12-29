@@ -41,7 +41,8 @@ def aliases(places: dict[str, Place]) -> dict[str, str]:
     found = {}
     for ref, place in places.items():
         subject = ref.split("/")[0]
-        found.update({f"{subject}/{alias}": ref for alias in place.concept.aliases})
+        old = (full(alias, subject) for alias in place.concept.aliases)
+        found.update({name: ref for name in old if name not in places})
     return found
 
 
@@ -68,6 +69,7 @@ def check_maps(repo: Repo) -> list[Problem]:
             found += _check_unit(repo, file, unit)
         found += _check_needs(repo, subject, places, names)
         found += _check_order(repo, subject, places, names)
+    found += _check_old_names(places)
     found += _check_animals(repo)
     found += _check_circles(places, names)
     found += _check_twins(places)
@@ -126,6 +128,19 @@ def _check_ids(repo: Repo, subject: str) -> Iterator[Problem]:
             seen_lessons.add(name)
 
 
+def _check_old_names(places: dict[str, Place]) -> Iterator[Problem]:
+    """A concept that came from another subject keeps its old name there, and nothing else may have that name."""
+    first: dict[str, str] = {}
+    for ref, place in places.items():
+        subject = ref.split("/")[0]
+        for i, alias in enumerate(place.concept.aliases):
+            name = full(alias, subject)
+            other = name if name in places else first.setdefault(name, ref)
+            if "/" in alias and other != ref:
+                message = f"“{name}” already belongs to {other}, so “{place.concept.id}” can't have it as an old name."
+                yield place.file.problem((*place.where, "aliases", i), "format/same-id", message)
+
+
 def _check_unit(repo: Repo, file: File, unit: schema.Unit) -> Iterator[Problem]:
     """Each concept of a unit is taught by one lesson, and names sources that exist."""
     taught: dict[str, str] = {}
@@ -144,6 +159,13 @@ def _check_unit(repo: Repo, file: File, unit: schema.Unit) -> Iterator[Problem]:
         if concept.id not in taught:
             message = f"No lesson teaches “{concept.id}”. Add it to `teaches` of one lesson in this unit."
             yield file.problem(("concepts", n), "map/not-taught", message)
+        if not concept.sources:
+            yield file.problem(
+                ("concepts", n, "sources"),
+                "map/no-source",
+                f"“{concept.id}” names no source yet. Add a source from the catalogue before writing lessons.",
+                WARNING,
+            )
         for i, source in enumerate(concept.sources):
             if source not in repo.source_files:
                 message = f"There is no record sources/records/{source}.yaml.{closest(source, repo.source_files)}"

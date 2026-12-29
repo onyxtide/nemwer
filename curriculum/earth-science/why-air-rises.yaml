@@ -1,0 +1,98 @@
+format: unit/1
+id: why-air-rises
+title: Why air rises
+question: Why do clouds on some days stay flat, and on others tower up into storms?
+summary: When air keeps rising and when it sinks back, and how tiny droplets grow into rain and snow.
+
+animal:
+  model: elfin-woods-warbler
+  name: Elfin woods warbler
+  story: >-
+    This small bird is found only in the mountains of Puerto Rico. It is named after the mossy cloud forest on
+    their tops. In a warmer world, clouds could form higher up, and the forest could dry out.
+  source: nasa-earth-observatory
+  where: "Neotropical Cloud Forests to Lose What Most Defines Them: Clouds"
+  link: https://science.nasa.gov/missions/landsat/neotropical-cloud-forests-to-lose-what-most-defines-them-clouds/
+
+concepts:
+  - id: lapse-rate
+    title: Colder with every metre
+    summary: Rising air spreads out and cools by almost ten degrees per kilometre. Once a cloud forms in it, heat from the vapour slows the cooling.
+    level: core
+    needs: [cloud-formation, air-pressure]
+    related: [physics/ideal-gas-law, physics/latent-heat]
+    aliases: [adiabatic-cooling]
+    sources: [noaa-jetstream, nugent-atmospheric-processes]
+
+  - id: atmospheric-stability
+    title: Will it go on rising?
+    summary: As long as a parcel of air is warmer than the air around it, it goes on rising. If it is cooler, it sinks back.
+    level: core
+    needs: [lapse-rate]
+    related: [physics/buoyancy]
+    sources: [nugent-atmospheric-processes, noaa-jetstream, ritter-physical-environment]
+
+  - id: lowest-layer-of-air
+    title: The restless lowest layer
+    summary: The lowest layer of air, a few hundred metres to a few kilometres thick, rubs along the ground. By day it warms and tumbles about.
+    level: core
+    needs: [layers-of-the-atmosphere]
+    related: [physics/turbulence]
+    aliases: [boundary-layer]
+    sources: [nugent-atmospheric-processes]
+
+  - id: temperature-inversion
+    title: A lid on the valley
+    summary: Sometimes warm air lies above cold air. Hardly anything rises through it, so fog and smoke stay trapped below.
+    level: core
+    needs: [atmospheric-stability]
+    sources: [ritter-physical-environment, nasa-earth-observatory]
+
+  - id: cape
+    title: Fuel for a storm
+    summary: The warmer a rising parcel is than the air around it, and the higher it can climb, the more energy a thunderstorm can draw on.
+    level: core
+    needs: [atmospheric-stability, thunderstorm]
+    aliases: [convective-available-potential-energy]
+    sources: [nugent-atmospheric-processes]
+
+  - id: how-drops-grow
+    title: How drops grow
+    summary: In warm clouds, larger droplets fall faster, bump into smaller ones and swallow them.
+    level: core
+    needs: [rain-and-snow]
+    aliases: [collision-coalescence]
+    sources: [nugent-atmospheric-processes, ritter-physical-environment]
+
+  - id: ice-in-clouds
+    title: How ice makes rain
+    summary: Droplets in cold clouds can stay liquid below freezing. Ice crystals grow fast at their expense, fall, and often melt into rain.
+    level: core
+    needs: [rain-and-snow]
+    aliases: [bergeron-process, supercooled-water]
+    sources: [ritter-physical-environment, wahl-cloud-ice, fiddes-why-are-clouds-over]
+
+lessons:
+  - id: a-parcel-on-its-way-up
+    title: A parcel on its way up
+    short: A parcel on its way up
+    goal: Read the curve that a weather balloon draws, lift a parcel of air, and find out when it goes on by itself.
+    teaches: [lapse-rate, atmospheric-stability]
+
+  - id: lid-or-tower
+    title: Lid or tower?
+    short: Lid or tower?
+    goal: Put warm air on top or below, and see fog or a storm.
+    teaches: [lowest-layer-of-air, temperature-inversion, cape]
+
+  - id: from-droplet-to-drop
+    title: From droplet to drop
+    short: From droplet to drop
+    goal: Grow rain in two ways, with ice and without.
+    teaches: [how-drops-grow, ice-in-clouds]
+
+checkpoint:
+  id: why-air-rises-checkpoint
+  title: Balloon at dawn
+  short: Checkpoint
+  goal: Read a balloon's measurements, and say what the clouds will do today.

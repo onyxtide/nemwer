@@ -1,0 +1,93 @@
+format: unit/1
+id: the-written-message
+title: The written message
+question: How can a molecule carry instructions?
+summary: What genes are made of, how cells copy and read them, and what a single wrong letter can do.
+
+animal:
+  model: salmon
+  name: Salmon
+  story: >-
+    About 150 years ago, Friedrich Miescher discovered DNA in cells from pus, and later found it
+    in other cells. A sample that he drew from the sperm of salmon still exists, and was studied
+    anew in 2021.
+  source: thess-miescher-nucleic-acids
+  where: Abstract
+  link: https://pubmed.ncbi.nlm.nih.gov/34523295/
+
+concepts:
+  - id: dna-carries-genes
+    title: DNA carries the genes
+    summary: Cells keep their genes in DNA, and some viruses in RNA. Pure DNA from one strain of bacteria can give another a new, inherited trait.
+    level: foundations
+    needs: [gene]
+    aliases: [transforming-principle, hereditary-material]
+    sources: [nickle-online-open-genetics, kimball-biology]
+  - id: double-helix
+    title: The double helix
+    summary: In cells, DNA is two long strands wound around each other. A pairs with T and G with C, so each strand determines the other.
+    level: foundations
+    needs: [dna-carries-genes]
+    aliases: [dna, base-pairing, dna-structure]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: dna-replication
+    title: How DNA is copied
+    summary: The two strands of DNA part, and each becomes the pattern for a new partner. Both resulting molecules hold one old and one new strand.
+    level: foundations
+    needs: [double-helix]
+    aliases: [semiconservative-replication]
+    sources: [nickle-online-open-genetics, kimball-biology, bergtrom-cell-molecular-biology]
+  - id: gene-to-protein
+    title: From gene to protein
+    summary: A cell copies a gene into RNA. Many RNAs are then read to build proteins, while others do a job of their own.
+    level: foundations
+    needs: [double-helix]
+    aliases: [central-dogma, gene-expression, rna]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: genetic-code
+    title: The genetic code
+    summary: Three letters of RNA, a codon, stand for one building block of a protein or for stop. Nearly all living things share this code.
+    level: foundations
+    needs: [gene-to-protein]
+    aliases: [codon, codons]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+  - id: genome
+    title: Genomes
+    summary: The complete set of DNA of a living thing. Ours has about three billion pairs of letters, and only a small part spells out proteins.
+    level: foundations
+    needs: [double-helix]
+    sources: [nickle-online-open-genetics, nhgri-genetics-glossary]
+  - id: mutation
+    title: Mutations
+    summary: A mutation is a lasting change in DNA, and the source of new alleles. Many have no effect, some do harm, a few help.
+    level: foundations
+    needs: [genetic-code, allele]
+    sources: [nickle-online-open-genetics, kimball-biology, nhgri-genetics-glossary]
+
+lessons:
+  - id: what-genes-are-made-of
+    title: What genes are made of
+    short: What genes are made of
+    goal: How bacteria revealed which molecule carries the genes.
+    teaches: [dna-carries-genes]
+  - id: two-strands-one-message
+    title: Two strands, one message
+    short: Two strands, one message
+    goal: Why the shape of DNA already shows how a cell can copy it.
+    teaches: [double-helix, dna-replication]
+  - id: from-letters-to-proteins
+    title: From letters to proteins
+    short: From letters to proteins
+    goal: How four letters are enough to spell out every protein in your body.
+    teaches: [gene-to-protein, genetic-code]
+  - id: one-wrong-letter
+    title: One wrong letter
+    short: One wrong letter
+    goal: How much text a genome holds, and what happens when a letter in it changes.
+    teaches: [genome, mutation]
+
+checkpoint:
+  id: the-written-message-checkpoint
+  title: Read the message
+  short: Checkpoint
+  goal: Copy, read and change a stretch of DNA, and say what comes of it.

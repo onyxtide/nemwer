@@ -37,10 +37,13 @@ export async function load({ params, get }: { params: Record<string, string>; ge
   return { subject, chapter: unit ? await get<ChapterMap>(`chapters/${subject.id}/${unit.id}`) : null };
 }
 
+/** Search engines only get what somebody can start: a chapter that is still a plan would disappoint whoever comes for it. */
+const begun = (units: Pick<Unit, 'lessons' | 'checkpoint'>[]) => units.some((unit) => sunsOf(unit).some(isReady));
+
 export const head = ({ subject, chapter }: Data, params: Record<string, string>) =>
   params.unit && chapter
-    ? { title: `${chapter.title}, ${subject.title} - Nemwer`, about: `${chapter.question} ${chapter.summary}` }
-    : { title: `${subject.title} - Nemwer`, about: subject.line };
+    ? { title: `${chapter.title}, ${subject.title} - Nemwer`, about: `${chapter.question} ${chapter.summary}`, listed: begun(subject.units.filter((unit) => unit.id === params.unit)) }
+    : { title: `${subject.title} - Nemwer`, about: subject.line, listed: begun(subject.units) };
 
 const slug = (lesson: string) => lesson.split('/')[1]!;
 

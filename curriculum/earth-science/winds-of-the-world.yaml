@@ -1,0 +1,102 @@
+format: unit/1
+id: winds-of-the-world
+title: Winds of the world
+question: Why does the weather in the middle latitudes mostly come from the west?
+summary: The great loops and rivers of air, and the storms that live on them.
+
+animal:
+  model: sea-fan
+  name: Sea fan
+  story: >-
+    Each year, winds carry dust from Africa all the way to the Caribbean. Scientists once suspected that the
+    dust also brings a fungus from the soil that makes sea fans ill.
+  source: nasa-earth-observatory
+  where: When the Dust Settles
+  link: https://earthobservatory.nasa.gov/features/Dust
+
+concepts:
+  - id: geostrophic-wind
+    title: Wind along the lines
+    summary: High up, away from the equator, pressure and the turning Earth push almost equally against each other. So wind blows along lines of equal pressure.
+    level: core
+    needs: [winds-that-bend, highs-and-lows]
+    related: [physics/coriolis-effect]
+    sources: [nugent-atmospheric-processes, ritter-physical-environment]
+
+  - id: hadley-cell
+    title: The loop over the tropics
+    summary: Warm, moist air rises near the equator and rains out. High up it drifts away, sinks dry over many deserts, and returns as trade winds.
+    level: core
+    needs: [wind-belts]
+    related: [space-science/atmospheric-circulation]
+    aliases: [intertropical-convergence-zone]
+    sources: [nugent-atmospheric-processes, noaa-jetstream, webb-introduction-oceanography]
+
+  - id: jet-stream
+    title: Jet stream
+    summary: Between warm and cold air, pressure high up falls towards the cold side. So a narrow band of fast wind usually blows from the west.
+    level: core
+    needs: [geostrophic-wind, hadley-cell]
+    sources: [nugent-atmospheric-processes, noaa-jetstream]
+
+  - id: winter-polar-vortex
+    title: The whirl above the winter pole
+    summary: High above the winter pole turns a great whirl of icy air. Waves from below can tear it apart, and weeks of cold may follow.
+    level: core
+    needs: [jet-stream, layers-of-the-atmosphere]
+    aliases: [sudden-stratospheric-warming, stratospheric-polar-vortex]
+    sources: [nasa-earth-observatory]
+
+  - id: air-masses
+    title: Air with a homeland
+    summary: Air that rests over one region for a long time takes on its warmth and its moisture. When it moves on, it brings them along.
+    level: core
+    needs: [weather-fronts]
+    sources: [nugent-atmospheric-processes, ritter-physical-environment]
+
+  - id: mid-latitude-cyclone
+    title: Storms that travel
+    summary: A bend in the border between two air masses can grow into a whirl around low pressure. Its cold front often catches the warm one.
+    level: core
+    needs: [jet-stream, air-masses]
+    aliases: [extratropical-cyclone, occluded-front]
+    sources: [nugent-atmospheric-processes, noaa-jetstream]
+
+  - id: hurricane-engine
+    title: What drives a hurricane
+    summary: Warm sea water evaporates, and the vapour gives its heat to the air when clouds form. Over land or cold water the fuel runs out.
+    level: core
+    needs: [tropical-cyclone, lapse-rate]
+    aliases: [eyewall]
+    sources: [webb-introduction-oceanography, noaa-jetstream]
+
+lessons:
+  - id: pushed-and-turned
+    title: Pushed and turned
+    short: Pushed and turned
+    goal: Let air start towards low pressure on a turning Earth, and see where it ends up.
+    teaches: [geostrophic-wind, hadley-cell]
+
+  - id: a-river-of-air
+    title: A river of air
+    short: A river of air
+    goal: Find the fast wind that carries the weather, then climb to the whirl above the winter pole.
+    teaches: [jet-stream, winter-polar-vortex]
+
+  - id: a-storm-on-the-front
+    title: A storm on the front
+    short: A storm on the front
+    goal: Raise a storm on the border between two air masses, day by day.
+    teaches: [air-masses, mid-latitude-cyclone]
+
+  - id: engine-on-warm-water
+    title: Engine on warm water
+    short: Engine on warm water
+    goal: Start a hurricane, then take its fuel away.
+    teaches: [hurricane-engine]
+
+checkpoint:
+  id: winds-of-the-world-checkpoint
+  title: A week on the weather map
+  short: Checkpoint
+  goal: Follow the weather for a week, and explain each change.

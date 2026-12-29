@@ -1,0 +1,100 @@
+format: unit/1
+id: near-and-far-memory
+title: Near and far memory
+question: Why can the same sum take ten times as long in another order?
+summary: Fast memory is small and big memory is slow, and programs that know this run faster.
+
+animal:
+  model: tunnelling-dung-beetle
+  name: Tunnelling dung beetle
+  story: >-
+    Some dung beetles live right in the dung. Tunnellers drag pieces into tunnels just below it, and
+    rollers take a ball away with them. Processors also keep things near, a bit farther off, or far
+    away.
+  source: manning-dung-beetles-help-keep
+  where: Figure 2, and the text around it
+
+concepts:
+  - id: memory-hierarchy
+    title: Small and fast, large and slow
+    summary: Registers, caches, main memory and disks form a ladder. Each step down has more room, but takes longer to reach.
+    level: core
+    needs: [main-memory, registers, storage-drives]
+    sources: [severance-high-performance-computing, wienand-computer-science-bottom-up]
+  - id: locality
+    title: Used now, used again soon
+    summary: Programs tend to use the same data again soon, and also the data right next to it. This is why keeping things near pays off.
+    level: core
+    needs: [memory-hierarchy, loops]
+    aliases: [temporal-locality, spatial-locality]
+    sources: [severance-high-performance-computing, wienand-computer-science-bottom-up]
+  - id: cpu-cache
+    title: Caches
+    summary: A cache is a small, fast copy of recently used memory. It fetches whole lines of neighbouring bytes, because these are often needed next.
+    level: core
+    needs: [locality]
+    aliases: [cache-line, cache-miss]
+    sources: [severance-high-performance-computing, wienand-computer-science-bottom-up]
+  - id: cache-mapping
+    title: Where a line may go
+    summary: In most caches, each piece of memory may only go to a few places. Data can get pushed out there while other places are empty.
+    level: core
+    needs: [cpu-cache, hash-tables]
+    aliases: [set-associative-cache]
+    sources: [severance-high-performance-computing, wienand-computer-science-bottom-up]
+  - id: cache-replacement
+    title: What gets thrown out?
+    summary: When a new piece finds all its places taken, another has to go. Often it is the one unused for the longest time.
+    level: core
+    needs: [cache-mapping]
+    related: [virtual-memory]
+    aliases: [least-recently-used, eviction]
+    sources: [severance-high-performance-computing, cox-xv6]
+  - id: profiling
+    title: Measure first
+    summary: Often a small part of a program takes most of the time. So measure first where the time goes, and improve that part.
+    level: core
+    needs: [running-time, functions-in-code]
+    aliases: [profiler, bottleneck]
+    sources: [severance-high-performance-computing]
+  - id: cache-friendly-code
+    title: Code that caches like
+    summary: Walk through a table in the order in which it lies in memory. The steps are the same, but far fewer of them wait.
+    level: core
+    needs: [cpu-cache, arrays]
+    related: [data-parallelism]
+    aliases: [loop-interchange, blocking]
+    sources: [severance-high-performance-computing]
+
+lessons:
+  - id: the-ladder-of-memory
+    title: The ladder of memory
+    short: The ladder of memory
+    goal: Put the memories of a computer in order, by size and by speed.
+    teaches: [memory-hierarchy]
+  - id: soon-again-and-next-door
+    title: Soon again and next door
+    short: Soon again and next door
+    goal: Predict what a cache will have ready.
+    teaches: [locality, cpu-cache]
+  - id: a-place-for-every-line
+    title: A place for every line
+    short: A place for every line
+    goal: Find out why two harmless arrays can get in each other's way.
+    teaches: [cache-mapping]
+  - id: what-has-to-go
+    title: What has to go?
+    short: What has to go?
+    goal: Choose what a full cache throws out, and see which choice pays off.
+    teaches: [cache-replacement]
+  - id: walk-with-the-grain
+    title: Walk with the grain
+    short: Walk with the grain
+    goal: Find the slow loop, and speed it up without changing what it computes.
+    teaches: [profiling, cache-friendly-code]
+
+checkpoint:
+  id: near-and-far-memory-checkpoint
+  title: Hit or miss?
+  short: Checkpoint
+  goal: Say for each access whether the cache has it.

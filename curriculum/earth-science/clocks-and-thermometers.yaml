@@ -1,0 +1,120 @@
+format: unit/1
+id: clocks-and-thermometers
+title: Clocks and thermometers in stone
+question: How can a grain of sand know its age, and a shell the warmth of its sea?
+summary: How atoms in minerals, wood, shells and air tell time, temperature or where something came from.
+
+animal:
+  model: mound-coral
+  name: Mound coral
+  story: >-
+    Corals that grow into big mounds add a new band of limestone each season. Heavy and light oxygen in the
+    bands tells how warm and how rainy it was, long before anyone wrote it down.
+  source: nasa-earth-observatory
+  where: "Paleoclimatology: Climate Close-up, on coral reefs"
+  link: https://science.nasa.gov/earth/earth-observatory/paleoclimatology-climate-close-up/
+
+concepts:
+  - id: zircon-clock
+    title: The clock in a zircon
+    summary: A growing zircon crystal takes up uranium but hardly any lead. Nearly all its lead was made later by decay and tells the age.
+    level: advanced
+    needs: [dating-rocks]
+    related: [physics/decay-law]
+    aliases: [uranium-lead-dating]
+    sources: [earle-physical-geology]
+
+  - id: resetting-the-clock
+    title: When a clock starts again
+    summary: Some minerals hold potassium, a little of which slowly turns into argon. Strong heat lets the argon escape. When the crystal cools, the clock restarts.
+    level: advanced
+    needs: [zircon-clock, metamorphic-rock]
+    aliases: [potassium-argon-dating]
+    sources: [earle-physical-geology]
+
+  - id: radiocarbon
+    title: A clock for wood and bone
+    summary: Half of any radiocarbon decays in about 5,730 years. So it can date wood from the last ice age, but hardly anything beyond 60,000 years.
+    level: advanced
+    needs: [dating-rocks, glacial-cycles]
+    related: [chemistry/radiocarbon-dating, physics/half-life]
+    aliases: [carbon-14]
+    sources: [earle-physical-geology]
+
+  - id: mineral-thermometer
+    title: A thermometer made of minerals
+    summary: Some minerals mix in one crystal when hot and part as it cools. How far they parted shows roughly at what heat the parting stopped.
+    level: advanced
+    needs: [solid-solution, index-minerals]
+    related: [chemistry/phase-diagram]
+    aliases: [geothermometer]
+    sources: [perkins-mineralogy]
+
+  - id: cosmic-ray-dating
+    title: How long in the open?
+    summary: Cosmic rays make rare atoms in stone that lies in the open. Counting them shows since when a boulder has been free of ice.
+    level: advanced
+    needs: [dating-rocks, traces-of-ice]
+    aliases: [cosmogenic-nuclides]
+    sources: [belko-giant-ice-blankets-journey]
+
+  - id: oxygen-thermometer
+    title: Warmth written in oxygen
+    summary: How much heavy oxygen a coral builds in depends on the warmth of the water, but also on rain and ice. A second clue helps.
+    level: advanced
+    needs: [oxygen-isotope-record]
+    related: [chemistry/isotope-fractionation]
+    sources: [nasa-earth-observatory]
+
+  - id: clumped-isotopes
+    title: Heavy atoms that hold hands
+    summary: In limestone, heavy carbon and heavy oxygen pair up more often when it is cool. That gives the temperature without knowing the water.
+    level: advanced
+    needs: [oxygen-thermometer]
+    related: [chemistry/isotope-ratio]
+    sources: [huntington-frontiers-carbonate-clumped-isotope]
+
+  - id: isotopes-in-the-air
+    title: Where did this gas come from?
+    summary: Reactions and sunlight treat light and heavy atoms a little differently. So a gas carries a mark of where it came from.
+    level: advanced
+    needs: [ice-cores, rising-carbon-dioxide, oxygen-isotope-record]
+    related: [chemistry/isotopic-fingerprint]
+    sources: [carlstad-isotope-effects-atmosphere]
+
+lessons:
+  - id: lead-in-a-tiny-crystal
+    title: Lead in a tiny crystal
+    short: Lead in a tiny crystal
+    goal: Count uranium and lead in a zircon, then heat a rock and start its clock again.
+    teaches: [zircon-clock, resetting-the-clock]
+
+  - id: stripes-in-a-crystal
+    title: Stripes in a crystal
+    short: Stripes in a crystal
+    goal: Cool a crystal that holds two minerals, and read from its stripes at what heat they stopped parting.
+    teaches: [mineral-thermometer]
+
+  - id: a-boulder-in-the-rays
+    title: A boulder in the rays
+    short: A boulder in the rays
+    goal: Date a branch that a glacier buried, then find out when the ice left a boulder behind.
+    teaches: [radiocarbon, cosmic-ray-dating]
+
+  - id: the-warmth-of-an-old-sea
+    title: The warmth of an old sea
+    short: The warmth of an old sea
+    goal: Take the temperature of a sea that dried up long ago.
+    teaches: [oxygen-thermometer, clumped-isotopes]
+
+  - id: a-mark-in-the-air
+    title: A mark in the air
+    short: A mark in the air
+    goal: Follow a gas back to its source.
+    teaches: [isotopes-in-the-air]
+
+checkpoint:
+  id: clocks-and-thermometers-checkpoint
+  title: Choose your clock
+  short: Checkpoint
+  goal: Pick the right clock, thermometer or mark for six samples.

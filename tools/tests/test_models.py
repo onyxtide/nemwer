@@ -7,6 +7,7 @@ import zlib
 import pytest
 
 from nemwer.checks import check_models
+from nemwer.checks.models import Scene
 from nemwer.repo import Repo
 
 from conftest import write_yaml
@@ -171,12 +172,12 @@ def test_slips_when_a_lesson_shows_a_model(library, small, change, rule):
 
 @pytest.fixture
 def animal(library):
-    """The ibis as the animal of a unit: it is polished part by part, and comes alive at the end."""
+    """The ibis as the animal of a unit: it is polished part by part."""
 
     def save(model=None, file=None, poster=None, **pictures):
         library(model={**ANIMAL, **(model or {})}, file=file or glb(nodes=POLISH, animations=()), poster=poster or webp(1000, 1250))
-        for name, content in {"alive.webp": webp(1000, 1250), **{f"{name}.webp": content for name, content in pictures.items()}}.items():
-            (library.folder / name).write_bytes(content)
+        for name, content in pictures.items():
+            (library.folder / f"{name}.webp").write_bytes(content)
 
     save.rules = library.rules
     save.folder = library.folder
@@ -188,37 +189,10 @@ def test_an_animal_without_problems(animal):
     assert animal.rules() == []
 
 
-def test_an_animal_needs_its_living_picture(animal):
-    (animal.folder / "alive.webp").unlink()
-    assert animal.rules() == ["model/missing-file"]
-
-
-@pytest.mark.parametrize(
-    ("poster", "alive"),
-    [
-        (webp(1400, 1120), webp(1000, 1250)),
-        (webp(1000, 1250), webp(1400, 1120)),
-        (webp(1000, 1250), webp(1000, 1250, transparent=False)),
-        (webp(1000, 1250), b"not a picture"),
-    ],
-)
-def test_stone_and_animal_stand_in_the_same_picture(animal, poster, alive):
-    """The living animal appears exactly where the stone was, in front of any background."""
-    animal(poster=poster, alive=alive)
+@pytest.mark.parametrize("poster", [webp(1400, 1120), webp(1000, 1250, transparent=False), b"not a picture"])
+def test_an_animal_stands_upright_on_any_background(animal, poster):
+    animal(poster=poster)
     assert animal.rules() == ["model/poster"]
-
-
-def test_the_living_animal_can_turn(animal):
-    turn = {"alive-turn": webp(2400, 2000)}
-    animal(**turn)
-    assert animal.rules() == []
-    for wrong, rule in [
-        (webp(2000, 2400), "model/poster"),
-        (webp(2400, 2000, transparent=False), "model/poster"),
-        (webp(2400, 2000, padding=1_000_000), "model/heavy"),
-    ]:
-        animal(**{"alive-turn": wrong})
-        assert animal.rules() == [rule]
 
 
 def test_small_pictures_show_how_far_the_stone_is_polished(animal):
@@ -284,3 +258,31 @@ def test_a_part_can_be_made_of_several_pieces(animal):
     pieces = [*POLISH[:-1], {"name": "eyes", "children": [9, 10]}, {"name": "left", "mesh": 0}, {"name": "right", "mesh": 0}]
     animal(file=glb(nodes=pieces, animations=()))
     assert animal.rules() == []
+
+
+def seen_from(place, turn, angle=0.6, name="poster") -> bytes:
+    """Two pieces between 0 and 2, and the camera that took the poster."""
+    data = glb(nodes=("bird", {"name": "far", "children": [2], "translation": [1, 0, 0]}, {"name": "beak", "mesh": 0, "translation": [0, 1, 1]}, {"name": name, "camera": 0, "translation": place, "rotation": turn}))
+    size = struct.unpack_from("<I", data, 12)[0]
+    content = json.loads(data[20 : 20 + size])
+    content["cameras"] = [{"type": "perspective", "name": name, "perspective": {"yfov": angle, "aspectRatio": 1.25}}]
+    content["accessors"][0] |= {"min": [0, 0, 0], "max": [1, 1, 1]}
+    text = json.dumps(content).encode()
+    text += b" " * (-len(text) % 4)
+    body = struct.pack("<I4s", len(text), b"JSON") + text + data[20 + size :]
+    return struct.pack("<4sII", b"glTF", 2, 12 + len(body)) + body
+
+
+def test_the_view_of_the_poster_comes_from_the_file():
+    # straight in front of the middle, 10 away, a little to the side of it
+    assert Scene(seen_from([1.2, 1, 11], [0, 0, 0, 1])).view() == {"orbit": [0, 90, 10], "target": [1.2, 1, 1], "field": 34.38}
+    # from the right, with the camera turned towards it by 90 degrees
+    assert Scene(seen_from([9, 1, 1], [0, 0.5**0.5, 0, 0.5**0.5])).view() == {"orbit": [90, 90, 8], "target": [1, 1, 1], "field": 34.38}
+    # from above at 45 degrees: the camera looks down
+    from_above = Scene(seen_from([1, 6, 6], [-0.3826834, 0, 0, 0.9238795])).view()
+    assert from_above == {"orbit": [0, 45, 7.071], "target": [1, 1, 1], "field": 34.38}
+
+
+def test_a_file_without_that_camera_has_no_view():
+    assert Scene(glb()).view() is None
+    assert Scene(seen_from([0, 0, 9], [0, 0, 0, 1], name="other")).view() is None

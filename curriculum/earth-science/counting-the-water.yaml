@@ -1,0 +1,116 @@
+format: unit/1
+id: counting-the-water
+title: Counting the water
+question: Where does the rain go when it doesn't end up in the river?
+summary: How water is counted in a valley, why rivers rise and fall, how fast water moves through the ground, and what a drought is.
+
+animal:
+  model: wilsons-phalarope
+  name: Wilson's phalarope
+  story: >-
+    These birds spin on the water to stir up tiny shrimps. More than 100,000 used to come to Lake Abert in
+    Oregon. Then people drew off water, and dry years came. The lake almost dried up, and few birds came.
+  source: nasa-earth-observatory
+  where: Shrinking Lake Abert
+  link: https://earthobservatory.nasa.gov/images/150891/shrinking-lake-abert
+
+concepts:
+  - id: water-budget
+    title: A budget for water
+    summary: Rain and snow go back into the air, run off or are stored in the ground. Like money, water can be counted.
+    level: core
+    needs: [water-cycle, drainage-basin]
+    aliases: [water-balance]
+    sources: [ritter-physical-environment]
+
+  - id: evapotranspiration
+    title: Water that goes back up
+    summary: The ground dries, and plants let water out through their leaves. As long as the ground is wet, more energy lifts more water.
+    level: core
+    needs: [water-budget]
+    related: [physics/latent-heat]
+    sources: [ritter-physical-environment]
+
+  - id: infiltration-and-runoff
+    title: Sink in or run off?
+    summary: Rain runs off when it falls faster than the soil can take it in, or when the soil is full. Streets let almost nothing in.
+    level: core
+    needs: [water-budget, soil-water]
+    sources: [ritter-physical-environment, earle-physical-geology]
+
+  - id: hydrograph
+    title: A river after the rain
+    summary: "Draw the flow of a river against time, and rain makes a hump: up quickly, down slowly. In a town the hump is higher."
+    level: core
+    needs: [infiltration-and-runoff, flood]
+    sources: [ritter-physical-environment]
+
+  - id: flood-frequency
+    title: The hundred-year flood
+    summary: A long record tells how often a flood of a certain size comes on average. It can still come twice in ten years.
+    level: core
+    needs: [flood]
+    related: [mathematics/probability]
+    aliases: [recurrence-interval]
+    sources: [earle-physical-geology]
+
+  - id: darcys-law
+    title: How fast does groundwater flow?
+    summary: The steeper the water table and the better connected the gaps, the faster it flows. In most rocks it only creeps.
+    level: core
+    needs: [aquifer]
+    related: [physics/viscosity]
+    aliases: [hydraulic-gradient, hydraulic-conductivity]
+    sources: [earle-physical-geology]
+
+  - id: drawdown
+    title: A dip around the well
+    summary: Pumping pulls the water table around a well down in the shape of a funnel. Where two funnels meet, wells compete for water.
+    level: core
+    needs: [groundwater-use, darcys-law]
+    aliases: [cone-of-depression]
+    sources: [earle-physical-geology]
+
+  - id: kinds-of-drought
+    title: Drought has many faces
+    summary: "Too little rain, soil too dry for plants, or rivers and wells that run low: these are three kinds of drought."
+    level: core
+    needs: [water-budget, soil-water, hydrograph]
+    sources: [bhardwaj-droughts-warming-climate-projected]
+
+lessons:
+  - id: the-water-account
+    title: The water account
+    short: The water account
+    goal: Balance the books of a valley over a year.
+    teaches: [water-budget, evapotranspiration]
+
+  - id: up-fast-down-slowly
+    title: Up fast, down slowly
+    short: Up fast, down slowly
+    goal: Rain on a forest and on a town, and compare their rivers.
+    teaches: [infiltration-and-runoff, hydrograph]
+
+  - id: once-in-a-hundred-years
+    title: Once in a hundred years?
+    short: Once in a hundred years?
+    goal: Turn a list of old floods into a chance for next year.
+    teaches: [flood-frequency]
+
+  - id: the-slowest-river
+    title: The slowest river
+    short: The slowest river
+    goal: Send water through sand and clay, and place two wells so that both keep their water.
+    teaches: [darcys-law, drawdown]
+
+  - id: dry-in-three-ways
+    title: Dry in three ways
+    short: Dry in three ways
+    goal: Follow a drought from the sky through the soil to the river.
+    teaches: [kinds-of-drought]
+
+checkpoint:
+  id: counting-the-water-checkpoint
+  title: Balance the valley
+  short: Checkpoint
+  goal: Find out where the water of a whole valley has gone.

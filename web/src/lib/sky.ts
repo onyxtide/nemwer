@@ -1,6 +1,6 @@
 /** The sky of the reviews: each idea is a sun, and stands the higher, the later it comes back. */
-import { dayOf, daysBetween } from './day';
 import { coming } from './learn';
+import { daysUntil, isDue } from './memory';
 import type { State } from './state';
 
 export interface Idea {
@@ -16,10 +16,11 @@ export interface Idea {
 export function skyOf(state: State, now: number): Idea[] {
   const ideas = new Map<string, Idea>();
   for (const { lesson, memory } of coming(state)) {
-    const waits = memory.due <= now ? 1 : 0;
+    const waits = isDue(memory, now) ? 1 : 0;
+    const days = daysUntil(memory, now);
     const idea = ideas.get(lesson);
-    if (idea) idea.waits += waits;
-    else ideas.set(lesson, { id: lesson, days: waits ? 0 : Math.max(0, daysBetween(dayOf(now), dayOf(memory.due))), waits });
+    if (idea) Object.assign(idea, { days: Math.min(idea.days, days), waits: idea.waits + waits });
+    else ideas.set(lesson, { id: lesson, days, waits });
   }
   return [...ideas.values()];
 }

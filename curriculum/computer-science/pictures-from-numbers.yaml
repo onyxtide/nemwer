@@ -1,0 +1,96 @@
+format: unit/1
+id: pictures-from-numbers
+title: Pictures from numbers
+question: How does a flat screen show a world with depth?
+summary: Shapes made of triangles, moved with a few sums, checked for depth, and coloured by following the light.
+
+animal:
+  model: sulphur-butterfly
+  name: Sulphur butterfly
+  story: >-
+    Female butterflies of Colias erate have three kinds of cells for red light, males only one. The
+    same flower may look different to each of them. Colour is made by the eye as well as by the
+    light.
+  source: chen-butterfly-light-sensors
+  where: The paragraph on the sulphur butterfly, below Figure 3
+
+concepts:
+  - id: polygon-meshes
+    title: Shapes made of triangles
+    summary: Small triangles can imitate any surface. For a film, billions of polygons may go into a single picture.
+    level: core
+    needs: [digital-images, mathematics/coordinates, mathematics/triangles]
+    related: [mathematics/surface-area]
+    aliases: [vertices]
+    sources: [hanrahan-math-behind-movies, mozilla-mdn-web-docs]
+  - id: coordinate-transformations
+    title: Moving and turning
+    summary: A few multiplications and additions move, turn or enlarge a shape. Every corner goes through the same sums, so the shape stays whole.
+    level: core
+    needs: [polygon-meshes, mathematics/matrices]
+    related: [mathematics/linear-maps]
+    sources: [mozilla-mdn-web-docs]
+  - id: perspective-projection
+    title: Why far things look small
+    summary: Divide each corner's position by how far ahead of the camera it lies. What is twice as far away then looks half as big.
+    level: core
+    needs: [coordinate-transformations]
+    aliases: [projection, camera]
+    sources: [mozilla-mdn-web-docs]
+  - id: rasterisation
+    title: From triangles to pixels
+    summary: Work out which pixels each triangle covers, and colour them. This is quick enough for games.
+    level: core
+    needs: [perspective-projection]
+    related: [page-rendering, gpu]
+    aliases: [graphics-pipeline]
+    sources: [mozilla-mdn-web-docs]
+  - id: depth-buffer
+    title: What is in front?
+    summary: Several triangles can cover the same pixel. So note how near each pixel's last colour was, and only paint over it with something nearer.
+    level: core
+    needs: [rasterisation]
+    aliases: [z-buffer]
+    sources: [mozilla-mdn-web-docs]
+  - id: ray-tracing
+    title: Following the light
+    summary: Follow the paths of rays of light through the scene, and see what they hit. Mirrors and shadows then come almost by themselves.
+    level: core
+    needs: [polygon-meshes, mathematics/vectors]
+    related: [mathematics/monte-carlo-method]
+    sources: [hanrahan-math-behind-movies]
+  - id: shading
+    title: How surfaces look
+    summary: A fragment shader works out each point's colour from material, light and angle. In skin, light enters at one point and leaves at another.
+    level: core
+    needs: [depth-buffer, ray-tracing, mathematics/dot-product]
+    aliases: [materials, texture]
+    sources: [hanrahan-math-behind-movies, mozilla-mdn-web-docs]
+
+lessons:
+  - id: a-cat-made-of-triangles
+    title: A cat made of triangles
+    short: A cat made of triangles
+    goal: Build a shape from corners, and turn it around.
+    teaches: [polygon-meshes, coordinate-transformations]
+  - id: twice-as-far-half-as-big
+    title: Twice as far, half as big
+    short: Twice as far, half as big
+    goal: Put a street with houses onto a flat screen, so that it looks deep.
+    teaches: [perspective-projection]
+  - id: filling-in-the-pixels
+    title: Filling in the pixels
+    short: Filling in the pixels
+    goal: Decide which dots of the screen belong to a triangle, and which triangle is in front.
+    teaches: [rasterisation, depth-buffer]
+  - id: chasing-rays
+    title: Chasing rays
+    short: Chasing rays
+    goal: Follow the light, and find out why skin doesn't look like plastic.
+    teaches: [ray-tracing, shading]
+
+checkpoint:
+  id: pictures-from-numbers-checkpoint
+  title: Light the scene
+  short: Checkpoint
+  goal: Set up a small scene, and predict what the camera sees.

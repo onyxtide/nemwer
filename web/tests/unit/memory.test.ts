@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dayOf, daysBetween } from '../../src/lib/day';
-import { GRADES, choices, fresh, isDue, isMastered, knowing, rate, type Memory } from '../../src/lib/memory';
+import { GRADES, choices, daysUntil, fresh, isDue, isMastered, knowing, rate, type Memory } from '../../src/lib/memory';
 
 const DAY = 86_400_000;
 const now = new Date('2026-12-23T18:30:00').getTime();
@@ -31,6 +31,17 @@ describe('memory', () => {
     const again = rate(fresh(now - DAY), 'forgot', now);
     expect(again.due).toBe(now + 600_000);
     expect(isDue(again, now + 600_000)).toBe(true);
+  });
+
+  it('counts a forgotten one as today, also when midnight comes before it does', () => {
+    const late = new Date('2026-12-23T23:55:00').getTime();
+    const memory = fresh(late - DAY);
+    expect(daysUntil(rate(memory, 'forgot', now), now)).toBe(0);
+    expect(daysUntil(rate(memory, 'forgot', late), late)).toBe(0);
+    expect(choices(memory, late).forgot.days).toBe(0);
+    // what somebody knew at that time is up until tomorrow, even if tomorrow is only five minutes away
+    expect(daysUntil(rate(memory, 'hard', late), late)).toBe(1);
+    expect(daysUntil(fresh(late), late)).toBe(1);
   });
 
   it('waits longer each time somebody still knows it', () => {

@@ -9,7 +9,7 @@ interface Stone {
   total: number;
   /** How many of its lessons can be opened. */
   ready: number;
-  awake: boolean;
+  whole: boolean;
   /** The state of its checkpoint, if it has one. */
   checkpoint?: string | undefined;
   /** “the cat” */
@@ -17,14 +17,14 @@ interface Stone {
 }
 
 /** Two sentences that stand next to the animal: how far somebody is, and what comes next. */
-export function animalWords({ known, total, ready, awake, checkpoint, called }: Stone): [string, string] {
+export function animalWords({ known, total, ready, whole, checkpoint, called }: Stone): [string, string] {
   const left = total - known;
   const before = left === 0 ? (total === 1 ? 'You know the idea of this chapter.' : `You know all ${total} ideas.`) : known ? `You know ${known} of ${total} ideas.` : total === 1 ? 'One idea to learn.' : `${total} ideas to learn.`;
-  if (awake) return [before, `${capital(called)} is awake.`];
+  if (whole) return [before, `${capital(called)} is complete.`];
   if (!ready) return [before, 'The lessons are still being written.'];
   if (!known) return [before, total === 1 ? `It polishes the whole ${called.replace(/^the /, '')}.` : `Each one polishes a part of ${called}.`];
-  if (left) return [before, checkpoint ? `${capital(small(left))} more, and then the checkpoint wakes ${called}.` : `${capital(small(left))} more and ${called} wakes up.`];
-  return [before, checkpoint === 'ready' ? `Now the checkpoint wakes ${called}.` : `The checkpoint that wakes ${called} is still being written.`];
+  if (left) return [before, checkpoint ? `${capital(small(left))} more, and then the checkpoint completes ${called}.` : `${capital(small(left))} more and ${called} is complete.`];
+  return [before, checkpoint === 'ready' ? `Now the checkpoint completes ${called}.` : `The checkpoint that completes ${called} is still being written.`];
 }
 
 export function stateWords(state: State, lesson: string, now: LessonState, at: number): string {

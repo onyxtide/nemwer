@@ -1,0 +1,83 @@
+format: unit/1
+id: robots-without-bones
+title: Robots without bones
+question: What can a soft robot do that a hard one can't?
+summary: Rubber bodies moved by air, bags of grains that turn stiff, robots that grow like vines, and ideas borrowed from nature.
+
+animal:
+  model: sea-anemone
+  name: Sea anemone
+  story: >-
+    A sea anemone has no bones. It changes its shape by moving water around inside its body, like a
+    hydraulic pump. Engineers who build soft robots for the deep sea look at animals like this one.
+  source: li-deep-sea-soft-robots
+  where: Fig. 2a (body shape by moving internal water)
+
+concepts:
+  - id: soft-robot
+    title: Soft robots
+    summary: Built from rubber, gel or cloth, not metal. They bend around things and people instead of pushing them, but are harder to steer exactly.
+    level: foundations
+    needs: [robot-parts]
+    related: [soft-gripper, robot-safety]
+    sources: [liow-jellyphant, terrile-robotic-hands]
+  - id: air-muscle
+    title: Moving with air
+    summary: Pump air into a rubber chamber that is stiffer on one side, and it curls. Let the air out, and it straightens.
+    level: foundations
+    needs: [soft-robot]
+    related: [soft-actuator, physics/pressure]
+    aliases: [pneumatic-actuator]
+    sources: [terrile-robotic-hands]
+  - id: jamming
+    title: Turning stiff on demand
+    summary: A bag of loose coffee grounds is soft. Suck out the air, and the grains lock together. In this way, a soft arm turns firm.
+    level: foundations
+    needs: [soft-robot]
+    related: [switchable-grip, air-muscle]
+    aliases: [granular-jamming, variable-stiffness]
+    sources: [liow-jellyphant, terrile-robotic-hands]
+  - id: growing-robot
+    title: Robots that grow
+    summary: A thin tube turned inside out grows at its tip when air is blown in. Its sides don't rub, so it slips through gaps.
+    level: foundations
+    needs: [soft-robot]
+    related: [air-muscle]
+    aliases: [vine-robot]
+    sources: [mcfarland-robots-grow-like-vines]
+  - id: bio-inspired-robot
+    title: Borrowing from nature
+    summary: Engineers often don't copy a whole animal or plant. They look for the trick behind it and build that trick in their own way.
+    level: foundations
+    needs: [soft-robot]
+    related: [leg-gait]
+    aliases: [bio-inspiration, biomimicry]
+    sources: [mcfarland-robots-grow-like-vines, li-deep-sea-soft-robots]
+
+lessons:
+  - id: a-body-of-rubber
+    title: A body of rubber
+    short: A body of rubber
+    goal: What softness brings, what it costs, and how air makes rubber move.
+    teaches: [soft-robot, air-muscle]
+  - id: soft-then-stiff
+    title: Soft, then stiff
+    short: Soft, then stiff
+    goal: How a bag of grains can be soft one moment and firm the next.
+    teaches: [jamming]
+  - id: grow-like-a-vine
+    title: Grow like a vine
+    short: Grow like a vine
+    goal: How a robot moves on by getting longer.
+    teaches: [growing-robot]
+  - id: steal-the-trick
+    title: Steal the trick
+    short: Steal the trick
+    goal: How to turn an animal's or a plant's trick into a machine.
+    teaches: [bio-inspired-robot]
+
+checkpoint:
+  id: robots-without-bones-checkpoint
+  title: Build a soft helper
+  short: Checkpoint
+  goal: Choose the body, the air and the trick for a robot that has to work in a tight place.

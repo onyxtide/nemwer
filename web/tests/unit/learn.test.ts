@@ -92,6 +92,13 @@ describe('an idea', () => {
     expect(learn.daysLeft(state, 'qm/other', now)).toBeNull();
   });
 
+  it('says that a forgotten idea comes back today, also shortly before midnight', () => {
+    const late = new Date('2026-12-24T23:55:00').getTime();
+    let state = learned();
+    for (const [name, grade] of [['what', 'good'], ['square', 'forgot'], ['chance', 'good']] as const) state = learn.review(state, `qm/cat#${name}`, grade, late);
+    expect(learn.daysLeft(state, cat.id, late)).toBe(0);
+  });
+
   it('keeps the count of right answers honest', () => {
     const state = learn.review(learned(), 'qm/cat#square', 'forgot', now + DAY);
     expect(state.days['2026-12-24']).toMatchObject({ reviews: 1, right: 0 });
@@ -133,30 +140,36 @@ describe('an idea', () => {
 
 describe('a chapter', () => {
   it('knows how many of its ideas are known and sinking', () => {
-    expect(learn.chapter(learned(), unit, now)).toEqual({ states: ['known', 'ready'], known: 1, total: 2, sinking: 0, begun: true, awake: false });
+    expect(learn.chapter(learned(), unit, now)).toEqual({ states: ['known', 'ready'], known: 1, total: 2, sinking: 0, begun: true, whole: false });
     expect(learn.chapter(learned(), unit, now + DAY)).toMatchObject({ states: ['sinking', 'ready'], known: 1, sinking: 1 });
     expect(learn.chapter(emptyState(), unit, now)).toMatchObject({ known: 0, begun: false });
   });
 
-  it('wakes its animal with the last idea, or with the checkpoint if there is one', () => {
+  it('completes its animal with the last idea, or with the checkpoint if there is one', () => {
     const both = learn.finish(learned(), { id: 'qm/slit', teaches: ['qm/path'], cards: [] }, now);
-    expect(learn.chapter(learned(), unit, now).awake).toBe(false);
-    expect(learn.chapter(both, unit, now).awake).toBe(true);
+    expect(learn.chapter(learned(), unit, now).whole).toBe(false);
+    expect(learn.chapter(both, unit, now).whole).toBe(true);
     const whole = { ...unit, checkpoint: card('qm/checkpoint') } as Unit;
-    expect(learn.chapter(both, whole, now)).toMatchObject({ known: 2, total: 2, awake: false });
+    expect(learn.chapter(both, whole, now)).toMatchObject({ known: 2, total: 2, whole: false });
     const passed = learn.finish(both, { id: 'qm/checkpoint', kind: 'checkpoint', teaches: ['qm/path'], cards: [] }, now);
-    expect(learn.chapter(passed, whole, now)).toMatchObject({ known: 2, total: 2, awake: true });
+    expect(learn.chapter(passed, whole, now)).toMatchObject({ known: 2, total: 2, whole: true });
     // it is no idea of its own, but it counts for the goal of the day
     expect(learn.numbers(passed).ideas).toBe(2);
     expect(learn.today(passed, now).ideas).toBe(3);
   });
 
-  it('polishes the same share of the stone, rounded down, and wakes the animal at the end', () => {
-    expect(learn.polished(0, 3, 6)).toBe(0);
+  it('polishes the same share of the stone, rounded down', () => {
+    const parts = (known: number, total: number, parts: number, whole = known === total) => learn.polished({ known, total, whole }, parts);
+    expect(parts(0, 3, 6)).toBe(0);
     // the example of the design: five ideas and nine parts
-    expect([1, 2, 3, 4, 5].map((known) => learn.polished(known, 5, 9))).toEqual([1, 3, 5, 7, 9]);
-    expect(learn.polished(3, 3, 4)).toBe(4);
-    expect(learn.polished(0, 0, 4)).toBe(0);
+    expect([1, 2, 3, 4, 5].map((known) => parts(known, 5, 9))).toEqual([1, 3, 5, 7, 9]);
+    expect(parts(3, 3, 4)).toBe(4);
+    expect(parts(0, 0, 4, false)).toBe(0);
+  });
+
+  it('keeps the last part, the eyes, for the checkpoint', () => {
+    expect(learn.polished({ known: 5, total: 5, whole: false }, 9)).toBe(8);
+    expect(learn.polished({ known: 5, total: 5, whole: true }, 9)).toBe(9);
   });
 });
 

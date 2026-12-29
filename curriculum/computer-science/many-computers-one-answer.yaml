@@ -1,0 +1,95 @@
+format: unit/1
+id: many-computers-one-answer
+title: Many computers, one answer
+question: How can computers agree if any of them may fall silent?
+summary: Machines that fail one by one, clocks that don't agree, and copies that must still tell the same story.
+
+animal:
+  model: king-vulture
+  name: King vulture
+  story: >-
+    Large rivers in the Amazon keep many animals apart, but king vultures fly across. When a link
+    between computers breaks, the two sides can't reach each other either, until something gets
+    across again.
+  source: oliveira-rivers-amazonian-animals
+  where: Figure 3, and the text around it
+
+concepts:
+  - id: partial-failure
+    title: Some fail, others go on
+    summary: If no answer comes, was the machine dead, slow, or was the message lost? From the outside, you can't tell.
+    level: advanced
+    needs: [client-and-server, reliable-delivery]
+    aliases: [crash-failure, timeout]
+    sources: [aspnes-theory-distributed-systems, brown-architecture-open-source-applications]
+  - id: logical-clocks
+    title: Before and after without a clock
+    summary: Clocks in different places never agree exactly. Counters that travel with messages at least show what can have caused what.
+    level: advanced
+    needs: [partial-failure, message-passing]
+    aliases: [lamport-clock, happens-before]
+    sources: [aspnes-theory-distributed-systems]
+  - id: replication
+    title: Copies in many places
+    summary: Keep the data on several machines, so that it survives when one breaks. Now all changes have to reach all copies.
+    level: advanced
+    needs: [partial-failure]
+    related: [cache-coherence, network-partitions]
+    sources: [brown-architecture-open-source-applications, aspnes-theory-distributed-systems]
+  - id: network-partitions
+    title: Cut in two
+    summary: If the network splits, a system can refuse to answer or risk an outdated answer. It can't avoid both.
+    level: advanced
+    needs: [replication]
+    related: [consistency-models]
+    aliases: [cap-theorem]
+    sources: [brown-architecture-open-source-applications, aspnes-theory-distributed-systems]
+  - id: consistency-models
+    title: What may a reader see?
+    summary: A strict system always shows the newest value. A relaxed one may promise only that all copies agree once no new changes come.
+    level: advanced
+    needs: [replication]
+    related: [isolation-levels, memory-ordering]
+    aliases: [eventual-consistency]
+    sources: [brown-architecture-open-source-applications, cybok]
+  - id: consensus
+    title: Agreeing on one value
+    summary: All machines that work must decide on one proposed value, for ever. Often a majority decides, because any two majorities share a machine.
+    level: advanced
+    needs: [replication, logical-clocks]
+    related: [paxos]
+    sources: [aspnes-theory-distributed-systems]
+  - id: leader-election
+    title: Choosing a leader
+    summary: Work is easier when one machine gives the order. So the machines need a way to choose one, and another when it falls silent.
+    level: advanced
+    needs: [consensus]
+    sources: [aspnes-theory-distributed-systems]
+
+lessons:
+  - id: dead-or-just-slow
+    title: Dead or just slow?
+    short: Dead or just slow?
+    goal: Make sense of messages that come late or never.
+    teaches: [partial-failure, logical-clocks]
+  - id: copies-that-drift
+    title: Copies that drift apart
+    short: Copies that drift apart
+    goal: Decide how old an answer may be.
+    teaches: [replication, consistency-models]
+  - id: cut-in-two
+    title: Cut in two
+    short: Cut in two
+    goal: Choose what to give up when the network breaks.
+    teaches: [network-partitions]
+  - id: one-voice
+    title: One voice
+    short: One voice
+    goal: Bring five machines to a decision that lasts.
+    teaches: [consensus, leader-election]
+
+checkpoint:
+  id: many-computers-one-answer-checkpoint
+  title: Keep the shop open
+  short: Checkpoint
+  goal: Run a shop on three machines while things break.

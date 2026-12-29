@@ -1,7 +1,7 @@
 /** One line under the bar that says what just happened, with a way to undo it. */
 import { act, state } from '../app/store';
 import type { Kept } from '../lib/state';
-import { daysBetween, dayOf } from '../lib/day';
+import { daysUntil } from '../lib/memory';
 import { putBack, remember } from '../lib/learn';
 import { to } from '../lib/routes';
 import { Sun } from '../parts/icon';
@@ -51,11 +51,11 @@ export function Strip({ news, onStart, onClose }: { news: News; onStart(): void;
       </div>
     );
   }
-  const days = daysBetween(dayOf(Date.now()), dayOf(item.memory.due));
+  const days = daysUntil(item.memory, Date.now());
   return (
     <div class="strip" role="status">
       <span class="strip-sun">
-        <Sun state="known" size={24} /> It comes back {days <= 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`}
+        <Sun state="known" size={24} /> It comes back {days === 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`}
       </span>
       <button type="button" class="link" onClick={() => set(false)}>
         Undo

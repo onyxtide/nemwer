@@ -1,0 +1,97 @@
+format: unit/1
+id: under-water-and-in-space
+title: Under water and in space
+question: How do robots work where nobody can go with them?
+summary: Robots on a leash and alone, a float that dives again and again, soft bodies that stand the pressure, sound in place of satellites, and an arm that pushes its own spacecraft away.
+
+animal:
+  model: polar-cod
+  name: Polar cod
+  story: >-
+    The polar cod has anti-freeze chemicals in its blood, a little like the anti-freeze in a car. So
+    it can live in water that would be too cold for its relatives. Robots in hard places need tricks
+    of their own.
+  source: stige-polar-sea-ice
+  where: The text on anti-freeze in the blood
+
+concepts:
+  - id: underwater-robots
+    title: On a leash or alone
+    summary: Some diving robots hang on a cable, steered by people on a ship. Others swim alone along a planned path and report afterwards.
+    level: advanced
+    needs: [robot-autonomy, teleoperation]
+    related: [physics/hydrostatic-pressure]
+    aliases: [rov, auv, remotely-operated-vehicle]
+    sources: [bell-deep-seafloor]
+  - id: ocean-float
+    title: A robot that only sinks and rises
+    summary: A standard Argo float drifts for nine days, dives to 2,000 metres, measures on the way up, reports by satellite, and starts again.
+    level: core
+    needs: [robot-autonomy, physics/buoyancy]
+    aliases: [argo-float, profiling-float]
+    sources: [greenan-argo-robots]
+  - id: pressure-resilient-robot
+    title: Soft against the pressure
+    summary: The deep sea presses on every spot. Hard robots usually need thick shells. Soft ones can hold water that pushes back just as hard.
+    level: advanced
+    needs: [soft-robot, underwater-robots]
+    related: [physics/pressure]
+    aliases: [deep-sea-soft-robot]
+    sources: [li-deep-sea-soft-robots, bell-deep-seafloor]
+  - id: underwater-localisation
+    title: Finding the way by sound
+    summary: Satellite signals can't pass through water. A diving robot adds up its own motion, helped by echoes from the seabed. Sound beacons correct the error.
+    level: advanced
+    needs: [dead-reckoning, sensor-fusion, physics/echo, landmark-localisation]
+    related: [satnav-denied-navigation]
+    aliases: [acoustic-navigation]
+    sources: [bae-marine-vehicles, sorensen-localization-problem-underwater]
+  - id: space-robot-arm
+    title: The arm that pushes its ship away
+    summary: In space, nothing holds the robot in place. Swing the arm one way, and the spacecraft usually turns the other way. The plan includes both.
+    level: advanced
+    needs: [robot-jacobian, nonholonomic-constraint, physics/conservation-of-angular-momentum]
+    related: [arm-dynamics]
+    aliases: [free-floating-manipulator]
+    sources: [papadopoulos-capture-space, tsiotras-spacecraft-mounted-robotics]
+  - id: satellite-capture
+    title: Catching what tumbles
+    summary: Many dead satellites tumble. To catch one with an arm, a robot must watch it, match its turning, touch it gently and calm it down.
+    level: advanced
+    needs: [space-robot-arm, impedance-control]
+    related: [space-science/space-debris]
+    aliases: [on-orbit-servicing]
+    sources: [papadopoulos-capture-space]
+
+lessons:
+  - id: leash-or-no-leash
+    title: Leash or no leash?
+    short: Leash or no leash?
+    goal: Which diving robot suits which job.
+    teaches: [underwater-robots, ocean-float]
+  - id: fifty-hippos
+    title: Fifty hippos
+    short: Fifty hippos
+    goal: How water inside and parts spread out in a soft body help a robot to survive the pressure at the bottom of the sea.
+    teaches: [pressure-resilient-robot]
+  - id: listen-for-the-way
+    title: Listen for the way
+    short: Listen for the way
+    goal: How a robot under water finds out where it is.
+    teaches: [underwater-localisation]
+  - id: push-and-be-pushed
+    title: Push and be pushed
+    short: Push and be pushed
+    goal: Why moving an arm in space usually turns the whole spacecraft.
+    teaches: [space-robot-arm]
+  - id: catch-the-satellite
+    title: Catch the satellite
+    short: Catch the satellite
+    goal: How a robot could catch something that tumbles through space.
+    teaches: [satellite-capture]
+
+checkpoint:
+  id: under-water-and-in-space-checkpoint
+  title: The deepest dive
+  short: Checkpoint
+  goal: Send a robot to the sea floor and get it home with what it found, then catch a tumbling satellite with another.

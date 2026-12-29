@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "description": "The Nemwer website, and the code that the Android app will share",
-  "license": "Apache-2.0",
+  "license": "SEE LICENSE IN ../LICENSE",
   "type": "module",
   "scripts": {
     "content": "node scripts/content.mjs",
     "dev": "npm run content && vite",
     "build": "npm run content && vite build && vite build --ssr src/server.tsx --outDir build/server && node scripts/prerender.mjs",
+    "app": "node scripts/app.mjs",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test"

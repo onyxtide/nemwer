@@ -140,7 +140,7 @@ export function BySubject({ state, subjects, now }: { state: State; subjects: Su
   const rows = subjects
     .map((subject) => {
       const chapters = subject.units.map((unit) => ({ unit, now: chapter(state, unit, now) })).filter((item) => item.now.begun);
-      const current = chapters.find((item) => !item.now.awake) ?? chapters.at(-1);
+      const current = chapters.find((item) => !item.now.whole) ?? chapters.at(-1);
       return current ? { subject, ...current } : null;
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);
