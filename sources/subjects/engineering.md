@@ -5,7 +5,7 @@ Statics and strength, machines, heat and energy, circuits, signals and control, 
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 59 | 5 | 1 | 1 | 601 |
+| 59 | 5 | 1 | 1 | 599 |
 
 **Taught in other subjects:** rockets and spacecraft ([Space science](space-science.md)); the laws of physics themselves ([Physics](physics.md)); quantum hardware ([Quantum computing](quantum-computing.md)); maths courses ([Mathematics](mathematics.md)); robots that plan and find their way ([Robotics](robotics.md)); processors, networks and software ([Computer science](computer-science.md)).
 
@@ -211,6 +211,6 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/engineering.csv`](../papers/engineering.csv) lists 601 papers, all with a confirmed open licence. 77 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/engineering.csv`](../papers/engineering.csv) lists 599 papers, all with a confirmed open licence. 77 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Biomedical Engineering (70), Computational Mechanics (43), Electrical and Electronic Engineering (36), Building and Construction (28), Aerospace Engineering (28), Control and Systems Engineering (27), Industrial and Manufacturing Engineering (26), Mechanics of Materials (26), Civil and Structural Engineering (24), Safety, Risk, Reliability and Quality (24), Automotive Engineering (22), Materials Chemistry (20).
+Largest branches: Biomedical Engineering (70), Computational Mechanics (43), Electrical and Electronic Engineering (36), Aerospace Engineering (28), Building and Construction (27), Control and Systems Engineering (27), Industrial and Manufacturing Engineering (26), Mechanics of Materials (26), Civil and Structural Engineering (24), Safety, Risk, Reliability and Quality (23), Automotive Engineering (22), Materials Chemistry (20).

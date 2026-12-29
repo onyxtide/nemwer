@@ -84,7 +84,7 @@
   padding: 28px 28px 22px;
   border-radius: 30px;
   background: var(--nw-sky);
-  box-shadow: 0 0 0 1.5px var(--nw-line);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nw-edge) 32%, var(--nw-line)), 0 12px 32px color-mix(in srgb, #040914 16%, transparent);
 }
 .map-card h2 {
   font-size: 1.8125rem;
@@ -152,12 +152,23 @@
   width: min(156px, 32%);
   padding: 0;
   border: 0;
+  border-radius: 16px;
   background: none;
   font-size: clamp(0.875rem, 1.5vw, 1.0625rem);
   line-height: 1.25;
   font-weight: 500;
   text-align: center;
   transform: translateX(-50%);
+  transition: scale 0.16s ease-out;
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .map-sun {
+    transition-timing-function: linear(0, 0.45 16%, 1.06 44%, 0.98 70%, 1);
+  }
+}
+.map-sun:active {
+  scale: 0.95;
 }
 .map-label {
   max-width: 100%;
@@ -220,6 +231,11 @@
 @media (hover: hover) {
   .map-sun:hover .map-label {
     text-decoration-color: var(--nw-edge);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-still]) .map-sun:hover {
+    scale: 1.04;
   }
 }
 

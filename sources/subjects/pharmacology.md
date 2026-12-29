@@ -5,7 +5,7 @@ How drugs act on the body and what the body does to them, the main classes of dr
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 11 | 3 | 0 | 1 | 266 |
+| 11 | 3 | 0 | 1 | 265 |
 
 **Taught in other subjects:** the diseases themselves ([Medicine](medicine.md)); making molecules ([Chemistry](chemistry.md)); proteins and enzymes ([Biochemistry](biochemistry.md)); resistance to antibiotics as evolution ([Microbiology and immunology](microbiology-and-immunology.md)).
 
@@ -112,6 +112,6 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/pharmacology.csv`](../papers/pharmacology.csv) lists 266 papers, all with a confirmed open licence. 18 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/pharmacology.csv`](../papers/pharmacology.csv) lists 265 papers, all with a confirmed open licence. 18 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Drug Discovery (39), Pharmacology (35), Toxicology (35), Pharmaceutical Science (32), Physiology (23), Molecular Biology (19), Pharmacology (medical) (14), Microbiology (10), Virology (9), Immunology (5), Cardiology and Cardiovascular Medicine (5), Health, Toxicology and Mutagenesis (5).
+Largest branches: Drug Discovery (39), Pharmacology (35), Toxicology (34), Pharmaceutical Science (32), Physiology (23), Molecular Biology (19), Pharmacology (medical) (14), Microbiology (10), Virology (9), Immunology (5), Cardiology and Cardiovascular Medicine (5), Health, Toxicology and Mutagenesis (5).

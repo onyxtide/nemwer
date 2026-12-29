@@ -139,6 +139,25 @@ export function Player({ lesson, known }: { lesson: Lesson; known: boolean }) {
     if (!known) act((all) => hinted(all, { lesson: lesson.id, step: step.id, hint: opened.hints }, Date.now()));
     if (opened.hints === exercise!.hints?.length) foot.current?.querySelector<HTMLElement>('.hints')?.focus(); // the button is gone
   };
+  const hintRef = useRef({ active: false, hint });
+  hintRef.current = {
+    active: !over && !card && Boolean(exercise && now && !now.result && now.hints < (exercise.hints?.length ?? 0)),
+    hint,
+  };
+  useLayoutEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (event.key !== 'h') return;
+      if (!hintRef.current.active) return;
+      if (document.querySelector('dialog[open]')) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      event.preventDefault();
+      hintRef.current.hint();
+    };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, []);
   const retry = () => {
     retried.current = true;
     update(again(exercise!, now!));

@@ -58,8 +58,17 @@ LICENCE_NAMES = {"CC0-1.0": "CC0", "MIT": "MIT", "Apache-2.0": "Apache 2.0", "GF
                  "LicenseRef-own-terms": "Its own terms"}
 # The Retraction Watch list, which Crossref publishes and updates every working day. About 70 MB.
 RETRACTION_LIST = "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv"
+# Public fraud and data-integrity lists checked alongside Retraction Watch.
+BLACKLIGHT_LIST = "https://blacklight.science/posts/papers-report-rng-data/data/seeded_in_paper.csv"
+PUBLICPAPER_FLAGGED = "https://publicpaper.org/findings?view=papers&author=&category=&status=flagged&kind="
+SPRINGER_PREFIXES = ("10.1038/", "10.1007/", "10.1186/", "10.1057/")
 AI_WARNINGS = {"unclear": "AI terms unclear.", "ask-first": "Needs permission for AI use.", "forbidden": "No AI use allowed.",
                "allowed-noncommercial": "AI use allowed for non-commercial work."}
+
+
+def audit_flags(audit):
+    """Returns individual audit tags from a paper list's semicolon-separated audit cell."""
+    return {part.strip() for part in (audit or "").split(";") if part.strip()}
 
 
 # Reading ------------------------------------------------------------------------------------------------------
@@ -253,6 +262,8 @@ def check(records, subjects, papers, outside):
     for name, rows in papers.items():
         for number, row in enumerate(rows, 2):
             where = f"papers/{name}.csv, line {number}"
+            if "journal on a watch list" in audit_flags(row["audit"]):
+                errors.append(f"{where}: journal on a watch list (excluded from the paper lists)")
             if not row["doi"] or not OPEN.fullmatch(row["licence"] or ""):
                 errors.append(f"{where}: every paper needs a DOI and an open licence")
             elif row["main_subject"] not in places[row["doi"].lower()]:
@@ -447,6 +458,10 @@ def new_record(doi, records, papers):
     if not row:
         raise SystemExit("This paper isn't in the paper lists, and papers come only from them. Choose one that is, or a "
                          "book or course. See sources/papers/README.md.")
+    flags = audit_flags(row["audit"])
+    if "journal on a watch list" in flags:
+        raise SystemExit(f"Refused: {doi} ({row['journal']}) is marked \"journal on a watch list\". "
+                         "Choose a paper from a reliable journal instead.")
     lists = [name for name, rows in papers.items() if row in rows]
     data = crossref(doi) or {}
     authors, more = listed_authors(row["first_author"])
@@ -458,13 +473,20 @@ def new_record(doi, records, papers):
     kind = {"explainer for young readers": "review", "tutorial": "review", "research paper": "paper", "comment": "paper",
             "book": "monograph"}.get(row["kind"], row["kind"].replace(" ", "-"))
     arxiv = doi.startswith("10.48550/arxiv.")
+    is_springer = doi.startswith(SPRINGER_PREFIXES)
+    if is_springer and row["pmc"]:
+        link = f"https://pmc.ncbi.nlm.nih.gov/articles/{row['pmc']}/"
+    elif arxiv:
+        link = doi.replace("10.48550/arxiv.", "https://arxiv.org/abs/")
+    else:
+        link = f"https://doi.org/{doi}"
     record = {
         "id": make_id(authors[0], row["title"]), "title": row["title"], "authors": authors, **more,
         "journal": None if row["kind"] in ("book", "preprint") else row["journal"], "volume": data.get("volume"),
         "issue": data.get("issue"), "pages": data.get("page"), "year": date or int(row["year"]), "kind": kind,
         "subjects": sorted(lists, key=lambda name: name != row["main_subject"]),
         "level": "foundations" if row["kind"].startswith("explainer") else "advanced",
-        "link": doi.replace("10.48550/arxiv.", "https://arxiv.org/abs/") if arxiv else f"https://doi.org/{doi}",
+        "link": link,
         "doi": doi, "licence": row["licence"], "ai_terms": "not-checked", "use": "adapt",
         "checked_on": datetime.date.today().isoformat()}
     if row["licence_check"].startswith("publisher deposit"):
@@ -481,9 +503,16 @@ def new_record(doi, records, papers):
     print(f"Wrote records/{record['id']}.yaml. Before you use it:")
     if not data:
         print("- api.crossref.org can't be reached from here, so add the other authors, the volume and the pages by hand")
+    if is_springer and not row["pmc"]:
+        print("- WARNING: Springer Nature is offline until Jan 3, 2027, and this paper has no PMC copy. "
+              "Pick a non-Springer or PMC-backed source if you can.")
     print("- open the article, and check that its page shows the same licence and no retraction")
-    if row["audit"]:
-        print(f"- mind what the audit of the lists says about it: {row['audit']}")
+    if "not peer reviewed" in flags:
+        print("- WARNING: not peer reviewed (preprint). Use for settled background only; "
+              "never cite for new empirical claims.")
+    other_flags = sorted(flags - {"not peer reviewed"})
+    if other_flags:
+        print(f"- mind what the audit of the lists says about it: {'; '.join(other_flags)}")
     print("- see what the page says about AI, and set ai_terms")
     print("- set the level, and add a note that says what the paper is good for")
 
@@ -491,7 +520,7 @@ def new_record(doi, records, papers):
 # Retractions ----------------------------------------------------------------------------------------------------
 
 def retractions(records, papers):
-    """Prints what the list says about our papers. Ends with an error if one is retracted or in doubt."""
+    """Checks our DOIs against Retraction Watch, Blacklight and PublicPaper. Ends with an error if any match."""
     ours = {}
     for record in records.values():
         if record.get("doi"):
@@ -516,9 +545,59 @@ def retractions(records, papers):
     for doi, date, nature, title in sorted(found):
         print(f"- {date} {nature}: {title} (https://doi.org/{doi}), in {', '.join(ours[doi])}")
     serious = {doi for doi, _, nature, _ in found if nature in ("Retraction", "Expression of concern")}
+
+    bl_found, bl_error = [], None
+    try:
+        bl_request = urllib.request.Request(BLACKLIGHT_LIST, headers={"User-Agent": "nemwer-sources"})
+        with urllib.request.urlopen(bl_request, timeout=60) as answer:
+            bl_text = answer.read().decode("utf-8", errors="replace")
+        # Stop at CSV delimiters and quotes because paper_link is followed directly by a comma.
+        bl_dois = {match.rstrip(".,;)").lower() for match in re.findall(r"10\.\d{4,9}/[^\s,\"'<>]+", bl_text)}
+        bl_found = sorted(doi for doi in bl_dois if doi in ours)
+        print(f"Compared {len(ours):,} DOIs with {len(bl_dois):,} DOIs from Blacklight.")
+        for doi in bl_found:
+            print(f"- Blacklight (seeded RNG data): https://doi.org/{doi}, in {', '.join(ours[doi])}")
+    except (urllib.error.URLError, OSError, ValueError) as problem:
+        bl_error = problem
+        print(f"WARNING: Could not check Blacklight ({problem}).")
+
+    pp_dois, pp_pages, pp_error = set(), 0, None
+    for page_num in range(1, 51):
+        pp_url = f"{PUBLICPAPER_FLAGGED}&page={page_num}"
+        pp_request = urllib.request.Request(pp_url, headers={"User-Agent": "nemwer-sources"})
+        try:
+            with urllib.request.urlopen(pp_request, timeout=60) as answer:
+                html = answer.read().decode("utf-8", errors="replace")
+        except (urllib.error.URLError, OSError, ValueError) as problem:
+            pp_error = problem
+            break
+        pp_pages += 1
+        for match in re.findall(r"doi\.org/(10\.\d{4,9}/[^\s\"'<>)]+)", html, re.IGNORECASE):
+            pp_dois.add(match.rstrip(".,;)").lower())
+        if f"page={page_num + 1}" not in html:
+            break
+    if pp_error is not None:
+        print(f"WARNING: Could not check PublicPaper ({pp_error}).")
+    pp_found = []
+    if pp_pages:
+        pp_found = sorted(doi for doi in pp_dois if doi in ours)
+        print(f"Compared {len(ours):,} DOIs with {len(pp_dois):,} DOIs across {pp_pages} PublicPaper page(s).")
+        for doi in pp_found:
+            print(f"- PublicPaper (flagged): https://doi.org/{doi}, in {', '.join(ours[doi])}")
+
+    problems = []
     if serious:
-        raise SystemExit(f"Papers to take out, because they are retracted or in doubt: {len(serious)}")
-    print("None of our papers is retracted or in doubt.")
+        problems.append(f"Papers to take out, because they are retracted or in doubt: {len(serious)}")
+    if bl_found:
+        problems.append(f"Papers flagged in Blacklight (seeded RNG data): {', '.join(bl_found)}")
+    if pp_found:
+        problems.append(f"Papers flagged in PublicPaper: {', '.join(pp_found)}")
+    if problems:
+        raise SystemExit("\n".join(problems))
+    if bl_error is None and pp_error is None:
+        print("None of our papers is retracted or in doubt.")
+    else:
+        print("No matches in the lists that could be reached (see warnings above).")
 
 
 # Commands -----------------------------------------------------------------------------------------------------

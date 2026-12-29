@@ -5,7 +5,7 @@ The animal kingdom: insects and other invertebrates, vertebrates, how animal bod
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 27 | 4 | 0 | 5 | 444 |
+| 27 | 4 | 0 | 5 | 441 |
 
 **Taught in other subjects:** animals of the sea ([Marine biology](marine-biology.md)); the human body ([Medicine](medicine.md)); farm animals ([Agriculture](agriculture.md)); evolution in general ([Biology](biology.md)); populations and food webs ([Ecology](ecology.md)).
 
@@ -233,9 +233,9 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/zoology.csv`](../papers/zoology.csv) lists 444 papers, all with a confirmed open licence. 114 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/zoology.csv`](../papers/zoology.csv) lists 441 papers, all with a confirmed open licence. 114 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
-Largest branches: Insect Science (101), Aquatic Science (58), Animal Science and Zoology (56), Ecology, Evolution, Behavior and Systematics (55), Ecology (31), Parasitology (19), Genetics (18), Nature and Landscape Conservation (16), Molecular Biology (13), Paleontology (13), Small Animals (12), Plant Science (6).
+Largest branches: Insect Science (101), Animal Science and Zoology (56), Ecology, Evolution, Behavior and Systematics (55), Aquatic Science (55), Ecology (31), Parasitology (19), Genetics (18), Nature and Landscape Conservation (16), Molecular Biology (13), Paleontology (13), Small Animals (12), Plant Science (6).
 
 ## Not for anything new
 

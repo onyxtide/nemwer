@@ -1,10 +1,10 @@
 /** Settings for goal, look, lesson text size, reading aloud, less movement, and local data. */
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { change, clock, keeps, settings, store } from '../app/store';
+import { change, clock, keeps, settings, state, store } from '../app/store';
 import { dayOf } from '../lib/day';
-import { setting } from '../lib/learn';
+import { numbers, setting } from '../lib/learn';
 import { SIZES, type Settings } from '../lib/state';
-import { capital, small } from '../lib/text';
+import { capital, count, small } from '../lib/text';
 import { Icon } from '../parts/icon';
 
 const LOOKS: { value: Settings['look']; label: string }[] = [
@@ -197,6 +197,9 @@ export function SettingsPanel({ heading = true }: { heading?: boolean }) {
               <span class="small soft">{keeps.value ? 'Everything is kept in this browser' : 'This browser does not let Nemwer save your progress'}</span>
             </span>
           </div>
+          <p class="small soft set-summary">
+            {count(numbers(state.value).ideas, 'learned idea')} and {count(state.value.kept.length, 'saved item')} stored here.
+          </p>
           <div class="set-data-actions">
             <button type="button" class="link" onClick={download}>
               Download my data

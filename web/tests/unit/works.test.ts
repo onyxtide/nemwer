@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byline, licence, published } from '../../src/lib/works';
+import { byline, formatCitation, licence, pmcUrl, published } from '../../src/lib/works';
 
 describe('who made a work', () => {
   it('names up to three people, and counts the others', () => {
@@ -42,5 +42,40 @@ describe('a licence', () => {
     expect(licence('LicenseRef-none-shown')).toEqual({ name: 'Not open, so we only cite it', open: false });
     expect(licence('LicenseRef-all-rights-reserved').open).toBe(false);
     expect(licence(undefined).open).toBe(false);
+  });
+});
+
+describe('citations and PubMed Central links', () => {
+  it('builds a PMC URL only for valid PMC identifiers', () => {
+    expect(pmcUrl('pmc12823444')).toBe('https://pmc.ncbi.nlm.nih.gov/articles/PMC12823444/');
+    expect(pmcUrl('PMC6143649')).toBe('https://pmc.ncbi.nlm.nih.gov/articles/PMC6143649/');
+    expect(pmcUrl('not-a-pmc')).toBeUndefined();
+    expect(pmcUrl(undefined)).toBeUndefined();
+  });
+  it('formats a full plain-text citation with DOI and PMC when present', () => {
+    expect(
+      formatCitation({
+        id: 'pedalino',
+        title: 'Probing quantum mechanics',
+        authors: ['Sebastian Pedalino', 'Second Author'],
+        journal: 'Nature',
+        volume: '649',
+        pages: '866-870',
+        year: 2026,
+        doi: '10.1038/s41586-025-09917-9',
+        pmc: 'PMC12823444',
+      }),
+    ).toBe('Sebastian Pedalino and Second Author. Probing quantum mechanics. Nature 649, 866–870 (2026). https://doi.org/10.1038/s41586-025-09917-9 (PMC12823444)');
+  });
+  it('falls back to work.link when there is no DOI', () => {
+    expect(
+      formatCitation({
+        id: 'book',
+        title: 'Open Physics',
+        institution: 'Example Press',
+        year: 2024,
+        link: 'https://example.org/book',
+      }),
+    ).toBe('Example Press. Open Physics. 2024. https://example.org/book');
   });
 });

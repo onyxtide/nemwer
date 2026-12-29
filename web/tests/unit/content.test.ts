@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { called, chapterFile, cuts, drawing, folderOf, placeLesson, prepareLesson, searchEntries, shelf, subjectFile, typeset, works } from '../../scripts/content.mjs';
+import { called, chapterFile, cuts, drawing, enrichSource, folderOf, parseCsvLine, parsePaperMetaCsv, placeLesson, prepareLesson, searchEntries, shelf, subjectFile, typeset, works } from '../../scripts/content.mjs';
 
 const lesson = (id: string, more: object = {}) => ({
   id, title: id, short: id, goal: `Goal of ${id}`, level: 'foundations', state: 'ready', teaches: [], needs: [], minutes: 5, ...more,
@@ -194,5 +194,35 @@ describe('typesetting', () => {
   it('leaves addresses, formulas and the words of others as they are', () => {
     const others = { link: "https://x.org/it's", quote: `He's "right"`, credit_lines: [`It's "ours"`], mathml: '<mi a="b"/>', nested: { say: "it's" } };
     expect(typeset(others)).toEqual({ ...others, nested: { say: 'it’s' } });
+  });
+});
+
+describe('paper metadata enrichment', () => {
+  it('parses RFC-4180 CSV lines with quoted commas and escaped quotes', () => {
+    expect(parseCsvLine('"Quantum, ""Cat""",10.1038/S41586-025-09917-9,pmc12823444,1')).toEqual([
+      'Quantum, "Cat"',
+      '10.1038/S41586-025-09917-9',
+      'pmc12823444',
+      '1',
+    ]);
+  });
+
+  it('maps lowercase DOI to normalized pmc and tier and enriches sources', () => {
+    const csv = [
+      'title,doi,pmc,tier',
+      '"Matter-wave, paper",10.1038/S41586-025-09917-9,pmc12823444,1',
+      'No pmc paper,10.1000/xyz,,2',
+      'Empty row,,,',
+    ].join('\n');
+    const meta = parsePaperMetaCsv(csv);
+    expect(meta.get('10.1038/s41586-025-09917-9')).toEqual({ pmc: 'PMC12823444', tier: '1' });
+    expect(meta.get('10.1000/xyz')).toEqual({ tier: '2' });
+    expect(enrichSource({ id: 'p', doi: 'https://doi.org/10.1038/s41586-025-09917-9' }, meta)).toEqual({
+      id: 'p',
+      doi: 'https://doi.org/10.1038/s41586-025-09917-9',
+      pmc: 'PMC12823444',
+      tier: '1',
+    });
+    expect(enrichSource({ id: 'other', doi: '10.9999/missing' }, meta)).toEqual({ id: 'other', doi: '10.9999/missing' });
   });
 });

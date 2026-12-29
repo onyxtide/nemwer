@@ -5,7 +5,7 @@ How the human body is built and works, what goes wrong in disease, infection and
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 31 | 13 | 2 | 1 | 1,277 |
+| 31 | 13 | 2 | 1 | 1,274 |
 
 **Taught in other subjects:** how medicines act ([Pharmacology](pharmacology.md)); how the brain works ([Neuroscience](neuroscience.md)); microbes and immunity in themselves ([Microbiology and immunology](microbiology-and-immunology.md)); devices and prostheses ([Engineering](engineering.md)); bodies in space ([Space science](space-science.md)); how epidemics spread ([Ecology](ecology.md)).
 
@@ -185,6 +185,6 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 ## More papers
 
-[`papers/medicine.csv`](../papers/medicine.csv) lists 1,277 papers, all with a confirmed open licence. 302 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
+[`papers/medicine.csv`](../papers/medicine.csv) lists 1,274 papers, all with a confirmed open licence. 302 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Immunology (118), Molecular Biology (86), Physiology (medical) (85), Oncology (74), Public Health, Environmental and Occupational Health (62), Clinical Neurology (62), Infectious Diseases (57), Virology (48), Epidemiology (38), Nutrition and Dietetics (34), Hematology (33), Endocrinology, Diabetes and Metabolism (33).

@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks';
 import { to } from '../lib/routes';
-import { chapter } from '../lib/learn';
+import { subjectOf } from '../lib/content';
+import { chapter, weekRhythm } from '../lib/learn';
 import { capital, count, plural, small } from '../lib/text';
 import { begunSubjects, day, loadBegun, next, sinking } from '../app/learner';
 import { shelf } from '../app/router';
@@ -24,6 +25,24 @@ export default function Today() {
   const { cards, ideas: low } = sinking.value;
 
   const chapters = (begunSubjects.value ?? []).flatMap((one) => one.units.map((unit) => ({ subject: one, unit, now: chapter(state.value, unit, clock.value) }))).filter(({ now }) => now.begun);
+  const nextChapter = lesson
+    ? (begunSubjects.value ?? [])
+        .find((one) => one.id === lesson.subject)
+        ?.units.find((unit) => unit.id === lesson.unit)
+    : undefined;
+  const nextNow = nextChapter ? chapter(state.value, nextChapter, clock.value) : null;
+
+  const begunIds = new Set(Object.keys(state.value.lessons).map(subjectOf));
+  const explore = (shelf.value?.subjects ?? [])
+    .filter((one) => !begunIds.has(one.id) && one.ready > 0 && one.first && one.id !== lesson?.subject)
+    .slice(0, 4);
+
+  const rhythm = ready.value && clock.value ? weekRhythm(state.value, clock.value) : null;
+  const rhythmText = !rhythm
+    ? ''
+    : rhythm.days === 0
+      ? 'Start gently, at your own pace'
+      : `${count(rhythm.days, 'day')} in the last 7`;
 
   return (
     <>
@@ -34,6 +53,16 @@ export default function Today() {
             <p class="today-goal soft">
               {goal ? `${done} of ${count(goal, 'idea')} today${goal < state.value.settings.goal ? '' : ', the goal you chose'}` : 'New lessons are on their way. Until then, a short review keeps your suns up.'}
             </p>
+            {rhythm && (
+              <p class="rhythm-pill wait" aria-label={`Weekly rhythm: ${rhythmText}`}>
+                <span class="rhythm-dots" aria-hidden="true">
+                  {rhythm.recent.map((active, idx) => (
+                    <span key={idx} class={`rhythm-dot ${active ? 'is-on' : ''}`} />
+                  ))}
+                </span>
+                <span>{rhythmText}</span>
+              </p>
+            )}
           </div>
           <div class="today-bull">
             <Bull share={goal ? done / goal : 1} />
@@ -43,6 +72,11 @@ export default function Today() {
               <div class="next">
                 <Sign subject={lesson.subject} size={56} />
                 <div class="next-words">
+                  {nextChapter && nextNow && (
+                    <span class="next-badge">
+                      {nextChapter.title} · {nextNow.known > 0 ? `${nextNow.known} of ${nextNow.total} learned` : count(nextNow.total, 'lesson')}
+                    </span>
+                  )}
                   <h2 class="title">{lesson.lesson.title}</h2>
                   <p class="small soft">
                     {subject(lesson.subject)}, {count(lesson.lesson.minutes ?? 10, 'minute')}
@@ -74,13 +108,32 @@ export default function Today() {
           <h2 class="title">Go on where you were</h2>
           <ul class="grid">
             {chapters.map(({ subject: one, unit, now }) => (
-              <li class="line">
+              <li key={`${one.id}-${unit.id}`} class="line">
                 <a class="chapter-row" href={to.map(one.id, unit.id)}>
                   <Sign subject={one.id} size={50} />
                   <span>
                     <strong>{unit.title}</strong>
                     <span class="small soft">{one.title}</span>
                     <Suns chapter={now} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {explore.length > 0 && (
+        <section class="wrap section wait">
+          <h2 class="title">Explore another subject</h2>
+          <ul class="explore-grid">
+            {explore.map((one) => (
+              <li key={one.id}>
+                <a class="explore-card" href={to.lesson(one.first!.lesson.id)}>
+                  <Sign subject={one.id} size={46} />
+                  <span class="explore-words">
+                    <span class="small soft">{one.title}</span>
+                    <strong>{one.first!.lesson.title}</strong>
+                    <span class="small soft">{count(one.first!.lesson.minutes ?? 10, 'minute')}</span>
                   </span>
                 </a>
               </li>

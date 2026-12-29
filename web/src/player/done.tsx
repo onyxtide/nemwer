@@ -6,9 +6,10 @@ import { clock, keeps, state } from '../app/store';
 import type { Lesson } from '../lib/content';
 import { chapter, daysLeft } from '../lib/learn';
 import { to } from '../lib/routes';
-import { capital, plural } from '../lib/text';
+import { capital, count, plural } from '../lib/text';
 import { Animal } from '../parts/animal';
 import { Bull } from '../parts/bull';
+import { Sign } from '../parts/sign';
 import { Inline } from '../parts/words';
 import { Keep } from './keep';
 
@@ -86,24 +87,37 @@ export function Done({ lesson, before, heading, onAgain }: Props) {
           )}
           {!keeps.value && <p class="done-note">This browser does not let Nemwer save your progress. Its storage may be full or switched off.</p>}
           {!next && <p class="done-note soft">That was the last lesson for now. More of them are being written.</p>}
-          <p class="done-buttons">
-            {next ? (
-              <a class="button" href={to.lesson(next.lesson.id)}>
-                Next: {next.lesson.title}
-              </a>
-            ) : (
+          {next ? (
+            <div class="done-next-card">
+              <Sign subject={next.subject} size={46} />
+              <div class="done-next-words">
+                <span class="small soft">Up next · {count(next.lesson.minutes ?? 10, 'minute')}</span>
+                <strong>{next.lesson.title}</strong>
+              </div>
+              <div class="done-next-actions">
+                <a class="button" href={to.lesson(next.lesson.id)}>
+                  Next: {next.lesson.title}
+                </a>
+                <a class="button bare" href="/today">
+                  That is enough for today
+                </a>
+              </div>
+            </div>
+          ) : (
+            <p class="done-buttons">
               <a class="button" href={to.map(lesson.subject.id, lesson.chapter.id)}>
                 Back to the map
               </a>
-            )}
-            <a class="button bare" href="/today">
-              That is enough for today
-            </a>
-          </p>
+              <a class="button bare" href="/today">
+                That is enough for today
+              </a>
+            </p>
+          )}
         </div>
         <div class="done-figures">
           <div class="horizon" aria-hidden="true" />
-          <div class="done-bull">
+          <div class={`done-bull ${risen ? 'is-risen' : ''}`}>
+            <span class="done-sun-glow" aria-hidden="true" />
             <Bull share={risen ? share : (before!.ideas / (goal || 1))} />
             <p>
               <strong>Today</strong>
