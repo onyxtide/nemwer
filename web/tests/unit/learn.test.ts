@@ -92,6 +92,13 @@ describe('an idea', () => {
     expect(learn.daysLeft(state, 'qm/other', now)).toBeNull();
   });
 
+  it('says that a forgotten idea comes back today, also shortly before midnight', () => {
+    const late = new Date('2026-12-24T23:55:00').getTime();
+    let state = learned();
+    for (const [name, grade] of [['what', 'good'], ['square', 'forgot'], ['chance', 'good']] as const) state = learn.review(state, `qm/cat#${name}`, grade, late);
+    expect(learn.daysLeft(state, cat.id, late)).toBe(0);
+  });
+
   it('keeps the count of right answers honest', () => {
     const state = learn.review(learned(), 'qm/cat#square', 'forgot', now + DAY);
     expect(state.days['2026-12-24']).toMatchObject({ reviews: 1, right: 0 });

@@ -1,6 +1,6 @@
 /** What can go wrong, and what has to work without a mouse. */
 import type { Locator, Page } from '@playwright/test';
-import { CAT, learner } from './example.ts';
+import { CAT, EVENING, learner } from './example.ts';
 import { expect, memory, onPhone, test } from './nemwer.ts';
 
 /** Goes to it with the tab key, as somebody without a mouse does, or back with shift and tab. The focus has to be visible there. */
@@ -156,5 +156,5 @@ test('a round has at most twenty cards, and the rest waits', async ({ page, open
     await page.keyboard.press('3');
   }
   const { cards } = await memory(page);
-  expect(Object.values(cards).filter(({ due }: any) => due < Date.now())).toHaveLength(4);
+  expect(Object.values(cards).filter(({ due }: any) => due < EVENING)).toHaveLength(4);
 });

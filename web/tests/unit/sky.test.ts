@@ -32,6 +32,12 @@ describe('the ideas in the sky', () => {
     expect(skyOf({ ...state, kept: [] }, now).map(({ id, days }) => [id, days])).toEqual([['q/cat', 0], ['m/again', 0], ['m/slopes', 1]]);
   });
 
+  it('are not up when one of their questions was just forgotten, shortly before midnight', () => {
+    const late = new Date('2026-12-23T23:55:00').getTime();
+    const cards = { 'q/cat#one': { concept: 'q/a', due: late + 300_000, last: late }, 'q/cat#two': { concept: 'q/a', due: late + 600_000, last: late } };
+    expect(skyOf({ ...emptyState(), cards }, late)).toEqual([{ id: 'q/cat', days: 0, waits: 0 }]);
+  });
+
   it('climb with the days, and not above the upper edge', () => {
     expect(climb(0)).toBe(0);
     expect(climb(1)).toBe(1);
