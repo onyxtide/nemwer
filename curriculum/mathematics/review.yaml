@@ -196,23 +196,28 @@ units:
     crossing).'
   part: dots-and-lines
   verdict: ok
-- seal: dd2fc7c80f91
+- seal: 704aff59d105
   by: ai
   'on': '2026-12-29'
-  note: '`euclidean-algorithm` says "replace the larger by its remainder after division by the smaller. Repeat until
-    nothing is left", which fails for 0 (division by zero) and omits which number is the answer at termination;
-    specify two positive whole numbers and state that the last non-zero number is the greatest common divisor (also
-    handle equal inputs). All other concepts, levels and prerequisites are sound (CRT pairwise coprime, Fermat''s
-    little theorem, RSA not proved equivalent to factoring, suitable modulus for discrete log). Kangaroo story verified
-    in Galbraith (2018) v2.0, https://www.math.auckland.ac.nz/~sgal018/crypto-book/main.pdf, Section 14.5 pp. 303–307
-    (tame kangaroo starts at known g^{⌊w/2⌋}, wild at target h = g^a; collision reveals a = a_i − b_j); note Galbraith
-    assumes the exponent lies in a short interval of width w, detects collisions at distinguished points, and cites
-    J. M. Pollard. Minor remarks: `rsa` locks with the public pair (N, e) and needs padding in practice (listing
-    `chinese-remainder-theorem` completes the correctness proof for multiples of p or q); `discrete-logarithm` hardness
-    is conjectured on classical computers and Diffie–Hellman needs authentication; `post-quantum-cryptography` is
-    `advanced` and mentions lattices before `arrows`/`packing-and-tiling`, so keep it conceptual.'
+  note: 'All seven summaries are accurate, levels fit, and all prerequisites exist in earlier units/concepts. In
+    euclidean-algorithm, equal inputs and (0, b) work properly ("last non-zero value" also avoids the "last non-zero
+    remainder" bug on e.g. (12, 4)), and "with zero, pick the other" gives the modern gcd(0, 0) = 0 convention (some
+    elementary texts leave gcd(0, 0) undefined); adding "repeatedly" and "until one reaches zero" removes ambiguity
+    (one step on (21, 13) gives (8, 13)). Small notes: modular-arithmetic could mention the zero-product rule also
+    fails for composite moduli and negative-numbers helps; chinese-remainder-theorem assumes positive divisors and
+    pairs with Bezout''s identity / extended Euclidean algorithm; rsa''s public key is really a pair (n, e) (plus
+    padding and m < n in practice), and linking chinese-remainder-theorem helps for gcd(m, n) > 1 and fast decryption;
+    discrete-logarithm also needs a suitable base/generator of large prime order (hardness is conjectured classically,
+    and Diffie-Hellman relies on DH assumptions rather than DLP alone); post-quantum-cryptography could clarify
+    "many public-key locks" (symmetric ciphers mainly face Grover''s quadratic speedup) and note it jumps to advanced
+    inside a core lesson. Checked the kangaroo story live in Galbraith, Mathematics of Public Key Cryptography v2.0
+    (2018), https://www.math.auckland.ac.nz/~sgal018/crypto-book/main.pdf (HTTP 200), section 14.5, printed pp.
+    303-307 (full section continues to p. 310): matches (tame x_i = g^{a_i}, wild y_j = h g^{b_j}, collision yields
+    a = a_i - b_j); worth noting the method targets a discrete logarithm known to lie in a short interval b <= a
+    < b + w and the version presented uses distinguished points to catch the collision. No medical/legal/financial
+    advice.'
   part: secrets-and-remainders
-  verdict: fix
+  verdict: ok
 - seal: b4560d82cc7c
   by: ai
   'on': '2026-12-29'
@@ -383,22 +388,30 @@ units:
     7, and printed page 8 is PDF page 8.'
   part: laws-of-change
   verdict: ok
-- seal: b411363b033e
+- seal: 8254880af304
   by: ai
   'on': '2026-12-29'
-  note: '`second-order-linear-equations` says "The roots of a quadratic equation tell which wins" without qualifying
-    that this holds for homogeneous linear equations with constant coefficients (contrast `systems-of-differential-equations`
-    right below, which does state "constant coefficients"); variable-coefficient equations such as Airy or Bessel
-    are well-known exceptions, and the swinging/damping phrasing assumes matching signs (positive spring and non-negative
-    damping). All other concepts, levels and prerequisites are sound (`systems-of-differential-equations` and `stability`''s
-    "usually" are nicely hedged). Shark story verified in Harvard Math 1b handout (2003), https://legacy-www.math.harvard.edu/archive/1b_fall_04/supplements/sharks.pdf,
-    p. 1 (confirms WWI Adriatic shark share 12% to 36% in some instances, D''Ancona—spelled "Humberto" in the PDF—asking
-    Volterra, and coupled periodic cycles); note the handout defines "sharks" as non-edible fish-eating fish and
-    gives the actual shifted-average explanation in Claim 2 on pp. 2–3. Minor remarks: `laplace-transform` turns
-    derivatives into multiplication by s minus initial values (for functions of exponential order); `phase-plane`
-    assumes an autonomous 2D system; `stability` phrasing describes Lyapunov stability (distinguish asymptotic stability
-    and non-hyperbolic equilibria like Lotka–Volterra centers); damped resonance peaks slightly below the natural
-    frequency; `jordan-normal-form` is helpful context for generalised eigenvectors.'
+  note: 'Two summaries drop well-known hypotheses or exceptions without hedging. (1) systems-of-differential-equations
+    says "For linear systems with constant coefficients, eigenvalues and eigenvectors solve it", omitting "homogeneous":
+    an inhomogeneous (forced) system x'' = Ax + f(t) also requires a particular solution (e.g. variation of parameters),
+    unlike second-order-linear-equations just above it which does specify "homogeneous". (2) laplace-transform says
+    it "turns derivatives into multiplications", omitting both the subtracted initial values (L{f''(t)} = sF(s)
+    - f(0), L{f''''(t)} = s^2 F(s) - sf(0) - f''(0); pure multiplication holds only for zero initial data) and the
+    existence/convergence requirement (e.g. piecewise continuous and of exponential order on [0, infinity), so e^{t^2}
+    has no Laplace transform; inverse uniqueness holds at points of continuity). Other remarks: in second-order-linear-equations,
+    repeat "constant-coefficient" in sentence 2 so it cannot be misread for variable-coefficient homogeneous ODEs
+    (Airy, Bessel), clarify standard form ay'''' + by'' + cy = 0 for "matching signs", and note b = 0 is the undamped
+    boundary (pure swinging without damping); in forced-oscillations, a resonance peak requires light damping (zeta
+    < 1/sqrt(2), peak slightly below omega_0) and "mostly cancel" applies at high driving frequencies omega >> omega_0
+    (for omega << omega_0 the response approaches static deflection F_0/k); in phase-plane, specify autonomous systems
+    and closed orbits free of equilibria (homoclinic/heteroclinic loops are not finite-period cycles); stability
+    is properly hedged with "usually" (non-hyperbolic equilibria like centers); consider adding jordan-normal-form
+    to systems-of-differential-equations''s needs since generalised eigenvectors are named. All prerequisite IDs
+    exist in order. Checked the shark story live at https://legacy-www.math.harvard.edu/archive/1b_fall_04/supplements/sharks.pdf
+    (HTTP 200, "Notes on Sharks and Food Fish : Spring, 2003", p. 1): matches (WWI Adriatic fishing drop, 12% to
+    36% in some instances, D''Ancona to Volterra, closed cycles for predator-prey ODEs; note the PDF misspells "Humberto"
+    for Umberto, uses "sharks" as shorthand for non-edible fish-eating fish, and phrases "constants chosen appropriately"
+    though all positive k_1..k_4 give closed orbits for F, S > 0). No medical/legal/financial advice.'
   part: swings-and-cycles
   verdict: fix
 - seal: 5f810d2e68fd
@@ -455,24 +468,32 @@ units:
     interpolation assumes distinct x-values; iterative-methods rely on sparsity/structure and often preconditioning.'
   part: numbers-in-a-machine
   verdict: ok
-- seal: 3d1c8c405ff8
+- seal: 39adb89fe9a7
   by: ai
   'on': '2026-12-29'
-  note: '`calculus-of-variations` says "The best one has to obey a differential equation" without qualifying that
-    this requires a smooth (e.g. C²), unconstrained interior minimiser and a smooth integrand; minimisers with corners
-    (broken extremals) or hitting boundary/obstacle constraints are well-known exceptions (contrast the well-hedged
-    `linear-programming`, `optimisation-duality` and `optimal-transport` in the same unit). All other concepts,
-    levels and prerequisites are sound. Great snipe story verified in McLaren (2015), https://dare.uva.nl/document/2/155424,
-    visually inspected Chapter 2 abstract (printed p. 34 / PDF p. 36), pp. 36–37 (PDF pp. 38–39, which explicitly
-    name "optimal control" and describe 33 seasons from Scandinavia to West Africa), and Results/Discussion (printed
-    pp. 44–45 / PDF pp. 46–47, showing optimal detours into supportive winds vs the straight full-compensation track;
-    note an internal thesis typo gives Aug 23, 2009 on p. 44 vs Aug 30, 2010 in Fig. 2.5 caption p. 45). Minor remarks:
-    `convexity` should say "line segment" (an infinite line dips below outside the two points), assume a convex
-    domain, and distinguish global minimum value from unique point; `optimal-control` assumes additive/Markov cost
-    and means optimal from the reached state and time onward; `optimal-transport` assumes equal total mass, metric
-    cost d, p < ∞, and finite first moments for p = 1.'
+  note: 'All seven summaries are true and carefully hedged (linear-programming uses "usually"; optimisation-duality
+    states finite-optimum strong duality and "Under mild assumptions" for shadow prices), levels fit, and all prerequisite
+    IDs exist in order. calculus-of-variations is properly stated for a smooth local integrand and twice-differentiable
+    unconstrained interior best curve; note it implicitly assumes fixed (or natural) endpoints and also covers local
+    extrema, and watch out in the lesson that the brachistochrone integrand sqrt((1+(y'')^2)/(2gy)) is singular
+    at y = 0 with y''(0) = infinity, so smoothness holds on (0, b] (or in parametric form). Other small notes: in
+    convexity, "line segment" is sharper than "line" (an infinite secant line dips below y = x^2 outside the two
+    points), a global minimum need not be unique or exist, and expected-value is only needed for Jensen''s inequality
+    (extrema is more direct); gradient-descent assumes differentiability and can settle in local minima or saddle
+    points when non-convex; optimisation-duality also extends to convex problems (e.g. under Slater''s condition);
+    optimal-control''s Bellman principle assumes standard additive, time-consistent costs and Markovian dynamics;
+    optimal-transport implicitly assumes equal total mass, a metric cost d(x, y) (or its p-th power), and finite
+    first moments for p = 1 as well (otherwise an extended metric). Checked the great snipe story live in McLaren
+    (2015), https://dare.uva.nl/document/2/155424 (HTTP 200): Chapter 2 (McLaren et al. 2014, printed p. 33 / PDF
+    p. 35), abstract (printed p. 34 / PDF p. 36), Results and Fig. 2.5 (printed pp. 44-45 / PDF pp. 46-47), Discussion
+    (printed pp. 44-46), and Methods (printed p. 49 / PDF p. 51, explicitly invoking calculus of variations / optimal
+    control / Zermelo 1931): all claims match (6,000 km non-stop, Scandinavia to West Africa, 33 seasons 1979-2011,
+    detours into supportive winds beat straight full-compensation tracks, especially in strong/variable flow; uniform
+    flow has straight optimal paths). Note a minor internal date typo in the thesis itself (p. 44 text says Aug
+    23, 2009 / "Figure 5", Fig. 2.5 caption says August 30, 2010), and the UvA-DARE cover page carries a restrictive
+    redistribution notice (facts only; do not copy text or figures). No medical/legal/financial advice.'
   part: best-choice
-  verdict: fix
+  verdict: ok
 - seal: 2d97aa8d95d8
   by: ai
   'on': '2026-12-29'
@@ -650,25 +671,32 @@ units:
     many — distinguishing spheres from planes). No advice or instructions.'
   part: curved-surfaces
   verdict: ok
-- seal: 87800195608c
+- seal: 66fe795f02ed
   by: ai
   'on': '2026-12-29'
-  note: '`tensors` says "A tensor takes in arrows and gives out a number, in proportion to each of them", which
-    covers only covariant (0, k) tensors and omits covectors (even though `dual-space` is a listed prerequisite)
-    and additivity (multilinearity); general (r, s) tensors take both arrows and covectors (and `curvature-tensor`
-    is commonly viewed as a (1, 3) map returning an arrow). Also tighten `curvature-tensor`: vanishing curvature
-    tensor characterises locally flat space (not globally flat—a flat torus or cylinder has zero curvature everywhere
-    yet non-trivial global geometry and holonomy). Blind ant story verified at https://plus.maths.org/catching-waves-kip-thorne
-    (section "So what is a black hole?" matches Kip Thorne''s trampoline/heavy-rock analogy and diameter exceeding
-    circumference verbatim; note it is a thought-experiment analogy). Minor remarks: `manifolds` usually requires
-    Hausdorff and second-countable with smooth chart overlaps for calculus; `tangent-spaces` needs a smooth manifold;
-    `dual-space` in `infinite-dimensions` is the continuous dual, which matches the algebraic dual here in finite
-    dimensions; `riemannian-metric` assumes positive-definiteness (unlike Lorentzian metrics); `differential-forms`
-    needs oriented manifolds with boundary (and compact domain/support for Stokes'' theorem); `symplectic-geometry`
-    specifically describes Hamiltonian (conservative) motion; `ricci-flow` can develop singularities, so Perelman
-    used Ricci flow with surgery.'
+  note: 'All eight summaries are true for the standard Riemannian/manifold setting, levels fit, and all prerequisite
+    IDs exist in order. tensors is accurate in finite dimensions (an (r, s)-tensor at a point is a multilinear map
+    taking r covectors and s tangent vectors to a scalar, with coordinate-dependent components and coordinate-independent
+    output; vector-valued maps fit via V isomorphic to V**); worth distinguishing a tensor at a point from a tensor
+    field, considering more uniform wording than "arrows and covectors", and noting dual-space points to unit 47
+    (infinite-dimensions) though manifolds only need finite-dimensional dual spaces. curvature-tensor is accurate
+    for the Riemann curvature tensor of a Riemannian metric with the torsion-free, metric-compatible Levi-Civita
+    connection (infinitesimal holonomy rotates a vector to second order in loop size, and vanishing identically
+    on an open region holds iff locally flat); worth naming "Riemann" explicitly (Ricci = 0 does not imply flatness
+    in dimension >= 4) and clarifying vanishing on an open neighborhood rather than at a single point (e.g. a monkey
+    saddle has K = 0 at the origin only). Other small notes: manifolds omits the standard Hausdorff and second-countable
+    (and smooth transition) hypotheses; tangent-spaces implicitly assumes a smooth manifold; riemannian-metric is
+    positive-definite and symmetric (note Lorentzian spacetime metrics in GR are indefinite, and inner-products
+    from unit 26 would be a helpful need); differential-forms needs orientation and compact support or a compact
+    manifold with boundary for generalized Stokes; symplectic-geometry''s "motion without friction" means Hamiltonian
+    (holonomic, conservative) motion, as frictionless non-holonomic constraints can break symplecticity; ricci-flow
+    can form finite-time singularities (resolved by Perelman''s surgery for closed 3-manifolds). Checked the blind
+    ant story live at https://plus.maths.org/catching-waves-kip-thorne (HTTP 200, The Plus Team, 1 December 2001,
+    section "So what is a black hole?"): every detail matches (Kip Thorne''s blind ant on a trampoline warped by
+    a heavy rock finds the diameter across the dip is many times larger than the circumference, exposing curved
+    geometry from inside). No medical/legal/financial advice.'
   part: curved-spaces
-  verdict: fix
+  verdict: ok
 - seal: 61efa6408722
   by: ai
   'on': '2026-12-29'
