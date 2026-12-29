@@ -5,7 +5,7 @@ Nerve cells and their signals, the anatomy of the brain, senses and movement, sl
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 10 | 5 | 0 | 1 | 659 |
+| 10 | 5 | 0 | 2 | 659 |
 
 **Taught in other subjects:** diagnosis and care of patients ([Medicine](medicine.md)); drugs for the brain ([Pharmacology](pharmacology.md)); physics of channels and membranes ([Biophysics](biophysics.md)); artificial neural networks ([AI and machine learning](ai-and-machine-learning.md)).
 
@@ -86,6 +86,7 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 | Source | Licence | Notes |
 | --- | --- | --- |
 | [Neuroscience Online](https://nba.uth.tmc.edu/neuroscience/)<br>UTHealth Houston, 2026<br>[`uthealth-neuroscience-online`](../records/uthealth-neuroscience-online.yaml) | [None shown](https://nba.uth.tmc.edu/neuroscience/) | Free to read, last revised 13 January 2026. Good for fact checks and further reading. |
+| [Clever Hans (The horse of Mr. von Osten): A contribution to experimental animal and human psychology](https://www.gutenberg.org/ebooks/33936)<br>Oskar Pfungst, 1911<br>[`pfungst-clever-hans`](../records/pfungst-clever-hans.yaml) | [Its own terms](https://www.gutenberg.org/ebooks/33936) | The experiments with the horse that seemed to calculate, in the English translation. Retell them in our own words. |
 
 ## Papers to begin with
 

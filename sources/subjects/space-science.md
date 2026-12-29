@@ -5,7 +5,7 @@ Planets, moons, asteroids and comets, the Sun and space weather, the search for 
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 15 | 5 | 2 | 2 | 370 |
+| 16 | 5 | 2 | 2 | 370 |
 
 **Taught in other subjects:** stars, galaxies and cosmology ([Astrophysics](astrophysics.md)); planets around other stars ([Astrophysics](astrophysics.md)); aircraft ([Engineering](engineering.md)); gravity and relativity ([Physics](physics.md)); the Earth's own rocks, weather and climate ([Earth science](earth-science.md)).
 
@@ -55,6 +55,7 @@ A suggested way to split the subject, so that several agents can work at the sam
 | [ESA/Webb images and videos](https://esawebb.org/images/)<br>ESA/Webb, 2026<br>[`esa-webb-images`](../records/esa-webb-images.yaml) | [CC BY 4.0](https://esawebb.org/copyright) | Keep the credit line shown next to each item. |
 | [ESO images and videos](https://www.eso.org/public/images/)<br>European Southern Observatory, 2026<br>[`eso-images`](../records/eso-images.yaml) | [CC BY 4.0](https://www.eso.org/public/outreach/copyright) | Telescope pictures, videos and captions. Keep the credit line shown next to each item. |
 | [Fundamentals of Aerospace Engineering](https://eng.libretexts.org/Bookshelves/Aerospace_Engineering/Fundamentals_of_Aerospace_Engineering_(Arnedo))<br>Manuel Soler Arnedo, 2nd ed., 2017<br>[`soler-fundamentals-aerospace-engineering`](../records/soler-fundamentals-aerospace-engineering.yaml) | [CC BY-SA 3.0](https://upload.wikimedia.org/wikipedia/commons/f/f8/Fund_Aerospace_Engineering_2_Ed_e_Version.pdf) | Use the second edition. The first (2014) is CC BY-NC-SA 3.0. |
+| [NASA Science website](https://science.nasa.gov/)<br>NASA, 2026<br>[`nasa-science-website`](../records/nasa-science-website.yaml) | [Its own terms](https://www.nasa.gov/nasa-brand-center/images-and-media/) | **AI terms unclear.** NASA has its own rules for AI: a lesson may say that it uses NASA material, but not "according to NASA", NASA logos must not appear in AI pictures, and AI pictures should be labelled. Check credits on each item. |
 | [NOIRLab images and videos](https://noirlab.edu/public/images/)<br>NSF NOIRLab, 2026<br>[`noirlab-images`](../records/noirlab-images.yaml) | [CC BY 4.0](https://noirlab.edu/public/copyright) | Telescope pictures from the Gemini, Kitt Peak and Rubin observatories. Keep the credit line shown next to each item. |
 | [Survey of Astronomy](https://wisconsin.pressbooks.pub/astronomy)<br>Jean Creighton, 2019<br>[`creighton-survey-astronomy`](../records/creighton-survey-astronomy.yaml) | [CC BY 4.0](https://wisconsin.pressbooks.pub/astronomy) | **AI terms unclear.** Adapted from the older OpenStax edition. Older OpenStax text. Read [Older OpenStax copies](../README.md#older-openstax-copies) before you use it. University of Wisconsin-Milwaukee. |
 
@@ -109,6 +110,7 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 
 | Source | Licence | Notes |
 | --- | --- | --- |
+| [Distant Planets and Big Promises: How to Detect Exoplanets and Whether They Have Life](https://doi.org/10.3389/frym.2022.857995)<br>Michel Mayor, 2022, *Frontiers for Young Minds*<br>[`mayor-distant-planets-big-promises`](../records/mayor-distant-planets-big-promises.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3389/frym.2022.857995) |  |
 | [Active matter in space](https://pmc.ncbi.nlm.nih.gov/articles/PMC9700843/)<br>Giorgio Volpe and others, 2022, *npj Microgravity*<br>[`volpe-active-matter-space`](../records/volpe-active-matter-space.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC9700843/) | Reviews active matter, self-propelled particles and non-equilibrium collective behaviour. |
 | [Clouds and Hazes of Venus](https://doi.org/10.1007/s11214-018-0552-z)<br>Dmitrij V. Titov and others, 2018, *Space Science Reviews*<br>[`titov-clouds-hazes-venus`](../records/titov-clouds-hazes-venus.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1007/s11214-018-0552-z) |  |
 | [Cryogenic propellant management in space: open challenges and perspectives](https://doi.org/10.1038/s41526-024-00377-5)<br>Alessia Simonini and others, 2024, *npj Microgravity*<br>[`simonini-cryogenic-propellants-space`](../records/simonini-cryogenic-propellants-space.yaml) | [CC BY 4.0](https://pmc.ncbi.nlm.nih.gov/articles/PMC10954726) |  |

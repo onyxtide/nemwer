@@ -16,7 +16,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 *Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts the sources that fit NonCommercial lessons only. *Papers* counts the lists of open papers.
 
 <!-- built by build.py: start -->
-2398 records and 8,750 papers, in 27 subjects.
+2580 records and 8,750 papers, in 27 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |
@@ -29,15 +29,15 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Computer science](subjects/computer-science.md) | 76 | 3 | 126 | [Algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/), [Computer Science Field Guide](https://www.csfieldguide.org.nz/) | compilers, computer graphics |
 | [Quantum computing](subjects/quantum-computing.md) | 16 | 2 | 102 | [Quantum Computing for the Quantum Curious](https://doi.org/10.1007/978-3-030-61601-4), [Understanding Quantum Information and Computation](https://arxiv.org/abs/2507.11536) | up-to-date hardware |
 | **Earth and space** | | | | | |
-| [Astrophysics](subjects/astrophysics.md) | 18 | 9 | 271 | [Modern Astrophysics (ASTR 4410)](https://saturnaxis.github.io/ModernAstro/home.html), [Cosmology (ASTR 3220)](https://saturnaxis.github.io/Cosmology/home.html) | introductory astronomy, galaxies |
+| [Astrophysics](subjects/astrophysics.md) | 65 | 10 | 271 | [Modern Astrophysics (ASTR 4410)](https://saturnaxis.github.io/ModernAstro/home.html), [Cosmology (ASTR 3220)](https://saturnaxis.github.io/Cosmology/home.html) | introductory astronomy, galaxies |
 | [Earth science](subjects/earth-science.md) | 56 | 16 | 283 | [Physical Geology](https://opentextbc.ca/physicalgeology2ed/), [Atmospheric Processes and Phenomena](https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Atmospheric_Processes_and_Phenomena) | minerals and weather at university level |
-| [Space science](subjects/space-science.md) | 15 | 5 | 370 | [Introduction to Planetary Science](https://ecampusontario.pressbooks.pub/ersc1p94), [Orbital Mechanics & Astrodynamics](https://orbital-mechanics.space) | the Sun and space weather for beginners |
+| [Space science](subjects/space-science.md) | 16 | 5 | 370 | [Introduction to Planetary Science](https://ecampusontario.pressbooks.pub/ersc1p94), [Orbital Mechanics & Astrodynamics](https://orbital-mechanics.space) | the Sun and space weather for beginners |
 | **Chemistry** | | | | | |
 | [Biochemistry](subjects/biochemistry.md) | 21 | 11 | 814 | [Enzymes: principles and biotechnological applications](https://doi.org/10.1042/bse0590001), [Understanding biochemistry: structure and function of nucleic acids](https://doi.org/10.1042/ebc20180038) | a full textbook that isn't NonCommercial |
 | [Biophysics](subjects/biophysics.md) | 30 | 5 | 423 | [Mathematics for Biomedical Physics](https://digitalcommons.wayne.edu/cgi/viewcontent.cgi?article=1000&context=oa_textbooks), [Introducing Mathematical Biology](https://sheffield.pressbooks.pub/introducingmathematicalbiology/) | a general textbook |
 | [Chemistry](subjects/chemistry.md) | 59 | 7 | 361 | [Chem1 General Chemistry Virtual Textbook](http://www.chem1.com/acad/webtext/virtualtextbook.html), [Concept Development Studies in Chemistry](https://archive.org/details/cnx-org-col10264) | analytical chemistry |
 | **Life sciences** | | | | | |
-| [Bioinformatics](subjects/bioinformatics.md) | 24 | 3 | 251 | [Introduction to Bioinformatics](https://bio.libretexts.org/Courses/Elmhurst_University/Introduction_to_Bioinformatics_(Mehta)), [Applied Bioinformatics](https://open.oregonstate.education/appliedbioinformatics/) | one textbook for the whole field |
+| [Bioinformatics](subjects/bioinformatics.md) | 34 | 3 | 251 | [Introduction to Bioinformatics](https://bio.libretexts.org/Courses/Elmhurst_University/Introduction_to_Bioinformatics_(Mehta)), [Applied Bioinformatics](https://open.oregonstate.education/appliedbioinformatics/) | one textbook for the whole field |
 | [Biology](subjects/biology.md) | 49 | 5 | 181 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download) | a beginner's book without OpenStax text |
 | [Botany](subjects/botany.md) | 32 | 4 | 439 | [Inanimate Life](https://milnepublishing.geneseo.edu/botany/), [Introduction to Botany](https://bio.libretexts.org/Bookshelves/Botany/Introduction_to_Botany_(Shipunov)) | how plants work, beyond the basics |
 | [Cell biology](subjects/cell-biology.md) | 20 | 7 | 594 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
