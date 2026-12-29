@@ -1,0 +1,101 @@
+format: unit/1
+id: who-lives-here
+title: Who lives here?
+question: How do you count thousands of kinds of microbes that nobody can grow?
+summary: A spoonful of soil or a gut holds more kinds of microbes than any list. Reading their DNA shows who is there and what they could do.
+
+animal:
+  model: termite
+  name: Termite
+  story: >-
+    Microbial DNA from the hindguts of 165 wood-digesting termites yielded about 71 million letters
+    of sequence. In one hindgut chamber alone, researchers identified more than 500 genes for
+    breaking down cellulose and hemicellulose.
+  source: eurekalert-doe-jgi-termite-gut-2007
+  where: Full article, paragraphs 5–8
+  link: https://www.eurekalert.org/news-releases/809985
+
+concepts:
+  - id: amplicon-sequencing
+    title: A name tag for bacteria
+    summary: All bacteria share one gene with parts that never change and parts that vary. Reading only this gene gives each kind a name tag.
+    level: core
+    needs: [sequencing-read]
+    related: [microbiology-and-immunology/bacterium, genetics/pcr]
+    aliases: [16s-rrna]
+    sources: [bharti-microbiome-analysis, lee-happy-belly-bioinformatics]
+  - id: taxonomic-classification
+    title: Whose tag is it?
+    summary: Each tag or read is compared with a library of known kinds. What isn't in the library stays unknown or gets a wrong name.
+    level: core
+    needs: [amplicon-sequencing, k-mers, sequence-database]
+    related: [biology/scientific-names, biology/tree-of-life]
+    sources: [bharti-microbiome-analysis, lee-happy-belly-bioinformatics]
+  - id: rarefaction
+    title: Have you looked long enough?
+    summary: The more you read, the more kinds you find. A curve that has gone flat shows that you have seen most of them.
+    level: core
+    needs: [taxonomic-classification]
+    related: [ecology/species-diversity, mathematics/sampling]
+    sources: [galaxy-training-network]
+  - id: alpha-and-beta-diversity
+    title: How many kinds, and how different?
+    summary: One number says how varied a single place is. Another says how much two places differ in who lives there.
+    level: core
+    needs: [taxonomic-classification]
+    related: [ecology/species-diversity, mathematics/information-entropy]
+    sources: [bharti-microbiome-analysis]
+  - id: compositional-data
+    title: Shares, not amounts
+    summary: Sequencing gives shares of a whole. If one kind grows, all other shares fall, although nothing else has changed.
+    level: advanced
+    needs: [amplicon-sequencing, alpha-and-beta-diversity]
+    related: [mathematics/percentages]
+    sources: []
+  - id: contamination-controls
+    title: Guests from the lab
+    summary: Reagents and hands carry bacteria too. A sample with nothing in it, read like the others, shows which names don't belong.
+    level: advanced
+    needs: [taxonomic-classification]
+    sources: []
+  - id: shotgun-metagenomics
+    title: All the DNA at once
+    summary: All the DNA in a sample is read, not only one gene. That shows what the community could do, not only who is there.
+    level: advanced
+    needs: [taxonomic-classification, read-mapping]
+    sources: [bharti-microbiome-analysis]
+  - id: metagenome-assembled-genome
+    title: A genome from the crowd
+    summary: Pieces with similar word counts and coverage probably belong together. Sorting them gives whole genomes of microbes that nobody has grown.
+    level: advanced
+    needs: [shotgun-metagenomics, genome-assembly, k-mers, clustering]
+    aliases: [genome-binning]
+    sources: [mirete-metagenome-assembled-genomes-mags]
+
+lessons:
+  - id: a-name-tag-for-bacteria
+    title: A name tag for bacteria
+    short: A name tag for bacteria
+    goal: Find out who lives in a drop of water without growing anything.
+    teaches: [amplicon-sequencing, taxonomic-classification]
+  - id: how-many-kinds
+    title: How many kinds
+    short: How many kinds?
+    goal: Compare two places fairly, even if one was looked at longer.
+    teaches: [rarefaction, alpha-and-beta-diversity]
+  - id: shares-not-amounts
+    title: Shares not amounts
+    short: Shares, not amounts
+    goal: Avoid two mistakes that have misled many studies of microbes.
+    teaches: [compositional-data, contamination-controls]
+  - id: all-the-dna-at-once
+    title: All the dna at once
+    short: All the DNA at once
+    goal: Rebuild the genome of a microbe that nobody has ever grown.
+    teaches: [shotgun-metagenomics, metagenome-assembled-genome]
+
+checkpoint:
+  id: who-lives-here-checkpoint
+  title: The termite's helpers
+  short: Checkpoint
+  goal: Describe a community of microbes from its DNA, with all the doubts that belong to it.

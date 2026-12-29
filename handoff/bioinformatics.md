@@ -1,85 +1,45 @@
 # Handoff: bioinformatics
 
-Written on 2026-12-23, when work on this subject stopped. No unit file, no lesson and no 3D model exists yet. What exists is a
-complete plan in plain text and the source records behind it.
+Updated on 2026-12-29 after turning the plain-text plan into `curriculum/bioinformatics/` and cleaning up `sources/records/`.
 
 | | State |
 |---|---|
-| Source records | 119 new files in `sources/records/`. `python3 sources/build.py check` finds nothing wrong. |
-| Curriculum map | Planned to the last concept in [bioinformatics-map.md](bioinformatics-map.md). Not in the map format, not checked, not reviewed. |
+| Source records | 65 new records vs `main` (27 kept listed reviews + `pfungst-clever-hans`, 6 newly added listed paper records, 31 verified live non-journal animal records). All 90 outside-list paper/review records were deleted. `sources/build.py check` exits 0. |
+| Curriculum map | `curriculum/bioinformatics/map.yaml` (`complete: true`) and all 32 unit YAML files: 221 concepts (190 sourced, 31 honestly `sources: []`), 147 lessons, 32 checkpoints. |
+| Review sheet | Generated at `build/sheets/bioinformatics/map.md` (gitignored); awaiting an independent map reader. |
 | Lessons | None started. |
-| Project files | Nothing of this subject is in the shared project folder. |
 
-## What is done
+## What was updated on 2026-12-29
 
-- **The plan of the map:** 32 units, 221 concepts and 147 lessons, from letters in a text file (foundations) to language models of
-  proteins (expert). Every unit has a question, a summary, an animal with its story and source, its concepts, lessons and checkpoint.
-- **The animal stories:** the numbers in all 32 were compared with the abstract or the passage of the paper named beside them. The one
-  open point is under “Not checked yet”.
-- **The new records:** 45 topic reviews were started and three of them dropped because the plan doesn't use them. The rest are papers
-  about the animals, open papers on methods that the textbooks don't cover, three papers about public databases, and Pfungst's book on
-  Clever Hans. Licences of the reviews were compared between Crossref and Europe PMC. Papers without an open licence, or with a
-  no-derivatives one, are marked `cite-only`.
+- **Removed 90 outside-list paper/review records** flagged by `sources/build.py check` (did not touch `sources/papers/outside.json`).
+- **Updated Springer Nature links to live PMC mirrors** (`alser-technology-dictates-algorithms-recent` -> `PMC8390189`, `garg-computational-methods-chromosome-scale` -> `PMC8040228`, `mar-rise-distributions-why-non` -> `PMC6381358`, plus new `skinner-resurgence-magnetic-resonance-techniques` -> `PMC12686250`).
+- **Added 6 listed CSV paper records** to cover key concepts after removing outside-list papers: `skinner-resurgence-magnetic-resonance-techniques`, `abeln-introduction-protein-structure-prediction` (preprint/book chapter from 2017, pre-AlphaFold2), `sultana-chromatin-insulators-gene-regulation`, `lu-meta-analysis-federated-learning`, `wieland-structural-practical-identifiability`, and `denecker-fair-bioinfo-turnkey-training`.
+- **Replaced 31 outside-list animal sources** with live-opened, non-journal open pages (Wikipedia, university/museum/gov press releases, `palmerpenguins` CC0 dataset, NASA Spinoff, and HAL book chapter `zou-zhang-2020-sequence-convergence`). Kept `pfungst-clever-hans` for Clever Hans (`horse`), verified verbatim against Project Gutenberg (`pg33936.txt`).
+  - **Poodle genome count resolved:** `jcvi-boxer-poodle-genomes` does not report 1.5x coverage or a piece count, so Shadow's story now reports only the verified JCVI claim (10,562 SINE location differences between Shadow and Tasha).
+  - **Other story corrections to match live non-journal sources:** quagga, portia spider, yeti bears (9 samples: 1 dog, 6 Tibetan brown bears, 2 other Asian bears), swamp sparrow (`songs` / `song types`, >98%, 500+ years), king cobra, woolly monkey, pufferfish, aardvark (Afrotheria, 1998), antarctic krill (48 billion bases, 70% to >92% repeats), aurochs, moustached bat (echolocating bats vs dolphins), gentoo penguin (344 penguins / 342 measured), migratory locust, rock hyrax (>100 mammal species), termite, whale shark, gigantopithecus, roundworm (762 non-reproductive larval cells, tens of thousands profiled), labrador (105 sampled per UCSD Today), sharpshooter, hoatzin, mediterranean mussel (~15,000 dispensable genes per IIM-CSIC), planarian (37 cell types), japanese great tit, tuatara (Ngātiwai Trust Board co-authorship and kaitiakitanga).
+- **Resolved all 19 `?` concept sources** against live-checked open books, tutorials, or Europe PMC full text (`hamming-distance`, `binary-search`, `recursion`, `dot-plot`, `affine-gap-penalty`, `search-sensitivity`, `rooting-a-tree`, `mapping-quality`, `variant-effect-prediction`, `structure-comparison`, `homology-modelling`, `rarefaction`, `runs-of-homozygosity`, `whole-genome-alignment`, `zero-shot-variant-scoring`; honestly `sources: []` for `genome-coordinates`, `coverage-gaps`, `genotype-likelihood`, `gene-essentiality`).
+- **Upgraded `shortcut-learning` and `fair-data` / `software-environment` / `code-testing` / `computational-notebook`** using existing open records on `main` (`pathak-clever-hans-shortcut-learning`, `turing-way`, `irving-research-software-engineering-python`, `bible-open-guide-data-structures-algorithms`, `harmon-phylogenetic-comparative-methods`, `mccoy-implications-alphafold-2-crystallographic`).
+- **Cross-subject links & promised IDs verified against `main`:**
+  - Updated 11 aliased links to their canonical addresses (`microbiology-and-immunology/bacterium`, `growth-by-doubling`, `virus-emergence`; `ecology/species-diversity`; `computer-science/algorithms`, `computational-complexity`, `dynamic-programming`, `randomised-algorithms`; `ai-and-machine-learning/attention-mechanism`, `classification`, `neural-networks`).
+  - Updated `biophysics/diffraction-limit` to `physics/resolution-limit` (plus `biophysics/super-resolution` in `related`).
+  - Kept all promised IDs for `biophysics` (`structure-prediction`, `coevolving-positions`, `prediction-confidence`, `alternative-conformations`) and added alias `protein-structure-prediction` to `structure-prediction` so `ai-and-machine-learning/causes-and-discoveries.yaml` resolves.
+- **Wrote full-sentence summary for `letters-into-bits`**, trimmed 3 summaries to <= 25 words, and verified `structure-file` (>200,000 entries; RCSB PDB returned 265,176 on 2026-12-29), `tree-search` (`15!! = 2,027,025`), and `data-diversity`.
 
-## What is not checked yet
+## Known traps & licence notes
 
-- 19 concepts have a source with a question mark in the plan. Open the source and confirm it, or choose another:
-  `hamming-distance`, `binary-search`, `recursion`, `genome-coordinates`, `coverage-gaps`, `dot-plot`, `affine-gap-penalty`,
-  `search-sensitivity`, `rooting-a-tree`, `mapping-quality`, `genotype-likelihood`, `variant-effect-prediction`,
-  `structure-comparison`, `homology-modelling`, `rarefaction`, `gene-essentiality`, `runs-of-homozygosity`,
-  `whole-genome-alignment`, `zero-shot-variant-scoring`.
-- For the other concepts, the source was chosen from its contents, its abstract or a reading of the text. That is enough for a map, but every
-  claim in a lesson still has to be looked up in the opened source.
-- The poodle's story says that the genome stayed in more than a million pieces. That number is in `hal-00303768`, which wasn't opened.
-- `letters-into-bits` still needs a summary in full sentences.
-- The word limits were kept by eye. Only `nemwer check` can confirm them.
-- 118 of the 119 new records say `ai_terms: not-checked`: nobody has looked at the terms of their publishers on AI yet.
-- `perez-ucsc-genome-browser` was added for the concept `genome-browser`, but the plan doesn't name it there yet.
-- 13 generated source pages are older than the data. Rebuild them with `python3 sources/build.py` after merging, not in this branch.
-
-## Agreements with other subjects
-
-- **Biophysics** was told that bioinformatics teaches `structure-prediction`, `coevolving-positions`, `prediction-confidence` (all
-  advanced) and `alternative-conformations` (expert), and links to these ids. Don't rename them. Biophysics teaches `conformational-ensemble`.
-- **Genetics** teaches how DNA works and how sequencing works. It was promised our concept ids once the map passes the check, and hasn't got them.
-- **Cell biology** teaches what is measured in a single cell. The analysis of the data belongs here.
-- **Mathematics** teaches algorithms, computational complexity, dynamic programming, multiple comparisons, the bootstrap, confounding,
-  overfitting, classification, principal component analysis, neural networks and the attention mechanism. **Biology** teaches parsimony,
-  the molecular clock, homology, long-branch attraction, incomplete lineage sorting, ancestral states, pseudoreplication and
-  experimental design. **Chemistry** teaches the mass spectrum. We link to these and don't teach them again.
-- **Needs from other subjects**, which must exist there under these ids: `biology/molecular-clock`; `genetics/coalescent`,
-  `crossing-over`, `dna-methylation`, `genetic-code`, `rna-splicing`, `transcription`; `mathematics/attention-mechanism`,
-  `bayesian-inference`, `differential-equation`, `maximum-likelihood`, `multiple-comparisons`, `neural-networks`. The levels of the
-  genetics concepts were not known here. A concept can't need one of a harder level.
-- **Animals:** no two units of any subject may share one. Ours are the 32 in the plan.
-  - `horse` (Clever Hans) is also still on the list of neuroscience, although neuroscience gave it to us. Settle this before
-    the second of the two maps is merged, because the check refuses the same animal twice.
-  - Mathematics uses the same penguin data with another penguin. Two records with the same DOI are refused, so look for an existing
-    record of `horst-palmer-penguins` before merging.
-
-## Known traps
-
-- `mehta-introduction-bioinformatics` has mistakes, so don't copy these points: it says that a positive log-odds score means “by chance” (it is the
-  other way round), and that N50 and L50 should both be large. Its k-mer lists don't agree with each other. It gives log2(0.02/1.1) as −41 (it is
-  about −5.8) and calls a change from 2 to 10 a two-fold one of 1. Its Benjamini–Hochberg table doesn't fit its p-values, and it lets
-  transcription start at the start codon, where it means translation.
-- `hendrix-applied-bioinformatics` answers scripts with an error (403). It was read through a search service. Its chapters are at
-  `https://open.oregonstate.education/appliedbioinformatics/chapter/chapter-1/` and so on.
-- The single-cell book (`amezquita-…`) now lives at `https://bioconductor.org/books/release/scrapbook/`.
-- `sauter-…`, `seshasayee-…` and `oneil-…` are non-commercial, and so is `qiu-yak-genome`. Never mix them with a CC BY-SA source in one lesson.
-- Clever Hans: 98 % and 8 % belong to the test with numbers on cards, not to sums. With sums he was right in 29 of 31 tries when the
-  answer was known to the people, and in 3 of 31 when it wasn't.
+- `mehta-introduction-bioinformatics` has mistakes, so don't copy these points: it says that a positive log-odds score means "by chance" (it is the other way round), and that N50 and L50 should both be large. Its k-mer lists don't agree with each other. It gives log2(0.02/1.1) as −41 (it is about −5.8) and calls a change from 2 to 10 a two-fold one of 1. Its Benjamini–Hochberg table doesn't fit its p-values, and it lets transcription start at the start codon, where it means translation.
+- `hendrix-applied-bioinformatics` answers scripts with HTTP 403; read through a browser or search service.
+- The single-cell book (`amezquita-…`) moved to `https://bioconductor.org/books/release/scrapbook/`.
+- `sauter-…`, `seshasayee-…`, and `oneil-…` are non-commercial. Never mix them with a CC BY-SA source (`openintro-statistics`, `chembl`, `chang-dartbrains`, Wikipedia) in one lesson. Zero clashes exist on the current map.
+- `abeln-introduction-protein-structure-prediction` is tagged `kind: "preprint"` (arXiv 2017 chapter, pre-AlphaFold2); cite it only in `unsettled: true` steps unless replaced with a peer-reviewed source during lesson writing.
+- 31 concepts honestly have `sources: []` because no listed CSV paper or verified open textbook currently covers them; add listed sources before writing those lessons:
+  `a-cell-in-the-computer/gene-essentiality`, `a-cell-in-the-computer/whole-cell-model`, `cells-in-time-and-place/rna-velocity`, `families-of-sequences/profile-hmm`, `families-of-sequences/dn-ds`, `finding-genes/hidden-markov-model`, `finding-genes/viterbi-algorithm`, `from-letters-to-shapes/surface-charge`, `language-of-proteins/model-benchmarking`, `learning-from-examples/data-leakage`, `learning-from-examples/precision-and-recall`, `libraries-of-life/genome-coordinates`, `life-as-text/letters-into-bits`, `measuring-pictures/photo-identification`, `putting-a-genome-together/complete-genome`, `reading-in-scraps/coverage-gaps`, `real-differences/genotype-likelihood`, `thousands-of-questions/p-value-histogram`, `thousands-of-questions/kinds-of-replicates`, `thousands-of-questions/balanced-batches`, `trees-from-sequences/tree-search`, `trees-from-sequences/tree-support`, `trees-with-dates/genomic-epidemiology`, `trees-with-dates/lineage-names`, `trees-with-dates/uneven-sampling`, `weighing-proteins/protein-inference`, `weighing-proteins/protein-quantification`, `who-lives-here/compositional-data`, `who-lives-here/contamination-controls`, `whose-data/genomic-privacy`, `whose-data/overoptimistic-results`.
+- All 32 animals are disjoint from `main` (17 merged subjects) and from `astrophysics` (`handoff/animals.md`). Update `handoff/animals.md` separately after merge if needed (not edited in this PR).
 
 ## Next steps, in order
 
-1. Read `docs/subject-guide.md`, then [the plan](bioinformatics-map.md).
-2. Confirm or replace the 19 sources with a question mark, and settle the poodle's number.
-3. Turn the plan into `curriculum/bioinformatics/map.yaml` (with `complete: true`) and one file for each unit. A small script that reads the
-   plan can do most of it. The pattern is `curriculum/quantum-mechanics/first-look.yaml`.
-4. Run `uv run nemwer check bioinformatics` and `python3 sources/build.py check` until both find nothing.
-5. Give the map's review sheet to an independent reader who hasn't seen the plan, record the answers with `nemwer record`, and repair what
-   they found.
-6. Open the map as its own pull request, and send genetics the concept ids.
-7. Write the lessons unit by unit, one pull request for each unit, starting with `life-as-text`. Each lesson needs its three independent
-   readers and a check of its references before `uv run nemwer check bioinformatics/<lesson> --require reviewed` passes.
-8. Remove the two handoff files when the map is merged.
+1. Hand `build/sheets/bioinformatics/map.md` to an independent reader who hasn't seen the map, record the answers with `nemwer record`, and repair what they find.
+2. Add verified listed sources for the 31 `sources: []` concepts before writing their lessons, and check `ai_terms` on `not-checked` records.
+3. Rebuild generated `sources/subjects/*.md` pages with `python3 sources/build.py` after merging.
+4. Write the lessons unit by unit, starting with `life-as-text`.
+5. Remove the two handoff files when the map is merged.

@@ -1,0 +1,92 @@
+format: unit/1
+id: finding-genes
+title: Finding genes
+question: How do you find a gene in a text without spaces?
+summary: A genome has no punctuation that a computer can see. Genes give themselves away by their starts and stops, by weak signals, and by their rhythm.
+
+animal:
+  model: pufferfish
+  name: Pufferfish
+  story: >-
+    The Japanese pufferfish carries roughly the same genes as people, yet its genome has about 365
+    million bases compared with 3 billion in ours, with far less junk DNA to sort through.
+  source: lbl-fugu-genome-decoded
+  where: Gene-rich pufferfish DNA decoded
+  link: https://www.eurekalert.org/news-releases/614431
+
+concepts:
+  - id: open-reading-frame
+    title: A stretch without a stop
+    summary: DNA can be read in threes from six starting points. A long stretch without a stop signal may be a gene.
+    level: core
+    needs: [reverse-complement, genetics/genetic-code]
+    sources: [mehta-introduction-bioinformatics]
+  - id: position-weight-matrix
+    title: A signal with preferences
+    summary: Signals in DNA vary a little from place to place. A table of how often each letter occurs at each position describes them.
+    level: core
+    needs: [sequence-alignment]
+    related: [genetics/enhancer, mathematics/probability, mathematics/logarithms]
+    aliases: [pssm]
+    sources: [hendrix-applied-bioinformatics, mehta-introduction-bioinformatics]
+  - id: sequence-logo
+    title: Letters drawn by weight
+    summary: Letters are stacked and drawn tall where a signal is strict, and low where almost anything goes.
+    level: core
+    needs: [position-weight-matrix]
+    related: [mathematics/information-entropy]
+    sources: [hendrix-applied-bioinformatics]
+  - id: hidden-markov-model
+    title: States you can't see
+    summary: Every letter is produced by a state that nobody sees, such as being inside a gene. States follow one another with fixed chances.
+    level: advanced
+    needs: [position-weight-matrix]
+    related: [mathematics/markov-chains]
+    sources: []
+  - id: viterbi-algorithm
+    title: The best path
+    summary: Of all the paths through the hidden states, a table finds the one that explains the letters best, without trying them all.
+    level: advanced
+    needs: [hidden-markov-model, global-alignment]
+    related: [computer-science/dynamic-programming]
+    sources: []
+  - id: gene-prediction
+    title: Putting the evidence together
+    summary: Programs join signals, the statistics of coding DNA, RNA reads and known proteins into one best guess of where each gene lies.
+    level: advanced
+    needs: [open-reading-frame, hidden-markov-model, genetics/rna-splicing]
+    aliases: [genome-annotation]
+    sources: [mehta-introduction-bioinformatics]
+
+lessons:
+  - id: six-ways-to-read
+    title: Six ways to read a text
+    short: Six ways to read a text
+    goal: Search a stretch of DNA for genes in all six reading frames.
+    teaches: [open-reading-frame]
+  - id: a-signal-with-preferences
+    title: A signal with preferences
+    short: A signal with preferences
+    goal: Describe a signal that never looks quite the same twice, and score new places for it.
+    teaches: [position-weight-matrix, sequence-logo]
+  - id: states-you-cannot-see
+    title: States you can't see
+    short: States you can't see
+    goal: Build a small model of a genome with genes and gaps, and let it speak.
+    teaches: [hidden-markov-model]
+  - id: the-best-path
+    title: The best path through
+    short: The best path through
+    goal: Find the hidden path that explains a sequence best, box by box.
+    teaches: [viterbi-algorithm]
+  - id: putting-the-evidence-together
+    title: Putting the evidence together
+    short: Weighing the evidence
+    goal: Weigh several kinds of evidence, and say where a gene begins and ends.
+    teaches: [gene-prediction]
+
+checkpoint:
+  id: finding-genes-checkpoint
+  title: Genes in a small genome
+  short: Checkpoint
+  goal: Find the genes in a short stretch of DNA, and say how sure you are of each.

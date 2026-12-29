@@ -1,0 +1,87 @@
+format: unit/1
+id: shapes-in-big-tables
+title: Shapes in big tables
+question: How do you look at a table with twenty thousand columns?
+summary: Nobody can read such a table line by line. Colours, distances, groups and maps make its patterns visible, and sometimes they show patterns that aren't there.
+
+animal:
+  model: gentoo-penguin
+  name: Gentoo penguin
+  story: >-
+    In data from 344 Antarctic penguins of three species (342 with bill measurements), longer bills
+    look shallower overall. Split by species, the trend reverses: within Gentoo, Adelie and
+    Chinstrap penguins, longer bills are deeper.
+  source: palmerpenguins-dataset
+  where: Sections About the data, Examples, and License
+  link: https://allisonhorst.github.io/palmerpenguins/
+
+concepts:
+  - id: heatmap
+    title: A table in colour
+    summary: Every number becomes a patch of colour, so that the eye finds patterns in thousands of rows. The choice of colours can mislead.
+    level: core
+    needs: [tidy-data]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor, galaxy-training-network]
+  - id: log-and-scale
+    title: Ratios instead of gaps
+    summary: Taking logarithms turns doubling and halving into equal steps. Scaling lets genes with small numbers count as much as those with large ones.
+    level: core
+    needs: [tidy-data]
+    related: [mathematics/logarithms, mathematics/standard-deviation]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor, luecken-single-cell-rna-seq-best-practices]
+  - id: profile-similarity
+    title: Who is like whom?
+    summary: Two genes can be alike in size or in the way they rise and fall. Which of the two you measure decides the result.
+    level: core
+    needs: [log-and-scale]
+    related: [mathematics/correlation, mathematics/pythagorean-theorem]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor]
+  - id: clustering
+    title: Finding groups
+    summary: Programs put similar things together without being told the groups. They always find some, even where there are none.
+    level: core
+    needs: [profile-similarity]
+    aliases: [hierarchical-clustering, k-means]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor]
+  - id: pca-plot
+    title: Reading a map of samples
+    summary: Two or three new axes carry most of the differences. On such a map, samples that lie close are usually alike.
+    level: core
+    needs: [log-and-scale]
+    related: [mathematics/principal-component-analysis]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor, luecken-single-cell-rna-seq-best-practices, dutheil-statistical-population-genomics]
+  - id: simpsons-paradox
+    title: Groups that hide a pattern
+    summary: A trend in the whole can turn round inside every group. So ask which groups are mixed together before you believe it.
+    level: core
+    needs: [profile-similarity]
+    related: [mathematics/confounding, mathematics/correlation]
+    sources: [openintro-statistics]
+
+lessons:
+  - id: a-table-in-colour
+    title: A table in colour
+    short: A table in colour
+    goal: Turn a wall of numbers into a picture that doesn't lie.
+    teaches: [heatmap, log-and-scale]
+  - id: who-is-like-whom
+    title: Who is like whom
+    short: Who is like whom?
+    goal: Group genes that behave alike, and know when the groups are only in your head.
+    teaches: [profile-similarity, clustering]
+  - id: a-map-of-samples
+    title: A map of samples
+    short: A map of samples
+    goal: Read a map with a thousand hidden directions, and say what its axes mean.
+    teaches: [pca-plot]
+  - id: groups-that-hide-a-pattern
+    title: Groups that hide a pattern
+    short: Groups that hide patterns
+    goal: Catch a trend that turns round as soon as you look inside the groups.
+    teaches: [simpsons-paradox]
+
+checkpoint:
+  id: shapes-in-big-tables-checkpoint
+  title: Three kinds of penguins
+  short: Checkpoint
+  goal: Explore a new table from the first picture to a claim that you can defend.

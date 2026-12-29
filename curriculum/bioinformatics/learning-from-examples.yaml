@@ -1,0 +1,107 @@
+format: unit/1
+id: learning-from-examples
+title: Machines that learn from examples
+question: How can a program be right for the wrong reason?
+summary: Some rules are too tangled to write down, so a program learns them from examples. The hard part is to find out what it really learned.
+
+animal:
+  model: horse
+  name: Horse
+  story: >-
+    Clever Hans tapped out the number written on a card. When the person asking knew the number, he
+    was right 98 times in 100. When nobody knew it, 8 times. He was reading people, not numbers.
+  source: pfungst-clever-hans
+  where: Chapter II, section I “Problems solved by tapping”, the test with numbers on cards (49 tries without knowledge, 8 % right; 42 with knowledge, 98 % right)
+  link: https://www.gutenberg.org/ebooks/33936
+
+concepts:
+  - id: supervised-learning
+    title: Learning from cases
+    summary: A program sees many examples with the right answer, and adjusts itself until it can answer new cases of the same kind.
+    level: core
+    needs: [conditions-and-loops]
+    related: [mathematics/linear-regression, ai-and-machine-learning/classification]
+    sources: [montesinos-lopez-genomic-prediction, sapoval-deep-learning-biosciences]
+  - id: held-out-data
+    title: The exam it hasn't seen
+    summary: A program must be tested on examples that it never learned from. Otherwise it may only have learned the answers by heart.
+    level: core
+    needs: [supervised-learning]
+    related: [mathematics/overfitting]
+    aliases: [cross-validation]
+    sources: [montesinos-lopez-genomic-prediction, sapoval-deep-learning-biosciences]
+  - id: data-leakage
+    title: The answer in the question
+    summary: If test examples are close relatives of training examples, the exam is too easy. Related sequences have to stay on the same side.
+    level: core
+    needs: [held-out-data, sequence-homology]
+    sources: []
+  - id: shortcut-learning
+    title: Right for the wrong reason
+    summary: A program takes the easiest clue that works, such as a mark on the pictures, and fails as soon as the clue is gone.
+    level: core
+    needs: [held-out-data]
+    related: [mathematics/confounding]
+    aliases: [clever-hans-effect]
+    sources: [pathak-clever-hans-shortcut-learning, pfungst-clever-hans]
+  - id: precision-and-recall
+    title: Finding rare things
+    summary: How many of your finds are real, and how many real ones did you find? When the thing is rare, plain accuracy tells you little.
+    level: core
+    needs: [supervised-learning]
+    related: [ai-and-machine-learning/classification, mathematics/bayes-theorem]
+    sources: []
+  - id: regularised-regression
+    title: More genes than samples
+    summary: With more genes than samples, some rule always fits. A price on large weights keeps the rule small enough to hold for new cases.
+    level: advanced
+    needs: [held-out-data]
+    related: [mathematics/linear-regression, mathematics/overfitting]
+    aliases: [lasso, ridge-regression]
+    sources: [montesinos-lopez-genomic-prediction]
+  - id: random-forest
+    title: A crowd of small trees
+    summary: Many simple question trees, each grown on a different part of the data, vote together. The crowd usually makes fewer mistakes than any one tree.
+    level: advanced
+    needs: [held-out-data]
+    aliases: [decision-tree]
+    sources: [montesinos-lopez-genomic-prediction]
+  - id: convolutional-network
+    title: A detector that slides
+    summary: Small detectors slide along the sequence, and layers above them combine what they find. The network learns the patterns by itself.
+    level: advanced
+    needs: [position-weight-matrix, held-out-data, ai-and-machine-learning/neural-networks]
+    sources: [sapoval-deep-learning-biosciences, monti-toward-identification-functional-sequences, montesinos-lopez-genomic-prediction]
+
+lessons:
+  - id: learning-from-cases
+    title: Learning from cases
+    short: Learning from cases
+    goal: Train a small program, and give it an exam that it can't cheat in.
+    teaches: [supervised-learning, held-out-data]
+  - id: right-for-the-wrong-reason
+    title: Right for the wrong reason
+    short: Right for wrong reasons
+    goal: Catch a program that has learned something else than you think.
+    teaches: [data-leakage, shortcut-learning]
+  - id: finding-rare-things
+    title: Finding rare things
+    short: Finding rare things
+    goal: Choose a measure that doesn't praise a program for finding nothing.
+    teaches: [precision-and-recall]
+  - id: more-genes-than-samples
+    title: More genes than samples
+    short: More genes than samples
+    goal: Learn from few samples with thousands of columns, without fooling yourself.
+    teaches: [regularised-regression, random-forest]
+  - id: a-detector-that-slides
+    title: A detector that slides
+    short: A detector that slides
+    goal: Look inside a network that finds signals in DNA, and see what its first layer has learned.
+    teaches: [convolutional-network]
+
+checkpoint:
+  id: learning-from-examples-checkpoint
+  title: Is Hans clever?
+  short: Checkpoint
+  goal: Test a program that seems to know the answers, and find out how it does it.

@@ -1,0 +1,102 @@
+format: unit/1
+id: busy-genes
+title: Which genes are busy?
+question: What turns a lone grasshopper into part of a swarm, if its genes stay the same?
+summary: Cells copy the genes they need into RNA. Counting the copies shows which genes are busy, as long as the comparison is fair.
+
+animal:
+  model: migratory-locust
+  name: Migratory locust
+  story: >-
+    Locusts switch between solitary and swarming forms in response to crowding, driven by
+    environment rather than gene changes. Between solitary and gregarious phases, expression levels
+    of 532 genes vary, including migratory locust genes.
+  source: mcgill-hyperbook-locusts-2024
+  where: Section Locust Behavioral Phase Change > Gene Expression, paragraph 1
+  link: https://www.mcgill.ca/bioengineering-hyperbook/article/chemistry-superorganisms-2024/locusts
+
+concepts:
+  - id: rna-seq
+    title: Counting messages
+    summary: The RNA in a sample is read in pieces, and each piece is traced back to its gene. Busy genes give more pieces.
+    level: core
+    needs: [read-mapping, genetics/transcription]
+    aliases: [transcriptomics]
+    sources: [mehta-introduction-bioinformatics]
+  - id: expression-matrix
+    title: Genes in rows, samples in columns
+    summary: A table with a row for each gene, a column for each sample, and in each box the number of reads counted.
+    level: core
+    needs: [rna-seq, tidy-data]
+    aliases: [count-matrix]
+    sources: [mehta-introduction-bioinformatics, amezquita-orchestrating-single-cell-analysis-bioconductor]
+  - id: expression-normalisation
+    title: A fair comparison
+    summary: Long genes and deeply read samples give more reads. Counts are corrected for both before anything is compared.
+    level: core
+    needs: [expression-matrix]
+    related: [mathematics/proportionality]
+    aliases: [tpm, rpkm]
+    sources: [mehta-introduction-bioinformatics]
+  - id: fold-change
+    title: How many times more?
+    summary: The ratio between two groups, usually as a logarithm, so that twice as much and half as much are equally far from zero.
+    level: core
+    needs: [expression-normalisation, log-and-scale]
+    related: [mathematics/logarithms]
+    sources: [mehta-introduction-bioinformatics]
+  - id: spliced-alignment
+    title: Reads that jump
+    summary: RNA has parts cut out, so a read can match two places far apart in the genome. The program must allow for long jumps.
+    level: advanced
+    needs: [rna-seq, genetics/rna-splicing]
+    sources: [alser-technology-dictates-algorithms-recent]
+  - id: overdispersion
+    title: More spread than dice
+    summary: Counts from living things vary more than pure chance would make them. A model with extra spread keeps that from looking like an effect.
+    level: advanced
+    needs: [expression-matrix, kinds-of-replicates]
+    related: [mathematics/poisson-distribution, mathematics/variance]
+    aliases: [negative-binomial]
+    sources: [mar-rise-distributions-why-non]
+  - id: differential-expression
+    title: Which genes really changed?
+    summary: For each gene, ask whether the groups differ by more than the spread within them, and share what is known about spread between genes.
+    level: advanced
+    needs: [overdispersion, fold-change, false-discovery-rate]
+    sources: [mehta-introduction-bioinformatics]
+  - id: isoform-quantification
+    title: One gene, several messages
+    summary: A gene can give several versions of its message. Reads that fit more than one are shared out by their likely origin.
+    level: advanced
+    needs: [spliced-alignment, expression-normalisation]
+    related: [genetics/rna-splicing]
+    sources: [su-splice-variants-isoforms]
+
+lessons:
+  - id: counting-messages
+    title: Counting messages
+    short: Counting messages
+    goal: Turn millions of scraps of RNA into one table of counts.
+    teaches: [rna-seq, expression-matrix]
+  - id: a-fair-comparison
+    title: A fair comparison
+    short: A fair comparison
+    goal: Compare genes and samples without being fooled by length or luck.
+    teaches: [expression-normalisation, fold-change]
+  - id: more-spread-than-dice
+    title: More spread than dice
+    short: More spread than dice
+    goal: Decide which genes really changed, with only a few samples in each group.
+    teaches: [overdispersion, differential-expression]
+  - id: one-gene-several-messages
+    title: One gene several messages
+    short: One gene, many messages
+    goal: Work out which versions of a message a cell made, from pieces that fit several.
+    teaches: [spliced-alignment, isoform-quantification]
+
+checkpoint:
+  id: busy-genes-checkpoint
+  title: Lone or swarming?
+  short: Checkpoint
+  goal: Go from raw counts to a short list of genes that really differ.

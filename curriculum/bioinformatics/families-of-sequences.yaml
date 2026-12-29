@@ -1,0 +1,90 @@
+format: unit/1
+id: families-of-sequences
+title: Families of sequences
+question: Which letters has evolution refused to change?
+summary: Line up many relatives at once, and a pattern appears. What never changes is probably important, and what changes freely is probably not.
+
+animal:
+  model: sled-dog
+  name: Sled dog
+  story: >-
+    In 1925 the sled dog Balto helped deliver diphtheria antitoxin to Nome, Alaska. Scientists lined
+    up 240 mammal genomes to spot important DNA sites and reconstruct his stature and coat colour.
+  source: ucsc-balto-sled-dog-genome
+  where: Genome of famed sled dog Balto reveals genetic adaptations of working dogs
+  link: https://cglgenomics.ucsc.edu/2023/04/27/genome-of-famed-sled-dog-balto-reveals-genetic-adaptations-of-working-dogs/
+
+concepts:
+  - id: multiple-sequence-alignment
+    title: Stacking many sequences
+    summary: Many related sequences are lined up together, so that each column holds letters that go back to the same place in an ancestor.
+    level: core
+    needs: [sequence-alignment, substitution-matrix]
+    sources: [hendrix-applied-bioinformatics]
+  - id: progressive-alignment
+    title: One after another
+    summary: The best stack of many sequences takes too long to find. So programs join the closest pair first, then add the others one by one.
+    level: core
+    needs: [multiple-sequence-alignment, global-alignment]
+    sources: [hendrix-applied-bioinformatics]
+  - id: sequence-conservation
+    title: Letters that never change
+    summary: Where a change does harm, evolution removes it. So letters that stay the same in many species probably do something important.
+    level: core
+    needs: [multiple-sequence-alignment]
+    related: [biology/natural-selection, genetics/mutation]
+    sources: [hendrix-applied-bioinformatics, mehta-introduction-bioinformatics]
+  - id: domain-families
+    title: Building blocks of proteins
+    summary: Proteins are built from parts that turn up again and again in new combinations. Each family of parts has a typical pattern.
+    level: core
+    needs: [sequence-conservation]
+    aliases: [pfam]
+    sources: [mehta-introduction-bioinformatics]
+  - id: profile-hmm
+    title: A portrait of a family
+    summary: A hidden model of a whole family knows which letters are expected at each place and where gaps are normal, and so finds distant relatives.
+    level: advanced
+    needs: [multiple-sequence-alignment, hidden-markov-model]
+    sources: []
+  - id: dn-ds
+    title: Silent and loud changes
+    summary: Some changes in a gene alter the protein, others don't. The ratio of their rates shows whether selection holds a gene still or pushes it.
+    level: advanced
+    needs: [sequence-conservation, genetics/genetic-code]
+    related: [genetics/selection-coefficient, biology/natural-selection]
+    aliases: [ka-ks]
+    sources: []
+
+lessons:
+  - id: stack-them-up
+    title: Stack them up
+    short: Stack them up
+    goal: Line up a whole family of sequences, and see why the order matters.
+    teaches: [multiple-sequence-alignment, progressive-alignment]
+  - id: letters-that-never-change
+    title: Letters that never change
+    short: Letters that stay the same
+    goal: Read importance from what stays the same.
+    teaches: [sequence-conservation]
+  - id: building-blocks-of-proteins
+    title: Building blocks of proteins
+    short: Protein building blocks
+    goal: Recognise the parts that a new protein is made of.
+    teaches: [domain-families]
+  - id: a-portrait-of-a-family
+    title: A portrait of a family
+    short: A portrait of a family
+    goal: Find relatives so distant that a simple search misses them.
+    teaches: [profile-hmm]
+  - id: silent-and-loud-changes
+    title: Silent and loud changes
+    short: Silent and loud changes
+    goal: Tell a gene that is being held still from one that is being pushed.
+    teaches: [dn-ds]
+
+checkpoint:
+  id: families-of-sequences-checkpoint
+  title: What Balto's genome kept
+  short: Checkpoint
+  goal: Use a family of sequences to judge which changes matter.

@@ -1,0 +1,78 @@
+format: unit/1
+id: cells-in-time-and-place
+title: Cells in time and place
+question: Can you film a body growing if every cell can be read only once?
+summary: Reading a cell destroys it. Programs still try to put cells in order, back in their place, and next to cells from other experiments. Much of this is new and unsettled.
+
+animal:
+  model: planarian
+  name: Planarian flatworm
+  story: >-
+    This flatworm carries many adult stem cells that can renew every tissue and cell type. By
+    reading RNA from thousands of single cells, researchers built a lineage tree of 37 cell types
+    rooted in those stem cells.
+  source: mdc-planarian-cell-atlas
+  where: Researchers reconstructed a comprehensive lineage tree, including 23 cellular differentiation pathways
+  link: https://www.mdc-berlin.de/news/press/complete-cell-atlas-and-lineage-tree-immortal-flatworm
+
+concepts:
+  - id: pseudotime
+    title: Cells in a row
+    summary: Cells are caught at different moments of the same change. Putting similar ones next to each other gives an order, but not a direction.
+    level: expert
+    needs: [cell-clustering]
+    related: [cell-biology/cell-differentiation]
+    aliases: [trajectory-inference]
+    sources: [luecken-single-cell-rna-seq-best-practices, heitz-spatial-transcriptomics-brings-new]
+  - id: rna-velocity
+    title: Which way is it going?
+    summary: RNA that isn't cut to its final form yet was made very recently. Comparing it with finished RNA hints at where a cell is heading.
+    level: expert
+    needs: [pseudotime, spliced-alignment]
+    sources: []
+  - id: data-integration
+    title: Merging experiments
+    summary: Cells from two laboratories look different even when they are of one kind. Merging removes that difference, and may remove real ones with it.
+    level: expert
+    needs: [batch-effect, cell-clustering]
+    sources: [luecken-single-cell-rna-seq-best-practices, amezquita-orchestrating-single-cell-analysis-bioconductor, flynn-single-cell-multiomics]
+  - id: spatial-transcriptomics
+    title: Cells in their place
+    summary: RNA is read where it lies in a slice of tissue, which shows which cells are neighbours. One spot often holds several cells.
+    level: expert
+    needs: [expression-matrix, cell-clustering]
+    sources: [heitz-spatial-transcriptomics-brings-new, segato-dezem-spatial-single-cell-omics]
+  - id: single-cell-multiomics
+    title: Several layers from one cell
+    summary: Some methods read the RNA and the open DNA of the same cell. That links switches to genes more directly than two separate experiments.
+    level: expert
+    needs: [data-integration, open-chromatin]
+    sources: [flynn-single-cell-multiomics, segato-dezem-spatial-single-cell-omics]
+
+lessons:
+  - id: cells-in-a-row
+    title: Cells in a row
+    short: Cells in a row
+    goal: Turn a snapshot of many cells into a film, and know where the film is made up.
+    teaches: [pseudotime, rna-velocity]
+  - id: merging-experiments
+    title: Merging experiments
+    short: Merging experiments
+    goal: Join data from two laboratories without wiping out what is real.
+    teaches: [data-integration]
+  - id: cells-in-their-place
+    title: Cells in their place
+    short: Cells in their place
+    goal: Read a tissue as a map, and take its spots apart again.
+    teaches: [spatial-transcriptomics]
+  - id: several-layers-from-one-cell
+    title: Several layers from one cell
+    short: Several layers, one cell
+    goal: Link an open switch to a busy gene within one and the same cell.
+    teaches: [single-cell-multiomics]
+
+checkpoint:
+  id: cells-in-time-and-place-checkpoint
+  title: The worm that grows back
+  short: Checkpoint
+  goal: Plan how to follow a body that renews itself, and say what stays a guess.

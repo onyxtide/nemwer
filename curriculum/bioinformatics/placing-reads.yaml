@@ -1,0 +1,103 @@
+format: unit/1
+id: placing-reads
+title: Placing reads on a map
+question: How do you find a billion short snippets in a book of three billion letters?
+summary: When a finished genome exists, each new read only needs its place on it. The trick is to rearrange the genome so that looking up is almost free.
+
+animal:
+  model: aurochs
+  name: Aurochs
+  story: >-
+    From a 6,750-year-old aurochs bone found in England, researchers sequenced a whole genome and
+    compared it with genomes of 81 cattle and variation data from 1,225 cattle. British and Irish
+    breeds shared genetic variants with that specimen.
+  source: wikipedia-aurochs
+  where: Section Domestication, paragraph 1
+  link: https://en.wikipedia.org/wiki/Aurochs
+
+concepts:
+  - id: reference-genome
+    title: A map for every read
+    summary: One agreed genome for a species serves as the map. New reads are placed on it, and differences are reported against it.
+    level: core
+    needs: [genome-assembly]
+    sources: [data-carpentry-genomics, mehta-introduction-bioinformatics, matthews-gentle-introduction-pangenomics]
+  - id: read-mapping
+    title: Where does it belong?
+    summary: For each read, find the place in the reference that it matches best, allowing for a few mistakes and real differences.
+    level: core
+    needs: [reference-genome, seed-and-extend, sequencing-read]
+    aliases: [read-alignment]
+    sources: [alser-technology-dictates-algorithms-recent, data-carpentry-genomics, galaxy-training-network]
+  - id: alignment-file
+    title: One line for each read
+    summary: One line says where a read landed, how its letters line up, and how sure the program is. The small version is packed for machines.
+    level: core
+    needs: [read-mapping]
+    aliases: [sam-format, bam-format]
+    sources: [data-carpentry-genomics, galaxy-training-network]
+  - id: mapping-quality
+    title: How sure is the place?
+    summary: A read that fits one place much better than any other gets a high score. One that fits two places equally gets almost none.
+    level: core
+    needs: [alignment-file, base-quality]
+    sources: [alser-technology-dictates-algorithms-recent, koboldt-variant-calling-best-practices]
+  - id: suffix-array
+    title: Every ending in order
+    summary: Sort all the endings of a text by alphabet. Every place where a word occurs then stands in one block, and halving finds it fast.
+    level: advanced
+    needs: [binary-search, reference-genome]
+    sources: [prezza-algorithms-massive-data]
+  - id: burrows-wheeler-transform
+    title: A shuffle you can undo
+    summary: A special shuffle of a text puts equal letters next to each other, so that it packs small. The shuffle can be undone exactly.
+    level: advanced
+    needs: [suffix-array]
+    related: [mathematics/data-compression]
+    aliases: [bwt]
+    sources: [mehta-introduction-bioinformatics, prezza-algorithms-massive-data]
+  - id: fm-index
+    title: Search without unpacking
+    summary: With two small tables, a word can be found in a shuffled and packed text, letter by letter from its end, without unpacking it.
+    level: advanced
+    needs: [burrows-wheeler-transform]
+    sources: [prezza-algorithms-massive-data, alser-technology-dictates-algorithms-recent]
+  - id: minimizers
+    title: A signpost in each window
+    summary: Of all the words in each short window, keep only the smallest. Two texts that share a stretch keep the same signposts.
+    level: advanced
+    needs: [k-mer-index, long-reads]
+    sources: [alser-technology-dictates-algorithms-recent]
+
+lessons:
+  - id: a-map-for-every-read
+    title: A map for every read
+    short: A map for every read
+    goal: Place a read on a genome, with mistakes and real differences in the way.
+    teaches: [reference-genome, read-mapping]
+  - id: one-line-for-each-read
+    title: One line for each read
+    short: One line for each read
+    goal: Read what a mapping program reports, and spot the reads it only guessed.
+    teaches: [alignment-file, mapping-quality]
+  - id: every-ending-in-order
+    title: Every ending in order
+    short: Every ending in order
+    goal: Find any word in a long text in a few steps, by sorting its endings first.
+    teaches: [suffix-array]
+  - id: a-shuffle-you-can-undo
+    title: A shuffle you can undo
+    short: A shuffle you can undo
+    goal: Shuffle a text, pack it, search it, and get it back.
+    teaches: [burrows-wheeler-transform, fm-index]
+  - id: a-signpost-in-each-window
+    title: A signpost in each window
+    short: A signpost per window
+    goal: Compare long reads by a handful of signposts instead of every word.
+    teaches: [minimizers]
+
+checkpoint:
+  id: placing-reads-checkpoint
+  title: A wild cow's bone
+  short: Checkpoint
+  goal: Place old and damaged reads on a modern genome, and explain the ones that don't fit.

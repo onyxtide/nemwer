@@ -1,0 +1,109 @@
+format: unit/1
+id: from-letters-to-shapes
+title: From letters to shapes
+question: Can a computer tell the shape of a protein from its letters alone?
+summary: A protein is a chain that folds into a shape. Here is how shapes are stored and compared, and how programs learned to predict them from sequences.
+
+animal:
+  model: rock-hyrax
+  name: Rock hyrax
+  story: >-
+    Mapping myoglobin's surface electrical charge across more than 100 mammal species pointed to a
+    common amphibious ancestor of modern sea cows, hyraxes and elephants living in shallow African
+    waters some 65 million years ago.
+  source: liverpool-diving-myoglobin-2013
+  where: Full article, paragraphs 2 and 5–6
+  link: https://news.liverpool.ac.uk/2013/06/13/film-study-shows-how-diving-mammals-evolved-underwater-endurance/
+
+concepts:
+  - id: structure-file
+    title: A shape in a file
+    summary: A public library holds the 3D shapes of over 200,000 proteins and nucleic acids, each as a list of atoms with coordinates.
+    level: core
+    needs: [sequence-database]
+    related: [biophysics/x-ray-crystallography, biophysics/cryo-em]
+    aliases: [pdb-format]
+    sources: [rcsb-pdb, mehta-introduction-bioinformatics]
+  - id: surface-charge
+    title: What the surface says
+    summary: A protein meets the world with its surface. Charges, hollows and greasy patches there hint at what it touches.
+    level: core
+    needs: [structure-file]
+    sources: []
+  - id: structure-comparison
+    title: One shape on another
+    summary: Turn one shape until it lies best on another, then measure the average distance that is left. Shapes stay alike longer than sequences.
+    level: core
+    needs: [structure-file]
+    related: [mathematics/rotations-in-space, mathematics/standard-deviation]
+    aliases: [rmsd]
+    sources: [abeln-introduction-protein-structure-prediction, mccoy-implications-alphafold-2-crystallographic]
+  - id: homology-modelling
+    title: A shape borrowed from a relative
+    summary: If a related protein has a known shape, the new sequence can be laid on it. The closer the relative, the better the model.
+    level: core
+    needs: [structure-comparison, sequence-homology]
+    sources: [mehta-introduction-bioinformatics, abeln-introduction-protein-structure-prediction]
+  - id: coevolving-positions
+    title: Positions that change together
+    summary: When two places in a protein touch, a change in one is often answered by a change in the other. Large families show it.
+    level: advanced
+    needs: [multiple-sequence-alignment, structure-file]
+    related: [mathematics/mutual-information, mathematics/correlation]
+    aliases: [contact-prediction]
+    sources: [mccoy-implications-alphafold-2-crystallographic]
+  - id: structure-prediction
+    title: A shape from letters
+    summary: Since 2020, programs such as AlphaFold turn a sequence and its relatives into a shape that often comes close to a measured one.
+    level: advanced
+    needs: [coevolving-positions, homology-modelling]
+    related: [ai-and-machine-learning/attention-mechanism]
+    aliases: [alphafold, protein-structure-prediction]
+    sources: [skinner-resurgence-magnetic-resonance-techniques, mccoy-implications-alphafold-2-crystallographic, sapoval-deep-learning-biosciences]
+  - id: prediction-confidence
+    title: How sure is the shape?
+    summary: The program gives a score for each part. Low scores often mark parts that have no fixed shape, and a high one is no proof.
+    level: advanced
+    needs: [structure-prediction]
+    aliases: [plddt]
+    sources: [skinner-resurgence-magnetic-resonance-techniques, mccoy-implications-alphafold-2-crystallographic]
+  - id: alternative-conformations
+    title: More than one pose
+    summary: Many proteins switch between shapes to do their work. One predicted shape shows one pose, and how to predict the others is still open.
+    level: expert
+    needs: [prediction-confidence]
+    related: [biophysics/conformational-ensemble]
+    sources: [skinner-resurgence-magnetic-resonance-techniques, abeln-introduction-protein-structure-prediction]
+
+lessons:
+  - id: a-shape-in-a-file
+    title: A shape in a file
+    short: A shape in a file
+    goal: Open the file of a protein, find its atoms, and read its surface.
+    teaches: [structure-file, surface-charge]
+  - id: one-shape-on-another
+    title: One shape on another
+    short: One shape on another
+    goal: Compare two shapes with a number, and borrow a shape for a sequence without one.
+    teaches: [structure-comparison, homology-modelling]
+  - id: positions-that-change-together
+    title: Positions that change together
+    short: Changing together
+    goal: Find out which parts of a protein touch, from nothing but the sequences of its relatives.
+    teaches: [coevolving-positions]
+  - id: a-shape-from-letters
+    title: A shape from letters
+    short: A shape from letters
+    goal: Follow a sequence through a prediction, and judge which parts of the shape to believe.
+    teaches: [structure-prediction, prediction-confidence]
+  - id: more-than-one-pose
+    title: More than one pose
+    short: More than one pose
+    goal: See what a single predicted shape leaves out, and what nobody can predict yet.
+    teaches: [alternative-conformations]
+
+checkpoint:
+  id: from-letters-to-shapes-checkpoint
+  title: The diver's protein
+  short: Checkpoint
+  goal: Go from a sequence to a shape, and say what the shape can and can't tell you.

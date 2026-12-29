@@ -1,0 +1,87 @@
+format: unit/1
+id: one-cell-at-a-time
+title: One cell at a time
+question: How do you read 50,000 cells one by one without mixing them up?
+summary: An average over a million cells hides the rare ones. Reading each cell on its own brings them back, together with a new set of traps.
+
+animal:
+  model: roundworm
+  name: Roundworm
+  story: >-
+    At its larval stage this roundworm has 762 body cells (excluding reproductive cells), the same
+    in every larva. In 2017 researchers read tens of thousands of single cells at once to measure
+    genes in every cell type.
+  source: sciencedaily-uw-worm-atlas
+  where: FULL STORY
+  link: https://www.sciencedaily.com/releases/2017/08/170817141802.htm
+
+concepts:
+  - id: cell-barcodes
+    title: A label for each cell
+    summary: Each cell gets its own short word of DNA, and each molecule another. After reading everything together, the words show what came from where.
+    level: advanced
+    needs: [expression-matrix]
+    related: [cell-biology/single-cell-sequencing]
+    aliases: [unique-molecular-identifier]
+    sources: [luecken-single-cell-rna-seq-best-practices, amezquita-orchestrating-single-cell-analysis-bioconductor]
+  - id: single-cell-quality-control
+    title: Broken cells and doublets
+    summary: Some droplets hold a broken cell, some two cells, some none. Simple counts for each label help to find and remove them.
+    level: advanced
+    needs: [cell-barcodes]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor, luecken-single-cell-rna-seq-best-practices]
+  - id: cell-clustering
+    title: Neighbours and groups
+    summary: Each cell is linked to those most like it, and groups are cut out of the network. How finely to cut is your choice.
+    level: advanced
+    needs: [single-cell-quality-control, clustering, pca-plot]
+    related: [mathematics/networks]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor, luecken-single-cell-rna-seq-best-practices]
+  - id: embedding-plots
+    title: Pretty maps that mislead
+    summary: Maps such as UMAP keep neighbours together. The size of the islands and the distance between them mean little.
+    level: advanced
+    needs: [cell-clustering]
+    aliases: [umap, tsne]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor, luecken-single-cell-rna-seq-best-practices]
+  - id: marker-genes
+    title: What kind of cell is it?
+    summary: Genes that are busy in one group and quiet in the others help to name it. Testing them on the same data flatters the result.
+    level: advanced
+    needs: [cell-clustering, differential-expression]
+    aliases: [cell-type-annotation]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor, luecken-single-cell-rna-seq-best-practices]
+  - id: pseudobulk
+    title: Cells are not replicates
+    summary: A thousand cells from one mouse are still one mouse. Adding up the cells of each animal first gives an honest comparison.
+    level: advanced
+    needs: [marker-genes, kinds-of-replicates]
+    sources: [amezquita-orchestrating-single-cell-analysis-bioconductor]
+
+lessons:
+  - id: a-label-for-each-cell
+    title: A label for each cell
+    short: A label for each cell
+    goal: Sort a billion reads back into the cells they came from, and drop the broken ones.
+    teaches: [cell-barcodes, single-cell-quality-control]
+  - id: neighbours-and-groups
+    title: Neighbours and groups
+    short: Neighbours and groups
+    goal: Find groups of cells, and read their map without seeing things that aren't there.
+    teaches: [cell-clustering, embedding-plots]
+  - id: what-kind-of-cell
+    title: What kind of cell
+    short: What kind of cell?
+    goal: Give each group a name, and know when you are flattering yourself.
+    teaches: [marker-genes]
+  - id: cells-are-not-replicates
+    title: Cells are not replicates
+    short: Cells aren't replicates
+    goal: Compare groups of animals with single-cell data, and get the numbers right.
+    teaches: [pseudobulk]
+
+checkpoint:
+  id: one-cell-at-a-time-checkpoint
+  title: Twenty-seven kinds
+  short: Checkpoint
+  goal: Take a small worm apart cell by cell, and defend the list of kinds that you find.

@@ -1,0 +1,100 @@
+format: unit/1
+id: libraries-of-life
+title: The libraries of life
+question: Where do you look up a gene that somebody else has read?
+summary: The public collections where researchers share what they read, how one entry is found among billions, and how far you can trust what it says.
+
+animal:
+  model: tibetan-bear
+  name: Tibetan brown bear
+  story: >-
+    Nine bone, tooth, skin, hair and dropping samples said to come from the yeti were tested for
+    DNA. One was from a dog; six came from Tibetan brown bears and two from other Asian bears.
+  source: buffalo-yeti-bears
+  where: News Release body (para 4)
+  link: https://www.eurekalert.org/news-releases/844761
+
+concepts:
+  - id: sequence-database
+    title: A library for everyone
+    summary: Researchers put the sequences they read into public libraries. Three big ones, in America, Europe and Japan, swap new entries every day.
+    level: foundations
+    needs: [sequence-as-text]
+    aliases: [genbank]
+    sources: [abugessaisa-practical-guide-life-science-databases, oza-ten-simple-rules-using]
+  - id: accession-number
+    title: A number that never changes
+    summary: Each entry gets a number of its own. The number stays the same, and a version behind it shows whether the sequence was corrected.
+    level: foundations
+    needs: [sequence-database]
+    sources: [abugessaisa-practical-guide-life-science-databases, oza-ten-simple-rules-using]
+  - id: fasta-format
+    title: The simplest file
+    summary: A text file for sequences. A line that starts with a > gives the name, and the letters follow on the lines below.
+    level: foundations
+    needs: [sequence-as-text]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics, data-carpentry-genomics]
+  - id: sequence-annotation
+    title: Notes in the margin
+    summary: A sequence alone says little. An annotation marks where genes and other features begin and end, and what they are thought to do.
+    level: foundations
+    needs: [sequence-database, fasta-format]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics]
+  - id: genome-browser
+    title: A map you can zoom
+    summary: A genome browser draws a stretch of a genome as a map, with every kind of note on a track of its own.
+    level: foundations
+    needs: [sequence-annotation]
+    sources: [lee-introduction-ucsc-genome-browser, abugessaisa-practical-guide-life-science-databases]
+  - id: genome-coordinates
+    title: Where counting starts
+    summary: A genome address is a chromosome, start and end. Some files count from zero and others from one, causing mistakes.
+    level: foundations
+    needs: [sequence-annotation]
+    related: [mathematics/coordinates]
+    sources: []
+  - id: curated-record
+    title: Checked by a person
+    summary: Some entries were filled in by a program, others were read and checked by a person. Good libraries say which is which.
+    level: core
+    needs: [accession-number, sequence-annotation]
+    sources: [abugessaisa-practical-guide-life-science-databases, dessimoz-gene-ontology-handbook]
+  - id: annotation-errors
+    title: Errors that spread
+    summary: A wrong note is copied to every similar sequence, and from there to others. A mistake can outlive the study that made it.
+    level: core
+    needs: [curated-record]
+    sources: [dessimoz-gene-ontology-handbook]
+
+lessons:
+  - id: a-library-for-everyone
+    title: A library open to everyone
+    short: A library open to everyone
+    goal: Find the entry behind a number in a paper, and know who keeps it.
+    teaches: [sequence-database, accession-number]
+  - id: the-simplest-file
+    title: The simplest file in biology
+    short: The simplest file
+    goal: Read a file of sequences with your own eyes, and spot what would trip a program.
+    teaches: [fasta-format]
+  - id: notes-in-the-margin
+    title: Notes in the margin
+    short: Notes in the margin
+    goal: Find your way around a genome with a map instead of a list of letters.
+    teaches: [sequence-annotation, genome-browser]
+  - id: where-counting-starts
+    title: Where does counting start?
+    short: Where counting starts
+    goal: Cut exactly the right piece out of a sequence, whichever way a file counts.
+    teaches: [genome-coordinates]
+  - id: who-checked-this
+    title: Who checked this?
+    short: Who checked this?
+    goal: Judge how far you can trust what a library says about a sequence.
+    teaches: [curated-record, annotation-errors]
+
+checkpoint:
+  id: libraries-of-life-checkpoint
+  title: The yeti file
+  short: Checkpoint
+  goal: Look up, read and judge the records behind one strange sample.
