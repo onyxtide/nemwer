@@ -144,22 +144,20 @@ units:
     applies to semiflexible polymers generally.'
   part: springy-molecules
   verdict: ok
-- seal: 2d3f47750b72
+- seal: ecdc875f743a
   by: ai
   'on': '2026-12-29'
-  note: 'The unit summary states "Every cell has a skin two molecules thick," which has a well-known exception without
-    a qualifier such as "usually" or "most": many archaea have tetraether lipid monolayers (one membrane-spanning
-    molecule thick), not bilayers. Change to e.g. "Most cells have a skin two molecules thick..." or "...usually
-    two molecules thick...". All six concepts, levels, lessons, and prerequisites are otherwise sound (membrane-bending
-    κ ≈ 10–40 kT gives Helfrich sphere energy 8πκ ≈ 250–1,000 kT, matching "hundreds of kT" for typical fluid bilayers;
-    lipid-phases correctly describes cholesterol broadening the transition). Zero clinical advice or dosages. Carp
-    story matches live Wikipedia "Common carp" (CC-BY-SA-4.0, Physiology and life history — Habitat; checked 2026-12-29)
-    verbatim: they "easily survive winter in a frozen-over pond, as long as some free water remains below the ice."
-    Minor notes: Wikipedia does not cover membrane lipid remodeling, so lessons will need an extra source for carp
-    homeoviscous adaptation; also note in lipid-self-assembly that double-tailed lipids form bilayers while single-tailed
-    detergents commonly form micelles, and that "heals" applies to small pores rather than large tears.'
+  note: 'All six concepts, levels, lessons, and prerequisites check out. The unit summary accurately says "Most
+    cells have a skin two molecules thick", qualifying bilayers against archaeal tetraether lipid monolayers. Bending
+    stiffness of ~10 to 40 kT for fluid phospholipid bilayers matches standard literature (giving 8*pi*kappa ~ 250-1000
+    kT for a closed sphere, or 4*pi*kappa with Gaussian rigidity ~ -kappa; stiffer cholesterol-rich bilayers can
+    go higher, e.g. PMC3941223), and lipid-phases scopes the gel transition to a single-lipid sheet. Zero medical
+    advice or procedural instructions. Carp story matches live Wikipedia "Common carp" (CC-BY-SA-4.0, Physiology
+    and life history — Habitat) verbatim. Minor notes for lessons: contrast single-tailed micelles with two-tailed
+    bilayers, note cis kinks and tail length in fluidity, mention area strain for the "few per cent" rupture limit,
+    and acknowledge the debate over transient nanoscale rafts versus phase-separated domains.'
   part: soft-skins
-  verdict: fix
+  verdict: ok
 - seal: 5fc2703a4e63
   by: ai
   'on': '2026-12-29'
@@ -366,25 +364,21 @@ units:
     can carry more); in sensory-adaptation, note recent nonequilibrium models refine static equilibrium MWC descriptions.'
   part: cells-that-measure
   verdict: ok
-- seal: 0ba2f38084db
+- seal: f9fe127ab4d7
   by: ai
   'on': '2026-12-29'
-  note: 'Source licence error in sources/records/pdb101-exenatide.yaml: the record marks this page licence "CC-BY-4.0"
-    and use "adapt", but its own licence_page (https://www.rcsb.org/pages/policies, checked 2026-12-29) explicitly
-    separates PDB-101 "Global Health articles" from CC-BY-4.0 "Other PDB-101 Content": Global Health articles (this
-    page''s DOI is 10.2210/rcsb_pdb/GH/DM/drugs/in/Exenatide) are copyrighted by RCSB PDB and the authors and "can
-    be reprinted with permission, with attribution, and without the right to manipulate or change content." Per
-    CONTRIBUTING.md, update pdb101-exenatide.yaml to a non-open licence and use "cite-only" (and optionally note
-    the page''s August 2023 date and individual authors Jiang, Dutta, and Ho). The story text itself matches PDB-101
-    verbatim (39-aa peptide from Heloderma suspectum salivary secretions; 9-aa C-terminal extension called the Trp
-    cage) with zero clinical advice or dosages, though PDB-101 does not mention molecular dynamics—cite an MD paper
-    when connecting the Trp-cage miniprotein (where the 9-aa extension wraps around Trp25, e.g., 20-aa TC5b) as
-    a simulation folding benchmark. All six concepts, levels, lessons, and prerequisites are sound; minor wording
-    notes: replace "curves" in force-field with van der Waals/Lennard-Jones potentials, add "typically" to the 1
-    fs / 2 fs timestep in molecular-dynamics (hydrogen mass repartitioning allows 4 fs), and note in enhanced-sampling
-    that replica-exchange methods raise temperature rather than applying a bias push.'
+  note: 'All six concepts, levels, lessons, and prerequisites check out. Wording polishes are accurate: force fields
+    use bond, angle, torsion, charge, and Lennard-Jones terms ("approximates" covers variants); MD steps are typically
+    1 fs (or 2 fs with constraints); enhanced sampling covers bias potentials and replica exchange with reweighting
+    (Matsunaga et al. 2022, PMC9842838; T-REMD''s target replica already samples the target ensemble, while reweighting
+    pools higher-temperature samples). Zero medical advice or doses. Gila monster story matches live PDB-101 "Exenatide"
+    (Lead and Drug Target); pdb101-exenatide.yaml is properly LicenseRef-own-terms / use: cite-only (rcsb.org/pages/policies),
+    used only in animal.source. Minor notes: update pdb101-exenatide.yaml year/authors to 2023 (Jennifer Jiang,
+    Shuchismita Dutta); soften qm-mm "have to" for reactive force fields and ML potentials (plus bond forming/excited
+    states); link Trp cage to MD benchmarks with an open source (fold involves residues around Trp25 beyond the
+    9-residue tail).'
   part: molecules-in-a-computer
-  verdict: fix
+  verdict: ok
 - seal: 1d715e95e1df
   by: ai
   'on': '2026-12-29'
