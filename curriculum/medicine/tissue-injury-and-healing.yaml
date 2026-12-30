@@ -2,7 +2,7 @@ format: unit/1
 id: tissue-injury-and-healing
 title: Tissue injury and healing
 question: What happens inside living tissue when cells are stressed, starved or torn?
-summary: Cellular adaptation, necrosis, wound-healing stages, fibrosis and scars, oedema, Virchow's triad and clinical haemostasis.
+summary: Cellular adaptation, necrosis, wound-healing stages, fibrosis and scars, oedema, haemostasis and Virchow's triad.
 
 animal:
   model: cairo-spiny-mouse
@@ -54,15 +54,14 @@ concepts:
     aliases: [scar-tissue, organ-fibrosis]
     sources: [wilkinson-wound-healing, huang-kidney-fibrosis-mechanisms-therapeutic]
 
-  - id: oedema-and-thrombosis-virchow
-    title: Oedema and Virchow's triad
+  - id: oedema-and-fluid-shifts
+    title: Oedema and fluid imbalance
     summary: >-
-      Imbalanced capillary forces pool fluid in tissues; endothelial injury, sluggish flow and hypercoagulable blood jointly favour abnormal clots.
+      Raised capillary pressure, low plasma oncotic pull or blocked lymph vessels force excess watery fluid into surrounding interstitial spaces.
     level: core
     needs: [microcirculation-and-starling-forces]
-    related: [biochemistry/clotting-cascade]
-    aliases: [virchows-triad, oedema]
-    sources: [wikipedia-virchows-triad, davis-transport-immune-functions-lymphatic]
+    aliases: [oedema, interstitial-fluid-accumulation]
+    sources: [wikipedia-edema, davis-transport-immune-functions-lymphatic]
 
   - id: haemostasis-and-platelets-clinical
     title: Primary and secondary haemostasis
@@ -73,18 +72,33 @@ concepts:
     aliases: [platelet-plug, fibrinolysis]
     sources: [wikipedia-wound-healing, nader-blood-rheology-key-parameters]
 
+  - id: thrombosis-and-virchow-triad
+    title: Virchow's triad and thrombosis
+    summary: >-
+      Endothelial injury, sluggish or turbulent blood flow and hypercoagulable states jointly tip haemostasis towards unwanted intravascular clots.
+    level: core
+    needs: [haemostasis-and-platelets-clinical, blood-vessels-and-circulation]
+    aliases: [virchows-triad, thrombosis]
+    sources: [wikipedia-virchows-triad, wikipedia-thrombosis]
+
 lessons:
   - id: stress-death-and-repair
     title: Stress, cell death and repair
     short: Death and repair
-    goal: Contrast orderly adaptation and healing with ischaemic necrosis and scarring.
+    goal: Contrast orderly adaptation and healing with ischaemic necrosis.
     teaches: [cellular-adaptation-hypertrophy-atrophy, necrosis-and-ischaemic-injury, wound-healing-phases]
 
-  - id: scars-oedema-and-clotting
-    title: Scars, oedema and clotting
-    short: Scars and clots
-    goal: See how excess matrix, fluid shifts and Virchow's triad damage organs.
-    teaches: [fibrosis-and-scar-remodelling, oedema-and-thrombosis-virchow, haemostasis-and-platelets-clinical]
+  - id: scars-and-oedema
+    title: Chronic scars and oedema
+    short: Scars and oedema
+    goal: See how excess collagen stiffens organs and imbalanced Starling forces pool fluid.
+    teaches: [fibrosis-and-scar-remodelling, oedema-and-fluid-shifts]
+
+  - id: haemostasis-and-thrombosis
+    title: Haemostasis and Virchow's triad
+    short: Clotting and triad
+    goal: Follow normal clot plugs into the three conditions that trigger thrombosis.
+    teaches: [haemostasis-and-platelets-clinical, thrombosis-and-virchow-triad]
 
 checkpoint:
   id: tissue-injury-and-healing-checkpoint
