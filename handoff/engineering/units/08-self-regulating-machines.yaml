@@ -1,0 +1,59 @@
+format: unit/1
+id: self-regulating-machines
+title: Machines that steer themselves
+question: How does an oven know when to stop heating?
+summary: "Sensing, deciding and acting, over and over: the loop behind thermostats, cruise control and robots."
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: sensor
+    title: Sensors
+    summary: A sensor turns something in the world, such as heat, light or pressure, into a signal that a machine can use.
+    level: foundations
+    needs: []
+    sources: [woolf-chemical-process-dynamics-controls]
+  - id: actuator
+    title: Actuators
+    summary: "The part that acts: a motor, a valve or a heater that does what the controller tells it."
+    level: foundations
+    needs: []
+    sources: [woolf-chemical-process-dynamics-controls]
+  - id: feedback
+    title: Feedback
+    summary: A system measures its own result and uses it to decide what to do next.
+    level: foundations
+    needs: [sensor, actuator]
+    aliases: [closed-loop, negative-feedback]
+    sources: [woolf-chemical-process-dynamics-controls]
+  - id: open-and-closed-loop
+    title: Open and closed loops
+    summary: An open loop follows its plan without looking. A closed loop checks the result and corrects it.
+    level: foundations
+    needs: [feedback]
+    sources: [woolf-chemical-process-dynamics-controls]
+  - id: on-off-control
+    title: On-off control
+    summary: A thermostat switches on below one limit and off above another. The gap between them keeps it from switching all the time.
+    level: foundations
+    needs: [feedback]
+    aliases: [thermostat, hysteresis-control]
+    sources: [woolf-chemical-process-dynamics-controls]
+
+lessons:
+  - id: sense-decide-act
+    title: Sense, decide, act
+    short: Sense, decide, act
+    goal: Find the three parts of every machine that steers itself.
+    teaches: [sensor, actuator, feedback]
+  - id: a-toaster-and-an-oven
+    title: A toaster and an oven
+    short: Toaster and oven
+    goal: Why one of them can burn your bread and the other keeps its heat.
+    teaches: [open-and-closed-loop, on-off-control]
+
+checkpoint:
+  id: self-regulating-machines-checkpoint
+  title: Close the loop
+  short: Checkpoint
+  goal: Turn blind machines into ones that correct themselves.

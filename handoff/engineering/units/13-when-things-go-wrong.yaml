@@ -1,0 +1,68 @@
+format: unit/1
+id: when-things-go-wrong
+title: When things go wrong
+question: How do you build something that can fail and still be safe?
+summary: Parts break, people slip and rats eat cables. Good engineering counts on it.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: factor-of-safety
+    title: Factor of safety
+    summary: The load a part can bear divided by the load it is expected to bear. The extra covers what nobody knows exactly.
+    level: foundations
+    needs: [strength, loads]
+    sources: [venkataraman-essential-mechanics]
+  - id: single-point-of-failure
+    title: Single point of failure
+    summary: One part whose failure stops everything. Good designs find such parts, and remove or protect them.
+    level: foundations
+    needs: []
+    sources: []
+  - id: redundancy
+    title: Redundancy
+    summary: A second part takes over when the first one fails. It only helps if both don't fail for the same reason.
+    level: foundations
+    needs: [single-point-of-failure]
+    sources: []
+  - id: fail-safe
+    title: Fail-safe design
+    summary: When it breaks, it ends up in a safe state. Many train brakes go on by themselves when their air pipe breaks.
+    level: foundations
+    needs: [single-point-of-failure]
+    sources: []
+  - id: human-factors
+    title: Designing for people
+    summary: People get tired and make slips, so a good design makes the right action easy and the wrong one hard.
+    level: foundations
+    needs: []
+    sources: []
+  - id: engineering-responsibility
+    title: Responsibility
+    summary: Many people trust a bridge or a lift without knowing its risks. So engineers put their safety before price and time.
+    level: foundations
+    needs: [factor-of-safety]
+    sources: []
+
+lessons:
+  - id: stronger-than-needed
+    title: Stronger than needed
+    short: Stronger than needed
+    goal: Why a lift can carry far more than its sign says.
+    teaches: [factor-of-safety]
+  - id: never-only-one
+    title: Never only one
+    short: Never only one
+    goal: Find the one part on which everything hangs.
+    teaches: [single-point-of-failure, redundancy]
+  - id: failing-gently
+    title: Failing gently
+    short: Failing gently
+    goal: How a machine can break without hurting anybody, and who answers for it.
+    teaches: [fail-safe, human-factors, engineering-responsibility]
+
+checkpoint:
+  id: when-things-go-wrong-checkpoint
+  title: What could go wrong?
+  short: Checkpoint
+  goal: Look for weak spots in a design, and mend each with the right idea.

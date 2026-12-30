@@ -5,7 +5,7 @@ Bits and logic gates, algorithms and data structures, what can be computed and h
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 76 | 3 | 1 | 4 | 126 |
+| 76 | 3 | 1 | 5 | 126 |
 
 **Taught in other subjects:** information theory, graph theory and the number theory behind codes ([Mathematics](mathematics.md)); electronics and how chips are made ([Engineering](engineering.md)); qubits and quantum algorithms ([Quantum computing](quantum-computing.md)); machine learning ([AI and machine learning](ai-and-machine-learning.md)).
 
@@ -167,6 +167,7 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 | Source | Licence | Notes |
 | --- | --- | --- |
 | [Ants solve dynamic optimisation puzzle](https://www.itnews.com.au/news/ants-solve-dynamic-optimisation-puzzle-241793)<br>Liz Tay, 2010<br>[`itnews-argentine-ants-hanoi`](../records/itnews-argentine-ants-hanoi.yaml) | [All rights reserved](https://www.itnews.com.au/news/ants-solve-dynamic-optimisation-puzzle-241793) | News report (16 December 2010; © nextmedia Pty Ltd) interviewing lead author Chris Reid (University of Sydney) on 60 Argentine ant colonies navigating a 32,768-path Towers of Hanoi Perspex maze and re-routing after paths were blocked. |
+| [The USC-SIPI Image Database](https://sipi.usc.edu/database/)<br>Allan G. Weber and Signal and Image Processing Institute, University of Southern California, 1977<br>[`usc-sipi-image-database`](../records/usc-sipi-image-database.yaml) | [None shown](https://sipi.usc.edu/database/) | First edition distributed in 1977. Catalog PDF (USC-SIPI Report #432, Version 6, February 2018, https://sipi.usc.edu/database/SIPI_Database.pdf) lists Volume 3 Miscellaneous item 4.2.03 as 'Mandrill (a.k.a. Baboon)', 512, Color. |
 | [Introduction to Theoretical Computer Science](https://introtcs.org/)<br>Boaz Barak<br>[`barak-introduction-theoretical-computer-science`](../records/barak-introduction-theoretical-computer-science.yaml) | [CC BY-NC-ND 4.0](https://introtcs.org/) | An introductory university textbook, still being written. |
 | [Request for Comments (RFC) series](https://www.rfc-editor.org/)<br>Internet Engineering Task Force<br>[`ietf-request-for-comments`](../records/ietf-request-for-comments.yaml) | [Its own terms](https://www.rfc-editor.org/faq/) | The rules that computers on the internet follow. Cite the number of the RFC. |
 | [The Joy of Cryptography](https://joyofcryptography.com/)<br>Mike Rosulek<br>[`rosulek-joy-cryptography`](../records/rosulek-joy-cryptography.yaml) | [CC BY-NC-ND 4.0](https://joyofcryptography.com/) | Secret-key and public-key cryptography, pseudorandomness and hashing. |

@@ -1,0 +1,65 @@
+format: unit/1
+id: when-loops-swing
+title: When loops swing
+question: Why does turning the shower tap harder sometimes make it burn and then freeze?
+summary: Delays turn helpful corrections into runaway swings; frequency plots show how close a loop is to losing stability.
+
+animal:
+  model: lemming
+  name: Lemming
+  story: >-
+    Arctic collared lemmings boom and crash roughly every four years—they do not jump off cliffs. In Greenland, scientists linked the swings to predators, especially stoats, whose numbers lag behind the lemmings', driving the cycle.
+  source: aaas-eurekalert-lemming-cycles
+  where: Paragraphs 1–3 (four-year boom and bust, cliff-jumping myth), 8–12 (15-year Greenland study, stoats lagging behind lemmings)
+  link: https://www.eurekalert.org/news-releases/563585
+
+concepts:
+  - id: dead-time
+    title: Dead time
+    summary: A pure delay between acting and seeing the result. While waiting, controllers easily over-correct and trigger swings.
+    level: core
+    needs: [pid-control]
+    aliases: [transport-delay]
+    sources: [woolf-chemical-process-dynamics-controls]
+  - id: overshoot
+    title: Overshoot and settling
+    summary: How far a response flies past its target before settling down. Too little damping gives large overshoot and long ringing.
+    level: core
+    needs: [controller-tuning, physics/damped-oscillation]
+    sources: [woolf-chemical-process-dynamics-controls, veness-controls-engineering-frc]
+  - id: loop-stability
+    title: Loop stability
+    summary: A closed loop is stable if disturbances die out rather than growing. Too much gain or delay pushes feedback in step with swings.
+    level: core
+    needs: [dead-time, transfer-function, overshoot]
+    sources: [woolf-chemical-process-dynamics-controls, baraniuk-signals-systems]
+  - id: bode-plot
+    title: Bode plots and margins
+    summary: Plots gain (in decibels) and phase shift versus frequency. Gain and phase margins measure how far a loop sits from oscillating.
+    level: core
+    needs: [loop-stability, frequency-response, mathematics/logarithmic-scales]
+    sources: [baraniuk-signals-systems, woolf-chemical-process-dynamics-controls, wikipedia-bode-plot]
+  - id: robust-control
+    title: Robust control
+    summary: Designs loops that stay stable and accurate even when real parts age, heat up or differ from the simplified model.
+    level: advanced
+    needs: [bode-plot]
+    sources: [woolf-chemical-process-dynamics-controls]
+
+lessons:
+  - id: delays-and-bounce
+    title: Delays and bounce
+    short: Dead time and overshoot
+    goal: Why late feedback overshoots the target and turns steady control shaky.
+    teaches: [dead-time, overshoot]
+  - id: margins-of-safety
+    title: Margins of safety
+    short: Stability and Bode plots
+    goal: Read how close a loop is to singing and keep it calm under model errors.
+    teaches: [loop-stability, bode-plot, robust-control]
+
+checkpoint:
+  id: when-loops-swing-checkpoint
+  title: Stop the oscillation
+  short: Checkpoint
+  goal: Read a Bode plot, diagnose a delayed shower loop and enlarge its margins.

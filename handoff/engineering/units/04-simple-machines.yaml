@@ -1,0 +1,56 @@
+format: unit/1
+id: simple-machines
+title: Simple machines
+question: How can one person lift a piano?
+summary: Pulleys, gears and screws let you trade a long, easy way for a short, hard one, at a small price.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: pulley
+    title: Pulleys
+    summary: A rope over several wheels lets a small pull lift a heavy load. In return, you pull in more rope.
+    level: foundations
+    needs: [physics/mechanical-advantage, physics/work]
+    sources: [moore-mechanics-map]
+  - id: gear-ratio
+    title: Gear ratio
+    summary: The numbers of teeth on two gears decide how turning speed is traded for turning force.
+    level: foundations
+    needs: [physics/torque, mathematics/ratios]
+    sources: [steeneken-introductory-dynamics]
+  - id: screw
+    title: Screws
+    summary: A screw is a ramp wound round a rod. Many easy turns become a short move with a large force.
+    level: foundations
+    needs: [physics/mechanical-advantage, physics/work]
+    sources: [moore-mechanics-map]
+  - id: efficiency
+    title: Efficiency
+    summary: The share of the energy put in that comes out in the form you want. The rest mostly ends up as heat.
+    level: foundations
+    needs: [physics/conservation-of-energy, mathematics/percentages]
+    sources: [cleynen-engineering-thermodynamics]
+
+lessons:
+  - id: a-piano-on-a-rope
+    title: A piano on a rope
+    short: A piano on a rope
+    goal: Why more wheels make a load feel lighter, and what you pay for it.
+    teaches: [pulley]
+  - id: gears-and-bicycles
+    title: Gears and bicycles
+    short: Gears and bicycles
+    goal: What really changes when you shift down before a hill.
+    teaches: [gear-ratio]
+  - id: a-ramp-in-a-spiral
+    title: A ramp in a spiral
+    short: A ramp in a spiral
+    goal: How a screw lifts a car, and where the lost effort goes.
+    teaches: [screw, efficiency]
+
+checkpoint:
+  id: simple-machines-checkpoint
+  title: Move the statue
+  short: Checkpoint
+  goal: Combine machines to move a stone statue, and find out what is lost on the way.

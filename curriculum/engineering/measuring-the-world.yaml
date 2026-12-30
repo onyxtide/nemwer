@@ -1,0 +1,78 @@
+format: unit/1
+id: measuring-the-world
+title: Measuring the world
+question: How does a tiny chip in your phone know which way is down?
+summary: Turning stretches, pressures and temperatures into trustworthy numbers with bridges, calibration and tiny etched machines.
+
+animal:
+  model: keyhole-wasp
+  name: Keyhole wasp
+  story: >-
+    At Brisbane Airport, invasive keyhole wasps build nests inside aircraft pitot tubes—thin tubes that measure airspeed. A wasp can block one in 30 minutes, risking inaccurate readings that can force a plane to turn back.
+  source: smithsonian-keyhole-wasp-pitot
+  where: Image caption (30 minutes) and paragraphs 1–3 (Brisbane Airport, invasive keyhole wasp, pitot tube measures airspeed, inaccurate readings, turn around)
+  link: https://www.smithsonianmag.com/smart-news/australia-wasps-pose-danger-airplanes-180976424/
+
+concepts:
+  - id: calibration
+    title: Calibrating instruments
+    summary: Comparing a sensor against known references to find and correct bias, scale errors and drift over time.
+    level: core
+    needs: [sensor]
+    related: [chemistry/accuracy-and-precision, chemistry/calibration]
+    sources: [kuphaldt-modular-electronics-learning-project, nist-engineering-statistics-handbook]
+  - id: signal-to-noise-ratio
+    title: Signal-to-noise ratio
+    summary: Compares the strength of the wanted signal with unwanted background noise, often expressed in decibels.
+    level: core
+    needs: [calibration, mathematics/logarithmic-scales]
+    aliases: [snr]
+    sources: [johnson-fundamentals-electrical-engineering]
+  - id: strain-gauge
+    title: Strain gauges
+    summary: A thin metal foil bonded to a part stretches with it, changing electrical resistance slightly in proportion to strain.
+    level: core
+    needs: [strain, physics/electrical-resistance]
+    sources: [kuphaldt-modular-electronics-learning-project, wikipedia-strain-gauge]
+  - id: wheatstone-bridge
+    title: Wheatstone bridges
+    summary: Four resistors in a diamond turn tiny resistance changes, as from a strain gauge, into a clean voltage difference.
+    level: core
+    needs: [voltage-divider, strain-gauge]
+    sources: [kuphaldt-modular-electronics-learning-project, wikipedia-wheatstone-bridge]
+  - id: analogue-to-digital-conversion
+    title: Analogue-to-digital conversion
+    summary: Samples a continuous voltage in time and rounds each reading to the nearest binary code within finite resolution.
+    level: core
+    needs: [signal-to-noise-ratio, computer-science/digital-signal]
+    aliases: [adc, quantisation]
+    sources: [johnson-fundamentals-electrical-engineering, kuphaldt-modular-electronics-learning-project]
+  - id: mems-sensor
+    title: MEMS sensors
+    summary: Microscopic moving silicon masses, springs and capacitors etched on a chip to measure acceleration, rotation or pressure.
+    level: advanced
+    needs: [analogue-to-digital-conversion, physics/capacitance]
+    sources: [wikipedia-mems]
+
+lessons:
+  - id: trusting-a-reading
+    title: Trusting a reading
+    short: Calibration and noise
+    goal: Check a meter against reality and weigh signal strength against background hiss.
+    teaches: [calibration, signal-to-noise-ratio]
+  - id: sensing-tiny-stretches
+    title: Sensing tiny stretches
+    short: Gauges and bridges
+    goal: Read microscopic metal stretch by balancing four resistors.
+    teaches: [strain-gauge, wheatstone-bridge]
+  - id: chips-that-feel
+    title: Chips that feel
+    short: ADC and MEMS
+    goal: Turn smooth voltages into numbers and etch microscopic springs on silicon.
+    teaches: [analogue-to-digital-conversion, mems-sensor]
+
+checkpoint:
+  id: measuring-the-world-checkpoint
+  title: Weigh and measure
+  short: Checkpoint
+  goal: Wire a gauge, calibrate out drift and pick enough sampling bits.

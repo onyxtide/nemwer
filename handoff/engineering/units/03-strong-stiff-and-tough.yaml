@@ -1,0 +1,72 @@
+format: unit/1
+id: strong-stiff-and-tough
+title: Strong, stiff and tough
+question: Why does a glass shatter when a plastic cup only bounces?
+summary: Three words that mean the same in daily life and three different things to an engineer.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: stress
+    title: Stress
+    summary: Force divided by the area that carries it. The same load strains a thin wire more than a thick one.
+    level: foundations
+    needs: [tension-and-compression, mathematics/area]
+    related: [physics/pressure]
+    sources: [venkataraman-essential-mechanics]
+  - id: strain
+    title: Strain
+    summary: How much something stretches or shrinks, as a share of its length.
+    level: foundations
+    needs: [tension-and-compression, mathematics/percentages]
+    sources: [venkataraman-essential-mechanics]
+  - id: youngs-modulus
+    title: Young's modulus
+    summary: Stress divided by strain, as long as the material springs back. It says how stiff a material is, whatever the size of the part.
+    level: foundations
+    needs: [stress, strain]
+    related: [physics/hookes-law, biophysics/tissue-stiffness]
+    aliases: [elastic-modulus, stiffness]
+    sources: [venkataraman-essential-mechanics]
+  - id: strength
+    title: Strength
+    summary: The stress at which a material gives way, by bending for good or by breaking. Strong and stiff are different things.
+    level: foundations
+    needs: [stress]
+    sources: [venkataraman-essential-mechanics]
+  - id: toughness
+    title: Toughness
+    summary: The energy a material takes up before it breaks. Glass is stiff, but not tough.
+    level: foundations
+    needs: [strength, strain, physics/energy]
+    sources: [venkataraman-essential-mechanics]
+  - id: material-families
+    title: Families of materials
+    summary: Most metals bend before they break. Ceramics are hard but brittle, polymers light and easy to shape, and composites combine materials.
+    level: foundations
+    needs: [youngs-modulus, toughness]
+    related: [chemistry/polymer]
+    sources: []
+
+lessons:
+  - id: stress-and-strain
+    title: Stress and strain
+    short: Stress and strain
+    goal: Why a thin wire breaks where a thick one holds, and how to compare them fairly.
+    teaches: [stress, strain]
+  - id: stiff-is-not-strong
+    title: Stiff is not strong
+    short: Stiff is not strong
+    goal: Tell apart what doesn't bend and what doesn't break.
+    teaches: [youngs-modulus, strength]
+  - id: why-glass-shatters
+    title: Why glass shatters
+    short: Why glass shatters
+    goal: What makes some materials bend, and others break without a warning.
+    teaches: [toughness, material-families]
+
+checkpoint:
+  id: strong-stiff-and-tough-checkpoint
+  title: Pick the material
+  short: Checkpoint
+  goal: Choose materials for a hammer, a bicycle and a window, and say why.

@@ -1,0 +1,65 @@
+format: unit/1
+id: wind-water-and-sun
+title: Wind, water and sun
+question: Why can no wind turbine ever catch all the wind passing through its blades?
+summary: How moving water, wind and sunlight become electricity, and the physical and practical ceilings on each.
+
+animal:
+  model: white-tailed-eagle
+  name: White-tailed eagle
+  story: >-
+    At Norway's Smøla wind farm, six white-tailed eagles died beneath turbines in six years. Researchers painted one blade black on four turbines. Overall bird deaths fell by more than 70 per cent, and no white-tailed eagles died there.
+  source: yale-e360-wind-turbine-birds
+  where: "Body paragraphs on Smøla Wind Farm (six white-tailed eagles in six years, 2013 painting of one blade on four turbines vs four controls, >70% drop through 2016, zero white-tailed eagles)"
+  link: https://e360.yale.edu/features/wind-turbine-bird-collision-solutions
+
+concepts:
+  - id: hydropower
+    title: Hydropower
+    summary: Water falling from a height turns a turbine. Power depends on density, gravity, height drop, flow rate and efficiency.
+    level: foundations
+    needs: [dam, turbine, efficiency]
+    sources: [giebultowicz-energy-alternatives]
+  - id: wind-power
+    title: Power in the wind
+    summary: Available wind power grows with air density, blade swept area and the cube of wind speed, so fast sites dominate.
+    level: core
+    needs: [turbine, physics/kinetic-energy, mathematics/powers]
+    sources: [giebultowicz-energy-alternatives]
+  - id: betz-limit
+    title: The Betz limit
+    summary: "An open wind turbine can harvest at most 16/27 (about 59 percent) of the wind's kinetic energy, because slowed air must still leave."
+    level: core
+    needs: [wind-power, efficiency]
+    sources: [giebultowicz-energy-alternatives, wikipedia-betzs-law]
+  - id: maximum-power-point
+    title: Maximum power point
+    summary: Solar panels shift their voltage-current curve with sun and heat. Tracking electronics hold the load where power is highest.
+    level: core
+    needs: [physics/solar-cells-and-leds, physics/electric-power]
+    aliases: [mppt]
+    sources: [giebultowicz-energy-alternatives, wikipedia-maximum-power-point-tracking]
+  - id: capacity-factor
+    title: Capacity factor
+    summary: Actual energy produced over a year divided by the maximum possible at constant full rating. Weather keeps wind and solar below one.
+    level: core
+    needs: [hydropower, wind-power, mathematics/ratios]
+    sources: [giebultowicz-energy-alternatives, wikipedia-capacity-factor]
+
+lessons:
+  - id: falling-water-moving-air
+    title: Falling water, moving air
+    short: Water and wind
+    goal: Calculate power from dams and gusts, and hit the Betz ceiling.
+    teaches: [hydropower, wind-power, betz-limit]
+  - id: chasing-peak-output
+    title: Chasing peak output
+    short: Peak output and averages
+    goal: Keep a solar panel at its sweet spot and compare rated power with yearly output.
+    teaches: [maximum-power-point, capacity-factor]
+
+checkpoint:
+  id: wind-water-and-sun-checkpoint
+  title: Size the generator
+  short: Checkpoint
+  goal: Compare real yearly output of hydro, wind and solar sites fairly.

@@ -1,0 +1,65 @@
+format: unit/1
+id: metamaterials
+title: Metamaterials
+question: How can a solid made of ordinary plastic get fatter when you pull it?
+summary: "Architected geometries that unlock unusual stiffness, negative Poisson's ratio, folding hinges and snap-through states."
+
+animal:
+  model: earwig
+  name: Earwig
+  story: >-
+    An earwig's hindwing opens ten times larger than its folded size, yet locks open or shut without muscle effort using springy joints. Researchers copied those elastic hinges to 3D-print self-locking origami plates that snap between two stable shapes.
+  source: ethz-earwig-origami
+  where: "ETH Zurich News 'Earwigs and the art of origami' (22 March 2018), paragraphs 2, 5-7."
+  link: https://ethz.ch/en/news-and-events/eth-news/news/2018/03/earwigs-and-the-art-of-origami.html
+
+concepts:
+  - id: lattice-structure
+    title: Lattice structures
+    summary: Repeating networks of tiny struts or shells whose bulk stiffness and energy absorption depend on geometry as much as base material.
+    level: advanced
+    needs: [composite-material, additive-manufacturing, buckling]
+    sources: [jiao-mechanical-metamaterials]
+  - id: auxetic-material
+    title: Auxetic materials
+    summary: "Architected shapes with negative Poisson's ratio: pulling them lengthwise makes them expand sideways instead of narrowing."
+    level: expert
+    needs: [lattice-structure, poissons-ratio]
+    sources: [jiao-mechanical-metamaterials]
+  - id: origami-structure
+    title: Origami structures
+    summary: Flat sheets folded along crease patterns pack tiny and unfold predictably, with stiffness controlled by fold geometry.
+    level: expert
+    needs: [lattice-structure, degrees-of-freedom]
+    sources: [jiao-mechanical-metamaterials]
+  - id: snap-through
+    title: Snap-through instability
+    summary: Curved or hinged structures store elastic energy and jump suddenly between two stable shapes once load crosses a threshold.
+    level: expert
+    needs: [buckling, origami-structure]
+    aliases: [bistability]
+    sources: [jiao-mechanical-metamaterials, chi-bistable-multistable-actuators-soft]
+  - id: programmable-material
+    title: Programmable materials
+    summary: Metamaterials tuned to shift stiffness, shape or mechanical response on cue from load, heat, light or magnetic fields.
+    level: expert
+    needs: [auxetic-material, snap-through]
+    sources: [jiao-mechanical-metamaterials]
+
+lessons:
+  - id: geometry-beats-stuff
+    title: Geometry beats chemistry
+    short: Lattices and auxetics
+    goal: "Build new bulk behaviour from struts and hinges, including negative Poisson's ratio."
+    teaches: [lattice-structure, auxetic-material]
+  - id: folding-and-snapping
+    title: Folding and snapping
+    short: Origami and bistability
+    goal: Pack solar sails small, harness sudden snaps and tune response on demand.
+    teaches: [origami-structure, snap-through, programmable-material]
+
+checkpoint:
+  id: metamaterials-checkpoint
+  title: Design the architecture
+  short: Checkpoint
+  goal: Pick lattices, folds and snaps for shock pads, stents and stowable wings.

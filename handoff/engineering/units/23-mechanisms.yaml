@@ -1,0 +1,74 @@
+format: unit/1
+id: mechanisms
+title: Mechanisms
+question: How does turning a handle make a horse gallop?
+summary: Bars, gears and cams that change one motion into another, and wheels that keep it smooth.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: degrees-of-freedom
+    title: Degrees of freedom
+    summary: The number of independent ways in which something can still move. Many mechanisms need only one.
+    level: core
+    needs: []
+    sources: [steeneken-introductory-dynamics]
+  - id: four-bar-linkage
+    title: Four-bar linkages
+    summary: Four bars in a loop with hinges change one motion into another, as in some windscreen wipers and folding chairs.
+    level: core
+    needs: [degrees-of-freedom, crankshaft]
+    sources: [steeneken-introductory-dynamics]
+  - id: gear-train
+    title: Gear trains
+    summary: Gears in several stages multiply their ratios. Planetary gears fit a large ratio into a small space.
+    level: core
+    needs: [gear-ratio, degrees-of-freedom]
+    aliases: [planetary-gear]
+    sources: [steeneken-introductory-dynamics]
+  - id: cam
+    title: Cams
+    summary: A turning disc with a bump lifts a rod in a rhythm that the shape of the disc decides.
+    level: core
+    needs: [crankshaft]
+    sources: []
+  - id: flywheel
+    title: Flywheels
+    summary: A heavy wheel stores energy while it turns, and evens out an engine that pushes in jerks.
+    level: core
+    needs: [physics/moment-of-inertia, combustion-engine]
+    sources: [steeneken-introductory-dynamics, moore-mechanics-map]
+  - id: balancing
+    title: Balancing
+    summary: If the mass of a wheel isn't spread evenly round its axle, it shakes its bearings at every turn.
+    level: core
+    needs: [physics/centripetal-force, physics/centre-of-mass]
+    sources: [steeneken-introductory-dynamics]
+
+lessons:
+  - id: bars-in-a-loop
+    title: Bars in a loop
+    short: Bars in a loop
+    goal: Count how something can move, then make it draw a curve.
+    teaches: [degrees-of-freedom, four-bar-linkage]
+  - id: gears-upon-gears
+    title: Gears upon gears
+    short: Gears upon gears
+    goal: How a small, fast motor turns a huge, slow drum.
+    teaches: [gear-train]
+  - id: a-bump-that-keeps-time
+    title: A bump that keeps time
+    short: A bump that keeps time
+    goal: How a music box and an engine know when to act.
+    teaches: [cam]
+  - id: turning-smoothly
+    title: Turning smoothly
+    short: Turning smoothly
+    goal: What a heavy wheel saves up, and why tyres carry small weights.
+    teaches: [flywheel, balancing]
+
+checkpoint:
+  id: mechanisms-checkpoint
+  title: Bring it to life
+  short: Checkpoint
+  goal: Choose the parts that make a toy move as you want.

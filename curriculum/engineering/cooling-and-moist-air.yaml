@@ -1,0 +1,69 @@
+format: unit/1
+id: cooling-and-moist-air
+title: Cooling and moist air
+question: How can a fridge make the inside colder while warming the room?
+summary: Reversed heat cycles move heat uphill, and water vapour in the air decides condensation, fog and cooling by evaporation.
+
+animal:
+  model: kangaroo-rat
+  name: Kangaroo rat
+  story: >-
+    As a kangaroo rat breathes, evaporation cools its nasal passages to about 24 °C. Warm, moist air leaving its lungs then condenses water onto those cooler walls, helping the desert rodent recover moisture that would otherwise escape.
+  source: wikipedia-xerocole
+  where: "Wikipedia 'Xerocole', Section 1.1.1 'During evaporation'."
+  link: https://en.wikipedia.org/wiki/Xerocole
+
+concepts:
+  - id: vapour-compression-cycle
+    title: Vapour-compression cooling
+    summary: A refrigerant evaporates to absorb heat, is compressed to higher pressure and temperature, condenses to shed heat, and expands back down.
+    level: core
+    needs: [steady-flow-energy-balance, physics/latent-heat]
+    related: [physics/phase-transition]
+    aliases: [refrigeration-cycle, heat-pump]
+    sources: [cleynen-engineering-thermodynamics, wikipedia-vapour-compression-refrigeration]
+  - id: coefficient-of-performance
+    title: Coefficient of performance
+    summary: The useful cooling or heating moved divided by the work supplied. It can exceed one because the cycle shifts existing heat.
+    level: core
+    needs: [vapour-compression-cycle, physics/second-law-of-thermodynamics]
+    aliases: [cop]
+    sources: [cleynen-engineering-thermodynamics, wikipedia-coefficient-of-performance]
+  - id: relative-humidity
+    title: Relative humidity
+    summary: Water vapour pressure in air divided by the saturation vapour pressure at the same temperature. Cooling air raises relative humidity.
+    level: core
+    needs: [physics/pressure, physics/temperature]
+    related: [chemistry/vapour-pressure]
+    sources: [wikipedia-humidity]
+  - id: dew-point
+    title: Dew point in air conditioning
+    summary: The temperature to which moist air at fixed pressure and water content must cool for relative humidity to reach 100 per cent and condense.
+    level: core
+    needs: [relative-humidity]
+    related: [earth-science/dew-point]
+    sources: [wikipedia-dew-point]
+  - id: evaporative-cooling
+    title: Evaporative cooling
+    summary: Evaporating water absorbs latent heat from dry air, cooling it without a compressor. It works best when humidity is low.
+    level: core
+    needs: [relative-humidity, physics/latent-heat]
+    sources: [wikipedia-evaporative-cooler]
+
+lessons:
+  - id: pumping-heat-uphill
+    title: Pumping heat uphill
+    short: Pumping heat uphill
+    goal: How a fridge loops a phase-changing fluid, and why its performance beats one.
+    teaches: [vapour-compression-cycle, coefficient-of-performance]
+  - id: water-hidden-in-air
+    title: Water hidden in air
+    short: Water in air
+    goal: Why cold windows mist up, and when evaporating water cools a room.
+    teaches: [relative-humidity, dew-point, evaporative-cooling]
+
+checkpoint:
+  id: cooling-and-moist-air-checkpoint
+  title: Keep it cool and dry
+  short: Checkpoint
+  goal: Choose between vapour compression and evaporative cooling, and spot where condensation forms.
