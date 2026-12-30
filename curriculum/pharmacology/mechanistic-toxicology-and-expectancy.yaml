@@ -1,0 +1,90 @@
+format: unit/1
+id: mechanistic-toxicology-and-expectancy
+title: Expectancy, mixtures and the exposome
+question: How do molecules, mixtures and expectations shape risk across a lifetime?
+summary: Nocebo neurobiology, psychedelic biased signalling, adverse outcome pathways, chemical exposome mixtures, pharmaceutical pollution and microphysiological toxicity testing.
+
+animal:
+  model: dog-whelk
+  name: Dog whelk
+  story: >-
+    In the late 1960s researchers noticed dog whelks (Nucella lapillus) developing imposex, later linked in 1981 to tributyltin antifouling paints. The resulting population declines helped drive the 2008 global ban on tributyltin ship coatings.
+  source: wikipedia-imposex
+  where: Lead paragraph and History section
+  link: https://en.wikipedia.org/wiki/Imposex
+
+concepts:
+  - id: nocebo-neurobiology
+    title: Neurobiology of the nocebo effect
+    summary: Negative expectations activate brain pain and anxiety circuits, raising perceived side effects even after inert placebos and confounding clinical safety reporting.
+    level: expert
+    needs: [placebo-effect-basics, clinical-trial-phases, neuroscience/pain-modulation]
+    aliases: [nocebo-effect, expectancy-neurobiology]
+    sources: [colloca-nocebo-effect, wikipedia-placebo]
+
+  - id: psychedelic-biased-signalling
+    title: Biased signalling at serotonin 5-HT2A
+    summary: Classic psychedelics bind cortical 5-HT2A receptors yet recruit distinct downstream G-protein, arrestin and intracellular signalling pathways, fuelling open debates over plasticity versus perception.
+    level: expert
+    needs: [biased-agonism, neuroscience/serotonin-system]
+    aliases: [5-ht2a-bias, neuroplastogen-debate]
+    sources: [wacker-biased-signaling-psychedelic-action, guide-to-pharmacology]
+
+  - id: adverse-outcome-pathways
+    title: Adverse outcome pathways
+    summary: AOPs map a causal chain from a molecular initiating event through cellular key events to organ or population harm, organising mechanistic risk assessment across chemicals.
+    level: expert
+    needs: [reactive-metabolites-and-dili, oxidative-stress-and-organ-injury]
+    aliases: [aop-framework, molecular-initiating-event]
+    sources: [schillemans-common-adverse-outcome-pathway, van-gestel-environmental-toxicology]
+
+  - id: chemical-exposome-and-mixtures
+    title: The chemical exposome and mixture risk
+    summary: Early life exposes organisms to hundreds of low-level chemicals simultaneously. Exposomics measures combined mixtures rather than testing one isolated compound at a time.
+    level: expert
+    needs: [adverse-outcome-pathways, drug-interaction-quantification]
+    related: [biophysics/low-dose-question]
+    aliases: [exposome, chemical-mixtures]
+    sources: [krausova-understanding-chemical-exposome-during, van-gestel-environmental-toxicology]
+
+  - id: environmental-pharmaceuticals
+    title: Pharmaceuticals in soil and water
+    summary: Excreted human and veterinary medicines persist in wastewater, soil and wildlife, disrupting non-target organisms and selecting for resistance across ecosystems.
+    level: expert
+    needs: [excretion-and-half-life, ecology/biomagnification, chemistry/persistence]
+    related: [microbiology-and-immunology/antibiotic-resistance]
+    aliases: [ecopharmacology, pharmaceuticals-in-environment]
+    sources: [zhang-pollution-soil-pharmaceuticals-implications, van-gestel-environmental-toxicology, wikipedia-imposex]
+
+  - id: microphysiological-toxicity-models
+    title: Organs-on-chips and next-gen toxicity tests
+    summary: Microfluidic multi-organ chips and human organoids aim to model metabolism and immune toxicity of new biologics where animal models fall short.
+    level: expert
+    needs: [preclinical-admet-testing, biologics-and-rna-therapeutics, adverse-outcome-pathways]
+    aliases: [organs-on-a-chip, new-approach-methodologies]
+    sources: [maulana-opportunities-microphysiological-systems-toxicity, macrae-zebrafish-mainstream-model-vivo]
+
+lessons:
+  - id: expectancy-and-cortical-bias
+    title: Nocebo and receptor bias frontiers
+    short: Nocebo and biased signalling
+    goal: Examine how negative expectations reshape clinical outcomes and how 5-HT2A signalling bias drives current research.
+    teaches: [nocebo-neurobiology, psychedelic-biased-signalling]
+
+  - id: pathways-and-the-exposome
+    title: AOPs and mixture exposomics
+    short: AOPs and the exposome
+    goal: Connect molecular initiating events to causal adverse outcome pathways and mixture exposomics.
+    teaches: [adverse-outcome-pathways, chemical-exposome-and-mixtures]
+
+  - id: residues-and-organ-chips
+    title: Residues and organs-on-chips
+    short: Residues and organ chips
+    goal: Examine how pharmaceutical residues affect ecosystems and how organ chips advance safety testing.
+    teaches: [environmental-pharmaceuticals, microphysiological-toxicity-models]
+
+checkpoint:
+  id: mechanistic-toxicology-and-expectancy-checkpoint
+  title: Weigh risk from cell to ecosystem
+  short: Checkpoint
+  goal: Integrate expectancy, signalling bias, AOP chains, mixture exposure, environmental persistence and chip assays.

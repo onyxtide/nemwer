@@ -1,0 +1,83 @@
+format: unit/1
+id: precision-pharmacogenomics
+title: Frontiers in pharmacogenomics
+question: What lies beyond single common gene variants in predicting drug response?
+summary: Preemptive panel testing, rare structural PGx variants, global ancestry diversity, phenoconversion, proteogenomics and unimolecular polypharmacology.
+
+animal:
+  model: brazilian-wandering-spider
+  name: Brazilian wandering spider
+  story: >-
+    Brazilian wandering spider (Phoneutria nigriventer) venom packs PhTx3 peptides that block calcium channels and glutamate release. Studies report striking sensitivity differences across species and venom variation between sexes, highlighting why biological context shapes drug response.
+  source: wikipedia-phoneutria-nigriventer
+  where: Toxicity and prey section
+  link: https://en.wikipedia.org/wiki/Phoneutria_nigriventer
+
+concepts:
+  - id: preemptive-panel-testing
+    title: Preemptive pharmacogenomic panels
+    summary: Rather than testing one gene after an adverse event, preemptive panels record many drug-response loci once and store structured interpretations for future reference.
+    level: expert
+    needs: [drug-response-biomarkers, pharmacogenetics-vs-pharmacogenomics]
+    aliases: [preemptive-pgx, panel-genotyping]
+    sources: [haidar-pharmacogenomics-preemptive-testing, clinpgx]
+
+  - id: rare-and-structural-pgx-variants
+    title: Rare and complex pharmacogene variants
+    summary: Common star alleles leave substantial variability unexplained. Long-read sequencing uncovers rare variants, hybrids and complex structural rearrangements inside polymorphic pharmacogenes.
+    level: expert
+    needs: [cyp2d6-and-polymorphic-enzymes, preemptive-panel-testing, genetics/genome-wide-association]
+    related: [genetics/polygenic-score]
+    aliases: [rare-pgx-variants, hybrid-alleles]
+    sources: [lauschke-pharmacogenomics-beyond-single-common, taylor-review-important-role-cyp2d6]
+
+  - id: global-diversity-in-pgx
+    title: Ancestry diversity in pharmacogenetics
+    summary: Most early catalogues sampled European cohorts. Studying genetically diverse populations, including African cohorts, reveals distinct allele frequencies and novel functional variants worldwide.
+    level: expert
+    needs: [rare-and-structural-pgx-variants]
+    aliases: [pgx-diversity, population-pharmacogenomics]
+    sources: [yalcouye-enhancing-large-scale-pharmacogenetic, clinpgx]
+
+  - id: phenoconversion-and-endogenous-markers
+    title: Phenoconversion and metabolic biomarkers
+    summary: Disease, age or co-administered CYP inhibitors can shift a genetic normal metaboliser to behave like a poor one. Circulating endogenous markers capture real-time capacity.
+    level: expert
+    needs: [metaboliser-phenotypes, cyp-inhibition-mechanisms, cyp-induction-and-nuclear-receptors]
+    aliases: [phenoconversion, endogenous-cyp-biomarkers]
+    sources: [tremmel-circulating-biomarkers-instead-genotyping, hakkola-cyp-enzymes]
+
+  - id: proteogenomics-and-ehr-discovery
+    title: Proteogenomics and biobank drug discovery
+    summary: Pairing mass-spectrometry proteomics with linked health-record genomics uncovers causal drug targets and explains why mRNA abundance fails to match actual drug-target protein levels.
+    level: expert
+    needs: [genetics/genome-wide-association, target-validation, adaptive-and-biomarker-trials]
+    aliases: [ehr-genomics, proteogenomic-targets]
+    sources: [joshi-mass-spectrometrybased-proteogenomics-new, krebs-harnessing-power-electronic-health]
+
+  - id: polypharmacology-and-precision-therapy
+    title: Unimolecular polypharmacology
+    summary: Deliberately designing a single peptide or molecule to activate two or more complementary receptors merges distinct physiological pathways while simplifying pharmacokinetics.
+    level: expert
+    needs: [operational-model-of-agonism, network-pharmacology]
+    aliases: [multi-agonist, dual-agonism]
+    sources: [zhou-weight-loss-blockbuster-development, nogales-network-pharmacology]
+
+lessons:
+  - id: beyond-single-gene-tests
+    title: Panels, rare variants and diversity
+    short: Panels and PGx diversity
+    goal: Understand why preemptive panels, rare structural variants and global ancestry sampling sharpen pharmacogenomics.
+    teaches: [preemptive-panel-testing, rare-and-structural-pgx-variants, global-diversity-in-pgx]
+
+  - id: dynamic-phenotypes-and-multi-targets
+    title: Phenoconversion and multi-agonists
+    short: Phenoconversion and design
+    goal: Explain why genetics differs from live phenotype and how biobanks and polypharmacology inform precision drugs.
+    teaches: [phenoconversion-and-endogenous-markers, proteogenomics-and-ehr-discovery, polypharmacology-and-precision-therapy]
+
+checkpoint:
+  id: precision-pharmacogenomics-checkpoint
+  title: Audit a precision prediction
+  short: Checkpoint
+  goal: Catch missing rare variants, ancestry gaps, phenoconversion and multi-receptor synergies in complex cases.

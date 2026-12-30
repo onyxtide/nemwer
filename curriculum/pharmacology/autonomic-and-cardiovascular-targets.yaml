@@ -1,0 +1,99 @@
+format: unit/1
+id: autonomic-and-cardiovascular-targets
+title: Autonomic and heart targets
+question: How do drugs shift heart rate, blood vessels and blood clotting?
+summary: Cholinergic, adrenergic, neuromuscular, renal-hormonal, calcium-channel, nitric-oxide and clotting-cascade drug mechanisms.
+
+animal:
+  model: jararaca
+  name: Jararaca
+  story: >-
+    Angiotensin-converting enzyme (ACE) inhibitors, widely studied medicines that relax blood vessels and reduce strain on the heart, were developed from a peptide first discovered in the venom of the South American pit viper Bothrops jararaca.
+  source: wikipedia-bothrops-jararaca
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Bothrops_jararaca
+
+concepts:
+  - id: cholinergic-pharmacology
+    title: Cholinergic agonists and blockers
+    summary: Cholinergic drugs mimic or block acetylcholine at muscarinic or nicotinic receptors, or slow acetylcholinesterase so endogenous transmitter lingers longer at synapses.
+    level: core
+    needs: [agonist-and-antagonist, receptor-antagonism-types, neuroscience/acetylcholine-in-the-brain]
+    aliases: [muscarinic-agonists, anticholinergics, ache-inhibitors]
+    sources: [guide-to-pharmacology, wikipedia-agonist, wikipedia-receptor-antagonist]
+
+  - id: adrenergic-pharmacology
+    title: Adrenergic receptors and modulators
+    summary: Alpha and beta adrenergic receptors mediate sympathetic signals. Selective agonists and blockers adjust airway tone, heart rate and blood-vessel constriction separately.
+    level: core
+    needs: [agonist-and-antagonist, cell-biology/g-protein-coupled-receptor, selective-action-and-safety-margin]
+    aliases: [beta-blockers, alpha-agonists, sympathomimetics]
+    sources: [guide-to-pharmacology, ochi-sir-james-black-man]
+
+  - id: autonomic-ganglion-and-nmj
+    title: Neuromuscular junction blockers
+    summary: Depolarising and non-depolarising blockers act on nicotinic receptors at skeletal muscle end-plates to stop acetylcholine signalling, halting contraction temporarily.
+    level: core
+    needs: [cholinergic-pharmacology, neuroscience/neuromuscular-junction]
+    aliases: [nmj-blockers, nicotinic-antagonists]
+    sources: [wikipedia-alpha-bungarotoxin, guide-to-pharmacology]
+
+  - id: raas-and-renal-targets
+    title: Renin-angiotensin and diuretic targets
+    summary: ACE inhibitors and angiotensin receptor blockers dampen vessel constriction, while diuretics inhibit ion transporters along kidney tubules to shift water and salt balance.
+    level: core
+    needs: [drug-target-families, renal-handling-of-drugs]
+    related: [cell-biology/coupled-transport]
+    aliases: [ace-inhibitors, arbs, diuretic-mechanisms]
+    sources: [wikipedia-bothrops-jararaca, guide-to-pharmacology]
+
+  - id: calcium-channel-blockers
+    title: Calcium channel blockers in circulation
+    summary: Blocking voltage-gated calcium entry reduces contraction strength in vascular smooth muscle and slows electrical conduction through specialised heart pacemaker cells.
+    level: core
+    needs: [drug-target-families, biophysics/ion-channels, receptor-antagonism-types]
+    aliases: [dihydropyridines, l-type-blockers]
+    sources: [guide-to-pharmacology, wikipedia-ziconotide]
+
+  - id: vascular-and-nitric-oxide-targets
+    title: Nitric oxide and cGMP signalling
+    summary: Organic nitrates donate nitric oxide, raising cyclic GMP inside smooth muscle to relax blood vessels. Phosphodiesterase inhibitors preserve that signal longer.
+    level: core
+    needs: [cell-biology/second-messenger, drug-target-families]
+    related: [biochemistry/allosteric-enzyme]
+    aliases: [vasodilators, pde5-inhibitors, cgmp-pathway]
+    sources: [guide-to-pharmacology, wikipedia-nitrophorin]
+
+  - id: haemostasis-and-anticoagulants
+    title: Anticoagulant and antiplatelet targets
+    summary: Antiplatelets dampen platelet activation pathways, while anticoagulants inhibit clotting proteases such as thrombin or factor Xa directly or block vitamin K recycling.
+    level: core
+    needs: [biochemistry/competitive-inhibition, selective-action-and-safety-margin]
+    related: [biochemistry/irreversible-inhibition]
+    aliases: [direct-oral-anticoagulants, antiplatelet-mechanisms, factor-xa-inhibitors]
+    sources: [olie-oral-anticoagulants-beyond-warfarin, guide-to-pharmacology]
+
+lessons:
+  - id: autonomic-receptor-switches
+    title: Cholinergic and adrenergic switches
+    short: Autonomic switches
+    goal: Contrast acetylcholine and adrenaline receptor families, including neuromuscular blockade.
+    teaches: [cholinergic-pharmacology, adrenergic-pharmacology, autonomic-ganglion-and-nmj]
+
+  - id: vessels-kidney-and-heart-targets
+    title: Heart, vessel and kidney targets
+    short: Heart and kidney targets
+    goal: See how ACE inhibitors, diuretics and calcium channel blockers shift fluid and vascular tone.
+    teaches: [raas-and-renal-targets, calcium-channel-blockers]
+
+  - id: nitric-oxide-and-clotting
+    title: Nitric oxide and clotting blockers
+    short: Nitric oxide and clotting
+    goal: Link cyclic GMP signalling to vessel relaxation and compare antiplatelet and anticoagulant targets.
+    teaches: [vascular-and-nitric-oxide-targets, haemostasis-and-anticoagulants]
+
+checkpoint:
+  id: autonomic-and-cardiovascular-targets-checkpoint
+  title: Match target to body effect
+  short: Checkpoint
+  goal: Predict physiological shifts from blocking or activating autonomic, renal, vascular and clotting targets.

@@ -1,0 +1,85 @@
+format: unit/1
+id: genes-and-drug-response
+title: Genes and drug response
+question: Why does the same molecule act differently in different people?
+summary: Pharmacogenetics, metaboliser phenotypes, CYP2D6 polymorphisms, transporter and target variants, HLA hypersensitivity and response biomarkers.
+
+animal:
+  model: collie
+  name: Rough Collie
+  story: >-
+    Many Rough Collies carry a mutant MDR1 gene encoding the P-glycoprotein efflux pump, making them unusually sensitive to ivermectin and related drugs. Genetic screening identifies carriers before such medicines are ever considered.
+  source: wikipedia-rough-collie
+  where: Health section
+  link: https://en.wikipedia.org/wiki/Rough_Collie
+
+concepts:
+  - id: pharmacogenetics-vs-pharmacogenomics
+    title: Pharmacogenetics and pharmacogenomics
+    summary: Pharmacogenetics examines how single genes change drug response. Pharmacogenomics widens that lens to variation across the entire genome and its effect on drug handling.
+    level: core
+    needs: [genetics/genetic-variant, pharmacokinetics-adme, pharmacodynamics-overview]
+    aliases: [pgx, pharmacogenetics]
+    sources: [clinpgx, wikipedia-pharmacogenetics]
+
+  - id: metaboliser-phenotypes
+    title: Four classic metaboliser phenotypes
+    summary: Allele combinations sort people into poor, intermediate, normal or ultrarapid metabolisers. Poor metabolisers accumulate active drug; ultrarapid ones may fail to convert prodrugs safely.
+    level: core
+    needs: [pharmacogenetics-vs-pharmacogenomics, prodrugs-and-active-metabolites, hepatic-extraction-and-clearance]
+    aliases: [poor-metaboliser, ultrarapid-metaboliser, star-alleles]
+    sources: [clinpgx, taylor-review-important-role-cyp2d6]
+
+  - id: cyp2d6-and-polymorphic-enzymes
+    title: Polymorphic drug-metabolising enzymes
+    summary: Genes such as CYP2D6 carry deletions, loss-of-function variants and gene duplications. Copy-number changes shift metabolic speed across orders of magnitude.
+    level: core
+    needs: [metaboliser-phenotypes, genetics/copy-number-variation]
+    related: [biochemistry/cytochrome-p450]
+    aliases: [cyp2d6-variants, cyp2c19-variants]
+    sources: [taylor-review-important-role-cyp2d6, clinpgx]
+
+  - id: transporter-and-target-variants
+    title: Transporter and target polymorphisms
+    summary: Variants in efflux pumps like ABCB1 or receptor proteins alter how much drug enters sensitive tissues or how tightly it binds its target.
+    level: core
+    needs: [pharmacogenetics-vs-pharmacogenomics, tissue-barriers-and-reservoirs]
+    related: [biochemistry/abc-transporters]
+    aliases: [abcb1-mdr1, target-polymorphism]
+    sources: [clinpgx, wikipedia-ivermectin, wikipedia-rough-collie]
+
+  - id: hla-hypersensitivity-mechanisms
+    title: HLA-linked drug hypersensitivity
+    summary: Certain drugs bind specific HLA immune-presenting proteins, presenting altered self-peptides to T cells and sparking delayed, severe hypersensitivity reactions.
+    level: core
+    needs: [adverse-drug-reactions, pharmacogenetics-vs-pharmacogenomics]
+    related: [microbiology-and-immunology/delayed-allergy]
+    aliases: [immunogenomics, hla-b-hypersensitivity]
+    sources: [clinpgx, wikipedia-pharmacogenetics]
+
+  - id: drug-response-biomarkers
+    title: Companion tests and biomarkers
+    summary: Measurable markers such as a gene variant, receptor protein or metabolic ratio indicate who is likely to respond strongly or face higher toxicity risk.
+    level: core
+    needs: [genetics/genetic-testing, metaboliser-phenotypes]
+    aliases: [companion-diagnostics, pharmacogenomic-biomarker]
+    sources: [clinpgx, haidar-pharmacogenomics-preemptive-testing]
+
+lessons:
+  - id: inherited-speed-limits
+    title: Inherited metabolic speed limits
+    short: Inherited speed limits
+    goal: Link gene alleles and copy numbers to poor, normal and ultrarapid metaboliser phenotypes.
+    teaches: [pharmacogenetics-vs-pharmacogenomics, metaboliser-phenotypes, cyp2d6-and-polymorphic-enzymes]
+
+  - id: transporters-hla-and-biomarkers
+    title: Transporters, HLA and gene tests
+    short: Transporters, HLA and tests
+    goal: Explain how transporter variants, HLA binding and companion biomarkers predict individual drug responses.
+    teaches: [transporter-and-target-variants, hla-hypersensitivity-mechanisms, drug-response-biomarkers]
+
+checkpoint:
+  id: genes-and-drug-response-checkpoint
+  title: Interpret a genetic response shift
+  short: Checkpoint
+  goal: Predict exposure, prodrug activation or hypersensitivity risk from a described variant without suggesting any dose.

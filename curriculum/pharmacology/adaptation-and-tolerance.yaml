@@ -1,0 +1,85 @@
+format: unit/1
+id: adaptation-and-tolerance
+title: When receptors push back
+question: Why can the same signal produce a weaker response over time?
+summary: Spare receptors, desensitisation, downregulation, tolerance, tachyphylaxis, rebound withdrawal and receptor sensitisation.
+
+animal:
+  model: southern-grasshopper-mouse
+  name: Southern grasshopper mouse
+  story: >-
+    The southern grasshopper mouse preys on Arizona bark scorpions despite repeated stings. Its venom binds to a glutamic acid residue on the mouse's Nav1.8 sodium channel, blocking nerve firing and briefly silencing pain signals.
+  source: wikipedia-southern-grasshopper-mouse
+  where: Biology section
+  link: https://en.wikipedia.org/wiki/Southern_grasshopper_mouse
+
+concepts:
+  - id: spare-receptors
+    title: Spare receptors and reserve
+    summary: Many tissues reach their maximum response while only a small fraction of receptors are occupied, leaving spare receptors that preserve high sensitivity.
+    level: core
+    needs: [full-partial-inverse-agonists, affinity-and-kd]
+    aliases: [receptor-reserve]
+    sources: [wikipedia-pharmacodynamics, guide-to-pharmacology]
+
+  - id: receptor-desensitisation
+    title: Acute receptor desensitisation
+    summary: Sustained agonist exposure triggers rapid uncoupling, often through phosphorylation and arrestin recruitment, dimming receptor output within seconds to minutes.
+    level: core
+    needs: [graded-dose-response, cell-biology/g-protein-coupled-receptor]
+    related: [biochemistry/phosphorylation-switch]
+    aliases: [receptor-uncoupling, arrestin-desensitisation]
+    sources: [wikipedia-drug-tolerance, lohse-gpcr-signaling]
+
+  - id: receptor-downregulation
+    title: Internalisation and downregulation
+    summary: Over hours or days of constant stimulation, cells pull receptors inside and degrade them, shrinking total receptor count on the surface.
+    level: core
+    needs: [receptor-desensitisation]
+    related: [cell-biology/transport-vesicle]
+    aliases: [receptor-internalisation, endocytosis-of-receptors]
+    sources: [wikipedia-drug-tolerance, lohse-gpcr-signaling]
+
+  - id: tolerance-and-tachyphylaxis
+    title: Tolerance and tachyphylaxis
+    summary: Tolerance is a gradual decline in drug response after repeated exposure. Tachyphylaxis develops much faster, sometimes within minutes, as mediators deplete or receptors desensitise.
+    level: core
+    needs: [receptor-desensitisation, receptor-downregulation]
+    aliases: [tachyphylaxis, pharmacodynamic-tolerance]
+    sources: [wikipedia-drug-tolerance]
+
+  - id: drug-withdrawal-rebound
+    title: Adaptation and rebound effects
+    summary: When a drug pushes physiology one way for long periods, homeostatic adjustments oppose it. Abrupt removal can unmask an overshoot called rebound.
+    level: core
+    needs: [tolerance-and-tachyphylaxis]
+    related: [biochemistry/feedback-inhibition]
+    aliases: [physiological-dependence, rebound-phenomenon]
+    sources: [wikipedia-drug-tolerance]
+
+  - id: sensitisation-and-upregulation
+    title: Receptor upregulation and supersensitivity
+    summary: Prolonged blockade or loss of normal signalling prompts cells to display extra receptors, heightening sensitivity when the natural signal or agonist returns.
+    level: core
+    needs: [receptor-antagonism-types, receptor-downregulation]
+    aliases: [supersensitivity, receptor-upregulation]
+    sources: [wikipedia-drug-tolerance, guide-to-pharmacology]
+
+lessons:
+  - id: reserve-and-rapid-dimming
+    title: Spare receptors and dimming
+    short: Reserve and dimming
+    goal: See how spare receptors amplify sensitivity and how phosphorylation rapidly dials signalling down.
+    teaches: [spare-receptors, receptor-desensitisation, receptor-downregulation]
+
+  - id: tolerance-rebound-and-recovery
+    title: Tolerance, rebound and sensitivity
+    short: Tolerance and rebound
+    goal: Contrast slow tolerance with rapid tachyphylaxis, and explain rebound and receptor upregulation.
+    teaches: [tolerance-and-tachyphylaxis, drug-withdrawal-rebound, sensitisation-and-upregulation]
+
+checkpoint:
+  id: adaptation-and-tolerance-checkpoint
+  title: Explain shifting responses
+  short: Checkpoint
+  goal: Diagnose whether a changed drug response reflects reserve, desensitisation, downregulation, rebound or upregulation.

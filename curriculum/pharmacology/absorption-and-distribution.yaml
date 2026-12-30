@@ -1,0 +1,84 @@
+format: unit/1
+id: absorption-and-distribution
+title: Crossing membranes and reaching tissues
+question: What decides where a molecule ends up inside the body?
+summary: Ion trapping, gut dissolution, first-pass extraction, plasma protein binding, apparent volume of distribution and tissue barriers.
+
+animal:
+  model: assassin-bug
+  name: Assassin bug
+  story: >-
+    The blood-feeding bug Rhodnius prolixus carries nitric oxide bound to ferric heme inside salivary proteins called nitrophorins. As local pH rises from about 5 in saliva to 7.4 in host tissue, nitric oxide is released.
+  source: wikipedia-nitrophorin
+  where: Purpose and description section
+  link: https://en.wikipedia.org/wiki/Nitrophorin
+
+concepts:
+  - id: ph-partition-and-ion-trapping
+    title: Ionisation and pH trapping
+    summary: Uncharged weak acids and bases diffuse across lipid membranes far faster than charged ions. Local pH differences therefore trap ionised forms on one side.
+    level: core
+    needs: [entry-routes-and-barriers, chemistry/ph-scale]
+    related: [chemistry/octanol-water-partition, chemistry/speciation]
+    aliases: [ion-trapping, ph-partition-hypothesis]
+    sources: [stielow-bioavailability-drugsthe-current-state, wikipedia-bioavailability]
+
+  - id: dissolution-and-gut-transit
+    title: Dissolution and gut variability
+    summary: Before entering gut cells, a solid must dissolve. Stomach emptying, intestinal pH, bile salts and transit speed strongly reshape oral absorption.
+    level: core
+    needs: [absorption-and-bioavailability, ph-partition-and-ion-trapping]
+    aliases: [oral-absorption, biopharmaceutics-classification]
+    sources: [vinarov-impact-gastrointestinal-tract-variability, stielow-bioavailability-drugsthe-current-state]
+
+  - id: first-pass-metabolism
+    title: First-pass extraction
+    summary: Molecules absorbed from the gut travel to the liver via the portal vein before reaching the body. Gut and liver enzymes may clear most upfront.
+    level: core
+    needs: [drug-metabolism-overview, absorption-and-bioavailability]
+    aliases: [presystemic-metabolism, first-pass-effect]
+    sources: [wikipedia-first-pass-effect, wikipedia-bioavailability]
+
+  - id: plasma-protein-binding
+    title: Binding to plasma proteins
+    summary: Many drugs travel reversibly attached to albumin or other blood proteins. Only the unbound fraction crosses membranes to act on targets or be cleared.
+    level: core
+    needs: [distribution-in-tissues, biochemistry/reversible-binding]
+    aliases: [free-fraction, albumin-binding]
+    sources: [wikipedia-volume-of-distribution, wikipedia-pharmacokinetics]
+
+  - id: apparent-volume-of-distribution
+    title: Apparent volume of distribution
+    summary: Volume of distribution relates total amount in the body to blood concentration. Drugs sequestered deeply in fat or tissues show volumes exceeding body water.
+    level: core
+    needs: [plasma-protein-binding]
+    aliases: [vd, tissue-sequestration]
+    sources: [wikipedia-volume-of-distribution]
+
+  - id: tissue-barriers-and-reservoirs
+    title: Barriers, brain entry and reservoirs
+    summary: Tight junctions and efflux pumps restrict entry at the blood-brain barrier and placenta, while adipose tissue or bone can act as slow-release reservoirs.
+    level: core
+    needs: [apparent-volume-of-distribution, neuroscience/blood-brain-barrier]
+    related: [biochemistry/abc-transporters]
+    aliases: [placental-transfer, drug-reservoirs]
+    sources: [wikipedia-pharmacokinetics, wikipedia-volume-of-distribution]
+
+lessons:
+  - id: ph-gut-and-first-pass
+    title: pH trapping and first-pass loss
+    short: pH trapping and first pass
+    goal: Predict how ionisation, gut dissolution and liver first-pass clearance shape oral bioavailability.
+    teaches: [ph-partition-and-ion-trapping, dissolution-and-gut-transit, first-pass-metabolism]
+
+  - id: binding-volume-and-barriers
+    title: Protein binding and distribution
+    short: Binding and distribution
+    goal: Connect unbound fraction to apparent volume of distribution, brain exclusion and tissue reservoirs.
+    teaches: [plasma-protein-binding, apparent-volume-of-distribution, tissue-barriers-and-reservoirs]
+
+checkpoint:
+  id: absorption-and-distribution-checkpoint
+  title: Predict where a compound travels
+  short: Checkpoint
+  goal: Trace how acidity, gut variability, first-pass loss, protein binding and barriers alter drug location.

@@ -1,0 +1,84 @@
+format: unit/1
+id: cyp-enzymes-and-transporters
+title: Metabolic switches and transporters
+question: Why do foods, microbes and other drugs rewrite a molecule's fate?
+summary: Phase I and II biotransformation, CYP inhibition and induction, drug transporter networks, food-drug interactions and gut-microbiome metabolism.
+
+animal:
+  model: tobacco-hornworm
+  name: Tobacco hornworm
+  story: >-
+    The tobacco hornworm (Manduca sexta) uses the cytochrome P450 enzyme CYP6B46 to convert ingested nicotine into a metabolite. A small fraction returns to the haemolymph, converts back to nicotine and escapes through its spiracles as a predator deterrent.
+  source: wikipedia-tobacco-hornworm
+  where: Life cycle section, Defense subsection
+  link: https://en.wikipedia.org/wiki/Manduca_sexta
+
+concepts:
+  - id: phase-i-and-ii-biotransformation
+    title: Phase I and Phase II reactions
+    summary: Phase I enzymes expose or add polar handles via oxidation, reduction or hydrolysis. Phase II transferases attach bulky polar tags such as glucuronide or sulphate.
+    level: advanced
+    needs: [drug-metabolism-overview, biochemistry/cytochrome-p450]
+    related: [cell-biology/smooth-er]
+    aliases: [conjugation-reactions, xenobiotic-metabolism]
+    sources: [zhao-cytochrome-p450-enzymes-drug, hakkola-cyp-enzymes]
+
+  - id: cyp-inhibition-mechanisms
+    title: Reversible and mechanism-based CYP inhibition
+    summary: Inhibitors slow cytochrome P450 enzymes competitively or bind irreversibly as reactive intermediates, halting metabolism rapidly until cells synthesise fresh enzyme protein.
+    level: advanced
+    needs: [phase-i-and-ii-biotransformation, biochemistry/competitive-inhibition, biochemistry/irreversible-inhibition]
+    aliases: [time-dependent-inhibition, mbi-cyp]
+    sources: [hakkola-cyp-enzymes, zhao-cytochrome-p450-enzymes-drug]
+
+  - id: cyp-induction-and-nuclear-receptors
+    title: Enzyme induction via nuclear receptors
+    summary: Drugs activating nuclear receptors such as PXR, CAR or AhR ramp up CYP transcription over days, accelerating clearance of co-administered substrates.
+    level: advanced
+    needs: [cyp-inhibition-mechanisms, cell-biology/nuclear-receptor, biochemistry/nuclear-receptors]
+    aliases: [pxr-car-ahr, enzyme-induction]
+    sources: [hakkola-cyp-enzymes, zhao-cytochrome-p450-enzymes-drug]
+
+  - id: drug-transporter-families
+    title: Influx and efflux drug transporters
+    summary: SLC carriers such as OAT and OATP pull molecules into liver and kidney cells, while ABC pumps like P-gp and MRP export them across membranes.
+    level: advanced
+    needs: [renal-handling-of-drugs, biochemistry/abc-transporters, cell-biology/active-transport]
+    aliases: [oat-oatp-mrp, slc-transporters, remote-sensing-signaling]
+    sources: [nigam-drug-transporters, wikipedia-ivermectin]
+
+  - id: food-drug-interactions
+    title: Pharmacokinetic food-drug interactions
+    summary: Meals alter gut pH, gastric emptying, solubility, efflux transporters and intestinal CYP enzymes, shifting both the rate and total extent of drug absorption.
+    level: advanced
+    needs: [dissolution-and-gut-transit, cyp-inhibition-mechanisms, drug-transporter-families]
+    aliases: [food-effect-pk, grapefruit-mechanism]
+    sources: [koziolek-food-drug-interactions, vinarov-impact-gastrointestinal-tract-variability]
+
+  - id: microbiome-xenobiotic-metabolism
+    title: Gut microbes as a metabolic organ
+    summary: Intestinal bacteria reduce, hydrolyse and deconjugate drugs before absorption or after biliary excretion, reactivating cleared conjugates or altering local bioavailability.
+    level: advanced
+    needs: [phase-i-and-ii-biotransformation, microbiology-and-immunology/microbiome]
+    related: [microbiology-and-immunology/disturbed-microbiome]
+    aliases: [pharmacomicrobiomics, enterohepatic-recycling]
+    sources: [clarke-gut-reactions-breaking-down, hakkola-cyp-enzymes]
+
+lessons:
+  - id: cyp-switches-up-and-down
+    title: Phase reactions and CYP switches
+    short: CYP inhibition and induction
+    goal: Contrast phase I and II chemistry, rapid CYP inhibition and slower nuclear-receptor-driven induction.
+    teaches: [phase-i-and-ii-biotransformation, cyp-inhibition-mechanisms, cyp-induction-and-nuclear-receptors]
+
+  - id: pumps-food-and-gut-microbes
+    title: Transporters, food and microbes
+    short: Transporters, food, microbes
+    goal: See how SLC/ABC transporters, meal physiology and gut bacteria redirect a drug's exposure curve.
+    teaches: [drug-transporter-families, food-drug-interactions, microbiome-xenobiotic-metabolism]
+
+checkpoint:
+  id: cyp-enzymes-and-transporters-checkpoint
+  title: Diagnose a metabolic shift
+  short: Checkpoint
+  goal: Tell CYP inhibition, nuclear-receptor induction, transporter competition, food effects and microbial metabolism apart.

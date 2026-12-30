@@ -1,0 +1,88 @@
+format: unit/1
+id: a-drugs-journey
+title: A drug's journey through the body
+question: Why does swallowing a tablet behave differently from entering the blood directly?
+summary: The four ADME stages that carry a molecule into the body, around the tissues, through chemical change and back out again.
+
+animal:
+  model: milkweed-bug
+  name: Large milkweed bug
+  story: >-
+    The large milkweed bug (Oncopeltus fasciatus) feeds on milkweed plants and sequesters their toxic compounds inside its body, making it noxious to predators. Its bright orange-and-black wings act as a warning signal.
+  source: wikipedia-large-milkweed-bug
+  where: Identification and Diet sections
+  link: https://en.wikipedia.org/wiki/Large_milkweed_bug
+
+concepts:
+  - id: pharmacokinetics-adme
+    title: What the body does to a drug
+    summary: "Pharmacokinetics tracks four linked processes abbreviated ADME: absorption into blood, distribution to tissues, metabolism into new forms and excretion out of the body."
+    level: foundations
+    needs: [drug-and-xenobiotic]
+    related: [cell-biology/membrane-permeability]
+    aliases: [pharmacokinetics, adme]
+    sources: [wikipedia-pharmacokinetics]
+
+  - id: entry-routes-and-barriers
+    title: Routes of entry and body barriers
+    summary: Molecules entering by gut, lung, skin or injection cross different biological barriers and reach the bloodstream at very different speeds and fractions.
+    level: foundations
+    needs: [pharmacokinetics-adme, cell-biology/membrane-permeability]
+    related: [neuroscience/blood-brain-barrier]
+    aliases: [routes-of-administration, mucosal-barriers]
+    sources: [wikipedia-pharmacokinetics, wikipedia-bioavailability]
+
+  - id: absorption-and-bioavailability
+    title: Absorption and bioavailability
+    summary: Bioavailability is the fraction of an unchanged molecule that reaches the general circulation. Incomplete gut uptake or early breakdown lowers it sharply.
+    level: foundations
+    needs: [entry-routes-and-barriers]
+    related: [chemistry/ph-scale]
+    aliases: [bioavailability-basics, systemic-availability]
+    sources: [wikipedia-bioavailability, wikipedia-pharmacokinetics]
+
+  - id: distribution-in-tissues
+    title: Moving from blood to tissues
+    summary: Blood flow, membrane crossing, tissue affinity and binding to plasma proteins govern how widely a drug spreads into organs, fat and brain.
+    level: foundations
+    needs: [absorption-and-bioavailability]
+    related: [neuroscience/blood-brain-barrier]
+    aliases: [drug-distribution]
+    sources: [wikipedia-pharmacokinetics, wikipedia-volume-of-distribution]
+
+  - id: drug-metabolism-overview
+    title: Chemical modification in the liver
+    summary: Enzymes, mainly in the liver and gut wall, transform fat-soluble drugs into more water-soluble metabolites so the body can clear them more easily.
+    level: foundations
+    needs: [distribution-in-tissues]
+    related: [cell-biology/smooth-er, biochemistry/cytochrome-p450]
+    aliases: [biotransformation-overview, hepatic-metabolism-basics]
+    sources: [wikipedia-pharmacokinetics, wikipedia-first-pass-effect]
+
+  - id: excretion-and-half-life
+    title: Leaving the body and half-life
+    summary: Kidneys, liver bile and lungs remove drugs and metabolites. Half-life measures how long the blood concentration takes to fall by half.
+    level: foundations
+    needs: [drug-metabolism-overview, mathematics/doubling-time]
+    related: [mathematics/exponential-distribution]
+    aliases: [drug-excretion, elimination-half-life-basics]
+    sources: [wikipedia-biological-half-life, wikipedia-clearance-pharmacology]
+
+lessons:
+  - id: adme-and-barriers
+    title: Four stages and entry barriers
+    short: ADME and entry barriers
+    goal: Trace how a molecule enters the body and why different routes yield different bioavailability.
+    teaches: [pharmacokinetics-adme, entry-routes-and-barriers, absorption-and-bioavailability]
+
+  - id: spreading-changing-and-leaving
+    title: Spreading, changing and leaving
+    short: Distribution and exit
+    goal: Follow a compound from bloodstream to tissue, through metabolic change, and out on a half-life curve.
+    teaches: [distribution-in-tissues, drug-metabolism-overview, excretion-and-half-life]
+
+checkpoint:
+  id: a-drugs-journey-checkpoint
+  title: Follow a molecule across ADME
+  short: Checkpoint
+  goal: Compare how barrier loss, metabolism and half-life shape a compound's path through the body.

@@ -1,0 +1,86 @@
+format: unit/1
+id: anti-infective-and-immune-targets
+title: Fighting microbes and inflammation
+question: How do molecules hit invading cells or calm an immune cascade?
+summary: Mechanisms of antimicrobial agents, antimalarials, COX and leukotriene blockade, glucocorticoids, antimicrobial peptides and bacteriophages.
+
+animal:
+  model: fire-bellied-toad
+  name: Fire-bellied toad
+  story: >-
+    Skin secretions of the giant fire-bellied toad (Bombina maxima) contain the bombinin family of antimicrobial peptides, including maximins and bombinin H peptides, which show broad activity against microbes in laboratory studies.
+  source: wikipedia-bombinin
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Bombinin
+
+concepts:
+  - id: cell-wall-and-membrane-agents
+    title: Targeting microbial walls and membranes
+    summary: Beta-lactams covalently block bacterial cell-wall enzymes, while other agents bind fungal sterols or bacterial membranes that human cells lack.
+    level: core
+    needs: [selective-toxicity, microbiology-and-immunology/antibiotic-targets, biochemistry/irreversible-inhibition]
+    related: [microbiology-and-immunology/antibiotic-resistance]
+    aliases: [beta-lactam-mechanism, antifungal-membranes]
+    sources: [karwa-how-do-scientists-develop, letek-alexander-fleming-discoverer-antibiotic]
+
+  - id: nucleic-acid-and-folate-targets
+    title: Microbial metabolism and genome targets
+    summary: Some antimicrobials block bacterial folate synthesis, topoisomerases or RNA polymerase. Ribosome blockers exploit differences between bacterial and human translation machinery.
+    level: core
+    needs: [selective-toxicity, biochemistry/antibiotics-on-the-ribosome]
+    related: [microbiology-and-immunology/ways-to-resist]
+    aliases: [antimetabolites, fluoroquinolone-mechanism]
+    sources: [karwa-how-do-scientists-develop, guide-to-pharmacology]
+
+  - id: antiviral-and-antimalarial-targets
+    title: Antiviral and antimalarial mechanisms
+    summary: Antivirals interrupt viral entry, polymerases or proteases, while antimalarial candidates exploit parasite-specific enzymes such as aminoacyl-tRNA synthetases and food-vacuole chemistry.
+    level: core
+    needs: [selective-toxicity, biochemistry/competitive-inhibition]
+    related: [microbiology-and-immunology/antibiotic-resistance]
+    aliases: [viral-polymerase-inhibitors, antimalarial-mechanisms]
+    sources: [xie-targeting-aminoacyl-trna-synthetases, wikipedia-tectitethya-crypta]
+
+  - id: cox-and-eicosanoid-blockade
+    title: COX and leukotriene inhibitors
+    summary: Non-steroidal anti-inflammatory drugs inhibit cyclooxygenase enzymes, trimming prostaglandin signals behind pain and fever. Other inhibitors block leukotriene biosynthesis in airways.
+    level: core
+    needs: [biochemistry/eicosanoids, biochemistry/competitive-inhibition, biochemistry/irreversible-inhibition]
+    aliases: [nsaid-mechanism, cyclooxygenase-inhibitors, leukotriene-inhibitors]
+    sources: [haeggstrom-structures-leukotriene-biosynthetic-enzymes, alexander-concise-guide-pharmacology-enzymes]
+
+  - id: glucocorticoid-mechanisms
+    title: Glucocorticoids and gene regulation
+    summary: Glucocorticoids cross membranes to bind intracellular nuclear receptors, rewiring inflammatory gene expression and immune-cell metabolism across hours rather than seconds.
+    level: core
+    needs: [cell-biology/nuclear-receptor, biochemistry/nuclear-receptors]
+    aliases: [corticosteroid-mechanism, transrepression]
+    sources: [evans-lessons-glucocorticoids-metformin-dimethyl, guide-to-pharmacology]
+
+  - id: antimicrobial-peptides-and-phages
+    title: Antimicrobial peptides and phage therapy
+    summary: Host-defence peptides punch holes in negatively charged microbial membranes, whereas lytic bacteriophages replicate inside specific bacteria and burst them without harming human cells.
+    level: core
+    needs: [selective-toxicity, cell-wall-and-membrane-agents]
+    related: [microbiology-and-immunology/bacteriocin]
+    aliases: [amps, bacteriophage-therapy]
+    sources: [chen-development-challenges-antimicrobial-peptides, principi-advantages-limitations-bacteriophages-treatment, wikipedia-bombinin]
+
+lessons:
+  - id: hitting-invaders-selectively
+    title: Hitting invaders selectively
+    short: Hitting invaders
+    goal: Compare how antibiotics, antivirals and antimalarials exploit biochemical differences between microbes and hosts.
+    teaches: [cell-wall-and-membrane-agents, nucleic-acid-and-folate-targets, antiviral-and-antimalarial-targets]
+
+  - id: calming-immune-and-new-options
+    title: Inflammation blockers and phages
+    short: Inflammation and phages
+    goal: Contrast COX and glucocorticoid mechanisms, and see how peptides and phages expand antimicrobial strategies.
+    teaches: [cox-and-eicosanoid-blockade, glucocorticoid-mechanisms, antimicrobial-peptides-and-phages]
+
+checkpoint:
+  id: anti-infective-and-immune-targets-checkpoint
+  title: Predict selectivity and side effects
+  short: Checkpoint
+  goal: Link microbial target choice and immune-pathway blockade to expected biological outcomes and limitations.

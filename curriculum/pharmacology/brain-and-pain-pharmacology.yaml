@@ -1,0 +1,88 @@
+format: unit/1
+id: brain-and-pain-pharmacology
+title: Drugs that shape the brain
+question: How do molecules alter pain, mood, sleep and alertness?
+summary: Mechanisms of GABA, glutamate, monoamine transporters, opioid receptors, endocannabinoids, voltage-gated channel blockers and orexin antagonists.
+
+animal:
+  model: black-mamba
+  name: Black mamba
+  story: >-
+    Venom from the black mamba (Dendroaspis polylepis) contains peptides called mambalgins, reported in 2012. These three-finger toxin proteins inhibit acid-sensing ion channels and produce analgesia in laboratory mice without apparent toxicity.
+  source: wikipedia-mambalgins
+  where: Lead paragraph and Function section
+  link: https://en.wikipedia.org/wiki/Mambalgins
+
+concepts:
+  - id: gaba-and-glutamate-modulation
+    title: Balancing inhibition and excitation
+    summary: Positive modulators of GABA-A chloride channels deepen inhibitory currents, while blockers of glutamate receptors dampen excitatory signalling across brain circuits.
+    level: core
+    needs: [neuroscience/excitation-and-inhibition, receptor-antagonism-types, biophysics/ion-channels]
+    related: [neuroscience/ionotropic-receptors, neuroscience/nmda-receptor]
+    aliases: [gaba-modulators, glutamate-antagonists]
+    sources: [guide-to-pharmacology, wikipedia-pharmacodynamics]
+
+  - id: monoamine-transporters
+    title: Reuptake and monoamine modulators
+    summary: Many neuroactive drugs block reuptake transporters or breakdown enzymes for serotonin, dopamine or noradrenaline, keeping transmitters in the synapse longer.
+    level: core
+    needs: [neuroscience/dopamine-system, neuroscience/serotonin-system, drug-target-families]
+    related: [neuroscience/neuromodulation]
+    aliases: [reuptake-inhibition, monoamine-oxidase-inhibition]
+    sources: [guide-to-pharmacology, wikipedia-pharmacodynamics]
+
+  - id: opioid-receptor-pharmacology
+    title: Opioid receptors and endogenous analgesia
+    summary: Mu, delta and kappa opioid receptors are GPCRs that reduce calcium entry and open potassium channels, quieting pain-carrying nerve signals and triggering tolerance.
+    level: core
+    needs: [neuroscience/pain-modulation, cell-biology/g-protein-coupled-receptor, tolerance-and-tachyphylaxis]
+    related: [neuroscience/metabotropic-receptors]
+    aliases: [opioid-agonists, endogenous-opioids]
+    sources: [kelly-biased-agonism, guide-to-pharmacology]
+
+  - id: endocannabinoid-system
+    title: Endocannabinoid signalling in the brain
+    summary: Retrograde endocannabinoid ligands bind presynaptic CB1 receptors to dial down transmitter release. Exogenous plant or synthetic cannabinoids mimic or disrupt that feedback.
+    level: core
+    needs: [cell-biology/g-protein-coupled-receptor, agonist-and-antagonist]
+    related: [neuroscience/neuromodulation]
+    aliases: [cb1-receptor, cannabinoids]
+    sources: [selvam-what-are-endocannabinoids-what, guide-to-pharmacology]
+
+  - id: voltage-gated-channel-blockers
+    title: Blocking nerve impulse channels
+    summary: Local anaesthetics and several venom peptides stabilise inactivated or closed voltage-gated sodium channels, halting action-potential propagation along targeted nerve fibres.
+    level: core
+    needs: [biophysics/ion-channels, neuroscience/pain-modulation]
+    related: [biophysics/channel-gating, biophysics/channel-inactivation]
+    aliases: [sodium-channel-blockers, local-anaesthetics, asic-blockers]
+    sources: [wikipedia-mambalgins, wikipedia-tetrodotoxin, guide-to-pharmacology]
+
+  - id: sleep-and-orexin-antagonism
+    title: Arousal switches and orexin blockade
+    summary: Sleep-wake balance depends on competing wake-promoting signals. Blocking orexin receptors reduces arousal drive rather than broadly suppressing the whole brain.
+    level: core
+    needs: [receptor-antagonism-types, cell-biology/g-protein-coupled-receptor]
+    related: [neuroscience/sleep-wake-switch, neuroscience/melatonin]
+    aliases: [orexin-antagonists, hypnotic-mechanisms]
+    sources: [kron-orexin-receptor-antagonism-normalizing, guide-to-pharmacology]
+
+lessons:
+  - id: synaptic-volume-controls
+    title: Synaptic brakes and transmitters
+    short: Synaptic volume controls
+    goal: See how drugs adjust fast inhibition, excitation and monoamine recycling at synapses.
+    teaches: [gaba-and-glutamate-modulation, monoamine-transporters, opioid-receptor-pharmacology]
+
+  - id: endocannabinoids-channels-and-sleep
+    title: Channels, lipids and sleep switches
+    short: Channels and sleep switches
+    goal: Compare endocannabinoid feedback, sodium-channel blockade and selective orexin receptor antagonism.
+    teaches: [endocannabinoid-system, voltage-gated-channel-blockers, sleep-and-orexin-antagonism]
+
+checkpoint:
+  id: brain-and-pain-pharmacology-checkpoint
+  title: Trace a drug through a synapse
+  short: Checkpoint
+  goal: Explain how six neuropharmacological classes alter signalling without altering brain anatomy.
