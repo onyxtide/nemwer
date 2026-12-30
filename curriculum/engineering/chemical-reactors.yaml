@@ -8,7 +8,7 @@ animal:
   model: cedar-waxwing
   name: Cedar waxwing
   story: >-
-    Cedar waxwings live mostly on sugary berries, pushing fruit swiftly through a short gut. Instead of grinding everything slowly, they separate seeds and pass them ahead of the pulp, keeping sugar absorption efficient despite quick passage times.
+    Cedar waxwings feed mainly on sugary fruit with relatively quick passage rates. They separate seeds from pulp and pass seeds first, keeping digestion efficient despite the limits of eating seeded fruit.
   source: wikipedia-cedar-waxwing
   where: "Wikipedia 'Cedar waxwing', section 'Digestion', paragraphs 3-5."
   link: https://en.wikipedia.org/wiki/Cedar_waxwing
@@ -16,7 +16,7 @@ animal:
 concepts:
   - id: material-balance
     title: Material balances
-    summary: Mass entering minus mass leaving, plus what reactions create minus consume, equals what accumulates inside.
+    summary: Total mass entering minus total mass leaving equals accumulation. For an individual chemical species, reaction generation minus consumption enters the balance too.
     level: core
     needs: [chemistry/chemical-reaction]
     sources: [woolf-chemical-process-dynamics-controls, holden-introduction-biosystems-engineering]
@@ -52,6 +52,20 @@ concepts:
     level: core
     needs: [stirred-tank-reactor, plug-flow-reactor, heat-transfer-coefficient]
     sources: [holden-introduction-biosystems-engineering, woolf-chemical-process-dynamics-controls]
+  - id: reaction-kinetics
+    title: Reaction kinetics
+    summary: Tracks how fast reactants turn into products. For many reactions, rate rises steeply with temperature as described by the Arrhenius equation.
+    level: core
+    needs: [material-balance, chemistry/chemical-reaction, physics/temperature]
+    aliases: [arrhenius-equation]
+    sources: [woolf-chemical-process-dynamics-controls, wikipedia-chemical-kinetics, wikipedia-arrhenius-equation]
+  - id: reactive-energy-balance
+    title: Reactive energy balances
+    summary: Couples heat released or absorbed by reactions with cooling and flow. If heat generation outruns removal, temperature climbs in thermal runaway.
+    level: core
+    needs: [reaction-kinetics, steady-flow-energy-balance, chemistry/enthalpy]
+    aliases: [thermal-runaway]
+    sources: [woolf-chemical-process-dynamics-controls, wikipedia-thermal-runaway]
 
 lessons:
   - id: counting-every-kilogram
@@ -64,6 +78,11 @@ lessons:
     short: CSTR, PFR and scale-up
     goal: Compare stirred tanks with flow tubes and survive the jump from lab to factory.
     teaches: [stirred-tank-reactor, plug-flow-reactor, scale-up]
+  - id: heat-and-reaction-speed
+    title: Reaction speed and heat
+    short: Kinetics and heat
+    goal: Predict how temperature speeds reactions and when heat generation risks thermal runaway.
+    teaches: [reaction-kinetics, reactive-energy-balance]
 
 checkpoint:
   id: chemical-reactors-checkpoint
