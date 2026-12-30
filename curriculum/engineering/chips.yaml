@@ -1,0 +1,54 @@
+format: unit/1
+id: chips
+title: Chips
+question: How do engineers print billions of switches onto a slice of silicon?
+summary: Complementary transistor pairs, printing circuits with light and the physical limits of shrinking transistors.
+
+animal:
+  model: american-kestrel
+  name: American kestrel
+  story: >-
+    Chip designers sometimes hide tiny pictures on silicon chips. In 1990, Lynn Mahnke drew an American kestrel for a Hewlett-Packard oscillator chip holding about 180,000 transistors, later photographed through a microscope for the Silicon Zoo.
+  source: silicon-zoo-kestrel
+  where: Opening paragraph (HP numerically-controlled oscillator/mixer IC, ~180,000 transistors, released April 1991, drawn by Lynn Mahnke in 1990) and paragraph 2 (Falco sparverius, American kestrel)
+  link: https://micro.magnet.fsu.edu/creatures/pages/kestrel.html
+
+concepts:
+  - id: cmos-logic
+    title: CMOS logic
+    summary: Pairs complementary p-type and n-type MOSFETs so logic gates draw almost no steady current except while switching.
+    level: core
+    needs: [physics/transistor, computer-science/logic-gate]
+    related: [computer-science/state-machine, computer-science/processor]
+    sources: [wilson-introduction-physical-electronics, murmann-analysis-design-elementary-mos-amplifier, wikipedia-cmos]
+  - id: photolithography
+    title: Photolithography
+    summary: Shines patterned light through a mask onto a light-sensitive resist on a silicon wafer to etch circuit layers repeatedly.
+    level: core
+    needs: [cmos-logic, physics/refraction]
+    sources: [wilson-introduction-physical-electronics, wikipedia-photolithography]
+  - id: transistor-scaling
+    title: Transistor scaling
+    summary: Shrinking transistors packed roughly twice as many onto a chip every two years, until leakage, heat and wavelength limits slowed gains.
+    level: advanced
+    needs: [photolithography, physics/semiconductor]
+    aliases: [moores-law]
+    sources: [wilson-introduction-physical-electronics, wikipedia-moores-law]
+
+lessons:
+  - id: pairs-that-save-power
+    title: Pairs that save power
+    short: CMOS logic
+    goal: Why paired switches let phones stay cool until millions flip together.
+    teaches: [cmos-logic]
+  - id: drawing-with-light
+    title: Drawing with light
+    short: Lithography and scaling
+    goal: Print billions of transistors and see what resists shrinking further.
+    teaches: [photolithography, transistor-scaling]
+
+checkpoint:
+  id: chips-checkpoint
+  title: Build a silicon wafer
+  short: Checkpoint
+  goal: Link CMOS power, optical feature limits and scaling walls.

@@ -1,0 +1,67 @@
+format: unit/1
+id: air-in-the-way
+title: Air in the way
+question: Why do wind tunnels test small models instead of waiting for a full aeroplane?
+summary: How flow separates from blunt shapes, spins off alternating whirls, and scales reliably between model and real life.
+
+animal:
+  model: shortfin-mako
+  name: Shortfin mako shark
+  story: >-
+    On a shortfin mako's flanks, tiny scales can flare outward up to 50 degrees. When water starts flowing backwards near the skin, it passively pushes them upright, helping prevent large-scale flow separation and drag.
+  source: physicstoday-shark-skin
+  where: "Physics Today Quick Study by Amy Lang (1 April 2020), Figure 1 caption ('50° on the flank') and 'Controlling the flow' section ('bristle—flow-actuated, passive behavior')."
+  link: https://physicstoday.aip.org/quick-study/the-speedy-secret-of-shark-skin
+
+concepts:
+  - id: drag-coefficient
+    title: Drag coefficient
+    summary: A dimensionless number measuring how much resistance a shape makes relative to fluid density, speed squared and reference area.
+    level: core
+    needs: [physics/drag-force, physics/reynolds-number]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-drag-coefficient]
+  - id: flow-separation
+    title: Flow separation
+    summary: When a thin layer of fluid near a surface can no longer fight rising pressure behind a curve, it peels off into a wide wake.
+    level: core
+    needs: [drag-coefficient, physics/viscosity]
+    related: [physics/boundary-layer]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-flow-separation]
+  - id: streamlining
+    title: Streamlined bodies for drag reduction
+    summary: Shaping a body with a rounded front and long, tapered tail delays flow separation and cuts pressure drag dramatically.
+    level: core
+    needs: [flow-separation]
+    related: [biophysics/streamlining]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering]
+  - id: vortex-shedding
+    title: Vortex shedding
+    summary: Air flowing past a blunt cylinder peels off alternating whirls behind it, pushing the body sideways in a steady rhythm.
+    level: core
+    needs: [flow-separation, natural-frequency]
+    aliases: [karman-vortex-street]
+    sources: [wikipedia-vortex-shedding]
+  - id: flow-similarity
+    title: Flow similarity and wind tunnels
+    summary: A scale model matches full-size airflow when key dimensionless numbers such as the Reynolds number agree.
+    level: core
+    needs: [drag-coefficient, physics/reynolds-number]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering]
+
+lessons:
+  - id: why-shapes-fight-air
+    title: Why shapes fight air
+    short: Why shapes fight air
+    goal: Quantify drag and watch a smooth flow break away into a messy wake.
+    teaches: [drag-coefficient, flow-separation]
+  - id: taming-wakes-and-models
+    title: Taming wakes and models
+    short: Wakes and wind tunnels
+    goal: Taper a body, spot alternating whirls and scale a wind-tunnel test.
+    teaches: [streamlining, vortex-shedding, flow-similarity]
+
+checkpoint:
+  id: air-in-the-way-checkpoint
+  title: Read the wake
+  short: Checkpoint
+  goal: Cut drag on a vehicle, diagnose chimney sway and set up a valid model test.

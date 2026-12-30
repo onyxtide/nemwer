@@ -1,0 +1,64 @@
+format: unit/1
+id: water-for-a-city
+title: Water for a city
+question: Why does water come out of a tap on the fifth floor?
+summary: The hidden machine under the streets that brings clean water in and takes dirty water away.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: dam
+    title: Dams and reservoirs
+    summary: A dam stores water for dry days, for power or against floods. The deeper the water, the harder it pushes.
+    level: foundations
+    needs: [physics/hydrostatic-pressure]
+    sources: [giebultowicz-energy-alternatives]
+  - id: water-tower
+    title: Water towers
+    summary: Water in a high tank presses on the water in the pipes below, so taps run even while the pumps rest.
+    level: foundations
+    needs: [physics/hydrostatic-pressure]
+    sources: []
+  - id: water-network
+    title: Pipes in loops
+    summary: Water pipes under a town form loops, so a burst pipe can be cut off while the others still deliver.
+    level: foundations
+    needs: [water-tower]
+    related: [mathematics/network-flows]
+    sources: []
+  - id: sewer
+    title: Sewers
+    summary: Waste water mostly runs downhill by itself, in pipes just steep enough to carry the solids along.
+    level: foundations
+    needs: [mathematics/slope]
+    sources: []
+  - id: sewage-treatment
+    title: Sewage treatment
+    summary: Screens and tanks take out the solids, and bacteria eat most of what is dissolved, before the water returns to a river.
+    level: foundations
+    needs: [sewer]
+    related: [chemistry/water-treatment]
+    sources: [holden-introduction-biosystems-engineering]
+
+lessons:
+  - id: holding-back-a-lake
+    title: Holding back a lake
+    short: Holding back a lake
+    goal: Why a dam is thickest at its foot.
+    teaches: [dam]
+  - id: water-from-a-tower
+    title: Water from a tower
+    short: Water from a tower
+    goal: How height makes pressure, and loops make a town safe from one burst pipe.
+    teaches: [water-tower, water-network]
+  - id: down-the-drain
+    title: Down the drain
+    short: Down the drain
+    goal: Where the water goes after you pull the plug.
+    teaches: [sewer, sewage-treatment]
+
+checkpoint:
+  id: water-for-a-city-checkpoint
+  title: Supply the town
+  short: Checkpoint
+  goal: Plan the water of a small town on a hill, from the source to the river.

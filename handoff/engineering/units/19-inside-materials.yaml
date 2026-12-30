@@ -1,0 +1,72 @@
+format: unit/1
+id: inside-materials
+title: Inside materials
+question: What does a blacksmith change inside the steel?
+summary: "Crystals with flaws, fibres in glue and slow creep: why a material behaves as it does."
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: dislocation
+    title: Dislocations
+    summary: Metals bend because rows of atoms slip one after another along a flaw in the crystal, like a wrinkle pushed across a carpet.
+    level: core
+    needs: [ductility, physics/crystal-lattice]
+    sources: []
+  - id: strengthening-metals
+    title: Making metals stronger
+    summary: "Whatever gets in the way of dislocations makes a metal stronger: foreign atoms, small grains, or a tangle of other dislocations."
+    level: core
+    needs: [dislocation]
+    aliases: [work-hardening]
+    sources: []
+  - id: heat-treatment
+    title: Hard steel, tough steel
+    summary: Steel with enough carbon turns hard and brittle when it is cooled fast from red heat. Mild reheating gives back some toughness.
+    level: core
+    needs: [strengthening-metals, toughness]
+    related: [chemistry/phase-diagram]
+    aliases: [quenching-and-tempering, martensite]
+    sources: []
+  - id: creep
+    title: Creep
+    summary: Under a steady load, hot metals and many plastics slowly go on stretching.
+    level: core
+    needs: [stress-strain-curve]
+    related: [biophysics/viscoelasticity]
+    sources: []
+  - id: composite-material
+    title: Composites
+    summary: Stiff fibres carry the load, and a softer material holds them together and protects them. They are strongest along the fibres.
+    level: advanced
+    needs: [material-families, youngs-modulus, strength]
+    aliases: [fibre-reinforced-composite]
+    sources: []
+
+lessons:
+  - id: a-wrinkle-in-the-carpet
+    title: A wrinkle in the carpet
+    short: A wrinkle in the carpet
+    goal: How a metal can bend without tearing, and how to make that harder.
+    teaches: [dislocation, strengthening-metals]
+  - id: hard-brittle-tough
+    title: Hard, brittle, tough
+    short: Hard, brittle, tough
+    goal: What cooling and reheating change in a blade.
+    teaches: [heat-treatment]
+  - id: slowly-stretching
+    title: Slowly stretching
+    short: Slowly stretching
+    goal: Why old plastic shelves sag for years, and turbine blades must not.
+    teaches: [creep]
+  - id: stronger-together
+    title: Stronger together
+    short: Stronger together
+    goal: How brittle fibres and weak glue make a wing.
+    teaches: [composite-material]
+
+checkpoint:
+  id: inside-materials-checkpoint
+  title: Look inside
+  short: Checkpoint
+  goal: Explain what a material does from what is inside it.

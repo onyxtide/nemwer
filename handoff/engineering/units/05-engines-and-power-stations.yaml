@@ -1,0 +1,63 @@
+format: unit/1
+id: engines-and-power-stations
+title: Engines and power stations
+question: How does fire turn a wheel?
+summary: From a flame to a turning shaft, and from a turning shaft to the socket in your wall.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: combustion-engine
+    title: Combustion engines
+    summary: "Burning fuel in a cylinder pushes a piston. Most car engines do it in four strokes: take in, squeeze, burn, push out."
+    level: foundations
+    needs: [physics/pressure, chemistry/combustion]
+    aliases: [four-stroke-engine]
+    sources: [giebultowicz-energy-alternatives, cleynen-engineering-thermodynamics]
+  - id: crankshaft
+    title: Cranks
+    summary: A crank turns the to and fro of a piston into turning, as pedals do with your legs.
+    level: foundations
+    needs: [physics/torque]
+    sources: [steeneken-introductory-dynamics]
+  - id: turbine
+    title: Turbines
+    summary: A wheel with blades, turned by a stream of steam, gas, water or wind.
+    level: foundations
+    needs: [physics/kinetic-energy]
+    sources: [giebultowicz-energy-alternatives]
+  - id: generator
+    title: Generators
+    summary: Turn a magnet near a coil, and a voltage appears. Most power stations end with this step.
+    level: foundations
+    needs: [physics/electromagnetic-induction]
+    sources: [giebultowicz-energy-alternatives, kuphaldt-modular-electronics-learning-project]
+  - id: power-station
+    title: Thermal power stations
+    summary: Heat boils water, steam turns a turbine, and the turbine turns a generator. The heat can come from coal, gas, atoms or the sun.
+    level: foundations
+    needs: [turbine, generator, efficiency]
+    sources: [giebultowicz-energy-alternatives]
+
+lessons:
+  - id: inside-a-car-engine
+    title: Inside a car engine
+    short: Inside a car engine
+    goal: Follow one drop of fuel through four strokes.
+    teaches: [combustion-engine, crankshaft]
+  - id: wheels-in-the-stream
+    title: Wheels in the stream
+    short: Wheels in the stream
+    goal: How moving steam, water or air becomes electricity.
+    teaches: [turbine, generator]
+  - id: from-fire-to-your-socket
+    title: From fire to your socket
+    short: From fire to your socket
+    goal: Why a power station has a cooling tower, and what leaves it as heat.
+    teaches: [power-station]
+
+checkpoint:
+  id: engines-and-power-stations-checkpoint
+  title: Build the chain
+  short: Checkpoint
+  goal: Put the steps from fuel to light in order, and find where most energy leaves.

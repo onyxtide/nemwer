@@ -1,0 +1,77 @@
+format: unit/1
+id: motors-and-generators
+title: Motors and generators
+question: How do three wires spin a factory motor smoothly with no brushes inside?
+summary: Effective AC values, three-phase systems, spinning magnetic fields and modern speed control.
+
+animal:
+  model: red-squirrel
+  name: Red squirrel
+  story: >-
+    A common electric motor's rotating core holds metal bars joined by rings at both ends. It is called a squirrel-cage rotor because that frame looks like a squirrel cage, once sold with a running wheel for squirrels.
+  source: wikipedia-squirrel-cage-rotor
+  where: Lead paragraph of Squirrel-cage rotor (bars, shorting rings, name origin); Lead paragraph of Hamster wheel (1876/1885 Osborn squirrel cages with running wheels)
+  link: https://en.wikipedia.org/wiki/Squirrel-cage_rotor
+
+concepts:
+  - id: rms-value
+    title: RMS values
+    summary: The root-mean-square voltage or current of an AC waveform delivers the same average heating power as an equal DC value.
+    level: core
+    needs: [physics/alternating-current, physics/electric-power]
+    sources: [kuphaldt-modular-electronics-learning-project]
+  - id: three-phase-power
+    title: Three-phase power
+    summary: Three alternating voltages spaced a third of a cycle apart carry steady total power using less copper than separate single-phase lines.
+    level: core
+    needs: [rms-value, phasor]
+    sources: [kuphaldt-modular-electronics-learning-project, wikipedia-three-phase-electric-power]
+  - id: rotating-field
+    title: Rotating magnetic fields
+    summary: Feeding three-phase current into spaced coils produces a magnetic field that turns smoothly without moving parts.
+    level: core
+    needs: [three-phase-power, physics/magnetic-field]
+    sources: [kuphaldt-modular-electronics-learning-project]
+  - id: induction-motor
+    title: Induction motors
+    summary: The rotating field induces current in a cage-like rotor, and the resulting magnetic push drags the rotor slightly behind it.
+    level: core
+    needs: [rotating-field, physics/electromagnetic-induction]
+    aliases: [squirrel-cage-motor]
+    sources: [kuphaldt-modular-electronics-learning-project]
+  - id: synchronous-generator
+    title: Synchronous generators
+    summary: Spin a magnetised rotor at fixed speed inside three-phase coils to generate AC locked strictly to grid frequency.
+    level: core
+    needs: [generator, rotating-field]
+    sources: [kuphaldt-modular-electronics-learning-project]
+  - id: variable-speed-drive
+    title: Variable-speed drives
+    summary: Rectify AC to DC and switch it back into adjustable-frequency AC so an induction motor runs efficiently at any speed.
+    level: core
+    needs: [induction-motor, rectifier]
+    aliases: [vfd]
+    sources: [kuphaldt-modular-electronics-learning-project]
+
+lessons:
+  - id: three-waves-together
+    title: Three waves together
+    short: RMS and three-phase
+    goal: Measure true AC power and see why three out-of-step waves deliver steady push.
+    teaches: [rms-value, three-phase-power]
+  - id: fields-that-spin
+    title: Fields that spin
+    short: Motors and generators
+    goal: Create rotation with stationary coils and run it backwards to feed a grid.
+    teaches: [rotating-field, induction-motor, synchronous-generator]
+  - id: changing-the-speed
+    title: Changing the speed
+    short: Variable-speed drives
+    goal: "Steer a motor's speed smoothly by changing the frequency it sees."
+    teaches: [variable-speed-drive]
+
+checkpoint:
+  id: motors-and-generators-checkpoint
+  title: Spin the shaft
+  short: Checkpoint
+  goal: Match motors, generators and drives to pumps, trains and power stations.
