@@ -1,0 +1,88 @@
+format: unit/1
+id: food-processing-frontiers-and-safety
+title: Food processing frontiers and safety
+question: "How do modern tools protect global food supplies from spoilage, pathogens and land limits?"
+summary: Thermal death kinetics, post-harvest biocontrol and induced resistance, alternative proteins, genomic outbreak tracing and global land limits.
+
+animal:
+  model: citrus-psyllid
+  name: Asian citrus psyllid
+  story: >-
+    This 4 mm jumping bug spreads the bacterium behind citrus greening, causing small, asymmetrical fruit which are partially green and unsellable. Its sequenced genome opened research into targeted RNAi defences.
+  source: wikipedia-diaphorina-citri
+  where: Lead paragraph, International Psyllid Genome Consortium and Damage sections
+  link: https://en.wikipedia.org/wiki/Diaphorina_citri
+
+concepts:
+  - id: thermal-processing-kinetics
+    title: Thermal D-, z- and F-values
+    summary: D-value measures minutes needed to cut microbes tenfold at one temperature; z-value tracks how big a heat jump shrinks D-value tenfold for safe sterilisation.
+    level: expert
+    needs: [hurdle-technology, microbiology-and-immunology/pasteurisation]
+    aliases: [d-value, z-value, f0-value]
+    sources: [wikipedia-z-value-temperature]
+
+  - id: postharvest-induced-resistance
+    title: Induced resistance in stored produce
+    summary: Harmless physical or biochemical cues trigger picked fruit and vegetables to fortify cell walls and natural antimicrobials, delaying post-harvest rots without heavy residues.
+    level: expert
+    needs: [post-harvest-respiration-and-loss, botany/pattern-triggered-immunity]
+    aliases: [postharvest-priming]
+    sources: [prusky-induced-resistance-fruit-vegetables]
+
+  - id: postharvest-biocontrol
+    title: Biocontrol after harvest
+    summary: Beneficial yeasts and bacteria coat fruit surfaces to outcompete rot fungi for space and nutrients, extending shelf life inside cold storage rooms.
+    level: expert
+    needs: [biological-control-agents, postharvest-induced-resistance]
+    aliases: [antagonistic-yeasts]
+    sources: [droby-biological-control-postharvest-diseases]
+
+  - id: alternative-protein-processing
+    title: Mycoprotein and cultured meat science
+    summary: Fermented fungal mycoprotein and lab-grown animal muscle cells aim to deliver fibrous food proteins with less land, yet face steep scale-up and energy hurdles.
+    level: expert
+    needs: [microbiology-and-immunology/fermentation, life-cycle-assessment-in-farming]
+    aliases: [mycoprotein, cultured-meat]
+    sources: [finnigan-mycoprotein-healthy-sustainable-source, martins-advances-challenges-cell-biology]
+
+  - id: whole-genome-foodborne-tracing
+    title: Genomic tracing of foodborne outbreaks
+    summary: Sequencing whole genomes of Salmonella or other pathogens links sick patients worldwide to one contaminated facility or water source in days instead of weeks.
+    level: expert
+    needs: [food-safety-hazards-and-haccp, genetics/genetic-marker]
+    aliases: [wgs-outbreak-tracing]
+    sources: [scaria-how-do-we-find, ehuwa-salmonella-food-safety-food, qian-how-can-ai-help]
+
+  - id: global-arable-land-and-food-security
+    title: Global arable land limits
+    summary: Degradation, urban sprawl, water scarcity and climate extremes squeeze productive farmland per person, linking soil stewardship, waste cuts and crop breeding directly to food security.
+    level: expert
+    needs: [sustainable-intensification-trade-offs, post-harvest-respiration-and-loss]
+    aliases: [arable-land-pressure]
+    sources: [olsson-worlds-arable-land, our-world-in-data, ayalon-reducing-food-waste-saves]
+
+lessons:
+  - id: heat-maths-and-fruit-defence
+    title: Thermal maths and living peel
+    short: D/z values and peel
+    goal: Calculate equivalent heat inactivation times and activate fruit defences after harvest.
+    teaches: [thermal-processing-kinetics, postharvest-induced-resistance]
+
+  - id: good-microbes-new-proteins
+    title: Protective yeasts and new proteins
+    short: Yeasts and alt proteins
+    goal: Pit harmless microbes against storage rots and weigh scaling challenges of fungal and cultured meat.
+    teaches: [postharvest-biocontrol, alternative-protein-processing]
+
+  - id: tracing-outbreaks-and-land
+    title: Genome tracing and finite land
+    short: Outbreak tracing, land
+    goal: Pinpoint contamination using bacterial genomes and connect soil loss to global food supply.
+    teaches: [whole-genome-foodborne-tracing, global-arable-land-and-food-security]
+
+checkpoint:
+  id: food-processing-frontiers-and-safety-checkpoint
+  title: Protect the global food chain
+  short: Checkpoint
+  goal: Integrate thermal kinetics, post-harvest biology, protein scale-up, outbreak tracing and land limits.

@@ -1,0 +1,89 @@
+format: unit/1
+id: seeds-that-feed-us
+title: Seeds that feed us
+question: "How do you know a bag of grain will actually sprout next spring?"
+summary: Purity, germination and vigour tests, storage moisture, dormancy breaking and official seed certification.
+
+animal:
+  model: khapra-beetle
+  name: Khapra beetle
+  story: >-
+    Native to South Asia, this tiny beetle ruins grain in pantries, malt houses, processing plants and stores. Famous for surviving without food for long periods, its larval stage can last seven years, and Australia restricts imports.
+  source: wikipedia-khapra-beetle
+  where: Lead paragraph, Description and Policy and regulations sections
+  link: https://en.wikipedia.org/wiki/Khapra_beetle
+
+concepts:
+  - id: seed-purity-and-germination-tests
+    title: Seed purity and germination tests
+    summary: Purity checks how much of a sample is true crop seed rather than weeds or chaff. Germination counts seeds sprouting under ideal conditions.
+    level: foundations
+    needs: [botany/seed-parts, botany/germination, mathematics/sampling]
+    aliases: [seed-testing, physical-purity]
+    sources: [dadlani-seed-science-technology]
+
+  - id: seed-vigour
+    title: Seed vigour in tough soil
+    summary: Vigour predicts how fast and evenly a seed lot emerges in cool, dry or crusted fields, where high germination alone falls short.
+    level: foundations
+    needs: [seed-purity-and-germination-tests]
+    aliases: [seed-vigor]
+    sources: [dadlani-seed-science-technology]
+
+  - id: recalcitrant-and-orthodox-seeds
+    title: Orthodox and recalcitrant seeds
+    summary: Orthodox seeds such as wheat survive drying and freezing for decades. Recalcitrant seeds like mango and cocoa die if dried too far.
+    level: foundations
+    needs: [botany/seeds-that-wait]
+    related: [botany/desiccation-tolerance]
+    aliases: [orthodox-seed, recalcitrant-seed]
+    sources: [dadlani-seed-science-technology]
+
+  - id: seed-drying-and-storage
+    title: Drying and storing seed lots
+    summary: For orthodox seeds, cool temperatures and low moisture slow respiration, fungi and storage insects, preserving germination far longer than warm, damp bins.
+    level: foundations
+    needs: [recalcitrant-and-orthodox-seeds, physics/temperature]
+    aliases: [seed-storage]
+    sources: [dadlani-seed-science-technology, wikipedia-khapra-beetle]
+
+  - id: seed-dormancy-breaking
+    title: Overcoming seed dormancy
+    summary: Hard coats, chemical inhibitors or cold requirements pause sprouting until safe seasons. Scarification, chilling and light cues unlock uniform emergence in crops.
+    level: foundations
+    needs: [biology/dormancy, botany/seeds-that-wait]
+    aliases: [stratification, scarification]
+    sources: [dadlani-seed-science-technology]
+
+  - id: certified-seed-classes
+    title: Seed classes and certification
+    summary: Official classes run from breeder to foundation, registered or basic, and certified seed. Field inspections and isolation distances keep varieties true to type.
+    level: foundations
+    needs: [seed-purity-and-germination-tests]
+    aliases: [seed-certification, breeder-seed]
+    sources: [dadlani-seed-science-technology]
+
+lessons:
+  - id: testing-a-seed-lot
+    title: Purity, sprouting and vigour
+    short: Purity and vigour
+    goal: Distinguish clean seed, ideal germination and real-world field emergence.
+    teaches: [seed-purity-and-germination-tests, seed-vigour]
+
+  - id: keeping-seeds-alive
+    title: Drying and storing seeds
+    short: Drying and storing seeds
+    goal: Compare drying-tolerant grains with moist tropical seeds and see how cold, dry stores slow decay.
+    teaches: [recalcitrant-and-orthodox-seeds, seed-drying-and-storage]
+
+  - id: waking-and-certifying
+    title: Waking and certifying seeds
+    short: Waking and certification
+    goal: See how dormancy protects seedlings and how certification keeps a crop variety pure.
+    teaches: [seed-dormancy-breaking, certified-seed-classes]
+
+checkpoint:
+  id: seeds-that-feed-us-checkpoint
+  title: Inspect the seed warehouse
+  short: Checkpoint
+  goal: Evaluate seed lots for purity, vigour, safe storage type, dormancy and certified identity.

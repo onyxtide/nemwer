@@ -1,0 +1,88 @@
+format: unit/1
+id: plant-breeding-and-hybrids
+title: Plant breeding and hybrids
+question: "How did breeders double maize yields in a single century?"
+summary: Mating systems, pedigree breeding, heterosis, commercial hybrid seed production, backcrossing and polyploid crops.
+
+animal:
+  model: boll-weevil
+  name: Boll weevil
+  story: >-
+    After crossing into Texas in 1892, this beetle pushed cotton growers to adopt early-ripening cultivars and mixed crops such as peanuts, inspiring Enterprise, Alabama's 1919 monument to agricultural diversification.
+  source: wikipedia-boll-weevil
+  where: Infestation, Control and Impact sections
+  link: https://en.wikipedia.org/wiki/Boll_weevil
+
+concepts:
+  - id: self-and-cross-pollinated-breeding
+    title: Selfing and outcrossing crop strategies
+    summary: Self-pollinated crops such as wheat are bred into uniform pure lines, while outcrossers like maize rely on population improvement or hybrid crosses.
+    level: advanced
+    needs: [biology/artificial-selection, genetics/inbreeding]
+    aliases: [crop-mating-systems]
+    sources: [reynolds-wheat-improvement, ali-rice-improvement, kane-crop-adaptation-improvement-drought-prone]
+
+  - id: pure-line-and-pedigree-selection
+    title: Pedigree and bulk breeding methods
+    summary: After crossing two parents, pedigree selection tracks named family lines each generation; bulk selection harvests plots together until traits stabilise for testing.
+    level: advanced
+    needs: [self-and-cross-pollinated-breeding, genetics/heritability]
+    aliases: [pedigree-breeding, bulk-method]
+    sources: [reynolds-wheat-improvement, ali-rice-improvement]
+
+  - id: heterosis-and-inbred-lines
+    title: Heterosis and hybrid vigour
+    summary: Crossing two distinct inbred lines often produces F1 offspring exceeding both parents in yield and vigour, largely by masking harmful recessive alleles.
+    level: advanced
+    needs: [genetics/inbreeding, genetics/response-to-selection]
+    aliases: [heterosis, hybrid-vigour]
+    sources: [wikipedia-heterosis, erenstein-global-maize]
+
+  - id: hybrid-seed-production
+    title: Male sterility and hybrid seed
+    summary: Large-scale hybrids prevent self-pollination via maize detasselling or cytoplasmic, photoperiod- or temperature-sensitive male-sterile lines in rice, keeping F1 seed pure.
+    level: advanced
+    needs: [heterosis-and-inbred-lines, certified-seed-classes]
+    aliases: [cms-lines, f1-hybrid-seed]
+    sources: [wikipedia-heterosis, dadlani-seed-science-technology, ali-rice-improvement]
+
+  - id: backcross-breeding
+    title: Backcross trait introgression
+    summary: Repeatedly crossing offspring back to an elite parent restores almost all original genes while slipping in one target gene such as disease resistance.
+    level: advanced
+    needs: [pure-line-and-pedigree-selection, botany/plant-hybrids]
+    aliases: [backcrossing, recurrent-parent]
+    sources: [reynolds-wheat-improvement, ali-rice-improvement]
+
+  - id: mutation-and-polyploid-breeding
+    title: Mutation breeding, polyploidy and wide crosses
+    summary: Radiation or chemicals induce novel mutants, while genome doubling fuses wild and farmed sets, spontaneously in bread wheat or deliberately in triticale.
+    level: advanced
+    needs: [genetics/polyploidy, botany/plant-hybrids]
+    aliases: [mutation-breeding, wide-hybridisation, synthetic-wheat]
+    sources: [wikipedia-mutation-breeding, reynolds-wheat-improvement, ali-rice-improvement]
+
+lessons:
+  - id: pure-lines-and-pedigrees
+    title: Pure lines and pedigrees
+    short: Pure lines and pedigrees
+    goal: Contrast breeding selfers versus outcrossers and track segregating families with pedigree selection.
+    teaches: [self-and-cross-pollinated-breeding, pure-line-and-pedigree-selection]
+
+  - id: making-crop-hybrids
+    title: Heterosis and hybrid seed
+    short: Heterosis and hybrids
+    goal: Explain why F1 hybrids beat inbred parents and how male sterility scales hybrid rice and maize.
+    teaches: [heterosis-and-inbred-lines, hybrid-seed-production]
+
+  - id: borrowing-genes
+    title: Backcrosses and polyploids
+    short: Backcross and polyploidy
+    goal: Move a single gene into elite wheat and see how genome doubling bridges distant species.
+    teaches: [backcross-breeding, mutation-and-polyploid-breeding]
+
+checkpoint:
+  id: plant-breeding-and-hybrids-checkpoint
+  title: Design a breeding pipeline
+  short: Checkpoint
+  goal: Pick pedigree, hybrid, backcross or polyploid routes for four different crop improvement targets.

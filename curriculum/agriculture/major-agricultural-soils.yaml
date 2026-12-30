@@ -1,0 +1,88 @@
+format: unit/1
+id: major-agricultural-soils
+title: Major agricultural soils
+question: "Why does grassland black earth behave so differently from red tropical clay?"
+summary: How global soil classification groups Vertisols, Mollisols, Ferralsols, Acrisols and Histosols using measurable horizons, clay mineralogy and organic matter.
+
+animal:
+  model: pauropod
+  name: Pauropod
+  story: >-
+    Measuring 0.3 to 2 mm with neither eyes nor hearts, these pale myriapods feed on soil mould and fungi. Too soft to dig, they follow roots and crevices downward, sometimes all the way to the groundwater surface.
+  source: wikipedia-pauropoda
+  where: Lead paragraph, Anatomy and Behavior and diet sections
+  link: https://en.wikipedia.org/wiki/Pauropoda
+
+concepts:
+  - id: soil-classification-frameworks
+    title: World and USDA soil classification
+    summary: International systems like the World Reference Base and USDA Soil Taxonomy group soils by measurable horizons, clay mineralogy, organic carbon and saturation.
+    level: core
+    needs: [cation-exchange-capacity, earth-science/soil-horizons, earth-science/soil-formation]
+    aliases: [wrb-soil-groups, usda-soil-orders]
+    sources: [wikipedia-wrb-soil-resources, wikipedia-usda-soil-taxonomy, anderson-introduction-soil-science]
+
+  - id: vertisols-shrinking-clays
+    title: Vertisols and shrinking clays
+    summary: Rich in shrink-swell clays, Vertisols open wide cracks when dry and heave when wet, complicating tillage, building foundations and seasonal drainage.
+    level: core
+    needs: [soil-classification-frameworks, soil-compaction-basics]
+    aliases: [vertisol, shrink-swell-soil]
+    sources: [wikipedia-wrb-soil-resources, wikipedia-usda-soil-taxonomy]
+
+  - id: mollisols-and-chernozems
+    title: Mollisols and grassland Chernozems
+    summary: Formed largely under temperate grasslands, Mollisols and Chernozems build deep, dark, base-rich topsoils that underpin some of the world's main grain belts.
+    level: core
+    needs: [soil-classification-frameworks, soil-organic-matter-care]
+    aliases: [mollisol, chernozem]
+    sources: [wikipedia-wrb-soil-resources, wikipedia-usda-soil-taxonomy]
+
+  - id: ferralsols-and-oxisols
+    title: Ferralsols and weathered Oxisols
+    summary: Heavily weathered tropical Ferralsols and Oxisols are dominated by kaolinite and iron-aluminium oxides, leaving low cation exchange and strong phosphorus fixation.
+    level: core
+    needs: [soil-classification-frameworks, macronutrient-management]
+    aliases: [ferralsol, oxisol]
+    sources: [wikipedia-wrb-soil-resources, wikipedia-usda-soil-taxonomy]
+
+  - id: acrisols-and-ultisols
+    title: Acrisols and acidic Ultisols
+    summary: Warm, humid Acrisols and Ultisols carry clay-enriched, strongly leached subsoils low in calcium, magnesium and potassium, often requiring lime and balanced nutrients.
+    level: core
+    needs: [ferralsols-and-oxisols, soil-ph-and-liming]
+    aliases: [acrisol, ultisol]
+    sources: [wikipedia-wrb-soil-resources, wikipedia-usda-soil-taxonomy]
+
+  - id: histosols-and-organic-soils
+    title: Peat Histosols and organic soils
+    summary: Organic Histosols hold more than 20 per cent organic matter in thick peat or bog layers. Draining them lets air enter, causing rapid decomposition.
+    level: core
+    needs: [soil-classification-frameworks, soil-testing-basics]
+    aliases: [histosol, peat-soil]
+    sources: [wikipedia-wrb-soil-resources, wikipedia-usda-soil-taxonomy]
+
+lessons:
+  - id: naming-worlds-soils
+    title: Soil keys and cracking clays
+    short: Soil keys and Vertisols
+    goal: Read WRB and USDA soil categories and see why shrink-swell Vertisols crack wide in dry spells.
+    teaches: [soil-classification-frameworks, vertisols-shrinking-clays]
+
+  - id: prairies-and-tropics
+    title: Black earths and red tropical clays
+    short: Mollisols and Ferralsols
+    goal: Contrast deep fertile grassland topsoils with heavily weathered, oxide-rich tropical soils.
+    teaches: [mollisols-and-chernozems, ferralsols-and-oxisols]
+
+  - id: acid-subsoils-and-maps
+    title: Acrisols and peat Histosols
+    short: Acrisols and Histosols
+    goal: Compare leached, acidic subsoils with thick organic peatlands that break down rapidly once drained.
+    teaches: [acrisols-and-ultisols, histosols-and-organic-soils]
+
+checkpoint:
+  id: major-agricultural-soils-checkpoint
+  title: Match crops to world soils
+  short: Checkpoint
+  goal: Recognise Vertisols, Mollisols, Ferralsols, Acrisols and Histosols and match crops to soil limits.
