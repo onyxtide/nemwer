@@ -1,0 +1,123 @@
+format: unit/1
+id: reward-and-choice
+title: Reward and choice
+question: Why is the first bite the best?
+summary: >-
+  Why surprises teach faster than expected treats, why wanting differs from liking, how habits
+  automate choices, and how the brain weighs options.
+
+animal:
+  model: capuchin
+  name: Capuchin monkey
+  story: >-
+    When capuchin monkeys were taught to trade tokens for food, researchers reported loss
+    aversion in their choices, though later studies debated how far that pattern truly matched
+    human biases.
+  source: wikipedia-loss-aversion
+  where: "Section 'In nonhuman subjects'"
+  link: https://en.wikipedia.org/wiki/Loss_aversion
+
+concepts:
+  - id: reward-prediction-error
+    title: Reward prediction error
+    summary: >-
+      The gap between the reward you got and the reward you expected; bursts and dips of
+      dopamine closely mirror this surprise signal.
+    level: core
+    needs: [conditioning, dopamine-system]
+    aliases: [rpe, prediction-error]
+    sources: [oreilly-computational-cognitive-neuroscience, botvinick-reinforcement-learning-fast-slow]
+  - id: wanting-and-liking
+    title: Wanting and liking
+    summary: >-
+      Two separable brain processes: the urge to pursue a reward (linked heavily to dopamine)
+      and the pleasure felt when receiving it.
+    level: core
+    needs: [reward-prediction-error]
+    aliases: [incentive-salience, hedonic-impact]
+    sources: [oreilly-computational-cognitive-neuroscience]
+  - id: habits
+    title: Habits
+    summary: >-
+      Cue-triggered routines shifted towards sensorimotor basal ganglia circuits so familiar
+      actions run smoothly with less goal checking.
+    level: core
+    needs: [basal-ganglia, conditioning]
+    aliases: [habit-learning, automaticity]
+    sources: [graybiel-striosomes-matrisomes, oreilly-computational-cognitive-neuroscience]
+  - id: addiction
+    title: Addiction
+    summary: >-
+      A hijacking of reward-learning and habit circuits in which craving intensifies even as
+      pleasure falls and flexible control weakens; mechanism only, no clinical guidance.
+    level: core
+    needs: [wanting-and-liking, habits]
+    aliases: [compulsive-reward-seeking]
+    sources: [hutchins-becoming-neuroscientist]
+  - id: subjective-value
+    title: Subjective value
+    summary: >-
+      How much a choice is worth to you right now, combining expected size, effort, delay and
+      internal need onto a common neural scale.
+    level: core
+    needs: [reward-prediction-error]
+    aliases: [neural-value, discounting]
+    sources: [oreilly-computational-cognitive-neuroscience]
+  - id: loss-aversion
+    title: Loss aversion
+    summary: >-
+      The common tendency for a loss to weigh more heavily in a decision than an equal-sized
+      gain.
+    level: core
+    needs: [subjective-value]
+    aliases: [endowment-effect]
+    sources: [oreilly-computational-cognitive-neuroscience]
+  - id: evidence-accumulation
+    title: Evidence accumulation
+    summary: >-
+      A decision rule in which neurons add up noisy clues over time until a threshold is reached
+      and one option wins.
+    level: core
+    needs: [rate-code, threshold]
+    aliases: [drift-diffusion-model, perceptual-decision-making]
+    sources: [neuromatch-computational-neuroscience]
+
+lessons:
+  - id: better-than-expected
+    title: Better than expected
+    short: Better than expected
+    goal: >-
+      Track dopamine bursts when outcomes beat, match or fall short of expectation.
+    teaches: [reward-prediction-error]
+  - id: wanting-is-not-liking
+    title: Wanting is not liking
+    short: Wanting is not liking
+    goal: >-
+      Separate craving from pleasure in the brain's reward circuitry.
+    teaches: [wanting-and-liking]
+  - id: on-autopilot
+    title: On autopilot
+    short: On autopilot
+    goal: >-
+      Follow how repeated choices harden into habits and how addiction hijacks that loop.
+    teaches: [habits, addiction]
+  - id: what-is-it-worth
+    title: What is it worth?
+    short: What is it worth?
+    goal: >-
+      Compare subjective value and see why losing hurts more than gaining pleases.
+    teaches: [subjective-value, loss-aversion]
+  - id: making-up-your-mind
+    title: Making up your mind
+    short: Making up your mind
+    goal: >-
+      Accumulate noisy clues to a decision threshold to explain speed-accuracy trade-offs.
+    teaches: [evidence-accumulation]
+
+checkpoint:
+  id: reward-and-choice-checkpoint
+  title: Make a choice
+  short: Checkpoint
+  goal: >-
+    Explain prediction errors, habits, value biases and noisy evidence gathering during
+    decisions.

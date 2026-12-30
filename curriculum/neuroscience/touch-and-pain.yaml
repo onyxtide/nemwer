@@ -1,0 +1,117 @@
+format: unit/1
+id: touch-and-pain
+title: Touch and pain
+question: Why does a stubbed toe hurt twice?
+summary: >-
+  How skin sensors tell texture from vibration, why heat and chilli share a channel, why pain
+  arrives in two waves, and how the nervous system dials it up or down.
+
+animal:
+  model: naked-mole-rat
+  name: Naked mole-rat
+  story: >-
+    Naked mole-rats feel no skin pain from acid or chilli capsaicin, because their skin pain
+    fibres lack key chemical messengers including substance P — probably an adaptation to
+    high-carbon-dioxide burrows.
+  source: wikipedia-naked-mole-rat
+  where: "Section 'Pain insensitivity'"
+  link: https://en.wikipedia.org/wiki/Naked_mole-rat
+
+concepts:
+  - id: touch-receptors
+    title: Touch receptors
+    summary: >-
+      Specialised skin endings tuned to light pressure, edges, skin stretch or fast vibration,
+      each with its own adaptation speed and receptive field size.
+    level: core
+    needs: [sensory-transduction, receptive-field]
+    aliases: [mechanoreceptors, merkel, meissner, pacinian, ruffini]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online, qin-roles-mechanosensitive-channel-piezo1]
+  - id: somatosensory-cortex
+    title: Somatosensory cortex
+    summary: >-
+      The strip of parietal cortex holding a distorted map of the body, giving far more space to
+      fingertips and lips than to the back.
+    level: core
+    needs: [sensory-maps, touch-receptors]
+    aliases: [s1, primary-somatosensory-cortex, cortical-homunculus]
+    sources: [uthealth-neuroscience-online, hutchins-becoming-neuroscientist]
+  - id: temperature-sense
+    title: Temperature sense
+    summary: >-
+      Nerve endings using temperature-sensitive channels such as TRP proteins that also respond
+      to chemical mimics including capsaicin in chilli and menthol in mint.
+    level: core
+    needs: [sensory-transduction]
+    related: [biophysics/ion-channels]
+    aliases: [thermoreception, trpv1, trp-channels]
+    sources: [zhang-trp-channels, uthealth-neuroscience-online, benitez-angeles-trpv1-structure-endogenous]
+  - id: nociceptor
+    title: Nociceptor
+    summary: >-
+      A sensory neuron tuned to harmful heat, pressure or chemicals; fast myelinated fibres
+      carry sharp first pain and slow unmyelinated fibres carry dull second pain.
+    level: core
+    needs: [temperature-sense, myelin]
+    aliases: [pain-receptor, a-delta-fibres, c-fibres]
+    sources: [uthealth-neuroscience-online, benitez-angeles-trpv1-structure-endogenous]
+  - id: pain-sensitisation
+    title: Pain sensitisation
+    summary: >-
+      Chemical signals after injury, or repeated firing in the spinal cord, turn pain pathways
+      up so gentle touch or mild heat starts to hurt.
+    level: core
+    needs: [nociceptor]
+    aliases: [peripheral-sensitisation, central-sensitisation, hyperalgesia]
+    sources: [uthealth-neuroscience-online]
+  - id: pain-modulation
+    title: Pain modulation
+    summary: >-
+      Circuits in the spinal cord and brainstem that dampen or amplify incoming pain signals
+      based on competing touch, context, expectation and stress.
+    level: core
+    needs: [nociceptor, excitation-and-inhibition]
+    aliases: [gate-control, descending-pain-modulation, endogenous-opioids]
+    sources: [uthealth-neuroscience-online, atlas-how-instructions-learning-expectations]
+  - id: phantom-limb
+    title: Phantom limb
+    summary: >-
+      The vivid feeling or pain coming from a missing limb, linked to continuing signals from
+      cut nerves and ongoing body maps in the brain.
+    level: core
+    needs: [somatosensory-cortex, pain-modulation]
+    aliases: [phantom-pain]
+    sources: [uthealth-neuroscience-online]
+
+lessons:
+  - id: four-sensors-in-a-fingertip
+    title: Four sensors in a fingertip
+    short: Four fingertip sensors
+    goal: >-
+      Match skin mechanoreceptors to the somatosensory body map.
+    teaches: [touch-receptors, somatosensory-cortex]
+  - id: why-chilli-feels-hot
+    title: Why chilli feels hot
+    short: Why chilli feels hot
+    goal: >-
+      Meet the TRP channels that answer to both real temperature and plant molecules.
+    teaches: [temperature-sense]
+  - id: the-pain-that-comes-twice
+    title: The pain that comes twice
+    short: Pain that comes twice
+    goal: >-
+      Distinguish fast and slow pain fibres and see how injury turns sensitivity up.
+    teaches: [nociceptor, pain-sensitisation]
+  - id: turning-pain-up-and-down
+    title: Turning pain up and down
+    short: Tuning pain up and down
+    goal: >-
+      See how spinal gates, expectations and body maps shape pain and phantom sensations.
+    teaches: [pain-modulation, phantom-limb]
+
+checkpoint:
+  id: touch-and-pain-checkpoint
+  title: Trace a stubbed toe
+  short: Checkpoint
+  goal: >-
+    Explain touch, heat, fast and slow pain, and why pain does not always match tissue damage.

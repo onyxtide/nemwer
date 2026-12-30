@@ -1,0 +1,132 @@
+format: unit/1
+id: when-signals-go-wrong
+title: When signals go wrong
+question: What happens when the wiring fails?
+summary: >-
+  How faults in ion channels, excitation balance, blood flow, myelin, neuromuscular synapses,
+  meninges or impact forces disrupt signalling; mechanism only, no clinical advice.
+
+animal:
+  model: california-sea-lion
+  name: California sea lion
+  story: >-
+    Algal blooms produce domoic acid that builds up inside fish eaten by California sea lions,
+    over-exciting brain circuits and causing seizures and lasting neurological damage.
+  source: noaa-domoic-acid-sea-lions-2024
+  where: Feature story text
+  link: https://www.fisheries.noaa.gov/feature-story/toxic-algal-bloom-affecting-california-sea-lions-and-dolphins
+
+concepts:
+  - id: epilepsy
+    title: Epilepsy
+    summary: >-
+      Recurring seizures caused by bouts of runaway, hypersynchronous electrical firing when
+      excitation outstrips inhibition; mechanism only, no diagnosis or treatment.
+    level: advanced
+    needs: [excitation-inhibition-balance]
+    aliases: [seizure, hypersynchrony]
+    sources: [uthealth-neuroscience-online]
+  - id: channelopathy
+    title: Channelopathy
+    summary: >-
+      Conditions arising from altered ion-channel proteins that shift membrane excitability,
+      threshold or firing patterns; mechanism only.
+    level: advanced
+    needs: [action-potential]
+    related: [genetics/mutation, biophysics/ion-channels]
+    aliases: [ion-channel-disorder]
+    sources: [uthealth-neuroscience-online]
+  - id: stroke
+    title: Stroke
+    summary: >-
+      Sudden loss of blood flow (ischaemic) or bleeding (haemorrhagic) starving brain tissue of
+      oxygen and glucose; mechanism only, no clinical advice.
+    level: advanced
+    needs: [brain-energy]
+    aliases: [ischaemic-stroke, haemorrhagic-stroke]
+    sources: [jayaraj-neuroinflammation-friend-foe-ischemic, ju-neuroscience]
+  - id: excitotoxicity
+    title: Excitotoxicity
+    summary: >-
+      How energy failure leaves excess glutamate in synapses, over-opening NMDA receptors and
+      flooding neurons with destructive calcium; mechanism only.
+    level: advanced
+    needs: [nmda-receptor, stroke]
+    aliases: [glutamate-toxicity]
+    sources: [jayaraj-neuroinflammation-friend-foe-ischemic, uthealth-neuroscience-online]
+  - id: multiple-sclerosis
+    title: Multiple sclerosis
+    summary: >-
+      An autoimmune attack stripping myelin from central axons, slowing or blocking saltatory
+      conduction; mechanism only, no treatment advice.
+    level: advanced
+    needs: [oligodendrocytes]
+    aliases: [ms, demyelination]
+    sources: [ju-neuroscience, kuhn-oligodendrocytes-development-myelin-generation]
+  - id: myasthenia-gravis
+    title: Myasthenia gravis
+    summary: >-
+      Antibodies blocking or destroying acetylcholine receptors at the neuromuscular junction,
+      weakening muscle responses on repeated firing; mechanism only.
+    level: advanced
+    needs: [neuromuscular-junction, ionotropic-receptors]
+    related: [microbiology-and-immunology/antibody]
+    aliases: [autoimmune-nmj-disorder]
+    sources: [uthealth-neuroscience-online]
+  - id: migraine
+    title: Migraine
+    summary: >-
+      A brain-vascular disorder involving waves of altered cortical excitability (cortical
+      spreading depression) and trigeminal neuropeptide signalling such as CGRP; mechanism only.
+    level: advanced
+    needs: [neuropeptides, nociceptor]
+    aliases: [cortical-spreading-depression, cgrp]
+    sources: [uthealth-neuroscience-online]
+  - id: traumatic-brain-injury
+    title: Traumatic brain injury
+    summary: >-
+      Mechanical impact and rapid acceleration stretching or shearing axons and bruising tissue
+      inside the skull; mechanism only, no medical advice.
+    level: advanced
+    needs: [cerebrospinal-fluid]
+    aliases: [tbi, concussion, diffuse-axonal-injury]
+    sources: [ju-neuroscience]
+
+lessons:
+  - id: a-storm-in-the-brain
+    title: A storm in the brain
+    short: A storm in the brain
+    goal: >-
+      Link ion-channel faults and lost inhibition to synchronous seizure bursts.
+    teaches: [epilepsy, channelopathy]
+  - id: minutes-without-blood
+    title: Minutes without blood
+    short: Minutes without blood
+    goal: >-
+      Trace energy loss during stroke into glutamate spillover and calcium excitotoxicity.
+    teaches: [stroke, excitotoxicity]
+  - id: friendly-fire
+    title: Friendly fire
+    short: Friendly fire
+    goal: >-
+      Compare autoimmune stripping of central myelin with blocked neuromuscular receptors.
+    teaches: [multiple-sclerosis, myasthenia-gravis]
+  - id: more-than-a-headache
+    title: More than a headache
+    short: More than a headache
+    goal: >-
+      Follow cortical spreading depression and trigeminal signalling in migraine.
+    teaches: [migraine]
+  - id: shaken
+    title: Shaken
+    short: Shaken
+    goal: >-
+      See how acceleration stretches axons even when skull bone stays intact.
+    teaches: [traumatic-brain-injury]
+
+checkpoint:
+  id: when-signals-go-wrong-checkpoint
+  title: Trace the fault
+  short: Checkpoint
+  goal: >-
+    Pinpoint which cellular or circuit mechanism fails in each neurological condition.

@@ -1,0 +1,98 @@
+format: unit/1
+id: minds-and-machines
+title: Minds and machines
+question: Does a computer see the way you do?
+summary: >-
+  Where deep visual and language models resemble brains, where texture bias and shortcuts give
+  them away, and how brains might learn without exact backpropagation.
+
+animal:
+  model: carrion-crow
+  name: Crow
+  story: >-
+    In trained crows, single neurons in the endbrain fire most for a preferred number of dots
+    regardless of size, shape or arrangement — echoing number-selective cells in primate cortex.
+  source: sciencedaily-crow-number-neurons-2015
+  where: News release text
+  link: https://www.sciencedaily.com/releases/2015/06/150608152002.htm
+
+concepts:
+  - id: deep-networks-as-brain-models
+    title: Deep networks as models
+    summary: >-
+      Comparing hierarchical artificial networks trained on vision or speech against real neural
+      responses, as testable hypotheses rather than replicas.
+    level: expert
+    needs: [object-recognition, ai-and-machine-learning/neural-networks]
+    aliases: [neuroai, brain-like-networks]
+    sources: [wichmann-deep-networks-human-vision, marom-nerve-cells-artificial-intelligence, pregowska-artificial-neural-network, sejnowski-power-of-learning]
+  - id: representational-similarity
+    title: Representational similarity
+    summary: >-
+      Comparing which inputs look alike to a brain area and which look alike to a model layer
+      using matrices of pairwise distances.
+    level: expert
+    needs: [deep-networks-as-brain-models, population-code]
+    aliases: [rsa, representational-similarity-analysis]
+    sources: [chang-dartbrains, wichmann-deep-networks-human-vision]
+  - id: texture-bias
+    title: Texture bias
+    summary: >-
+      Many image-trained neural networks lean heavily on local surface texture while people lean
+      more on overall shape, revealing different failure modes.
+    level: expert
+    needs: [deep-networks-as-brain-models]
+    aliases: [shape-vs-texture]
+    sources: [wichmann-deep-networks-human-vision]
+  - id: language-models-and-the-brain
+    title: Language models and brains
+    summary: >-
+      Large language models predict some language-network responses surprisingly well yet lack
+      grounded bodies, lifelong experience and brain energy limits.
+    level: expert
+    needs: [language-network, representational-similarity]
+    related: [ai-and-machine-learning/attention-mechanism]
+    aliases: [llm-brain-alignment]
+    sources: [tuckute-language-brains-minds-machines]
+  - id: learning-without-backpropagation
+    title: Learning without backprop
+    summary: >-
+      Exact backpropagation needs symmetric weights and non-local signals that real synapses
+      seem to lack; proposed local alternatives remain open research.
+    level: expert
+    needs: [credit-assignment, ai-and-machine-learning/backpropagation]
+    aliases: [biologically-plausible-learning, feedback-alignment]
+    sources: [whittington-theories-error-back-propagation, zador-critique-pure-learning-artificial, sejnowski-power-of-learning]
+
+lessons:
+  - id: taught-to-see
+    title: Taught to see
+    short: Taught to see
+    goal: >-
+      Line up deep-network layers with ventral visual areas using representational similarity.
+    teaches: [deep-networks-as-brain-models, representational-similarity]
+  - id: shape-or-texture
+    title: Shape or texture?
+    short: Shape or texture?
+    goal: >-
+      Catch where texture-biased networks disagree with human object recognition.
+    teaches: [texture-bias]
+  - id: do-language-models-think-like-us
+    title: Do language models match us?
+    short: Language models vs brains
+    goal: >-
+      Compare predictive alignment in language cortex against biological differences.
+    teaches: [language-models-and-the-brain]
+  - id: how-the-brain-could-learn
+    title: How the brain could learn
+    short: Learning without backprop
+    goal: >-
+      Inspect proposed local alternatives to exact error backpropagation.
+    teaches: [learning-without-backpropagation]
+
+checkpoint:
+  id: minds-and-machines-checkpoint
+  title: Compare brain and AI
+  short: Checkpoint
+  goal: >-
+    Test model-brain similarity and separate useful analogies from biological mismatches.

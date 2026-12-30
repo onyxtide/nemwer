@@ -1,0 +1,128 @@
+format: unit/1
+id: the-eye
+title: The eye
+question: What does your eye tell your brain?
+summary: >-
+  How photoreceptors turn photons into voltage drops, how the retina sharpens edges before
+  sending anything to the brain, and how three cone types build colour.
+
+animal:
+  model: horseshoe-crab
+  name: Horseshoe crab
+  story: >-
+    Recording from single fibres in the compound eye of the horseshoe crab, Hartline showed that
+    light on neighbouring facets slows a facet's firing — mutual inhibition that sharpens edges
+    and contrast.
+  source: hartline-nobel-lecture-1967
+  where: Nobel Lecture, pp. 269 and 274–277
+  link: https://www.nobelprize.org/uploads/2018/06/hartline-lecture.pdf
+
+concepts:
+  - id: fovea
+    title: Fovea
+    summary: >-
+      The tiny central pit of the retina packed tightly with cones and few obscuring layers,
+      giving sharp, detailed vision where you aim your gaze.
+    level: core
+    needs: [receptive-field]
+    related: [biophysics/eye-as-a-camera]
+    aliases: [central-vision]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: photoreceptors
+    title: Photoreceptors
+    summary: >-
+      Two main light-sensing cells in the retina: sensitive rods for dim light and three types
+      of cones for bright light and colour.
+    level: core
+    needs: [sensory-transduction]
+    aliases: [rods, cones]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: phototransduction
+    title: Phototransduction
+    summary: >-
+      The counterintuitive cascade in rods and cones where absorbing light closes ion channels
+      and makes the cell more negative, lowering transmitter release.
+    level: core
+    needs: [photoreceptors, resting-potential]
+    related: [biophysics/single-photon-vision]
+    aliases: [visual-transduction, opsins]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: dark-adaptation
+    title: Dark adaptation
+    summary: >-
+      How eyes slowly regain sensitivity after stepping into dim light as bleached visual
+      pigments regenerate and retinal circuits shift towards rods.
+    level: core
+    needs: [phototransduction]
+    aliases: [night-vision-adaptation]
+    sources: [uthealth-neuroscience-online]
+  - id: retinal-circuit
+    title: Retinal circuit
+    summary: >-
+      Layers of bipolar, horizontal, amacrine and ganglion cells inside the retina that compare
+      photoreceptors before spikes travel down the optic nerve.
+    level: core
+    needs: [photoreceptors, excitation-and-inhibition]
+    aliases: [bipolar-cells, ganglion-cells, optic-nerve]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: lateral-inhibition
+    title: Lateral inhibition
+    summary: >-
+      A wiring pattern where active neurons quiet their neighbours, exaggerating borders between
+      light and dark regions.
+    level: core
+    needs: [retinal-circuit]
+    aliases: [surround-suppression]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: centre-surround
+    title: Centre-surround
+    summary: >-
+      A circular field whose centre and ring oppose each other, tuning retinal cells to spots
+      and edges.
+    level: core
+    needs: [lateral-inhibition, receptive-field]
+    aliases: [on-centre, off-centre, center-surround]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: colour-vision
+    title: Colour vision
+    summary: >-
+      Comparing the signals of three cone types tuned to short, medium and long wavelengths,
+      then pairing them in opponent channels.
+    level: core
+    needs: [photoreceptors]
+    aliases: [trichromacy, opponent-process, color-vision]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+
+lessons:
+  - id: a-sharp-spot-in-a-blur
+    title: A sharp spot in a blur
+    short: A sharp spot in a blur
+    goal: >-
+      Compare rods and cones and see why only the tiny fovea reads small print.
+    teaches: [fovea, photoreceptors]
+  - id: light-turns-cells-off
+    title: Light turns cells off
+    short: Light turns cells off
+    goal: >-
+      Trace the surprising voltage drop of phototransduction and why eyes take minutes to adjust
+      in the dark.
+    teaches: [phototransduction, dark-adaptation]
+  - id: how-the-eye-finds-edges
+    title: How the eye finds edges
+    short: How the eye finds edges
+    goal: >-
+      Use retinal wiring and lateral inhibition to build centre-surround detectors.
+    teaches: [retinal-circuit, lateral-inhibition, centre-surround]
+  - id: three-cones-a-million-colours
+    title: Three cones, many colours
+    short: Three cones, many colours
+    goal: >-
+      Mix short, medium and long cone responses into opponent colour signals.
+    teaches: [colour-vision]
+
+checkpoint:
+  id: the-eye-checkpoint
+  title: Read a retina
+  short: Checkpoint
+  goal: >-
+    Explain sharp central sight, dark adaptation, edge enhancement and colour mixing.

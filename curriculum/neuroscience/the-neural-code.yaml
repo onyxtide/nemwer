@@ -1,0 +1,131 @@
+format: unit/1
+id: the-neural-code
+title: The neural code
+question: "How does a pattern of pulses mean \"red apple\"?"
+summary: >-
+  How firing rates, timing and populations represent the world, how much information spikes
+  carry, and why brains aim for efficient, sparse codes.
+
+animal:
+  model: praying-mantis
+  name: Praying mantis
+  story: >-
+    Wearing tiny green-and-blue 3D glasses attached with beeswax, praying mantises ignored flat
+    2D images and struck at bugs that seemed to float in front of the screen.
+  source: newcastle-mantis-3d-glasses-2016
+  where: Press release text
+  link: https://www.ncl.ac.uk/press/articles/archive/2016/01/3dglassesformantises/
+
+concepts:
+  - id: tuning-curve
+    title: Tuning curve
+    summary: >-
+      A plot of a neuron's average firing rate against a stimulus feature such as angle, pitch
+      or reach direction, showing what it prefers.
+    level: advanced
+    needs: [primary-visual-cortex, rate-code]
+    aliases: [orientation-tuning, preferred-direction]
+    sources: [neuromatch-computational-neuroscience]
+  - id: spike-triggered-average
+    title: Spike-triggered average
+    summary: >-
+      Averaging the stimulus snippets right before each spike to estimate what pattern makes a
+      sensory neuron fire.
+    level: advanced
+    needs: [tuning-curve, receptive-field]
+    aliases: [sta, reverse-correlation]
+    sources: [neuromatch-computational-neuroscience]
+  - id: population-code
+    title: Population code
+    summary: >-
+      Representing a value such as direction or colour across the combined activity of many
+      broadly tuned neurons rather than one lone cell.
+    level: advanced
+    needs: [tuning-curve]
+    aliases: [ensemble-coding, distributed-representation]
+    sources: [neuromatch-computational-neuroscience, oreilly-computational-cognitive-neuroscience]
+  - id: noise-correlations
+    title: Noise correlations
+    summary: >-
+      Shared trial-to-trial ups and downs between neurons unrelated to the stimulus, which can
+      limit or reshape how much information a population holds.
+    level: advanced
+    needs: [population-code, spike-variability]
+    aliases: [correlated-variability]
+    sources: [neuromatch-computational-neuroscience]
+  - id: temporal-code
+    title: Temporal code
+    summary: >-
+      Carrying information in the exact timing or phase of spikes, not just the total count
+      inside a window.
+    level: advanced
+    needs: [rate-code, sound-localisation]
+    aliases: [spike-timing-code, phase-coding]
+    sources: [neuromatch-computational-neuroscience, yamazaki-spiking-neural-networks]
+  - id: information-in-spikes
+    title: Information in spikes
+    summary: >-
+      Measuring in bits how much a neuron's response reduces uncertainty about the stimulus
+      using entropy and mutual information.
+    level: advanced
+    needs: [tuning-curve, spike-variability, mathematics/information-entropy]
+    aliases: [mutual-information, neural-information-theory]
+    sources: [neuromatch-computational-neuroscience]
+  - id: efficient-coding
+    title: Efficient coding
+    summary: >-
+      The hypothesis that sensory systems adapt their filters to match natural scenes and strip
+      away redundancy to save energy and bits.
+    level: advanced
+    needs: [information-in-spikes, centre-surround]
+    aliases: [redundancy-reduction, barlow]
+    sources: [neuromatch-computational-neuroscience]
+  - id: sparse-coding
+    title: Sparse coding
+    summary: >-
+      Representing each input using only a small fraction of active neurons at a time, cutting
+      energy cost and separating overlapping patterns.
+    level: advanced
+    needs: [efficient-coding]
+    aliases: [sparseness]
+    sources: [oreilly-computational-cognitive-neuroscience, neuromatch-computational-neuroscience]
+
+lessons:
+  - id: what-a-neuron-likes
+    title: What a neuron likes
+    short: What a neuron likes
+    goal: >-
+      Plot tuning curves and recover receptive fields with the spike-triggered average.
+    teaches: [tuning-curve, spike-triggered-average]
+  - id: the-wisdom-of-the-crowd
+    title: Wisdom of the crowd
+    short: Wisdom of the crowd
+    goal: >-
+      Combine noisy cells into a population code and see how noise correlations matter.
+    teaches: [population-code, noise-correlations]
+  - id: when-timing-is-everything
+    title: When timing matters
+    short: When timing matters
+    goal: >-
+      Contrast spike count with precise spike-time and phase codes.
+    teaches: [temporal-code]
+  - id: how-much-does-a-pulse-say
+    title: How much a pulse says
+    short: How much a pulse says
+    goal: >-
+      Use entropy and mutual information to measure bits per spike.
+    teaches: [information-in-spikes]
+  - id: saving-pulses
+    title: Saving pulses
+    short: Saving pulses
+    goal: >-
+      Connect natural-scene redundancy to efficient and sparse sensory codes.
+    teaches: [efficient-coding, sparse-coding]
+
+checkpoint:
+  id: the-neural-code-checkpoint
+  title: Crack the code
+  short: Checkpoint
+  goal: >-
+    Read tuning curves, decode populations and calculate how noise and sparsity shape
+    information.

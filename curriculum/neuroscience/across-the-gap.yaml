@@ -1,0 +1,123 @@
+format: unit/1
+id: across-the-gap
+title: Across the gap
+question: How does one nerve cell reach the next?
+summary: >-
+  How signals leap from one neuron to the next through chemical packets or direct bridges, and
+  how each cell sums yes and no votes.
+
+animal:
+  model: crayfish
+  name: Crayfish
+  story: >-
+    In the giant tail-flip escape circuit of the crayfish, Furshpan and Potter discovered the
+    first known electrical synapse in 1957, where current passes directly from one neuron into
+    the next.
+  source: wikipedia-lateral-giant-interneuron
+  where: Lead section
+  link: https://en.wikipedia.org/wiki/Lateral_giant_interneuron
+
+concepts:
+  - id: synapse
+    title: Synapse
+    summary: >-
+      The tiny junction where a neuron passes a signal to another neuron, a muscle cell or a
+      gland.
+    level: foundations
+    needs: [action-potential]
+    aliases: [synaptic-cleft]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: neurotransmitter
+    title: Neurotransmitter
+    summary: >-
+      A chemical messenger released by one neuron into a synapse to carry a signal to receptors
+      on the cell opposite.
+    level: foundations
+    needs: [synapse]
+    related: [biophysics/diffusion, cell-biology/exocytosis]
+    aliases: [chemical-messenger]
+    sources: [ju-neuroscience, hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: neurotransmitter-receptor
+    title: Neurotransmitter receptor
+    summary: >-
+      A membrane protein on the receiving cell that fits a specific neurotransmitter like a lock
+      and changes the cell's voltage or chemistry.
+    level: foundations
+    needs: [neurotransmitter]
+    aliases: [synaptic-receptor]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: excitation-and-inhibition
+    title: Excitation and inhibition
+    summary: >-
+      Two opposite votes at synapses: excitatory messengers such as glutamate nudge a neuron
+      towards firing, while inhibitory ones such as GABA push it away.
+    level: foundations
+    needs: [neurotransmitter-receptor, threshold]
+    aliases: [glutamate, gaba, epsp, ipsp]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: synaptic-integration
+    title: Synaptic integration
+    summary: >-
+      How a neuron adds up incoming pushes and pulls across space and time to decide whether its
+      starting segment crosses threshold.
+    level: foundations
+    needs: [excitation-and-inhibition]
+    aliases: [spatial-summation, temporal-summation, summation]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: clearing-transmitters
+    title: Clearing transmitters
+    summary: >-
+      How a synapse ends its message promptly by pumping messengers back into cells, breaking
+      them down with enzymes, or letting them drift away.
+    level: foundations
+    needs: [neurotransmitter]
+    aliases: [reuptake, synaptic-clearance]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: electrical-synapse
+    title: Electrical synapse
+    summary: >-
+      A direct protein channel bridging two neurons so ionic current flows straight from cell to
+      cell, almost instantaneously and often both ways.
+    level: foundations
+    needs: [synapse]
+    aliases: [gap-junction]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+
+lessons:
+  - id: soup-or-sparks
+    title: Soup or sparks?
+    short: Soup or sparks?
+    goal: >-
+      Meet the synapse and the chemical messengers that cross the narrow gap.
+    teaches: [synapse, neurotransmitter]
+  - id: the-right-lock
+    title: The right lock
+    short: The right lock
+    goal: >-
+      See why the same chemical can do different things depending on the receptor it meets.
+    teaches: [neurotransmitter-receptor]
+  - id: a-vote-in-every-cell
+    title: A vote in every cell
+    short: A vote in every cell
+    goal: >-
+      Add excitatory glutamate and inhibitory GABA votes to predict whether a neuron fires.
+    teaches: [excitation-and-inhibition, synaptic-integration]
+  - id: clearing-the-gap
+    title: Clearing the gap
+    short: Clearing the gap
+    goal: >-
+      Find out how synapses reset quickly enough to send the next message.
+    teaches: [clearing-transmitters]
+  - id: when-cells-hold-hands
+    title: When cells hold hands
+    short: When cells hold hands
+    goal: >-
+      Compare fast electrical synapses with versatile chemical ones.
+    teaches: [electrical-synapse]
+
+checkpoint:
+  id: across-the-gap-checkpoint
+  title: Run a synapse
+  short: Checkpoint
+  goal: >-
+    Decide whether incoming chemical and electrical signals make the next neuron fire.

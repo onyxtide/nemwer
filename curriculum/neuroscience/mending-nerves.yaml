@@ -1,0 +1,113 @@
+format: unit/1
+id: mending-nerves
+title: Mending nerves
+question: "Why does a cut finger feel again, but a cut spinal cord doesn't?"
+summary: >-
+  Why cut peripheral axons regrow while central ones stall, how myelin repairs itself, how
+  surviving circuits reroute, and the open debate on turning glia into neurons.
+
+animal:
+  model: axolotl
+  name: Axolotl
+  story: >-
+    Axolotls heal without scars and can regenerate limbs, tails and even parts of their brain,
+    though that ability declines with age and drops sharply after metamorphosis.
+  source: wikipedia-axolotl
+  where: "Section 'Physiology > Regeneration'"
+  link: https://en.wikipedia.org/wiki/Axolotl
+
+concepts:
+  - id: wallerian-degeneration
+    title: Wallerian degeneration
+    summary: >-
+      The active self-dismantling of an axon's detached far end after it is cut from the cell
+      body.
+    level: advanced
+    needs: [neuron]
+    aliases: [axon-degeneration]
+    sources: [ju-neuroscience]
+  - id: peripheral-regeneration
+    title: Peripheral regeneration
+    summary: >-
+      How immune cells clear debris and Schwann cells form guiding tubes that let cut peripheral
+      axons slowly regrow towards their targets.
+    level: advanced
+    needs: [wallerian-degeneration, oligodendrocytes]
+    aliases: [schwann-cell-bridge]
+    sources: [ju-neuroscience]
+  - id: limits-of-central-regeneration
+    title: Central regeneration limits
+    summary: >-
+      Why spinal cord and brain axons rarely regrow after injury: slow debris clearing, dense
+      glial scars and myelin-associated growth-blocking molecules.
+    level: advanced
+    needs: [peripheral-regeneration, astrocytes]
+    aliases: [glial-scar, nogo, cns-regeneration]
+    sources: [ju-neuroscience, vanacore-age-dependent-regenerative-mechanisms]
+  - id: remyelination
+    title: Remyelination
+    summary: >-
+      Oligodendrocyte precursor cells migrating to bare central axons to lay down fresh, thinner
+      myelin sheaths, a process that slows with age.
+    level: advanced
+    needs: [oligodendrocytes, multiple-sclerosis]
+    aliases: [opc, myelin-repair]
+    sources: [kuhn-oligodendrocytes-development-myelin-generation, vanacore-age-dependent-regenerative-mechanisms]
+  - id: recovery-by-rewiring
+    title: Recovery by rewiring
+    summary: >-
+      Regaining function after injury mainly by unmasking and strengthening alternative
+      surviving pathways rather than regrowing lost neurons.
+    level: advanced
+    needs: [cortical-remapping, stroke]
+    aliases: [functional-recovery, stroke-plasticity]
+    sources: [marzola-exploring-role-neuroplasticity-development, ju-neuroscience]
+  - id: neural-stem-cells
+    title: Neural stem cells
+    summary: >-
+      Undivided cells able to produce new neurons or glia in limited niches; claims of
+      converting adult glia into neurons in living brains remain fiercely disputed.
+    level: advanced
+    needs: [adult-neurogenesis]
+    related: [cell-biology/stem-cell, cell-biology/regeneration]
+    aliases: [glia-to-neuron-conversion, ptbp1-debate]
+    sources: [jurkowski-beyond-hippocampus-svz-adult, vanacore-age-dependent-regenerative-mechanisms]
+
+lessons:
+  - id: what-happens-to-a-cut-nerve
+    title: A cut nerve
+    short: A cut nerve
+    goal: >-
+      Follow Wallerian degeneration and Schwann-cell bridges in peripheral regrowth.
+    teaches: [wallerian-degeneration, peripheral-regeneration]
+  - id: why-the-spinal-cord-stays-cut
+    title: Why spinal cords stay cut
+    short: Spinal regeneration limits
+    goal: >-
+      Identify the debris, scar and myelin barriers blocking central axon regrowth.
+    teaches: [limits-of-central-regeneration]
+  - id: mending-the-wrapping
+    title: Mending the wrapping
+    short: Mending the wrapping
+    goal: >-
+      See how precursor cells rebuild thin myelin around bare axons.
+    teaches: [remyelination]
+  - id: other-ways-round
+    title: Other ways round
+    short: Other ways round
+    goal: >-
+      Trace how surviving circuits adapt after stroke or focal injury.
+    teaches: [recovery-by-rewiring]
+  - id: new-cells-for-old
+    title: New cells for old
+    short: New cells for old
+    goal: >-
+      Weigh neural stem-cell niches and the unresolved debate over glia-to-neuron conversion.
+    teaches: [neural-stem-cells]
+
+checkpoint:
+  id: mending-nerves-checkpoint
+  title: Compare cord and finger
+  short: Checkpoint
+  goal: >-
+    Contrast peripheral and central regeneration and separate proven repair from debated claims.

@@ -1,0 +1,123 @@
+format: unit/1
+id: circuits-and-rhythms
+title: Circuits and rhythms
+question: "What can many neurons do that one can't?"
+summary: >-
+  How cortical layers and interneuron types balance gas and brake, create brain oscillations,
+  hold memories in attractor states, and achieve one rhythm in many ways.
+
+animal:
+  model: jonah-crab
+  name: Jonah crab
+  story: >-
+    The Jonah crab's stomatogastric ganglion drives chewing and gut rhythms with only 25 to 30
+    mapped neurons, making it a classic showcase for how neuromodulators reconfigure a tiny
+    circuit.
+  source: wikipedia-stomatogastric-ganglion
+  where: "Sections 'Anatomy' and 'Function'"
+  link: https://en.wikipedia.org/wiki/Stomatogastric_ganglion
+
+concepts:
+  - id: cortical-microcircuit
+    title: Cortical microcircuit
+    summary: >-
+      The repeating six-layer vertical wiring motif of neocortex routing thalamic input, local
+      processing and long-range outputs.
+    level: advanced
+    needs: [cerebral-cortex, excitation-and-inhibition]
+    aliases: [canonical-microcircuit, cortical-layers, cortical-column]
+    sources: [oreilly-computational-cognitive-neuroscience, uthealth-neuroscience-online]
+  - id: interneuron-types
+    title: Interneuron types
+    summary: >-
+      Diverse inhibitory neurons, such as fast-spiking PV, dendrite-targeting SST and
+      disinhibiting VIP cells, each controlling a different part of a circuit.
+    level: advanced
+    needs: [cortical-microcircuit]
+    aliases: [pv, sst, vip, basket-cells]
+    sources: [ichim-gamma-rhythm-guardian-brain]
+  - id: excitation-inhibition-balance
+    title: Excitation-inhibition balance
+    summary: >-
+      Tight co-tracking of excitatory and inhibitory currents that stabilises cortical firing,
+      sharpens timing and widens dynamic range.
+    level: advanced
+    needs: [cortical-microcircuit]
+    aliases: [e-i-balance]
+    sources: [wen-homeostatic-regulation-networks, ichim-gamma-rhythm-guardian-brain]
+  - id: divisive-normalisation
+    title: Divisive normalisation
+    summary: >-
+      Scaling each neuron's output by the pooled activity of its neighbours so contrast and gain
+      stay manageable across wide input ranges.
+    level: advanced
+    needs: [lateral-inhibition, input-output-curve]
+    aliases: [divisive-normalization, gain-control]
+    sources: [neuromatch-computational-neuroscience]
+  - id: neural-oscillations
+    title: Neural oscillations
+    summary: >-
+      Rhythmic waves of population activity (theta, alpha, beta, gamma) arising from interacting
+      excitatory and inhibitory loops.
+    level: advanced
+    needs: [excitation-inhibition-balance]
+    aliases: [brain-rhythms, gamma-rhythm, theta-rhythm]
+    sources: [ichim-gamma-rhythm-guardian-brain, neuromatch-computational-neuroscience]
+  - id: attractor-network
+    title: Attractor network
+    summary: >-
+      Recurrently wired neurons whose dynamics settle into stable patterns (fixed points or
+      rings), holding memories or head direction after the cue vanishes.
+    level: advanced
+    needs: [working-memory, excitation-and-inhibition]
+    related: [mathematics/stability]
+    aliases: [persistent-activity, hopfield-network, ring-attractor]
+    sources: [neuromatch-computational-neuroscience, oreilly-computational-cognitive-neuroscience]
+  - id: circuit-degeneracy
+    title: Circuit degeneracy
+    summary: >-
+      How different combinations of ion channels and synapse strengths can produce essentially
+      identical circuit output across individuals or temperatures.
+    level: advanced
+    needs: [central-pattern-generator, neuromodulation]
+    aliases: [multiple-solutions, parameter-degeneracy]
+    sources: [wen-homeostatic-regulation-networks]
+
+lessons:
+  - id: six-floors-one-plan
+    title: Six floors, one plan
+    short: Six floors, one plan
+    goal: >-
+      Trace inputs through the six layers of cortex and meet PV, SST and VIP interneurons.
+    teaches: [cortical-microcircuit, interneuron-types]
+  - id: gas-and-brake-together
+    title: Gas and brake together
+    short: Gas and brake together
+    goal: >-
+      Pair excitatory and inhibitory balance with divisive normalisation.
+    teaches: [excitation-inhibition-balance, divisive-normalisation]
+  - id: brain-waves
+    title: Brain waves
+    short: Brain waves
+    goal: >-
+      Build rhythmic gamma and theta oscillations out of coupled E and I populations.
+    teaches: [neural-oscillations]
+  - id: holding-on-to-a-thought
+    title: Holding on to a thought
+    short: Holding on to a thought
+    goal: >-
+      Keep a stimulus alive in a recurrent attractor network after the cue disappears.
+    teaches: [attractor-network]
+  - id: many-ways-to-one-rhythm
+    title: Many ways to one rhythm
+    short: Many ways to one rhythm
+    goal: >-
+      See why distinct neuron settings can yield the very same network pattern.
+    teaches: [circuit-degeneracy]
+
+checkpoint:
+  id: circuits-and-rhythms-checkpoint
+  title: Run a microcircuit
+  short: Checkpoint
+  goal: >-
+    Explain E/I balance, normalisation, oscillations, attractors and circuit degeneracy.
