@@ -1,0 +1,100 @@
+format: unit/1
+id: hearts-and-blood
+title: Hearts and blood
+question: Why do insects bathe organs in clear fluid while birds run high-pressure double pumps?
+summary: >-
+  Open versus closed circulation, blood pigments, single and double loops, three- and
+  four-chambered hearts and red blood cell variety.
+
+animal:
+  model: gharial
+  name: Gharial
+  story: >-
+    As a crocodilian, the gharial has a four-chambered heart with two aortas linked by the foramen
+    of Panizza. Cog-tooth valves divert blood away from the lungs, and underwater heart rate drops
+    to one or two beats per minute.
+  source: wikipedia-crocodilia
+  where: "Anatomy and physiology > Circulation"
+  link: https://en.wikipedia.org/wiki/Crocodilia
+
+concepts:
+  - id: open-and-closed-circulation
+    title: Open and closed circulation
+    summary: >-
+      Arthropods and most molluscs pump haemolymph into open body spaces, whereas annelids and
+      vertebrates keep blood inside sealed branching vessels.
+    level: core
+    needs: [body-cavity-types]
+    related: [biophysics/branching-vessels, biophysics/flow-through-a-tube]
+    aliases: [haemolymph, open-circulatory-system, closed-circulatory-system]
+    sources: [kimball-biology, openstax-general-biology-older]
+  - id: respiratory-blood-pigments
+    title: Iron and copper blood pigments
+    summary: >-
+      Iron-based haemoglobin colours vertebrate and some worm blood red, while copper-based
+      haemocyanin carries oxygen blue in many arthropods and molluscs.
+    level: core
+    needs: [open-and-closed-circulation]
+    related: [biophysics/cooperative-binding]
+    aliases: [haemoglobin, haemocyanin, oxygen-carriers]
+    sources: [kimball-biology, lawson-anatomy-physiology-animals]
+  - id: single-and-double-circuits
+    title: Single and double blood loops
+    summary: >-
+      Fish push blood through one loop (heart to gills to body), while land vertebrates split
+      low-pressure lung loops from high-pressure body loops.
+    level: core
+    needs: [open-and-closed-circulation, freshwater-fishes]
+    related: [biophysics/heart-as-a-pump]
+    aliases: [double-circulation, single-circulation]
+    sources: [hilliard-comparative-vertebrate-human-anatomy, kimball-biology]
+  - id: three-chambered-hearts
+    title: Three-chambered hearts and shunting
+    summary: >-
+      Amphibians and non-crocodilian reptiles share one main ventricle with ridges that separate
+      most blood flows yet allow shunting during breath-holds.
+    level: core
+    needs: [single-and-double-circuits, living-amphibians]
+    aliases: [cardiac-shunt, septum]
+    sources: [hilliard-comparative-vertebrate-human-anatomy, kimball-biology]
+  - id: four-chambered-hearts
+    title: Four-chambered hearts and bypass valves
+    summary: >-
+      Birds and mammals separate oxygen-rich and poor blood fully; crocodilians add a linking hole
+      and cog valves to bypass lungs underwater.
+    level: core
+    needs: [three-chambered-hearts]
+    aliases: [foramen-of-panizza, four-chambered-heart]
+    sources: [hilliard-comparative-vertebrate-human-anatomy, wikipedia-crocodilia]
+  - id: comparative-red-blood-cells
+    title: Red blood cells across species
+    summary: >-
+      Most vertebrates carry large nucleated red cells, whereas mammals discard the nucleus for
+      compact flexible discs packing extra haemoglobin.
+    level: core
+    needs: [respiratory-blood-pigments, vertebrate-body-plan]
+    aliases: [erythrocytes, enucleated-red-cells]
+    sources: [connolly-red-cells-across-species, lawson-anatomy-physiology-animals]
+
+lessons:
+  - id: open-closed-and-pigments
+    title: Open, closed and blood colours
+    short: Loops and blood pigments
+    goal: >-
+      Contrast haemolymph sinuses with sealed capillaries and compare red versus blue oxygen
+      carriers.
+    teaches: [open-and-closed-circulation, respiratory-blood-pigments, comparative-red-blood-cells]
+  - id: building-the-four-chamber-heart
+    title: Two, three and four chambers
+    short: Two, three and four chambers
+    goal: >-
+      Trace the vertebrate heart from one loop in fishes to shunting reptiles and warm-blooded
+      pumps.
+    teaches: [single-and-double-circuits, three-chambered-hearts, four-chambered-hearts]
+
+checkpoint:
+  id: hearts-and-blood-checkpoint
+  title: Follow a drop of blood
+  short: Checkpoint
+  goal: >-
+    Trace oxygen and blood pressure around an insect, fish, frog, crocodile and bird.
