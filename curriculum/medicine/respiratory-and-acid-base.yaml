@@ -1,0 +1,89 @@
+format: unit/1
+id: respiratory-and-acid-base
+title: Respiratory and acid–base physiology
+question: How do the lungs balance oxygen, carbon dioxide and blood pH?
+summary: Lung volumes, ventilation–perfusion matching, oxygen and carbon dioxide carriage, breathing control and systemic acid–base balance.
+
+animal:
+  model: mudpuppy
+  name: Common mudpuppy
+  story: >-
+    The common mudpuppy keeps plume-like external gills throughout adulthood because its skin and simple lungs cannot supply enough gas exchange alone. Its gill size adjusts to the oxygen level of the surrounding water.
+  source: wikipedia-common-mudpuppy
+  where: Lead paragraph and Appearance section
+  link: https://en.wikipedia.org/wiki/Common_mudpuppy
+
+concepts:
+  - id: lung-volumes-and-capacities
+    title: Lung volumes and capacities
+    summary: >-
+      Tidal air, reserve volumes and residual air define how much gas can move and what prevents alveolar collapse.
+    level: core
+    needs: [breathing-mechanics-overview, biophysics/lung-surfactant]
+    aliases: [vital-capacity, residual-volume, dead-space]
+    sources: [wikipedia-lung-volumes-and-capacities, kimball-biology]
+
+  - id: ventilation-perfusion-matching
+    title: Ventilation–perfusion matching
+    summary: >-
+      Gas exchange works best where airflow and capillary blood flow match; shunts and dead space lower arterial oxygen.
+    level: core
+    needs: [gas-exchange-in-tissues, lung-volumes-and-capacities]
+    aliases: [vq-ratio, physiologic-shunt]
+    sources: [wikipedia-ventilation-perfusion-ratio]
+
+  - id: oxygen-transport-and-hypoxaemia
+    title: Oxygen carriage and hypoxaemia
+    summary: >-
+      Almost all blood oxygen rides on haemoglobin; impaired diffusion, low inspired air, shunt or hypoventilation lower arterial saturation.
+    level: core
+    needs: [pulse-oximetry-basics, biochemistry/myoglobin-and-haemoglobin, biochemistry/bohr-effect]
+    aliases: [hypoxaemia, oxygen-content]
+    sources: [kimball-biology, wikipedia-ventilation-perfusion-ratio]
+
+  - id: carbon-dioxide-transport-physiology
+    title: Carbon dioxide transport as bicarbonate
+    summary: >-
+      Most carbon dioxide travels as dissolved bicarbonate formed inside red cells, coupling breathing directly to blood acidity.
+    level: core
+    needs: [gas-exchange-in-tissues, biochemistry/blood-buffer]
+    aliases: [bicarbonate-transport, haldane-effect]
+    sources: [wikipedia-acid-base-homeostasis, kimball-biology]
+
+  - id: neural-control-of-breathing
+    title: Chemoreceptors and breathing rhythm
+    summary: >-
+      Brainstem centres pace breaths using central pH sensors tuned to carbon dioxide and carotid sensors responding to low oxygen.
+    level: core
+    needs: [carbon-dioxide-transport-physiology, neuroscience/autonomic-nervous-system]
+    aliases: [chemoreceptors, respiratory-centre]
+    sources: [kimball-biology, wikipedia-baroreceptor]
+
+  - id: systemic-acid-base-disorders
+    title: Respiratory and metabolic acid–base
+    summary: >-
+      Imbalances in carbon dioxide or bicarbonate create acidosis or alkalosis; lungs and kidneys compensate on different timescales.
+    level: core
+    needs: [carbon-dioxide-transport-physiology, kidney-and-nephron-overview]
+    related: [biochemistry/blood-buffer]
+    aliases: [respiratory-acidosis, metabolic-acidosis]
+    sources: [wikipedia-acid-base-homeostasis, kimball-biology]
+
+lessons:
+  - id: volumes-and-vq-matching
+    title: Lung volumes and V/Q matching
+    short: Volumes and V/Q
+    goal: Connect chest mechanics to airflow matching and arterial oxygen carriage.
+    teaches: [lung-volumes-and-capacities, ventilation-perfusion-matching, oxygen-transport-and-hypoxaemia]
+
+  - id: co2-rhythm-and-blood-ph
+    title: CO2, rhythm and blood pH
+    short: CO2 and blood pH
+    goal: See how breathing speed and kidney bicarbonate defend normal blood pH.
+    teaches: [carbon-dioxide-transport-physiology, neural-control-of-breathing, systemic-acid-base-disorders]
+
+checkpoint:
+  id: respiratory-and-acid-base-checkpoint
+  title: Balance air and pH
+  short: Checkpoint
+  goal: Identify physiological V/Q mismatch, hypoxaemia and acid–base compensation.

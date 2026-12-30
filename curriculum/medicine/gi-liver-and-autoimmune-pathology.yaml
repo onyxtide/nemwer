@@ -1,0 +1,93 @@
+format: unit/1
+id: gi-liver-and-autoimmune-pathology
+title: GI, liver and autoimmune pathology
+question: How do chronic inflammation and scarring reshape gut, liver and joints?
+summary: Peptic ulcers and coeliac disease, inflammatory bowel disease, cirrhosis, jaundice, rheumatoid arthritis and systemic autoimmune/amyloid injury.
+
+animal:
+  model: blood-fluke
+  name: Blood fluke
+  story: >-
+    Parasitic flatworms of the genus Schistosoma release eggs that pass out in urine or faeces into freshwater, develop in snails and penetrate skin. The resulting chronic inflammation damages the liver, intestine or bladder.
+  source: wikipedia-schistosoma
+  where: Lead paragraph and Life cycle
+  link: https://en.wikipedia.org/wiki/Schistosoma
+
+concepts:
+  - id: peptic-ulcer-and-malabsorption
+    title: Peptic ulcers and coeliac injury
+    summary: >-
+      Broken mucosal defences let stomach acid erode tissue, while gluten-triggered immunity flattens intestinal villi in coeliac disease.
+    level: advanced
+    needs: [gastric-acid-and-mucosal-barrier, intestinal-absorption-pathways]
+    related: [microbiology-and-immunology/autoimmune-damage]
+    aliases: [coeliac-disease, malabsorption]
+    sources: [wikipedia-peptic-ulcer-disease, caio-celiac-disease-comprehensive-current]
+
+  - id: inflammatory-bowel-disease-pathology
+    title: Crohn disease and ulcerative colitis
+    summary: >-
+      Dysregulated gut immunity inflames colon lining continuously in ulcerative colitis or drives patchy full-wall scarring across the tract in Crohn disease.
+    level: advanced
+    needs: [peptic-ulcer-and-malabsorption, microbiology-and-immunology/gut-immune-tissue]
+    related: [microbiology-and-immunology/disturbed-microbiome]
+    aliases: [ibd, crohns-disease]
+    sources: [seyedian-review-diagnosis-prevention-treatment, osmosis-videos-commons]
+
+  - id: cirrhosis-and-portal-hypertension
+    title: Cirrhosis and portal hypertension
+    summary: >-
+      Long-term liver injury replaces lobules with scar nodules, backing portal blood into enlarged oesophageal veins and abdominal fluid.
+    level: advanced
+    needs: [hepatic-lobule-and-zonation, fibrosis-and-scar-remodelling]
+    related: [glucose-and-ammonia-handling]
+    aliases: [ascites, varices, steatohepatitis]
+    sources: [wikipedia-cirrhosis, mackowiak-alcohol-associated-liver-disease]
+
+  - id: jaundice-and-bilirubin-pathways
+    title: Pre-, intra- and post-hepatic jaundice
+    summary: >-
+      Yellow pigment builds up when haem breaks down too fast, hepatocytes fail to conjugate bilirubin, or bile ducts block.
+    level: advanced
+    needs: [enterohepatic-bile-circulation, biochemistry/haem-breakdown]
+    aliases: [hyperbilirubinaemia, cholestasis]
+    sources: [wikipedia-jaundice, mackowiak-alcohol-associated-liver-disease]
+
+  - id: rheumatoid-arthritis-joint-pathology
+    title: Rheumatoid joint inflammation
+    summary: >-
+      Chronic autoimmune synovitis recruits cytokines such as TNF-alpha that thicken joint linings, erode bone and destroy cartilage symmetrically.
+    level: advanced
+    needs: [synovial-joints-and-cartilage, microbiology-and-immunology/autoimmune-damage]
+    related: [bone-structure-and-remodelling]
+    aliases: [synovitis, autoimmune-arthritis]
+    sources: [lin-update-pathomechanism-diagnosis-treatment, jang-role-tumor-necrosis-factor]
+
+  - id: systemic-lupus-and-amyloid-organs
+    title: Multi-organ autoimmunity and deposits
+    summary: >-
+      Immune complexes, urate crystals and misfolded amyloid fibrils deposit inside kidneys, vessels, joints and hearts, causing cumulative organ injury.
+    level: advanced
+    needs: [microbiology-and-immunology/immune-complex, biochemistry/amyloid]
+    related: [biochemistry/uric-acid, biochemistry/prions]
+    aliases: [sle, gout-organ-damage, amyloidosis]
+    sources: [du-hyperuricemia-its-related-diseases, jang-role-tumor-necrosis-factor]
+
+lessons:
+  - id: gut-lining-and-liver-scar
+    title: Gut ulcers, IBD and cirrhosis
+    short: Gut and liver disease
+    goal: Track barrier loss, bowel inflammation, scarred livers and jaundice.
+    teaches: [peptic-ulcer-and-malabsorption, inflammatory-bowel-disease-pathology, cirrhosis-and-portal-hypertension]
+
+  - id: jaundice-joints-and-deposits
+    title: Jaundice, joints and deposits
+    short: Jaundice and joints
+    goal: Sort bilirubin build-up, synovial erosion and crystal or amyloid deposits.
+    teaches: [jaundice-and-bilirubin-pathways, rheumatoid-arthritis-joint-pathology, systemic-lupus-and-amyloid-organs]
+
+checkpoint:
+  id: gi-liver-and-autoimmune-pathology-checkpoint
+  title: Inflamed organs
+  short: Checkpoint
+  goal: Distinguish gut, liver, bilirubin, joint and systemic deposit mechanisms.

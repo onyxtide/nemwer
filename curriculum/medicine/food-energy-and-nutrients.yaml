@@ -1,0 +1,93 @@
+format: unit/1
+id: food-energy-and-nutrients
+title: Food energy and nutrients
+question: What does the human body actually build itself from and run on?
+summary: Macronutrients, basal metabolic rate, micronutrients, water and electrolytes, dietary fibre and nutritional status markers.
+
+animal:
+  model: common-degu
+  name: Common degu
+  story: >-
+    The common degu evolved on natural foods low in free sugars and carries a divergent form of insulin. When fed diets rich in free sugars, degus cannot regulate blood glucose normally and readily develop diabetes mellitus.
+  source: wikipedia-common-degu
+  where: Lead and Research subjects
+  link: https://en.wikipedia.org/wiki/Common_degu
+
+concepts:
+  - id: macronutrients-in-the-body
+    title: Macronutrients as fuel and structure
+    summary: >-
+      Carbohydrates, fats and proteins supply chemical energy plus carbon, nitrogen and lipid building blocks for cells.
+    level: foundations
+    needs: [alimentary-tract-overview]
+    related: [biochemistry/essential-amino-acids, biochemistry/essential-fatty-acids]
+    aliases: [macronutrients]
+    sources: [gibson-principles-nutritional-assessment, kimball-biology]
+
+  - id: energy-balance-and-basal-rate
+    title: Energy balance and basal rate
+    summary: >-
+      Even at complete rest, breathing, heartbeats and ion pumps consume basal energy; sustained mismatch shifts stored mass.
+    level: foundations
+    needs: [macronutrients-in-the-body]
+    related: [biochemistry/fed-and-fasting]
+    aliases: [bmr, energy-expenditure]
+    sources: [wikipedia-basal-metabolic-rate, gibson-principles-nutritional-assessment]
+
+  - id: micronutrients-and-trace-minerals
+    title: Vitamins and trace minerals
+    summary: >-
+      Organic vitamins and inorganic minerals such as iron, iodine, calcium and zinc serve as enzyme helpers, signals and bone crystals.
+    level: foundations
+    needs: [macronutrients-in-the-body]
+    related: [biochemistry/vitamins, biochemistry/handling-iron]
+    aliases: [trace-elements, micronutrients]
+    sources: [gibson-principles-nutritional-assessment, kimball-biology]
+
+  - id: water-and-electrolyte-balance
+    title: Water and major electrolytes
+    summary: >-
+      Sodium, potassium, chloride and bicarbonate set fluid volume and electrical excitability across blood and cell interiors.
+    level: foundations
+    needs: [kidney-and-nephron-overview]
+    related: [biochemistry/blood-buffer]
+    aliases: [electrolytes, hydration-physiology]
+    sources: [gibson-principles-nutritional-assessment, kimball-biology]
+
+  - id: dietary-fibre-and-gut-transit
+    title: Dietary fibre and gut transit
+    summary: >-
+      Indigestible plant polysaccharides add stool bulk, slow sugar uptake and feed fermenting microbes inside the large intestine.
+    level: foundations
+    needs: [alimentary-tract-overview]
+    related: [microbiology-and-immunology/microbiome]
+    aliases: [dietary-fibre, soluble-and-insoluble-fibre]
+    sources: [wikipedia-dietary-fiber, gibson-principles-nutritional-assessment]
+
+  - id: nutritional-status-indicators
+    title: Measuring nutritional status
+    summary: >-
+      Diet recalls, body measurements, blood biomarkers and physical signs together describe whether a person lacks or stores excess nutrients.
+    level: foundations
+    needs: [energy-balance-and-basal-rate, micronutrients-and-trace-minerals]
+    aliases: [anthropometry, nutritional-assessment]
+    sources: [gibson-principles-nutritional-assessment]
+
+lessons:
+  - id: fuels-and-energy-needs
+    title: Fuels and resting energy
+    short: Fuels and energy
+    goal: See how food supplies energy, vitamins, minerals and structural parts.
+    teaches: [macronutrients-in-the-body, energy-balance-and-basal-rate, micronutrients-and-trace-minerals]
+
+  - id: water-fibre-and-status
+    title: Water, fibre and body status
+    short: Water, fibre and status
+    goal: Connect electrolytes, gut fibre and markers that show nutrient stores.
+    teaches: [water-and-electrolyte-balance, dietary-fibre-and-gut-transit, nutritional-status-indicators]
+
+checkpoint:
+  id: food-energy-and-nutrients-checkpoint
+  title: Read body fuel
+  short: Checkpoint
+  goal: Distinguish macronutrients, resting rate, micronutrients, electrolytes and status markers.

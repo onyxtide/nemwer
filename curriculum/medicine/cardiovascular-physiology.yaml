@@ -1,0 +1,93 @@
+format: unit/1
+id: cardiovascular-physiology
+title: Cardiovascular physiology
+question: How does a single heartbeat coordinate electrical pulses, pressure and flow?
+summary: Cardiac cycle, conduction wiring, cardiac output determinants, blood pressure control, baroreceptors and capillary fluid exchange.
+
+animal:
+  model: burmese-python
+  name: Burmese python
+  story: >-
+    After swallowing large prey following months of fasting, a Burmese python rebuilds its gut and expands the mass of its heart ventricle by 40 per cent. Its oxygen use surges 17 to 40 times above its resting rate.
+  source: wikipedia-burmese-python
+  where: Digestion section
+  link: https://en.wikipedia.org/wiki/Burmese_python
+
+concepts:
+  - id: cardiac-cycle-and-heart-sounds
+    title: Cardiac cycle and heart sounds
+    summary: >-
+      Pressure reversals across filling and ejection snap valves shut sequentially, generating the paired lub and dub heart sounds.
+    level: core
+    needs: [heart-chambers-and-valves, biophysics/heart-as-a-pump]
+    aliases: [systole-and-diastole, heart-sounds]
+    sources: [wikipedia-cardiac-cycle, kimball-biology]
+
+  - id: cardiac-conduction-system
+    title: Pacemaker and conduction pathway
+    summary: >-
+      Spontaneous sinoatrial pulses pause at the atrioventricular node before racing down Purkinje fibres to trigger coordinated ventricular squeeze.
+    level: core
+    needs: [heart-chambers-and-valves]
+    related: [biophysics/heart-dipole]
+    aliases: [sa-node, av-node, purkinje-fibres]
+    sources: [wikipedia-cardiac-conduction-system, kimball-biology]
+
+  - id: cardiac-output-and-preload
+    title: Cardiac output, preload and afterload
+    summary: >-
+      Cardiac output equals heart rate times stroke volume, tuned by venous filling, contractility and arterial resistance.
+    level: core
+    needs: [cardiac-cycle-and-heart-sounds, biophysics/frank-starling-law]
+    related: [biophysics/wall-tension]
+    aliases: [stroke-volume, preload-afterload]
+    sources: [wikipedia-cardiac-output, kimball-biology]
+
+  - id: mean-arterial-pressure-regulation
+    title: Mean arterial pressure regulation
+    summary: >-
+      Average driving pressure depends on cardiac output multiplied by total vessel resistance, buffered by elastic large arteries.
+    level: core
+    needs: [cardiac-output-and-preload, blood-pressure-measurement, biophysics/flow-through-a-tube]
+    related: [biophysics/pulse-wave]
+    aliases: [systemic-vascular-resistance, map]
+    sources: [wikipedia-blood-pressure, mukkamala-cuffless-blood-pressure]
+
+  - id: baroreceptor-reflex
+    title: Baroreceptor pressure reflex
+    summary: >-
+      Stretch sensors in the carotid sinus and aortic arch adjust autonomic outflow within seconds to steady standing blood pressure.
+    level: core
+    needs: [mean-arterial-pressure-regulation, neuroscience/autonomic-nervous-system]
+    related: [biology/negative-feedback]
+    aliases: [carotid-sinus, orthostatic-reflex]
+    sources: [wikipedia-baroreceptor, kimball-biology]
+
+  - id: microcirculation-and-starling-forces
+    title: Capillary exchange and Starling forces
+    summary: >-
+      Hydrostatic push and plasma oncotic pull balance filtration out of arteriolar capillaries against reabsorption and lymph return.
+    level: core
+    needs: [lymphatic-system-overview, biophysics/branching-vessels]
+    related: [biochemistry/nitric-oxide]
+    aliases: [starling-forces, oncotic-pressure]
+    sources: [wikipedia-starling-equation, davis-transport-immune-functions-lymphatic]
+
+lessons:
+  - id: the-beat-and-the-wiring
+    title: The beat and its wiring
+    short: Beat and wiring
+    goal: Connect electrical pacemaker waves to pressure changes, valves and output.
+    teaches: [cardiac-cycle-and-heart-sounds, cardiac-conduction-system, cardiac-output-and-preload]
+
+  - id: pressure-reflexes-and-capillaries
+    title: Pressure reflexes and capillaries
+    short: Pressure and capillaries
+    goal: Track how vessels, baroreceptors and oncotic forces regulate perfusion.
+    teaches: [mean-arterial-pressure-regulation, baroreceptor-reflex, microcirculation-and-starling-forces]
+
+checkpoint:
+  id: cardiovascular-physiology-checkpoint
+  title: Tune the circulation
+  short: Checkpoint
+  goal: Predict pressure, output and fluid shifts when heart or vessel variables change.

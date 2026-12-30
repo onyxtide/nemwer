@@ -1,0 +1,93 @@
+format: unit/1
+id: cardiovascular-pathophysiology
+title: Cardiovascular pathophysiology
+question: What causes arteries, heart muscle and valves to fail over time?
+summary: Atherosclerotic plaques, myocardial infarction, heart failure, hypertension, cardiac arrhythmias and valvular haemodynamics.
+
+animal:
+  model: kissing-bug
+  name: Kissing bug
+  story: >-
+    Insects of the subfamily Triatominae, known as kissing bugs, spread the parasite Trypanosoma cruzi causing Chagas disease. Up to 45 per cent of chronic infections develop heart disease 10 to 30 years later, potentially leading to heart failure.
+  source: wikipedia-chagas-disease
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Chagas_disease
+
+concepts:
+  - id: atherosclerosis-plaque-progression
+    title: Atherosclerosis and plaque rupture
+    summary: >-
+      Trapped lipoproteins inflame large artery walls, forming lipid-rich plaques that narrow vessels or rupture to trigger acute clots.
+    level: advanced
+    needs: [oedema-and-thrombosis-virchow, biochemistry/lipoproteins]
+    related: [microbiology-and-immunology/inflammation]
+    aliases: [atheroma, coronary-artery-disease]
+    sources: [bjorkegren-atherosclerosis-recent-developments, osmosis-videos-commons]
+
+  - id: ischaemic-heart-disease-and-mi
+    title: Ischaemic heart disease and infarction
+    summary: >-
+      Coronary mismatch starves myocardium of oxygen; sustained blockage causes cardiomyocyte necrosis, scar remodelling and wall thinning.
+    level: advanced
+    needs: [atherosclerosis-plaque-progression, necrosis-and-ischaemic-injury]
+    related: [neuroscience/stroke]
+    aliases: [myocardial-infarction, angina]
+    sources: [zhang-signaling-pathways-targeted-therapy, osmosis-videos-commons]
+
+  - id: heart-failure-systolic-diastolic
+    title: Systolic and diastolic heart failure
+    summary: >-
+      Weak ejection or stiff filling lowers output and backs pressure into lungs or veins, provoking breathlessness and fluid retention.
+    level: advanced
+    needs: [cardiac-output-and-preload, ischaemic-heart-disease-and-mi]
+    related: [renin-angiotensin-aldosterone]
+    aliases: [hfref, hfpef]
+    sources: [wikipedia-heart-failure, zhang-signaling-pathways-targeted-therapy]
+
+  - id: hypertension-and-end-organ-damage
+    title: Hypertension and end-organ strain
+    summary: >-
+      Chronically elevated arterial pressure thickens heart walls and damages small vessels supplying brain, kidneys, retinas and arteries.
+    level: advanced
+    needs: [mean-arterial-pressure-regulation, renin-angiotensin-aldosterone]
+    related: [neuroscience/stroke]
+    aliases: [high-blood-pressure, left-ventricular-hypertrophy]
+    sources: [wikipedia-hypertension, marassi-cardio-renal-metabolic-connection]
+
+  - id: cardiac-arrhythmias-mechanisms
+    title: Mechanisms of cardiac arrhythmia
+    summary: >-
+      Faulty pacemakers, re-entry loops around scars or blocked conduction nodes scramble electrical timing and destabilise pumping.
+    level: advanced
+    needs: [cardiac-conduction-system, ischaemic-heart-disease-and-mi]
+    aliases: [atrial-fibrillation, re-entry-circuit]
+    sources: [wikipedia-arrhythmia, osmosis-videos-commons]
+
+  - id: valvular-heart-disease-haemodynamics
+    title: Valve stenosis and regurgitation
+    summary: >-
+      Stiff narrowed valves obstruct forward flow and heighten wall stress, whereas leaky valves send blood backwards and overload volume.
+    level: advanced
+    needs: [cardiac-cycle-and-heart-sounds]
+    related: [biophysics/wall-tension]
+    aliases: [aortic-stenosis, mitral-regurgitation]
+    sources: [wikipedia-valvular-heart-disease, osmosis-videos-commons]
+
+lessons:
+  - id: plaques-infarction-and-failure
+    title: Plaques, infarction and failure
+    short: Plaques and failure
+    goal: Trace coronary plaque rupture through infarction to chronic heart failure.
+    teaches: [atherosclerosis-plaque-progression, ischaemic-heart-disease-and-mi, heart-failure-systolic-diastolic]
+
+  - id: pressure-rhythms-and-valves
+    title: Pressure, rhythms and valves
+    short: Pressure and valves
+    goal: Explain end-organ pressure injury, re-entry loops and faulty valves.
+    teaches: [hypertension-and-end-organ-damage, cardiac-arrhythmias-mechanisms, valvular-heart-disease-haemodynamics]
+
+checkpoint:
+  id: cardiovascular-pathophysiology-checkpoint
+  title: When the pump fails
+  short: Checkpoint
+  goal: Predict haemodynamic consequences across plaques, failure, arrhythmia and valves.

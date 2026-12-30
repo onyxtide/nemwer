@@ -1,0 +1,92 @@
+format: unit/1
+id: blood-and-endocrine-disorders
+title: Blood and endocrine disorders
+question: What goes wrong when blood cells, clotting or hormone glands misfire?
+summary: Anaemia mechanisms, bleeding and clotting disorders, diabetes mellitus, thyroid and adrenal dysfunction, and metabolic syndrome.
+
+animal:
+  model: fat-sand-rat
+  name: Fat sand rat
+  story: >-
+    In the wild, the fat sand rat eats only salty stems and leaves of amaranth plants. When moved onto standard laboratory rodent food, it rapidly becomes obese and develops diabetes-like signs, revealing how diet interacts with metabolism.
+  source: wikipedia-fat-sand-rat
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Fat_sand_rat
+
+concepts:
+  - id: anaemia-classification-and-mechanisms
+    title: Anaemia by size and cause
+    summary: >-
+      Low haemoglobin arises from failed production, shortened red-cell survival or blood loss, sorted by mean cell size.
+    level: advanced
+    needs: [blood-composition-overview, biochemistry/handling-iron]
+    related: [biochemistry/sickle-cell-haemoglobin, biochemistry/vitamin-b12]
+    aliases: [microcytic-anaemia, haemolytic-anaemia]
+    sources: [wikipedia-anemia, means-iron-deficiency-iron-deficiency, nader-blood-rheology-key-parameters]
+
+  - id: coagulopathies-and-bleeding-disorders
+    title: Platelet and clotting-factor defects
+    summary: >-
+      Low platelets cause surface pinpoint bleeds, whereas missing coagulation factors produce deep joint and muscle bleeding.
+    level: advanced
+    needs: [haemostasis-and-platelets-clinical, genetics/inheritance-patterns]
+    aliases: [haemophilia, thrombocytopenia]
+    sources: [wikipedia-coagulopathy, nader-blood-rheology-key-parameters]
+
+  - id: thromboembolism-and-hypercoagulability
+    title: Inherited and acquired clotting risk
+    summary: >-
+      Mutant clotting factors, stasis or systemic inflammation tip blood balance toward venous clots that can travel to lungs.
+    level: advanced
+    needs: [oedema-and-thrombosis-virchow, genetics/carrier]
+    aliases: [thrombophilia, dvt]
+    sources: [wikipedia-virchows-triad, nader-blood-rheology-key-parameters]
+
+  - id: type-1-and-type-2-diabetes
+    title: Type 1 and type 2 diabetes
+    summary: >-
+      Autoimmune loss of beta cells stops insulin secretion; tissue resistance and failing compensation elevate blood glucose and injure microvessels.
+    level: advanced
+    needs: [biochemistry/insulin-signalling, microbiology-and-immunology/autoimmune-damage]
+    related: [biochemistry/ketone-bodies]
+    aliases: [hyperglycaemia, diabetic-complications]
+    sources: [wikipedia-diabetes, li-insulin-resistance, van-gerwen-insulin-signalling-glut4]
+
+  - id: thyroid-and-adrenal-dysfunction
+    title: Thyroid and adrenal hormone excess
+    summary: >-
+      Primary gland failure or autoimmune stimulation pushes thyroid or cortisol axes too high or low, altering pace, pressure and salts.
+    level: advanced
+    needs: [thyroid-hormone-regulation, adrenal-cortex-and-stress-axis]
+    related: [microbiology-and-immunology/autoimmune-damage]
+    aliases: [hypothyroidism, hyperthyroidism, adrenal-insufficiency]
+    sources: [wikipedia-thyroid, wikipedia-hypothalamic-pituitary-adrenal-axis, kimball-biology]
+
+  - id: metabolic-syndrome-and-insulin-resistance
+    title: Metabolic syndrome cluster
+    summary: >-
+      Central fat inflammation, insulin resistance, high triglycerides and raised blood pressure cluster together to amplify vascular risk.
+    level: advanced
+    needs: [type-1-and-type-2-diabetes, hypertension-and-end-organ-damage]
+    related: [biochemistry/lipoproteins]
+    aliases: [insulin-resistance, dyslipidaemia]
+    sources: [fahed-metabolic-syndrome-updates-pathophysiology, li-insulin-resistance]
+
+lessons:
+  - id: red-cells-bleeding-and-clots
+    title: Anaemia, bleeding and clots
+    short: Blood disorders
+    goal: Separate failed red-cell supply from surface bleeds and deep clots.
+    teaches: [anaemia-classification-and-mechanisms, coagulopathies-and-bleeding-disorders, thromboembolism-and-hypercoagulability]
+
+  - id: glucose-glands-and-metabolism
+    title: Diabetes, glands and metabolism
+    short: Endocrine disorders
+    goal: Link autoimmune gland errors and insulin resistance to organ strain.
+    teaches: [type-1-and-type-2-diabetes, thyroid-and-adrenal-dysfunction, metabolic-syndrome-and-insulin-resistance]
+
+checkpoint:
+  id: blood-and-endocrine-disorders-checkpoint
+  title: Balance blood and glands
+  short: Checkpoint
+  goal: Classify anaemias, bleeding disorders, diabetes and endocrine axis faults.

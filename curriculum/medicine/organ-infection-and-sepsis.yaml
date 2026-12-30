@@ -1,0 +1,94 @@
+format: unit/1
+id: organ-infection-and-sepsis
+title: Organ infection and sepsis
+question: How does a local infection turn into multi-organ failure?
+summary: Pneumonia, sepsis and septic shock, meningitis and barrier breach, viral hepatitis pathology, tuberculosis granulomas and hospital infections.
+
+animal:
+  model: body-louse
+  name: Body louse
+  story: >-
+    Unlike head lice, human body lice act as vectors for severe systemic infections: Rickettsia prowazekii (epidemic typhus), Borrelia recurrentis (relapsing fever) and Bartonella quintana (trench fever), turning crowded conditions into deadly outbreaks.
+  source: wikipedia-body-louse
+  where: Lead and Diseases caused sections
+  link: https://en.wikipedia.org/wiki/Body_louse
+
+concepts:
+  - id: pneumonia-and-lower-airway-infection
+    title: Pneumonia and alveolar consolidation
+    summary: >-
+      Infections reaching alveoli fill air spaces with fluid and neutrophils, thickening gas barriers and creating intrapulmonary shunt.
+    level: advanced
+    needs: [ventilation-perfusion-matching, microbiology-and-immunology/phagocyte]
+    related: [microbiology-and-immunology/ways-germs-travel]
+    aliases: [consolidation, lower-respiratory-infection]
+    sources: [wikipedia-sepsis, aroca-crevillen-neutrophils-physiology-pathology, kaiser-microbiology]
+
+  - id: sepsis-and-septic-shock
+    title: Sepsis and septic shock
+    summary: >-
+      A dysregulated host response to infection widens vessels, leaks capillaries and clots microvessels, starving multiple organs of oxygen.
+    level: advanced
+    needs: [microbiology-and-immunology/endotoxin, microcirculation-and-starling-forces]
+    related: [acute-kidney-injury-categories]
+    aliases: [septic-shock, organ-dysfunction]
+    sources: [wikipedia-sepsis, price-razor-s-edge-vascular]
+
+  - id: meningitis-and-cns-barrier-infection
+    title: Meningitis and brain-barrier breach
+    summary: >-
+      Pathogens entering cerebrospinal fluid inflame the meninges, disrupting the blood–brain barrier and raising pressure inside the rigid skull.
+    level: advanced
+    needs: [body-cavities-and-membranes, neuroscience/blood-brain-barrier]
+    related: [microbiology-and-immunology/fever]
+    aliases: [meninges, csf-inflammation]
+    sources: [wikipedia-meningitis, kaiser-microbiology]
+
+  - id: viral-hepatitis-organ-pathology
+    title: Viral hepatitis liver pathology
+    summary: >-
+      Hepatotropic viruses replicate inside hepatocytes; immune clearance damages infected cells, risking chronic inflammation, cirrhosis or liver cancer.
+    level: advanced
+    needs: [cirrhosis-and-portal-hypertension, microbiology-and-immunology/t-cell]
+    related: [microbiology-and-immunology/interferon]
+    aliases: [hbv-pathology, hcv-pathology]
+    sources: [wikipedia-viral-hepatitis, wikipedia-woodchuck-hepatitis-virus]
+
+  - id: tuberculosis-and-granulomas
+    title: Tuberculosis and granuloma walls
+    summary: >-
+      Slow-growing mycobacteria survive inside macrophages; immune cells wall them into caseating granulomas that can stay latent or cavitate lungs.
+    level: advanced
+    needs: [microbiology-and-immunology/phagocyte, restrictive-lung-disease-and-fibrosis]
+    related: [microbiology-and-immunology/hiv-and-helper-t-cells]
+    aliases: [granuloma, latent-tb]
+    sources: [wikipedia-tuberculosis, kaiser-microbiology]
+
+  - id: healthcare-associated-infections
+    title: Healthcare-associated infection risks
+    summary: >-
+      Catheters, ventilators and fragile hosts bypass surface barriers inside hospitals, favouring opportunistic and antimicrobial-resistant microbes.
+    level: advanced
+    needs: [skin-layers-and-barriers, microbiology-and-immunology/antibiotic-resistance]
+    related: [microbiology-and-immunology/infection-cycle]
+    aliases: [nosocomial-infection, hai]
+    sources: [wikipedia-hospital-acquired-infection, salam-antimicrobial-resistance-growing-serious]
+
+lessons:
+  - id: lungs-shock-and-meninges
+    title: Pneumonia, shock and meningitis
+    short: Shock and meningitis
+    goal: See how alveolar fluid, septic leaks and skull pressure threaten organs.
+    teaches: [pneumonia-and-lower-airway-infection, sepsis-and-septic-shock, meningitis-and-cns-barrier-infection]
+
+  - id: chronic-and-hospital-infections
+    title: Chronic and hospital infections
+    short: Chronic and hospital
+    goal: Trace viral liver scarring, lung granulomas and barrier bypass in wards.
+    teaches: [viral-hepatitis-organ-pathology, tuberculosis-and-granulomas, healthcare-associated-infections]
+
+checkpoint:
+  id: organ-infection-and-sepsis-checkpoint
+  title: Contain the damage
+  short: Checkpoint
+  goal: Link pathogen barriers to pneumonia, sepsis, meningitis, hepatitis and granulomas.

@@ -1,0 +1,90 @@
+format: unit/1
+id: epidemiological-study-design
+title: Epidemiological study design
+question: How can you tell a true cause of disease from a coincidence?
+summary: Cohort, case–control, cross-sectional and ecological designs, relative risk, odds ratio, attributable risk, bias and standardisation.
+
+animal:
+  model: oriental-rat-flea
+  name: Oriental rat flea
+  story: >-
+    A parasite of rodents such as rats, the Oriental rat flea (Xenopsylla cheopis) is a primary vector of plague (Yersinia pestis) and murine typhus (Rickettsia typhi), turning host and vector counts into key outbreak clues.
+  source: wikipedia-oriental-rat-flea
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Oriental_rat_flea
+
+concepts:
+  - id: cohort-and-case-control-studies
+    title: Cohort and case–control studies
+    summary: >-
+      Cohorts follow exposed groups forward to count new disease; case–control studies look back from sick people to prior exposures.
+    level: core
+    needs: [incidence-and-prevalence, mathematics/randomised-experiments]
+    related: [mathematics/confounding]
+    aliases: [observational-studies, prospective-cohort]
+    sources: [wikipedia-cohort-study, wikipedia-case-control-study, bazan-principles-epidemiology]
+
+  - id: cross-sectional-and-ecological
+    title: Cross-sectional and ecological studies
+    summary: >-
+      Snapshots link exposure and illness at one time; group-level ecological data can mislead when applied to individuals.
+    level: core
+    needs: [cohort-and-case-control-studies]
+    aliases: [ecological-fallacy, prevalence-survey]
+    sources: [bazan-principles-epidemiology]
+
+  - id: relative-risk-and-odds-ratio
+    title: Relative risk and odds ratio
+    summary: >-
+      Relative risk compares incidence ratios in cohorts, whereas odds ratios compare exposure odds in rare-outcome case–control designs.
+    level: core
+    needs: [cohort-and-case-control-studies, mathematics/confidence-intervals]
+    aliases: [risk-ratio, odds-ratio]
+    sources: [wikipedia-odds-ratio, bazan-principles-epidemiology]
+
+  - id: attributable-risk-and-nnt
+    title: Attributable risk and absolute gap
+    summary: >-
+      Relative multipliers can hide tiny absolute differences; attributable risk measures excess disease tied directly to an exposure.
+    level: core
+    needs: [relative-risk-and-odds-ratio]
+    aliases: [risk-difference, population-attributable-fraction]
+    sources: [bazan-principles-epidemiology]
+
+  - id: selection-and-information-bias
+    title: Selection and information bias
+    summary: >-
+      Flawed recruitment, recall errors or unequal measurement skew study findings systematically—problems larger sample sizes cannot erase.
+    level: core
+    needs: [cohort-and-case-control-studies, mathematics/confounding]
+    related: [mathematics/causal-inference]
+    aliases: [recall-bias, healthy-worker-effect]
+    sources: [bazan-principles-epidemiology]
+
+  - id: age-standardisation-of-rates
+    title: Age standardisation of rates
+    summary: >-
+      Direct and indirect standardisation remove age-structure differences so mortality rates compare younger and older populations fairly.
+    level: core
+    needs: [mortality-and-morbidity-rates]
+    aliases: [smr, age-adjusted-rate]
+    sources: [wikipedia-standardized-mortality-ratio, bazan-principles-epidemiology]
+
+lessons:
+  - id: ways-to-design-a-study
+    title: Observational study designs
+    short: Study designs
+    goal: Choose between cohort, case–control, snapshot and group-level designs.
+    teaches: [cohort-and-case-control-studies, cross-sectional-and-ecological, relative-risk-and-odds-ratio]
+
+  - id: risk-gaps-bias-and-age
+    title: Risk gaps, bias and age
+    short: Risk, bias and age
+    goal: Spot systematic biases and adjust death rates for population age.
+    teaches: [attributable-risk-and-nnt, selection-and-information-bias, age-standardisation-of-rates]
+
+checkpoint:
+  id: epidemiological-study-design-checkpoint
+  title: Weigh the evidence
+  short: Checkpoint
+  goal: Pick study designs, compute risk ratios and spot confounding or bias.

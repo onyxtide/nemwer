@@ -1,0 +1,92 @@
+format: unit/1
+id: endocrine-and-reproductive-axes
+title: Endocrine and reproductive axes
+question: How do hormone feedback loops govern stress, calcium and life stages?
+summary: Hypothalamic–pituitary axes, thyroid control, adrenal stress axis, calcium–parathyroid balance, menstrual cycle and foetal circulation.
+
+animal:
+  model: short-tailed-opossum
+  name: Grey short-tailed opossum
+  story: >-
+    The grey short-tailed opossum is a pouchless South American marsupial whose genus name Monodelphis means single womb in Greek. It became the first marsupial to have its complete genome sequenced.
+  source: wikipedia-gray-short-tailed-opossum
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Gray_short-tailed_opossum
+
+concepts:
+  - id: hypothalamic-pituitary-axes
+    title: Hypothalamic–pituitary control
+    summary: >-
+      Releasing hormones from the hypothalamus direct anterior pituitary signals, forming nested negative-feedback loops across distant glands.
+    level: core
+    needs: [endocrine-glands-overview, neuroscience/hypothalamus]
+    related: [biochemistry/hormone-types]
+    aliases: [hpa-axis-overview, anterior-pituitary]
+    sources: [wikipedia-hypothalamic-pituitary-adrenal-axis, kimball-biology]
+
+  - id: thyroid-hormone-regulation
+    title: Thyroid hormones and metabolic pace
+    summary: >-
+      Pituitary TSH drives iodine-containing T3 and T4 release, tuning resting heat production, oxygen demand and heart responsiveness.
+    level: core
+    needs: [hypothalamic-pituitary-axes, energy-balance-and-basal-rate]
+    aliases: [hpt-axis, t3-and-t4]
+    sources: [wikipedia-thyroid, kimball-biology]
+
+  - id: adrenal-cortex-and-stress-axis
+    title: Cortisol and the stress axis
+    summary: >-
+      Hypothalamic CRH and pituitary ACTH raise cortisol in a daily rhythm and during stress, mobilising fuels and moderating inflammation.
+    level: core
+    needs: [hypothalamic-pituitary-axes]
+    related: [neuroscience/circadian-rhythm]
+    aliases: [cortisol, hpa-axis]
+    sources: [wikipedia-hypothalamic-pituitary-adrenal-axis, kimball-biology]
+
+  - id: calcium-and-parathyroid-homeostasis
+    title: Calcium, PTH and vitamin D
+    summary: >-
+      Parathyroid hormone, activated vitamin D and calcitonin coordinate bone stores, gut uptake and kidney losses to steady calcium.
+    level: core
+    needs: [bone-structure-and-remodelling, kidney-and-nephron-overview]
+    related: [biochemistry/fat-soluble-vitamins]
+    aliases: [pth, calcium-balance]
+    sources: [veis-osteoclasts-master-sculptors-bone, kimball-biology]
+
+  - id: menstrual-and-ovarian-cycle
+    title: Ovarian and uterine hormone cycle
+    summary: >-
+      Rising oestrogen triggers an LH surge for ovulation, followed by progesterone building and then shedding the uterine lining.
+    level: core
+    needs: [hypothalamic-pituitary-axes, reproductive-anatomy-overview]
+    related: [neuroscience/sex-hormones-and-the-brain]
+    aliases: [ovulation, luteal-phase]
+    sources: [wikipedia-menstrual-cycle, kimball-biology]
+
+  - id: placenta-and-foetal-circulation
+    title: Placenta and foetal shunts
+    summary: >-
+      The placenta swaps gases and nutrients across separate circulations while foetal shunts bypass uninflated lungs before birth.
+    level: core
+    needs: [menstrual-and-ovarian-cycle, blood-vessels-and-circulation]
+    aliases: [ductus-arteriosus, foramen-ovale]
+    sources: [wikipedia-fetal-circulation, kimball-biology]
+
+lessons:
+  - id: pituitary-thyroid-and-stress
+    title: Pituitary, thyroid and stress
+    short: Thyroid and stress
+    goal: Map negative feedback in the thyroid and cortisol axes.
+    teaches: [hypothalamic-pituitary-axes, thyroid-hormone-regulation, adrenal-cortex-and-stress-axis]
+
+  - id: calcium-cycles-and-birth
+    title: Calcium, cycles and birth
+    short: Calcium and life stages
+    goal: Follow calcium feedback, ovarian cycling and the birth circulation switch.
+    teaches: [calcium-and-parathyroid-homeostasis, menstrual-and-ovarian-cycle, placenta-and-foetal-circulation]
+
+checkpoint:
+  id: endocrine-and-reproductive-axes-checkpoint
+  title: Loop the hormones
+  short: Checkpoint
+  goal: Trace feedback defects across thyroid, cortisol, calcium and reproductive axes.
