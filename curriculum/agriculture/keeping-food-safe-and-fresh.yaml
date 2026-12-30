@@ -1,0 +1,89 @@
+format: unit/1
+id: keeping-food-safe-and-fresh
+title: Keeping food safe and fresh
+question: "Why does dried grain last years while fresh berries spoil in days?"
+summary: Post-harvest losses, water activity, cold chains, drying, freezing, combined hurdles and preventive HACCP thinking.
+
+animal:
+  model: sawtoothed-grain-beetle
+  name: Sawtoothed grain beetle
+  story: >-
+    Named for tooth-like ridges along its thorax, this flightless beetle slips into dry food stores worldwide. Its feeding shrinks grain weight and releases moisture that invites mould growth.
+  source: wikipedia-oryzaephilus-surinamensis
+  where: Description and Role as a stored product pest sections
+  link: https://en.wikipedia.org/wiki/Oryzaephilus_surinamensis
+
+concepts:
+  - id: post-harvest-respiration-and-loss
+    title: Post-harvest loss and spoilage
+    summary: Harvested fruit and vegetables remain alive, respiring sugars and softening. Bruising, heat, pests and delays turn edible crops into waste before reaching plates.
+    level: foundations
+    needs: [microbiology-and-immunology/food-spoilage]
+    aliases: [food-loss, post-harvest-loss]
+    sources: [ishangulyyev-understanding-food-loss-wastewhy, pierce-farm-fork-journey-keeping, ayalon-reducing-food-waste-saves]
+
+  - id: water-activity
+    title: Water activity in food
+    summary: Water activity compares vapour pressure in food to pure water, measuring water available to microbes rather than total moisture content.
+    level: foundations
+    needs: [post-harvest-respiration-and-loss, physics/temperature]
+    related: [cell-biology/osmosis]
+    aliases: [equilibrium-relative-humidity, aw]
+    sources: [wikipedia-water-activity]
+
+  - id: cold-chain-storage
+    title: The cold chain
+    summary: Rapid cooling after harvest and steady refrigeration slow microbial growth and crop respiration. One warm gap shortens shelf life dramatically.
+    level: foundations
+    needs: [post-harvest-respiration-and-loss, physics/temperature]
+    aliases: [cold-chain, refrigerated-storage]
+    sources: [pierce-farm-fork-journey-keeping, ishangulyyev-understanding-food-loss-wastewhy]
+
+  - id: drying-and-freezing-foods
+    title: Drying and freezing preservation
+    summary: Drying lowers water activity until microbes stall; freezing locks liquid water into ice crystals, slowing chemical and microbial change without sterilising food.
+    level: foundations
+    needs: [water-activity, cold-chain-storage]
+    aliases: [dehydration, food-freezing]
+    sources: [wikipedia-water-activity, wikipedia-hurdle-technology]
+
+  - id: hurdle-technology
+    title: Hurdle technology
+    summary: Combining gentle barriers such as acidity, low water activity, cold and mild heating stops microbes together while keeping texture and flavour intact.
+    level: foundations
+    needs: [water-activity, microbiology-and-immunology/pasteurisation, chemistry/ph-scale]
+    aliases: [combined-preservation]
+    sources: [wikipedia-hurdle-technology, sharma-microbial-fermentation-its-role]
+
+  - id: food-safety-hazards-and-haccp
+    title: Preventive HACCP principles
+    summary: Instead of testing every finished item, HACCP spots biological, chemical and physical hazards in advance and monitors critical control points along the chain.
+    level: foundations
+    needs: [cold-chain-storage, microbiology-and-immunology/food-spoilage]
+    aliases: [haccp, critical-control-point]
+    sources: [wikipedia-haccp, ehuwa-salmonella-food-safety-food]
+
+lessons:
+  - id: why-harvests-spoil
+    title: Why harvests spoil fast
+    short: Why harvests spoil
+    goal: See why living produce degrades after picking and why water activity governs microbial growth.
+    teaches: [post-harvest-respiration-and-loss, water-activity]
+
+  - id: cold-dry-and-frozen
+    title: Cold chains, drying and ice
+    short: Cold, dry and frozen
+    goal: Compare chilling, drying and freezing as ways to slow spoilage without claiming total sterility.
+    teaches: [cold-chain-storage, drying-and-freezing-foods]
+
+  - id: hurdles-and-haccp
+    title: Stacked hurdles and HACCP
+    short: Hurdles and HACCP
+    goal: Learn how combining mild barriers and monitoring control points keeps food supplies safe.
+    teaches: [hurdle-technology, food-safety-hazards-and-haccp]
+
+checkpoint:
+  id: keeping-food-safe-and-fresh-checkpoint
+  title: Save the harvest chain
+  short: Checkpoint
+  goal: Use water activity, cold chains, hurdles and HACCP points to prevent spoilage and safety failures.

@@ -1,0 +1,88 @@
+format: unit/1
+id: crop-physiology-and-yield
+title: Crop physiology and yield
+question: "What sets the ceiling on how much grain a field can harvest?"
+summary: Yield components, harvest index, thermal time, water-use efficiency, source-sink balance and semi-dwarf cereals.
+
+animal:
+  model: hessian-fly
+  name: Hessian fly
+  story: >-
+    Early Americans blamed this cereal gall midge on Hessian troops' straw bedding. It rewires wheat carbon and nitrogen flow, prompting breeders to map more resistance genes against it than any other wheat insect.
+  source: wikipedia-hessian-fly
+  where: Lead paragraph, Feeding and Host defense sections
+  link: https://en.wikipedia.org/wiki/Hessian_fly
+
+concepts:
+  - id: yield-components
+    title: Multiplicative yield components
+    summary: Grain yield equals plants per square metre times ears per plant, grains per ear and grain mass. Boosting one part often squeezes another.
+    level: core
+    needs: [crop-rotation, botany/minerals-from-soil]
+    aliases: [grain-yield-components]
+    sources: [reynolds-wheat-improvement, ali-rice-improvement]
+
+  - id: harvest-index
+    title: Harvest index
+    summary: Harvest index is the harvested grain or edible fraction divided by total above-ground dry biomass, showing how well a crop partitions growth.
+    level: core
+    needs: [yield-components, ecology/primary-production]
+    aliases: [biomass-partitioning]
+    sources: [reynolds-wheat-improvement, ali-rice-improvement]
+
+  - id: growing-degree-days
+    title: Growing degree-days
+    summary: Crops and insects develop by accumulated warmth above a base temperature, so growing degree-days predict flowering and pest emergence better than calendars.
+    level: core
+    needs: [physics/temperature]
+    aliases: [thermal-time, gdd]
+    sources: [wikipedia-emerald-ash-borer, reynolds-wheat-improvement]
+
+  - id: crop-water-use-efficiency
+    title: Crop water-use efficiency
+    summary: Water-use efficiency compares grain or biomass produced to water consumed through transpiration and evaporation, a key benchmark in dry climates.
+    level: core
+    needs: [plant-available-water, earth-science/evapotranspiration]
+    aliases: [water-productivity, wue]
+    sources: [ochsner-rain-or-shine, dietz-drought-crop-yield, reynolds-wheat-improvement]
+
+  - id: source-sink-relationships
+    title: Source-sink balance in crops
+    summary: Photosynthesising leaves are sources supplying sugars; growing grains, roots or tubers are sinks. Yield stalls whenever either side falls behind.
+    level: core
+    needs: [yield-components, biochemistry/photorespiration]
+    aliases: [source-limitation, sink-limitation]
+    sources: [reynolds-wheat-improvement, zierer-tuber-development, croce-improving-photosynthesis]
+
+  - id: green-revolution-dwarfing
+    title: Semi-dwarf stems and lodging
+    summary: Short-stemmed wheat and rice resist falling over under heavy grain and high fertiliser, raising harvest index and sparking the Green Revolution yield leap.
+    level: core
+    needs: [harvest-index, macronutrient-management]
+    aliases: [semi-dwarf-wheat, crop-lodging]
+    sources: [reynolds-wheat-improvement, ali-rice-improvement, erenstein-global-maize]
+
+lessons:
+  - id: counting-a-harvest
+    title: Parts of a crop yield
+    short: Parts of a crop yield
+    goal: Break grain output into yield components and measure partitioning with harvest index.
+    teaches: [yield-components, harvest-index]
+
+  - id: warmth-and-water-budgets
+    title: Thermal time and water efficiency
+    short: Warmth and water use
+    goal: Track crop stages with degree-days and compare harvest per litre of water.
+    teaches: [growing-degree-days, crop-water-use-efficiency]
+
+  - id: sugars-and-short-straw
+    title: Source-sink and short straw
+    short: Sources, sinks, straw
+    goal: See what limits grain filling and why shorter stems prevented lodging in modern cereals.
+    teaches: [source-sink-relationships, green-revolution-dwarfing]
+
+checkpoint:
+  id: crop-physiology-and-yield-checkpoint
+  title: Find the yield bottleneck
+  short: Checkpoint
+  goal: Diagnose whether heat, water, sink size or lodging capped a cereal harvest.

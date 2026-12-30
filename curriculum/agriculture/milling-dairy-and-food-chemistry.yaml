@@ -1,0 +1,88 @@
+format: unit/1
+id: milling-dairy-and-food-chemistry
+title: Milling, dairy and food chemistry
+question: "How does turning wheat into flour or milk into cheese reshape its molecules?"
+summary: Grain milling and extraction rates, gluten doughs, starch changes, Maillard browning, milk coagulation and muscle proteins under heat and cure.
+
+animal:
+  model: lac-insect
+  name: Lac insect
+  story: >-
+    Kerria lacca scale insects produce the only commercial resin of animal origin, refined into shellac. Red lac dye comes from their bodies and endosymbiont; India produces about 20,000 metric tonnes of raw lac yearly.
+  source: wikipedia-kerria-lacca
+  where: Lead paragraph, Biology, Economy, Lac resin and Lac dye sections
+  link: https://en.wikipedia.org/wiki/Kerria_lacca
+
+concepts:
+  - id: grain-milling-and-extraction
+    title: Grain milling and extraction rate
+    summary: Roller mills separate bran, oily germ and starchy endosperm. Extraction rate measures how much of the whole grain enters the final flour.
+    level: core
+    needs: [botany/seed-parts, water-activity]
+    aliases: [extraction-rate, roller-milling]
+    sources: [wikipedia-wheat-flour, wikipedia-milling-yield, reynolds-wheat-improvement]
+
+  - id: gluten-and-dough-networks
+    title: Gluten and viscoelastic dough
+    summary: Water and kneading link wheat glutenin and gliadin via disulphide bonds into a stretchy mesh that traps gas bubbles during yeast rising and baking.
+    level: core
+    needs: [grain-milling-and-extraction, biochemistry/denaturation]
+    aliases: [gluten-network, farinograph]
+    sources: [wikipedia-gluten]
+
+  - id: starch-gelatinisation-and-retrogradation
+    title: Starch swelling and staling
+    summary: Heated in water, starch granules swell and thicken sauces. As baked goods cool and age, starch chains recrystallise, turning soft crumb firm.
+    level: core
+    needs: [biochemistry/starch-and-glycogen, physics/heat]
+    aliases: [gelatinisation, retrogradation]
+    sources: [miao-enzymatic-approaches-structuring-starch]
+
+  - id: maillard-reaction-and-browning
+    title: Maillard browning chemistry
+    summary: Above roughly 140 degrees Celsius, amino acids react with reducing sugars to build roasted crust aromas, brown melanoidins and unwanted acrylamide traces.
+    level: core
+    needs: [gluten-and-dough-networks, physics/heat]
+    aliases: [non-enzymatic-browning]
+    sources: [wikipedia-maillard-reaction]
+
+  - id: milk-proteins-and-coagulation
+    title: Casein micelles and curd formation
+    summary: Negatively charged casein micelles keep milk fluid. Acid neutralises that charge, while chymosin clips protective tails so micelles gel into cheese curds.
+    level: core
+    needs: [biochemistry/denaturation, chemistry/ph-scale]
+    aliases: [rennet-coagulation, chymosin]
+    sources: [wikipedia-rennet]
+
+  - id: meat-protein-processing
+    title: Muscle proteins under heat and cure
+    summary: Processing temperatures, salt and pH unfold muscle proteins, controlling water holding, tenderness, gel formation and oxidation in stored animal foods.
+    level: core
+    needs: [biochemistry/denaturation, hurdle-technology]
+    aliases: [meat-protein-chemistry]
+    sources: [li-molecular-changes-meat-proteins]
+
+lessons:
+  - id: from-kernel-to-dough
+    title: From wheat kernel to dough
+    short: Wheat kernel to dough
+    goal: Follow grain parts through roller milling and see how glutenin and gliadin trap gas.
+    teaches: [grain-milling-and-extraction, gluten-and-dough-networks]
+
+  - id: starch-and-crust-colour
+    title: Starch gels and crust browning
+    short: Starch and browning
+    goal: Explain thickening, bread staling and why Maillard reactions differ from plain sugar melting.
+    teaches: [starch-gelatinisation-and-retrogradation, maillard-reaction-and-browning]
+
+  - id: milk-curds-and-muscle
+    title: Curds and meat protein science
+    short: Curds and protein heat
+    goal: Contrast enzyme and acid curdling in milk with heat and salt effects in muscle proteins.
+    teaches: [milk-proteins-and-coagulation, meat-protein-processing]
+
+checkpoint:
+  id: milling-dairy-and-food-chemistry-checkpoint
+  title: Trace food texture changes
+  short: Checkpoint
+  goal: Explain flour extraction rates, flat dough, staling bread, browned crusts, firm cheese curds and heated meat texture from molecular changes.

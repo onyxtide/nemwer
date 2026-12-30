@@ -1,0 +1,88 @@
+format: unit/1
+id: field-trials-and-agronomic-data
+title: Field trials and agronomic data
+question: "How do you test whether a new wheat line wins because of its genes or its corner of the field?"
+summary: Plot design, randomised complete blocks, split-plot trials, multi-environment testing, G×E interaction and water modelling.
+
+animal:
+  model: green-lacewing
+  name: Green lacewing
+  story: >-
+    Common green lacewing larvae eat seventy different prey species, including mites. Attempts to introduce them to India and New Zealand failed to establish, perhaps because essential yeast symbionts were absent.
+  source: wikipedia-chrysoperla-carnea
+  where: Biological control section
+  link: https://en.wikipedia.org/wiki/Chrysoperla_carnea
+
+concepts:
+  - id: plot-design-and-border-effects
+    title: Plot boundaries and true replicates
+    summary: Plot edges face shifted light, wind and moisture, skewing readings. True field replicates across separate plots outperform repeated checks inside one patch.
+    level: advanced
+    needs: [biology/experimental-design, mathematics/sampling]
+    aliases: [guard-rows, edge-effect]
+    sources: [wikipedia-edge-effects, wikipedia-replication-statistics, moore-quantitative-problem-solving-natural-resources]
+
+  - id: randomised-complete-block-design
+    title: Randomised complete block designs
+    summary: Following the rule to block what you can and randomise the rest, each block holds every treatment once to strip out slope or moisture bias.
+    level: advanced
+    needs: [plot-design-and-border-effects, mathematics/randomised-experiments, mathematics/analysis-of-variance]
+    aliases: [rcbd, blocking-in-field-trials]
+    sources: [wikipedia-randomized-block-design, moore-quantitative-problem-solving-natural-resources]
+
+  - id: split-plot-and-factorial-trials
+    title: Factorial and split-plot experiments
+    summary: Split-plot designs place hard-to-change factors on large whole plots and easier ones inside subplots, creating two unit sizes and two distinct error terms.
+    level: advanced
+    needs: [randomised-complete-block-design]
+    aliases: [split-plot-design, factorial-field-trial]
+    sources: [wikipedia-restricted-randomization, moore-quantitative-problem-solving-natural-resources]
+
+  - id: multi-environment-trials
+    title: Multi-environment yield trials
+    summary: Testing candidate lines across many farms and seasons separates dependable performers from one-year flukes before new seeds reach growers.
+    level: advanced
+    needs: [split-plot-and-factorial-trials, certified-seed-classes]
+    aliases: [met-trials, variety-trials]
+    sources: [reynolds-wheat-improvement, montesinos-lopez-genomic-prediction]
+
+  - id: genotype-by-environment-interaction
+    title: Genotype by environment interaction
+    summary: When one wheat line wins in wet valleys while another wins in dry hills, their ranking flips across sites, forcing breeders to target regions separately.
+    level: advanced
+    needs: [multi-environment-trials, mathematics/linear-regression]
+    aliases: [gxe-interaction, yield-stability]
+    sources: [kane-crop-adaptation-improvement-drought-prone, montesinos-lopez-genomic-prediction, reynolds-wheat-improvement]
+
+  - id: crop-evapotranspiration-modelling
+    title: Modelling crop water demand
+    summary: Combining weather-driven reference evapotranspiration with growth-stage crop coefficients lets managers estimate daily water use and simulate drought scenarios.
+    level: advanced
+    needs: [crop-water-use-efficiency, soil-heat-and-surface-energy, mathematics/linear-regression]
+    aliases: [reference-evapotranspiration, crop-coefficient]
+    sources: [ochsner-rain-or-shine, holden-introduction-biosystems-engineering, moore-quantitative-problem-solving-natural-resources]
+
+lessons:
+  - id: plots-and-blocks
+    title: Plot edges and blocked trials
+    short: Edges, blocks, replicates
+    goal: Separate true replicates from repeats, account for plot edges and strip gradients with randomised complete blocks.
+    teaches: [plot-design-and-border-effects, randomised-complete-block-design]
+
+  - id: split-plots-and-multi-site
+    title: Split plots and multi-site tests
+    short: Split plots, multi-site
+    goal: Combine hard-to-apply treatments cleanly and verify winners across farms and years.
+    teaches: [split-plot-and-factorial-trials, multi-environment-trials]
+
+  - id: rank-flips-and-models
+    title: Rank flips and crop models
+    short: GxE and water models
+    goal: Interpret crossing yield lines across sites and calculate daily crop water demand.
+    teaches: [genotype-by-environment-interaction, crop-evapotranspiration-modelling]
+
+checkpoint:
+  id: field-trials-and-agronomic-data-checkpoint
+  title: Lay out a fair yield trial
+  short: Checkpoint
+  goal: Block a sloped field, distinguish replicates, choose split plots, read GxE rank flips and estimate water demand.

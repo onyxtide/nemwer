@@ -1,0 +1,88 @@
+format: unit/1
+id: precision-agriculture-and-sensing
+title: Precision agriculture and sensing
+question: "How can a satellite or drone tell which half-hectare of wheat is thirsty?"
+summary: Vegetation indices, satellite monitoring, LiDAR biomass mapping, variable-rate inputs, yield maps and agricultural AI.
+
+animal:
+  model: marmalade-hoverfly
+  name: Marmalade hoverfly
+  story: >-
+    One Episyrphus balteatus larva eats up to about 400 aphids, and adults pollinate flowers. Entomologists track seasonal migrations on favourable winds, with a few flying up to almost 1,000 metres altitude.
+  source: wikipedia-episyrphus-balteatus
+  where: Habitat and life cycle and Migration sections
+  link: https://en.wikipedia.org/wiki/Episyrphus_balteatus
+
+concepts:
+  - id: spectral-vegetation-indices
+    title: Spectral vegetation indices
+    summary: Healthy leaves absorb red light for chlorophyll and reflect near-infrared light strongly. Ratios such as NDVI track canopy greenness but suffer soil and cloud noise.
+    level: expert
+    needs: [crop-evapotranspiration-modelling, earth-science/slopes-watched-from-above]
+    aliases: [ndvi, evi]
+    sources: [wikipedia-ndvi, cardille-cloud-based-remote-sensing-google]
+
+  - id: satellite-crop-monitoring
+    title: Satellite monitoring of crop fields
+    summary: Free public satellite missions and paid commercial imagery map planting dates, drought stress, crop types and regional harvest trends across vast areas.
+    level: expert
+    needs: [spectral-vegetation-indices]
+    aliases: [earth-observation-crops]
+    sources: [cardille-cloud-based-remote-sensing-google, balasundram-role-digital-agriculture-mitigating]
+
+  - id: lidar-and-forest-biomass
+    title: LiDAR mapping of canopy biomass
+    summary: Laser pulses from aircraft or drones pierce gaps between leaves to reconstruct three-dimensional crop height, terrain elevation and forest carbon stocks.
+    level: expert
+    needs: [diameter-at-breast-height, spectral-vegetation-indices]
+    aliases: [aerial-lidar, biomass-remote-sensing]
+    sources: [tian-review-remote-sensing-based, debnath-applications-lidar-agriculture-future]
+
+  - id: variable-rate-application
+    title: Variable-rate field management
+    summary: Linking GNSS guidance with soil maps and live canopy sensors varies seed density, lime, water or nutrient rates zone by zone inside one field.
+    level: expert
+    needs: [satellite-crop-monitoring, soil-testing-basics, nitrogen-use-efficiency]
+    aliases: [vrt, site-specific-management]
+    sources: [wikipedia-precision-agriculture, holden-introduction-biosystems-engineering]
+
+  - id: yield-monitoring-and-mapping
+    title: Yield monitors and management zones
+    summary: Combine-mounted flow and moisture sensors log harvest rate every few metres, turning multi-year yield maps into stable high- and low-performing field zones.
+    level: expert
+    needs: [variable-rate-application, multi-environment-trials]
+    aliases: [yield-mapping]
+    sources: [wikipedia-precision-agriculture, holden-introduction-biosystems-engineering]
+
+  - id: ai-in-crop-and-food-systems
+    title: Machine learning across farm data
+    summary: Computer vision and predictive models classify weeds, spot plant stress, forecast yields and flag food-safety anomalies, but depend heavily on clean, unbiased training data.
+    level: expert
+    needs: [yield-monitoring-and-mapping, ai-and-machine-learning/classification]
+    aliases: [digital-agriculture-ai]
+    sources: [balasundram-role-digital-agriculture-mitigating, qian-how-can-ai-help, debnath-applications-lidar-agriculture-future]
+
+lessons:
+  - id: light-from-leaves
+    title: Canopy light and satellites
+    short: NDVI and satellites
+    goal: Read red versus near-infrared reflectance and watch whole regions develop through satellite time-series.
+    teaches: [spectral-vegetation-indices, satellite-crop-monitoring]
+
+  - id: lasers-and-zones
+    title: LiDAR heights and variable rates
+    short: LiDAR and variable rates
+    goal: Measure three-dimensional biomass with lasers and match field inputs to mapped soil zones.
+    teaches: [lidar-and-forest-biomass, variable-rate-application]
+
+  - id: maps-and-farm-ai
+    title: Yield maps and agricultural AI
+    short: Yield maps and farm AI
+    goal: Combine multi-year harvest logs with machine learning while spotting sensor and data limits.
+    teaches: [yield-monitoring-and-mapping, ai-in-crop-and-food-systems]
+
+checkpoint:
+  id: precision-agriculture-and-sensing-checkpoint
+  title: Turn pixels into field decisions
+  short: Checkpoint
+  goal: Diagnose noisy NDVI, LiDAR forest stocks, zone prescriptions and biased AI training sets.

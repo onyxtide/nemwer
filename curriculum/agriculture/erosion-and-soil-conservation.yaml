@@ -1,0 +1,88 @@
+format: unit/1
+id: erosion-and-soil-conservation
+title: Erosion and soil conservation
+question: "How fast does a bare hillside wash into the river?"
+summary: Water erosion stages, the Universal Soil Loss Equation, contour farming, windbreaks and riparian buffers.
+
+animal:
+  model: cockchafer
+  name: Cockchafer
+  story: >-
+    Cockchafer grubs live three to four years underground chewing grass, cereal and potato roots. In 1320, townsfolk in Avignon famously brought cockchafers before a court and ordered them to leave.
+  source: wikipedia-cockchafer
+  where: Life cycle, Pest and History of control as a pest sections
+  link: https://en.wikipedia.org/wiki/Cockchafer
+
+concepts:
+  - id: splash-sheet-and-gully-erosion
+    title: Splash, rill and gully erosion
+    summary: Raindrops detach soil crumbs first. Thin sheets peel away topsoil, concentrating into small rills and eventually deep gullies that machinery cannot cross.
+    level: core
+    needs: [earth-science/soil-erosion, soil-structure-and-aggregates]
+    aliases: [rill-erosion, gully-erosion]
+    sources: [anderson-introduction-soil-science, ochsner-rain-or-shine, wynants-cracks-earth-why-east]
+
+  - id: universal-soil-loss-equation
+    title: The Universal Soil Loss Equation
+    summary: USLE multiplies rainfall erosivity, soil erodibility, slope length and steepness, crop cover and support practices to estimate average annual water erosion.
+    level: core
+    needs: [splash-sheet-and-gully-erosion]
+    aliases: [usle, rusle]
+    sources: [wikipedia-usle, anderson-introduction-soil-science, ochsner-rain-or-shine]
+
+  - id: contour-ploughing-and-terracing
+    title: Contours and terraces
+    summary: Working rows along lines of equal elevation turns furrows into miniature dams. Terraces break long slopes into flat steps to slow runoff.
+    level: core
+    needs: [universal-soil-loss-equation]
+    aliases: [contour-farming, bench-terracing]
+    sources: [anderson-introduction-soil-science, wikipedia-usle]
+
+  - id: windbreaks-and-strip-cropping
+    title: Windbreaks and strip cropping
+    summary: Tree rows slow wind across exposed plains, curbing dust loss and drying. Alternating strips of dense grass and row crops trap moving sediment.
+    level: core
+    needs: [cover-crops, mulching-and-evaporation]
+    aliases: [shelterbelts, strip-cropping]
+    sources: [ochsner-rain-or-shine, anderson-introduction-soil-science, wikipedia-agroforestry]
+
+  - id: erosion-control-structures
+    title: Grassed waterways and check dams
+    summary: Wide grass-lined channels carry storm water downhill without scouring gullies. Small stone or brush check dams trap sediment and flatten steep drops.
+    level: core
+    needs: [splash-sheet-and-gully-erosion, earth-science/drainage-basin]
+    aliases: [grassed-waterway, check-dam]
+    sources: [anderson-introduction-soil-science, wikipedia-no-till-farming]
+
+  - id: watershed-buffer-strips
+    title: Riparian and watershed buffers
+    summary: Strips of perennial grass, shrubs or trees beside streams slow overland flow, filter eroded soil and capture fertiliser runoff before it enters water.
+    level: core
+    needs: [erosion-control-structures, ecology/eutrophication]
+    aliases: [riparian-buffer, filter-strip]
+    sources: [wikipedia-agroforestry, anderson-introduction-soil-science]
+
+lessons:
+  - id: from-raindrop-to-gully
+    title: From raindrop to gully
+    short: Raindrop to gully
+    goal: Trace how rain breaks crumbs loose and calculate erosion risk using the six USLE factors.
+    teaches: [splash-sheet-and-gully-erosion, universal-soil-loss-equation]
+
+  - id: shaping-slopes-and-wind
+    title: Contours, terraces and windbreaks
+    short: Contours and windbreaks
+    goal: See how reshaping flow paths and planting strips protects soil from water and wind.
+    teaches: [contour-ploughing-and-terracing, windbreaks-and-strip-cropping]
+
+  - id: channels-and-stream-edges
+    title: Waterways and stream buffers
+    short: Waterways and buffers
+    goal: Keep storm runoff safe downhill and filter nutrients before they reach rivers.
+    teaches: [erosion-control-structures, watershed-buffer-strips]
+
+checkpoint:
+  id: erosion-and-soil-conservation-checkpoint
+  title: Save a sloped catchment
+  short: Checkpoint
+  goal: Rank slope fixes with USLE and pick waterways, strips and buffers to stop sediment reaching a stream.

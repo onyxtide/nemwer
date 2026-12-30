@@ -1,0 +1,90 @@
+format: unit/1
+id: soil-chemistry-and-fertility
+title: Soil chemistry and fertility
+question: "Why does sandy soil lose fertiliser faster than clay?"
+summary: Cation exchange, pH and liming, salinity and sodicity, paddy redox chemistry and crop nutrient management.
+
+animal:
+  model: alkali-bee
+  name: Alkali bee
+  story: >-
+    This solitary bee prefers to nest in moist, bare, salt-crusted alkaline silt soils of the western United States. After ploughing destroyed natural flats, growers built salty mud-beds to sustain alfalfa pollination.
+  source: wikipedia-nomia-melanderi
+  where: Lead paragraph and Distribution and habitat section
+  link: https://en.wikipedia.org/wiki/Nomia_melanderi
+
+concepts:
+  - id: cation-exchange-capacity
+    title: Cation exchange capacity
+    summary: Usually negatively charged clay and humus hold positive ions such as calcium, magnesium and potassium against leaching while still trading them to roots.
+    level: core
+    needs: [earth-science/clay-minerals, soil-organic-matter-care]
+    related: [chemistry/silicates]
+    aliases: [cec, base-saturation]
+    sources: [anderson-introduction-soil-science, nanzyo-inorganic-constituents-soil]
+
+  - id: soil-ph-and-liming
+    title: Soil pH, buffering and liming
+    summary: Soil pH controls nutrient solubility and toxic aluminium levels. Clay and humus buffer pH shifts, so acidic soils need lime matched to buffer capacity.
+    level: core
+    needs: [cation-exchange-capacity, chemistry/ph-scale, chemistry/buffer]
+    aliases: [soil-acidity, liming]
+    sources: [anderson-introduction-soil-science]
+
+  - id: soil-salinity-and-sodicity
+    title: Saline and sodic soils
+    summary: Soluble salts draw water away from roots osmotically. Excess sodium breaks clay crumbs apart, sealing pores and blocking infiltration.
+    level: core
+    needs: [cation-exchange-capacity, cell-biology/osmosis]
+    aliases: [salinisation, sodicity]
+    sources: [anderson-introduction-soil-science, melino-salt-tolerant-crops]
+
+  - id: soil-redox-and-paddy-fields
+    title: Soil redox and flooded paddies
+    summary: Flooding cuts off oxygen, forcing microbes to reduce nitrate, manganese, iron and sulphate before producing methane. Paddy redox alters nutrient availability and gas fluxes.
+    level: core
+    needs: [soil-colour-and-drainage, artificial-field-drainage]
+    related: [botany/flooding]
+    aliases: [soil-redox, paddy-soil]
+    sources: [anderson-introduction-soil-science, verrecchia-visual-atlas-soil]
+
+  - id: macronutrient-management
+    title: Managing nitrogen, phosphorus and potassium
+    summary: Nitrogen leaches easily as nitrate, phosphorus binds tightly to minerals and potassium rides on exchange sites. Matching form and timing cuts waste.
+    level: core
+    needs: [fertiliser-labels-and-npk, cation-exchange-capacity, ecology/nitrogen-cycle]
+    aliases: [nutrient-budgeting]
+    sources: [anderson-introduction-soil-science, hou-pervasive-phosphorus-limitation, yang-phosphorus-milestones]
+
+  - id: micronutrient-deficiencies
+    title: Trace elements and deficiency signs
+    summary: Crops need tiny amounts of iron, zinc, boron and manganese. Mobile shortages usually show in old leaves first; immobile ones show in new growth.
+    level: core
+    needs: [soil-ph-and-liming, macronutrient-management]
+    aliases: [chlorosis, trace-nutrients]
+    sources: [anderson-introduction-soil-science]
+
+lessons:
+  - id: charged-soil-surfaces
+    title: Clay charges and soil pH
+    short: Clay charges and pH
+    goal: Explain how negative charges hold nutrients and why buffering governs lime needs.
+    teaches: [cation-exchange-capacity, soil-ph-and-liming]
+
+  - id: salt-and-submerged-mud
+    title: Salts, sodium and paddy mud
+    short: Salts and paddy redox
+    goal: Contrast salt stress with sodium crusting, and trace oxygen loss in flooded rice soils.
+    teaches: [soil-salinity-and-sodicity, soil-redox-and-paddy-fields]
+
+  - id: big-three-and-trace
+    title: Big three and trace elements
+    short: Macros and micronutrients
+    goal: Track why nitrogen, phosphorus and potassium behave differently and spot trace-element clues.
+    teaches: [macronutrient-management, micronutrient-deficiencies]
+
+checkpoint:
+  id: soil-chemistry-and-fertility-checkpoint
+  title: Solve three soil lab reports
+  short: Checkpoint
+  goal: Interpret CEC, pH, salt indices and deficiency signs to diagnose contrasting farm soils.
