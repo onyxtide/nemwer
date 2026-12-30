@@ -1,0 +1,84 @@
+format: unit/1
+id: formulation-and-drug-delivery
+title: Getting drugs where they belong
+question: How do engineers smuggle fragile molecules past skin, acid and membranes?
+summary: Controlled-release kinetics, polymeric and lipid nanocarriers, solubility enhancement, transdermal microneedles, oral peptides and ocular delivery.
+
+animal:
+  model: spanish-fly
+  name: Spanish fly
+  story: >-
+    Blister beetles, famously sold historically as Spanish fly, secrete the terpenoid cantharidin. It acts as a potent burn agent and poison internally by inhibiting protein phosphatases, yet formulated topically it treats warts and molluscum contagiosum.
+  source: wikipedia-cantharidin
+  where: Lead paragraph, Human medical issues and Research (Toxicity) sections
+  link: https://en.wikipedia.org/wiki/Cantharidin
+
+concepts:
+  - id: controlled-release-kinetics
+    title: Controlled and sustained release
+    summary: Diffusion, swelling and polymer erosion shape release profiles from zero-order steady delivery to triggered bursts, smoothing exposure peaks without changing the drug molecule.
+    level: advanced
+    needs: [steady-state-principle, dissolution-and-gut-transit, mathematics/differential-equation]
+    aliases: [modified-release, zero-order-release]
+    sources: [adepu-controlled-drug-delivery-systems, sung-polymeric-drug-delivery-systems]
+
+  - id: polymeric-and-lipid-nanocarriers
+    title: Polymeric and lipid nanocarriers
+    summary: Biodegradable polymers, liposomes and lipid nanoparticles shield fragile cargoes such as peptides and RNA from enzymes while steering biodistribution across compartments.
+    level: advanced
+    needs: [controlled-release-kinetics, distribution-in-tissues]
+    related: [microbiology-and-immunology/mrna-vaccine]
+    aliases: [lipid-nanoparticles, polymeric-micelles, nanomedicine]
+    sources: [sung-polymeric-drug-delivery-systems, hazan-halevy-mrna-vaccines]
+
+  - id: solubility-enhancement-strategies
+    title: Overcoming poor water solubility
+    summary: Many lipophilic drug candidates dissolve poorly in gut fluid. Amorphous solid dispersions, nanosuspensions, salts and cyclodextrin complexes raise dissolved concentration for uptake.
+    level: advanced
+    needs: [dissolution-and-gut-transit, drug-likeness-and-lead-optimisation, chemistry/polymorphism]
+    related: [chemistry/octanol-water-partition]
+    aliases: [amorphous-dispersion, nanosuspension, cyclodextrins]
+    sources: [bhalani-bioavailability-enhancement-techniques-poorly, stielow-bioavailability-drugsthe-current-state]
+
+  - id: transdermal-and-microneedle-delivery
+    title: Crossing the skin barrier
+    summary: The outer stratum corneum blocks most large or polar molecules. Chemical enhancers, nanocarriers and dissolving microneedles open temporary pathways while avoiding first-pass metabolism.
+    level: advanced
+    needs: [entry-routes-and-barriers, first-pass-metabolism, polymeric-and-lipid-nanocarriers]
+    aliases: [transdermal-delivery, microneedle-patches]
+    sources: [jeong-recent-advances-transdermal-drug, adepu-controlled-drug-delivery-systems]
+
+  - id: oral-peptide-delivery
+    title: Oral delivery of peptides and proteins
+    summary: Stomach acid, gut proteases and tight epithelial junctions destroy most swallowed peptides. Enzyme inhibitors, permeation enhancers and protective capsules tackle those hurdles together.
+    level: advanced
+    needs: [absorption-and-bioavailability, polymeric-and-lipid-nanocarriers]
+    aliases: [permeation-enhancers, biopharmaceutical-delivery]
+    sources: [brayden-what-if-we-could, vinarov-impact-gastrointestinal-tract-variability]
+
+  - id: targeted-release-and-eye-delivery
+    title: Localised delivery across tight barriers
+    summary: Organs like the eye defend themselves with tears, blinking and tight barriers. In situ gels, implants and nanoparticles extend residence time locally.
+    level: advanced
+    needs: [controlled-release-kinetics, tissue-barriers-and-reservoirs]
+    aliases: [ocular-delivery, local-depot-delivery]
+    sources: [wikipedia-ophthalmic-drug-administration, wikipedia-drug-delivery, adepu-controlled-drug-delivery-systems]
+
+lessons:
+  - id: shaping-release-and-solubility
+    title: Release curves and carriers
+    short: Release and carriers
+    goal: See how polymers, nanoparticles and solubility engineering control dissolution and protection.
+    teaches: [controlled-release-kinetics, polymeric-and-lipid-nanocarriers, solubility-enhancement-strategies]
+
+  - id: crossing-skin-gut-and-eye
+    title: Skin, oral peptides and eye barriers
+    short: Skin, gut and eye delivery
+    goal: Compare strategies that help fragile or poorly absorbed molecules cross tough biological barriers.
+    teaches: [transdermal-and-microneedle-delivery, oral-peptide-delivery, targeted-release-and-eye-delivery]
+
+checkpoint:
+  id: formulation-and-drug-delivery-checkpoint
+  title: Pick a delivery strategy
+  short: Checkpoint
+  goal: Match poor solubility, rapid gut breakdown or tight organ barriers to appropriate delivery concepts.

@@ -1,0 +1,82 @@
+format: unit/1
+id: allostery-and-signalling-bias
+title: Allostery and biased signals
+question: Can one drug steer a receptor down one pathway and skip another?
+summary: Operational agonism, allosteric modulation, biased agonism, binding residence time, receptor heteromers and GPCR conformational nanodomains.
+
+animal:
+  model: stonefish
+  name: Stonefish
+  story: >-
+    Stonefish (Synanceia) venom contains verrucotoxin, a protein that modulates calcium-channel activity through the beta-adrenoceptor, cyclic AMP and protein kinase A signalling pathway. This shows how natural toxins tap directly into intracellular receptor cascades.
+  source: wikipedia-synanceia
+  where: Habitat and characteristics section, Venom subsection
+  link: https://en.wikipedia.org/wiki/Synanceia
+
+concepts:
+  - id: operational-model-of-agonism
+    title: Operational model of agonism
+    summary: Black and Leff's model separates affinity from transducer ratio tau, combining receptor density with coupling efficiency to predict maximal tissue response.
+    level: advanced
+    needs: [spare-receptors, full-partial-inverse-agonists, graded-dose-response]
+    aliases: [black-leff-model, transducer-ratio]
+    sources: [guide-to-pharmacology, kelly-biased-agonism]
+
+  - id: allosteric-modulators
+    title: Positive and negative allosteric modulators
+    summary: Pure allosteric modulators bind outside the orthosteric pocket to shift affinity or efficacy with a ceiling effect, unlike ago-PAMs that also activate directly.
+    level: advanced
+    needs: [biochemistry/allosteric-enzyme, receptor-antagonism-types]
+    aliases: [pam, nam, ago-pam]
+    sources: [guide-to-pharmacology, lohse-gpcr-signaling]
+
+  - id: biased-agonism
+    title: Biased agonism and functional selectivity
+    summary: Ligands may favour distinct G-protein or arrestin pathways, though whether bias separates wanted from adverse opioid effects remains debated and confounded by low intrinsic efficacy.
+    level: advanced
+    needs: [operational-model-of-agonism, receptor-desensitisation, opioid-receptor-pharmacology]
+    aliases: [functional-selectivity, g-protein-bias]
+    sources: [kelly-biased-agonism, lohse-gpcr-signaling]
+
+  - id: receptor-residence-time
+    title: Binding kinetics and residence time
+    summary: How long a drug stays bound to its target, measured as residence time (1/koff), can govern duration of action in vivo better than equilibrium affinity.
+    level: advanced
+    needs: [affinity-and-kd, elimination-rate-and-auc]
+    aliases: [drug-target-residence-time, koff]
+    sources: [guide-to-pharmacology, chembl]
+
+  - id: receptor-heteromers
+    title: Receptor dimers and heteromers
+    summary: Distinct GPCRs can assemble into brain heteromers whose pharmacology differs from either single receptor, generating fresh binding pockets and shifted signalling profiles.
+    level: advanced
+    needs: [allosteric-modulators, cell-biology/g-protein-coupled-receptor]
+    aliases: [gpcr-dimerisation, gpcr-heteromers]
+    sources: [sun-g-proteincoupled-receptor-heteromers, lohse-gpcr-signaling]
+
+  - id: gpcr-biosensors-and-nanodomains
+    title: GPCR biosensors and cellular nanodomains
+    summary: Receptor signalling does not spread evenly through cells. Fluorescent biosensors reveal tiny localised nanodomains where cyclic AMP and receptors control distinct compartments.
+    level: advanced
+    needs: [biased-agonism, cell-biology/second-messenger]
+    aliases: [camp-nanodomains, conformational-biosensors]
+    sources: [lohse-gpcr-signaling, saca-gpcr-biosensors-study-conformational]
+
+lessons:
+  - id: quantifying-and-tuning-receptors
+    title: Operational models and allostery
+    short: Operational and allostery
+    goal: Separate binding from coupling via tau, and see how allosteric sites tune subtype selectivity and ceiling behaviour.
+    teaches: [operational-model-of-agonism, allosteric-modulators, receptor-residence-time]
+
+  - id: bias-pairs-and-nanodomains
+    title: Signalling bias and nanodomains
+    short: Bias and nanodomains
+    goal: Understand how distinct receptor shapes, heteromers and local nanodomains reshape intracellular signalling.
+    teaches: [biased-agonism, receptor-heteromers, gpcr-biosensors-and-nanodomains]
+
+checkpoint:
+  id: allostery-and-signalling-bias-checkpoint
+  title: Interpret advanced receptor data
+  short: Checkpoint
+  goal: Diagnose allosteric shifts, signalling bias, slow dissociation and compartmentalised GPCR output.

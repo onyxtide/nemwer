@@ -1,0 +1,84 @@
+format: unit/1
+id: next-generation-modalities
+title: Glues, networks and AI discovery
+question: What happens when drugs destroy proteins or hit whole networks instead?
+summary: PROTACs, molecular glues, network pharmacology, single-cell target mapping, AI molecular representations and open chemogenomic probes.
+
+animal:
+  model: bootlace-worm
+  name: Bootlace worm
+  story: >-
+    The bootlace worm (Lineus longissimus) secretes thick mucus containing a neurotoxin lethal to crabs and cockroaches yet showing low toxicity in human cells. This extreme species selectivity attracts interest for agricultural pest research.
+  source: wikipedia-lineus-longissimus
+  where: Description section
+  link: https://en.wikipedia.org/wiki/Lineus_longissimus
+
+concepts:
+  - id: targeted-protein-degradation
+    title: PROTACs and induced degradation
+    summary: Heterobifunctional PROTACs link a target binder to an E3 ubiquitin ligase recruiter, tagging stubborn proteins for proteasome destruction catalytically rather than merely blocking pockets.
+    level: expert
+    needs: [cell-biology/ubiquitin-proteasome-system, biochemistry/proteasome, drug-likeness-and-lead-optimisation]
+    aliases: [protacs, event-driven-pharmacology]
+    sources: [wang-protacs-therapeutic-modalities-drug, oleinikovas-molecular-glues]
+
+  - id: molecular-glue-degraders
+    title: Molecular glue degraders
+    summary: Small monovalent molecular glues reshape an E3 ligase surface so it grips and degrades a new substrate protein previously lacking any deep binding pocket.
+    level: expert
+    needs: [targeted-protein-degradation, allosteric-modulators]
+    aliases: [molecular-glues, neosubstrates]
+    sources: [oleinikovas-molecular-glues, wang-protacs-therapeutic-modalities-drug]
+
+  - id: network-pharmacology
+    title: Network and module pharmacology
+    summary: Complex diseases arise from interacting protein modules rather than single defective switches. Network pharmacology pairs compounds across causal nodes instead of chasing isolated symptoms.
+    level: expert
+    needs: [drug-repurposing-strategies, selective-action-and-safety-margin]
+    related: [biochemistry/metabolic-models]
+    aliases: [systems-pharmacology-networks]
+    sources: [nogales-network-pharmacology]
+
+  - id: single-cell-target-deconvolution
+    title: Single-cell and spatial drug mapping
+    summary: Bulk tissue averages mask rare resistant cells. Single-cell and spatial omics resolve exactly which cell types engage a drug and rewire afterwards.
+    level: expert
+    needs: [target-validation, resistance-mutations-in-oncology, cell-biology/perturbation-screen]
+    aliases: [spatial-pharmacology, target-deconvolution]
+    sources: [pang-deciphering-drug-targets-actions]
+
+  - id: ai-representations-in-discovery
+    title: Molecular representations for AI models
+    summary: Computers read molecules as graphs, SMILES strings or hashed fingerprints. Choice of representation strongly shapes predictive accuracy, generalisability and chemical interpretability.
+    level: expert
+    needs: [virtual-screening-and-fragments, bioinformatics/supervised-learning]
+    related: [ai-and-machine-learning/neural-networks]
+    aliases: [smiles-ecfp, cheminformatics-ml]
+    sources: [david-molecular-representations, paggi-molecular-docking]
+
+  - id: chemogenomic-probes-and-open-science
+    title: Chemical probes and open drug data
+    summary: Well-characterised chemical probes with matched inactive controls test whether inhibiting a protein truly causes a cellular trait before full drug discovery commits.
+    level: expert
+    needs: [target-validation, structure-activity-relationships, single-cell-target-deconvolution]
+    aliases: [chemical-probes, open-drug-discovery]
+    sources: [chembl, guide-to-pharmacology, bradley-sgc-beyond-structural-genomics]
+
+lessons:
+  - id: degraders-and-glues
+    title: PROTACs, glues and networks
+    short: Degraders, glues, networks
+    goal: Contrast occupancy-driven blockade with PROTAC and glue degradation, and see how network pharmacology targets causal modules.
+    teaches: [targeted-protein-degradation, molecular-glue-degraders, network-pharmacology]
+
+  - id: single-cells-ai-and-probes
+    title: Single cells, AI and probes
+    short: Single cells, AI and probes
+    goal: Evaluate spatial target deconvolution, molecular representations for machine learning and rigorous probe criteria.
+    teaches: [single-cell-target-deconvolution, ai-representations-in-discovery, chemogenomic-probes-and-open-science]
+
+checkpoint:
+  id: next-generation-modalities-checkpoint
+  title: Pick a frontier modality
+  short: Checkpoint
+  goal: Decide when a PROTAC, molecular glue, multi-target network strategy, AI model or chemical probe fits best.

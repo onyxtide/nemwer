@@ -1,0 +1,77 @@
+format: unit/1
+id: poisons-doses-and-expectation
+title: Poisons, doses and expectation
+question: What turns a helpful molecule into a poison, and why can expectation feel real?
+summary: Paracelsus's principle, selective toxicity, adverse reactions, how antidotes work in principle and why trials need placebo controls.
+
+animal:
+  model: inland-taipan
+  name: Inland taipan
+  story: >-
+    Based on median lethal dose (LD50) tests in laboratory mice, the inland taipan has the most potent known snake venom. Yet it is shy and reclusive, showing how laboratory potency differs from real-world hazard.
+  source: wikipedia-inland-taipan
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Inland_taipan
+
+concepts:
+  - id: dose-makes-the-poison
+    title: Exposure turns medicine into poison
+    summary: Toxicology rests on exposure determining harm. Even water or essential salts disrupt cells in excess, while potent toxins stay harmless far below threshold.
+    level: foundations
+    needs: [potency-and-efficacy]
+    related: [biophysics/low-dose-question]
+    aliases: [paracelsus-principle, toxicology-basics]
+    sources: [van-gestel-environmental-toxicology, wikipedia-dose-response-relationship]
+
+  - id: selective-toxicity
+    title: Selective toxicity
+    summary: Useful antimicrobial and antiparasitic agents exploit biological differences between invader and host, harming target cells while leaving host cells largely intact.
+    level: foundations
+    needs: [selective-action-and-safety-margin, dose-makes-the-poison]
+    related: [microbiology-and-immunology/antibiotic-targets]
+    aliases: [differential-toxicity]
+    sources: [wikipedia-pharmacodynamics, van-gestel-environmental-toxicology]
+
+  - id: adverse-drug-reactions
+    title: Adverse drug reactions
+    summary: Unintended harmful effects split into predictable reactions linked to known drug action and exposure, and rarer unpredictable reactions driven by allergy or genetics.
+    level: foundations
+    needs: [selective-action-and-safety-margin, dose-makes-the-poison]
+    aliases: [side-effects, adr-classification]
+    sources: [wikipedia-adverse-drug-reaction]
+
+  - id: antidotes-as-concepts
+    title: How antidotes counteract poisons
+    summary: "Antidotes work through a few general mechanisms: blocking a target receptor, binding a toxin into an inactive complex, restoring a blocked enzyme or speeding clearance."
+    level: foundations
+    needs: [agonist-and-antagonist, dose-makes-the-poison]
+    aliases: [antidote-mechanisms, chelation-concept]
+    sources: [wikipedia-antidote, worek-organophosphorus-compounds-oximes-critical]
+
+  - id: placebo-effect-basics
+    title: Expectation and placebo controls
+    summary: Receiving an inactive substitute can produce real symptom changes through expectation and conditioning. Comparing against a placebo separates a drug's direct biology from context.
+    level: foundations
+    needs: [medicines-vs-supplements]
+    related: [neuroscience/pain-modulation]
+    aliases: [placebo-effect, placebo-control]
+    sources: [wikipedia-placebo, wikipedia-clinical-trial]
+
+lessons:
+  - id: when-helpful-turns-harmful
+    title: When helpful turns harmful
+    short: Helpful vs harmful
+    goal: Connect exposure to toxicity, separate wanted selectivity from adverse reactions, and distinguish potency from hazard.
+    teaches: [dose-makes-the-poison, selective-toxicity, adverse-drug-reactions]
+
+  - id: antidotes-and-expectation
+    title: Antidotes and expectation
+    short: Antidotes and expectation
+    goal: See how antidotes reverse toxic mechanisms in principle and why drug trials test against placebo controls.
+    teaches: [antidotes-as-concepts, placebo-effect-basics]
+
+checkpoint:
+  id: poisons-doses-and-expectation-checkpoint
+  title: Separate biology, harm and context
+  short: Checkpoint
+  goal: Diagnose whether an observed effect reflects excess exposure, selectivity failure, reversible poisoning or expectation.

@@ -1,0 +1,86 @@
+format: unit/1
+id: cancer-and-kinase-pharmacology
+title: Targeting cancer signals
+question: How do medicines interrupt runaway growth signals inside a cell?
+summary: Cytotoxic DNA and spindle agents, kinase inhibitor selectivity, KRAS and PI3Kα targeting, resistance mutations, microenvironment targets and organ toxicity.
+
+animal:
+  model: deathstalker-scorpion
+  name: Deathstalker scorpion
+  story: >-
+    The deathstalker scorpion (Leiurus quinquestriatus) makes chlorotoxin, a 36-amino-acid venom peptide that blocks small-conductance chloride channels. Because it binds preferentially to glioma cells, scientists study it for cancer imaging and targeted research.
+  source: wikipedia-chlorotoxin
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Chlorotoxin
+
+concepts:
+  - id: cytotoxic-dna-and-spindle-agents
+    title: DNA-damaging and spindle agents
+    summary: Classical anticancer compounds crosslink DNA, disrupt topoisomerases or freeze microtubules in mitosis, relying on rapid division and impaired checkpoints for partial selectivity.
+    level: advanced
+    needs: [selective-toxicity, cell-biology/cell-cycle-checkpoint, cell-biology/microtubule]
+    related: [cell-biology/mitochondrial-apoptosis, biochemistry/alkaloids]
+    aliases: [cytotoxic-chemotherapy, antimitotic-agents]
+    sources: [dhyani-anticancer-potential-alkaloids-key, volarevic-molecular-mechanisms-cisplatin-induced]
+
+  - id: kinase-inhibitor-selectivity
+    title: Kinase inhibitors and binding modes
+    summary: Small-molecule kinase inhibitors occupy active or inactive ATP pockets or allosteric sites, blocking phosphorylation cascades across homologous human kinome families.
+    level: advanced
+    needs: [cell-biology/receptor-tyrosine-kinase, biochemistry/phosphorylation-switch, biochemistry/competitive-inhibition]
+    related: [cell-biology/map-kinase-cascade]
+    aliases: [tyrosine-kinase-inhibitors, type-i-ii-inhibitors]
+    sources: [wikipedia-targeted-therapy, alexander-concise-guide-pharmacology-enzymes]
+
+  - id: kras-and-pi3k-inhibition
+    title: Targeting KRAS and mutant PI3Kα
+    summary: Once considered undruggable, KRAS now yields to mutation-selective pocket inhibitors, while mutant-selective PI3Kα blockers spare wild-type signalling in healthy tissues.
+    level: advanced
+    needs: [kinase-inhibitor-selectivity, cell-biology/pi3k-akt-signalling, cell-biology/map-kinase-cascade]
+    aliases: [kras-g12c-inhibitors, pi3k-alpha-inhibitors]
+    sources: [nussinov-direct-k-ras-inhibitors, liu-structural-insights-into-development]
+
+  - id: resistance-mutations-in-oncology
+    title: Acquired resistance in cancer therapy
+    summary: Gatekeeper mutations, bypass signalling, drug-efflux pumps and clonal selection help tumours evade targeted inhibitors, driving combination and sequential-mechanism strategies.
+    level: advanced
+    needs: [kinase-inhibitor-selectivity, kras-and-pi3k-inhibition, drug-transporter-families]
+    related: [microbiology-and-immunology/antibiotic-resistance]
+    aliases: [gatekeeper-mutation, bypass-resistance]
+    sources: [nussinov-direct-k-ras-inhibitors, wikipedia-targeted-therapy]
+
+  - id: tumour-microenvironment-targets
+    title: Purinergic and chemokine niche targets
+    summary: Tumours shape immune cells through adenosine and chemokine GPCRs plus ATP-gated P2X cation channels. Modulating these targets alters local antitumour immunity.
+    level: advanced
+    needs: [cell-biology/g-protein-coupled-receptor, biased-agonism]
+    aliases: [immuno-oncology-gpcr, adenosine-checkpoint]
+    sources: [stagg-targeting-g-proteincoupled-receptors, illes-update-p2x-receptor-properties]
+
+  - id: drug-induced-organ-toxicity
+    title: Cisplatin nephrotoxicity as a paradigm
+    summary: Selective organ accumulation via influx transporters, DNA adducts and oxidative stress explain why potent anticancer drugs injure kidney or heart tissue.
+    level: advanced
+    needs: [cytotoxic-dna-and-spindle-agents, drug-transporter-families]
+    related: [adverse-drug-reactions]
+    aliases: [cisplatin-nephrotoxicity, organ-specific-toxicity]
+    sources: [volarevic-molecular-mechanisms-cisplatin-induced, van-gestel-environmental-toxicology]
+
+lessons:
+  - id: blocking-division-and-kinases
+    title: Cytotoxics, kinases and KRAS
+    short: Cytotoxics and kinases
+    goal: Contrast broad DNA and spindle disruption with mutation-selective kinase, KRAS and PI3Kα blockade.
+    teaches: [cytotoxic-dna-and-spindle-agents, kinase-inhibitor-selectivity, kras-and-pi3k-inhibition]
+
+  - id: resistance-niches-and-toxicity
+    title: Resistance, niches and organ harm
+    short: Resistance and organ harm
+    goal: Explain how tumours escape targeted drugs, how microenvironment GPCRs work, and why kidneys suffer collateral injury.
+    teaches: [resistance-mutations-in-oncology, tumour-microenvironment-targets, drug-induced-organ-toxicity]
+
+checkpoint:
+  id: cancer-and-kinase-pharmacology-checkpoint
+  title: Analyse a targeted cancer agent
+  short: Checkpoint
+  goal: Link target pocket, mutant selectivity, resistance evolution and transporter-mediated organ toxicity.

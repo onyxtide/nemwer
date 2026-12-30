@@ -1,0 +1,86 @@
+format: unit/1
+id: dose-response-and-receptors
+title: Dose-response and receptors
+question: How do curves reveal what a molecule does at a receptor?
+summary: Binding affinity, graded and quantal curves, full, partial and inverse agonists, types of antagonism and the therapeutic index concept.
+
+animal:
+  model: many-banded-krait
+  name: Many-banded krait
+  story: >-
+    Venom of the many-banded krait (Bungarus multicinctus) contains alpha-bungarotoxin, which binds competitively and relatively irreversibly to nicotinic acetylcholine receptors. Its tight grip on muscle and alpha-7 brain receptors made it a classic research probe.
+  source: wikipedia-alpha-bungarotoxin
+  where: Lead paragraph and Mechanism section
+  link: https://en.wikipedia.org/wiki/%CE%91-Bungarotoxin
+
+concepts:
+  - id: affinity-and-kd
+    title: Binding affinity and Kd
+    summary: The equilibrium dissociation constant Kd measures the ligand concentration occupying half of available receptors at equilibrium. Smaller Kd values mean tighter binding.
+    level: core
+    needs: [agonist-and-antagonist, biochemistry/reversible-binding]
+    related: [biochemistry/saturation-curve]
+    aliases: [dissociation-constant, receptor-occupancy]
+    sources: [guide-to-pharmacology, wikipedia-pharmacodynamics]
+
+  - id: graded-dose-response
+    title: Graded dose-response curves
+    summary: Graded curves plot continuous response size against logarithmic concentration inside one system, yielding EC50 for potency and Emax for maximal response.
+    level: core
+    needs: [potency-and-efficacy, affinity-and-kd]
+    related: [mathematics/logarithmic-scales]
+    aliases: [ec50, emax, hill-equation]
+    sources: [wikipedia-dose-response-relationship, chembl]
+
+  - id: quantal-dose-response
+    title: Quantal dose-response curves
+    summary: Quantal curves record the fraction of a population crossing a defined all-or-none threshold across exposures, defining median effective and toxic exposures.
+    level: core
+    needs: [graded-dose-response]
+    related: [dose-makes-the-poison]
+    aliases: [ed50, td50, ld50-concept]
+    sources: [wikipedia-dose-response-relationship, wikipedia-therapeutic-index]
+
+  - id: full-partial-inverse-agonists
+    title: Full, partial and inverse agonists
+    summary: Full agonists trigger maximal receptor output, partial agonists cap below maximum even when saturating sites, and inverse agonists lower baseline constitutive activity.
+    level: core
+    needs: [graded-dose-response]
+    aliases: [partial-agonist, inverse-agonist, constitutive-activity]
+    sources: [wikipedia-agonist, guide-to-pharmacology]
+
+  - id: receptor-antagonism-types
+    title: Competitive and non-competitive antagonism
+    summary: Competitive blockers shift curves rightward without lowering maximum response. Irreversible blockers lower Emax once spare receptors run out; allosteric modulators shift affinity, efficacy or both.
+    level: core
+    needs: [full-partial-inverse-agonists, biochemistry/competitive-inhibition]
+    related: [biochemistry/noncompetitive-inhibition, biochemistry/irreversible-inhibition]
+    aliases: [competitive-antagonist, schild-analysis, functional-antagonism]
+    sources: [wikipedia-receptor-antagonist, wikipedia-alpha-bungarotoxin, guide-to-pharmacology]
+
+  - id: therapeutic-index-concept
+    title: The therapeutic index
+    summary: The therapeutic index compares median toxic exposure against median effective exposure conceptually. Narrow margins demand closer monitoring than wide margins.
+    level: core
+    needs: [quantal-dose-response, selective-action-and-safety-margin]
+    aliases: [therapeutic-window-concept, margin-of-safety]
+    sources: [wikipedia-therapeutic-index, wikipedia-dose-response-relationship]
+
+lessons:
+  - id: binding-and-response-curves
+    title: Binding and response curves
+    short: Binding and response curves
+    goal: Link receptor occupancy and Kd to graded EC50 curves and population-level quantal curves.
+    teaches: [affinity-and-kd, graded-dose-response, quantal-dose-response]
+
+  - id: agonists-antagonists-and-margins
+    title: Agonists, blockers and margins
+    short: Agonists and blockers
+    goal: Distinguish full, partial and inverse agonists, tell antagonism mechanisms apart, and interpret therapeutic index conceptually.
+    teaches: [full-partial-inverse-agonists, receptor-antagonism-types, therapeutic-index-concept]
+
+checkpoint:
+  id: dose-response-and-receptors-checkpoint
+  title: Decode four receptor curves
+  short: Checkpoint
+  goal: Identify drug class, antagonism mode and conceptual safety margin from unfamiliar curves.

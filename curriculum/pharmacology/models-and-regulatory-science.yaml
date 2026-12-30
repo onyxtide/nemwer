@@ -1,0 +1,84 @@
+format: unit/1
+id: models-and-regulatory-science
+title: Trials, safety signals and evidence
+question: How do regulators spot rare harms after millions use a medicine?
+summary: Systems and PBPK modelling, adaptive trials, pharmacovigilance, disproportionality signal detection, biosimilars and circadian chronopharmacology.
+
+animal:
+  model: russells-viper
+  name: Russell's viper
+  story: >-
+    Russell's viper (Daboia russelii) venom contains an enzyme called RVV-X that directly activates clotting factor X, bypassing earlier cascades. This underpins the dilute Russell's viper venom time (dRVVT) assay, widely used in diagnostic clotting laboratories.
+  source: wikipedia-drvvt
+  where: Lead paragraph and Mechanism section
+  link: https://en.wikipedia.org/wiki/Dilute_Russell%27s_viper_venom_time
+
+concepts:
+  - id: pbpk-and-systems-pharmacology
+    title: PBPK and multi-compartment modelling
+    summary: Physiologically based pharmacokinetic models link organ blood flows, enzyme levels and drug binding into coupled differential equations to predict exposure across special populations.
+    level: expert
+    needs: [elimination-rate-and-auc, cyp-inhibition-mechanisms, drug-transporter-families, mathematics/differential-equation]
+    aliases: [pbpk, quantitative-systems-pharmacology]
+    sources: [vinarov-impact-gastrointestinal-tract-variability, hakkola-cyp-enzymes]
+
+  - id: adaptive-and-biomarker-trials
+    title: Adaptive and biomarker-driven trials
+    summary: Basket, umbrella and adaptive trial designs update enrolment or subgroup focus as interim data arrive, sharpening statistical power while controlling false-positive error.
+    level: expert
+    needs: [clinical-trial-phases, drug-response-biomarkers, mathematics/statistical-power]
+    related: [mathematics/survival-analysis, mathematics/meta-analysis]
+    aliases: [master-protocols, basket-trials]
+    sources: [wikipedia-adaptive-design-medicine, wikipedia-clinical-trial]
+
+  - id: pharmacovigilance-systems
+    title: Post-marketing pharmacovigilance
+    summary: Clinical trials cannot catch rare or delayed harms. Spontaneous reporting databases, cohort studies and global monitoring networks track real-world safety after approval.
+    level: expert
+    needs: [clinical-trial-phases, adverse-drug-reactions]
+    aliases: [post-marketing-surveillance, phase-iv-safety]
+    sources: [wikipedia-pharmacovigilance, kiguba-pharmacovigilance-low-middleincome-countries]
+
+  - id: disproportionality-signal-detection
+    title: Disproportionality analysis in safety data
+    summary: Spontaneous reporting lacks exact denominators of exposed people. Disproportionality ratios flag drug-event pairs reported more often than background, generating hypotheses rather than proof.
+    level: expert
+    needs: [pharmacovigilance-systems, mathematics/conditional-probability, mathematics/chi-squared-test]
+    aliases: [reporting-odds-ratio, pv-signal-detection]
+    sources: [cutroneo-conducting-interpreting-disproportionality-analyses, wikipedia-pharmacovigilance]
+
+  - id: biosimilars-and-regulatory-science
+    title: Generics, biosimilars and comparability
+    summary: Small-molecule generics replicate identical chemical structures. Complex protein biosimilars cannot match every sugar chain identically, requiring extensive analytical and clinical comparability evidence.
+    level: expert
+    needs: [therapeutic-monoclonal-antibodies, biologics-and-rna-therapeutics, clinical-trial-phases]
+    aliases: [biosimilars, bioequivalence-concept]
+    sources: [wikipedia-biosimilar, mcgonigle-biologics-drug-discovery]
+
+  - id: chronopharmacology-and-circadian-pk
+    title: Circadian rhythms in drug response
+    summary: Daily biological clocks drive oscillations in gut transit, CYP expression, renal flow and target sensitivity, shifting both efficacy and toxicity across the day.
+    level: expert
+    needs: [pbpk-and-systems-pharmacology, cyp-induction-and-nuclear-receptors]
+    related: [neuroscience/melatonin]
+    aliases: [chronotherapy, circadian-pk]
+    sources: [levi-circadian-drug-responses]
+
+lessons:
+  - id: predicting-and-testing-evidence
+    title: Models and adaptive evidence
+    short: Models and adaptive trials
+    goal: Connect PBPK simulations to adaptive trial design and circadian variation in exposure.
+    teaches: [pbpk-and-systems-pharmacology, adaptive-and-biomarker-trials, chronopharmacology-and-circadian-pk]
+
+  - id: safety-signals-and-biosimilars
+    title: Safety signals and biosimilars
+    short: Signals and biosimilars
+    goal: See how pharmacovigilance spots rare signals statistically and why biosimilars require comparability studies.
+    teaches: [pharmacovigilance-systems, disproportionality-signal-detection, biosimilars-and-regulatory-science]
+
+checkpoint:
+  id: models-and-regulatory-science-checkpoint
+  title: Judge real-world drug evidence
+  short: Checkpoint
+  goal: Interpret a disproportionality signal, a PBPK prediction, a circadian shift and a biosimilar comparability dossier.

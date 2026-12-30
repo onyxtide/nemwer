@@ -1,0 +1,83 @@
+format: unit/1
+id: endocrine-metabolic-and-organ-targets
+title: Hormones, airways and gut targets
+question: How do drugs regulate blood sugar, lipids, airways and stomach acid?
+summary: Mechanisms of insulin and incretin receptors, statins, bronchodilators, gastric acid blockers, histamine antagonists and selective hormone-receptor modulators.
+
+animal:
+  model: asian-giant-hornet
+  name: Asian giant hornet
+  story: >-
+    Venom from the Asian giant hornet contains mastoparan-M, part of a peptide family found in many bee and wasp venoms. Mastoparans stimulate phospholipase and mimic activated GPCRs, triggering mast-cell histamine release and hormone secretion including prolactin.
+  source: wikipedia-asian-giant-hornet
+  where: Sting section (also Mastoparan, lead paragraph)
+  link: https://en.wikipedia.org/wiki/Asian_giant_hornet
+
+concepts:
+  - id: insulin-and-incretin-receptors
+    title: Insulin and incretin receptor signalling
+    summary: Insulin binds a receptor tyrosine kinase to trigger glucose uptake, while GLP-1 agonists activate GPCRs that promote insulin secretion and regulate appetite signalling.
+    level: core
+    needs: [agonist-and-antagonist, cell-biology/g-protein-coupled-receptor, biochemistry/insulin-signalling]
+    aliases: [glp-1-agonists, incretin-mimetics]
+    sources: [wikipedia-insulin, wikipedia-glp-1-receptor-agonist, wright-incretin-signaling-neighborhoods-adverse]
+
+  - id: statins-and-lipid-targets
+    title: Statins and cholesterol synthesis blockade
+    summary: Statins competitively inhibit HMG-CoA reductase in liver cells, lowering cholesterol synthesis and prompting hepatocytes to display more LDL receptors that clear circulating lipids.
+    level: core
+    needs: [biochemistry/competitive-inhibition, drug-target-families]
+    aliases: [hmg-coa-reductase-inhibitors, lipid-lowering-mechanisms]
+    sources: [wikipedia-statin, guide-to-pharmacology]
+
+  - id: respiratory-bronchodilators
+    title: Bronchodilators and airway tone
+    summary: Selective beta-2 adrenergic agonists raise cyclic AMP to relax airway smooth muscle, whereas muscarinic antagonists block vagal constriction signals in the bronchi.
+    level: core
+    needs: [adrenergic-pharmacology, cholinergic-pharmacology, cell-biology/second-messenger]
+    aliases: [beta-2-agonists, airway-antimuscarinics]
+    sources: [wikipedia-beta2-adrenergic-agonist, guide-to-pharmacology]
+
+  - id: gi-acid-and-motility-targets
+    title: Gastric acid and proton-pump blockade
+    summary: Proton-pump inhibitors covalently block the gastric H+/K+ ATPase after acid activation, while H2 blockers competitively prevent histamine-driven acid secretion at parietal cells.
+    level: core
+    needs: [biochemistry/irreversible-inhibition, receptor-antagonism-types, prodrugs-and-active-metabolites]
+    aliases: [ppis, h2-blockers, acid-suppression-mechanisms]
+    sources: [wikipedia-proton-pump-inhibitor, wikipedia-h2-receptor-antagonist]
+
+  - id: histamine-and-allergy-receptors
+    title: Histamine H1 and H2 antagonists
+    summary: H1 antagonists act largely as inverse agonists calming allergy and motion signalling, while H2 antagonists target stomach acid secretion with distinct receptor selectivity.
+    level: core
+    needs: [full-partial-inverse-agonists, selective-action-and-safety-margin]
+    related: [microbiology-and-immunology/mast-cell]
+    aliases: [h1-antihistamines, inverse-agonism-histamine]
+    sources: [wikipedia-antihistamine, wikipedia-h2-receptor-antagonist, wikipedia-mastoparan, ochi-sir-james-black-man]
+
+  - id: thyroid-and-endocrine-modulators
+    title: Selective hormone-receptor modulators
+    summary: Modulators such as SERMs behave as agonists in some tissues and antagonists in others, exploiting tissue-specific nuclear-receptor coactivators and corepressors.
+    level: core
+    needs: [cell-biology/nuclear-receptor, biochemistry/nuclear-receptors, partial-agonist]
+    aliases: [serms, nuclear-receptor-modulators]
+    sources: [wikipedia-serm, guide-to-pharmacology]
+
+lessons:
+  - id: metabolic-and-airway-switches
+    title: Glucose, lipids and airway tone
+    short: Metabolic and airway targets
+    goal: Link insulin, GLP-1, statin and bronchodilator mechanisms to their receptor and enzyme families.
+    teaches: [insulin-and-incretin-receptors, statins-and-lipid-targets, respiratory-bronchodilators]
+
+  - id: acid-histamine-and-serms
+    title: Acid pumps, histamine and SERMs
+    short: Acid, histamine and SERMs
+    goal: Compare covalent acid-pump blockade, H1 versus H2 selectivity and tissue-selective hormone modulation.
+    teaches: [gi-acid-and-motility-targets, histamine-and-allergy-receptors, thyroid-and-endocrine-modulators]
+
+checkpoint:
+  id: endocrine-metabolic-and-organ-targets-checkpoint
+  title: Match organ target to response
+  short: Checkpoint
+  goal: Predict signalling outcomes across metabolic, lipid, airway, gastric, histamine and nuclear-receptor targets.

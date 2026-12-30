@@ -1,0 +1,82 @@
+format: unit/1
+id: lifespan-and-developmental-toxicology
+title: Lifespan, pregnancy and organ stress
+question: Why do age, pregnancy and failing organs reshape how a molecule behaves?
+summary: Developmental pharmacokinetics, placental transfer, teratogenesis and thalidomide history, organ-impairment exposure shifts, general anaesthetic targets and metal chelation principles.
+
+animal:
+  model: fathead-minnow
+  name: Fathead minnow
+  story: >-
+    The fathead minnow (Pimephales promelas) is a standard EPA aquatic toxicology model for acute and chronic tests. Exposure to oestrogens in sewage effluent raises male plasma vitellogenin and inhibits testicular growth, showing developmental sensitivity.
+  source: wikipedia-fathead-minnow
+  where: Use as aquatic toxicity indicator section
+  link: https://en.wikipedia.org/wiki/Fathead_minnow
+
+concepts:
+  - id: paediatric-and-elderly-pk
+    title: Pharmacokinetics across age
+    summary: Maturing enzymes, body-water ratios and declining organ clearance shift drug absorption, distribution and half-life between infants, adults and older people.
+    level: core
+    needs: [apparent-volume-of-distribution, hepatic-extraction-and-clearance, renal-handling-of-drugs]
+    aliases: [developmental-pharmacology, age-related-pk]
+    sources: [wikipedia-pharmacokinetics, wikipedia-clearance-pharmacology]
+
+  - id: placental-transfer-and-milk
+    title: Placental and breast-milk transfer
+    summary: Lipophilic, unbound small molecules cross the placenta more easily than large charged ones, while ion trapping and pH govern transfer into milk.
+    level: core
+    needs: [ph-partition-and-ion-trapping, plasma-protein-binding, tissue-barriers-and-reservoirs]
+    aliases: [placental-barrier-pk, milk-partitioning]
+    sources: [wikipedia-pharmacokinetics, wikipedia-volume-of-distribution]
+
+  - id: teratogenesis-and-critical-windows
+    title: Teratogenesis and developmental windows
+    summary: Chemical injury during embryonic organ formation causes irreversible birth defects. The thalidomide tragedy in 1961 reshaped modern safety testing worldwide.
+    level: core
+    needs: [placental-transfer-and-milk, dose-makes-the-poison]
+    aliases: [teratogens, thalidomide-history]
+    sources: [wikipedia-thalidomide, wikipedia-teratology]
+
+  - id: organ-impairment-and-pk-shifts
+    title: Organ impairment and drug exposure
+    summary: Liver or kidney damage lowers clearance, reduces plasma-protein levels and alters unbound fraction, raising exposure and prolonging elimination half-life.
+    level: core
+    needs: [hepatic-extraction-and-clearance, renal-handling-of-drugs, elimination-rate-and-auc]
+    aliases: [hepatic-impairment-pk, renal-impairment-pk]
+    sources: [wikipedia-clearance-pharmacology, wikipedia-volume-of-distribution]
+
+  - id: general-anaesthetics-mechanisms
+    title: General anaesthetic target mechanisms
+    summary: Diverse inhalational and intravenous anaesthetics enhance inhibitory GABA-A and two-pore potassium channels or inhibit excitatory NMDA receptors to suppress consciousness reversibly.
+    level: core
+    needs: [gaba-and-glutamate-modulation, voltage-gated-channel-blockers]
+    aliases: [inhalational-anaesthetics, anaesthetic-targets]
+    sources: [wikipedia-general-anaesthetic, guide-to-pharmacology]
+
+  - id: heavy-metals-and-chelators
+    title: Metal toxicity and chelation concepts
+    summary: Toxic heavy metals bind thiol groups and displace essential cofactors in enzymes. Chelators form stable water-soluble ring complexes that promote excretion.
+    level: core
+    needs: [antidotes-as-concepts, selective-action-and-safety-margin]
+    aliases: [chelation-therapy-concept, heavy-metal-toxicology]
+    sources: [wikipedia-chelation, van-gestel-environmental-toxicology]
+
+lessons:
+  - id: age-pregnancy-and-teratogens
+    title: Age, pregnancy and critical windows
+    short: Age, pregnancy, teratogens
+    goal: Understand how body composition, placental transfer and timing drive developmental vulnerability and teratogenesis.
+    teaches: [paediatric-and-elderly-pk, placental-transfer-and-milk, teratogenesis-and-critical-windows]
+
+  - id: organ-shifts-anaesthesia-metals
+    title: Organ failure, anaesthesia and metals
+    short: Organ shifts and chelators
+    goal: See how organ impairment alters exposure, how anaesthetics modulate ion channels, and how chelators bind metals.
+    teaches: [organ-impairment-and-pk-shifts, general-anaesthetics-mechanisms, heavy-metals-and-chelators]
+
+checkpoint:
+  id: lifespan-and-developmental-toxicology-checkpoint
+  title: Judge vulnerability and shift
+  short: Checkpoint
+  goal: Predict exposure and safety shifts across age, pregnancy, organ failure, anaesthesia and metal binding.

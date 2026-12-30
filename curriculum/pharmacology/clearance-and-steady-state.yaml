@@ -1,0 +1,83 @@
+format: unit/1
+id: clearance-and-steady-state
+title: Clearance and steady state
+question: What keeps a molecule's level steady while the body removes it?
+summary: Hepatic extraction, renal handling, elimination rate and AUC, steady-state balance, linear versus nonlinear kinetics and prodrugs.
+
+animal:
+  model: cinnabar-moth
+  name: Cinnabar moth
+  story: >-
+    Cinnabar moth caterpillars (Tyria jacobaeae) feed on ragwort, absorbing and storing bitter, poisonous alkaloids from the plant rather than succumbing to them. Bright stripes and wings then warn predators away from both larvae and adults.
+  source: wikipedia-cinnabar-moth
+  where: Description and Life cycle sections
+  link: https://en.wikipedia.org/wiki/Cinnabar_moth
+
+concepts:
+  - id: hepatic-extraction-and-clearance
+    title: Hepatic clearance and extraction ratio
+    summary: Hepatic clearance equals blood flow times the fraction removed across the liver. Flow limits high-extraction drugs; enzyme capacity and binding limit low-extraction ones.
+    level: core
+    needs: [first-pass-metabolism, plasma-protein-binding]
+    aliases: [hepatic-clearance, extraction-ratio]
+    sources: [wikipedia-clearance-pharmacology, wikipedia-first-pass-effect]
+
+  - id: renal-handling-of-drugs
+    title: Renal filtration, secretion and reabsorption
+    summary: Kidneys clear water-soluble molecules through passive glomerular filtration, active tubular secretion by transporters and pH-sensitive passive reabsorption back into blood.
+    level: core
+    needs: [excretion-and-half-life, ph-partition-and-ion-trapping]
+    related: [cell-biology/active-transport]
+    aliases: [renal-clearance, tubular-secretion]
+    sources: [wikipedia-clearance-pharmacology, wikipedia-pharmacokinetics]
+
+  - id: elimination-rate-and-auc
+    title: Elimination rate and exposure curves
+    summary: Area under the concentration-time curve (AUC) tracks total exposure over time. Clearance and apparent volume together set the elimination rate constant and half-life.
+    level: core
+    needs: [hepatic-extraction-and-clearance, renal-handling-of-drugs, mathematics/differential-equation]
+    aliases: [auc, elimination-rate-constant]
+    sources: [wikipedia-biological-half-life, wikipedia-clearance-pharmacology]
+
+  - id: steady-state-principle
+    title: Approach to steady state
+    summary: Under constant first-order input, drug levels climb until input equals elimination. Half-life alone governs the time needed to approach that plateau.
+    level: core
+    needs: [elimination-rate-and-auc]
+    aliases: [steady-state-pk, accumulation-ratio]
+    sources: [wikipedia-biological-half-life, wikipedia-pharmacokinetics]
+
+  - id: linear-vs-nonlinear-kinetics
+    title: Linear versus saturable kinetics
+    summary: First-order elimination removes a constant fraction per unit time. When metabolic enzymes or transporters saturate, zero-order removal makes concentrations rise disproportionately.
+    level: core
+    needs: [steady-state-principle, biochemistry/saturation-curve]
+    aliases: [zero-order-kinetics, first-order-kinetics, capacity-limited-metabolism]
+    sources: [wikipedia-clearance-pharmacology, wikipedia-biological-half-life]
+
+  - id: prodrugs-and-active-metabolites
+    title: Prodrugs and active metabolites
+    summary: A prodrug enters inactive and relies on enzymes to unveil its active form. Conversely, some active drugs generate metabolites that prolong or shift effects.
+    level: core
+    needs: [drug-metabolism-overview, hepatic-extraction-and-clearance]
+    aliases: [prodrug-activation, active-metabolite]
+    sources: [wikipedia-prodrug, zhao-cytochrome-p450-enzymes-drug]
+
+lessons:
+  - id: clearing-through-liver-and-kidney
+    title: Liver and kidney clearance
+    short: Liver and kidney clearance
+    goal: Explain how blood flow, protein binding, filtration, secretion and pH reabsorption govern removal.
+    teaches: [hepatic-extraction-and-clearance, renal-handling-of-drugs, elimination-rate-and-auc]
+
+  - id: plateaus-saturation-and-prodrugs
+    title: Steady state, saturation and prodrugs
+    short: Steady state and prodrugs
+    goal: Connect half-life to steady state, recognise enzyme saturation and see why metabolism can activate molecules.
+    teaches: [steady-state-principle, linear-vs-nonlinear-kinetics, prodrugs-and-active-metabolites]
+
+checkpoint:
+  id: clearance-and-steady-state-checkpoint
+  title: Read an elimination profile
+  short: Checkpoint
+  goal: Interpret changes in clearance, volume, half-life, AUC, saturation and prodrug activation conceptually.

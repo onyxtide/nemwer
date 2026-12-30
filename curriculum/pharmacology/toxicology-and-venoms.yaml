@@ -1,0 +1,84 @@
+format: unit/1
+id: toxicology-and-venoms
+title: Toxins, venoms and drug mixtures
+question: How do venoms inspire medicines, and how do reactive metabolites harm organs?
+summary: Reactive metabolites, liver injury, oxidative stress, drug-interaction quantification, venom peptide pharmacology, venom variation and plant phytotoxins.
+
+animal:
+  model: boomslang
+  name: Boomslang
+  story: >-
+    The boomslang (Dispholidus typus) carries a potent haemotoxic venom that triggers many tiny blood clots at once. By consuming the body's clotting factors, it paradoxically causes severe bleeding across tissues including muscle and brain.
+  source: wikipedia-boomslang
+  where: Venom section
+  link: https://en.wikipedia.org/wiki/Boomslang
+
+concepts:
+  - id: reactive-metabolites-and-dili
+    title: Bioactivation and drug-induced liver injury
+    summary: Normally safe drugs such as paracetamol can form reactive electrophilic intermediates via CYP enzymes; once glutathione runs dry, those adducts injure liver cells.
+    level: advanced
+    needs: [phase-i-and-ii-biotransformation, biochemistry/glutathione, adverse-drug-reactions]
+    aliases: [napqi-paradigm, dili, bioactivation]
+    sources: [jaeschke-acetaminophen-hepatotoxicity, van-gestel-environmental-toxicology]
+
+  - id: oxidative-stress-and-organ-injury
+    title: Oxidative stress and organ selectivity
+    summary: Reactive oxygen species, mitochondrial collapse and covalent protein damage amplify toxic injury in high-metabolism organs such as liver, kidney and heart.
+    level: advanced
+    needs: [reactive-metabolites-and-dili, drug-induced-organ-toxicity]
+    aliases: [mitochondrial-toxicity, reactive-oxygen-injury]
+    sources: [jaeschke-acetaminophen-hepatotoxicity, volarevic-molecular-mechanisms-cisplatin-induced]
+
+  - id: drug-interaction-quantification
+    title: Synergy, additivity and antagonism
+    summary: Combined exposures can add independently, act less than expected, or amplify synergistically. Pharmacokinetic and pharmacodynamic shifts produce distinct interaction signatures.
+    level: advanced
+    needs: [graded-dose-response, cyp-inhibition-mechanisms, receptor-antagonism-types]
+    aliases: [drug-drug-interactions, isobologram, synergy-antagonism]
+    sources: [wikipedia-drug-interaction, van-gestel-environmental-toxicology]
+
+  - id: venom-peptide-pharmacology
+    title: Animal venoms as drug scaffolds
+    summary: Venoms evolve disulfide-rich peptides tuned for extreme ion-channel, receptor or enzyme specificity, inspiring pain blockers, anticoagulants and cardiovascular probes.
+    level: advanced
+    needs: [drug-target-families, natural-product-scaffolds, voltage-gated-channel-blockers]
+    aliases: [venomics, peptide-toxins]
+    sources: [bordon-animal-poisons-venoms-medicines, lopes-ferreira-blessing-disguise-fish, wikipedia-ziconotide]
+
+  - id: snake-venom-evolution-and-variation
+    title: Why animal venoms vary
+    summary: Venom composition shifts across species, regions, diets and life stages, challenging broad antivenom neutralisation and expanding the natural library of bioactive peptides.
+    level: advanced
+    needs: [venom-peptide-pharmacology, antidotes-as-concepts]
+    related: [botany/chemical-arms-race]
+    aliases: [venom-variation, antivenom-specificity]
+    sources: [casewell-snake-venom-variation, bordon-animal-poisons-venoms-medicines]
+
+  - id: plant-alkaloids-and-phytotoxins
+    title: Plant alkaloids and phytotoxins
+    summary: Nitrogen-containing plant alkaloids act on receptors, enzymes and microtubules as potent defences, providing both valued medicines and serious poisoning hazards.
+    level: advanced
+    needs: [biochemistry/alkaloids, microbes-and-plant-leads]
+    related: [botany/specialised-metabolites]
+    aliases: [phytotoxins, alkaloid-toxicity]
+    sources: [bhambhani-diversity-chemical-structures-biological, dhyani-anticancer-potential-alkaloids-key]
+
+lessons:
+  - id: reactive-harm-and-mixtures
+    title: Reactive metabolites and mixtures
+    short: Reactive harm and mixtures
+    goal: Follow bioactivation past glutathione depletion and classify additive, synergistic and antagonistic drug interactions.
+    teaches: [reactive-metabolites-and-dili, oxidative-stress-and-organ-injury, drug-interaction-quantification]
+
+  - id: venoms-and-plant-toxins
+    title: Venoms and plant phytotoxins
+    short: Venoms and phytotoxins
+    goal: See how evolutionary arms races create ultra-specific venom peptides and alkaloids that act as probes and poisons.
+    teaches: [venom-peptide-pharmacology, snake-venom-evolution-and-variation, plant-alkaloids-and-phytotoxins]
+
+checkpoint:
+  id: toxicology-and-venoms-checkpoint
+  title: Diagnose a toxic mechanism
+  short: Checkpoint
+  goal: Distinguish bioactivation injury, interaction synergy, antivenom mismatch and alkaloid toxicity conceptually.

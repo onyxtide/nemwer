@@ -1,0 +1,86 @@
+format: unit/1
+id: building-a-medicine
+title: From hit to clinical trial
+question: How does a promising molecule earn proof that it works and is safe?
+summary: Target validation, screening assays, structure-activity relationships, drug-likeness, preclinical ADMET testing and clinical trial phases I to IV.
+
+animal:
+  model: cotton-rat
+  name: Hispid cotton rat
+  story: >-
+    The hispid cotton rat (Sigmodon hispidus) was the first animal model organism used in polio research. Animal models help scientists check how candidate medicines behave in a living body before human studies begin.
+  source: wikipedia-cotton-rat
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Cotton_rat
+
+concepts:
+  - id: target-validation
+    title: Identifying and validating targets
+    summary: Before hunting for molecules, researchers gather genetic, cellular and animal evidence showing that modulating a chosen protein genuinely alters a biological process.
+    level: core
+    needs: [empirical-to-rational-discovery, drug-target-families]
+    related: [cell-biology/perturbation-screen]
+    aliases: [target-identification, druggability]
+    sources: [wikipedia-drug-discovery, chembl]
+
+  - id: assay-and-hit-identification
+    title: Screening assays and hits
+    summary: High-throughput biochemical or cell-based assays test thousands of molecules to spot weak starting compounds called hits that modulate the target reproducibly.
+    level: core
+    needs: [target-validation, graded-dose-response]
+    aliases: [high-throughput-screening, hit-identification]
+    sources: [wikipedia-drug-discovery, chembl]
+
+  - id: structure-activity-relationships
+    title: Structure-activity relationships
+    summary: Chemists make small, systematic molecular edits and measure shifts in potency and selectivity, mapping which chemical groups are essential for binding.
+    level: core
+    needs: [assay-and-hit-identification, chemistry/chirality]
+    related: [affinity-and-kd]
+    aliases: [sar, pharmacophore, bioisosterism]
+    sources: [chembl, wikipedia-drug-discovery]
+
+  - id: drug-likeness-and-lead-optimisation
+    title: Drug-likeness and lead optimisation
+    summary: Optimisation balances potency with solubility, permeability and stability. Heuristics like Lipinski's rule flag poorly permeable compounds, though natural products, peptides and transported substrates break it.
+    level: core
+    needs: [structure-activity-relationships, ph-partition-and-ion-trapping]
+    related: [chemistry/polymorphism]
+    aliases: [lipinski-rule-of-five, lead-optimisation]
+    sources: [wikipedia-lipinski-rule-of-five, chembl, bhalani-bioavailability-enhancement-techniques-poorly]
+
+  - id: preclinical-admet-testing
+    title: Preclinical ADMET and animal models
+    summary: Candidates undergo cell, enzyme and animal studies evaluating ADME and organ toxicity before human exposure; occasional phase 0 microdosing probes early kinetics safely.
+    level: core
+    needs: [drug-likeness-and-lead-optimisation, pharmacokinetics-adme, dose-makes-the-poison]
+    aliases: [admet-screening, preclinical-development, microdosing]
+    sources: [macrae-zebrafish-mainstream-model-vivo, wikipedia-cotton-rat, wikipedia-drug-discovery]
+
+  - id: clinical-trial-phases
+    title: Clinical trial phases I to IV
+    summary: Phase I tests early safety; some phase II and most phase III trials are randomised, double-blind and placebo-controlled. Phase IV monitors real-world use.
+    level: core
+    needs: [preclinical-admet-testing, placebo-effect-basics, mathematics/randomised-experiments]
+    related: [mathematics/statistical-power, mathematics/survival-analysis, mathematics/meta-analysis]
+    aliases: [phase-i-ii-iii-iv, randomised-controlled-trial]
+    sources: [wikipedia-clinical-trial, karwa-how-do-scientists-develop]
+
+lessons:
+  - id: finding-and-tuning-hits
+    title: Finding and tuning a hit
+    short: Finding and tuning hits
+    goal: Follow a target from validation through assay screening and systematic SAR mapping.
+    teaches: [target-validation, assay-and-hit-identification, structure-activity-relationships]
+
+  - id: from-lab-bench-to-trial
+    title: Preclinical checks and trial phases
+    short: Lab bench to trial phases
+    goal: Apply drug-likeness heuristics, ADMET and animal models, and phased clinical trial designs.
+    teaches: [drug-likeness-and-lead-optimisation, preclinical-admet-testing, clinical-trial-phases]
+
+checkpoint:
+  id: building-a-medicine-checkpoint
+  title: Run a discovery pipeline review
+  short: Checkpoint
+  goal: Diagnose why a molecule stalls at target validation, SAR, drug-likeness, ADMET or trial design.

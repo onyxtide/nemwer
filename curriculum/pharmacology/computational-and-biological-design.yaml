@@ -1,0 +1,86 @@
+format: unit/1
+id: computational-and-biological-design
+title: Docks, antibodies and RNA drugs
+question: How are drugs designed on computers and built from living molecules?
+summary: Molecular docking, virtual and fragment screening, drug repurposing, therapeutic antibodies, antibody-drug conjugates and biologics including RNA modalities.
+
+animal:
+  model: sun-anemone
+  name: Sun anemone
+  story: >-
+    The Caribbean sun anemone (Stichodactyla helianthus) produces a toxin peptide that inspired ShK-186, a selective potassium-channel inhibitor tested in clinical trials for autoimmune disease. It exemplifies turning small natural peptides into targeted biological drugs.
+  source: wikipedia-stichodactyla-toxin
+  where: Lead paragraph (also Stichodactyla helianthus, Medical application section)
+  link: https://en.wikipedia.org/wiki/Stichodactyla_toxin
+
+concepts:
+  - id: structure-based-molecular-docking
+    title: Structure-based molecular docking
+    summary: Docking predicts how a candidate fits a three-dimensional protein pocket and scores competing poses, accelerating hypothesis generation while still requiring experimental tests.
+    level: advanced
+    needs: [structure-activity-relationships, target-validation]
+    related: [bioinformatics/structure-prediction]
+    aliases: [molecular-docking, scoring-functions]
+    sources: [paggi-molecular-docking, rcsb-pdb]
+
+  - id: virtual-screening-and-fragments
+    title: Virtual and fragment-based screening
+    summary: Virtual screening filters huge chemical libraries computationally. Fragment-based discovery screens tiny weak binders with crystallography, then grows or links them into potent leads.
+    level: advanced
+    needs: [structure-based-molecular-docking, assay-and-hit-identification]
+    related: [biochemistry/transition-state-analogues]
+    aliases: [fragment-based-drug-discovery, fbdd]
+    sources: [bradley-sgc-beyond-structural-genomics, paggi-molecular-docking, chembl]
+
+  - id: drug-repurposing-strategies
+    title: Drug repurposing and repositioning
+    summary: Existing approved compounds already carry safety and pharmacokinetic profiles. Matching them to new targets or disease pathways shortens early discovery markedly.
+    level: advanced
+    needs: [preclinical-admet-testing, selective-action-and-safety-margin]
+    aliases: [drug-repositioning, off-label-discovery]
+    sources: [mourenza-drug-repurposing-quick-easy, jarada-review-computational-drug-repositioning]
+
+  - id: therapeutic-monoclonal-antibodies
+    title: Therapeutic monoclonal antibodies
+    summary: Engineered antibodies bind extracellular antigens or cytokines with high specificity and long half-lives, yet cannot easily cross cell membranes to hit inside targets.
+    level: advanced
+    needs: [microbiology-and-immunology/monoclonal-antibody, drug-target-families]
+    related: [microbiology-and-immunology/nanobody]
+    aliases: [mab-therapeutics, humanised-antibodies]
+    sources: [lu-development-therapeutic-antibodies-treatment, mcgonigle-biologics-drug-discovery]
+
+  - id: antibody-drug-conjugates
+    title: Antibody-drug conjugates
+    summary: ADCs chemically join a targeting antibody, a conditional linker and a potent cytotoxic payload so toxic cargo is released selectively inside antigen-bearing cells.
+    level: advanced
+    needs: [therapeutic-monoclonal-antibodies, cytotoxic-dna-and-spindle-agents]
+    aliases: [adcs, payload-linker-design]
+    sources: [fu-antibody-drug-conjugate-biological, lu-development-therapeutic-antibodies-treatment]
+
+  - id: biologics-and-rna-therapeutics
+    title: Biologics and RNA therapeutics
+    summary: Unlike small molecules, biologics span recombinant proteins, peptides, antibodies and nucleic acids such as mRNA or splicing modulators that reprogram cellular protein output.
+    level: advanced
+    needs: [therapeutic-monoclonal-antibodies, polymeric-and-lipid-nanocarriers]
+    related: [microbiology-and-immunology/mrna-vaccine]
+    aliases: [rna-therapeutics, antisense-and-sirna, splicing-modulators]
+    sources: [mcgonigle-biologics-drug-discovery, lewis-rna-splicing-therapeutic-target, hazan-halevy-mrna-vaccines]
+
+lessons:
+  - id: computational-leads-and-repurposing
+    title: Docking, fragments and repurposing
+    short: Docking and repurposing
+    goal: Understand how 3D structures, tiny fragments and old approved molecules speed up finding new leads.
+    teaches: [structure-based-molecular-docking, virtual-screening-and-fragments, drug-repurposing-strategies]
+
+  - id: antibodies-adcs-and-rna
+    title: Antibodies, ADCs and RNA drugs
+    short: Antibodies, ADCs and RNA
+    goal: Compare small molecules with monoclonal antibodies, antibody-drug conjugates and RNA-based medicines.
+    teaches: [therapeutic-monoclonal-antibodies, antibody-drug-conjugates, biologics-and-rna-therapeutics]
+
+checkpoint:
+  id: computational-and-biological-design-checkpoint
+  title: Choose small molecule or biologic
+  short: Checkpoint
+  goal: Pick among docking, fragments, repurposing, antibodies, ADCs and RNA drugs for different targets.

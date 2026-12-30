@@ -1,0 +1,88 @@
+format: unit/1
+id: how-medicines-meet-targets
+title: How medicines meet targets
+question: How can one tiny molecule change how a whole body behaves?
+summary: Drug targets, agonists, antagonists, potency, efficacy and how selectivity separates wanted effects from unwanted ones.
+
+animal:
+  model: cone-snail
+  name: Cone snail
+  story: >-
+    Ziconotide is a synthetic form of a peptide from the venom of the cone snail Conus magus. Approved in December 2004, it selectively blocks N-type voltage-gated calcium channels to ease severe chronic pain.
+  source: wikipedia-ziconotide
+  where: Lead paragraph and Mechanism of action section
+  link: https://en.wikipedia.org/wiki/Ziconotide
+
+concepts:
+  - id: drug-and-xenobiotic
+    title: Medicines and foreign molecules
+    summary: A drug is a chemical that alters living processes. Xenobiotics include any chemical foreign to an organism, from medicines to environmental pollutants.
+    level: foundations
+    needs: []
+    related: [chemistry/natural-product]
+    aliases: [xenobiotic, drug-definition]
+    sources: [wikipedia-pharmacodynamics, van-gestel-environmental-toxicology]
+
+  - id: pharmacodynamics-overview
+    title: What drugs do to the body
+    summary: Pharmacodynamics studies how medicines act on biological systems, linking chemical binding at molecular sites to changes in cells, organs and whole organisms.
+    level: foundations
+    needs: [drug-and-xenobiotic]
+    related: [cell-biology/cell-signalling]
+    aliases: [pharmacodynamics]
+    sources: [wikipedia-pharmacodynamics, guide-to-pharmacology]
+
+  - id: drug-target-families
+    title: Four main drug-target families
+    summary: "Most medicines act on one of four protein families: receptors, ion channels, enzymes or membrane transporters. A few target DNA or pathogens directly."
+    level: foundations
+    needs: [pharmacodynamics-overview]
+    related: [cell-biology/signal-receptor, biophysics/ion-channels]
+    aliases: [molecular-targets, drug-targets]
+    sources: [guide-to-pharmacology, wikipedia-pharmacodynamics, foncubierta-killer-cone-snails-deadly]
+
+  - id: agonist-and-antagonist
+    title: Agonists and antagonists
+    summary: An agonist binds a receptor and activates a cellular response. An antagonist occupies the receptor and blocks natural signals or agonists from acting.
+    level: foundations
+    needs: [drug-target-families, neuroscience/neurotransmitter-receptor]
+    related: [cell-biology/signal-receptor]
+    aliases: [receptor-agonist, receptor-blocker]
+    sources: [wikipedia-agonist, wikipedia-receptor-antagonist, guide-to-pharmacology]
+
+  - id: potency-and-efficacy
+    title: Potency versus efficacy
+    summary: Potency describes how little drug produces a chosen effect. Efficacy describes the largest possible response a drug can produce, regardless of concentration.
+    level: foundations
+    needs: [agonist-and-antagonist, mathematics/logarithmic-scales]
+    related: [biochemistry/saturation-curve]
+    aliases: [ec50-basics, emax-basics]
+    sources: [wikipedia-dose-response-relationship, wikipedia-pharmacodynamics]
+
+  - id: selective-action-and-safety-margin
+    title: Selectivity and off-target effects
+    summary: No molecule binds only one target at all concentrations. Selectivity measures preference for the intended target, limiting unwanted effects elsewhere in the body.
+    level: foundations
+    needs: [drug-target-families, potency-and-efficacy]
+    related: [biochemistry/reversible-binding]
+    aliases: [selectivity, off-target-effects]
+    sources: [wikipedia-pharmacodynamics, wikipedia-adverse-drug-reaction]
+
+lessons:
+  - id: molecules-that-signal
+    title: Molecules that change the body
+    short: Molecules that signal
+    goal: See how foreign chemicals find protein targets and start or stop biological signals.
+    teaches: [drug-and-xenobiotic, pharmacodynamics-overview, drug-target-families]
+
+  - id: turning-switches-on-and-off
+    title: Turning switches on and off
+    short: Switches on and off
+    goal: Tell agonists from antagonists, compare potency with efficacy, and see why selectivity matters.
+    teaches: [agonist-and-antagonist, potency-and-efficacy, selective-action-and-safety-margin]
+
+checkpoint:
+  id: how-medicines-meet-targets-checkpoint
+  title: Read an unknown signal molecule
+  short: Checkpoint
+  goal: Classify a new compound by target family, switch behaviour, potency, efficacy and selectivity.
