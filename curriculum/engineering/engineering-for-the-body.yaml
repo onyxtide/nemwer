@@ -1,0 +1,71 @@
+format: unit/1
+id: engineering-for-the-body
+title: Engineering for the body
+question: How do you attach a machine to living tissue that moves, heals and fights back?
+summary: Materials accepted by tissue, matching bone stiffness, steering prosthetics, timed release, wet glues and cuffless pulse sensing.
+
+animal:
+  model: dusky-slug
+  name: Dusky slug
+  story: >-
+    When threatened, the dusky slug oozes sticky mucus that glues it to wet leaves. Copying its tough, charged-protein gel, engineers made a stretchy adhesive that sealed a hole in an inflated pig heart in laboratory tests.
+  source: nidcr-slug-adhesive
+  where: "NIH/NIDCR News 'Surgical Adhesive Inspired by Slug Slime' (28 January 2021), paragraphs 1-2; Harvard SEAS News 'Sticky when wet' (27 July 2017), paragraphs 4-6."
+  link: https://www.nidcr.nih.gov/news-events/nidcr-news/2021/surgical-adhesive-inspired-slug-slime
+
+concepts:
+  - id: biocompatibility
+    title: Biocompatibility
+    summary: The ability of an engineered material to perform its intended job inside or on the body without triggering harmful host responses.
+    level: advanced
+    needs: [material-families]
+    sources: [sung-polymeric-drug-delivery-systems, wikipedia-biocompatibility]
+  - id: implant-stiffness
+    title: Implant stiffness and stress shielding
+    summary: When a stiff metal implant carries most of the load, neighbouring bone gets under-loaded and gradually thins away.
+    level: advanced
+    needs: [biocompatibility, youngs-modulus]
+    aliases: [stress-shielding]
+    sources: [wikipedia-stress-shielding]
+  - id: prosthetic-control
+    title: Prosthetic and exoskeleton control
+    summary: Reads muscle, motion or joint sensors to decide when and how strongly an assistive limb should push or grip.
+    level: advanced
+    needs: [feedback, sensor, actuator]
+    sources: [baud-control-strategies-lower-limb]
+  - id: controlled-release
+    title: Controlled release
+    summary: Polymer carriers release a payload slowly by diffusion or breakdown, keeping levels steadier over time than a single burst.
+    level: advanced
+    needs: [biocompatibility, chemistry/polymer]
+    sources: [sung-polymeric-drug-delivery-systems]
+  - id: wet-adhesion
+    title: Wet and switchable adhesion
+    summary: Designed surfaces and gels displace water films and dissipate energy to stick to wet tissue or detach cleanly on cue.
+    level: expert
+    needs: [biocompatibility, toughness]
+    sources: [liu-switchable-adhesion]
+  - id: cuffless-blood-pressure
+    title: Cuffless blood pressure sensing
+    summary: Estimates blood pressure from pulse wave speed or waveform features, though keeping calibration accurate remains hard.
+    level: expert
+    needs: [calibration, signal-to-noise-ratio]
+    sources: [mukkamala-cuffless-blood-pressure]
+
+lessons:
+  - id: living-alongside-tissue
+    title: Living alongside tissue
+    short: Implants and assistive limbs
+    goal: Match stiffness to bone, avoid rejection and time assistive pushes.
+    teaches: [biocompatibility, implant-stiffness, prosthetic-control]
+  - id: sticky-timed-and-wearable
+    title: Timed release, glue and pulse
+    short: Release, glue and sensing
+    goal: Pace polymer release, stick under water and read pulse waves without cuffs.
+    teaches: [controlled-release, wet-adhesion, cuffless-blood-pressure]
+
+checkpoint:
+  id: engineering-for-the-body-checkpoint
+  title: Design for living tissue
+  short: Checkpoint
+  goal: Catch stress shielding, wet slip and calibration drift in biomedical devices.

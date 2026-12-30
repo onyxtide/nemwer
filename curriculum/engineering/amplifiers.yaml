@@ -1,0 +1,77 @@
+format: unit/1
+id: amplifiers
+title: Amplifiers
+question: How does a tiny whisper from a microphone shake a whole loudspeaker?
+summary: Turning AC into DC, making weak signals larger without distorting them, and wrestling with speed limits and noise.
+
+animal:
+  model: false-killer-whale
+  name: False killer whale
+  story: >-
+    A false killer whale's hearing picks up faint echoes, making loud noises a hazard. In a Hawaii test, researchers played a warning sound before a loud one, and the whale turned down its own hearing sensitivity.
+  source: sciencedaily-asa-false-killer-whale
+  where: Paragraphs 1, 3, and 4 (faint echoes, warning sound before loud sound, Coconut Island Hawaii lab, reduces hearing sensitivity)
+  link: https://www.sciencedaily.com/releases/2012/05/120508151954.htm
+
+concepts:
+  - id: rectifier
+    title: Rectifiers
+    summary: Diodes let current flow mainly one way, converting alternating current into pulsing direct current before smoothing.
+    level: core
+    needs: [physics/p-n-junction, physics/alternating-current]
+    sources: [kuphaldt-modular-electronics-learning-project, murmann-analysis-design-elementary-mos-amplifier]
+  - id: amplifier
+    title: Amplifiers
+    summary: Use a small input signal to steer a larger power supply, increasing voltage, current or power gain.
+    level: core
+    needs: [physics/transistor, equivalent-circuit]
+    sources: [kuphaldt-modular-electronics-learning-project, murmann-analysis-design-elementary-mos-amplifier]
+  - id: automatic-gain-control
+    title: Automatic gain control
+    summary: A feedback loop adjusts amplifier gain automatically so strong and weak inputs emerge at a steady level.
+    level: core
+    needs: [amplifier, feedback]
+    aliases: [agc]
+    sources: [kuphaldt-modular-electronics-learning-project, montagne-structured-electronics-design]
+  - id: operational-amplifier
+    title: Operational amplifiers
+    summary: High-gain differential amplifiers whose negative feedback lets external resistors set accurate gain, sums or filters.
+    level: core
+    needs: [amplifier, feedback]
+    aliases: [op-amp]
+    sources: [kuphaldt-modular-electronics-learning-project, montagne-structured-electronics-design]
+  - id: gain-bandwidth
+    title: Gain-bandwidth product
+    summary: In many feedback amplifiers, asking for higher gain shrinks the usable frequency range proportionally.
+    level: core
+    needs: [operational-amplifier, filter]
+    sources: [montagne-structured-electronics-design, murmann-analysis-design-elementary-mos-amplifier]
+  - id: electronic-noise
+    title: Electronic noise
+    summary: Random thermal motion of charges and discrete electron flow set a floor under how faint a signal an amplifier can rescue.
+    level: advanced
+    needs: [amplifier, physics/thermal-fluctuations]
+    sources: [montagne-structured-electronics-design, murmann-analysis-design-elementary-mos-amplifier]
+
+lessons:
+  - id: one-way-and-bigger
+    title: One way and bigger
+    short: Rectifiers and gain
+    goal: Turn AC into DC and use a small voltage to command a large current.
+    teaches: [rectifier, amplifier]
+  - id: steady-with-feedback
+    title: Steady with feedback
+    short: AGC and op-amps
+    goal: Keep signal levels safe and tame huge gain with two resistors.
+    teaches: [automatic-gain-control, operational-amplifier]
+  - id: speed-and-noise-limits
+    title: Speed and noise limits
+    short: Bandwidth and noise
+    goal: Trade amplification for bandwidth and hear the floor of random charge motion.
+    teaches: [gain-bandwidth, electronic-noise]
+
+checkpoint:
+  id: amplifiers-checkpoint
+  title: Rescue a faint signal
+  short: Checkpoint
+  goal: Power, amplify and protect a tiny sensor signal without clipping or drowning in noise.

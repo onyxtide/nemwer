@@ -1,0 +1,65 @@
+format: unit/1
+id: wings-in-numbers
+title: Wings in numbers
+question: Why are sailplane wings long and narrow while fighter wings are short and wide?
+summary: "Turning air into lift always creates swirls at the tips, and the wing's shape sets how heavy a tax that charges."
+
+animal:
+  model: northern-bald-ibis
+  name: Northern bald ibis
+  story: >-
+    Young northern bald ibises wearing tiny data loggers flew behind a microlight aircraft. They positioned themselves roughly a metre behind and to the side of the bird ahead, riding rising air off its wingtips for free lift.
+  source: natgeo-ibis-v-formation
+  where: "National Geographic 'Birds That Fly in a V Formation Use An Amazing Trick' by Ed Yong (15 January 2014), paragraphs describing the microlight flock, data loggers, and recordings."
+  link: https://www.nationalgeographic.com/science/article/birds-that-fly-in-a-v-formation-use-an-amazing-trick
+
+concepts:
+  - id: lift-coefficient
+    title: Lift coefficient
+    summary: A dimensionless number linking lift force to air density, speed squared and wing area. It depends on angle of attack and shape.
+    level: core
+    needs: [lift, angle-of-attack, drag-coefficient]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-lift-coefficient]
+  - id: aerofoil
+    title: Aerofoils
+    summary: The cross-section of a wing. Camber, thickness and a rounded leading edge shape pressure and delay stall.
+    level: core
+    needs: [lift-coefficient, flow-separation]
+    aliases: [airfoil]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering]
+  - id: wingtip-vortex
+    title: Wingtip vortices
+    summary: Higher pressure below a wing spills round the tip towards lower pressure above, leaving spinning tubes of air behind it.
+    level: core
+    needs: [lift, physics/pressure]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-wingtip-vortices]
+  - id: induced-drag
+    title: Induced drag
+    summary: The drag penalty of making lift on a finite wing, because wingtip vortices tilt the oncoming flow slightly downwards.
+    level: core
+    needs: [wingtip-vortex, lift-coefficient]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-lift-induced-drag]
+  - id: aspect-ratio
+    title: Aspect ratio
+    summary: Wingspan squared divided by wing area. Long, slender wings have high aspect ratio and lower induced drag at low speeds.
+    level: core
+    needs: [induced-drag, mathematics/area]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-aspect-ratio-aeronautics]
+
+lessons:
+  - id: shaping-a-section
+    title: Shaping a wing section
+    short: Shaping a section
+    goal: Turn wing tilt and cross-section into lift curves.
+    teaches: [lift-coefficient, aerofoil]
+  - id: the-cost-of-wingtips
+    title: The cost of wingtips
+    short: The cost of wingtips
+    goal: Follow the swirling air behind a tip and see why long wings glide better.
+    teaches: [wingtip-vortex, induced-drag, aspect-ratio]
+
+checkpoint:
+  id: wings-in-numbers-checkpoint
+  title: Shape the wing
+  short: Checkpoint
+  goal: Trade span, area and aerofoil shape for gliders and fast jets.

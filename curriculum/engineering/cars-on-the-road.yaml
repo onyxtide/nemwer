@@ -1,0 +1,77 @@
+format: unit/1
+id: cars-on-the-road
+title: Cars on the road
+question: "Why does a car stop shorter when its wheels don't lock?"
+summary: Grip between rubber and asphalt, electronic braking and steering help, springs and dampers, and sacrificing metal to save people.
+
+animal:
+  model: moose
+  name: Moose
+  story: >-
+    In 1997, a Swedish swerve test meant to mimic dodging a moose overturned a Mercedes-Benz A-Class at 60 km/h, prompting recalls and electronic stability control. In 2001, student Magnus Gens also built a moose crash-test dummy.
+  source: wikipedia-moose-test
+  where: "Wikipedia 'Moose test', section '1997 Mercedes A-Class test'; KTH news 'Moose mannequin a belated success' (30 September 2022), lead and paragraphs 2-4."
+  link: https://en.wikipedia.org/wiki/Moose_test
+
+concepts:
+  - id: stopping-distance
+    title: Stopping distance
+    summary: Reaction distance grows linearly with speed, while braking distance grows with speed squared under constant deceleration.
+    level: foundations
+    needs: [physics/friction, physics/kinetic-energy]
+    sources: [levinson-fundamentals-transportation]
+  - id: tyre-grip
+    title: Tyre grip
+    summary: Rubber generates peak braking and cornering force at a modest slip. Braking and turning compete for the same total grip.
+    level: core
+    needs: [stopping-distance, physics/static-and-kinetic-friction]
+    sources: [levinson-fundamentals-transportation]
+  - id: anti-lock-braking
+    title: Anti-lock braking
+    summary: Pulses brake pressure when a wheel starts to lock, keeping tyre slip in a controllable range so steering still works.
+    level: core
+    needs: [tyre-grip, feedback]
+    aliases: [abs]
+    sources: [wikipedia-anti-lock-braking-system]
+  - id: stability-control
+    title: Electronic stability control
+    summary: Compares steering angle with actual rotation and brakes individual wheels to pull a skidding car back on line.
+    level: core
+    needs: [anti-lock-braking, sensor]
+    aliases: [esc]
+    sources: [wikipedia-electronic-stability-control]
+  - id: suspension
+    title: Suspension
+    summary: Springs and dampers isolate riders from bumps while keeping tyres pressed down evenly on rough roads.
+    level: core
+    needs: [vibration-isolation, tyre-grip]
+    sources: [steeneken-introductory-dynamics]
+  - id: crumple-zone
+    title: Crumple zones
+    summary: Front and rear sections deform in a controlled crash to lengthen stopping time and cut peak force on the passenger cell.
+    level: core
+    needs: [toughness, ductility, physics/newtons-second-law]
+    sources: [wikipedia-crumple-zone]
+
+lessons:
+  - id: stopping-and-slipping
+    title: Stopping and slipping
+    short: Stopping and tyre grip
+    goal: Why doubling speed quadruples braking distance and locks steal steering.
+    teaches: [stopping-distance, tyre-grip]
+  - id: helpers-in-a-skid
+    title: Helpers in a skid
+    short: ABS and stability
+    goal: How fast brake pulses steer through a panic stop or a swerve.
+    teaches: [anti-lock-braking, stability-control]
+  - id: smooth-rides-safe-crashes
+    title: Smooth rides, safe crashes
+    short: Suspension and crumple
+    goal: Keep tyres planted on bumps and stretch impact time in a collision.
+    teaches: [suspension, crumple-zone]
+
+checkpoint:
+  id: cars-on-the-road-checkpoint
+  title: Pass the moose test
+  short: Checkpoint
+  goal: Explain how tyres, ABS, ESC, suspension and crumple zones share one job.

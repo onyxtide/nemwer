@@ -1,0 +1,59 @@
+format: unit/1
+id: flow-by-computer
+title: Flow by computer
+question: How do you simulate chaotic air and water without tracking every tiny swirl?
+summary: Conserving fluid inside tiny boxes, modelling averaged turbulence, resolving big eddies and treating rough walls.
+
+animal:
+  model: plesiosaur
+  name: Plesiosaur
+  story: >-
+    Researchers tested 3D models of extinct plesiosaurs in computer flow simulations. Their huge flippers and long necks added extra drag compared with whales and ichthyosaurs, but large bodies offset that penalty so they were not necessarily slower.
+  source: bristol-plesiosaur-cfd
+  where: "University of Bristol press release 'Large bodies helped extinct marine reptiles with long necks swim, study finds' (28 April 2022), paragraphs 1-6."
+  link: https://www.bristol.ac.uk/news/2022/april/extinct-marine-reptiles-study.html
+
+concepts:
+  - id: finite-volume-method
+    title: The finite-volume method
+    summary: Splits space into control cells and enforces fluxes leaving one cell to enter its neighbour, conserving mass and momentum strictly.
+    level: advanced
+    needs: [meshing, physics/navier-stokes-equations]
+    sources: [tudelft-mude-textbook]
+  - id: turbulence-modelling
+    title: Turbulence modelling
+    summary: Replaces unresolved chaotic eddies in averaged flow equations with approximate extra mixing stresses to save computing time.
+    level: advanced
+    needs: [finite-volume-method, physics/turbulence]
+    sources: [nichols-turbulence-models-cfd, nasa-turbulence-modeling-resource]
+  - id: large-eddy-simulation
+    title: Large-eddy simulation
+    summary: Solves large energy-carrying swirls directly in space and time while modelling only the smallest, more uniform eddies.
+    level: advanced
+    needs: [turbulence-modelling]
+    aliases: [les]
+    sources: [nichols-turbulence-models-cfd]
+  - id: rough-wall-flow
+    title: Turbulent flow over rough walls
+    summary: Surface bumps disturb the near-wall layer, shifting velocity profiles and raising friction and heat transfer compared with smooth walls.
+    level: advanced
+    needs: [turbulence-modelling, pipe-friction]
+    sources: [kadivar-turbulent-flow-rough-surfaces]
+
+lessons:
+  - id: boxes-and-eddies
+    title: Boxes and eddies
+    short: FVM and turbulence
+    goal: Conserve flow across cell faces and trade detail for speed in turbulence models.
+    teaches: [finite-volume-method, turbulence-modelling]
+  - id: big-swirls-rough-walls
+    title: Big swirls and rough walls
+    short: LES and roughness
+    goal: Resolve dominant eddies directly and model how wall bumps raise drag.
+    teaches: [large-eddy-simulation, rough-wall-flow]
+
+checkpoint:
+  id: flow-by-computer-checkpoint
+  title: Pick the flow model
+  short: Checkpoint
+  goal: Balance computing cost against accuracy for smooth pipes, rough hulls and wakes.

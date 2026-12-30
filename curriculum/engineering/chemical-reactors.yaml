@@ -1,0 +1,72 @@
+format: unit/1
+id: chemical-reactors
+title: Chemical reactors
+question: How do you turn a beaker recipe into a plant that runs day and night?
+summary: Counting mass in and out, batch versus flow, how long material stays inside and why big tanks behave differently from small ones.
+
+animal:
+  model: cedar-waxwing
+  name: Cedar waxwing
+  story: >-
+    Cedar waxwings live mostly on sugary berries, pushing fruit swiftly through a short gut. Instead of grinding everything slowly, they separate seeds and pass them ahead of the pulp, keeping sugar absorption efficient despite quick passage times.
+  source: wikipedia-cedar-waxwing
+  where: "Wikipedia 'Cedar waxwing', section 'Digestion', paragraphs 3-5."
+  link: https://en.wikipedia.org/wiki/Cedar_waxwing
+
+concepts:
+  - id: material-balance
+    title: Material balances
+    summary: Mass entering minus mass leaving, plus what reactions create minus consume, equals what accumulates inside.
+    level: core
+    needs: [chemistry/chemical-reaction]
+    sources: [woolf-chemical-process-dynamics-controls, holden-introduction-biosystems-engineering]
+  - id: batch-and-continuous
+    title: Batch and continuous operation
+    summary: Batch reactors fill, react and empty in cycles for flexible small runs; continuous reactors run steadily for high output.
+    level: core
+    needs: [material-balance]
+    sources: [woolf-chemical-process-dynamics-controls, holden-introduction-biosystems-engineering]
+  - id: residence-time
+    title: Residence time
+    summary: Reactor volume divided by volumetric flow rate gives the average time fluid spends inside reacting.
+    level: core
+    needs: [batch-and-continuous]
+    sources: [woolf-chemical-process-dynamics-controls]
+  - id: stirred-tank-reactor
+    title: Continuous stirred-tank reactors
+    summary: A well-mixed vessel whose outlet shares the same composition and temperature as everything inside it.
+    level: core
+    needs: [residence-time]
+    aliases: [cstr]
+    sources: [woolf-chemical-process-dynamics-controls, wikipedia-continuous-stirred-tank-reactor]
+  - id: plug-flow-reactor
+    title: Plug-flow reactors
+    summary: A tube where thin slices of fluid travel together without mixing along the length, so concentration changes smoothly along the pipe.
+    level: core
+    needs: [residence-time]
+    aliases: [pfr]
+    sources: [woolf-chemical-process-dynamics-controls, wikipedia-plug-flow-reactor-model]
+  - id: scale-up
+    title: Scale-up
+    summary: Volume grows faster than surface area as tanks get bigger, so mixing and heat removal become much harder at plant scale.
+    level: core
+    needs: [stirred-tank-reactor, plug-flow-reactor, heat-transfer-coefficient]
+    sources: [holden-introduction-biosystems-engineering, woolf-chemical-process-dynamics-controls]
+
+lessons:
+  - id: counting-every-kilogram
+    title: Counting every kilogram
+    short: Balances and modes
+    goal: Keep books on atoms and decide between batch pots and steady lines.
+    teaches: [material-balance, batch-and-continuous, residence-time]
+  - id: mixed-or-marching
+    title: Mixed tanks or marching tubes
+    short: CSTR, PFR and scale-up
+    goal: Compare stirred tanks with flow tubes and survive the jump from lab to factory.
+    teaches: [stirred-tank-reactor, plug-flow-reactor, scale-up]
+
+checkpoint:
+  id: chemical-reactors-checkpoint
+  title: Run the plant
+  short: Checkpoint
+  goal: Size residence time, pick CSTR or PFR and flag cooling risks when scaling up.

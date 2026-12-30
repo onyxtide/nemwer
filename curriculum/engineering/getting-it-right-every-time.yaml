@@ -1,0 +1,65 @@
+format: unit/1
+id: getting-it-right-every-time
+title: Getting it right every time
+question: How do you tell a real factory problem from normal luck?
+summary: Tracking spread, spotting drifts with control charts, measuring capability and planning small informative experiments.
+
+animal:
+  model: great-bowerbird
+  name: Great bowerbird
+  story: >-
+    Male great bowerbirds pave display courts with bones, shells and stones arranged from small to large away from the avenue. When researchers reversed the size gradient, every bird restored the rising pattern within three days.
+  source: guardian-bowerbird-illusions
+  where: "The Guardian Neurophilosophy blog 'Bowerbird builds a house of illusions to improve his chances of mating' (19 January 2012), paragraphs 3-5."
+  link: https://www.theguardian.com/science/neurophilosophy/2012/jan/19/1
+
+concepts:
+  - id: process-variation
+    title: Process variation
+    summary: Common-cause variation is background noise built into a steady process; special-cause variation signals a real change or fault.
+    level: core
+    needs: [tolerance, mathematics/standard-deviation]
+    sources: [dunn-process-improvement-using-data, nist-engineering-statistics-handbook]
+  - id: control-chart
+    title: Control charts
+    summary: Plot measurements over time against statistical limits to catch special causes before bad parts leave the line.
+    level: core
+    needs: [process-variation, mathematics/normal-distribution]
+    sources: [dunn-process-improvement-using-data, nist-engineering-statistics-handbook]
+  - id: process-capability
+    title: Process capability
+    summary: Compares the allowed tolerance width with the natural spread of the process, revealing whether parts will stay in specification.
+    level: core
+    needs: [control-chart]
+    sources: [dunn-process-improvement-using-data, nist-engineering-statistics-handbook]
+  - id: design-of-experiments
+    title: Design of experiments
+    summary: Tests several factors together in planned combinations to measure both individual effects and interactions with fewer runs.
+    level: core
+    needs: [process-variation, mathematics/analysis-of-variance]
+    aliases: [doe, factorial-design]
+    sources: [dunn-process-improvement-using-data, nist-engineering-statistics-handbook]
+  - id: response-surface
+    title: Response surfaces
+    summary: Fits smooth curved models over key factors from designed runs to map out optimal operating settings.
+    level: advanced
+    needs: [design-of-experiments, mathematics/linear-regression]
+    sources: [dunn-process-improvement-using-data, nist-engineering-statistics-handbook]
+
+lessons:
+  - id: watching-the-line
+    title: Watching the line
+    short: Variation and charts
+    goal: Separate everyday scatter from a real drift and check capability.
+    teaches: [process-variation, control-chart, process-capability]
+  - id: testing-smarter
+    title: Testing smarter
+    short: DOE and response surfaces
+    goal: Vary factors together instead of one at a time to climb towards the optimum.
+    teaches: [design-of-experiments, response-surface]
+
+checkpoint:
+  id: getting-it-right-every-time-checkpoint
+  title: Keep the line steady
+  short: Checkpoint
+  goal: Read control charts, catch poor capability and lay out a factorial experiment.

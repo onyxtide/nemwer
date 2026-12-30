@@ -1,0 +1,78 @@
+format: unit/1
+id: pipes-and-pumps
+title: Pipes and pumps
+question: Why can slamming a tap shut rattle the pipes inside a wall?
+summary: Force multiplication in liquids, friction losses, pump limits, collapsing vapour bubbles and pressure surges.
+
+animal:
+  model: zebra-mussel
+  name: Zebra mussel
+  story: >-
+    Zebra mussels latch onto hard surfaces inside water pipes. By 1989, dense colonies had clogged the main intake pipe of the water plant in Monroe, Michigan, forcing it to temporarily suspend service.
+  source: usace-zebra-mussel-handbook-1997
+  where: "US Army Corps of Engineers, 'Zebra Mussel (Dreissena polymorpha) Control Handbook for Facility Operators, First Edition' (Paper EL-97-1, June 1997), PDF page 12 ('Reason for concern')."
+  link: https://www.nonnativespecies.org/assets/Zebra_Mussell_Control_Handbook_for_Facility_Operators_First_Edition.pdf
+
+concepts:
+  - id: hydraulic-press
+    title: Hydraulic presses
+    summary: Pressure applied to a confined liquid acts on a larger piston to produce a proportionally larger force over a shorter stroke.
+    level: foundations
+    needs: [physics/hydrostatic-pressure, physics/mechanical-advantage]
+    sources: [weideman-physics-9b, wikipedia-hydraulic-press]
+  - id: pipe-friction
+    title: Friction in pipes
+    summary: Viscous drag along a pipe wall causes pressure loss that grows with length, roughness and flow speed, captured by the Darcy-Weisbach equation.
+    level: core
+    needs: [physics/viscosity, physics/reynolds-number, physics/bernoullis-principle]
+    aliases: [darcy-weisbach]
+    sources: [kadivar-turbulent-flow-rough-surfaces, avila-turbulence-pipe-flow, wikipedia-darcy-weisbach-equation]
+  - id: pump-curve
+    title: Pump curves and affinity laws
+    summary: A pump delivers less pressure head as flow rises. Where its curve crosses the pipe loss curve sets the flow; affinity laws scale speed.
+    level: core
+    needs: [pipe-friction]
+    aliases: [affinity-laws]
+    sources: [wikipedia-affinity-laws]
+  - id: cavitation
+    title: Cavitation
+    summary: When liquid pressure drops below vapour pressure, vapour bubbles form and then collapse in higher pressure, making damaging shock waves.
+    level: core
+    needs: [physics/bernoullis-principle, chemistry/vapour-pressure]
+    sources: [wikipedia-cavitation]
+  - id: water-hammer
+    title: Water hammer
+    summary: Stopping fast-moving liquid abruptly sends a sharp pressure wave slamming back along the pipe.
+    level: core
+    needs: [pipe-friction, physics/newtons-second-law]
+    aliases: [hydraulic-shock]
+    sources: [wikipedia-hydraulic-shock]
+  - id: open-channel-flow
+    title: Open-channel flow
+    summary: Rivers, canals and drains flow with a free water surface driven by gravity rather than sealed pipe pressure.
+    level: core
+    needs: [pipe-friction, physics/hydrostatic-pressure]
+    sources: [wikipedia-open-channel-flow]
+
+lessons:
+  - id: pushing-with-liquid
+    title: Pushing with liquid
+    short: Pushing with liquid
+    goal: How fluid pressure lifts heavy cars and loses head along rough pipes.
+    teaches: [hydraulic-press, pipe-friction]
+  - id: matching-a-pump
+    title: Matching a pump
+    short: Matching a pump
+    goal: Find the real flow in a system and avoid boiling bubbles inside the impeller.
+    teaches: [pump-curve, cavitation]
+  - id: surges-and-channels
+    title: Surges and channels
+    short: Surges and channels
+    goal: Why valves close slowly and how canals differ from closed pipes.
+    teaches: [water-hammer, open-channel-flow]
+
+checkpoint:
+  id: pipes-and-pumps-checkpoint
+  title: Move the water safely
+  short: Checkpoint
+  goal: Size a pump loop, avoid cavitation and water hammer, and contrast pipes with canals.

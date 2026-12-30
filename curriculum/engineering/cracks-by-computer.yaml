@@ -1,0 +1,58 @@
+format: unit/1
+id: cracks-by-computer
+title: Cracks by computer
+question: How do you simulate a crack splitting and branching without rewriting the mesh?
+summary: Modern fracture methods—smeared damage fields, non-local bonds, fast-running cracks and layers that stop them.
+
+animal:
+  model: windowpane-oyster
+  name: Windowpane oyster
+  story: >-
+    The windowpane oyster's see-through shell is 99% brittle calcite, yet sharp hits leave only tiny, local marks. Tiny crystals flip into mirror-image twins around the dent, trapping cracks inside so the rest stays strong and clear.
+  source: mit-news-placuna-placenta
+  where: "MIT News 'Tough as nails, yet clear enough to read through' (30 March 2014), paragraphs 1 and 7-8; Physics World (1 April 2014), paragraph 2 (common name)."
+  link: https://news.mit.edu/2014/tough-nails-yet-clear-enough-read-through
+
+concepts:
+  - id: phase-field-fracture
+    title: Phase-field fracture
+    summary: Replaces a sharp crack with a smooth damage field on a fixed mesh, predicting branching and merging from energy minimisation.
+    level: expert
+    needs: [griffith-criterion, meshing]
+    sources: [diehl-peridynamics-phase-field-fracture]
+  - id: peridynamics
+    title: Peridynamics
+    summary: Replaces spatial derivatives with forces between neighbouring points across a finite horizon, letting cracks break naturally.
+    level: expert
+    needs: [phase-field-fracture, fracture-toughness]
+    sources: [diehl-peridynamics-phase-field-fracture]
+  - id: dynamic-fracture
+    title: Dynamic fracture
+    summary: At high speeds, inertia and stress waves govern how fast a crack runs and when it splits into branches.
+    level: expert
+    needs: [crack-growth, peridynamics]
+    sources: [janssen-fracture-mechanics, diehl-peridynamics-phase-field-fracture]
+  - id: toughening-mechanisms
+    title: Toughening mechanisms
+    summary: Layered barriers, bridging fibres and crack deflection force cracks onto longer, energy-hungry paths before breaking.
+    level: expert
+    needs: [fracture-toughness, composite-material]
+    sources: [janssen-fracture-mechanics]
+
+lessons:
+  - id: cracks-without-remeshing
+    title: Cracks without remeshing
+    short: Phase-field and bonds
+    goal: Compare smeared damage fields with integral bonds for splitting solids.
+    teaches: [phase-field-fracture, peridynamics]
+  - id: fast-cracks-and-traps
+    title: Fast cracks and traps
+    short: Dynamic and toughening
+    goal: See why rushing cracks branch and how layers stop them.
+    teaches: [dynamic-fracture, toughening-mechanisms]
+
+checkpoint:
+  id: cracks-by-computer-checkpoint
+  title: Halt the fracture
+  short: Checkpoint
+  goal: Choose simulation tools and toughening tricks for brittle shells and composites.

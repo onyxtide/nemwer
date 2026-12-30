@@ -1,0 +1,65 @@
+format: unit/1
+id: taking-mixtures-apart
+title: Taking mixtures apart
+question: How do you clean a stream of gas or liquid without a sieve that clogs?
+summary: Tangential flow, boiling trays, scrubbing columns and spinning cyclones for separating mixtures continuously.
+
+animal:
+  model: basking-shark
+  name: Basking shark
+  story: >-
+    Basking sharks swim open-mouthed without their gill filters clogging. Studying filter-feeding fish, biologist Laurie Sanderson developed cross-step filtration: instead of trapping particles against a sieve, vortices sweep concentrated particles down the channel while cleaner fluid leaves sideways.
+  source: wm-basking-shark-filtration
+  where: "William & Mary News 'A clog-resistant filtration system inspired by filter-feeding fish' (29 March 2016), caption and paragraphs 1-4."
+  link: https://www.wm.edu/news/stories/2016/a-clog-resistant-filtration-system-inspired-by-filter-feeding-fish.php
+
+concepts:
+  - id: membrane-separation
+    title: Membrane separation
+    summary: Semi-permeable barriers let selected molecules pass faster than others, separating mixtures by size, solubility or charge.
+    level: core
+    needs: [material-balance]
+    sources: [holden-introduction-biosystems-engineering]
+  - id: crossflow-filtration
+    title: Crossflow filtration
+    summary: Feed sweeps parallel to the membrane rather than straight into it, washing particles away to limit clogging.
+    level: core
+    needs: [membrane-separation]
+    aliases: [tangential-flow-filtration]
+    sources: [wikipedia-cross-flow-filtration]
+  - id: distillation-column
+    title: Distillation columns
+    summary: Stacked stages boil rising vapour and drip reflux liquid past each other so more volatile components enrich upwards.
+    level: core
+    needs: [material-balance, chemistry/distillation, chemistry/vapour-pressure]
+    sources: [coleman-distillation-science]
+  - id: gas-scrubbing
+    title: Gas scrubbing
+    summary: Exhaust gas contacts a liquid or reacting solid that absorbs or traps unwanted gases and fine particles.
+    level: core
+    needs: [material-balance, chemistry/dynamic-equilibrium]
+    sources: [wikipedia-scrubber]
+  - id: cyclone-separator
+    title: Cyclone separators
+    summary: Spin a dusty stream inside a cone so heavier particles fling outward to the wall and drop out with no filter cloth.
+    level: core
+    needs: [physics/centripetal-force, physics/drag-force]
+    sources: [wikipedia-cyclonic-separation]
+
+lessons:
+  - id: filters-that-stay-clear
+    title: Filters that stay clear
+    short: Membranes and crossflow
+    goal: Separate molecules selectively and sweep cakes away as they form.
+    teaches: [membrane-separation, crossflow-filtration]
+  - id: towers-and-whirls
+    title: Towers and whirls
+    short: Distillation and cyclones
+    goal: Separate by boiling point, wash exhaust gases and spin dust out of air.
+    teaches: [distillation-column, gas-scrubbing, cyclone-separator]
+
+checkpoint:
+  id: taking-mixtures-apart-checkpoint
+  title: Clean the stream
+  short: Checkpoint
+  goal: Pick membranes, columns, scrubbers or cyclones for four real mixtures.

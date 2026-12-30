@@ -1,0 +1,69 @@
+format: unit/1
+id: chips-beyond-silicon
+title: Chips beyond silicon
+question: When transistors stop shrinking, how do future chips run faster on less power?
+summary: Hardware devices for optical links, resistive and magnetic memory, analogue crossbars and spike-driven electronics. Computing models live in computer science.
+
+animal:
+  model: morpho-butterfly
+  name: Morpho butterfly
+  story: >-
+    Engineers built a single-chip camera inspired by the Morpho butterfly's eyes, layering spectral filters directly onto photodetectors to capture four aligned light bands at once. Other teams coated Morpho wing nanostructures to sense tiny heat shifts rapidly.
+  source: uiuc-morpho-eye-imager
+  where: "University of Illinois Urbana-Champaign ECE News 'Butterfly eyes inspire real-time surgery imaging solution' (7 July 2017), paragraphs 3-4; GE News (13 February 2012), bullet 1."
+  link: https://ece.illinois.edu/news/3823
+
+concepts:
+  - id: silicon-photonics
+    title: Silicon photonics
+    summary: Routes laser light through etched silicon waveguides to shuttle data between and inside chips with far lower heat loss.
+    level: expert
+    needs: [optical-fibre, photolithography]
+    related: [physics/photonic-crystal]
+    sources: [shekhar-silicon-photonics]
+  - id: resistive-memory
+    title: Resistive memory
+    summary: Stores data as tunable high or low resistance states inside thin oxide films that keep their value with power off.
+    level: expert
+    needs: [cmos-logic, transistor-scaling]
+    aliases: [rram]
+    sources: [zahoor-resistive-random-access-memory]
+  - id: analogue-crossbar
+    title: Analogue crossbar arrays
+    summary: "Grids of resistive devices perform matrix-vector sums in place by Ohm's and Kirchhoff's laws, cutting data shuffling energy."
+    level: expert
+    needs: [resistive-memory, kirchhoffs-current-law]
+    related: [computer-science/in-memory-computing]
+    sources: [zahoor-resistive-random-access-memory, aguirre-hardware-implementation-memristor-based]
+  - id: neuromorphic-hardware
+    title: Neuromorphic hardware
+    summary: Physical circuits built to mimic sparse electrical spikes and plastic links, computing asynchronously with very low power.
+    level: expert
+    needs: [analogue-crossbar]
+    related: [computer-science/neuromorphic-computing, neuroscience/synapse]
+    sources: [aguirre-hardware-implementation-memristor-based, zahoor-resistive-random-access-memory]
+  - id: spintronic-memory
+    title: Spintronic memory
+    summary: Encodes bits in the magnetic direction of electron spins inside thin junctions, giving fast, durable non-volatile storage.
+    level: expert
+    needs: [transistor-scaling, physics/magnetic-field]
+    aliases: [mram]
+    sources: [hirohata-spintronics]
+
+lessons:
+  - id: light-and-resistance
+    title: Light and tunable oxides
+    short: Photonics and RRAM
+    goal: Swap hot copper links for light and store bits as electrical resistance.
+    teaches: [silicon-photonics, resistive-memory]
+  - id: computing-in-devices
+    title: Computing inside devices
+    short: Crossbars and spintronics
+    goal: Add currents in place, pulse spikes asynchronously and store bits in spin.
+    teaches: [analogue-crossbar, neuromorphic-hardware, spintronic-memory]
+
+checkpoint:
+  id: chips-beyond-silicon-checkpoint
+  title: Beat the memory wall
+  short: Checkpoint
+  goal: Match photonics, RRAM, crossbars, spikes and spin memory to hardware bottlenecks.

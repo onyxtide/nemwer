@@ -1,0 +1,83 @@
+format: unit/1
+id: guessing-the-state
+title: Guessing the state
+question: "How do you control a system when you can't measure all its inner parts?"
+summary: Matrix state models, checking what can be steered or seen, optimal estimation with Kalman filters and predictive planning.
+
+animal:
+  model: leatherback-turtle
+  name: Leatherback turtle
+  story: >-
+    Satellite tags on Atlantic leatherback turtles return positions that often carry errors beyond 1.5 kilometres. Researchers used a state-space model on 70 tracks to estimate likely positions every six hours and separate foraging from travel.
+  source: dfo-canada-leatherback-2012
+  where: "Page 5 (51,172 ARGOS positions from 70 tags, ~40% within <1,500 m, state-space model Jonsen et al. 2005, 6-hour estimates, resident vs transient)"
+  link: https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/346540.pdf
+
+concepts:
+  - id: state-space-model
+    title: State-space models
+    summary: First-order matrix equations tracking internal state variables over time, handling many inputs and outputs at once.
+    level: advanced
+    needs: [transfer-function, mathematics/linear-systems]
+    sources: [veness-controls-engineering-frc, labbe-kalman-bayesian-filters]
+  - id: controllability
+    title: Controllability
+    summary: Asks whether chosen inputs can steer every internal state to a desired value in finite time.
+    level: advanced
+    needs: [state-space-model, mathematics/eigenvalues]
+    sources: [veness-controls-engineering-frc]
+  - id: observability
+    title: Observability
+    summary: Asks whether a sequence of noisy sensor outputs reveals all hidden internal states.
+    level: advanced
+    needs: [state-space-model, mathematics/eigenvalues]
+    sources: [veness-controls-engineering-frc]
+  - id: kalman-filter
+    title: The Kalman filter
+    summary: "Predicts state forward with a model, then blends that guess with noisy measurements weighted by each source's uncertainty."
+    level: advanced
+    needs: [observability, mathematics/bayes-theorem, mathematics/normal-distribution]
+    sources: [labbe-kalman-bayesian-filters, veness-controls-engineering-frc]
+  - id: system-identification
+    title: System identification
+    summary: Fits mathematical models of a machine directly from measured input and output records when physics alone leaves unknowns.
+    level: advanced
+    needs: [state-space-model, mathematics/least-squares]
+    sources: [pillonetto-regularized-system-identification, teunissen-adjustment-theory]
+  - id: linear-quadratic-regulator
+    title: Linear-quadratic regulator
+    summary: Finds the state-feedback gain that minimises a quadratic balance of state error against actuator effort.
+    level: advanced
+    needs: [controllability, mathematics/optimal-control]
+    aliases: [lqr]
+    sources: [veness-controls-engineering-frc]
+  - id: model-predictive-control
+    title: Model predictive control
+    summary: Optimises a future control sequence over a moving horizon subject to limits, applies the first step and repeats.
+    level: advanced
+    needs: [linear-quadratic-regulator, state-space-model]
+    aliases: [mpc]
+    sources: [schwenzer-model-predictive-control]
+
+lessons:
+  - id: inside-the-matrix
+    title: Inside the matrix
+    short: State-space basics
+    goal: Write multi-variable machines as states and check what you can steer and see.
+    teaches: [state-space-model, controllability, observability]
+  - id: estimating-and-fitting
+    title: Estimating and fitting
+    short: Kalman and identification
+    goal: Fuse predictions with noisy sensors and learn models from real data.
+    teaches: [kalman-filter, system-identification]
+  - id: optimal-and-looking-ahead
+    title: Optimal and looking ahead
+    short: LQR and MPC
+    goal: Weigh effort against error and respect hard limits over a moving horizon.
+    teaches: [linear-quadratic-regulator, model-predictive-control]
+
+checkpoint:
+  id: guessing-the-state-checkpoint
+  title: Steer the hidden state
+  short: Checkpoint
+  goal: Check controllability and observability, tune a Kalman blend and pick LQR or MPC.

@@ -1,0 +1,76 @@
+format: unit/1
+id: flying-far
+title: Flying far
+question: How far can an aeroplane travel on one tank of fuel?
+summary: Glide ratio, jet propulsion, range trade-offs and the surfaces that keep an aircraft pointing where it should.
+
+animal:
+  model: blackpoll-warbler
+  name: Blackpoll warbler
+  story: >-
+    A blackpoll warbler weighs 12 to 15 grams, yet it nearly doubles its body mass before autumn migration. Carrying that fat as fuel, it flies about 2,540 kilometres non-stop over the Atlantic in up to three days.
+  source: wikipedia-blackpoll-warbler
+  where: Description (average mass 12–15 g) and Migration (nearly doubles body mass, burns 0.08 g fat/hour, geolocator mean 2,540 km in mean 62 h, up to 3 days)
+  link: https://en.wikipedia.org/wiki/Blackpoll_warbler
+
+concepts:
+  - id: control-surface
+    title: Control surfaces
+    summary: Hinged flaps on wings and tail—ailerons, elevator and rudder—tilt forces to roll, pitch and yaw an aircraft.
+    level: foundations
+    needs: [forces-of-flight, physics/torque]
+    sources: [faa-pilots-handbook, soler-fundamentals-aerospace-engineering]
+  - id: glide-ratio
+    title: Glide ratio
+    summary: How far an aircraft travels forward for each metre of height lost without power. It equals the lift-to-drag ratio in steady gliding.
+    level: core
+    needs: [lift-coefficient, induced-drag]
+    related: [biophysics/animal-gliding]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-lift-to-drag-ratio]
+  - id: jet-engine
+    title: Jet engines
+    summary: Air is compressed, mixed with burning fuel, expanded through a turbine that spins the compressor, and sent out the back for thrust.
+    level: core
+    needs: [brayton-cycle, physics/newtons-third-law]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering]
+  - id: propulsive-efficiency
+    title: Propulsive efficiency
+    summary: Accelerating a large mass of air a little wastes less kinetic energy than blasting a tiny jet very fast. High-bypass fans do this.
+    level: core
+    needs: [jet-engine, efficiency, physics/kinetic-energy]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering]
+  - id: range-equation
+    title: The Breguet range equation
+    summary: Range grows with lift-to-drag ratio, engine efficiency and the natural logarithm of takeoff weight over empty weight.
+    level: core
+    needs: [glide-ratio, propulsive-efficiency, mathematics/logarithms]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering]
+  - id: flight-stability
+    title: Static flight stability
+    summary: An aircraft is statically stable if a small gust makes aerodynamic forces naturally push it back towards its trim angle.
+    level: core
+    needs: [control-surface, aerofoil, physics/centre-of-mass]
+    sources: [soler-fundamentals-aerospace-engineering, faa-pilots-handbook]
+
+lessons:
+  - id: steering-and-gliding
+    title: Steering and gliding
+    short: Steering and gliding
+    goal: How tail and wing flaps steer, and why high lift-to-drag stretches a glide.
+    teaches: [control-surface, glide-ratio]
+  - id: pushing-air-efficiently
+    title: Pushing air efficiently
+    short: Jet propulsion
+    goal: Inside a gas-turbine jet and why wide turbofans save fuel.
+    teaches: [jet-engine, propulsive-efficiency]
+  - id: distance-and-balance
+    title: Distance and balance
+    short: Range and stability
+    goal: Balance fuel mass against drag, and place the centre of mass for calm flight.
+    teaches: [range-equation, flight-stability]
+
+checkpoint:
+  id: flying-far-checkpoint
+  title: Cross the ocean
+  short: Checkpoint
+  goal: Diagnose what doubles range, cuts fuel burn and stops an aircraft from pitching away.
