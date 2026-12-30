@@ -42,7 +42,7 @@ concepts:
 
   - id: drug-likeness-and-lead-optimisation
     title: Drug-likeness and lead optimisation
-    summary: Turning a hit into a candidate balances potency against solubility, permeability and stability. Heuristics such as Lipinski's rule flag poorly permeable oral compounds.
+    summary: Optimisation balances potency with solubility, permeability and stability. Heuristics like Lipinski's rule flag poorly permeable compounds, though natural products, peptides and transported substrates break it.
     level: core
     needs: [structure-activity-relationships, ph-partition-and-ion-trapping]
     related: [chemistry/polymorphism]
@@ -51,32 +51,32 @@ concepts:
 
   - id: preclinical-admet-testing
     title: Preclinical ADMET and animal models
-    summary: Candidate molecules face cell, enzyme and animal studies evaluating absorption, distribution, metabolism, excretion and organ toxicity before any human exposure begins.
+    summary: Candidates undergo cell, enzyme and animal studies evaluating ADME and organ toxicity before human exposure; occasional phase 0 microdosing probes early kinetics safely.
     level: core
     needs: [drug-likeness-and-lead-optimisation, pharmacokinetics-adme, dose-makes-the-poison]
-    aliases: [admet-screening, preclinical-development]
-    sources: [macrae-zebrafish-mainstream-model-vivo, wikipedia-hispid-cotton-rat, wikipedia-drug-discovery]
+    aliases: [admet-screening, preclinical-development, microdosing]
+    sources: [macrae-zebrafish-mainstream-model-vivo, wikipedia-cotton-rat, wikipedia-drug-discovery]
 
   - id: clinical-trial-phases
     title: Clinical trial phases I to IV
-    summary: Randomised, blinded trials progress from phase I safety, phase II proof of effect, and phase III comparisons to post-approval phase IV monitoring.
+    summary: Phase I tests early safety; some phase II and most phase III trials are randomised, double-blind and placebo-controlled. Phase IV monitors real-world use.
     level: core
     needs: [preclinical-admet-testing, placebo-effect-basics, mathematics/randomised-experiments]
     related: [mathematics/statistical-power, mathematics/survival-analysis, mathematics/meta-analysis]
     aliases: [phase-i-ii-iii-iv, randomised-controlled-trial]
-    sources: [wikipedia-clinical-trial]
+    sources: [wikipedia-clinical-trial, karwa-how-do-scientists-develop]
 
 lessons:
   - id: finding-and-tuning-hits
     title: Finding and tuning a hit
     short: Finding and tuning hits
-    goal: Follow a target from validation through assay screening, SAR mapping and drug-likeness checks.
+    goal: Follow a target from validation through assay screening and systematic SAR mapping.
     teaches: [target-validation, assay-and-hit-identification, structure-activity-relationships]
 
   - id: from-lab-bench-to-trial
     title: Preclinical checks and trial phases
     short: Lab bench to trial phases
-    goal: Understand why candidates pass through ADMET screening, animal models and phased randomised trials.
+    goal: Apply drug-likeness heuristics, ADMET and animal models, and phased clinical trial designs.
     teaches: [drug-likeness-and-lead-optimisation, preclinical-admet-testing, clinical-trial-phases]
 
 checkpoint:

@@ -1,0 +1,355 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: map-review/1
+subject: pharmacology
+units:
+- seal: c013fd26d541
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-ziconotide (lead, Mechanism of action, Discovery), wikipedia-pharmacodynamics, and Foncubierta
+    et al. 2026 (10.3389/frym.2026.1596295, in CSV, CC-BY-4.0). All six concepts are accurate, single-idea, foundations-level,
+    and free of medical advice or doses. Story is 33w and British English; minor note: "venom/toxin" appears in
+    Discovery rather than Lead, and FDA approval was Dec 2004 while EC approval was Feb 2005 (adding "US FDA" is
+    cleaner). Foncubierta covers Conus magus venom conotoxins and ziconotide as a calcium-channel blocker, so it
+    illustrates one family alongside guide-to-pharmacology and wikipedia-pharmacodynamics.'
+  part: how-medicines-meet-targets
+  verdict: ok
+- seal: 69bd0643275c
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-large-milkweed-bug (Identification, Diet) and ADME concepts. Concepts are accurate, foundations-level,
+    safe (no doses or advice), and well ordered. Story is 32w and British English; minor notes: Identification describes
+    a "red/orange and black X-shaped pattern" rather than simply "orange-and-black wings", and sequestration links
+    mainly to uptake/storage rather than metabolism or excretion. In excretion-and-half-life, constant half-life
+    holds specifically for first-order elimination (clarified in unit 8).'
+  part: a-drugs-journey
+  verdict: ok
+- seal: 61624eb1dba5
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-tectitethya-crypta (lead), Ochi & Hak 2023 (10.3389/frym.2023.1102279), Letek 2020 (10.3389/frym.2019.00159),
+    and Costa et al. 2022 (10.3389/frym.2022.681133) plus Bhambhani et al. 2021 (all in CSV, CC-BY-4.0). Story (32w,
+    British English) matches the sponge lead verbatim (cytarabine is used for leukaemia and lymphoma). Concepts
+    are accurate and safe. Minor notes: unit summary says "untested supplements" whereas medicines-vs-supplements
+    more accurately says "often face far weaker testing rules"; Costa et al. covers caffeine competing at adenosine
+    receptors but does not use the term "alkaloid".'
+  part: from-nature-to-pharmacy
+  verdict: ok
+- seal: a91ac07f4158
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-inland-taipan (lead, LD50 section), wikipedia-antidote, and Worek et al. 2020 (10.1007/s00204-020-02797-0,
+    mirrored at PMC7367912; CC-BY-4.0 confirmed via Crossref/OpenAlex and Europe PMC metadata; direct PMC curl hit
+    reCAPTCHA so full text was checked via Europe PMC/search snippets). Story (34w, British English) matches lead
+    (source hedges "widely regarded as"). Concepts are accurate and safe with no medical advice, doses, or instructions.
+    Minor notes: genotoxic carcinogens are modelled without a harmless threshold, and checkpoint "Diagnose whether..."
+    is analytical (wording like "Identify" avoids any clinical ambiguity).'
+  part: poisons-doses-and-expectation
+  verdict: ok
+- seal: 9fa10a25019c
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-alpha-bungarotoxin (lead, History, Mechanism), wikipedia-dose-response-relationship,
+    and wikipedia-therapeutic-index. Story (34w, British English) matches the source well ("many-banded krait" appears
+    in History; alpha-bungarotoxin binds muscle nAChRs competitively/relatively irreversibly and alpha-7 brain nAChRs).
+    Safety is clean. Fix needed in receptor-antagonism-types: "Irreversible or allosteric blockers depress the ceiling
+    even with extra agonist" overstates the rule without qualification—in tissues with spare receptors, an irreversible
+    antagonist shifts curves rightward before depressing Emax once reserve is exhausted, and affinity-only negative
+    allosteric modulators shift EC50 to a saturable limit without necessarily reducing Emax. Add "often/usually"
+    or state those exceptions.'
+  part: dose-response-and-receptors
+  verdict: fix
+- seal: 71cf069eebbb
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-southern-grasshopper-mouse (Biology), wikipedia-drug-tolerance, and Lohse et al. 2024
+    (10.1146/annurev-pharmtox-040623-115054, CC-BY-4.0 confirmed via Crossref; covers phosphorylation, beta-arrestin
+    desensitisation, and internalisation). Safety is clean. Fix needed on animal.story (34w, British English): "Its
+    venom binds to a glutamic acid residue..." grammatically refers to the mouse''s venom rather than the Arizona
+    bark scorpion''s venom; also the mechanism (inherited otNav1.8 sodium-channel blockade by scorpion venom) does
+    not illustrate receptor adaptation, desensitisation, downregulation, or tolerance over time—choose a clearer
+    adaptation bridge or reframe carefully. Source note: wikipedia-drug-tolerance does not explicitly mention rebound
+    withdrawal, upregulation/supersensitivity, or arrestin phosphorylation, so lesson authors will need additional
+    sources for drug-withdrawal-rebound and sensitisation-and-upregulation.'
+  part: adaptation-and-tolerance
+  verdict: fix
+- seal: fa6f6da17d25
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-nitrophorin (Purpose and description), wikipedia-first-pass-effect, Stielow et al. 2023
+    (PMC10745386, covers pH/pKa ionisation, dissolution, bioavailability, AUC), and Vinarov et al. 2021 (GI variability;
+    all in CSV, CC-BY-4.0). Concepts are scientifically accurate (minor note: active transport or high-extraction
+    clearance can pull bound drug off plasma proteins dynamically, so "crosses membranes passively" is tighter in
+    plasma-protein-binding) and safe. Fix needed in animal.story (35w): (1) US spelling "heme" should be British
+    "haem"; (2) source says "pH ≈ 5 in the salivary gland", not "in saliva"; (3) source states dilution, histamine
+    binding, and pH rise facilitate NO release rather than pH rise alone. Minor note: the nitrophorin page calls
+    Rhodnius prolixus a blood-sucking bug rather than "assassin bug".'
+  part: absorption-and-distribution
+  verdict: fix
+- seal: fd391c7c7c0b
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-cinnabar-moth (Description, Life cycle), wikipedia-clearance-pharmacology, wikipedia-prodrug,
+    and Zhao et al. 2021 (10.3390/ijms222312808, CC-BY-4.0, covers CYP bioactivation). All six concepts are accurate,
+    core-level, well sequenced, and free of dosing advice. Story (35w, British English) matches the source accurately.
+    Minor notes: "Bright stripes and wings" blurs larval stripes with adult red-and-black patched wings; more importantly,
+    storing plant alkaloids is a thin contrast bridge to clearance/steady-state and repeats the toxin-sequestration
+    motif used in a-drugs-journey (milkweed-bug); some prodrugs also activate chemically by pH/hydrolysis rather
+    than enzymatically.'
+  part: clearance-and-steady-state
+  verdict: ok
+- seal: 7bf2cc12079b
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-bothrops-jararaca (lead, Venom), Ochi & Hak 2023 (10.3389/frym.2023.1102279, alpha/beta
+    receptors and propranolol), and Olie et al. 2023 (10.1146/annurev-pharmtox-032823-122811, warfarin and DOACs).
+    All seven concepts are accurate, well ordered, British English (haemostasis), and safe (no advice or doses).
+    Minor notes: autonomic-ganglion-and-nmj omits autonomic ganglia in its summary; calcium-channel-blockers cites
+    N-type wikipedia-ziconotide only as a family comparator (cardiovascular blockers target L-type channels); in
+    the jararaca story (35w), "relax blood vessels and reduce strain on the heart" is accurate pharmacology paraphrased
+    safely from the lead''s "hypertension and some types of congestive heart failure", and "first" is not verbatim
+    in the lead.'
+  part: autonomic-and-cardiovascular-targets
+  verdict: ok
+- seal: 1e2914f5e589
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-mambalgins (lead, Function), Kelly et al. 2022 (10.1146/annurev-pharmtox-052120-091058),
+    Kron et al. 2023 (10.1146/annurev-pharmtox-040323-031929), and Selvam et al. 2020 (10.3389/frym.2020.00127,
+    retrograde 2-AG/CB1 reducing GABA release; note Selvam''s abstract loosely calls endocannabinoids "components
+    of marijuana", which the map summary correctly avoids). Story (31w, British English) matches wikipedia-mambalgins
+    (source gives trinomial D. polylepis polylepis). Safety is clean. Fix needed in voltage-gated-channel-blockers:
+    it aliases asic-blockers and cites wikipedia-mambalgins, yet ASICs are proton-gated (pH-gated) sodium channels
+    rather than voltage-gated sodium channels and are omitted from the summary; also tetrodotoxin blocks the outer
+    pore directly rather than primarily stabilising inactivated or closed states. Split ASICs out or broaden the
+    title/summary and mention extracellular pore blockade.'
+  part: brain-and-pain-pharmacology
+  verdict: fix
+- seal: b46f89709b6d
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-bombinin (full 818-char page), Karwa et al. 2020 (10.3389/frym.2020.532921, full text
+    read), Letek 2020 (10.3389/frym.2019.00159), Xie et al. 2023, Haeggstrom et al. 2022, Alexander et al. 2023
+    (COX on p. S326), Evans et al. 2025, Chen et al. 2020, and Principi et al. 2019 (all in CSV, CC-BY-4.0). Safety
+    is clean. Two fixes needed: (1) Wrong citation—Karwa et al. 2020 covers the antibiotic drug-development/clinical-trial
+    pipeline, NOT beta-lactams, fungal sterols, bacterial membranes (cell-wall-and-membrane-agents), folate synthesis,
+    topoisomerases, RNA polymerase, or ribosome blockers (nucleic-acid-and-folate-targets); Letek also omits fungal
+    sterols and membrane agents. (2) In animal.story (31w, British English), wikipedia-bombinin says maximins H1-H4
+    are "homologous with bombinin H peptides" (not "including ... bombinin H peptides"), says "potent" rather than
+    "broad", and notes maximins 1 and 3 are toxic to mice (relevant to selective toxicity). Minor notes: antiviral-and-antimalarial-targets
+    mentions viral entry/proteases and food-vacuole chemistry not covered by Xie or Tectitethya crypta.'
+  part: anti-infective-and-immune-targets
+  verdict: fix
+- seal: baf50a7ada3a
+  by: ai
+  'on': '2026-12-30'
+  note: 'Checked wikipedia-rough-collie (Health), wikipedia-ivermectin, wikipedia-pharmacogenetics, Taylor et al.
+    2020 (10.3390/genes11111295), and Haidar et al. 2022 (10.1146/annurev-genom-111621-102737; all in CSV, CC-BY-4.0).
+    Safety is clean: zero vet or human dosing advice, and checkpoint explicitly forbids suggesting any dose. Two
+    fixes needed: (1) metaboliser-phenotypes says "ultrarapid ones may fail to convert prodrugs safely", conflating
+    poor metabolisers (who fail to activate prodrugs) with ultrarapid metabolisers (who convert prodrugs excessively/rapidly,
+    risking active-metabolite toxicity, and clear active drugs too fast). Rewrite to state both drug types clearly.
+    (2) animal.story (32w, British English) says "Many" (source says "may carry") and "encoding the P-glycoprotein
+    efflux pump", which is absent from wikipedia-rough-collie (it is in wikipedia-ivermectin, cited only on the
+    concept, not on the animal story)—either cite wikipedia-ivermectin too or trim the story to match wikipedia-rough-collie.
+    Minor note: hla-hypersensitivity-mechanisms describes only the altered-peptide-repertoire model; note hapten/p-i
+    models too.'
+  part: genes-and-drug-response
+  verdict: fix
+- seal: d4f2768a428c
+  by: ai
+  'on': '2026-12-30'
+  note: 1) Lesson 1 (finding-and-tuning-hits) goal claims "and drug-likeness checks", but drug-likeness-and-lead-optimisation
+    is taught in lesson 2 (from-lab-bench-to-trial), whose goal omits it. 2) clinical-trial-phases wrongly implies
+    phases I and IV are randomised and blinded ("Randomised, blinded trials progress from phase I... to post-approval
+    phase IV"). Wikipedia Clinical_trial states "Some phase II and most phase III drug trials are designed as randomized,
+    double-blind, and placebo-controlled"; phase I is usually small/open-label and phase IV is often observational
+    surveillance. 3) drug-likeness-and-lead-optimisation should note Lipinski's rule has well-known exceptions (natural
+    products, macrolides, peptides, transporter substrates; verified on Wikipedia Lipinski's_rule_of_five), and
+    preclinical-admet-testing overlooks microdosing/phase 0 exploratory studies ("before any human exposure begins").
+    Animal (cotton-rat, 33w, British English) verified on Wikipedia Cotton_rat Lead paragraph and Classification
+    (Sigmodon hispidus first model organism in polio research; distinct from engineering's rat). However, preclinical-admet-testing
+    cites wikipedia-hispid-cotton-rat, which only says "They have been used as laboratory animals" (no ADMET or
+    polio mention). Zero doses, advice, or prescribing.
+  part: building-a-medicine
+  verdict: fix
+- seal: afc792be5d9f
+  by: ai
+  'on': '2026-12-30'
+  note: '1) biased-agonism presents "separating wanted from unwanted signalling" as settled fact, contradicting
+    its own cited source kelly-biased-agonism (2023, EuropePMC abstract): at mu-opioid receptors, both analgesia
+    and respiratory depression appear largely G-protein mediated, and apparent G-bias may reflect low intrinsic
+    efficacy. Qualify as "aiming to separate" and note active debate. 2) operational-model-of-agonism calls tau
+    "intrinsic efficacy tau"; in Black and Leff''s model tau is the transducer ratio combining agonist intrinsic
+    efficacy with receptor density and tissue coupling. 3) allosteric-modulators says modulators "offer a ceiling
+    effect" without limiting to pure PAMs/NAMs (ago-PAMs activate receptors directly); lesson 1 goal "ceiling safety"
+    overstates safety (limits maximal modulation, not all toxicity). receptor-residence-time (1/koff) holds in closed
+    systems without rebinding or target turnover; receptor-heteromers occur outside the brain too. Animal (stonefish,
+    33w, British English) verified verbatim on Wikipedia Synanceia (Habitat and characteristics, Venom subsection:
+    verrucotoxin modulates Ca2+ channels via beta-adrenoceptor-cAMP-PKA pathway), though the bridge to allostery/bias
+    is loose. Zero doses or advice; clean CC BY 4.0/CC BY-SA 4.0 sources.'
+  part: allostery-and-signalling-bias
+  verdict: fix
+- seal: 77f46cd74ed7
+  by: ai
+  'on': '2026-12-30'
+  note: '1) Unmirrored Springer link: hakkola-cyp-enzymes (10.1007/s00204-020-02936-7) has link pointing to Springer
+    DOI instead of its PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC7603454 (already in licence_page). 2)
+    cyp-inhibition-mechanisms ("competitively or bind irreversibly... halting metabolism rapidly") omits reversible
+    non-competitive/mixed inhibition and quasi-irreversible metabolite-intermediate complexes, and blurs onset (mechanism-based
+    inhibition is time-dependent, not instant). 3) cyp-induction-and-nuclear-receptors calls AhR a nuclear receptor;
+    strictly AhR is a ligand-activated bHLH-PAS transcription factor (often grouped alongside PXR/CAR, so qualify
+    it). 4) drug-transporter-families overgeneralises SLCs as influx ("pull molecules into... cells"; MATE1/2-K
+    are SLC efflux pumps). Citation fit notes: wikipedia-ivermectin only covers P-gp/MDR1 (not OAT/OATP/MRP); hakkola
+    PMC7603454 has only 1 mention of microbiota (0 microbiome) and 4 of phase II (0 sulfation); phase-i-and-ii-biotransformation
+    could add a phase II transferase source and note phase I does not always precede phase II. Animal (tobacco-hornworm,
+    38w, British English "haemolymph") verified on Wikipedia Manduca_sexta (Life cycle, Defense: CYP6B46, ~0.65%
+    to haemolymph, reconverted nicotine released via spiracles deterring spiders). Zero doses or advice.'
+  part: cyp-enzymes-and-transporters
+  verdict: fix
+- seal: c59df6d68c98
+  by: ai
+  'on': '2026-12-30'
+  note: 'tumour-microenvironment-targets is titled "GPCRs and adenosine in tumour niches" and describes only adenosine
+    and chemokine GPCRs, yet cites illes-update-p2x-receptor-properties (10.1111/bph.15299). P2X1-7 are ATP-gated
+    cation channels, not GPCRs (verified via EuropePMC abstract). Either broaden the concept summary to include
+    purinergic P2X ion channels or swap illes for a P2Y/adenosine GPCR review. Minor notes: kras-and-pi3k-inhibition
+    is accurate for newer mutant-selective PI3K-alpha blockers (liu 2024 abstract), though note older isoform-selective
+    inhibitors like alpelisib also hit wild-type PI3K-alpha; cytotoxic-dna-and-spindle-agents cites volarevic (cisplatin
+    nephrotoxicity focus) alongside dhyani; drug-induced-organ-toxicity cites van-gestel-environmental-toxicology
+    (tangential for cisplatin). Both BMC papers (dhyani PMC9161525, volarevic PMC6417243) are already mirrored to
+    PMC. Animal (deathstalker-scorpion, 32w, British English) verified on Wikipedia Chlorotoxin Lead paragraph (36-aa
+    peptide, Leiurus quinquestriatus, small-conductance Cl- channels, glioma-binding imaging/research; distinct
+    from quantum-mechanics scorpion and zoology whip-scorpion). Zero doses or advice.'
+  part: cancer-and-kinase-pharmacology
+  verdict: fix
+- seal: f212298450a6
+  by: ai
+  'on': '2026-12-30'
+  note: '1) Unmirrored Springer links: sung-polymeric-drug-delivery-systems (10.1186/s40824-020-00190-7) has link
+    pointing to Springer DOI instead of its PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC7285724 (already
+    in licence_page). ahmed-ocular-drug-delivery-comprehensive (10.1208/s12249-023-02516-9, AAPS PharmSciTech, published
+    by Springer Science and Business Media LLC per Crossref) has link pointing to Springer DOI with no PMC mirror
+    found on EuropePMC (CC-BY-4.0 verified via Crossref). 2) Animal where mismatch: spanish-fly story (35w, British
+    English) states cantharidin acts "by inhibiting protein phosphatases", and where lists only "Lead paragraph
+    and Human medical issues section". On live Wikipedia Cantharidin, PP1/PP2A inhibition appears only in Research
+    -> Toxicity, not in Lead or Human medical issues. Minor note: wording "yet formulated topically it treats warts
+    and molluscum contagiosum" is factual/descriptive (FDA Ycanth) rather than advice, though "is used topically
+    for" reads less clinical; bridge from cantharidin to polymers/nanocarriers is loose. jeong is properly mirrored
+    (PMC8317283). Zero doses or extraction instructions.'
+  part: formulation-and-drug-delivery
+  verdict: fix
+- seal: 44fe275af535
+  by: ai
+  'on': '2026-12-30'
+  note: '1) Animal story exceeds its cited source: sun-anemone (34w, British English) calls ShK-186 "a selective
+    potassium-channel inhibitor tested in clinical trials for autoimmune disease". Live Wikipedia Stichodactyla_helianthus
+    (Medical application section) calls ShK-186 only "a peptide inhibitor" developed into Dalazatide; "potassium"
+    does not appear anywhere on the page. Add a source for Kv1.3 blockade or remove "selective potassium-channel".
+    2) Broken cross-subject related link: structure-based-molecular-docking lists related bioinformatics/protein-structure-prediction,
+    which does not exist; the actual id in curriculum/bioinformatics is bioinformatics/structure-prediction. 3)
+    Unmirrored Springer link: lu-development-therapeutic-antibodies-treatment (10.1186/s12929-019-0592-z) has link
+    pointing to Springer DOI instead of its PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC6939334 (already
+    in licence_page). Minor notes: jarada (PMC7374666) and fu (PMC8941077) are properly mirrored; drug-repurposing-strategies
+    could note new-indication efficacy still requires clinical testing; sun-anemone is distinct from biophysics
+    starlet sea anemone and robotics sea anemone. All 4 FRYM URLs verified HTTP 200. Zero doses or advice.'
+  part: computational-and-biological-design
+  verdict: fix
+- seal: 0e88ef1eb173
+  by: ai
+  'on': '2026-12-30'
+  note: 'Accurate, well-sequenced, zero doses, advice, or toxin extraction/synthesis instructions. All cited papers
+    verified in pharmacology.csv (CC BY 4.0); dhyani (PMC9161525) and bordon (PMC7396678) resolve cleanly. Animal
+    (boomslang, 34w, British English "haemotoxic") verified on Wikipedia Boomslang (Venom section: haemotoxin forming
+    many small clots, improper coagulation causing excessive bleeding in tissues including muscle and brain). Minor
+    source-strictness note: the Wikipedia text does not explicitly write "consuming the body''s clotting factors"
+    (mechanistically accurate DIC, though add phrasing note if keeping strictly source-bound). Minor notes: venom-peptide-pharmacology
+    uses US spelling "disulfide-rich" (prefer British "disulphide-rich"); reactive-metabolites-and-dili should clarify
+    "protein adducts"; wikipedia-drug-interaction covers additive/synergistic/antagonistic but not the alias "isobologram".'
+  part: toxicology-and-venoms
+  verdict: ok
+- seal: 19b432be4a7f
+  by: ai
+  'on': '2026-12-30'
+  note: '1) Misaligned source: adaptive-and-biomarker-trials cites krebs-harnessing-power-electronic-health (EHR
+    genomics, GWAS/PheWAS, colocalization, Mendelian randomisation for target discovery, verified via EuropePMC
+    abstract), not adaptive, basket, or umbrella clinical trial designs; Wikipedia Clinical_trial has only one sentence
+    each on those three. Add a dedicated adaptive/master-protocol trials source. 2) Misaligned prerequisite: disproportionality-signal-detection
+    needs mathematics/randomised-experiments, but disproportionality ratios (PRR/ROR/IC) rely on observational contingency
+    tables and probability rather than randomised experiments (move randomised-experiments to related, link probability/contingency
+    concepts if available). 3) Unmirrored Springer link: pbpk-and-systems-pharmacology cites hakkola-cyp-enzymes
+    (10.1007/s00204-020-02936-7 link instead of PMC7603454). PMC7603454 mentions physiologically based/PBPK (14/5
+    hits), though neither hakkola nor vinarov is a dedicated coupled-ODE PBPK review. Animal (russells-viper, 35w,
+    British English) verified on Wikipedia Dilute_Russell''s_viper_venom_time (Lead and Mechanism: Daboia russelii,
+    RVV-X activates factor X bypassing earlier cascades, dRVVT diagnostic clotting assay; loose bridge to regulatory
+    science/PV, distinct from chemistry''s viper). Zero doses or advice.'
+  part: models-and-regulatory-science
+  verdict: fix
+- seal: dcdd36df038b
+  by: ai
+  'on': '2026-12-30'
+  note: '1) Unmirrored Springer link: david-molecular-representations (10.1186/s13321-020-00460-5) has link pointing
+    to Springer DOI instead of its PMC mirror https://pmc.ncbi.nlm.nih.gov/articles/PMC7495975/ (already in licence_page).
+    2) Lesson scope mismatch: lesson 1 (degraders-and-glues, "PROTACs and molecular glues") teaches network-pharmacology
+    alongside targeted-protein-degradation and molecular-glue-degraders, yet both its title and goal omit network
+    pharmacology completely. Update lesson title/goal (or move network-pharmacology). Minor notes: molecular-glue-degraders
+    says neosubstrates "previously lacking any deep binding pocket" (qualify with "often", as exceptions exist);
+    wang-protacs-therapeutic-modalities-drug is prostate-cancer-specific (oleinikovas covers glues broadly). Animal
+    (bootlace-worm, 33w, British English) verified on Wikipedia Lineus_longissimus (Description: thick mucus neurotoxin
+    lethal to crabs/cockroaches, low human-cell toxicity, possible agricultural insecticide; loose bridge to frontier
+    modalities). Zero doses or advice.'
+  part: next-generation-modalities
+  verdict: fix
+- seal: 49755acfbbcf
+  by: ai
+  'on': '2026-12-30'
+  note: 'Unmirrored Springer link: phenoconversion-and-endogenous-markers cites hakkola-cyp-enzymes (10.1007/s00204-020-02936-7
+    link instead of PMC7603454). Also PMC7603454 has 0 literal occurrences of "phenoconversion" (it covers CYP inhibition/induction
+    generally; tremmel covers circulating endogenous biomarkers). Minor notes: polypharmacology-and-precision-therapy
+    (dual/triple incretin agonists in zhou 2024 abstract) fits next-generation-modalities alongside network-pharmacology
+    at least as naturally as precision-pharmacogenomics; proteogenomics-and-ehr-discovery bundles mass-spec proteogenomics
+    and EHR-biobank discovery (closely related, worth checking whether to split); global-diversity-in-pgx could
+    also list metaboliser-phenotypes directly in needs. Animal (brazilian-wandering-spider, 35w, British English)
+    verified on Wikipedia Phoneutria_nigriventer (Toxicity and prey: PhTx3 blocks calcium channels and glutamate
+    release, humans 10x more sensitive than mice, male/female venom differences; distinct from mathematics spider).
+    Zero doses or advice.'
+  part: precision-pharmacogenomics
+  verdict: fix
+- seal: 247b0b2638d6
+  by: ai
+  'on': '2026-12-30'
+  note: 'Accurate, well-framed (psychedelic-biased-signalling clearly marks plasticity vs perception as open debate
+    per wacker PMC12928165), zero doses, advice, or extraction/synthesis instructions, and zero unmirrored Springer
+    URLs. All cited papers verified in pharmacology.csv (CC BY 4.0); wikipedia-placebo covers nocebo (5 matches).
+    Animal (dog-whelk, 34w, British English) verified on Wikipedia Imposex (Lead and History: late 1960s Nucella
+    lapillus imposex, 1981 link to organotin/tributyltin antifouling paints, population declines, 2008 global IMO
+    ban). Minor notes: chemical-exposome-and-mixtures says "Early life exposes organisms..." (exposomics spans the
+    whole lifetime, so "From early life onward" is cleaner); environmental-pharmaceuticals cites wikipedia-imposex
+    though TBT is a biocide rather than a pharmaceutical (still useful persistence analogy); microphysiological-toxicity-models
+    cites macrae (zebrafish in vivo comparator to organs-on-chips).'
+  part: mechanistic-toxicology-and-expectancy
+  verdict: ok
+- seal: e5c2f36c729e
+  by: ai
+  'on': '2026-12-30'
+  note: 'Compared all 23 units (138 concepts: 4 foundations, 9 core, 6 advanced, 4 expert) against Rang & Dale''s
+    Pharmacology (10th ed., 2024, Ritter et al.) and Goodman & Gilman''s The Pharmacological Basis of Therapeutics
+    (14th ed., 2023, Brunton & Knollmann) (plus Katzung 16th ed., 2023), WP1-WP6 in handoff/pharmacology.md, and
+    sibling maps (medicine, biochemistry, neuroscience). Integrity checks pass: zero NC+CC BY-SA mixing, zero older-OpenStax
+    ask-first or StatPearls, zero outside-list papers in units 13-23, zero map/taught-twice, zero map/same-animal,
+    zero map/order or level inversions, and expert_review: true lives properly in curriculum/subjects.yaml (line
+    102), not map.yaml. Zero medical advice, doses, or extraction/synthesis instructions. Fix needed for completeness
+    and cross-links: 1) Major textbook gaps (not taught in medicine or biochemistry either): endocrine/metabolic
+    pharmacology (insulin, incretins/GLP-1, thyroid, sex hormones, bone — yet unit 22 jumps to incretin multi-agonists
+    at expert level); lipid-lowering/statins (HMG-CoA reductase, PCSK9); respiratory and gastrointestinal targets
+    (beta-2 agonists, inhaled steroids, PPIs, H2 blockers, antiemetics); and special populations/developmental-teratogenic
+    toxicology (paediatric, geriatric, pregnancy, thalidomide history). Smaller gaps: antiarrhythmics/heart failure/cardiac
+    glycosides, general anaesthetics, histamine H1/H2 blockers, antifungal/anthelmintic depth, heavy metals/chelators.
+    2) Broken cross-subject link in unit 18 (bioinformatics/protein-structure-prediction -> bioinformatics/structure-prediction).
+    3) Unmirrored Springer link fields in 5 records: hakkola-cyp-enzymes, sung-polymeric-drug-delivery-systems,
+    lu-development-therapeutic-antibodies-treatment, david-molecular-representations (all have PMC mirrors in licence_page
+    only), and ahmed-ocular-drug-delivery-comprehensive (10.1208/, Springer, no PMC mirror). 4) Per-unit fixes above
+    in units 13-18 and 20-22 (lesson goals, clinical-trial-phases, biased-agonism, AhR, illes P2X, Spanish fly where,
+    sun anemone source, Krebs trial source, disproportionality prereq, network-pharmacology lesson goal, phenoconversion
+    source/placement).'
+  part: map
+  verdict: fix
