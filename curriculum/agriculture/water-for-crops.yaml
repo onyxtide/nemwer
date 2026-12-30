@@ -1,0 +1,93 @@
+format: unit/1
+id: water-for-crops
+title: Water for crops
+question: "Why do some fields drown while others parch under the same rain?"
+summary: How soil holds water for roots, how irrigation delivers it, how drains remove excess and how mulch cuts waste.
+
+animal:
+  model: triops
+  name: Tadpole shrimp
+  story: >-
+    Eggs of Triops longicaudatus survive drought for up to twenty years until water returns. In Japan, these tadpole shrimp are used in flooded rice paddies as biological agents that eat weeds.
+  source: wikipedia-triops-longicaudatus
+  where: Reproduction and Interaction with humans sections
+  link: https://en.wikipedia.org/wiki/Triops_longicaudatus
+
+concepts:
+  - id: field-capacity-and-wilting
+    title: Field capacity and wilting point
+    summary: Field capacity is the water left after gravity drains big pores. At wilting point, remaining water clings too tightly for roots.
+    level: foundations
+    needs: [bulk-density-and-porosity, botany/water-for-plants]
+    related: [earth-science/soil-water]
+    aliases: [field-capacity, permanent-wilting-point]
+    sources: [anderson-introduction-soil-science, ochsner-rain-or-shine]
+
+  - id: plant-available-water
+    title: Plant-available water capacity
+    summary: Usable water sits between field capacity and wilting point. Loam holds more usable water for crops than pure sand or tight clay.
+    level: foundations
+    needs: [field-capacity-and-wilting]
+    related: [earth-science/soil-texture]
+    aliases: [available-water-capacity]
+    sources: [anderson-introduction-soil-science, ochsner-rain-or-shine]
+
+  - id: surface-and-sprinkler-irrigation
+    title: Surface and sprinkler irrigation
+    summary: Furrow and flood irrigation soak land by gravity, while sprinklers imitate rain. Wind drift, runoff and evaporation reduce their delivery efficiency.
+    level: foundations
+    needs: [plant-available-water]
+    related: [earth-science/infiltration-and-runoff]
+    aliases: [furrow-irrigation, sprinkler-irrigation]
+    sources: [lakhiar-review-precision-irrigation-water, wikipedia-drip-irrigation]
+
+  - id: drip-irrigation
+    title: Drip and subsurface irrigation
+    summary: Narrow tubes release water slowly straight into the root zone, keeping leaves drier and curbing evaporation, though emitters need clean, filtered water.
+    level: foundations
+    needs: [surface-and-sprinkler-irrigation]
+    aliases: [trickle-irrigation, micro-irrigation]
+    sources: [wikipedia-drip-irrigation, lakhiar-review-precision-irrigation-water]
+
+  - id: artificial-field-drainage
+    title: Field drainage systems
+    summary: Buried perforated pipes or open ditches lower a high water table after heavy rain, bringing air back into flooded root zones.
+    level: foundations
+    needs: [field-capacity-and-wilting, soil-colour-and-drainage]
+    related: [botany/flooding]
+    aliases: [tile-drainage, subsurface-drainage]
+    sources: [ochsner-rain-or-shine, anderson-introduction-soil-science]
+
+  - id: mulching-and-evaporation
+    title: Mulching to save moisture
+    summary: Covering bare ground with straw, leaves or film shades the surface, blocks raindrop splash and slows water escaping into dry air.
+    level: foundations
+    needs: [plant-available-water]
+    related: [earth-science/evapotranspiration]
+    aliases: [agricultural-mulch]
+    sources: [el-beltagi-mulching-sustainable-water, ochsner-rain-or-shine]
+
+lessons:
+  - id: the-soil-sponge
+    title: The soil sponge
+    short: The soil sponge
+    goal: Measure how much water a soil can hold and actually share with crops.
+    teaches: [field-capacity-and-wilting, plant-available-water]
+
+  - id: moving-water-to-roots
+    title: Delivering water to roots
+    short: Delivering water
+    goal: Compare furrow, sprinkler and drip watering for waste, leaf wetness and clogging.
+    teaches: [surface-and-sprinkler-irrigation, drip-irrigation]
+
+  - id: drains-and-mulch
+    title: Too wet and too dry
+    short: Drains and mulch
+    goal: See how buried pipes rescue drowned roots and how surface mulch holds rain in.
+    teaches: [artificial-field-drainage, mulching-and-evaporation]
+
+checkpoint:
+  id: water-for-crops-checkpoint
+  title: Balance the water budget
+  short: Checkpoint
+  goal: Choose drainage, mulch or watering methods for sandy, loamy and poorly drained clay fields.

@@ -1,0 +1,91 @@
+format: unit/1
+id: genomic-and-precision-breeding
+title: Genomic and precision breeding
+question: "How can breeders pick the best wheat or rice line before it ever grows in a field?"
+summary: Marker-assisted selection, linear indices, genomic prediction, speed breeding, stress ideotypes and genebank diversity.
+
+animal:
+  model: soybean-cyst-nematode
+  name: Soybean cyst nematode
+  story: >-
+    Heterodera glycines can cut soybean yields by 40 per cent without obvious leaf symptoms. Because over 90 per cent of resistant Iowa cultivars trace to one line, PI 88788, nematode populations now overcome it.
+  source: wikipedia-soybean-cyst-nematode
+  where: "Lead paragraph and Resistant soybean varieties: PI 88788 section"
+  link: https://en.wikipedia.org/wiki/Soybean_cyst_nematode
+
+concepts:
+  - id: marker-assisted-selection
+    title: Marker-assisted selection
+    summary: DNA markers linked tightly to resistance or quality genes let breeders screen seedlings in the lab, skipping years of field inoculation and backcross guesswork.
+    level: expert
+    needs: [backcross-breeding, genetics/genetic-marker]
+    aliases: [mas, qtl-pyramiding]
+    sources: [reynolds-wheat-improvement, ali-rice-improvement]
+
+  - id: linear-selection-indices
+    title: Linear selection indices for crops
+    summary: Combining genetic correlations, trait heritabilities and economic weights into one linear score maximises simultaneous gains across yield, grain protein and disease resistance.
+    level: expert
+    needs: [pure-line-and-pedigree-selection, genetics/response-to-selection, multi-environment-trials]
+    aliases: [smith-hazel-index]
+    sources: [ceron-rojas-linear-selection-indices-modern-plant]
+
+  - id: genomic-prediction-models
+    title: Genomic prediction and machine learning
+    summary: Whole-genome marker panels train statistical and machine-learning models to predict complex polygenic traits in untested lines, dramatically shortening each breeding cycle.
+    level: expert
+    needs: [marker-assisted-selection, genetics/polygenic-score, genotype-by-environment-interaction]
+    related: [ai-and-machine-learning/neural-networks]
+    aliases: [genomic-selection]
+    sources: [montesinos-lopez-genomic-prediction]
+
+  - id: speed-breeding
+    title: Speed breeding and gene editing
+    summary: Extended growth-chamber lighting pushes wheat through five to six generations yearly, pairing naturally with precision editing to stack beneficial alleles faster.
+    level: expert
+    needs: [genomic-prediction-models, genetics/crispr-cas9]
+    related: [genetics/transgenic-organism]
+    aliases: [accelerated-generation]
+    sources: [reynolds-wheat-improvement, ali-rice-improvement]
+
+  - id: stress-resilient-crop-ideotypes
+    title: Breeding drought and salt ideotypes
+    summary: Ideotype breeding targets plant blueprints such as deeper roots, stay-green leaves and sodium exclusion to stabilise harvests under intensifying heat, drought and salinity.
+    level: expert
+    needs: [crop-water-use-efficiency, soil-salinity-and-sodicity, botany/drought-response]
+    related: [botany/carbon-pumps-for-crops, botany/nitrogen-fixing-cereals]
+    aliases: [crop-ideotype]
+    sources: [kane-crop-adaptation-improvement-drought-prone, melino-salt-tolerant-crops, dietz-drought-crop-yield]
+
+  - id: crop-wild-relatives-and-genebanks
+    title: Wild relatives and genebank collections
+    summary: Ancient landraces and wild cousins carry rare alleles for resistance and nutrition lost in domestication bottlenecks, safeguarded in genebanks for future breeding.
+    level: expert
+    needs: [mutation-and-polyploid-breeding, botany/seed-banking]
+    aliases: [plant-genetic-resources, crop-wild-relatives]
+    sources: [salgotra-genetic-diversity-conservation-utilization, reynolds-wheat-improvement]
+
+lessons:
+  - id: markers-and-indices
+    title: DNA markers and linear indices
+    short: Markers and indices
+    goal: Stack disease genes with linked DNA tags and balance multiple traits using weighted indices.
+    teaches: [marker-assisted-selection, linear-selection-indices]
+
+  - id: predicting-and-speeding
+    title: Genomic prediction and speed
+    short: Genomic prediction
+    goal: Estimate breeding value from whole genomes and compress generation times inside light chambers.
+    teaches: [genomic-prediction-models, speed-breeding]
+
+  - id: blueprints-and-wild-alleles
+    title: Resilient ideotypes and genebanks
+    short: Ideotypes and genebanks
+    goal: Design drought- and salt-ready plant shapes powered by landrace and wild-relative diversity.
+    teaches: [stress-resilient-crop-ideotypes, crop-wild-relatives-and-genebanks]
+
+checkpoint:
+  id: genomic-and-precision-breeding-checkpoint
+  title: Replace a broken resistance gene
+  short: Checkpoint
+  goal: Combine genebank screening, markers, genomic prediction and speed breeding against an evolving pest.

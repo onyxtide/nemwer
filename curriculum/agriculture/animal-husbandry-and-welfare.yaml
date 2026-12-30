@@ -1,0 +1,88 @@
+format: unit/1
+id: animal-husbandry-and-welfare
+title: Animal husbandry and welfare
+question: "How do farmers house, handle and care for animals without guesswork?"
+summary: Welfare frameworks, low-stress handling, housing and heat stress, farm biosecurity and managed reproduction.
+
+animal:
+  model: nile-tilapia
+  name: Nile tilapia
+  story: >-
+    A 4,000-year-old Egyptian tomb depicts tilapia in artificial ponds, hinting at early fish farming. Females incubate eggs and fry inside their mouths for twelve days, helping make them hardy farmed fish.
+  source: wikipedia-nile-tilapia
+  where: Parental care and Human use sections
+  link: https://en.wikipedia.org/wiki/Nile_tilapia
+
+concepts:
+  - id: animal-welfare-five-freedoms
+    title: Frameworks of animal welfare
+    summary: Modern welfare science weighs health, nutrition, physical comfort, natural behaviour and mental state, moving beyond mere survival to measurable well-being.
+    level: core
+    needs: [feed-energy-and-protein]
+    aliases: [five-freedoms, five-domains]
+    sources: [pawlisch-introduction-animal-science]
+
+  - id: flight-zones-and-handling
+    title: Flight zones and calm handling
+    summary: Livestock keep a safety distance called the flight zone and turn around a balance point at the shoulder. Quiet design lowers stress and bruising.
+    level: core
+    needs: [animal-welfare-five-freedoms]
+    aliases: [flight-zone, point-of-balance]
+    sources: [pawlisch-introduction-animal-science]
+
+  - id: housing-and-thermal-stress
+    title: Ventilation, bedding and heat stress
+    summary: Temperature, humidity, airflow and dry bedding shape whether livestock stay in their comfort zone. Heat stress cuts feed intake, growth and fertility.
+    level: core
+    needs: [animal-welfare-five-freedoms, physics/temperature]
+    aliases: [thermoneutral-zone, temperature-humidity-index]
+    sources: [pawlisch-introduction-animal-science, godde-climate-change-livestock]
+
+  - id: livestock-biosecurity-basics
+    title: Biosecurity barriers on farms
+    summary: Clean boots, quarantine periods, pest exclusion and separating age groups interrupt pathogen spread between herds without relying on routine antibiotics.
+    level: core
+    needs: [microbiology-and-immunology/antibiotic-resistance, housing-and-thermal-stress]
+    aliases: [farm-biosecurity]
+    sources: [pawlisch-introduction-animal-science]
+
+  - id: managed-reproduction
+    title: Oestrous cycles and artificial insemination
+    summary: Timing breeding to ovulation windows and using screened, chilled semen lets farms spread superior genetics safely and match births to pasture seasons.
+    level: core
+    needs: [biology/artificial-selection, feed-energy-and-protein]
+    aliases: [artificial-insemination, oestrous-synchronisation]
+    sources: [pawlisch-introduction-animal-science]
+
+  - id: precision-livestock-sensing
+    title: Sensors in livestock monitoring
+    summary: Ear tags, pedometers and acoustic sensors track rumination, movement and barn air continuously, flagging early welfare or heat-stress shifts.
+    level: core
+    needs: [housing-and-thermal-stress, flight-zones-and-handling]
+    aliases: [precision-livestock-farming]
+    sources: [wikipedia-precision-agriculture, holden-introduction-biosystems-engineering]
+
+lessons:
+  - id: welfare-and-movement
+    title: Welfare and calm handling
+    short: Welfare and handling
+    goal: Judge living conditions using welfare domains and move animals smoothly using flight zones.
+    teaches: [animal-welfare-five-freedoms, flight-zones-and-handling]
+
+  - id: barns-and-biosecurity
+    title: Comfort zones and biosecurity
+    short: Comfort and biosecurity
+    goal: Link airflow, humidity and clean farm borders to lower stress and disease transmission.
+    teaches: [housing-and-thermal-stress, livestock-biosecurity-basics]
+
+  - id: breeding-timing-and-tags
+    title: Reproduction and herd sensors
+    short: Reproduction and sensors
+    goal: See how timed breeding and continuous sensors support modern herd management.
+    teaches: [managed-reproduction, precision-livestock-sensing]
+
+checkpoint:
+  id: animal-husbandry-and-welfare-checkpoint
+  title: Audit a livestock shed
+  short: Checkpoint
+  goal: Spot handling, airflow, biosecurity and sensor clues across a busy farm.

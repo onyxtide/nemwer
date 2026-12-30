@@ -1,0 +1,88 @@
+format: unit/1
+id: livestock-genetics-and-health
+title: Livestock genetics and health
+question: "How can you tell whether a prize cow owes its milk yield to genes or good grass?"
+summary: Estimated breeding values, livestock indices, crossbreeding, enteric methane biology, heat resilience and climate impacts.
+
+animal:
+  model: rhode-island-red
+  name: Rhode Island Red
+  story: >-
+    Bred in late nineteenth-century New England by crossing Malay and brown Leghorn fowl, this dual-purpose bird laid both eggs and meat. Later selection split off specialist industrial layers and commercial hybrids.
+  source: wikipedia-rhode-island-red
+  where: Lead paragraph, History and Use sections
+  link: https://en.wikipedia.org/wiki/Rhode_Island_Red
+
+concepts:
+  - id: estimated-breeding-values
+    title: Estimated breeding values
+    summary: EBVs strip out feed, barn and year differences using pedigree and performance records, predicting how much genetic merit an animal passes to offspring.
+    level: advanced
+    needs: [genetics/heritability, genetics/polygenic-trait, managed-reproduction]
+    aliases: [ebv, blup-breeding]
+    sources: [pawlisch-introduction-animal-science]
+
+  - id: livestock-selection-indices
+    title: Balanced livestock selection indices
+    summary: Selecting solely for milk or growth harms fertility and longevity. Weighted indices blend yield, health, feed efficiency and welfare traits together.
+    level: advanced
+    needs: [estimated-breeding-values, genetics/response-to-selection]
+    aliases: [breeding-goal-index]
+    sources: [pawlisch-introduction-animal-science, ceron-rojas-linear-selection-indices-modern-plant]
+
+  - id: crossbreeding-and-complementarity
+    title: Crossbreeding and breed complementarity
+    summary: Crossing hardy heat-tolerant breeds with high-yield lines combines complementary strengths and hybrid vigour, as in tropical zebu-by-taurine dairy herds.
+    level: advanced
+    needs: [heterosis-and-inbred-lines, estimated-breeding-values]
+    aliases: [breed-complementarity, terminal-cross]
+    sources: [wikipedia-heterosis, wikipedia-zebu, pawlisch-introduction-animal-science]
+
+  - id: enteric-methane-biology
+    title: Enteric methane in ruminants
+    summary: Rumen archaea recycle leftover hydrogen from fibre fermentation into methane gas. Better forage digestibility and feed chemistry alter emissions per kilogram of milk.
+    level: advanced
+    needs: [ruminant-digestive-tract, microbiology-and-immunology/methane-cycle]
+    aliases: [enteric-fermentation]
+    sources: [epa-enteric-fermentation-ch4, beauchemin-path-net-zero-dairy]
+
+  - id: sustainable-livestock-feeds
+    title: Circular by-product and novel feeds
+    summary: By-products like oilseed meals, crop residues and farmed insect larvae turn inedible leftovers into balanced protein, reducing competition with human food crops.
+    level: advanced
+    needs: [feed-energy-and-protein, enteric-methane-biology]
+    aliases: [alternative-animal-feeds]
+    sources: [ludgate-transforming-livestock-systems-better, wikipedia-hermetia-illucens]
+
+  - id: climate-impacts-on-livestock
+    title: Climate stress across livestock chains
+    summary: Heat waves, drought-hit pastures, water limits and shifting parasites strain animal production, hitting milk, eggs, forage stores and transport alike.
+    level: advanced
+    needs: [housing-and-thermal-stress, forage-and-grassland-systems, earth-science/greenhouse-gases]
+    aliases: [livestock-climate-risk]
+    sources: [godde-climate-change-livestock]
+
+lessons:
+  - id: genes-versus-grass
+    title: Separating genes from grass
+    short: EBVs and indices
+    goal: Read breeding values and see why single-trait selection can quietly weaken fertility.
+    teaches: [estimated-breeding-values, livestock-selection-indices]
+
+  - id: crosses-and-rumen-gas
+    title: Crosses and rumen methane
+    short: Crosses and methane
+    goal: Match breed crosses to climate and trace how rumen fermentation produces methane.
+    teaches: [crossbreeding-and-complementarity, enteric-methane-biology]
+
+  - id: feeds-and-warming-farms
+    title: Better feeds in a warming world
+    short: Feeds and climate risk
+    goal: Weigh upcycled feed sources and map climate pressure across livestock supply chains.
+    teaches: [sustainable-livestock-feeds, climate-impacts-on-livestock]
+
+checkpoint:
+  id: livestock-genetics-and-health-checkpoint
+  title: Build a resilient herd plan
+  short: Checkpoint
+  goal: Balance EBVs, breed complementarity, rumen methane, feed efficiency and heat risks.

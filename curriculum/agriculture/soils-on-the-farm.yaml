@@ -1,0 +1,91 @@
+format: unit/1
+id: soils-on-the-farm
+title: Soils on the farm
+question: "What separates fertile farmland from plain dirt?"
+summary: How soil clumps, pores, colour, humus and basic tests reveal whether a field can grow healthy crops.
+
+animal:
+  model: dipluran
+  name: Dipluran
+  story: >-
+    These eyeless, wingless two-pronged bristletails live unseen in moist soil, leaf litter and humus. Scientists survey them to judge soil quality and track nutrient depletion caused by farming.
+  source: wikipedia-diplura
+  where: Lead paragraph, Anatomy and Ecology sections
+  link: https://en.wikipedia.org/wiki/Diplura
+
+concepts:
+  - id: soil-structure-and-aggregates
+    title: Soil structure and aggregates
+    summary: Sand, silt and clay bind into crumbs called aggregates. Strong aggregates resist rain impact and keep pathways open for air and roots.
+    level: foundations
+    needs: [earth-science/soil, ecology/soil-as-habitat]
+    related: [earth-science/soil-texture]
+    aliases: [soil-aggregates, aggregate-stability]
+    sources: [anderson-introduction-soil-science, silva-soil-engineers]
+
+  - id: bulk-density-and-porosity
+    title: Bulk density and pore space
+    summary: Bulk density measures dry soil mass per total volume. Higher density means fewer open pores for water, oxygen and growing roots.
+    level: foundations
+    needs: [soil-structure-and-aggregates]
+    aliases: [bulk-density, soil-porosity]
+    sources: [anderson-introduction-soil-science]
+
+  - id: soil-colour-and-drainage
+    title: Reading soil colour
+    summary: Dark topsoil hints at rich organic matter. Rust-coloured mottles or grey subsoil reveal waterlogged spots where oxygen runs low.
+    level: foundations
+    needs: [earth-science/soil]
+    related: [earth-science/soil-horizons]
+    aliases: [soil-colour, munsell-soil-colour]
+    sources: [anderson-introduction-soil-science]
+
+  - id: soil-organic-matter-care
+    title: Building soil humus
+    summary: Leaving crop residues, manure and compost adds decaying organic matter that holds water, feeds soil microbes and glues crumbs together.
+    level: foundations
+    needs: [soil-structure-and-aggregates, microbiology-and-immunology/composting]
+    related: [ecology/soil-organic-matter]
+    aliases: [humus-management]
+    sources: [anderson-introduction-soil-science, albright-throwing-apple-core-out]
+
+  - id: soil-compaction-basics
+    title: Farm traffic and soil compaction
+    summary: Heavy tyres on wet fields crush large pores into dense layers. Roots struggle to push deeper, and rain runs off instead of soaking in.
+    level: foundations
+    needs: [bulk-density-and-porosity]
+    aliases: [soil-compaction]
+    sources: [anderson-introduction-soil-science, wikipedia-no-till-farming]
+
+  - id: soil-testing-basics
+    title: Sampling and testing farm soil
+    summary: Mixing cores from across a uniform field gives a representative sample. Lab tests estimate pH, organic matter and plant-available nutrients.
+    level: foundations
+    needs: [mathematics/sampling, soil-colour-and-drainage]
+    aliases: [soil-test, soil-sampling]
+    sources: [anderson-introduction-soil-science, sedlacek-too-much-fertilizer-problem]
+
+lessons:
+  - id: crumbs-and-pores
+    title: Crumbs and open pores
+    short: Crumbs and open pores
+    goal: See why healthy farm soil needs both solid crumbs and empty spaces.
+    teaches: [soil-structure-and-aggregates, bulk-density-and-porosity]
+
+  - id: colours-and-humus
+    title: Colours, humus and rot
+    short: Colours and humus
+    goal: Read soil colour clues and see how organic matter strengthens a field.
+    teaches: [soil-colour-and-drainage, soil-organic-matter-care]
+
+  - id: squashed-soil-and-tests
+    title: Compacted fields and soil tests
+    short: Compaction and tests
+    goal: Spot how heavy wheels squash pores and how representative samples reveal hidden shortages.
+    teaches: [soil-compaction-basics, soil-testing-basics]
+
+checkpoint:
+  id: soils-on-the-farm-checkpoint
+  title: Diagnose a tired field
+  short: Checkpoint
+  goal: Combine crumbs, density, colour and sample tests to assess why one corner of a field yields poorly.

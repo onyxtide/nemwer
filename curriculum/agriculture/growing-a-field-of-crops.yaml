@@ -1,0 +1,90 @@
+format: unit/1
+id: growing-a-field-of-crops
+title: Growing a field of crops
+question: "Why do farmers rarely plant the same crop in a field twice?"
+summary: Crop rotations, legume breaks, cover crops, tillage choices, intercropping and reading fertiliser labels.
+
+animal:
+  model: alfalfa-leafcutter-bee
+  name: Alfalfa leafcutter bee
+  story: >-
+    This solitary European bee cuts leaf discs to line tunnel nests instead of making honey. Farmers chill its dormant prepupae and warm them so adults emerge as alfalfa blooms.
+  source: wikipedia-megachile-rotundata
+  where: Lead paragraph, Nest construction and Pollination sections
+  link: https://en.wikipedia.org/wiki/Megachile_rotundata
+
+concepts:
+  - id: crop-rotation
+    title: Crop rotation sequences
+    summary: Planting different crop families in successive seasons breaks specialist pest cycles, spreads nutrient demand and steadies yields against weather swings.
+    level: foundations
+    needs: [botany/taming-plants, soil-organic-matter-care]
+    aliases: [rotation-effect, norfolk-four-course]
+    sources: [wikipedia-crop-rotation, yang-cropping-systems-soil-health]
+
+  - id: legume-breaks
+    title: Legume breaks and nitrogen
+    summary: Peas, beans and clover host nitrogen-fixing root bacteria. When their roots decay, leftover nitrogen feeds the demanding cereal planted next.
+    level: foundations
+    needs: [crop-rotation, botany/minerals-from-soil]
+    related: [botany/root-nodules, ecology/nitrogen-cycle]
+    aliases: [green-manure, legume-rotation]
+    sources: [wikipedia-crop-rotation, berckx-root-lumps, zhao-legume-rotations-yield]
+
+  - id: cover-crops
+    title: Cover crops between harvests
+    summary: Fast-growing rye, clover or vetch blanket bare soil off-season, trapping leftover nitrate, blocking erosion and adding organic matter.
+    level: foundations
+    needs: [soil-organic-matter-care, mulching-and-evaporation]
+    aliases: [catch-crop]
+    sources: [scavo-cover-crops, abdalla-critical-review-impacts-cover, wikipedia-crop-rotation]
+
+  - id: tillage-and-no-till
+    title: Ploughing and no-till systems
+    summary: Ploughing buries weeds and warms spring soil but speeds erosion and humus loss. No-till drills seed through residue, trading off harder weed control.
+    level: foundations
+    needs: [soil-structure-and-aggregates, soil-compaction-basics]
+    aliases: [no-till, zero-tillage, conservation-tillage]
+    sources: [wikipedia-no-till-farming, anderson-introduction-soil-science]
+
+  - id: intercropping-and-polyculture
+    title: Intercropping and polyculture
+    summary: Growing complementary crops together, like maize, climbing beans and squash, shares light, suppresses weeds and cuts the risk of total failure.
+    level: foundations
+    needs: [crop-rotation]
+    aliases: [mixed-cropping, three-sisters]
+    sources: [wikipedia-crop-rotation, chen-plant-diversity-microbial-biomass]
+
+  - id: fertiliser-labels-and-npk
+    title: Reading N-P-K fertiliser labels
+    summary: Three numbers show the mass percentages of nitrogen, phosphorus and potassium equivalents. Excess runs into rivers and feeds algal blooms.
+    level: foundations
+    needs: [botany/minerals-from-soil, soil-testing-basics]
+    related: [ecology/eutrophication]
+    aliases: [npk-ratio, fertiliser-analysis]
+    sources: [anderson-introduction-soil-science, sedlacek-too-much-fertilizer-problem]
+
+lessons:
+  - id: changing-crops-by-year
+    title: Changing crops each year
+    short: Changing crops each year
+    goal: Understand how rotating crop families and adding legumes rebuilds soil fertility.
+    teaches: [crop-rotation, legume-breaks]
+
+  - id: covers-and-ploughs
+    title: Cover crops and no-till
+    short: Covers and no-till
+    goal: Weigh keeping living roots and stubble on the surface against turning soil with a plough.
+    teaches: [cover-crops, tillage-and-no-till]
+
+  - id: shared-fields-and-labels
+    title: Mixed plots and N-P-K bags
+    short: Mixed plots and N-P-K
+    goal: See why pairing species helps a plot and what the three numbers on a fertiliser bag mean.
+    teaches: [intercropping-and-polyculture, fertiliser-labels-and-npk]
+
+checkpoint:
+  id: growing-a-field-of-crops-checkpoint
+  title: Plan a four-year field
+  short: Checkpoint
+  goal: Design a multi-year rotation using cover crops, tillage choices and matched nutrients.

@@ -1,0 +1,90 @@
+format: unit/1
+id: measuring-forests-and-woodlands
+title: Measuring forests and woodlands
+question: "How do foresters measure the timber and age of a forest without cutting it down?"
+summary: Measuring slope, tree height, diameter, age, crown class, site index and classic silvicultural harvest systems.
+
+animal:
+  model: emerald-ash-borer
+  name: Emerald ash borer
+  story: >-
+    Larvae of this metallic-green beetle carve winding galleries under ash bark, cutting off water and killing trees. Foresters time traps and monitoring using accumulated degree-days above 10 degrees Celsius.
+  source: wikipedia-emerald-ash-borer
+  where: Life cycle and Host plants sections
+  link: https://en.wikipedia.org/wiki/Emerald_ash_borer
+
+concepts:
+  - id: slope-and-tree-height-measurement
+    title: Slope and clinometer tree height
+    summary: Foresters measure percentage slope with a clinometer and use horizontal distance plus top and base angles to find tall tree heights safely.
+    level: core
+    needs: [mathematics/sampling]
+    aliases: [percent-slope, hypsometer]
+    sources: [deyoung-forest-measurements, moore-quantitative-problem-solving-natural-resources]
+
+  - id: diameter-at-breast-height
+    title: Diameter at breast height
+    summary: DBH measures trunk thickness at a standard chest height, letting foresters compare trees across sites and estimate basal area and timber volume.
+    level: core
+    needs: [slope-and-tree-height-measurement]
+    aliases: [dbh, basal-area]
+    sources: [deyoung-forest-measurements]
+
+  - id: tree-age-and-increment-boring
+    title: Tree age and increment cores
+    summary: Young conifers reveal age from branch whorls; older stems require a slender increment borer core to count annual growth rings cleanly.
+    level: core
+    needs: [diameter-at-breast-height, botany/heartwood-and-sapwood]
+    aliases: [increment-boring, ring-count]
+    sources: [deyoung-forest-measurements]
+
+  - id: crown-class-and-live-crown-ratio
+    title: Crown class and live crown ratio
+    summary: "Crown class ranks how much sunlight a tree's canopy receives, while live crown ratio compares green crown length to total height to gauge vigour."
+    level: core
+    needs: [slope-and-tree-height-measurement]
+    related: [botany/forest-layers]
+    aliases: [live-crown-ratio, crown-class]
+    sources: [deyoung-forest-measurements]
+
+  - id: site-index-and-productivity
+    title: Site index and stand quality
+    summary: Site index tracks the height dominant, uncrowded trees reach at a standard base age, separating soil and climate quality from crowding effects.
+    level: core
+    needs: [tree-age-and-increment-boring, crown-class-and-live-crown-ratio]
+    aliases: [site-index, forest-productivity]
+    sources: [deyoung-forest-measurements]
+
+  - id: silvicultural-systems
+    title: Thinning and silvicultural systems
+    summary: Silviculture guides forest regeneration via clearcutting, shelterwood, seed-tree or uneven-aged selection cuts, trading light, timber flow and habitat continuity.
+    level: core
+    needs: [site-index-and-productivity]
+    related: [botany/forest-types]
+    aliases: [silviculture, shelterwood-system]
+    sources: [deyoung-forest-measurements, ameray-forest-carbon-management]
+
+lessons:
+  - id: height-and-trunk-size
+    title: Measuring slope, height and DBH
+    short: Slope, height and DBH
+    goal: Use angles and standard trunk heights to estimate tree size from the forest floor.
+    teaches: [slope-and-tree-height-measurement, diameter-at-breast-height]
+
+  - id: rings-and-canopy-share
+    title: Tree age and canopy vigour
+    short: Tree age and crowns
+    goal: Read annual growth rings from narrow cores and rank trees by crown light and green length.
+    teaches: [tree-age-and-increment-boring, crown-class-and-live-crown-ratio]
+
+  - id: site-quality-and-harvest
+    title: Site index and silviculture
+    short: Site index, silviculture
+    goal: Score woodland fertility with site index and compare even-aged with selection harvest systems.
+    teaches: [site-index-and-productivity, silvicultural-systems]
+
+checkpoint:
+  id: measuring-forests-and-woodlands-checkpoint
+  title: Survey a timber plot
+  short: Checkpoint
+  goal: Estimate stand height, basal area, vigour and site index before choosing a silvicultural plan.

@@ -1,0 +1,88 @@
+format: unit/1
+id: climate-carbon-and-farming-systems
+title: Climate, carbon and farming systems
+question: "Can farms feed ten billion people while pulling carbon out of the air?"
+summary: Agricultural GHG budgets, soil carbon limits, biochar, nitrogen efficiency, life-cycle trade-offs and sustainable intensification.
+
+animal:
+  model: black-soldier-fly
+  name: Black soldier fly
+  story: >-
+    Non-pest larvae of Hermetia illucens consume manure and food scraps, cutting waste volume by roughly half. They recycle organic leftovers into protein feed for fish and poultry plus nutrient-rich frass.
+  source: wikipedia-hermetia-illucens
+  where: "Human relevance and use: As decomposers in composting section"
+  link: https://en.wikipedia.org/wiki/Hermetia_illucens
+
+concepts:
+  - id: agricultural-greenhouse-gas-budget
+    title: Farm greenhouse gas fluxes
+    summary: Agriculture emits nitrous oxide from soils and manure, methane from ruminants and flooded rice, and carbon dioxide from tillage, fuel and land clearing.
+    level: expert
+    needs: [enteric-methane-biology, soil-redox-and-paddy-fields, earth-science/greenhouse-gases]
+    aliases: [nitrous-oxide-fluxes, ag-ghg-budget]
+    sources: [amelung-towards-global-scale-soil, beauchemin-path-net-zero-dairy, wikipedia-no-till-farming]
+
+  - id: soil-carbon-sequestration-limits
+    title: Limits and verification of soil carbon
+    summary: Soils can rebuild organic carbon up to saturation, yet gains can reverse quickly if tilled again. Honest accounting demands deep sampling and long-term verification.
+    level: expert
+    needs: [earth-science/soil-carbon, ecology/climate-carbon-feedback, soil-organic-matter-care]
+    aliases: [soil-carbon-mrv, carbon-saturation]
+    sources: [noordwijk-soils-carbon-stores-sinks, smith-how-measure-report-verify, amelung-towards-global-scale-soil]
+
+  - id: biochar-in-agriculture
+    title: Biochar and soil stability
+    summary: Heating biomass without oxygen yields porous charcoal that resists decay for centuries, often boosting pH and moisture in acidic sands but varying by feedstock.
+    level: expert
+    needs: [soil-carbon-sequestration-limits, cation-exchange-capacity]
+    aliases: [pyrogenic-carbon, biochar]
+    sources: [schmidt-biochar-agriculture-systematic-review]
+
+  - id: nitrogen-use-efficiency
+    title: Closing the nitrogen efficiency gap
+    summary: Globally crops capture only part of applied synthetic nitrogen. Split timing, legumes, deep placement and improved root traits cut leaching and nitrous oxide loss.
+    level: expert
+    needs: [macronutrient-management, chemistry/haber-bosch-process, agricultural-greenhouse-gas-budget]
+    aliases: [nue]
+    sources: [govindasamy-nitrogen-use-efficiencya-key, oldfield-global-meta-analysis-relationship]
+
+  - id: life-cycle-assessment-in-farming
+    title: Life-cycle trade-offs and land sharing
+    summary: Measuring emissions per hectare can disagree with emissions per tonne of food. Lower yields on one field can trigger forest clearing somewhere else.
+    level: expert
+    needs: [agricultural-greenhouse-gas-budget, harvest-index]
+    aliases: [ag-lca, land-sparing-vs-sharing]
+    sources: [our-world-in-data, jain-sustainable-intensification-smallholders, oldfield-global-meta-analysis-relationship]
+
+  - id: sustainable-intensification-trade-offs
+    title: Smallholder sustainable intensification
+    summary: Closing yield gaps on smallholder farms combines improved seed, water harvesting, legumes and soil care, while weighing labour, finance, risk and local ecology.
+    level: expert
+    needs: [life-cycle-assessment-in-farming, degraded-land-restoration]
+    aliases: [sustainable-intensification]
+    sources: [jain-sustainable-intensification-smallholders, olsson-worlds-arable-land]
+
+lessons:
+  - id: fluxes-and-carbon-limits
+    title: Farm gases and carbon ceilings
+    short: Farm gases and carbon
+    goal: Balance N2O, CH4 and CO2 sources against realistic, verifiable soil carbon storage limits.
+    teaches: [agricultural-greenhouse-gas-budget, soil-carbon-sequestration-limits]
+
+  - id: char-and-nitrogen-gaps
+    title: Biochar and nitrogen efficiency
+    short: Biochar and nitrogen
+    goal: Evaluate when biochar actually helps yields and trace lost reactive nitrogen from bag to air.
+    teaches: [biochar-in-agriculture, nitrogen-use-efficiency]
+
+  - id: trade-offs-at-scale
+    title: Footprints and smallholder trade-offs
+    short: LCA and intensification
+    goal: Compare per-hectare with per-tonne accounting and weigh smallholder intensification realities.
+    teaches: [life-cycle-assessment-in-farming, sustainable-intensification-trade-offs]
+
+checkpoint:
+  id: climate-carbon-and-farming-systems-checkpoint
+  title: Audit a regenerative pledge
+  short: Checkpoint
+  goal: Test carbon permanence, biochar claims, N2O fluxes and leakage trade-offs per tonne of food.

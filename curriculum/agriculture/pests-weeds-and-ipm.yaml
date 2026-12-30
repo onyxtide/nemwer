@@ -1,0 +1,88 @@
+format: unit/1
+id: pests-weeds-and-ipm
+title: Pests, weeds and IPM
+question: "Why does killing every bug in a field often make a pest outbreak worse?"
+summary: Integrated pest management, economic thresholds, scouting, weed competition, the disease triangle and biological control.
+
+animal:
+  model: vedalia-beetle
+  name: Vedalia beetle
+  story: >-
+    In 1888, 514 vedalia ladybirds were brought from Australia to California to devour cottony cushion scale wrecking citrus groves. Their rapid triumph became a textbook case of biological pest control.
+  source: wikipedia-novius-cardinalis
+  where: Lead paragraph and As a biological control agent section
+  link: https://en.wikipedia.org/wiki/Novius_cardinalis
+
+concepts:
+  - id: integrated-pest-management
+    title: Integrated pest management
+    summary: IPM layers prevention, monitoring, cultural tweaks, resistant varieties and natural enemies first, keeping chemical options as targeted last resorts.
+    level: core
+    needs: [ecology/natural-pest-control, crop-rotation]
+    aliases: [ipm]
+    sources: [deguine-integrated-pest-management, sikora-integrated-nematode-management-world]
+
+  - id: economic-injury-level
+    title: Economic thresholds and injury levels
+    summary: A few pests rarely justify intervention. The economic threshold flags when pest density will soon cross the point where damage exceeds control cost.
+    level: core
+    needs: [integrated-pest-management, yield-components]
+    aliases: [economic-threshold, eil]
+    sources: [deguine-integrated-pest-management]
+
+  - id: pest-scouting-and-sampling
+    title: Scouting fields for pests
+    summary: Walking random paths, checking sticky traps and counting insects per leaf turn guesswork into reliable population estimates before damage spreads.
+    level: core
+    needs: [economic-injury-level, mathematics/sampling]
+    aliases: [crop-scouting, pheromone-trap]
+    sources: [deguine-integrated-pest-management, wikipedia-boll-weevil]
+
+  - id: weed-competition-and-critical-period
+    title: Weed competition and critical windows
+    summary: Weeds steal light, water and nutrients most harmfully during early crop establishment. Once crop canopies close, late weeds cut yield far less.
+    level: core
+    needs: [crop-rotation, tillage-and-no-till]
+    aliases: [critical-period-weed-control]
+    sources: [deguine-integrated-pest-management, wikipedia-crop-rotation]
+
+  - id: crop-disease-triangle
+    title: The plant disease triangle
+    summary: "Outbreaks require three corners at once: a susceptible host, a capable pathogen and favourable weather. Removing any single corner breaks the epidemic."
+    level: core
+    needs: [microbiology-and-immunology/fungus, integrated-pest-management]
+    aliases: [disease-triangle]
+    sources: [singh-wheat-disease-resistance, munkvold-seed-pathology-challenges-advances]
+
+  - id: biological-control-agents
+    title: Classical and conservation biocontrol
+    summary: Predators, parasitoids and insect diseases keep pests down when spared by habitat strips and selective tools, though introduced agents must be strictly vetted.
+    level: core
+    needs: [integrated-pest-management, ecology/natural-pest-control]
+    aliases: [biocontrol, parasitoid-release]
+    sources: [wikipedia-novius-cardinalis, wikipedia-chrysoperla-carnea, deguine-integrated-pest-management]
+
+lessons:
+  - id: layers-and-thresholds
+    title: IPM layers and thresholds
+    short: IPM and thresholds
+    goal: See why farms tolerate low pest counts and trigger action only near an economic threshold.
+    teaches: [integrated-pest-management, economic-injury-level]
+
+  - id: scouts-and-weeds
+    title: Scouting bugs and weed timing
+    short: Scouting and weeds
+    goal: Sample fields cleanly and find the early growth window when weeds cause the deepest yield loss.
+    teaches: [pest-scouting-and-sampling, weed-competition-and-critical-period]
+
+  - id: triangle-and-allies
+    title: Disease triangle and allies
+    short: Disease triangle, allies
+    goal: Break crop epidemics by removing one triangle corner and recruiting natural predators.
+    teaches: [crop-disease-triangle, biological-control-agents]
+
+checkpoint:
+  id: pests-weeds-and-ipm-checkpoint
+  title: Rescue an infested orchard
+  short: Checkpoint
+  goal: Combine scouting counts, thresholds, weed timing, the disease triangle and biocontrol allies.

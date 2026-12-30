@@ -1,0 +1,88 @@
+format: unit/1
+id: aquaculture-and-pond-farming
+title: Aquaculture and pond farming
+question: "How do you farm fish in a pond without suffocating them?"
+summary: Freshwater and coastal farming systems, dissolved oxygen, nitrogen waste, stocking balance, fish health and climate risks.
+
+animal:
+  model: milkfish
+  name: Milkfish
+  story: >-
+    Farmed in Southeast Asian brackish ponds for roughly 1,800 years, milkfish graze natural mats of benthic algae called lab-lab. Harvests are smoked, dried, fermented, canned, frozen or carefully deboned.
+  source: wikipedia-milkfish
+  where: "Aquaculture: History, Farming methods and Processing sections"
+  link: https://en.wikipedia.org/wiki/Milkfish
+
+concepts:
+  - id: aquaculture-production-systems
+    title: Ponds, cages and recirculating tanks
+    summary: Earthen ponds rely on sunlight and natural food webs, sea cages exchange water freely and recirculating systems filter and reuse indoor tank water.
+    level: core
+    needs: [animal-welfare-five-freedoms]
+    aliases: [recirculating-aquaculture, cage-culture]
+    sources: [starling-topics-aquatic-animal-health, wikipedia-milkfish]
+
+  - id: pond-dissolved-oxygen
+    title: Dissolved oxygen swings in ponds
+    summary: Algae make oxygen by day but consume it at night alongside fish. Warm water holds less oxygen, risking dawn suffocation after cloudy spells.
+    level: core
+    needs: [aquaculture-production-systems, physics/temperature]
+    aliases: [dissolved-oxygen, nighttime-respiration]
+    sources: [starling-topics-aquatic-animal-health, wikipedia-milkfish]
+
+  - id: ammonia-and-biofiltration
+    title: Ammonia toxicity and biofilters
+    summary: Fish excrete ammonia across their gills; high pH and warmth make it toxic. Biofilter bacteria oxidise it through nitrite into safer nitrate.
+    level: core
+    needs: [aquaculture-production-systems, chemistry/ph-scale, ecology/nitrogen-cycle]
+    aliases: [nitrification-biofilter, total-ammonia-nitrogen]
+    sources: [starling-topics-aquatic-animal-health]
+
+  - id: polyculture-and-stocking-density
+    title: Stocking density and polyculture
+    summary: Crowding strains oxygen and raises disease transmission. Pairing species that feed at different pond depths uses waste and natural plankton more efficiently.
+    level: core
+    needs: [pond-dissolved-oxygen, ammonia-and-biofiltration]
+    aliases: [integrated-multi-trophic-aquaculture]
+    sources: [starling-topics-aquatic-animal-health, wikipedia-nile-tilapia]
+
+  - id: aquatic-stress-and-biosecurity
+    title: Aquatic stress and disease barriers
+    summary: Sudden shifts in temperature, salinity or handling weaken fish mucus and immunity, inviting parasites and bacteria. Screening fry and quarantine cut outbreaks.
+    level: core
+    needs: [livestock-biosecurity-basics, pond-dissolved-oxygen]
+    aliases: [fish-stress-response]
+    sources: [starling-topics-aquatic-animal-health]
+
+  - id: aquaculture-and-climate-change
+    title: Warming water and farmed seafood
+    summary: Rising temperatures, sea-level rise, acidification and extreme storms alter farm salinity, oxygen limits and disease ranges, driving species shifts and breeding.
+    level: core
+    needs: [pond-dissolved-oxygen, earth-science/greenhouse-gases]
+    aliases: [climate-resilient-aquaculture]
+    sources: [maulu-climate-change-effects-aquaculture]
+
+lessons:
+  - id: ponds-tanks-and-oxygen
+    title: Farmed water and oxygen
+    short: Water and oxygen
+    goal: Compare ponds, cages and indoor loops, and see why dawn is the riskiest hour for oxygen.
+    teaches: [aquaculture-production-systems, pond-dissolved-oxygen]
+
+  - id: nitrogen-and-crowding
+    title: Ammonia filters and stocking
+    short: Biofilters and stocking
+    goal: Trace fish nitrogen waste through biofilters and see how depth-sharing species balance ponds.
+    teaches: [ammonia-and-biofiltration, polyculture-and-stocking-density]
+
+  - id: healthy-fish-warming-seas
+    title: Fish health and warming water
+    short: Fish health and climate
+    goal: Link handling stress to outbreaks and weigh climate risks facing freshwater and coastal farms.
+    teaches: [aquatic-stress-and-biosecurity, aquaculture-and-climate-change]
+
+checkpoint:
+  id: aquaculture-and-pond-farming-checkpoint
+  title: Keep a brackish pond stable
+  short: Checkpoint
+  goal: Diagnose dawn oxygen drops, ammonia spikes and warming risks in a multi-species farm.

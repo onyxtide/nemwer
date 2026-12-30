@@ -1,0 +1,88 @@
+format: unit/1
+id: seed-science-and-pathology
+title: Seed science and pathology
+question: "How do seed producers keep millions of seeds genetically pure and disease-free?"
+summary: Maturation, ageing equations, physiological priming, seed-borne pathogens, health assays and quarantine safeguards.
+
+animal:
+  model: lesser-grain-borer
+  name: Lesser grain borer
+  story: >-
+    Both larvae and adults of Rhyzopertha dominica chew straight inside whole wheat and rice kernels, burrowing twelve metres deep in grain masses. Inspectors now use soft X-rays to spot hidden beetles inside seeds.
+  source: wikipedia-rhyzopertha-dominica
+  where: Diet, Infestation and Chemical control sections
+  link: https://en.wikipedia.org/wiki/Rhyzopertha_dominica
+
+concepts:
+  - id: seed-development-and-maturation
+    title: Seed filling and desiccation phase
+    summary: Maturing seeds build food reserves, then gain drying tolerance before losing water. Harvesting too early cuts vigour; too late invites weathering and sprouting.
+    level: advanced
+    needs: [recalcitrant-and-orthodox-seeds, botany/desiccation-tolerance]
+    aliases: [physiological-maturity]
+    sources: [dadlani-seed-science-technology]
+
+  - id: seed-longevity-and-ageing-equations
+    title: Predicting seed ageing
+    summary: Seed viability equations relate moisture and storage temperature to lifespan curves, letting genebanks and warehouses forecast when germination will drop.
+    level: advanced
+    needs: [seed-drying-and-storage, seed-development-and-maturation]
+    aliases: [viability-equation, ellis-roberts]
+    sources: [dadlani-seed-science-technology]
+
+  - id: seed-priming-and-enhancement
+    title: Seed priming and enhancement
+    summary: Controlled pre-hydration starts early metabolic repair without letting the root poke out, then re-drying yields faster, more synchronous emergence in stressful fields.
+    level: advanced
+    needs: [seed-vigour, seed-dormancy-breaking]
+    aliases: [osmopriming, hydropriming]
+    sources: [dadlani-seed-science-technology]
+
+  - id: seed-borne-pathogens
+    title: Seed-borne fungi, bacteria and viruses
+    summary: Pathogens hitchhiking on coats or inside embryos carry disease across continents and ignite outbreaks from the very first seedling leaf.
+    level: advanced
+    needs: [crop-disease-triangle, certified-seed-classes]
+    aliases: [seed-transmission]
+    sources: [munkvold-seed-pathology-challenges-advances, dadlani-seed-science-technology]
+
+  - id: seed-health-testing
+    title: Seed health assays and diagnostics
+    summary: Blotter incubation, antibody strips and DNA amplification detect trace infection inside huge seed lots before a single row is sown.
+    level: advanced
+    needs: [seed-borne-pathogens, genetics/genetic-marker]
+    aliases: [seed-diagnostics]
+    sources: [munkvold-seed-pathology-challenges-advances, dadlani-seed-science-technology]
+
+  - id: global-seed-supply-and-quarantine
+    title: Global seed trade and quarantine
+    summary: International phytosanitary certificates, field inspections and clean-stock borders stop hidden pests and pathogens from crossing oceans in commercial seed.
+    level: advanced
+    needs: [seed-health-testing, certified-seed-classes]
+    aliases: [phytosanitary-quarantine]
+    sources: [munkvold-seed-pathology-challenges-advances, dadlani-seed-science-technology, wikipedia-khapra-beetle]
+
+lessons:
+  - id: maturing-and-ageing
+    title: Filling, drying and ageing maths
+    short: Maturation and ageing
+    goal: Time seed harvest at physiological maturity and predict shelf life under changing warmth and moisture.
+    teaches: [seed-development-and-maturation, seed-longevity-and-ageing-equations]
+
+  - id: priming-and-hitchhikers
+    title: Priming and seed hitchhikers
+    short: Priming and pathogens
+    goal: Understand pre-germination priming and how microbes travel inside embryos and coats.
+    teaches: [seed-priming-and-enhancement, seed-borne-pathogens]
+
+  - id: testing-and-borders
+    title: Seed diagnostics and quarantine
+    short: Diagnostics, quarantine
+    goal: Trace how trace pathogen assays and phytosanitary rules protect global seed trade.
+    teaches: [seed-health-testing, global-seed-supply-and-quarantine]
+
+checkpoint:
+  id: seed-science-and-pathology-checkpoint
+  title: Clear an international seed lot
+  short: Checkpoint
+  goal: Check maturity, ageing curve, priming suitability, pathogen tests and quarantine safeguards.

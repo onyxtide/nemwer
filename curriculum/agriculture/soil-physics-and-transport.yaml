@@ -1,0 +1,88 @@
+format: unit/1
+id: soil-physics-and-transport
+title: Soil physics and transport
+question: "What physical laws govern water, heat and dissolved chemicals moving underground?"
+summary: Water potential, retention curves, conductivity, infiltration models, preferential solute transport and soil heat balance.
+
+animal:
+  model: mole-cricket
+  name: European mole cricket
+  story: >-
+    Armed with shovel-like forelegs, Gryllotalpa gryllotalpa carves branching tunnels over a metre deep in damp farm soils. Males even shape underground chambers that amplify their evening mating call.
+  source: wikipedia-gryllotalpa-gryllotalpa
+  where: Description, Range and habitat and Biology sections
+  link: https://en.wikipedia.org/wiki/Gryllotalpa_gryllotalpa
+
+concepts:
+  - id: soil-water-potential
+    title: Soil water potential
+    summary: Total water potential sums gravity, matric pull inside pores, osmotic solute effects and pressure. Water always flows from high potential to low potential.
+    level: advanced
+    needs: [field-capacity-and-wilting, earth-science/soil-water, cell-biology/osmosis]
+    aliases: [matric-potential]
+    sources: [ochsner-rain-or-shine]
+
+  - id: soil-water-retention-curve
+    title: Soil water retention curves
+    summary: "Plotting water content against suction shows pore-size distribution: sands dump water sharply at gentle suction, while clays release it gradually."
+    level: advanced
+    needs: [soil-water-potential, earth-science/soil-texture]
+    aliases: [characteristic-curve, pf-curve]
+    sources: [ochsner-rain-or-shine]
+
+  - id: hydraulic-conductivity
+    title: Saturated and unsaturated conductivity
+    summary: Buckingham-Darcy flow shows conductivity plunges steeply as soil dries and large water-filled pores empty, turning clay faster than sand when very dry.
+    level: advanced
+    needs: [soil-water-retention-curve, earth-science/darcys-law]
+    aliases: [buckingham-darcy, ksat]
+    sources: [ochsner-rain-or-shine]
+
+  - id: infiltration-models
+    title: Horton and Green-Ampt infiltration
+    summary: Dry soil sucks rain rapidly at first, then slows towards its saturated conductivity. Horton and Green-Ampt equations predict when ponding and runoff begin.
+    level: advanced
+    needs: [hydraulic-conductivity, earth-science/infiltration-and-runoff]
+    aliases: [green-ampt, horton-infiltration]
+    sources: [ochsner-rain-or-shine]
+
+  - id: solute-transport-and-preferential-flow
+    title: Solute transport and bypass flow
+    summary: Dissolved nitrates and agrochemicals move by advection and dispersion, yet cracks and worm burrows let spikes rush straight down towards groundwater.
+    level: advanced
+    needs: [hydraulic-conductivity, earth-science/groundwater]
+    aliases: [preferential-flow, macropore-bypass]
+    sources: [ochsner-rain-or-shine]
+
+  - id: soil-heat-and-surface-energy
+    title: Soil temperature and heat transfer
+    summary: Net radiation splits among warming air, evaporating water and conducting heat underground. Wet soils warm slowly because water stores huge amounts of heat.
+    level: advanced
+    needs: [mulching-and-evaporation, physics/heat, earth-science/evapotranspiration]
+    aliases: [soil-thermal-properties, surface-energy-balance]
+    sources: [ochsner-rain-or-shine]
+
+lessons:
+  - id: potential-and-pore-curves
+    title: Water potential and retention
+    short: Water potential, curves
+    goal: Predict water direction from potential gradients and read pore sizes off retention curves.
+    teaches: [soil-water-potential, soil-water-retention-curve]
+
+  - id: flow-and-ponding
+    title: Conductivity and infiltration
+    short: Flow and infiltration
+    goal: See why drying kills conductivity and when rainfall outpaces infiltration to start runoff.
+    teaches: [hydraulic-conductivity, infiltration-models]
+
+  - id: cracks-and-ground-heat
+    title: Bypass cracks and soil heat
+    short: Bypass flow and heat
+    goal: Trace fast chemical leaching through cracks and balance solar heat in damp versus dry fields.
+    teaches: [solute-transport-and-preferential-flow, soil-heat-and-surface-energy]
+
+checkpoint:
+  id: soil-physics-and-transport-checkpoint
+  title: Model a storm over cracked clay
+  short: Checkpoint
+  goal: Combine suction, conductivity, ponding time, bypass flow and soil warming in one field event.

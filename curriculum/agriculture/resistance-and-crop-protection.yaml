@@ -1,0 +1,89 @@
+format: unit/1
+id: resistance-and-crop-protection
+title: Resistance and crop protection
+question: "Why do weeds and insects eventually shrug off almost any single chemical?"
+summary: Modes of action, resistance mechanisms, herbicide evolution, environmental fate, novel sterol targets and suppressive soils.
+
+animal:
+  model: colorado-potato-beetle
+  name: Colorado potato beetle
+  story: >-
+    After moving from wild buffalo bur onto farmed potatoes around 1859, this striped beetle spread across continents and evolved resistance to 56 chemical insecticides, helped by a genome packed with mobile elements.
+  source: wikipedia-colorado-potato-beetle
+  where: Distribution, Importance of transposable elements and Insecticidal management sections
+  link: https://en.wikipedia.org/wiki/Colorado_potato_beetle
+
+concepts:
+  - id: pesticide-modes-of-action
+    title: How agrochemicals act on targets
+    summary: Insecticides, fungicides and herbicides disrupt specific nerves, respiration enzymes, cell walls or growth pathways; shared codes group chemicals by mode of action.
+    level: advanced
+    needs: [integrated-pest-management]
+    aliases: [irac-frac-hrac, mode-of-action]
+    sources: [wikipedia-pesticide-resistance, dahlin-loss-of-sterol-synthesis]
+
+  - id: target-site-and-metabolic-resistance
+    title: Mechanisms of pest resistance
+    summary: Repeated exposure selects rare survivors with altered target proteins, extra detoxifying enzymes, thicker cuticles or behaviour shifts, creating cross-resistance across a class.
+    level: advanced
+    needs: [pesticide-modes-of-action, genetics/heritability]
+    aliases: [cross-resistance, pesticide-treadmill]
+    sources: [wikipedia-pesticide-resistance, wikipedia-colorado-potato-beetle]
+
+  - id: herbicide-resistance-management
+    title: Herbicide resistance and refuges
+    summary: Relying on one weed killer or Bt trait rapidly breeds resistant weeds and beetles. Rotating modes of action, cultural breaks and untreated refuges slow evolution.
+    level: advanced
+    needs: [target-site-and-metabolic-resistance, weed-competition-and-critical-period]
+    aliases: [resistance-management, refuge-strategy]
+    sources: [wikipedia-pesticide-resistance, deguine-integrated-pest-management]
+
+  - id: environmental-fate-of-agrochemicals
+    title: Drift, leaching and persistence
+    summary: Once released, chemicals split among air, leaves, soil sorption, microbes and runoff. Persistent compounds linger long enough to harm non-target insects and waterways.
+    level: advanced
+    needs: [pesticide-modes-of-action, chemistry/persistence, ecology/biomagnification]
+    aliases: [pesticide-environmental-fate]
+    sources: [wikipedia-pesticide-resistance, deguine-integrated-pest-management]
+
+  - id: sterol-and-climate-pest-shifts
+    title: Climate shifts and novel pest targets
+    summary: Warmer winters expand insect ranges and yearly generations. Meanwhile, biochemical gaps such as pests unable to synthesise sterols reveal selective future control targets.
+    level: advanced
+    needs: [pesticide-modes-of-action, growing-degree-days]
+    aliases: [sterol-biosynthesis-loss, climate-pest-shifts]
+    sources: [skendzic-impact-climate-change-agricultural, dahlin-loss-of-sterol-synthesis]
+
+  - id: disease-suppressive-soil-microbiomes
+    title: Assembling disease-suppressive soils
+    summary: Repeatedly challenged crops reshape root exudates to recruit protective microbes that outcompete soil pathogens, lowering disease even while the pathogen stays present.
+    level: advanced
+    needs: [crop-disease-triangle, soil-organic-matter-care, botany/durable-resistance]
+    related: [botany/soils-that-protect]
+    aliases: [suppressive-soil-assembly]
+    sources: [spooren-disease-suppressive-soils, singh-wheat-disease-resistance]
+
+lessons:
+  - id: targets-and-escape
+    title: Modes of action and resistance
+    short: Targets and resistance
+    goal: Group pesticides by target pathway and see how enzymes and mutations defeat whole classes.
+    teaches: [pesticide-modes-of-action, target-site-and-metabolic-resistance]
+
+  - id: slowing-evolution-and-fate
+    title: Refuges and environmental fate
+    short: Refuges and fate
+    goal: Delay resistance with refuges and diverse tactics, and trace where chemicals end up outdoors.
+    teaches: [herbicide-resistance-management, environmental-fate-of-agrochemicals]
+
+  - id: new-targets-and-living-shields
+    title: Warming pests and living shields
+    short: New targets and soils
+    goal: Link warming winters to extra generations and explore selective biology and suppressive soils.
+    teaches: [sterol-and-climate-pest-shifts, disease-suppressive-soil-microbiomes]
+
+checkpoint:
+  id: resistance-and-crop-protection-checkpoint
+  title: Break the pesticide treadmill
+  short: Checkpoint
+  goal: Explain cross-resistance, non-target persistence, climate pest shifts and microbiome defence.

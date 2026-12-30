@@ -1,0 +1,89 @@
+format: unit/1
+id: animals-on-pasture
+title: Animals on pasture
+question: "How can cattle turn plain grass into milk and muscle?"
+summary: Ruminant and monogastric digestion, grassland forages, hay and silage preservation, grazing rotation and feed nutrients.
+
+animal:
+  model: zebu
+  name: Zebu
+  story: >-
+    Humped zebu cattle were domesticated in South Asia 6,000 to 7,000 years ago. Adapted to heat, drought and poor grasses, Nelore zebu make up over 80 per cent of Brazil's beef herd.
+  source: wikipedia-zebu
+  where: Origin, Characteristics and Breeds and hybrids sections
+  link: https://en.wikipedia.org/wiki/Zebu
+
+concepts:
+  - id: ruminant-digestive-tract
+    title: The four-chambered ruminant stomach
+    summary: Microbes in the rumen ferment tough plant fibre into volatile fatty acids, allowing cattle, sheep and goats to digest grass people cannot.
+    level: foundations
+    needs: [microbiology-and-immunology/microbiome, microbiology-and-immunology/fermentation]
+    related: [ecology/herbivory]
+    aliases: [ruminant-digestion, rumen]
+    sources: [pawlisch-introduction-animal-science, lawson-anatomy-physiology-animals]
+
+  - id: monogastric-and-hindgut-digestion
+    title: Simple stomachs and hindgut fermenters
+    summary: Pigs and poultry rely mainly on enzymes in a single stomach and small intestine. Horses ferment fibre later inside their large hindgut.
+    level: foundations
+    needs: [ruminant-digestive-tract]
+    aliases: [monogastric, hindgut-fermentation]
+    sources: [pawlisch-introduction-animal-science, lawson-anatomy-physiology-animals]
+
+  - id: forage-and-grassland-systems
+    title: Pasture grasses and forage quality
+    summary: Young leafy grasses and legumes supply richer protein and digestibility than mature woody stems, shaping how much pasture can feed a herd.
+    level: foundations
+    needs: [ruminant-digestive-tract, legume-breaks]
+    aliases: [forage-quality, grassland-management]
+    sources: [pawlisch-introduction-animal-science, ludgate-transforming-livestock-systems-better]
+
+  - id: hay-and-silage-conservation
+    title: Hay and silage preservation
+    summary: Hay keeps grass safe by drying it below mould thresholds. Silage seals damp forage from air so lactic acid bacteria pickle it.
+    level: foundations
+    needs: [forage-and-grassland-systems, microbiology-and-immunology/fermentation]
+    aliases: [ensiling, haylage]
+    sources: [wikipedia-silage, pawlisch-introduction-animal-science]
+
+  - id: rotational-grazing
+    title: Rest and rotational grazing
+    summary: Moving herds between paddocks gives grazed plants time to regrow roots and leaves, spreading manure evenly and guarding soil against bare patches.
+    level: foundations
+    needs: [forage-and-grassland-systems, soil-compaction-basics]
+    aliases: [managed-grazing, paddock-rotation]
+    sources: [pawlisch-introduction-animal-science, ludgate-transforming-livestock-systems-better]
+
+  - id: feed-energy-and-protein
+    title: Feed energy, protein and fibre
+    summary: Livestock nutrition balances water, energy, protein, fibre, minerals and vitamins. Needs change sharply with growth, pregnancy, milk output and climate.
+    level: foundations
+    needs: [monogastric-and-hindgut-digestion, forage-and-grassland-systems]
+    aliases: [animal-feed-basics, crude-protein]
+    sources: [pawlisch-introduction-animal-science, ludgate-transforming-livestock-systems-better]
+
+lessons:
+  - id: how-farm-guts-work
+    title: Comparing farm animal guts
+    short: Farm animal guts
+    goal: Contrast cattle rumens, pig and poultry stomachs and horse hindguts on grass versus grain.
+    teaches: [ruminant-digestive-tract, monogastric-and-hindgut-digestion]
+
+  - id: saving-summer-grass
+    title: Pasture, hay and silage
+    short: Pasture, hay and silage
+    goal: Follow forage from fresh spring leaf to dried hay and air-tight fermented silage.
+    teaches: [forage-and-grassland-systems, hay-and-silage-conservation]
+
+  - id: grazing-and-balanced-feed
+    title: Paddocks and feed nutrients
+    short: Paddocks and nutrients
+    goal: See why resting grass boosts regrowth and what major nutrient groups animals need.
+    teaches: [rotational-grazing, feed-energy-and-protein]
+
+checkpoint:
+  id: animals-on-pasture-checkpoint
+  title: Match herd to pasture
+  short: Checkpoint
+  goal: Link digestive anatomy, conserved winter forage and grazing rest to seasonal pasture supply.
