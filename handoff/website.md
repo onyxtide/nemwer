@@ -1,6 +1,6 @@
 # Handoff: the website
 
-The state is that of 25 December 2026. All code is in [`web/`](../web/). Its first complete version came with pull requests 29, 32, 34 and 36, and [pull request 43](https://github.com/onyxtide/nemwer/pull/43) brought what Mario asked for after playing the first unit. It takes its colours, signs and pictures from [`design/`](../design/).
+The state is that of 30 December 2026. All code is in [`web/`](../web/). Its first complete version came with pull requests 29, 32, 34 and 36, [pull request 43](https://github.com/onyxtide/nemwer/pull/43) brought what Mario asked for after playing the first unit, and [pull request 69](https://github.com/onyxtide/nemwer/pull/69) upscaled UX/UI across navigation, subjects, lessons, reviews, sources, and settings (with pill focus-ring polish added on 30 December). It takes its colours, signs and pictures from [`design/`](../design/). Code is source-available under the [MIT + No Capture License (MITNC-1.1)](../LICENSE).
 
 - [In short](#in-short)
 - [Run, test and build it](#run-test-and-build-it)
@@ -16,7 +16,7 @@ The state is that of 25 December 2026. All code is in [`web/`](../web/). Its fir
 
 ## In short
 
-The whole first version of the website works: home page, subjects with search, map, lesson player with sources, reviews, profile with progress/hints/saved items/animals, settings, sources, licences, privacy, support and the 404 page. It fits phones and computers, and progress stays in the browser.
+The whole first version of the website works across all 27 mapped subjects (1,085 units, 6,713 concepts, 4,177 planned lessons, 39 finished lessons): home page, subjects with search and filter pills, map, lesson player with hints, sources and celebratory completion, reviews with keyboard shortcuts, profile with progress/hints/saved items/animals, settings with backup summary, sources with PMC mirror links and citation copy, licences, privacy, support and the 404 page. It fits phones and computers, and progress stays in the browser. Medicine and pharmacology remain gated by `expert_review: true` in [`curriculum/subjects.yaml`](../curriculum/subjects.yaml).
 
 **It is online at https://nemwer.com since 25 December 2026,** and open to search engines since Mario's yes on the same day (PR #44). Every merge into `main` [publishes it by itself](#hosting-publishing-and-the-domain).
 
@@ -229,7 +229,8 @@ What gets published is decided by the line `NEMWER_LAUNCHED: "1"` in `web.yml`. 
 3. **Done (PR #43):** a reply to every wrong answer, the box and the finished figurines in 3D without a freeze, the dotted line under terms, names of curves above a graph, tests with the keyboard alone and in Firefox and the iPhone's browser, pictures without a 3D button in browsers that can't draw in 3D, the build for the app, and publishing from GitHub.
 4. **Done (25 December):** published at nemwer.com, first hidden from search engines. All 219 addresses were compared with the build.
 5. **Done (PR #44):** the launch. Search engines may list every page with a finished lesson, and the general pages.
-6. **Android**: put [Capacitor](https://capacitorjs.com/) around `dist-app`. [One code base](#one-code-base-for-the-website-and-the-app) says what is ready, and [`design/screens.md`](../design/screens.md#on-android) what differs there.
+6. **Done (PRs #68, #69, 30 December):** source integrity screening (Retraction Watch, Blacklight, PublicPaper, PMC mirrors for Springer prefixes), website UX/UI upscale with pill focus-ring polish, and all 27 curriculum maps merged and independently reviewed (1,085 units, 6,713 concepts, 4,177 planned lessons, 39 finished lessons; `medicine` and `pharmacology` remain gated by `expert_review: true` in `curriculum/subjects.yaml`).
+7. **Android**: put [Capacitor](https://capacitorjs.com/) around `dist-app`. [One code base](#one-code-base-for-the-website-and-the-app) says what is ready, and [`design/screens.md`](../design/screens.md#on-android) what differs there.
 
 ## For the other parts of the project
 

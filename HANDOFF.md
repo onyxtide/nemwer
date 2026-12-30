@@ -1,6 +1,6 @@
 # Handoff: start here
 
-This page is for whoever takes over Nemwer, whatever AI model or person that is. It says what exists, where it is, what waits, and what comes next. The state is that of 29 December 2026. Eleven maps and 39 lessons (eight full units plus the first lesson of quantum computing) are on `main`, and the website is live at [nemwer.com](https://nemwer.com).
+This page is for whoever takes over Nemwer, whatever AI model or person that is. It says what exists, where it is, what waits, and what comes next. The state is that of 30 December 2026. All 27 curriculum maps (1,085 units, 6,713 concepts, 4,177 planned lessons, 1,085 unique animal models) and 39 finished lessons (eight full units plus the first lesson of quantum computing) are on `main`, and the website is live at [nemwer.com](https://nemwer.com).
 
 You need nothing but this repository. Where a page mentions something private, Mario has it in a separate file.
 
@@ -58,43 +58,43 @@ What Mario wants and has decided, with dates, is in [handoff/decisions.md](hando
 
 | Part | State | Where to start |
 | --- | --- | --- |
-| Source catalogue | **On `main`**, for all 27 subjects. [sources/README.md](sources/README.md) always has the newest counts. *Fundamentals of Biochemistry* is now open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
+| Source catalogue | **On `main`**, for all 27 subjects (3,558 records; [sources/README.md](sources/README.md) always has the newest counts). Hardened in PR #68 with Retraction Watch, Blacklight, and PublicPaper anti-fraud screening plus PMC mirror preference for Springer Nature prefixes during the outage. *Fundamentals of Biochemistry* is open under `adapt-nc` with `person_check: true` | [handoff/sources.md](handoff/sources.md), [sources/README.md](sources/README.md) |
 | Lesson format, checks, build | **On `main`**, and in use. Since PR #43 every wrong answer needs a reply of its own, and the checks look after the variety of the exercises | [handoff/lesson-format.md](handoff/lesson-format.md), [docs/subject-guide.md](docs/subject-guide.md), [docs/format.md](docs/format.md) |
 | Logo | **On `main`**, finished | [design/README.md](design/README.md), scripts in [design/logo/source/](design/logo/source/) |
 | Design of app and website | **On `main`.** Chosen by Mario and cleaned up in PR #35 (`--nw-white`, donation links, lesson-data screens). All 84 screens open in a browser | [handoff/design.md](handoff/design.md), and `design/screens/pages/index.html` in a browser |
-| Website | **Online at https://nemwer.com** since 25 December 2026, and open to search engines. Every merge into `main` publishes it | [handoff/website.md](handoff/website.md), code in [web/](web/) |
+| Website | **Online at https://nemwer.com** since 25 December 2026, and open to search engines. Upscaled in PR #69 (View Transitions, micro-interactions, filter pills, keyboard shortcuts, PMC/tier enrichment on `/sources`, citation copy, backup summary) plus pill focus-ring polish. Every merge into `main` publishes it | [handoff/website.md](handoff/website.md), code in [web/](web/) |
 | Android app | Grows with the website, from the same code. `npm run app` builds its pages, and GitHub tests them. The shell around them is still missing | [One code base](handoff/website.md#one-code-base-for-the-website-and-the-app) |
-| Curriculum maps | **Eleven are on `main`:** biology, cell biology, genetics, ecology, microbiology and immunology, quantum mechanics, quantum computing, computer science, AI and machine learning, robotics, and Earth science. Chemistry and mathematics are in their final format and come next | [The subjects](#the-subjects) |
+| Curriculum maps | **All 27 are merged and independently reviewed on `main`** (1,085 units, 6,713 concepts, 4,177 planned lessons, 1,085 unique animal models). Zero open draft subject PRs. Medicine and pharmacology remain gated by `expert_review: true` in [curriculum/subjects.yaml](curriculum/subjects.yaml) | [The subjects](#the-subjects) |
 | Lessons | **39 lessons are ready on `main`:** full opening units in quantum mechanics, ecology, microbiology and immunology, computer science, Earth science, robotics, and AI and machine learning (two units), plus the first lesson of quantum computing | [docs/subject-guide.md](docs/subject-guide.md) |
-| 3D animals | The cat is finished, the rabbit exists in stone, and there is a recipe for the rest. They stay figurines of glass. Most units have chosen their animal. Lessons don't have to wait for the figures | [design/3d/](design/3d/), [handoff/animals.md](handoff/animals.md) |
+| 3D animals | The cat is finished, the rabbit exists in stone, and there is a recipe for the rest. They stay figurines of glass. All 1,085 units have unique animals. Lessons don't have to wait for the figures | [design/3d/](design/3d/), [handoff/animals.md](handoff/animals.md) |
 
 ## The subjects
 
-Each subject has its own page `handoff/<subject>.md`, with what is done, what nobody has checked, what was agreed with other subjects, and the next steps in order. **Read that page before you touch the subject.** For the eleven merged maps, pharmacology and agriculture it is here on `main`. For the others it is on their branch, and the pull request leads there.
+All 27 curriculum maps are merged on `main` and have passed independent review. Each subject's `handoff/<subject>.md` holds what was agreed with other subjects and what comes next for lesson writing.
 
 | Subject | What exists | Units | Concepts | Lessons planned | First thing to do | Pull request |
 | --- | --- | ---: | ---: | ---: | --- | --- |
-| Mathematics | Map in its final format. 439 of 463 concepts have a source, but some of those sources don't teach the concept | 65 | 463 | 292 | Replace the unsuitable sources, then first independent reader (66 parts) | [9](https://github.com/onyxtide/nemwer/pull/9) |
-| Physics | Map as a draft in plain text | 58 | 372 | 245 | Turn it into YAML | [8](https://github.com/onyxtide/nemwer/pull/8) |
+| Mathematics | **Map merged** | 63 | 448 | 281 | Lessons of unit 1 | [9](https://github.com/onyxtide/nemwer/pull/9), merged |
+| Physics | **Map merged** | 58 | 375 | 245 | Lessons of unit 1 | [8](https://github.com/onyxtide/nemwer/pull/8), merged |
 | Quantum mechanics | **Map merged, first unit finished:** `first-look`, four lessons and a checkpoint | 33 | 184 | 154 | The unit `packets-of-light`, after the pattern of `first-look` | [14](https://github.com/onyxtide/nemwer/pull/14), merged |
 | Quantum computing | **Map merged.** One finished lesson (`two-values-are-enough`) | 25 | 138 | 129 | Lessons 2 to 4 of unit 1, from the plans on its page | [10](https://github.com/onyxtide/nemwer/pull/10), merged |
-| Astrophysics | Map as a draft in plain text | 44 | 306 | 156 | About 80 source records, then YAML | [19](https://github.com/onyxtide/nemwer/pull/19) |
-| Space science | Plan of the map, 188 source records | 56 |  |  | Write the map from the plan | [20](https://github.com/onyxtide/nemwer/pull/20) |
-| Chemistry | Map in its final format. A reader passed 45 of 64 parts | 63 | 327 | 229 | The 19 fixes in [this comment](https://github.com/onyxtide/nemwer/pull/13#issuecomment-8031228679), then a new reader for those parts | [13](https://github.com/onyxtide/nemwer/pull/13) |
-| Biochemistry | Map in its final format, 82 source records missing | 38 | 249 | 124 | The 82 records | [18](https://github.com/onyxtide/nemwer/pull/18) |
-| Biophysics | Map as a draft in plain text | 31 | 175 | 143 | Check the summaries, then YAML | [12](https://github.com/onyxtide/nemwer/pull/12) |
+| Astrophysics | **Map merged** | 44 | 306 | 156 | Lessons of unit 1 | [19](https://github.com/onyxtide/nemwer/pull/19), merged |
+| Space science | **Map merged** | 56 | 306 | 257 | Lessons of unit 1 | [20](https://github.com/onyxtide/nemwer/pull/20), merged |
+| Chemistry | **Map merged** | 63 | 327 | 229 | Lessons of unit 1 | [13](https://github.com/onyxtide/nemwer/pull/13), merged |
+| Biochemistry | **Map merged** | 38 | 254 | 126 | Lessons of unit 1 | [18](https://github.com/onyxtide/nemwer/pull/18), merged |
+| Biophysics | **Map merged** | 31 | 175 | 143 | Lessons of unit 1 | [12](https://github.com/onyxtide/nemwer/pull/12), merged |
 | Biology | **Map merged.** 19 of its units moved to ecology and to microbiology on 26 December | 26 | 144 | 81 | Lessons of the first unit, `what-is-alive` | [11](https://github.com/onyxtide/nemwer/pull/11), merged |
 | Cell biology | **Map merged** | 30 | 204 | 140 | Lessons of unit 1 (`first-look-at-cells`) | [17](https://github.com/onyxtide/nemwer/pull/17), merged |
 | Genetics | **Map merged.** Plan and pictures for unit 1; 18 animal stories moved to audited lists in #64 | 25 | 189 | 119 | Sources for the concepts without one, then lessons of unit 1 | [7](https://github.com/onyxtide/nemwer/pull/7), merged |
-| Neuroscience | Design of the map: order, levels and needs, without titles and summaries | 44 | 287 | 193 | Titles, summaries and goals, then YAML | [25](https://github.com/onyxtide/nemwer/pull/25) |
-| Bioinformatics | Map as a plan in plain text, 119 source records | 32 | 221 | 147 | Confirm 19 sources, then YAML (includes model-based / statistical phylogenetics) | [16](https://github.com/onyxtide/nemwer/pull/16) |
-| Marine biology | Units 1 to 10 as a draft, 11 to 29 as a plan, 122 source records | 29 | about 160 |  | Finish units 11 to 29 | [21](https://github.com/onyxtide/nemwer/pull/21) |
-| Botany | Map as a draft in plain text | 45 | 278 | 136 | 140 source records, then YAML | [15](https://github.com/onyxtide/nemwer/pull/15) |
-| Zoology | Not started. A page with what the next author needs |  |  |  | The map | [23](https://github.com/onyxtide/nemwer/pull/23) |
-| Medicine | Not started. A page with what the next author needs |  |  |  | The map, after biology and cell biology | [22](https://github.com/onyxtide/nemwer/pull/22) |
-| Pharmacology | Not started. [A page](handoff/pharmacology.md) with what the next author needs |  |  |  | The map, after biochemistry and cell biology | none yet |
-| Engineering | Units 1 to 27 as drafts in the final format, 28 to 66 as a plan. 6 of 66 animal stories | 66 |  |  | 60 animal stories, each with a source | [26](https://github.com/onyxtide/nemwer/pull/26) |
-| Agriculture | Not started. [A page](handoff/agriculture.md) with what the next author needs |  |  |  | The map, after botany and genetics | none yet |
+| Neuroscience | **Map merged** | 44 | 287 | 193 | Lessons of unit 1 | [25](https://github.com/onyxtide/nemwer/pull/25), merged |
+| Bioinformatics | **Map merged** | 32 | 221 | 147 | Lessons of unit 1 | [16](https://github.com/onyxtide/nemwer/pull/16), merged |
+| Marine biology | **Map merged** | 29 | 160 | 112 | Lessons of unit 1 | [21](https://github.com/onyxtide/nemwer/pull/21), merged |
+| Botany | **Map merged** | 45 | 281 | 137 | Lessons of unit 1 | [15](https://github.com/onyxtide/nemwer/pull/15), merged |
+| Zoology | **Map merged** | 26 | 157 | 65 | Lessons of unit 1 | [23](https://github.com/onyxtide/nemwer/pull/23), merged |
+| Medicine | **Map merged** (`expert_review: true` in `curriculum/subjects.yaml`) | 27 | 164 | 56 | Human expert review before lessons go live | [22](https://github.com/onyxtide/nemwer/pull/22), merged |
+| Pharmacology | **Map merged** (`expert_review: true` in `curriculum/subjects.yaml`) | 25 | 150 | 52 | Human expert review before lessons go live | [71](https://github.com/onyxtide/nemwer/pull/71), merged |
+| Engineering | **Map merged** | 64 | 344 | 178 | Lessons of unit 1 | [26](https://github.com/onyxtide/nemwer/pull/26), merged |
+| Agriculture | **Map merged** | 27 | 163 | 81 | Lessons of unit 1 | [70](https://github.com/onyxtide/nemwer/pull/70), merged |
 | Ecology | **Map merged, first unit finished:** `reading-nature`, three lessons and a checkpoint. 11 of its units came from biology | 42 | 242 | 135 | Lessons of the second unit, `who-eats-whom`. [Start here](handoff/ecology.md) | [52](https://github.com/onyxtide/nemwer/pull/52), merged |
 | Microbiology and immunology | **Map merged, first unit finished:** `life-too-small-to-see`, three lessons and a checkpoint. 8 of its units came from biology | 39 | 289 | 130 | Lessons of the second unit, `finding-the-invisible`. [Start here](handoff/microbiology-and-immunology.md) | [55](https://github.com/onyxtide/nemwer/pull/55), merged |
 | Computer science | **Map merged, first unit finished:** `everything-is-bits`, five lessons and a checkpoint | 53 | 348 | 240 | Lessons of the second unit, `logic-from-switches`. [Start here](handoff/computer-science.md) | [53](https://github.com/onyxtide/nemwer/pull/53), merged |
@@ -102,17 +102,13 @@ Each subject has its own page `handoff/<subject>.md`, with what is done, what no
 | Earth science | **Map merged, first unit finished:** `getting-to-know-the-earth`, three lessons and a checkpoint | 64 | 429 | 264 | Lessons of the second unit. [Start here](handoff/earth-science.md) | [56](https://github.com/onyxtide/nemwer/pull/56), merged |
 | Robotics | **Map merged, first unit finished:** `what-makes-a-robot`, four lessons and a checkpoint | 40 | 219 | 172 | Lessons of the second unit. [Start here](handoff/robotics.md) | [51](https://github.com/onyxtide/nemwer/pull/51), merged |
 
-"In its final format" means that `nemwer check` reads it. "A reader" means an [independent reader](docs/subject-guide.md#independent-readers), without whom no map can be merged. Many summaries were written from general knowledge and still have to be compared with a source. Each page says how far that went.
+Total across all 27 merged maps: **1,085 units, 6,713 concepts, 4,177 planned lessons, 1,085 unique animal models**.
 
 ## Open pull requests
 
-Pull requests 6, 24, 27, 5, 28, 29 and 30 merged on 23 December 2026; 31 to 36 on 24 December; 37 to 44, 7, 17, 11, 10 and 14 on 25 December; 45 to 48 on 26 December; 49 to 62 on 27 December; and 63 to 67 on 29 December. **What is still open are the 14 draft pull requests of the other subjects.** The [table above](#the-subjects) names them.
+None. Pull requests 6, 24, 27, 5, 28, 29 and 30 merged on 23 December 2026; 31 to 36 on 24 December; 37 to 44, 7, 17, 11, 10 and 14 on 25 December; 45 to 48 on 26 December; 49 to 62 on 27 December; 63 to 67 on 29 December; and PRs 68 (`source-integrity`), 69 (`web-ux`), 13, 18, 9, 12, 15, 8, 16, 19, 21, 20, 25, 26, 70 (`agriculture`), 23 (`zoology`), 71 (`pharmacology`) and 22 (`medicine`) on 29–30 December.
 
-1. **The maps in their final format:** [13](https://github.com/onyxtide/nemwer/pull/13) chemistry after its 19 fixes and a new reader for those parts, [9](https://github.com/onyxtide/nemwer/pull/9) mathematics after better sources and its first reader, and [18](https://github.com/onyxtide/nemwer/pull/18) biochemistry after its 82 missing source records.
-2. **The drafts and plans** ([8](https://github.com/onyxtide/nemwer/pull/8), [12](https://github.com/onyxtide/nemwer/pull/12), [15](https://github.com/onyxtide/nemwer/pull/15), [16](https://github.com/onyxtide/nemwer/pull/16), [19](https://github.com/onyxtide/nemwer/pull/19), [20](https://github.com/onyxtide/nemwer/pull/20), [21](https://github.com/onyxtide/nemwer/pull/21), [25](https://github.com/onyxtide/nemwer/pull/25), [26](https://github.com/onyxtide/nemwer/pull/26)) have green checks, but that only means that there is no map to check yet. Turn them into the final format first.
-3. **Medicine and zoology** ([22](https://github.com/onyxtide/nemwer/pull/22), [23](https://github.com/onyxtide/nemwer/pull/23)) hold nothing but one page of notes each. They can be merged at any time.
-
-Leave working files in `handoff/<subject>/` out when a map merges, or delete them once nobody needs them. `handoff/genetics/` stays, because it holds the plan and the pictures of unit 1. Look at [handoff/joining.md](handoff/joining.md) before the next map goes in. After a round of merges, run `python3 sources/build.py` on `main`, so that the pages of the catalogue match the data.
+After a round of merges, run `python3 sources/build.py` on `main` once, so that the pages of the catalogue match the data.
 
 ## What waits for Mario
 
@@ -135,18 +131,14 @@ When an answer comes, change the records that it affects (licence, who agreed to
 
 ## Next steps, in order
 
-Mario has confirmed the first step. The others are what the review of 25 December 2026 suggests.
-
-1. **Done:** the website is launched at nemwer.com.
-2. **Chemistry (#13):** the 19 fixes, then a new reader for those parts.
-3. **Mathematics (#9):** replace the sources that don't teach their concept, then the first independent reader. A source should be a textbook, a course or a review. An empty entry is better than a wrong one, because the check still shows the gap.
-4. **Biochemistry (#18):** its 82 missing source records, then a reader.
-5. **Plain language:** the summaries of the beginner units in quantum mechanics and quantum computing became exact but hard to read. Each changed unit needs one new reading.
-6. **Turn the drafts into the final format:** physics, astrophysics, biophysics, botany, bioinformatics, neuroscience, engineering, space science, marine biology. Most drafts were written so that a short script can do it. Then readers, then merge.
-7. **Start what hasn't been started:** the maps of medicine, zoology, pharmacology and agriculture. Medicine and pharmacology lean on biology, cell biology and biochemistry, so they go last.
-8. **Lessons, unit by unit**, in the subjects whose map is merged, after the pattern of `first-look`. Quantum computing and genetics have plans for their first units.
-9. **3D animals**, in the order in which their units get lessons.
-10. **Android app**: the shell around the pages that the website and the app share.
+1. **Done:** website launched at nemwer.com (PR #44) and upscaled in PR #69 with focus-ring polish.
+2. **Done:** source catalogue hardened against fraud, missing peer review, and the Springer Nature outage (PR #68, Retraction Watch + Blacklight + PublicPaper + PMC mirrors).
+3. **Done:** all 27 curriculum maps merged and independently reviewed on `main` (1,085 units, 6,713 concepts, 4,177 planned lessons, 1,085 unique animal models).
+4. **Plain language:** the summaries of the beginner units in quantum mechanics and quantum computing became exact but hard to read. Each changed unit needs one new reading.
+5. **Add missing concept sources** (for remaining `map/no-source` warnings) before writing lessons in those units.
+6. **Lessons, unit by unit**, in the 25 non-gated subjects, after the pattern of `first-look`. Quantum computing and genetics have plans for their first units.
+7. **3D animals**, in the order in which their units get lessons.
+8. **Android app**: the shell around the pages that the website and the app share (`dist-app`).
 
 ## How the work is done
 
