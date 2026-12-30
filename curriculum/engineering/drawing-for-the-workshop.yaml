@@ -1,0 +1,60 @@
+format: unit/1
+id: drawing-for-the-workshop
+title: Drawing for the workshop
+question: How does a sketch become an exact part machined on the other side of the world?
+summary: Standard views, 3D computer models and geometric symbols so every builder reads the same shape.
+
+animal:
+  model: white-spotted-pufferfish
+  name: White-spotted pufferfish
+  story: >-
+    Off Japan, a male white-spotted pufferfish only 10 cm long flaps his fins for over a week to sculpt a geometric sand circle two metres across. Radial ridges gather fine sand inside for nesting.
+  source: wikipedia-torquigener-albomaculosus
+  where: "Sections 'Mating ritual' and 'Nest description'"
+  link: https://en.wikipedia.org/wiki/Torquigener_albomaculosus
+
+concepts:
+  - id: technical-drawing
+    title: Technical drawings
+    summary: Standardised line drawings that carry dimensions, notes and materials so parts can be built unambiguously.
+    level: foundations
+    needs: [engineering-design-process]
+    sources: [wikipedia-engineering-drawing]
+  - id: orthographic-projection
+    title: Orthographic projection
+    summary: Shows a 3D object through flat front, top and side views projected at right angles without perspective distortion.
+    level: foundations
+    needs: [technical-drawing]
+    sources: [wikipedia-orthographic-projection, wikipedia-engineering-drawing]
+  - id: computer-aided-design
+    title: Computer-aided design
+    summary: Software for building, editing and checking 3D part models and assemblies before making drawings or prototypes.
+    level: foundations
+    needs: [orthographic-projection]
+    aliases: [cad]
+    sources: [wikipedia-computer-aided-design]
+  - id: geometric-dimensioning-and-tolerancing
+    title: Geometric dimensioning and tolerancing
+    summary: A symbolic drawing language defining allowed deviations in form, orientation and position relative to reference datums.
+    level: core
+    needs: [tolerance, orthographic-projection]
+    aliases: [gdt]
+    sources: [wikipedia-gdt]
+
+lessons:
+  - id: views-that-build
+    title: Views that build
+    short: Drawing and projection
+    goal: Read flat multi-view drawings to picture a real 3D part accurately.
+    teaches: [technical-drawing, orthographic-projection]
+  - id: models-and-symbols
+    title: Models and symbols
+    short: CAD and GD&T
+    goal: Turn digital 3D models into clear manufacturing tolerances with datum symbols.
+    teaches: [computer-aided-design, geometric-dimensioning-and-tolerancing]
+
+checkpoint:
+  id: drawing-for-the-workshop-checkpoint
+  title: Issue the blueprint
+  short: Checkpoint
+  goal: Spot missing views, vague tolerances and CAD assumptions before a part hits the lathe.

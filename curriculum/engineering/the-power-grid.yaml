@@ -1,0 +1,76 @@
+format: unit/1
+id: the-power-grid
+title: The power grid
+question: Why can one tripped wire leave millions of homes dark in seconds?
+summary: High-voltage lines, reactive power, grid frequency balance, fast relays, cascading trips and switching converters.
+
+animal:
+  model: monkey
+  name: Monkey
+  story: >-
+    In June 2016, a monkey fell onto a transformer at Kenya's Gitaru hydroelectric station. The transformer tripped, losing 180 megawatts and triggering a nationwide blackout lasting almost four hours. The monkey survived.
+  source: armradio-kenya-monkey-blackout
+  where: "Paragraphs 1-3 (transformer tripped, loss of 180 MW, restored almost four hours later, monkey survived)"
+  link: https://en.armradio.am/2016/06/08/monkey-causes-nationwide-kenya-blackout/
+
+concepts:
+  - id: high-voltage-transmission
+    title: High-voltage transmission
+    summary: Transformers step voltage up so the same power travels at far lower current, slashing resistive heat losses in long cables.
+    level: core
+    needs: [physics/transformer, physics/electric-power, three-phase-power]
+    sources: [kuphaldt-modular-electronics-learning-project]
+  - id: power-factor
+    title: Power factor
+    summary: The ratio of real useful power to apparent voltage-times-current power when phase shifts cause current to slosh back and forth.
+    level: core
+    needs: [impedance, rms-value]
+    sources: [kuphaldt-modular-electronics-learning-project]
+  - id: grid-frequency
+    title: Grid frequency
+    summary: AC generators spin together at 50 or 60 hertz. More demand than supply slows them down slightly; extra supply speeds them up.
+    level: core
+    needs: [synchronous-generator]
+    sources: [khalid-smart-grids-renewable-energy]
+  - id: protective-relay
+    title: Protective relays
+    summary: Watch current, voltage and frequency and trip circuit breakers quickly to isolate faults before equipment burns out.
+    level: core
+    needs: [short-circuit, grid-frequency]
+    sources: [kuphaldt-modular-electronics-learning-project, wikipedia-protective-relay]
+  - id: cascading-failure
+    title: Cascading failures
+    summary: When one overloaded line trips, its load jumps onto neighbours, pushing them past their limits in a spreading blackout.
+    level: core
+    needs: [protective-relay, single-point-of-failure]
+    sources: [khalid-smart-grids-renewable-energy]
+  - id: switching-converter
+    title: Switching converters
+    summary: Rapid electronic switches paired with inductors and capacitors change voltage or turn DC into AC with very low heat loss.
+    level: core
+    needs: [rectifier, physics/inductance, physics/capacitance]
+    aliases: [inverter, dc-dc-converter]
+    sources: [kuphaldt-modular-electronics-learning-project, wikipedia-power-inverter]
+
+lessons:
+  - id: long-lines-and-phase
+    title: Long lines and phase
+    short: Transmission and factor
+    goal: Why pylons carry huge voltages and why out-of-phase current wastes wire capacity.
+    teaches: [high-voltage-transmission, power-factor]
+  - id: keeping-the-grid-alive
+    title: Keeping the grid alive
+    short: Frequency and blackouts
+    goal: Read supply from grid frequency and watch a fault trip across a network.
+    teaches: [grid-frequency, protective-relay, cascading-failure]
+  - id: converting-with-switches
+    title: Converting with switches
+    short: Switching converters
+    goal: Chop power cleanly instead of burning excess voltage as heat.
+    teaches: [switching-converter]
+
+checkpoint:
+  id: the-power-grid-checkpoint
+  title: Save the grid
+  short: Checkpoint
+  goal: Stop a fault from spreading and pick the right converter and transmission voltage.

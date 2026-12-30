@@ -1,0 +1,76 @@
+format: unit/1
+id: big-projects
+title: Big projects
+question: How do thousands of teams build an aircraft so every piece fits and works safely?
+summary: Coordinating interfaces, proving requirements, finding the slowest chain of tasks, modelling queues and tracing failure rates.
+
+animal:
+  model: beluga
+  name: Beluga
+  story: >-
+    The Airbus Beluga cargo plane, nicknamed for its whale-like shape, flies giant wings and fuselage sections between factories across France, Germany and Britain, keeping a sprawling, multi-country aircraft assembly schedule running on time.
+  source: airbus-beluga
+  where: "Airbus product page 'The iconic Airbus Beluga Super Transporter', sections 'What is the Airbus Beluga?' and 'Where do the Beluga aircraft typically fly?'."
+  link: https://www.airbus.com/en/products-services/commercial-aircraft/freighter/beluga
+
+concepts:
+  - id: systems-engineering
+    title: Systems engineering
+    summary: Manages a complex product as a whole—breaking down requirements, interfaces and risks across disciplines.
+    level: core
+    needs: [requirements-and-constraints, trade-off]
+    sources: [wikipedia-systems-engineering, nasa-systems-engineering-handbook]
+  - id: verification-and-validation
+    title: Verification and validation
+    summary: Verification checks whether you built the thing right against its specification; validation checks whether you built the right thing.
+    level: core
+    needs: [systems-engineering]
+    sources: [wikipedia-verification-and-validation, tudelft-mude-textbook, nasa-systems-engineering-handbook]
+  - id: critical-path
+    title: Critical path
+    summary: The longest chain of dependent tasks in a schedule. Any delay on that chain delays the finish date of the whole project.
+    level: core
+    needs: [systems-engineering, computer-science/topological-order]
+    sources: [watt-project-management, wikipedia-critical-path-method, nasa-systems-engineering-handbook]
+  - id: queueing
+    title: Queueing
+    summary: Predicts waiting lines and delays when random arrivals compete for limited servers; waits surge sharply near full capacity.
+    level: core
+    needs: [bottleneck, mathematics/poisson-distribution, mathematics/exponential-distribution]
+    related: [computer-science/queues]
+    sources: [levinson-fundamentals-transportation, walrand-probability-electrical-engineering-computer-science]
+  - id: failure-rate
+    title: Failure rate
+    summary: The probability per unit time that a working component fails next, often sketched as early faults, steady random life and wear-out.
+    level: core
+    needs: [redundancy, mathematics/exponential-distribution]
+    sources: [nist-handbook-product-reliability]
+  - id: fault-tree
+    title: Fault trees
+    summary: A top-down logic diagram using AND and OR gates to trace how combinations of component faults can trigger a top hazard.
+    level: core
+    needs: [failure-rate, single-point-of-failure, computer-science/logic-gate]
+    sources: [wikipedia-fault-tree-analysis, nrc-fault-tree-handbook]
+
+lessons:
+  - id: fitting-parts-together
+    title: Fitting parts together
+    short: "Systems and V&V"
+    goal: Split big requirements cleanly and separate building it right from building the right thing.
+    teaches: [systems-engineering, verification-and-validation]
+  - id: schedules-and-lines
+    title: Schedules and waiting lines
+    short: Critical path and queues
+    goal: Find which delay moves the launch date and why near-full servers create huge queues.
+    teaches: [critical-path, queueing]
+  - id: counting-faults
+    title: Counting and tracing faults
+    short: Failure rates and trees
+    goal: Model hazard rates and trace combinations that breach safety.
+    teaches: [failure-rate, fault-tree]
+
+checkpoint:
+  id: big-projects-checkpoint
+  title: Run the programme
+  short: Checkpoint
+  goal: Shorten the critical path, keep queues short and build a fault tree for a critical system.

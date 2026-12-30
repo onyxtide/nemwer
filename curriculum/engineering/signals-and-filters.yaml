@@ -1,0 +1,72 @@
+format: unit/1
+id: signals-and-filters
+title: Signals and filters
+question: Why can a video of a spinning wheel look as if it turns backwards?
+summary: How linear systems transform signals, why slow sampling fools us, and how fast algorithms separate frequencies.
+
+animal:
+  model: mandrill
+  name: Mandrill
+  story: >-
+    Since 1977, researchers have tested image-processing methods using the USC-SIPI Image Database. Its Miscellaneous volume includes a colour picture of a mandrill—file 4.2.03, also labelled Baboon—widely kept as a research test image.
+  source: usc-sipi-image-database
+  where: "Database homepage (first edition 1977, Miscellaneous volume with mandrill, filename example 4.2.03); catalog PDF SIPI_Database.pdf, Volume 3 – MISCELLANEOUS ('4.2.03 Mandrill (a.k.a. Baboon)', 512, Color)"
+  link: https://sipi.usc.edu/database/
+
+concepts:
+  - id: linear-time-invariant-system
+    title: Linear time-invariant systems
+    summary: Systems that obey scaling and adding, and behave the same today as tomorrow, letting complex inputs split into simple pieces.
+    level: core
+    needs: [mathematics/functions, filter]
+    aliases: [lti-system]
+    sources: [baraniuk-signals-systems, tiberius-engineering-signal-analysis]
+  - id: impulse-response
+    title: Impulse response
+    summary: What an LTI system outputs after a single sharp kick. Convolving any input with it gives the full output.
+    level: core
+    needs: [linear-time-invariant-system, mathematics/convolution]
+    sources: [baraniuk-signals-systems, tiberius-engineering-signal-analysis]
+  - id: frequency-response
+    title: Frequency response
+    summary: Shows how much an LTI system boosts or shrinks each sine wave and shifts its phase, linking time with frequency.
+    level: core
+    needs: [impulse-response, mathematics/fourier-transform]
+    sources: [baraniuk-signals-systems, tiberius-engineering-signal-analysis]
+  - id: aliasing
+    title: Aliasing
+    summary: Sampling slower than twice the highest frequency folds fast oscillations into fake slower ones that cannot be separated later.
+    level: core
+    needs: [analogue-to-digital-conversion, mathematics/sampling-theorem]
+    sources: [baraniuk-signals-systems, tiberius-engineering-signal-analysis, wikipedia-aliasing]
+  - id: digital-filter
+    title: Digital filters
+    summary: Weighted sums of past input samples, and sometimes past outputs, that smooth noise or carve out unwanted bands in code.
+    level: core
+    needs: [impulse-response, aliasing]
+    sources: [baraniuk-signals-systems, tiberius-engineering-signal-analysis]
+  - id: fast-fourier-transform
+    title: The fast Fourier transform
+    summary: An algorithm that computes the discrete Fourier transform by splitting it recursively, making live spectrum analysis practical.
+    level: advanced
+    needs: [frequency-response, mathematics/discrete-fourier-transform]
+    aliases: [fft]
+    sources: [burrus-fast-fourier-transforms, baraniuk-signals-systems]
+
+lessons:
+  - id: systems-and-kicks
+    title: Systems and kicks
+    short: LTI and impulse
+    goal: "Predict a system's answer to anything from one sharp pulse."
+    teaches: [linear-time-invariant-system, impulse-response, frequency-response]
+  - id: sampling-and-code
+    title: Sampling and digital filters
+    short: Aliasing and FFT
+    goal: Prevent false slow waves, filter streams in code and speed up spectra.
+    teaches: [aliasing, digital-filter, fast-fourier-transform]
+
+checkpoint:
+  id: signals-and-filters-checkpoint
+  title: Clean the signal
+  short: Checkpoint
+  goal: Pick sample rates, spot aliasing and design a digital filter for noisy data.

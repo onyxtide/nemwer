@@ -1,0 +1,62 @@
+format: unit/1
+id: twisting-and-buckling
+title: Twisting and buckling
+question: Why does a drinking straw suddenly fold when you push on it?
+summary: "Some parts fail long before their material is tired: they twist, or they bow out sideways."
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: torsion
+    title: Torsion
+    summary: Twisting a shaft loads it in shear, most at its surface. The core does little work, so tubes save weight.
+    level: core
+    needs: [shear-stress, physics/torque]
+    sources: [venkataraman-essential-mechanics]
+  - id: shaft-power
+    title: Power in a shaft
+    summary: Power is torque times turning speed. A fast shaft can be thinner than a slow one for the same power.
+    level: core
+    needs: [torsion, physics/angular-velocity, physics/power]
+    sources: [venkataraman-essential-mechanics, steeneken-introductory-dynamics]
+  - id: buckling
+    title: Buckling
+    summary: A slender column that is pushed along its length can suddenly bow out, long before its material is overloaded.
+    level: core
+    needs: [bending, second-moment-of-area, youngs-modulus]
+    sources: [venkataraman-essential-mechanics]
+  - id: euler-buckling-load
+    title: Euler's formula
+    summary: The load at which a slender column buckles falls with the square of its length. Twice as long carries a quarter.
+    level: core
+    needs: [buckling]
+    sources: [venkataraman-essential-mechanics]
+  - id: shell-buckling
+    title: Buckling of thin shells
+    summary: Thin shells such as cans buckle well below the ideal load, because tiny dents matter so much.
+    level: advanced
+    needs: [buckling]
+    sources: []
+
+lessons:
+  - id: twisting-a-shaft
+    title: Twisting a shaft
+    short: Twisting a shaft
+    goal: Why drive shafts are hollow, and why fast ones can be thin.
+    teaches: [torsion, shaft-power]
+  - id: when-columns-bow-out
+    title: When columns bow out
+    short: When columns bow out
+    goal: Find the load at which a straight column changes its mind.
+    teaches: [buckling, euler-buckling-load]
+  - id: standing-on-a-can
+    title: Standing on a can
+    short: Standing on a can
+    goal: Why a perfect can holds a person and a dented one doesn't.
+    teaches: [shell-buckling]
+
+checkpoint:
+  id: twisting-and-buckling-checkpoint
+  title: Which will fail first?
+  short: Checkpoint
+  goal: Predict how slender parts give way.

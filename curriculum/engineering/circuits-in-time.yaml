@@ -1,0 +1,78 @@
+format: unit/1
+id: circuits-in-time
+title: Circuits in time
+question: Why does a phone charger stay warm for a moment after you pull the plug?
+summary: Resistors, capacitors and coils behave differently as signals change speed, letting circuits time, resonate and filter.
+
+animal:
+  model: coqui
+  name: Coqui
+  story: >-
+    Male coqui frogs make a two-note 'co-qui' call. Each sex listens like a filter tuned to a different pitch: males respond more to the low-frequency 'co' note, while females are more attuned to the high-frequency 'qui' note.
+  source: wikipedia-frog-hearing
+  where: "Section 'Male-female interactions', first paragraph"
+  link: https://en.wikipedia.org/wiki/Frog_hearing_and_communication
+
+concepts:
+  - id: equivalent-circuit
+    title: Thévenin equivalent circuits
+    summary: Any linear circuit seen from two terminals behaves like one voltage source in series with one impedance (or resistance for DC).
+    level: core
+    needs: [kirchhoffs-current-law, kirchhoffs-voltage-law]
+    aliases: [thevenin-equivalent, norton-equivalent]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: time-constant
+    title: Time constant
+    summary: In an RC circuit, resistance times capacitance sets how quickly voltage charges or decays towards its final value.
+    level: core
+    needs: [series-and-parallel, physics/capacitance, mathematics/exponential-function]
+    aliases: [rc-circuit]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: phasor
+    title: Phasors
+    summary: A steady sine wave represented as a rotating complex arrow, turning differential circuit equations into simple algebra.
+    level: core
+    needs: [physics/alternating-current, mathematics/complex-numbers]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: impedance
+    title: Impedance
+    summary: The AC generalisation of resistance, combining resistance with how capacitors and inductors oppose changing current and shift phase.
+    level: core
+    needs: [phasor, physics/capacitance, physics/inductance]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: filter
+    title: Electrical filters
+    summary: Combinations of resistors, capacitors and coils that pass chosen frequency bands and weaken others.
+    level: core
+    needs: [impedance, voltage-divider]
+    aliases: [low-pass-filter, high-pass-filter]
+    sources: [kuphaldt-modular-electronics-learning-project, johnson-fundamentals-electrical-engineering]
+  - id: q-factor
+    title: Quality factor
+    summary: Measures how sharply a resonant circuit rings and picks out one frequency. High Q means low damping and narrow bandwidth.
+    level: core
+    needs: [filter, physics/resonance]
+    sources: [kuphaldt-modular-electronics-learning-project, wikipedia-q-factor]
+
+lessons:
+  - id: shrinking-a-circuit
+    title: Shrinking a circuit
+    short: Equivalents and RC time
+    goal: Simplify complex networks and time how a capacitor charges.
+    teaches: [equivalent-circuit, time-constant]
+  - id: waves-as-arrows
+    title: Waves as complex arrows
+    short: Phasors and impedance
+    goal: Solve AC circuits with complex numbers instead of calculus.
+    teaches: [phasor, impedance]
+  - id: keeping-some-frequencies
+    title: Keeping some frequencies
+    short: Filters and Q factor
+    goal: Build frequency gates and measure how sharply a circuit rings.
+    teaches: [filter, q-factor]
+
+checkpoint:
+  id: circuits-in-time-checkpoint
+  title: Tune the circuit
+  short: Checkpoint
+  goal: Predict charge times, AC phase shifts and filter cutoffs on unseen circuits.

@@ -1,0 +1,60 @@
+format: unit/1
+id: sending-messages
+title: Sending messages
+question: How can thousands of phone calls share a single glass thread thinner than a hair?
+summary: Riding signals on carrier waves, packing bits into symbols, sharing one medium and guiding light through glass.
+
+animal:
+  model: crocodile-shark
+  name: Crocodile shark
+  story: >-
+    Between 1985 and 1987, early deep-sea fibre-optic cables off the Canary Islands were damaged when crocodile sharks bit through their plastic sheath. Improved protective sheathing effectively eliminated the bites.
+  source: iscpc-sharks-submarine-cables
+  where: Page 2, first full paragraph (1985–1987 Canary Islands, polyethylene sheath, Bell Labs, crocodile shark Pseudocarcharias kamoharai, 1060–1900 m, improved sheathing)
+  link: https://iscpc.org/documents/?id=1959
+
+concepts:
+  - id: modulation
+    title: Modulation
+    summary: "Varies a high-frequency carrier wave's amplitude, frequency or phase so a slow message can travel through air or cable."
+    level: core
+    needs: [frequency-response, physics/electromagnetic-wave]
+    sources: [johnson-fundamentals-electrical-engineering, ellingson-electromagnetics]
+  - id: digital-modulation
+    title: Digital modulation
+    summary: Maps groups of bits onto discrete states of amplitude, frequency or phase, trading data speed against noise immunity.
+    level: core
+    needs: [modulation, signal-to-noise-ratio]
+    related: [mathematics/channel-capacity, mathematics/error-correcting-codes]
+    sources: [johnson-fundamentals-electrical-engineering]
+  - id: multiplexing
+    title: Multiplexing
+    summary: Combines many signals onto one cable, fibre or radio link by separating them in time, frequency, wavelength or code.
+    level: core
+    needs: [modulation]
+    sources: [johnson-fundamentals-electrical-engineering, wikipedia-multiplexing]
+  - id: optical-fibre
+    title: Optical fibre
+    summary: A thin glass or plastic strand that traps light by total internal reflection, carrying wide-bandwidth signals with low loss.
+    level: core
+    needs: [physics/total-internal-reflection]
+    related: [computer-science/packet-switching, computer-science/protocol-layers]
+    sources: [johnson-fundamentals-electrical-engineering, wikipedia-optical-fiber]
+
+lessons:
+  - id: riding-a-carrier
+    title: Riding a carrier wave
+    short: Modulation
+    goal: Stamp sounds and bit patterns onto high-frequency waves.
+    teaches: [modulation, digital-modulation]
+  - id: sharing-glass-threads
+    title: Sharing glass threads
+    short: Multiplexing and fibre
+    goal: Pack many conversations into one link and guide them down glass.
+    teaches: [multiplexing, optical-fibre]
+
+checkpoint:
+  id: sending-messages-checkpoint
+  title: Cross the ocean
+  short: Checkpoint
+  goal: Pick modulation, multiplexing and fibre links for noisy and long-distance channels.

@@ -1,0 +1,59 @@
+format: unit/1
+id: paying-for-a-design
+title: Paying for a design
+question: How do engineers decide whether a better machine is worth building?
+summary: Estimating costs, finding the break-even point and comparing future savings fairly with money spent today.
+
+animal:
+  model: european-hamster
+  name: European hamster
+  story: >-
+    A European hamster digs underground storage chambers for food. On average these hold 2 to 3 kg of food, though exceptionally a single burrow can store up to 65 kg.
+  source: wikipedia-european-hamster
+  where: "Section 'Behaviour' / storage chambers (2-3 kg on average, exceptionally up to 65 kg)"
+  link: https://en.wikipedia.org/wiki/European_hamster
+
+concepts:
+  - id: cost-estimation
+    title: Cost estimation
+    summary: Adds up materials, labour, tooling and running expenses before committing to a design or build.
+    level: foundations
+    needs: [requirements-and-constraints]
+    sources: [wikipedia-cost-estimate, wikipedia-engineering-economics]
+  - id: break-even-analysis
+    title: Break-even analysis
+    summary: Finds the sales volume where total revenue equals fixed plus variable costs, separate from the time to repay upfront spending.
+    level: core
+    needs: [cost-estimation, trade-off]
+    sources: [wikipedia-break-even-point, wikipedia-engineering-economics]
+  - id: time-value-of-money
+    title: Time value of money
+    summary: Under positive interest rates, money available today is generally worth more than the same amount later because it can earn returns sooner.
+    level: core
+    needs: [cost-estimation, mathematics/exponential-function]
+    sources: [wikipedia-time-value-of-money, wikipedia-engineering-economics]
+  - id: net-present-value
+    title: Net present value
+    summary: Discounts future cash flows back to today and subtracts upfront cost so multi-year engineering options compare fairly.
+    level: core
+    needs: [time-value-of-money]
+    aliases: [npv]
+    sources: [wikipedia-net-present-value, wikipedia-engineering-economics]
+
+lessons:
+  - id: counting-the-cost
+    title: Counting the cost
+    short: Cost and break-even
+    goal: Weigh upfront tooling against per-unit cost to find when a design pays for itself.
+    teaches: [cost-estimation, break-even-analysis]
+  - id: money-over-time
+    title: Money over time
+    short: Discounting and NPV
+    goal: Compare a cheap hungry machine with an efficient costly one over its full lifetime.
+    teaches: [time-value-of-money, net-present-value]
+
+checkpoint:
+  id: paying-for-a-design-checkpoint
+  title: Pick the best value
+  short: Checkpoint
+  goal: Compare competing engineering options across upfront cost, volume and multi-year savings.

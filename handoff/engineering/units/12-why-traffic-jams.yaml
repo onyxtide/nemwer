@@ -1,0 +1,70 @@
+format: unit/1
+id: why-traffic-jams
+title: Why traffic jams
+question: Why do jams appear where nothing blocks the road?
+summary: Cars on a road behave a little like a fluid, with flow, density and waves of their own.
+
+# No animal yet: see handoff/engineering/animal-stories.yaml and animal-hints.md
+
+concepts:
+  - id: traffic-flow
+    title: Flow and density
+    summary: Flow counts the cars that pass a point in an hour, density those on a kilometre of road. Flow is density times average speed.
+    level: foundations
+    needs: [physics/speed, mathematics/multiplication]
+    sources: [levinson-fundamentals-transportation]
+  - id: bottleneck
+    title: Bottlenecks
+    summary: The narrowest step sets how much gets through. Making any other step wider changes nothing.
+    level: foundations
+    needs: [traffic-flow]
+    sources: [levinson-fundamentals-transportation]
+  - id: fundamental-diagram
+    title: The fundamental diagram of traffic
+    summary: At first, more cars bring more flow. Beyond a critical density everybody slows down, and fewer get through.
+    level: core
+    needs: [traffic-flow, mathematics/functions]
+    sources: [levinson-fundamentals-transportation]
+  - id: stop-and-go-wave
+    title: Stop-and-go waves
+    summary: In dense traffic, one touch of the brakes can grow from car to car into a jam that travels backwards.
+    level: core
+    needs: [fundamental-diagram, physics/wave]
+    related: [physics/shock-wave]
+    aliases: [phantom-jam]
+    sources: [levinson-fundamentals-transportation]
+  - id: traffic-signal
+    title: Traffic lights
+    summary: A longer cycle loses less time to changing lights, but makes everybody wait longer for the next green.
+    level: core
+    needs: [traffic-flow, trade-off]
+    sources: [levinson-fundamentals-transportation]
+  - id: induced-demand
+    title: Induced demand
+    summary: A wider road is quicker at first and attracts new trips. In busy cities it often fills up again.
+    level: foundations
+    needs: [bottleneck]
+    sources: [levinson-fundamentals-transportation]
+
+lessons:
+  - id: counting-cars
+    title: Counting cars
+    short: Counting cars
+    goal: Three numbers that describe any road, and the one spot that decides.
+    teaches: [traffic-flow, bottleneck]
+  - id: a-jam-out-of-nothing
+    title: A jam out of nothing
+    short: A jam out of nothing
+    goal: How one driver who brakes can stop hundreds behind.
+    teaches: [fundamental-diagram, stop-and-go-wave]
+  - id: green-lights-and-new-lanes
+    title: Green lights and new lanes
+    short: Lights and lanes
+    goal: Why a new lane doesn't always help, and what a traffic light can do.
+    teaches: [traffic-signal, induced-demand]
+
+checkpoint:
+  id: why-traffic-jams-checkpoint
+  title: Untangle the city
+  short: Checkpoint
+  goal: Find the reason for each jam, and what would really help.

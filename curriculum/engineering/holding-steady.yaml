@@ -1,0 +1,75 @@
+format: unit/1
+id: holding-steady
+title: Holding steady
+question: "How does cruise control hold a car's speed up a steep hill without guessing?"
+summary: Block diagrams, transfer functions, three-term PID control and steering ahead of known disturbances.
+
+animal:
+  model: american-cockroach
+  name: American cockroach
+  story: >-
+    American cockroaches track walls in low light with their long antennae. Control models show sensing distance alone is unstable; they also need how fast they approach the wall, matching proportional-derivative feedback control.
+  source: gatech-sponberg-cockroach-wall
+  where: Main body paragraph (Periplaneta americana, tracking surfaces with long antennae, proportional distance + derivative approach velocity, unstable without derivative)
+  link: https://sponberg.gatech.edu/2015/10/27/bio-inspiration-from-how-cockroaches-navigate-by-touch/
+
+concepts:
+  - id: block-diagram
+    title: Block diagrams
+    summary: Boxes and arrows show how signals flow, split, add and loop back from sensors through controllers to actuators.
+    level: core
+    needs: [open-and-closed-loop]
+    sources: [woolf-chemical-process-dynamics-controls]
+  - id: transfer-function
+    title: Transfer functions
+    summary: "The Laplace-domain ratio of a linear system's output to its input, turning coupled differential equations into algebra."
+    level: core
+    needs: [linear-time-invariant-system, mathematics/laplace-transform]
+    sources: [woolf-chemical-process-dynamics-controls, baraniuk-signals-systems]
+  - id: pid-control
+    title: PID control
+    summary: "Combines a push proportional to the present error, an integral of past errors and a derivative predicting the error's trend."
+    level: core
+    needs: [block-diagram, on-off-control, mathematics/derivative, mathematics/integral]
+    sources: [woolf-chemical-process-dynamics-controls, veness-controls-engineering-frc]
+  - id: steady-state-error
+    title: Steady-state error
+    summary: Proportional control alone often leaves a lasting gap against a steady load; integral action builds up until the gap vanishes.
+    level: core
+    needs: [pid-control]
+    sources: [woolf-chemical-process-dynamics-controls, veness-controls-engineering-frc]
+  - id: controller-tuning
+    title: Controller tuning
+    summary: Adjusting proportional, integral and derivative gains trades fast response against overshoot, ringing and sensor noise.
+    level: core
+    needs: [steady-state-error]
+    sources: [woolf-chemical-process-dynamics-controls, veness-controls-engineering-frc]
+  - id: feedforward
+    title: Feedforward control
+    summary: Measures a coming disturbance and acts before the output drifts, working alongside feedback to handle unknowns.
+    level: core
+    needs: [block-diagram, pid-control]
+    sources: [woolf-chemical-process-dynamics-controls, veness-controls-engineering-frc, wikipedia-feedforward-control]
+
+lessons:
+  - id: drawing-the-loop
+    title: Drawing the loop
+    short: Blocks and transfers
+    goal: Map a feedback loop and turn its dynamics into an algebraic ratio.
+    teaches: [block-diagram, transfer-function]
+  - id: three-ways-to-react
+    title: Three ways to react
+    short: PID and offset
+    goal: Act on now, past and trend, and erase stubborn steady errors.
+    teaches: [pid-control, steady-state-error]
+  - id: tuning-and-looking-ahead
+    title: Tuning and looking ahead
+    short: Tuning and feedforward
+    goal: Balance speed against bounce and catch known disturbances early.
+    teaches: [controller-tuning, feedforward]
+
+checkpoint:
+  id: holding-steady-checkpoint
+  title: Steady the process
+  short: Checkpoint
+  goal: Choose P, I, D and feedforward terms for heaters, motors and cruises.

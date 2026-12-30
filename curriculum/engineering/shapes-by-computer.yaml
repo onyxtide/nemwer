@@ -1,0 +1,64 @@
+format: unit/1
+id: shapes-by-computer
+title: Shapes by computer
+question: "If a computer removes every gram a part doesn't need, what shape emerges?"
+summary: Automated design search, carving out unnecessary material, balancing competing goals and keeping parts buildable.
+
+animal:
+  model: vulture
+  name: Vulture
+  story: >-
+    D'Arcy Thompson showed a vulture's wing metacarpal braced inside like a Warren's truss, with V-shaped struts in three dimensions rather than one plane — nature's lightweight framing, centuries before engineers optimised shapes by computer.
+  source: thompson-growth-and-form-1945
+  where: On Growth and Form (2nd ed., 1945 reprint, Internet Archive), Chapter XVI, p. 981, Fig. 465.
+  link: https://archive.org/details/ongrowthform00thom
+
+concepts:
+  - id: design-optimisation
+    title: Design optimisation
+    summary: Turns engineering goals into an objective to minimise or maximise while staying inside stress, weight or budget constraints.
+    level: advanced
+    needs: [trade-off, stiffness-matrix, mathematics/gradient]
+    sources: [wu-topology-optimization, walton-how-engineers-use-evolution]
+  - id: topology-optimisation
+    title: Topology optimisation
+    summary: Decides where material should exist and where holes belong inside a design space to maximise stiffness for a fixed weight.
+    level: advanced
+    needs: [design-optimisation]
+    sources: [wu-topology-optimization]
+  - id: pareto-front
+    title: Pareto fronts
+    summary: The set of trade-off designs where you cannot improve one goal, such as weight, without worsening another, such as cost.
+    level: advanced
+    needs: [design-optimisation]
+    sources: [walton-how-engineers-use-evolution]
+  - id: design-for-manufacture
+    title: Design for manufacture
+    summary: Adds practical rules—minimum wall thickness, overhangs, tool access—so an optimised shape can actually be cast, cut or printed.
+    level: advanced
+    needs: [topology-optimisation, additive-manufacturing, machining]
+    sources: [wu-topology-optimization]
+  - id: multi-scale-structures
+    title: Multi-scale structures
+    summary: Combines macroscopic part shape with graded micro-lattices inside, tailoring stiffness and density point by point.
+    level: expert
+    needs: [topology-optimisation, design-for-manufacture]
+    sources: [wu-topology-optimization]
+
+lessons:
+  - id: carving-with-maths
+    title: Carving with maths
+    short: Optimisation and Pareto
+    goal: Phrase design as an objective with limits and keep unbeatable trade-offs.
+    teaches: [design-optimisation, topology-optimisation, pareto-front]
+  - id: making-it-real
+    title: Making wild shapes real
+    short: DFM and multi-scale
+    goal: Constrain software to real machines and fill thick regions with fine lattices.
+    teaches: [design-for-manufacture, multi-scale-structures]
+
+checkpoint:
+  id: shapes-by-computer-checkpoint
+  title: Trim the bracket
+  short: Checkpoint
+  goal: Pick Pareto designs and catch optimised shapes that factories cannot make.

@@ -1,0 +1,83 @@
+format: unit/1
+id: radio-and-radar
+title: Radio and radar
+question: How does a flat metal plate aim a radio beam without moving?
+summary: Waves along wires, matching impedances, shaping antenna beams, hearing echoes and keeping devices from interfering.
+
+animal:
+  model: tiger-moth
+  name: Tiger moth
+  story: >-
+    Bats hunt by listening for echoes of their calls, much like radar. The tiger moth Bertholdia trigona answers with up to 4,500 ultrasonic clicks per second, jamming the bats' echoes and cutting capture success ten-fold.
+  source: wikipedia-echolocation-jamming
+  where: "Section 'Jamming by prey', first paragraph (up to 4,500 per second, ten-fold decrease in bat capture success)"
+  link: https://en.wikipedia.org/wiki/Echolocation_jamming
+
+concepts:
+  - id: transmission-line
+    title: Transmission lines
+    summary: At high frequencies, wires act as wave guides where voltage and current travel at finite speed and reflect off mismatches.
+    level: core
+    needs: [physics/wave-impedance, impedance]
+    sources: [ellingson-electromagnetics, wilson-introduction-physical-electronics]
+  - id: impedance-matching
+    title: Impedance matching
+    summary: Adjusting source, line and load impedances cuts wasted reflections and transfers maximum signal power.
+    level: core
+    needs: [transmission-line]
+    sources: [ellingson-electromagnetics, wikipedia-impedance-matching]
+  - id: antenna
+    title: Antennas
+    summary: Conductors that convert guided currents into free electromagnetic waves, and catch passing waves back into currents.
+    level: core
+    needs: [impedance-matching, physics/electromagnetic-wave]
+    sources: [ellingson-electromagnetics]
+  - id: antenna-gain
+    title: Antenna gain
+    summary: Combines how tightly an antenna focuses energy in one direction (directivity) with its radiation efficiency.
+    level: core
+    needs: [antenna, mathematics/logarithmic-scales]
+    related: [space-science/link-budget]
+    sources: [ellingson-electromagnetics, wikipedia-gain-antenna]
+  - id: radar
+    title: Radar
+    summary: Sends radio pulses and times returning echoes to measure range, direction and, via Doppler shift, radial speed.
+    level: core
+    needs: [antenna-gain, physics/doppler-effect]
+    sources: [ellingson-electromagnetics, wikipedia-radar]
+  - id: phased-array
+    title: Phased arrays
+    summary: Many small antennas fed with controlled phase shifts steer a radio beam electronically without rotating parts.
+    level: advanced
+    needs: [antenna-gain, physics/wave-interference]
+    sources: [ellingson-electromagnetics, wikipedia-phased-array]
+  - id: electromagnetic-compatibility
+    title: Electromagnetic compatibility
+    summary: "Designing electronics so they neither emit disruptive interference nor fail when exposed to neighbours' fields."
+    level: advanced
+    needs: [transmission-line, antenna]
+    aliases: [emc]
+    sources: [keller-design-electromagnetic-compatibility, wikipedia-electromagnetic-compatibility]
+
+lessons:
+  - id: waves-on-wires
+    title: Waves on wires
+    short: Lines and matching
+    goal: Why high-frequency cables reflect signals unless impedances agree.
+    teaches: [transmission-line, impedance-matching]
+  - id: launching-and-aiming
+    title: Launching and aiming
+    short: Antennas and gain
+    goal: Radiate efficiently and trade wide coverage for focused reach.
+    teaches: [antenna, antenna-gain]
+  - id: echoes-beams-and-quiet
+    title: Echoes, beams and quiet
+    short: Radar, arrays and EMC
+    goal: Range with echoes, steer beams with phase and keep chips from shouting over each other.
+    teaches: [radar, phased-array, electromagnetic-compatibility]
+
+checkpoint:
+  id: radio-and-radar-checkpoint
+  title: Clear the radio link
+  short: Checkpoint
+  goal: Match feeds, size antenna gain, compute echo range and stop interference.

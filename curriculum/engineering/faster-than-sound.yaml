@@ -1,0 +1,66 @@
+format: unit/1
+id: faster-than-sound
+title: Faster than sound
+question: Why do supersonic aircraft grow hot and point their wings backwards?
+summary: When air cannot get out of the way in time, shock waves form, nozzles change shape and skins heat up.
+
+animal:
+  model: blackbird
+  name: Blackbird
+  story: >-
+    The SR-71 Blackbird cruised faster than three times the speed of sound. Its fuselage panels fitted loosely on the ground and expanded by several inches in the heat of flight, so fuel leaked before takeoff.
+  source: wikipedia-sr-71-blackbird
+  where: "Lead (Mach 3+, nickname 'Blackbird') and Design > Airframe, canopy, and landing gear (loose fuselage panels, thermal expansion of several inches, fuel leak on ground)"
+  link: https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird
+
+concepts:
+  - id: mach-number
+    title: Mach number
+    summary: Flow speed divided by the local speed of sound. Above Mach 1, air compresses sharply into shock waves.
+    level: core
+    needs: [drag-coefficient, physics/sound]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-mach-number]
+  - id: wave-drag
+    title: Wave drag
+    summary: Extra drag appearing near and above the speed of sound because shock waves siphon kinetic energy into heat.
+    level: core
+    needs: [mach-number, physics/shock-wave]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering]
+  - id: converging-diverging-nozzle
+    title: Converging-diverging nozzles
+    summary: A duct that narrows to a throat and then widens accelerates compressible gas past Mach 1 by turning thermal energy into speed.
+    level: core
+    needs: [mach-number, steady-flow-energy-balance]
+    aliases: [de-laval-nozzle]
+    sources: [niemeyer-rocket-propulsion-notes, soler-fundamentals-aerospace-engineering, wikipedia-de-laval-nozzle]
+  - id: aerodynamic-heating
+    title: Aerodynamic heating
+    summary: "Fast-moving air slows and compresses against a vehicle's nose and leading edges, turning kinetic energy into extreme skin heat."
+    level: core
+    needs: [mach-number, physics/kinetic-energy, physics/temperature]
+    related: [space-science/atmospheric-entry]
+    sources: [soler-fundamentals-aerospace-engineering, wikipedia-aerodynamic-heating]
+  - id: swept-wing
+    title: Swept wings
+    summary: Angling a wing backwards lowers the airspeed component perpendicular to the leading edge, delaying shock waves and wave drag.
+    level: advanced
+    needs: [wave-drag, mathematics/vector-components]
+    sources: [marchman-aerodynamics-aircraft-performance, soler-fundamentals-aerospace-engineering, wikipedia-swept-wing]
+
+lessons:
+  - id: past-the-sound-barrier
+    title: Past the sound barrier
+    short: Past Mach 1
+    goal: Compare speed with sound, and trace the drag jump caused by shock waves.
+    teaches: [mach-number, wave-drag]
+  - id: nozzles-heat-and-sweep
+    title: Nozzles, heat and sweep
+    short: Nozzles, heat and sweep
+    goal: How a pinched tube passes Mach 1, why fast skins glow, and why jets sweep wings back.
+    teaches: [converging-diverging-nozzle, aerodynamic-heating, swept-wing]
+
+checkpoint:
+  id: faster-than-sound-checkpoint
+  title: Design for high speed
+  short: Checkpoint
+  goal: Explain shock losses, nozzle throat speed and thermal limits at high Mach numbers.

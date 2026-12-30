@@ -1,0 +1,76 @@
+format: unit/1
+id: storing-energy
+title: Storing energy
+question: What keeps the lights on after the sun sets and the wind drops?
+summary: Comparing batteries, pumped lakes, fuel cells and electrolysers by energy, power and how much comes back out.
+
+animal:
+  model: edible-dormouse
+  name: Edible dormouse
+  story: >-
+    In some years, the edible dormouse sleeps underground for more than 11 months, living on stored body fat. Ancient Romans ate these fattened dormice dipped in honey or rolled in poppy seeds, giving the species its name.
+  source: smithsonian-edible-dormouse
+  where: "Section 'Dozing dormice', first paragraph (more than 11 months underground, body fat, Romans, honey/poppy seeds, name origin)"
+  link: https://www.smithsonianmag.com/science-nature/move-over-cicadas-these-living-things-go-dark-for-a-long-time-too-180984227/
+
+concepts:
+  - id: energy-and-power-density
+    title: Energy and power density
+    summary: Energy density counts how much energy fits per kilogram or litre; power density counts how fast it can enter or leave.
+    level: core
+    needs: [physics/power, physics/energy]
+    sources: [haverkort-electrolysers-fuel-cells-batteries, giebultowicz-energy-alternatives]
+  - id: pumped-storage
+    title: Pumped hydro storage
+    summary: Surplus electricity pumps water uphill into an upper reservoir; later, falling water turns turbines to send power back.
+    level: core
+    needs: [hydropower, efficiency]
+    sources: [giebultowicz-energy-alternatives]
+  - id: battery-pack
+    title: Battery packs
+    summary: Cells wired in series raise voltage and in parallel raise current, managed for temperature, balance and safe limits.
+    level: core
+    needs: [series-and-parallel, chemistry/galvanic-cell]
+    related: [chemistry/lithium-ion-battery]
+    sources: [haverkort-electrolysers-fuel-cells-batteries, manthiram-lithium-ion-cathodes]
+  - id: fuel-cell
+    title: Fuel cells
+    summary: Convert chemical energy of a fuel such as hydrogen and oxygen straight into electricity and water without burning.
+    level: core
+    needs: [chemistry/oxidation-and-reduction, chemistry/galvanic-cell]
+    sources: [haverkort-electrolysers-fuel-cells-batteries]
+  - id: electrolyser
+    title: Electrolysers
+    summary: Use electricity to split water into hydrogen and oxygen, turning spare electrical energy into stored chemical fuel.
+    level: core
+    needs: [fuel-cell, chemistry/electrolysis]
+    sources: [haverkort-electrolysers-fuel-cells-batteries]
+  - id: round-trip-efficiency
+    title: Round-trip efficiency
+    summary: Energy recovered divided by energy put into storage. Every charge and discharge loss multiplies along the loop.
+    level: core
+    needs: [pumped-storage, battery-pack, efficiency]
+    sources: [haverkort-electrolysers-fuel-cells-batteries, giebultowicz-energy-alternatives]
+
+lessons:
+  - id: how-much-and-how-fast
+    title: How much and how fast
+    short: Density and pumped water
+    goal: Separate energy capacity from power rate, and store electricity as an uphill lake.
+    teaches: [energy-and-power-density, pumped-storage]
+  - id: cells-and-hydrogen
+    title: Cells and hydrogen
+    short: Batteries and hydrogen
+    goal: Pack cells into high-voltage banks and link fuel cells with electrolysers.
+    teaches: [battery-pack, fuel-cell, electrolyser]
+  - id: what-comes-back
+    title: What comes back out
+    short: Round-trip efficiency
+    goal: Multiply charging and discharging losses to compare storage technologies honestly.
+    teaches: [round-trip-efficiency]
+
+checkpoint:
+  id: storing-energy-checkpoint
+  title: Store the surplus
+  short: Checkpoint
+  goal: Choose between batteries, pumped hydro and hydrogen for cars, bursts and seasons.

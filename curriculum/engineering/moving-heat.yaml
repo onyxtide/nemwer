@@ -1,0 +1,76 @@
+format: unit/1
+id: moving-heat
+title: Moving heat
+question: Why does a phone charger stay cool with metal fins, and a laptop with a sealed copper tube?
+summary: From thermal resistance and heat exchangers to cooling fins and phase-change heat pipes.
+
+animal:
+  model: jackrabbit
+  name: Black-tailed jackrabbit
+  story: >-
+    A black-tailed jackrabbit's huge ears work like radiators. On hot days and after a sprint, it sends more blood through them to shed heat into the air. On cold nights, it reduces ear blood flow to keep warmth inside.
+  source: cu-boulder-jackrabbits
+  where: "University of Colorado Boulder Arts & Sciences Magazine Archive (21 March 2011), column by Prof. Jeff Mitton, paragraph starting 'Their ears are enormous.'"
+  link: https://www.colorado.edu/asmagazine-archive/node/666
+
+concepts:
+  - id: thermal-resistance
+    title: Thermal resistance
+    summary: Temperature difference divided by heat flow rate. Layers in a wall add in series much like electrical resistors.
+    level: core
+    needs: [physics/thermal-conduction, series-and-parallel]
+    sources: [weideman-physics-9b]
+  - id: heat-transfer-coefficient
+    title: Heat-transfer coefficient
+    summary: Describes how easily heat crosses between a surface and a moving fluid per unit area and temperature difference.
+    level: core
+    needs: [thermal-resistance, physics/convection]
+    sources: [weideman-physics-9b]
+  - id: cooling-fin
+    title: Cooling fins
+    summary: Extended metal surfaces add area for convection, speeding heat loss from engines, chips and electronics.
+    level: core
+    needs: [heat-transfer-coefficient]
+    sources: [wikipedia-fin-extended-surface]
+  - id: heat-exchanger
+    title: Heat exchangers
+    summary: Devices that transfer heat between two fluids, usually across a solid wall without mixing them. Counterflow keeps the transfer effective.
+    level: core
+    needs: [heat-transfer-coefficient, steady-flow-energy-balance]
+    sources: [cleynen-engineering-thermodynamics, wikipedia-heat-exchanger]
+  - id: heat-pipe
+    title: Heat pipes
+    summary: A sealed tube where liquid boils at the hot end, travels as vapour to the cold end, condenses and returns through a wick.
+    level: core
+    needs: [physics/latent-heat, thermal-resistance]
+    related: [physics/phase-transition]
+    sources: [wikipedia-heat-pipe]
+  - id: biot-number
+    title: The Biot number
+    summary: Compares conduction resistance inside a body with convection resistance outside. When small, the whole body shares nearly one temperature.
+    level: core
+    needs: [thermal-resistance, heat-transfer-coefficient]
+    sources: [wikipedia-biot-number]
+
+lessons:
+  - id: barriers-to-heat
+    title: Barriers to heat
+    short: Barriers to heat
+    goal: Treat heat flow like a circuit and see how fast moving air strips warmth away.
+    teaches: [thermal-resistance, heat-transfer-coefficient]
+  - id: fins-and-exchangers
+    title: Fins and exchangers
+    short: Fins and exchangers
+    goal: Add surface area with fins and move heat cleanly between two streams.
+    teaches: [cooling-fin, heat-exchanger]
+  - id: pipes-that-boil-and-check
+    title: Boiling pipes and Biot
+    short: Heat pipes and Biot
+    goal: Use phase change to move heat fast, and test whether a part cools evenly.
+    teaches: [heat-pipe, biot-number]
+
+checkpoint:
+  id: moving-heat-checkpoint
+  title: Clear the heat
+  short: Checkpoint
+  goal: Pick the right path for heat from a chip, a radiator and a spacecraft panel.

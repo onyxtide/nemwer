@@ -1,0 +1,78 @@
+format: unit/1
+id: heat-into-work
+title: Heat into work
+question: How does a power station turn boiling water or hot gas into steady power?
+summary: Flowing energy balances and the standard cycles behind steam turbines, jet engines, car engines and combined plants.
+
+animal:
+  model: bittern
+  name: Bittern
+  story: >-
+    Many LNER Class A4 locomotives—designed under Nigel Gresley—were named after fast-flying birds, including Mallard. Her sister engine Bittern reached 92.8 mph (149.3 km/h) during a 2013 anniversary run.
+  source: wikipedia-lner-class-a4
+  where: "Wikipedia 'LNER Class A4' (naming of fast-flyer batch) and 'LNER Class A4 4464 Bittern' (2013 92.8 mph run)."
+  link: https://en.wikipedia.org/wiki/LNER_Class_A4
+
+concepts:
+  - id: steady-flow-energy-balance
+    title: Steady-flow energy balance
+    summary: For a machine with steady flow in and out, added heat and work balance changes in enthalpy, speed and height.
+    level: core
+    needs: [physics/first-law-of-thermodynamics, efficiency]
+    sources: [cleynen-engineering-thermodynamics]
+  - id: isentropic-efficiency
+    title: Isentropic efficiency
+    summary: Compares the work of a real turbine, compressor or pump with an ideal reversible, adiabatic one between the same pressures.
+    level: core
+    needs: [steady-flow-energy-balance, physics/entropy]
+    sources: [cleynen-engineering-thermodynamics]
+  - id: rankine-cycle
+    title: The Rankine cycle
+    summary: Liquid is pumped to high pressure, boiled into steam, expanded through a turbine and condensed back to liquid.
+    level: core
+    needs: [power-station, steady-flow-energy-balance, physics/latent-heat]
+    related: [physics/heat-engine, physics/carnot-efficiency]
+    sources: [cleynen-engineering-thermodynamics, wikipedia-rankine-cycle]
+  - id: brayton-cycle
+    title: The Brayton cycle
+    summary: Air is compressed, heated at nearly constant pressure and expanded through a turbine. Gas turbines and jet engines follow it.
+    level: core
+    needs: [steady-flow-energy-balance, physics/ideal-gas-law]
+    aliases: [joule-cycle]
+    sources: [cleynen-engineering-thermodynamics, wikipedia-brayton-cycle]
+  - id: otto-cycle
+    title: Piston engine cycles
+    summary: The Otto cycle models spark-ignition petrol engines with constant-volume heat addition, whereas the Diesel cycle models compression-ignition engines with constant-pressure heat addition.
+    level: core
+    needs: [combustion-engine, physics/ideal-gas-law, physics/first-law-of-thermodynamics]
+    aliases: [diesel-cycle]
+    sources: [cleynen-engineering-thermodynamics, wikipedia-otto-cycle]
+  - id: combined-cycle
+    title: Combined-cycle plants
+    summary: Exhaust heat from a gas turbine boils water for a steam turbine below it, extracting extra work from the same fuel.
+    level: core
+    needs: [rankine-cycle, brayton-cycle]
+    sources: [cleynen-engineering-thermodynamics, wikipedia-combined-cycle]
+
+lessons:
+  - id: following-steady-flow
+    title: Following steady flow
+    short: Steady flow
+    goal: Track heat, work and flow through an open machine, and measure losses against the ideal.
+    teaches: [steady-flow-energy-balance, isentropic-efficiency]
+  - id: steam-and-gas-cycles
+    title: Steam and gas cycles
+    short: Steam and gas cycles
+    goal: Compare how steam power plants and gas turbines loop a fluid to make shaft work.
+    teaches: [rankine-cycle, brayton-cycle]
+  - id: pistons-and-tandem-plants
+    title: Pistons and tandem plants
+    short: Pistons and tandem plants
+    goal: Why car engines squeeze air first, and why pairing two cycles lifts efficiency.
+    teaches: [otto-cycle, combined-cycle]
+
+checkpoint:
+  id: heat-into-work-checkpoint
+  title: Pick the cycle
+  short: Checkpoint
+  goal: Match engines and power plants to their cycles, and trace where work is lost.

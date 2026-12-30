@@ -1,0 +1,57 @@
+format: unit/1
+id: where-am-i
+title: Where am I?
+question: How does a phone know which street corner you are standing on?
+summary: Timing radio signals from orbit, geometry errors and tracking motion with vibrating MEMS gyroscopes. Dead reckoning, sensor fusion and SLAM live in robotics.
+
+animal:
+  model: manx-shearwater
+  name: Manx shearwater
+  story: >-
+    In June 1952, a Manx shearwater ringed AX6587 was flown from Skokholm Island, Wales, and released at Boston. It crossed roughly 5,150 km of Atlantic Ocean in 12 days, 12 hours, 31 minutes, beating the letter announcing its release.
+  source: pcw-manx-shearwater-1952
+  where: "People's Collection Wales, 'The 1952 Manx Shearwater Boston Experiment' collection overview, paragraphs 2-3."
+  link: https://www.peoplescollection.wales/collections/3026756
+
+concepts:
+  - id: satellite-navigation
+    title: Satellite navigation
+    summary: Receivers time radio signals from at least four satellites to solve for three position coordinates plus receiver clock error.
+    level: core
+    needs: [antenna, modulation, mathematics/least-squares]
+    related: [robotics/dead-reckoning, robotics/sensor-fusion]
+    aliases: [gnss, gps]
+    sources: [hein-satellite-navigation, teunissen-adjustment-theory, soler-fundamentals-aerospace-engineering]
+  - id: dilution-of-precision
+    title: Dilution of precision
+    summary: Measures how satellite geometry magnifies timing noise into position error. Satellites clustered together give poor accuracy.
+    level: core
+    needs: [satellite-navigation]
+    aliases: [gdop, dop]
+    sources: [teunissen-adjustment-theory, wikipedia-dilution-of-precision-navigation]
+  - id: inertial-navigation
+    title: Inertial navigation
+    summary: Integrates accelerations and turn rates from accelerometers and gyroscopes to track pose without external signals, though errors drift.
+    level: advanced
+    needs: [mems-sensor, kalman-filter, mathematics/integral]
+    related: [robotics/dead-reckoning, robotics/sensor-fusion, robotics/simultaneous-localisation-and-mapping]
+    aliases: [imu, ins]
+    sources: [hein-satellite-navigation, soler-fundamentals-aerospace-engineering]
+
+lessons:
+  - id: clocks-in-orbit
+    title: Clocks in orbit
+    short: Satellite navigation
+    goal: Solve position and clock bias from orbital signals and spot bad sky geometry.
+    teaches: [satellite-navigation, dilution-of-precision]
+  - id: navigating-inside
+    title: Navigating inside
+    short: Inertial navigation
+    goal: Integrate spins and pushes when satellites disappear, and see why drift grows.
+    teaches: [inertial-navigation]
+
+checkpoint:
+  id: where-am-i-checkpoint
+  title: Keep your bearings
+  short: Checkpoint
+  goal: Diagnose geometry errors outdoors and drift underground.
