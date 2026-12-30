@@ -1,0 +1,101 @@
+format: unit/1
+id: models-of-neurons
+title: Neurons in numbers
+question: Can a few equations behave like a nerve cell?
+summary: >-
+  Turning nerve cells into testable equations: leaky integrate-and-fire neurons, firing curves,
+  irregular spike trains, active dendrites and motion detectors.
+
+animal:
+  model: weevil
+  name: Weevil
+  story: >-
+    Watching a Chlorophanus beetle turn on a tiny y-maze globe while patterns moved around it
+    led Hassenstein, Reichardt and Varjú to propose the classic delay-and-multiply motion
+    detector.
+  source: mpg-werner-reichardt-memorial
+  where: "Section 3, 'Establishment of the new field'"
+  link: https://www.kyb.tuebingen.mpg.de/79635/werner-reichhardt?page=2
+
+concepts:
+  - id: integrate-and-fire
+    title: Integrate and fire
+    summary: >-
+      A stripped-down neuron equation that charges a leaky membrane like a bucket with a hole,
+      emits a spike at threshold, and resets.
+    level: advanced
+    needs: [synaptic-integration, threshold, biophysics/membrane-capacitance]
+    related: [biophysics/hodgkin-huxley-model]
+    aliases: [lif, leaky-integrate-and-fire]
+    sources: [neuromatch-computational-neuroscience, yamazaki-spiking-neural-networks]
+  - id: input-output-curve
+    title: Input-output curve
+    summary: >-
+      The curve mapping steady input current to a model or real neuron's firing rate (f-I
+      curve), showing threshold, slope and saturation.
+    level: advanced
+    needs: [integrate-and-fire, rate-code]
+    aliases: [f-i-curve, activation-function]
+    sources: [neuromatch-computational-neuroscience, oreilly-computational-cognitive-neuroscience]
+  - id: spike-variability
+    title: Spike variability
+    summary: >-
+      Why repeating the exact same stimulus never yields identical spike times; spike counts
+      often resemble noisy Poisson-like variation.
+    level: advanced
+    needs: [rate-code, mathematics/poisson-distribution]
+    aliases: [fano-factor, inter-spike-interval]
+    sources: [neuromatch-computational-neuroscience]
+  - id: dendritic-computation
+    title: Dendritic computation
+    summary: >-
+      How branching geometry and local active channels let dendrites multiply, filter or detect
+      clustered inputs before signals reach the soma.
+    level: advanced
+    needs: [synaptic-integration, dendritic-spines]
+    related: [biophysics/cable-equation]
+    aliases: [nonlinear-dendrites, dendritic-spikes]
+    sources: [oreilly-computational-cognitive-neuroscience]
+  - id: motion-detector
+    title: Motion detector
+    summary: >-
+      A circuit that spots movement direction by delaying one neighbouring eye signal and
+      multiplying it with the next, matching the classic Hassenstein-Reichardt model.
+    level: advanced
+    needs: [synaptic-integration, motion-perception]
+    aliases: [hassenstein-reichardt, reichardt-detector]
+    sources: [neuromatch-computational-neuroscience]
+
+lessons:
+  - id: a-leaky-bucket
+    title: A leaky bucket
+    short: A leaky bucket
+    goal: >-
+      Build a leaky integrate-and-fire neuron and trace its input-output firing curve.
+    teaches: [integrate-and-fire, input-output-curve]
+  - id: never-twice-the-same
+    title: Never twice the same
+    short: Never twice the same
+    goal: >-
+      Measure spike-train randomness and compare real irregularity with a Poisson model.
+    teaches: [spike-variability]
+  - id: clever-branches
+    title: Clever branches
+    short: Clever branches
+    goal: >-
+      See how dendrites compute nonlinear combinations instead of merely summing inputs.
+    teaches: [dendritic-computation]
+  - id: a-beetle-on-a-ball
+    title: A beetle on a ball
+    short: A beetle on a ball
+    goal: >-
+      Wire a delay-and-multiply detector to sense which way a pattern moves.
+    teaches: [motion-detector]
+
+checkpoint:
+  id: models-of-neurons-checkpoint
+  title: Build a model neuron
+  short: Checkpoint
+  goal: >-
+    Predict firing rate, variability, dendritic summation and motion direction from simple
+    models.

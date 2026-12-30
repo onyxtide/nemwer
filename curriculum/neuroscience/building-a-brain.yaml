@@ -1,0 +1,129 @@
+format: unit/1
+id: building-a-brain
+title: Building a brain
+question: How does a brain build itself?
+summary: >-
+  From a flat sheet of embryonic cells to a wired nervous system, growing far more cells and
+  connections than needed and pruning down to fit.
+
+animal:
+  model: quail
+  name: Quail
+  story: >-
+    Nicole Le Douarin grafted embryonic quail cells into chick embryos. Dense chromatin in quail
+    nuclei acted as a built-in label, letting researchers trace migrating neural crest cells
+    across developing nerves.
+  source: wikipedia-nicole-le-douarin
+  where: "Section 'Career'"
+  link: https://en.wikipedia.org/wiki/Nicole_Marthe_Le_Douarin
+
+concepts:
+  - id: neural-tube
+    title: Neural tube
+    summary: >-
+      The hollow embryonic tube formed when a flat sheet folds up; its front balloons into the
+      brain and the rest becomes the spinal cord.
+    level: core
+    needs: [nervous-system]
+    related: [biology/gastrulation, biology/embryonic-induction]
+    aliases: [neurulation, neural-plate]
+    sources: [hutchins-becoming-neuroscientist, ju-neuroscience]
+  - id: neural-patterning
+    title: Neural patterning
+    summary: >-
+      Chemical gradients across the neural tube that tell each position which kinds of neurons
+      it should become.
+    level: core
+    needs: [neural-tube]
+    related: [cell-biology/morphogen, genetics/hox-genes]
+    aliases: [dorsal-ventral-patterning, morphogen-gradient]
+    sources: [hutchins-becoming-neuroscientist]
+  - id: neural-crest
+    title: Neural crest
+    summary: >-
+      A strip of migrating cells pinching off above the closing neural tube that forms
+      peripheral sensory and autonomic neurons, Schwann cells and facial bone.
+    level: core
+    needs: [neural-tube]
+    aliases: [neural-crest-cells]
+    sources: [hutchins-becoming-neuroscientist]
+  - id: neurogenesis
+    title: Neurogenesis
+    summary: >-
+      The birth of new neurons from dividing precursor cells lining the fluid-filled core of the
+      developing nervous system.
+    level: core
+    needs: [neural-tube]
+    related: [cell-biology/stem-cell]
+    aliases: [neural-progenitor]
+    sources: [hutchins-becoming-neuroscientist, molnar-new-insights-into-development]
+  - id: neuronal-migration
+    title: Neuronal migration
+    summary: >-
+      How newborn neurons travel along glial scaffolds to settle into their final positions,
+      building the cortex from the inside layers outwards.
+    level: core
+    needs: [neurogenesis, cerebral-cortex]
+    aliases: [radial-glia, inside-out-cortex]
+    sources: [hutchins-becoming-neuroscientist, molnar-new-insights-into-development]
+  - id: axon-guidance
+    title: Axon guidance
+    summary: >-
+      How growing axon tips steer through the embryo by sniffing attractive and repulsive
+      chemical signposts along the way.
+    level: core
+    needs: [neurogenesis]
+    aliases: [growth-cone, chemoattraction, chemorepulsion]
+    sources: [uthealth-neuroscience-online]
+  - id: neurotrophins
+    title: Neurotrophins
+    summary: >-
+      Target-derived survival signals such as nerve growth factor; neurons that win enough
+      signal live, while surplus ones undergo programmed death.
+    level: core
+    needs: [axon-guidance]
+    related: [cell-biology/apoptosis]
+    aliases: [ngf, bdnf, trophic-factors]
+    sources: [uthealth-neuroscience-online]
+  - id: synapse-elimination
+    title: Synapse elimination
+    summary: >-
+      Pruning away weak or unused synapses after an initial boom so active, coherent pathways
+      lock into place.
+    level: core
+    needs: [synapse, axon-guidance]
+    aliases: [synaptic-pruning]
+    sources: [uthealth-neuroscience-online]
+
+lessons:
+  - id: a-sheet-becomes-a-tube
+    title: A sheet becomes a tube
+    short: A sheet becomes a tube
+    goal: >-
+      Fold the neural tube, pattern its axes and release the wandering neural crest.
+    teaches: [neural-tube, neural-patterning, neural-crest]
+  - id: a-ladder-to-the-cortex
+    title: A ladder to the cortex
+    short: A ladder to the cortex
+    goal: >-
+      Watch newborn neurons climb radial glia to stack cortical layers inside out.
+    teaches: [neurogenesis, neuronal-migration]
+  - id: how-nerves-find-their-way
+    title: How nerves find their way
+    short: Finding the right path
+    goal: >-
+      Steer a growth cone using attractive and repulsive molecular signposts.
+    teaches: [axon-guidance]
+  - id: more-than-you-need
+    title: More than you need
+    short: More than you need
+    goal: >-
+      See why overproduction followed by neurotrophins and pruning builds accurate wiring.
+    teaches: [neurotrophins, synapse-elimination]
+
+checkpoint:
+  id: building-a-brain-checkpoint
+  title: Wire a brain
+  short: Checkpoint
+  goal: >-
+    Order neural tube folding, cell migration, axon guidance and synapse pruning.

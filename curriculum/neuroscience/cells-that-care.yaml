@@ -1,0 +1,117 @@
+format: unit/1
+id: cells-that-care
+title: Cells that care
+question: Who looks after your nerve cells?
+summary: >-
+  The glia that feed neurons, guard against microbes, wrap axons in myelin, maintain fluid
+  cushions and walls, and route extra blood where activity rises.
+
+animal:
+  model: muskox
+  name: Muskox
+  story: >-
+    In a preliminary postmortem study of three head-butting muskoxen, researchers found tau
+    staining resembling repetitive brain injury — far heavier in an older female than in an
+    older male.
+  source: eurekalert-mount-sinai-muskox-2022
+  where: News release text
+  link: https://www.eurekalert.org/news-releases/953018
+
+concepts:
+  - id: astrocytes
+    title: Astrocytes
+    summary: >-
+      Star-shaped glial cells that mop up spare glutamate and potassium, supply fuel, shape
+      synapses and line brain blood vessels.
+    level: core
+    needs: [glia, clearing-transmitters]
+    aliases: [astroglia]
+    sources: [almeida-cross-talk-between-energy, ju-neuroscience, hutchins-becoming-neuroscientist]
+  - id: microglia
+    title: Microglia
+    summary: >-
+      The brain's resident immune cells that patrol tissue, clear debris and damaged cells, and
+      help trim unused synapses.
+    level: core
+    needs: [glia]
+    aliases: [brain-macrophages]
+    sources: [kwon-neuroinflammation, ju-neuroscience, hutchins-becoming-neuroscientist]
+  - id: oligodendrocytes
+    title: Oligodendrocytes
+    summary: >-
+      Glial cells of the central nervous system that wrap myelin around many axon segments at
+      once, matched by Schwann cells in peripheral nerves.
+    level: core
+    needs: [myelin]
+    aliases: [schwann-cells, myelinating-glia]
+    sources: [kuhn-oligodendrocytes-development-myelin-generation, ju-neuroscience, hutchins-becoming-neuroscientist]
+  - id: cerebrospinal-fluid
+    title: Cerebrospinal fluid
+    summary: >-
+      Clear liquid surrounding and filling cavities inside the brain and spinal cord, cushioning
+      impacts, floating the brain and carrying wastes away.
+    level: core
+    needs: [nervous-system]
+    aliases: [csf, ventricles, meninges]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: blood-brain-barrier
+    title: Blood-brain barrier
+    summary: >-
+      Tightly sealed vessel linings backed by astrocytes that let chosen fuels and gases into
+      brain tissue while blocking most toxins and microbes.
+    level: core
+    needs: [astrocytes]
+    aliases: [bbb]
+    sources: [wu-blood-brain-barrier, hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: brain-energy
+    title: Brain energy
+    summary: >-
+      Why a small fraction of body weight uses roughly a fifth of the body's resting energy:
+      mostly pumping ions back after synapses and spikes.
+    level: core
+    needs: [resting-potential, synapse]
+    related: [cell-biology/sodium-potassium-pump]
+    aliases: [cerebral-metabolism, glucose]
+    sources: [almeida-cross-talk-between-energy, uthealth-neuroscience-online]
+  - id: neurovascular-coupling
+    title: Neurovascular coupling
+    summary: >-
+      The local widening of small blood vessels whenever nearby neurons become active,
+      delivering extra oxygen and glucose.
+    level: core
+    needs: [brain-energy, astrocytes]
+    aliases: [haemodynamic-response, functional-hyperaemia]
+    sources: [almeida-cross-talk-between-energy, chang-dartbrains]
+
+lessons:
+  - id: stars-and-guards
+    title: Stars and guards
+    short: Stars and guards
+    goal: >-
+      Meet the astrocytes that tend synapses and the microglia that patrol the brain.
+    teaches: [astrocytes, microglia]
+  - id: who-wraps-the-wires
+    title: Who wraps the wires?
+    short: Who wraps the wires?
+    goal: >-
+      Compare oligodendrocytes inside the brain and cord with Schwann cells outside.
+    teaches: [oligodendrocytes]
+  - id: afloat-behind-a-wall
+    title: Afloat behind a wall
+    short: Afloat behind a wall
+    goal: >-
+      Trace cerebrospinal fluid flow and how the blood-brain barrier filters blood.
+    teaches: [cerebrospinal-fluid, blood-brain-barrier]
+  - id: the-hungry-brain
+    title: The hungry brain
+    short: The hungry brain
+    goal: >-
+      See where the brain spends its energy and how active spots pull in extra blood.
+    teaches: [brain-energy, neurovascular-coupling]
+
+checkpoint:
+  id: cells-that-care-checkpoint
+  title: Keep neurons running
+  short: Checkpoint
+  goal: >-
+    Explain glial support, the blood-brain barrier and why active regions draw extra blood.
