@@ -1,0 +1,76 @@
+format: unit/1
+id: arriving-safely
+title: Arriving safely
+question: Why is a blunt shield better than a sharp nose when you come back from space?
+summary: Turning orbital energy into heat, shock waves, ablative shields, parachutes and rocket-powered touchdowns.
+
+animal:
+  model: strelka
+  name: Strelka
+  story: >-
+    On 19 August 1960 the dogs Strelka and Belka orbited Earth and returned alive. Strelka later had
+    six puppies, and one went to President Kennedy's children.
+  source: nasa-animals-in-space
+  where: Paragraph on Belka and Strelka (Sputnik 5)
+  link: https://www.nasa.gov/history/a-brief-history-of-animals-in-space/
+
+concepts:
+  - id: atmospheric-entry
+    title: Atmospheric entry
+    summary: Entry converts enormous kinetic energy into heat inside a thin shocked layer of gas around the craft.
+    level: core
+    needs: [orbital-energy, physics/drag-force]
+    sources: [doody-basics-space-flight, mansour-ablative-thermal-protection, wikipedia-atmospheric-entry]
+  - id: blunt-shapes
+    title: Blunt entry shapes
+    summary: A blunt nose pushes a bow shock farther ahead, dumping most of the heat into flowing air rather than the skin.
+    level: core
+    needs: [atmospheric-entry, physics/shock-wave]
+    sources: [mansour-ablative-thermal-protection, wikipedia-atmospheric-entry]
+  - id: heat-shields
+    title: Ablative heat shields
+    summary: Ablative materials char, melt and vaporise to absorb heat and carry hot gas away from the capsule structure.
+    level: core
+    needs: [atmospheric-entry]
+    aliases: [ablation]
+    sources: [mansour-ablative-thermal-protection, wikipedia-atmospheric-entry]
+  - id: parachutes-and-powered-landing
+    title: Parachutes and retro-rockets
+    summary: After entry slows a craft, parachutes work where air is thick enough, often paired with final retro-rockets on Mars.
+    level: core
+    needs: [landing-on-other-worlds, physics/drag-force]
+    sources: [doody-basics-space-flight]
+  - id: airless-landing
+    title: Landing without air
+    summary: Without drag to shed speed, an airless lander cancels its whole orbital and drop velocity with rockets.
+    level: core
+    needs: [delta-v, ascent-losses]
+    sources: [doody-basics-space-flight]
+
+lessons:
+  - id: blunt-beats-sharp
+    title: Why blunt beats sharp
+    short: Entry and blunt shapes
+    goal: Show how a detached shock wave protects a capsule from peak heating.
+    teaches: [atmospheric-entry, blunt-shapes]
+  - id: shields-that-wear-away
+    title: Shields that wear away
+    short: Ablative heat shields
+    goal: Follow how charring and vapour carry heat off the front of a lander.
+    teaches: [heat-shields]
+  - id: chutes-on-thin-air
+    title: Chutes in thin air
+    short: Parachutes and rockets
+    goal: Compare Earth splashdowns with Mars's sequence of shell, chute and rockets.
+    teaches: [parachutes-and-powered-landing]
+  - id: the-braking-burn
+    title: All rockets, no air
+    short: Airless landing
+    goal: See why landing on the Moon demands as much delta-v as climbing back off.
+    teaches: [airless-landing]
+
+checkpoint:
+  id: arriving-safely-checkpoint
+  title: Survive the descent
+  short: Checkpoint
+  goal: Pick entry shape, shielding and braking steps for Earth, Mars and the Moon.

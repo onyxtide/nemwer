@@ -1,0 +1,105 @@
+format: unit/1
+id: a-sea-of-sound
+title: A sea of sound
+question: How far can a whale's song travel?
+summary: >-
+  In dark water, sound outruns light by far. Animals click to see, sing across basins and contend with
+  rising noise from ships.
+
+animal:
+  model: pistol-shrimp
+  name: Pistol shrimp
+  story: >-
+    Snapping shrimp shoot water from an enlarged claw, forming a cavitation bubble at 25 metres per
+    second. Its collapse makes shock waves up to 80 kilopascals at 4 cm and a flash invisible to the
+    naked eye.
+  source: wikipedia-alpheidae
+  where: Lead; section 'Snapping mechanics'
+  link: https://en.wikipedia.org/wiki/Alpheidae
+
+concepts:
+  - id: sound-under-water
+    title: Sound under water
+    summary: >-
+      Sound travels over four times faster in water than in air, and far farther than light. Many sea
+      animals live by ear.
+    level: core
+    needs: []
+    related: [physics/sound]
+    sources: [webb-introduction-oceanography, noaa-understanding-ocean-sound, noaa-sound-in-the-ocean, erbe-exploring-animal-behavior-through-sound]
+  - id: echolocation
+    title: Echolocation
+    summary: >-
+      Toothed whales emit clicks and listen for echoes. The delay and shape reveal where a target sits and
+      what it is like.
+    level: core
+    needs: [sound-under-water]
+    related: [physics/echo]
+    sources: [noaa-understanding-ocean-sound, erbe-exploring-animal-behavior-through-sound]
+  - id: whale-song
+    title: Whale song
+    summary: >-
+      Male humpbacks repeat long songs that slowly shift within and between seasons, with singers in one
+      population changing together.
+    level: core
+    needs: [sound-under-water]
+    sources: [burnham-learning-about-whales-listening, noaa-sound-in-the-ocean, erbe-exploring-animal-behavior-through-sound]
+  - id: noise-in-the-sea
+    title: Noise in the sea
+    summary: >-
+      Ships, sonar and offshore work fill the sea with noise that can mask animal calls, disturb behaviour
+      or injure hearing.
+    level: core
+    needs: [sound-under-water]
+    sources: [erbe-ship-noise-marine-mammals, noaa-understanding-ocean-sound, erbe-exploring-animal-behavior-through-sound]
+  - id: sound-channel
+    title: The sound channel
+    summary: >-
+      At a certain depth sound travels slowest, bending rays back inwards. Deep sounds trapped in this
+      channel can cross an ocean.
+    level: advanced
+    needs: [sound-under-water, layers-of-the-sea, pressure-with-depth]
+    aliases: [sofar-channel]
+    sources: [webb-introduction-oceanography, noaa-sound-in-the-ocean, erbe-exploring-animal-behavior-through-sound]
+  - id: sonar-equation
+    title: The sonar equation
+    summary: >-
+      A budget in decibels: start with source level, subtract transmission loss, and compare what arrives
+      with background noise.
+    level: advanced
+    needs: [sound-under-water, mathematics/logarithms]
+    related: [physics/sound-level]
+    sources: [noaa-sound-in-the-ocean, erbe-exploring-animal-behavior-through-sound]
+
+lessons:
+  - id: loud-under-water
+    title: Loud under water
+    short: Loud under water
+    goal: >-
+      Why sound dominates underwater senses where sunlight quickly fades.
+    teaches: [sound-under-water]
+  - id: seeing-with-sound
+    title: Seeing with sound
+    short: Seeing with sound
+    goal: >-
+      How dolphins and toothed whales map dark water using echoes.
+    teaches: [echolocation]
+  - id: songs-and-noise
+    title: Songs and noise
+    short: Songs and noise
+    goal: >-
+      How humpback songs travel and shift, and how ship noise gets in the way.
+    teaches: [whale-song, noise-in-the-sea]
+  - id: how-far-can-you-hear
+    title: How far can you hear?
+    short: How far can you hear?
+    goal: >-
+      Use the sound channel and decibel budget to estimate detection range.
+    teaches: [sound-channel, sonar-equation]
+
+checkpoint:
+  id: a-sea-of-sound-checkpoint
+  title: Listen to the ocean
+  short: Checkpoint
+  goal: >-
+    Work out whether a whale call reaches another whale past passing ship noise.

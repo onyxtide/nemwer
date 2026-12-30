@@ -1,0 +1,101 @@
+format: unit/1
+id: a-computer-made-of-computers
+title: A computer made of computers
+question: Where does a program run when it runs in the cloud?
+summary: Renting out slices of machines, spreading work over thousands of them, and bringing it close to the user.
+
+animal:
+  model: canvasback
+  name: Canvasback
+  story: >-
+    In and around San Francisco's bay, mallards dabble in the shallows, canvasbacks dive for plants
+    in deeper water, and surf scoters dive for mussels in the sea. Each has its part, as each
+    customer has in the cloud.
+  source: mertz-perfect-home-ducks
+  where: Figure 1, and the text around it
+
+concepts:
+  - id: virtual-machines
+    title: A computer inside a computer
+    summary: A program called a hypervisor gives each guest system a machine that seems real. Several systems can share one computer without seeing each other.
+    level: advanced
+    needs: [operating-system, virtual-memory, system-calls]
+    related: [universal-machine]
+    aliases: [hypervisor]
+    sources: [cybok, wienand-computer-science-bottom-up]
+  - id: containers
+    title: Containers
+    summary: A container packs a program with everything it needs. Containers usually share the machine's kernel, so they start quickly, but the walls are thinner.
+    level: advanced
+    needs: [processes, file-systems, virtual-machines]
+    aliases: [docker]
+    sources: [cybok]
+  - id: cloud-computing
+    title: Machines on demand
+    summary: In its simplest form, the cloud rents you machines in a data centre. When more people come, you rent more. Later, you give them back.
+    level: advanced
+    needs: [virtual-machines, client-and-server]
+    aliases: [elasticity]
+    sources: [cybok, brown-architecture-open-source-applications]
+  - id: load-balancing
+    title: Sharing the crowd
+    summary: A load balancer hands each request to one of several servers, for example the least busy. If one of them fails, the others take over.
+    level: advanced
+    needs: [client-and-server, queues]
+    aliases: [horizontal-scaling]
+    sources: [brown-architecture-open-source-applications]
+  - id: consistent-hashing
+    title: Who keeps what?
+    summary: Put machines and keys on a circle. Each key belongs to the next machine, so when one of many joins or leaves, few keys move.
+    level: advanced
+    needs: [hash-tables, load-balancing]
+    related: [replication]
+    sources: [brown-architecture-open-source-applications]
+  - id: serverless
+    title: Paying per call
+    summary: In its best-known form, you hand over only a function. The provider starts it when somebody calls, and charges only for its use.
+    level: advanced
+    needs: [containers, cloud-computing, functions-in-code]
+    aliases: [function-as-a-service]
+    sources: [hassan-survey-serverless-computing]
+  - id: fog-computing
+    title: Computing near the edge
+    summary: Sending everything to a far data centre costs time. So part of the work is done on machines near the sensors and users.
+    level: advanced
+    needs: [client-and-server, cloud-computing]
+    related: [internet-of-things, robotics/real-time-deadline]
+    aliases: [edge-computing]
+    sources: [yousefpour-fog-computing]
+
+lessons:
+  - id: a-machine-that-isnt-there
+    title: A machine that isn't there
+    short: A machine that isn't there
+    goal: Tell real machines, pretended ones and mere boxes apart.
+    teaches: [virtual-machines, containers]
+  - id: just-enough-machines
+    title: Just enough machines
+    short: Just enough machines
+    goal: Follow a shop through a busy day, and rent only as many machines as it needs.
+    teaches: [cloud-computing]
+  - id: nobody-waits-too-long
+    title: Nobody waits too long
+    short: Nobody waits too long
+    goal: Spread a crowd over many servers, even while some come and go.
+    teaches: [load-balancing, consistent-hashing]
+  - id: only-when-called
+    title: Only when called
+    short: Only when called
+    goal: Run code without looking after any machine.
+    teaches: [serverless]
+  - id: near-or-far
+    title: Near or far?
+    short: Near or far?
+    goal: Choose the right place for each piece of work.
+    teaches: [fog-computing]
+
+checkpoint:
+  id: a-computer-made-of-computers-checkpoint
+  title: Ready for the rush
+  short: Checkpoint
+  goal: Plan a service that survives a sudden crowd.

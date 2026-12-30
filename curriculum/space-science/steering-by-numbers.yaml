@@ -1,0 +1,78 @@
+format: unit/1
+id: steering-by-numbers
+title: Steering by numbers
+question: How do you steer through a system of moons with only a little propellant?
+summary: Orbit determination, Kalman filtering, optimal trajectory design, multi-flyby tours and powered-descent guidance.
+
+animal:
+  model: harriss-hawk
+  name: Harris's hawk
+  story: >-
+    Harris's hawks chase erratically dodging targets using a mixed guidance law. Their turn rate
+    combines the angle between their flight path and target direction with how fast that direction
+    changes, cutting overshoot during close pursuits through clutter.
+  source: eurekalert-oxford-harris-hawk-2019
+  where: Paragraphs 2-4 (mixed guidance law description)
+  link: https://www.eurekalert.org/news-releases/780500
+
+concepts:
+  - id: orbit-determination
+    title: Orbit determination
+    summary: Least-squares fitting turns noisy range and Doppler tracks into refined orbital state estimates and uncertainty ellipses.
+    level: expert
+    needs: [radiometric-tracking, state-vectors, mathematics/least-squares]
+    sources: [doody-basics-space-flight, weber-orbital-mechanics-astrodynamics]
+  - id: orbit-filtering
+    title: Sequential orbit filtering
+    summary: Extended Kalman filters update spacecraft state step by step as each noisy measurement arrives during flight.
+    level: expert
+    needs: [orbit-determination, engineering/kalman-filter]
+    related: [robotics/extended-kalman-filter]
+    sources: [doody-basics-space-flight]
+  - id: trajectory-optimisation
+    title: Trajectory optimisation
+    summary: Optimal control chooses burn timing and thrust direction to reach a target using minimum propellant or time.
+    level: expert
+    needs: [lamberts-problem, delta-v, mathematics/optimal-control]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: flyby-tours
+    title: Multi-moon flyby tours
+    summary: Chained gravity assists—like Cassini's Titan tour—sweep spacecraft around dozens of moons for tiny delta-v.
+    level: expert
+    needs: [gravity-assist, trajectory-optimisation]
+    sources: [ingersoll-cassini-saturn, weber-orbital-mechanics-astrodynamics]
+  - id: powered-descent-guidance
+    title: Powered-descent guidance
+    summary: Convex optimisation recasts thrust-limited landing rules so onboard computers compute fuel-optimal touchdown paths swiftly.
+    level: expert
+    needs: [airless-landing, trajectory-optimisation]
+    related: [mathematics/convexity]
+    sources: [nasa-small-spacecraft-technology]
+
+lessons:
+  - id: fitting-and-filtering-tracks
+    title: Fitting noisy tracks
+    short: Orbit fitting & filtering
+    goal: Contrast batch least-squares fitting with real-time sequential filtering.
+    teaches: [orbit-determination, orbit-filtering]
+  - id: cheapest-path-through-space
+    title: Optimal trajectories
+    short: Trajectory optimisation
+    goal: Weigh shooting, direct transcription and constraints for low-thrust arcs.
+    teaches: [trajectory-optimisation]
+  - id: pinball-between-moons
+    title: Tours by gravity pinball
+    short: Flyby tours
+    goal: Chain resonant flybys to reshape orbital plane and reach every moon.
+    teaches: [flyby-tours]
+  - id: landing-on-a-dime
+    title: Fuel-optimal touchdown
+    short: Powered-descent guidance
+    goal: Turn non-convex thrust bounds into fast onboard convex guidance.
+    teaches: [powered-descent-guidance]
+
+checkpoint:
+  id: steering-by-numbers-checkpoint
+  title: Fly the tour
+  short: Checkpoint
+  goal: Combine filtering, optimal arcs, moon flybys and powered descent on a mission.

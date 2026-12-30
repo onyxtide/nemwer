@@ -1,0 +1,97 @@
+format: unit/1
+id: immune-memory
+title: A body that remembers
+question: Why do you get some diseases only once?
+summary: Millions of different defenders, a test that spares your own body, and a memory that can last for decades.
+
+animal:
+  model: cow
+  name: Cow
+  story: >-
+    In 1796 a dairymaid caught cowpox from her master's cows. The doctor Edward Jenner gave a boy cowpox with
+    matter from her hand. Later he tried to give the boy smallpox, but the boy didn't catch it.
+  source: jenner-inquiry-into-causes-effects
+  where: Cases XVI and XVII
+  link: https://www.gutenberg.org/ebooks/29414
+
+concepts:
+  - id: antibody
+    title: Antibody
+    summary: A protein whose tips grip one particular shape. White blood cells called B cells make it, to block a germ or mark it for others.
+    level: core
+    needs: [pattern-recognition]
+    aliases: [biology/antibody]
+    sources: [kaiser-microbiology, nicholson-immune-system]
+
+  - id: clonal-selection
+    title: Clonal selection
+    summary: You already have a few B cells for almost any shape. The ones that fit multiply, and thousands of copies make antibodies.
+    level: core
+    needs: [antibody]
+    aliases: [biology/clonal-selection, b-cell]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: antigen-presentation
+    title: Showing what is inside
+    summary: Most kinds of body cell show bits of the proteins inside them on holders called MHC. That often gives a virus away.
+    level: core
+    needs: [infection-cycle]
+    aliases: [mhc, biology/antigen-presentation]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: t-cell
+    title: T cell
+    summary: Helper T cells direct the other defenders. Killer T cells destroy your own cells when a virus is inside them.
+    level: core
+    needs: [clonal-selection, antigen-presentation]
+    aliases: [biology/t-cell]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: self-tolerance
+    title: Self-tolerance
+    summary: Defenders that would attack your own body are weeded out or held back. When that fails, the body harms itself.
+    level: core
+    needs: [t-cell]
+    aliases: [biology/self-tolerance, autoimmunity]
+    sources: [kaiser-microbiology, nicholson-immune-system]
+
+  - id: immune-memory
+    title: Immune memory
+    summary: After a fight, some of the cells that fitted usually live on, often for years. The second answer is then faster and stronger.
+    level: core
+    needs: [clonal-selection]
+    aliases: [biology/immune-memory]
+    sources: [kaiser-microbiology, kimball-biology]
+
+  - id: vaccination
+    title: Vaccination
+    summary: A vaccine shows the body a much less harmful form, part or relative of a germ. So the memory is there before the germ is.
+    level: core
+    needs: [immune-memory]
+    aliases: [biology/vaccination]
+    sources: [kaiser-microbiology, jenner-inquiry-into-causes-effects]
+
+lessons:
+  - id: a-lock-for-every-key
+    title: A lock for every key
+    short: A lock for every key
+    goal: Find out how the body can have a defender for a germ that it has never met.
+    teaches: [antibody, clonal-selection]
+
+  - id: helpers-and-killers
+    title: Helpers and killers
+    short: Helpers and killers
+    goal: See how T cells learn what is inside a cell, tell their jobs apart, and find out how your own body is spared.
+    teaches: [antigen-presentation, t-cell, self-tolerance]
+
+  - id: a-body-that-remembers
+    title: The second time
+    short: The second time
+    goal: Compare the first answer to a germ with the second, and see what a vaccine does.
+    teaches: [immune-memory, vaccination]
+
+checkpoint:
+  id: immune-memory-checkpoint
+  title: First time, second time
+  short: Checkpoint
+  goal: Read two curves of antibodies in the blood, and explain what happened.

@@ -1,0 +1,93 @@
+format: unit/1
+id: waves-and-particles
+title: Waves and particles
+question: How can radio waves in space turn harmless electrons into dangerous ones?
+summary: Kinetic Vlasov physics, whistler and chorus waves, wave-particle resonance, quasi-linear diffusion, killer electrons, turbulence and shocks.
+
+animal:
+  model: rook
+  name: Rook
+  story: >-
+    Tuned as radio signals, Earth's dawn chorus resembles a rookery heard from a distance. These
+    narrowband tones rise in frequency over a few seconds and are thought to come from high-energy
+    electrons trapped in Earth's radiation belts.
+  source: spaceflightnow-esa-cluster-dawn-chorus-2001
+  where: Paragraphs 1-2 (ESA Science Release text)
+  link: https://spaceflightnow.com/news/n0108/13cluster2/
+
+concepts:
+  - id: vlasov-equation
+    title: The Vlasov equation
+    summary: Nearly collisionless space plasma evolves as phase-space density flowing smoothly under self-consistent electric and magnetic fields.
+    level: expert
+    needs: [space-plasma, physics/phase-space, physics/liouvilles-theorem]
+    sources: [koskinen-physics-earths-radiation-belts]
+  - id: whistler-and-chorus-waves
+    title: Whistler and chorus waves
+    summary: Right-hand magnetised plasma waves disperse down from lightning and substorms, whistling and chirping when played as audio.
+    level: expert
+    needs: [space-plasma, charged-particle-gyration, physics/wave-dispersion]
+    sources: [koskinen-physics-earths-radiation-belts]
+  - id: wave-particle-resonance
+    title: Wave-particle resonance
+    summary: When Doppler-shifted wave frequency matches a particle's gyrofrequency, steady kicks trade energy and scatter pitch angle.
+    level: expert
+    needs: [whistler-and-chorus-waves, vlasov-equation]
+    sources: [koskinen-physics-earths-radiation-belts]
+  - id: quasi-linear-diffusion
+    title: Quasi-linear diffusion
+    summary: Many weak uncorrelated resonant waves diffuse particles gradually across energy and pitch angle.
+    level: expert
+    needs: [wave-particle-resonance, mathematics/partial-differential-equation]
+    sources: [koskinen-physics-earths-radiation-belts]
+  - id: killer-electrons
+    title: Relativistic killer electrons
+    summary: Chorus acceleration competes with loss into the atmosphere, swinging outer radiation-belt electron fluxes by orders of magnitude.
+    level: expert
+    needs: [radiation-belts, quasi-linear-diffusion]
+    sources: [koskinen-physics-earths-radiation-belts]
+  - id: plasma-turbulence
+    title: Plasma turbulence
+    summary: Solar-wind eddies cascade energy unevenly along and across the mean magnetic field down to ion and electron scales.
+    level: expert
+    needs: [alfven-waves, physics/energy-cascade]
+    sources: [narita-plasma-turbulence]
+  - id: collisionless-shocks
+    title: Collisionless shocks
+    summary: Without particle collisions, electromagnetic fields and reflected ions dissipate bulk kinetic energy across thin shock fronts.
+    level: expert
+    needs: [bow-shock, vlasov-equation]
+    sources: [plaschke-jets-collisionless-shocks]
+
+lessons:
+  - id: flowing-in-phase-space
+    title: Flowing in phase space
+    short: Vlasov equation
+    goal: Track velocity distributions directly instead of averaging into a simple fluid.
+    teaches: [vlasov-equation]
+  - id: voices-of-the-belts
+    title: Whistlers and dawn chorus
+    short: Whistler & chorus waves
+    goal: Link magnetised dispersion curves to rising chirps inside the belts.
+    teaches: [whistler-and-chorus-waves]
+  - id: surfing-and-scattering
+    title: Resonant kicks and diffusion
+    short: Resonance & diffusion
+    goal: Apply cyclotron resonance to spread particles in energy and angle.
+    teaches: [wave-particle-resonance, quasi-linear-diffusion]
+  - id: making-killer-electrons
+    title: Accelerating belt electrons
+    short: Killer electrons
+    goal: Balance local chorus energisation against loss into polar air.
+    teaches: [killer-electrons]
+  - id: eddies-and-thin-shocks
+    title: Turbulence and thin shocks
+    short: Turbulence & shocks
+    goal: Follow cascading energy down to particle scales across collisionless fronts.
+    teaches: [plasma-turbulence, collisionless-shocks]
+
+checkpoint:
+  id: waves-and-particles-checkpoint
+  title: Couple wave and particle
+  short: Checkpoint
+  goal: Connect Vlasov distributions, resonance, diffusion, turbulence and shocks.

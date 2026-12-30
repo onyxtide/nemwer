@@ -1,0 +1,101 @@
+format: unit/1
+id: many-programs-one-machine
+title: Many programs, one machine
+question: How can one processor run a hundred programs at once?
+summary: "What an operating system does all day: it shares out time, memory and disk, and keeps programs apart."
+
+animal:
+  model: chinook-salmon
+  name: Chinook salmon
+  story: >-
+    Four runs of Chinook salmon share the rivers of California's Central Valley. Each comes at its
+    own time of year, a bit like classes that take turns in a school canteen.
+  source: glenn-central-valley-salmonid-story
+  where: The section on run timing, and Figure 1
+
+concepts:
+  - id: processes
+    title: Processes
+    summary: A process is a program while it runs, with memory of its own. It behaves as if the whole machine belonged to it.
+    level: core
+    needs: [operating-system]
+    related: [containers]
+    sources: [cox-xv6, illinois-cs341-coursebook]
+  - id: system-calls
+    title: Asking the kernel
+    summary: A program can't touch the disk itself. It asks the kernel, the core of the operating system, which checks the request and does the work.
+    level: core
+    needs: [processes, procedure-calls]
+    related: [access-control]
+    sources: [cox-xv6, illinois-cs341-coursebook]
+  - id: interrupts
+    title: Interrupts
+    summary: A device can ask for attention at any moment. The processor puts its work aside, looks after the device, and goes on where it was.
+    level: core
+    needs: [fetch-execute-cycle, operating-system]
+    related: [cpu-scheduling]
+    aliases: [timer-interrupt]
+    sources: [cox-xv6, njoroge-advanced-computer-organization, wienand-computer-science-bottom-up]
+  - id: cpu-scheduling
+    title: Whose turn is it?
+    summary: The scheduler gives each program a short slice of time, then switches to the next. This is so quick that all seem to run together.
+    level: core
+    needs: [processes, interrupts, queues]
+    related: [robotics/real-time-deadline]
+    aliases: [round-robin, context-switch]
+    sources: [illinois-cs341-coursebook, cox-xv6, wienand-computer-science-bottom-up]
+  - id: virtual-memory
+    title: Virtual memory
+    summary: Every program sees its own row of addresses. A table translates them into real places, page by page, and keeps programs apart.
+    level: core
+    needs: [processes, memory-hierarchy]
+    aliases: [page-table, paging]
+    sources: [cox-xv6, wienand-computer-science-bottom-up, illinois-cs341-coursebook]
+  - id: demand-paging
+    title: When memory is full
+    summary: When memory fills up, many systems move pages to the disk, often those long unused. A program that needs one waits until it is back.
+    level: core
+    needs: [virtual-memory, cache-replacement, interrupts]
+    aliases: [page-fault, swapping]
+    sources: [cox-xv6]
+  - id: file-systems
+    title: File systems
+    summary: A disk is only a long row of blocks. The file system turns it into files with names, and notes which blocks belong to which.
+    level: core
+    needs: [storage-drives, system-calls]
+    related: [write-ahead-log]
+    aliases: [inode]
+    sources: [cox-xv6, illinois-cs341-coursebook]
+
+lessons:
+  - id: a-world-of-its-own
+    title: A world of its own
+    short: A world of its own
+    goal: See what a program may do by itself, and what it has to ask for.
+    teaches: [processes, system-calls]
+  - id: taking-turns
+    title: Taking turns
+    short: Taking turns
+    goal: Share out the time of one processor fairly.
+    teaches: [interrupts, cpu-scheduling]
+  - id: borrowed-addresses
+    title: Borrowed addresses
+    short: Borrowed addresses
+    goal: Translate an address, and keep programs apart.
+    teaches: [virtual-memory]
+  - id: pages-in-waiting
+    title: Pages in waiting
+    short: Pages in waiting
+    goal: Decide which pages wait on the disk, and fetch one when it is needed.
+    teaches: [demand-paging]
+  - id: names-on-a-disk
+    title: Names on a disk
+    short: Names on a disk
+    goal: Find a file, block by block.
+    teaches: [file-systems]
+
+checkpoint:
+  id: many-programs-one-machine-checkpoint
+  title: Run the machine
+  short: Checkpoint
+  goal: Keep three programs going with one processor and too little memory.

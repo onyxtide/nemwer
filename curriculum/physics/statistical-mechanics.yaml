@@ -1,0 +1,107 @@
+format: unit/1
+id: statistical-mechanics
+title: Statistical mechanics
+question: Why does shuffling never sort a pack of cards?
+summary: "Counting the ways things can be explains heat, order and why small systems flicker."
+
+animal:
+  model: cotton-top-tamarin
+  name: Monkey
+  story: >-
+    In 1913 Émile Borel pictured monkeys tapping keys at random to illustrate statistical
+    mechanics timescales. Even huge finite tries leave the probability of reversing disorder
+    astronomically small.
+  source: wikipedia-infinite-monkey-theorem
+  where: Lead (paragraph 3) and section History (Statistical mechanics)
+  link: https://en.wikipedia.org/wiki/Infinite_monkey_theorem
+
+concepts:
+  - id: microstate
+    title: Microstates
+    summary: One cup of tea allows countless exact positions and velocities for its molecules. Each exact mechanical arrangement is a microstate.
+    level: core
+    needs: [thermal-motion, mathematics/combinations, mathematics/probability]
+    aliases: [macrostate]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: statistical-entropy
+    title: Entropy as counting
+    summary: "Entropy counts, on a logarithmic scale, in how many ways a state can come about. The states we see are those with the most ways."
+    level: core
+    needs: [microstate, entropy, mathematics/logarithms]
+    related: [mathematics/information-entropy]
+    aliases: [boltzmann-entropy]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: boltzmann-distribution
+    title: The Boltzmann distribution
+    summary: Higher-energy microstates are exponentially rarer than lower-energy ones. Raising temperature weakens this penalty and spreads population across states.
+    level: core
+    needs: [statistical-entropy, temperature, mathematics/exponential-function]
+    related: [biophysics/thermal-yardstick]
+    aliases: [boltzmann-factor]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: equipartition-theorem
+    title: An equal share for each motion
+    summary: "When warm enough, every quadratic term in energy holds kT/2 on average; linear terms such as height or relativistic momentum hold kT."
+    level: core
+    needs: [boltzmann-distribution, kinetic-theory-of-gases, mathematics/gaussian-integral]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: partition-function
+    title: The partition function
+    summary: "One sum over all states holds everything that heat can tell about a system: its energy, entropy and pressure."
+    level: advanced
+    needs: [boltzmann-distribution, mathematics/derivative, mathematics/partial-derivative]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: free-energy
+    title: Free energy
+    summary: "At fixed temperature, volume and particle number, a system minimises Helmholtz free energy (energy minus temperature times entropy)."
+    level: advanced
+    needs: [partition-function, statistical-entropy]
+    related: [chemistry/gibbs-free-energy]
+    aliases: [helmholtz-free-energy]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: chemical-potential
+    title: The price of one more particle
+    summary: The chemical potential tells how the free energy changes when one particle is added. Particles drift to where it is lower.
+    level: advanced
+    needs: [free-energy]
+    related: [chemistry/chemical-potential]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+  - id: thermal-fluctuations
+    title: Small systems flicker
+    summary: "Energy—and particle number in open systems—wobble around averages. Usually negligible in large systems, fluctuations become huge near critical points."
+    level: advanced
+    needs: [partition-function, mathematics/variance]
+    sources: [styer-statistical-mechanics, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: how-many-ways
+    title: How many ways?
+    short: How many ways?
+    goal: Why your tea never sorts itself into a hot half and a cold half.
+    teaches: [microstate, statistical-entropy]
+  - id: rare-and-common-states
+    title: Rare and common states
+    short: Rare and common states
+    goal: How temperature decides which states are worth looking for.
+    teaches: [boltzmann-distribution, equipartition-theorem]
+  - id: one-sum-for-everything
+    title: One sum for everything
+    short: One sum for everything
+    goal: "How a single sum gives energy, entropy and pressure."
+    teaches: [partition-function, free-energy]
+  - id: one-more-particle
+    title: One more particle
+    short: One more particle
+    goal: What drives particles from one place to another.
+    teaches: [chemical-potential]
+  - id: when-small-things-flicker
+    title: When small things flicker
+    short: When small things flicker
+    goal: Why averages rule large things but not small ones.
+    teaches: [thermal-fluctuations]
+
+checkpoint:
+  id: statistical-mechanics-checkpoint
+  title: Monkeys at typewriters
+  short: Checkpoint
+  goal: "Use counting and chance to say what never happens, and how never that is."

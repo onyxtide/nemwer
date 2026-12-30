@@ -1,0 +1,85 @@
+format: unit/1
+id: plasma
+title: Plasma
+question: "What are lightning, stars and neon signs made of?"
+summary: "A gas of loose charges that hides, rings and can be held by magnets, and the long way to fusion on Earth."
+
+animal:
+  model: grass-snake
+  name: Tokamak snake
+  story: >-
+    In a pellet-fuelled HL-1M tokamak plasma, a dense helical ripple spirals around the core
+    where field lines close on themselves. Plasma physicists call this long-lived pattern a
+    snake perturbation.
+  source: iaea-fec-2004-abstracts
+  where: "Abstract EX/P5-12, page 60 (Yi Liu)"
+  link: https://www-pub.iaea.org/mtcd/meetings/PDFplus/2004/cn116BofA.pdf
+
+concepts:
+  - id: plasma
+    title: What a plasma is
+    summary: A gas becomes a plasma when enough of its atoms lose electrons. It conducts electricity and feels magnetic fields.
+    level: foundations
+    needs: [electric-charge, temperature, chemistry/ion]
+    related: [chemistry/states-of-matter]
+    aliases: [ionised-gas]
+  - id: debye-shielding
+    title: Hidden charges
+    summary: In a plasma every charge gathers a cloud of the opposite charge. Beyond a short distance its field is gone.
+    level: advanced
+    needs: [plasma, coulombs-law, boltzmann-distribution]
+    related: [biophysics/charge-screening]
+    aliases: [debye-length]
+  - id: plasma-oscillation
+    title: A plasma that rings
+    summary: "Push the electrons aside, and they swing back and forth. Radio waves of a lower frequency than this are turned back."
+    level: advanced
+    needs: [plasma, harmonic-oscillator, electromagnetic-wave]
+    aliases: [plasma-frequency]
+  - id: lawson-criterion
+    title: What fusion needs
+    summary: "Fusion pays off only when a plasma is hot enough, dense enough and held long enough, all at once."
+    level: advanced
+    needs: [nuclear-fusion, plasma, maxwell-boltzmann-distribution]
+    aliases: [triple-product]
+  - id: magnetic-confinement
+    title: A magnetic bottle
+    summary: "Twisted magnetic fields hold a hot plasma away from the walls, because its charges spiral along the field lines."
+    level: advanced
+    needs: [lawson-criterion, magnetic-force]
+    related: [space-science/charged-particle-gyration]
+    aliases: [tokamak, stellarator]
+  - id: magnetohydrodynamics
+    title: A fluid that feels magnets
+    summary: "A plasma or a liquid metal flows like a fluid, while its currents and the magnetic field push each other around."
+    level: advanced
+    needs: [plasma, navier-stokes-equations, maxwells-equations]
+    related: [space-science/frozen-in-field]
+
+lessons:
+  - id: the-fourth-state
+    title: The fourth state
+    short: The fourth state
+    goal: "What a flame, a lightning bolt and the Sun have in common."
+    teaches: [plasma]
+  - id: a-gas-that-hides-and-rings
+    title: A gas that hides and rings
+    short: A gas that hides and rings
+    goal: Why radio waves can bounce off the upper air.
+    teaches: [debye-shielding, plasma-oscillation]
+  - id: holding-a-small-star
+    title: Holding a small star
+    short: Holding a small star
+    goal: "What it takes to fuse nuclei on Earth, and why it is so hard."
+    teaches: [lawson-criterion, magnetic-confinement]
+  - id: a-fluid-that-feels-magnets
+    title: A fluid that feels magnets
+    short: A fluid that feels magnets
+    goal: How magnetic fields and flowing charge move each other.
+    teaches: [magnetohydrodynamics]
+
+checkpoint:
+  id: plasma-checkpoint
+  title: Snakes in the tokamak
+  short: Checkpoint
+  goal: "Use fields and currents to explain a bright, winding thread inside a fusion machine."

@@ -1,0 +1,85 @@
+format: unit/1
+id: trees-with-dates
+title: Trees with dates
+question: How can letters tell when an outbreak began?
+summary: Viruses change while they spread, so their family tree carries dates. It shows when an outbreak began, how fast it grew, and what the samples can't tell.
+
+animal:
+  model: pangolin
+  name: Pangolin
+  story: >-
+    The computer program that classifies genetic lineages of the COVID-19 virus is named after the
+    pangolin. Its name stands for Phylogenetic Assignment of Named Global Outbreak Lineages.
+  source: wikipedia-pangolin-software
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Phylogenetic_Assignment_of_Named_Global_Outbreak_Lineages
+
+concepts:
+  - id: tip-dating
+    title: Ticking letters
+    summary: If samples have dates and letters change at a steady pace, the tree can be laid along a calendar, and its root gets a date.
+    level: advanced
+    needs: [maximum-likelihood-tree, biology/molecular-clock]
+    sources: [hassler-data-integration-bayesian-phylogenetics]
+  - id: genomic-epidemiology
+    title: Who infected whom?
+    summary: Close genomes suggest that two cases are linked, and different ones rule a direct link out. They rarely prove who infected whom.
+    level: advanced
+    needs: [tip-dating]
+    related: [microbiology-and-immunology/virus-emergence]
+    sources: []
+  - id: lineage-names
+    title: Names for branches
+    summary: So that people can talk about a growing tree, its branches get names by fixed rules, and a program gives each new genome its name.
+    level: advanced
+    needs: [genomic-epidemiology]
+    sources: []
+  - id: bayesian-phylogenetics
+    title: A crowd of trees
+    summary: Instead of one best tree, collect thousands of trees, each as often as the evidence supports it. Their agreement shows what is certain.
+    level: advanced
+    needs: [maximum-likelihood-tree, mathematics/bayesian-inference]
+    related: [mathematics/markov-chain-monte-carlo]
+    sources: [hassler-data-integration-bayesian-phylogenetics, harmon-phylogenetic-comparative-methods]
+  - id: phylodynamics
+    title: Growth written in a tree
+    summary: When a virus spreads fast, many branches split close together. The shape of a dated tree therefore shows how fast the numbers grew.
+    level: expert
+    needs: [bayesian-phylogenetics, genetics/coalescent]
+    related: [microbiology-and-immunology/growth-by-doubling]
+    sources: [hassler-data-integration-bayesian-phylogenetics]
+  - id: uneven-sampling
+    title: Where nobody looked
+    summary: Places that read more genomes seem to be the source of everything. How to correct for this is still being worked out.
+    level: expert
+    needs: [phylodynamics]
+    related: [mathematics/sampling]
+    sources: []
+
+lessons:
+  - id: ticking-letters
+    title: Ticking letters
+    short: Ticking letters
+    goal: Put dates on a family tree, and find out when it began.
+    teaches: [tip-dating]
+  - id: who-infected-whom
+    title: Who infected whom
+    short: Who infected whom?
+    goal: Follow an outbreak from genome to genome, and say only what the letters allow.
+    teaches: [genomic-epidemiology, lineage-names]
+  - id: a-crowd-of-trees
+    title: A crowd of trees
+    short: A crowd of trees
+    goal: Replace one best tree with a thousand likely ones, and read how sure you can be.
+    teaches: [bayesian-phylogenetics]
+  - id: growth-written-in-a-tree
+    title: Growth written in a tree
+    short: Growth in a tree
+    goal: Read the speed of an outbreak from the shape of its tree, and see how uneven data mislead.
+    teaches: [phylodynamics, uneven-sampling]
+
+checkpoint:
+  id: trees-with-dates-checkpoint
+  title: When did it begin?
+  short: Checkpoint
+  goal: Date and describe an outbreak from a handful of genomes, and name what you can't know.

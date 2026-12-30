@@ -1,0 +1,97 @@
+format: unit/1
+id: robots-for-the-body
+title: Robots for the body
+question: How can a machine become part of a person's movement?
+summary: Suits that help to lift and walk, hands that listen to muscles, the long search for a sense of touch, and a surgeon's hands far away.
+
+animal:
+  model: leopard-gecko
+  name: Leopard gecko
+  story: >-
+    When a hunter grabs its tail, the leopard gecko drops part of it and grows a new one. It even
+    heals its skin without scars. People can't do this. So engineers build hands and legs.
+  source: subramaniam-scaly-superhealers
+  where: The text on tail loss, regrowth and healing without scars
+
+concepts:
+  - id: exoskeleton
+    title: A frame that you wear
+    summary: A robot or a set of springs runs alongside the body and helps to lift, hold or walk. Some have motors, others need none.
+    level: advanced
+    needs: [robot-joint, impedance-control]
+    aliases: [exosuit, wearable-robot]
+    sources: [kozinc-exoskeletons-work, sawicki-exoskeleton-expansion]
+  - id: walking-assistance
+    title: Help that really helps
+    summary: A frame on the leg is extra weight. In 2013, one with a well-timed push at the ankle first made walking take less energy.
+    level: advanced
+    needs: [exoskeleton, leg-gait]
+    aliases: [metabolic-cost-of-walking]
+    sources: [sawicki-exoskeleton-expansion]
+  - id: movement-intention
+    title: What does the wearer want?
+    summary: The machine has to guess whether its wearer wants to stand up, climb or stop. It reads movements, forces, muscle signals or a button.
+    level: advanced
+    needs: [exoskeleton, robot-states]
+    related: [human-intent-prediction]
+    aliases: [intent-detection]
+    sources: [baud-control-strategies-lower-limb]
+  - id: myoelectric-prosthesis
+    title: A hand that listens to muscles
+    summary: When a muscle tightens, a small voltage appears on the skin. Sensors in the socket of an artificial hand read it and move the fingers.
+    level: advanced
+    needs: [gripper, movement-intention]
+    related: [neuroscience/motor-unit]
+    aliases: [prosthetic-hand]
+    sources: [engels-natures-masterpiece]
+  - id: prosthesis-feedback
+    title: The missing sense of touch
+    summary: Buzzing on the skin can tell how hard the artificial hand grips. It often helps less than hoped, because people already use eyes and ears.
+    level: advanced
+    needs: [myoelectric-prosthesis, robot-touch]
+    related: [neuroscience/proprioception]
+    aliases: [sensory-substitution]
+    sources: [engels-natures-masterpiece, sensinger-prosthesis-feedback]
+  - id: teleoperation
+    title: Hands far away
+    summary: A person moves a handle, and a robot elsewhere copies it. It can filter out the shaking of the hand. Long distances add a delay.
+    level: core
+    needs: [robot-autonomy, inverse-kinematics]
+    related: [space-robot-arm]
+    aliases: [remote-control, telesurgery]
+    sources: [cepolina-robotically-assisted-surgery, papadopoulos-capture-space]
+  - id: surgical-robot
+    title: A robot in the operating room
+    summary: The surgeon often sits at a console, and slim tools move inside the patient. The robot usually doesn't decide. It makes the surgeon's movements finer.
+    level: advanced
+    needs: [teleoperation, end-effector]
+    aliases: [robot-assisted-surgery]
+    sources: [cepolina-robotically-assisted-surgery]
+
+lessons:
+  - id: a-suit-that-lifts
+    title: A suit that lifts
+    short: A suit that lifts
+    goal: How a frame on the body helps, and when it only gets in the way.
+    teaches: [exoskeleton, walking-assistance]
+  - id: guess-what-i-want
+    title: Guess what I want
+    short: Guess what I want
+    goal: How a machine finds out what its wearer is about to do.
+    teaches: [movement-intention]
+  - id: a-hand-that-listens
+    title: A hand that listens
+    short: A hand that listens
+    goal: How muscles steer an artificial hand, and why it can hardly feel.
+    teaches: [myoelectric-prosthesis, prosthesis-feedback]
+  - id: an-operation-across-the-ocean
+    title: An operation across the ocean
+    short: Surgery across the ocean
+    goal: How a surgeon can work through a robot, near or far.
+    teaches: [teleoperation, surgical-robot]
+
+checkpoint:
+  id: robots-for-the-body-checkpoint
+  title: Help that fits
+  short: Checkpoint
+  goal: Match three made-up people with machines, and say what each machine senses and what it must not do.

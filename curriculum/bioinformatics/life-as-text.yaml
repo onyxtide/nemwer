@@ -1,0 +1,87 @@
+format: unit/1
+id: life-as-text
+title: Life written as text
+question: How can a living thing fit into a text file?
+summary: "DNA as a long word in an alphabet of four letters, and the first things a computer can do with it: copy, turn round, compare and count."
+
+animal:
+  model: quagga
+  name: Quagga
+  story: >-
+    The last captive quagga died in 1883. In 1984 it became the first extinct animal to have its DNA
+    analysed, showing it shared an ancestor with the mountain zebra 3–4 million years ago.
+  source: wikipedia-quagga
+  where: Lead; Taxonomy > Evolution
+  link: https://en.wikipedia.org/wiki/Quagga
+
+concepts:
+  - id: sequence-as-text
+    title: Life as letters
+    summary: DNA is a chain of four kinds of building blocks, so a string of the letters A, C, G and T can stand for it.
+    level: foundations
+    needs: []
+    related: [genetics/double-helix, genetics/dna-carries-genes]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics, fruggiero-bioinformatics-analyzing-data-living]
+  - id: letters-into-bits
+    title: From letters to bits
+    summary: "DNA uses four letters, so each letter takes two bits to store: two yes-or-no choices pick any one of the four."
+    level: foundations
+    needs: [sequence-as-text]
+    related: [mathematics/number-bases, mathematics/information-entropy]
+    sources: []
+  - id: reverse-complement
+    title: Reading the other strand
+    summary: "The two strands of DNA fix each other: swap A with T and C with G, then read backwards."
+    level: foundations
+    needs: [sequence-as-text]
+    related: [genetics/double-helix, genetics/dna-replication]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics]
+  - id: hamming-distance
+    title: Counting differences
+    summary: Put two texts of the same length one above the other, and count the places where their letters differ.
+    level: foundations
+    needs: [sequence-as-text]
+    related: [genetics/mutation]
+    sources: [prezza-algorithms-massive-data]
+  - id: gc-content
+    title: The share of G and C
+    summary: The share of letters that are G or C. It differs from one living thing to the next, and along a single genome.
+    level: foundations
+    needs: [sequence-as-text]
+    related: [mathematics/percentages]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics, data-carpentry-genomics]
+  - id: k-mers
+    title: Words of a fixed length
+    summary: Every stretch of k letters in a text is one of its k-mers. How often each one occurs is a kind of fingerprint.
+    level: foundations
+    needs: [sequence-as-text]
+    related: [mathematics/counting-principle]
+    sources: [mehta-introduction-bioinformatics]
+
+lessons:
+  - id: four-letters
+    title: Four letters for everything alive
+    short: Four letters for life
+    goal: Write DNA as text, and find out how little room a genome needs.
+    teaches: [sequence-as-text, letters-into-bits]
+  - id: the-other-strand
+    title: The strand that reads backwards
+    short: The other strand
+    goal: Work out one strand of DNA from the other, without any extra information.
+    teaches: [reverse-complement]
+  - id: spot-the-differences
+    title: Spot the differences
+    short: Spot the differences
+    goal: Compare two texts letter by letter, as the quagga was compared with a zebra.
+    teaches: [hamming-distance]
+  - id: counting-letters-and-words
+    title: Counting letters and words
+    short: Counting letters and words
+    goal: Describe a sequence you can't read by counting what is in it.
+    teaches: [gc-content, k-mers]
+
+checkpoint:
+  id: life-as-text-checkpoint
+  title: The last quagga
+  short: Checkpoint
+  goal: "Take a short text of DNA and do everything with it that you have learned: store it, turn it round, compare it and count it."

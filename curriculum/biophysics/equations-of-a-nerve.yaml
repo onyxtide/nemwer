@@ -1,0 +1,93 @@
+format: unit/1
+id: equations-of-a-nerve
+title: Equations of a nerve
+question: What makes a nerve fire, and a fainting goat stiffen?
+summary: Channels open, shut and plug themselves. Four equations turn this into the impulse that runs along nerves and muscles.
+
+animal:
+  model: fainting-goat
+  name: Fainting goat
+  story: "Fainting goats carry myotonia congenita, an inherited disorder of the skeletal muscle chloride channel CLCN1. When startled, the goats stiffen or fall over, clarifying chloride's role in muscle excitation."
+  source: wikipedia-fainting-goat
+  where: "Lead, History, and Cause of 'fainting' sections"
+  link: https://en.wikipedia.org/wiki/Fainting_goat
+
+concepts:
+  - id: patch-clamp
+    title: Listening to one channel
+    summary: A glass pipette sealed tightly (gigaseal) onto a membrane patch records the tiny current of a single channel opening and closing.
+    level: advanced
+    needs: [ion-channels, membrane-circuit, physics/electric-current]
+    related: [single-molecule-fluorescence]
+    sources: [centonze-voltage-clamp-fluorometry-advancing]
+  - id: channel-gating
+    title: Gates that feel a voltage
+    summary: Some channels have charged parts that feel the voltage across the membrane. When it changes, these parts move and the channel opens or shuts.
+    level: advanced
+    needs: [ion-channels, two-state-molecule]
+    related: [hair-cell-gating, mechanosensitive-channels]
+    aliases: [voltage-gating]
+    sources: [sukomon-ball-chain-inactivation, centonze-voltage-clamp-fluorometry-advancing]
+  - id: channel-inactivation
+    title: A plug on a chain
+    summary: Many channels block themselves soon after they open. In some, a loose end of the protein plugs the pore like a ball on a chain.
+    level: advanced
+    needs: [channel-gating]
+    related: [neuroscience/refractory-period]
+    aliases: [ball-and-chain-inactivation]
+    sources: [sukomon-ball-chain-inactivation]
+  - id: hodgkin-huxley-model
+    title: Four equations for an impulse
+    summary: Four equations for patch voltage and sodium and potassium gates give an action potential's time course; speed requires axial cable coupling.
+    level: advanced
+    needs: [membrane-circuit, channel-gating, channel-inactivation, neuroscience/action-potential, mathematics/systems-of-differential-equations]
+    related: [neuroscience/threshold, mathematics/phase-plane]
+    sources: []
+  - id: cable-equation
+    title: How far a signal gets
+    summary: A small voltage fades along a nerve fibre, because current leaks out. In wide and in well-insulated fibres it gets further.
+    level: advanced
+    needs: [membrane-circuit, mathematics/partial-differential-equation]
+    related: [neuroscience/myelin, mathematics/heat-equation]
+    aliases: [length-constant]
+    sources: []
+  - id: bacterial-electricity
+    title: Electric bacteria
+    summary: Many bacteria maintain membrane voltages and ion channels; in some biofilms, potassium waves spread between cells, with roles still studied.
+    level: expert
+    needs: [goldman-equation, channel-gating]
+    related: [biology/biofilm]
+    sources: []
+
+lessons:
+  - id: listening-to-one-channel
+    title: Listening to one channel
+    short: Listening to one channel
+    goal: Read from a trace when one channel is open.
+    teaches: [patch-clamp]
+  - id: gates-and-plugs
+    title: Gates and plugs
+    short: Gates and plugs
+    goal: See how a channel opens, and how it stops itself.
+    teaches: [channel-gating, channel-inactivation]
+  - id: four-equations-for-an-impulse
+    title: Four equations for an impulse
+    short: Four equations, one impulse
+    goal: Put channels together and get a nerve impulse.
+    teaches: [hodgkin-huxley-model]
+  - id: how-far-a-signal-gets
+    title: How far a signal gets
+    short: How far a signal gets
+    goal: See what makes a nerve fibre a good cable.
+    teaches: [cable-equation]
+  - id: electric-bacteria
+    title: Electric bacteria
+    short: Electric bacteria
+    goal: Look at voltages in creatures that have no nerves.
+    teaches: [bacterial-electricity]
+
+checkpoint:
+  id: equations-of-a-nerve-checkpoint
+  title: What went wrong?
+  short: Checkpoint
+  goal: Find the channel behind a strange nerve or muscle.

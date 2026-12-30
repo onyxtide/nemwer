@@ -1,0 +1,131 @@
+format: unit/1
+id: synapses-that-learn
+title: Synapses that learn
+question: What changes in you when you learn?
+summary: >-
+  From sea-hare reflexes to coincidence-detecting NMDA receptors, lasting strengthening and
+  weakening, spike timing, stability rules and memory engrams.
+
+animal:
+  model: sea-hare
+  name: Sea hare
+  story: >-
+    With only about 20,000 large neurons, the sea hare Aplysia allowed Eric Kandel to trace
+    simple forms of learning right down to changing synapses in its gill-withdrawal reflex.
+  source: wikipedia-aplysia
+  where: "Sections 'Nervous system' and 'Operant conditioning'"
+  link: https://en.wikipedia.org/wiki/Aplysia
+
+concepts:
+  - id: sensitisation
+    title: Sensitisation
+    summary: >-
+      A lasting boost in response to a mild stimulus after an arousing or unpleasant event,
+      driven by neuromodulators strengthening presynaptic release.
+    level: advanced
+    needs: [habituation, metabotropic-receptors]
+    aliases: [sensitization, non-associative-learning]
+    sources: [uthealth-neuroscience-online, hutchins-becoming-neuroscientist]
+  - id: synaptic-consolidation
+    title: Synaptic consolidation
+    summary: >-
+      Stabilising a short-lived synaptic change by switching on gene transcription in the nucleus
+      and making new proteins in the cell body and dendrites.
+    level: advanced
+    needs: [synaptic-plasticity, sensitisation]
+    related: [genetics/transcription]
+    aliases: [late-ltp, creb, protein-synthesis]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: nmda-receptor
+    title: NMDA receptor
+    summary: >-
+      A glutamate channel blocked by magnesium at rest; it opens fully only when glutamate
+      arrives while the receiving cell is already excited, detecting coincidence.
+    level: advanced
+    needs: [ionotropic-receptors]
+    aliases: [nmdar, coincidence-detector]
+    sources: [zhou-structural-insights-into-nmda, hutchins-becoming-neuroscientist]
+  - id: long-term-potentiation
+    title: Long-term potentiation
+    summary: >-
+      A persistent increase in synaptic strength triggered by strong, coordinated firing that
+      lets calcium through NMDA receptors and adds AMPA receptors.
+    level: advanced
+    needs: [synaptic-plasticity, nmda-receptor]
+    aliases: [ltp]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online, lee-synaptic-plasticity-models]
+  - id: long-term-depression
+    title: Long-term depression
+    summary: >-
+      A lasting weakening of synaptic strength, often after modest, prolonged or out-of-sync
+      calcium entry, removing receptors so synapses can dial down too.
+    level: advanced
+    needs: [long-term-potentiation]
+    aliases: [ltd]
+    sources: [uthealth-neuroscience-online, lee-synaptic-plasticity-models]
+  - id: spike-timing-dependent-plasticity
+    title: Spike timing and plasticity
+    summary: >-
+      In its classic form, milliseconds matter: sender firing just before receiver strengthens a
+      synapse, while the reverse weakens it; exceptions exist.
+    level: advanced
+    needs: [nmda-receptor, long-term-depression]
+    aliases: [stdp]
+    sources: [lee-synaptic-plasticity-models, neuromatch-computational-neuroscience]
+  - id: homeostatic-plasticity
+    title: Homeostatic plasticity
+    summary: >-
+      Slow negative-feedback scaling that keeps a neuron's overall firing rate in a healthy
+      range so learning rules do not run away to silence or seizures.
+    level: advanced
+    needs: [long-term-potentiation]
+    aliases: [synaptic-scaling]
+    sources: [wen-homeostatic-regulation-networks]
+  - id: engram
+    title: Engram
+    summary: >-
+      The physical ensemble of cells and modified synapses activated by an experience, whose
+      reactivation can cue parts of the original memory.
+    level: advanced
+    needs: [long-term-potentiation, hippocampus]
+    aliases: [memory-trace, engram-cells]
+    sources: [uthealth-neuroscience-online, oreilly-computational-cognitive-neuroscience]
+
+lessons:
+  - id: lessons-from-a-sea-slug
+    title: Lessons from a sea slug
+    short: Lessons from a sea slug
+    goal: >-
+      Follow sensitisation from temporary signalling to protein-built synaptic consolidation.
+    teaches: [sensitisation, synaptic-consolidation]
+  - id: cells-that-fire-together
+    title: Cells that fire together
+    short: Cells that fire together
+    goal: >-
+      Use NMDA coincidence detection to explain long-term potentiation.
+    teaches: [nmda-receptor, long-term-potentiation]
+  - id: weaker-on-purpose
+    title: Weaker on purpose
+    short: Weaker on purpose
+    goal: >-
+      See why LTD and millisecond spike-timing rules let circuits refine themselves.
+    teaches: [long-term-depression, spike-timing-dependent-plasticity]
+  - id: keeping-the-balance
+    title: Keeping the balance
+    short: Keeping the balance
+    goal: >-
+      Stop runaway strengthening with slow homeostatic synaptic scaling.
+    teaches: [homeostatic-plasticity]
+  - id: finding-a-memory
+    title: Finding a memory
+    short: Finding a memory
+    goal: >-
+      Explore how researchers tag and test candidate memory engrams.
+    teaches: [engram]
+
+checkpoint:
+  id: synapses-that-learn-checkpoint
+  title: Change a connection
+  short: Checkpoint
+  goal: >-
+    Explain LTP, LTD, spike-timing rules, homeostatic scaling and engram reactivation.

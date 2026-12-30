@@ -1,0 +1,113 @@
+format: unit/1
+id: learning-rules
+title: Learning rules
+question: How can cells learn without a teacher?
+summary: >-
+  How local cell rules, reward prediction errors, probabilistic inference, debated predictive
+  coding and dual memory systems let brains learn without an outside teacher.
+
+animal:
+  model: meerkat
+  name: Meerkat
+  story: >-
+    Adult meerkats teach pups to handle dangerous prey step by step, first bringing scorpions
+    with stingers removed and later running with live prey for pups to catch.
+  source: wikipedia-meerkat
+  where: "Section 'Ecology and behaviour > Reproduction'"
+  link: https://en.wikipedia.org/wiki/Meerkat
+
+concepts:
+  - id: hebbian-learning
+    title: Hebbian learning
+    summary: >-
+      The rule that synapses strengthen when sending and receiving neurons fire together
+      consistently, enabling association and self-organisation (with bounds to prevent runaway).
+    level: advanced
+    needs: [long-term-potentiation]
+    aliases: [hebbs-rule, fire-together-wire-together]
+    sources: [oreilly-computational-cognitive-neuroscience, neuromatch-computational-neuroscience]
+  - id: reinforcement-learning
+    title: Reinforcement learning
+    summary: >-
+      Learning which actions earn long-term reward by updating value estimates from prediction
+      errors through trial and error.
+    level: advanced
+    needs: [reward-prediction-error]
+    aliases: [td-learning, temporal-difference, actor-critic]
+    sources: [neuromatch-computational-neuroscience, botvinick-reinforcement-learning-fast-slow]
+  - id: bayesian-brain
+    title: Bayesian brain
+    summary: >-
+      The idea that perception and choice combine prior expectations with noisy sensory
+      likelihoods roughly in proportion to their reliability.
+    level: advanced
+    needs: [perception, mathematics/bayes-theorem]
+    aliases: [bayesian-inference-in-perception, priors-and-likelihoods]
+    sources: [neuromatch-computational-neuroscience]
+  - id: predictive-coding
+    title: Predictive coding
+    summary: >-
+      A theoretical framework in which higher brain areas send predictions downwards and lower
+      areas send only surprising errors upwards; tested in part and still debated.
+    level: advanced
+    needs: [bayesian-brain, efficient-coding]
+    aliases: [predictive-processing]
+    sources: [neuromatch-computational-neuroscience, whittington-theories-error-back-propagation]
+  - id: credit-assignment
+    title: Credit assignment
+    summary: >-
+      The puzzle of figuring out which of millions of earlier synapses caused a later success or
+      mistake so the right ones change.
+    level: advanced
+    needs: [hebbian-learning, reinforcement-learning]
+    aliases: [temporal-credit-assignment, structural-credit-assignment]
+    sources: [whittington-theories-error-back-propagation, botvinick-reinforcement-learning-fast-slow]
+  - id: complementary-learning-systems
+    title: Complementary learning
+    summary: >-
+      The theory pairing a fast-learning hippocampus for single episodes with a slow-learning
+      neocortex that extracts general patterns without overwriting old knowledge.
+    level: advanced
+    needs: [systems-consolidation, hebbian-learning]
+    aliases: [cls, catastrophic-forgetting]
+    sources: [oreilly-computational-cognitive-neuroscience]
+
+lessons:
+  - id: wired-together
+    title: Wired together
+    short: Wired together
+    goal: >-
+      Build associations with Hebbian rules and stabilise them before weights explode.
+    teaches: [hebbian-learning]
+  - id: learning-from-reward
+    title: Learning from reward
+    short: Learning from reward
+    goal: >-
+      Update action values with temporal-difference prediction errors.
+    teaches: [reinforcement-learning]
+  - id: a-good-guess
+    title: A good guess
+    short: A good guess
+    goal: >-
+      Combine priors with noisy senses and weigh how far predictive coding holds up.
+    teaches: [bayesian-brain, predictive-coding]
+  - id: who-gets-the-credit
+    title: Who gets the credit?
+    short: Who gets the credit?
+    goal: >-
+      Frame the challenge of routing error signals to distant synapses.
+    teaches: [credit-assignment]
+  - id: fast-learner-slow-learner
+    title: Fast and slow learners
+    short: Fast and slow learners
+    goal: >-
+      Pair hippocampal episodes with slow cortical replay to prevent forgetting.
+    teaches: [complementary-learning-systems]
+
+checkpoint:
+  id: learning-rules-checkpoint
+  title: Teach a network
+  short: Checkpoint
+  goal: >-
+    Compare Hebbian, reward-driven, Bayesian and complementary learning rules and name open
+    gaps.

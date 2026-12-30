@@ -1,0 +1,93 @@
+format: unit/1
+id: back-to-the-sea
+title: Back to the sea
+question: How does a seal hold its breath for so long?
+summary: >-
+  Whales, seals, turtles and penguins come from animals that lived on land. They breathe air, and yet
+  the sea is their home.
+
+animal:
+  model: weddell-seal
+  name: Weddell seal
+  story: >-
+    Weddell seals live beneath Antarctic fast ice and have been observed diving to 600 metres for up to
+    an hour, making deeper and longer dives during daylight than at night.
+  source: wikipedia-weddell-seal
+  where: Behaviour > Foraging
+  link: https://en.wikipedia.org/wiki/Weddell_seal
+
+concepts:
+  - id: return-to-the-sea
+    title: The return to the sea
+    summary: >-
+      Whales, seals, sea cows, turtles and penguins all have ancestors that lived on land. Each group
+      returned on its own path.
+    level: foundations
+    needs: []
+    related: [biology/common-ancestry, biology/convergent-evolution]
+    aliases: [marine-mammals, marine-reptiles]
+    sources: [dormann-marine-ecology-notes, goldbogen-whales-dive-feast-fast]
+  - id: keeping-warm-in-water
+    title: Keeping warm in water
+    summary: >-
+      Water draws heat from a body much faster than air. Blubber, thick fur, a large body and clever blood
+      vessels keep warmth in.
+    level: foundations
+    needs: []
+    related: [biophysics/insulation, biophysics/countercurrent-exchange]
+    aliases: [blubber]
+    sources: [dormann-marine-ecology-notes]
+  - id: oxygen-for-a-dive
+    title: Oxygen for a dive
+    summary: >-
+      Diving mammals take their oxygen with them, stored mainly in their blood, muscles and spleen before
+      leaving the surface.
+    level: core
+    needs: [return-to-the-sea]
+    aliases: [oxygen-stores]
+    sources: [dormann-marine-ecology-notes, goldbogen-whales-dive-feast-fast]
+  - id: dive-response
+    title: The dive response
+    summary: >-
+      Under water the heart slows down, and blood goes mainly to the brain and heart, so the stored oxygen
+      lasts longer.
+    level: core
+    needs: [oxygen-for-a-dive]
+    aliases: [bradycardia]
+    sources: [dormann-marine-ecology-notes]
+  - id: seabirds
+    title: Seabirds
+    summary: >-
+      Birds that feed from the sea but breed on land. They live long, raise few young, and many nest in
+      large colonies.
+    level: core
+    needs: [return-to-the-sea]
+    related: [biology/life-history-theory]
+    sources: [dormann-marine-ecology-notes]
+
+lessons:
+  - id: from-land-to-sea
+    title: From land to sea
+    short: From land to sea
+    goal: >-
+      What had to change before a land animal could live in cold water.
+    teaches: [return-to-the-sea, keeping-warm-in-water]
+  - id: one-breath-one-hour
+    title: One breath for an hour
+    short: One breath, one hour
+    goal: >-
+      Where a diver keeps its oxygen, and how it makes it last.
+    teaches: [oxygen-for-a-dive, dive-response]
+  - id: birds-of-two-worlds
+    title: Birds of two worlds
+    short: Birds of two worlds
+    goal: >-
+      Why a life at sea makes birds grow old and raise few young.
+    teaches: [seabirds]
+
+checkpoint:
+  id: back-to-the-sea-checkpoint
+  title: Dive plan
+  short: Checkpoint
+  goal: >-
+    Predict how long an animal can stay down from what its body carries.

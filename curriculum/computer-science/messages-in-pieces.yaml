@@ -1,0 +1,102 @@
+format: unit/1
+id: messages-in-pieces
+title: Messages in pieces
+question: How does a photo cross an ocean without getting lost?
+summary: How the internet cuts messages into packets, brings them all to the right place, and turns names into numbers.
+
+animal:
+  model: common-nighthawk
+  name: Common nighthawk
+  story: >-
+    Every spring and autumn, common nighthawks travel thousands of miles between North and South
+    America. On the way, migrating animals find food and shelter at stopovers. Packets also cross
+    the world in many hops, some of them very long.
+  source: rodhouse-monitoring-migrators-tracking-animals
+  where: Parks are important homes for migrators, first two paragraphs
+
+concepts:
+  - id: packet-switching
+    title: Packets
+    summary: A message is cut into small packets. Each one carries the address of its destination and travels on its own, from router to router.
+    level: foundations
+    needs: [byte]
+    related: [reliable-delivery]
+    aliases: [engineering/packet-switching, packet]
+    sources: [bonaventure-computer-networking, mozilla-mdn-web-docs]
+  - id: network-protocol
+    title: Protocols
+    summary: "A protocol is a set of rules for talking: which message comes first, what it looks like, and what the answer means."
+    level: foundations
+    needs: [packet-switching]
+    related: [protocol-layers]
+    sources: [bonaventure-computer-networking, illinois-cs341-coursebook]
+  - id: lost-packets
+    title: When a packet gets lost
+    summary: Packets can get lost or arrive in the wrong order. So they are often numbered, and what the receiver doesn't confirm is sent again.
+    level: foundations
+    needs: [packet-switching, network-protocol]
+    related: [reliable-delivery]
+    sources: [bonaventure-computer-networking, illinois-cs341-coursebook]
+  - id: ip-address
+    title: Internet addresses
+    summary: Every device that takes part in the internet needs an address, a number that tells routers where packets should go.
+    level: foundations
+    needs: [packet-switching]
+    related: [routing]
+    aliases: [ip]
+    sources: [bonaventure-computer-networking, illinois-cs341-coursebook]
+  - id: switches-and-routers
+    title: Boxes that pass things on
+    summary: A switch connects the devices of one network, for example at home. A router connects networks, and sends packets on towards their goal.
+    level: foundations
+    needs: [packet-switching, ip-address]
+    related: [routing, medium-access]
+    aliases: [ethernet, local-area-network]
+    sources: [bonaventure-computer-networking]
+  - id: domain-names
+    title: Names instead of numbers
+    summary: People remember names, and routers need numbers. The domain name system looks up the address that belongs to a name.
+    level: foundations
+    needs: [ip-address]
+    related: [domain-name-lookup]
+    sources: [mozilla-mdn-web-docs, bonaventure-computer-networking]
+  - id: client-and-server
+    title: Clients and servers
+    summary: A client asks and a server answers. Your browser is a client, and the machine that keeps the page is the server.
+    level: foundations
+    needs: [network-protocol]
+    related: [http-requests]
+    sources: [mozilla-mdn-web-docs, bonaventure-computer-networking]
+
+lessons:
+  - id: cut-into-packets
+    title: Cut into packets
+    short: Cut into packets
+    goal: Cut a message into pieces, and give each one what it needs to travel alone.
+    teaches: [packet-switching]
+  - id: the-rules-of-talking
+    title: The rules of talking
+    short: The rules of talking
+    goal: Hold a conversation that two machines can follow.
+    teaches: [network-protocol, client-and-server]
+  - id: nothing-goes-missing
+    title: Nothing goes missing
+    short: Nothing goes missing
+    goal: Put a message together again, though some pieces are late and one is lost.
+    teaches: [lost-packets]
+  - id: addresses-and-names
+    title: Addresses and names
+    short: Addresses and names
+    goal: Find out how a name that you type leads to one machine among billions.
+    teaches: [ip-address, domain-names]
+  - id: the-box-at-home
+    title: The box at home
+    short: The box at home
+    goal: Find out what the box at home does, and where it sends your packets.
+    teaches: [switches-and-routers]
+
+checkpoint:
+  id: messages-in-pieces-checkpoint
+  title: Follow the packet
+  short: Checkpoint
+  goal: Trace a message from your browser to a server and back.

@@ -1,0 +1,98 @@
+format: unit/1
+id: lining-up-sequences
+title: Lining up two sequences
+question: How do you compare two texts when letters have been lost along the way?
+summary: Letters change, vanish and slip in. Aligning two sequences means finding the most likely way in which they belong together, and a table finds it.
+
+animal:
+  model: king-cobra
+  name: King cobra
+  story: >-
+    A DNA switch that helps limbs grow lost 17 base pairs in snakes. When mice received the cobra or
+    python version instead of their own, they grew nearly legless.
+  source: ucsf-synapse-snake-limb-enhancer
+  where: Solving the Mystery of Genomic 'Dark Matter'
+  link: https://synapse.ucsf.edu/articles/2016/11/07/solving-mystery-genomic-dark-matter
+
+concepts:
+  - id: dot-plot
+    title: A picture of likeness
+    summary: Write one sequence along the top and one down the side, and mark every match. Likeness shows up as slanting lines.
+    level: foundations
+    needs: [sequence-as-text]
+    sources: [galaxy-training-network]
+  - id: sequence-alignment
+    title: Letters side by side
+    summary: Two sequences are written one above the other, with gaps where letters seem to be missing, so that related letters stand together.
+    level: foundations
+    needs: [hamming-distance]
+    related: [genetics/mutation]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics]
+  - id: alignment-score
+    title: Points for likeness
+    summary: Points for each match, and penalties for each difference and each gap. The alignment with the best total is taken as the best guess.
+    level: core
+    needs: [sequence-alignment]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics]
+  - id: global-alignment
+    title: Filling in the table
+    summary: A table holds the best score for every pair of beginnings. Each box needs only its three neighbours, and the last one holds the answer.
+    level: core
+    needs: [alignment-score]
+    related: [computer-science/dynamic-programming]
+    aliases: [needleman-wunsch]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics]
+  - id: local-alignment
+    title: The best shared part
+    summary: A small change to the table finds the stretch that two sequences share, even when everything around it is different.
+    level: core
+    needs: [global-alignment]
+    aliases: [smith-waterman]
+    sources: [mehta-introduction-bioinformatics, hendrix-applied-bioinformatics]
+  - id: substitution-matrix
+    title: Not all swaps are equal
+    summary: In proteins, some swaps of building blocks are common and others rare. A table learned from real families gives each swap its points.
+    level: core
+    needs: [alignment-score]
+    related: [genetics/genetic-code]
+    aliases: [blosum, pam]
+    sources: [hendrix-applied-bioinformatics, mehta-introduction-bioinformatics]
+  - id: affine-gap-penalty
+    title: One long gap or many short ones
+    summary: Opening a gap costs more than making it longer, because one event can remove many letters at once.
+    level: core
+    needs: [global-alignment]
+    sources: [hendrix-applied-bioinformatics]
+
+lessons:
+  - id: a-picture-of-likeness
+    title: A picture of likeness
+    short: A picture of likeness
+    goal: See repeats, gaps and reversals at a glance, and turn the picture into an alignment.
+    teaches: [dot-plot, sequence-alignment]
+  - id: points-for-likeness
+    title: Points for likeness
+    short: Points for likeness
+    goal: Say which of two alignments is better, and what your answer depends on.
+    teaches: [alignment-score]
+  - id: fill-in-the-table
+    title: Fill in the table
+    short: Fill in the table
+    goal: Find the best alignment of two short sequences with your own hands.
+    teaches: [global-alignment]
+  - id: the-best-shared-part
+    title: The best shared part
+    short: The best shared part
+    goal: Find the part that two otherwise different sequences have in common.
+    teaches: [local-alignment]
+  - id: not-all-swaps-are-equal
+    title: Not all swaps are equal
+    short: Not all swaps are equal
+    goal: Score proteins in a way that follows what evolution really does.
+    teaches: [substitution-matrix, affine-gap-penalty]
+
+checkpoint:
+  id: lining-up-sequences-checkpoint
+  title: The missing seventeen
+  short: Checkpoint
+  goal: Line up short sequences in every way you know, and find the letters that one of them has lost.

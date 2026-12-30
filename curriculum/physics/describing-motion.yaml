@@ -1,0 +1,77 @@
+format: unit/1
+id: describing-motion
+title: Describing motion
+question: Are you moving right now?
+summary: "Where something is, how fast it goes and how that changes, always as seen from somewhere."
+
+animal:
+  model: minnow
+  name: Fish
+  story: >-
+    In 1632 Galileo imagined fish swimming every way inside a ship's cabin below deck. On a
+    steady voyage they swim as easily as at anchor. Steady motion leaves no mark on the inside.
+  source: galileo-dialogue-salusbury
+  where: "Second Day, ship's cabin passage"
+  link: https://mathshistory.st-andrews.ac.uk/Extras/Galileo_Dialogue/
+
+concepts:
+  - id: frame-of-reference
+    title: Frames of reference
+    summary: Motion is always measured against something else. The same person can be at rest for one observer and fast for another.
+    level: foundations
+    aliases: [reference-frame]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: speed
+    title: Speed
+    summary: Speed says how much distance is covered in each unit of time.
+    level: foundations
+    needs: [units-of-measurement, mathematics/ratios]
+    aliases: [average-speed]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: velocity
+    title: Velocity
+    summary: Velocity is speed with a direction. Two cars at the same speed in opposite directions have different velocities.
+    level: foundations
+    needs: [speed, frame-of-reference]
+    related: [mathematics/vectors]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: acceleration
+    title: Acceleration
+    summary: "Acceleration says how quickly velocity changes. Speeding up, slowing down and turning are all accelerations."
+    level: foundations
+    needs: [velocity]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: motion-graphs
+    title: Graphs of motion
+    summary: "On a graph of position against time, the slope is the velocity. On one of velocity against time, the slope is the acceleration."
+    level: foundations
+    needs: [velocity, acceleration, mathematics/slope, mathematics/coordinates]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+
+lessons:
+  - id: moving-compared-with-what
+    title: Moving compared with what?
+    short: Moving compared with what?
+    goal: Why you are at rest and racing through space at the same time.
+    teaches: [frame-of-reference]
+  - id: how-fast-and-which-way
+    title: "How fast, and which way?"
+    short: "How fast, and which way?"
+    goal: "What a speedometer shows, what it leaves out, and why direction matters."
+    teaches: [speed, velocity]
+  - id: when-velocity-changes
+    title: When velocity changes
+    short: When velocity changes
+    goal: Why turning a corner at a steady speed is an acceleration too.
+    teaches: [acceleration]
+  - id: read-a-journey
+    title: Read a journey from a graph
+    short: Read a journey from a graph
+    goal: How a single line on paper tells the story of a trip.
+    teaches: [motion-graphs]
+
+checkpoint:
+  id: describing-motion-checkpoint
+  title: The bowl of fish at sea
+  short: Checkpoint
+  goal: "Use speed, direction and steady motion to explain why fish swim the same inside a moving ship."

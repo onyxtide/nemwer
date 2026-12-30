@@ -1,0 +1,94 @@
+format: unit/1
+id: inside-planets
+title: Inside planets
+question: How can we know what is inside a planet that nobody can drill into?
+summary: Density, differentiation, internal pressure, moment of inertia, planetquakes, heat budgets and magnetic dynamos.
+
+animal:
+  model: fin-whale
+  name: Fin whale
+  story: >-
+    Researchers studying 54 ocean-bottom seismometers off Oregon found that fin whale songs reflect
+    and refract through sediment and solid rock in Earth's crust. Those recorded waves reveal layer
+    thicknesses, complementing expensive airgun surveys.
+  source: igcas-fin-whale-crust
+  where: Paragraphs 3-5, Blanco transform fault news release (11 Feb 2021)
+  link: https://www.ig.cas.cz/en/the-songs-of-fin-whales-open-new-avenue/
+
+concepts:
+  - id: planet-density
+    title: Bulk density of planets
+    summary: Mass from orbits divided by volume reveals whether a world is mostly rock, metal, ice or light gas.
+    level: core
+    needs: [keplers-third-law, physics/density]
+    sources: [openstax-astronomy-older]
+  - id: differentiation
+    title: Planetary differentiation
+    summary: In a molten young world, dense metal sinks to form a core while lighter rock floats into mantle and crust.
+    level: core
+    needs: [planet-density]
+    related: [earth-science/layers-of-the-earth, earth-science/molten-earth]
+    sources: [openstax-astronomy-older, quarles-astrobiology]
+  - id: pressure-inside-planets
+    title: Pressure inside planets
+    summary: Overlying weight compresses interiors sharply towards the centre, squeezing rock, ice and gas into exotic forms.
+    level: core
+    needs: [physics/hydrostatic-pressure]
+    sources: [openstax-astronomy-older]
+  - id: moment-of-inertia-factor
+    title: Moment of inertia factor
+    summary: How strongly mass clusters near a planet's centre lowers its inertia factor below a uniform sphere's 0.4.
+    level: core
+    needs: [planet-density, physics/moment-of-inertia, physics/precession]
+    sources: [doody-basics-space-flight]
+  - id: planetary-seismology
+    title: Planetary seismology
+    summary: Quake waves bend and stop at density jumps and liquid layers, mapping cores and crusts from a single lander.
+    level: core
+    needs: [physics/wave, physics/refraction]
+    sources: [lognonne-mars-seismology]
+  - id: planetary-heat
+    title: Internal heat
+    summary: Leftover formation heat and radioactive decay power planetary interiors long after their birth.
+    level: core
+    needs: [active-and-dead-worlds, physics/radioactivity]
+    sources: [lourenco-rocky-planets-heat-engines]
+  - id: planetary-dynamo
+    title: Planetary dynamos
+    summary: Convection of electrically conducting fluid inside a spinning planet can sustain a global magnetic field.
+    level: core
+    needs: [differentiation, physics/electromagnetic-induction, physics/convection, physics/coriolis-effect]
+    sources: [lourenco-rocky-planets-heat-engines]
+
+lessons:
+  - id: sinking-iron
+    title: Heavy cores, light crusts
+    short: Density, differentiation
+    goal: Infer composition from bulk density and see how gravity separates layers.
+    teaches: [planet-density, differentiation]
+  - id: squeezed-centres
+    title: Weight and mass spread
+    short: Pressure and inertia
+    goal: Use central pressure and inertia factor to tell core sizes apart.
+    teaches: [pressure-inside-planets, moment-of-inertia-factor]
+  - id: listening-to-quakes
+    title: Listening to planetquakes
+    short: Planetary seismology
+    goal: Read wave arrivals from Apollo and InSight to locate crusts and liquid cores.
+    teaches: [planetary-seismology]
+  - id: warmth-that-lasts
+    title: Heat that drives a world
+    short: Internal heat
+    goal: Compare leftover impact heat with ongoing radioactive decay.
+    teaches: [planetary-heat]
+  - id: spinning-conductors
+    title: Making a magnetic field
+    short: Planetary dynamos
+    goal: Check which worlds have the liquid metal, flow and spin for a dynamo.
+    teaches: [planetary-dynamo]
+
+checkpoint:
+  id: inside-planets-checkpoint
+  title: X-ray a hidden world
+  short: Checkpoint
+  goal: Combine density, inertia, quakes and dynamos to model a planet's interior.

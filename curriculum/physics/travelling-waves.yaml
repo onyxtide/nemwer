@@ -1,0 +1,99 @@
+format: unit/1
+id: travelling-waves
+title: How waves travel
+question: What sets the speed of a wave?
+summary: "Tight strings, far storms and sonic booms. What a wave does on its way, and why some waves fall apart."
+
+animal:
+  model: apatosaurus
+  name: Apatosaurus
+  story: >-
+    An Apatosaurus tail made up roughly half its body length and tapered like a bullwhip. A 1997
+    computer simulation suggested a whip-like flick could crack past 200 decibels, as loud as a
+    cannon.
+  source: wikipedia-apatosaurus
+  where: "Section Tail, paragraph 1"
+  link: https://en.wikipedia.org/wiki/Apatosaurus
+
+concepts:
+  - id: wave-equation
+    title: Where wave speed comes from
+    summary: "A tight string snaps back quickly, and a heavy one slowly. Together this sets the speed of a wave."
+    level: core
+    needs: [wave, wavelength, newtons-second-law, contact-forces, mathematics/wave-equation]
+    sources: [weideman-physics-9b, weideman-physics-9hc, chong-complex-methods-sciences]
+  - id: wave-intensity
+    title: Intensity
+    summary: Intensity is the power that passes through each square metre. From a small source it drops to a quarter at twice the distance.
+    level: core
+    needs: [wave, power, mathematics/surface-area]
+    aliases: [inverse-square-law]
+    sources: [weideman-physics-9b, weideman-physics-9hc, chong-complex-methods-sciences]
+  - id: wave-impedance
+    title: Wave impedance
+    summary: "Where a wave meets a different material, part of it turns back. The more the two materials differ, the stronger the echo."
+    level: core
+    needs: [wave-equation, wave-intensity]
+    related: [biophysics/ultrasound-echoes]
+    aliases: [acoustic-impedance]
+    sources: [weideman-physics-9b, weideman-physics-9hc, chong-complex-methods-sciences]
+  - id: beats
+    title: Beats
+    summary: "Two notes of nearly the same frequency make a sound that swells and fades, as often as the two frequencies differ."
+    level: core
+    needs: [wave-interference, sound, mathematics/trigonometric-identities]
+    sources: [weideman-physics-9b, weideman-physics-9hc, chong-complex-methods-sciences]
+  - id: wave-dispersion
+    title: When waves spread apart
+    summary: "In deep water long waves run faster than short ones. When speed depends on wavelength, a pulse spreads out."
+    level: core
+    needs: [wave-equation, wavelength]
+    aliases: [dispersion-relation]
+    sources: [weideman-physics-9b, weideman-physics-9hc, chong-complex-methods-sciences]
+  - id: group-velocity
+    title: Group velocity
+    summary: A packet of waves can travel at another speed than the crests inside it. The energy usually goes with the packet.
+    level: core
+    needs: [wave-dispersion, beats]
+    aliases: [phase-velocity, wave-packet]
+    sources: [weideman-physics-9b, weideman-physics-9hc, chong-complex-methods-sciences]
+  - id: shock-wave
+    title: Shock waves
+    summary: "When something moves faster than the waves it makes, they pile up into a sharp front, as in a sonic boom."
+    level: core
+    needs: [sound, doppler-effect, wave-interference]
+    aliases: [sonic-boom, mach-number, supersonic]
+    sources: [weideman-physics-9b, weideman-physics-9hc, chong-complex-methods-sciences]
+
+lessons:
+  - id: tight-strings-heavy-strings
+    title: "Tight strings, heavy strings"
+    short: "Tight strings, heavy strings"
+    goal: How tuning pegs and thick strings set the notes of a guitar.
+    teaches: [wave-equation]
+  - id: twice-as-far
+    title: "Twice as far, four times weaker"
+    short: Twice as far
+    goal: "Why sound fades with distance, and why so little of it gets from the air into water."
+    teaches: [wave-intensity, wave-impedance]
+  - id: swelling-and-fading
+    title: Swelling and fading
+    short: Swelling and fading
+    goal: How musicians tune two strings by listening to a slow throb.
+    teaches: [beats]
+  - id: the-wave-and-its-group
+    title: The wave and its group
+    short: The wave and its group
+    goal: Why the longest waves from a far storm arrive first.
+    teaches: [wave-dispersion, group-velocity]
+  - id: faster-than-its-own-sound
+    title: Faster than its own sound
+    short: Faster than its own sound
+    goal: "What a whip, a jet and the bow of a boat have in common."
+    teaches: [shock-wave]
+
+checkpoint:
+  id: travelling-waves-checkpoint
+  title: Did a dinosaur crack its tail?
+  short: Checkpoint
+  goal: Use wave speed and shock waves to judge a famous claim about a very long tail.

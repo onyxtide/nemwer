@@ -1,0 +1,80 @@
+format: unit/1
+id: causes-and-discoveries
+title: Causes and discoveries
+question: Can a machine find out why?
+summary: Arrows drawn from data, links that hold everywhere, formulas that you can read, and what machines add to science.
+
+animal:
+  model: northern-anchovy
+  name: Northern anchovy
+  story: >-
+    Off California, the catches of anchovy and sardine seem to be linked, as if one affected the
+    other. A closer analysis finds that the temperature of the sea affects both.
+  source: runge-causation-time-series
+  where: Figure 1c and the text about it
+
+concepts:
+  - id: causal-discovery
+    title: Arrows from data
+    summary: Things that change together may only share a cause. Under clear assumptions, patterns in the data show which arrows between them are possible.
+    level: advanced
+    needs: [bayesian-network, mathematics/causal-inference]
+    related: [mathematics/correlation]
+    aliases: [causal-graph]
+    sources: [glymour-causal-discovery, runge-causation-time-series]
+  - id: invariant-learning
+    title: What holds everywhere
+    summary: A link that is the same in every place and season is more likely a cause than a coincidence. Models with such links travel better.
+    level: expert
+    needs: [causal-discovery, distribution-shift, shortcut-learning]
+    aliases: [invariant-prediction]
+    sources: [cho-brief-causal-inference-machine]
+  - id: symbolic-regression
+    title: A formula that you can read
+    summary: The machine looks for a short formula that fits the data, in place of a million weights. People can read, test and use it.
+    level: advanced
+    needs: [regularisation, mathematics/linear-regression]
+    related: [computer-science/evolutionary-algorithms, interpretable-model]
+    sources: [angelis-symbolic-regression]
+  - id: physics-informed-network
+    title: Learn with the laws of nature
+    summary: Put a known equation into the loss, and the network pays for every break of the law. It can then learn from fewer measurements.
+    level: advanced
+    needs: [backpropagation, regularisation, mathematics/differential-equation]
+    related: [mathematics/numerical-differential-equations]
+    sources: [farea-physics-informed-neural-networks]
+  - id: ai-for-science
+    title: A helper for science
+    summary: Machines can sort huge amounts of data, predict, and suggest what to try next. Whether an idea is true, an experiment still has to show.
+    level: advanced
+    needs: [language-agent, uncertainty-estimation]
+    related: [bioinformatics/protein-structure-prediction]
+    sources: [maynard-ai-help-scientists, smith-language-models-in-science]
+
+lessons:
+  - id: arrows-from-data
+    title: Arrows from data
+    short: Arrows from data
+    goal: How to look for causes when you can't run an experiment.
+    teaches: [causal-discovery]
+  - id: what-holds-everywhere
+    title: What holds everywhere
+    short: What holds everywhere
+    goal: Why links that never change are worth more than close ones.
+    teaches: [invariant-learning]
+  - id: a-formula-you-can-read
+    title: A formula that you can read
+    short: A formula you can read
+    goal: How machines and the laws of nature work together.
+    teaches: [symbolic-regression, physics-informed-network]
+  - id: a-helper-for-science
+    title: A helper for science
+    short: A helper for science
+    goal: What machines add to research, and what they can't replace.
+    teaches: [ai-for-science]
+
+checkpoint:
+  id: causes-and-discoveries-checkpoint
+  title: From clue to cause
+  short: Checkpoint
+  goal: Find out why something happens, with a machine as your helper.

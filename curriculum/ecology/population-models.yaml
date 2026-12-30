@@ -1,0 +1,126 @@
+format: unit/1
+id: population-models
+title: Models of populations
+question: How fast can muskrats conquer Europe?
+summary: Equations for hunters and prey, young and old, chance, spread and outbreaks, and what each leaves out.
+
+animal:
+  model: muskrat
+  name: Muskrat
+  story: >-
+    In 1905 five muskrats got loose near Prague. In less than thirty years muskrats lived in much of Central
+    Europe. Year by year, the square root of the area they lived in grew along a straight line.
+  source: du-invasion-dynamics-super-invaders
+  where: Introduction, with Figure 1
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC12568829/
+
+concepts:
+  - id: predator-prey-model
+    title: Predator–prey model
+    summary: Two equations, one for the hunters and one for the prey, are enough to give cycles. Make them more realistic, and the cycles may vanish.
+    level: advanced
+    needs: [predator-prey-cycles, mathematics/differential-equation]
+    related: [mathematics/phase-plane]
+    aliases: [biology/predator-prey-model, lotka-volterra-model]
+    sources: [chasnov-mathematical-biology, best-introducing-mathematical-biology]
+
+  - id: population-chaos
+    title: Chaos in populations
+    summary: Even a rule without any chance in it can make numbers jump about so wildly that nobody can foresee them for long.
+    level: advanced
+    needs: [density-dependence]
+    related: [mathematics/logistic-map, mathematics/chaos]
+    aliases: [biology/population-chaos]
+    sources: [best-introducing-mathematical-biology]
+
+  - id: age-structured-model
+    title: Age-structured model
+    summary: Count each age group with its own survival and birth rates. The model then predicts how the whole population grows.
+    level: advanced
+    needs: [survivorship, unlimited-growth, mathematics/matrices]
+    related: [mathematics/eigenvalues]
+    aliases: [biology/age-structured-model, leslie-matrix]
+    sources: [chasnov-mathematical-biology]
+
+  - id: demographic-stochasticity
+    title: Chance in small populations
+    summary: In a small group a run of bad luck can be the end, even if births outnumber deaths on average.
+    level: advanced
+    needs: [unlimited-growth]
+    related: [mathematics/branching-processes]
+    aliases: [biology/demographic-stochasticity]
+    sources: [chasnov-mathematical-biology, wilson-conservation-biology-sub-saharan-africa]
+
+  - id: spread-in-waves
+    title: Spread in waves
+    summary: When living things multiply and wander at random over short distances, the edge of their range can move outwards at a steady speed.
+    level: advanced
+    needs: [unlimited-growth]
+    related: [biophysics/diffusion, mathematics/reaction-diffusion]
+    aliases: [biology/spread-in-waves]
+    sources: [du-invasion-dynamics-super-invaders]
+
+  - id: metapopulation
+    title: Metapopulation
+    summary: Small local groups can each die out. Together they still last if empty patches fill back up fast enough.
+    level: advanced
+    needs: [demographic-stochasticity, habitat-and-niche]
+    aliases: [biology/metapopulation]
+    sources: [wilson-conservation-biology-sub-saharan-africa]
+
+  - id: sir-model
+    title: SIR model
+    summary: A simple model that sorts hosts into susceptible, infected and recovered. Equations say how fast they move from one group to the next.
+    level: advanced
+    needs: [unlimited-growth, parasitism, mathematics/differential-equation]
+    related: [microbiology-and-immunology/infection-cycle]
+    aliases: [biology/sir-model, epidemic-model]
+    sources: [best-introducing-mathematical-biology, chasnov-mathematical-biology]
+
+  - id: basic-reproduction-number
+    title: R0
+    summary: How many others one case infects on average while everyone can still catch the germ. Outbreaks can grow above one, and fade below it.
+    level: advanced
+    needs: [sir-model]
+    aliases: [r0, biology/basic-reproduction-number]
+    sources: [best-introducing-mathematical-biology, chasnov-mathematical-biology]
+
+  - id: herd-immunity
+    title: Herd immunity
+    summary: When enough hosts can't catch a germ, average spread falls below one and outbreaks stall. Higher R0 usually needs a bigger protected share.
+    level: advanced
+    needs: [basic-reproduction-number]
+    related: [microbiology-and-immunology/immune-memory, microbiology-and-immunology/vaccination]
+    aliases: [biology/herd-immunity]
+    sources: [best-introducing-mathematical-biology, chasnov-mathematical-biology]
+
+lessons:
+  - id: cycles-and-chaos
+    title: Cycles and chaos
+    short: Cycles and chaos
+    goal: Find out what two short equations say about hunters and prey, and where prediction ends.
+    teaches: [predator-prey-model, population-chaos]
+
+  - id: young-old-and-lucky
+    title: Young, old and lucky
+    short: Young, old and lucky
+    goal: Work out how a population grows when age matters, and when bad luck can end it.
+    teaches: [age-structured-model, demographic-stochasticity]
+
+  - id: waves-and-patches
+    title: Waves and patches
+    short: Waves and patches
+    goal: Predict how fast newcomers spread, and how scattered groups last.
+    teaches: [spread-in-waves, metapopulation]
+
+  - id: how-infections-spread
+    title: How infections spread
+    short: How infections spread
+    goal: Use the SIR model and R0 to see when an outbreak grows, and how immunity can stop it.
+    teaches: [sir-model, basic-reproduction-number, herd-immunity]
+
+checkpoint:
+  id: population-models-checkpoint
+  title: Predict the invasion
+  short: Checkpoint
+  goal: Choose a model for a real case, use it, and say what it leaves out.

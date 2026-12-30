@@ -1,0 +1,87 @@
+format: unit/1
+id: crowds-of-stars
+title: Crowds of stars
+question: What happens when a million stars share one ball?
+summary: Star clusters are crowds in which each star feels all the others. Over billions of years they sort themselves by mass, swap partners and sometimes merge.
+
+animal:
+  model: whirligig-beetle
+  name: Whirligig beetle
+  story: >-
+    Whirligig beetles swim in groups on the water surface. Hungry beetles move to the outside of a
+    group, where food competition is lower but predator risk is higher. Star clusters also sort
+    themselves.
+  source: wikipedia-whirligig-beetle
+  where: Section "Behavior and morphological adaptations", on hungry beetles near the outside of a group.
+  link: https://en.wikipedia.org/wiki/Whirligig_beetle
+
+concepts:
+  - id: globular-clusters
+    title: Balls of old stars
+    summary: A typical globular cluster is a ball of hundreds of thousands of old stars, held by their own gravity. Our galaxy has more than 150.
+    level: core
+    needs: [star-cluster-ages]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics, milone-multiple-populations-star-clusters]
+  - id: two-body-relaxation
+    title: How a cluster forgets
+    summary: Countless weak encounters slowly change each star's path, until the cluster has forgotten how it began.
+    level: advanced
+    needs: [globular-clusters, virial-theorem]
+    related: [mathematics/random-walks]
+    aliases: [relaxation-time]
+    sources: [bovy-dynamics-astrophysics-galaxies]
+  - id: mass-segregation
+    title: Heavy stars sink
+    summary: Heavy stars tend to lose speed to light ones and sink to the middle, while light stars drift outwards.
+    level: advanced
+    needs: [two-body-relaxation]
+    related: [physics/equipartition-theorem]
+    sources: [wikipedia-mass-segregation]
+  - id: cluster-core-collapse
+    title: When the middle caves in
+    summary: When the middle of a cluster loses energy, it shrinks and heats up even more. Close pairs of stars can stop this collapse.
+    level: advanced
+    needs: [two-body-relaxation, virial-theorem]
+    aliases: [gravothermal-instability]
+    sources: [wikipedia-globular-cluster]
+  - id: dynamical-friction
+    title: Braked by a wake
+    summary: A heavy body gathers a wake of lighter ones behind it. The wake pulls it back, so it slows down and sinks to the centre.
+    level: advanced
+    needs: [two-body-relaxation, galaxy-mergers]
+    sources: [quarles-cosmology, bovy-dynamics-astrophysics-galaxies]
+  - id: blue-stragglers
+    title: Stars that look too young
+    summary: Some stars in old clusters are bluer and brighter than they should be. They gained mass from a partner or merged with another star.
+    level: advanced
+    needs: [mass-transfer, star-cluster-ages]
+    sources: [quarles-modern-astrophysics]
+  - id: multiple-populations
+    title: More than one generation?
+    summary: Nearly all old globular clusters hold stars with different amounts of helium, nitrogen and sodium. Nobody knows for sure how that came about.
+    level: expert
+    needs: [globular-clusters, stellar-populations]
+    sources: [milone-multiple-populations-star-clusters]
+
+lessons:
+  - id: a-ball-of-old-stars
+    title: A ball of old stars
+    short: A ball of old stars
+    goal: Visit a ball of old stars, and see how a crowd forgets its past.
+    teaches: [globular-clusters, two-body-relaxation]
+  - id: the-heavy-ones-sink
+    title: The heavy ones sink
+    short: The heavy ones sink
+    goal: Watch a cluster sort itself, and find out why its middle can cave in.
+    teaches: [mass-segregation, cluster-core-collapse, dynamical-friction]
+  - id: stars-that-cheat-their-age
+    title: Stars that cheat their age
+    short: Stars that cheat their age
+    goal: Find the stars that look too young for their cluster, and learn how they did it.
+    teaches: [blue-stragglers, multiple-populations]
+
+checkpoint:
+  id: crowds-of-stars-checkpoint
+  title: Shake the cluster
+  short: Checkpoint
+  goal: Predict what a crowd of stars will look like after ten billion years.

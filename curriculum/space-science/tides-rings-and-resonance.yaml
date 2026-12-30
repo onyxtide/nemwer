@@ -1,0 +1,97 @@
+format: unit/1
+id: tides-rings-and-resonance
+title: Tides, rings and resonance
+question: Why are there two high tides a day when there is only one Moon?
+summary: Differential gravity, ocean tides, synchronous locking, the Roche limit, resonances, rings and tidal heating.
+
+animal:
+  model: grunion
+  name: California grunion
+  story: >-
+    California grunion come ashore to lay eggs on four nights from full and new Moon, after high
+    tide. The eggs hatch roughly ten days later on the next high tides.
+  source: cdfw-grunion
+  where: Section 'Natural History'
+  link: https://wildlife.ca.gov/Fishing/Ocean/Grunion
+
+concepts:
+  - id: tidal-forces
+    title: Tidal forces
+    summary: Gravity weakens with distance, so pulling harder on a body's near side than its far side stretches it along the line between.
+    level: core
+    needs: [physics/gravitational-field]
+    related: [astrophysics/tides-near-a-black-hole, astrophysics/galaxy-mergers, astrophysics/stellar-streams, astrophysics/tidal-deformability, physics/riemann-curvature]
+    sources: [openstax-astronomy-older, weber-orbital-mechanics-astrodynamics]
+  - id: ocean-tides
+    title: Ocean tides
+    summary: In the simple equilibrium picture Earth turns under two tidal bulges, reinforced by the Sun at full and new Moon.
+    level: core
+    needs: [tidal-forces, moon-phases]
+    related: [earth-science/tide-at-the-coast]
+    aliases: [spring-tide]
+    sources: [openstax-astronomy-older]
+  - id: tidal-locking
+    title: Tidal locking
+    summary: When a moon spins faster than it orbits, friction drags its bulge ahead, creating a torque that slows spin to synchronous rotation.
+    level: core
+    needs: [tidal-forces, one-side-of-the-moon]
+    sources: [openstax-astronomy-older, nimmo-galilean-satellites]
+  - id: roche-limit
+    title: The Roche limit
+    summary: Closer than the Roche limit, a planet's tidal stretching overwhelms a loose moon's self-gravity and can tear it into rings.
+    level: core
+    needs: [tidal-forces, planetary-rings]
+    related: [astrophysics/mass-transfer]
+    sources: [ingersoll-cassini-saturn, openstax-astronomy-older]
+  - id: orbital-resonance
+    title: Orbital resonance
+    summary: When orbital periods form small integer ratios, repeated gravitational nudges line up and reshape orbits over time.
+    level: core
+    needs: [keplers-third-law, physics/resonance]
+    related: [astrophysics/planet-migration]
+    sources: [nimmo-galilean-satellites, ingersoll-cassini-saturn]
+  - id: ring-dynamics
+    title: Ring dynamics
+    summary: Shepherd moons and orbital resonances carve sharp edges, gaps and spiral waves across giant-planet rings.
+    level: core
+    needs: [orbital-resonance, planetary-rings]
+    sources: [ingersoll-cassini-saturn]
+  - id: tidal-heating
+    title: Tidal heating
+    summary: An eccentric orbit flexes a moon continuously, turning orbital energy into internal heat that melts rock or ice.
+    level: core
+    needs: [tidal-forces, orbital-resonance]
+    sources: [nimmo-galilean-satellites, rhoden-mimas]
+
+lessons:
+  - id: pulling-unevenly
+    title: Pulling unevenly
+    short: Tidal forces & sea tides
+    goal: Derive the stretching force that raises two ocean bulges each day.
+    teaches: [tidal-forces, ocean-tides]
+  - id: slowed-to-one-face
+    title: Slowed to show one face
+    short: Tidal locking
+    goal: Follow the torque that synchronises a moon's spin to its orbit.
+    teaches: [tidal-locking]
+  - id: too-close-to-hold-together
+    title: Torn apart by tides
+    short: The Roche limit
+    goal: Compare self-gravity with tidal pull to find where rings form instead of moons.
+    teaches: [roche-limit]
+  - id: beats-in-a-ring
+    title: Rhythms in orbits and rings
+    short: Resonance and rings
+    goal: See how integer period ratios sculpt gaps and keep Io's orbit oval.
+    teaches: [orbital-resonance, ring-dynamics]
+  - id: kneading-a-moon-warm
+    title: Kneading a moon warm
+    short: Tidal heating
+    goal: Explain how Jupiter heats volcanic Io far beyond sunlight's reach.
+    teaches: [tidal-heating]
+
+checkpoint:
+  id: tides-rings-and-resonance-checkpoint
+  title: Gravity's tug of war
+  short: Checkpoint
+  goal: Use differential gravity and resonances to explain tides, rings and hot moons.

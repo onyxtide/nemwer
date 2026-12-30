@@ -1,0 +1,84 @@
+format: unit/1
+id: how-far-the-stars
+title: How far are the stars?
+question: How do you measure the way to a star if nobody can go there?
+summary: "From the Moon to the edge of what we can see: the scales of space, and the first trick that reaches the stars."
+
+animal:
+  model: mongolian-gerbil
+  name: Mongolian gerbil
+  story: >-
+    Many small animals bob their heads before jumping to create motion parallax and judge the
+    distance across a gap. References include work on Mongolian gerbils estimating jump distances
+    from dynamic depth cues.
+  source: wikipedia-wiggle-stereoscopy
+  where: Section "Perception" (says "many small animals"); References cite Ellard, Goodale and Timney (1984) on Mongolian gerbils.
+  link: https://en.wikipedia.org/wiki/Wiggle_stereoscopy
+
+concepts:
+  - id: cosmic-scales
+    title: The scales of space
+    summary: The Solar System, the next star, our galaxy and the visible universe are like steps. Each is thousands of times larger than the one before.
+    level: foundations
+    needs: []
+    related: [physics/orders-of-magnitude]
+    sources: [openstax-astronomy-older]
+  - id: light-year
+    title: The light year
+    summary: A light year is the distance that light travels in one year, about 9.5 trillion kilometres. It is a length, not a time.
+    level: foundations
+    needs: [cosmic-scales]
+    related: [physics/speed-of-light]
+    sources: [openstax-astronomy-older]
+  - id: looking-back-in-time
+    title: Looking back in time
+    summary: Light takes time to reach us. So we see a star or galaxy as it was when its light set out.
+    level: foundations
+    needs: [light-year]
+    aliases: [lookback-time]
+    sources: [openstax-astronomy-older, davis-measuring-distances-galaxies]
+  - id: parallax
+    title: Parallax
+    summary: A near star shifts against the far ones while the Earth moves around the Sun. The smaller the shift, the farther the star.
+    level: foundations
+    needs: [cosmic-scales]
+    related: [mathematics/triangles]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: parsec
+    title: The parsec
+    summary: At one parsec, a star shifts by one arcsecond to each side of its middle position. That is about 3.26 light years.
+    level: foundations
+    needs: [parallax, light-year]
+    related: [mathematics/angles]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: brightness-and-distance
+    title: Faint or far away?
+    summary: A lamp twice as far away looks four times fainter. So a faint star can be weak and near, or mighty and far away.
+    level: foundations
+    needs: []
+    related: [physics/wave-intensity]
+    aliases: [inverse-square-law]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+
+lessons:
+  - id: a-walk-through-space
+    title: A walk through space
+    short: A walk through space
+    goal: Get a feeling for distances that no car, plane or rocket could cover in a lifetime.
+    teaches: [cosmic-scales, light-year, looking-back-in-time]
+  - id: the-thumb-trick
+    title: The thumb trick
+    short: The thumb trick
+    goal: Measure the way to a star with the trick your two eyes use all day.
+    teaches: [parallax, parsec]
+  - id: near-lamp-far-lamp
+    title: Near lamp, far lamp
+    short: Near lamp, far lamp
+    goal: Find out why the brightest star in the sky need not be the mightiest.
+    teaches: [brightness-and-distance]
+
+checkpoint:
+  id: how-far-the-stars-checkpoint
+  title: A map of our neighbours
+  short: Checkpoint
+  goal: Put the nearest stars at their places, from shifts and brightness alone.

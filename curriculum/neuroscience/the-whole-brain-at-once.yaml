@@ -1,0 +1,109 @@
+format: unit/1
+id: the-whole-brain-at-once
+title: The whole brain at once
+question: What does a map of every connection tell us?
+summary: >-
+  From wiring diagrams of every synapse to functional networks, default-mode rhythms, densely
+  linked hubs, low-dimensional neural manifolds and shifting population dynamics.
+
+animal:
+  model: marmoset
+  name: Marmoset
+  story: >-
+    To map primate wiring, researchers registered more than 200 retrograde tracer injections
+    from common marmoset brains onto one shared 3D cortical connectivity atlas.
+  source: marmoset-brain-connectivity-atlas
+  where: Whitepaper and live injections index
+  link: https://www.marmosetbrain.org/whitepaper
+
+concepts:
+  - id: connectome
+    title: Connectome
+    summary: >-
+      A detailed wiring map of neurons and their synapses (or regional bundles), revealing
+      possible routes while omitting cell chemistry and moment-to-moment states.
+    level: expert
+    needs: [circuit-tracing]
+    aliases: [wiring-diagram, connectomics]
+    sources: [suarez-brain-network-structure-function]
+  - id: structural-and-functional-connectivity
+    title: Structural and functional
+    summary: >-
+      Physical white-matter paths versus statistical correlations between regions' activity over
+      time; correlated regions need not be wired directly.
+    level: expert
+    needs: [diffusion-imaging, functional-mri]
+    aliases: [structural-connectivity, functional-connectivity]
+    sources: [suarez-brain-network-structure-function, chang-dartbrains]
+  - id: default-mode-network
+    title: Default mode network
+    summary: >-
+      A set of midline and parietal regions often active during rest, daydreaming or thinking
+      about oneself and past events, and quieter during many outward tasks.
+    level: expert
+    needs: [structural-and-functional-connectivity]
+    aliases: [dmn, resting-state-network]
+    sources: [suarez-brain-network-structure-function, chang-dartbrains]
+  - id: brain-network-hubs
+    title: Brain network hubs
+    summary: >-
+      A minority of heavily connected regions forming a rich-club backbone that shortens
+      communication paths across the brain, making them costly and vulnerable.
+    level: expert
+    needs: [structural-and-functional-connectivity]
+    related: [mathematics/small-world-networks]
+    aliases: [rich-club, hubs]
+    sources: [suarez-brain-network-structure-function]
+  - id: neural-manifold
+    title: Neural manifold
+    summary: >-
+      A low-dimensional surface inside the huge space of all neurons' firing rates along which
+      real population activity tends to stay during a task.
+    level: expert
+    needs: [population-code, mathematics/principal-component-analysis]
+    aliases: [dimensionality-reduction, latent-space]
+    sources: [neuromatch-computational-neuroscience]
+  - id: neural-dynamics
+    title: Neural dynamics
+    summary: >-
+      Viewing brain computation as paths traced through state space over time, pulled by stable
+      attractors, oscillations and incoming inputs.
+    level: expert
+    needs: [neural-manifold, attractor-network]
+    related: [mathematics/phase-plane]
+    aliases: [state-space-trajectory, dynamical-systems]
+    sources: [neuromatch-computational-neuroscience]
+
+lessons:
+  - id: every-last-connection
+    title: Every last connection
+    short: Every last connection
+    goal: >-
+      See what a connectome captures and why wiring alone does not predict behaviour.
+    teaches: [connectome]
+  - id: who-hums-along
+    title: Who hums along?
+    short: Who hums along?
+    goal: >-
+      Separate anatomical roads from correlated functional networks like the default mode.
+    teaches: [structural-and-functional-connectivity, default-mode-network]
+  - id: airports-of-the-brain
+    title: Airports of the brain
+    short: Airports of the brain
+    goal: >-
+      Map heavily linked hubs and weigh efficiency against vulnerability.
+    teaches: [brain-network-hubs]
+  - id: a-few-directions-out-of-thousands
+    title: Few directions from many
+    short: Few directions from many
+    goal: >-
+      Compress thousands of neurons onto a neural manifold and follow its dynamics.
+    teaches: [neural-manifold, neural-dynamics]
+
+checkpoint:
+  id: the-whole-brain-at-once-checkpoint
+  title: Read the network
+  short: Checkpoint
+  goal: >-
+    Explain what a connectome tells you, what it leaves out, and how trajectories capture
+    thought.

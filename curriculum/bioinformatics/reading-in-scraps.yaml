@@ -1,0 +1,101 @@
+format: unit/1
+id: reading-in-scraps
+title: Reading in scraps
+question: How do you trust a machine that reads billions of letters and gets some of them wrong?
+summary: Machines read DNA in short pieces, many times over and with mistakes. Here is what the pieces look like, how sure each letter is, and what chance leaves out.
+
+animal:
+  model: poodle
+  name: Standard poodle
+  story: >-
+    Shadow, a standard poodle, gave the DNA for a dog genome published in 2003. Compared with Tasha,
+    a boxer sequenced in 2004, the two differed at 10,562 places where short repeated pieces of DNA
+    sit.
+  source: jcvi-boxer-poodle-genomes
+  where: How Do Boxers Differ From Poodles? Researchers Collar Genomes.
+  link: https://www.jcvi.org/media-center/how-do-boxers-differ-poodles-researchers-collar-genomes
+
+concepts:
+  - id: sequencing-read
+    title: A read
+    summary: Machines rarely read a large genome from end to end. They read pieces of it, and each piece is called a read.
+    level: foundations
+    needs: [sequence-as-text]
+    related: [genetics/dna-sequencing]
+    sources: [mehta-introduction-bioinformatics, data-carpentry-genomics]
+  - id: sequencing-coverage
+    title: How often each letter is read
+    summary: The average number of times that each letter is read. More coverage means that mistakes in single reads matter less.
+    level: foundations
+    needs: [sequencing-read]
+    aliases: [sequencing-depth]
+    sources: [mehta-introduction-bioinformatics, data-carpentry-genomics]
+  - id: base-quality
+    title: How sure is each letter?
+    summary: The machine gives each letter a score for how sure it is. Every ten points mean that mistakes are ten times rarer.
+    level: foundations
+    needs: [sequencing-read]
+    related: [mathematics/powers, mathematics/logarithmic-scales]
+    aliases: [phred-score]
+    sources: [mehta-introduction-bioinformatics, data-carpentry-genomics]
+  - id: fastq-format
+    title: Four lines for each read
+    summary: "Four lines for each read: its name, its letters, a plus sign, and one character per letter that stands for the quality."
+    level: foundations
+    needs: [fasta-format, base-quality]
+    sources: [mehta-introduction-bioinformatics, data-carpentry-genomics, galaxy-training-network]
+  - id: coverage-gaps
+    title: What chance leaves out
+    summary: Reads land at random places. Some letters are read many times and a few never, and a simple rule of chance predicts how many.
+    level: core
+    needs: [sequencing-coverage]
+    related: [mathematics/poisson-distribution]
+    aliases: [lander-waterman]
+    sources: []
+  - id: read-trimming
+    title: Clean before you cook
+    summary: Before the analysis, programs cut off uncertain ends and scraps of the chemistry, and throw away reads that are no use.
+    level: core
+    needs: [fastq-format]
+    aliases: [adapter-trimming]
+    sources: [data-carpentry-genomics, mehta-introduction-bioinformatics, galaxy-training-network]
+  - id: long-reads
+    title: Long or exact?
+    summary: Some machines read thousands of letters in one go. Long reads cross difficult places, and for years they were less exact than short ones.
+    level: core
+    needs: [base-quality]
+    related: [genetics/dna-sequencing]
+    sources: [amarasinghe-long-read-sequencing-analysis, warburton-long-read-dna-sequencing]
+
+lessons:
+  - id: a-genome-in-scraps
+    title: A genome in scraps
+    short: A genome in scraps
+    goal: Say how many pieces it takes to read a genome, and why nobody reads it only once.
+    teaches: [sequencing-read, sequencing-coverage]
+  - id: how-sure-is-each-letter
+    title: How sure is each letter?
+    short: How sure is each letter?
+    goal: Read a file from a sequencing machine, and find the letters that it doubts.
+    teaches: [base-quality, fastq-format]
+  - id: what-chance-leaves-out
+    title: What chance leaves out
+    short: What chance leaves out
+    goal: Predict how much of a genome will stay unread, before anyone switches on a machine.
+    teaches: [coverage-gaps]
+  - id: clean-before-you-cook
+    title: Clean before you cook
+    short: Clean before you cook
+    goal: Decide which parts of the raw data to keep, and what you lose by being too strict.
+    teaches: [read-trimming]
+  - id: long-or-exact
+    title: Long or exact?
+    short: Long or exact?
+    goal: Choose the right kind of read for a question, and give your reasons.
+    teaches: [long-reads]
+
+checkpoint:
+  id: reading-in-scraps-checkpoint
+  title: Shadow's genome
+  short: Checkpoint
+  goal: Plan, read and clean the data of a small genome, as the poodle's was read.

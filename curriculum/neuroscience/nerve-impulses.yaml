@@ -1,0 +1,108 @@
+format: unit/1
+id: nerve-impulses
+title: Nerve impulses
+question: How does a message run along a nerve?
+summary: >-
+  How neurons store a resting voltage, fire all-or-nothing electrical pulses, encode strength as
+  rate, and speed messages up with myelin.
+
+animal:
+  model: squid
+  name: Squid
+  story: >-
+    The squid's giant axon can reach up to 1.5 mm across, though it is usually about 0.5 mm. Its
+    size let Hodgkin and Huxley thread an electrode inside and work out the nerve impulse.
+  source: wikipedia-squid-giant-axon
+  where: Lead section
+  link: https://en.wikipedia.org/wiki/Squid_giant_axon
+
+concepts:
+  - id: resting-potential
+    title: Resting potential
+    summary: >-
+      The steady voltage difference across a quiet neuron's membrane, with the inside negative
+      relative to the outside.
+    level: foundations
+    needs: [neuron]
+    related: [cell-biology/membrane-potential, biophysics/nernst-potential, physics/voltage]
+    aliases: [resting-membrane-potential]
+    sources: [ju-neuroscience, hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: action-potential
+    title: Action potential
+    summary: >-
+      A brief, self-restarting flip of membrane voltage that travels down an axon without
+      fading, carrying a message over long distances.
+    level: foundations
+    needs: [resting-potential]
+    related: [biophysics/hodgkin-huxley-model]
+    aliases: [nerve-impulse, spike]
+    sources: [ju-neuroscience, hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: threshold
+    title: Threshold
+    summary: >-
+      The tipping-point voltage a neuron must reach before an action potential fires; below it
+      nothing runs, above it the full pulse launches.
+    level: foundations
+    needs: [action-potential]
+    aliases: [firing-threshold, all-or-nothing-law]
+    sources: [ju-neuroscience, hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: refractory-period
+    title: Refractory period
+    summary: >-
+      The short pause after an action potential when a neuron cannot fire again, or needs a
+      stronger push, keeping pulses moving one way.
+    level: foundations
+    needs: [action-potential]
+    aliases: [absolute-refractory-period, relative-refractory-period]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: rate-code
+    title: Rate code
+    summary: >-
+      How a neuron reports stimulus strength with fixed-size pulses: stronger input makes it
+      fire more often per second.
+    level: foundations
+    needs: [threshold]
+    aliases: [firing-rate, frequency-coding]
+    sources: [uthealth-neuroscience-online, neuromatch-computational-neuroscience]
+  - id: myelin
+    title: Myelin
+    summary: >-
+      A fatty wrapping made by glia around axons, interrupted by bare gaps, so impulses jump
+      quickly along the fibre instead of creeping.
+    level: foundations
+    needs: [action-potential, glia]
+    aliases: [myelin-sheath, nodes-of-ranvier, saltatory-conduction]
+    sources: [ju-neuroscience, hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+
+lessons:
+  - id: a-battery-in-every-cell
+    title: A battery in every cell
+    short: A battery in every cell
+    goal: >-
+      Understand why a quiet neuron sits at a negative voltage.
+    teaches: [resting-potential]
+  - id: all-or-nothing
+    title: All or nothing
+    short: All or nothing
+    goal: >-
+      Cross the threshold and trace how an action potential shoots down an axon.
+    teaches: [action-potential, threshold]
+  - id: how-a-nerve-says-louder
+    title: How a nerve says louder
+    short: How a nerve says louder
+    goal: >-
+      See how the refractory period limits speed and lets firing rate encode strength.
+    teaches: [refractory-period, rate-code]
+  - id: jumping-from-gap-to-gap
+    title: Jumping from gap to gap
+    short: Jumping from gap to gap
+    goal: >-
+      Learn why myelin and its tiny gaps make nerve signals travel far faster.
+    teaches: [myelin]
+
+checkpoint:
+  id: nerve-impulses-checkpoint
+  title: Send a clear signal
+  short: Checkpoint
+  goal: >-
+    Predict when a neuron fires, how fast it repeats, and how insulation speeds it up.

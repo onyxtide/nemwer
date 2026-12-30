@@ -1,0 +1,70 @@
+format: unit/1
+id: flying
+title: Flying
+question: How do four propellers keep a drone in place?
+summary: Lift from four sides, turning without a rudder, four motors for six ways to move, and a fast loop inside a slow one.
+
+animal:
+  model: jatai-bee
+  name: Jataí bee
+  story: >-
+    Some bees of the jataí are hover soldiers. They hang in the air around the entrance of the nest
+    and catch intruders in flight. A drone, too, has to hold its place in the air.
+  source: da-silva-stingless-bee-gatekeepers
+  where: The text on Tetragonisca angustula and its hovering guards
+
+concepts:
+  - id: quadrotor
+    title: Four propellers
+    summary: Four propellers push air down and carry the drone. Two of them spin one way and two the other, so that the body doesn't spin.
+    level: core
+    needs: [robot-parts, physics/torque]
+    related: [biophysics/flapping-flight]
+    aliases: [quadcopter, drone]
+    sources: [idrissi-quadrotor-review]
+  - id: thrust-mixing
+    title: Steering with four speeds
+    summary: More power on one side tilts the drone. More power for one direction of spin turns it. All steering is a mix of four speeds.
+    level: core
+    needs: [quadrotor, mathematics/linear-systems]
+    aliases: [motor-mixing]
+    sources: [idrissi-quadrotor-review]
+  - id: underactuated-robot
+    title: Fewer motors than ways to move
+    summary: A drone can move in six ways, but its four propellers all push upwards. So it can't slide sideways without tilting first.
+    level: core
+    needs: [thrust-mixing, robot-pose]
+    related: [engineering/degrees-of-freedom, inverted-pendulum-walking]
+    aliases: [underactuation]
+    sources: [idrissi-quadrotor-review]
+  - id: cascaded-control
+    title: A loop inside a loop
+    summary: A slow outer loop compares the place with the wanted one and asks for a tilt. A fast inner loop holds that tilt.
+    level: core
+    needs: [underactuated-robot, inner-and-outer-senses, engineering/pid-control]
+    related: [planning-layers, engineering/inertial-navigation]
+    aliases: [nested-control-loops]
+    sources: [veness-controls-engineering-frc, idrissi-quadrotor-review]
+
+lessons:
+  - id: hang-in-the-air
+    title: Hang in the air
+    short: Hang in the air
+    goal: How four propellers lift a drone without spinning it.
+    teaches: [quadrotor]
+  - id: four-dials
+    title: Four dials
+    short: Four dials
+    goal: How four speeds make a drone climb, tilt and turn.
+    teaches: [thrust-mixing]
+  - id: tilt-to-travel
+    title: Tilt to travel
+    short: Tilt to travel
+    goal: Why a drone has to lean before it can move sideways, and how two loops share the work.
+    teaches: [underactuated-robot, cascaded-control]
+
+checkpoint:
+  id: flying-checkpoint
+  title: Hold still in the wind
+  short: Checkpoint
+  goal: Keep a drone over one spot in a gust of wind.

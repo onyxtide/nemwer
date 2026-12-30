@@ -1,0 +1,81 @@
+format: unit/1
+id: robots-on-other-worlds
+title: Robots on other worlds
+question: How do you drive a car on Mars when every answer takes minutes to arrive?
+summary: Orbiters, landers and rovers, radio light-time delays, powering machines far from the Sun and bringing samples home.
+
+animal:
+  model: mole
+  name: Mole
+  story: >-
+    InSight's digging heat probe, nicknamed the mole, was meant to burrow deep into Mars. Clumpy
+    soil robbed it of friction, leaving it stuck near the surface.
+  source: nasa-insight-mole
+  where: Article body, NASA JPL summary of the mole
+  link: https://www.nasa.gov/centers-and-facilities/jpl/nasa-insights-mole-ends-its-journey-on-mars/
+
+concepts:
+  - id: kinds-of-spacecraft
+    title: Kinds of spacecraft
+    summary: Missions fly by, orbit, land, rove or float depending on how close they need to get and how long they stay.
+    level: foundations
+    needs: [orbit-as-free-fall]
+    sources: [doody-basics-space-flight, nasa-science-solar-system]
+  - id: signal-delay
+    title: Signal delay
+    summary: Radio travels at light speed, taking roughly three to twenty-two minutes one way between Earth and Mars.
+    level: foundations
+    needs: [astronomical-unit]
+    related: [physics/speed-of-light]
+    sources: [doody-basics-space-flight]
+  - id: power-in-space
+    title: Power in space
+    summary: Near the Sun spacecraft rely on solar panels; far away or in dark nights they often turn to radioisotope generators.
+    level: foundations
+    needs: [kinds-of-spacecraft]
+    sources: [doody-basics-space-flight]
+  - id: landing-on-other-worlds
+    title: Landing on other worlds
+    summary: Atmospheric worlds allow heat shields and parachutes; airless worlds leave only rockets to slow a lander down.
+    level: foundations
+    needs: [kinds-of-spacecraft, getting-to-orbit]
+    sources: [doody-basics-space-flight]
+  - id: sample-return
+    title: Sample return
+    summary: Bringing rock or dust back to Earth lets laboratories use instruments far larger and sharper than any rover can carry.
+    level: foundations
+    needs: [landing-on-other-worlds]
+    sources: [doody-basics-space-flight, tsiotras-spacecraft-mounted-robotics]
+
+lessons:
+  - id: flyby-to-rover
+    title: From flyby to rover
+    short: Kinds of spacecraft
+    goal: Match each kind of robotic explorer to its scientific task.
+    teaches: [kinds-of-spacecraft]
+  - id: driving-with-a-delay
+    title: Driving with a delay
+    short: Signal delay
+    goal: See why Mars rovers follow planned steps instead of live joysticks.
+    teaches: [signal-delay]
+  - id: sunlight-and-warm-rocks
+    title: Power far from home
+    short: Power in space
+    goal: Decide when solar arrays fail and why outer probes carry warm power sources.
+    teaches: [power-in-space]
+  - id: touching-down
+    title: Touching down
+    short: Landing on worlds
+    goal: Compare landing softly on the Moon with descending through Mars's thin air.
+    teaches: [landing-on-other-worlds]
+  - id: bringing-rocks-home
+    title: Bringing rocks home
+    short: Sample return
+    goal: Weigh the cost of returning a few grams against carrying a whole lab.
+    teaches: [sample-return]
+
+checkpoint:
+  id: robots-on-other-worlds-checkpoint
+  title: Plan a robotic visit
+  short: Checkpoint
+  goal: Choose craft type, power, communications and landing strategy for a distant world.

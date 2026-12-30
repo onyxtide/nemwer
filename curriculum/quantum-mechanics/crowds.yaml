@@ -1,0 +1,91 @@
+format: unit/1
+id: crowds
+title: Crowds
+question: How can billions of particles act as one?
+summary: Nobody can follow every particle in a crowd. It is easier to count how many there are in each state, and some crowds move like a single wave.
+
+animal:
+  model: red-billed-quelea
+  name: Red-billed quelea
+  story: >-
+    Small African birds called red-billed queleas can fly in flocks of millions. They move so
+    well together that a swarm looks like smoke, or like one huge animal, and nobody can follow
+    a single bird.
+  source: lloyd-queleas
+  where: Page 53 (opening text over the photo); page 57, first paragraph
+  link: https://science.uct.ac.za/media/197730
+
+concepts:
+  - id: second-quantisation
+    title: Counting instead of naming
+    summary: Don't ask which particle is where. Write down how many are in each state, and use operators that add or remove one.
+    level: advanced
+    needs: [ladder-operators, bosons-and-fermions]
+    related: [field-quantisation, quantum-field]
+    aliases: [occupation-number, creation-operator]
+    sources: [chong-quantum-mechanics-iii, mbeng-quantum-ising-chain-beginners, surace-fermionic-gaussian-states]
+  - id: quasiparticles
+    title: Ripples in a crowd
+    summary: Ripples in a crowd of particles can move like particles of their own, with their own energy and momentum.
+    level: advanced
+    needs: [second-quantisation]
+    related: [physics/phonon, physics/effective-mass]
+    aliases: [bogoliubov-transformation]
+    sources: [mbeng-quantum-ising-chain-beginners, surace-fermionic-gaussian-states]
+  - id: hartree-fock-method
+    title: Everyone against the average
+    summary: Each electron feels the others' average charge, respecting antisymmetry. This self-consistent picture omits electron correlations, which can matter strongly in some bonds and materials.
+    level: advanced
+    needs: [helium-atom, exclusion-principle]
+    related: [physics/mean-field-theory]
+    aliases: [self-consistent-field]
+    sources: [filot-pyqint-hartree-fock, benedict-physics-atoms-molecules-photons, rioux-quantum-tutorials]
+  - id: superfluidity
+    title: Flow without friction
+    summary: Below about two kelvin, liquid helium-4 flows without friction at low speeds. One giant wave guides the flow and whirls only in whole steps.
+    level: advanced
+    needs: [probability-current, bosons-and-fermions, physics/bose-einstein-condensation]
+    related: [physics/superconductivity]
+    aliases: [superfluid, quantised-vortex]
+    sources: [kosterlitz-magic-tricks-superfluids, tang-quantized-vortex-rings]
+  - id: bcs-bec-crossover
+    title: From loose pairs to tight ones
+    summary: Pairs of fermions can be large and loose or small and tight. One leads smoothly to the other, without a sharp border.
+    level: expert
+    needs: [superfluidity, scattering-length, physics/cooper-pairs]
+    related: [physics/high-temperature-superconductivity]
+    aliases: [fermionic-superfluid]
+    sources: [wolswijk-ultracold-atoms-tutorial]
+
+lessons:
+  - id: counting-instead-of-naming
+    title: Counting instead of naming
+    short: Counting, not naming
+    goal: How to describe billions of particles without giving a single one a name.
+    teaches: [second-quantisation]
+  - id: ripples-in-a-crowd
+    title: Ripples in a crowd
+    short: Ripples in a crowd
+    goal: How a crowd can hold particles that don't exist outside of it.
+    teaches: [quasiparticles]
+  - id: everyone-against-the-average
+    title: Everyone against the average
+    short: Against the average
+    goal: How computers work out large atoms by going round in circles.
+    teaches: [hartree-fock-method]
+  - id: flow-without-friction
+    title: Flow without friction
+    short: Flow without friction
+    goal: Why a liquid can climb out of its cup, and why it can only whirl in steps.
+    teaches: [superfluidity]
+  - id: loose-pairs-tight-pairs
+    title: Loose pairs, tight pairs
+    short: Loose pairs, tight pairs
+    goal: How one dial leads from dancing pairs to molecules, and what stays the same on the way.
+    teaches: [bcs-bec-crossover]
+
+checkpoint:
+  id: crowds-checkpoint
+  title: Lead the crowd
+  short: Checkpoint
+  goal: Choose how to describe a crowd of particles, and predict when it moves as one.

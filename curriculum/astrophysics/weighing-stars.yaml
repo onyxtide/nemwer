@@ -1,0 +1,85 @@
+format: unit/1
+id: weighing-stars
+title: Weighing stars
+question: How do you weigh a star?
+summary: Stars that circle each other give away their mass. With it we learn why heavy stars shine so much brighter, and what happens when partners come too close.
+
+animal:
+  model: african-fish-eagle
+  name: African fish eagle
+  story: >-
+    African fish eagles fiercely defend their territories. When fights escalate, two eagles can
+    perform a cartwheel in the air, locking talons and spinning down towards the ground
+    together—much like two stars bound around a common centre.
+  source: kenya-raptors-territoriality
+  where: Caption under the photograph of fighting African fish eagles.
+  link: https://www.kenyabirdofpreytrust.org/post/territoriality-in-raptors
+
+concepts:
+  - id: binary-stars
+    title: Double stars
+    summary: Many stars have a partner. The two circle their common centre of mass, and the lighter star takes the wider path.
+    level: core
+    needs: [physics/centre-of-mass]
+    related: [space-science/keplers-first-law]
+    aliases: [visual-binaries]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: masses-from-orbits
+    title: Mass from an orbit
+    summary: The period and the size of an orbit give a pair's total mass. The two distances from the centre share it out between the stars.
+    level: core
+    needs: [binary-stars, space-science/keplers-third-law]
+    related: [physics/centripetal-force]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: radial-velocity-curves
+    title: Radial velocity curves
+    summary: In a close pair, the lines of both stars swing from blue to red and back. Twice the swing means half the mass.
+    level: core
+    needs: [motion-from-light, binary-stars]
+    related: [mathematics/sine-waves]
+    aliases: [spectroscopic-binaries, mass-function]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: eclipsing-binaries
+    title: Stars that take turns
+    summary: If we see an orbit from the side, the stars hide each other in turn. How long and deep the dips are tells their sizes.
+    level: core
+    needs: [binary-stars]
+    related: [mathematics/circles]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: mass-luminosity-relation
+    title: Why heavy stars shine
+    summary: On the main sequence, a little more mass means much more light. Near the Sun's mass, luminosity grows roughly as mass to the power 3.5.
+    level: core
+    needs: [masses-from-orbits, flux-and-luminosity, hr-diagram, mathematics/powers]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: mass-transfer
+    title: When a star steals from its partner
+    summary: In a close pair, a swelling star can lose gas to its partner. This changes both lives, and the lighter star may become the heavier.
+    level: core
+    needs: [binary-stars, red-giants]
+    related: [space-science/lagrange-points, space-science/roche-limit]
+    aliases: [roche-lobe-overflow]
+    sources: [openstax-astronomy-older]
+
+lessons:
+  - id: two-stars-on-a-seesaw
+    title: Two stars on a seesaw
+    short: Two stars on a seesaw
+    goal: Weigh two stars by watching how they circle each other.
+    teaches: [binary-stars, masses-from-orbits]
+  - id: stars-that-take-turns
+    title: Stars that take turns
+    short: Stars that take turns
+    goal: Take apart a pair of stars that no telescope can separate.
+    teaches: [radial-velocity-curves, eclipsing-binaries]
+  - id: why-heavy-stars-shine
+    title: Why heavy stars shine
+    short: Why heavy stars shine
+    goal: See how much depends on mass, and what happens when a star loses or gains some.
+    teaches: [mass-luminosity-relation, mass-transfer]
+
+checkpoint:
+  id: weighing-stars-checkpoint
+  title: The scales of the sky
+  short: Checkpoint
+  goal: Weigh and measure both stars of a pair, from its light and its lines.

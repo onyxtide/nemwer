@@ -1,0 +1,108 @@
+format: unit/1
+id: how-viruses-copy-themselves
+title: How viruses copy themselves
+question: How does a virus with a dozen genes take over a whole cell?
+summary: "From the first fusion to the way out: how different viruses get in, copy their genes with borrowed tools, and leave."
+
+animal:
+  model: warthog
+  name: Warthog
+  story: >-
+    Warthogs in Africa carry the virus of African swine fever and don't fall ill. The same virus kills farm
+    pigs. In the cells it sets up small factories where it copies itself.
+  source: gaudreault-african-swine-fever-virus
+  where: The introduction and the parts on ticks and warthogs and on the replication cycle
+  link: https://doi.org/10.3389/fvets.2020.00215
+
+concepts:
+  - id: viral-fusion-protein
+    title: The protein that opens the door
+    summary: Viruses with a fatty coat carry a protein that works like a spring. It snaps, pulls two membranes together, and the genes slip in.
+    level: advanced
+    needs: [virus-structure, cell-biology/membrane-fusion]
+    related: [cell-biology/host-cell-entry]
+    sources: [white-viral-membrane-fusion]
+
+  - id: plus-strand-rna-virus
+    title: RNA that is ready to read
+    summary: The genes of these viruses are already a message. The cell reads them at once, and the virus copies them in little bubbles of membrane.
+    level: advanced
+    needs: [viral-genomes, genetics/translation]
+    sources: [nishikiori-crowning-touches-positive-strand, stancheva-positive-strand-rna-virus]
+
+  - id: minus-strand-rna-virus
+    title: RNA that must be turned round
+    summary: The genes of these viruses are the mirror image of a message. So the virus has to bring its own copying machine along.
+    level: advanced
+    needs: [viral-genomes, genetics/transcription]
+    sources: [ouizougun-oubari-structures-mechanisms-nonsegmented, deng-transition-how-influenza-virus]
+
+  - id: reverse-transcription
+    title: Writing backwards
+    summary: HIV turns its RNA into DNA, against the usual direction. The DNA is then sewn into the genes of the cell.
+    level: advanced
+    needs: [viral-genomes, genetics/transcription]
+    related: [endogenous-retrovirus]
+    sources: [muller-nuclear-capsid-uncoating-reverse]
+
+  - id: viral-frameshift
+    title: Two proteins from one message
+    summary: Some viral messages make the ribosome slip back by one letter. It reads on in a new frame, so a short genome holds more proteins.
+    level: advanced
+    needs: [plus-strand-rna-virus, genetics/reading-frame]
+    sources: [hill-structural-functional-insights-into]
+
+  - id: dna-virus
+    title: Viruses with DNA
+    summary: Many slip their DNA into the nucleus and use the machines of the cell. Pox viruses stay outside it and bring their own.
+    level: advanced
+    needs: [viral-genomes, genetics/dna-replication]
+    related: [biology/giant-virus]
+    sources: [knipe-replication-compartments-eukaryotic-bacterial, greseth-life-cycle-vaccinia-virus, kaiser-microbiology]
+
+  - id: virus-factory
+    title: Virus factory
+    summary: Many viruses gather everything they need in one corner of the cell. Work goes faster there, and alarms notice less.
+    level: advanced
+    needs: [infection-cycle]
+    related: [viral-condensate, cell-biology/hijacked-traffic]
+    sources: [gaudreault-african-swine-fever-virus, borodavka-seeing-biomolecular-condensates-through]
+
+  - id: virus-exit
+    title: The way out
+    summary: New viruses are put together and leave. Some burst the cell, and others wrap themselves in its membranes on the way out.
+    level: advanced
+    needs: [infection-cycle, virus-structure]
+    related: [cell-biology/exocytosis, endolysin]
+    sources: [mcauliffe-flavivirus-morphogenesis-its-implications, klupp-knowns-unknowns-herpesvirus-nuclear]
+
+lessons:
+  - id: the-door-opens
+    title: The door opens
+    short: The door opens
+    goal: Find out how a virus merges with a cell that is far bigger than itself.
+    teaches: [viral-fusion-protein]
+
+  - id: ready-to-read
+    title: Ready to read, or not?
+    short: Ready to read, or not?
+    goal: Sort viruses with RNA by what their genes have to become first.
+    teaches: [plus-strand-rna-virus, minus-strand-rna-virus]
+
+  - id: into-the-nucleus
+    title: Into the nucleus
+    short: Into the nucleus
+    goal: Compare viruses that borrow the copying machines of the nucleus with one that writes itself into its DNA.
+    teaches: [dna-virus, reverse-transcription]
+
+  - id: more-from-less
+    title: More from less
+    short: More from less
+    goal: See how a tiny genome runs a factory and ships its goods.
+    teaches: [viral-frameshift, virus-factory, virus-exit]
+
+checkpoint:
+  id: how-viruses-copy-themselves-checkpoint
+  title: Follow the virus
+  short: Checkpoint
+  goal: Put the steps of an unknown virus in order from its genes alone.

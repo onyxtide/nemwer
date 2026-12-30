@@ -1,0 +1,95 @@
+format: unit/1
+id: from-melt-to-rock
+title: From melt to rock
+question: How can one and the same melt turn into several kinds of rock?
+summary: How solid rock begins to melt, why only part of it does, and how the melt changes while it cools.
+
+animal:
+  model: atlantic-puffin
+  name: Atlantic puffin
+  story: >-
+    Puffins find shelter on Ailsa Craig, a small island off Scotland. It is a plug of granite, left over from a
+    volcano that died long ago. Curling stones are made from its rock.
+  source: nasa-earth-observatory
+  where: Ailsa Craig
+  link: https://earthobservatory.nasa.gov/images/91856/ailsa-craig
+
+concepts:
+  - id: how-rock-melts
+    title: How solid rock melts
+    summary: The mantle is hot but solid. Its rock melts when it rises and the pressure drops, or when water lowers its melting point.
+    level: core
+    needs: [magma, heat-inside-the-earth]
+    related: [physics/pressure, chemistry/phase-diagram]
+    aliases: [decompression-melting, flux-melting]
+    sources: [earle-physical-geology]
+
+  - id: partial-melting
+    title: Melting only in part
+    summary: The minerals of a rock melt at different temperatures. So the first melt is richer in silica than the rock it leaves behind.
+    level: core
+    needs: [how-rock-melts]
+    related: [chemistry/eutectic]
+    sources: [earle-physical-geology]
+
+  - id: magma-composition
+    title: Dark and pale melts
+    summary: Magma with little silica is runny and sets as dark rock such as basalt. With much silica it is sticky and usually gives pale rock.
+    level: core
+    needs: [partial-melting, eruption-styles]
+    aliases: [mafic, felsic]
+    sources: [earle-physical-geology]
+
+  - id: order-of-crystals
+    title: Who sets first?
+    summary: Minerals leave a cooling melt one after the other. Olivine forms while it is still very hot, quartz near the end.
+    level: core
+    needs: [how-rock-melts, rock-forming-minerals]
+    aliases: [bowens-reaction-series]
+    sources: [earle-physical-geology]
+
+  - id: fractional-crystallisation
+    title: A melt that changes as it cools
+    summary: The first crystals can sink and take iron and magnesium with them. The melt that is left becomes richer in silica.
+    level: core
+    needs: [order-of-crystals, magma-composition]
+    sources: [earle-physical-geology]
+
+  - id: intrusion
+    title: Magma that stayed below
+    summary: Much magma never reaches the surface. It cools slowly between older rocks, in thin sheets or in huge bodies, until erosion brings it to light.
+    level: core
+    needs: [igneous-rock, magma, erosion]
+    aliases: [pluton, dyke, sill, batholith]
+    sources: [earle-physical-geology]
+
+lessons:
+  - id: melting-without-more-heat
+    title: Melting without more heat
+    short: Melting without more heat
+    goal: Melt a rock by lifting it or by adding water, and see why part of it stays solid.
+    teaches: [how-rock-melts, partial-melting]
+
+  - id: dark-and-pale
+    title: Dark and pale
+    short: Dark and pale
+    goal: Guess from the colour of a rock how much silica its melt held, and meet the black glass that fools you.
+    teaches: [magma-composition]
+
+  - id: first-crystals-last-melt
+    title: First crystals, last melt
+    short: First crystals, last melt
+    goal: Cool a pot of magma, take out the crystals, and watch the rest change.
+    teaches: [order-of-crystals, fractional-crystallisation]
+
+  - id: magma-that-stayed-below
+    title: Magma that stayed below
+    short: Magma that stayed below
+    goal: Find old magma between the layers of a mountain.
+    teaches: [intrusion]
+
+checkpoint:
+  id: from-melt-to-rock-checkpoint
+  title: One melt, many rocks
+  short: Checkpoint
+  goal: Follow a melt from the mantle to four different rocks.

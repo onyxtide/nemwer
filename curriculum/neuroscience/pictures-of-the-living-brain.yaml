@@ -1,0 +1,134 @@
+format: unit/1
+id: pictures-of-the-living-brain
+title: Pictures of the living brain
+question: What do the coloured spots really show?
+summary: >-
+  What fMRI, EEG, MEG, PET and diffusion scans really measure, how statistical maps avoid false
+  spots, what decoding does, and the trap of reverse inference.
+
+animal:
+  model: golden-retriever
+  name: Family dog
+  story: >-
+    After at least half a year of reward-based training, family dogs lay awake and unrestrained
+    in an fMRI scanner, revealing resting networks similar in layout to human brains.
+  source: elte-dogs-resting-state-2020
+  where: Department news article
+  link: https://ethology.elte.hu/en/content/dogs-brain-never-rests.t.34708
+
+concepts:
+  - id: functional-mri
+    title: Functional MRI
+    summary: >-
+      A scanner signal sensitive to local changes in blood oxygenation (BOLD) driven indirectly
+      by neural activity, sharp in space but sluggish in time.
+    level: advanced
+    needs: [neurovascular-coupling]
+    related: [quantum-mechanics/magnetic-resonance]
+    aliases: [fmri, bold-signal]
+    sources: [chang-dartbrains, ju-neuroscience]
+  - id: eeg-and-meg
+    title: EEG and MEG
+    summary: >-
+      Non-invasive scalp sensors recording faint electric voltages or magnetic fields from
+      summed cortical synapses, fast in milliseconds but blurry in location.
+    level: advanced
+    needs: [synaptic-integration]
+    aliases: [electroencephalography, magnetoencephalography]
+    sources: [michel-eeg-source-imaging-practical, shook-science-sleep]
+  - id: pet-imaging
+    title: PET imaging
+    summary: >-
+      Tracking tiny doses of short-lived radioactive tracers to map metabolism or specific
+      receptors across the living brain; mechanism only.
+    level: advanced
+    needs: [neurotransmitter-receptor]
+    related: [physics/radioactivity]
+    aliases: [positron-emission-tomography]
+    sources: [uthealth-neuroscience-online]
+  - id: diffusion-imaging
+    title: Diffusion imaging
+    summary: >-
+      An MRI method tracking how water prefers to diffuse along myelinated axon bundles,
+      reconstructing estimates of major white-matter highways.
+    level: advanced
+    needs: [myelin]
+    related: [biophysics/diffusion]
+    aliases: [dti, tractography, dmri]
+    sources: [suarez-brain-network-structure-function]
+  - id: general-linear-model
+    title: General linear model
+    summary: >-
+      Fitting predicted blood-flow responses for each task condition to every brain voxel's time
+      series to estimate where activity shifts.
+    level: advanced
+    needs: [functional-mri, mathematics/linear-regression]
+    aliases: [glm, design-matrix, voxel]
+    sources: [chang-dartbrains, neuromatch-computational-neuroscience]
+  - id: false-spots-on-a-brain-map
+    title: False spots on a brain map
+    summary: >-
+      When testing tens of thousands of voxels at once, pure noise produces glowing clusters
+      unless thresholds adjust for multiple comparisons.
+    level: advanced
+    needs: [general-linear-model, mathematics/multiple-comparisons]
+    aliases: [multiple-testing-in-fmri, fwer, fdr, dead-salmon]
+    sources: [chang-dartbrains, navarro-learning-statistics-r]
+  - id: brain-decoding
+    title: Brain decoding
+    summary: >-
+      Training classifiers on patterns across many voxels or electrodes to predict what a person
+      saw or did on held-out trials.
+    level: advanced
+    needs: [general-linear-model]
+    aliases: [mvpa, pattern-classification]
+    sources: [chang-dartbrains]
+  - id: reverse-inference
+    title: Reverse inference
+    summary: >-
+      The shaky leap of inferring a mental state solely because a brain region lit up, ignoring
+      that almost every region participates in many jobs.
+    level: advanced
+    needs: [functional-mri, localisation-of-function]
+    aliases: [backward-inference]
+    sources: [chang-dartbrains]
+
+lessons:
+  - id: following-the-blood
+    title: Following the blood
+    short: Following the blood
+    goal: >-
+      Trace how neural activity lags into the BOLD fMRI signal.
+    teaches: [functional-mri]
+  - id: when-or-where
+    title: When or where?
+    short: When or where?
+    goal: >-
+      Compare speed, spatial sharpness and signals across fMRI, EEG, MEG and PET.
+    teaches: [eeg-and-meg, pet-imaging]
+  - id: cables-seen-by-water
+    title: Cables seen by water
+    short: Cables seen by water
+    goal: >-
+      Follow water diffusion along axons to sketch tracts and spot tractography limits.
+    teaches: [diffusion-imaging]
+  - id: a-map-made-of-statistics
+    title: A map made of statistics
+    short: A map made of statistics
+    goal: >-
+      Run a voxel-wise GLM and see why multiple-comparison correction removes phantom blobs.
+    teaches: [general-linear-model, false-spots-on-a-brain-map]
+  - id: can-a-scanner-read-your-mind
+    title: Can a scanner read minds?
+    short: Can scanners read minds?
+    goal: >-
+      Use MVPA decoding carefully and catch flawed reverse-inference claims.
+    teaches: [brain-decoding, reverse-inference]
+
+checkpoint:
+  id: pictures-of-the-living-brain-checkpoint
+  title: Read a brain scan
+  short: Checkpoint
+  goal: >-
+    Critique a brain-imaging claim for timing, resolution, multiple testing and reverse
+    inference.

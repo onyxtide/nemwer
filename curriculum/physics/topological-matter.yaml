@@ -1,0 +1,85 @@
+format: unit/1
+id: topological-matter
+title: Topological matter
+question: What does a doughnut have to do with an electric current?
+summary: "Whole numbers that can't change a little make currents exact and edges unbreakable."
+
+animal:
+  model: yellow-bellied-sea-snake
+  name: Yellow-bellied sea snake
+  story: >-
+    Open-ocean yellow-bellied sea snakes have no rocks to scrape against when they molt. They
+    tie their bodies into knots to peel off continuous shed skin, leaving tangled skins drifting
+    at sea.
+  source: florida-museum-sea-snakes
+  where: Opening paragraphs quoting Joseph Pfaller on knotted skins
+  link: https://www.floridamuseum.ufl.edu/science/planes-on-a-snake-scientists-discover-crabs-hitching-a-ride-on-sea-snakes/
+
+concepts:
+  - id: quantum-hall-effect
+    title: Resistance in exact steps
+    summary: "In a strong magnetic field and great cold, the resistance of a thin layer moves in steps so exact that they serve as a standard."
+    level: expert
+    needs: [hall-effect, fermi-gas]
+    related: [quantum-mechanics/landau-levels]
+  - id: topological-invariant
+    title: "Numbers that can't change a little"
+    summary: "Some whole numbers describe how the waves of electrons are twisted. Small changes of the material can't alter them."
+    level: expert
+    needs: [quantum-hall-effect, bloch-theorem, mathematics/homeomorphism]
+    related: [mathematics/gauss-bonnet-theorem, quantum-mechanics/berry-phase]
+    aliases: [chern-number]
+  - id: topological-insulator
+    title: "Insulating inside, conducting outside"
+    summary: Some materials block a current inside but always carry one along their surface or edge.
+    level: expert
+    needs: [topological-invariant, energy-bands, quantum-mechanics/spin]
+  - id: fractional-quantum-hall-effect
+    title: A third of an electron
+    summary: "Electrons that avoid each other in a strong field form a new kind of liquid. Its ripples carry a fraction of an electron's charge."
+    level: expert
+    needs: [quantum-hall-effect, coulombs-law]
+    aliases: [anyons, fractional-charge]
+  - id: majorana-zero-modes
+    title: "Half here, half there"
+    summary: Some superconducting wires should hold one shared state at their two ends. Whether it has been seen is still argued about.
+    level: expert
+    needs: [topological-invariant, cooper-pairs]
+  - id: non-hermitian-topology
+    title: Topology with gain and loss
+    summary: "Where energy leaks in and out, as in lasers, new kinds of twisted states appear."
+    level: expert
+    needs: [topological-invariant, mathematics/eigenvalues]
+
+lessons:
+  - id: steps-of-exact-height
+    title: Steps of exact height
+    short: Steps of exact height
+    goal: How a dirty piece of silicon gave one of the most exact numbers in physics.
+    teaches: [quantum-hall-effect]
+  - id: count-the-twists
+    title: Count the twists
+    short: Count the twists
+    goal: How counting holes and twists predicts a current.
+    teaches: [topological-invariant, topological-insulator]
+  - id: a-third-of-an-electron
+    title: A third of an electron
+    short: A third of an electron
+    goal: How a crowd of whole charges acts in thirds.
+    teaches: [fractional-quantum-hall-effect]
+  - id: half-here-half-there
+    title: "Half here, half there"
+    short: "Half here, half there"
+    goal: "A state that may live in two places, and why the proof is so hard."
+    teaches: [majorana-zero-modes]
+  - id: twists-with-gain-and-loss
+    title: Twists with gain and loss
+    short: Twists with gain and loss
+    goal: What changes when a system can lose energy.
+    teaches: [non-hermitian-topology]
+
+checkpoint:
+  id: topological-matter-checkpoint
+  title: The snake that ties a knot
+  short: Checkpoint
+  goal: "Use twists that can't be undone to tell which currents are safe from disturbance."

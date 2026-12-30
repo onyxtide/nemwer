@@ -1,0 +1,104 @@
+format: unit/1
+id: light-leaving-a-star
+title: How light leaves a star
+question: What do we really see when we look at the edge of the Sun?
+summary: The light of a star carries the story of the layers that it came through. How to read them, from the dark edge of the Sun to the shape of a single line.
+
+animal:
+  model: barreleye
+  name: Barreleye
+  story: >-
+    The deep-sea barreleye fish looks upward through a transparent, fluid-filled shield covering
+    its head, where its tubular eyes can rotate. We peer into a star similarly, only as deep as
+    its gas stays clear.
+  source: mbari-tubular-eyes-transparent-head
+  where: Opening paragraphs describing the transparent, fluid-filled shield and rotating tubular eyes.
+  link: https://www.mbari.org/news/researchers-solve-mystery-of-deep-sea-fish-with-tubular-eyes-and-transparent-head/
+
+concepts:
+  - id: excitation-and-ionisation
+    title: Where lines are strongest
+    summary: Visible hydrogen lines peak near 10,000 kelvin. Cooler stars excite too few atoms; hotter stars strip their electrons away.
+    level: advanced
+    needs: [spectral-types, physics/boltzmann-distribution]
+    related: [chemistry/ionisation-energy]
+    aliases: [saha-equation]
+    sources: [quarles-modern-astrophysics]
+  - id: specific-intensity
+    title: Brightness that never fades
+    summary: A star's patch keeps the same surface brightness at any distance; it sends less light only because it spans less sky.
+    level: advanced
+    needs: [flux-and-luminosity, mathematics/integral]
+    aliases: [surface-brightness]
+    sources: [quarles-modern-astrophysics, noebauer-monte-carlo-radiative-transfer]
+  - id: optical-depth
+    title: How deep can we see?
+    summary: Optical depth says how hard it is for light to get through. We see into a star to an optical depth of about two thirds.
+    level: advanced
+    needs: [specific-intensity, radiative-transport]
+    related: [physics/mean-free-path]
+    sources: [quarles-modern-astrophysics, noebauer-monte-carlo-radiative-transfer]
+  - id: transfer-equation
+    title: The accounts of a ray
+    summary: On its way through gas, a ray loses some light and gains some that the gas sends out. The transfer equation keeps the accounts.
+    level: advanced
+    needs: [optical-depth, mathematics/differential-equation]
+    aliases: [source-function]
+    sources: [quarles-modern-astrophysics, noebauer-monte-carlo-radiative-transfer]
+  - id: limb-darkening
+    title: The dark edge of the Sun
+    summary: The Sun looks darker near its edge. There we look in at a slant and see only higher, cooler layers.
+    level: advanced
+    needs: [transfer-equation]
+    aliases: [eddington-approximation]
+    sources: [quarles-modern-astrophysics]
+  - id: line-profiles
+    title: Why lines are wide
+    summary: No spectral line is perfectly thin. Heat, turbulence, pressure and the star's spin make it wider, each in its own way.
+    level: advanced
+    needs: [kinds-of-spectra, physics/maxwell-boltzmann-distribution]
+    related: [quantum-mechanics/uncertainty-principle]
+    aliases: [doppler-broadening, pressure-broadening]
+    sources: [quarles-modern-astrophysics]
+  - id: curve-of-growth
+    title: How many atoms make a line
+    summary: More atoms make a line stronger, until its middle is dark. Then it hardly grows. This curve turns line strength into a number of atoms.
+    level: advanced
+    needs: [line-profiles, optical-depth]
+    aliases: [equivalent-width]
+    sources: [quarles-modern-astrophysics]
+  - id: non-lte
+    title: Beyond local equilibrium
+    summary: In thin outer layers, light sets the state of the atoms, not collisions. Ignoring this gives wrong amounts of some elements.
+    level: expert
+    needs: [transfer-equation, excitation-and-ionisation]
+    aliases: [statistical-equilibrium]
+    sources: [noebauer-monte-carlo-radiative-transfer]
+
+lessons:
+  - id: where-lines-are-strongest
+    title: Where lines are strongest
+    short: Where lines are strongest
+    goal: Find out why the hottest stars show so little hydrogen, although they are made of it.
+    teaches: [excitation-and-ionisation]
+  - id: seeing-into-the-fog
+    title: Seeing into the fog
+    short: Seeing into the fog
+    goal: Work out how deep your eye gets into a star, and why distance doesn't matter for that.
+    teaches: [specific-intensity, optical-depth]
+  - id: the-dark-edge-of-the-sun
+    title: The dark edge of the Sun
+    short: The dark edge of the Sun
+    goal: Follow a ray through the outer layers of a star, and explain what you see at its edge.
+    teaches: [transfer-equation, limb-darkening]
+  - id: reading-a-single-line
+    title: Reading a single line
+    short: Reading a single line
+    goal: Get heat, spin and a number of atoms from the shape of one spectral line.
+    teaches: [line-profiles, curve-of-growth, non-lte]
+
+checkpoint:
+  id: light-leaving-a-star-checkpoint
+  title: Read a star's skin
+  short: Checkpoint
+  goal: Work out how hot a star's outer layers are, and how much iron they hold, from its light.

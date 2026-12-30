@@ -1,0 +1,98 @@
+format: unit/1
+id: ways-through-a-network
+title: Ways through a network
+question: How does a map app find the shortest way?
+summary: How to store things and their links, walk through them without getting lost, and find the cheapest way.
+
+animal:
+  model: reef-coral
+  name: Reef coral
+  story: >-
+    Young corals drift with ocean currents from reef to reef. Researchers worked out which reefs are
+    linked in this way, and found 604 separate networks, a few very large and most very small.
+  source: greiner-how-spread-young-coral
+  where: Abstract, and the section on reef networks
+
+concepts:
+  - id: graph-representation
+    title: Storing a network
+    summary: A graph is a set of points with links, perhaps one-way or with lengths. List each point's neighbours, or all pairs in a table.
+    level: core
+    needs: [arrays, linked-lists, mathematics/networks]
+    aliases: [adjacency-list, adjacency-matrix]
+    sources: [erickson-algorithms, morin-open-data-structures]
+  - id: breadth-first-search
+    title: Breadth-first search
+    summary: Look at all neighbours first, then at their neighbours. The first way found has the fewest links.
+    level: core
+    needs: [graph-representation, queues]
+    related: [robotics/grid-map]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: depth-first-search
+    title: Depth-first search
+    summary: Follow one way as far as it goes, then step back to the last fork. This shows which points hang together, and where loops are.
+    level: core
+    needs: [graph-representation, recursion]
+    related: [backtracking]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: topological-order
+    title: What has to come first
+    summary: Put tasks in an order that respects what each one needs. This works only if nothing depends on itself in a circle.
+    level: core
+    needs: [depth-first-search]
+    aliases: [topological-sort]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: disjoint-sets
+    title: Who belongs together?
+    summary: Each group is a small tree with one member as its leader. Two points are already connected if they have the same leader.
+    level: core
+    needs: [graph-representation, binary-trees]
+    aliases: [union-find]
+    sources: [erickson-algorithms, cp-algorithms]
+  - id: minimum-spanning-tree
+    title: The cheapest net
+    summary: Connect all points with the least total length of links. Always adding the cheapest link that closes no loop does it.
+    level: core
+    needs: [graph-representation, disjoint-sets]
+    related: [mathematics/trees, greedy-algorithms]
+    sources: [erickson-algorithms, bible-open-guide-data-structures-algorithms]
+  - id: dijkstras-algorithm
+    title: Dijkstra's algorithm
+    summary: Always go on from the nearest point not yet done. Without negative lengths, this finds a shortest way from the start to every point.
+    level: core
+    needs: [breadth-first-search, heaps]
+    related: [robotics/a-star-search, mathematics/shortest-paths]
+    sources: [erickson-algorithms, rexin-shortest-paths-networks]
+
+lessons:
+  - id: drawing-it-for-a-computer
+    title: Drawing it for a computer
+    short: Drawing for a computer
+    goal: Store a map of friends or streets in lists.
+    teaches: [graph-representation]
+  - id: wide-or-deep
+    title: Wide or deep?
+    short: Wide or deep?
+    goal: Explore a maze in two ways, and see what each one finds.
+    teaches: [breadth-first-search, depth-first-search]
+  - id: first-things-first
+    title: First things first
+    short: First things first
+    goal: Order tasks that depend on each other.
+    teaches: [topological-order]
+  - id: everyone-connected
+    title: Everyone connected
+    short: Everyone connected
+    goal: Link all villages with the least cable.
+    teaches: [disjoint-sets, minimum-spanning-tree]
+  - id: the-shortest-way
+    title: The shortest way
+    short: The shortest way
+    goal: Find the quickest way through a city as a map app might.
+    teaches: [dijkstras-algorithm]
+
+checkpoint:
+  id: ways-through-a-network-checkpoint
+  title: Across the city
+  short: Checkpoint
+  goal: Plan a route, a day of tasks and a cable net on one map.

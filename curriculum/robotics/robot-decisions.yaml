@@ -1,0 +1,75 @@
+format: unit/1
+id: robot-decisions
+title: Deciding in time
+question: How does a robot juggle many tasks and still react in time?
+summary: A tree of tasks, a planner above and reflexes below, programs that send each other notes, and answers that must not come late.
+
+animal:
+  model: skinnycheek-lanternfish
+  name: Skinnycheek lanternfish
+  story: >-
+    By night the skinnycheek lanternfish feeds near the surface. When the sun is about to rise, it
+    hurries down into the deep, perhaps to hide from bigger fish. Its day depends on being in time.
+  source: calleja-red-sea-fishes
+  where: The text on daily vertical migration (hurrying down before sunrise, perhaps to avoid bigger fish) and Fig. 2
+
+concepts:
+  - id: behaviour-tree
+    title: A tree of tasks
+    summary: Small tasks hang on a tree. Some branches do steps in order, others try one thing after another until something works.
+    level: core
+    needs: [robot-states]
+    related: [mathematics/trees, ai-and-machine-learning/automated-planning]
+    sources: [iovino-behavior-trees, sakai-pythonrobotics]
+  - id: planning-layers
+    title: A planner above, reflexes below
+    summary: One part plans the whole way without hurry. Another looks only at the next few metres and dodges what turns up.
+    level: core
+    needs: [reactive-behaviour, a-star-search]
+    related: [cascaded-control]
+    aliases: [global-planner, local-planner, dynamic-window-approach]
+    sources: [sanchez-ibanez-path-planning-autonomous-mobile, sakai-pythonrobotics, ben-ari-elements-of-robotics]
+  - id: robot-messages
+    title: Programs that send notes
+    summary: Many small programs share one robot. The one with the camera puts its pictures on a named channel, and whoever needs them listens.
+    level: core
+    needs: [robot-parts]
+    related: [computer-science/message-passing]
+    aliases: [publish-and-subscribe, robot-operating-system]
+    sources: [ros-2-documentation]
+  - id: real-time-deadline
+    title: An answer in time
+    summary: A balancing robot needs each command within a set time. One late answer may do no harm, but many can make it fall.
+    level: core
+    needs: [sense-decide-act, engineering/feedback]
+    related: [robot-messages, computer-science/threads]
+    aliases: [real-time-computing, jitter]
+    sources: [ros-2-documentation]
+
+lessons:
+  - id: if-that-fails-try-this
+    title: If that fails, try this
+    short: If that fails, try this
+    goal: How a tree of tasks keeps a robot going when something goes wrong.
+    teaches: [behaviour-tree]
+  - id: the-thinker-and-the-dodger
+    title: The thinker and the dodger
+    short: The thinker and the dodger
+    goal: Why robots plan slowly and dodge quickly at the same time.
+    teaches: [planning-layers]
+  - id: notes-on-the-pinboard
+    title: Notes on the pinboard
+    short: Notes on the pinboard
+    goal: How the many programs of a robot talk to each other.
+    teaches: [robot-messages]
+  - id: too-late-is-wrong
+    title: Right, but too late
+    short: Right, but too late
+    goal: Why the timing of an answer can matter as much as the answer.
+    teaches: [real-time-deadline]
+
+checkpoint:
+  id: robot-decisions-checkpoint
+  title: Serve the tea
+  short: Checkpoint
+  goal: Build the tree of tasks for a robot that serves tea and has to dodge a cat.

@@ -1,0 +1,87 @@
+format: unit/1
+id: glowing-molecules
+title: Glowing molecules
+question: What can a glowing jellyfish show us inside a cell?
+summary: Some molecules take in light and give it back in another colour. With them we can follow, measure and see single parts of a living cell.
+
+animal:
+  model: crystal-jelly
+  name: Crystal jelly
+  story: "The crystal jelly Aequorea victoria, found off North America's west coast, is the natural source of green fluorescent protein (GFP). Its discovery and development won the 2008 Nobel Prize in Chemistry."
+  source: wikipedia-aequorea-victoria
+  where: Lead section
+  link: https://en.wikipedia.org/wiki/Aequorea_victoria
+
+concepts:
+  - id: fluorescence
+    title: Light in, light out
+    summary: A fluorescent molecule takes in light and gives it back a moment later. A little energy is lost, so the light is usually redder.
+    level: core
+    needs: [light-absorption, quantum-mechanics/emission-and-absorption]
+    related: [cell-biology/fluorescent-label, chemistry/excited-state-fates]
+    aliases: [stokes-shift]
+    sources: [faller-membrane-biology]
+  - id: photobleaching-recovery
+    title: The spot that fills up
+    summary: When a spot of glowing molecules is bleached by strong light, others move in. How fast it fills up tells how freely they move.
+    level: advanced
+    needs: [fluorescence, diffusion-time]
+    related: [membrane-fluidity]
+    aliases: [frap]
+    sources: [faller-membrane-biology]
+  - id: resonance-energy-transfer
+    title: A ruler for molecules
+    summary: A glowing molecule can pass its energy to a neighbour without sending out light. It works only over a few nanometres, so it measures distance.
+    level: advanced
+    needs: [fluorescence]
+    related: [quantum-mechanics/photon]
+    aliases: [fret]
+    sources: [sanders-integrating-single-molecule-fret]
+  - id: light-harvesting
+    title: Antennas in a leaf
+    summary: In a leaf, antenna pigments pass light energy between neighbours until a reaction centre converts it into chemical energy.
+    level: advanced
+    needs: [light-absorption, resonance-energy-transfer]
+    related: [cell-biology/chloroplast]
+    sources: []
+  - id: super-resolution
+    title: Sharper than light allows
+    summary: Diffraction blurs normal light microscopy below about 200 nanometres; glowing one molecule at a time lets computers locate each precisely.
+    level: advanced
+    needs: [fluorescence, physics/resolution-limit]
+    related: [single-molecule-fluorescence, cell-biology/light-microscope]
+    aliases: [palm, storm]
+    sources: [valli-super-resolution-microscopy]
+
+lessons:
+  - id: light-in-light-out
+    title: Light in, light out
+    short: Light in, light out
+    goal: "See why something can glow in a colour that you didn't shine on it."
+    teaches: [fluorescence]
+  - id: the-spot-that-fills-up
+    title: The spot that fills up
+    short: The spot that fills up
+    goal: Measure how molecules move by bleaching a few of them.
+    teaches: [photobleaching-recovery]
+  - id: a-ruler-for-molecules
+    title: A ruler for molecules
+    short: A ruler for molecules
+    goal: Read distances from the colour of a glow.
+    teaches: [resonance-energy-transfer]
+  - id: antennas-in-a-leaf
+    title: Antennas in a leaf
+    short: Antennas in a leaf
+    goal: Follow the energy of light through a leaf.
+    teaches: [light-harvesting]
+  - id: sharper-than-light-allows
+    title: Sharper than light allows
+    short: Sharper than light allows
+    goal: Get round the limit of the light microscope.
+    teaches: [super-resolution]
+
+checkpoint:
+  id: glowing-molecules-checkpoint
+  title: Light up a cell
+  short: Checkpoint
+  goal: Choose the right glow for each question about a cell.

@@ -1,0 +1,570 @@
+format: lesson/1
+id: easy-for-whom
+title: Easy for whom?
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Name tasks that are easy for people and hard for machines, and the other way round
+  - Explain why seeing and moving feel easy, although they are a lot of work
+  - Say what Moravec's paradox is
+  - Judge what a machine can do by testing it, not by how hard the task feels to you
+
+terms:
+  - id: moravecs-paradox
+    term: Moravec's paradox
+    means: What people find easy, such as seeing and moving, is often hard for machines, and the other way round.
+  - id: general-purpose-ai
+    term: general-purpose AI system
+    means: An AI system that can do many different kinds of tasks, such as writing, translating and working out problems.
+
+steps:
+  - id: two-tasks
+    title: Two little tasks
+    text: >-
+      Here are two tasks. Work out 384,512 × 729,846 in your head. Then look at a photo of a friend, and say who it is.
+
+      One of the two makes most people groan, and the other takes them no effort at all. For computers, it was long the
+      other way round.[@sum-and-friend]
+    visual:
+      type: image
+      file: figures/friend-and-sum.svg
+      alt: A framed photo of a smiling friend on the left. On the right, a pocket calculator with a long number.
+      caption: Which one is easy?
+    exercise:
+      type: sort
+      ask: Who finds it easy, most people or a pocket calculator?
+      groups:
+        - name: Most people
+          items:
+            - text: Recognise a friend from behind
+              say: The way they walk can be enough. A calculator has no idea what a friend looks like.
+            - text: Walk through an untidy room
+              say: >-
+                Many people do this while they talk about something else. It is a big task, and it only feels small.
+            - text: Pick a ripe strawberry without squashing it
+              say: >-
+                You need to know how red it is, and how soft it is. Nothing on a calculator can see or feel.
+        - name: A pocket calculator
+          items:
+            - text: Multiply two numbers with three digits
+              say: >-
+                For most people this takes paper and patience. Computers are thousands of times faster at sums, and make fewer
+                mistakes.[@sum-and-friend]
+            - text: Divide 1 by 7 to six decimal places
+              say: It is the same small step, six times over. Machines never get bored with that, and people do.
+            - text: Work out 60 × 60 × 24 × 365 without a slip
+              say: >-
+                Each part of it is easy, that is true. But most of us lose a digit somewhere on the way to 31.5
+                million.
+      hints:
+        - Is it done with digits, or with the body and its senses?
+
+  - id: two-hundred-million
+    title: Good at chess
+    text: >-
+      In 1997, the computer Deep Blue beat the world chess champion. It searched through possible moves on a huge scale,
+      reportedly more than 200 million every second, and then chose the best one.[@deep-blue]
+    exercise:
+      type: number
+      ask: >-
+        You look at one move per second, day and night. About how many years do you need for 200 million moves? You can
+        use a calculator.
+      answer: 6.3
+      unit: years
+      tolerance: 5%
+      given: {moves: 200000000, pace: 1 s}
+      check: moves*pace
+      right: >-
+        More than six years without sleep, for a single second of Deep Blue. So it didn't think like a champion. It
+        searched much more.
+      wrong:
+        - answer: 2315
+          say: >-
+            That is the number of days, and it is right so far. You are asked for years. How many days does one year have?
+        - answer: 55556
+          say: >-
+            That is the number of hours. You are on the way from seconds to years. Which steps are left?
+        - answer: 3333333
+          say: That is the number of minutes. Keep dividing, first to hours, then to days, and then to years.
+        - answer: 152
+          say: >-
+            It looks as if the hours of the day are missing. When you divide by 60 twice, you have hours. How many of
+            them make a day?
+        - answer: 380
+          say: >-
+            It looks as if one of the 60s is missing. The first one takes you from seconds to minutes. What does the
+            second one do?
+        - below: 1
+          say: >-
+            Even a year only has about 31.5 million seconds. So one year isn't enough for 200 million moves.
+        - above: 1000
+          say: >-
+            One year has about 31.5 million seconds, so it gets you through 31.5 million moves. How many times does that
+            fit into 200 million?
+      otherwise: >-
+        Divide the 200 million seconds by 60, by 60 again, by 24 and by 365. A calculator is good at this.
+      hints:
+        - One move per second means 200 million seconds.
+        - A year has about 31.5 million seconds.
+
+  - id: hold-the-cup
+    title: Good at holding a cup
+    text: >-
+      Imagine holding a paper cup while somebody pours tea into it. Too loose, and it slips. Too tight, and it crumples.
+      Many people manage this without a thought.
+
+      A robot has to find the right grip. Try it in a simple model with numbers that we made up. Force is measured in
+      newtons, or N for short.
+    uncited: A made-up model of a grip
+    exercise:
+      type: explore
+      ask: Find a grip that holds the cup from empty to full, without crumpling it.
+      controls:
+        - id: grip
+          label: Your grip
+          unit: N
+          from: 0.5
+          to: 6
+          step: 0.25
+          start: 1
+      values:
+        spare: grip - 2.6
+        room: 3.2 - grip
+      graph:
+        alt: >-
+          Force against how full the cup is. A line climbs from the lower left, and below it the cup slips. A flat line
+          higher up marks where the cup crumples. Your grip is a third line, also flat, which moves up and down.
+        x: {label: How full the cup is, from: 0, to: 1, as: percent}
+        y: {label: Force in N, from: 0, to: 6}
+        curves:
+          - {label: Below this it slips, y: 0.4 + 2.2*x, colour: blue}
+          - {label: Above this it crumples, y: 3.2 + 0*x, colour: ember}
+          - {label: Your grip, y: grip + 0*x, colour: gold}
+      readouts:
+        - {label: Your grip, value: grip, unit: N}
+        - {label: To spare when the cup is full, value: spare, unit: N}
+        - {label: Left before it crumples, value: room, unit: N}
+      goal: abs(grip - 2.9) < 0.29
+      solution: {grip: 3}
+      right: >-
+        Only a narrow band works, and for each cup it lies somewhere else. Many people find it without noticing. A robot
+        has to see, feel and work out all of this.
+      wrong:
+        - when: grip < 2.6
+          say: >-
+            This holds the empty cup, or a cup with little tea. But as it fills up, it gets heavier, and at some point the
+            slanting line climbs above your grip. Then it slips.
+        - when: grip > 3.2
+          say: >-
+            It certainly won't slip now. But paper is soft, and your grip lies above the line where the cup crumples. Try
+            to stay below that.
+      hints:
+        - Your line has to stay above the slanting line, all the way to the right.
+        - And it has to stay below the line where the cup crumples.
+
+  - id: a-photo-in-numbers
+    title: What a computer sees
+    text: >-
+      To a computer, a photo is a long list of numbers. A colour photo has three of them for each dot, one each for red,
+      green and blue.[@photo-numbers]
+
+      Your friend's face has to be found somewhere in that list.
+    visual:
+      type: image
+      file: figures/photo-in-dots.svg
+      alt: >-
+        A small picture of a tortoise made of square dots. The dark dot of its eye is enlarged, and three numbers stand
+        below it: red 11, green 23, blue 48.
+      caption: One dot, three numbers. This is the eye.
+    exercise:
+      type: number
+      ask: A small colour photo is 200 dots wide and 200 dots high. How many numbers is that?
+      answer: 120000
+      tolerance: 10
+      given: {wide: 200, high: 200, colours: 3}
+      check: wide*high*colours
+      right: And that is a tiny photo. "Who is it?" sounds like a small question, but it starts with 120,000 numbers.
+      wrong:
+        - answer: 40000
+          say: You have counted the dots, and that is the largest part of the way. How many numbers belong to each dot?
+        - answer: 600
+          say: >-
+            200, three times over, gives a single row of dots with its colours. But the photo has 200 rows.
+        - answer: 400
+          say: You added the two sides. That takes you along two edges of the photo. But the dots fill the whole area.
+        - answer: 1200
+          say: >-
+            You added the sides and then took the colours into account. The colours are right. For the dots, think of
+            200 rows with 200 dots each.
+        - below: 40000
+          say: Picture 200 rows with 200 dots in each. That alone is more than you have, and the colours come on top.
+        - above: 120000
+          say: That is too many. First count the dots, in 200 rows of 200. Then each of them brings three numbers.
+      otherwise: Count the dots first, in rows and columns. Then think of the three colours.
+      hints:
+        - How many dots are there in 200 rows of 200?
+        - Each dot has three numbers.
+
+  - id: secret-work
+    title: Work that you never notice
+    text: >-
+      When people tie their shoelaces, many millions of signals flow through their bodies. The signals come from the eyes,
+      the muscles, the tendons and the organs of balance, and the brain handles them even without
+      conscious attention.[@shoelaces]
+    exercise:
+      type: choice
+      ask: Why does walking feel easier to most people than a hard sum?
+      options:
+        - text: The brain does the work without telling them about it
+          correct: true
+          say: >-
+            Yes. The work is huge, but it goes on without conscious attention. A sum needs our full
+            attention,[@shoelaces] so we notice every step.
+        - text: Walking is less work for the brain than a sum
+          say: >-
+            It feels like that, and nearly everybody would say so. But the feeling only counts what you notice. How many
+            signals did the shoelaces take?
+        - text: The legs do the walking, so the brain can rest
+          say: >-
+            Legs do the pushing, that is true. But something has to tell them where the next step is safe, and how to
+            keep from falling over. Who does that?
+      hints:
+        - What feels easy, and what is little work, may be two different things.
+
+  - id: fish-and-goat
+    title: Ask a fish and a goat
+    text: >-
+      What is hard, swimming or climbing? It depends on whom you ask. Brains and computers, too, are made for quite
+      different kinds of tasks.[@made-differently] So your own feeling is a poor guide to what is hard for a machine.
+    visual:
+      type: image
+      file: figures/fish-and-goat.svg
+      alt: A smiling fish swims in the sea. Next to it, a goat stands on top of a steep rock.
+      caption: Each of them thinks that the other one has chosen the hard life.
+    analogy:
+      picture: A fish and a mountain goat
+      stands_for:
+        - {here: the fish, means: a person}
+        - {here: swimming, means: "seeing, walking and grasping"}
+        - {here: the goat, means: a computer}
+        - {here: climbing, means: sums and chess}
+      stops_working: >-
+        A goat will never breathe under water. But people build better machines all the time. By 2017, many people used
+        learning machines every day, such as those that recognise pictures to tag photos on social media.[@photos-tagged]
+
+  - id: old-skills
+    title: Old skills and young ones
+    text: >-
+      Why do seeing and moving come so easily to most people? These skills developed over many millions of years.
+      Abstract thinking is probably less than 100,000 years old.[@old-and-young]
+    exercise:
+      type: order
+      ask: Put these in order of age, the youngest first.
+      ends: {first: Youngest, last: Oldest}
+      items:
+        - {text: A computer beats the world chess champion, value: 29}
+        - text: The board game Go, from ancient China
+          value: 2500
+          say: People came up with Go more than 2,500 years ago.[@go-age] How long have there been computers?
+        - text: Thinking in abstract ideas
+          value: 90000
+          say: Somebody had to invent the game, with its rules and plans. Can that happen before people think in ideas?
+        - text: Seeing, and grasping things
+          value: 10000000
+          say: >-
+            Both seem as old as people. But animals see and grasp as well, and our ancestors did it long before anybody
+            thought about ideas.
+      right: >-
+        A skill that has developed over millions of years often runs by itself. One that is young, such as working with
+        numbers, costs most of us effort.
+      hints:
+        - Which of these can animals do too?
+        - Nobody can invent a game before they can think of rules.
+
+  - id: moravecs-paradox
+    title: It has a name
+    text: >-
+      In 1988, Hans Moravec wrote that it is comparatively easy to make computers play draughts (checkers) like an
+      adult. He found it difficult or impossible to give them the skills of a one-year-old when it comes to seeing and
+      moving.[@moravec-says]
+
+      This is now called [Moravec's paradox](#moravecs-paradox).[@moravec-says]
+    exercise:
+      type: fill
+      ask: Say it in your own way. Complete the sentences.
+      text: >-
+        Something that you do without [[thinking]] about it may be a mountain of [[work]] for a machine. And a sum that
+        makes you [[groan]] costs it next to [[nothing]].
+      extra: [smile, years]
+      right: >-
+        A paradox sounds wrong, and is true all the same. This one stops being strange once you don't measure machines by
+        what is hard for you.
+      wrong:
+        - tile: work
+          gap: thinking
+          say: >-
+            It is a lot of work, and the brain does all of it. You just don't notice. Read on to the words "about it". What
+            do people not do while they tie their shoelaces?
+        - gap: thinking
+          say: Tying shoelaces runs by itself for many people. What do they not need to do about it?
+        - tile: thinking
+          gap: work
+          say: >-
+            A machine does have a lot to work out, so this isn't far off. But a mountain is something that you have to get
+            through. What do 120,000 numbers mean for a machine?
+        - gap: work
+          say: Remember the 120,000 numbers of a small photo. What does the machine have to put into them?
+        - tile: smile
+          gap: groan
+          say: >-
+            Some people do smile when they see a long sum. But the sentence is about something that is hard for you, and
+            easy for the machine.
+        - gap: groan
+          say: Think of 384,512 × 729,846. What did you do when you read it?
+        - tile: years
+          gap: nothing
+          say: >-
+            It would take you years to look through 200 million moves. But this sentence is about the machine and a
+            single sum. Does it need long?
+        - gap: nothing
+          say: How much effort does a sum take on a calculator? This word is for that.
+      hints:
+        - The first sentence is about skills that are easy for you, and the second about one that is hard.
+
+  - id: strange-kitchen
+    title: Robots are catching up
+    text: >-
+      Machines keep getting better at grasping things. Picking something unknown out of a heap used to be a serious
+      problem for researchers. By 2022, industry was quickly starting to use it, to move goods.[@picking-now] But
+      according to a report from 2026, unusual shapes and unexpected events still cause trouble.[@robots-struggle]
+    visual:
+      type: image
+      file: figures/strange-kitchen.svg
+      alt: >-
+        A robot arm hangs over a kitchen table and looks puzzled. On the table are a teapot, a whisk, a banana and a cup
+        that has fallen over.
+      caption: Not a single parcel in sight.
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: A robot that picks up parcels in a warehouse is asked to clear a table, in a kitchen that it has never seen.
+      items:
+        - text: How often it meets an unusual shape
+          goes: up
+          say: >-
+            Parcels are mostly boxes. A kitchen has whisks, teapots and bananas, and each of them wants to be held in its
+            own way.
+        - text: How often it picks something up without a mishap
+          goes: down
+          say: >-
+            It is the same arm, so you might expect the same skill. But unusual shapes and surprises are just what gives
+            such robots trouble.[@robots-struggle]
+        - text: How fast it can multiply
+          goes: same
+          say: Its computer has come along into the kitchen. Sums don't care where they are worked out.
+      hints:
+        - Compare what lies in a warehouse with what lies on a kitchen table.
+
+  - id: uneven
+    title: Strong here, weak there
+    text: >-
+      Today's [general-purpose AI systems](#general-purpose-ai) are uneven too. In 2025, some of them reached gold-medal
+      scores in a famous contest, the International Mathematical Olympiad. They solved five of its six
+      problems.[@olympiad] So it is tempting to draw conclusions.
+    exercise:
+      type: spot
+      ask: Somebody draws a conclusion about such a system. Which line is the weak one?
+      lines:
+        - text: The system solves problems from the Mathematical Olympiad.
+          say: That is so. Some systems did reach the score for a gold medal in 2025.[@olympiad]
+        - text: For most people, these are much harder than counting cups in a photo.
+          say: This one holds. It is only about people, and most of them would agree. Look for a line that says more than that.
+        - text: What is harder for people is harder for machines as well.
+          correct: true
+          say: >-
+            Yes. This measures a machine with a ruler made for people. In fact, such systems have had trouble with
+            counting the things in a picture.[@counting]
+        - text: So the system can surely count the cups in a photo.
+          say: >-
+            You are right to doubt this. But it does follow, if the lines before it are true. So could one of them be
+            wrong?
+      hints:
+        - One of the lines is an assumption that nobody has tested. Which one?
+        - Think of the fish and the goat.
+
+  - id: choose-your-contest
+    title: A friend against Deep Blue
+    challenge: true
+    text: >-
+      It is 1997. A friend of yours takes on Deep Blue, and you may choose the contests. The machine comes as it is, a
+      system for playing chess, with rules and an enormous search.[@deep-blue]
+    exercise:
+      type: choice
+      pick: many
+      ask: Which contests can your friend win?
+      options:
+        - text: Carry a full cup through a room full of toys
+          correct: true
+          say: Your friend wins. A chess computer has no hands and no feet, and no eyes for the toys.
+        - text: Tell from a photo who is laughing
+          correct: true
+          say: Your friend wins. Machines only took real steps in recognising pictures much later.[@sum-and-friend]
+        - text: Play a game of draughts
+          correct: true
+          say: >-
+            Your friend wins just by knowing the rules. A computer had learned to play draughts decades before, but that
+            was another one. A system like this one, built for chess, couldn't.[@chess-only]
+        - text: Find the best of a million chess moves in one second
+          say: >-
+            A million sounds like a lot. But at 200 million moves in each second,[@deep-blue] how long does it take Deep
+            Blue?
+        - text: Look through more chess moves in a minute
+          say: >-
+            A minute is time to think, that is true. But Deep Blue gets the same minute. How many moves can a person look
+            at in 60 seconds?
+      hints:
+        - There is more than one right answer. What was this machine built for?
+        - Deep Blue is strong at one single thing. Leave its home.
+
+recap:
+  - Sums are easy for computers and hard for most people. With faces and pictures, it was long the other way round.[@sum-and-friend]
+  - Seeing and moving are an enormous amount of work, but the brain handles it without conscious attention.[@shoelaces]
+  - Moravec's paradox says that what is easy for people is often hard for machines, and the other way round.[@moravec-says]
+  - Even strong AI systems are uneven, and a single measure can hardly show what they can do.[@counting]
+
+cards:
+  - id: what-the-paradox-says
+    concept: machine-strengths
+    ask: What does Moravec's paradox say?
+    answer: What people find easy, such as seeing and moving, is often hard for machines, and the other way round.[@moravec-says]
+  - id: shoelaces-feel-easy
+    concept: machine-strengths
+    ask: Tying shoelaces is a lot of work for the brain. Why do so many people not notice?
+    answer: The brain handles the millions of signals without conscious attention.[@shoelaces]
+  - id: old-and-young-skills
+    concept: machine-strengths
+    ask: Which is older, seeing and moving, or abstract thinking?
+    answer: Seeing and moving, by many millions of years. Abstract thinking is probably less than 100,000 years old.[@old-and-young]
+  - id: gold-medal-and-cups
+    concept: machine-strengths
+    ask: An AI system wins gold at a maths contest. Can it count the cups in a photo?
+    answer: You can't tell without a test. Such systems have had trouble with counting things in pictures.[@counting]
+
+adapted_from:
+  - source: korteling-human-artificial-intelligence
+    parts: The sum and the friend on a photo, the shoelaces, and the age of our skills
+    changes: Shortened and retold in simpler words, with new numbers, puzzles and drawings.
+  - source: smola-dive-into-deep-learning
+    parts: The count of the numbers in a small colour photo
+    changes: Turned into a question.
+
+evidence:
+  - id: sum-and-friend
+    source: korteling-human-artificial-intelligence
+    where: Section "Complexity and Moravec's Paradox", first paragraph
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC8108480/
+    says: >-
+      For people it is much harder to multiply two random numbers of six digits than to recognise a friend on a photo.
+      Computers are thousands of times faster and better at sums. They have only recently taken steps in recognising
+      images, since deep learning was developed.
+    quote: >-
+      For us it is much more difficult to multiply two random numbers of six digits than to recognize a friend on a
+      photograph.
+  - id: deep-blue
+    source: royal-society-machine-learning
+    where: Box 1, page 26
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      In 1997, Deep Blue became the first computer to beat a reigning world chess champion. It could reportedly process
+      over 200 million moves per second, and then pick the best one. Systems like this one were built on rules and search.
+  - id: chess-only
+    source: royal-society-machine-learning
+    where: Box 1, page 26, second paragraph and last two paragraphs
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      In the 1950s and 1960s, Arthur Samuel wrote a learning program that played draughts better than average, though never
+      like an expert. Systems such as Deep Blue were built on rules and search. That approach could only be transferred to
+      a limited degree. A system that played chess could not play draughts.
+  - id: photo-numbers
+    source: smola-dive-into-deep-learning
+    where: Introduction, section "Key Components", part "Data"
+    link: https://d2l.ai/chapter_introduction/index.html
+    says: >-
+      A colour photograph of 200 by 200 dots holds 200 × 200 × 3 = 120,000 brightness values, for red, green and blue.
+  - id: shoelaces
+    source: korteling-human-artificial-intelligence
+    where: Section "Limited Cognitive Capacity", second paragraph, and the second point of the list after the third
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC8108480/
+    says: >-
+      When we tie our shoelaces, many millions of signals flow in and out through many senses, from tendons and muscles to
+      the eye and the balance organs in the head. The brain processes them in parallel, without effort and even without
+      conscious attention. Possibly because we are so skilled, we may forget how complex such tasks are. Most cognitive tasks,
+      such as reading or sums, need our full attention.
+  - id: photos-tagged
+    source: royal-society-machine-learning
+    where: Section 1.1, page 16, on machine learning in daily life
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: >-
+      In this report from 2017, many people already use systems that learn every day. One example is image recognition, such
+      as the systems that tag photos on social media.
+  - id: made-differently
+    source: korteling-human-artificial-intelligence
+    where: Section "Complexity and Moravec's Paradox", first paragraph
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC8108480/
+    says: >-
+      Brains and digital computers are optimised for completely different kinds of tasks. So it can be very misleading to
+      reason about AI from our own mind.
+  - id: old-and-young
+    source: korteling-human-artificial-intelligence
+    where: >-
+      Section "Limited Cognitive Capacity", third paragraph, and the end of the first paragraph of "Human Superior
+      Perceptual-Motor Intelligence"
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC8108480/
+    says: >-
+      Basic biological, perceptual and motor abilities developed over many millions of years. Our cognitive abilities are
+      probably less than 100 thousand years old. A quotation from Moravec says the same about abstract thought.
+  - id: go-age
+    source: royal-society-machine-learning
+    where: Box 1, page 27
+    link: https://royalsociety.org/-/media/policy/projects/machine-learning/publications/machine-learning-report.pdf
+    says: The game Go originated in China over 2,500 years ago.
+  - id: moravec-says
+    source: korteling-human-artificial-intelligence
+    where: Section "Complexity and Moravec's Paradox", last lines, with a quotation from Moravec (1988)
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC8108480/
+    says: >-
+      What is easy for the old, neural "technology" of people is difficult for digital computers, and the other way round.
+      This is called Moravec's paradox. In 1988, Hans Moravec wrote that it is comparatively easy to make computers
+      perform like adults on intelligence tests or at draughts, and difficult or impossible to give them the skills of a
+      one-year-old in perception and mobility.
+  - id: picking-now
+    source: platt-grasp-learning
+    where: Abstract
+    link: https://arxiv.org/abs/2211.04895
+    says: >-
+      A few years before the article, which was written in 2022, grasping new objects from messy piles was seen as a
+      serious research challenge. Now it is a capability that is quickly being taken up in the automation of supply
+      chains.
+  - id: robots-struggle
+    source: bengio-international-ai-safety-report-2026
+    where: Section 1.2, page 29, under "Interacting with the physical world remains challenging"
+    link: https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026
+    says: >-
+      Models that steer robots can now follow simple commands such as "clean the kitchen" in an unfamiliar, controlled
+      environment. They still don't perform well with unusual shapes of objects and unexpected events.
+  - id: olympiad
+    source: bengio-international-ai-safety-report-2026
+    where: Section 1.2, page 27, and key developments, page 10
+    link: https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026
+    says: >-
+      In 2025, models by two companies reached gold-medal scores at the International Mathematical Olympiad, with five of
+      six problems solved under conditions like in the competition.
+  - id: counting
+    source: bengio-international-ai-safety-report-2026
+    where: Executive summary, page 11, and section 1.2, pages 26, 27 and 29
+    link: https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026
+    says: >-
+      The abilities of general-purpose AI are "jagged". Leading systems excel at some difficult tasks and struggle with
+      simpler ones, such as counting objects in an image. This makes it hard to judge such a system with a single measure.

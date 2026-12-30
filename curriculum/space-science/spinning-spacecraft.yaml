@@ -1,0 +1,81 @@
+format: unit/1
+id: spinning-spacecraft
+title: Spinning spacecraft
+question: How do you turn around when there is nothing to hold on to?
+summary: Representing 3D orientation, spin stability, reaction wheels, attitude sensors and feedback control loops.
+
+animal:
+  model: agama-lizard
+  name: Agama lizard
+  story: >-
+    When red-headed Agama lizards slip during a leap, they swing their tails up or down to redirect
+    angular momentum from body to tail, counteracting rotation to control pitch and stay stable in
+    mid-air.
+  source: berkeley-news-agama-lizards-2012
+  where: Lead section and section 'From gecko toe hairs to tails'
+  link: https://news.berkeley.edu/2012/01/04/leaping-lizards-show-robots-the-value-of-a-tail/
+
+concepts:
+  - id: attitude-representation
+    title: Attitude representation
+    summary: Euler angles suffer gimbal lock; unit quaternions describe every 3D orientation smoothly without singularities.
+    level: advanced
+    needs: [reference-frames-in-space, mathematics/rotations-in-space]
+    sources: [doody-basics-space-flight]
+  - id: spin-stability
+    title: Spin stability
+    summary: With damping present, only spinning about the largest moment-of-inertia axis stays stably upright over time.
+    level: advanced
+    needs: [physics/euler-equations-of-rotation, physics/inertia-tensor]
+    sources: [doody-basics-space-flight]
+  - id: reaction-wheels
+    title: Reaction wheels
+    summary: Accelerating an internal flywheel rotates the spacecraft the opposite way while keeping total angular momentum unchanged.
+    level: advanced
+    needs: [pointing-a-spacecraft, physics/conservation-of-angular-momentum]
+    sources: [nasa-small-spacecraft-technology, doody-basics-space-flight, wikipedia-reaction-wheel]
+  - id: attitude-sensors
+    title: Attitude sensors
+    summary: Star trackers, Sun sensors, horizon sensors and gyroscopes combine to measure pointing accurately across lit and dark sides.
+    level: advanced
+    needs: [attitude-representation, pointing-a-spacecraft]
+    sources: [nasa-small-spacecraft-technology, doody-basics-space-flight]
+  - id: attitude-control-loops
+    title: Attitude control loops
+    summary: Feedback controllers compare measured pointing to target attitude and command wheels or thrusters until error fades.
+    level: advanced
+    needs: [reaction-wheels, attitude-sensors, engineering/feedback, engineering/pid-control]
+    sources: [nasa-small-spacecraft-technology]
+
+lessons:
+  - id: describing-a-turn
+    title: Angles and quaternions
+    short: Attitude representation
+    goal: Spot gimbal lock and see why flight software prefers quaternions.
+    teaches: [attitude-representation]
+  - id: why-flat-discs-spin-steady
+    title: Why some spins wobble
+    short: Spin stability
+    goal: Watch a tumbling Explorer-style body settle onto its widest inertia axis.
+    teaches: [spin-stability]
+  - id: turning-from-inside
+    title: Turning with flywheels
+    short: Reaction wheels
+    goal: Turn a telescope silently without spending propellant, then desaturate wheels.
+    teaches: [reaction-wheels]
+  - id: knowing-which-way-you-face
+    title: Star trackers and gyros
+    short: Attitude sensors
+    goal: Fuse drifting gyro rates with sharp star-field snapshots.
+    teaches: [attitude-sensors]
+  - id: closing-the-pointing-loop
+    title: Holding steady on target
+    short: Control loops
+    goal: Tune proportional and derivative action to slew swiftly without ringing.
+    teaches: [attitude-control-loops]
+
+checkpoint:
+  id: spinning-spacecraft-checkpoint
+  title: Aim a telescope
+  short: Checkpoint
+  goal: Choose sensors, wheels, spin shape and control loops for precision pointing.

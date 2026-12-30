@@ -1,0 +1,92 @@
+format: unit/1
+id: through-air-and-water
+title: Through air and water
+question: How can a fish fly?
+summary: Air and water both push back. Gliders, flappers and swimmers use that push to stay up and to get ahead.
+
+animal:
+  model: flying-fish
+  name: Flying fish
+  story: Flying fish typically glide about 50 metres above the sea, or up to 400 metres on wave updrafts. Off Yakushima Island in 2008, one stayed airborne for 45 seconds.
+  source: wikipedia-flying-fish
+  where: Flight measurements section
+  link: https://en.wikipedia.org/wiki/Flying_fish
+
+concepts:
+  - id: animal-gliding
+    title: Gliding
+    summary: A glider trades height for distance. The more lift it gets for its drag, the flatter its path.
+    level: core
+    needs: [physics/drag-force, physics/potential-energy]
+    related: [falling-and-size]
+    aliases: [glide-ratio]
+    sources: [liu-biological-flight]
+  - id: flapping-flight
+    title: How a wing beat works
+    summary: On the downstroke a wing pushes air down and back, and the air pushes the animal up and forwards.
+    level: core
+    needs: [animal-gliding, physics/newtons-third-law]
+    sources: [liu-biological-flight]
+  - id: streamlining
+    title: Streamlined bodies
+    summary: A body rounded in front and tapered behind lets water close smoothly behind it, keeping the wake narrow and drag small.
+    level: core
+    needs: [physics/drag-force]
+    related: [physics/boundary-layer]
+    sources: []
+  - id: swimming-by-tail
+    title: Swimming with a tail
+    summary: A beating tail leaves rows of whirls behind a fish. Between them the water streams back, and that pushes the fish forwards.
+    level: core
+    needs: [streamlining, physics/newtons-third-law]
+    related: [physics/vorticity]
+    aliases: [reverse-karman-street]
+    sources: []
+  - id: leading-edge-vortex
+    title: "The whirl on an insect's wing"
+    summary: Insects beat their wings at steep angles. A whirl of air forms along the front edge, stays on the wing and adds lift.
+    level: advanced
+    needs: [flapping-flight]
+    related: [physics/vorticity]
+    sources: [liu-biological-flight]
+  - id: flying-in-formation
+    title: Flying in formation
+    summary: Just outside the wingtips of a flying bird the air rises. A bird that keeps its own wing there needs less power.
+    level: advanced
+    needs: [flapping-flight]
+    related: [swimming-by-tail]
+    aliases: [v-formation]
+    sources: []
+
+lessons:
+  - id: the-art-of-gliding
+    title: The art of gliding
+    short: The art of gliding
+    goal: See how far an animal gets without beating a wing.
+    teaches: [animal-gliding]
+  - id: how-a-wing-beat-works
+    title: How a wing beat works
+    short: How a wing beat works
+    goal: Follow one beat of a wing, and the air it moves.
+    teaches: [flapping-flight]
+  - id: built-to-swim
+    title: Built to swim
+    short: Built to swim
+    goal: See how the shape of a fish saves work, and how its tail drives it.
+    teaches: [streamlining, swimming-by-tail]
+  - id: the-whirl-on-a-wing
+    title: The whirl on a wing
+    short: The whirl on a wing
+    goal: Find out how insects get lift where a plane would stall.
+    teaches: [leading-edge-vortex]
+  - id: why-birds-fly-in-a-v
+    title: Why birds fly in a V
+    short: Why birds fly in a V
+    goal: Find the best place behind a flying bird.
+    teaches: [flying-in-formation]
+
+checkpoint:
+  id: through-air-and-water-checkpoint
+  title: From sea to sky
+  short: Checkpoint
+  goal: Bring a flying fish out of the water, through the air and home.

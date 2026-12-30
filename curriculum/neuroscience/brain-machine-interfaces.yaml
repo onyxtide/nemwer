@@ -1,0 +1,112 @@
+format: unit/1
+id: brain-machine-interfaces
+title: Brain meets machine
+question: Can thoughts move a robot?
+summary: >-
+  Decoding intended motion and speech from neural ensembles, sending sensory signals back in,
+  closing stimulation loops and facing questions of privacy and agency.
+
+animal:
+  model: owl-monkey
+  name: Owl monkey
+  story: >-
+    By 2000, recordings from owl monkey motor cortex steered a remote robotic arm in real time
+    as the monkey reached for food — an early open-loop brain-computer interface.
+  source: wikipedia-brain-computer-interface
+  where: "Section 'Animal research > Research > Nicolelis'"
+  link: https://en.wikipedia.org/wiki/Brain%E2%80%93computer_interface
+
+concepts:
+  - id: movement-decoding
+    title: Movement decoding
+    summary: >-
+      Reading intended direction or grip from simultaneous recordings across motor-cortex
+      populations to steer a cursor or prosthetic limb.
+    level: expert
+    needs: [population-code, motor-cortex]
+    aliases: [bci, brain-computer-interface, neural-decoding]
+    sources: [padfield-eeg-based-brain-computer, sensinger-prosthesis-feedback]
+  - id: kalman-filter-decoding
+    title: Kalman filter decoding
+    summary: >-
+      Blending noisy spike counts with a smooth model of how a hand or cursor moves to track
+      intended trajectories in real time.
+    level: expert
+    needs: [movement-decoding, bayesian-brain]
+    aliases: [state-space-decoder, real-time-decoding]
+    sources: [neuromatch-computational-neuroscience]
+  - id: sensory-prostheses
+    title: Sensory prostheses
+    summary: >-
+      Bypassing damaged ears, retinas or skin by stimulating surviving nerves or cortex along
+      tonotopic or body maps; mechanism only.
+    level: expert
+    needs: [cochlea, tonotopy, somatosensory-cortex]
+    aliases: [cochlear-implant, retinal-implant, tactile-feedback]
+    sources: [sensinger-prosthesis-feedback]
+  - id: closed-loop-stimulation
+    title: Closed-loop stimulation
+    summary: >-
+      Devices that listen to abnormal rhythms or signals and adjust electrical stimulation
+      automatically in real time rather than running nonstop; mechanism only.
+    level: expert
+    needs: [basal-ganglia, neural-oscillations]
+    aliases: [adaptive-dbs, deep-brain-stimulation]
+    sources: [padfield-eeg-based-brain-computer]
+  - id: speech-decoding
+    title: Speech decoding
+    summary: >-
+      Translating patterns in speech-motor cortex into text or synthesised voice for people
+      unable to speak aloud, noting error rates and data limits.
+    level: expert
+    needs: [movement-decoding, language-network]
+    aliases: [speech-bci]
+    sources: [tuckute-language-brains-minds-machines]
+  - id: neuroethics
+    title: Neuroethics
+    summary: >-
+      Questions raised by reading and steering brain activity: mental privacy, identity, agency,
+      consent, unequal access and dual use.
+    level: expert
+    needs: [brain-decoding]
+    aliases: [neurorights, mental-privacy]
+    sources: [phillips-humanlikeness]
+
+lessons:
+  - id: reading-a-hand-that-hasnt-moved
+    title: Reading an unmoved hand
+    short: Reading an unmoved hand
+    goal: >-
+      Decode intended velocity from motor spikes and smooth it with a Kalman filter.
+    teaches: [movement-decoding, kalman-filter-decoding]
+  - id: a-new-way-to-hear
+    title: A new way to hear
+    short: A new way to hear
+    goal: >-
+      Use tonotopy and body maps to send artificial hearing and touch back into nerves.
+    teaches: [sensory-prostheses]
+  - id: devices-that-listen
+    title: Devices that listen
+    short: Devices that listen
+    goal: >-
+      Compare continuous stimulation with closed-loop devices triggered by brain state.
+    teaches: [closed-loop-stimulation]
+  - id: words-without-a-voice
+    title: Words without a voice
+    short: Words without a voice
+    goal: >-
+      Decode speech-motor patterns and see why full thought-reading remains fiction.
+    teaches: [speech-decoding]
+  - id: whose-thoughts
+    title: Whose thoughts?
+    short: Whose thoughts?
+    goal: >-
+      Weigh privacy, consent and agency when devices interpret or alter brain signals.
+    teaches: [neuroethics]
+
+checkpoint:
+  id: brain-machine-interfaces-checkpoint
+  title: Close the loop
+  short: Checkpoint
+  goal: >-
+    Design a safe mental picture of decoding, feedback, closed-loop stimulation and neuroethics.
