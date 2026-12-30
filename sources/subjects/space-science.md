@@ -5,7 +5,7 @@ Planets, moons, asteroids and comets, the Sun and space weather, the search for 
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 74 | 6 | 2 | 37 | 370 |
+| 75 | 6 | 2 | 37 | 370 |
 
 **Taught in other subjects:** stars, galaxies and cosmology ([Astrophysics](astrophysics.md)); planets around other stars ([Astrophysics](astrophysics.md)); aircraft ([Engineering](engineering.md)); gravity and relativity ([Physics](physics.md)); the Earth's own rocks, weather and climate ([Earth science](earth-science.md)).
 
@@ -124,6 +124,7 @@ A suggested way to split the subject, so that several agents can work at the sam
 | [Technosignature](https://en.wikipedia.org/wiki/Technosignature)<br>Wikipedia contributors, 2026<br>[`wikipedia-technosignature`](../records/wikipedia-technosignature.yaml) | [CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) | SETI, Wow! signal, BLC1, Fermi paradox, Dyson spheres, contrast with biosignatures. |
 | [Titan (moon)](https://en.wikipedia.org/wiki/Titan_(moon))<br>Wikipedia contributors, 2026<br>[`wikipedia-titan-moon`](../records/wikipedia-titan-moon.yaml) | [CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) | Methane cycle, hydrocarbon lakes/seas, dunes, Dragonfly, subsurface ocean debate (cites Dec 2025 Nature tidal-dissipation paper). |
 | [Van Allen radiation belt](https://en.wikipedia.org/wiki/Van_Allen_radiation_belt)<br>Wikipedia contributors, 2026<br>[`wikipedia-van-allen-radiation-belt`](../records/wikipedia-van-allen-radiation-belt.yaml) | [CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) | Inner/outer belts, South Atlantic Anomaly, Van Allen Probes, spacecraft radiation hazards. |
+| [NASA Systems Engineering Handbook (NASA/SP-2016-6105 Rev2)](https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf)<br>National Aeronautics and Space Administration, Rev. 2, 2016<br>[`nasa-systems-engineering-handbook`](../records/nasa-systems-engineering-handbook.yaml) | [Its own terms](https://www.nasa.gov/nasa-brand-center/images-and-media/) | **AI terms unclear.** 297-page PDF (file created June 2017, supersedes SP-2007-6105 Rev 1). Covers systems engineering (Ch. 1-2), verification vs validation (Sec. 2.4, 5.3-5.4), failure-rate inputs to reliability analysis (PDF p. 80), and critical path/float (PDF p. 131). May say it uses NASA material, not 'according to NASA'. |
 
 ### Advanced
 

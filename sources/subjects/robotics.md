@@ -5,7 +5,7 @@ How an arm reaches a point, how a robot finds its way, knows where it is and dra
 
 | Books, courses and databases for CC BY-SA lessons | For NonCommercial lessons only | Ask first | Link only | Papers |
 | --- | --- | --- | --- | --- |
-| 13 | 7 | 0 | 7 | 120 |
+| 13 | 7 | 0 | 9 | 120 |
 
 **Taught in other subjects:** sensors, motors, feedback, the Kalman filter and model-predictive control ([Engineering](engineering.md)); graphs, matrices and rotations ([Mathematics](mathematics.md)); algorithms in general ([Computer science](computer-science.md)); neural networks and reinforcement learning in general ([AI and machine learning](ai-and-machine-learning.md)); how animals move ([Biophysics](biophysics.md)).
 
@@ -92,9 +92,11 @@ State the facts in our own words and cite them. Reuse no text or pictures.
 
 | Source | Licence | Notes |
 | --- | --- | --- |
+| [Robot builds on insights into Atlantic razor clam dynamics](https://news.mit.edu/2014/robot-builds-on-insights-into-atlantic-razor-clam-dynamics)<br>Helen Knight, 2014<br>[`mit-news-roboclam-2014`](../records/mit-news-roboclam-2014.yaml) | [CC BY-NC-ND 3.0](https://news.mit.edu/2014/robot-builds-on-insights-into-atlantic-razor-clam-dynamics) | MIT News report on Amos Winter's RoboClam and localized soil fluidization in the Atlantic razor clam (Ensis directus); also references Winter et al. Bioinspiration and Biomimetics (2014). |
 | [Foundations of Robotics: A Multidisciplinary Approach with Python and ROS](https://doi.org/10.1007/978-981-19-1983-1)<br>edited by Damith Herath and David St-Onge, 2022<br>[`herath-foundations-robotics`](../records/herath-foundations-robotics.yaml) | [CC BY-NC-ND 4.0](https://doi.org/10.1007/978-981-19-1983-1) |  |
 | [Introduction to Autonomous Robots: Mechanisms, Sensors, Actuators, and Algorithms](https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots)<br>Nikolaus Correll and others, 1st ed., 2022<br>[`correll-introduction-autonomous-robots`](../records/correll-introduction-autonomous-robots.yaml) | [CC BY-NC-ND 4.0](https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots) |  |
 | [Introduction to Robotics and Perception](https://www.roboticsbook.org/)<br>Frank Dellaert and Seth Hutchinson<br>[`dellaert-introduction-robotics-perception`](../records/dellaert-introduction-robotics-perception.yaml) | [All rights reserved](https://github.com/gtbook/robotics) |  |
+| [Bio-inspiration from how cockroaches navigate by touch](https://sponberg.gatech.edu/2015/10/27/bio-inspiration-from-how-cockroaches-navigate-by-touch/)<br>Agile Systems Lab, Georgia Institute of Technology, 2015<br>[`gatech-sponberg-cockroach-wall`](../records/gatech-sponberg-cockroach-wall.yaml) | [All rights reserved](https://sponberg.gatech.edu/2015/10/27/bio-inspiration-from-how-cockroaches-navigate-by-touch/) | Lab post (27 October 2015, updated 4 February 2021) explaining American cockroach (Periplaneta americana) antenna wall-following and why both proportional (distance) and derivative (approach velocity) feedback are needed for stability. |
 | [Modern Robotics: Mechanics, Planning, and Control](http://hades.mech.northwestern.edu/index.php/Modern_Robotics)<br>Kevin M. Lynch and Frank C. Park, 2017<br>[`lynch-modern-robotics`](../records/lynch-modern-robotics.yaml) | [All rights reserved](http://hades.mech.northwestern.edu/index.php/Modern_Robotics) |  |
 | [Planning Algorithms](https://lavalle.pl/planning/)<br>Steven M. LaValle, 2006<br>[`lavalle-planning-algorithms`](../records/lavalle-planning-algorithms.yaml) | [All rights reserved](https://lavalle.pl/planning/) | Search, sampling and the space of all positions, with the whole book free to read. |
 | [Robotic Manipulation: Perception, Planning, and Control](https://manipulation.csail.mit.edu/)<br>Russ Tedrake, 2026<br>[`tedrake-robotic-manipulation`](../records/tedrake-robotic-manipulation.yaml) | [All rights reserved](https://manipulation.csail.mit.edu/) |  |
