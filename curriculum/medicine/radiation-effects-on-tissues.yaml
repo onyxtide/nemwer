@@ -1,0 +1,92 @@
+format: unit/1
+id: radiation-effects-on-tissues
+title: Radiation effects on tissues
+question: Why do some tissues tolerate radiation while others scar or turn malignant?
+summary: Deterministic versus stochastic harm, acute radiation syndrome, radiosensitivity and oxygen, fractionation biology and tumour hypoxia.
+
+animal:
+  model: habrobracon-hebetor
+  name: Habrobracon hebetor
+  story: >-
+    The parasitoid wasp Habrobracon hebetor shows remarkable radiation resistance: irradiated wasps survived X-ray exposures of 158,080 rads in laboratory tests, highlighting how sharply species and tissues vary in radiobiological tolerance.
+  source: wikipedia-habrobracon-hebetor
+  where: Radiation section
+  link: https://en.wikipedia.org/wiki/Habrobracon_hebetor
+
+concepts:
+  - id: deterministic-tissue-reactions
+    title: Deterministic tissue reactions
+    summary: >-
+      Above organ-specific thresholds, cell killing damages skin, marrow, lens or gut proportionally to exposure severity.
+    level: expert
+    needs: [biophysics/absorbed-dose, biophysics/cell-survival-curve]
+    related: [biophysics/linear-energy-transfer]
+    aliases: [tissue-reactions, threshold-effects]
+    sources: [wikipedia-acute-radiation-syndrome, wu-molecular-mechanisms-tumor-resistance]
+
+  - id: stochastic-cancer-risk-models
+    title: Stochastic cancer risk and uncertainty
+    summary: >-
+      DNA misrepair can initiate cancer probabilistically without a sharp symptom threshold; risk shapes at very small exposures remain debated.
+    level: expert
+    needs: [biophysics/low-dose-question, biophysics/radical-damage]
+    related: [genetics/mutational-signature]
+    aliases: [stochastic-effects, radiation-carcinogenesis]
+    sources: [wu-molecular-mechanisms-tumor-resistance, wikipedia-acute-radiation-syndrome]
+
+  - id: acute-radiation-syndrome
+    title: Acute radiation syndrome phases
+    summary: >-
+      Rapid whole-body exposure injures bone marrow, gut lining and, at extreme levels, brain vessels in a staged sequence.
+    level: expert
+    needs: [deterministic-tissue-reactions]
+    related: [blood-composition-overview, intestinal-absorption-pathways]
+    aliases: [ars, radiation-sickness]
+    sources: [wikipedia-acute-radiation-syndrome]
+
+  - id: tissue-radiosensitivity-and-oxygen
+    title: Radiosensitivity and the oxygen effect
+    summary: >-
+      Fast-dividing tissues and oxygenated cells suffer greater ionising radical damage than quiet or oxygen-starved regions.
+    level: expert
+    needs: [deterministic-tissue-reactions, biophysics/radical-damage]
+    aliases: [oxygen-enhancement-ratio, bergonie-tribondeau]
+    sources: [wu-molecular-mechanisms-tumor-resistance]
+
+  - id: fractionation-and-repair-biology
+    title: Repair, repopulation and fractionation
+    summary: >-
+      Splitting exposures lets normal tissues mend sublethal DNA breaks between hits while reoxygenating surviving tumour regions.
+    level: expert
+    needs: [tissue-radiosensitivity-and-oxygen, biophysics/cell-survival-curve]
+    aliases: [five-rs-radiobiology, sublethal-repair]
+    sources: [wu-molecular-mechanisms-tumor-resistance]
+
+  - id: tumour-hypoxia-and-angiogenesis
+    title: Tumour hypoxia, pVHL and vessels
+    summary: >-
+      Outgrown blood supplies stabilise HIF signalling to sprout chaotic new vessels, leaving pockets resistant to oxygen-dependent injury.
+    level: expert
+    needs: [cell-biology/tumour-microenvironment, tissue-radiosensitivity-and-oxygen]
+    related: [biochemistry/warburg-effect]
+    aliases: [hif-1alpha, tumour-angiogenesis]
+    sources: [minervini-pvhl-neglected-functions-tale, mao-crosstalk-between-cancer-associated]
+
+lessons:
+  - id: thresholds-risks-and-ars
+    title: Thresholds, risks and ARS
+    short: Thresholds and ARS
+    goal: Contrast threshold tissue injury with probabilistic cancer risk and acute phases.
+    teaches: [deterministic-tissue-reactions, stochastic-cancer-risk-models, acute-radiation-syndrome]
+
+  - id: oxygen-repair-and-hypoxia
+    title: Oxygen, repair and tumour hypoxia
+    short: Oxygen and hypoxia
+    goal: Explain why cell division, repair speed and low oxygen govern vulnerability.
+    teaches: [tissue-radiosensitivity-and-oxygen, fractionation-and-repair-biology, tumour-hypoxia-and-angiogenesis]
+
+checkpoint:
+  id: radiation-effects-on-tissues-checkpoint
+  title: Predict tissue injury
+  short: Checkpoint
+  goal: Distinguish deterministic, stochastic, oxygen and hypoxia effects in tissues.

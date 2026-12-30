@@ -1,0 +1,90 @@
+format: unit/1
+id: pulmonary-and-renal-disease
+title: Pulmonary and renal disease
+question: Why do narrowed airways, stiff lungs and scarred kidneys break homeostasis?
+summary: Obstructive and restrictive lung disease, pulmonary embolism, acute kidney injury, chronic kidney disease and glomerular syndromes.
+
+animal:
+  model: bank-vole
+  name: Bank vole
+  story: >-
+    The bank vole transmits Puumala virus, the main cause of haemorrhagic fever with renal syndrome in Europe and Russia. Incidence of nephropathia epidemica rises and falls with the bank vole population over a three-to-four-year cycle.
+  source: wikipedia-puumala-virus
+  where: Lead paragraph and Ecology section
+  link: https://en.wikipedia.org/wiki/Puumala_virus
+
+concepts:
+  - id: obstructive-lung-disease-asthma-copd
+    title: Obstructive lung disease
+    summary: >-
+      Inflamed airway walls, mucus plugs or lost elastic recoil trap air during exhalation, reducing flow in asthma and COPD.
+    level: advanced
+    needs: [lung-volumes-and-capacities, ventilation-perfusion-matching]
+    related: [microbiology-and-immunology/ige-and-allergy]
+    aliases: [asthma, copd, emphysema]
+    sources: [aegerter-pathology-asthma, wikipedia-asthma, wikipedia-chronic-obstructive-pulmonary-disease]
+
+  - id: restrictive-lung-disease-and-fibrosis
+    title: Restrictive disease and lung fibrosis
+    summary: >-
+      Interstitial scarring or oedema stiffens lungs and thickens exchange barriers; chest-wall stiffness restricts expansion without altering membranes directly.
+    level: advanced
+    needs: [fibrosis-and-scar-remodelling, oxygen-transport-and-hypoxaemia]
+    aliases: [pulmonary-fibrosis, ards]
+    sources: [price-razor-s-edge-vascular, osmosis-videos-commons]
+
+  - id: pulmonary-embolism-and-hypertension
+    title: Pulmonary embolism and hypertension
+    summary: >-
+      Dislodged venous clots plug lung arteries, creating dead space and right-heart strain; chronic vessel narrowing raises lung pressure.
+    level: advanced
+    needs: [thrombosis-and-virchow-triad, ventilation-perfusion-matching]
+    aliases: [pulmonary-hypertension, vte]
+    sources: [wikipedia-pulmonary-embolism, price-razor-s-edge-vascular]
+
+  - id: acute-kidney-injury-categories
+    title: Acute kidney injury categories
+    summary: >-
+      Abrupt filtration loss splits into low-flow prerenal causes, direct tubular or glomerular damage, and downstream urinary obstruction.
+    level: advanced
+    needs: [glomerular-filtration-rate, proximal-tubule-reabsorption]
+    aliases: [aki, acute-tubular-necrosis]
+    sources: [wikipedia-acute-kidney-injury, chrysopoulou-kidney-proximal-tubule]
+
+  - id: chronic-kidney-disease-progression
+    title: Chronic kidney disease and fibrosis
+    summary: >-
+      Irreversible nephron loss, oxidative stress and matrix scarring steadily lower GFR, disturbing fluids, minerals, blood pressure and red cells.
+    level: advanced
+    needs: [acute-kidney-injury-categories, fibrosis-and-scar-remodelling]
+    related: [hypertension-and-end-organ-damage]
+    aliases: [ckd, uraemia]
+    sources: [wikipedia-chronic-kidney-disease, yuan-signaling-pathways-chronic-kidney, huang-kidney-fibrosis-mechanisms-therapeutic]
+
+  - id: nephritic-and-nephrotic-syndromes
+    title: Nephritic and nephrotic syndromes
+    summary: >-
+      Glomerular barrier injury leaks either large amounts of protein into urine (nephrotic) or red cells with inflammation (nephritic).
+    level: advanced
+    needs: [glomerular-filtration-rate, microbiology-and-immunology/immune-complex]
+    aliases: [proteinuria, haematuria]
+    sources: [wikipedia-nephrotic-syndrome, wikipedia-nephritic-syndrome]
+
+lessons:
+  - id: obstructed-stiff-and-blocked-lungs
+    title: Airway, scar and clot lung injury
+    short: Lung pathophysiology
+    goal: Separate air trapping, stiffened alveoli and blocked lung arteries.
+    teaches: [obstructive-lung-disease-asthma-copd, restrictive-lung-disease-and-fibrosis, pulmonary-embolism-and-hypertension]
+
+  - id: acute-chronic-and-glomerular-kidneys
+    title: Kidney failure and leak syndromes
+    short: Kidney pathophysiology
+    goal: Classify pre-renal, intrinsic, post-renal, fibrotic and glomerular injury.
+    teaches: [acute-kidney-injury-categories, chronic-kidney-disease-progression, nephritic-and-nephrotic-syndromes]
+
+checkpoint:
+  id: pulmonary-and-renal-disease-checkpoint
+  title: Read lungs and kidneys
+  short: Checkpoint
+  goal: Differentiate obstructive, restrictive and vascular lung disease plus kidney syndromes.

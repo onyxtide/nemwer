@@ -1,0 +1,94 @@
+format: unit/1
+id: nutritional-deficiency-and-excess
+title: Nutritional deficiency and excess
+question: How do missing or surplus nutrients produce recognisable organ syndromes?
+summary: Protein–energy undernutrition, refeeding physiology, water-soluble and fat-soluble vitamin syndromes, mineral deficits and nutrient excess.
+
+animal:
+  model: hookworm
+  name: Hookworm
+  story: >-
+    Hookworms are intestinal, blood-feeding roundworms whose larvae enter through skin from warm, moist soil. Chronic blood loss makes hookworm infection a leading cause of anaemia and undernutrition in low-income regions.
+  source: wikipedia-hookworm
+  where: Lead paragraph and Life cycle
+  link: https://en.wikipedia.org/wiki/Hookworm
+
+concepts:
+  - id: protein-energy-undernutrition
+    title: Protein–energy undernutrition
+    summary: >-
+      Sustained shortfall wastes muscle (marasmus) or lowers plasma proteins with oedema (kwashiorkor), weakening immunity and wound repair.
+    level: expert
+    needs: [energy-balance-and-basal-rate, biochemistry/long-fasting]
+    related: [microcirculation-and-starling-forces]
+    aliases: [marasmus, kwashiorkor, sarcopenia]
+    sources: [norman-malnutrition-older-adultsrecent-advances, gibson-principles-nutritional-assessment]
+
+  - id: refeeding-syndrome-physiology
+    title: Refeeding syndrome electrolyte shifts
+    summary: >-
+      Abrupt carbohydrate return after prolonged starvation surges insulin, driving phosphate, potassium and magnesium into cells and straining heart rhythm.
+    level: expert
+    needs: [protein-energy-undernutrition, water-and-electrolyte-balance]
+    related: [cardiac-arrhythmias-mechanisms]
+    aliases: [hypophosphataemia, refeeding-shifts]
+    sources: [wikipedia-refeeding-syndrome]
+
+  - id: water-soluble-vitamin-deficiencies
+    title: Water-soluble vitamin syndromes
+    summary: >-
+      Deficits impair collagen (scurvy), nerve energy (beriberi), skin–gut redox (pellagra) or red-cell DNA synthesis (megaloblastic anaemia).
+    level: expert
+    needs: [biochemistry/b-vitamins, biochemistry/vitamin-b12, biochemistry/vitamin-c-and-collagen]
+    related: [anaemia-classification-and-mechanisms]
+    aliases: [scurvy, beriberi, pellagra]
+    sources: [wikipedia-scurvy, gibson-principles-nutritional-assessment]
+
+  - id: fat-soluble-vitamin-syndromes
+    title: Fat-soluble vitamin deficiencies
+    summary: >-
+      Malabsorption or poor supply of A, D, E and K impairs night vision, bone mineralisation (rickets), membranes and clotting factors.
+    level: expert
+    needs: [biochemistry/fat-soluble-vitamins, calcium-and-parathyroid-homeostasis]
+    related: [coagulopathies-and-bleeding-disorders]
+    aliases: [rickets, osteomalacia, xerophthalmia]
+    sources: [wikipedia-rickets, gibson-principles-nutritional-assessment]
+
+  - id: iron-iodine-zinc-pathophysiology
+    title: Iron, iodine and zinc deficits
+    summary: >-
+      Low iron limits haemoglobin, low iodine enlarges thyroid (goitre) and low zinc slows growth, skin repair and immunity.
+    level: expert
+    needs: [micronutrients-and-trace-minerals, anaemia-classification-and-mechanisms]
+    related: [thyroid-and-adrenal-dysfunction]
+    aliases: [goitre, iron-deficiency-anaemia]
+    sources: [means-iron-deficiency-iron-deficiency, gibson-principles-nutritional-assessment]
+
+  - id: nutrient-excess-and-toxicity
+    title: Vitamin and mineral excess states
+    summary: >-
+      Because fat-soluble vitamins and minerals accumulate, excessive stores injure liver, bone, kidneys or nerves through hypercalcaemia, overload or oxidation.
+    level: expert
+    needs: [fat-soluble-vitamin-syndromes, iron-iodine-zinc-pathophysiology]
+    related: [biochemistry/handling-iron]
+    aliases: [hypervitaminosis, haemochromatosis]
+    sources: [gibson-principles-nutritional-assessment, norman-malnutrition-older-adultsrecent-advances]
+
+lessons:
+  - id: starvation-and-refeeding
+    title: Undernutrition and refeeding shifts
+    short: Starvation and refeeding
+    goal: Connect prolonged wasting with sudden intracellular electrolyte drops.
+    teaches: [protein-energy-undernutrition, refeeding-syndrome-physiology, water-soluble-vitamin-deficiencies]
+
+  - id: vitamins-minerals-and-excess
+    title: Vitamins, minerals and excess
+    short: Vitamins and excess
+    goal: Trace how missing or surplus vitamins and minerals damage specific organs.
+    teaches: [fat-soluble-vitamin-syndromes, iron-iodine-zinc-pathophysiology, nutrient-excess-and-toxicity]
+
+checkpoint:
+  id: nutritional-deficiency-and-excess-checkpoint
+  title: Read nutrient syndromes
+  short: Checkpoint
+  goal: Link vitamin, mineral and refeeding defects to their organ mechanisms.

@@ -1,0 +1,90 @@
+format: unit/1
+id: screening-and-diagnostic-statistics
+title: Screening and diagnostic statistics
+question: Why can an accurate screening test still fool an entire population?
+summary: Predictive values, ROC curves and likelihood ratios, lead-time and length-time bias, overdiagnosis, social determinants and outbreak investigation.
+
+animal:
+  model: guinea-worm
+  name: Guinea worm
+  story: >-
+    Transmitted via freshwater copepods, Guinea worm disease is targeted to be the second human infectious disease eradicated after smallpox. Down from over twenty countries in 1986, it remained endemic in five countries in 2023.
+  source: wikipedia-dracunculus-medinensis
+  where: Lead paragraph, Life cycle and Epidemiology sections
+  link: https://en.wikipedia.org/wiki/Dracunculus_medinensis
+
+concepts:
+  - id: predictive-values-and-prevalence
+    title: Predictive values and base rate
+    summary: >-
+      Positive predictive value drops sharply when a disease is rare, even if test sensitivity and specificity look impressive.
+    level: expert
+    needs: [incidence-and-prevalence, mathematics/bayes-theorem]
+    aliases: [ppv-and-npv, base-rate-fallacy]
+    sources: [wikipedia-positive-and-negative-predictive-values, bazan-principles-epidemiology]
+
+  - id: roc-curves-and-likelihood-ratios
+    title: ROC curves and likelihood ratios
+    summary: >-
+      Shifting a cutoff trades false alarms against missed cases; ROC area and likelihood ratios summarise test separation across thresholds.
+    level: expert
+    needs: [predictive-values-and-prevalence]
+    related: [mathematics/confidence-intervals]
+    aliases: [auroc, likelihood-ratio]
+    sources: [wikipedia-receiver-operating-characteristic, bazan-principles-epidemiology]
+
+  - id: lead-time-and-length-time-bias
+    title: Lead-time and length-time bias
+    summary: >-
+      Earlier detection stretches measured survival without extending life, while slow-growing tumours are disproportionately caught by periodic screens.
+    level: expert
+    needs: [cohort-and-case-control-studies, mathematics/survival-analysis]
+    aliases: [lead-time-bias, length-time-bias]
+    sources: [wikipedia-lead-time-bias, bazan-principles-epidemiology]
+
+  - id: overdiagnosis-and-screening-harms
+    title: Overdiagnosis in screening
+    summary: >-
+      Sensitive tests uncover indolent lesions that would never cause illness, inflating apparent incidence and exposing people to unnecessary follow-up.
+    level: expert
+    needs: [lead-time-and-length-time-bias, dysplasia-to-carcinoma-progression]
+    aliases: [indolent-lesions, dcis-overdiagnosis]
+    sources: [wikipedia-overdiagnosis, team-ductal-carcinoma-situ-treat]
+
+  - id: social-determinants-of-health
+    title: Social determinants of health
+    summary: >-
+      Income, housing, education and neighbourhood environments drive wide, persistent gaps in illness and lifespan across societies.
+    level: expert
+    needs: [selection-and-information-bias, mathematics/causal-inference]
+    aliases: [health-inequalities, social-epidemiology]
+    sources: [diez-roux-social-epidemiology, bazan-principles-epidemiology]
+
+  - id: outbreak-investigation-and-surveillance
+    title: Outbreak investigation steps
+    summary: >-
+      Case definitions, epidemic curves, contact tracing and pathogen genomes locate sources while distinguishing true surges from reporting artefacts.
+    level: expert
+    needs: [incidence-and-prevalence, ecology/basic-reproduction-number, bioinformatics/genomic-epidemiology]
+    related: [ecology/sir-model, ecology/herd-immunity]
+    aliases: [epi-curve, public-health-surveillance]
+    sources: [bazan-principles-epidemiology, wikipedia-dracunculus-medinensis]
+
+lessons:
+  - id: base-rates-and-roc-curves
+    title: Base rates, ROC and likelihoods
+    short: Base rates and ROC
+    goal: Calculate predictive values and weigh false positives against missed cases.
+    teaches: [predictive-values-and-prevalence, roc-curves-and-likelihood-ratios, lead-time-and-length-time-bias]
+
+  - id: overdiagnosis-society-outbreaks
+    title: Overdiagnosis, society and outbreaks
+    short: Screening and outbreaks
+    goal: Separate real benefit from screening bias, social gaps and outbreak noise.
+    teaches: [overdiagnosis-and-screening-harms, social-determinants-of-health, outbreak-investigation-and-surveillance]
+
+checkpoint:
+  id: screening-and-diagnostic-statistics-checkpoint
+  title: Audit a screening test
+  short: Checkpoint
+  goal: Evaluate predictive values, ROC cutoffs, screening biases and outbreak curves.

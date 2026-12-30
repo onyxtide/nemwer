@@ -1,0 +1,92 @@
+format: unit/1
+id: digestive-and-hepatic-physiology
+title: Digestive and hepatic physiology
+question: How do the gut and liver turn meals into steady internal chemistry?
+summary: Peristalsis, gastric acid barrier, intestinal absorption, bile recycling, liver lobule zonation and glucose–ammonia handling.
+
+animal:
+  model: woodchuck
+  name: Woodchuck
+  story: >-
+    The eastern woodchuck hosts woodchuck hepatitis virus, a close relative of human hepatitis B virus. Like the human virus, it causes both short-term and chronic liver infections and is linked to liver cancer.
+  source: wikipedia-woodchuck-hepatitis-virus
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Woodchuck_hepatitis_virus
+
+concepts:
+  - id: gi-motility-and-peristalsis
+    title: Peristalsis, sphincters and ENS
+    summary: >-
+      Coordinated smooth-muscle waves and ring-like sphincters mix and propel food, guided by the gut's own nerve network.
+    level: core
+    needs: [alimentary-tract-overview, neuroscience/autonomic-nervous-system]
+    aliases: [peristalsis, enteric-nervous-system]
+    sources: [wikipedia-gastrointestinal-tract, kimball-biology]
+
+  - id: gastric-acid-and-mucosal-barrier
+    title: Stomach acid and mucosal protection
+    summary: >-
+      Parietal cells secrete hydrochloric acid to unfold proteins and kill microbes while bicarbonate-rich mucus shields the stomach wall.
+    level: core
+    needs: [gi-motility-and-peristalsis]
+    related: [biochemistry/digestive-enzymes]
+    aliases: [gastric-acid, mucosal-barrier]
+    sources: [wikipedia-gastrointestinal-tract, kimball-biology]
+
+  - id: intestinal-absorption-pathways
+    title: Villi and nutrient absorption
+    summary: >-
+      Folded villi and microvilli route sugars and amino acids into portal blood while packaging digested fats into lymph chylomicrons.
+    level: core
+    needs: [liver-gallbladder-pancreas, macronutrients-in-the-body]
+    related: [biochemistry/lipoproteins]
+    aliases: [microvilli, chylomicrons]
+    sources: [wikipedia-gastrointestinal-tract, kimball-biology]
+
+  - id: enterohepatic-bile-circulation
+    title: Enterohepatic bile recycling
+    summary: >-
+      Liver-made bile salts emulsify dietary fats in the duodenum and are mostly reclaimed in the ileum for reuse.
+    level: core
+    needs: [intestinal-absorption-pathways]
+    aliases: [bile-acids, enterohepatic-cycle]
+    sources: [wikipedia-enterohepatic-circulation]
+
+  - id: hepatic-lobule-and-zonation
+    title: Liver lobules and metabolic zonation
+    summary: >-
+      Blood flows from oxygen-rich portal triads towards central veins, assigning different chemical jobs to hepatocytes along each zone.
+    level: core
+    needs: [liver-gallbladder-pancreas]
+    related: [biochemistry/organs-and-their-fuels]
+    aliases: [liver-zonation, portal-triad]
+    sources: [wikipedia-lobules-of-liver, martini-liver-zonation]
+
+  - id: glucose-and-ammonia-handling
+    title: First-pass fuel and ammonia detox
+    summary: >-
+      Hepatocytes buffer meal-time blood glucose via glycogen, synthesise plasma proteins and convert toxic ammonia into excretable urea.
+    level: core
+    needs: [hepatic-lobule-and-zonation, biochemistry/fed-and-fasting]
+    related: [biochemistry/haem-breakdown]
+    aliases: [urea-cycle-organ, hepatic-glucose-buffering]
+    sources: [martini-liver-zonation, wikipedia-lobules-of-liver]
+
+lessons:
+  - id: waves-acid-and-absorption
+    title: Waves, acid and absorption
+    short: Gut waves and absorption
+    goal: Follow food past sphincters, stomach acid and absorptive villi.
+    teaches: [gi-motility-and-peristalsis, gastric-acid-and-mucosal-barrier, intestinal-absorption-pathways]
+
+  - id: bile-and-liver-zonation
+    title: Bile and liver zonation
+    short: Bile and liver zones
+    goal: See how bile recycles and hepatocyte zones clear ammonia and buffer glucose.
+    teaches: [enterohepatic-bile-circulation, hepatic-lobule-and-zonation, glucose-and-ammonia-handling]
+
+checkpoint:
+  id: digestive-and-hepatic-physiology-checkpoint
+  title: Process a meal
+  short: Checkpoint
+  goal: Trace digestion, bile recycling and zoned liver processing from mouth to vein.

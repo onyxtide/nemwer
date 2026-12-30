@@ -1,0 +1,93 @@
+format: unit/1
+id: precision-medicine-and-frontiers
+title: Precision medicine and frontiers
+question: Where do organ crosstalk, lab models and data science meet uncertainty?
+summary: Biomarker validation and reference ranges, cardio–renal–metabolic crosstalk, organoids, radiomics, AI bias and the exposome.
+
+animal:
+  model: white-footed-mouse
+  name: White-footed mouse
+  story: >-
+    The white-footed mouse is a competent wildlife reservoir for Borrelia burgdorferi, which causes Lyme disease, and carries hantaviruses, illustrating how ecological hosts intersect with human exposomes and emerging disease risk.
+  source: wikipedia-white-footed-mouse
+  where: Diseases section
+  link: https://en.wikipedia.org/wiki/White-footed_mouse
+
+concepts:
+  - id: biomarker-validation-and-reference-ranges
+    title: Reference ranges and biomarker limits
+    summary: >-
+      Normal laboratory intervals usually enclose the middle 95 per cent of healthy people, so healthy outliers routinely appear flagged.
+    level: expert
+    needs: [predictive-values-and-prevalence, mathematics/confidence-intervals]
+    related: [mathematics/meta-analysis]
+    aliases: [reference-interval, biomarker-validation]
+    sources: [wikipedia-reference-range, pulumati-technological-advancements-cancer-diagnostics]
+
+  - id: cardio-renal-metabolic-crosstalk
+    title: Cardio–renal–metabolic crosstalk
+    summary: >-
+      Heart failure, chronic kidney disease and metabolic diabetes reinforce each other through shared inflammation, hormones and haemodynamic load.
+    level: expert
+    needs: [heart-failure-systolic-diastolic, chronic-kidney-disease-progression, metabolic-syndrome-and-insulin-resistance]
+    aliases: [crm-syndrome, cardiorenal]
+    sources: [marassi-cardio-renal-metabolic-connection, yuan-signaling-pathways-chronic-kidney]
+
+  - id: organoids-as-disease-models
+    title: Organoids as human disease models
+    summary: >-
+      Stem-cell-derived mini-organs mirror tissue architecture in a dish, yet still lack full blood flow, nerves and immune feedback.
+    level: expert
+    needs: [four-tissue-types, chronic-kidney-disease-progression]
+    related: [cell-biology/specialised-cell]
+    aliases: [kidney-organoids, mini-organs]
+    sources: [davies-kidney-organoids]
+
+  - id: radiomics-and-digital-pathology
+    title: Radiomics and quantitative imaging
+    summary: >-
+      Software extracts texture, shape and intensity features invisible to the eye from scans, though scanner differences easily corrupt reproducibility.
+    level: expert
+    needs: [x-ray-and-ct-attenuation, mri-tissue-contrast-physics]
+    related: [mathematics/meta-analysis]
+    aliases: [quantitative-imaging, digital-pathology]
+    sources: [timmeren-radiomics-medical-imaginghow-guide, arnold-lowfield-mri-clinical-promise]
+
+  - id: ai-bias-in-health-data
+    title: Bias and shift in clinical AI
+    summary: >-
+      Health datasets reflect unequal access, coding habits and demographics; models trained on them can underperform across underrepresented groups.
+    level: expert
+    needs: [radiomics-and-digital-pathology, social-determinants-of-health]
+    related: [selection-and-information-bias]
+    aliases: [algorithmic-bias-health, dataset-shift]
+    sources: [nazer-bias-artificial-intelligence]
+
+  - id: exposome-and-multimorbidity
+    title: The exposome and multimorbidity
+    summary: >-
+      Cumulative chemical, dietary, infectious, physical and social exposures interact across decades to drive coexisting chronic diseases.
+    level: expert
+    needs: [cardio-renal-metabolic-crosstalk, climate-and-air-pollution-health]
+    related: [genetics/mendelian-randomisation, genetics/penetrance]
+    aliases: [exposome, multimorbidity]
+    sources: [wikipedia-exposome, diez-roux-social-epidemiology]
+
+lessons:
+  - id: ranges-crosstalk-and-organoids
+    title: Ranges, crosstalk and organoids
+    short: Crosstalk and organoids
+    goal: Weigh statistical cutoffs, organ feedback loops and lab mini-organ limits.
+    teaches: [biomarker-validation-and-reference-ranges, cardio-renal-metabolic-crosstalk, organoids-as-disease-models]
+
+  - id: radiomics-ai-and-exposome
+    title: Radiomics, AI bias and exposome
+    short: Radiomics and exposome
+    goal: Spot scanner artefacts, dataset bias and lifelong interacting exposures.
+    teaches: [radiomics-and-digital-pathology, ai-bias-in-health-data, exposome-and-multimorbidity]
+
+checkpoint:
+  id: precision-medicine-and-frontiers-checkpoint
+  title: Question the frontier
+  short: Checkpoint
+  goal: Critique reference ranges, organ models, radiomics, AI bias and multimorbidity.

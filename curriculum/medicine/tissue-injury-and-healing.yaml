@@ -1,0 +1,107 @@
+format: unit/1
+id: tissue-injury-and-healing
+title: Tissue injury and healing
+question: What happens inside living tissue when cells are stressed, starved or torn?
+summary: Cellular adaptation, necrosis, wound-healing stages, fibrosis and scars, oedema, haemostasis and Virchow's triad.
+
+animal:
+  model: cairo-spiny-mouse
+  name: Cairo spiny mouse
+  story: >-
+    African spiny mice, including Acomys cahirinus, can shed fragile skin when grabbed by predators and completely regrow hair follicles, sweat glands, fur and cartilage with little or no scarring. Distinct macrophage responses appear to steer this repair.
+  source: wikipedia-spiny-mouse
+  where: Autotomy and tissue regeneration section
+  link: https://en.wikipedia.org/wiki/Spiny_mouse
+
+concepts:
+  - id: cellular-adaptation-hypertrophy-atrophy
+    title: Hypertrophy, hyperplasia and atrophy
+    summary: >-
+      Stressed organs adapt by enlarging cells, dividing faster, shrinking or swapping tissue linings—changes that may reverse when stress stops.
+    level: core
+    needs: [four-tissue-types]
+    related: [cell-biology/apoptosis]
+    aliases: [hypertrophy, metaplasia, atrophy]
+    sources: [barr-biochemical-basis-disease, kimball-biology]
+
+  - id: necrosis-and-ischaemic-injury
+    title: Ischaemia and necrotic cell death
+    summary: >-
+      Lost blood flow starves cells of oxygen and ATP; unlike tidy apoptosis, necrosis bursts membranes and ignites local inflammation.
+    level: core
+    needs: [cellular-adaptation-hypertrophy-atrophy, microbiology-and-immunology/inflammation]
+    related: [cell-biology/apoptosis]
+    aliases: [necrosis, ischaemia]
+    sources: [barr-biochemical-basis-disease, aroca-crevillen-neutrophils-physiology-pathology]
+
+  - id: wound-healing-phases
+    title: Four phases of wound healing
+    summary: >-
+      Haemostasis, inflammation, new-tissue proliferation and long remodelling close torn skin, restoring barrier strength gradually over months.
+    level: core
+    needs: [skin-layers-and-barriers, microbiology-and-immunology/inflammation]
+    related: [biochemistry/vitamin-c-and-collagen]
+    aliases: [granulation-tissue, tissue-repair]
+    sources: [wikipedia-wound-healing, wilkinson-wound-healing]
+
+  - id: fibrosis-and-scar-remodelling
+    title: Fibrosis and chronic scarring
+    summary: >-
+      Repeated injury keeps myofibroblasts depositing stiff collagen, replacing working organ cells with scar tissue that impairs function.
+    level: core
+    needs: [wound-healing-phases]
+    related: [cell-biology/extracellular-matrix]
+    aliases: [scar-tissue, organ-fibrosis]
+    sources: [wilkinson-wound-healing, huang-kidney-fibrosis-mechanisms-therapeutic]
+
+  - id: oedema-and-fluid-shifts
+    title: Oedema and fluid imbalance
+    summary: >-
+      Raised capillary pressure, low plasma oncotic pull or blocked lymph vessels force excess watery fluid into surrounding interstitial spaces.
+    level: core
+    needs: [microcirculation-and-starling-forces]
+    aliases: [oedema, interstitial-fluid-accumulation]
+    sources: [wikipedia-edema, davis-transport-immune-functions-lymphatic]
+
+  - id: haemostasis-and-platelets-clinical
+    title: Primary and secondary haemostasis
+    summary: >-
+      Platelets first plug a torn vessel wall via adhesion receptors, then fibrin meshes lock the clot until repair dissolves it.
+    level: core
+    needs: [blood-composition-overview, biochemistry/clotting-cascade]
+    aliases: [platelet-plug, fibrinolysis]
+    sources: [wikipedia-wound-healing, nader-blood-rheology-key-parameters]
+
+  - id: thrombosis-and-virchow-triad
+    title: Virchow's triad and thrombosis
+    summary: >-
+      Endothelial injury, sluggish or turbulent blood flow and hypercoagulable states jointly tip haemostasis towards unwanted intravascular clots.
+    level: core
+    needs: [haemostasis-and-platelets-clinical, blood-vessels-and-circulation]
+    aliases: [virchows-triad, thrombosis]
+    sources: [wikipedia-virchows-triad, wikipedia-thrombosis]
+
+lessons:
+  - id: stress-death-and-repair
+    title: Stress, cell death and repair
+    short: Death and repair
+    goal: Contrast orderly adaptation and healing with ischaemic necrosis.
+    teaches: [cellular-adaptation-hypertrophy-atrophy, necrosis-and-ischaemic-injury, wound-healing-phases]
+
+  - id: scars-and-oedema
+    title: Chronic scars and oedema
+    short: Scars and oedema
+    goal: See how excess collagen stiffens organs and imbalanced Starling forces pool fluid.
+    teaches: [fibrosis-and-scar-remodelling, oedema-and-fluid-shifts]
+
+  - id: haemostasis-and-thrombosis
+    title: Haemostasis and Virchow's triad
+    short: Clotting and triad
+    goal: Follow normal clot plugs into the three conditions that trigger thrombosis.
+    teaches: [haemostasis-and-platelets-clinical, thrombosis-and-virchow-triad]
+
+checkpoint:
+  id: tissue-injury-and-healing-checkpoint
+  title: Repair or scar
+  short: Checkpoint
+  goal: Classify cell adaptations, healing phases, fibrosis, oedema and clot risks.

@@ -1,0 +1,93 @@
+format: unit/1
+id: cancer-in-organs-and-staging
+title: Cancer in organs and staging
+question: How is a tumour classified, staged and tracked as it reshapes an organ?
+summary: Dysplasia to carcinoma in situ, tissue types of cancer, TNM staging and grade, organ tropism of metastasis, paraneoplastic effects and liquid biopsy.
+
+animal:
+  model: green-swordtail
+  name: Green swordtail
+  story: >-
+    Since the 1920s, crosses between Xiphophorus species including the green swordtail (X. hellerii) have revealed how spontaneous melanoma arises when an oncogene (xmrk) escapes a repressor gene on another chromosome.
+  source: wikipedia-xiphophorus
+  where: Research and Human uses sections
+  link: https://en.wikipedia.org/wiki/Xiphophorus
+
+concepts:
+  - id: dysplasia-to-carcinoma-progression
+    title: Dysplasia to carcinoma in situ
+    summary: >-
+      Epithelial linings accumulate disorder from hyperplasia to dysplasia to carcinoma in situ before cells breach the basement membrane.
+    level: advanced
+    needs: [cell-biology/cancer-cell, genetics/driver-mutation]
+    related: [genetics/two-hit-hypothesis, genetics/clonal-evolution]
+    aliases: [carcinoma-in-situ, premalignant-lesion]
+    sources: [team-ductal-carcinoma-situ-treat, barr-biochemical-basis-disease]
+
+  - id: carcinoma-sarcoma-and-haematologic
+    title: Major tissue classes of cancer
+    summary: >-
+      Clinicians group malignancies by cell origin: epithelial carcinomas, mesenchymal sarcomas, blood-cell leukaemias, lymphomas and melanomas.
+    level: advanced
+    needs: [four-tissue-types, dysplasia-to-carcinoma-progression]
+    related: [genetics/oncogene, genetics/tumour-suppressor]
+    aliases: [sarcoma, leukaemia, lymphoma]
+    sources: [kantarjian-acute-myeloid-leukemia-current, barr-biochemical-basis-disease]
+
+  - id: tnm-staging-and-grading
+    title: TNM staging and tumour grading
+    summary: >-
+      Grade scores microscopic cell abnormality; TNM stage maps primary tumour size and extent (T), lymph nodes (N) and distant spread (M).
+    level: advanced
+    needs: [carcinoma-sarcoma-and-haematologic, lymphatic-system-overview]
+    aliases: [tnm-stage, histological-grade]
+    sources: [wikipedia-tnm-staging-system, pulumati-technological-advancements-cancer-diagnostics]
+
+  - id: metastatic-organ-tropism
+    title: Organ tropism in metastasis
+    summary: >-
+      Spreading cells settle where venous drainage and friendly local soil match—often liver, lungs, bone or brain.
+    level: advanced
+    needs: [tnm-staging-and-grading, cell-biology/cell-invasion]
+    related: [cell-biology/tumour-microenvironment]
+    aliases: [seed-and-soil, distant-metastasis]
+    sources: [lin-tumor-associated-macrophages-tumor, lusby-tumour-invasion]
+
+  - id: paraneoplastic-and-cachexia-syndromes
+    title: Paraneoplastic syndromes and cachexia
+    summary: >-
+      Tumours can injure distant organs indirectly via ectopic hormones, immune cross-reactions or inflammatory wasting of muscle and fat.
+    level: advanced
+    needs: [tnm-staging-and-grading, energy-balance-and-basal-rate]
+    related: [endocrine-glands-overview]
+    aliases: [paraneoplastic, cancer-cachexia]
+    sources: [wikipedia-paraneoplastic-syndrome, moyer-apoptosis-cancer]
+
+  - id: tumour-markers-and-liquid-biopsy
+    title: Tumour markers and liquid biopsy
+    summary: >-
+      Shed proteins and circulating tumour DNA in blood track molecular changes non-invasively, though normal tissues can raise false alarms.
+    level: advanced
+    needs: [carcinoma-sarcoma-and-haematologic, genetics/genetic-testing]
+    related: [genetics/mutational-signature]
+    aliases: [ctdna, circulating-tumour-cells]
+    sources: [wikipedia-liquid-biopsy, pulumati-technological-advancements-cancer-diagnostics]
+
+lessons:
+  - id: origins-grade-and-stage
+    title: Origins, grading and TNM stage
+    short: Origins and TNM stage
+    goal: Follow dysplasia into invasive classes and distinguish grade from stage.
+    teaches: [dysplasia-to-carcinoma-progression, carcinoma-sarcoma-and-haematologic, tnm-staging-and-grading]
+
+  - id: spread-systemic-effects-markers
+    title: Spread, whole-body effects and markers
+    short: Spread and markers
+    goal: Map where metastases land, why wasting happens and what blood reveals.
+    teaches: [metastatic-organ-tropism, paraneoplastic-and-cachexia-syndromes, tumour-markers-and-liquid-biopsy]
+
+checkpoint:
+  id: cancer-in-organs-and-staging-checkpoint
+  title: Stage the tumour
+  short: Checkpoint
+  goal: Classify origin, grade, TNM stage, spread and blood-marker limits.

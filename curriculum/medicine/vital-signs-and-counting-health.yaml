@@ -1,0 +1,90 @@
+format: unit/1
+id: vital-signs-and-counting-health
+title: Vital signs and counting health
+question: How do we measure health in one body and across a whole population?
+summary: Core vital signs, blood pressure, pulse oximetry, signs versus symptoms, incidence, prevalence and mortality rates.
+
+animal:
+  model: arctic-ground-squirrel
+  name: Arctic ground squirrel
+  story: >-
+    During hibernation, an Arctic ground squirrel's core temperature falls to −2.9 °C and its heart rate drops to about one beat per minute. Even with subzero blood, its brain stays just above freezing.
+  source: wikipedia-arctic-ground-squirrel
+  where: Hibernation section
+  link: https://en.wikipedia.org/wiki/Arctic_ground_squirrel
+
+concepts:
+  - id: vital-signs-overview
+    title: The four classic vital signs
+    summary: >-
+      Body temperature, pulse rate, breathing rate and blood pressure give rapid snapshots of circulation, respiration and heat balance.
+    level: foundations
+    needs: [heart-chambers-and-valves, breathing-mechanics-overview, thermoneutral-skin-response]
+    aliases: [vital-signs, observations]
+    sources: [wikipedia-vital-signs, nolan-applied-human-anatomy]
+
+  - id: blood-pressure-measurement
+    title: Systolic and diastolic blood pressure
+    summary: >-
+      Arterial pressure peaks when ventricles contract and troughs when they relax, measured non-invasively with pressure cuffs or pulse sensors.
+    level: foundations
+    needs: [vital-signs-overview]
+    related: [biophysics/flow-through-a-tube]
+    aliases: [systolic-and-diastolic, sphygmomanometer]
+    sources: [wikipedia-blood-pressure, mukkamala-cuffless-blood-pressure]
+
+  - id: pulse-oximetry-basics
+    title: Light-based pulse oximetry
+    summary: >-
+      Fingertip oximeters shine red and infrared light through skin to estimate how much arterial haemoglobin carries oxygen.
+    level: foundations
+    needs: [gas-exchange-in-tissues, physics/electromagnetic-spectrum]
+    related: [biochemistry/myoglobin-and-haemoglobin]
+    aliases: [spo2, oximetry]
+    sources: [wikipedia-pulse-oximetry]
+
+  - id: clinical-signs-and-symptoms
+    title: Signs, symptoms and syndromes
+    summary: >-
+      Symptoms are felt by the person, signs are observed or measured, and recurring clusters form recognisable syndromes.
+    level: foundations
+    needs: [vital-signs-overview]
+    aliases: [symptom-vs-sign, syndrome]
+    sources: [wikipedia-vital-signs, bazan-principles-epidemiology]
+
+  - id: incidence-and-prevalence
+    title: Incidence and prevalence
+    summary: >-
+      Incidence counts new cases appearing over time; prevalence counts all existing cases at one moment or period.
+    level: foundations
+    needs: [mathematics/sampling]
+    aliases: [disease-frequency, attack-rate]
+    sources: [wikipedia-incidence-epidemiology, wikipedia-prevalence, bazan-principles-epidemiology]
+
+  - id: mortality-and-morbidity-rates
+    title: Mortality and morbidity measures
+    summary: >-
+      Crude, cause-specific and case-fatality rates compare illness and death fairly when populations differ in size.
+    level: foundations
+    needs: [incidence-and-prevalence]
+    aliases: [case-fatality-rate, morbidity]
+    sources: [bazan-principles-epidemiology]
+
+lessons:
+  - id: reading-vital-signs
+    title: Reading the body's vital signs
+    short: Reading vital signs
+    goal: Interpret temperature, pulse, breathing, pressure and oximetry together.
+    teaches: [vital-signs-overview, blood-pressure-measurement, pulse-oximetry-basics]
+
+  - id: counting-illness-in-crowds
+    title: Counting illness in crowds
+    short: Counting illness
+    goal: Separate symptoms from signs and new cases from existing burden.
+    teaches: [clinical-signs-and-symptoms, incidence-and-prevalence, mortality-and-morbidity-rates]
+
+checkpoint:
+  id: vital-signs-and-counting-health-checkpoint
+  title: Measure one and many
+  short: Checkpoint
+  goal: Interpret vital signs alongside incidence, prevalence and fatality rates.

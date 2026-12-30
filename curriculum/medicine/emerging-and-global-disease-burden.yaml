@@ -1,0 +1,92 @@
+format: unit/1
+id: emerging-and-global-disease-burden
+title: Emerging and global disease burden
+question: How do microbes, vectors, age and climate reshape global illness?
+summary: DALYs and burden metrics, epidemiological transition, zoonotic and vector-borne organ syndromes, AMR burden, post-viral syndromes and climate health.
+
+animal:
+  model: blackfly
+  name: Blackfly
+  story: >-
+    Female blackflies in the genus Simulium feed on blood for egg production and spread several diseases, including river blindness. Mature adults can disperse tens or hundreds of miles from flowing freshwater, complicating disease control efforts.
+  source: wikipedia-black-fly
+  where: Ecology and Public health sections
+  link: https://en.wikipedia.org/wiki/Black_fly
+
+concepts:
+  - id: dalys-and-global-burden-metrics
+    title: DALYs, YLL and YLD metrics
+    summary: >-
+      Disability-adjusted life years combine years lost to early death with weighted years lived with illness or disability.
+    level: expert
+    needs: [mortality-and-morbidity-rates, age-standardisation-of-rates]
+    aliases: [daly, disease-burden]
+    sources: [wikipedia-disability-adjusted-life-year, murray-antimicrobial-resistance-burden-2019]
+
+  - id: epidemiological-transition
+    title: The epidemiological transition
+    summary: >-
+      Sanitation, vaccines and longer lives shift populations from dominant acute infections toward chronic cardiovascular, metabolic and neoplastic burdens.
+    level: expert
+    needs: [dalys-and-global-burden-metrics]
+    related: [biology/ageing, ecology/herd-immunity]
+    aliases: [demographic-transition-health]
+    sources: [wikipedia-epidemiological-transition, marassi-cardio-renal-metabolic-connection]
+
+  - id: zoonotic-and-vector-organ-syndromes
+    title: Zoonotic and vector-borne syndromes
+    summary: >-
+      Spillover pathogens and insect vectors target distinct organs—blood cells, liver, kidneys, nerves or heart—shaping geographic disease patterns.
+    level: expert
+    needs: [ecology/spillover, ecology/reservoir-host, microbiology-and-immunology/disease-vector]
+    related: [microbiology-and-immunology/malaria-parasite, microbiology-and-immunology/virus-emergence]
+    aliases: [neglected-tropical-diseases, vector-borne-disease]
+    sources: [wikipedia-chagas-disease, wikipedia-black-fly, wikipedia-puumala-virus]
+
+  - id: antimicrobial-resistance-burden
+    title: Global burden of resistant infections
+    summary: >-
+      Resistant bacterial infections elevate deaths and hospital stays worldwide, tracked systematically by separating attributable from associated mortality.
+    level: expert
+    needs: [dalys-and-global-burden-metrics, microbiology-and-immunology/antibiotic-resistance]
+    related: [healthcare-associated-infections]
+    aliases: [amr-burden]
+    sources: [murray-antimicrobial-resistance-burden-2019, salam-antimicrobial-resistance-growing-serious]
+
+  - id: post-viral-chronic-syndromes
+    title: Post-viral multisystem syndromes
+    summary: >-
+      After acute infection clears, lingering inflammation, microvascular clots, immune dysregulation or viral persistence may drive lasting organ symptoms.
+    level: expert
+    needs: [sepsis-and-septic-shock, microbiology-and-immunology/immune-memory]
+    aliases: [long-covid, pasc]
+    sources: [proal-long-covid-or-post]
+
+  - id: climate-and-air-pollution-health
+    title: Extreme weather, smoke and health
+    summary: >-
+      Heat extremes, floods, wildfire particulates and shifting vector habitats strain cardiovascular, lung and renal systems unequally across regions.
+    level: expert
+    needs: [social-determinants-of-health, zoonotic-and-vector-organ-syndromes]
+    related: [obstructive-lung-disease-asthma-copd]
+    aliases: [climate-health, wildfire-smoke-health]
+    sources: [ebi-extreme-weather-climate-change]
+
+lessons:
+  - id: measuring-global-burden
+    title: DALYs, transition and vectors
+    short: Global burden and vectors
+    goal: Compare fatal and non-fatal illness across regions, ages and vectors.
+    teaches: [dalys-and-global-burden-metrics, epidemiological-transition, zoonotic-and-vector-organ-syndromes]
+
+  - id: amr-long-covid-and-climate
+    title: AMR, post-viral and climate health
+    short: AMR and climate health
+    goal: Assess resistant infection deaths, lingering syndromes and heat or smoke strain.
+    teaches: [antimicrobial-resistance-burden, post-viral-chronic-syndromes, climate-and-air-pollution-health]
+
+checkpoint:
+  id: emerging-and-global-disease-burden-checkpoint
+  title: Map global risk
+  short: Checkpoint
+  goal: Interpret DALYs, shifts in disease burden, AMR counts and climate exposures.

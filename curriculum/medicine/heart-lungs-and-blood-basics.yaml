@@ -1,0 +1,94 @@
+format: unit/1
+id: heart-lungs-and-blood-basics
+title: Heart, lungs and blood basics
+question: How do heart, lungs and blood keep every tissue supplied?
+summary: Heart chambers and valves, twin circulations, blood components, airways, alveoli and basic breathing mechanics.
+
+animal:
+  model: rhesus-macaque
+  name: Rhesus macaque
+  story: >-
+    In 1939, Karl Landsteiner and Alexander Wiener discovered a red-cell antigen first seen using rhesus macaque blood. Although the human protein later proved distinct, the name Rh blood group remained in worldwide use.
+  source: wikipedia-rh-blood-group-system
+  where: History section
+  link: https://en.wikipedia.org/wiki/Rh_blood_group_system
+
+concepts:
+  - id: heart-chambers-and-valves
+    title: Heart chambers and valves
+    summary: >-
+      Two atria collect returning blood and two ventricles eject it through four one-way valves that prevent backflow.
+    level: foundations
+    needs: [organ-systems-overview]
+    related: [biophysics/heart-as-a-pump]
+    aliases: [atrium-and-ventricle, heart-valves]
+    sources: [wikipedia-heart-valve, nolan-applied-human-anatomy]
+
+  - id: blood-vessels-and-circulation
+    title: Systemic and pulmonary circuits
+    summary: >-
+      Arteries carry blood from the heart to capillary beds and veins return it through lung and body loops arranged in series.
+    level: foundations
+    needs: [heart-chambers-and-valves]
+    related: [biophysics/branching-vessels]
+    aliases: [pulmonary-circulation, systemic-circulation]
+    sources: [wikipedia-circulatory-system, nolan-applied-human-anatomy]
+
+  - id: blood-composition-overview
+    title: Plasma, cells and blood groups
+    summary: >-
+      Watery plasma suspends red blood cells carrying surface antigens, defensive white blood cells and clotting platelets.
+    level: foundations
+    needs: [blood-vessels-and-circulation]
+    related: [biochemistry/myoglobin-and-haemoglobin]
+    aliases: [erythrocytes, platelets, abo-and-rh-groups]
+    sources: [wikipedia-blood, wikipedia-rh-blood-group-system, kimball-biology]
+
+  - id: airways-and-alveoli
+    title: Conducting airways and alveoli
+    summary: >-
+      Trachea, bronchi and bronchioles warm and filter air before delivering it to millions of thin-walled alveolar sacs.
+    level: foundations
+    needs: [organ-systems-overview]
+    related: [biology/exchange-surfaces]
+    aliases: [bronchial-tree, alveolus]
+    sources: [wikipedia-pulmonary-alveolus, nolan-applied-human-anatomy]
+
+  - id: breathing-mechanics-overview
+    title: Diaphragm and chest-wall breathing
+    summary: >-
+      Diaphragm contraction and rib elevation enlarge chest volume, lowering air pressure inside the lungs so outside air flows in.
+    level: foundations
+    needs: [airways-and-alveoli]
+    related: [biophysics/lung-surfactant]
+    aliases: [inspiration-and-expiration]
+    sources: [wikipedia-pulmonary-alveolus, kimball-biology]
+
+  - id: gas-exchange-in-tissues
+    title: Diffusion across lungs and tissues
+    summary: >-
+      Oxygen diffuses down its pressure gradient from alveoli into capillary blood and out into working cells, while carbon dioxide reverses.
+    level: foundations
+    needs: [blood-composition-overview, breathing-mechanics-overview]
+    related: [biochemistry/bohr-effect]
+    aliases: [alveolar-gas-exchange]
+    sources: [wikipedia-pulmonary-alveolus, kimball-biology]
+
+lessons:
+  - id: the-double-pump-and-blood
+    title: The double pump and blood
+    short: Double pump and blood
+    goal: Follow one red cell around the lung and body loops.
+    teaches: [heart-chambers-and-valves, blood-vessels-and-circulation, blood-composition-overview]
+
+  - id: airways-breath-and-gas
+    title: Airways, breath and gas swap
+    short: Airways and gas swap
+    goal: See how pressure pulls air in and gradients move oxygen into blood.
+    teaches: [airways-and-alveoli, breathing-mechanics-overview, gas-exchange-in-tissues]
+
+checkpoint:
+  id: heart-lungs-and-blood-basics-checkpoint
+  title: Follow the breath
+  short: Checkpoint
+  goal: Trace blood flow, valve direction, breathing and gas exchange together.

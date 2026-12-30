@@ -1,0 +1,91 @@
+format: unit/1
+id: diagnostic-imaging-principles
+title: Diagnostic imaging principles
+question: How do waves, fields and tracers reveal structures inside a living body?
+summary: ECG traces, spirometry and arterial blood gas, X-ray/CT Hounsfield units, MRI tissue contrast, Doppler ultrasound and nuclear imaging.
+
+animal:
+  model: mexican-tetra
+  name: Mexican tetra
+  story: >-
+    The blind cave morph of the Mexican tetra loses pigment and functional eyes in dark caverns, leaving skin over empty sockets. Visible light cannot always tell us what lies beneath skin, which drives non-invasive imaging physics.
+  source: wikipedia-mexican-tetra
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Mexican_tetra
+
+concepts:
+  - id: ecg-waveforms-and-axis
+    title: ECG waveforms and electrical axis
+    summary: >-
+      Skin electrodes record atrial depolarisation (P), ventricular firing (QRS) and recovery (T), revealing timing delays, ischaemia and rhythm.
+    level: advanced
+    needs: [cardiac-conduction-system, biophysics/heart-dipole]
+    aliases: [electrocardiogram, qrs-complex]
+    sources: [wikipedia-electrocardiography]
+
+  - id: spirometry-and-arterial-blood-gas
+    title: Spirometry curves and blood gases
+    summary: >-
+      Forced exhalation ratios detect obstruction while restriction needs total lung capacity confirmation; arterial gas measures oxygen, carbon dioxide and pH.
+    level: advanced
+    needs: [obstructive-lung-disease-asthma-copd, systemic-acid-base-disorders]
+    aliases: [fev1-fvc, abg]
+    sources: [wikipedia-spirometry, wikipedia-acid-base-homeostasis]
+
+  - id: x-ray-and-ct-attenuation
+    title: X-ray and CT Hounsfield units
+    summary: >-
+      Dense bone absorbs X-rays strongly while air transmits them; CT turns rotating slices into calibrated density values.
+    level: advanced
+    needs: [anatomical-position-and-planes, physics/electromagnetic-spectrum]
+    related: [physics/ionising-radiation]
+    aliases: [hounsfield-scale, computed-tomography]
+    sources: [wikipedia-hounsfield-scale]
+
+  - id: mri-tissue-contrast-physics
+    title: MRI relaxation and tissue contrast
+    summary: >-
+      Strong magnetic fields and radio pulses separate tissues by proton relaxation times (T1, T2) and water diffusion without ionising radiation.
+    level: advanced
+    needs: [quantum-mechanics/magnetic-resonance, anatomical-position-and-planes]
+    related: [neuroscience/functional-mri]
+    aliases: [t1-and-t2-contrast, low-field-mri]
+    sources: [wikipedia-magnetic-resonance-imaging, arnold-lowfield-mri-clinical-promise]
+
+  - id: doppler-ultrasound-blood-flow
+    title: Ultrasound imaging and Doppler flow
+    summary: >-
+      Echo delays map organ borders while frequency shifts from moving red cells measure blood-flow speed and direction in real time.
+    level: advanced
+    needs: [biophysics/ultrasound-echoes, biophysics/depth-or-detail, physics/doppler-effect]
+    aliases: [colour-doppler, b-mode-ultrasound]
+    sources: [wikipedia-doppler-ultrasonography, thapaliya-ultrasound-physics-application-medicine]
+
+  - id: nuclear-imaging-and-spect
+    title: Nuclear tracers, SPECT and PET
+    summary: >-
+      SPECT detects single gamma rays from tracers; PET detects paired gamma photons from positron–electron annihilation, mapping tissue metabolism.
+    level: advanced
+    needs: [physics/radioactivity, physics/half-life, chemistry/isotopic-tracer]
+    related: [neuroscience/pet-imaging]
+    aliases: [spect, scintigraphy]
+    sources: [wikipedia-single-photon-emission-computed-tomography, wikipedia-positron-emission-tomography]
+
+lessons:
+  - id: electrical-and-breath-traces
+    title: ECG, spirometry and blood gas
+    short: Traces and breath tests
+    goal: Read ECG waves, spirometry ratios, blood gases and CT density slices.
+    teaches: [ecg-waveforms-and-axis, spirometry-and-arterial-blood-gas, x-ray-and-ct-attenuation]
+
+  - id: fields-echoes-and-tracers
+    title: Fields, echoes and nuclear tracers
+    short: MRI, echo and tracers
+    goal: Compare how MRI relaxation, Doppler echoes and SPECT/PET tracers create contrast.
+    teaches: [mri-tissue-contrast-physics, doppler-ultrasound-blood-flow, nuclear-imaging-and-spect]
+
+checkpoint:
+  id: diagnostic-imaging-principles-checkpoint
+  title: Choose the right window
+  short: Checkpoint
+  goal: Match ECG, spirometry, CT, MRI, Doppler and nuclear imaging to physical contrast.

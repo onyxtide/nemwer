@@ -1,0 +1,89 @@
+format: unit/1
+id: renal-and-fluid-physiology
+title: Renal and fluid physiology
+question: How do two million nephrons keep blood volume and salts steady?
+summary: Glomerular filtration, proximal reabsorption, countercurrent concentration, ADH, RAAS and fluid-compartment clearance.
+
+animal:
+  model: green-monkey
+  name: Green monkey
+  story: >-
+    In 1962, Yasumura and Kawakita isolated kidney epithelial cells from an African green monkey (Chlorocebus sabaeus) to establish the Vero cell line, named from Esperanto verda reno, meaning green kidney.
+  source: wikipedia-vero-cell
+  where: Lead paragraph and Characteristics section
+  link: https://en.wikipedia.org/wiki/Vero_cell
+
+concepts:
+  - id: glomerular-filtration-rate
+    title: Glomerular filtration rate
+    summary: >-
+      Starling pressures drive protein-free plasma across the glomerular barrier; autoregulation holds filtration steady across blood-pressure swings.
+    level: core
+    needs: [kidney-and-nephron-overview, microcirculation-and-starling-forces]
+    aliases: [gfr, filtration-barrier]
+    sources: [wikipedia-glomerular-filtration-rate, kimball-biology]
+
+  - id: proximal-tubule-reabsorption
+    title: Proximal tubule bulk reabsorption
+    summary: >-
+      Metabolically active proximal cells reclaim nearly all glucose and amino acids plus most filtered water, sodium and bicarbonate.
+    level: core
+    needs: [glomerular-filtration-rate]
+    related: [biochemistry/organs-and-their-fuels]
+    aliases: [proximal-convoluted-tubule, renal-transport]
+    sources: [chrysopoulou-kidney-proximal-tubule, kimball-biology]
+
+  - id: loop-of-henle-countercurrent
+    title: Countercurrent urine concentration
+    summary: >-
+      Opposite flows in the loop of Henle build a salty renal medulla, letting kidneys conserve water or shed dilute urine.
+    level: core
+    needs: [proximal-tubule-reabsorption]
+    aliases: [countercurrent-multiplier, vasa-recta]
+    sources: [wikipedia-countercurrent-multiplication, kimball-biology]
+
+  - id: collecting-duct-and-adh
+    title: Collecting duct and antidiuretic hormone
+    summary: >-
+      Antidiuretic hormone inserts aquaporin water channels into collecting ducts so concentrated urine returns free water to blood.
+    level: core
+    needs: [loop-of-henle-countercurrent, neuroscience/hypothalamus]
+    aliases: [vasopressin, aquaporins]
+    sources: [wikipedia-countercurrent-multiplication, kimball-biology]
+
+  - id: renin-angiotensin-aldosterone
+    title: Renin–angiotensin–aldosterone axis
+    summary: >-
+      Low renal flow triggers renin, forming angiotensin II and aldosterone to retain sodium and water and constrict arterioles.
+    level: core
+    needs: [mean-arterial-pressure-regulation, collecting-duct-and-adh]
+    aliases: [raas, aldosterone]
+    sources: [wikipedia-renin-angiotensin-system, kimball-biology]
+
+  - id: clearance-and-fluid-compartments
+    title: Renal clearance and body water
+    summary: >-
+      Renal clearance measures plasma volume cleared of a solute per minute; indicator dilution separately estimates intracellular, interstitial and plasma water pools.
+    level: core
+    needs: [water-and-electrolyte-balance, glomerular-filtration-rate]
+    aliases: [renal-clearance, fluid-compartments]
+    sources: [wikipedia-glomerular-filtration-rate, chrysopoulou-kidney-proximal-tubule]
+
+lessons:
+  - id: filter-reclaim-and-concentrate
+    title: Filter, reclaim and concentrate
+    short: Filter and concentrate
+    goal: Trace water and solutes from the glomerulus down the loop of Henle.
+    teaches: [glomerular-filtration-rate, proximal-tubule-reabsorption, loop-of-henle-countercurrent]
+
+  - id: hormones-salt-and-clearance
+    title: Hormones, salt and clearance
+    short: RAAS and clearance
+    goal: Link ADH, RAAS and clearance to whole-body fluid volume control.
+    teaches: [collecting-duct-and-adh, renin-angiotensin-aldosterone, clearance-and-fluid-compartments]
+
+checkpoint:
+  id: renal-and-fluid-physiology-checkpoint
+  title: Follow the filtrate
+  short: Checkpoint
+  goal: Predict urine volume, osmolarity and blood pressure across nephron segments.

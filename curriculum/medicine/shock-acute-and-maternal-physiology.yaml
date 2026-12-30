@@ -1,0 +1,80 @@
+format: unit/1
+id: shock-acute-and-maternal-physiology
+title: Shock, acute and maternal physiology
+question: How does circulation collapse in shock, and how does the body adapt for pregnancy and birth?
+summary: Hypovolaemic, cardiogenic, distributive and obstructive shock, pregnancy organ shifts, placental biology and birth transitions.
+
+animal:
+  model: surinam-toad
+  name: Common Surinam toad
+  story: >-
+    Female common Surinam toads incubate fertilised eggs inside honeycomb-like depressions embedded directly in the skin of their backs, releasing fully formed froglets after four to five months.
+  source: wikipedia-common-surinam-toad
+  where: Lead paragraph
+  link: https://en.wikipedia.org/wiki/Common_Surinam_toad
+
+concepts:
+  - id: shock-taxonomy-and-perfusion
+    title: Four types of circulatory shock
+    summary: >-
+      Shock starves tissues of perfusion through lost volume (hypovolaemic), pump failure (cardiogenic), vessel dilation (distributive) or flow blockage (obstructive).
+    level: advanced
+    needs: [mean-arterial-pressure-regulation, sepsis-and-septic-shock]
+    aliases: [hypovolaemic-shock, cardiogenic-shock, obstructive-shock]
+    sources: [wikipedia-shock-circulatory]
+
+  - id: acute-organ-failure-and-hypoperfusion
+    title: Hypoperfusion and organ strain
+    summary: >-
+      When shock outlasts compensatory reflexes, falling oxygen delivery drives anaerobic lactate build-up, cellular acidosis and cascading multi-organ injury.
+    level: advanced
+    needs: [shock-taxonomy-and-perfusion, systemic-acid-base-disorders]
+    related: [acute-kidney-injury-categories]
+    aliases: [lactic-acidosis, hypoperfusion]
+    sources: [wikipedia-shock-circulatory]
+
+  - id: maternal-cardiovascular-and-renal-shifts
+    title: Maternal physiological adaptations
+    summary: >-
+      Pregnancy expands blood volume and cardiac output while raising renal filtration and minute ventilation to support both parent and foetus.
+    level: advanced
+    needs: [cardiac-output-and-preload, glomerular-filtration-rate]
+    aliases: [pregnancy-physiology]
+    sources: [wikipedia-physiological-changes-in-pregnancy]
+
+  - id: placental-biology-and-preeclampsia
+    title: Placental remodelling and preeclampsia
+    summary: >-
+      Trophoblast cells remodel uterine spiral arteries for low-resistance flow; shallow remodelling links to poor perfusion, hypertension and preeclampsia.
+    level: advanced
+    needs: [placenta-and-foetal-circulation, maternal-cardiovascular-and-renal-shifts]
+    aliases: [preeclampsia, trophoblast-invasion]
+    sources: [knofler-human-placenta-trophoblast-development]
+
+  - id: neonatal-transition-at-birth
+    title: Transition from foetus to newborn
+    summary: >-
+      First breaths expand alveoli and lower lung vascular resistance, closing foetal shunts as appearance, pulse and tone adapt outside the uterus.
+    level: advanced
+    needs: [placenta-and-foetal-circulation, lung-volumes-and-capacities]
+    aliases: [apgar-score, extrauterine-transition]
+    sources: [wikipedia-fetal-circulation, wikipedia-apgar-score]
+
+lessons:
+  - id: circulatory-shock-mechanisms
+    title: Types of shock and hypoperfusion
+    short: Shock and hypoperfusion
+    goal: Sort four shock causes and follow falling perfusion into tissue acidosis.
+    teaches: [shock-taxonomy-and-perfusion, acute-organ-failure-and-hypoperfusion]
+
+  - id: pregnancy-placenta-and-birth
+    title: Pregnancy, placenta and birth
+    short: Pregnancy and birth
+    goal: Trace maternal organ shifts, trophoblast remodelling and the birth transition.
+    teaches: [maternal-cardiovascular-and-renal-shifts, placental-biology-and-preeclampsia, neonatal-transition-at-birth]
+
+checkpoint:
+  id: shock-acute-and-maternal-physiology-checkpoint
+  title: Collapse and adaptation
+  short: Checkpoint
+  goal: Compare shock mechanisms with healthy maternal, placental and newborn transitions.
