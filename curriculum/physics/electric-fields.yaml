@@ -1,0 +1,103 @@
+format: unit/1
+id: electric-fields
+title: Electric fields
+question: How does a shark find a fish under the sand?
+summary: "Every charge fills the space around it with a field. Field lines, potentials and capacitors make it possible to work with it."
+
+animal:
+  model: catshark
+  name: Small-spotted catshark
+  story: >-
+    In 1971 Kalmijn showed a small-spotted catshark finds a plaice buried under sand or hidden
+    inside jelly. A thin plastic sheet blocked the sense, while two buried wires copying the
+    field fooled the shark.
+  source: visscanner-catshark-senses
+  where: Section The catshark senses electricity
+  link: https://visscanner.nl/en/lab/articles/vijf-viszintuigen
+
+concepts:
+  - id: electric-field
+    title: Electric field
+    summary: A charge fills the space around it with a field. The field tells how hard and in which direction it would push another charge.
+    level: foundations
+    needs: [electric-charge, force]
+    related: [mathematics/vectors, gravitational-field]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: coulombs-law
+    title: "Coulomb's law"
+    summary: "The force between two charges grows with both of them, and falls to a quarter at twice the distance."
+    level: core
+    needs: [electric-charge, electric-field, mathematics/powers]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: gauss-law
+    title: "Gauss's law"
+    summary: "What comes out of a closed surface, counted in field lines, depends only on the charge inside it."
+    level: core
+    needs: [coulombs-law, mathematics/surface-integrals]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: electrostatic-shielding
+    title: Shielding
+    summary: Charges in a metal move until the field inside it is gone. That is why a metal cage protects what is inside.
+    level: core
+    needs: [gauss-law, conductors-and-insulators]
+    aliases: [faraday-cage]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: electric-dipole
+    title: Electric dipoles
+    summary: A positive and an equal negative charge side by side nearly cancel. What is left fades faster with distance than the field of one charge.
+    level: core
+    needs: [coulombs-law]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: electric-potential
+    title: Electric potential
+    summary: The potential is the energy that each unit of charge has at a place. Its steepness is the field.
+    level: core
+    needs: [electric-field, voltage, conservative-force, mathematics/gradient]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: capacitance
+    title: Capacitors
+    summary: Two metal plates with opposite charges store energy in the field between them.
+    level: core
+    needs: [electric-potential, gauss-law]
+    aliases: [capacitor]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+  - id: dielectric
+    title: Insulators in a field
+    summary: "In an electric field, the charges inside an insulator shift a little. This weakens the field and lets a capacitor hold more charge."
+    level: core
+    needs: [capacitance, electric-dipole]
+    aliases: [permittivity]
+    sources: [weideman-physics-9c, martin-introductory-physics-building-models, cochran-applications-maxwells-equations]
+
+lessons:
+  - id: the-space-around-a-charge
+    title: The space around a charge
+    short: The space around a charge
+    goal: How one charge can push another without touching it.
+    teaches: [electric-field, coulombs-law]
+  - id: count-what-comes-out
+    title: Count what comes out
+    short: Count what comes out
+    goal: "How a closed surface gives away the charge inside, and why a metal cage keeps lightning out."
+    teaches: [gauss-law, electrostatic-shielding]
+  - id: charges-that-nearly-cancel
+    title: Charges that nearly cancel
+    short: Charges that nearly cancel
+    goal: "Why neutral things, such as water molecules, still have a field."
+    teaches: [electric-dipole]
+  - id: hills-for-charges
+    title: Hills for charges
+    short: Hills for charges
+    goal: How a map of heights replaces a map of arrows.
+    teaches: [electric-potential]
+  - id: storing-charge
+    title: Storing charge
+    short: Storing charge
+    goal: "How a camera flash gets its burst of energy, and why a touchscreen notices your finger."
+    teaches: [capacitance, dielectric]
+
+checkpoint:
+  id: electric-fields-checkpoint
+  title: The sixth sense of a shark
+  short: Checkpoint
+  goal: Use fields and dipoles to explain how a fish can be found that nobody can see or smell.

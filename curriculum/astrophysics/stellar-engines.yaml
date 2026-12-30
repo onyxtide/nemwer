@@ -1,0 +1,101 @@
+format: unit/1
+id: stellar-engines
+title: The engines of stars
+question: Why does the Sun burn so slowly?
+summary: Nuclei repel each other, yet a few slip through. How that rare luck keeps stars going, and how they build elements up to iron.
+
+animal:
+  model: olm
+  name: Olm
+  story: >-
+    In caves in Bosnia-Herzegovina, divers tagged olms and tracked how far they moved. Out of 37
+    recaptures, only three moved further than 65 feet, and one stayed in the same spot for 2,569
+    days—over seven years.
+  source: smithsonian-olm-seven-years
+  where: Paragraphs on the Bosnia-Herzegovina cave diving study and the 37 recaptures.
+  link: https://www.smithsonianmag.com/smart-news/cave-dwelling-salamander-didnt-move-7-years-180974233/
+
+concepts:
+  - id: gamow-peak
+    title: Slipping through the wall
+    summary: Even at the Sun's centre, nuclei are too slow to touch. Fusion happens because a few of the fastest tunnel through their repulsion.
+    level: core
+    needs: [fusion-in-the-sun, quantum-mechanics/tunnelling, physics/maxwell-boltzmann-distribution]
+    aliases: [coulomb-barrier]
+    sources: [quarles-modern-astrophysics]
+  - id: stellar-thermostat
+    title: The thermostat of a star
+    summary: If fusion runs too fast, the core swells and cools, and fusion slows down. So a star like the Sun keeps its own fire steady.
+    level: core
+    needs: [hydrostatic-equilibrium, virial-theorem, fusion-in-the-sun]
+    sources: [quarles-modern-astrophysics, openstax-astronomy-older]
+  - id: brown-dwarfs
+    title: Stars that never catch fire
+    summary: Below about 0.08 solar masses, the pressure of crowded electrons stops the shrinking before the core gets hot enough for lasting hydrogen fusion.
+    level: core
+    needs: [gamow-peak, quantum-mechanics/degeneracy-pressure]
+    sources: [quarles-modern-astrophysics, brown-stellar-physics-notes]
+  - id: proton-proton-chain
+    title: The proton–proton chain
+    summary: In the Sun, hydrogen becomes helium step by step. The first step is so rare that an average proton waits billions of years for it.
+    level: core
+    needs: [gamow-peak]
+    related: [physics/beta-decay]
+    aliases: [pp-chain]
+    sources: [quarles-modern-astrophysics]
+  - id: cno-cycle
+    title: The CNO cycle
+    summary: In stars a little heavier than the Sun, carbon, nitrogen and oxygen help to turn hydrogen into helium, and come out unchanged in number.
+    level: core
+    needs: [proton-proton-chain]
+    aliases: [cno-bi-cycle]
+    sources: [quarles-modern-astrophysics]
+  - id: solar-neutrino-problem
+    title: The missing neutrinos
+    summary: "For decades, detectors found too few neutrinos from the Sun. The Sun was fine: the neutrinos had changed their kind on the way."
+    level: core
+    needs: [solar-neutrinos, proton-proton-chain]
+    related: [physics/neutrino-oscillation]
+    sources: [quarles-modern-astrophysics]
+  - id: triple-alpha
+    title: From helium to carbon
+    summary: At about 100 million degrees, three helium nuclei become one of carbon. Two alone fall apart at once, so the third must hurry.
+    level: core
+    needs: [gamow-peak]
+    aliases: [helium-burning]
+    sources: [quarles-modern-astrophysics, brown-stellar-physics-notes, arcones-origin-elements]
+  - id: advanced-burning
+    title: Burning up to iron
+    summary: Massive stars go on to burn heavier elements. Carbon lasts for centuries, silicon only for days. Fusing iron gives no energy, so there it ends.
+    level: core
+    needs: [triple-alpha, physics/nuclear-binding-energy]
+    aliases: [silicon-burning]
+    sources: [quarles-modern-astrophysics, brown-stellar-physics-notes, arcones-origin-elements]
+
+lessons:
+  - id: slipping-through-the-wall
+    title: Slipping through the wall
+    short: Slipping through the wall
+    goal: See why the Sun needs quantum physics to shine, and why it doesn't run wild.
+    teaches: [gamow-peak, stellar-thermostat, brown-dwarfs]
+  - id: two-ways-to-burn-hydrogen
+    title: Two ways to burn hydrogen
+    short: Two ways to burn hydrogen
+    goal: Follow protons through both reactions, and find out which one your star would use.
+    teaches: [proton-proton-chain, cno-cycle]
+  - id: the-case-of-the-missing-neutrinos
+    title: The missing neutrinos
+    short: The missing neutrinos
+    goal: Solve a riddle that kept physicists busy for thirty years.
+    teaches: [solar-neutrino-problem]
+  - id: from-helium-to-iron
+    title: From helium to iron
+    short: From helium to iron
+    goal: Climb the ladder of the elements, and find out why it ends at iron.
+    teaches: [triple-alpha, advanced-burning]
+
+checkpoint:
+  id: stellar-engines-checkpoint
+  title: Run a star
+  short: Checkpoint
+  goal: Keep a star shining, and choose its fuel as it heats up.

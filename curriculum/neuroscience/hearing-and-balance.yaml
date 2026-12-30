@@ -1,0 +1,119 @@
+format: unit/1
+id: hearing-and-balance
+title: Hearing and balance
+question: How can you hear where a sound comes from?
+summary: >-
+  How bending tiny bristles senses both sound and head motion, how the cochlea sorts pitches,
+  and how two ears pinpoint where a noise came from.
+
+animal:
+  model: barn-owl
+  name: Barn owl
+  story: >-
+    Barn owls can hunt mice in complete darkness, guided by their remarkable ability to locate
+    where sounds come from.
+  source: beeri-barn-owl-visual-attention
+  where: "Section 'The Sharp-Eyed Barn Owl' and Figure 2"
+  link: https://doi.org/10.3389/frym.2022.1008920
+
+concepts:
+  - id: hair-cells
+    title: Hair cells
+    summary: >-
+      Mechanosensory cells of the inner ear whose stiff bristle bundles open ion channels
+      directly when pushed one way by sound or fluid motion.
+    level: core
+    needs: [sensory-transduction]
+    related: [biophysics/hair-cell-gating]
+    aliases: [stereocilia, inner-hair-cells, outer-hair-cells]
+    sources: [uthealth-neuroscience-online, ju-neuroscience]
+  - id: hearing-loss
+    title: Hearing loss
+    summary: >-
+      Dulled hearing when sound cannot reach the inner ear (conductive) or hair cells and nerves
+      fail (sensorineural).
+    level: core
+    needs: [hair-cells]
+    aliases: [sensorineural-hearing-loss, conductive-hearing-loss, noise-induced-hearing-loss]
+    sources: [uthealth-neuroscience-online]
+  - id: cochlea
+    title: Cochlea
+    summary: >-
+      The coiled, fluid-filled tube of the inner ear whose membrane vibrates most strongly at
+      different spots for high and low sound frequencies.
+    level: core
+    needs: [hair-cells]
+    related: [biophysics/place-map, physics/frequency]
+    aliases: [basilar-membrane, inner-ear]
+    sources: [uthealth-neuroscience-online, ju-neuroscience]
+  - id: tonotopy
+    title: Tonotopy
+    summary: >-
+      An orderly frequency map kept from the cochlea through the brainstem all the way to
+      auditory cortex, placing neighbouring pitches next to one another.
+    level: core
+    needs: [cochlea, sensory-maps]
+    aliases: [frequency-map, auditory-cortex]
+    sources: [uthealth-neuroscience-online]
+  - id: sound-localisation
+    title: Sound localisation
+    summary: >-
+      Pinpointing a sound source by comparing tiny arrival-time delays and loudness differences
+      between the two ears, alongside echoes off the outer ear.
+    level: core
+    needs: [cochlea, excitation-and-inhibition]
+    aliases: [sound-localization, itd, ild]
+    sources: [uthealth-neuroscience-online]
+  - id: vestibular-system
+    title: Vestibular system
+    summary: >-
+      Three semicircular canals sensing head rotation and two otolith organs sensing gravity and
+      linear motion.
+    level: core
+    needs: [hair-cells]
+    aliases: [semicircular-canals, otolith-organs, utricle, saccule]
+    sources: [uthealth-neuroscience-online, ju-neuroscience, keshavarzi-cortical-integration-vestibular-visual]
+  - id: vestibulo-ocular-reflex
+    title: Vestibulo-ocular reflex
+    summary: >-
+      A fast brainstem reflex that turns the eyes equally opposite to a head turn, keeping the
+      image steady on the retina.
+    level: core
+    needs: [vestibular-system, reflex-arc]
+    aliases: [vor]
+    sources: [uthealth-neuroscience-online]
+
+lessons:
+  - id: bristles-that-hear
+    title: Bristles that hear
+    short: Bristles that hear
+    goal: >-
+      Bend hair-cell bundles to see how sound turns into voltage and why damaged cells silence
+      pitch.
+    teaches: [hair-cells, hearing-loss]
+  - id: a-piano-rolled-up
+    title: A piano rolled up
+    short: A piano rolled up
+    goal: >-
+      Trace how the cochlea splits frequencies and preserves a pitch map up to cortex.
+    teaches: [cochlea, tonotopy]
+  - id: where-is-that-sound
+    title: Where is that sound?
+    short: Where is that sound?
+    goal: >-
+      Compare arrival times and loudness between ears to locate a snap in the dark.
+    teaches: [sound-localisation]
+  - id: the-sense-of-balance
+    title: The sense of balance
+    short: The sense of balance
+    goal: >-
+      Read head turns in the semicircular canals and steady your gaze with the vestibulo-ocular
+      reflex.
+    teaches: [vestibular-system, vestibulo-ocular-reflex]
+
+checkpoint:
+  id: hearing-and-balance-checkpoint
+  title: Locate the sound
+  short: Checkpoint
+  goal: >-
+    Explain pitch mapping, hearing loss, sound direction and steady gaze when your head turns.

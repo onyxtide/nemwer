@@ -1,0 +1,103 @@
+format: unit/1
+id: measuring-pictures
+title: Measuring pictures
+question: How can a computer recognise one shark by its spots?
+summary: A digital picture is a table of numbers. That makes it possible to clean it, find things in it, measure them and follow them, without cheating.
+
+animal:
+  model: whale-shark
+  name: Whale shark
+  story: >-
+    Every whale shark has unique spot patterns on its skin. Adapted from a Hubble star-mapping
+    algorithm, when a match is made the software ranks the correct shark first more than 90 per
+    cent of the time.
+  source: nasa-spinoff-whale-shark-2009
+  where: Partnership, paragraphs 1–3
+  link: https://spinoff.nasa.gov/Spinoff2009/er_1.html
+
+concepts:
+  - id: digital-image
+    title: A picture is a table
+    summary: A picture on a computer is a grid of small squares, and each square holds numbers for how bright it is.
+    level: foundations
+    needs: []
+    aliases: [pixel]
+    sources: [miura-bioimage-data-analysis-workflows]
+  - id: image-integrity
+    title: Change it, but honestly
+    summary: Making a whole picture brighter is fair if you say so. Changing parts of it, or hiding data, is not.
+    level: foundations
+    needs: [digital-image]
+    sources: [galaxy-training-network]
+  - id: image-filter
+    title: Smooth, sharpen, find edges
+    summary: Each new value is worked out from a small neighbourhood of the old ones. The weights decide whether the picture gets smoother or sharper.
+    level: core
+    needs: [digital-image]
+    related: [mathematics/convolution]
+    sources: [miura-bioimage-data-analysis-workflows]
+  - id: image-segmentation
+    title: Where does one cell end?
+    summary: The program decides for every square whether it belongs to a thing or to the background, and where one thing ends and the next begins.
+    level: core
+    needs: [image-filter]
+    sources: [miura-bioimage-data-analysis-workflows]
+  - id: object-measurement
+    title: From picture to numbers
+    summary: Once things are outlined, their number, size, shape and brightness go into a table. A scale bar turns squares into real lengths.
+    level: core
+    needs: [image-segmentation, tidy-data]
+    sources: [miura-bioimage-data-analysis-workflows]
+  - id: photo-identification
+    title: Known by its spots
+    summary: Distance ratios and triangle angles between spots stay unchanged when a picture is turned or enlarged, allowing fingerprint-like comparisons.
+    level: core
+    needs: [object-measurement]
+    related: [mathematics/similarity]
+    sources: []
+  - id: colocalisation
+    title: Together, or only close?
+    summary: Two colours in the same place may mean that two molecules meet. Blur and chance can produce the same picture, so both must be tested.
+    level: advanced
+    needs: [image-segmentation, profile-similarity]
+    related: [physics/resolution-limit, biophysics/super-resolution]
+    sources: [miura-bioimage-data-analysis-workflows]
+  - id: object-tracking
+    title: Following a crowd
+    summary: Things found in one picture are linked to those in the next. When paths cross, the program has to decide who is who.
+    level: advanced
+    needs: [image-segmentation]
+    sources: [miura-bioimage-data-analysis-workflows]
+
+lessons:
+  - id: a-picture-is-a-table
+    title: A picture is a table
+    short: A picture is a table
+    goal: Read a picture as numbers, and know which changes to it are fair.
+    teaches: [digital-image, image-integrity]
+  - id: smooth-sharpen-find-edges
+    title: Smooth sharpen find edges
+    short: Smooth, sharpen, edges
+    goal: Clean a noisy picture with one small table of weights.
+    teaches: [image-filter]
+  - id: where-does-one-cell-end
+    title: Where does one cell end
+    short: Where does a cell end?
+    goal: Outline cells in a picture, and turn them into a table of measurements.
+    teaches: [image-segmentation, object-measurement]
+  - id: stars-on-a-shark
+    title: Stars on a shark
+    short: Stars on a shark
+    goal: Recognise one animal among thousands by a method made for the night sky.
+    teaches: [photo-identification]
+  - id: together-or-just-close
+    title: Together or just close
+    short: Together or just close?
+    goal: Tell a real meeting from a chance one, and follow things that move.
+    teaches: [colocalisation, object-tracking]
+
+checkpoint:
+  id: measuring-pictures-checkpoint
+  title: Which shark is it?
+  short: Checkpoint
+  goal: Take a picture from raw squares to a measured and honest result.

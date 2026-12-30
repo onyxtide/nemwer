@@ -1,0 +1,127 @@
+format: unit/1
+id: inside-a-synapse
+title: Inside a synapse
+question: What happens in a thousandth of a second?
+summary: >-
+  The millisecond machinery of packet release, membrane fusion and recycling, fast ion channels
+  versus slow metabotropic cascades, and tiny dendritic spines.
+
+animal:
+  model: electric-ray
+  name: Electric ray
+  story: >-
+    Torpedo ray electric organs contain modified muscle cells lined with nicotinic acetylcholine
+    receptors. In 1982, cells from Torpedo californica enabled the first sequencing of the
+    acetylcholine receptor.
+  source: wikipedia-electric-organ-fish
+  where: "Sections 'Research history' and 'Anatomy'"
+  link: https://en.wikipedia.org/wiki/Electric_organ_(fish)
+
+concepts:
+  - id: quantal-release
+    title: Quantal release
+    summary: >-
+      Neurotransmitter leaves in discrete, roughly uniform packets called quanta, corresponding
+      to single vesicles fusing with the membrane.
+    level: advanced
+    needs: [neurotransmitter, neuromuscular-junction]
+    related: [mathematics/binomial-distribution]
+    aliases: [quanta, miniature-end-plate-potential]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: vesicle-fusion
+    title: Vesicle fusion
+    summary: >-
+      Incoming calcium ions trigger SNARE proteins and calcium sensors to zip synaptic vesicles
+      into the presynaptic membrane and release their contents.
+    level: advanced
+    needs: [quantal-release]
+    related: [cell-biology/exocytosis, cell-biology/calcium-signal]
+    aliases: [snare-complex, synaptotagmin]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: vesicle-recycling
+    title: Vesicle recycling
+    summary: >-
+      Rapid retrieval of fused vesicle membrane and refilling with transmitter so synapses keep
+      firing without running dry.
+    level: advanced
+    needs: [vesicle-fusion]
+    related: [cell-biology/endocytosis]
+    aliases: [endocytosis, kiss-and-run]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: ionotropic-receptors
+    title: Ionotropic receptors
+    summary: >-
+      Receptor proteins that double as ion channels, snapping open within a millisecond when
+      neurotransmitter binds.
+    level: advanced
+    needs: [neurotransmitter-receptor, resting-potential]
+    related: [biophysics/nernst-potential]
+    aliases: [ligand-gated-ion-channel]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: metabotropic-receptors
+    title: Metabotropic receptors
+    summary: >-
+      G-protein-coupled receptors that launch slower internal chemical cascades, shaping
+      excitability, channels or gene expression over longer timescales.
+    level: advanced
+    needs: [ionotropic-receptors]
+    related: [cell-biology/g-protein-coupled-receptor, cell-biology/second-messenger]
+    aliases: [gpcr-receptor, second-messenger]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: short-term-plasticity
+    title: Short-term plasticity
+    summary: >-
+      Brief facilitation or depression over milliseconds to seconds as leftover calcium boosts
+      release or ready vesicles temporarily run low.
+    level: advanced
+    needs: [vesicle-fusion]
+    aliases: [synaptic-facilitation, synaptic-depression]
+    sources: [uthealth-neuroscience-online, lee-synaptic-plasticity-models]
+  - id: dendritic-spines
+    title: Dendritic spines
+    summary: >-
+      Tiny mushroom-shaped bumps on dendrites that host most excitatory synapses and partly
+      isolate local calcium signals.
+    level: advanced
+    needs: [ionotropic-receptors]
+    aliases: [spine-head, postsynaptic-density]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+
+lessons:
+  - id: messages-in-packets
+    title: Messages in packets
+    short: Messages in packets
+    goal: >-
+      Interpret step-sized voltage jumps as quantal packets of neurotransmitter.
+    teaches: [quantal-release]
+  - id: zip-and-release
+    title: Zip and release
+    short: Zip and release
+    goal: >-
+      Link calcium entry to SNARE-driven fusion and fast vesicle recycling.
+    teaches: [vesicle-fusion, vesicle-recycling]
+  - id: fast-doors-slow-doors
+    title: Fast doors, slow doors
+    short: Fast doors, slow doors
+    goal: >-
+      Contrast rapid ionotropic channels with slower, amplifying metabotropic receptors.
+    teaches: [ionotropic-receptors, metabotropic-receptors]
+  - id: the-second-knock
+    title: The second knock
+    short: The second knock
+    goal: >-
+      Explain why a quick second spike can produce a larger or smaller response than the first.
+    teaches: [short-term-plasticity]
+  - id: a-thorn-for-each-message
+    title: A thorn for each message
+    short: A thorn for each message
+    goal: >-
+      See why dendrites sprout spines to keep individual chemical inputs apart.
+    teaches: [dendritic-spines]
+
+checkpoint:
+  id: inside-a-synapse-checkpoint
+  title: Time a millisecond
+  short: Checkpoint
+  goal: >-
+    Predict release probability, receptor speed and rapid changes across repeated spikes.

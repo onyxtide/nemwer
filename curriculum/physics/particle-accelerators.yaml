@@ -1,0 +1,91 @@
+format: unit/1
+id: particle-accelerators
+title: Accelerators and detectors
+question: How do you catch something that is gone in an instant?
+summary: "How particles are brought to speed, made to collide and weighed from what is left of them."
+
+animal:
+  model: ferret
+  name: Ferret
+  story: >-
+    In 1971 Fermilab trained a 15-inch ferret named Felicia to pull cleaning swabs through
+    narrow tubes. She refused the 6.4 km Main Ring, cleaning shorter Meson Lab tubes while a
+    magnetic ferret cleaned the ring.
+  source: wikipedia-felicia-ferret
+  where: Lead and section Biography
+  link: https://en.wikipedia.org/wiki/Felicia_(ferret)
+
+concepts:
+  - id: particle-accelerator
+    title: Accelerators
+    summary: "Alternating radio-frequency electric fields boost charged particles step by step, while magnets steer and focus them into tight beams."
+    level: advanced
+    needs: [electric-field, magnetic-force, relativistic-momentum]
+    aliases: [cyclotron, synchrotron, collider]
+    sources: [pdg-review-particle-physics]
+  - id: synchrotron-radiation
+    title: Light from a bend
+    summary: Fast charges on a curve give off bright light. It limits ring accelerators and serves as a lamp for science.
+    level: advanced
+    needs: [dipole-radiation, centripetal-force, relativistic-momentum]
+    sources: [pdg-review-particle-physics]
+  - id: particle-detector
+    title: Detectors
+    summary: "Charged particles leave tracks through layered sensors; uncharged photons or neutrons hit calorimeters, while neutrinos escape as missing energy."
+    level: advanced
+    needs: [ionising-radiation, magnetic-force]
+    aliases: [calorimeter, cloud-chamber]
+    sources: [pdg-review-particle-physics]
+  - id: cross-section
+    title: How likely is a hit?
+    summary: The cross section is the size of the target that a particle seems to offer. It measures how likely a reaction is.
+    level: advanced
+    needs: [collisions, mathematics/probability]
+    aliases: [scattering-cross-section]
+    sources: [chong-quantum-mechanics-iii, pdg-review-particle-physics]
+  - id: invariant-mass
+    title: Weighing what is gone
+    summary: The energies and momenta of what flies out tell the mass of the particle that decayed.
+    level: advanced
+    needs: [energy-momentum-relation, four-vectors]
+    sources: [pdg-review-particle-physics]
+  - id: statistical-significance
+    title: When is it a discovery?
+    summary: "Five sigma means a 1-in-3.5-million one-sided tail under pure chance; it guards against noise, not hidden systematic errors."
+    level: advanced
+    needs: [measurement-uncertainty, mathematics/hypothesis-tests, mathematics/normal-distribution]
+    aliases: [five-sigma]
+    sources: [pdg-review-particle-physics]
+
+lessons:
+  - id: faster-with-every-turn
+    title: Faster with every turn
+    short: Faster with every turn
+    goal: How a ring of magnets brings particles close to the speed of light.
+    teaches: [particle-accelerator, synchrotron-radiation]
+  - id: tracks-in-layers
+    title: Tracks in layers
+    short: Tracks in layers
+    goal: How to tell an electron from a muon by what it leaves behind.
+    teaches: [particle-detector]
+  - id: hits-and-misses
+    title: Hits and misses
+    short: Hits and misses
+    goal: How to measure the size of something that you can only throw things at.
+    teaches: [cross-section]
+  - id: weighing-what-is-gone
+    title: Weighing what is gone
+    short: Weighing what is gone
+    goal: How two flashes of light can betray a particle that no longer exists.
+    teaches: [invariant-mass]
+  - id: a-bump-or-a-discovery
+    title: A bump or a discovery?
+    short: A bump or a discovery?
+    goal: Why physicists wait before they cheer.
+    teaches: [statistical-significance]
+
+checkpoint:
+  id: particle-accelerators-checkpoint
+  title: A ferret in the tube
+  short: Checkpoint
+  goal: "Use fields, tracks and chance to run an accelerator, once its pipes are clean."

@@ -1,0 +1,80 @@
+format: unit/1
+id: bent-light
+title: Bent light
+question: Can a galaxy be a magnifying glass?
+summary: Mass bends the paths of light. That makes rings and arcs, turns galaxies into telescopes, and lets us weigh what nobody can see.
+
+animal:
+  model: little-egret
+  name: Little egret
+  story: >-
+    Herons wait in shallow water to ambush fish. Because light bends leaving water, a heron moves
+    its head from side to side to calculate the prey's position and compensate for refraction
+    before spearing it.
+  source: wikipedia-heron
+  where: Section "Diet", second paragraph (describes herons as a family, including egrets).
+  link: https://en.wikipedia.org/wiki/Heron
+
+concepts:
+  - id: light-deflection
+    title: Starlight at the edge of the Sun
+    summary: Light that grazes the Sun is bent by 1.75 arcseconds, twice what Newton's theory gives. An eclipse in 1919 showed it.
+    level: advanced
+    needs: [physics/curved-spacetime]
+    related: [physics/tests-of-general-relativity]
+    sources: [gutfreund-solar-eclipse-that-validated, quarles-cosmology]
+  - id: einstein-rings
+    title: Rings and arcs
+    summary: If one galaxy lies almost exactly behind another, its light comes round on all sides. We see a ring, an arc or several pictures.
+    level: advanced
+    needs: [light-deflection]
+    aliases: [strong-lensing, einstein-radius]
+    sources: [wikipedia-einstein-ring]
+  - id: lensing-magnification
+    title: Nature's telescope
+    summary: A gravitational lens makes a far galaxy look larger, and so brighter overall. It shows us galaxies that would otherwise be too faint.
+    level: advanced
+    needs: [einstein-rings, specific-intensity]
+    sources: [wikipedia-gravitational-lens]
+  - id: microlensing
+    title: A star that brightens once
+    summary: When a star passes in front of another, the one behind brightens for weeks. A planet beside the front star adds a short peak.
+    level: advanced
+    needs: [lensing-magnification]
+    sources: [openstax-astronomy-older]
+  - id: weak-lensing
+    title: Maps of the unseen
+    summary: Mass in front of distant galaxies distorts their pictures a tiny bit. Averaged over thousands of galaxies, this shows where dark matter is.
+    level: advanced
+    needs: [light-deflection, missing-mass]
+    aliases: [cosmic-shear]
+    sources: [wikipedia-weak-gravitational-lensing]
+  - id: time-delay-cosmography
+    title: A race between two pictures
+    summary: Light from a lensed quasar takes several ways to us, some longer. When it flickers, the delays between its pictures reveal the Hubble constant.
+    level: advanced
+    needs: [einstein-rings, quasars, hubble-lemaitre-law]
+    sources: [wikipedia-strong-gravitational-lensing]
+
+lessons:
+  - id: starlight-at-the-edge-of-the-sun
+    title: Starlight at the edge of the Sun
+    short: Starlight at the Sun's edge
+    goal: Repeat the measurement that made Einstein famous, and see what happens when everything lines up.
+    teaches: [light-deflection, einstein-rings]
+  - id: a-telescope-made-of-gravity
+    title: A telescope made of gravity
+    short: A telescope made of gravity
+    goal: Use a heavy galaxy as a lens, and find a planet with the help of a star.
+    teaches: [lensing-magnification, microlensing]
+  - id: maps-of-the-unseen
+    title: Maps of the unseen
+    short: Maps of the unseen
+    goal: Draw dark matter on a map, and time a race of light.
+    teaches: [weak-lensing, time-delay-cosmography]
+
+checkpoint:
+  id: bent-light-checkpoint
+  title: Through the lens
+  short: Checkpoint
+  goal: Take a lensed picture apart, and weigh the lens.

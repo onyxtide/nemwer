@@ -1,0 +1,110 @@
+format: unit/1
+id: maps-in-the-memory
+title: Maps in the memory
+question: How do you know where you are?
+summary: >-
+  How specialised spatial cells act as an inner compass and map, how the brain updates position
+  in the dark, and how sleep replays routes into lasting memory.
+
+animal:
+  model: egyptian-fruit-bat
+  name: Egyptian fruit bat
+  story: >-
+    Egyptian fruit bats have 3D hippocampal place cells that remap between vision and
+    echolocation, and bats also carry social place cells alongside rats.
+  source: wikipedia-place-cell
+  where: "Section 'Model animals > Bats'"
+  link: https://en.wikipedia.org/wiki/Place_cell
+
+concepts:
+  - id: place-cells
+    title: Place cells
+    summary: >-
+      Hippocampal neurons that usually fire strongly in one particular spot in small spaces,
+      though they can form multiple fields in larger environments.
+    level: core
+    needs: [hippocampus, receptive-field]
+    aliases: [place-field]
+    sources: [moser-grid-cells, uthealth-neuroscience-online]
+  - id: cognitive-map
+    title: Cognitive map
+    summary: >-
+      An internal representation of how places and landmarks relate, allowing shortcuts and
+      flexible detours rather than rigid turn-by-turn habits.
+    level: core
+    needs: [place-cells]
+    aliases: [spatial-map, mental-map]
+    sources: [moser-grid-cells, oreilly-computational-cognitive-neuroscience]
+  - id: head-direction-cells
+    title: Head-direction cells
+    summary: >-
+      Neurons across interconnected circuits that fire when the head faces a particular compass
+      direction, regardless of location.
+    level: core
+    needs: [place-cells]
+    aliases: [neural-compass]
+    sources: [moser-grid-cells, keshavarzi-cortical-integration-vestibular-visual]
+  - id: grid-cells
+    title: Grid cells
+    summary: >-
+      Entorhinal cortex neurons that fire at multiple locations arranged in a repeating
+      triangular grid across an environment.
+    level: core
+    needs: [place-cells]
+    aliases: [entorhinal-cortex, hexagonal-grid]
+    sources: [moser-grid-cells]
+  - id: path-integration
+    title: Path integration
+    summary: >-
+      Tracking your position by adding up your own speed and turns over time, even when
+      landmarks cannot be seen.
+    level: core
+    needs: [head-direction-cells, vestibular-system]
+    aliases: [dead-reckoning]
+    sources: [moser-grid-cells, keshavarzi-cortical-integration-vestibular-visual]
+  - id: replay
+    title: Replay
+    summary: >-
+      Rapid re-firing of place-cell sequences during rest and slow-wave sleep, running through
+      recent routes in compressed bursts.
+    level: core
+    needs: [place-cells, sleep-stages]
+    aliases: [sharp-wave-ripples, hippocampal-replay]
+    sources: [shook-science-sleep, oreilly-computational-cognitive-neuroscience]
+  - id: systems-consolidation
+    title: Systems consolidation
+    summary: >-
+      The gradual shift by which memories initially needing the hippocampus become better
+      anchored across wider cortical networks over time.
+    level: core
+    needs: [hippocampus, replay]
+    aliases: [memory-consolidation]
+    sources: [oreilly-computational-cognitive-neuroscience, uthealth-neuroscience-online]
+
+lessons:
+  - id: a-cell-for-this-corner
+    title: A cell for this corner
+    short: A cell for this corner
+    goal: >-
+      Discover place cells and how together they form a flexible cognitive map.
+    teaches: [place-cells, cognitive-map]
+  - id: compass-and-grid
+    title: Compass and grid
+    short: Compass and grid
+    goal: >-
+      Pair head-direction cells and triangular grid cells to track motion in the dark.
+    teaches: [head-direction-cells, grid-cells, path-integration]
+  - id: the-night-shift
+    title: The night shift
+    short: The night shift
+    goal: >-
+      Follow compressed hippocampal replay as new traces settle into cortex.
+    teaches: [replay, systems-consolidation]
+
+checkpoint:
+  id: maps-in-the-memory-checkpoint
+  title: Find your way home
+  short: Checkpoint
+  goal: >-
+    Combine place, grid and head-direction cells with sleep replay to explain navigation and
+    memory.

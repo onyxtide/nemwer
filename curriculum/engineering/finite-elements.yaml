@@ -1,0 +1,70 @@
+format: unit/1
+id: finite-elements
+title: Finite elements
+question: How do engineers test a bridge or bone inside a computer before building it?
+summary: Breaking complicated shapes into simple tiles, solving stiffness equations, checking accuracy and pairing models with live data.
+
+animal:
+  model: allosaurus
+  name: Allosaurus
+  story: >-
+    In 2001, Emily Rayfield applied engineering software to a digital Allosaurus fragilis skull — a pioneering 3D finite-element study in palaeontology. It showed a surprisingly weak bite, yet a light, hole-filled skull able to withstand six-tonne impacts.
+  source: guardian-allosaurus-rayfield
+  where: "The Guardian 'Big Al shown up as weak in the bite department' (22 February 2001), paragraphs 5-9; Wikipedia 'Emily Rayfield', lead paragraph 1."
+  link: https://www.theguardian.com/science/2001/feb/22/dinosaurs.uknews
+
+concepts:
+  - id: stiffness-matrix
+    title: Stiffness matrices
+    summary: Assembles force-displacement rules for each element into one global linear system relating loads to node movements.
+    level: advanced
+    needs: [static-determinacy, mathematics/finite-element-method, mathematics/linear-systems]
+    sources: [liu-finite-element-method-history, van-kan-numerical-methods]
+  - id: meshing
+    title: Meshing
+    summary: Divides a complex geometry into triangles, quads, tetrahedra or bricks, packed finer where stresses change sharply.
+    level: advanced
+    needs: [stiffness-matrix, stress-concentration]
+    sources: [liu-finite-element-method-history, bonito-adaptive-finite-element-methods]
+  - id: mesh-convergence
+    title: Mesh convergence
+    summary: Refines the mesh repeatedly until computed stress or deflection stops changing noticeably, guarding against coarse-grid error.
+    level: advanced
+    needs: [meshing]
+    sources: [bonito-adaptive-finite-element-methods, liu-finite-element-method-history]
+  - id: model-validation
+    title: Model validation
+    summary: Checks whether a simulation agrees closely enough with real physical tests for the decision at hand.
+    level: advanced
+    needs: [mesh-convergence, verification-and-validation]
+    sources: [ereiz-finite-element-model-updating]
+  - id: model-updating
+    title: Model updating
+    summary: Adjusts uncertain stiffness, boundary or damping values in a finite-element model until predictions match measured behaviour.
+    level: advanced
+    needs: [model-validation, system-identification]
+    sources: [ereiz-finite-element-model-updating]
+  - id: digital-twin
+    title: Digital twins
+    summary: A virtual copy linked to a specific physical machine by ongoing sensor data, mirroring its current health and future wear.
+    level: advanced
+    needs: [model-updating, sensor]
+    sources: [jones-characterising-digital-twin-systematic, ereiz-finite-element-model-updating]
+
+lessons:
+  - id: cutting-into-tiles
+    title: Cutting into tiles
+    short: Matrices and meshing
+    goal: Assemble a global stiffness system and check convergence by refining the grid.
+    teaches: [stiffness-matrix, meshing, mesh-convergence]
+  - id: matching-reality
+    title: Matching reality
+    short: Validation to twins
+    goal: Test models against experiments, tune uncertain parameters and sync live twins.
+    teaches: [model-validation, model-updating, digital-twin]
+
+checkpoint:
+  id: finite-elements-checkpoint
+  title: Trust the simulation
+  short: Checkpoint
+  goal: Catch bad meshes, validate against test data and keep a digital twin honest.

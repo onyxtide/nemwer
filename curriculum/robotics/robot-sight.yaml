@@ -1,0 +1,79 @@
+format: unit/1
+id: robot-sight
+title: How robots see
+question: How does a flat picture turn into edges, corners and distances?
+summary: A camera as a simple hole, the bend that a lens adds, edges and corners that a program can find, and two eyes for depth.
+
+animal:
+  model: greylag-goose
+  name: Greylag goose
+  story: >-
+    From afar, all greylag geese look alike. A computer program told them apart by photos of their
+    beaks, and it was right 97 times out of 100. It found what differs from beak to beak.
+  source: frigerio-greylag-geese-faces
+  where: The text on geese that look alike from a distance, on the program and its 97 per cent accuracy
+
+concepts:
+  - id: pinhole-camera-model
+    title: A camera as a tiny hole
+    summary: Light from each point goes straight through one hole and lands on the picture. So a thing twice as far away looks half as tall.
+    level: core
+    needs: [robot-camera, coordinate-frame]
+    related: [physics/image-formation]
+    aliases: [camera-matrix, perspective-projection]
+    sources: [yeong-sensor-sensor-fusion-technology]
+  - id: camera-calibration
+    title: Taking out the bend
+    summary: Real lenses bend straight lines, most near the edge. Pictures of a known pattern show by how much, and how strongly the lens enlarges.
+    level: core
+    needs: [pinhole-camera-model, mathematics/least-squares]
+    related: [engineering/calibration, extrinsic-calibration]
+    aliases: [intrinsic-calibration, lens-distortion]
+    sources: [yeong-sensor-sensor-fusion-technology, hauser-robotic-systems]
+  - id: edge-detection
+    title: Finding edges
+    summary: Where brightness jumps from dot to dot, there is an edge. A small table of numbers slides over the picture and marks these jumps.
+    level: core
+    needs: [robot-camera]
+    related: [ai-and-machine-learning/convolutional-network]
+    aliases: [image-filter]
+    sources: [ben-ari-elements-of-robotics]
+  - id: visual-features
+    title: Spots you can find again
+    summary: A corner stands out from its surroundings, a white wall doesn't. Matching corners in two pictures tell which way the camera moved.
+    level: core
+    needs: [edge-detection, pinhole-camera-model]
+    related: [visual-slam]
+    aliases: [corner-detection, keypoint]
+    sources: [ben-ari-elements-of-robotics, al-tawil-visual-slam-robotics]
+  - id: stereo-vision
+    title: Two eyes for depth
+    summary: Two cameras side by side see near things in slightly different places. The bigger the shift, the closer the thing.
+    level: core
+    needs: [pinhole-camera-model, visual-features]
+    related: [neuroscience/depth-perception]
+    aliases: [binocular-disparity, depth-camera]
+    sources: [yeong-sensor-sensor-fusion-technology]
+
+lessons:
+  - id: a-box-with-a-hole
+    title: A box with a hole
+    short: A box with a hole
+    goal: Why far things look small, and how a lens bends the picture.
+    teaches: [pinhole-camera-model, camera-calibration]
+  - id: where-brightness-jumps
+    title: Where brightness jumps
+    short: Where brightness jumps
+    goal: How a program finds edges and corners in a field of numbers, and finds them again in the next picture.
+    teaches: [edge-detection, visual-features]
+  - id: close-one-eye
+    title: Close one eye
+    short: Close one eye
+    goal: How two pictures reveal how far away things are.
+    teaches: [stereo-vision]
+
+checkpoint:
+  id: robot-sight-checkpoint
+  title: How far is the box?
+  short: Checkpoint
+  goal: Find the corners of a box in the pictures of two cameras, and say how far away it is.

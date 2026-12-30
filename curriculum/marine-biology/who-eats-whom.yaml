@@ -1,0 +1,94 @@
+format: unit/1
+id: who-eats-whom
+title: Who eats whom
+question: Why does the largest animal on Earth eat some of the smallest?
+summary: >-
+  How food travels from drifting cells to sharks and whales, why little arrives, and why some seas are
+  gardens and others deserts.
+
+animal:
+  model: blue-whale
+  name: Blue whale
+  story: >-
+    The largest animal known to have lived, the blue whale feeds almost solely on krill by lunge
+    feeding. It opens its mouth up to 80 degrees to engulf up to 220 tonnes of water before sieving
+    it through baleen.
+  source: wikipedia-blue-whale
+  where: Lead; Size; Behavior and ecology > Diet and feeding
+  link: https://en.wikipedia.org/wiki/Blue_whale
+
+concepts:
+  - id: marine-food-web
+    title: The marine food web
+    summary: >-
+      Who eats whom in the sea, from tiny cells to drifting animals, small fish and large hunters. It
+      forms a web, not a chain.
+    level: foundations
+    needs: [phytoplankton, zooplankton]
+    related: [ecology/food-web]
+    aliases: [trophic-level]
+    sources: [webb-introduction-oceanography, dormann-marine-ecology-notes]
+  - id: energy-up-the-food-chain
+    title: Energy up the food chain
+    summary: >-
+      Only about a tenth of the energy eaten at one level is there for the next, so large hunters are few.
+    level: foundations
+    needs: [marine-food-web, mathematics/percentages]
+    related: [ecology/energy-pyramid]
+    aliases: [trophic-transfer-efficiency]
+    sources: [webb-introduction-oceanography]
+  - id: filter-feeding
+    title: Filter feeding
+    summary: >-
+      Sieving small food out of the water, as mussels, sponges, basking sharks and the largest whales do.
+    level: foundations
+    needs: [plankton]
+    aliases: [suspension-feeding, baleen]
+    sources: [dormann-marine-ecology-notes, goldbogen-whales-dive-feast-fast]
+  - id: ocean-deserts
+    title: Deserts in the ocean
+    summary: >-
+      Far from land, the warm surface gets few nutrients from below. The water is clear, blue and poor in
+      life, while many coasts are rich.
+    level: core
+    needs: [nutrients-in-the-sea, layers-of-the-sea, upwelling]
+    related: [ecology/primary-production]
+    aliases: [oligotrophic-water]
+    sources: [webb-introduction-oceanography]
+  - id: upside-down-pyramid
+    title: The upside-down pyramid
+    summary: >-
+      In the sea, the eaters often weigh more than the producers that feed them. This works because the
+      producers multiply within days.
+    level: core
+    needs: [energy-up-the-food-chain]
+    related: [ecology/energy-pyramid]
+    aliases: [inverted-biomass-pyramid]
+    sources: [webb-introduction-oceanography]
+
+lessons:
+  - id: links-in-a-web
+    title: Links in a web
+    short: Links in a web
+    goal: >-
+      Follow a meal through the sea, and see how much of it is lost on the way.
+    teaches: [marine-food-web, energy-up-the-food-chain]
+  - id: a-mouth-like-a-sieve
+    title: A mouth like a sieve
+    short: A mouth like a sieve
+    goal: >-
+      How the smallest food can feed the largest bodies.
+    teaches: [filter-feeding]
+  - id: rich-seas-and-poor-seas
+    title: Rich seas and poor seas
+    short: Rich seas, poor seas
+    goal: >-
+      Why clear blue water is often empty, and how a little food can carry a lot of life.
+    teaches: [ocean-deserts, upside-down-pyramid]
+
+checkpoint:
+  id: who-eats-whom-checkpoint
+  title: Dinner is served
+  short: Checkpoint
+  goal: >-
+    Trace food and energy through a sea you have not met before.

@@ -1,0 +1,80 @@
+format: unit/1
+id: least-action
+title: The path of least action
+question: How does light know the quickest way?
+summary: One principle picks the real path among all thinkable ones. From it follow the laws of motion and the reason why energy is conserved.
+
+animal:
+  model: little-fire-ant
+  name: Little fire ant
+  story: >-
+    In pairwise tests of smooth felt, rough felt and glass, little fire ants bent pheromone
+    trails at borders to follow Fermat's principle of least time, though shorter runs performed
+    worse.
+  source: koreatimes-ants-fermat
+  where: Paragraphs on paired surfaces and shorter-distance limits
+  link: https://www.koreatimes.co.kr/business/tech-science/20130419/ants-use-math-to-find-fastest-route
+
+concepts:
+  - id: fermats-principle
+    title: "Fermat's principle"
+    summary: Light takes a path whose travel time hardly changes when the path is bent a little. Often it is the quickest one.
+    level: advanced
+    needs: [reflection, refraction, speed-of-light, mathematics/extrema]
+  - id: generalised-coordinates
+    title: Choosing coordinates
+    summary: "Any numbers fixing a system's configuration work as coordinates, like a pendulum angle, removing ideal holonomic constraint forces."
+    level: advanced
+    needs: [contact-forces, pendulum]
+    aliases: [degrees-of-freedom]
+  - id: lagrangian
+    title: The Lagrangian
+    summary: "For conservative systems, the Lagrangian equals kinetic minus potential energy. Writing it once yields the equations of motion."
+    level: advanced
+    needs: [kinetic-energy, conservative-force, generalised-coordinates]
+    aliases: [lagrangian-mechanics]
+  - id: principle-of-least-action
+    title: The principle of least action
+    summary: "Of all thinkable paths, nature takes one for which the action doesn't change when the path is varied a little."
+    level: advanced
+    needs: [lagrangian, fermats-principle, mathematics/calculus-of-variations]
+    aliases: [hamiltons-principle, stationary-action]
+  - id: euler-lagrange-equation
+    title: The Euler-Lagrange equation
+    summary: "One recipe turns the Lagrangian into equations of motion, for pendulums, planets and fields alike."
+    level: advanced
+    needs: [principle-of-least-action, mathematics/partial-derivative]
+  - id: noethers-theorem
+    title: "Noether's theorem"
+    summary: Every continuous symmetry of the action comes with something that is conserved. Energy is conserved because the laws stay the same over time.
+    level: advanced
+    needs: [euler-lagrange-equation, conservation-of-energy, conservation-of-momentum, conservation-of-angular-momentum]
+    related: [mathematics/lie-group]
+
+lessons:
+  - id: the-quickest-way
+    title: The quickest way
+    short: The quickest way
+    goal: What a lifeguard and a ray of light have in common.
+    teaches: [fermats-principle]
+  - id: pick-your-own-coordinates
+    title: Pick your own coordinates
+    short: Pick your own coordinates
+    goal: How a good choice of numbers makes ropes and rails disappear.
+    teaches: [generalised-coordinates, lagrangian]
+  - id: a-path-chosen-as-a-whole
+    title: A path chosen as a whole
+    short: A path chosen as a whole
+    goal: "How one number for a whole path leads back to Newton's laws."
+    teaches: [principle-of-least-action, euler-lagrange-equation]
+  - id: why-energy-is-conserved
+    title: Why energy is conserved
+    short: Why energy is conserved
+    goal: What symmetry has to do with everything that never changes.
+    teaches: [noethers-theorem]
+
+checkpoint:
+  id: least-action-checkpoint
+  title: "The ants' short cut"
+  short: Checkpoint
+  goal: "Use paths, times and symmetries to explain a bend in a trail of ants."

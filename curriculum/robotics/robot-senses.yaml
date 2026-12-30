@@ -1,0 +1,100 @@
+format: unit/1
+id: robot-senses
+title: Eyes and ears of a robot
+question: How does a robot find out what is around it?
+summary: Senses that look outward and inward, senses that call and listen, distance from an echo or a beam of light, pictures made of dots, and how far to trust a reading.
+
+animal:
+  model: common-bluebottle
+  name: Common bluebottle
+  story: >-
+    The eyes of this swallowtail butterfly hold at least 15 classes of light sensors. Ours have
+    three for colour. The butterfly probably uses only some for everyday colours and keeps others
+    for special jobs. Robots mix sensors too.
+  source: chen-butterfly-light-sensors
+  where: Fig. 3B and the text on the 15 classes of photoreceptors
+
+concepts:
+  - id: inner-and-outer-senses
+    title: Inner and outer senses
+    summary: Some sensors look at the world, others at the robot itself. One measures the way to the wall, the other the angle of a joint.
+    level: foundations
+    needs: [sense-decide-act]
+    related: [engineering/sensor]
+    aliases: [proprioceptive-sensor, exteroceptive-sensor]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+  - id: active-sensor
+    title: Listening or calling
+    summary: Some sensors only receive, as our eyes do. Others send out sound or light and wait for the answer, as a bat does.
+    level: foundations
+    needs: [inner-and-outer-senses]
+    related: [physics/echo]
+    aliases: [active-sensing, passive-sensor]
+    sources: [ben-ari-elements-of-robotics, yovel-robat]
+  - id: distance-sensing
+    title: Measuring distance with echoes
+    summary: Send out a pulse of sound and time its echo. Half that time, multiplied by the speed of sound, gives the distance.
+    level: foundations
+    needs: [active-sensor]
+    related: [physics/echo, physics/speed-of-light]
+    aliases: [ultrasonic-sensor, time-of-flight-sensor]
+    sources: [ben-ari-elements-of-robotics, yovel-robat]
+  - id: lidar
+    title: Laser scanners
+    summary: A beam of light sweeps round and measures the distance in each direction. The dots together show the shape of the room.
+    level: foundations
+    needs: [distance-sensing]
+    related: [scan-matching]
+    aliases: [laser-scanner, laser-rangefinder]
+    sources: [ben-ari-elements-of-robotics, yeong-sensor-sensor-fusion-technology]
+  - id: robot-camera
+    title: Pictures for a robot
+    summary: A camera gives the robot a grid of numbers, the brightness or colour of each dot. A program has to work out what they show.
+    level: foundations
+    needs: [inner-and-outer-senses]
+    related: [edge-detection, ai-and-machine-learning/object-detection]
+    aliases: [pixels]
+    sources: [ben-ari-elements-of-robotics]
+  - id: sensor-range
+    title: What a sensor can't tell
+    summary: Every sensor has a smallest and a largest value that it can measure, and a smallest step. Smaller differences escape it.
+    level: foundations
+    needs: [distance-sensing]
+    aliases: [sensor-resolution, measuring-range]
+    sources: [ben-ari-elements-of-robotics]
+  - id: trusting-a-sensor
+    title: Precise, but wrong
+    summary: Readings can agree with each other and still all be wrong. Precise means that they agree. Accurate means that they are close to the truth.
+    level: foundations
+    needs: [sensor-range]
+    related: [engineering/calibration, mathematics/standard-deviation]
+    aliases: [sensor-accuracy, sensor-precision]
+    sources: [ben-ari-elements-of-robotics]
+
+lessons:
+  - id: looking-out-looking-in
+    title: Looking out, looking in
+    short: Looking out, looking in
+    goal: Which senses a robot has, and which of them call out first.
+    teaches: [inner-and-outer-senses, active-sensor]
+  - id: how-far-is-the-wall
+    title: How far is the wall?
+    short: How far is the wall?
+    goal: How the time of an echo becomes a distance, and how a spinning laser draws a room.
+    teaches: [distance-sensing, lidar]
+  - id: a-picture-of-numbers
+    title: A picture of numbers
+    short: A picture of numbers
+    goal: What a robot really gets from a camera.
+    teaches: [robot-camera]
+  - id: close-but-wrong
+    title: Close, but wrong
+    short: Close, but wrong
+    goal: What a sensor misses, and how to tell a sharp sensor from a truthful one.
+    teaches: [sensor-range, trusting-a-sensor]
+
+checkpoint:
+  id: robot-senses-checkpoint
+  title: Pick the right senses
+  short: Checkpoint
+  goal: Give a robot the sensors that fit its job, and say when each one fails.

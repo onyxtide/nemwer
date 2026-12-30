@@ -1,0 +1,80 @@
+format: unit/1
+id: gases
+title: Gases
+question: How can air hold up a heavy car?
+summary: Countless tiny collisions add up to pressure. From this follow the speeds of molecules and the thin air on mountains.
+
+animal:
+  model: diving-bell-spider
+  name: Diving bell spider
+  story: >-
+    The diving bell spider lives almost entirely underwater inside a silk bell filled with air.
+    Dissolved oxygen diffuses in from the surrounding water, letting the bubble act as an
+    inorganic form of gill.
+  source: wikipedia-diving-bell-spider
+  where: Sections Lead and Diving bell
+  link: https://en.wikipedia.org/wiki/Diving_bell_spider
+
+concepts:
+  - id: ideal-gas-law
+    title: An ideal gas
+    summary: "In a thin gas, pressure times volume depends only on the number of particles and the temperature."
+    level: foundations
+    needs: [pressure, temperature]
+    related: [chemistry/ideal-gas-law, chemistry/gas-pressure]
+    aliases: [equation-of-state]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: kinetic-theory-of-gases
+    title: Pressure from tiny collisions
+    summary: The pressure of a gas is the drumming of countless molecules on the walls. Their average energy fixes its temperature.
+    level: core
+    needs: [ideal-gas-law, impulse, kinetic-energy, thermal-motion]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: mean-free-path
+    title: Mean free path
+    summary: A molecule of the air around you flies only about 70 millionths of a millimetre before it hits another.
+    level: core
+    needs: [kinetic-theory-of-gases]
+    related: [biophysics/diffusion]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: maxwell-boltzmann-distribution
+    title: The speeds of molecules
+    summary: "At one temperature, molecules have many different speeds. How they are spread depends only on the temperature and their mass."
+    level: core
+    needs: [kinetic-theory-of-gases, mathematics/probability-density]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+  - id: barometric-formula
+    title: Thinner with height
+    summary: "At steady temperature, air pressure falls by about the same share with every kilometre up."
+    level: core
+    needs: [ideal-gas-law, atmospheric-pressure, mathematics/exponential-function, mathematics/separable-equations]
+    related: [boltzmann-distribution]
+    sources: [weideman-physics-9b, ellgen-thermodynamics-chemical-equilibrium]
+
+lessons:
+  - id: one-law-for-thin-gases
+    title: One law for thin gases
+    short: One law for thin gases
+    goal: Why a closed bottle dents when it cools.
+    teaches: [ideal-gas-law]
+  - id: drumming-on-the-walls
+    title: Drumming on the walls
+    short: Drumming on the walls
+    goal: How something so light and loose can press so hard.
+    teaches: [kinetic-theory-of-gases, mean-free-path]
+  - id: fast-ones-and-slow-ones
+    title: Fast ones and slow ones
+    short: Fast ones and slow ones
+    goal: "Why a puddle dries far below the boiling point, and why the Moon has hardly any air."
+    teaches: [maxwell-boltzmann-distribution]
+  - id: thinner-and-thinner
+    title: Thinner and thinner
+    short: Thinner and thinner
+    goal: How much air is left at the top of the highest mountain.
+    teaches: [barometric-formula]
+
+checkpoint:
+  id: gases-checkpoint
+  title: A spider with an air tank
+  short: Checkpoint
+  goal: Use pressure and moving molecules to explain how a spider breathes under water.

@@ -1,0 +1,107 @@
+format: unit/1
+id: gentle-touch
+title: A gentle touch
+question: How does a strong robot touch an egg without breaking it?
+summary: How heavy an arm feels, carrying its own weight, pushing with an exact force, and acting like a spring on purpose.
+
+animal:
+  model: western-sandpiper
+  name: Western sandpiper
+  story: >-
+    The western sandpiper has hundreds of tiny bristles on its tongue. With them it scrapes a thin
+    film of slime off the mud. A robot that wipes a glass also has to keep touching it, and never
+    press too hard.
+  source: hall-shorebirds-green-slime
+  where: The text under "How Do Shorebirds Eat Biofilm?" and Fig. 3A
+
+concepts:
+  - id: arm-dynamics
+    title: Forces inside a moving arm
+    summary: Weight, inertia and the pull of one joint on the next add up. The arm's equation tells which turning force each motor needs.
+    level: advanced
+    needs: [robot-jacobian, physics/moment-of-inertia, physics/equations-of-motion]
+    related: [robot-model-learning]
+    aliases: [manipulator-equation, inverse-dynamics]
+    sources: [hauser-robotic-systems]
+  - id: effective-inertia
+    title: How heavy a hand feels
+    summary: Push an arm's hand, and it gives way more easily in some directions than others. Where it's stuck, one direction feels like a wall.
+    level: advanced
+    needs: [arm-dynamics, singular-configuration]
+    related: [robot-safety]
+    sources: [hauser-robotic-systems]
+  - id: gravity-compensation
+    title: Carrying its own weight
+    summary: The motors push just hard enough to carry the arm's own weight. With nothing else holding it in place, a light push moves it.
+    level: advanced
+    needs: [arm-dynamics]
+    related: [exoskeleton]
+    aliases: [weight-compensation]
+    sources: [hauser-robotic-systems, baud-control-strategies-lower-limb]
+  - id: computed-torque-control
+    title: Knowing the force in advance
+    summary: The robot works out the force that a planned motion needs and adds it in advance. Feedback then has only small errors left.
+    level: advanced
+    needs: [gravity-compensation, trajectory-planning, engineering/pid-control]
+    aliases: [feedforward-torque]
+    sources: [hauser-robotic-systems]
+  - id: force-control
+    title: Pushing with an exact force
+    summary: A sensor in the wrist or the joints measures the push, and the robot corrects until it is right. That helps to wipe a window.
+    level: advanced
+    needs: [joint-torques-from-force, gravity-compensation]
+    related: [robot-touch]
+    sources: [hauser-robotic-systems, papadopoulos-capture-space]
+  - id: impedance-control
+    title: Acting like a spring
+    summary: The robot fixes neither the place nor the force. It behaves as if a spring and a damper held its hand, soft or stiff.
+    level: advanced
+    needs: [force-control, physics/hookes-law, physics/damped-oscillation]
+    related: [robot-safety]
+    aliases: [admittance-control, compliance]
+    sources: [hauser-robotic-systems, baud-control-strategies-lower-limb]
+  - id: operational-space-control
+    title: Steering the hand directly
+    summary: Instead of ordering angles, the robot orders forces at the hand and turns them into motor torques. It can press down while it glides sideways.
+    level: advanced
+    needs: [effective-inertia, impedance-control, redundant-arm]
+    aliases: [task-space-control]
+    sources: [hauser-robotic-systems]
+
+lessons:
+  - id: how-heavy-is-your-hand
+    title: How heavy is your hand?
+    short: How heavy is your hand?
+    goal: Which forces act inside a moving arm, and why a hand seems heavy or light.
+    teaches: [arm-dynamics, effective-inertia]
+  - id: an-arm-without-weight
+    title: An arm without weight
+    short: An arm without weight
+    goal: How a robot carries itself, so that a finger can lead it.
+    teaches: [gravity-compensation]
+  - id: know-the-push-in-advance
+    title: Know the push in advance
+    short: Know the push in advance
+    goal: Why a robot that knows its own weight and motion needs little correcting.
+    teaches: [computed-torque-control]
+  - id: press-just-right
+    title: Press just right
+    short: Press just right
+    goal: How a robot keeps a push steady on a surface that it can't see.
+    teaches: [force-control]
+  - id: be-a-spring
+    title: Be a spring
+    short: Be a spring
+    goal: Why a robot that gives way touches people and things more gently.
+    teaches: [impedance-control]
+  - id: press-and-glide
+    title: Press and glide
+    short: Press and glide
+    goal: How a robot gives its orders to the hand and lets the joints work out the rest.
+    teaches: [operational-space-control]
+
+checkpoint:
+  id: gentle-touch-checkpoint
+  title: Wipe the glass
+  short: Checkpoint
+  goal: Set the force and the stiffness so that a robot wipes a glass clean and doesn't break it.

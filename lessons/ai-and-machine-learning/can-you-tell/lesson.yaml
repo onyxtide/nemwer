@@ -1,0 +1,502 @@
+format: lesson/1
+id: can-you-tell
+title: Can you tell who is typing?
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Describe the rules of Turing's imitation game
+  - Say what a judge in the game can use, and what stays hidden
+  - Explain how a program can keep a chat going with ready-made answers
+  - Separate what good answers show from what they leave open
+
+terms:
+  - id: imitation-game
+    term: imitation game
+    means: A game by Alan Turing. A machine wins if a judge can't tell its typed answers from a person's. Also called the Turing test.
+  - id: judge
+    term: judge
+    means: The person in the game who asks the questions, and has to find out who is a machine.
+  - id: language-model
+    term: language model
+    means: A program that has learned from a very large amount of text how to go on writing.
+
+steps:
+  - id: a-and-b
+    title: Two windows
+    text: >-
+      You type the same question into two windows: "What is 7,481 × 2,963?"
+
+      Behind one of them sits a person, and behind the other there is a machine. A answers after 20 seconds, B after 40.
+    uncited: An invented case that opens the question
+    visual:
+      type: image
+      file: figures/two-windows.svg
+      alt: >-
+        Two chat windows. Window A says "22,166,203" after 20 seconds. Window B says "About 22 million. Do I have to?"
+        after 40 seconds.
+      caption: Who is who?
+    exercise:
+      type: choice
+      ask: Can you tell where the machine is?
+      options:
+        - text: No, one answer from each isn't enough to tell
+          correct: true
+          say: >-
+            Yes. A person may use a calculator, and a machine can be built to wait, to round and to grumble. You need to
+            ask more.
+        - text: Yes, behind A, because the answer is quick and exact
+          say: >-
+            Quick and exact does sound like a machine, so it is a sensible first suspicion. But could a person get this
+            answer in 20 seconds too? What might lie on their desk?
+        - text: Yes, behind B, because no person would be so lazy
+          say: >-
+            You are looking for a trick, and that is a good habit here. But plenty of people would sigh at this task.
+            So does the answer rule out a person?
+      hints:
+        - Try to find an excuse for each answer. Could a person have sent it? Could a machine?
+
+  - id: turings-game
+    title: Turing's game
+    text: >-
+      How could you test whether a machine is intelligent? In 1950, Alan Turing suggested the
+      [imitation game](#imitation-game), today known as the Turing test.[@game-1950]
+
+      A [judge](#judge) types questions about anything at all, and gets typed answers. In our picture, they come from a
+      person and a machine. If the judge can't tell the machine from a person, it counts as
+      intelligent.[@game-rules]
+    exercise:
+      type: label
+      ask: What is the task of each one in the game?
+      figure:
+        file: figures/the-game.svg
+        alt: >-
+          Somebody sits at a keyboard on the left. A thick wall runs down the middle, with a narrow slot for a sheet of
+          text. Behind the wall sit a person at a keyboard, above, and a tortoise machine at a keyboard, below.
+      places:
+        - part: asker
+          name: Asks, and has to decide
+          find: The one who sits alone on the left of the wall
+          say: This one sees nobody, only text. So what can they do to find out who is on the other side?
+        - part: wall
+          name: Lets only text through
+          find: The thick wall in the middle
+          say: It isn't a player. Without it, one glance would settle the game. What does it still let pass?
+        - part: human
+          name: Answers as usual
+          find: The person behind the wall, at the top
+          say: This one has nothing to hide. If a judge asked you something, what would you do?
+        - part: machine
+          name: Tries to pass for a person
+          find: The tortoise machine behind the wall, at the bottom
+          say: This is the one that the judge is looking for. What does it have to do, so that it isn't found?
+      extra: [Counts the mistakes]
+      right: The judge asks, the wall hides, and the machine has to pass for a person by its answers alone.
+      hints:
+        - Three of them are players. One is only there to hide something.
+        - Who tries to seem like somebody else?
+
+  - id: why-typing
+    title: Why only typing?
+    text: >-
+      The judge sees no face and hears no voice. In this game, only the behaviour from the outside counts, and that means
+      the answers.[@outside-only]
+    exercise:
+      type: sort
+      ask: What can the judge find out about the one behind the wall, and what stays hidden?
+      groups:
+        - name: The judge can find it out
+          items:
+            - text: Whether it remembers what was said before
+              say: The judge can ask about something from ten lines ago. The answer will show it.
+            - text: How it explains a joke
+              say: >-
+                You need no face for this. The judge types a joke, asks what is funny about it, and reads what comes
+                back.
+        - name: It stays hidden
+          items:
+            - text: What it looks like
+              say: >-
+                The judge could ask, of course. But the answer is only text, and a machine that plays the game may well
+                make up a face.
+            - text: How its voice sounds
+              say: A voice would give a lot away. That is why everything is typed.
+            - text: How it comes up with its answers
+              say: >-
+                The answers reach the judge, but not the way that leads to them. Two very different ways can end in the
+                same words.
+      hints:
+        - Could you find it out if all you had was a typed conversation?
+
+  - id: blind-tasting
+    title: A tasting without labels
+    text: >-
+      Turing's idea is like a tasting where nobody says who cooked. Only the soup counts, just as only the answers count
+      in the game.[@outside-only] So nobody can mark a machine down for looking like one.
+    analogy:
+      picture: Two bowls of soup, and nobody says who cooked them
+      stands_for:
+        - {here: the taster, means: the judge}
+        - {here: the soup, means: the typed answers}
+        - {here: soup from a cook, means: answers from a person}
+        - {here: soup from a packet, means: answers from a machine}
+        - {here: the closed kitchen door, means: "what goes on inside, which nobody sees"}
+      stops_working: >-
+        A taster tries each bowl once, and that is it. Turing's judge may go on asking about anything they like, so a single
+        good answer doesn't get a machine through.[@game-rules]
+    exercise:
+      type: fill
+      ask: Complete the sentences about Turing's game.
+      text: >-
+        The judge knows only the [[answers]]. If they could just as well come from a [[person]], the machine wins. How it
+        has found them stays [[hidden]].
+      extra: [voice, spoon]
+      right: So the game puts all its weight on what a machine does, and none on what it is.
+      wrong:
+        - tile: voice
+          gap: answers
+          say: >-
+            A voice would tell the judge a lot. That is exactly why it is left out of the game. What does get through the
+            wall?
+        - gap: answers
+          say: In the tasting it is the soup. What takes its place in the game?
+        - gap: person
+          say: The machine imitates somebody. Whom does the judge expect behind good answers?
+        - gap: hidden
+          say: Think of the kitchen door. Is it open or closed while the taster tries the soup?
+      hints:
+        - What reaches the judge, and what doesn't?
+
+  - id: ready-made-answers
+    title: A chat from 1966
+    text: >-
+      ELIZA, from 1966, was one of the first programs that could chat. It played a psychotherapist. It looked for patterns
+      in what people typed, and chose a ready-made answer by rule.[@eliza-rules]
+
+      We made up a small example of how such a program could work.
+    exercise:
+      type: order
+      ask: What happens inside the program, step by step?
+      ends: {first: First, last: Last}
+      items:
+        - text: 'Somebody types: "I am sad about my exam"'
+        - text: 'The program finds the pattern "I am …"'
+          say: It can only find a pattern in something that has already been typed.
+        - text: 'It fetches the answer for this pattern: "How long have you been …?"'
+          say: >-
+            There is one ready-made answer for each pattern. So the program has to know the pattern before it can fetch
+            the right one.
+        - text: 'It fills the gap: the words after "I am", with "your" for "my"'
+          say: >-
+            The gap belongs to the ready-made answer. Until that has been fetched, there is no gap to fill.
+        - text: 'It sends: "How long have you been sad about your exam?"'
+          say: This is what the person gets to read. It has to be complete before it is sent.
+      right: >-
+        The answer sounds caring. But no step needed to know what an exam is, or what it is like to be sad. Even turning
+        "my" into "your" is just a small rule.
+      hints:
+        - The program needs something to read first.
+        - Pattern, ready-made answer, gap. In this order, one leads to the next.
+
+  - id: people-and-eliza
+    title: What people saw in it
+    text: >-
+      What came next surprised its maker, Joseph Weizenbaum. People began to have deep conversations with ELIZA, and were
+      quick to treat it like a person.[@eliza-people]
+    exercise:
+      type: spot
+      ask: Somebody thinks about ELIZA. Which line doesn't follow from the ones before it?
+      lines:
+        - text: ELIZA worked by simple rules, and people had deep conversations with it.
+          say: This isn't a conclusion at all. It's what happened, and these conversations surprised its maker.[@eliza-people]
+        - text: So its answers were good enough to keep them talking.
+          say: This does follow. If the answers had been nonsense, people would soon have stopped.
+        - text: So simple rules can be enough for this kind of chat.
+          say: >-
+            It sounds surprising, but it follows. The rules did choose the answers,[@eliza-rules] and the talk went on.
+            Look for a bigger jump.
+        - text: So ELIZA understood what people told it.
+          correct: true
+          say: >-
+            Yes, this is the jump. The rules only matched patterns. At the time, a belief did spread that the program had
+            shown how computers can understand language, and that was wrong.[@eliza-belief]
+      hints:
+        - Which line says more about the inside of the program than its answers can show?
+
+  - id: a-harder-question
+    title: A harder question
+    text: >-
+      What could a judge ask to catch a program like ELIZA? One researcher suggested pairs of sentences that differ in
+      a single word, and have opposite answers. People find them easy.[@one-word]
+
+      Try ours. It may not catch every machine, though. In 2022, a [language model](#language-model) already gave
+      sensible answers to such a pair, about a table and a doorway.[@model-answers]
+    exercise:
+      type: choice
+      ask: '"The cup doesn''t fit into the box, because it is too small." What is too small?'
+      keep_order: true
+      options:
+        - text: The box
+          correct: true
+          say: >-
+            Yes. Now change one word: "because it is too big". Suddenly "it" is the cup. Grammar doesn't tell you that.
+            You know how cups and boxes work.
+        - text: The cup
+          say: >-
+            As far as grammar goes, "it" could be the cup, which even comes first. But picture it. If the cup were very
+            small, would it have trouble getting into the box?
+        - text: The sentence doesn't say
+          say: >-
+            You are right that the words alone leave it open. But you know more than the words. Which of the two would
+            have to grow, so that the cup fits?
+      hints:
+        - Picture a real cup and a real box.
+        - Which of the two would you swap for a larger one?
+
+  - id: how-many-rounds
+    title: Is the judge just lucky?
+    text: >-
+      A judge says, "I can always spot the machine." Is that skill or luck? In one round there are two to choose from, and
+      tossing a coin gets it right half of the time.
+
+      So let the judge play several rounds, each with a new pair. How likely is it that a coin wins them all?
+    uncited: Follows from tossing a coin several times
+    exercise:
+      type: explore
+      ask: Find the smallest number of rounds for which a coin would win them all in fewer than 1 of 100 tries.
+      controls:
+        - id: rounds
+          label: Rounds in a row
+          from: 1
+          to: 10
+          step: 1
+          start: 2
+      values:
+        luck: 0.5^rounds
+      graph:
+        alt: >-
+          The chance that a coin wins all rounds, for each number of rounds. It starts at 50% for one round, falls by half
+          with each further round, and gets close to zero.
+        x: {label: Rounds in a row, from: 1, to: 10}
+        y: {label: A coin wins them all, from: 0, to: 0.5, as: percent}
+        curves:
+          - {label: Luck alone, y: 0.5^x, colour: blue}
+        points:
+          - {x: rounds, y: luck}
+      readouts:
+        - {label: A coin wins them all, value: luck, as: percent}
+      goal: abs(rounds - 7) < 0.5
+      solution: {rounds: 7}
+      right: >-
+        With seven rounds, a coin manages it in 1 of 128 tries. A judge who gets all seven right probably has some skill.
+        But let 128 judges guess, and about one of them will manage it too.
+      wrong:
+        - when: rounds < 7
+          say: >-
+            Each round makes it harder for the coin. But with so few rounds, luck still gets there in more than 1 of 100
+            tries.
+        - when: rounds > 7
+          say: >-
+            That would convince even more people, and it is more than you need. The question asks for the smallest number
+            that does it.
+      hints:
+        - One percent is 1 of 100. Watch the number below the graph.
+        - Each further round cuts the chance in half.
+
+  - id: more-human-than-human
+    title: And today?
+    unsettled: true
+    text: >-
+      Judges in a study chatted with a person and a machine, then said who the person was. One language model was chosen
+      in 73% of its games, another in 56%. Such models take on a style especially well when carefully written
+      instructions say which person to play.[@new-study]
+
+      Compare that with a judge who only tosses a coin.
+    exercise:
+      type: number
+      ask: 100 judges toss a coin to decide who the person is. How many of them choose the machine, on average?
+      answer: 50
+      tolerance: 1
+      given: {judges: 100, players: 2}
+      check: judges/players
+      right: >-
+        So 56 of 100 is only a little above chance, and 73 is far above it. With that model, the judges didn't just fail
+        to spot the machine. They found it more convincing than the real person.
+      wrong:
+        - answer: 73
+          say: >-
+            That is what the judges in the study did, after a chat. A coin knows nothing about the chat. How often does it
+            fall on either side?
+        - answer: 27
+          say: >-
+            In the study, the real person was found in 27 of 100 cases. Here nobody has read anything, and there are two
+            to choose from.
+        - answer: 0
+          say: >-
+            That would mean the coin always finds the person. A coin can't do that, because it doesn't know who is who.
+        - answer: 100
+          say: Then the coin would be wrong every single time. It would have to know a lot to manage that.
+        - below: 50
+          say: A coin has no reason to favour the person. How often does each side come up?
+        - above: 50
+          say: A coin has no reason to favour the machine. How often does each side come up?
+      otherwise: There are two players, and the coin treats both alike. What part of the judges ends up with each of them?
+      hints:
+        - There are two players, and a coin has two sides.
+
+  - id: what-a-win-shows
+    title: What does a win show?
+    unsettled: true
+    challenge: true
+    text: >-
+      There has been much debate about the game.[@debate] Some say that whoever acts intelligently is
+      intelligent.[@acting-is-enough] Others warn that fluent talk doesn't show that a machine decides things the way
+      people do.[@fluent-is-not-enough]
+
+      One thing helps in any argument: separate what a win shows from what it leaves open.
+    exercise:
+      type: sort
+      ask: A machine has passed for a person in many long games, whatever the judges asked. What has it shown?
+      groups:
+        - name: The wins show this
+          items:
+            - text: Its answers can pass for a person's
+              say: This is just what the judges tested, over and over.
+            - text: It can deal with questions that nobody told it about before
+              say: >-
+                The judges ask what they like, so nobody could prepare it for each question. In many long games, it has
+                shown this too.
+        - name: This stays open
+          items:
+            - text: It feels something when it writes "I am sad"
+              say: >-
+                It's tempting to believe it. People were quick to treat even ELIZA like a person. But the judge saw only
+                the sentence. Could a program send it without feeling anything?
+            - text: Its inside works like a human brain
+              say: >-
+                The answers are alike, so why not the way to them? But the game never looks inside. Think of the two
+                soups that taste the same.
+            - text: Its answers are true
+              say: >-
+                Convincing and true often go together among friends. But the judge asked only who is typing. Could a wrong
+                answer sound human too?
+            - text: It could carry a cup to the table
+              mixes_up: machine-strengths
+              say: >-
+                Many people who write so well could do this, so it is easy to expect it. But a machine can be strong at
+                one thing and helpless at another, and nobody tested its hands.
+      hints:
+        - What did the judges have in front of them, and what did they have to decide?
+        - For each one, ask if a machine could win without it.
+
+recap:
+  - Turing's imitation game is meant to test whether a machine is intelligent. It passes if a judge can't tell its typed answers from a person's.[@game-rules]
+  - Only the behaviour from the outside counts. How the answers come about stays hidden.[@outside-only]
+  - ELIZA matched patterns and used ready-made answers,[@eliza-rules] and still people quickly treated it like a person.[@eliza-people]
+  - Good answers alone don't show understanding. A belief spread that ELIZA had solved how computers understand language, and that was wrong.[@eliza-belief]
+
+cards:
+  - id: rules-of-the-game
+    concept: imitation-game
+    ask: When does a machine win Turing's imitation game?
+    answer: When the judge can't tell its typed answers from a person's, whatever the judge asks.[@game-rules]
+  - id: what-stays-hidden
+    concept: imitation-game
+    ask: What counts in Turing's game, and what stays hidden?
+    answer: The typed answers count. How they come about stays hidden, and so do the face and the voice.[@outside-only]
+  - id: how-eliza-worked
+    concept: imitation-game
+    ask: How did the program ELIZA find its answers in 1966?
+    answer: It looked for patterns in the text and chose a ready-made answer by rule.[@eliza-rules]
+  - id: eliza-and-understanding
+    concept: imitation-game
+    ask: People had deep conversations with ELIZA. Did this show that computers can understand language?
+    answer: No. People came to believe that, and it was wrong.[@eliza-belief] The program matched patterns and chose ready-made answers by rule.[@eliza-rules]
+
+evidence:
+  - id: game-1950
+    source: taillandier-fluency-fallacy
+    where: Introduction, paragraph on the Turing test
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC13820981/
+    says: >-
+      Alan Turing proposed the Turing test in 1950 as the imitation game. It asks whether a machine can converse in a way
+      that can't be told apart from a person.
+  - id: game-rules
+    source: poole-artificial-intelligence
+    where: Section 1.1.1, paragraph on the Turing test
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S1.html
+    says: >-
+      The test is an imitation game. An interrogator can ask a witness any question through a text interface. If the
+      interrogator can't distinguish the witness from a human, the witness must be intelligent.
+  - id: outside-only
+    source: poole-artificial-intelligence
+    where: Section 1.1.1, last paragraph before the Turing test and the paragraph on the test
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S1.html
+    says: >-
+      The idea behind the test is that intelligence is defined by external behaviour alone. The interrogator only has a
+      text interface to the witness.
+  - id: eliza-rules
+    source: he-generative-artificial-intelligence
+    where: Section "Rule-based generative systems", paragraph on ELIZA
+    link: https://doi.org/10.1093/nsr/nwaf050
+    says: >-
+      ELIZA, one of the first AI chatbots, was introduced in 1966. It acts as a psychotherapist. It processes the text by
+      matching patterns, and then looks for predesigned answers based on rules.
+  - id: eliza-people
+    source: braggaar-evaluating-dialogue-systems
+    where: Section 1.1, page 2
+    link: https://doi.org/10.3384/nejlt.2000-1533.2026.5940
+    says: >-
+      To the surprise of Weizenbaum, people started to have deep conversations with ELIZA, and were quick to see human
+      traits in it.
+  - id: eliza-belief
+    source: braggaar-evaluating-dialogue-systems
+    where: Section 1.1, page 2
+    link: https://doi.org/10.3384/nejlt.2000-1533.2026.5940
+    says: >-
+      Weizenbaum also observed a spreading belief that ELIZA had shown a general solution to the problem of how computers
+      can understand natural language. The authors call this demonstrably false.
+  - id: one-word
+    source: poole-artificial-intelligence
+    where: Section 1.1.1, on Winograd schemas, and example 1.2
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S1.html
+    says: >-
+      In 2014, Levesque suggested questions about pairs of sentences that differ in one word and have opposite answers.
+      People resolve them easily, and no simple grammatical or statistical test does. One example is a table that doesn't
+      fit through a doorway because it is too wide or too narrow.
+  - id: model-answers
+    source: poole-artificial-intelligence
+    where: Section 1.1.1, figure 1.2 and the paragraph before it
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S1.html
+    says: >-
+      The figure shows answers by ChatGPT, which is based on one of the most capable language models in 2022. A table won't
+      fit through a doorway because it is too narrow, or too wide. Asked what is too narrow, it says that the doorway
+      isn't wide enough. Asked what is too wide, it says that the table is too big. It also takes a question seriously
+      that makes no sense, about a doorway that won't fit through a chair.
+  - id: new-study
+    source: taillandier-fluency-fallacy
+    where: Introduction, paragraph on the Turing test
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC13820981/
+    says: >-
+      In a version of the test with three parties, one language model was identified as the human in 73% of cases, and
+      another in 56%. The article reports this from a study by Jones and Bergen of 2026. It adds that such models take on
+      a style and a way of behaving above all when carefully written prompts tell them which persona to play.
+  - id: debate
+    source: poole-artificial-intelligence
+    where: Section 1.1.1, paragraph after figure 1.1
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S1.html
+    says: There has been much debate about the usefulness of the Turing test.
+  - id: acting-is-enough
+    source: poole-artificial-intelligence
+    where: Section 1.1.1, paragraph before the Turing test
+    link: https://artint.info/3e/html/ArtInt3e.Ch1.S1.html
+    says: >-
+      The authors argue that intelligence can't be faked. An agent that acts intelligently is intelligent.
+  - id: fluent-is-not-enough
+    source: taillandier-fluency-fallacy
+    where: Introduction, paragraph that begins "The apparent success of LLMs in the Turing Test"
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC13820981/
+    says: >-
+      That language models can produce believable human dialogue doesn't make them a faithful model of how people decide.
+      The authors put their success down to the recognition of statistical patterns.

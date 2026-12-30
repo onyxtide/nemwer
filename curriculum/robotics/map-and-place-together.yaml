@@ -1,0 +1,88 @@
+format: unit/1
+id: map-and-place-together
+title: Map and place at the same time
+question: How can you draw a map without knowing where you are?
+summary: The chicken and the egg of robotics, fitting one scan to the next, coming back to a known place, and a net of springs that pulls the map straight.
+
+animal:
+  model: cerberus-wasp
+  name: Cerberus wasp
+  story: >-
+    To us, the eggs in the nests of this paper wasp all look the same. The wasps smell which eggs
+    belong to their own nest. A robot too must notice whether a place is new or an old friend.
+  source: da-silva-wasps-eggs
+  where: The text on eggs and nest scent
+
+concepts:
+  - id: simultaneous-localisation-and-mapping
+    title: The chicken and the egg
+    summary: To draw a map, you must know where you are. To know where you are, you need a map. The robot improves both together.
+    level: advanced
+    needs: [bayes-filter, occupancy-grid]
+    aliases: [slam]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics, al-tawil-visual-slam-robotics]
+  - id: scan-matching
+    title: Fitting one scan to the next
+    summary: Shift and turn the new picture of the walls until it lies on top of the last one. That shift is the robot's own step.
+    level: advanced
+    needs: [lidar, rigid-transform, mathematics/least-squares]
+    aliases: [iterative-closest-point, lidar-odometry]
+    sources: [sakai-pythonrobotics, hauser-robotic-systems, lee-lidar-odometry-survey]
+  - id: landmark-slam
+    title: Signs and places, linked by doubt
+    summary: One list holds the robot's place, the places of all signs, and how their errors hang together. So seeing one sign again makes others surer.
+    level: advanced
+    needs: [simultaneous-localisation-and-mapping, landmark-localisation, data-association]
+    related: [extended-kalman-filter, particle-filter]
+    aliases: [ekf-slam, fastslam]
+    sources: [sakai-pythonrobotics]
+  - id: loop-closure
+    title: I have been here before
+    summary: After a long round, the robot recognises a place. The two ends of its path must meet, and that shows how far it had drifted.
+    level: advanced
+    needs: [simultaneous-localisation-and-mapping, odometry-drift, visual-features, data-association]
+    aliases: [place-recognition]
+    sources: [al-tawil-visual-slam-robotics]
+  - id: graph-slam
+    title: A net of springs
+    summary: Every pose is a knot, every measurement a spring between two knots. Let the net relax, and the map settles where it is strained least.
+    level: advanced
+    needs: [loop-closure, scan-matching, mathematics/least-squares]
+    related: [poses-on-a-group]
+    aliases: [pose-graph-optimisation]
+    sources: [sakai-pythonrobotics, al-tawil-visual-slam-robotics]
+  - id: visual-slam
+    title: A map from a camera
+    summary: Often the robot follows hundreds of small spots from picture to picture. That shows where the spots are and how the robot moved.
+    level: advanced
+    needs: [simultaneous-localisation-and-mapping, visual-features, stereo-vision]
+    aliases: [visual-odometry, bundle-adjustment]
+    sources: [al-tawil-visual-slam-robotics]
+
+lessons:
+  - id: the-hen-and-the-egg
+    title: The chicken and the egg
+    short: The chicken and the egg
+    goal: Why map and place have to be found together, and how that can work.
+    teaches: [simultaneous-localisation-and-mapping, landmark-slam]
+  - id: lay-one-on-the-other
+    title: Lay one on the other
+    short: Lay one on the other
+    goal: How two scans of the same walls reveal a robot's step.
+    teaches: [scan-matching]
+  - id: back-at-the-start
+    title: Back at the start
+    short: Back at the start
+    goal: What happens to a crooked map when a robot recognises a place.
+    teaches: [loop-closure, graph-slam]
+  - id: only-with-a-camera
+    title: Only with a camera
+    short: Only with a camera
+    goal: How moving spots in pictures become a map in space.
+    teaches: [visual-slam]
+
+checkpoint:
+  id: map-and-place-together-checkpoint
+  title: The map that closes
+  short: Checkpoint
+  goal: Drive a loop, spot the place you know, and pull the crooked map straight.

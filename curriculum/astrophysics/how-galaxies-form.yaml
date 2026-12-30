@@ -1,0 +1,99 @@
+format: unit/1
+id: how-galaxies-form
+title: How galaxies form
+question: Why do galaxies turn so little of their gas into stars?
+summary: Galaxies grow in the middle of dark matter. Gas cools and falls in, stars and black holes push it out again, and computers play the whole game through.
+
+animal:
+  model: golden-eagle
+  name: Golden eagle
+  story: >-
+    EAGLE stands for Evolution and Assembly of GaLaxies and their Environments. Run by the Virgo
+    Consortium, the largest EAGLE simulation tracks 6.8 billion particles in a virtual cosmos
+    where feedback shapes galaxies.
+  source: eagle-project-leiden
+  where: Homepage, section "The EAGLE simulations".
+  link: https://eagle.strw.leidenuniv.nl/wordpress/
+
+concepts:
+  - id: dark-matter-halos
+    title: Cradles of dark matter
+    summary: Dark matter gathers in clumps called halos, much wider than the galaxies inside them. Small halos form first and merge into larger ones.
+    level: expert
+    needs: [growth-of-structure, virial-theorem, rotation-curves]
+    aliases: [nfw-profile]
+    sources: [bovy-dynamics-astrophysics-galaxies]
+  - id: gas-cooling
+    title: Gas that has to cool
+    summary: Gas that falls into a halo heats up. Only where it can radiate this heat away does it sink and form stars.
+    level: expert
+    needs: [dark-matter-halos]
+    sources: [faucher-giguere-circumgalactic-medium, vogelsberger-astrophysics-2]
+  - id: stellar-to-halo-mass
+    title: So few stars
+    summary: Galaxies like ours turned about a fifth of their gas into stars, and that is the best result. Small and giant ones did worse.
+    level: expert
+    needs: [dark-matter-halos, initial-mass-function]
+    aliases: [abundance-matching]
+    sources: [crain-hydrodynamical-simulations-galaxy-population]
+  - id: galactic-feedback
+    title: Gas that is pushed out
+    summary: Supernovae blow gas out of small galaxies, and black holes keep it hot around large ones. Without both, models make far too many stars.
+    level: expert
+    needs: [stellar-feedback, relativistic-jets, gas-cooling]
+    aliases: [agn-feedback]
+    sources: [harrison-observational-tests-active-galactic, crain-hydrodynamical-simulations-galaxy-population]
+  - id: m-sigma-relation
+    title: A black hole and its galaxy
+    summary: Giant black holes are heavier where the stars of the bulge move faster, even far beyond their reach. Both seem to grow together.
+    level: expert
+    needs: [galactic-feedback, reverberation-mapping, elliptical-galaxies]
+    sources: [quarles-cosmology, harrison-observational-tests-active-galactic]
+  - id: circumgalactic-medium
+    title: The gas around galaxies
+    summary: A galaxy like ours is wrapped in thin gas, hundreds of thousands of light years wide. It feeds the galaxy and takes gas back.
+    level: expert
+    needs: [gas-cooling, lyman-alpha-forest]
+    sources: [faucher-giguere-circumgalactic-medium]
+  - id: n-body-simulations
+    title: A universe in a box
+    summary: Computers replace dark matter by billions of particles that attract each other. Run from the early universe, they form the cosmic web by themselves.
+    level: expert
+    needs: [dark-matter-halos]
+    related: [physics/time-stepping]
+    sources: [wikipedia-n-body-simulation]
+  - id: galaxy-simulations
+    title: Galaxies from a computer
+    summary: Including gas, stars and black holes, simulations produce realistic galaxies, relying on subgrid rules for processes too small to resolve.
+    level: expert
+    needs: [n-body-simulations, galactic-feedback]
+    aliases: [subgrid-models]
+    sources: [crain-hydrodynamical-simulations-galaxy-population]
+
+lessons:
+  - id: cradles-of-dark-matter
+    title: Cradles of dark matter
+    short: Cradles of dark matter
+    goal: Build the invisible cradle first, and then let the gas fall in.
+    teaches: [dark-matter-halos, gas-cooling]
+  - id: why-so-few-stars
+    title: Why so few stars?
+    short: Why so few stars?
+    goal: Find out where all the missing stars went.
+    teaches: [stellar-to-halo-mass, galactic-feedback]
+  - id: a-black-hole-and-its-galaxy
+    title: A black hole and its galaxy
+    short: A black hole and its galaxy
+    goal: See how something so small can go hand in hand with something so large.
+    teaches: [m-sigma-relation, circumgalactic-medium]
+  - id: a-universe-in-a-box
+    title: A universe in a box
+    short: A universe in a box
+    goal: Run a small universe, and find out which rules the computer had to be told.
+    teaches: [n-body-simulations, galaxy-simulations]
+
+checkpoint:
+  id: how-galaxies-form-checkpoint
+  title: Tune a galaxy
+  short: Checkpoint
+  goal: Adjust the feedback in a model until its galaxies look like ours.

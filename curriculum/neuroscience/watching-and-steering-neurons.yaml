@@ -1,0 +1,124 @@
+format: unit/1
+id: watching-and-steering-neurons
+title: Watching and steering neurons
+question: How do you listen in on a living brain?
+summary: >-
+  Modern tools to record spikes, image calcium glows, target exact cell types, turn neurons on
+  or off with light or chemicals, trace wires and test causes.
+
+animal:
+  model: zebrafish
+  name: Zebrafish
+  story: >-
+    Using light-sheet microscopy and a calcium glow protein, researchers imaged over 80 per cent
+    of all neurons in a living larval zebrafish brain at single-cell resolution.
+  source: janelia-whole-brain-recordings
+  where: Project overview
+  link: https://www.janelia.org/open-science/whole-brain-functional-recordings
+
+concepts:
+  - id: extracellular-recording
+    title: Extracellular recording
+    summary: >-
+      Listening to voltage ripples outside neurons with fine metal wires or silicon probes, then
+      sorting overlapping spikes back to individual cells.
+    level: advanced
+    needs: [action-potential]
+    related: [biophysics/patch-clamp]
+    aliases: [spike-sorting, multi-electrode-array]
+    sources: [buccino-spikeinterface-unified-framework-spike, uthealth-neuroscience-online]
+  - id: calcium-imaging
+    title: Calcium imaging
+    summary: >-
+      Using fluorescent proteins that brighten when calcium floods in during activity, letting
+      researchers watch hundreds or thousands of neurons at once.
+    level: advanced
+    needs: [action-potential]
+    related: [cell-biology/fluorescent-label, cell-biology/calcium-signal]
+    aliases: [gcamp, two-photon-imaging]
+    sources: [ju-neuroscience]
+  - id: genetic-targeting
+    title: Genetic targeting
+    summary: >-
+      Using promoters, Cre-Lox switches or harmless viral carriers to place sensors or
+      controllers inside one chosen type of neuron.
+    level: advanced
+    needs: [neuron]
+    aliases: [cre-lox, driver-lines, viral-vectors]
+    sources: [ju-neuroscience]
+  - id: optogenetics
+    title: Optogenetics
+    summary: >-
+      Putting light-gated ion channels into selected neurons so brief flashes of colour switch
+      them on or off within milliseconds.
+    level: advanced
+    needs: [genetic-targeting, action-potential]
+    aliases: [channelrhodopsin, halorhodopsin]
+    sources: [ju-neuroscience]
+  - id: chemogenetics
+    title: Chemogenetics
+    summary: >-
+      Expressing engineered receptors that ignore natural body signals and respond only to a
+      designer compound, shifting activity slowly for minutes to hours.
+    level: advanced
+    needs: [genetic-targeting, metabotropic-receptors]
+    aliases: [dreadds]
+    sources: [ju-neuroscience]
+  - id: circuit-tracing
+    title: Circuit tracing
+    summary: >-
+      Labelled molecules or modified viruses that travel along axons or jump across synapses to
+      show which brain regions connect directly.
+    level: advanced
+    needs: [synapse]
+    aliases: [retrograde-tracing, anterograde-tracing]
+    sources: [hutchins-becoming-neuroscientist, ju-neuroscience]
+  - id: correlation-and-cause
+    title: Correlation and cause
+    summary: >-
+      Why seeing a neuron fire during a behaviour shows association, not necessity or
+      sufficiency; targeted interventions test causal links, with care for off-target effects.
+    level: advanced
+    needs: [optogenetics]
+    related: [mathematics/causal-inference]
+    aliases: [causal-intervention, necessity-and-sufficiency]
+    sources: [ju-neuroscience, neuromatch-computational-neuroscience]
+
+lessons:
+  - id: listening-with-a-wire
+    title: Listening with a wire
+    short: Listening with a wire
+    goal: >-
+      Record extracellular voltages and sort spikes belonging to different neighbouring cells.
+    teaches: [extracellular-recording]
+  - id: cells-that-glow
+    title: Cells that glow
+    short: Cells that glow
+    goal: >-
+      Watch whole populations light up through calcium imaging and weigh its slower timing.
+    teaches: [calcium-imaging]
+  - id: a-light-switch-for-neurons
+    title: A light switch for neurons
+    short: Light switch for neurons
+    goal: >-
+      Target cell types genetically and compare fast optogenetics with slower chemogenetics.
+    teaches: [genetic-targeting, optogenetics, chemogenetics]
+  - id: who-talks-to-whom
+    title: Who talks to whom?
+    short: Who talks to whom?
+    goal: >-
+      Trace incoming and outgoing wires across brain areas.
+    teaches: [circuit-tracing]
+  - id: is-it-the-cause
+    title: Is it the cause?
+    short: Is it the cause?
+    goal: >-
+      Design necessity and sufficiency tests that separate correlation from cause.
+    teaches: [correlation-and-cause]
+
+checkpoint:
+  id: watching-and-steering-neurons-checkpoint
+  title: Design a brain test
+  short: Checkpoint
+  goal: >-
+    Choose recording, tracing and perturbation tools to separate correlation from cause.

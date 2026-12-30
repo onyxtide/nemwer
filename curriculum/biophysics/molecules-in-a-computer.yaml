@@ -1,0 +1,96 @@
+format: unit/1
+id: molecules-in-a-computer
+title: Molecules in a computer
+question: Can a computer show how a protein moves?
+summary: A film of a protein can be computed, step by tiny step. The hard part is to know how far to believe it, and how to make it long enough.
+
+animal:
+  model: gila-monster
+  name: Gila monster
+  story: Exendin-4 is a 39-amino-acid peptide originally isolated from the salivary secretions of the Gila monster (Heloderma suspectum). Its C-terminal extension of nine amino acid residues is called the Trp cage.
+  source: pdb101-exenatide
+  where: Lead text and structure discussion
+  link: https://pdb101.rcsb.org/global-health/diabetes-mellitus/drugs/incretins/drug/exenatide/exenatide
+
+concepts:
+  - id: force-field
+    title: The rules of a simulation
+    summary: A classical force field approximates atomic forces using bond springs, angle and torsion terms, charges and Lennard-Jones potentials; accuracy depends on them.
+    level: advanced
+    needs: [physics/hookes-law, physics/coulombs-law, chemistry/dispersion-force]
+    related: [chemistry/machine-learned-potential]
+    sources: [lemkul-gromacs-tutorials]
+  - id: molecular-dynamics
+    title: Step by tiny step
+    summary: The computer sums atomic forces, steps positions by typically one femtosecond (or two with bond constraints), and repeats to trace motion.
+    level: advanced
+    needs: [force-field, physics/newtons-second-law, physics/time-stepping]
+    related: [physics/langevin-equation]
+    sources: [lemkul-gromacs-tutorials, faller-membrane-biology]
+  - id: coarse-graining
+    title: Fewer, larger beads
+    summary: Several atoms are joined into one bead. The simulation runs faster and covers longer times, but detail is lost.
+    level: advanced
+    needs: [molecular-dynamics]
+    related: [chromatin-as-a-polymer]
+    sources: [faller-membrane-biology]
+  - id: enhanced-sampling
+    title: Shortcuts over barriers
+    summary: Rare motions can outlast ordinary simulations; added bias potentials or raised temperatures (replica exchange), properly reweighted afterwards, bring them within reach.
+    level: expert
+    needs: [molecular-dynamics, folding-barrier]
+    related: [chemistry/transition-state-theory]
+    aliases: [metadynamics, umbrella-sampling]
+    sources: [matsunaga-use-multistate-bennett-acceptance]
+  - id: qm-mm
+    title: Quantum where it matters
+    summary: Where bonds break, atoms have to be treated with quantum mechanics. The rest of the protein can follow simpler rules in the same simulation.
+    level: expert
+    needs: [molecular-dynamics, quantum-mechanics/born-oppenheimer-approximation]
+    related: [chemistry/density-functional-theory]
+    sources: [kubar-qm-mm-biomolecular-machines]
+  - id: conformational-ensemble
+    title: Not one shape, but many
+    summary: A protein samples many shapes rather than one rigid structure; predicting full ensembles from sequence remains an open question.
+    level: expert
+    needs: [molecular-dynamics, two-state-molecule]
+    related: [bioinformatics/structure-prediction, bioinformatics/alternative-conformations, disordered-proteins]
+    sources: []
+
+lessons:
+  - id: the-rules-of-a-simulation
+    title: The rules of a simulation
+    short: The rules of a simulation
+    goal: See which simple rules stand in for real forces.
+    teaches: [force-field]
+  - id: step-by-tiny-step
+    title: Step by tiny step
+    short: Step by tiny step
+    goal: Make a film of a molecule, and judge how long it can be.
+    teaches: [molecular-dynamics]
+  - id: fewer-larger-beads
+    title: Fewer, larger beads
+    short: Fewer, larger beads
+    goal: Trade detail for time.
+    teaches: [coarse-graining]
+  - id: shortcuts-over-barriers
+    title: Shortcuts over barriers
+    short: Shortcuts over barriers
+    goal: Make rare events common, and still get the right answer.
+    teaches: [enhanced-sampling]
+  - id: quantum-where-it-matters
+    title: Quantum where it matters
+    short: Quantum where it matters
+    goal: Decide which atoms need quantum mechanics.
+    teaches: [qm-mm]
+  - id: not-one-shape-but-many
+    title: Not one shape, but many
+    short: Not one shape, but many
+    goal: Look at what one picture of a protein leaves out.
+    teaches: [conformational-ensemble]
+
+checkpoint:
+  id: molecules-in-a-computer-checkpoint
+  title: Plan a simulation
+  short: Checkpoint
+  goal: Choose the rules, the size and the time for a question.

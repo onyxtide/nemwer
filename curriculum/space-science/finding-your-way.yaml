@@ -1,0 +1,80 @@
+format: unit/1
+id: finding-your-way
+title: Finding your way
+question: How does your phone know where you are, and what does Einstein have to do with it?
+summary: Satellite navigation via trilateration, atomic clocks, relativistic shifts, error budgets and Doppler fixes.
+
+animal:
+  model: wapiti
+  name: Wapiti
+  story: >-
+    In April 1970, scientists at the National Elk Refuge in Wyoming fitted a female elk with a radio
+    collar tracked by Nimbus III and IV, the first animal tracked by satellite on Earth's surface.
+  source: nasa-sp262-craighead-1972
+  where: Opening abstract/intro and April 1, 1970 Nimbus III/IV paragraph
+  link: https://ntrs.nasa.gov/citations/19720017418
+
+concepts:
+  - id: trilateration
+    title: Trilateration
+    summary: Distances from three known satellites narrow position to two points; a fourth fixes receiver clock bias too.
+    level: core
+    needs: [mathematics/coordinates, mathematics/circles]
+    sources: [hein-satellite-navigation]
+  - id: satellite-clocks
+    title: Atomic clocks in orbit
+    summary: Radio waves travel 30 cm per nanosecond, so satellite navigation demands ultra-steady onboard atomic clocks.
+    level: core
+    needs: [trilateration, physics/speed-of-light]
+    sources: [hein-satellite-navigation]
+  - id: relativity-in-navigation
+    title: Relativity in navigation
+    summary: Motion slows satellite clocks while weaker gravity speeds them up; without correcting the net drift, errors grow kilometres per day.
+    level: core
+    needs: [satellite-clocks, physics/time-dilation, physics/gravitational-time-dilation]
+    sources: [hein-satellite-navigation]
+  - id: navigation-errors
+    title: Navigation errors
+    summary: Atmospheric delays, signal reflections and poor satellite geometry all limit how accurately a receiver locates itself.
+    level: core
+    needs: [satellite-clocks]
+    sources: [hein-satellite-navigation, vasylyev-ionospheric-scintillation]
+  - id: doppler-positioning
+    title: Doppler positioning
+    summary: Shifting frequency as a satellite rises and passes overhead lets receivers compute location even without precise arrival times.
+    level: core
+    needs: [physics/doppler-effect]
+    sources: [hein-satellite-navigation]
+
+lessons:
+  - id: spheres-of-distance
+    title: Spheres of distance
+    short: Trilateration
+    goal: Locate yourself in three dimensions from signal travel times to four satellites.
+    teaches: [trilateration]
+  - id: time-is-position
+    title: Why time is position
+    short: Satellite clocks
+    goal: Turn tiny timing errors into metres on the ground.
+    teaches: [satellite-clocks]
+  - id: einsteins-fix
+    title: Einstein's daily fix
+    short: Relativity in GNSS
+    goal: Balance special and general relativistic clock shifts in medium Earth orbit.
+    teaches: [relativity-in-navigation]
+  - id: what-blurs-your-fix
+    title: What blurs your fix
+    short: Navigation errors
+    goal: Spot how air layers, buildings and satellite spread degrade accuracy.
+    teaches: [navigation-errors]
+  - id: listening-for-the-pitch
+    title: Position from pitch shift
+    short: Doppler positioning
+    goal: See how early Transit satellites located ships from Doppler curves.
+    teaches: [doppler-positioning]
+
+checkpoint:
+  id: finding-your-way-checkpoint
+  title: Pinpoint the signal
+  short: Checkpoint
+  goal: Combine trilateration, clock offsets, relativity and Doppler fixes.

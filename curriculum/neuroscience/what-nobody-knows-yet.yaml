@@ -1,0 +1,106 @@
+format: unit/1
+id: what-nobody-knows-yet
+title: What nobody knows yet
+question: What would it take to understand a brain?
+summary: >-
+  Marr's three levels of understanding, testing neuroscience tools on a known microchip,
+  cataloguing brain cell types, fixing small-study bias and picking open questions.
+
+animal:
+  model: fairy-wasp
+  name: Fairy wasp
+  story: >-
+    True fairy wasps (family Mymaridae) measure mostly half a millimetre to a millimetre long,
+    and the smallest flying insect, Kikiki huna, is just 0.15 mm — posing sharp limits for
+    miniature brains.
+  source: wikipedia-fairyfly
+  where: Lead section
+  link: https://en.wikipedia.org/wiki/Fairyfly
+
+concepts:
+  - id: levels-of-explanation
+    title: Levels of explanation
+    summary: >-
+      David Marr's trio of complementary questions: what problem is solved, what algorithm
+      solves it, and how physical neurons implement it.
+    level: expert
+    needs: [motion-detector]
+    aliases: [marrs-three-levels, computational-level]
+    sources: [neuromatch-computational-neuroscience, oreilly-computational-cognitive-neuroscience]
+  - id: understanding-a-known-machine
+    title: Understanding a known machine
+    summary: >-
+      Applying standard lesion and recording tools to a simple microprocessor shows they reveal
+      clues yet often miss how the whole circuit actually computes.
+    level: expert
+    needs: [levels-of-explanation, correlation-and-cause]
+    aliases: [microprocessor-thought-experiment]
+    sources: [neuromatch-computational-neuroscience]
+  - id: cell-type-census
+    title: Cell type census
+    summary: >-
+      Modern expression, shape and firing atlases cataloguing thousands of brain cell types,
+      raising the question of which distinctions matter for function.
+    level: expert
+    needs: [interneuron-types]
+    related: [cell-biology/single-cell-sequencing]
+    aliases: [transcriptomic-cell-types, brain-atlas]
+    sources: [molnar-new-insights-into-development, sachkova-nervous-system-evolution]
+  - id: reproducibility-in-neuroscience
+    title: Reproducibility in neuroscience
+    summary: >-
+      Why small samples, flexible analysis choices and publication bias exaggerate effects, and
+      how preregistration, open data and larger samples tighten evidence.
+    level: expert
+    needs: [false-spots-on-a-brain-map]
+    related: [mathematics/statistical-power]
+    aliases: [replication-crisis, forking-paths]
+    sources: [lonsdorf-navigating-garden-forking-paths, navarro-learning-statistics-r]
+  - id: open-questions-in-neuroscience
+    title: Open questions
+    summary: >-
+      Major unsolved puzzles spanning neural codes, consciousness, brain-scale learning rules,
+      human adult neurogenesis and repair across species.
+    level: expert
+    needs: [levels-of-explanation]
+    aliases: [unsolved-problems-in-neuroscience]
+    sources: [hommel-no-one-knows-attention, sachkova-nervous-system-evolution, whittington-theories-error-back-propagation]
+
+lessons:
+  - id: three-kinds-of-why
+    title: Three kinds of why
+    short: Three kinds of why
+    goal: >-
+      Sort explanations into Marr's goal, algorithm and hardware levels.
+    teaches: [levels-of-explanation]
+  - id: could-a-neuroscientist-understand-a-chip
+    title: Reverse-engineering a chip
+    short: Could we understand a chip?
+    goal: >-
+      See what happens when lesion and tuning tools meet a known microprocessor.
+    teaches: [understanding-a-known-machine]
+  - id: a-parts-list-with-thousands-of-names
+    title: A huge parts list
+    short: A huge parts list
+    goal: >-
+      Weigh detailed cell-type atlases against the risk of listing parts without rules.
+    teaches: [cell-type-census]
+  - id: the-trouble-with-small-studies
+    title: Small-study trouble
+    short: Trouble with small studies
+    goal: >-
+      Spot low power, p-hacking and forking paths in neuroscience papers.
+    teaches: [reproducibility-in-neuroscience]
+  - id: choosing-a-question
+    title: Choosing a question
+    short: Choosing a question
+    goal: >-
+      Map the biggest open problems in neuroscience and decide what evidence could settle them.
+    teaches: [open-questions-in-neuroscience]
+
+checkpoint:
+  id: what-nobody-knows-yet-checkpoint
+  title: Plan the next discovery
+  short: Checkpoint
+  goal: >-
+    Explain what understanding a brain requires and spot weak evidence before believing a claim.

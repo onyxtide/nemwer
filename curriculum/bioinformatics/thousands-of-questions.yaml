@@ -1,0 +1,97 @@
+format: unit/1
+id: thousands-of-questions
+title: Thousands of questions at once
+question: If you ask 20,000 questions, how many wrong answers will look right?
+summary: Testing every gene at once breaks the usual rules of statistics. Here is how to count false alarms, let chance speak, and plan an experiment that can answer.
+
+animal:
+  model: moustached-bat
+  name: Moustached bat
+  story: >-
+    When echolocating bats and dolphins were compared against echolocating bats and non-echolocating
+    cows, the bats and dolphins showed fewer sequence convergences than bats and cows. Under
+    realistic chance models, most genome-wide convergences are attributable to chance.
+  source: zou-zhang-2020-sequence-convergence
+  where: "Section 3 (Genomic patterns of sequence convergence: adaptive or neutral?), p. 4.6:6, and Section 5 (Conclusions), p. 4.6:12"
+  link: https://hal.science/hal-02536347v1/document
+
+concepts:
+  - id: false-discovery-rate
+    title: Counting false alarms
+    summary: Among the results you call real, what share is wrong? Ranking the p-values lets you keep that share below a limit.
+    level: core
+    needs: [mathematics/multiple-comparisons]
+    related: [mathematics/hypothesis-tests]
+    aliases: [benjamini-hochberg]
+    sources: [mehta-introduction-bioinformatics]
+  - id: p-value-histogram
+    title: The shape of chance
+    summary: When nothing is going on, p-values are spread evenly. A peak near zero shows that some effects are real, and a strange shape shows trouble.
+    level: core
+    needs: [false-discovery-rate]
+    related: [mathematics/histograms]
+    sources: []
+  - id: null-model
+    title: What would chance do?
+    summary: A picture of the world in which nothing interesting happens. A result is worth something only if it beats that picture.
+    level: core
+    needs: []
+    related: [mathematics/hypothesis-tests]
+    sources: [openintro-statistics]
+  - id: permutation-test
+    title: Let chance have a go
+    summary: Shuffle the labels many times and repeat the analysis. If the shuffled data often do as well, your result means little.
+    level: core
+    needs: [null-model]
+    related: [mathematics/monte-carlo-method]
+    sources: [openintro-statistics]
+  - id: kinds-of-replicates
+    title: Ten mice or one mouse ten times
+    summary: Measuring one mouse ten times shows how good the machine is. Measuring ten mice shows how much mice differ, which is what counts.
+    level: core
+    needs: []
+    related: [biology/pseudoreplication]
+    aliases: [biological-replicate]
+    sources: []
+  - id: batch-effect
+    title: The Monday problem
+    summary: Samples handled on the same day resemble each other. Such traces of the work can be larger than the effect you are looking for.
+    level: core
+    needs: [kinds-of-replicates]
+    related: [mathematics/confounding]
+    sources: [luecken-single-cell-rna-seq-best-practices, amezquita-orchestrating-single-cell-analysis-bioconductor]
+  - id: balanced-batches
+    title: Sharing out the trouble
+    summary: If every day has samples from every group, the trouble of the day can be told apart from the effect. Afterwards it is too late.
+    level: core
+    needs: [batch-effect]
+    related: [biology/experimental-design, mathematics/confounding, mathematics/latin-squares]
+    sources: []
+
+lessons:
+  - id: false-alarms-add-up
+    title: False alarms add up
+    short: False alarms add up
+    goal: Keep the share of wrong answers under control when you ask thousands of questions at once.
+    teaches: [false-discovery-rate, p-value-histogram]
+  - id: let-chance-have-a-go
+    title: Let chance have a go
+    short: Let chance have a go
+    goal: Find out what your own method would find in data where nothing is going on.
+    teaches: [null-model, permutation-test]
+  - id: ten-mice-or-one-mouse
+    title: Ten mice, or one mouse ten times
+    short: Ten mice or one mouse
+    goal: Choose what to repeat, and stop fooling yourself with numbers that only look large.
+    teaches: [kinds-of-replicates]
+  - id: the-monday-problem
+    title: The monday problem
+    short: The Monday problem
+    goal: Spot traces of the working day in a result, and plan them away.
+    teaches: [batch-effect, balanced-batches]
+
+checkpoint:
+  id: thousands-of-questions-checkpoint
+  title: Dolphins and bats
+  short: Checkpoint
+  goal: Judge a surprising result from thousands of tests, and plan the study that could settle it.

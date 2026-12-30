@@ -1,0 +1,108 @@
+format: unit/1
+id: locks-and-keys
+title: Locks and keys
+question: How can two strangers agree on a secret while everyone listens?
+summary: Ciphers with one key and with two, fingerprints for files, and signatures that are very hard to forge.
+
+animal:
+  model: dragonfish
+  name: Dragonfish
+  story: >-
+    Some deep-sea dragonfish make red light. Most of the animals they hunt can't see red, so the
+    light probably shows the hunter its prey without giving it away. A message only you can read.
+  source: martini-dark-ocean-full-lights
+  where: Diversity of luminous marine organisms
+
+concepts:
+  - id: symmetric-encryption
+    title: One key for both
+    summary: The same secret key locks and unlocks. Everybody may know how the cipher works, as long as the key stays secret.
+    level: core
+    needs: [bit-patterns, algorithms]
+    related: [mathematics/modular-arithmetic]
+    aliases: [aes, cipher]
+    sources: [cybok]
+  - id: cryptographic-hash
+    title: Fingerprints for files
+    summary: A good cryptographic hash turns any file into a short fingerprint. Nobody knows how to work backwards, or to find two files that match.
+    level: core
+    needs: [hash-functions]
+    aliases: [one-way-function]
+    sources: [cybok]
+  - id: public-key-encryption
+    title: A lock that anyone can close
+    summary: One key is public and only locks. The other is private and unlocks. So people can write to you in secret without having met you.
+    level: core
+    needs: [symmetric-encryption]
+    related: [mathematics/rsa, mathematics/post-quantum-cryptography]
+    sources: [cybok]
+  - id: key-exchange
+    title: A secret agreed in public
+    summary: Each side sends a value made from a secret of its own. Both can work out the same key, but a listener can't in practice.
+    level: core
+    needs: [public-key-encryption, mathematics/modular-arithmetic]
+    related: [mathematics/discrete-logarithm, mathematics/elliptic-curves]
+    aliases: [diffie-hellman]
+    sources: [cybok]
+  - id: digital-signatures
+    title: Signatures
+    summary: Only the owner of the private key can sign, and everybody can check it with the public key. Change one letter, and it won't fit.
+    level: core
+    needs: [public-key-encryption, cryptographic-hash]
+    related: [proof-of-work]
+    sources: [cybok]
+  - id: certificates
+    title: Whose key is this?
+    summary: A trusted authority signs that a key belongs to a name. Your browser checks this certificate before it shows you a secure page.
+    level: core
+    needs: [digital-signatures, domain-names]
+    aliases: [public-key-infrastructure]
+    sources: [cybok]
+  - id: secure-connection
+    title: The lock in the browser
+    summary: The server proves who it is, and both sides agree on a key. It encrypts what they send, and makes fingerprints that show any change.
+    level: core
+    needs: [key-exchange, certificates, symmetric-encryption, cryptographic-hash]
+    related: [http-requests, reliable-delivery]
+    aliases: [tls, https]
+    sources: [bonaventure-computer-networking, cybok]
+  - id: password-storage
+    title: Storing passwords safely
+    summary: A good site keeps no passwords, only slow, salted hashes of them. A thief who steals the list still has to guess each password.
+    level: core
+    needs: [cryptographic-hash, passwords]
+    aliases: [salt]
+    sources: [owasp-top-10, cybok]
+
+lessons:
+  - id: one-key-two-friends
+    title: One key, two friends
+    short: One key, two friends
+    goal: Lock and unlock a message with the same key.
+    teaches: [symmetric-encryption]
+  - id: a-fingerprint-for-everything
+    title: A fingerprint for everything
+    short: A print for everything
+    goal: Notice when a single bit has changed, and see why sites shouldn't know your password.
+    teaches: [cryptographic-hash, password-storage]
+  - id: two-keys-one-lock
+    title: Two keys, one lock
+    short: Two keys, one lock
+    goal: Agree on a secret with somebody you have never met.
+    teaches: [public-key-encryption, key-exchange]
+  - id: signed-and-sealed
+    title: Signed and sealed
+    short: Signed and sealed
+    goal: Check who signed a message, and whose key it really is.
+    teaches: [digital-signatures, certificates]
+  - id: the-lock-in-the-browser
+    title: The lock in the browser
+    short: The lock in the browser
+    goal: Find out what a secure connection promises, and what it doesn't.
+    teaches: [secure-connection]
+
+checkpoint:
+  id: locks-and-keys-checkpoint
+  title: Secret, genuine, unchanged
+  short: Checkpoint
+  goal: Choose the right tool for each promise.

@@ -1,0 +1,123 @@
+format: unit/1
+id: brain-in-charge-of-movement
+title: Brain in charge of movement
+question: How do you catch a ball without thinking?
+summary: >-
+  How cortex plans actions, brainstem steadies posture, basal ganglia select one movement,
+  cerebellum refines it, and efference copies cancel self-made sensations.
+
+animal:
+  model: elephantnose-fish
+  name: Elephantnose fish
+  story: >-
+    Mormyrid electric fish send out brief electric pulses to communicate. A corollary copy of
+    each command temporarily hushes their own sensory relay, separating self-made pulses from
+    outside signals.
+  source: wikipedia-efference-copy
+  where: "Section 'Mormyrid electric fish'"
+  link: https://en.wikipedia.org/wiki/Efference_copy
+
+concepts:
+  - id: motor-cortex
+    title: Motor cortex
+    summary: >-
+      The frontal strip ahead of the somatosensory cortex whose neurons send movement commands
+      down the spinal cord, giving extra area to hands and face.
+    level: core
+    needs: [motor-unit, sensory-maps]
+    aliases: [m1, primary-motor-cortex, corticospinal-tract]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: movement-planning
+    title: Movement planning
+    summary: >-
+      Preparatory activity in premotor and supplementary motor areas that sets up posture,
+      timing and sequence before a muscle even twitches.
+    level: core
+    needs: [motor-cortex]
+    aliases: [premotor-cortex, supplementary-motor-area, sma]
+    sources: [uthealth-neuroscience-online, oreilly-computational-cognitive-neuroscience, tsay-fundamental-processes-sensorimotor-learning]
+  - id: posture
+    title: Posture
+    summary: >-
+      Automatic brainstem and spinal adjustments that steady the trunk and counter gravity just
+      before and during voluntary reaches or steps.
+    level: core
+    needs: [brainstem, motor-unit]
+    aliases: [postural-control, reticulospinal]
+    sources: [uthealth-neuroscience-online, leiras-brainstem-circuits-locomotion]
+  - id: basal-ganglia
+    title: Basal ganglia
+    summary: >-
+      Deep forebrain nuclei that act like a selector gate, holding competing actions back while
+      releasing the chosen one.
+    level: core
+    needs: [motor-cortex, excitation-and-inhibition]
+    aliases: [basal-nuclei, striatum, direct-and-indirect-pathways]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online, graybiel-striosomes-matrisomes]
+  - id: cerebellar-learning
+    title: Cerebellar learning
+    summary: >-
+      How the cerebellum compares intended movements with actual sensory feedback and adjusts
+      synapse strengths to smooth out future attempts.
+    level: core
+    needs: [cerebellum, synaptic-plasticity]
+    aliases: [purkinje-cell, climbing-fibre, motor-error]
+    sources: [uthealth-neuroscience-online, diedrichsen-how-does-cerebellum-contribute, tsay-fundamental-processes-sensorimotor-learning]
+  - id: efference-copy
+    title: Efference copy
+    summary: >-
+      A copy of a motor command sent to sensory areas, separating self-made signals from outside
+      events.
+    level: core
+    needs: [motor-cortex]
+    aliases: [corollary-discharge]
+    sources: [uthealth-neuroscience-online]
+  - id: eye-movements
+    title: Eye movements
+    summary: >-
+      Fast jumps called saccades and smooth tracking moves steered by brainstem and cortical
+      circuits to keep targets centred on the fovea.
+    level: core
+    needs: [efference-copy, fovea]
+    aliases: [saccades, smooth-pursuit]
+    sources: [uthealth-neuroscience-online]
+
+lessons:
+  - id: orders-from-the-top
+    title: Orders from the top
+    short: Orders from the top
+    goal: >-
+      Trace planning in premotor areas to execution commands in primary motor cortex.
+    teaches: [motor-cortex, movement-planning]
+  - id: steady-before-you-reach
+    title: Steady before you reach
+    short: Steady before you reach
+    goal: >-
+      See why posture centres act before your arm moves to keep you upright.
+    teaches: [posture]
+  - id: choosing-one-move
+    title: Choosing one move
+    short: Choosing one move
+    goal: >-
+      Follow the basal ganglia's go and stop loops that release one action at a time.
+    teaches: [basal-ganglia]
+  - id: practice-makes-smooth
+    title: Practice makes smooth
+    short: Practice makes smooth
+    goal: >-
+      Use error signals in the cerebellum to fine-tune movement timing.
+    teaches: [cerebellar-learning]
+  - id: why-you-cant-tickle-yourself
+    title: No tickling yourself
+    short: No tickling yourself
+    goal: >-
+      See how efference copies cancel expected sensations and stabilise vision during saccades.
+    teaches: [efference-copy, eye-movements]
+
+checkpoint:
+  id: brain-in-charge-of-movement-checkpoint
+  title: Catch the ball
+  short: Checkpoint
+  goal: >-
+    Coordinate cortex, posture, basal ganglia, cerebellum and efference copy during one
+    movement.

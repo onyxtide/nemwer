@@ -1,0 +1,83 @@
+format: unit/1
+id: light-and-images
+title: Light and images
+question: Where is the person in the mirror?
+summary: "Light travels in straight lines until something bends it or sends it back. That is enough to explain mirrors, lenses and glass fibres."
+
+animal:
+  model: reef-heron
+  name: Western reef heron
+  story: >-
+    A fish underwater looks closer to the surface than it really is, because light bends at the
+    waterline. Laboratory studies show western reef herons correct for this refraction, though
+    sharp striking angles cause more misses.
+  source: wikipedia-western-reef-heron
+  where: "Section Behaviour and ecology, paragraph 1"
+  link: https://en.wikipedia.org/wiki/Western_reef_heron
+
+concepts:
+  - id: light-ray
+    title: Light rays
+    summary: "Within one and the same material, light travels in straight lines. That is why there are shadows."
+    level: foundations
+    aliases: [shadow]
+    sources: [weideman-physics-9b, konijnenberg-bsc-optics]
+  - id: reflection
+    title: Reflection
+    summary: A smooth surface sends light back at the same angle at which it came.
+    level: foundations
+    needs: [light-ray, mathematics/angles]
+    aliases: [mirror]
+    sources: [weideman-physics-9b, konijnenberg-bsc-optics]
+  - id: refraction
+    title: Refraction
+    summary: "Light bends when it passes at an angle into a material where it travels at another speed, as from air into water."
+    level: foundations
+    needs: [light-ray, speed, mathematics/angles]
+    aliases: [snells-law, refractive-index]
+    sources: [weideman-physics-9b, konijnenberg-bsc-optics]
+  - id: total-internal-reflection
+    title: Total internal reflection
+    summary: "Light inside water or glass that meets the surface at a flat enough angle can't get out. Optical fibres use this."
+    level: foundations
+    needs: [refraction, reflection]
+    aliases: [optical-fibre, critical-angle]
+    sources: [weideman-physics-9b, konijnenberg-bsc-optics]
+  - id: lens
+    title: Lenses
+    summary: "A curved piece of glass bends light rays so that they meet in one point, or seem to come from one."
+    level: foundations
+    needs: [refraction]
+    aliases: [focal-length]
+    sources: [weideman-physics-9b, konijnenberg-bsc-optics]
+  - id: image-formation
+    title: Images
+    summary: "An image is where light rays meet, or where they seem to come from. The picture in a flat mirror is of the second kind."
+    level: foundations
+    needs: [reflection, lens]
+    related: [biophysics/eye-as-a-camera]
+    aliases: [virtual-image, real-image]
+    sources: [weideman-physics-9b, konijnenberg-bsc-optics]
+
+lessons:
+  - id: shadows-and-mirrors
+    title: Shadows and mirrors
+    short: Shadows and mirrors
+    goal: "How a mirror can show somebody behind the glass, where nobody stands."
+    teaches: [light-ray, reflection]
+  - id: the-bent-straw
+    title: The bent straw
+    short: The bent straw
+    goal: "Why a straw looks broken in water, and how light is trapped in a glass fibre."
+    teaches: [refraction, total-internal-reflection]
+  - id: where-the-rays-meet
+    title: Where the rays meet
+    short: Where the rays meet
+    goal: "How a lens makes a picture, and why the one in your eye is upside down."
+    teaches: [lens, image-formation]
+
+checkpoint:
+  id: light-and-images-checkpoint
+  title: "The reef heron's strike"
+  short: Checkpoint
+  goal: Use bent rays and images to find out where the fish really is.

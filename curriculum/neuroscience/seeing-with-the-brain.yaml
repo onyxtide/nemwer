@@ -1,0 +1,122 @@
+format: unit/1
+id: seeing-with-the-brain
+title: Seeing with the brain
+question: How does your brain know a face from a toaster?
+summary: >-
+  How signals cross to opposite hemispheres, build lines, depth and motion, split into
+  recognition and action streams, and spot faces.
+
+animal:
+  model: macaque
+  name: Macaque
+  story: >-
+    Combining brain scans with single-cell recordings in macaques, Tsao and Freiwald uncovered
+    distinct temporal-lobe face patches whose neurons respond selectively to faces and can even
+    help reconstruct viewed images.
+  source: wikipedia-doris-tsao
+  where: "Section 'Career and research'"
+  link: https://en.wikipedia.org/wiki/Doris_Tsao
+
+concepts:
+  - id: visual-pathway
+    title: Visual pathway
+    summary: >-
+      The optic-chiasm and thalamus route sending each half of the visual field to the opposite
+      hemisphere.
+    level: core
+    needs: [retinal-circuit, thalamus, two-hemispheres]
+    aliases: [optic-chiasm, lgn, lateral-geniculate-nucleus, retinofugal-pathway]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: primary-visual-cortex
+    title: Primary visual cortex
+    summary: >-
+      Vision's first cortical stop (V1), where cells combine retinal spots to detect bars and
+      edges at specific angles.
+    level: core
+    needs: [visual-pathway, centre-surround]
+    aliases: [v1, striate-cortex, orientation-selectivity]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: depth-perception
+    title: Depth perception
+    summary: >-
+      Judging distance from cues such as the slight offset between the two eyes' images, motion
+      parallax, shading and perspective.
+    level: core
+    needs: [primary-visual-cortex]
+    aliases: [stereopsis, binocular-disparity, depth-cues]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: motion-perception
+    title: Motion perception
+    summary: >-
+      Detecting direction and speed of movement across the scene using specialised circuits in
+      the retina and visual cortex such as area MT.
+    level: core
+    needs: [primary-visual-cortex]
+    aliases: [area-mt, v5, optic-flow]
+    sources: [uthealth-neuroscience-online]
+  - id: two-visual-streams
+    title: Two visual streams
+    summary: >-
+      Two paths from V1: a ventral stream identifying objects and a dorsal stream guiding
+      location and action.
+    level: core
+    needs: [primary-visual-cortex]
+    aliases: [what-and-where-streams, ventral-stream, dorsal-stream]
+    sources: [hutchins-becoming-neuroscientist, uthealth-neuroscience-online]
+  - id: object-recognition
+    title: Object recognition
+    summary: >-
+      Building viewpoint-tolerant identities from edges to shapes to whole objects along the
+      ventral visual stream.
+    level: core
+    needs: [two-visual-streams]
+    aliases: [inferior-temporal-cortex, it-cortex]
+    sources: [oreilly-computational-cognitive-neuroscience, wichmann-deep-networks-human-vision]
+  - id: face-patches
+    title: Face patches
+    summary: >-
+      Temporal-lobe clusters in macaques, mirrored by face-selective human regions, answering
+      far more strongly to faces than objects.
+    level: core
+    needs: [object-recognition, localisation-of-function]
+    aliases: [fusiform-face-area, ffa, face-selective-cells]
+    sources: [uthealth-neuroscience-online]
+
+lessons:
+  - id: left-is-right
+    title: Left is right
+    short: Left is right
+    goal: >-
+      Map which half of the scene reaches each hemisphere after the optic chiasm.
+    teaches: [visual-pathway]
+  - id: cells-that-like-lines
+    title: Cells that like lines
+    short: Cells that like lines
+    goal: >-
+      Combine circular retinal spots into V1 cells tuned to oriented edges.
+    teaches: [primary-visual-cortex]
+  - id: why-the-world-has-depth
+    title: Why the world has depth
+    short: Why the world has depth
+    goal: >-
+      See how disparity between eyes and cortical motion areas build a 3D moving world.
+    teaches: [depth-perception, motion-perception]
+  - id: what-and-where
+    title: What and where
+    short: What and where
+    goal: >-
+      Split vision into its ventral recognition path and dorsal action path.
+    teaches: [two-visual-streams]
+  - id: a-patch-for-faces
+    title: A patch for faces
+    short: A patch for faces
+    goal: >-
+      Follow shapes up the ventral stream to specialised clusters that answer to faces.
+    teaches: [object-recognition, face-patches]
+
+checkpoint:
+  id: seeing-with-the-brain-checkpoint
+  title: Follow a scene
+  short: Checkpoint
+  goal: >-
+    Trace visual signals from optic chiasm to areas for lines, depth, action and faces.

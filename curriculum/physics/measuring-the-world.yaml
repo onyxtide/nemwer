@@ -1,0 +1,82 @@
+format: unit/1
+id: measuring-the-world
+title: Measuring the world
+question: How do you weigh a stegosaurus?
+summary: "Numbers with units, guesses that land close, and honest doubt. These are the tools that every other unit of physics uses."
+
+animal:
+  model: stegosaurus
+  name: Stegosaurus
+  story: >-
+    Researchers digitally scanned Sophie, a nearly complete Stegosaurus skeleton at London's
+    Natural History Museum, estimating about 1,560 kg. Scaling from leg-bone circumference gave
+    2,355 to 3,751 kg. How you measure sets the answer.
+  source: ibtimes-sophie-stegosaurus
+  where: Lead and bone-circumference comparison
+  link: https://www.ibtimes.co.uk/natural-history-museum-sophie-stegosaurus-weighed-1560kg-1490295
+
+concepts:
+  - id: units-of-measurement
+    title: Units of measurement
+    summary: "A dimensional quantity means nothing without a unit. Today SI units rest on fixed constants, some units using more than one."
+    level: foundations
+    needs: [mathematics/unit-conversion]
+    aliases: [si-units, base-units]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models, nist-codata-constants-2022]
+  - id: orders-of-magnitude
+    title: Orders of magnitude
+    summary: "A rough answer to the nearest power of ten shows whether an idea can be right, long before an exact one is possible."
+    level: foundations
+    needs: [mathematics/scientific-notation, mathematics/estimation]
+    aliases: [fermi-problem]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: measurement-uncertainty
+    title: Uncertainty of a measurement
+    summary: "Every physical measurement has an uncertainty, a range around the value. Knowing that range tells you what a result rules out."
+    level: foundations
+    needs: [units-of-measurement]
+    related: [chemistry/accuracy-and-precision, mathematics/standard-deviation]
+    aliases: [error-bars]
+    sources: [nist-engineering-uncertainty, martin-introductory-physics-building-models]
+  - id: physical-model
+    title: Physical models
+    summary: "A model leaves out what hardly matters, so that the rest can be worked out. A good one says when it stops working."
+    level: foundations
+    aliases: [idealisation]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+  - id: law-of-physics
+    title: Laws and their limits
+    summary: "A law of physics is a pattern that has held in every test so far, within a known range. Beyond that range it may fail."
+    level: foundations
+    needs: [physical-model, measurement-uncertainty]
+    related: [mathematics/scaling-laws]
+    aliases: [scientific-law]
+    sources: [weideman-physics-9a, martin-introductory-physics-building-models]
+
+lessons:
+  - id: a-number-needs-a-unit
+    title: A number needs a unit
+    short: A number needs a unit
+    goal: "Why a distance of seven means nothing, and how seven units measure everything."
+    teaches: [units-of-measurement]
+  - id: guess-like-a-physicist
+    title: Guess like a physicist
+    short: Guess like a physicist
+    goal: "How to find out roughly how many piano tuners, hairs or grains of sand there are, without looking it up."
+    teaches: [orders-of-magnitude]
+  - id: how-sure-are-you
+    title: How sure are you?
+    short: How sure are you?
+    goal: "Why every good measurement comes with a doubt, and how to read it."
+    teaches: [measurement-uncertainty]
+  - id: leave-out-the-rest
+    title: Leave out the rest
+    short: Leave out the rest
+    goal: "How a model turns a messy world into something you can work out, and where its laws stop."
+    teaches: [physical-model, law-of-physics]
+
+checkpoint:
+  id: measuring-the-world-checkpoint
+  title: Weigh a stegosaurus
+  short: Checkpoint
+  goal: "Use units, estimates, doubt and models together on an animal that nobody can put on a scale."

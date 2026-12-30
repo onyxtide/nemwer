@@ -1,0 +1,95 @@
+format: unit/1
+id: chemical-defence
+title: Chemical defence
+question: Why do so many plants taste bitter?
+summary: A huge library of substances, when it pays to use it, and how eaters and helpers respond.
+
+animal:
+  model: desert-woodrat
+  name: Desert woodrat
+  story: >-
+    Some desert woodrats eat poisonous creosote bush thanks to their gut microbes. When microbes from creosote-eating populations were transferred into naive woodrats, those animals tolerated the toxins better.
+  source: sicb-woodrat-creosote
+  where: "Feature describing Kevin Kohl's microbe-transplant experiment"
+  link: https://sicb.org/bacteria-allow-woodrats-to-eat-poison/
+
+concepts:
+  - id: specialised-metabolites
+    title: A library of substances
+    summary: Plants together make hundreds of thousands of substances beyond what every cell needs, such as caffeine and tannins. Many defend, others attract or send signals.
+    level: advanced
+    needs: [leaves-that-bite-back]
+    aliases: [secondary-metabolites, alkaloids, terpenes, tannins, botany/chemical-defence]
+    sources: [endara-plant-chemical-defenses]
+
+  - id: mustard-oil-bomb
+    title: The mustard oil bomb
+    summary: Cabbage and mustard keep a harmless substance and an enzyme apart. A bite mixes them, and a sharp, poisonous oil forms.
+    level: advanced
+    needs: [specialised-metabolites]
+    aliases: [glucosinolates]
+    sources: [endara-plant-chemical-defenses, briggs-inanimate-life]
+
+  - id: armed-or-on-demand
+    title: Always armed or only when needed
+    summary: Some defences are always there. Others are switched on after the first bites, mostly through jasmonate, which saves material in quiet times.
+    level: advanced
+    needs: [specialised-metabolites, other-plant-hormones]
+    aliases: [induced-defence]
+    sources: [endara-plant-chemical-defenses]
+
+  - id: cost-of-defence
+    title: What defence costs
+    summary: Defence uses carbon and nitrogen that could have become leaves. Slow growers on poor soil, where a lost leaf is dear, are often better defended.
+    level: advanced
+    needs: [armed-or-on-demand]
+    related: [biology/trade-offs]
+    sources: [endara-plant-chemical-defenses]
+
+  - id: chemical-arms-race
+    title: An arms race
+    summary: Herbivores evolve ways to tolerate or store plant toxins, while plants make new ones—fueling diversity in both groups.
+    level: advanced
+    needs: [specialised-metabolites]
+    related: [biology/coevolution]
+    sources: [endara-plant-chemical-defenses]
+
+  - id: calling-for-help
+    title: Calling for help
+    summary: Bitten plants give off scents that attract the enemies of their attackers. Neighbouring plants may also react to them.
+    level: advanced
+    needs: [armed-or-on-demand]
+    aliases: [plant-volatiles]
+    sources: [shen-between-plant-signaling]
+
+  - id: allelopathy
+    title: Poisoning the neighbours?
+    summary: Some plants release neighbour-inhibiting chemicals in lab tests, though proving how often this drives field patterns remains difficult.
+    level: advanced
+    needs: [specialised-metabolites, race-for-light]
+    sources: [gioria-invasive-plants]
+
+lessons:
+  - id: a-library-of-substances
+    title: A library of substances
+    short: A library of substances
+    goal: Browse the library of plant substances, and set off a harmless-looking bomb.
+    teaches: [specialised-metabolites, mustard-oil-bomb]
+
+  - id: armed-or-ready
+    title: Armed or ready
+    short: Armed or ready
+    goal: Decide when a plant should pay for defence, and when it had better grow.
+    teaches: [armed-or-on-demand, cost-of-defence]
+
+  - id: arms-races-and-allies
+    title: Arms races and allies
+    short: Arms races and allies
+    goal: See how insects strike back, whom a bitten plant calls, and what it may do to its neighbours.
+    teaches: [chemical-arms-race, calling-for-help, allelopathy]
+
+checkpoint:
+  id: chemical-defence-checkpoint
+  title: "The caterpillar's menu"
+  short: Checkpoint
+  goal: Predict which leaf is eaten, which poison works and who comes to help.

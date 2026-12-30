@@ -1,0 +1,82 @@
+format: unit/1
+id: inside-a-database-engine
+title: Inside a database engine
+question: How does a database keep a thousand people from getting in each other's way?
+summary: "What works below the tables: trees made for disks, a diary of changes, and several versions of the same row."
+
+animal:
+  model: lake-trout
+  name: Lake trout
+  story: >-
+    A lake trout's ear stone gains one light and one dark band each year. The old rings are never
+    rewritten, so they still tell how the fish grew. A database keeps a log like this as well.
+  source: bartz-fish-ear-stones-offer
+  where: Abstract, glossary, and the text beside Figure 1
+
+concepts:
+  - id: b-trees
+    title: Trees made for disks
+    summary: Reading from a disk is slow, but a whole block comes at once. So each node holds many keys, and few steps reach any row.
+    level: advanced
+    needs: [balanced-trees, storage-drives, database-index]
+    related: [file-systems]
+    sources: [morin-open-data-structures, sqlite-documentation]
+  - id: write-ahead-log
+    title: First the diary, then the deed
+    summary: Write each change to a log before you touch the data on disk. After a power cut, the log shows what is still to do.
+    level: advanced
+    needs: [transactions, file-systems]
+    aliases: [journaling, recovery]
+    sources: [sqlite-documentation, brown-architecture-open-source-applications, postgresql-documentation]
+  - id: mvcc
+    title: Several versions of a row
+    summary: A change writes a new version and leaves the old one in place. So readers and writers needn't wait for each other.
+    level: advanced
+    needs: [transactions, race-conditions]
+    related: [version-control]
+    aliases: [multiversion-concurrency-control]
+    sources: [postgresql-documentation]
+  - id: isolation-levels
+    title: How much may you notice?
+    summary: At the strictest level, everything looks as if one transaction ran after the other. Weaker levels are quicker, but let some oddities through.
+    level: advanced
+    needs: [mvcc, locks]
+    related: [consistency-models]
+    aliases: [serialisable]
+    sources: [postgresql-documentation, sqlite-documentation]
+  - id: query-planning
+    title: The way to an answer
+    summary: One question can be answered in many ways. The planner estimates costs from facts about the tables, and picks what it expects to be cheapest.
+    level: advanced
+    needs: [joins, database-index, dynamic-programming]
+    related: [compiler-optimisation]
+    aliases: [query-optimiser]
+    sources: [postgresql-documentation, sqlite-documentation]
+
+lessons:
+  - id: wide-and-shallow
+    title: Wide and shallow
+    short: Wide and shallow
+    goal: Find one row in a billion with four looks at a disk.
+    teaches: [b-trees]
+  - id: write-it-down-first
+    title: Write it down first
+    short: Write it down first
+    goal: Pull the plug, and lose no finished transaction.
+    teaches: [write-ahead-log]
+  - id: everybody-sees-a-photo
+    title: Everybody sees a photo
+    short: Everybody sees a photo
+    goal: Let readers and writers work side by side.
+    teaches: [mvcc, isolation-levels]
+  - id: the-cheapest-route
+    title: The cheapest route
+    short: The cheapest route
+    goal: Compare the plans for one question.
+    teaches: [query-planning]
+
+checkpoint:
+  id: inside-a-database-engine-checkpoint
+  title: Repair the engine
+  short: Checkpoint
+  goal: Find out why a database is slow or wrong.

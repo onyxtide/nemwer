@@ -1,0 +1,102 @@
+format: unit/1
+id: rotation
+title: Turning
+question: Why does a skater spin faster with arms pulled in?
+summary: "Balance, spin and the strange calm of a gyroscope: the laws of motion for everything that turns."
+
+animal:
+  model: spinner-dolphin
+  name: Spinner dolphin
+  story: >-
+    Spinner dolphins leap up to 3 metres clear of the sea, spinning around their long axis up to
+    seven times in 1.25 seconds. The streamlined shape shrinks their moment of inertia for
+    faster spins.
+  source: wcupa-spinner-dolphins
+  where: Section on aerial spinning by spinner dolphins
+  link: https://www.wcupa.edu/sciences-mathematics/biology/fFish/research.aspx
+
+concepts:
+  - id: centre-of-mass
+    title: Centre of mass
+    summary: "However a thing tumbles, one point of it moves as if all its mass were there."
+    level: foundations
+    needs: [mass, velocity]
+    aliases: [centre-of-gravity]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: torque
+    title: Torque
+    summary: "The farther from the axis a force acts, the better it turns something. Force times lever arm is the torque."
+    level: foundations
+    needs: [force, mechanical-advantage]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: static-equilibrium
+    title: Staying upright
+    summary: Something at rest stays at rest when all forces cancel and all torques cancel too.
+    level: core
+    needs: [torque, centre-of-mass, free-body-diagram]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: angular-velocity
+    title: Angular velocity
+    summary: "All parts of a turning wheel share one angular velocity. The farther out a part is, the faster it moves."
+    level: core
+    needs: [speed, mathematics/radians]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: moment-of-inertia
+    title: Moment of inertia
+    summary: Mass far from the axis makes something harder to spin up than the same mass close to it.
+    level: core
+    needs: [angular-velocity, torque, mathematics/integral]
+    aliases: [rotational-inertia]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: angular-momentum
+    title: Angular momentum
+    summary: "For a wheel on its axle, angular momentum is moment of inertia times angular velocity. Only a torque can change it."
+    level: core
+    needs: [moment-of-inertia, momentum, mathematics/cross-product]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: conservation-of-angular-momentum
+    title: Conservation of angular momentum
+    summary: "Without an outside torque, angular momentum stays the same. When mass moves inwards, the turning gets faster."
+    level: core
+    needs: [angular-momentum]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+  - id: precession
+    title: Precession
+    summary: "A spinning top that gravity tries to tip doesn't fall over. Its axis slowly moves in a circle instead."
+    level: core
+    needs: [angular-momentum, torque]
+    aliases: [gyroscope]
+    sources: [weideman-physics-9a, weideman-physics-9ha, moore-mechanics-map]
+
+lessons:
+  - id: the-balance-point
+    title: The balance point
+    short: The balance point
+    goal: "Where a broom balances, and why a door handle sits far from the hinge."
+    teaches: [centre-of-mass, torque]
+  - id: why-towers-stand
+    title: Why towers stand
+    short: Why towers stand
+    goal: "How cranes, ladders and leaning towers keep from falling over."
+    teaches: [static-equilibrium]
+  - id: which-one-rolls-first
+    title: Which one rolls down first?
+    short: Which one rolls down first?
+    goal: Why a ball beats a ring down the same ramp.
+    teaches: [angular-velocity, moment-of-inertia]
+  - id: arms-in-arms-out
+    title: "Arms in, arms out"
+    short: "Arms in, arms out"
+    goal: How skaters and divers change their spin without pushing on anything.
+    teaches: [angular-momentum, conservation-of-angular-momentum]
+  - id: the-top-that-does-not-fall
+    title: "The top that doesn't fall"
+    short: "The top that doesn't fall"
+    goal: Why a spinning wheel refuses to tip over.
+    teaches: [precession]
+
+checkpoint:
+  id: rotation-checkpoint
+  title: Seven turns in the air
+  short: Checkpoint
+  goal: Use torque and spin to find out where a dolphin gets its turns from.

@@ -1,0 +1,104 @@
+format: unit/1
+id: phase-transitions
+title: Phase transitions
+question: How do countless particles decide all at once?
+summary: "Water boils, iron becomes a magnet, a shoal turns. Why change can be sudden, and why so different things change alike."
+
+animal:
+  model: golden-shiner
+  name: Golden shiner
+  story: >-
+    Wikipedia notes that captive golden shiner shoals are led by a few experienced fish who know
+    where food is. Nearby, it describes Vicsek's 1995 self-propelled particle model of
+    leaderless collective motion.
+  source: wikipedia-swarm-behaviour
+  where: Sections Marine life and Self-propelled particles
+  link: https://en.wikipedia.org/wiki/Swarm_behaviour
+
+concepts:
+  - id: phase-transition
+    title: Sudden change
+    summary: "At a phase transition, small shifts of temperature or pressure alter macroscopic order; first-order ones jump suddenly with latent heat."
+    level: advanced
+    needs: [free-energy, latent-heat]
+    related: [chemistry/phase-diagram]
+    aliases: [critical-point]
+    sources: [styer-statistical-mechanics]
+  - id: order-parameter
+    title: A measure of order
+    summary: "An order parameter—a scalar, vector, complex number or tensor—vanishes in the disordered phase and turns nonzero once ordered."
+    level: advanced
+    needs: [phase-transition]
+    aliases: [landau-theory]
+    sources: [styer-statistical-mechanics]
+  - id: spontaneous-symmetry-breaking
+    title: Choosing a side
+    summary: "The laws prefer no direction, but the system has to pick one, like a pencil that falls from its tip."
+    level: advanced
+    needs: [order-parameter, potential-energy-curve]
+    sources: [styer-statistical-mechanics]
+  - id: ising-model
+    title: The Ising model
+    summary: "Lattice spins interacting only with neighbours show phase transitions at nonzero temperature in two or more dimensions, not one."
+    level: advanced
+    needs: [boltzmann-distribution, order-parameter, magnetic-moment]
+    sources: [styer-statistical-mechanics]
+  - id: mean-field-theory
+    title: Replace the crowd by its average
+    summary: "If each particle feels only the average of all others, the sum becomes easy. Close to many real transitions this fails."
+    level: advanced
+    needs: [ising-model, free-energy]
+    sources: [styer-statistical-mechanics]
+  - id: universality
+    title: "Different things, same numbers"
+    summary: "Near the critical point a liquid and a magnet can follow the same power laws, because the details don't matter there."
+    level: advanced
+    needs: [order-parameter, ising-model, mathematics/powers]
+    aliases: [critical-exponents]
+    sources: [styer-statistical-mechanics]
+  - id: renormalisation-group
+    title: "Zooming out, step by step"
+    summary: "Blur the picture, rescale it and compare. What stays the same under this zooming explains why the details don't matter."
+    level: expert
+    needs: [universality, mean-field-theory]
+    sources: [styer-statistical-mechanics]
+  - id: kosterlitz-thouless-transition
+    title: A transition made by whirls
+    summary: "In some thin 2D systems, order vanishes when paired topological phase-field vortices unbind, without breaking a continuous symmetry."
+    level: expert
+    needs: [order-parameter, vorticity, universality]
+    aliases: [topological-phase-transition]
+    sources: [styer-statistical-mechanics]
+
+lessons:
+  - id: all-at-once
+    title: All at once
+    short: All at once
+    goal: "How to put a number on order, and watch it vanish."
+    teaches: [phase-transition, order-parameter]
+  - id: picking-a-side
+    title: Picking a side
+    short: Picking a side
+    goal: How a fair law leads to an unfair result.
+    teaches: [spontaneous-symmetry-breaking]
+  - id: a-grid-of-tiny-magnets
+    title: A grid of tiny magnets
+    short: A grid of tiny magnets
+    goal: How a very small set of rules makes a magnet.
+    teaches: [ising-model, mean-field-theory]
+  - id: the-same-numbers-everywhere
+    title: The same numbers everywhere
+    short: The same numbers everywhere
+    goal: What boiling water and a cooling magnet have in common.
+    teaches: [universality, renormalisation-group]
+  - id: when-whirls-let-go
+    title: When whirls let go
+    short: When whirls let go
+    goal: How a thin film melts in a way that nobody expected.
+    teaches: [kosterlitz-thouless-transition]
+
+checkpoint:
+  id: phase-transitions-checkpoint
+  title: A shoal decides
+  short: Checkpoint
+  goal: Use order and neighbours to describe how a shoal of fish changes its mind.

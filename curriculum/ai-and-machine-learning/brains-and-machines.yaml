@@ -1,0 +1,80 @@
+format: unit/1
+id: brains-and-machines
+title: Brains and machines
+question: What can brains still teach machines?
+summary: Pulses in place of numbers, ripples that remember, knowledge that is there from birth, and two things called attention.
+
+animal:
+  model: colt
+  name: Colt
+  story: >-
+    A colt can walk within hours of its birth, with hardly any time to practise. A network usually
+    starts from random numbers. How much of what we can do is learned, and how much is built in?
+  source: zador-critique-pure-learning-artificial
+  where: Section on what animals can do soon after birth
+
+concepts:
+  - id: spiking-network
+    title: Pulses in place of numbers
+    summary: The neurons in these networks send short pulses, as nerve cells do, and are silent in between. On special chips, that can save much energy.
+    level: advanced
+    needs: [activation-function, backpropagation]
+    related: [neuroscience/integrate-and-fire, computer-science/neuromorphic-computing]
+    sources: [yamazaki-spiking-neural-networks]
+  - id: reservoir-computing
+    title: Ripples in a bucket
+    summary: Send a signal into something that ripples, even a bucket of water. The ripples still hold some of the past. Only the reader is trained.
+    level: advanced
+    needs: [recurrent-network, mathematics/linear-regression]
+    aliases: [echo-state-network]
+    sources: [tanaka-physical-reservoir-computing, yan-future-reservoir-computing]
+  - id: learning-in-brains
+    title: Do brains send errors back?
+    summary: Backpropagation as computers do it doesn't fit what is known about nerve cells. Several theories say how brains could do something similar.
+    level: expert
+    needs: [backpropagation]
+    related: [neuroscience/synapse]
+    aliases: [predictive-coding]
+    sources: [whittington-theories-error-back-propagation]
+  - id: innate-structure
+    title: Built in from birth
+    summary: Genes have too little room to list every connection in a brain. They may hold rules for building it. Machines could start with such rules.
+    level: advanced
+    needs: [neural-networks, transfer-learning]
+    related: [genetics/dna-carries-genes]
+    aliases: [genomic-bottleneck]
+    sources: [zador-critique-pure-learning-artificial]
+  - id: attention-in-brains
+    title: Two things called attention
+    summary: Brains and networks both have to choose what to spend limited means on. They share the word attention, but go about it in different ways.
+    level: advanced
+    needs: [attention-mechanism]
+    sources: [lindsay-attention-neuroscience-machine-learning]
+
+lessons:
+  - id: pulses-and-ripples
+    title: Pulses and ripples
+    short: Pulses and ripples
+    goal: Two ways to compute that are closer to nature.
+    teaches: [spiking-network, reservoir-computing]
+  - id: do-brains-send-errors-back
+    title: Do brains send errors back?
+    short: Errors in the brain
+    goal: What brains and networks may have in common when they learn.
+    teaches: [learning-in-brains]
+  - id: built-in-from-birth
+    title: Built in from birth
+    short: Built in from birth
+    goal: Why a newborn animal is no blank page, and what this could mean for machines.
+    teaches: [innate-structure]
+  - id: two-things-called-attention
+    title: Two things called attention
+    short: Two kinds of attention
+    goal: What attention means in a brain, and what it means in a network.
+    teaches: [attention-in-brains]
+
+checkpoint:
+  id: brains-and-machines-checkpoint
+  title: Borrow from nature
+  short: Checkpoint
+  goal: Tell what machines took from brains, and what is only a shared word.

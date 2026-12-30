@@ -1,0 +1,71 @@
+format: unit/1
+id: robots-that-react
+title: Robots that react
+question: How can a robot seem clever without a map or a plan?
+summary: Rules that link a sensor straight to a motor, a robot that follows a line, and modes that let it do one thing after another.
+
+animal:
+  model: red-brocket-deer
+  name: Red brocket deer
+  story: >-
+    Ten camera traps stood along two trails in the Amazon and took a picture whenever an animal
+    crossed. At least 80 pictures showed red brocket deer, one of them snow white. The cameras had
+    no plan. They only reacted.
+  source: ribeiro-albino-deer
+  where: Methods and results (ten cameras on two 5 km trails, at least 80 photos, the albino deer)
+
+concepts:
+  - id: reactive-behaviour
+    title: Reacting without a plan
+    summary: The robot links what it senses now straight to what it does now. It keeps no map and remembers nothing.
+    level: foundations
+    needs: [sense-decide-act]
+    related: [planning-layers]
+    aliases: [reactive-control, stimulus-response]
+    sources: [ben-ari-elements-of-robotics]
+  - id: braitenberg-vehicle
+    title: Braitenberg's vehicles
+    summary: "Wire two sensors to two motors, and the little car seems shy, curious or stubborn. The character is in our eyes: it only follows wires."
+    level: foundations
+    needs: [reactive-behaviour]
+    related: [anthropomorphism]
+    sources: [ben-ari-elements-of-robotics]
+  - id: line-following
+    title: Following a line
+    summary: Sensors under the robot tell dark floor from light. It steers back whenever it drifts off the line, and loses it when driving too fast.
+    level: foundations
+    needs: [reactive-behaviour]
+    related: [engineering/feedback, engineering/on-off-control]
+    aliases: [line-follower]
+    sources: [ben-ari-elements-of-robotics]
+  - id: robot-states
+    title: Modes of a robot
+    summary: A robot is in one mode at a time, such as searching or charging. An event, such as an empty battery, switches it to another.
+    level: foundations
+    needs: [reactive-behaviour]
+    related: [computer-science/state-machine, behaviour-tree]
+    aliases: [robot-state-machine]
+    sources: [ben-ari-elements-of-robotics, sakai-pythonrobotics]
+
+lessons:
+  - id: no-plan-needed
+    title: No plan needed
+    short: No plan needed
+    goal: How a direct link from sensor to motor already avoids walls and finds light.
+    teaches: [reactive-behaviour, braitenberg-vehicle]
+  - id: stay-on-the-line
+    title: Stay on the line
+    short: Stay on the line
+    goal: How a robot follows a painted line, and why speed is its enemy.
+    teaches: [line-following]
+  - id: search-find-charge
+    title: Search, find, charge
+    short: Search, find, charge
+    goal: How a few modes and events turn reactions into a whole job.
+    teaches: [robot-states]
+
+checkpoint:
+  id: robots-that-react-checkpoint
+  title: Program the little car
+  short: Checkpoint
+  goal: Choose sensors, rules and modes so that a small car does its job on a table.

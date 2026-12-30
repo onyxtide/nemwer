@@ -1,0 +1,65 @@
+format: unit/1
+id: the-grid-of-tomorrow
+title: The grid of tomorrow
+question: How do you keep a power grid steady when half the power comes from clouds and wind?
+summary: Steep evening ramps, flexible demand, islanded microgrids, inverters that mimic inertia and multi-day storage.
+
+animal:
+  model: pekin-duck
+  name: Pekin duck
+  story: >-
+    No real duck shaped the power grid. Engineers named California's solar net-load graph the duck curve. Midday sun carves out a belly before sunset demand rises steeply like a neck, forcing other plants to ramp up fast.
+  source: doe-duck-curve
+  where: "U.S. Department of Energy 'Confronting the Duck Curve' (12 October 2017), paragraphs 1 and 'Utility Challenges'; CAISO Fast Facts (2016), p. 1."
+  link: https://www.energy.gov/cmei/solar/articles/confronting-duck-curve-how-address-over-generation-solar-energy
+
+concepts:
+  - id: duck-curve
+    title: The duck curve
+    summary: Midday solar power hollows out net demand on remaining plants, creating a deep dip followed by a steep evening ramp.
+    level: advanced
+    needs: [grid-frequency, capacity-factor]
+    aliases: [net-load]
+    sources: [khalid-smart-grids-renewable-energy, wikipedia-duck-curve]
+  - id: demand-response
+    title: Demand response
+    summary: Shifts flexible loads such as water heating or charging in time so demand follows cheap, abundant renewable supply.
+    level: advanced
+    needs: [duck-curve]
+    sources: [khalid-smart-grids-renewable-energy, wikipedia-demand-response]
+  - id: microgrid
+    title: Microgrids
+    summary: A local network of generation, storage and loads that operates tied to the main grid or isolates into an independent island.
+    level: advanced
+    needs: [switching-converter, loop-stability, demand-response]
+    sources: [khalid-smart-grids-renewable-energy, wikipedia-microgrid]
+  - id: grid-forming-inverter
+    title: Grid-forming inverters
+    summary: Power electronics programmed to set voltage and frequency themselves, providing virtual inertia once supplied by spinning turbines.
+    level: expert
+    needs: [microgrid, synchronous-generator]
+    sources: [khalid-smart-grids-renewable-energy]
+  - id: long-duration-storage
+    title: Long-duration storage
+    summary: Holds energy for days or seasons—via pumped lakes, hydrogen or thermal stores—to bridge long calm, cloudy spells.
+    level: expert
+    needs: [round-trip-efficiency, electrolyser, duck-curve]
+    sources: [khalid-smart-grids-renewable-energy, haverkort-electrolysers-fuel-cells-batteries]
+
+lessons:
+  - id: taming-the-duck
+    title: Taming the evening ramp
+    short: Duck curve and demand
+    goal: Read net load through a sunny day and shift flexible appliances into midday.
+    teaches: [duck-curve, demand-response]
+  - id: islands-and-seasons
+    title: Islands, inverters and seasons
+    short: Microgrids and storage
+    goal: Run a grid without spinning generators and bridge multi-day weather lulls.
+    teaches: [microgrid, grid-forming-inverter, long-duration-storage]
+
+checkpoint:
+  id: the-grid-of-tomorrow-checkpoint
+  title: Balance a sunny grid
+  short: Checkpoint
+  goal: Combine shifting demand, islanded microgrids, inverters and seasonal stores.

@@ -1,0 +1,70 @@
+format: unit/1
+id: are-we-alone
+title: Are we alone?
+question: What evidence would convince you that something out there is alive?
+summary: Bayesian grading of biosignatures, false positives, technosignatures, search space size and the Fermi paradox.
+
+animal:
+  model: bottlenose-dolphin
+  name: Bottlenose dolphin
+  story: >-
+    At the 1961 Green Bank meeting on extraterrestrial life, scientists discussed intelligent
+    dolphins and nicknamed themselves the Order of the Dolphins.
+  source: heilbron-seti-history
+  where: Page 35, paragraph on Green Bank conference
+  link: https://iaa-seti-committee.github.io/files/1999-caseti-social-implications-2-seti-and-history.pdf
+
+concepts:
+  - id: judging-biosignatures
+    title: Judging biosignatures
+    summary: A confidence ladder weighs detection certainty, non-living explanations, context and independent confirmation before claiming life.
+    level: expert
+    needs: [biosignatures]
+    sources: [astrobiology-primer-3, mayor-distant-planets-big-promises]
+  - id: false-signs-of-life
+    title: False biosignature mimics
+    summary: Starlight splitting water and losing hydrogen can build oxygen-rich air with no life at all, mimicking a living planet.
+    level: expert
+    needs: [judging-biosignatures, atmospheric-escape]
+    sources: [astrobiology-primer-3, quarles-astrobiology]
+  - id: technosignatures
+    title: Technosignatures
+    summary: Searches look for artificial radio beams, brief laser pulses, waste heat or atmospheric pollutants beyond natural noise.
+    level: expert
+    needs: [drake-equation, link-budget]
+    sources: [astrobiology-primer-3, wikipedia-technosignature]
+  - id: size-of-the-search
+    title: The cosmic haystack
+    summary: Sky area, frequency, bandwidth, time and sensitivity span an immense space of which only a tiny slice has been checked.
+    level: expert
+    needs: [technosignatures]
+    sources: [astrobiology-primer-3, wikipedia-technosignature]
+  - id: fermi-paradox
+    title: The Fermi paradox
+    summary: Comparing apparent silence against vast galactic numbers forces careful Bayesian weighing of rare life, short lifetimes or limits of detection.
+    level: expert
+    needs: [drake-equation, mathematics/bayesian-inference]
+    sources: [astrobiology-primer-3, quarles-astrobiology, wikipedia-technosignature]
+
+lessons:
+  - id: scoring-a-claim-of-life
+    title: Weighing life and mimics
+    short: Biosignatures & mimics
+    goal: Apply confidence scales and catch oxygen-like abiotic false positives.
+    teaches: [judging-biosignatures, false-signs-of-life]
+  - id: beacons-in-a-haystack
+    title: Beacons and the haystack
+    short: Technosignatures & search
+    goal: Estimate what slice of frequency, sky and sensitivity SETI actually covers.
+    teaches: [technosignatures, size-of-the-search]
+  - id: why-so-quiet
+    title: Why is the sky quiet?
+    short: The Fermi paradox
+    goal: Compare proposed explanations without mistaking absence of evidence for proof.
+    teaches: [fermi-paradox]
+
+checkpoint:
+  id: are-we-alone-checkpoint
+  title: Audit a signal
+  short: Checkpoint
+  goal: Rule out false signs, weigh priors and test extraordinary claims carefully.

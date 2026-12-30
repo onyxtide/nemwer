@@ -1,0 +1,117 @@
+format: unit/1
+id: fear-and-stress
+title: Fear and stress
+question: What happens in you when you are afraid?
+summary: >-
+  How the stress alarm fires and switches itself off, how the amygdala learns warning cues, how
+  theories explain feelings, and what happens when stress lingers.
+
+animal:
+  model: marine-iguana
+  name: Marine iguana
+  story: >-
+    During El Niño famines, Galápagos marine iguanas mount far stronger stress-hormone responses
+    than in La Niña years, and those hormone responses predict which iguanas survive the lean
+    season.
+  source: wikipedia-marine-iguana
+  where: "Section 'Protection'"
+  link: https://en.wikipedia.org/wiki/Marine_iguana
+
+concepts:
+  - id: stress-response
+    title: Stress response
+    summary: >-
+      A rapid adrenaline surge from sympathetic nerves paired with a slower cortisol wave
+      through the HPA axis (hypothalamus, pituitary and adrenal glands).
+    level: core
+    needs: [autonomic-nervous-system, pituitary-gland]
+    aliases: [hpa-axis, cortisol, fight-or-flight]
+    sources: [uthealth-neuroscience-online, lightman-dynamics-acth-cortisol-secretion]
+  - id: stress-feedback
+    title: Stress feedback
+    summary: >-
+      Negative feedback in which rising cortisol acts back on the brain and pituitary to turn
+      down the HPA axis once a threat has passed.
+    level: core
+    needs: [stress-response]
+    related: [biology/negative-feedback]
+    aliases: [cortisol-negative-feedback]
+    sources: [uthealth-neuroscience-online, lightman-dynamics-acth-cortisol-secretion]
+  - id: amygdala
+    title: Amygdala
+    summary: >-
+      An almond-shaped group of nuclei deep in the temporal lobe central to spotting relevant or
+      threatening cues and coordinating defensive responses.
+    level: core
+    needs: [conditioning, stress-response]
+    aliases: [amygdaloid-complex]
+    sources: [uthealth-neuroscience-online, oreilly-computational-cognitive-neuroscience, simic-understanding-emotions-origins-roles]
+  - id: fear-learning
+    title: Fear learning
+    summary: >-
+      Pairing a cue with threat inside the amygdala, then learning safety again (extinction)
+      without erasing the old trace.
+    level: core
+    needs: [amygdala]
+    aliases: [fear-conditioning, fear-extinction]
+    sources: [uthealth-neuroscience-online, daviu-neurobiological-links-between-stress, simic-understanding-emotions-origins-roles]
+  - id: theories-of-emotion
+    title: Theories of emotion
+    summary: >-
+      Competing accounts of feelings: whether body reactions precede feelings, arise alongside
+      appraisals, or are constructed from body state and context.
+    level: core
+    needs: [stress-response, perception]
+    aliases: [james-lange, cannon-bard, constructed-emotion]
+    sources: [rolls-cingulate-cortex-limbic-systems, simic-understanding-emotions-origins-roles]
+  - id: emotion-regulation
+    title: Emotion regulation
+    summary: >-
+      Top-down prefrontal pathways that reinterpret cues or hold back impulsive reactions by
+      modulating the amygdala and autonomic centres.
+    level: core
+    needs: [amygdala]
+    aliases: [reappraisal, top-down-regulation]
+    sources: [friedman-prefrontal-cortex-cognitive-control, rolls-cingulate-cortex-limbic-systems]
+  - id: chronic-stress
+    title: Chronic stress
+    summary: >-
+      How prolonged stress-hormone exposure strains negative feedback, remodels dendrites in
+      hippocampus and prefrontal cortex, and shifts body systems towards wear.
+    level: core
+    needs: [stress-feedback]
+    aliases: [allostatic-load, long-term-stress]
+    sources: [uthealth-neuroscience-online, daviu-neurobiological-links-between-stress, lightman-dynamics-acth-cortisol-secretion]
+
+lessons:
+  - id: the-alarm-goes-off
+    title: The alarm goes off
+    short: The alarm goes off
+    goal: >-
+      Pair fast adrenaline with slower HPA cortisol and see how feedback shuts it down.
+    teaches: [stress-response, stress-feedback]
+  - id: how-fear-is-learnt
+    title: How fear is learnt
+    short: How fear is learnt
+    goal: >-
+      Follow cues into the amygdala during fear conditioning and safety learning.
+    teaches: [amygdala, fear-learning]
+  - id: where-feelings-come-from
+    title: Where feelings come from
+    short: Where feelings come from
+    goal: >-
+      Compare major theories of emotion and see how prefrontal circuits regulate intensity.
+    teaches: [theories-of-emotion, emotion-regulation]
+  - id: when-the-alarm-never-stops
+    title: "An alarm that won't stop"
+    short: "Alarm that won't stop"
+    goal: >-
+      Trace what long-running stress does to feedback loops and vulnerable brain circuits.
+    teaches: [chronic-stress]
+
+checkpoint:
+  id: fear-and-stress-checkpoint
+  title: Calm the alarm
+  short: Checkpoint
+  goal: >-
+    Trace acute stress, negative feedback, fear learning and chronic wear on brain and body.

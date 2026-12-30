@@ -1,0 +1,107 @@
+format: unit/1
+id: from-genes-to-meaning
+title: From genes to meaning
+question: You have a list of 300 genes. What are they telling you?
+summary: A list of names isn't an answer. Shared vocabularies, maps of pathways and networks turn it into a story, and chance has to be ruled out again.
+
+animal:
+  model: yak
+  name: Yak
+  story: >-
+    Yaks live at high altitude, unlike closely related cattle at lower altitudes. Comparing their
+    genomes showed yak genes linked to hypoxia and nutrition metabolism had undergone positive
+    selection and rapid evolution.
+  source: sciencedaily-yak-genome-2012
+  where: Full article, paragraphs 5–6
+  link: https://www.sciencedaily.com/releases/2012/07/120705144619.htm
+
+concepts:
+  - id: gene-ontology
+    title: A shared vocabulary
+    summary: Thousands of agreed terms, linked from general to special, describe what gene products do, where they do it and in which process.
+    level: core
+    needs: [sequence-annotation]
+    sources: [dessimoz-gene-ontology-handbook, mehta-introduction-bioinformatics]
+  - id: function-transfer
+    title: Jobs by likeness
+    summary: Most genes were never tested. Their job is copied from a relative, and a code says how each claim was reached.
+    level: core
+    needs: [gene-ontology, orthologs-and-paralogs, annotation-errors]
+    aliases: [evidence-codes]
+    sources: [dessimoz-gene-ontology-handbook]
+  - id: enrichment-analysis
+    title: More than chance?
+    summary: If a term appears more often in your list than expected from the background set of tested genes, it may mean something.
+    level: core
+    needs: [gene-ontology, false-discovery-rate]
+    related: [mathematics/combinations]
+    aliases: [over-representation-analysis]
+    sources: [dessimoz-gene-ontology-handbook, mehta-introduction-bioinformatics, maleki-gene-set-analysis-challenges]
+  - id: gene-set-ranking
+    title: The whole ranking
+    summary: Instead of cutting a list, rank all genes and ask whether the members of a group gather near the top or the bottom.
+    level: advanced
+    needs: [enrichment-analysis, permutation-test, differential-expression]
+    aliases: [gsea]
+    sources: [maleki-gene-set-analysis-challenges]
+  - id: pathway-database
+    title: Maps of who does what
+    summary: People who know a process draw it as a map of steps. A database keeps the maps, so that programs can use them.
+    level: core
+    needs: [gene-ontology]
+    related: [cell-biology/cell-signalling]
+    sources: [abugessaisa-practical-guide-life-science-databases]
+  - id: biological-network
+    title: Genes as points and lines
+    summary: Genes or proteins are points, and lines link interacting partners. Degree varies widely, though well-studied proteins appear disproportionately connected.
+    level: core
+    needs: [pathway-database]
+    related: [mathematics/networks]
+    aliases: [protein-interaction-network]
+    sources: [koutrouli-guide-conquer-biological-network]
+  - id: guilt-by-association
+    title: Known by its company
+    summary: Genes that are busy together often work together. So an unknown gene can borrow a first guess from its neighbours in the network.
+    level: advanced
+    needs: [biological-network, profile-similarity]
+    aliases: [gene-co-expression]
+    sources: [koutrouli-guide-conquer-biological-network, muzio-biological-network-analysis-deep]
+  - id: multi-omics-integration
+    title: Several kinds of evidence
+    summary: DNA, RNA, proteins and small molecules each show one side of a cell. Put together, they show links that none of them shows alone.
+    level: advanced
+    needs: [biological-network, pca-plot]
+    sources: [hasin-multi-omics-approaches-disease, jendoubi-approaches-integrating-metabolomics-multi, baiao-technical-review-multi-omics]
+
+lessons:
+  - id: a-shared-vocabulary
+    title: A shared vocabulary
+    short: A shared vocabulary
+    goal: Say what a gene does in words that every database understands, and how anybody knows.
+    teaches: [gene-ontology, function-transfer]
+  - id: more-than-chance
+    title: More than chance
+    short: More than chance?
+    goal: Find out whether a list of genes has a theme, or only seems to.
+    teaches: [enrichment-analysis]
+  - id: the-whole-ranking
+    title: The whole ranking
+    short: The whole ranking
+    goal: Find small changes that many genes make together.
+    teaches: [gene-set-ranking]
+  - id: maps-of-who-does-what
+    title: Maps of who does what
+    short: Maps of who does what
+    goal: Find your genes on a map, and know who drew it.
+    teaches: [pathway-database, biological-network]
+  - id: known-by-its-company
+    title: Known by its company
+    short: Known by its company
+    goal: Make a first guess about an unknown gene from the company it keeps.
+    teaches: [guilt-by-association, multi-omics-integration]
+
+checkpoint:
+  id: from-genes-to-meaning-checkpoint
+  title: Life in thin air
+  short: Checkpoint
+  goal: Turn a list of genes into a claim about an animal, and say what could be wrong with it.

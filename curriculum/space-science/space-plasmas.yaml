@@ -1,0 +1,84 @@
+format: unit/1
+id: space-plasmas
+title: Space plasmas
+question: What happens to a gas when its particles feel each other over long distances?
+summary: Debye shielding, particle gyration and drifts, magnetic mirrors, frozen-in fields and Alfvén waves.
+
+animal:
+  model: starling
+  name: Starling
+  story: >-
+    Local interactions between neighbouring starlings in a murmuration produce scale-free
+    correlations: individuals' behaviour stays correlated regardless of distance across the flock,
+    allowing self-organised collective responses without central control.
+  source: mcgill-hyperbook-starlings-math-2024
+  where: Scale-Free Correlations > Mathematical Analysis and Study of Scale-Free Correlations
+  link: https://www.mcgill.ca/bioengineering-hyperbook/article/mathematics-superorganisms-2024/murmurations
+
+concepts:
+  - id: space-plasma
+    title: Space plasmas
+    summary: Nearly all gas in space is ionised plasma, behaving collectively through long-range electric and magnetic forces.
+    level: advanced
+    needs: [solar-wind, physics/debye-shielding, physics/plasma-oscillation]
+    sources: [koskinen-physics-earths-radiation-belts, verscharen-solar-wind]
+  - id: charged-particle-gyration
+    title: Charged-particle gyration
+    summary: The Lorentz force bends charged particles into tight spirals along magnetic field lines at the gyrofrequency.
+    level: advanced
+    needs: [physics/magnetic-force, physics/centripetal-force]
+    related: [physics/magnetic-confinement]
+    sources: [koskinen-physics-earths-radiation-belts]
+  - id: particle-drifts
+    title: Guiding-centre drifts
+    summary: Electric fields, curved field lines and changing field strength push spiralling particles slowly sideways across magnetic lines.
+    level: advanced
+    needs: [charged-particle-gyration]
+    sources: [koskinen-physics-earths-radiation-belts]
+  - id: magnetic-mirror
+    title: Magnetic mirrors
+    summary: Where field lines squeeze together, a particle's conserved magnetic moment slows and reflects it backwards like a trap.
+    level: advanced
+    needs: [charged-particle-gyration, physics/adiabatic-invariant]
+    sources: [koskinen-physics-earths-radiation-belts]
+  - id: frozen-in-field
+    title: Frozen-in magnetic fields
+    summary: In highly conducting space plasma, magnetic field lines move together with the flowing gas instead of slipping freely.
+    level: advanced
+    needs: [physics/magnetohydrodynamics]
+    related: [astrophysics/interstellar-magnetic-fields, astrophysics/magnetorotational-instability]
+    sources: [koskinen-physics-earths-radiation-belts, gombosi-modeling-solar-wind]
+  - id: alfven-waves
+    title: Alfvén waves
+    summary: Magnetic tension pulls displaced field lines back, launching transverse waves that carry energy along plasma and field together.
+    level: advanced
+    needs: [frozen-in-field]
+    sources: [koskinen-physics-earths-radiation-belts, narita-plasma-turbulence]
+
+lessons:
+  - id: collective-space-gas
+    title: Gas with long-range pull
+    short: Space plasmas
+    goal: Recognise why space plasma acts collectively rather than through rare collisions.
+    teaches: [space-plasma]
+  - id: spirals-and-sideways-drifts
+    title: Spirals and slow drifts
+    short: Gyration and drifts
+    goal: Follow a particle spiralling along a field line and drifting sideways.
+    teaches: [charged-particle-gyration, particle-drifts]
+  - id: trapped-between-poles
+    title: Bouncing between poles
+    short: Magnetic mirrors
+    goal: Use magnetic moment conservation to explain why particles bounce in Earth's dipole.
+    teaches: [magnetic-mirror]
+  - id: tied-fields-and-waves
+    title: Tied fields and Alfvén waves
+    short: Frozen-in field & waves
+    goal: Treat magnetic lines as elastic strings moving with plasma.
+    teaches: [frozen-in-field, alfven-waves]
+
+checkpoint:
+  id: space-plasmas-checkpoint
+  title: Move through plasma
+  short: Checkpoint
+  goal: Predict gyration, drifts, mirroring and wave speeds in magnetised plasma.

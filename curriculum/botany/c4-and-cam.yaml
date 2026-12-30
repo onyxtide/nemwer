@@ -1,0 +1,83 @@
+format: unit/1
+id: c4-and-cam
+title: C4 and CAM
+question: Why does a cactus open its pores at night?
+summary: A costly mistake of the most important enzyme, and two ways around it.
+
+animal:
+  model: white-rhinoceros
+  name: White rhinoceros
+  story: >-
+    Scientists analyse carbon isotopes in fossil rhinoceros teeth to tell grazers from browsers. Fossils showing over 30% browse cannot match modern white rhinos, which eat only grass.
+  source: wikipedia-white-rhinoceros
+  where: Section on taxonomy and evolution (carbon-isotope analysis of Makapansgat Ceratotherium fossils)
+  link: https://en.wikipedia.org/wiki/White_rhinoceros
+
+concepts:
+  - id: rubiscos-mistake
+    title: When rubisco grabs oxygen
+    summary: The enzyme that catches carbon dioxide sometimes grabs oxygen instead. Repairing this costs energy and sets carbon free again, most of all in the heat.
+    level: core
+    needs: [food-from-light]
+    related: [biochemistry/calvin-cycle, biochemistry/photorespiration]
+    aliases: [photorespiration, rubisco]
+    sources: [prywes-rubisco, kimball-biology]
+
+  - id: c4-photosynthesis
+    title: "C4: a carbon pump"
+    summary: Maize and many tropical grasses typically capture carbon dioxide in outer cells and release it around rubisco deeper inside, curbing photorespiration.
+    level: core
+    needs: [rubiscos-mistake, leaf-layers]
+    related: [biochemistry/feeding-rubisco]
+    aliases: [kranz-anatomy, c4-plants]
+    sources: [pardo-c4-grasses, kimball-biology]
+
+  - id: cam-photosynthesis
+    title: "CAM: the night shift"
+    summary: Cacti, pineapples and many succulents open stomata at night, storing carbon as acid for daytime use behind closed pores.
+    level: core
+    needs: [rubiscos-mistake, water-for-carbon]
+    related: [biochemistry/feeding-rubisco]
+    aliases: [crassulacean-acid-metabolism, cam-plants]
+    sources: [kimball-biology]
+
+  - id: carbon-fingerprint
+    title: The carbon fingerprint
+    summary: C4 plants retain slightly more heavy carbon than C3 plants; that isotope ratio passes through food chains into animal collagen and tissues.
+    level: core
+    needs: [c4-photosynthesis, chemistry/isotope]
+    related: [chemistry/isotopic-fingerprint]
+    sources: [wikipedia-carbon-13]
+
+  - id: c4-evolution
+    title: Invented many times
+    summary: C4 photosynthesis evolved independently at least 62 times across 19 plant families—a striking example of convergent evolution.
+    level: core
+    needs: [c4-photosynthesis]
+    related: [biology/convergent-evolution]
+    sources: [wikipedia-c4-carbon-fixation, pardo-c4-grasses]
+
+lessons:
+  - id: when-rubisco-grabs-oxygen
+    title: When rubisco grabs oxygen
+    short: When rubisco grabs oxygen
+    goal: Catch the most important enzyme making a mistake, and see how maize avoids it.
+    teaches: [rubiscos-mistake, c4-photosynthesis]
+
+  - id: the-night-shift
+    title: The night shift
+    short: The night shift
+    goal: Find out how a cactus breathes in at night and lives on it by day.
+    teaches: [cam-photosynthesis]
+
+  - id: carbon-in-teeth
+    title: Carbon in teeth
+    short: Carbon in teeth
+    goal: Read from a tooth what an animal ate, and see how often plants invented C4.
+    teaches: [carbon-fingerprint, c4-evolution]
+
+checkpoint:
+  id: c4-and-cam-checkpoint
+  title: Who grows where?
+  short: Checkpoint
+  goal: Choose the right kind of photosynthesis for a desert, a hot meadow and a cool forest.

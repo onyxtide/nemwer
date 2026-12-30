@@ -1,0 +1,95 @@
+format: unit/1
+id: shapes-of-molecules
+title: Shapes of molecules
+question: How can you see something smaller than a wave of light?
+summary: Nobody can look at a protein through a lens. Crystals, frozen water and strong magnets show its shape, each with its own blind spots.
+
+animal:
+  model: turkey
+  name: Turkey
+  story: In 2008, researchers solved the crystal structure of the turkey beta-1 adrenergic receptor (PDB 2VT4) using stabilising mutations, revealing an atomic map of a key cell-surface receptor.
+  source: rcsb-pdb
+  where: PDB entry 2VT4
+  link: https://www.rcsb.org/structure/2VT4
+
+concepts:
+  - id: x-ray-crystallography
+    title: Spots from a crystal
+    summary: Countless copies of a molecule in a crystal scatter X-rays into sharp spots. From many spots the places of its atoms can be worked out.
+    level: advanced
+    needs: [physics/bragg-diffraction]
+    related: [chemistry/unit-cell, physics/crystal-lattice]
+    aliases: [protein-crystallography]
+    sources: [iucr-online-dictionary-crystallography, rcsb-pdb]
+  - id: phase-problem
+    title: The missing half
+    summary: A detector records how bright each spot is, but not how the waves were in step. This phase has to be found in another way.
+    level: advanced
+    needs: [x-ray-crystallography, mathematics/fourier-transform]
+    related: [bioinformatics/structure-prediction]
+    sources: [iucr-online-dictionary-crystallography, mccoy-implications-alphafold-2-crystallographic]
+  - id: cryo-em
+    title: Frozen in an instant
+    summary: Molecules are frozen in thin glassy ice and pictured with electrons. Each picture is full of noise, but the average of many thousands is sharp.
+    level: advanced
+    needs: [cell-biology/electron-microscope, quantum-mechanics/matter-waves]
+    related: [mathematics/standard-error]
+    aliases: [cryo-electron-microscopy, single-particle-analysis]
+    sources: [lyumkis-cryo-em-single-particle, hoogenboom-basic-principles-biological-electron-microscopy, schiotz-cryo-electron-tomography]
+  - id: protein-nmr
+    title: Neighbours in a magnet
+    summary: In a strong magnet, atomic nuclei show which of them are close together. This gives the shape of small proteins in water, and their movements.
+    level: advanced
+    needs: [quantum-mechanics/magnetic-resonance]
+    related: [chemistry/chemical-shift]
+    aliases: [nuclear-overhauser-effect, nmr-spectroscopy]
+    sources: [faller-membrane-biology]
+  - id: small-angle-scattering
+    title: An outline in solution
+    summary: X-rays that molecules in water scatter at small angles tell their size and rough outline, but not where the atoms are.
+    level: advanced
+    needs: [x-ray-crystallography]
+    related: [disordered-proteins]
+    aliases: [saxs]
+    sources: [brosey-saxs]
+  - id: structure-quality
+    title: How far to trust a shape
+    summary: A published structure is a model that fits the data. Resolution and fit tell which parts of it are sure and which are a guess.
+    level: advanced
+    needs: [x-ray-crystallography, cryo-em]
+    related: [bioinformatics/prediction-confidence]
+    aliases: [b-factor, r-factor]
+    sources: [rcsb-pdb, mccoy-implications-alphafold-2-crystallographic]
+
+lessons:
+  - id: spots-from-a-crystal
+    title: Spots from a crystal
+    short: Spots from a crystal
+    goal: See how a pattern of spots holds the shape of a molecule.
+    teaches: [x-ray-crystallography]
+  - id: the-missing-half
+    title: The missing half
+    short: The missing half
+    goal: "Find out what the detector can't record, and how to get it back."
+    teaches: [phase-problem]
+  - id: frozen-in-an-instant
+    title: Frozen in an instant
+    short: Frozen in an instant
+    goal: Average noisy pictures until a molecule appears.
+    teaches: [cryo-em]
+  - id: shapes-in-water
+    title: Shapes in water
+    short: Shapes in water
+    goal: See what magnets and scattered rays tell about molecules that move.
+    teaches: [protein-nmr, small-angle-scattering]
+  - id: how-far-to-trust-a-shape
+    title: How far to trust a shape
+    short: How far to trust a shape
+    goal: Read the small print of a molecular structure.
+    teaches: [structure-quality]
+
+checkpoint:
+  id: shapes-of-molecules-checkpoint
+  title: Which method would you take?
+  short: Checkpoint
+  goal: Choose a method for each molecule, and say what it will miss.

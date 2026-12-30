@@ -1,0 +1,76 @@
+format: unit/1
+id: our-star
+title: Our star
+question: What has kept the Sun shining for so long?
+summary: The Sun is a ball of gas that neither collapses nor flies apart, with a fire that is no fire. Where its light comes from, and how long it will last.
+
+animal:
+  model: mnevis-bull
+  name: Mnevis bull
+  story: >-
+    Heliopolis in Egypt held a temple of the Sun, where Strabo wrote the ox Mneyis lived in a
+    sanctuary, honoured as a god. The city's ancient priests were said to have studied philosophy
+    and astronomy.
+  source: strabo-geography-volume-3
+  where: Book 17, chapter 1, sections 27 (temple of the sun, ox Mneyis) and 29 (priests studying astronomy).
+  link: https://www.gutenberg.org/ebooks/44886
+
+concepts:
+  - id: gravity-against-pressure
+    title: A balance of two forces
+    summary: Gravity pulls the Sun together, and the pressure of its hot gas pushes back. All through the Sun, the two are in balance.
+    level: foundations
+    needs: [physics/pressure]
+    related: [physics/universal-gravitation]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: fusion-in-the-sun
+    title: Fusion in the Sun
+    summary: Deep in the Sun, hydrogen turns into helium. The helium weighs a little less than the hydrogen did, and the missing mass leaves as energy.
+    level: foundations
+    needs: [gravity-against-pressure, physics/nuclear-fusion]
+    related: [physics/mass-energy-equivalence]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: lifetime-of-the-sun
+    title: How long the Sun will last
+    summary: The Sun is about 4.6 billion years old, and has enough hydrogen in its core for about another five billion years.
+    level: foundations
+    needs: [fusion-in-the-sun]
+    sources: [openstax-astronomy-older]
+  - id: path-of-sunlight
+    title: The long way out
+    summary: Energy from the core takes many thousands of years to get out. Light carries it at first, scattered again and again, then rising gas.
+    level: foundations
+    needs: [fusion-in-the-sun]
+    related: [physics/light-scattering, physics/convection]
+    aliases: [photon-diffusion]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+  - id: solar-neutrinos
+    title: Messengers from the core
+    summary: Fusion also makes neutrinos. They fly straight out of the Sun and reach us in about eight minutes.
+    level: foundations
+    needs: [fusion-in-the-sun]
+    related: [physics/neutrino]
+    sources: [openstax-astronomy-older, quarles-modern-astrophysics]
+
+lessons:
+  - id: why-the-sun-does-not-collapse
+    title: Why the Sun doesn't collapse
+    short: Why the Sun holds up
+    goal: Find out what holds up a ball of gas with the mass of 330,000 Earths.
+    teaches: [gravity-against-pressure]
+  - id: the-fire-that-is-no-fire
+    title: The fire that is no fire
+    short: The fire that is no fire
+    goal: See why no ordinary fire could burn for billions of years, and what does.
+    teaches: [fusion-in-the-sun, lifetime-of-the-sun]
+  - id: two-ways-out-of-the-sun
+    title: Two ways out of the Sun
+    short: Two ways out of the Sun
+    goal: Follow light and neutrinos from the core, and see which of them gets here first.
+    teaches: [path-of-sunlight, solar-neutrinos]
+
+checkpoint:
+  id: our-star-checkpoint
+  title: Keep the Sun shining
+  short: Checkpoint
+  goal: Work out what would happen to the Sun if one of its parts stopped working.

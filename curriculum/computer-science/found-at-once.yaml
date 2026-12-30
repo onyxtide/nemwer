@@ -1,0 +1,76 @@
+format: unit/1
+id: found-at-once
+title: Found at once
+question: How can you find something without searching for it?
+summary: How a key can be turned into a place, and what happens when two keys want the same one.
+
+animal:
+  model: kemps-ridley-turtle
+  name: Kemp's ridley turtle
+  story: >-
+    Female sea turtles usually come back from the ocean to lay their eggs on the beach where they
+    were born. One fact about a turtle leads to one place, as a key does in a hash table.
+  source: taylor-sea-turtles-journey
+  where: Figure 1
+
+concepts:
+  - id: hash-functions
+    title: Hash functions
+    summary: A hash function turns any key into a number in a fixed range, always the same for the same key. Good ones spread keys evenly.
+    level: core
+    needs: [text-encoding, mathematics/modular-arithmetic]
+    related: [cryptographic-hash]
+    aliases: [hashing]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: hash-tables
+    title: Hash tables
+    summary: Use the hash of a key as its place in an array. Then a look-up usually needs only a few steps, however large the table.
+    level: core
+    needs: [hash-functions, arrays]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: hash-collisions
+    title: Two keys, one place
+    summary: Different keys can land in the same place. Keep a short list there, or move on to the next free place.
+    level: core
+    needs: [hash-tables, linked-lists]
+    related: [mathematics/pigeonhole-principle]
+    aliases: [chaining, linear-probing]
+    sources: [morin-open-data-structures, bible-open-guide-data-structures-algorithms]
+  - id: load-factor
+    title: Not too full
+    summary: The fuller a table, the more keys collide. Before that slows things down, it moves everything into a larger one.
+    level: core
+    needs: [hash-collisions, dynamic-arrays]
+    aliases: [rehashing]
+    sources: [bible-open-guide-data-structures-algorithms, morin-open-data-structures]
+  - id: dictionaries
+    title: Dictionaries
+    summary: A dictionary stores a value for each key, such as a phone number for each name. Many languages have one built in.
+    level: core
+    needs: [hash-tables, abstract-data-types]
+    related: [binary-search-trees]
+    aliases: [map, associative-array]
+    sources: [python-documentation, abelson-sicp]
+
+lessons:
+  - id: from-key-to-place
+    title: From key to place
+    short: From key to place
+    goal: Work out where something is, instead of looking for it.
+    teaches: [hash-functions, hash-tables]
+  - id: when-two-want-one-place
+    title: When two want one place
+    short: When two want one place
+    goal: Keep a table quick even though keys collide.
+    teaches: [hash-collisions, load-factor]
+  - id: keys-and-values
+    title: Keys and values
+    short: Keys and values
+    goal: Use a dictionary to count, to group and to remember.
+    teaches: [dictionaries]
+
+checkpoint:
+  id: found-at-once-checkpoint
+  title: The cloakroom
+  short: Checkpoint
+  goal: Run a cloakroom in which no coat is ever searched for.

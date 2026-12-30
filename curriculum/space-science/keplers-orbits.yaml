@@ -1,0 +1,85 @@
+format: unit/1
+id: keplers-orbits
+title: Kepler's orbits
+question: How could anyone work out the shape of orbits without leaving the ground?
+summary: Kepler's three laws, orbital energy, escape speed and how two bodies circle their shared centre of mass.
+
+animal:
+  model: elk
+  name: Elk
+  story: >-
+    Tycho Brahe kept a tame elk. According to his biographer Dreyer, it climbed into a room at
+    Landskrona Castle, drank strong beer, fell downstairs, broke its leg and died.
+  source: dreyer-tycho-brahe
+  where: Page 210
+  link: https://archive.org/details/tychobrahepictur00dreyuoft
+
+concepts:
+  - id: keplers-first-law
+    title: Kepler's first law
+    summary: Each planet travels along an ellipse with the Sun at one focus rather than at the centre.
+    level: core
+    needs: [elliptical-orbits, mathematics/ellipses]
+    related: [astrophysics/binary-stars]
+    sources: [weber-orbital-mechanics-astrodynamics, openstax-astronomy-older]
+  - id: keplers-second-law
+    title: Kepler's second law
+    summary: A line joining a planet to the Sun sweeps equal areas in equal times, reflecting conserved angular momentum.
+    level: core
+    needs: [keplers-first-law, physics/conservation-of-angular-momentum]
+    sources: [weber-orbital-mechanics-astrodynamics, openstax-astronomy-older]
+  - id: keplers-third-law
+    title: Kepler's third law
+    summary: The square of an orbit's period scales with the cube of its semi-major axis, linking orbit size to central mass.
+    level: core
+    needs: [keplers-first-law, physics/universal-gravitation, mathematics/powers]
+    sources: [weber-orbital-mechanics-astrodynamics, openstax-astronomy-older]
+  - id: orbital-energy
+    title: Orbital energy
+    summary: Kinetic and gravitational potential energy trade along an orbit; the vis-viva equation gives speed directly from distance and axis.
+    level: core
+    needs: [keplers-first-law, physics/gravitational-potential, physics/kinetic-energy]
+    aliases: [vis-viva]
+    sources: [weber-orbital-mechanics-astrodynamics]
+  - id: escape-velocity
+    title: Escape velocity
+    summary: The minimum launch speed needed for an unpowered object to leave a body's gravity well with zero leftover speed at infinity.
+    level: core
+    needs: [orbital-energy]
+    related: [physics/gravitational-potential, astrophysics/event-horizon, astrophysics/atmospheric-escape]
+    sources: [weber-orbital-mechanics-astrodynamics, openstax-astronomy-older]
+  - id: two-body-problem
+    title: The two-body problem
+    summary: Two masses orbit their shared barycentre; only when one is far heavier does the heavier one appear nearly fixed.
+    level: core
+    needs: [keplers-third-law, physics/centre-of-mass]
+    aliases: [barycentre]
+    sources: [weber-orbital-mechanics-astrodynamics]
+
+lessons:
+  - id: ellipses-and-areas
+    title: Ellipses and swept areas
+    short: Kepler's 1st & 2nd laws
+    goal: Read orbital shape and changing speed from Kepler's first two laws.
+    teaches: [keplers-first-law, keplers-second-law]
+  - id: periods-and-sizes
+    title: Periods and sizes
+    short: Kepler's third law
+    goal: Weigh a planet or star from a satellite's period and orbit radius.
+    teaches: [keplers-third-law]
+  - id: energy-and-escape
+    title: Energy and escape
+    short: Orbital energy, escape
+    goal: Use vis-viva to find speeds anywhere on an orbit and compute escape speed.
+    teaches: [orbital-energy, escape-velocity]
+  - id: two-bodies-dancing
+    title: Two bodies dancing
+    short: Two-body problem
+    goal: Shift from fixed-Sun orbits to both bodies circling their barycentre.
+    teaches: [two-body-problem]
+
+checkpoint:
+  id: keplers-orbits-checkpoint
+  title: Solve an orbit
+  short: Checkpoint
+  goal: Combine Kepler's laws, vis-viva, escape speed and barycentres on new orbits.

@@ -1,0 +1,95 @@
+format: unit/1
+id: chemical-equilibrium
+title: Reactions that go both ways
+question: Can a reaction run both ways at once?
+summary: >-
+  Many reactions stop halfway. In truth they never stop: they run forwards and backwards at the same
+  pace.
+
+animal:
+  model: dogs-with-fleas
+  name: Dogs with fleas
+  story: "In 1907, Paul and Tatyana Ehrenfest proposed a model often pictured as two dogs sharing fleas. Even as particles switch sides randomly, the split tends towards roughly half on each side and stays near that balance."
+  source: wikipedia-ehrenfest-model
+  where: "Lead and 'Explanation' section (also Computational Physics by Chong, §12.3)"
+  link: https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Computational_Physics_(Chong)/12%3A_Markov_Chains/12.03%3A_The_Ehrenfest_Model
+
+concepts:
+  - id: dynamic-equilibrium
+    title: Dynamic equilibrium
+    summary: >-
+      Both directions run at the same rate. Nothing seems to change, though the molecules go on
+      reacting.
+    level: core
+    needs: [reaction-rate]
+    related: [physics/detailed-balance]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry, young-introductory-chemistry-online]
+
+  - id: equilibrium-constant
+    title: The equilibrium constant
+    summary: >-
+      A number that says how far a reaction goes before it comes to rest. At one temperature, it is
+      always the same.
+    level: core
+    needs: [dynamic-equilibrium, concentration, mathematics/powers]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, hutchinson-concept-development-studies-chemistry, young-introductory-chemistry-online]
+
+  - id: reaction-quotient
+    title: The reaction quotient
+    summary: >-
+      The same ratio, taken at any moment. Compare it with the equilibrium constant, and you know
+      which way the reaction will go.
+    level: core
+    needs: [equilibrium-constant]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, peverati-live-textbook-physical-chemistry]
+
+  - id: le-chateliers-principle
+    title: Le Chatelier's principle
+    summary: "Usually, disturbing an equilibrium shifts it to oppose the change. Exceptions occur, such as adding inert gas at constant volume."
+    level: core
+    needs: [reaction-quotient, enthalpy]
+    sources: [lower-chem1-general-chemistry-virtual-textbook, ellgen-thermodynamics-chemical-equilibrium]
+
+  - id: haber-bosch-process
+    title: Ammonia from air
+    summary: "How air's nitrogen becomes fertiliser. Heat speeds reaction but lowers ammonia yield, so high pressure is used with a helper that speeds it."
+    level: core
+    needs: [le-chateliers-principle, activation-energy]
+    aliases: [haber-process]
+    sources: [lower-chem1-general-chemistry-virtual-textbook]
+
+lessons:
+  - id: two-way-traffic
+    title: Two-way traffic
+    short: Two-way traffic
+    goal: >-
+      How everything can move while nothing changes.
+    teaches: [dynamic-equilibrium]
+
+  - id: how-far-does-it-go
+    title: How far does it go?
+    short: How far does it go?
+    goal: >-
+      How one number tells you where a reaction will come to rest.
+    teaches: [equilibrium-constant, reaction-quotient]
+
+  - id: pushing-back
+    title: Pushing back
+    short: Pushing back
+    goal: >-
+      What an equilibrium does when you disturb it.
+    teaches: [le-chateliers-principle]
+
+  - id: bread-from-the-air
+    title: Bread from the air
+    short: Bread from the air
+    goal: >-
+      How chemists struck a bargain between speed and yield, and why billions of people eat from it.
+    teaches: [haber-bosch-process]
+
+checkpoint:
+  id: chemical-equilibrium-checkpoint
+  title: Tip the balance
+  short: Checkpoint
+  goal: >-
+    Predict which way a reaction shifts, and how far.

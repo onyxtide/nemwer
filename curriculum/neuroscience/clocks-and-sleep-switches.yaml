@@ -1,0 +1,119 @@
+format: unit/1
+id: clocks-and-sleep-switches
+title: Clocks and sleep switches
+question: How does a cell know what time it is?
+summary: >-
+  Inside the master brain clock, the feedback loops of clock genes, light resetting via
+  melatonin, the bistable sleep switch and overnight memory replay.
+
+animal:
+  model: golden-hamster
+  name: Golden hamster
+  story: >-
+    Mutant golden hamsters run on a 20- or 22-hour day instead of 24. Transplanting the tiny
+    suprachiasmatic clock between hamsters transfers the donor's daily rhythm to the recipient.
+  source: wikipedia-martin-ralph
+  where: Discovery and SCN-transplant sections
+  link: https://en.wikipedia.org/wiki/Martin_R._Ralph
+
+concepts:
+  - id: suprachiasmatic-nucleus
+    title: Suprachiasmatic nucleus
+    summary: >-
+      A tiny pair of hypothalamic clusters above the optic chiasm that synchronise roughly
+      24-hour rhythms throughout the brain and body.
+    level: advanced
+    needs: [circadian-rhythm, hypothalamus]
+    aliases: [scn, master-circadian-clock]
+    sources: [shook-science-sleep, rijo-ferreira-genomics-circadian-rhythms]
+  - id: clock-genes
+    title: Clock genes
+    summary: >-
+      Self-running gene-protein feedback loops inside cells that rise and fall roughly once
+      every 24 hours, keeping local time even in a dish.
+    level: advanced
+    needs: [suprachiasmatic-nucleus]
+    related: [genetics/transcription, biophysics/biological-oscillator]
+    aliases: [per, cry, clock, bmal1, ttfl]
+    sources: [rijo-ferreira-genomics-circadian-rhythms, shook-science-sleep]
+  - id: circadian-entrainment
+    title: Circadian entrainment
+    summary: >-
+      Daily resetting of the slightly off-24-hour internal clock by external cues, above all
+      light hitting melanopsin-containing retinal ganglion cells.
+    level: advanced
+    needs: [suprachiasmatic-nucleus, retinal-circuit]
+    aliases: [zeitgeber, iprgc, melanopsin]
+    sources: [blume-effects-light-human-circadian, shook-science-sleep]
+  - id: melatonin
+    title: Melatonin
+    summary: >-
+      A pineal gland hormone released in darkness on instructions from the SCN, marking
+      biological night for the rest of the body.
+    level: advanced
+    needs: [suprachiasmatic-nucleus]
+    aliases: [pineal-gland, dim-light-melatonin-onset]
+    sources: [shook-science-sleep, blume-effects-light-human-circadian]
+  - id: two-process-model
+    title: Two-process model
+    summary: >-
+      The interaction of building homeostatic sleep pressure (linked to adenosine, which
+      caffeine blocks) with a cycling circadian alerting signal.
+    level: advanced
+    needs: [sleep-pressure, circadian-rhythm]
+    aliases: [process-s, process-c, adenosine, caffeine]
+    sources: [shook-science-sleep, roenneberg-chronotype-social-jetlag-self]
+  - id: sleep-wake-switch
+    title: Sleep-wake switch
+    summary: >-
+      Mutually inhibiting wake-promoting and sleep-promoting brainstem and hypothalamic circuits
+      that snap cleanly between sleep and waking states.
+    level: advanced
+    needs: [sleep-stages, noradrenaline-and-arousal, hypothalamus]
+    related: [biophysics/bistable-switch]
+    aliases: [flip-flop-switch, orexin, hypocretin, vlpo]
+    sources: [shook-science-sleep]
+  - id: sleep-and-memory
+    title: Sleep and memory
+    summary: >-
+      Evidence that slow-wave sleep and REM contribute complementary roles in stabilising,
+      reorganising and integrating newly learnt information.
+    level: advanced
+    needs: [replay, sleep-stages]
+    aliases: [offline-consolidation]
+    sources: [shook-science-sleep]
+
+lessons:
+  - id: a-clock-in-every-cell
+    title: A clock in every cell
+    short: A clock in every cell
+    goal: >-
+      Build a 24-hour oscillator from clock genes coordinated by the SCN.
+    teaches: [suprachiasmatic-nucleus, clock-genes]
+  - id: setting-the-clock
+    title: Setting the clock
+    short: Setting the clock
+    goal: >-
+      Trace light signals from special retinal cells through the SCN to melatonin release.
+    teaches: [circadian-entrainment, melatonin]
+  - id: the-sleep-switch
+    title: The sleep switch
+    short: The sleep switch
+    goal: >-
+      Combine adenosine, caffeine, the two-process model and the mutually inhibiting sleep
+      switch.
+    teaches: [two-process-model, sleep-wake-switch]
+  - id: learning-while-asleep
+    title: Learning while asleep
+    short: Learning while asleep
+    goal: >-
+      Match slow-wave ripples and REM states to different kinds of memory change.
+    teaches: [sleep-and-memory]
+
+checkpoint:
+  id: clocks-and-sleep-switches-checkpoint
+  title: Reset the clock
+  short: Checkpoint
+  goal: >-
+    Explain jet lag, caffeine, flip-flop sleep transitions and how sleep stages stabilise
+    memory.

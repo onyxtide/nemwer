@@ -1,0 +1,94 @@
+format: unit/1
+id: names-and-families
+title: Names and families
+question: "How do you find the name of a plant you've never seen?"
+summary: How plants get their names, how to look them up, and what DNA did to their family tree.
+
+animal:
+  model: raccoon
+  name: Raccoon
+  story: >-
+    Around 1746 Sweden's crown prince gave Carl Linnaeus a pet raccoon nicknamed Sjupp, who dashed for cake and sugar. Linnaeus originally classified it as Ursus lotor, before it became Procyon lotor.
+  source: linnean-society-zoology-staircase
+  where: "Entry for Laurentius Alstrin's drawing of Sjupp (LM/PF/ALS/1)"
+  link: https://www.linnean.org/research-collections/on-display/staircase/zoology
+
+concepts:
+  - id: plant-names
+    title: How a plant gets its name
+    summary: Each species holds one valid scientific name, usually the oldest properly published, so familiar names sometimes change.
+    level: core
+    needs: [biology/scientific-names]
+    aliases: [botanical-nomenclature]
+    sources: [shipunov-introduction-botany]
+
+  - id: herbarium
+    title: Herbaria and type specimens
+    summary: Names tie to pressed type specimens in collections; hundreds of millions of sheets also track past plant distributions.
+    level: core
+    needs: [plant-names]
+    aliases: [type-specimen]
+    sources: [fortier-herbarium]
+
+  - id: identification-keys
+    title: Keys
+    summary: A key asks stepped questions, usually two choices at a time, until one species matches the observed traits.
+    level: core
+    needs: [parts-of-a-flower]
+    aliases: [dichotomous-key]
+    sources: [shipunov-introduction-botany]
+
+  - id: floral-formula
+    title: A flower in one line
+    summary: Letters and numbers can sum up the parts of a flower, how many there are and which are joined. Relatives often share a formula.
+    level: core
+    needs: [parts-of-a-flower]
+    aliases: [floral-diagram]
+    sources: [shipunov-introduction-botany]
+
+  - id: inflorescence
+    title: Flowers in company
+    summary: Flowers often cluster in set patterns—spikes, umbels or heads. A daisy is actually a crowd of tiny florets.
+    level: core
+    needs: [parts-of-a-flower]
+    sources: [shipunov-introduction-botany]
+
+  - id: big-plant-families
+    title: A few big families
+    summary: Learn the marks of a few big families, such as daisies, grasses, peas and orchids, and thousands of species look familiar at once.
+    level: core
+    needs: [floral-formula, inflorescence]
+    sources: [shipunov-introduction-botany]
+
+  - id: plant-family-tree
+    title: The family tree of flowers
+    summary: Since the 1990s, comparing DNA has redrawn the family tree of flowering plants. A shared classification follows it and is updated as new data arrive.
+    level: core
+    needs: [big-plant-families, biology/clade]
+    aliases: [apg-system, angiosperm-phylogeny]
+    sources: [shipunov-introduction-botany]
+
+lessons:
+  - id: names-and-pressed-plants
+    title: Names and pressed plants
+    short: Names and pressed plants
+    goal: Learn who may name a plant, and why each name hangs on one pressed plant.
+    teaches: [plant-names, herbarium]
+
+  - id: keys-and-formulas
+    title: Keys, crowds and formulas
+    short: Keys, crowds and formulas
+    goal: Look at a flower the way a botanist does, and follow a key to its name.
+    teaches: [identification-keys, inflorescence, floral-formula]
+
+  - id: families-and-their-tree
+    title: Families and their tree
+    short: Families and their tree
+    goal: Recognise a few big families, and see how DNA moved some plants to new relatives.
+    teaches: [big-plant-families, plant-family-tree]
+
+checkpoint:
+  id: names-and-families-checkpoint
+  title: A stranger by the path
+  short: Checkpoint
+  goal: Find the family and then the name of an unknown plant.
