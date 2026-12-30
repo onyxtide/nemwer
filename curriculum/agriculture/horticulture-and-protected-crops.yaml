@@ -1,0 +1,89 @@
+format: unit/1
+id: horticulture-and-protected-crops
+title: Horticulture and protected crops
+question: "How do growers clone exact apple trees and harvest tomatoes in midwinter?"
+summary: Clonal propagation, grafting rootstocks, sterile tissue culture, orchard pruning, greenhouse climate management and soilless hydroponics.
+
+animal:
+  model: greenhouse-whitefly
+  name: Greenhouse whitefly
+  story: >-
+    Barely 1 to 2 mm long with four wax-coated wings, Trialeurodes vaporariorum infests glasshouse tomatoes and cucurbits in temperate regions. It drains phloem sap, secretes honeydew and transmits viruses; growers often release Encarsia formosa.
+  source: wikipedia-greenhouse-whitefly
+  where: Lead paragraph, Plant damage and Control sections
+  link: https://en.wikipedia.org/wiki/Trialeurodes_vaporariorum
+
+concepts:
+  - id: vegetative-clonal-propagation
+    title: Clonal vegetative propagation
+    summary: Cuttings, layering, division, runners and tubers multiply plants from one parent, keeping prized fruit and flower traits identical rather than reshuffling them in seeds.
+    level: core
+    needs: [botany/clonal-reproduction, seed-purity-and-germination-tests]
+    aliases: [asexual-propagation, stem-cuttings]
+    sources: [wikipedia-plant-propagation]
+
+  - id: rootstocks-and-grafting
+    title: Rootstocks and orchard grafting
+    summary: Joining a desired scion onto a chosen rootstock aligns vascular cambium to control tree height, speed fruiting and block soil pests like grape phylloxera.
+    level: core
+    needs: [vegetative-clonal-propagation]
+    related: [botany/grafting]
+    aliases: [scion-rootstock, bud-grafting]
+    sources: [wikipedia-grafting, wikipedia-plant-propagation]
+
+  - id: micropropagation-tissue-culture
+    title: Micropropagation and hardening
+    summary: Sterile tissue and meristem culture multiply disease-free clones rapidly using plant hormones, then harden plantlets gradually to outdoor light and drier air.
+    level: core
+    needs: [vegetative-clonal-propagation, botany/auxin, botany/cytokinin]
+    aliases: [plant-tissue-culture, meristem-culture]
+    sources: [wikipedia-micropropagation]
+
+  - id: pruning-and-canopy-training
+    title: Pruning cuts and orchard canopies
+    summary: Selective reduction and thinning cuts shape light penetration, airflow and fruiting wood. Protecting the branch collar helps woody trees compartmentalise wounds.
+    level: core
+    needs: [rootstocks-and-grafting, source-sink-relationships]
+    aliases: [structural-pruning, crown-thinning]
+    sources: [wikipedia-pruning]
+
+  - id: greenhouse-climate-control
+    title: Greenhouse climate and CO2 balance
+    summary: Transparent glazing traps warmth while vents, heating, shading, LEDs and optional CO2 enrichment manage temperature, humidity and pathogens for year-round crops.
+    level: core
+    needs: [growing-degree-days, physics/heat]
+    aliases: [glasshouse-control]
+    sources: [wikipedia-greenhouse, wikipedia-controlled-environment-agriculture]
+
+  - id: hydroponics-and-controlled-environments
+    title: Hydroponics and vertical farming
+    summary: Soilless nutrient films, aeroponics and inert substrates slash water use and bypass soil diseases, yet demand steady pumps, energy and close solution monitoring.
+    level: core
+    needs: [greenhouse-climate-control, drip-irrigation]
+    aliases: [soilless-culture, aeroponics, vertical-farming]
+    sources: [wikipedia-hydroponics, wikipedia-controlled-environment-agriculture]
+
+lessons:
+  - id: cloning-and-grafting
+    title: Cloning and rootstock grafts
+    short: Cloning and grafting
+    goal: See why orchards clone shoots and pair elite scions with hardy, pest-resistant rootstocks.
+    teaches: [vegetative-clonal-propagation, rootstocks-and-grafting]
+
+  - id: tissue-culture-and-pruning
+    title: Tissue culture and tree pruning
+    short: Tissue culture, pruning
+    goal: Multiply clean clones in sterile media and shape orchard canopies without weakening branch collars.
+    teaches: [micropropagation-tissue-culture, pruning-and-canopy-training]
+
+  - id: glasshouses-and-soilless
+    title: Greenhouses and hydroponics
+    short: Greenhouses, hydroponics
+    goal: Weigh year-round water and yield gains against electricity and airflow needs in indoor growing.
+    teaches: [greenhouse-climate-control, hydroponics-and-controlled-environments]
+
+checkpoint:
+  id: horticulture-and-protected-crops-checkpoint
+  title: Design a protected nursery
+  short: Checkpoint
+  goal: Combine grafting, micropropagation, pruning, glasshouse airflow and hydroponic trade-offs.
