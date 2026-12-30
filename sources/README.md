@@ -16,7 +16,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 *Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts the sources that fit NonCommercial lessons only. *Papers* counts the lists of open papers.
 
 <!-- built by build.py: start -->
-3124 records and 8,750 papers, in 27 subjects.
+3263 records and 8,750 papers, in 27 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |
@@ -46,12 +46,12 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Marine biology](subjects/marine-biology.md) | 47 | 3 | 415 | [Introduction to Oceanography](https://rwu.pressbooks.pub/webboceanography/), [Our World Ocean: Understanding the Most Important Ecosystem on Earth](https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)) | animals and their habitats |
 | [Microbiology and immunology](subjects/microbiology-and-immunology.md) | 18 | 4 | 760 | [Microbiology](https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)), [The immune system](https://doi.org/10.1042/ebc20160017) | fungi and protists for beginners |
 | [Neuroscience](subjects/neuroscience.md) | 46 | 5 | 659 | [Neuroscience: Canadian 2nd Edition Open Textbook](https://pressbooks.claremont.edu/neurosciencecdn2), [On Becoming a Neuroscientist](https://colorado.pressbooks.pub/neuroscience) | cells and molecules beyond the basics |
-| [Zoology](subjects/zoology.md) | 55 | 8 | 441 | [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/), [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | invertebrates |
+| [Zoology](subjects/zoology.md) | 96 | 8 | 441 | [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/), [Anatomy and Physiology of Animals](https://med.libretexts.org/Bookshelves/Veterinary_Medicine/Anatomy_and_Physiology_of_Animals_(Lawson)) | invertebrates |
 | **Medicine** | | | | | |
 | [Medicine](subjects/medicine.md) | 31 | 13 | 1,274 | [Applied Human Anatomy](https://vtechworks.lib.vt.edu/bitstream/handle/10919/112091/Applied_Human_Anatomy.pdf.pdf), [Comparative Vertebrate and Human Anatomy: Ecology, Evolution, and Function](https://pressbooks.palni.org/comparativevertebrateandhumananatomy/) | diseases by organ system |
 | [Pharmacology](subjects/pharmacology.md) | 12 | 3 | 265 | [IUPHAR/BPS Guide to PHARMACOLOGY](https://www.guidetopharmacology.org/), [ClinPGx (PharmGKB)](https://www.clinpgx.org/) | a textbook on how drugs work |
 | **Applied sciences** | | | | | |
-| [Agriculture](subjects/agriculture.md) | 21 | 5 | 372 | [Introduction to Soil Science](https://doi.org/10.31274/isudp.2025.201), [Introduction to Animal Science](https://bio.libretexts.org/Courses/Aurora_University/Introduction_to_Animal_Science) | food science, general crop science |
+| [Agriculture](subjects/agriculture.md) | 87 | 5 | 372 | [Introduction to Soil Science](https://doi.org/10.31274/isudp.2025.201), [Introduction to Animal Science](https://bio.libretexts.org/Courses/Aurora_University/Introduction_to_Animal_Science) | food science, general crop science |
 | [Engineering](subjects/engineering.md) | 240 | 7 | 599 | [Mechanics Map (statics and dynamics)](https://www.mechanicsmap.org/), [Essential Mechanics: Statics and Strength of Materials with MATLAB and Octave](https://repository.rit.edu/ritbooks/3/) | fluid mechanics, materials science |
 | [Robotics](subjects/robotics.md) | 13 | 7 | 120 | [Elements of Robotics](https://doi.org/10.1007/978-3-319-62533-1), [Robotic Systems](https://motion.cs.illinois.edu/RoboticSystems/) | walking robots, the mathematics of arms at a middle level |
 <!-- built by build.py: end -->
