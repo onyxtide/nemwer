@@ -339,6 +339,17 @@ export interface ChapterMap extends Omit<Unit, 'animal' | 'lessons' | 'checkpoin
   animal: Animal;
   lessons: MapLesson[];
   checkpoint?: MapLesson;
+  tools?: ToolView[];
+}
+
+/** A place in a tool of another scientist, where somebody can try an idea of this chapter. */
+export interface ToolView {
+  title: string;
+  link: string;
+  try: string;
+  shows: string[];
+  large_screen: boolean;
+  tool: { title: string; made_by: string; code: string; licence: string };
 }
 
 /** One idea that a lesson teaches. */

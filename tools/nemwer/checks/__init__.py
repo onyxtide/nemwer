@@ -15,8 +15,9 @@ from .models import check_model_use, check_models
 from .safety import check_safety
 from .style import check_style, level_of
 from .texts import check_citations, check_formulas, check_terms, check_texts
+from .tools import check_tools
 
-__all__ = ["check_lesson", "check_maps", "check_models", "check_records", "state"]
+__all__ = ["check_lesson", "check_maps", "check_models", "check_records", "check_tools", "state"]
 
 
 def check_lesson(repo: Repo, ref: str, reviews: bool = True) -> list[Problem]:

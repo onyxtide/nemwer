@@ -104,7 +104,7 @@ PARTS = {
     "exercise": schema.AnyExercise,
     "cards": list[schema.Card],
 }
-FILES = {"map/1": schema.SubjectMap, "unit/1": schema.Unit, "model/1": schema.ModelFile}
+FILES = {"map/1": schema.SubjectMap, "tools/1": schema.Tools, "unit/1": schema.Unit, "model/1": schema.ModelFile}
 
 
 @pytest.mark.parametrize("page", ["format.md", "exercises.md"])

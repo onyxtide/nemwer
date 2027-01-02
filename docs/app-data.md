@@ -20,7 +20,7 @@ Addresses of files inside the JSON start at the folder of `index.json`.
 
 `format` is `nemwer-index/1`.
 
-- `subjects`: each with `id`, `title`, `area`, `line` and its `units`. A unit has `id`, `title`, `question`, `summary`, its [`animal`](#the-animal-of-a-unit), `lessons`, and often a `checkpoint`.
+- `subjects`: each with `id`, `title`, `area`, `line` and its `units`. A unit has `id`, `title`, `question`, `summary`, its [`animal`](#the-animal-of-a-unit), `lessons`, and often a `checkpoint`. Some have `tools`: places in the [tools of other scientists](format.md#tools-of-other-scientists), each with `title`, `link`, `try`, `shows`, `large_screen` and a `tool` with the `title`, `made_by`, `code` and `licence` to credit.
 - Each lesson and checkpoint has `id`, `title`, `short`, `goal`, `level`, `state`, `teaches` and `needs`, and `minutes` once it can be played. Only a lesson whose `state` is `ready` has a file, unless the build was made with `--drafts`. All others are still being written, and the app can show them as coming later.
 - `concepts`: each with `title`, `summary`, `level`, `needs` and `related`. Together they are the map that connects all subjects. `aliases` holds the ids that a concept had before, which can be from another subject.
 - `models`: each with `kind`, `title`, `alt`, `file`, `poster`, `parts`, `animations`, `made_by` and `licence`, and some with `not_to_scale` and a `view`, which is [the camera of the picture](#the-animal-of-a-unit).

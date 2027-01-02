@@ -304,6 +304,7 @@ const AUDIT_PATHS = [
   '/today',
   '/subjects',
   '/subjects/quantum-mechanics',
+  '/subjects/astrophysics/universe-in-equations', // with tools of other scientists
   `/learn/${CAT}`,
   `/learn/${CAT}/sources`,
   '/review',
@@ -352,4 +353,17 @@ test.describe('axe-core accessibility audit', () => {
       }
     });
   }
+});
+
+test('a chapter leads to the tools of other scientists that show its ideas, and credits them', async ({ page }) => {
+  await page.goto('/subjects/mathematics/curved-surfaces', { waitUntil: 'networkidle' });
+  const tools = page.locator('.map-tools');
+  await expect(tools.getByRole('heading', { name: 'Try it yourself' })).toBeVisible();
+  const link = tools.getByRole('link', { name: 'Minimal surfaces' });
+  await expect(link).toHaveAttribute('href', 'https://samwhittington.github.io/topological-space/#/minimal');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(tools).toContainText('Topological Space by Sam Whittington, AGPL-3.0');
+
+  await page.goto('/subjects/quantum-mechanics/first-look', { waitUntil: 'networkidle' });
+  await expect(page.locator('.map-tools')).toHaveCount(0);
 });

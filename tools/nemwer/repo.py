@@ -81,6 +81,12 @@ class Repo:
                 units[path.stem] = load(path, self.root, schema.Unit)
         return result
 
+    @cached_property
+    def tools_file(self) -> File | None:
+        """The tools of other scientists that our chapters lead to."""
+        path = self.root / "curriculum" / "tools.yaml"
+        return load(path, self.root, schema.Tools) if path.exists() else None
+
     def map_review(self, subject: str) -> File | None:
         path = self.root / "curriculum" / subject / "review.yaml"
         return load(path, self.root, schema.MapReview) if path.exists() else None
@@ -216,8 +222,8 @@ def _message(item: dict, where: tuple, data: Any) -> tuple[str, str]:
             return "format/value", "“tolerance” is a number in the unit of the answer, or a share such as 2%."
         if name in ("controls", "given", "values", "symbols", "solution") or (name == "id" and "controls" in where):
             return "format/id", "A name in a formula starts with a letter and has only letters, digits and _."
-        if name == "link":
-            return "format/value", "“link” must be a web address."
+        if name in ("link", "code"):
+            return "format/value", f"“{name}” must be a web address."
         if name == "language":
             return "format/value", "“language” is a short code such as en."
         return "format/id", f"“{item['input']}” can't be an id. Use lower case letters, digits and hyphens, such as the-cat-in-the-box."

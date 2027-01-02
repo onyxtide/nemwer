@@ -90,11 +90,12 @@ class Checked(list[Problem]):
 
 
 def check_sources(
-    repo: Repo, refs: Iterable[str] | None = None, fetch: Fetch = fetch, everything: bool = False, records: Iterable[str] = ()
+    repo: Repo, refs: Iterable[str] | None = None, fetch: Fetch = fetch, everything: bool = False, records: Iterable[str] = (), tools: bool = False
 ) -> Checked:
     """Looks up the sources of some lessons, of all lessons and maps, or of the whole catalogue.
 
     `records` names sources to look up as well, whether a lesson uses them or not.
+    `tools` opens the links to the tools of other scientists too, as happens when all lessons are looked up.
     """
     asked: dict[tuple, Answer] = {}
     silent: set[str] = set()
@@ -123,6 +124,11 @@ def check_sources(
             for n, item in enumerate(file.model.evidence):
                 if item.link:
                     found += _check_link(file, ("evidence", n, "link"), item.link, ask)
+    if (tools or refs is None) and repo.tools_file and repo.tools_file.model:
+        for n, tool in enumerate(repo.tools_file.model.tools):
+            found += _check_link(repo.tools_file, ("tools", n, "link"), tool.link, ask)
+            for m, view in enumerate(tool.views):
+                found += _check_link(repo.tools_file, ("tools", n, "views", m, "link"), view.link, ask)
     answered = not asked or any(status != 0 for status, _ in asked.values())
     dois_total = stats["dois_total"]
     dois_checked = stats["dois_checked"]

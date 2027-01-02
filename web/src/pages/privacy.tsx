@@ -52,7 +52,7 @@ export default function PrivacyPage() {
         <section class="line info-section">
           <h2 class="title">Links to other sites</h2>
           <p>
-            When you open a link to an original textbook, research paper, licence, or repository, you leave Nemwer and that site’s own privacy policy applies.
+            When you open a link to an original textbook, research paper, licence, repository, or another scientist’s tool, you leave Nemwer and that site’s own privacy policy applies.
           </p>
         </section>
 
