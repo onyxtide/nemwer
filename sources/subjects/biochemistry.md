@@ -201,13 +201,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/biochemistry.csv`](../papers/biochemistry.csv) lists 814 papers, all with a confirmed open licence. 90 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Molecular Biology (476), Cell Biology (68), Biochemistry (58), Clinical Biochemistry (35), Genetics (23), Plant Science (21), Structural Biology (13), Nutrition and Dietetics (11), Spectroscopy (11), Public Health, Environmental and Occupational Health (10), Applied Microbiology and Biotechnology (10), Biophysics (10).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [A Nerve Growth-Stimulating Factor Isolated from Snake Venom](https://doi.org/10.1073/pnas.42.9.571)<br>Stanley Cohen and Rita Levi-Montalcini, 1956, *Proceedings of the National Academy of Sciences*<br>[`cohen-nerve-growth-snake-venom`](../records/cohen-nerve-growth-snake-venom.yaml) | [None shown](https://www.pnas.org/doi/10.1073/pnas.42.9.571) | Original discovery of nerve growth-stimulating activity in cottonmouth (Agkistrodon piscivorus) venom. |
-| [Characterization of swiftlet edible bird nest, a mucin glycoprotein, and its adulterants by Raman microspectroscopy](https://doi.org/10.1007/s13197-016-2344-3)<br>Eric K. S. Shim and others, 2016, *Journal of Food Science and Technology*<br>[`shim-edible-bird-nest`](../records/shim-edible-bird-nest.yaml) | [None shown](https://api.crossref.org/works/10.1007/s13197-016-2344-3) | What the nests of swiftlets are made of. |
-| [Embracing Krogh's Principle to Uncover the Evolution of Thermogenic Brown Adipose Tissue](https://doi.org/10.1111/apha.70355)<br>Michael J. Gaudry and Martin Jastroch, 2026, *Acta Physiologica*<br>[`gaudry-brown-fat-evolution`](../records/gaudry-brown-fat-evolution.yaml) | [CC BY-NC 4.0](https://api.crossref.org/works/10.1111/apha.70355) | How brown fat was found and how it evolved, from marmots to other mammals. |

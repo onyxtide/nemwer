@@ -122,6 +122,45 @@ What the independent readers found is worth knowing before the next unit:
 - **Cite the published edition.** The arXiv version of the book by Hughes and others has a NonCommercial licence and other page numbers. The book itself is CC BY 4.0.
 - The pictures of the setup are drawn by a script that isn't in the repository. Each picture is a plain SVG file and can be changed by hand.
 
+## The animals' stories
+
+Since 27 December 2026 a story may rest only on a listed paper or an open textbook. 21 units have a new one, each read by an independent reader:
+
+- **Three keep their animal, with another source:** `first-look` cat, `molecules` trilobite and `nearly-solved` flea.
+- **18 have a new animal:** `crowds` Nassau grouper, `every-way-at-once` pied flycatcher, `fields-and-phases` sockeye salmon, `from-quantum-to-classical` pink salmon, `nothing-is-alone` storm petrel, `order-chaos-and-memory` salamander, `packets-of-light` red-glowing fish, `particles-without-names` warbler, `place-and-motion` gray whale, `quantum-fields` oribatid mite, `quantum-meets-relativity` golden mbuna, `symmetry` Black Sea jellyfish, `the-language-of-states` ptarmigan, `the-quantum-swing` ground squirrel, `the-wave-function` opossum, `through-the-wall` sea urchin, `trapped` northern wheatear and `waves-of-matter` Acanthostega.
+
+### What the last readers left for the lessons
+
+These are remarks of the readers, not errors in the map. Open the source before a lesson says any of it.
+
+- **`first-look`:** only the half-silvered mirrors are a toss-up.
+- **`packets-of-light`:** the summary promises solar panels, but no lesson goal names them. How strongly a thing glows also depends on its surface.
+- **`waves-of-matter`:** a partial record of the way only makes the stripes fainter. An erased record brings them back only after the dots are sorted. Give a date with "the largest thing so far".
+- **`the-wave-function`:** the average and the spread are those of many particles prepared alike. The maps in the article show raccoons, and opossums are its second example.
+- **`place-and-motion`:** a wave with one exact momentum is an ideal case that can't be normalised.
+- **`trapped`:** in a shallow well, the wave can reach far into the walls.
+- **`through-the-wall`:** the drift between two wells needs wells that match closely, and little disturbance.
+- **`the-language-of-states`:** the general limit of two spreads depends on the state and can be zero (arXiv 1407.0338). The lesson with three filters uses polarisation, so explain it there.
+- **`particles-without-names`:** say that the minus sign of the electrons makes the periodic table, not only that they can't be told apart. The push against collapse has a limit.
+- **`from-quantum-to-classical`:** the bracket rule can't hold for all quantities at once (arXiv 1604.07754). Name the turning points of the WKB method.
+- **`symmetry`:** energy states *can be written* as Bloch waves, because mixtures of two with the same energy are energy states too.
+- **`nearly-solved`:** the lowest guess is the best for the energy, not for every quantity.
+- **`molecules`:** the first of the giant molecules were made from rubidium, and the first trilobites from caesium. Name the state that doesn't bind, and the ordinary bond of two electrons.
+- **`crowds`:** above absolute zero only a part of the helium flows without friction. Not every quasiparticle is a ripple.
+- **`nothing-is-alone`:** the Lindblad equation also needs a weak coupling (arXiv 1906.04478). Copies in the surroundings explain why people agree, not why this one result came out (Zurek 2022, PMC9689795).
+- **`every-way-at-once`:** how long a particle takes to cross a wall is still debated (arXiv 1910.08891). The action sets the exponent, and nearby paths a factor in front.
+- **`quantum-meets-relativity`:** "speeding up" means looking from a moving place, not a push. Spin doesn't need relativity (Lévy-Leblond, arXiv 1908.03276). The lookalike of the golden mbuna is not a relative, while a positron has the same mass and the opposite charge, so say where the picture stops. Negative energies alone don't sink the first equation, because Dirac's has them too: show that its density can turn negative as well. The filled sea is a picture from history and doesn't work for bosons, so give the modern reading. The electron's magnet is one of the sharpest tests, limited by two measurements of the fine-structure constant that disagree (Fan and others, arXiv 2209.13084).
+- **`quantum-fields`:** "has to exist" is strong for the force field (arXiv 2105.11154). `on-shell-amplitudes` could have a lesson of its own.
+- **`order-chaos-and-memory`:** a quantum phase transition can also lead from order to disorder. Anyons differ in what they remember.
+- **`fields-and-phases`:**
+  - Lesson 1 should show how the potentials enter the Hamiltonian, (p − qA)²/2m + qφ, because lessons 2 and 3 need it.
+  - The free choice of phase holds only for charged particles.
+  - "Slow enough" depends on the gap, and even a faint push in rhythm with the gap spoils it (Amin 2009, arXiv 0810.4335).
+  - What acts on the electron in the Aharonov–Bohm effect is still debated (Vaidman, arXiv 1110.6169), so leave it open.
+  - Lesson 3 speaks of an electron, but its idea is about charges without spin, so say what spin adds.
+  - `berry-phase` could also need `aharonov-bohm-effect`.
+  - The story holds for the sockeye of the Fraser River. The lesson could name the river.
+
 ## Agreements with other subjects
 
 These were agreed among the agents of the subjects. The owner of the project hasn't decided them.

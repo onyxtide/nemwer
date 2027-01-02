@@ -221,12 +221,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/neuroscience.csv`](../papers/neuroscience.csv) lists 659 papers, all with a confirmed open licence. 300 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Cognitive Neuroscience (257), Cellular and Molecular Neuroscience (99), Clinical Neurology (51), Neurology (45), Endocrine and Autonomic Systems (43), Developmental Neuroscience (33), Sensory Systems (32), Biological Psychiatry (24), Behavioral Neuroscience (24), Ophthalmology (13), Artificial Intelligence (5), Computer Vision and Pattern Recognition (4).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [A Nerve Growth-Stimulating Factor Isolated from Snake Venom](https://doi.org/10.1073/pnas.42.9.571)<br>Stanley Cohen and Rita Levi-Montalcini, 1956, *Proceedings of the National Academy of Sciences*<br>[`cohen-nerve-growth-snake-venom`](../records/cohen-nerve-growth-snake-venom.yaml) | [None shown](https://www.pnas.org/doi/10.1073/pnas.42.9.571) | Original discovery of nerve growth-stimulating activity in cottonmouth (Agkistrodon piscivorus) venom. |
-| [Neurophysiological coordination of duet singing](https://doi.org/10.1073/pnas.2018188118)<br>Melissa J. Coleman and others, 2021, *Proceedings of the National Academy of Sciences*<br>[`coleman-duet-singing`](../records/coleman-duet-singing.yaml) | [None shown](https://api.crossref.org/works/10.1073/pnas.2018188118) | How two wrens keep time in a duet. The song centre of one goes quieter while it hears the other. |
