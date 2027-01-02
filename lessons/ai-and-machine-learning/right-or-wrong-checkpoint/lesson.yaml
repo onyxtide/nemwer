@@ -1,0 +1,483 @@
+format: lesson/1
+id: right-or-wrong-checkpoint
+kind: checkpoint
+title: Judge the judge
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Tell an honest test from one that proves nothing
+  - Tell false alarms and misses apart, and weigh them against each other
+  - See through a high accuracy when the special cases are rare
+  - Compare a machine with the simplest guess
+
+terms:
+  - id: accuracy
+    term: accuracy
+    means: How many of all the answers were right, as a share or in per cent.
+  - id: baseline
+    term: baseline
+    means: The result of a very simple guess, such as always giving the most common answer.
+
+steps:
+  - id: four-sellers
+    title: Four sellers
+    about: test-data
+    text: >-
+      It is the day of the great fair of machines, and every seller praises their own. The tortoise wants to go shopping, and
+      you come along to advise it.
+
+      The first four sellers all have a machine that listens to a knock on a melon and says whether it is ripe.
+    exercise:
+      type: spot
+      ask: Which seller had the most honest test?
+      lines:
+        - text: '"100 of 100 melons right. My machine had learned from these very melons."'
+          say: >-
+            100 of 100 sounds unbeatable. But did the machine have to judge anything, or only remember?[@iron-rule]
+        - text: '"81 of 100 melons right. My machine hadn''t met any of them before."'
+          correct: true
+          say: >-
+            Yes. 81 is the smallest number of the four, and the only one that tells you what to expect from a new melon.
+        - text: '"97 of 100 melons right. I chose easy ones for the test."'
+          say: >-
+            They were new melons, and that is good. But at the market, you also get the difficult ones. What does this number say
+            about those?
+        - text: '"90 of 100 melons right. I kept changing it until these went well."'
+          say: >-
+            Trying things out is fine. But with every change, the machine was fitted to these 100 melons.[@wear-out] How well
+            would it do on others?
+      hints:
+        - Don't look at the numbers first. Look at how each of them was found.
+
+  - id: ripe-or-not
+    title: How much is it worth?
+    about: baselines
+    text: >-
+      The tortoise likes the honest seller, whose machine was right for 81 of 100 melons. You ask one more question. How many of
+      those melons were ripe? The answer is 70.
+    uncited: An invented case that puts the third lesson to use
+    exercise:
+      type: number
+      ask: By how many melons is the machine ahead of the simplest guess?
+      answer: 11
+      tolerance: 0
+      given: {machine: 81, ripe: 70}
+      check: machine - ripe
+      right: >-
+        Always saying "ripe" would be right 70 times, so the machine is 11 melons ahead. That isn't spectacular, but it does hear
+        something in the knocking.
+      wrong:
+        - answer: 81
+          say: >-
+            So many it gets right in all. But some of these you could also have without a machine. What would you always say, if
+            you couldn't knock?
+        - answer: 31
+          say: >-
+            You compared it with a coin, which is right 50 times. There is a better guess that doesn't need any knocking either.
+            Most of the melons were ripe.
+        - answer: 51
+          say: >-
+            You took away the 30 that weren't ripe. That is how many you get right if you always say "not ripe". Is that the best
+            of the simple guesses?
+        - answer: 70
+          say: >-
+            That is what the simplest guess gets, so you have found the hard part. How far is the machine above that?
+      otherwise: >-
+        Imagine that you can't knock on the melons, and always give the same answer. How many do you get right? Compare that with
+        81.
+      hints:
+        - Which answer would you always give, if 70 of 100 melons are ripe?
+
+  - id: next-row
+    title: The next row of stalls
+    about: false-alarms-and-misses
+    text: >-
+      In the next row, all the machines are looking for something. Each of them makes mistakes now and then, and the tortoise
+      sorts them as it walks by.
+    uncited: Invented cases that put the second lesson to use
+    exercise:
+      type: sort
+      ask: Which kind of mistake is it?
+      groups:
+        - name: False alarm
+          items:
+            - text: A henhouse locks its door against a fox, but only the cat came
+              say: The door said "fox", and there wasn't one. The cat is offended.
+            - text: A program underlines a word that is spelt correctly
+              say: The program was looking for a slip. It reported one where there was none.
+            - text: A tap shuts itself because of a leak, but nothing is leaking
+              say: Here something was reported that didn't exist. Now nobody can wash their hands.
+        - name: Miss
+          items:
+            - text: A machine calls a bicycle tyre with a hole in it fine
+              say: There was a hole, and the machine said there was nothing.
+            - text: A program finds no slip in "Deer Grandma"
+              say: '"Deer" is a real word, so the program lets it pass. But Grandma isn''t a deer.'
+            - text: A fox walks into the henhouse, and the door stays open
+              say: The fox was there, and the door noticed nothing. Something slipped through.
+      hints:
+        - First ask what the machine is looking for. Then ask whether it was really there.
+
+  - id: frogs
+    title: The frog expert
+    about: generalisation
+    text: >-
+      One machine names frogs by their croaking. It has learned from 500 recordings from a single pond, and it seems to know each
+      of them by heart.
+    exercise:
+      type: predict
+      ask: What would you expect to happen to each of these?
+      change: The tortoise first plays the 500 old recordings to the machine. Then it plays new ones from another pond.
+      items:
+        - text: The share of frogs that the machine names rightly
+          goes: down
+          say: >-
+            Whoever learns examples by heart may fail on new ones.[@overfitting] And in another pond, a lot may sound different.
+        - text: How much the result tells you about the machine
+          goes: up
+          say: >-
+            The old recordings only show how good its memory is. The new ones show whether it knows anything about frogs.
+        - text: The number of recordings that the machine has learned from
+          goes: same
+          say: >-
+            In a test, the machine only answers. Nobody gives it any new examples to learn from.
+      hints:
+        - What does somebody do who has learned 500 answers by heart, when the question is a new one?
+
+  - id: fox-alarm
+    title: The box that never rings
+    about: accuracy-trap
+    text: >-
+      Two sellers offer an alarm against foxes. One sells a box that never rings. The other sells a real alarm. It notices 90 of
+      100 foxes, but it also rings on 8 of 100 nights without a fox. Both of them praise their [accuracy](#accuracy).
+    uncited: Worked out from the numbers of two invented alarms
+    exercise:
+      type: explore
+      ask: 'Find the smallest number of fox nights for which the real alarm is right more often than the silent box.'
+      controls:
+        - {id: fox, label: 'Nights with a fox, in 100', from: 0, to: 50, step: 1, start: 2}
+      values:
+        silent: 100 - fox
+        real: 0.9*fox + 0.92*(100 - fox)
+      graph:
+        alt: >-
+          Two lines. The one for the silent box starts at 100 on the left and falls steeply. The one for the real alarm starts at
+          92 and stays nearly flat. They cross at the left, where foxes come on fewer than 10 of 100 nights.
+        x: {label: Nights with a fox in 100, from: 0, to: 50}
+        y: {label: Right nights in 100, from: 40, to: 105}
+        curves:
+          - {label: Silent box, y: 100 - x, colour: ember}
+          - {label: Real alarm, y: 0.9*x + 0.92*(100 - x), colour: blue}
+        points:
+          - {x: fox, y: silent}
+          - {x: fox, y: real}
+      readouts:
+        - {label: 'Silent box, right nights in 100', value: silent}
+        - {label: 'Real alarm, right nights in 100', value: real}
+      goal: [real > silent, fox < 9.5]
+      solution: {fox: 9}
+      right: >-
+        With fewer fox nights than that, a box that does nothing has the better accuracy. And it has never saved a single hen.
+        So accuracy is the wrong number to go by here.
+      wrong:
+        - when: fox <= 8
+          say: >-
+            The silent box is still ahead, although it does nothing. It is right on all the nights without a fox, and there are so
+            many of them. When does that stop being enough?
+        - when: fox > 9
+          say: >-
+            The real alarm is ahead here, that is right. But is this the smallest number? Go back towards the point where the two
+            lines cross.
+      hints:
+        - Watch both numbers while you add fox nights. When does the second one overtake the first?
+
+  - id: in-the-workshop
+    title: In the workshop
+    about: test-data
+    text: >-
+      A seller opens the door to her workshop. She says, "On the left, my machine studied its lessons. In the middle, I compared
+      three versions of it. And I opened the chest on the right today, for the first time."
+    exercise:
+      type: label
+      ask: Give each of the three piles of cards its name.
+      figure:
+        file: figures/workshop.svg
+        alt: >-
+          Three places in a workshop, each with a pile of cards. On the left, a machine reads a book beside its pile. In the
+          middle, three small machines stand on a winners' podium. On the right, the pile lies in an open chest with a lock.
+      places:
+        - part: pile-learn
+          name: Training set
+          find: The pile on the left, next to the machine with the book
+          say: The machine may look at these cards as often as it likes. It gets all that it knows from them.
+        - part: pile-compare
+          name: Validation set
+          find: The pile in the middle, in front of the podium
+          say: The three versions were compared with the help of these cards. The best one stands at the top now.
+        - part: pile-chest
+          name: Test set
+          find: The pile in the chest with a lock
+          say: These cards were locked away until all the decisions had been made.
+      extra: [Baseline]
+      right: >-
+        That is how it should be done. The final test uses examples that had no part in the learning or in the choosing.[@once]
+      hints:
+        - One pile is for learning, one for trying out, and one for the end.
+
+  - id: umbrella
+    title: The weather game
+    about: baselines
+    text: >-
+      At the next stall, there is a game. You say whether the sun will shine tomorrow, and each right answer wins a biscuit. A
+      seller offers the tortoise a machine for this game. On 100 new days, it was right 84 times. In this town, the sun shines on
+      86 of 100 days.
+    uncited: An invented case with invented numbers
+    exercise:
+      type: choice
+      ask: What do you advise the tortoise?
+      options:
+        - text: Leave it. Always saying "sun" is right more often
+          correct: true
+          say: >-
+            Yes. Always giving the most common answer wins 86 biscuits in 100 days, and it costs nothing. That is the
+            [baseline](#baseline), and the machine is below it.
+        - text: Take it. 84 of 100 is a good result
+          say: >-
+            In other towns, 84 might be a good result. But compare it with the simplest guess for this town. How good is that
+            one?
+        - text: Take it, if it is cheap
+          say: >-
+            A bargain is tempting. But would you use it even if it were a present? Work out what you get without it.
+        - text: Ask for another test, on sunny days only
+          say: >-
+            There, the machine might do even better. But so would anybody who always says "sun". What does such a test show?
+      hints:
+        - What would you say every evening, if you had no machine? And how often would you be right?
+
+  - id: lost-luggage
+    title: Lost luggage
+    about: accuracy-trap
+    text: >-
+      A machine from an airport looks for suitcases that have been left behind. It has judged 400 suitcases, and 4 of them really
+      had been left behind. It found one of the four, and it never raised a false alarm. The seller only tells you its accuracy.
+    uncited: Worked out from the numbers of a made-up case
+    exercise:
+      type: number
+      ask: What accuracy does the seller tell you, in per cent?
+      answer: 99.25
+      unit: '%'
+      tolerance: 0.05
+      given: {all: 400, special: 4, found: 1}
+      check: (all - special + found)/all
+      right: >-
+        397 of 400 answers were right. It sounds brilliant, and three of four travellers are still waiting for their suitcase.
+      wrong:
+        - answer: 25
+          say: >-
+            One of four, and that is the number you would really like to hear. But the accuracy also counts the suitcases that
+            nobody was looking for.
+        - answer: 99
+          say: >-
+            That is what a machine gets that never says anything. This one found one suitcase, so it is a tiny bit better.
+        - answer: 75
+          say: So many of the lost ones were missed. For the accuracy, count the right answers among all 400 suitcases.
+        - answer: 0.75
+          say: That is the share of the wrong answers. How large is the rest?
+        - answer: 100
+          say: >-
+            There was no false alarm, that is true. But a miss is a mistake too. How many suitcases did the machine overlook?
+        - answer: 397
+          say: So many answers were right. Now turn that into a percentage of all 400.
+      otherwise: How many suitcases did the machine judge wrongly? Take them away from 400, and compare the rest with 400.
+      hints:
+        - Which answers were wrong? There were no false alarms, so only the misses are left.
+        - 4 of 400 is 1%. How much is 3 of 400?
+
+  - id: four-plum-machines
+    title: Which one at home?
+    about: generalisation
+    text: >-
+      The tortoise has a plum tree and wants to know which plums are sweet. There are four machines to choose from. Each of them was
+      tested twice, once with the plums that it had learned from, and once with new ones.
+    uncited: Invented numbers that put the first lesson to use
+    exercise:
+      type: order
+      ask: How well will they probably do at home? Put them in order.
+      ends: {first: Worst, last: Best}
+      items:
+        - text: 100 of 100 old plums right, 61 of 100 new ones
+          value: 61
+        - text: 74 of 100 old plums right, 73 of 100 new ones
+          value: 73
+          say: >-
+            It isn't great with the old plums, but it is about as good with new ones. The other one knows its old plums perfectly,
+            and is lost with the rest.
+        - text: 99 of 100 old plums right, 80 of 100 new ones
+          value: 80
+          say: >-
+            The gap between old and new is large here, and that isn't nice. But at home, only the new plums count. Which of the two
+            gets more of those right?
+        - text: 93 of 100 old plums right, 88 of 100 new ones
+          value: 88
+          say: >-
+            99 is more than 93, but those are old plums. The tree at home has only new ones.
+      right: >-
+        Only the second number counts. With the first one, the machine that does worst at home would have won.
+      hints:
+        - Has any of the machines ever seen a plum from the tree of the tortoise?
+
+  - id: across-the-lake
+    title: Across the lake
+    about: false-alarms-and-misses
+    text: >-
+      The tortoise wants to cross the lake in an old boat. It can't swim, so it wears a life jacket. A machine in the boat rings when there seems to be a
+      leak. Sometimes a wave splashes in, and then it can't tell for sure. You can set how easily it rings.
+    exercise:
+      type: choice
+      ask: How do you set it?
+      options:
+        - text: So that it rings early, and sometimes only because of a wave
+          correct: true
+          say: >-
+            Yes. A false alarm costs one look at the floor. A miss could cost the boat. When you make one mistake rarer, the other
+            tends to become more common, so choose the one that does less harm.[@trade]
+        - text: So that it never rings because of a wave
+          say: >-
+            That would be a quiet trip. But then it has to wait until it is quite sure. What does that mean for a small leak?
+        - text: So that it makes both kinds of mistake equally often
+          say: >-
+            That sounds fair, and it would be right if both were equally bad. Compare them. What happens after a false alarm, and
+            what after a miss?
+        - text: So that it makes as few mistakes as possible in all
+          say: >-
+            That is often a good aim. But here, one kind of mistake is much worse than the other. Counting them all together hides
+            that.
+      hints:
+        - Imagine both mistakes, far out on the lake.
+
+  - id: the-contract
+    title: The contract
+    about: test-data
+    text: >-
+      The tortoise has found a machine for its melons at last. Before it pays, it writes down how it wants to test the machine. You
+      hold the pen.
+    uncited: Brings together what the three lessons have shown
+    exercise:
+      type: fill
+      ask: Complete the contract.
+      text: >-
+        I bring 100 melons of my own as a [[test set]]. The machine must not have [[seen]] any of them. I count the false alarms and
+        the [[misses]] separately. At the end, I compare
+        the number of right answers with a [[baseline]]. If the machine isn't ahead, I keep my money.
+      extra: [training set, accuracy]
+      right: Sign here, please. A seller who has nothing to hide will agree to this.
+      wrong:
+        - tile: training set
+          gap: test set
+          say: >-
+            Then the machine would learn from these melons. The tortoise doesn't want to teach it, but to find out what it can do.
+        - gap: test set
+          say: What do you call the examples that are kept for the exam?
+        - gap: seen
+          say: Think of the sheet that both pupils got a second time. What had they done with it before the test?
+        - tile: accuracy
+          gap: misses
+          say: >-
+            Accuracy throws both kinds of mistake into one pot. This contract wants them apart. Which kind is still missing in the
+            sentence?
+        - gap: misses
+          say: There are two kinds of mistake, and one of them is already in the sentence.
+        - tile: accuracy
+          gap: baseline
+          say: >-
+            The result may well be an accuracy. But a number alone says little. What should you put beside it, to see whether it is
+            good?
+        - tile: training set
+          gap: baseline
+          say: >-
+            That is a pile of examples, and the machine has finished with it long ago. What do you compare a result with, to see
+            whether it is worth anything?
+        - gap: baseline
+          say: The machine should do better than somebody who always gives the same answer. What is that result called?
+      hints:
+        - The contract asks for three things. A fair exam, both kinds of mistake, and a comparison with the simplest guess.
+
+  - id: apples-everywhere
+    title: Apples everywhere
+    about: generalisation
+    text: >-
+      The last machine counts apples on trees. It has learned from thousands of photos like the one at the upper left, all taken on
+      sunny days. A test only tells you about cases like those it was made with.[@real-world]
+    exercise:
+      type: spot
+      ask: Where would you expect the most mistakes?
+      figure:
+        file: figures/apple-trees.svg
+        alt: >-
+          Four pictures of an apple tree. The sun shines in three of them. The upper left one is a photo in an album. The
+          upper right tree has more apples, and the lower left one has a ladder. At the lower right, it snows at
+          night.
+      places:
+        - part: tree-many
+          find: The tree at the upper right, in the sun, with more apples
+          say: >-
+            There is more to count here, so a few apples may be missed. But the light and the leaves look like those in the photos
+            that it knows. Is there a picture that differs more?
+        - part: tree-ladder
+          find: The tree at the lower left, with a ladder leaning on it
+          say: >-
+            The ladder is new, and it could cover an apple or two. The rest looks familiar, though. Is there a picture in which
+            nearly everything is different?
+        - part: tree-night
+          find: The tree at the lower right, at night, in the snow
+          correct: true
+          say: >-
+            Yes. Night and snow were in none of its photos. However good its test was, nobody has tested it on this.
+      hints:
+        - Compare each picture with the one at the upper left. Which is the least similar?
+
+evidence:
+  - id: iron-rule
+    source: davies-crystal-ball-data-science
+    where: Section 26.2.1, "Thou shalt not reuse", pages 233 and 234, the sentence in bold, the comparison with a sample exam, and the last paragraph
+    link: https://stephendavies.org/crystal1.pdf
+    says: >-
+      A classifier must not be tested on data that it was given to train on, because the estimate of how good it is would be too
+      optimistic. In the same way, students who get the same questions twice could simply memorise the answers. The test data
+      must be different examples.
+  - id: wear-out
+    source: google-machine-learning-crash-course
+    where: Module "Datasets, generalization, and overfitting", page "Dividing the original dataset", first exercise "Check your intuition", first answer
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    says: >-
+      The more often the same test set is used to guide changes, the more likely it is that the model closely fits that test set.
+  - id: overfitting
+    source: google-machine-learning-crash-course
+    where: Page "Overfitting", first paragraph
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/overfitting
+    says: >-
+      Overfitting means that a model matches, or memorises, the training set so closely that it fails to make correct predictions
+      on new data.
+  - id: once
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "Validation sets for Hyperparameter tuning"
+    link: https://cs231n.github.io/classification/
+    says: >-
+      The test set should ideally not be touched until one single time at the very end. Settings are chosen with a validation set,
+      which is split off from the training set.
+  - id: trade
+    source: google-machine-learning-crash-course
+    where: Module "Classification", page "Accuracy, recall, precision, and related metrics", section "Precision", last paragraph, and section "Choice of metric and tradeoffs", first paragraph and table
+    link: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    says: >-
+      Raising the threshold tends to make false positives fewer and false negatives more numerous. Lowering it has the opposite
+      effect. What to look at depends on the costs, benefits and risks of the problem, such as which of the two is more expensive.
+  - id: real-world
+    source: google-machine-learning-crash-course
+    where: Page "Dividing the original dataset", list at the end of the section "Additional problems with test sets", and the second of the exercises after it
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    says: >-
+      A test set should represent the real-world data that the model will meet. If a model passes its test and does poorly in the
+      real world, the data set probably differs from real-life data.

@@ -1,0 +1,451 @@
+format: lesson/1
+id: better-than-guessing
+title: Better than guessing?
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Find the simplest guess for a task, and work out how good it is
+  - Compare a machine with that guess before you praise it
+  - Say what may be wrong when a machine is hardly any better
+
+terms:
+  - id: baseline
+    term: baseline
+    means: A result with which a machine is compared. Here, it is that of a very simple guess.
+
+steps:
+  - id: the-bag
+    title: Seven blue, three red
+    text: >-
+      The tortoise plays a game. There are 7 blue marbles and 3 red ones in a bag. Each time, it first names a colour, then
+      draws a marble without looking, and puts it back. A right guess earns a biscuit.
+    uncited: Worked out from the marbles in the bag
+    exercise:
+      type: explore
+      ask: How often should it say blue, to be right in 70 of 100 rounds on average?
+      controls:
+        - {id: blue, label: 'Says blue, in 100 rounds', from: 0, to: 100, step: 10, start: 50}
+      values:
+        hits: 0.7*blue + 0.3*(100 - blue)
+      graph:
+        alt: A straight line that climbs from 30 right guesses on the left to 70 on the right.
+        x: {label: Rounds in which it says blue, from: 0, to: 100}
+        y: {label: Right guesses, from: 0, to: 100}
+        curves:
+          - {label: Right guesses in 100 rounds, y: 0.7*x + 0.3*(100 - x), colour: blue}
+        points:
+          - {x: blue, y: hits}
+      readouts:
+        - {label: Right guesses in 100 rounds, value: hits}
+      goal: hits > 69.5
+      solution: {blue: 100}
+      right: >-
+        Always blue! That feels silly, but nothing does better when you can't see the marble. And the tortoise hasn't learned
+        anything for its 70 biscuits.
+      wrong:
+        - when: blue == 70
+          say: >-
+            Blue as often as it comes, that feels fair. But the marbles don't know what was said. In the 30 rounds with red, only
+            about 9 guesses are right. What would be better in those rounds?
+        - when: blue < 50
+          say: >-
+            Now it says red more often than blue. Which of the two is in the bag more often?
+        - when: blue <= 100
+          say: >-
+            Take one of the rounds in which it still says red. Red comes 3 times out of 10. How often would blue have been right
+            there?
+      hints:
+        - Look at a single round. Which colour is the better guess there?
+
+  - id: the-simplest-guess
+    title: The simplest guess
+    text: >-
+      Before you praise a machine, compare it with a very simple guess, such as always naming the most common
+      answer.[@sanity] The result of such a guess is called a [baseline](#baseline).[@baseline]
+    analogy:
+      picture: A boat on a river
+      stands_for:
+        - {here: letting the boat drift, means: always giving the simplest guess}
+        - {here: how fast you pass the trees on the bank, means: how good the result looks}
+        - {here: what your rowing adds, means: what the machine has learned}
+      stops_working: >-
+        Every boat on a river drifts along. In machine learning, you have to choose the simple guess yourself, and different
+        tasks need different ones.
+    exercise:
+      type: fill
+      ask: The tortoise makes a rule for itself. Complete it.
+      text: >-
+        Before I praise a machine, I work out the [[baseline]]. For that, I always give the most [[common]] answer, without
+        looking at a single [[feature]]. Only what the machine gets right [[beyond]] that is its own work.
+      extra: [rare, label]
+      right: >-
+        It takes a minute to work out, and it saves you from many false hopes.
+      wrong:
+        - tile: feature
+          gap: baseline
+          say: >-
+            A feature is something that you measure, such as a weight. Here, we need the name for the result of the simplest
+            guess.
+        - gap: baseline
+          say: This gap is for the word that you have just learned. The machine will be compared with it.
+        - tile: rare
+          gap: common
+          say: Think of the marbles. What would the tortoise have earned if it had always said red?
+        - gap: common
+          say: Which answer would you always give, if you had to give the same one every time?
+        - tile: label
+          gap: feature
+          say: >-
+            To know which answer is the most common, somebody has to count the labels. What stays unused, although the machine
+            would look at it?
+        - gap: feature
+          say: The simplest guess is the same for every example. What about the example does it never look at?
+        - gap: beyond
+          say: This gap compares the two results. The machine is good only if there is something left on top.
+      hints:
+        - Think of the marbles. What did the tortoise always say, and what did it never look at?
+
+  - id: who-plays
+    title: Who plays video games?
+    text: >-
+      In a textbook, a decision tree asks one question after another about a student. Then it guesses whether this student plays
+      video games. It has learned from 17 students, most of whom don't play. Then it is tested on 8 new ones.[@video] Of these, 5
+      don't play.[@three-results]
+    exercise:
+      type: order
+      ask: Suppose that the tree has learned something useful. Which order would you expect?
+      ends: {first: Smallest share right, last: Largest share right}
+      items:
+        - text: A coin that is tossed for each new student
+          value: 50
+        - text: The simplest guess, always "no", for the new students
+          value: 62.5
+          say: >-
+            On average, a coin is right half of the time, so for 4 of 8 students. For how many of the 8 would "no" be right?
+        - text: The tree, for the new students
+          value: 87.5
+          say: >-
+            Whoever always says "no" looks at nothing. The tree asks questions about each student. If it has learned something
+            useful, it should beat that.
+        - text: The tree, for the students that it has learned from
+          value: 94.1
+          say: >-
+            A machine usually does best on examples that it already knows. With new ones, some of the shine comes off.
+      right: >-
+        In the book, the tree was right for 7 of the 8 new students, and for 16 of its own 17. According to the book, "no" and
+        the two results of the tree nearly always come in this order.[@three-results]
+      hints:
+        - The last lessons help here. On which students does a machine look better than it is?
+        - How many of the 8 would a coin get right, on average? And how many would "no" get right?
+
+  - id: sun-in-basel
+    title: Sunshine in Basel
+    text: >-
+      In a course, people build a neural network, which is one kind of learning machine. It guesses how many hours the sun will
+      shine in Basel tomorrow, and is typically off by about 4.1 hours. For comparison, they take a very simple rule: tomorrow
+      will be like today. The rule is off by about 3.9 hours.[@basel]
+    exercise:
+      type: choice
+      ask: What do you make of these two numbers?
+      options:
+        - text: So far, the network is no better than the simple rule
+          correct: true
+          say: >-
+            Yes. Without the comparison, 4.1 hours would just be a number. Now the course knows that there is still work to do.
+        - text: The network has won, because 4.1 is more than 3.9
+          say: >-
+            More is better when you count right answers. But what is counted here? Read once more what the two numbers mean.
+        - text: Nobody can guess the sunshine of the next day
+          say: >-
+            If that were so, the simple rule would do no better than a number picked at random. But it does better.[@not-impossible] What does that say about the
+            network?
+        - text: The rule has cheated, because it looked at today
+          say: >-
+            Today is over when you guess tomorrow, so everybody may look at it. The network did that too. So the comparison is fair. What does it show?
+      hints:
+        - The numbers say how far off the guesses are. Would you like them to be large or small?
+
+  - id: learned-or-not
+    title: Ahead of the guess, or not?
+    text: >-
+      How good is 30%? In one course, a network had to name photos of ten kinds of things, and only about 30% were right. That sounds poor. But guessing would give 10%.[@ten-kinds]
+    exercise:
+      type: sort
+      ask: Look at the numbers alone. Are they better than those of the simplest guess?
+      groups:
+        - name: Better
+          items:
+            - text: Half of all mails are junk. The machine judges 85 of 100 rightly
+              say: Always giving the same answer would be right for 50 of 100. So the machine has found something in the mails.
+            - text: Five birds sing equally often. The machine names 60 of 100 songs rightly
+              say: >-
+                60 sounds like very little. But always naming the same bird would give 20 of 100. That is three times as many.
+            - text: Its guesses are off by 2 degrees, and those of "like yesterday" by 4
+              say: Here, a smaller number is better. The machine is only half as far off.
+        - name: Not better
+          items:
+            - text: It rains on 10 of 100 days. The machine is right on 90 days
+              say: Always saying "dry" would be right on 90 days as well. Whether the machine ever warns of rain, this number doesn't show.
+            - text: Of 100 apples, 95 are good. The machine judges 93 rightly
+              say: 93 sounds excellent, but always saying "good" gives 95. To find out whether it notices the bad apples, count its misses.
+            - text: Its guesses are off by 5 minutes, and those of "like yesterday" by 3
+              say: 5 is more than 3, and that is bad news here. The numbers say how far off the guesses are.
+      hints:
+        - For each card, first work out what you get when you always give the same answer.
+        - Two of the cards don't count right answers. They say how far off the guesses are.
+
+  - id: moving-house
+    title: Off to another town
+    text: >-
+      The tortoise has a machine that recognises whether a passenger on the bus is going to the zoo. In the old town, half of
+      them were. Now the tortoise moves house and takes the machine along.
+    uncited: Worked out from the numbers of a made-up case
+    exercise:
+      type: predict
+      ask: What happens to each of these?
+      change: In both towns, the machine is right for 90 of 100 passengers. But in the new town, 88 of 100 go to the zoo.
+      items:
+        - text: How often the simplest guess is right
+          goes: up
+          say: >-
+            In the old town, always saying "zoo" was right for 50 of 100 passengers. In the new one, it is right for 88.
+        - text: How far the machine is ahead of the simplest guess
+          goes: down
+          say: >-
+            It used to be 40 passengers ahead, and now it is only 2. The machine is the same, but it is hardly needed here.
+        - text: How many mistakes the machine makes with 100 passengers
+          goes: same
+          say: >-
+            90 are right in both towns, so 10 are wrong in both. This number alone doesn't show that anything has changed.
+      hints:
+        - What would you reach in each town by always giving the same answer?
+
+  - id: three-pieces
+    title: One result, three pieces
+    text: >-
+      The tortoise draws the result of a machine as a tall glass. The whole glass stands for all the cases. The simplest guess
+      gets 60 of 100 right, and the machine gets 85.
+    uncited: Our own drawing of a made-up result
+    exercise:
+      type: label
+      ask: What does each piece of the glass stand for?
+      figure:
+        file: figures/result-glass.svg
+        alt: >-
+          A tall glass with a scale from 0 to 100. It is filled up to 60 with one colour, and from there up to 85 with another.
+          The piece above 85 is empty.
+      places:
+        - part: piece-free
+          name: Comes for free
+          find: The lowest piece, from 0 to 60
+          say: This piece is large. But somebody who never looks at a single case would get it too.
+        - part: piece-machine
+          name: Added by the machine
+          find: The middle piece, from 60 to 85
+          say: This piece begins where the simplest guess ends, and it stops at the result of the machine.
+        - part: piece-wrong
+          name: Still wrong
+          find: The empty piece at the top, from 85 to 100
+          say: This piece is empty. The machine only gets as far as 85. What about the other cases?
+      extra: [Guessed by the coin]
+      right: >-
+        The seller will tell you about 85. What you pay for is the piece between 60 and 85.
+      hints:
+        - Start at the bottom. Who gets as far as 60 without looking?
+
+  - id: soup-and-houses
+    title: Soup and house numbers
+    text: >-
+      When a machine is hardly better than chance, something has probably gone wrong. Perhaps the features don't help, or a
+      setting is wrong, or one group is far larger than the others.[@went-wrong]
+
+      The tortoise wants to guess which soup its guests like best. Its machine only knows their house numbers. It is no better
+      than the simplest guess.
+    exercise:
+      type: choice
+      ask: What should the tortoise try first?
+      options:
+        - text: Look for features that have something to do with taste
+          correct: true
+          say: >-
+            Yes. What people ordered last time would tell a lot more. No machine can find something that isn't in its examples.
+        - text: Take a machine that can learn more complicated rules
+          say: >-
+            That helps when there is something hidden in the examples. But how should even the cleverest rule get from a house
+            number to a soup?
+        - text: Collect the house numbers of a thousand more guests
+          say: >-
+            More examples often help. But imagine a million house numbers. Would you know any better who likes tomato soup?
+        - text: Test the machine once more, on other guests
+          say: >-
+            A second test may show that the first one wasn't bad luck. It won't make the guesses any better, though. What does the
+            machine get to see?
+      hints:
+        - Imagine that you had to guess the soup yourself, with only this one number. What would you ask for?
+
+  - id: cats-and-more-cats
+    title: Cats and more cats
+    text: >-
+      A company has a machine that recognises animals in photos. It has been tested honestly, on new photos. The tortoise reads
+      the report.
+    uncited: A made-up report to think about
+    exercise:
+      type: spot
+      ask: Which line claims too much?
+      lines:
+        - text: Of 100 new photos, our machine named 88 rightly.
+          say: That is just what was counted. Nothing wrong so far.
+        - text: Always saying "cat" gets 85 right, because most photos show cats.
+          say: >-
+            It is honest of the company to write this down. It worked out the simplest guess, as it should.
+        - text: So our machine is 3 photos ahead of the simplest guess.
+          say: 88 take away 85 is 3. That isn't much, but it is what the numbers say.
+        - text: So 88 right answers show how much our machine has learned about animals.
+          correct: true
+          say: >-
+            Yes. 85 right answers can be had without knowing anything about animals. What the machine has learned shows in the 3 on
+            top, and in what it says about photos without a cat.
+      hints:
+        - Which part of the 88 would you get without any machine?
+
+  - id: fewer-mistakes
+    title: How many mistakes are gone?
+    challenge: true
+    text: >-
+      Near the top, every step is hard, and a small lead can be worth a lot. So it helps to look at the mistakes, too. In one
+      task, the simplest guess gets 80 of 100 right, and a machine gets 92.
+    uncited: Worked out from made-up numbers
+    exercise:
+      type: number
+      ask: By what percentage does the machine cut the number of mistakes?
+      answer: 60
+      unit: '%'
+      tolerance: 0.5
+      given: {simple: 80, machine: 92, all: 100}
+      check: ((all - simple) - (all - machine))/(all - simple)
+      right: >-
+        20 mistakes become 8, so 12 of 20 are gone. That is more than half, although the machine is only 12 cases ahead.
+      wrong:
+        - answer: 12
+          say: >-
+            So many mistakes fewer, that is right. But 12 out of how many? Start from the mistakes of the simplest guess.
+        - answer: 8
+          say: >-
+            So many mistakes the machine still makes. How many did the simplest guess make, and how many of those are gone?
+        - answer: 40
+          say: >-
+            8 of 20 mistakes are left, and that makes 40%. The question is about those that are gone.
+        - answer: 15
+          say: >-
+            You compared the 12 with the 80 right answers. But this is about mistakes. How many of those did the simplest guess
+            make?
+        - answer: 92
+          say: >-
+            That is the share of right answers. Look at the other side. How many are wrong with the simplest guess, and how many
+            with the machine?
+      otherwise: >-
+        First count the mistakes. The simplest guess makes 20, and the machine makes fewer. How large is the part that has gone?
+      hints:
+        - How many mistakes does each of them make in 100 cases?
+        - Compare the mistakes that are gone with the 20 that there were at first.
+
+recap:
+  - A baseline is there for comparison. It can be the result of a very simple guess, such as always naming the most common answer.[@baseline][@sanity]
+  - When right answers are what counts, a machine should beat this guess on new examples, or it isn't of much use.[@three-results]
+  - 30% right can be a fair result, if guessing gives 10%.[@ten-kinds]
+  - When a machine is hardly better than chance, something has probably gone wrong. The features may not help, for example.[@went-wrong]
+
+cards:
+  - id: what-baseline
+    concept: baselines
+    ask: What is a baseline?
+    answer: The result of a simple first guess or of the current standard method, with which a new machine is compared.[@baseline]
+  - id: which-simple-guess
+    concept: baselines
+    ask: You know nothing about a new case. Which answer is the best guess?
+    answer: The one that is most common among the known examples.[@prior]
+  - id: thirty-per-cent
+    concept: baselines
+    ask: A machine gets 30% right. What do you ask before you judge it?
+    answer: How much a simple guess would get. With ten equally common things, that would be only 10%.[@ten-kinds]
+  - id: sun-rule
+    concept: baselines
+    ask: A network guessed the sunshine, and was off by 4.1 hours. The simple rule "like today" was off by 3.9. What does that show?
+    answer: So far, the network does worse than a very simple guess.[@basel]
+  - id: hardly-better
+    concept: baselines
+    ask: A machine is hardly better than chance. What may be the reason?
+    answer: Its features may not help, a setting may be wrong, or one group may be far larger than the others.[@went-wrong]
+
+adapted_from:
+  - source: davies-crystal-ball-data-science
+    parts: The students who play video games or don't, and the three results that nearly always come in the same order
+    changes: Turned into a puzzle, with a coin added as a fourth.
+  - source: van-der-burg-introduction-deep-learning
+    parts: The sunshine in Basel, and the ten kinds of things in photos
+    changes: Retold in simpler words, without the code.
+
+evidence:
+  - id: sanity
+    source: scikit-learn-user-guide
+    where: Section 3.4.8, "Dummy estimators", first paragraph, the list of strategies and the sentence after it
+    link: https://scikit-learn.org/stable/modules/model_evaluation.html
+    says: >-
+      A simple sanity check is to compare a model with simple rules of thumb, such as always predicting the most frequent label
+      of the training set. Such rules completely ignore the input data.
+  - id: baseline
+    source: van-der-burg-introduction-deep-learning
+    where: Episode 3, "Monitor the training process", section "Set expectations", first two paragraphs
+    link: https://carpentries-lab.github.io/deep-learning-intro/3-monitor-the-model.html
+    says: >-
+      Models are often evaluated against a so-called baseline. It can be the current standard in the field or, if there is
+      none, an intuitive first guess or a toy model.
+  - id: prior
+    source: davies-crystal-ball-data-science
+    where: Section 26.3, "The prior", pages 236 and 237
+    link: https://stephendavies.org/crystal1.pdf
+    says: >-
+      If nothing is known about a person, the best guess is the answer that is most common in the data. This is mainly useful as
+      a baseline for comparison, and a classifier should beat it.
+  - id: video
+    source: davies-crystal-ball-data-science
+    where: Sections 27.1 and 27.2, pages 239 to 242, and the start of chapter 29, page 256
+    link: https://stephendavies.org/crystal1.pdf
+    says: >-
+      The training data has 17 students, 10 who don't play video games and 7 who do. A decision tree goes from one question about
+      a student to the next, until it reaches an answer. The test set has 8 other students.
+  - id: three-results
+    source: davies-crystal-ball-data-science
+    where: Section 29.2, page 259, the table with three quantities and the paragraph after it
+    link: https://stephendavies.org/crystal1.pdf
+    says: >-
+      The tree gets 16 of 17 right on the training set and 7 of 8 on the test set, and always saying no gets 5 of 8. These three
+      quantities will nearly always be in this order. A classifier had better beat the simplest guess, or it is pretty useless.
+  - id: basel
+    source: van-der-burg-introduction-deep-learning
+    where: Episode 3, section "Set expectations", from the sunshine rule to the comparison of the two numbers
+    link: https://carpentries-lab.github.io/deep-learning-intro/3-monitor-the-model.html
+    says: >-
+      Maybe the simplest prediction is that tomorrow will have as many hours of sunshine as today. Its typical error (the root mean
+      square) is 3.88 hours, and that of the neural network 4.08 hours. Judging from these numbers alone, the network does worse than the baseline.
+  - id: not-impossible
+    source: van-der-burg-introduction-deep-learning
+    where: Episode 3, section "Set expectations", solution of the exercise "Baseline"
+    link: https://carpentries-lab.github.io/deep-learning-intro/3-monitor-the-model.html
+    says: The baseline is more accurate than guessing a number at random, so the problem is not impossible to solve.
+  - id: ten-kinds
+    source: van-der-burg-introduction-deep-learning
+    where: Episode 4, "Advanced layer types", section "Conclusion and next steps"
+    link: https://carpentries-lab.github.io/deep-learning-intro/4-advanced-layer-types.html
+    says: >-
+      With ten classes of images, complete guesswork would be right 10% of the time. Compared with that, the accuracy of about
+      30% that the model reaches is perhaps not too bad.
+  - id: went-wrong
+    source: scikit-learn-user-guide
+    where: Section 3.4.8, "Dummy estimators", paragraph that begins with "More generally"
+    link: https://scikit-learn.org/stable/modules/model_evaluation.html
+    says: >-
+      When the accuracy of a classifier is too close to random, something probably went wrong. The features may not be helpful,
+      a setting may not be tuned correctly, or the classes may be of very unequal size.

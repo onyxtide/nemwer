@@ -1,0 +1,527 @@
+format: lesson/1
+id: two-kinds-of-mistake
+title: Two kinds of mistake
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Tell false alarms and misses apart
+  - Decide which of the two is worse in a given task
+  - Work out how many answers of a machine are right
+  - Explain why 99 per cent can be worthless
+
+terms:
+  - id: false-alarm
+    term: false alarm
+    means: A machine says yes, but there was nothing to find.
+  - id: miss
+    term: miss
+    means: A machine says no, although there was something to find.
+  - id: accuracy
+    term: accuracy
+    means: How many of all the answers were right, as a share or in per cent.
+
+steps:
+  - id: an-egg-too-many
+    title: An egg too many
+    about: false-alarms-and-misses
+    text: >-
+      Great spotted cuckoos lay eggs in the nests of magpies. Some magpies spot the foreign egg and throw it out, and others
+      don't.[@cuckoo]
+
+      Whoever looks for something can go wrong in two ways. With a [false alarm](#false-alarm), you say yes, and there is
+      nothing. With a [miss](#miss), you say no, and there is something.[@four-cases]
+    exercise:
+      type: sort
+      ask: What has happened in each of these cases?
+      groups:
+        - name: False alarm
+          items:
+            - text: The smoke alarm rings, but it is only the toast
+              say: The alarm says yes, and there is no fire. Everybody gets up for nothing.
+            - text: A filter that looks for junk picks out a letter from your aunt
+              say: The filter said yes, and there was no junk. There was only your aunt.
+        - name: Miss
+          items:
+            - text: Something is burning in the cellar, and the alarm stays silent
+              say: This is the very thing that the alarm was bought for, and it hasn't noticed.
+            - text: A filter that looks for junk lets an advert for fake watches through
+              say: Here is some real junk, and the filter let it pass.
+        - name: All is well
+          items:
+            - text: Nothing is burning, and the alarm stays silent
+              say: Saying nothing is the right answer when there is nothing. It is easy to forget that this counts as well.
+            - text: A magpie throws the egg of a cuckoo out of its nest
+              say: There was a foreign egg, and the magpie found it.
+      hints:
+        - Ask two questions each time. Was there something to find? And did anybody say so?
+
+  - id: on-guard
+    title: The tortoise on guard
+    about: false-alarms-and-misses
+    text: >-
+      A magpie has hired the tortoise as a guard. It raises a flag when it thinks that an egg is foreign. There are two kinds
+      of eggs and two possible answers, and that makes four cases.[@four-cases] In the drawing, foreign eggs have stars.
+    exercise:
+      type: label
+      ask: Give each of the four cases its name.
+      figure:
+        file: figures/four-cases.svg
+        alt: >-
+          Four fields, each with one egg and a flag. In the upper two, the flag is up, and in the lower two it is down. The
+          eggs on the left have stars, and those on the right are plain.
+      places:
+        - part: stars-up
+          name: Found
+          find: The egg with stars, with the flag up
+          say: The egg is foreign, and the tortoise says so. Is that a mistake at all?
+        - part: plain-up
+          name: False alarm
+          find: The plain egg, with the flag up
+          say: The flag is up. Now look at the egg. It has no stars, so whose egg is it?
+        - part: stars-down
+          name: Miss
+          find: The egg with stars, with the flag down
+          say: This egg is foreign. But the flag is down, so nobody warns the magpie.
+        - part: plain-down
+          name: Rightly left alone
+          find: The plain egg, with the flag down
+          say: The egg belongs here, and the tortoise keeps still. What would you call that?
+      right: >-
+        Two of the four cases are right answers, and two are mistakes. The mistakes aren't the same. One costs the magpie an egg
+        of its own, and the other leaves a foreign egg in the nest.
+      hints:
+        - Look at the egg first, and only then at the flag.
+
+  - id: count-them
+    title: How many were right?
+    about: accuracy-trap
+    text: >-
+      How good is a guard? One way to find out is to count all the right answers, and to divide by the number of all answers. This
+      is called [accuracy](#accuracy).[@accuracy] Here is what the tortoise did on its first day, with 100 eggs.
+    visual:
+      type: table
+      columns: [Flag, Foreign eggs, Magpie eggs]
+      rows:
+        - [Up, '6', '4']
+        - [Down, '2', '88']
+      caption: Made-up numbers for a first day.
+    exercise:
+      type: number
+      ask: What is the accuracy of the tortoise, in per cent?
+      answer: 94
+      unit: '%'
+      tolerance: 0.5
+      given: {found: 6, alarms: 4, missed: 2, left: 88}
+      check: (found + left)/(found + alarms + missed + left)
+      right: >-
+        It found 6 foreign eggs, and it rightly left 88 others alone. That makes 94 right answers out of 100.
+      wrong:
+        - answer: 0.94
+          say: >-
+            That is the right share, written as a decimal number. How much is it out of 100?
+        - answer: 6
+          say: >-
+            So many foreign eggs were found, and that is right. But there is a second field with right answers. When is it right
+            to leave the flag down?
+        - answer: 88
+          say: >-
+            These are the eggs that were rightly left alone. In which other field was the tortoise right as well?
+        - answer: 75
+          say: >-
+            6 of 8 foreign eggs were found, and that is a very useful number. But the accuracy counts all 100 eggs, and the
+            magpie's own are among them.
+        - answer: 60
+          say: >-
+            6 of the 10 flags were right, that is true. But when the flag stays down, that is an answer too. Count those as
+            well.
+        - answer: 10
+          say: So many flags went up, right and wrong ones together. Which fields hold the right answers?
+        - answer: 90
+          say: So many times the flag stayed down. But two of those eggs were foreign. Which fields hold the right answers?
+      otherwise: Two of the four fields hold right answers. Find them, and add them up. There are 100 eggs in all.
+      hints:
+        - For each field, ask whether the flag fits the egg. Should it be up or down there?
+
+  - id: the-lazy-guard
+    title: The lazy guard
+    about: accuracy-trap
+    text: >-
+      A second guard applies for the job. It is lazy. It hardly finds any foreign eggs, though it never raises a false alarm.
+
+      But this magpie looks at one number only, the accuracy. Can a lazy guard still get the job?
+    exercise:
+      type: explore
+      ask: Get the accuracy to 99% or more, with a guard that finds at most 10 of 100 foreign eggs.
+      controls:
+        - {id: rare, label: Foreign eggs among 100 eggs, from: 1, to: 50, step: 1, start: 20}
+        - {id: finds, label: 'Of 100 foreign eggs, the guard finds', from: 0, to: 100, step: 10, start: 50}
+      values:
+        accuracy: 100 - rare*(1 - finds/100)
+      graph:
+        alt: >-
+          A line that starts near 100 per cent at the left, where foreign eggs are very rare, and falls to the right. The fewer
+          eggs the guard finds, the steeper it falls. A flat line marks 99 per cent.
+        x: {label: Foreign eggs among 100 eggs, from: 0, to: 50}
+        y: {label: Accuracy in per cent, from: 40, to: 105}
+        curves:
+          - {label: This guard, y: 100 - x*(1 - finds/100), colour: blue}
+          - {label: 99 per cent, y: 99, colour: gold}
+        points:
+          - {x: rare, y: accuracy}
+      readouts:
+        - {label: Accuracy, value: accuracy, unit: '%'}
+      goal: [accuracy > 98.95, finds <= 10]
+      solution: {rare: 1, finds: 0}
+      right: >-
+        If foreign eggs are rare enough, the guard can sleep all day. It is right 99 times out of 100, and it is
+        useless.[@useless]
+      wrong:
+        - when: finds > 10
+          say: >-
+            This guard finds more than it is allowed to. Ours is really lazy. Make it find next to nothing first, and then look
+            for a place where that doesn't show.
+        - when: rare > 10
+          say: >-
+            Lazy enough. But here there are many foreign eggs, and each one that slips through costs accuracy. Where would hardly
+            anybody notice such a guard?
+        - when: rare > 1
+          say: >-
+            The accuracy is climbing, although the guard is still asleep. Each foreign egg fewer hides its laziness a little
+            better. Go on.
+      hints:
+        - First set how much the guard finds. After that, only one control is left.
+        - Every foreign egg that the guard leaves alone is one mistake. How many mistakes are allowed among 100 eggs?
+
+  - id: where-is-the-line
+    title: Where is the line?
+    about: false-alarms-and-misses
+    text: >-
+      This filter doesn't say yes or no. It gives each mail a number between 0 and 1, and people choose from which number on a
+      mail counts as junk.[@threshold] In the drawing, that is the line, and everything to the right of it is sorted out.
+      Envelopes are real letters, and tins are junk.
+    exercise:
+      type: spot
+      ask: Which mail is a miss?
+      figure:
+        file: figures/mail-line.svg
+        alt: >-
+          A scale from 0 to 1 with an upright line at 0.6. From left to right, there is an envelope near 0.1, a tin near 0.4, the
+          line, an envelope near 0.75, and a tin near 0.95.
+      places:
+        - part: mail-fine
+          find: The envelope at the far left, near 0.1
+          say: >-
+            A real letter, and the filter lets it through. That is how it should be. Look for a mail that ended up on the wrong
+            side.
+        - part: mail-miss
+          find: The tin near 0.4, to the left of the line
+          correct: true
+          say: >-
+            Yes. It is junk, and the filter lets it pass, because its number is a little too low.
+        - part: mail-false
+          find: The envelope near 0.75, to the right of the line
+          say: >-
+            This one is on the wrong side, that is right. But it is a real letter that was taken for junk. Which kind of mistake
+            is that?
+        - part: mail-found
+          find: The tin at the far right, near 0.95
+          say: >-
+            Junk, and sorted out. This is what the filter is for. A miss is junk that gets through.
+      hints:
+        - A miss is something that the filter should have caught.
+        - First find the two mails on the wrong side. Then look at what is drawn there.
+
+  - id: ask-the-seller
+    title: Ask the seller
+    about: accuracy-trap
+    text: >-
+      Some things are very rare. In a collection of card payments, for example, fewer than 1 in 1,000 may be fraud.[@fraud] A seller comes
+      to a bank and says, "My machine finds fraud, and it judges 99.9% of all payments rightly!"
+    exercise:
+      type: choice
+      ask: Which question should the bank ask first?
+      options:
+        - text: How many of the frauds does it find?
+          correct: true
+          say: >-
+            Yes. A machine that calls every payment fine would also reach about 99.9%, without finding a single fraud.[@useless]
+        - text: How many payments has it judged so far?
+          say: >-
+            Worth knowing, because ten payments would show very little. But take a million. What would a machine reach there
+            that always says "fine"?
+        - text: Can it get to 100%?
+          say: >-
+            It sounds as if only a tiny bit were missing. But which payments are in that tiny bit? Ask something that brings
+            this to light.
+        - text: How fast does it answer?
+          say: >-
+            Speed matters when people are waiting at the till. But the fastest machine of all is one that says "fine" without
+            looking.
+      hints:
+        - Imagine a machine that calls every payment fine. What would its seller say about it?
+
+  - id: which-is-worse
+    title: Which mistake is worse?
+    about: false-alarms-and-misses
+    text: >-
+      When you move the line, one kind of mistake tends to become rarer, and the other more common.[@trade] So people have to
+      decide which mistake is worse. That depends on the task.[@depends]
+    analogy:
+      picture: A fishing net
+      stands_for:
+        - {here: the fish that you want, means: what the machine looks for}
+        - {here: weeds and twigs in the net, means: false alarms}
+        - {here: fish that slip through, means: misses}
+        - {here: how wide the meshes are, means: where the line is}
+      stops_working: >-
+        A net sorts by size and nothing else. A machine can look at many features at once, so a better one may make fewer
+        mistakes of both kinds.
+    exercise:
+      type: sort
+      ask: Which kind of mistake is worse here?
+      groups:
+        - name: A miss
+          items:
+            - text: A camera looks for an insect that ruins forests. An expert checks each alarm
+              say: >-
+                A false alarm costs the expert one look at a photo. An insect that nobody notices can spread.[@insects]
+            - text: At night, a detector in a hotel looks for smoke
+              say: Getting up for nothing is annoying. Sleeping on while it burns is far worse.
+            - text: A machine looks for cracks in train wheels. Somebody looks at each find again
+              say: One more look at a sound wheel takes a few minutes. A cracked wheel must not go back on the rails.
+        - name: A false alarm
+          items:
+            - text: A filter deletes junk mail at once, and nobody ever sees it again
+              say: An advert among your letters is gone in a second. An important letter would be lost for good.
+            - text: A garden alarm wakes the whole street, to keep cats off the lawn
+              say: A cat on the lawn does little harm. A street that is awake at three in the morning won't forgive you.
+            - text: In a quiz, buzzing wrongly costs all your points
+              say: Staying silent costs you one question, and buzzing wrongly costs you everything. So be careful.
+      hints:
+        - For each task, imagine both mistakes. What happens after each of them?
+
+  - id: four-guards
+    title: Four guards
+    about: accuracy-trap
+    text: >-
+      Four guards have each looked at the same 1,000 eggs. 10 of these eggs were foreign. The magpie wants to know who made the
+      fewest mistakes. Misses and false alarms both count.
+    uncited: Worked out by counting mistakes
+    exercise:
+      type: order
+      ask: Put the guards in order of how many mistakes they made.
+      ends: {first: Fewest, last: Most}
+      items:
+        - text: It found 6 of the 10 foreign eggs, and raised 1 false alarm
+          value: 4 + 1
+        - text: It never raised the flag
+          value: 10
+          say: >-
+            Whoever never raises the flag misses all 10. The other guard missed 4 and raised one false alarm. That makes fewer.
+        - text: It found all 10 foreign eggs, and raised 25 false alarms
+          value: 25
+          say: >-
+            It missed nothing, that is true. But 25 false alarms are 25 mistakes, and the guard that did nothing only has its 10
+            misses.
+        - text: It raised the flag for every single egg
+          value: 990
+          say: >-
+            It missed nothing either. But 990 of the 1,000 eggs belonged to the magpie, and each of them got a false alarm.
+      right: >-
+        The guard that did nothing comes second, and the careful one that missed no foreign egg is behind it. So the number of
+        mistakes alone doesn't show who helps the magpie.
+      hints:
+        - For each guard, count the foreign eggs that it missed. Then add its false alarms.
+
+  - id: notes-of-a-guard
+    title: Notes of a guard
+    about: false-alarms-and-misses
+    text: >-
+      In the evening, the tortoise writes down what it has learned today. For things that are rare, accuracy is usually a poor
+      number.[@poor-number] So from now on, the tortoise counts each kind of mistake on its own.
+    exercise:
+      type: fill
+      ask: Complete the notes of the tortoise.
+      text: >-
+        If I raise the flag for nothing, that is a [[false alarm]]. If I stay silent although an egg is foreign, that is a
+        [[miss]]. When foreign eggs are very [[rare]], I can sleep all day and still have a high accuracy. But then I am [[useless]].
+      extra: [common, perfect]
+      right: So a guard should always say two things. How many foreign eggs did it find, and how many false alarms did it raise?
+      wrong:
+        - tile: miss
+          gap: false alarm
+          say: In this sentence, the flag is up. Did the tortoise overlook something, or did it see something that wasn't there?
+        - gap: false alarm
+          say: The flag goes up, and there is nothing foreign. What do you call that when a smoke alarm does it?
+        - tile: false alarm
+          gap: miss
+          say: Here, the tortoise stays silent. Can there be an alarm of any kind when nobody has raised one?
+        - gap: miss
+          say: There was something to find, and nobody said a word. Think of a fire that the alarm doesn't notice.
+        - tile: common
+          gap: rare
+          say: >-
+            If there were many foreign eggs, each one that the tortoise overlooks would show in its accuracy. When does it not
+            show?
+        - gap: rare
+          say: This gap is about how many foreign eggs there are. Think of the lazy guard. In which nests did nobody notice it?
+        - tile: perfect
+          gap: useless
+          say: >-
+            A high accuracy sounds like that, and this is the trap. What did the lazy guard do for its 99%?
+        - gap: useless
+          say: What good was the guard that slept all day, although it was right 99 times out of 100?
+      hints:
+        - Two of the words are the names of mistakes. The other two tell you when a good number can fool you.
+
+  - id: behind-the-flags
+    title: Behind the flags
+    challenge: true
+    about: false-alarms-and-misses
+    text: >-
+      A good guard has looked at 1,000 eggs, and 50 of them were foreign. It found 8 out of every 10 foreign eggs. But it also
+      raised the flag for 60 of the magpie's own eggs. Now the magpie stands in front of all these flags.
+    uncited: Worked out by counting the flags
+    exercise:
+      type: number
+      ask: What percentage of the flags mark an egg that is really foreign?
+      answer: 40
+      unit: '%'
+      tolerance: 0.5
+      given: {foreign: 50, share: 0.8, alarms: 60}
+      check: foreign*share/(foreign*share + alarms)
+      right: >-
+        40 flags are right and 60 are wrong. So most of the flags are false alarms, although this guard judged 930 of the 1,000
+        eggs rightly. When something is rare, that happens easily.
+      wrong:
+        - answer: 80
+          say: >-
+            So many of the foreign eggs got a flag. The magpie asks the other way round. It stands in front of a flag, and wants to
+            know what is behind it.
+        - answer: 4
+          say: >-
+            40 out of all 1,000 eggs, that is right for the whole pile. But the magpie only looks at eggs with a flag. How many
+            are those?
+        - answer: 93
+          say: >-
+            This is the accuracy, and it sounds wonderful. But most of the right answers come from eggs without a flag. Count only
+            the eggs that have one.
+        - answer: 60
+          say: >-
+            That is the share of the wrong flags, so you have done all the hard work. What is left for the right ones?
+        - answer: 57.1
+          say: >-
+            You compared 80 with 60. But 80 stands for eight out of ten, and there aren't 100 foreign eggs here. How many did it
+            find among 50?
+        - answer: 45.5
+          say: >-
+            You counted all 50 foreign eggs as found. The guard only found eight out of ten. How many flags does that make?
+      otherwise: >-
+        Work out how many foreign eggs got a flag. Add the 60 false alarms. Then compare the right flags with all the flags.
+      hints:
+        - Eight out of ten, and there are 50 foreign eggs. How many flags are right?
+        - How many flags are there altogether?
+
+recap:
+  - A false alarm says yes where there is nothing. A miss says no where there is something.[@four-cases]
+  - Accuracy is the share of all answers that were right.[@accuracy]
+  - When one case in a hundred is special, a machine that always says no reaches 99% accuracy, and is useless.[@useless]
+  - Which kind of mistake is worse depends on the task.[@depends]
+
+cards:
+  - id: what-false-alarm
+    concept: false-alarms-and-misses
+    ask: A mail filter puts a letter from your aunt among the junk. Which kind of mistake is that?
+    answer: A false alarm. The filter said "junk", and it wasn't.[@four-cases]
+  - id: what-miss
+    concept: false-alarms-and-misses
+    ask: What is a miss?
+    answer: There was something to find, and the machine said no.[@four-cases]
+  - id: moving-the-line
+    concept: false-alarms-and-misses
+    ask: A filter should call fewer real letters junk, so somebody moves its line up. What is the price?
+    answer: It tends to miss more junk.[@trade]
+  - id: what-accuracy
+    concept: accuracy-trap
+    ask: What does accuracy tell you?
+    answer: How many of all the answers were right, whether they were yes or no.[@accuracy]
+  - id: why-worthless
+    concept: accuracy-trap
+    ask: How can a machine with 99% accuracy be useless?
+    answer: If only 1 case in 100 is special, it reaches 99% by always saying no.[@useless]
+
+adapted_from:
+  - source: google-machine-learning-crash-course
+    parts: The four cases, the mail filter with its line, the insect in the photos, and the machine that is right 99% of the time and useless
+    changes: Retold in simpler words, with magpies, eggs and drawings of our own.
+  - source: martinez-egg-rejection
+    parts: The cuckoo eggs in the nests of magpies
+    changes: Shortened to one sentence, as the frame for a made-up story.
+
+evidence:
+  - id: cuckoo
+    source: martinez-egg-rejection
+    where: Section "Why Is It That Some Female Magpies Cannot Get Rid Of Brood Parasite Eggs?", first paragraph and Figure 1
+    link: https://doi.org/10.3389/frym.2022.653292
+    says: >-
+      Great spotted cuckoos are brood parasites that use magpies as hosts. Female magpies can often reject foreign eggs from
+      their nests, but not every one of them can.
+  - id: four-cases
+    source: google-machine-learning-crash-course
+    where: Module "Classification", page "Thresholds and the confusion matrix", section "Confusion matrix", the table
+    link: https://developers.google.com/machine-learning/crash-course/classification/thresholding
+    says: >-
+      A classifier with two answers has four possible outcomes. A false positive is a real mail that is called spam, and a false
+      negative is a spam mail that is called not spam. The other two outcomes are right.
+  - id: accuracy
+    source: google-machine-learning-crash-course
+    where: Module "Classification", page "Accuracy, recall, precision, and related metrics", section "Accuracy", start
+    link: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    says: Accuracy is the proportion of all classifications that were correct, whether positive or negative.
+  - id: useless
+    source: google-machine-learning-crash-course
+    where: Page "Accuracy, recall, precision, and related metrics", section "Accuracy", last paragraph before the note
+    link: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    says: >-
+      If one class appears very rarely, say 1% of the time, a model that always predicts the other class would score 99% on
+      accuracy, although it is useless.
+  - id: threshold
+    source: google-machine-learning-crash-course
+    where: Page "Thresholds and the confusion matrix", start, up to the example with 0.99 and 0.51
+    link: https://developers.google.com/machine-learning/crash-course/classification/thresholding
+    says: >-
+      A model gives a value between 0 and 1. To sort mails into spam and not spam, people choose a threshold. Mails above it
+      count as spam, and those below don't.
+  - id: fraud
+    source: google-machine-learning-crash-course
+    where: Module "Datasets, generalization, and overfitting", page "Imbalanced datasets", section "Class-balanced datasets versus class-imbalanced datasets"
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets
+    says: In a data set of credit card payments, fraud might make up less than 0.1% of the examples.
+  - id: trade
+    source: google-machine-learning-crash-course
+    where: Page "Accuracy, recall, precision, and related metrics", section "Precision", last paragraph
+    link: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    says: >-
+      Raising the threshold tends to make false positives fewer and false negatives more numerous. Lowering it has the opposite
+      effect.
+  - id: depends
+    source: google-machine-learning-crash-course
+    where: Page "Accuracy, recall, precision, and related metrics", section "Choice of metric and tradeoffs", first paragraph and table
+    link: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    says: >-
+      What to look at depends on the costs, benefits and risks of the problem. In some tasks, false negatives are more
+      expensive than false positives, and in others it is the other way round.
+  - id: insects
+    source: google-machine-learning-crash-course
+    where: Page "Accuracy, recall, precision, and related metrics", third exercise at the end, on photos of insect traps
+    link: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+    says: >-
+      A classifier checks photos of insect traps for a dangerous invasive species. A false alarm is easy to handle, because an expert sees that the photo was misjudged. Missing the insect is very costly, because early detection is critical
+      to prevent an infestation.
+  - id: poor-number
+    source: google-machine-learning-crash-course
+    where: Page "Imbalanced datasets", section "The difficulty of training severely class-imbalanced datasets", note at the end
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets
+    says: Accuracy is usually a poor number for judging a model that was trained on data in which one class is rare.
