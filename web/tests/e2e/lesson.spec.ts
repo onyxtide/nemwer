@@ -85,13 +85,13 @@ async function solveAll(page: import('@playwright/test').Page, { wrong = false, 
   if (wrong) {
     await way(0, 2);
     await way(1, 2);
-    await way(2, 0);
+    await way(2, 2);
     await checkWrong();
     await way(1, 1);
   } else {
     await way(0, 2);
     await way(1, 1);
-    await way(2, 0);
+    await way(2, 2);
   }
   await checkRight();
 

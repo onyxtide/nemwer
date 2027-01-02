@@ -38,7 +38,7 @@ const parts = {
   'only-hidden': async ({ page, shot, check, press }) => { await shot('start'); await page.locator('.option').filter({ hasText: 'Tails every' }).click(); await check('wrong'); await press('Try again'); await page.locator('.option').filter({ hasText: 'Heads half' }).click(); await check('right'); },
   'blurred-cat': async ({ page, shot, check, press }) => {
     const way = async (row, which) => page.locator('.row').nth(row).locator('.arrow').nth(which).click();
-    await shot('start'); await way(0, 2); await way(1, 2); await way(2, 0); await check('wrong'); await press('Try again'); await way(1, 1); await check('right');
+    await shot('start'); await way(0, 2); await way(1, 2); await way(2, 2); await check('wrong'); await press('Try again'); await way(1, 1); await check('right');
   },
   'still-open': async ({ page, shot, check, press }) => {
     const sort = async (right) => { for (let i = 0; i < 9; i++) { const g = page.locator('.groups .button'); if (!(await g.count())) break; const words = await page.locator('.card-words').innerText(); const open = /only one|limit/.test(words); await g.nth(open === right ? 1 : 0).click(); if (i === 1) await shot(right ? 'part-again' : 'part'); } };
