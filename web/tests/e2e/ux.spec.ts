@@ -73,12 +73,16 @@ test('review supports Space/Enter reveal and 1-4 keyboard grading globally', asy
   if (onPhone()) await page.getByRole('button', { name: 'Lift them, 5 cards' }).click();
   await expect(page.getByText('Card 1 of 5')).toBeVisible();
 
+  // The count is there before the question is, and keys count only from then on
+  await expect(page.getByRole('button', { name: 'Show the answer' })).toBeVisible();
+
   // Move focus outside the recall section so shortcuts must work globally
   await page.locator('main').focus();
   await page.keyboard.press('Space');
   await expect(page.getByRole('button', { name: /^Good/ })).toBeVisible();
   await page.keyboard.press('2');
   await expect(page.getByText('Card 2 of 5')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Show the answer' })).toBeVisible();
 
   await page.locator('main').focus();
   await page.keyboard.press('Enter');
