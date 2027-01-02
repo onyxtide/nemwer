@@ -110,35 +110,35 @@ steps:
   - id: who-plays
     title: Who plays video games?
     text: >-
-      In a textbook, a tree guesses whether a student plays video games, yes or no. It has learned from 17 students, most of whom
-      don't play. Then it is tested on 8 new ones.[@video]
+      In a textbook, a decision tree asks one question after another about a student. Then it guesses whether this student plays
+      video games. It has learned from 17 students, most of whom don't play. Then it is tested on 8 new ones.[@video] Of these, 5
+      don't play.[@three-results]
     exercise:
       type: order
-      ask: What would you expect? Put the results in order.
-      ends: {first: Fewest right, last: Most right}
+      ask: Suppose that the tree has learned something useful. Which order would you expect?
+      ends: {first: Smallest share right, last: Largest share right}
       items:
         - text: A coin that is tossed for each new student
           value: 50
         - text: The simplest guess, always "no", for the new students
           value: 62.5
           say: >-
-            On average, a coin is right half of the time. When one answer is more common, always giving that one usually does
-            better.
+            On average, a coin is right half of the time, so for 4 of 8 students. For how many of the 8 would "no" be right?
         - text: The tree, for the new students
           value: 87.5
           say: >-
-            Whoever always says "no" looks at nothing. The tree asks questions about each student. If that didn't help, all the
-            work would have been for nothing.
+            Whoever always says "no" looks at nothing. The tree asks questions about each student. If it has learned something
+            useful, it should beat that.
         - text: The tree, for the students that it has learned from
           value: 94.1
           say: >-
             A machine usually does best on examples that it already knows. With new ones, some of the shine comes off.
       right: >-
-        In the book, "no" was right for 5 of the 8 new students, and the tree for 7. On its own 17 students, it was right 16
-        times. According to the book, these three nearly always come in this order.[@three-results]
+        In the book, the tree was right for 7 of the 8 new students, and for 16 of its own 17. According to the book, "no" and
+        the two results of the tree nearly always come in this order.[@three-results]
       hints:
         - The last lessons help here. On which students does a machine look better than it is?
-        - Which of the four doesn't even know that most students don't play?
+        - How many of the 8 would a coin get right, on average? And how many would "no" get right?
 
   - id: sun-in-basel
     title: Sunshine in Basel
@@ -411,10 +411,11 @@ evidence:
       a baseline for comparison, and a classifier should beat it.
   - id: video
     source: davies-crystal-ball-data-science
-    where: Section 27.1, pages 239 and 240, and the start of chapter 29, page 256
+    where: Sections 27.1 and 27.2, pages 239 to 242, and the start of chapter 29, page 256
     link: https://stephendavies.org/crystal1.pdf
     says: >-
-      The training data has 17 students, 10 who don't play video games and 7 who do. The test set has 8 other students.
+      The training data has 17 students, 10 who don't play video games and 7 who do. A decision tree goes from one question about
+      a student to the next, until it reaches an answer. The test set has 8 other students.
   - id: three-results
     source: davies-crystal-ball-data-science
     where: Section 29.2, page 259, the table with three quantities and the paragraph after it

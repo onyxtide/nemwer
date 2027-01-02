@@ -21,11 +21,12 @@ answers:
   - feature
   - beyond
   right: true
-- seal: 28e165f905ff
+- seal: 5245cd412171
   by: ai
-  'on': '2026-12-28'
-  note: Partly a guess. Nothing above says whether the tree beats "always no" on the new students, and with only
-    8 of them it could just as well fall behind.
+  'on': '2027-01-02'
+  note: Clear enough. The coin (50%) and the simplest guess (5 of 8) can be worked out. That a tree does better
+    on the students it has learned from than on new ones is not said in the text above, so I used my own knowledge
+    for that.
   step: who-plays
   answer:
   - 0
@@ -116,20 +117,25 @@ sources:
     the best you can do without other information, when the data are representative.
   evidence: prior
   verdict: supported
-- seal: 3fcc7c4a6964
-  by: ai
-  'on': '2026-12-28'
-  note: 'PDF, version 1.4, pages 239, 240 and 256. Counted in the tables: 17 students, 10 times “No” and 7 times
-    “Yes”, and 8 other students in the test set.'
-  evidence: video
-  verdict: supported
-- seal: 450c5e68406b
+- seal: 88055ffeed22
   by: ai
   'on': '2027-01-02'
-  note: Opened the PDF (version 1.4), printed page 259 (265 of the file). The table has 16/17, 7/8 and 5/8, and
-    says that they “will nearly always be in this order”. A classifier “had better outperform” always saying no,
-    or it is “pretty useless”. The table prints 82.5% for 7/8, a slip in the book (it is 87.5%). The lesson only
-    uses the counts. The coin isn't in the book, and the lesson doesn't say that it is.
+  note: 'Opened the PDF (version 1.4, copyright 2025), printed pages 238 to 242 and 256. The table on page 239 has
+    17 students, and page 240 counts 10 “No” and 7 “Yes”. Page 241 and Figure 27.1 show the tree: start at the root,
+    follow the matching branch at each node, and the leaf gives the prediction. Page 256 lists the 8 students of
+    the test set, who were kept apart from the training data. Remark: section 27.1 already starts on page 238, but
+    everything we use is on the named pages.'
+  evidence: video
+  verdict: supported
+- seal: 89a86695d4e4
+  by: ai
+  'on': '2027-01-02'
+  note: 'Same PDF, printed page 259. The table gives 16/17 on the training set, 7/8 on the test set and 5/8 for
+    just using the prior, which is explained as choosing “No”. So 5 of the 8 don''t play, and the list on page 256
+    shows the same. The text says that the three quantities “will nearly always be in this order”, and that a classifier
+    “had better outperform just using the prior” or it is “a pretty useless enterprise”. Remarks: the table prints
+    82.5% for 7/8, a slip in the book, because 7/8 is 87.5%, as the program output on the same page says. We only
+    use the counts. The book''s order doesn''t include the coin, and our text doesn''t say that it does.'
   evidence: three-results
   verdict: supported
 - seal: d1cff47b3959
@@ -177,11 +183,16 @@ reading:
   note: The river is a good picture for a head start that isn't your own work.
   part: the-simplest-guess
   verdict: ok
-- seal: 6b337cc7a9ca
+- seal: 5c2d0196ef35
   by: ai
   'on': '2027-01-02'
-  note: The closing reply gives the results as counts, but not those of the coin. "On average, a coin would get
-    4 of 8" would complete the row.
+  note: 'The order is the only sensible one: 4 of 8 for the coin, 5 of 8 for "no", then the tree on new and on known
+    students. Every wrong order gets at least one reply. The replies for the two tree items each settle one pair
+    ("it should beat that", "does best on examples that it already knows"), but none gives the whole order. A question,
+    as in the reply about "no", would leave more to the learner. The task itself doesn''t say what to order by.
+    Only the labels at the ends do, so "from the smallest to the largest share right" could go into the question.
+    With only 8 new students, chance could also change the order, but "expect" and "nearly always" leave room for
+    that.'
   part: who-plays
   verdict: ok
 - seal: f9f2b3dc367f
