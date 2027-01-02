@@ -174,11 +174,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/biophysics.csv`](../papers/biophysics.csv) lists 423 papers, all with a confirmed open licence. 8 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Molecular Biology (130), Biophysics (101), Structural Biology (53), Cell Biology (27), Atomic and Molecular Physics, and Optics (15), Cardiology and Cardiovascular Medicine (14), Physical and Theoretical Chemistry (11), Cellular and Molecular Neuroscience (7), Biomedical Engineering (6), Drug Discovery (5), Biomaterials (3), Cancer Research (3).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [Calcium waves](https://doi.org/10.1098/rstb.2007.2249)<br>Lionel F Jaffe, 2008, *Philosophical Transactions of the Royal Society B: Biological Sciences*<br>[`jaffe-calcium-waves`](../records/jaffe-calcium-waves.yaml) | [None shown](https://api.crossref.org/works/10.1098/rstb.2007.2249) | Calcium waves in eggs and other cells, by one of their discoverers. |

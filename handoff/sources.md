@@ -7,7 +7,7 @@ State on 27 December 2026. This page is for whoever looks after [`sources/`](../
 - The catalogue covers all 27 subjects: **1,989 records and 8,773 papers**. Every record says where its licence was read and what a lesson may do with the source.
 - **Papers come only from [our paper lists](../sources/papers/README.md).** On 27 December 2026 the project owner replaced the first lists with an audited one, and the check refuses the record of any other paper. Textbooks and courses don't have to be listed.
 - **59 ideas on merged maps rested only on papers outside these lists.** 50 of them have another source now, and [six have none](#ideas-without-a-source). The other three belong to ecology, and got theirs with its complete map ([52](https://github.com/onyxtide/nemwer/pull/52)).
-- **24 animal stories and four lessons still rest on such papers.** They are the next step. [What happens to them](#stories-of-animals-and-finished-lessons).
+- **Four lessons and one animal story still rest on such papers.** They are the next step. [What happens to them](#stories-of-animals-and-finished-lessons).
 - **The six subjects that were added on 26 December have their sources, and since 27 December their maps too.** Read [what to know about them](#the-six-new-subjects) first.
 - **Three owners were asked for permission.** Both co-authors of *Fundamentals of Biochemistry* have agreed. OpenStax replied that the request is under review, and 42 records still wait for it.
 - **The licence of 757 open sources rests only on what the publisher registered.** That is nearly always right, but not always. Read the article itself before a lesson adapts it.
@@ -29,8 +29,8 @@ State on 27 December 2026. This page is for whoever looks after [`sources/`](../
 
 The audited list doesn't have 2,295 papers of the first lists, and most classic papers were never in either, because they aren't open. So on 27 December 2026:
 
-- **321 records were deleted**, 177 at once and 144 after the ideas and stories that named them had other sources. No map, lesson or animal's story names them any more, only some older notes in `handoff/`. Git keeps them: `git log --diff-filter=D --name-only -- sources/records` shows their names.
-- **28 records stay for now** as `still_used` in [`outside.json`](../sources/papers/README.md#papers-outside-the-lists), because the story of an animal or a finished lesson still names them. Nothing new may name them.
+- **343 records were deleted**, 177 at once and 166 after the ideas and stories that named them had other sources. No map, lesson or animal's story names them any more, only some older notes in `handoff/`. Git keeps them: `git log --diff-filter=D --name-only -- sources/records` shows their names.
+- **Six records stay for now** as `still_used` in [`outside.json`](../sources/papers/README.md#papers-outside-the-lists), because the story of an animal or a finished lesson still names them. Nothing new may name them.
 - **4 records stay as `stricter_licence`.** The audited list has these papers as open ones, but the articles themselves are NonCommercial: `thanukos-adaptation-got-its-start`, `thompson-four-central-points-coevolution`, `stollar-protein-structure` and `santos-nanopore-16s-metabarcoding`.
 
 ### What happened to the ideas
@@ -168,12 +168,12 @@ These are the ideas that got a new source since 26 December 2026. Each summary w
 
 ### Stories of animals, and finished lessons
 
-- **24 animal stories rest on a paper outside the lists**, nearly always the study in which the animal was seen doing it. They are four in cell biology and 20 in quantum mechanics. Six more in ecology and in microbiology and immunology got other sources with their complete maps. A new source for a story means a new independent reader, because the story and its source are sealed.
+- **The animal stories are done, except one.** All those of cell biology, quantum computing and quantum mechanics rest on a listed paper or a textbook now. Left is the marbled crayfish in zoology (`reproduction-and-sex-systems`), whose story still names `vogt-marbled-crayfish`. A new source for a story means a new independent reader, because the story and its source are sealed.
 - **Four finished lessons cite such papers** as evidence, all in quantum mechanics: `first-look-checkpoint`, `seeing-without-touching`, `the-cat-in-the-box` and `two-ways-that-cancel-out`. None of them adapts anything from these papers.
 
 On 27 December 2026 the project owner decided to **replace all of them**: each of these stories gets another source, another story or another animal, and the four lessons are rewritten. Sources come from the lists or from a catalogued textbook. Until its turn comes, each story and lesson stays as it is.
 
-Quantum computing is finished, and so are 14 of the 18 stories in cell biology. Left are `ageing-cells`, `cell-signals`, `growth-signals` and `protein-addresses` in cell biology, which need another animal, then the 20 stories in quantum mechanics, and the four lessons last.
+Left are the four lessons of quantum mechanics, and the one story in zoology.
 
 ### In the open pull requests
 
@@ -306,7 +306,7 @@ python3 sources/build.py retractions    # every few weeks, and before lessons ar
 
 ## Next steps, in order
 
-1. **Give [the animal stories and four lessons](#stories-of-animals-and-finished-lessons)** a source from the lists or a textbook. Each one needs a new independent reader.
+1. **Give [the four lessons and the last animal story](#stories-of-animals-and-finished-lessons)** a source from the lists or a textbook. Each one needs a new independent reader.
 2. **Look for a source for [the six ideas that have none](#ideas-without-a-source)**, and for the seventeen of genetics. A change of `sources` needs no new reader.
 3. **Read the licences** of the sources that merged maps already name, always before a lesson adapts one. Then do the rest, subject by subject.
 4. **When a subject's pull request is ready,** take out [what isn't in the lists](#in-the-open-pull-requests), settle its [clashes](#clashes-with-open-pull-requests), add the subject to the records that it shares with another one, merge it, and run `python3 sources/build.py` once.

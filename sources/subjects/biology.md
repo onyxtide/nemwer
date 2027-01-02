@@ -146,6 +146,7 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 | Source | Licence | Notes |
 | --- | --- | --- |
 | [Black Tadpoles Have a Message For Predators: Stay Away!](https://doi.org/10.3389/frym.2026.1592598)<br>Vinícius de Avelar São Pedro and Julia Laura Pompeu de Abreu, 2026, *Frontiers for Young Minds*<br>[`sao-pedro-black-tadpoles`](../records/sao-pedro-black-tadpoles.yaml) | [CC BY 4.0](https://kids.frontiersin.org/articles/10.3389/frym.2026.1592598) | Written for young readers. An experiment with 300 clay tadpoles in three colours: black ones were attacked least, which speaks for a warning colour. |
+| [Having Babies in Soil: Is Sex Really Necessary?](https://doi.org/10.3389/frym.2021.611659)<br>Hüsna Öztoprak and others, 2021, *Frontiers for Young Minds*<br>[`oztoprak-babies-in-soil`](../records/oztoprak-babies-in-soil.yaml) | [CC BY 4.0](https://kids.frontiersin.org/articles/10.3389/frym.2021.611659) |  |
 | [Why Do Animals Get Old and Die?](https://doi.org/10.3389/frym.2021.530721)<br>André C. R. Martins and Josh Mitteldorf, 2021, *Frontiers for Young Minds*<br>[`martins-why-animals-get-old`](../records/martins-why-animals-get-old.yaml) | [CC BY 4.0](https://kids.frontiersin.org/articles/10.3389/frym.2021.530721) | Written for young readers. Several theories of ageing, among them the cost of repair, and animals that hardly seem to age. The authors argue against those of Williams and Kirkwood, and for their own, that ageing helps the community. Take from it what the theories say, not its verdict on them. |
 | [Are All Sponges Spongy?](https://doi.org/10.3389/frym.2022.682878)<br>Astrid Schuster, Brian W. Strehlow and Allison Perrigo, 2022, *Frontiers for Young Minds*<br>[`schuster-are-all-sponges-spongy`](../records/schuster-are-all-sponges-spongy.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3389/frym.2022.682878) |  |
 | [Atoll Islands Have Secret Superpowers Against Sea-Level Rise](https://doi.org/10.3389/frym.2026.1756248)<br>Sebastian Steibl and others, 2026, *Frontiers for Young Minds*<br>[`steibl-atoll-islands-sea-level`](../records/steibl-atoll-islands-sea-level.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.3389/frym.2026.1756248) |  |
@@ -233,11 +234,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/biology.csv`](../papers/biology.csv) lists 181 papers, all with a confirmed open licence. 36 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Ecology, Evolution, Behavior and Systematics (56), Molecular Biology (28), Aging (22), Genetics (17), Paleontology (14), Cell Biology (6), Astronomy and Astrophysics (6), Ecology (5), History and Philosophy of Science (5), Anthropology (2), Animal Science and Zoology (2), Biophysics (2).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [Telomeres and Longevity: Testing an Evolutionary Hypothesis](https://doi.org/10.1093/molbev/msm244)<br>M. F. Haussmann and R. A. Mauck, 2008, *Molecular Biology and Evolution*<br>[`haussmann-storm-petrel-telomeres`](../records/haussmann-storm-petrel-telomeres.yaml) | [None shown](https://api.crossref.org/works/10.1093/molbev/msm244) | Tests the elongation versus selection hypotheses for telomere length with age in Leach's storm petrels. |

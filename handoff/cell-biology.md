@@ -30,11 +30,10 @@ The map has 20 concepts at foundations, 77 at core, 85 at advanced and 22 at exp
 
 ## The animals' stories
 
-Since 27 December 2026 a story may rest only on a listed paper or an open textbook. 14 units have a new one, each read by an independent reader:
+Since 27 December 2026 a story may rest only on a listed paper or an open textbook. 18 units have a new one, each read by an independent reader:
 
-- **Eleven have a new animal:** `across-the-membrane` desert iguana, `becoming-different` mud snail, `building-a-body` snake, `cell-death` frog, `first-and-made-cells` mealybug, `go-or-wait` mother mouse, `inside-the-cell` Portuguese man-of-war, `measuring-cells` black flying fox, `power-stations` German wasp, `seeing-cells` spotted gar and `the-cell-as-a-system` lizard.
+- **Fifteen have a new animal:** `across-the-membrane` desert iguana, `ageing-cells` Dolly the sheep, `becoming-different` mud snail, `building-a-body` snake, `cell-death` frog, `cell-signals` spongy moth, `first-and-made-cells` mealybug, `go-or-wait` mother mouse, `growth-signals` racehorse, `inside-the-cell` Portuguese man-of-war, `measuring-cells` black flying fox, `power-stations` German wasp, `protein-addresses` Indian cobra, `seeing-cells` spotted gar and `the-cell-as-a-system` lizard.
 - **Three keep theirs, with another source:** `cancer-cells`, `repair-and-recycling` and `the-cells-edge`.
-- **Four still rest on a paper outside the lists:** `ageing-cells`, `cell-signals`, `growth-signals` and `protein-addresses`. The new animals chosen for them are used by other subjects now, so each needs another animal and a new reader.
 
 ### What the last readers left for the lessons
 
@@ -50,8 +49,10 @@ These are remarks of the readers, not errors in the map. Open the source before 
 - **`the-cell-as-a-system`:** in the story of the lizard, what is missing is the surroundings, not chance.
 - **`first-and-made-cells`:** a synthetic cell of July 2026 (preprint) grew, copied its DNA and divided. The Asgard archaeon that was grown showed no actin filaments in its cell body.
 - **`cancer-cells`:** `cell-invasion` could add "alone or in groups" (Lusby et al. 2022, 10.1042/BST20220452). `tumour-evolution` could need natural selection.
-- **`growth-signals`:** in the frog egg, beta-catenin seems to be saved by the protein Huluwa, without Wnt (Yan et al. 2018, 10.1126/science.aat1045). Brakes can also just steady a signal.
-- **`ageing-cells`:** an expression of concern (2026) stands on Demaria et al. 2014, so cite 10.1038/s41556-026-01948-2 instead.
+- **`growth-signals`:** in the frog egg, beta-catenin seems to be saved by the protein Huluwa, without Wnt (Yan et al. 2018, 10.1126/science.aat1045). Brakes can also just steady a signal. `map-kinase-cascade` could need `genetics/transcription`.
+- **`cell-signals`:** most smell receptors of insects are ion channels (Sato et al. 2008, 10.1038/nature06850), not G-protein-coupled receptors like ours. Say so when the spongy moth comes back in a lesson.
+- **`protein-addresses`:** the lesson on the Golgi should name exocytosis, the last step of the way out.
+- **`ageing-cells`:** "Was she born old?" needs a careful answer, because other cloned sheep aged in good health (Sinclair et al. 2016, 10.1038/ncomms12359). `telomere` could need the copying of DNA, and `hallmarks-of-ageing` could need `telomere`. An expression of concern (2026) stands on Demaria et al. 2014, so cite 10.1038/s41556-026-01948-2 instead.
 
 ## Agreements with other subjects
 
