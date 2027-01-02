@@ -5,25 +5,27 @@ question: How can a few qubits behave like a molecule?
 summary: How to let qubits evolve like another quantum system, how electrons are written in qubits, and how to find the energy of a molecule.
 
 animal:
-  model: superb-lyrebird
-  name: Superb lyrebird
+  model: viceroy
+  name: Viceroy butterfly
   story: >-
-    A male superb lyrebird can imitate a whole flock of birds of several species mobbing a predator,
-    down to the beating of wings. One bird acts out many, so well that other birds are fooled.
-  source: dalziell-lyrebirds
-  where: Summary
+    The viceroy and the monarch are two butterflies that have come to look alike, and both are
+    poisonous. A bird that got sick from a monarch also avoids what looks like one. So one can
+    stand in for the other.
+  source: arun-bright-colors-eat-me
+  where: '“Are Bright Animals Always Toxic?” and “What Happens When a Predator Eats a Toxic Animal?”, with Figure 1'
+  link: https://kids.frontiersin.org/articles/10.3389/frym.2024.1270515
 
 concepts:
   - id: hamiltonian-simulation
     title: Simulating time step by step
-    summary: Splits the evolution of a system into many short steps, each made of a few gates. Smaller steps make a smaller error.
+    summary: The simplest way splits a system's evolution into many short steps of simple gates. Shorter steps mean less error from splitting, but more gates.
     level: advanced
     needs: [rotation-gates, controlled-gates, quantum-mechanics/hamiltonian, quantum-mechanics/unitary-evolution]
     aliases: [trotterisation]
     sources: [fauseweh-quantum-many-body-simulations]
   - id: mapping-particles-to-qubits
     title: Electrons as qubits
-    summary: Rules such as the Jordan–Wigner transformation write electrons as rows of qubits, including the minus sign when two of them swap.
+    summary: Rules such as the Jordan–Wigner transformation use one qubit for each place an electron can take, and keep the minus sign when two electrons swap.
     level: advanced
     needs: [pauli-gates, tensor-products, quantum-mechanics/second-quantisation]
     aliases: [jordan-wigner-transformation]
@@ -36,7 +38,7 @@ concepts:
     sources: [tilly-variational-quantum-eigensolver]
   - id: analogue-simulation
     title: Analogue simulators
-    summary: Atoms or ions are arranged so that they obey the same rules as the system under study. No gates are needed.
+    summary: Atoms or ions are arranged so that they obey nearly the same rules as the system under study. No gates are needed.
     level: advanced
     needs: [hamiltonian-simulation, neutral-atom-qubits]
     aliases: [quantum-simulator]
@@ -66,6 +68,6 @@ lessons:
 
 checkpoint:
   id: simulating-nature-checkpoint
-  title: One bird, many voices
+  title: A good stand-in
   short: Checkpoint
   goal: Plan the simulation of a small quantum system, from its rules to its energy.

@@ -16,7 +16,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 *Open* counts the books, courses and databases that fit CC BY-SA lessons. *NC only* counts the sources that fit NonCommercial lessons only. *Papers* counts the lists of open papers.
 
 <!-- built by build.py: start -->
-3558 records and 8,750 papers, in 27 subjects.
+3539 records and 8,750 papers, in 27 subjects.
 
 | Subject | Open | NC only | Papers | Start with | Thin on |
 | --- | --- | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ The open textbooks, courses, databases and papers that Nemwer lessons can be bui
 | [Bioinformatics](subjects/bioinformatics.md) | 34 | 3 | 251 | [Introduction to Bioinformatics](https://bio.libretexts.org/Courses/Elmhurst_University/Introduction_to_Bioinformatics_(Mehta)), [Applied Bioinformatics](https://open.oregonstate.education/appliedbioinformatics/) | one textbook for the whole field |
 | [Biology](subjects/biology.md) | 50 | 5 | 181 | [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)), [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download) | a beginner's book without OpenStax text |
 | [Botany](subjects/botany.md) | 32 | 4 | 439 | [Inanimate Life](https://milnepublishing.geneseo.edu/botany/), [Introduction to Botany](https://bio.libretexts.org/Bookshelves/Botany/Introduction_to_Botany_(Shipunov)) | how plants work, beyond the basics |
-| [Cell biology](subjects/cell-biology.md) | 20 | 7 | 594 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
+| [Cell biology](subjects/cell-biology.md) | 21 | 7 | 594 | [Cell and Molecular Biology: What We Know and How We Found Out](https://minds.wisc.edu/bitstreams/e35d9175-346a-4462-a691-cfdb43c31083/download), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | stem cells, development, ageing |
 | [Ecology](subjects/ecology.md) | 55 | 5 | 406 | [Conservation Biology in Sub-Saharan Africa](https://www.openbookpublishers.com/books/10.11647/obp.0177), [BIS 2B: Introduction to Biology - Ecology and Evolution](https://bio.libretexts.org/Courses/University_of_California_Davis/BIS_2B%3A_Introduction_to_Biology_-_Ecology_and_Evolution) | a full university textbook |
 | [Genetics](subjects/genetics.md) | 24 | 6 | 468 | [Online Open Genetics](https://bio.libretexts.org/Bookshelves/Genetics/Online_Open_Genetics_(Nickle_and_Barrette-Ng)), [Biology](https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)) | human genetics, genome work since 2016 |
 | [Marine biology](subjects/marine-biology.md) | 47 | 3 | 415 | [Introduction to Oceanography](https://rwu.pressbooks.pub/webboceanography/), [Our World Ocean: Understanding the Most Important Ecosystem on Earth](https://geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)) | animals and their habitats |
