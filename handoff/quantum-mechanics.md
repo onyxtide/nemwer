@@ -105,12 +105,21 @@ Fixed the single `fix` unit (`symmetry`) from `reader-qm-3` (`ce454d9`) while ke
 | Lesson | Teaches | Built from |
 | --- | --- | --- |
 | [The cat in the box](../lessons/quantum-mechanics/the-cat-in-the-box/) | `superposition`, `born-rule`, `decoherence` | See the lesson |
-| [Two ways that cancel out](../lessons/quantum-mechanics/two-ways-that-cancel-out/) | `quantum-interference` | Hughes and others, Rioux and Watrous, with one paper on neutrons (Klepp and others), one on large molecules (Pedalino and others) and one on decoherence (Schlosshauer) |
+| [Two ways that cancel out](../lessons/quantum-mechanics/two-ways-that-cancel-out/) | `quantum-interference` | Hughes and others, Rioux and Watrous, with one paper on neutrons (Klepp and others), one on large molecules (Pedalino and others) and one on decoherence (Hance and Hossenfelder) |
 | [What a look changes](../lessons/quantum-mechanics/what-a-look-changes/) | `quantum-measurement` | Rioux, Hughes and others, Konijnenberg, Adam and Urbach, Crowell, Mercatelli for sunglasses, Hance and Hossenfelder for the open question |
-| [Seeing without touching](../lessons/quantum-mechanics/seeing-without-touching/) | `interaction-free-measurement` | Robens and others, Rioux, White and others, Kwiat and others |
+| [Seeing without touching](../lessons/quantum-mechanics/seeing-without-touching/) | `interaction-free-measurement` | Rioux |
 | [Checkpoint](../lessons/quantum-mechanics/first-look-checkpoint/) | nothing new, asks about all six ideas | The sources of the four lessons |
 
-One setup runs through the unit: two half-silvered mirrors with Exit A, where every photon leaves, and Exit B, which stays dark. Later lessons can use it without explaining it again. The third lesson asks for no danger and no harm: the cat only wakes up, and the story it comes from is named as "something far more dangerous".
+One setup runs through the unit: two half-silvered mirrors with Exit A, where every photon leaves, and Exit B, which stays dark. Later lessons can use it without explaining it again. The fourth lesson asks for no danger and no harm: the cat only wakes up.
+
+On 2 January 2027 four of these lessons changed, because nothing may rest on a paper outside the lists. Every claim that stayed has a source from the lists or an open textbook. These things left the lessons, and each could come back with a listed source that says it:
+
+- **The cat in the box:** the hammer and the flask are told as parts of our own machine. Schrödinger's own words, and how fast air and light hide the superposition of a grain of dust, are gone.
+- **Seeing without touching:** who first thought of it (Elitzur and Vaidman), that it has been done with photons, neutrons and single atoms, and the scan of a human hair. The chance of one third is worked out in the lesson and needs no source.
+
+The book by Landsman (`landsman-foundations-quantum-theory`) has a chapter on the measurement problem that may tell the story of the cat in full. Its publisher's site was down when these lessons were changed.
+
+Hints from the readers of these changes: a second source that names air molecules would make the step on the grain of dust in "The cat in the box" firmer, because Hance and Hossenfelder name dust and photons. The card on small steps in "Seeing without touching" could say why a hit gets unlikely: only the small turned part goes to the thing. The word "infrared" could become "light that our eyes can't see".
 
 What the independent readers found is worth knowing before the next unit:
 

@@ -2,9 +2,9 @@
 format: review/1
 lesson: seeing-without-touching
 answers:
-- seal: 3aa3747cf50e
+- seal: cc3b82a7a7fe
   by: ai
-  'on': '2026-12-25'
+  'on': '2027-01-02'
   step: a-light-sleeper
   answer:
   - 0
@@ -18,17 +18,15 @@ answers:
   - up
   - up
   right: true
-- seal: 325f9768cda3
+- seal: 280a7c0ef85e
   by: ai
-  'on': '2026-12-25'
-  note: Card A made me stop for a moment. Five clicks at Exit A make an empty box very likely, but a sleeping cat
-    could still do it (about 0.1%).
+  'on': '2027-01-02'
   step: what-a-click-tells
   answer:
   - - Exit B clicks
   - - No exit clicks, and you hear a miaow
-  - - Exit A clicks five times in a row
-    - Exit A clicks
+  - - Exit A clicks
+    - Exit A clicks five times in a row
   right: true
 - seal: b3d0612ebbe8
   by: ai
@@ -36,16 +34,18 @@ answers:
   step: when-silence-ends
   answer: 2
   right: true
-- seal: fbe43f78deaf
+- seal: '639548427482'
   by: ai
-  'on': '2026-12-25'
+  'on': '2027-01-02'
   step: a-ghost-in-the-box
   answer:
   - 0
   right: true
-- seal: 16b2f796b75f
+- seal: 9f29d8863e22
   by: ai
-  'on': '2026-12-25'
+  'on': '2027-01-02'
+  note: I worked it out as 25 / (25 + 50), which is 33.3%. "You go on like this" was clear only because the text
+    above says when to stop.
   step: try-again
   answer: 33.0
   right: true
@@ -68,9 +68,11 @@ answers:
   answer:
     rounds: 24.0
   right: true
-- seal: bfa1186ac4e2
+- seal: 61e0f2834fee
   by: ai
-  'on': '2026-12-25'
+  'on': '2027-01-02'
+  note: I took the values for six and thirty rounds from the table in the step before, 66% and 92.1%. Without it
+    I would have had to work them out.
   step: done-for-real
   answer:
   - 0
@@ -86,69 +88,40 @@ answers:
   answer: 20.0
   right: true
 sources:
-- seal: 4a3a9cfa5487
+- seal: e11eca3ef4c0
   by: ai
-  'on': '2026-12-25'
-  note: Opened the PDF on arXiv, pages 1 and 2. The summary and the exact words are right. The paper says that Elitzur
-    and Vaidman “introduced” such measurements.
-  evidence: first-story
+  'on': '2027-01-02'
+  note: LibreTexts page, through a fetch tool that gives short quotes. Sections 7.19 and 7.20. Both name the article,
+    its three authors and the November 1996 issue of Scientific American. Finding the obstruction or pebble "without
+    an interaction" is on both pages.
+  evidence: in-the-dark
   verdict: supported
-- seal: c519dfa1932a
+- seal: '782684548209'
   by: ai
-  'on': '2026-12-25'
-  note: Read the arXiv PDF, page 1, first paragraph of section I. The exact words stand there, and the next sentence
-    speaks of a “small perturbation” by momentum transfer. That this is always enough to wake the cat is not from
-    the paper. I took it as a rule of the story.
-  evidence: ordinary-seeing
-  verdict: supported
-- seal: eb0e9a3f753c
-  by: ai
-  'on': '2026-12-25'
-  note: Read section 7.19 up to the probability of 1 at D1. The two arms are equally long, the paths cancel out
-    at D2, and the exact words are there.
+  'on': '2027-01-02'
+  note: Read section 7.19 on LibreTexts through a fetch tool that returns excerpts. The exact words are there, followed
+    by D1. The next sentence says that the two paths interfere constructively at D1 and destructively at D2. Then
+    comes the probability of 1 at D1. The interferometer is called equal-arm. That things which leave the light
+    unchanged can't be found follows from this.
   evidence: empty-box
   verdict: supported
-- seal: 686fa1ef003e
+- seal: 25baeffd419f
   by: ai
-  'on': '2026-12-25'
-  note: 'Opened the LibreTexts page of section 7.19 with its first two figures. Without an obstruction the photon
-    is always registered at D1. With one, 50% are absorbed and 25% arrive at each detector. The exact words stand
-    there. Did the sum again with the other arm blocked, as in the lesson: amplitudes of size 0.5 at each detector,
-    so again 25%, 25% and 50%.'
+  'on': '2027-01-02'
+  note: Read section 7.19 on LibreTexts through a fetch tool that returns excerpts. The exact words are there. With
+    an obstruction in the upper arm, 50% are absorbed, 25% are detected at D1 and 25% at D2. Swapping the arms gives
+    the same chances. The 33% for repeated tries is not on the page, but follows from its numbers, as 25% out of
+    the 75% that end the search.
   evidence: cat-in-the-box
   verdict: supported
-- seal: efa23288847b
+- seal: b2b0c1bd544c
   by: ai
-  'on': '2026-12-25'
-  note: 'Opened the arXiv PDF, page 2, section II, second and third paragraphs, and figure 1. All points of our
-    summary and the exact words stand there. A remark: the paper says that the photon is blocked or absorbed. It
-    doesn''t mention photons that are thrown off their path. The claims still follow, because it says of any object
-    that a photon that touched it could not reach the detector.'
+  'on': '2027-01-02'
+  note: Read sections 7.19 and 7.20 on LibreTexts through a fetch tool that returns excerpts. The exact words are
+    there. Arrival at D2 signals the obstruction, which is detected without an interaction. Section 7.20 says the
+    same of the pebble. That absorbed photons reach no detector is not said in words, but follows from the shares
+    of 50%, 25% and 25%.
   evidence: click-means-there
-  verdict: supported
-- seal: 8050eb2eedc9
-  by: ai
-  'on': '2026-12-25'
-  note: Opened the PDF on arXiv, page 2. The exact words are there, and figure 1(b) shows 25% for the detector that
-    also clicks without an object.
-  evidence: a-says-little
-  verdict: supported
-- seal: 2718b2d61cab
-  by: ai
-  'on': '2026-12-25'
-  note: Read the arXiv PDF, page 1, first column. The authors stress that the term is “sensible only for objects
-    that completely block the beam”, and say that light and object are necessarily coupled. They call the possibility
-    of an interaction “crucial” for the high-efficiency schemes, the ones with many rounds.
-  evidence: must-be-possible
-  verdict: supported
-- seal: ccb03decf324
-  by: ai
-  'on': '2026-12-25'
-  note: 'Opened the arXiv PDF. The paragraph starts in the second column of page 2 and ends on page 3. It gives
-    25%, repeated measurements until the bomb has exploded, and 1/3 for 50:50 beam splitters. The exact words stand
-    there. Did the sum again: 0.25 / (0.25 + 0.50) = 1/3. A remark: the 50% is not in this paragraph, but in the
-    second one of section II. The lesson has it from cat-in-the-box.'
-  evidence: one-in-three
   verdict: supported
 - seal: 1c677a180fdd
   by: ai
@@ -158,44 +131,27 @@ sources:
     the same with flat and upright swapped.
   evidence: one-turn
   verdict: supported
-- seal: 0097f52fe59d
+- seal: fd41fd69cfdc
   by: ai
-  'on': '2026-12-25'
-  note: 'Read section 7.20 on LibreTexts. It gives 15° per cycle, 66% and 34% after six cycles, and 92% after thirty
-    cycles of π/60, which is 3°. Sums done again: 0.660 and 0.921. Swapping flat and upright changes nothing in
-    them.'
+  'on': '2027-01-02'
+  note: Read section 7.20 on LibreTexts through a fetch tool that returns excerpts. The part from "First consider
+    the case" has the 15° per cycle, the splitting and recombining, the 100% after six cycles without the pebble,
+    66% and 34% with it, and 92% for thirty cycles of π/60. I did the sums again. The cosine squared of 15° to the
+    power of 6 is 0.660, and that of 3° to the power of 30 is 0.921. That the pebble takes the upright part each
+    time is shown by the matrix, not said in words.
   evidence: rounds
   verdict: supported
-- seal: e3cfade184e6
+- seal: d1f4a0563bde
   by: ai
-  'on': '2026-12-25'
-  note: Read the arXiv PDF, abstract and the end of section I on pages 1 and 2. It names the first experiments with
-    photons and with neutrons, and its own with a single trapped atom.
-  evidence: done-with
-  verdict: supported
-- seal: bf68c5b87e55
-  by: ai
-  'on': '2026-12-25'
-  note: 'Read the arXiv PDF. Page 3, right column: a raw efficiency of 62.9%, “∼ 2/3 of the photons” with the object
-    in place. Figure 3 in the left column gives the losses per cycle. Page 1, second column, defines the efficiency,
-    and lost photons are not part of it.'
-  evidence: two-of-three
-  verdict: supported
-- seal: 67a64b0168bb
-  by: ai
-  'on': '2026-12-25'
-  note: 'Read the arXiv PDF: abstract, page 2 on the cw regime, and figure 4d. All four authors are also on the
-    paper of 1999. “Less than the classically expected amount” of light is said of the method in the abstract. The
-    paper gives no amount for the hair itself.'
-  evidence: hair
+  'on': '2027-01-02'
+  note: LibreTexts page, through a fetch tool that gives short quotes. Section 7.20, last paragraph. The exact words
+    are there, after "increases the reliability of the method".
+  evidence: hard-to-do
   verdict: supported
 reading:
-- seal: b58e4f06f9a3
+- seal: 816078bdc354
   by: ai
-  'on': '2026-12-25'
-  note: 'True, easy to follow, and only one good answer. Both wrong answers are met kindly. A small idea only: somebody
-    could think of seeing the cat as a dark outline against the back of the box. The answer stays right, because
-    the light that is missing there has hit the cat.'
+  'on': '2027-01-02'
   part: a-light-sleeper
   verdict: ok
 - seal: 9aa614237f1b
@@ -203,9 +159,12 @@ reading:
   'on': '2026-12-25'
   part: into-the-lower-way
   verdict: ok
-- seal: 99902a7932eb
+- seal: efccdafbd18a
   by: ai
-  'on': '2026-12-25'
+  'on': '2027-01-02'
+  note: The table settles every item. For five clicks in a row, "very unlikely" takes for granted that a cat was
+    not almost certain beforehand, which is fine here. The text already gives the answer for Exit B, so that item
+    is easy.
   part: what-a-click-tells
   verdict: ok
 - seal: 1c01a2d3289f
@@ -215,15 +174,16 @@ reading:
     and "The cat is still asleep" rests more on there being only one photon.'
   part: when-silence-ends
   verdict: ok
-- seal: 83174e4efad5
+- seal: b0213ef88e95
   by: ai
-  'on': '2026-12-25'
+  'on': '2027-01-02'
   part: a-ghost-in-the-box
   verdict: ok
-- seal: c737e22a7fbd
+- seal: 95a75b94eb60
   by: ai
-  'on': '2026-12-25'
-  note: 'The numbers are right: 25%, then 31.25%, and 33.3% in the end.'
+  'on': '2027-01-02'
+  note: Somebody who types the fraction 1/3 or 0.33 may land at "below 25" and read a reply that doesn't fit. The
+    unit % should prevent most of that.
   part: try-again
   verdict: ok
 - seal: 1b1d259524a0
@@ -242,13 +202,11 @@ reading:
     90°, because that is why fewer rounds need bigger turns.
   part: many-small-turns
   verdict: ok
-- seal: b02a586823ab
+- seal: 498a0dcce065
   by: ai
-  'on': '2026-12-25'
-  note: 'The order is clear, and the values 0, 25%, 33%, 66% and 92% are right. So are the comparisons in the replies:
-    six risks of 7% stay below 50%, and a fifth of the turn has about a twenty-fifth of the risk. An idea only:
-    "with small turns" could sound as if the turns were equally big for six and for thirty rounds. The slider and
-    the reply make it clear.'
+  'on': '2027-01-02'
+  note: The numbers and all replies hold. A word on whether somebody has really built the setup with many rounds
+    would be welcome, as many will ask.
   part: done-for-real
   verdict: ok
 - seal: 5850c870586c
@@ -257,15 +215,12 @@ reading:
   note: 10 of 50 is 20%, and each wrong number gets a reply that fits it.
   part: what-exit-a-says
   verdict: ok
-- seal: dd9f8d2edaf3
+- seal: 95b986b83940
   by: ai
-  'on': '2026-12-25'
-  note: 'Recap and cards are true, and match the steps. Ideas for better words. The card better-with-small-steps
-    leaves out why it works: only the small flat part is sent where the thing could be, so only it can hit the thing.
-    Turning alone finds nothing. The third recap line needs "with two half-silvered mirrors", because the thirty
-    rounds also use one photon, and it doesn''t say what happens in the last 25% (Exit A, nothing learned). In the
-    outcomes, "how many small steps improve it" can be read as a number of steps or as "how taking many small steps
-    improves it". In the word list, "something is there with light that never hit it" is easy to misread; "using
-    light that never hit it" is clearer.'
+  'on': '2027-01-02'
+  note: 'The numbers are right, also the 92% for thirty rounds. The card better-with-small-steps leaves out why
+    a hit gets unlikely: only the small turned part goes to the thing. One more sentence would make the answer complete
+    without the lesson at hand. The recap could also say that a click at Exit A leaves the question open, as the
+    outcomes promise.'
   part: lesson
   verdict: ok

@@ -205,11 +205,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/cell-biology.csv`](../papers/cell-biology.csv) lists 594 papers, all with a confirmed open licence. 18 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Cell Biology (183), Molecular Biology (167), Genetics (33), Cancer Research (29), Physiology (25), Plant Science (24), Cellular and Molecular Neuroscience (22), Oncology (21), Aging (18), Immunology (12), Biophysics (7), Parasitology (5).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [Production of different phenotypes from the same genotype in the same environment by developmental variation](https://doi.org/10.1242/jeb.008755)<br>Günter Vogt and others, 2008, *Journal of Experimental Biology*<br>[`vogt-marbled-crayfish`](../records/vogt-marbled-crayfish.yaml) | [None shown](https://api.crossref.org/works/10.1242/jeb.008755) | How crayfish with the same genes, raised in the same way, still come to differ. |
