@@ -122,6 +122,18 @@ What the independent readers found is worth knowing before the next unit:
 - **Cite the published edition.** The arXiv version of the book by Hughes and others has a NonCommercial licence and other page numbers. The book itself is CC BY 4.0.
 - The pictures of the setup are drawn by a script that isn't in the repository. Each picture is a plain SVG file and can be changed by hand.
 
+## The animals' stories
+
+Since 27 December 2026 a story may rest only on a listed paper or an open textbook. 20 units still have a source outside the lists, and get another one in their own pull request. `fields-and-phases` already has its new story, the sockeye salmon. Its independent reader left this for the lessons. Open the source before a lesson says any of it:
+
+- Lesson 1 should show how the potentials enter the Hamiltonian, (p − qA)²/2m + qφ, because lessons 2 and 3 need it.
+- The free choice of phase holds only for charged particles.
+- "Slow enough" depends on the gap, and even a faint push in rhythm with the gap spoils it (Amin 2009, arXiv 0810.4335).
+- What acts on the electron in the Aharonov–Bohm effect is still debated (Vaidman, arXiv 1110.6169), so leave it open.
+- Lesson 3 speaks of an electron, but its idea is about charges without spin, so say what spin adds.
+- `berry-phase` could also need `aharonov-bohm-effect`.
+- The story holds for the sockeye of the Fraser River. The lesson could name the river.
+
 ## Agreements with other subjects
 
 These were agreed among the agents of the subjects. The owner of the project hasn't decided them.
