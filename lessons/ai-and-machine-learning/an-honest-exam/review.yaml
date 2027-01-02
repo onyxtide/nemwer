@@ -1,0 +1,249 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: an-honest-exam
+answers:
+- seal: f7ca11e353c3
+  by: ai
+  'on': '2026-12-28'
+  step: same-sheet
+  answer:
+  - down
+  - same
+  - up
+  right: true
+- seal: 66a2f377059b
+  by: ai
+  'on': '2026-12-28'
+  step: full-marks
+  answer:
+  - 0
+  right: true
+- seal: 4350f40fc3a3
+  by: ai
+  'on': '2026-12-28'
+  step: into-the-drawer
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  right: true
+- seal: f114daedea3c
+  by: ai
+  'on': '2027-01-02'
+  step: three-drawers
+  answer: 1
+  right: true
+- seal: 7a89a89b237c
+  by: ai
+  'on': '2027-01-02'
+  step: wobbly-line
+  answer:
+    wobble: 4.0
+  right: true
+- seal: 1146b0e313f2
+  by: ai
+  'on': '2027-01-02'
+  note: 'Clear overall. C took a moment: counting only from one is learning a sequence by heart, but the text speaks
+    of failing on new examples.'
+  step: by-heart
+  answer:
+  - - Somebody knows one way to the station. A closed street, and they are lost
+    - A child can count to ten, but only when starting from one
+    - A machine knows 100 of 100 old birds, and 58 of 100 new ones
+  - - A cook makes a good soup from vegetables that are new to the kitchen
+    - After practising 3 + 4, a child works out 30 + 40 as well
+    - A machine knows 91 of 100 old birds, and 89 of 100 new ones
+  right: true
+- seal: 3f8e16bd7acd
+  by: ai
+  'on': '2027-01-02'
+  note: Clear. I took "knows by heart" to mean all 50 copies are right, so 35 of the 50 new mails.
+  step: copies
+  answer: 70.0
+  right: true
+- seal: b384936a5c36
+  by: ai
+  'on': '2027-01-02'
+  step: three-piles
+  answer:
+  - training set
+  - validation set
+  - test set
+  - once
+  right: true
+- seal: de53a2efe479
+  by: ai
+  'on': '2026-12-28'
+  step: summer-days
+  answer: 3
+  right: true
+- seal: 6ae70fe9603b
+  by: ai
+  'on': '2026-12-28'
+  step: the-lucky-one
+  answer: 1.0
+  right: true
+sources:
+- seal: 75ef6f6bbb8e
+  by: ai
+  'on': '2027-01-02'
+  note: Opened the PDF (version 1.4), section 26.2.1, printed pages 233 and 234 (239 and 240 of the file). With
+    the same exam twice, students “could simply memorize the answers” and “all get their A's back”. On a new exam,
+    somebody who only memorised would “probably” do badly.
+  evidence: same-exam
+  verdict: supported
+- seal: 8d2496ffedfb
+  by: ai
+  'on': '2027-01-02'
+  note: 'Same PDF and pages. The bold sentence says that testing on training data gives “an overly optimistic estimate”,
+    and the last paragraph asks for “representative, but different, examples”. The text and the recap say that the
+    result “would look better than it is”. The card says it more clearly: better than the machine is.'
+  evidence: iron-rule
+  verdict: supported
+- seal: 1c09b33e164c
+  by: ai
+  'on': '2026-12-28'
+  note: PDF, version 1.4, page 233, second paragraph. It says that the true answer is known for each test example,
+    and that accuracy is usually the percentage of test points that the classifier got right. That the names are
+    hidden from the machine is said most clearly on page 232, item 2 of the list in the same section.
+  evidence: test-count
+  verdict: supported
+- seal: 79de926bb032
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the page “Dividing the original dataset”, last updated 2025-12-03. The start of the section says
+    all of it.
+  evidence: split
+  verdict: supported
+- seal: ca226fc1f186
+  by: ai
+  'on': '2027-01-02'
+  note: 'Opened the course page (last updated 2025-12-03). The list at the end of the section names all four points:
+    large enough, representative of the data set as a whole, representative of the real-world data, and zero examples
+    duplicated in the training set.'
+  evidence: good-test-set
+  verdict: supported
+- seal: d844108747f4
+  by: ai
+  'on': '2027-01-02'
+  note: 'Opened the first link (page last updated 2025-12-03). The first two paragraphs of the section "Additional
+    problems with test sets" give the 99% precision on both sets, the lower precision one would probably expect,
+    the many duplicates in the test set, the advice to delete them, and that only new examples are a fair test.
+    The sum is right: 85 - 50 = 35, and 35 of 50 is 70%.'
+  evidence: copies
+  verdict: supported
+- seal: 81cafd987dd0
+  by: ai
+  'on': '2027-01-02'
+  note: 'Opened the course page. First answer of the first exercise: “The more often you use the same test set,
+    the more likely the model closely fits the test set.” After Figure 10: the sets “wear out” with repeated use.
+    The lesson says “may end up”, which is careful enough.'
+  evidence: wear-out
+  verdict: supported
+- seal: 3825097842bc
+  by: ai
+  'on': '2027-01-02'
+  note: Opened the course page. Three subsets are called “a better approach”. The validation set “performs the initial
+    testing on the model as it is being trained”, and the test set is there to double-check. That the model is changed
+    in between is in the sentence on “Tweak model” just before Figure 10.
+  evidence: validation
+  verdict: supported
+- seal: 207704c67bfe
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the course notes, section “Validation sets for Hyperparameter tuning”. It says “never be touched
+    until one time at the very end”, and calls the validation set “a fake test set”. The mock exam is a fair picture
+    for that.
+  evidence: once
+  verdict: supported
+- seal: 3d011baee527
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the page “Overfitting”. The first answer of the first exercise says it. That the test set doesn't
+    hold only one kind isn't said in these words, but it follows when the parts are similar.
+  evidence: shuffle
+  verdict: supported
+- seal: 94dfe1ea3f9c
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the page “Overfitting”. The first paragraph and the section “Fitting, overfitting, and underfitting”
+    say all of it.
+  evidence: overfitting
+  verdict: supported
+- seal: c11c4c18d087
+  by: ai
+  'on': '2026-12-28'
+  note: Opened the page. The third point of the list and the first answer of the second exercise say it. The source
+    says that the ground truth “tends to change over time”, and our summary says a little less with “can”.
+  evidence: real-world
+  verdict: supported
+reading:
+- seal: 323ddb644919
+  by: ai
+  'on': '2026-12-28'
+  part: same-sheet
+  verdict: ok
+- seal: dbfe8fe3e74c
+  by: ai
+  'on': '2026-12-28'
+  part: full-marks
+  verdict: ok
+- seal: 895c373dcd43
+  by: ai
+  'on': '2026-12-28'
+  part: into-the-drawer
+  verdict: ok
+- seal: b34afed973ca
+  by: ai
+  'on': '2027-01-02'
+  note: In the reply to the first drawer, "so half of it is right" can be read as half of the cards. "So one of
+    the two rules is kept" would be clearer. The picture matches its description, and shape and lines carry everything
+    without colour.
+  part: three-drawers
+  verdict: ok
+- seal: 8e303cdda171
+  by: ai
+  'on': '2027-01-02'
+  note: I recomputed both numbers from the points and the curve. They agree, and the goal is met at 3, 4 and 5.
+    At 5 the line is off by 1.4 and 1.75 minutes, so "about as much" is a little generous there.
+  part: wobbly-line
+  verdict: ok
+- seal: 9ecd1541c418
+  by: ai
+  'on': '2027-01-02'
+  part: by-heart
+  verdict: ok
+- seal: 2849bafd9c52
+  by: ai
+  'on': '2027-01-02'
+  note: 'The sum is right, 35 of 50. Each reply meets its slip. Idea only: in the last reply, "on both sides" could
+    say "from the mails and from the right answers".'
+  part: copies
+  verdict: ok
+- seal: 1655ffeba0c7
+  by: ai
+  'on': '2027-01-02'
+  note: 'Each gap has one good tile, and the replies lead on without naming it. Idea only: "only often" is no English
+    phrase, so the last gap nearly solves itself. The task line also doesn''t say what to do.'
+  part: three-piles
+  verdict: ok
+- seal: 813ce06e967e
+  by: ai
+  'on': '2026-12-28'
+  note: A specialist may remark that shuffled days of one summer are not quite independent, and that the next summer
+    may differ too. It does no harm here.
+  part: summer-days
+  verdict: ok
+- seal: 3fab02b26896
+  by: ai
+  'on': '2027-01-02'
+  note: '"A miracle" is a strong word for 1 in 1,024, but the next sentence puts it right.'
+  part: the-lucky-one
+  verdict: ok
+- seal: c70c2e4b06e7
+  by: ai
+  'on': '2026-12-28'
+  part: lesson
+  verdict: ok

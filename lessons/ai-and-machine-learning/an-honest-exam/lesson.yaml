@@ -1,0 +1,550 @@
+format: lesson/1
+id: an-honest-exam
+title: An honest exam
+language: en
+licence: CC-BY-SA-4.0
+written_by: ai
+
+outcomes:
+  - Explain why a machine must be tested on examples that it has never seen
+  - Set up a fair test, step by step
+  - Recognise a machine that has only learned by heart
+  - Find out why a good result may still mislead
+
+terms:
+  - id: training-set
+    term: training set
+    means: The examples that a machine learns from.
+  - id: test-set
+    term: test set
+    means: Examples that the machine doesn't get to see while it learns. They are kept for the test at the end.
+  - id: validation-set
+    term: validation set
+    means: Examples for trying out which version of a machine works best, before the real test.
+
+steps:
+  - id: same-sheet
+    title: The same sheet again
+    about: test-data
+    text: >-
+      The tortoise has opened a school, for children and machines. On Monday it hands out a practice sheet. On Friday, the
+      test has exactly the same questions.
+
+      One pupil has understood them. Another has only learned the answers by heart. Both get full marks.[@same-exam]
+    exercise:
+      type: predict
+      ask: What would you expect to happen to each of these?
+      change: For the next test, the tortoise writes new questions of the same kind.
+      items:
+        - text: The marks of the pupil who has learned the answers by heart
+          goes: down
+          say: >-
+            The old answers don't fit the new questions. Until now, nobody could see that there was nothing behind them.
+        - text: The marks of the pupil who has understood
+          goes: same
+          say: >-
+            The questions are new, but they are of the same kind. Whoever has understood them can answer these as well.
+        - text: How much the marks tell the tortoise about its pupils
+          goes: up
+          say: >-
+            With the old sheet, both had full marks, and nobody could tell them apart. Now the marks show who has learned
+            what.
+      hints:
+        - What can somebody do with an answer that they know by heart, when the question is a new one?
+
+  - id: full-marks
+    title: Full marks for the machine
+    about: test-data
+    text: >-
+      Now for the first machine. You know it already. It names a bird by its nearest neighbour. It has stored 200 penguins with
+      their names, and no two of them are alike.
+
+      The tortoise asks it about the same 200 penguins, one by one. The machine gets every single one right.
+    uncited: Follows from the way a nearest neighbour is found
+    exercise:
+      type: choice
+      ask: How did it manage that?
+      options:
+        - text: Each penguin found itself in the list
+          correct: true
+          say: >-
+            Yes. Nothing is nearer to a penguin than its own entry. So it always gets its own name back, and the full marks
+            say nothing about other birds.
+        - text: With 200 birds, it had learned the species well
+          say: >-
+            More birds do help with new ones. But try it with a list of only three birds. How many of these three would it get
+            right?
+        - text: It had found a rule that fits all penguins
+          say: >-
+            A rule like that would be worth a lot. But this machine makes no rules at all. What does it do instead when you
+            show it a bird?
+        - text: These 200 were easy to tell apart
+          say: >-
+            Maybe they were. But swap them for the 200 hardest birds in the world, and store those. Would the machine do any
+            worse on them?
+      hints:
+        - The machine looks for the stored bird that is most similar. Which one is that, if the bird itself is in the list?
+
+  - id: into-the-drawer
+    title: Into the drawer
+    about: test-data
+    text: >-
+      So nobody should test a machine on the examples that it has learned from. The result would look better than it
+      is.[@iron-rule] Instead, people split their examples. The machine learns from one part, the [training
+      set](#training-set). Another part waits for the test, the [test set](#test-set).[@split]
+    analogy:
+      picture: A driving test in a town that you don't know
+      stands_for:
+        - {here: the streets where you have practised, means: the training set}
+        - {here: the unknown streets of the test, means: the test set}
+        - {here: driving well there too, means: right answers for new examples}
+      stops_working: >-
+        After a driving test that went wrong, you practise and try again. A machine should meet its test set only once, at the
+        very end.
+    exercise:
+      type: order
+      ask: Put the steps of an honest test in order.
+      ends: {first: First, last: Last}
+      items:
+        - text: Shuffle all the cards with named birds
+        - text: Lock some of them away in a drawer
+          say: >-
+            If the pile is still sorted, the drawer gets only birds of one kind. So the pile has to be well mixed before you
+            divide it.
+        - text: Let the machine learn from the other cards
+          say: >-
+            Once the machine has seen a card, that card is spoilt for the test. So the drawer has to be locked before the
+            learning starts.
+        - text: Show it the birds from the drawer, without their names
+          say: >-
+            The test only makes sense when there is something to test. The machine has to finish its learning first.
+        - text: Compare its answers with the names
+          say: >-
+            There is nothing to compare before the machine has answered. The names on the cards are the key to the test.
+      right: >-
+        The names of the birds in the drawer are known, only not to the machine. That is why you can count how many it gets
+        right.[@test-count]
+      hints:
+        - Which step makes sure that both piles look alike?
+        - The machine mustn't see the cards in the drawer while it learns.
+
+  - id: three-drawers
+    title: Three drawers
+    about: test-data
+    text: >-
+      How should the cards be divided? A test set has to look like the examples as a whole, and none of its cards may be in
+      the training set as well.[@good-test-set]
+
+      Three pupils have each filled a drawer. A circle is an Adélie, and a square is a gentoo. A dotted line joins two copies of
+      the same card.
+    exercise:
+      type: spot
+      ask: Which drawer gives an honest test?
+      figure:
+        file: figures/three-drawers.svg
+        alt: >-
+          Three rows, each with cards to learn from and a drawer with four cards. The first drawer has only squares. The
+          second has circles and squares. So has the third, but dotted lines join each of its cards to one on the left.
+      places:
+        - part: drawer-sorted
+          find: The first drawer, with four squares and no circle
+          say: >-
+            None of these cards was seen before, so half of it is right. But the pile wasn't shuffled. What would you learn
+            about the Adélies from this test?
+        - part: drawer-mixed
+          find: The second drawer, with two circles and two squares
+          correct: true
+          say: >-
+            Yes. Both species are in the drawer, as in the pile, and not one of these cards is among those to learn from.
+        - part: drawer-copies
+          find: The third drawer, whose cards are joined to cards on the left by dotted lines
+          say: >-
+            Both species are there, which is good. But follow the dotted lines. The machine has already learned from each of
+            these cards. What did the pupil with the old sheet show us?
+      hints:
+        - Check two things. Are both species in the drawer? And are its cards new to the machine?
+
+  - id: wobbly-line
+    title: The wobbly line
+    about: generalisation
+    text: >-
+      Now the lesson is about ice lollies, and how long they last at different temperatures. The tortoise has seven measurements, and a machine
+      draws a line through them, to guess all the others. It can draw it stiff or wobbly.
+
+      Later, six new measurements come in, marked N. All of them are made up.
+    uncited: A puzzle with invented numbers
+    exercise:
+      type: explore
+      ask: How wobbly may the line be? Bring it as close as you can to the new points.
+      controls:
+        - {id: wobble, label: How wobbly the line may be, from: 0, to: 12, step: 1, start: 12}
+      values:
+        c: min(wobble/4, 1)
+        t: max(wobble - 4, 0)/8
+        known: (abs(-5.6*(1 - c) - 1.6*c + 1.6*t) + abs(1.6*(1 - c) + 1.6*c - 1.6*t) + abs(0.8*(1 - c) - 1.6*c + 1.6*t) + abs(4.8*(1 - c) + 1.6*c - 1.6*t) + abs(0.8*(1 - c) - 1.6*c + 1.6*t) + abs(1.6*(1 - c) + 1.6*c - 1.6*t) + abs(-5.6*(1 - c) - 1.6*c + 1.6*t))/7
+        fresh: (abs(-3.2*(1 - c) - 1.4*c + 4.0*t) + abs(3.2*(1 - c) + 1.8*c - 4.0*t) + abs(4.5*(1 - c) + 1.5*c + 4.0*t) + abs(1.3*(1 - c) - 1.7*c - 4.0*t) + abs(3.0*(1 - c) + 1.6*c + 4.0*t) + abs(-3.3*(1 - c) - 1.5*c - 4.0*t))/6
+      graph:
+        alt: >-
+          Seven known points and six marked N fall in a bend from the upper left to the lower right. A stiff line cuts
+          through them, a slightly bent one runs along them, and a very wobbly one hits each known point and swings far away
+          in between.
+        x: {label: Temperature in °C, from: 10, to: 38}
+        y: {label: Minutes until it has melted, from: 0, to: 45}
+        curves:
+          - {label: The line of the machine, y: '(1 - c)*(50.6 - 1.4*x) + c*(4 + (38 - x)^2/20) + t*(1.6*cos(pi*(x - 12)/4) + 4*sin(pi*(x - 12)/4))', colour: blue}
+        points:
+          - {x: 12, y: 39.4}
+          - {x: 16, y: 26.6}
+          - {x: 20, y: 21.8}
+          - {x: 24, y: 12.2}
+          - {x: 28, y: 10.6}
+          - {x: 32, y: 4.2}
+          - {x: 36, y: 5.8}
+          - {x: 14, y: 34.2, label: N}
+          - {x: 18, y: 22.2, label: N}
+          - {x: 22, y: 15.3, label: N}
+          - {x: 26, y: 12.9, label: N}
+          - {x: 30, y: 5.6, label: N}
+          - {x: 34, y: 6.3, label: N}
+      readouts:
+        - {label: 'Off the known points, on average', value: known, unit: min}
+        - {label: 'Off the new points, on average', value: fresh, unit: min}
+      goal: fresh < 1.9
+      solution: {wobble: 4}
+      right: >-
+        The line now follows the bend, and hardly any of the little bumps. It is off by about as much on the new points as on the
+        known ones.
+      wrong:
+        - when: wobble > 9
+          say: >-
+            The line hits the known points almost perfectly, or even exactly. Now look at the new ones. The line has learned
+            each bump by heart, and bumps don't come back in the same places.
+        - when: wobble > 5
+          say: >-
+            The line still follows some of the little bumps, and those don't come back in the new points. Make it a little stiffer,
+            and watch the second number.
+        - when: wobble < 3
+          say: >-
+            Now the line is too stiff. The points clearly lie on a bend, and it can hardly follow. So it misses the old and the
+            new ones. Allow a little more.
+      hints:
+        - Watch the second number. The first one only tells you how well the machine knows its own examples.
+        - Go down from the wobbly end, and stop when the second number begins to rise again.
+
+  - id: by-heart
+    title: By heart, or understood?
+    about: generalisation
+    text: >-
+      A machine can match its examples so closely that it fails on new ones. This is called overfitting. The opposite is what
+      we want. A machine that has got the idea also makes good guesses about something new.[@overfitting]
+    exercise:
+      type: sort
+      ask: Who has only learned by heart, and who has got the idea?
+      groups:
+        - name: Only by heart
+          items:
+            - text: A machine knows 100 of 100 old birds, and 58 of 100 new ones
+              say: Perfect on what it knows, and lost on what it doesn't. The gap between the two numbers gives it away.
+            - text: A child can count to ten, but only when starting from one
+              say: The row works like a song. Asked what comes after six, the child has to sing it from the beginning.
+            - text: Somebody knows one way to the station. A closed street, and they are lost
+              say: Every turn is remembered, but not where the station is. With a map in mind, the closed street would be no problem.
+        - name: Got the idea
+          items:
+            - text: A machine knows 91 of 100 old birds, and 89 of 100 new ones
+              say: >-
+                It isn't perfect on the old birds. But it does almost as well on birds that it has never met, and those are the
+                ones that matter.
+            - text: A cook makes a good soup from vegetables that are new to the kitchen
+              say: No recipe was there to follow. What the cook knows about soups in general was enough.
+            - text: After practising 3 + 4, a child works out 30 + 40 as well
+              say: That sum was never on the sheet. The child has seen what the two have in common.
+      hints:
+        - Look for something new in each case. Does it go well there?
+
+  - id: copies
+    title: Copies in the drawer
+    about: test-data
+    text: >-
+      Imagine a filter for junk mail that does just as well in its test as on the mails that it has learned from. One would
+      probably expect a lower result in the test. So people look closer, and many mails in the test set are copies of mails
+      in the training set.[@copies]
+    exercise:
+      type: number
+      ask: >-
+        Another filter is tested on 100 mails. 50 are such copies, and it knows those by heart. It gets 85 of the 100 right. What
+        percentage of the new mails does it get right?
+      answer: 70
+      unit: '%'
+      tolerance: 0.5
+      given: {all: 100, copies: 50, right: 85}
+      check: (right - copies)/(all - copies)
+      right: >-
+        50 of the 85 right answers came from the copies. That leaves 35 of 50 new mails. Only new examples make a fair test, so
+        copies have to be thrown out first.[@copies]
+      wrong:
+        - answer: 85
+          say: >-
+            That is what the test says for all 100 mails. But half of them were no real questions for the filter. What is left
+            when you take the copies away?
+        - answer: 35
+          say: >-
+            You have taken the copies out of the right answers, and that is the hard part. Now, 35 out of how many new mails?
+        - answer: 50
+          say: >-
+            So many mails are copies, and so many are new. But how many of the new ones did the filter get right?
+        - above: 85
+          say: >-
+            More than in the test as a whole? The copies were the easy part, and the filter got them all right. So the rest must
+            have gone worse than the whole.
+      otherwise: >-
+        Take the 50 copies away on both sides. How many mails are left, and how many of those did the filter get right?
+      hints:
+        - The filter gets all 50 copies right. How many right answers are left for the new mails?
+        - Then compare that with the number of new mails.
+
+  - id: three-piles
+    title: A mock exam in between
+    about: test-data
+    text: >-
+      With the wobbly line, you tried several versions and kept the best. If people do that with the drawer again and again, the
+      machine may end up adapted to this one test.[@wear-out] So they keep a third pile for trying things out, the [validation
+      set](#validation-set).[@validation]
+    exercise:
+      type: fill
+      ask: The tortoise writes the rules of its school on the wall.
+      text: >-
+        Every machine learns from its [[training set]]. Which version is the best, we find out with the [[validation set]], as
+        in a mock exam. The [[test set]] stays locked away till the very end, and we use it only [[once]].
+      extra: [often, label]
+      right: >-
+        A mock exam may be repeated. The real exam only counts because nobody has seen it before.[@once]
+      wrong:
+        - tile: test set
+          gap: training set
+          say: >-
+            Then the machine would know all the questions before the exam. Which pile may it look at as long as it likes?
+        - tile: validation set
+          gap: training set
+          say: >-
+            That pile is needed for comparing several versions. Before you can compare them, they must have learned from
+            something. From what?
+        - gap: training set
+          say: This is the pile with the examples that a machine may look at again and again.
+        - tile: test set
+          gap: validation set
+          say: >-
+            You could compare them with it. But each look into that drawer spoils it a little, and here you look many times.
+            Which pile is made for that?
+        - tile: training set
+          gap: validation set
+          say: >-
+            The machines know those examples already. The one that learns best by heart would win. Which pile is new to them, and
+            still not the final exam?
+        - gap: validation set
+          say: You need a pile for comparing versions. It has to be new to the machines, but it isn't the final exam yet.
+        - tile: validation set
+          gap: test set
+          say: >-
+            That is the pile for the mock exam, and it has been used many times by then. Which one hasn't been touched yet?
+        - tile: training set
+          gap: test set
+          say: Locked away, nobody could learn anything from it. Which pile has to stay secret until the end?
+        - gap: test set
+          say: This pile is for the real exam. Nobody touches it before all the decisions are made.
+        - tile: often
+          gap: once
+          say: >-
+            More tests, more certainty? That sounds sensible. But if you change the machine after each look, it adapts to
+            these very questions.
+        - gap: once
+          say: Each time the questions of an exam are used, they become a little less secret. What does that mean for the real exam?
+      hints:
+        - There are three piles here. One is for learning, one for trying out, and one for the end.
+
+  - id: summer-days
+    title: The kiosk on the beach
+    about: generalisation
+    text: >-
+      Even an honest test tells you only about cases like those in the drawer. So the examples must be similar to what the
+      machine will meet later in the real world.[@real-world] A kiosk on a beach has a machine that guesses how many guests
+      will come.
+    exercise:
+      type: spot
+      ask: The owner explains the test. Which line claims too much?
+      lines:
+        - text: We counted our guests on 90 summer days, and shuffled the days.
+          say: Counting and shuffling are a good start. Nothing is claimed here yet.
+        - text: We locked 30 of these days away before the machine learned anything.
+          say: That is how it should be done. The machine can't have seen these days. The slip comes later.
+        - text: On those 30 days, its guesses were nearly right.
+          say: This is just the result of an honest test. What does the owner make of it?
+        - text: So it will also guess well how many come in winter.
+          correct: true
+          say: >-
+            Yes. Every day in the drawer was a summer day. How many people come to a beach in winter, this machine has never
+            learned, and nobody has tested it.
+      hints:
+        - Ask of each line whether the 30 days in the drawer can show it.
+
+  - id: the-lucky-one
+    title: The lucky one
+    challenge: true
+    about: test-data
+    text: >-
+      Somebody has built 1,024 machines, and they all know nothing. For each question they toss a coin. The test has ten
+      questions, to be answered with yes or no. The builder wants to sell whichever machine gets all ten right.
+    uncited: Worked out from tossing coins
+    exercise:
+      type: number
+      ask: How many of the machines get all ten right, on average?
+      answer: 1
+      tolerance: 0.01
+      given: {machines: 1024, questions: 10}
+      check: machines/2^questions
+      right: >-
+        On average, one of them gets full marks, and it still knows nothing. If you try enough versions on the same test, one of them will
+        look good by luck.
+      wrong:
+        - answer: 0
+          say: >-
+            For a single machine, ten right answers in a row would be a miracle. But there are more than a thousand of them.
+            How many are left after the first question?
+        - answer: 512
+          say: So many get the first question right. Nine more are still to come. What happens to the 512 at the second one?
+        - answer: 102.4
+          say: >-
+            You divided by ten, for ten questions. But each question halves the number of machines that have made no mistake so
+            far. How many are left after two?
+        - answer: 2
+          say: So close. That is how many are left after nine questions. There is one more.
+        - above: 100
+          say: Each question halves the group that has everything right so far. Do that ten times.
+      otherwise: >-
+        After the first question, about half of the machines have it right. After the second, half of those. Go on like this.
+      hints:
+        - How many are still without a mistake after one question, and after two?
+        - 1,024, then 512, then 256, and so on.
+
+recap:
+  - A machine is tested on examples that it hasn't learned from. Otherwise the result looks better than it is.[@iron-rule]
+  - A good test set looks like the real world, and has no copies of training examples in it.[@good-test-set]
+  - Good results on old examples and poor ones on new examples are called overfitting.[@overfitting]
+  - The validation set is for trying out, and the test set for one single test at the end.[@once]
+
+cards:
+  - id: why-keep-back
+    concept: test-data
+    ask: Why shouldn't you test a machine on the examples that it has learned from?
+    answer: It may just remember the answers. So the result looks better than the machine is.[@iron-rule]
+  - id: why-shuffle
+    concept: test-data
+    ask: Why are examples shuffled before some are kept back for the test?
+    answer: So that both parts are more likely to look alike, and the test set doesn't hold only one kind.[@shuffle]
+  - id: what-validation
+    concept: test-data
+    ask: What is the validation set for?
+    answer: For comparing several versions of a machine, so that the test set stays unused until the end.[@once]
+  - id: what-overfitting
+    concept: generalisation
+    ask: What is overfitting?
+    answer: The machine matches its training examples so closely that it makes poor guesses about new ones.[@overfitting]
+  - id: limits-of-a-test
+    concept: generalisation
+    ask: A machine passes an honest test. When can it still fail in real life?
+    answer: When what it meets there is different from the examples in the test.[@real-world]
+
+adapted_from:
+  - source: davies-crystal-ball-data-science
+    parts: The comparison with an exam whose questions are known beforehand
+    changes: Retold with two pupils and a practice sheet.
+  - source: google-machine-learning-crash-course
+    parts: The mail filter with copies in its test set, and the list of what makes a good test set
+    changes: Retold in simpler words, with a sum of our own.
+
+evidence:
+  - id: same-exam
+    source: davies-crystal-ball-data-science
+    where: Section 26.2.1, "Thou shalt not reuse", pages 233 and 234, the comparison with a sample exam
+    link: https://stephendavies.org/crystal1.pdf
+    says: >-
+      If the sample exam and the final exam are exactly the same, students can simply memorise the answers and all get top marks,
+      without having learned the material. On a new exam, somebody who has only memorised would probably do badly.
+  - id: iron-rule
+    source: davies-crystal-ball-data-science
+    where: Section 26.2.1, "Thou shalt not reuse", pages 233 and 234, the sentence in bold, the comparison with a sample exam, and the last paragraph
+    link: https://stephendavies.org/crystal1.pdf
+    says: >-
+      A classifier must not be tested on data that it was given to train on, because the estimate of how good it is would be too
+      optimistic. In the same way, students who get the same questions twice could simply memorise the answers. The test data
+      must be different examples.
+  - id: test-count
+    source: davies-crystal-ball-data-science
+    where: Section 26.2, "Three kinds of examples", page 233, second paragraph
+    link: https://stephendavies.org/crystal1.pdf
+    says: >-
+      The true answer is known for each example of the test set, so the prediction of the classifier can be compared with it, and
+      the percentage of right answers can be counted.
+  - id: split
+    source: google-machine-learning-crash-course
+    where: Module "Datasets, generalization, and overfitting", page "Dividing the original dataset", section "Training, validation, and test sets", start
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    says: >-
+      A model should be tested on other examples than those used to train it. Traditionally, the original data set is split into
+      a training set, from which the model learns, and a test set, to evaluate the trained model.
+  - id: good-test-set
+    source: google-machine-learning-crash-course
+    where: Page "Dividing the original dataset", section "Additional problems with test sets", the list at the end
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    says: >-
+      A good test set is large enough, represents the data set as a whole and the real-world data that the model will meet, and
+      contains no example that is also in the training set.
+  - id: copies
+    source: google-machine-learning-crash-course
+    where: Page "Dividing the original dataset", section "Additional problems with test sets", first two paragraphs
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    says: >-
+      A model for spam mail reaches the same precision, 99%, on the training set and the test set. One would probably expect a
+      lower precision on the test set. A second look shows that many examples in the
+      test set are duplicates of training examples. Such duplicates should be deleted, because only new examples make a fair test.
+  - id: wear-out
+    source: google-machine-learning-crash-course
+    where: Page "Dividing the original dataset", first exercise "Check your intuition", first answer, and the text after Figure 10
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    says: >-
+      The more often the same test set is used to guide changes, the more likely it is that the model closely fits that test set. Test sets wear out
+      with repeated use.
+  - id: validation
+    source: google-machine-learning-crash-course
+    where: Page "Dividing the original dataset", section "Training, validation, and test sets", text between the first exercise and Figure 10
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    says: >-
+      A better approach is to divide the data into three parts. The third is the validation set, for the first tests while the
+      model is being trained and changed. The test set is used afterwards to check the model again.
+  - id: once
+    source: karpathy-cs231n-notes
+    where: Notes on image classification, section "Validation sets for Hyperparameter tuning"
+    link: https://cs231n.github.io/classification/
+    says: >-
+      The test set should ideally not be touched until one single time at the very end. Settings are chosen with a validation set,
+      which is split off from the training set and works as a fake test set.
+  - id: shuffle
+    source: google-machine-learning-crash-course
+    where: Module "Datasets, generalization, and overfitting", page "Overfitting", first exercise at the end, first answer
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/overfitting
+    says: >-
+      Good shuffling before the examples are divided makes it much more likely that the parts are statistically similar.
+  - id: overfitting
+    source: google-machine-learning-crash-course
+    where: Page "Overfitting", first paragraph, and section "Fitting, overfitting, and underfitting"
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/overfitting
+    says: >-
+      Overfitting means that a model matches the training set so closely that it fails to make correct predictions on new data.
+      Generalisation is the opposite. A model that generalises well makes good predictions on new data.
+  - id: real-world
+    source: google-machine-learning-crash-course
+    where: Page "Dividing the original dataset", list at the end of the section "Additional problems with test sets", and the second of the exercises after it
+    link: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+    says: >-
+      A test set should represent the real-world data that the model will meet. If a model passes its test and does poorly in the
+      real world, the data set probably differs from real-life data, which can also change over time.

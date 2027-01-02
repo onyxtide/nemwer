@@ -1,0 +1,238 @@
+# Written by `nemwer record`. Changing it by hand proves nothing: answers are marked again.
+format: review/1
+lesson: better-than-guessing
+answers:
+- seal: 4673cdc2c0d9
+  by: ai
+  'on': '2026-12-28'
+  step: the-bag
+  answer:
+    blue: 100.0
+  right: true
+- seal: 69f40ee62009
+  by: ai
+  'on': '2027-01-02'
+  note: '"Feature" and "label" are not explained in this lesson. I knew them already. "Label" is tempting, because
+    the guess does not look at the labels of the new cases either.'
+  step: the-simplest-guess
+  answer:
+  - baseline
+  - common
+  - feature
+  - beyond
+  right: true
+- seal: 28e165f905ff
+  by: ai
+  'on': '2026-12-28'
+  note: Partly a guess. Nothing above says whether the tree beats "always no" on the new students, and with only
+    8 of them it could just as well fall behind.
+  step: who-plays
+  answer:
+  - 0
+  - 1
+  - 2
+  - 3
+  right: true
+- seal: c1e021b7a56b
+  by: ai
+  'on': '2027-01-02'
+  step: sun-in-basel
+  answer:
+  - 0
+  right: true
+- seal: fa6154c98fa6
+  by: ai
+  'on': '2027-01-02'
+  step: learned-or-not
+  answer:
+  - - Half of all mails are junk. The machine judges 85 of 100 rightly
+    - Five birds sing equally often. The machine names 60 of 100 songs rightly
+    - Its guesses are off by 2 degrees, and those of "like yesterday" by 4
+  - - Of 100 apples, 95 are good. The machine judges 93 rightly
+    - Its guesses are off by 5 minutes, and those of "like yesterday" by 3
+    - It rains on 10 of 100 days. The machine is right on 90 days
+  right: true
+- seal: 1e2820329f48
+  by: ai
+  'on': '2026-12-28'
+  step: moving-house
+  answer:
+  - up
+  - down
+  - same
+  right: true
+- seal: 0a05ee7bb185
+  by: ai
+  'on': '2026-12-28'
+  step: three-pieces
+  answer:
+  - Comes for free
+  - Added by the machine
+  - Still wrong
+  right: true
+- seal: 63b090084e6e
+  by: ai
+  'on': '2026-12-28'
+  step: soup-and-houses
+  answer:
+  - 0
+  right: true
+- seal: ed2d608f8d94
+  by: ai
+  'on': '2026-12-28'
+  step: cats-and-more-cats
+  answer: 3
+  right: true
+- seal: 0537ff7e5444
+  by: ai
+  'on': '2026-12-28'
+  step: fewer-mistakes
+  answer: 60.0
+  right: true
+sources:
+- seal: b64763c37ce8
+  by: ai
+  'on': '2027-01-02'
+  note: Opened the first link (version 1.10.0), section 3.4.8 "Dummy estimators". The first paragraph has the sanity
+    check against simple rules of thumb, the list has the rule that always predicts the most frequent label in the
+    training set, and the sentence after the list says that all these strategies completely ignore the input data.
+  evidence: sanity
+  verdict: supported
+- seal: 42c7521b3730
+  by: ai
+  'on': '2027-01-02'
+  note: 'Opened the first link, Episode 3, section "Set expectations: How difficult is the defined problem?". The
+    second paragraph covers the whole summary: models are "frequently" evaluated against a baseline, which can be
+    the current standard in the field or, if there is none, an intuitive first guess or toy model. All three claims
+    follow. The source uses "baseline" both for the guess and for its result (it prints the error of the guess as
+    "Baseline"), so "the result of a guess" is fine. Always naming the most common answer is not in this section;
+    that part rests on the other source.'
+  evidence: baseline
+  verdict: supported
+- seal: a4890b811f92
+  by: ai
+  'on': '2026-12-28'
+  note: PDF, version 1.4, pages 236 and 237. The example is about fans of football teams. The source calls the prior
+    the best you can do without other information, when the data are representative.
+  evidence: prior
+  verdict: supported
+- seal: 3fcc7c4a6964
+  by: ai
+  'on': '2026-12-28'
+  note: 'PDF, version 1.4, pages 239, 240 and 256. Counted in the tables: 17 students, 10 times “No” and 7 times
+    “Yes”, and 8 other students in the test set.'
+  evidence: video
+  verdict: supported
+- seal: 450c5e68406b
+  by: ai
+  'on': '2027-01-02'
+  note: Opened the PDF (version 1.4), printed page 259 (265 of the file). The table has 16/17, 7/8 and 5/8, and
+    says that they “will nearly always be in this order”. A classifier “had better outperform” always saying no,
+    or it is “pretty useless”. The table prints 82.5% for 7/8, a slip in the book (it is 87.5%). The lesson only
+    uses the counts. The coin isn't in the book, and the lesson doesn't say that it is.
+  evidence: three-results
+  verdict: supported
+- seal: d1cff47b3959
+  by: ai
+  'on': '2027-01-02'
+  note: Opened the episode. The output is 3.877 for the baseline and 4.078 for the network, both as root mean square
+    error, so 3.9 and 4.1 hours are rounded correctly. “Judging from the numbers alone”, the network “would be performing
+    worse than the baseline”.
+  evidence: basel
+  verdict: supported
+- seal: 85a2062748c2
+  by: ai
+  'on': '2027-01-02'
+  note: 'Opened the first link, Episode 3, section "Set expectations", solution of "Exercise: Baseline". It says
+    the baseline gives a more accurate prediction than just randomly predicting a number, so the problem is not
+    impossible to solve with machine learning. The baseline there is "tomorrow we will have the same number of sunshine
+    hours as today". The claim follows if the lesson''s simple rule is this one; the sheet doesn''t spell the rule
+    out. The source states the comparison without giving a figure for random guessing.'
+  evidence: not-impossible
+  verdict: supported
+- seal: 4f432b522b65
+  by: ai
+  'on': '2027-01-02'
+  note: Opened the episode (last updated 2025-09-03). With ten image classes, “complete guesswork would be correct
+    10% of the time”, and about 30% is “perhaps” “not too bad”. The recap's “can be a fair result” is careful enough.
+    The card adds “equally common”, which the source doesn't say, but it only makes the 10% safer.
+  evidence: ten-kinds
+  verdict: supported
+- seal: e5f680d2748e
+  by: ai
+  'on': '2026-12-28'
+  note: Opened section 3.4.8 in the guide for version 1.10.0. The paragraph names the same three possible reasons,
+    and says “probably”.
+  evidence: went-wrong
+  verdict: supported
+reading:
+- seal: 4c0441930cae
+  by: ai
+  'on': '2026-12-28'
+  part: the-bag
+  verdict: ok
+- seal: 08f640d845d8
+  by: ai
+  'on': '2027-01-02'
+  note: The river is a good picture for a head start that isn't your own work.
+  part: the-simplest-guess
+  verdict: ok
+- seal: 6b337cc7a9ca
+  by: ai
+  'on': '2027-01-02'
+  note: The closing reply gives the results as counts, but not those of the coin. "On average, a coin would get
+    4 of 8" would complete the row.
+  part: who-plays
+  verdict: ok
+- seal: f9f2b3dc367f
+  by: ai
+  'on': '2027-01-02'
+  note: 'One good answer, and the two numbers are enough to find it. Each reply meets its own mistake. Two ideas
+    for better words: the question at the end of the reply to "Nobody can guess" is vague, because the rule beating
+    a random number says nothing about the network by itself. "How does the network do next to this rule?" would
+    lead on more clearly. And the argument there holds when the random number is picked from the usual hours of
+    sunshine, such as those of any other day. "No better than the hours of a day picked at random" would be safer.'
+  part: sun-in-basel
+  verdict: ok
+- seal: fb72b27d4736
+  by: ai
+  'on': '2027-01-02'
+  note: All six comparisons are right. The reply about the apples says "misses". That word comes from the lesson
+    on two kinds of mistake, which isn't named among the lessons before this one. "Count how many bad apples it
+    overlooks" would do without it.
+  part: learned-or-not
+  verdict: ok
+- seal: d4f6c32bcd65
+  by: ai
+  'on': '2026-12-28'
+  part: moving-house
+  verdict: ok
+- seal: fd95fc1d49aa
+  by: ai
+  'on': '2026-12-28'
+  note: The drawing works without its colours.
+  part: three-pieces
+  verdict: ok
+- seal: 51cc33fc1aca
+  by: ai
+  'on': '2026-12-28'
+  part: soup-and-houses
+  verdict: ok
+- seal: b64a7cf2811e
+  by: ai
+  'on': '2027-01-02'
+  part: cats-and-more-cats
+  verdict: ok
+- seal: a76b1da05b80
+  by: ai
+  'on': '2026-12-28'
+  part: fewer-mistakes
+  verdict: ok
+- seal: 1c1061174ab4
+  by: ai
+  'on': '2027-01-02'
+  note: 'Outcomes, recap and cards fit the steps, and "baselines" fits every card. Small ideas: the answer of what-baseline
+    names "the current standard method", which no step mentions and the word list only leaves room for with "Here".
+    A few words there would prepare it. In sun-rule, "3.9" could have its "hours", too.'
+  part: lesson
+  verdict: ok
