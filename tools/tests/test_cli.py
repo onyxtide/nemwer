@@ -481,3 +481,14 @@ def test_a_commit_that_does_not_exist(run, small, registry, commit):
     commit()
     code, said = run("online", "--since", "nowhere")
     assert code == 2 and "nowhere" in said
+
+
+def test_a_change_to_the_tools_of_other_scientists_is_looked_up(run, small, registry, commit):
+    small.save()
+    commit()
+    view = {"title": "Stones", "link": "https://example.org/gone", "try": "Let go.", "shows": ["physics/free-fall"]}
+    tool = {"id": "lab", "title": "Lab", "made_by": "A. Maker", "link": "https://example.org/gone", "code": "https://example.org/gone"}
+    write_yaml(small.root / "curriculum" / "tools.yaml", {"format": "tools/1", "tools": [{**tool, "licence": "MIT", "checked_on": "2027-01-02", "views": [view]}]})
+    registry["now"] = (404, None)
+    code, said = run("online", "--since", "HEAD")
+    assert code == 1 and "source/dead-link" in said and "curriculum/tools.yaml" in said

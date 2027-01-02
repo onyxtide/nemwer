@@ -4,7 +4,7 @@ import { Missing, type Get } from '../app/data';
 import { open, place, shelf, step } from '../app/router';
 import { clock, ready, state } from '../app/store';
 import { animalWords, buttonWords, stateWords } from '../lib/chapter';
-import type { ChapterMap, MapLesson, Neighbour, Subject, Unit } from '../lib/content';
+import type { ChapterMap, MapLesson, Neighbour, Subject, ToolView, Unit } from '../lib/content';
 import { isReady, LEVEL_NAMES, LEVELS, subjectOf, sunsOf } from '../lib/content';
 import { chapter as numbersOf, lessonState, nextLesson } from '../lib/learn';
 import { to } from '../lib/routes';
@@ -121,6 +121,35 @@ function About({ lesson, chapter, next }: { lesson: MapLesson; chapter: ChapterM
   );
 }
 
+/** Tools of other scientists that show an idea of this chapter, each on its own site. */
+function Tools({ all }: { all: ToolView[] }) {
+  return (
+    <section class="wrap section map-tools">
+      <h2 class="title">Try it yourself</h2>
+      <p class="soft">Free tools by other scientists. Each opens on its own site.</p>
+      <ul class="grid">
+        {all.map(({ tool, ...view }) => (
+          <li class="line">
+            <h3>
+              <a href={view.link} target="_blank" rel="noopener">
+                {view.title} <Icon name="open-outside" size={20} />
+              </a>
+            </h3>
+            <p>{view.try}</p>
+            <p class="small soft">
+              {tool.title} by {tool.made_by},{' '}
+              <a href={tool.code} target="_blank" rel="noopener">
+                {tool.licence}
+              </a>
+              {view.large_screen && '. Best on a large screen.'}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Nothing({ subject }: { subject: Subject }) {
   const start = shelf.value?.start;
   return (
@@ -225,6 +254,8 @@ export default function MapPage({ data: { subject, chapter }, params }: { data: 
           <ChapterPicture chapter={chapter} chosen={chosen.id} wide={wide} onChoose={(lesson) => step(slug(lesson.id), { replace: true })} />
         </div>
       </div>
+
+      {chapter.tools && <Tools all={chapter.tools} />}
 
       {here.length > 1 && (
         <section class="wrap section">

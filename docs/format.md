@@ -12,6 +12,7 @@ You don't have to learn this by heart. `uv run nemwer check` names the line, say
 | `curriculum/<subject>/map.yaml` | [the units of a subject](#the-map), in order | the thread of that subject |
 | `curriculum/<subject>/<unit>.yaml` | [one unit](#a-unit): its animal, its concepts and its lessons | the thread of that subject |
 | `curriculum/<subject>/review.yaml` | what the readers of the map found | `nemwer record`, never by hand |
+| `curriculum/tools.yaml` | [tools of other scientists](#tools-of-other-scientists) that a chapter leads to | anybody adds |
 | `lessons/<subject>/<lesson>/lesson.yaml` | [one lesson](#a-lesson) | the thread of that subject |
 | `lessons/<subject>/<lesson>/figures/` | [its drawings](#drawings) | the thread of that subject |
 | `lessons/<subject>/<lesson>/review.yaml` | what the reviewers found | `nemwer record`, never by hand |
@@ -140,6 +141,45 @@ Every unit has an animal. It stands on the page of the unit as raw stone, each c
 | `teaches` | one to three concepts of this unit. Each concept is taught by exactly one lesson |
 
 The level of a lesson is that of its hardest concept. The checks follow `needs` through all subjects. They refuse circles, a concept that needs something harder than itself, and a lesson that comes before what it needs. A concept that another map doesn't have yet is only a warning until that map is complete.
+
+### Tools of other scientists
+
+Some scientists have made free tools that show an idea better than a picture could. `curriculum/tools.yaml` lists them, and the page of each chapter shows those that fit its ideas under “Try it yourself”. We link to a tool and credit it. Its code and pictures stay where they are, unless its licence and its author allow more.
+
+```yaml
+format: tools/1
+tools:
+  - id: topological-space
+    title: Topological Space
+    made_by: Sam Whittington
+    link: https://samwhittington.github.io/topological-space/
+    code: https://github.com/samwhittington/topological-space
+    licence: AGPL-3.0
+    checked_on: "2027-01-02"
+    views:
+      - title: Minimal surfaces
+        link: https://samwhittington.github.io/topological-space/#/minimal
+        try: Bend one soap-film shape into another, and watch what stays the same.
+        shows: [mathematics/minimal-surfaces]
+```
+
+| Field of a tool | What it means |
+| --- | --- |
+| `tools` | the list, one entry for each tool or family of tools |
+| `id`, `title`, `made_by` | a name for the list, and the names that the learner sees |
+| `link`, `code` | its start page, and where its code is |
+| `licence` | the licence of its code, as its author states it |
+| `checked_on` | the day when somebody last opened every view and read the licence |
+| `views` | the places in the tool that we lead to |
+
+| Field of a view | What it means |
+| --- | --- |
+| `title`, `link` | what it is called with us, and the address that opens it |
+| `try` | what to do there and what to look for, in at most 25 words |
+| `shows` | one to three concepts, each written as `subject/concept`. The view appears in the chapters of these concepts |
+| `large_screen` | `true` when it is hard to use on a phone. The learner is told |
+
+A view shows settled knowledge, like a lesson. Leave out a page that rests on a preprint. `nemwer online` finds links that no longer work.
 
 ## A lesson
 

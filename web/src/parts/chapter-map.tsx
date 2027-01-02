@@ -105,7 +105,12 @@ export function ChapterPicture({ chapter, chosen, wide, onChoose }: Props) {
           >
             {checkpoint ? <Horns /> : now === 'ready' ? <span class="map-ring" /> : <Sun state={now} size={52} />}
             <span class="map-label">{checkpoint ? lesson.title : node.title}</span>
-            {checkpoint && <span class="small soft">Checkpoint, completes {chapter.animal.called}</span>}
+            {checkpoint && (
+              <>
+                {' '}
+                <span class="small soft">Checkpoint, completes {chapter.animal.called}</span>
+              </>
+            )}
           </button>
         );
       })}

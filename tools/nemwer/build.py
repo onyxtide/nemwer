@@ -301,6 +301,24 @@ def _view(file: Path) -> dict | None:
         return None
 
 
+def _tools(repo: Repo) -> dict[tuple[str, str], list[dict]]:
+    """What other scientists have made for the ideas of each unit, by subject and unit."""
+    file = repo.tools_file
+    if not file or not file.model:
+        return {}
+    places = concepts(repo)
+    names = aliases(places)
+    found: dict[tuple[str, str], list[dict]] = {}
+    for tool in file.model.tools:
+        credit = {name: getattr(tool, name) for name in ("title", "made_by", "code", "licence")}
+        for view in tool.views:
+            shows = [ref for ref in (names.get(ref, ref) for ref in view.shows) if ref in places]
+            made = {"title": view.title, "link": view.link, "try": view.try_, "shows": shows, "large_screen": view.large_screen, "tool": credit}
+            for home in dict.fromkeys((ref.split("/")[0], places[ref].unit.id) for ref in shows):
+                found.setdefault(home, []).append(made)
+    return found
+
+
 def _models(repo: Repo) -> dict[str, dict]:
     """The 3D library, by id."""
     found = {}
@@ -337,6 +355,7 @@ def index_json(repo: Repo, states: dict[str, str]) -> dict:
         found = (full(other, ref.split("/")[0]) for other in others)
         return [names.get(other, other) for other in found]
 
+    tools = _tools(repo)
     subjects = []
     for subject in repo.subjects.values():
         units = []
@@ -346,6 +365,8 @@ def index_json(repo: Repo, states: dict[str, str]) -> dict:
             made.update(animal=_animal(repo, unit.animal), lessons=lessons)
             if unit.checkpoint:
                 made["checkpoint"] = _card(repo, subject.id, unit, unit.checkpoint, states)
+            if (subject.id, unit.id) in tools:
+                made["tools"] = tools[subject.id, unit.id]
             units.append(made)
         subjects.append(
             {"id": subject.id, "title": subject.title, "area": subject.area, "line": subject.line, "units": units}

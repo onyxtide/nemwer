@@ -552,6 +552,39 @@ class Unit(Part):
     TEXTS = {"title": LABEL, "question": LINE, "summary": ABOUT}
 
 
+# --- tools of other scientists --------------------------------------------------------------------
+
+SafeLink = Annotated[str, StringConstraints(pattern=r"^https://[\w-]+(\.[\w-]+)+(:\d+)?([/?#]\S*)?$")]
+
+
+class ToolView(Part):
+    """One place in a tool, and what a learner can do there."""
+
+    title: Title
+    link: SafeLink
+    try_: Words = Field(alias="try")
+    shows: list[ConceptRef] = Field(min_length=1, max_length=3)
+    large_screen: bool = False
+    TEXTS = {"title": LABEL, "try_": LINE}
+
+
+class Tool(Part):
+    id: Id
+    title: Title
+    made_by: Words
+    link: SafeLink
+    code: SafeLink
+    licence: Words
+    checked_on: Day
+    views: list[ToolView] = Field(min_length=1)
+    TEXTS = {"title": LABEL}
+
+
+class Tools(Part):
+    format: Literal["tools/1"]
+    tools: list[Tool] = Field(min_length=1)
+
+
 # --- the 3D library -------------------------------------------------------------------------------
 
 

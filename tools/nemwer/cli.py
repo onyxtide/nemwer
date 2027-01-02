@@ -17,7 +17,7 @@ import yaml
 
 from . import map_reviews, online, reviews
 from .build import BuildError, build
-from .checks import check_lesson, check_maps, check_models, check_records, state
+from .checks import check_lesson, check_maps, check_models, check_records, check_tools, state
 from .checks.maps import concepts
 from .checks.style import level_of
 from .formulas import ToolMissing
@@ -155,7 +155,7 @@ def _check(repo: Repo, args: argparse.Namespace) -> int:
 
 def _check_shared(repo: Repo) -> list[Problem]:
     """What isn't a lesson: the maps, the 3D models and the records of sources."""
-    return [*check_maps(repo), *map_reviews.check_map_reviews(repo), *check_models(repo), *check_records(repo)]
+    return [*check_maps(repo), *map_reviews.check_map_reviews(repo), *check_models(repo), *check_records(repo), *check_tools(repo)]
 
 
 def _nothing_yet(repo: Repo, subject: str) -> bool:
@@ -339,14 +339,16 @@ def _record(repo: Repo, args: argparse.Namespace) -> int:
 def _online(repo: Repo, args: argparse.Namespace) -> int:
     refs = [_lesson(repo, name) for name in args.lessons] or None
     records: list[str] = []
+    tools = False
     if args.since:
         parts = [Path(name).parts for name in _changed(repo, args.since)]
         refs = [ref for ref in repo.lesson_refs if ("lessons", *ref.split("/"), "lesson.yaml") in parts]
         records = [name for name in repo.source_files if ("sources", "records", f"{name}.yaml") in parts]
-        if not refs and not records:
+        tools = ("curriculum", "tools.yaml") in parts
+        if not refs and not records and not tools:
             print("No lesson or source has changed.")
             return 0
-    found = online.check_sources(repo, refs, everything=args.all, records=records)
+    found = online.check_sources(repo, refs, everything=args.all, records=records, tools=tools)
     _show(found)
     if found.dois_total > 0 and found.dois_checked == 0:
         raise Stop(

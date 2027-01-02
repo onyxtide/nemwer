@@ -48,6 +48,7 @@ A free, game-like learning platform for everyone. It should feel as playful as b
 | 26 Dec | The 11 ecology chapters of biology move to ecology, and its 8 chapters on microbes and immunity to microbiology and immunology. |
 | 29 Dec | Code switches from Apache 2.0 to the [MIT + No Capture License (MITNC-1.1)](../LICENSE) (source-available, copyright Mario Kade). Lessons, curriculum maps and written content stay CC BY-SA 4.0 / CC BY-NC-SA 4.0. |
 | 29 Dec | Steer away from Claude: repository agent rules live in [AGENTS.md](../AGENTS.md) (`CLAUDE.md` removed), Claude-specific skill names removed from docs, and Claude removed from git contributors. |
+| 2 Jan | Tools of other open-source scientists join the courses, with their permission: [Topological Space](https://samwhittington.github.io/topological-space/) by Sam Whittington and [Open Science Infra](https://openscienceinfra.com/) by James Lee. |
 
 ## How Mario likes to work
 

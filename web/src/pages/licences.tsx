@@ -87,6 +87,21 @@ export default function LicencesPage() {
         </section>
 
         <section class="line info-section">
+          <h2 class="title">Tools by other scientists</h2>
+          <p>
+            Some chapters link to free tools that other scientists have made, with their permission. The tools stay on their own sites and keep their own licences:{' '}
+            <a href="https://samwhittington.github.io/topological-space/" target="_blank" rel="noopener">
+              Topological Space
+            </a>{' '}
+            by Sam Whittington (AGPL-3.0) and{' '}
+            <a href="https://openscienceinfra.com/" target="_blank" rel="noopener">
+              Open Science Infra
+            </a>{' '}
+            by James Lee (MIT).
+          </p>
+        </section>
+
+        <section class="line info-section">
           <h2 class="title">Name, logo and brand figure</h2>
           <p>
             The Nemwer name, the Nemwer logo, and the Nemwer stone bull figure are not covered by the Creative Commons or MITNC-1.1 licences above.
