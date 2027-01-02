@@ -554,7 +554,7 @@ class Unit(Part):
 
 # --- tools of other scientists --------------------------------------------------------------------
 
-SafeLink = Annotated[str, StringConstraints(pattern=r"^https://\S+$")]
+SafeLink = Annotated[str, StringConstraints(pattern=r"^https://[\w-]+(\.[\w-]+)+(:\d+)?([/?#]\S*)?$")]
 
 
 class ToolView(Part):

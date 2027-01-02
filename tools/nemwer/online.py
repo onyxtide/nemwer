@@ -126,7 +126,8 @@ def check_sources(
                     found += _check_link(file, ("evidence", n, "link"), item.link, ask)
     if (tools or refs is None) and repo.tools_file and repo.tools_file.model:
         for n, tool in enumerate(repo.tools_file.model.tools):
-            found += _check_link(repo.tools_file, ("tools", n, "link"), tool.link, ask)
+            for name in ("link", "code"):
+                found += _check_link(repo.tools_file, ("tools", n, name), getattr(tool, name), ask)
             for m, view in enumerate(tool.views):
                 found += _check_link(repo.tools_file, ("tools", n, "views", m, "link"), view.link, ask)
     answered = not asked or any(status != 0 for status, _ in asked.values())
