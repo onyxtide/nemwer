@@ -63,7 +63,7 @@ test('the cat lesson can be played with the keyboard alone', async ({ page }) =>
   await check();
   await choose(page, page.locator('.option').filter({ hasText: 'Heads half' }).locator('input'));
   await check();
-  for (const [row, way] of [2, 1, 0].entries()) await choose(page, page.locator('.row').nth(row).locator('.arrow input').nth(way));
+  for (const [row, way] of [2, 1, 2].entries()) await choose(page, page.locator('.row').nth(row).locator('.arrow input').nth(way));
   await check();
   for (let n = 0; n < 9; n++) {
     const groups = page.locator('.groups .button');

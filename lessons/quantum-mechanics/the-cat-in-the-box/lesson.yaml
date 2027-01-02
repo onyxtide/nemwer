@@ -43,10 +43,10 @@ steps:
   - id: meet-the-cat
     title: Meet the cat
     text: >-
-      In 1935 the physicist Erwin Schrödinger imagined a cat shut in a steel box, with a machine that
-      held a deadly poison. It was a [thought experiment](#thought-experiment), made up to test an idea.[@cat-story]
+      In 1935 the physicist Erwin Schrödinger imagined a cat sealed in a box, with a machine that could
+      kill it.[@cat-year][@cat-story] It was a [thought experiment](#thought-experiment), made up to test an idea.
 
-      Our one change: a potion that only makes the cat nap. After an hour you find it awake or asleep.
+      Our machine is kinder: it only makes the cat nap. After an hour you find it awake or asleep.
       What is it like before you look?
     visual:
       type: model
@@ -57,9 +57,9 @@ steps:
     title: It starts with one atom
     about: superposition
     text: >-
-      The machine holds a speck of radioactive material. The speck is so small that in one hour perhaps
-      one atom [decays](#decay), and just as likely none does.[@cat-story] If one does, the machine
-      starts to move.
+      The speck in the machine stands for a single radioactive atom, drawn far too large. Within one hour the atom may [decay](#decay), and just
+      as likely it does not.[@cat-story] If it does, the machine starts to move. Ours has a detector, a hammer and
+      a flask with a sleeping potion.
     visual:
       type: image
       file: figures/machine.svg
@@ -70,7 +70,7 @@ steps:
       caption: The machine in the box.
     exercise:
       type: order
-      ask: One atom decays. Put the rest of the story in order.
+      ask: The atom decays. Put the rest of the story in order.
       items:
         - text: The detector clicks
         - text: The hammer falls
@@ -120,18 +120,18 @@ steps:
     about: superposition
     text: >-
       Quantum theory combines an unchecked atom's states, "decayed" and "not decayed", each with a number.
-      This is a [superposition](#superposition).[@superposition][@blurred-atom]
+      This is a [superposition](#superposition).[@superposition][@cat-story]
 
-      Doesn't the detector settle it? Not in the theory. It's made of atoms too, so it joins the
-      superposition. So does the cat: awake and asleep at once.[@one-result][@cat-story] Schrödinger called
-      this ridiculous, and warned against taking a blurred picture for reality.[@cat-story]
+      Doesn't the detector settle it? Not in the theory. It's made of atoms, and joins the
+      superposition. So does the cat: awake and asleep at once.[@joins-in][@cat-story] For a whole cat,
+      Schrödinger found that absurd. This is why he told the story.[@cat-story]
     visual:
       type: table
       columns: [The atom, The detector, The cat]
       rows:
         - [decayed, clicked, asleep]
         - [not decayed, silent, awake]
-      caption: The superposition holds both lines, each with its number.[@one-result][@cat-story]
+      caption: The superposition holds both lines, each with its number.[@joins-in][@cat-story]
     exercise:
       type: fill
       ask: Complete the sentences.
@@ -160,7 +160,7 @@ steps:
             Each state comes with something of its own that says how much it counts. In the next step, you turn it into
             a chance.
         - gap: one
-          say: Here somebody checks. The theory keeps every possibility, but a check gives a single result.
+          say: The theory keeps every possibility, but here somebody checks. How many results can you see at one time?
       hints:
         - The unchecked atom has two of them, one for "decayed" and one for "not decayed". That fills the second gap.
         - When your hand comes down on the spinning coin, how many sides do you see?
@@ -343,7 +343,7 @@ steps:
           say: >-
             Yes, H turns either side into a 50-50 coin. But you really find heads every time. So H did not
             just pick a side. It combined both into a new state.[@h-twice] Quantum theory says the same of
-            our atom.[@superposition][@blurred-atom]
+            our atom.[@superposition][@cat-story]
         - text: Heads every time
           say: >-
             That is what you really find, as the table says. But the question is about a coin with a secret side. Such a
@@ -363,9 +363,9 @@ steps:
       So H doesn't just pick a side.[@h-twice] But look in between, and the second H makes the coin 50-50
       again: the first superposition no longer shows.[@after-a-look][@h-twice]
 
-      Air and light keep looking at the cat. They bounce off differently when it sleeps, and the traces
-      they carry away hide its superposition. This is called [decoherence](#decoherence).[@decoherence] It
-      is fastest for large things.[@dust-grain]
+      Air and light keep looking at the cat. They bounce off differently when it sleeps, and these traces
+      hide its superposition. This is [decoherence](#decoherence). Dust and light do it even to a
+      moon.[@surroundings]
     visual:
       type: image
       file: figures/dust.svg
@@ -374,8 +374,7 @@ steps:
     exercise:
       type: predict
       ask: >-
-        Imagine a grain of dust in a superposition of two places, as far apart as the grain is wide. What is
-        different in the second try?
+        Imagine a grain of dust in a superposition of two places. What is different in the second try?
       change: >-
         The first try is in ordinary air, the second in the best vacuum of a laboratory. The room is just as
         warm and bright both times.
@@ -388,28 +387,28 @@ steps:
           say: >-
             Light needs no air, so it crosses a vacuum too. The warm walls still send infrared light to the
             grain.[@heat-light]
-        - text: How long it takes until the superposition is hidden
-          goes: up
-          check: {before: 10^(-31), after: 10^(-18)}
+        - text: How many traces of the grain get carried away each second
+          goes: down
+          check: {before: 1000 + 1, after: 0.001 + 1}
           say: >-
-            It takes longer, because hardly any air hits the grain now. But the light that a warm room sends
-            out still hides the superposition in far less than a billionth of a second.[@dust-grain]
+            Hardly any air hits the grain now, so air carries away fewer traces. But light still brings some out.
+            So a vacuum alone doesn't keep the superposition safe.[@surroundings]
       hints:
         - What is missing in a vacuum, and what can still get through?
-        - Every hit carries away a trace. Fewer hits need more time to hide the superposition.
+        - Every hit carries away a trace. Count the hits from air and from light together.
 
   - id: still-open
     title: What is still open
     about: decoherence
     unsettled: true
     text: >-
-      Decoherence hides the superposition, but the theory still holds both results, each with its chance.
+      Decoherence hides the superposition, but the theory keeps both results, each with its chance.
       Why you find only one is the [measurement problem](#measurement-problem). Physicists still argue
-      about it.[@open-problem][@one-result]
+      about it.[@open-problem]
 
-      Experiments show molecules in superpositions. Gas around them makes this harder to detect.[@gas-test]
-      Clumps of thousands of sodium atoms can be in superpositions too. No size limit has shown up
-      yet.[@tests]
+      Experiments show molecules in superpositions. Clumps of thousands of sodium atoms can be
+      in them too. No size limit has shown up yet.[@tests] But gas around them can make the
+      signs fade.[@gas-test]
     visual:
       type: model
       model: schrodinger-cat
@@ -423,10 +422,10 @@ steps:
           items:
             - text: Can a molecule be in a superposition?
               say: Yes. Many experiments have shown it, even with molecules found in living things.[@tests]
-            - text: Can a gas hide a superposition?
+            - text: Can gas make the signs of a superposition fade?
               say: >-
-                Yes. The more gas there is around the molecules, the harder their superposition is to
-                detect, just as the theory predicts.[@gas-test]
+                Yes. Gas particles that hit the clumps can weaken the pattern that shows the superposition. The
+                experiment ran with nearly all the gas pumped out.[@gas-test]
         - name: Still open
           items:
             - text: Why do you find only one result?
@@ -474,20 +473,20 @@ steps:
         - What is 1/4 squared?
 
 recap:
-  - One atom decides the fate of Schrödinger's cat. The story warns us not to take the picture of a blurred cat literally.[@cat-story]
+  - One atom decides the fate of Schrödinger's cat. He found a superposition of a whole cat absurd, and told the story to show it.[@cat-story]
   - >-
     A superposition combines possible states into a new one.[@superposition] It is not one of them in
     secret.[@h-twice] A check finds one of them.[@born-rule]
   - Square the size of an amplitude, and you have a chance.[@born-rule]
   - In the story, the chance of "awake" halves every hour, because atoms do not grow old.[@cat-story][@no-ageing]
-  - Air and light hide the superpositions of everyday things.[@decoherence]
-  - Why a check ends with one single result is still an open question.[@open-problem][@one-result]
+  - Air and light hide the superpositions of large things.[@surroundings]
+  - Why a check ends with one single result is still an open question.[@open-problem]
 
 cards:
   - id: why-the-cat
     concept: superposition
     ask: Why did Schrödinger tell the story of a cat that could be both dead and alive?
-    answer: As a warning. He found that ridiculous, and asked us not to take a blurred picture for the real thing.[@cat-story]
+    answer: He found it absurd that the rules for atoms should hold for something as large as a cat, and wanted to show it.[@cat-story]
   - id: what-is-a-superposition
     concept: superposition
     ask: What is a superposition?
@@ -511,11 +510,11 @@ cards:
   - id: no-blurred-cats
     concept: decoherence
     ask: What hides the superposition of a large thing such as a cat?
-    answer: Air and light. They keep hitting it and carry away traces of its state. This is decoherence.[@decoherence]
+    answer: Air and light. They keep hitting it and carry away traces of its state. This is decoherence.[@surroundings]
   - id: the-open-question
     concept: decoherence
     ask: Which question about the cat does decoherence leave open?
-    answer: Why you find only one result when you open the box. That is the measurement problem.[@open-problem][@one-result]
+    answer: Why you find only one result when you open the box. That is the measurement problem.[@open-problem]
 
 adapted_from:
   - source: watrous-understanding-quantum-information-computation
@@ -524,25 +523,23 @@ adapted_from:
 
 evidence:
   - id: cat-story
-    source: schrodinger-present-situation
-    where: Page 328 in the English translation by J. D. Trimmer (1980). Section 5, page 812 in the German original.
-    link: https://www.jstor.org/stable/986572
+    source: rioux-quantum-tutorials
+    where: Section 1.24, Getting Accustomed to the Superposition Principle, the part on the "cat paradox" near the end
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/01%3A_Quantum_Fundamentals/1.24%3A_Getting_Accustomed_to_the_Superposition_Principle
     says: >-
-      A cat is shut in a steel chamber with a tiny bit of radioactive substance. Within an hour perhaps
-      one atom decays, or with equal probability none does. A decay makes a counter tube release a
-      hammer, which breaks a flask of poison. The state of the whole system would then hold the living
-      and the dead cat in equal parts. Schrödinger calls such cases ridiculous, and uses them to warn
-      against naively taking a blurred model for a picture of reality.
-  - id: blurred-atom
-    source: schrodinger-present-situation
-    where: >-
-      Pages 327 and 328 in the English translation by J. D. Trimmer (1980). Section 5, end of page 811 and
-      page 812 in the German original.
-    link: https://www.jstor.org/stable/986572
+      Schrödinger imagined that a cat and a radioactive atom with a half-life of one hour are sealed in a box, with a
+      device that kills the cat if the atom decays. After one hour the cat would be in an even superposition of alive and
+      dead, tied to the atom that has not decayed or has. Schrödinger told this to show how absurd it is to think that the
+      superposition principle applies to large things.
+    quote: a cat and a radioactive atom with a half-life of one hour were sealed in a box
+  - id: cat-year
+    source: frauchiger-quantum-theory-use-of-itself
+    where: Introduction, second paragraph
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6143649/
     says: >-
-      In quantum theory the state of a radioactive nucleus is presumably blurred, so that neither the
-      moment of its decay nor the direction of its radiation is settled. After an hour, the wave function
-      of the whole box holds the living and the dead cat, so no decay and a decay, in equal parts.
+      Schrödinger noted in 1935 what follows if quantum theory also holds for large things. The famous example is a cat in a
+      superposition of two states, one in which it is dead and one in which it is alive.
+    quote: as noted already in 1935 by Schrödinger
   - id: superposition
     source: watrous-understanding-quantum-information-computation
     where: Lesson 1, Single systems, section 1.2 on quantum state vectors
@@ -621,25 +618,15 @@ evidence:
       A standard basis measurement changes the qubit into its post-measurement state: its state has then
       changed into 0 or 1, depending on the outcome.
     quote: its state having changed into ∣0⟩ or ∣1⟩ depending upon the measurement outcome
-  - id: decoherence
-    source: schlosshauer-quantum-decoherence
-    where: The start of section 2 with figure 1, section 2.1, and section 4.1 with figure 4
-    link: https://arxiv.org/abs/1911.06282
+  - id: surroundings
+    source: hance-solve-measurement-problem
+    where: Section 3.2 on the classical limit, and section 5.4 on decoherence
+    link: https://arxiv.org/abs/2206.10445
     says: >-
-      Photons and gas molecules that scatter off an object carry away information about where it is, so
-      its surroundings keep measuring it. This makes interference between the different positions
-      unobservable, and is called collisional decoherence. It is extremely effective for everyday objects.
-  - id: dust-grain
-    source: schlosshauer-quantum-decoherence
-    where: Section 1 on the efficiency of decoherence, and table 1 with its caption in section 4.1.2
-    link: https://arxiv.org/abs/1911.06282
-    says: >-
-      Decoherence is extremely efficient, above all for large systems. The table gives rough estimates of
-      how fast collisions hide a superposition of a dust grain of 0.001 cm in two places that are as far
-      apart as the grain is wide. Air at normal pressure takes $10^{-31}$ seconds, the air left in the
-      best laboratory vacuum $10^{-14}$ seconds, and the photons in a room at normal temperature
-      $10^{-18}$ seconds. For a large molecule, a thousand times smaller, each of these takes at least a
-      trillion times longer.
+      Dust and photons around Hyperion, a moon of Saturn, get entangled with it, so their states then depend on its state. This is
+      decoherence. Because of the surroundings, superpositions of the pointer of a detector rapidly decohere. The Schrödinger equation describes this
+      completely. Decoherence explains why we do not measure cats in a superposition of dead and alive.
+    quote: If one includes the interaction of Hyperion with dust and photons in its environment
   - id: heat-light
     source: crowell-light-matter
     where: Section 12.4, under Radiation, and figure h, page 324
@@ -649,16 +636,15 @@ evidence:
       object near room temperature glows in infrared light that our eyes can't see. Warm skin sends out
       quite a bit of it.
     quote: it glows in the invisible infrared part of the spectrum
-  - id: one-result
-    source: schlosshauer-quantum-decoherence
-    where: Section 7.1 on the measurement problem
-    link: https://arxiv.org/abs/1911.06282
+  - id: joins-in
+    source: chong-quantum-mechanics-iii
+    where: Section 3.8, The Many Worlds Interpretation
+    link: https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Quantum_Mechanics_III_(Chong)/03%3A_Quantum_Entanglement/3.08%3A_The_Many_Worlds_Interpretation
     says: >-
-      When the Schrödinger equation describes the measuring device as well, object and device end up in a
-      joint state. It still holds every part of the superposition, each tied to a different state of the
-      device. The measurement problem asks how this linear, deterministic evolution fits with the single,
-      random results that we observe. Decoherence can't solve this problem. Whether one counts this as a
-      real difficulty depends strongly on how one interprets quantum states.
+      The Schrödinger equation can be applied to the measured thing and the measuring apparatus together. In the worked
+      example, both end up in one joint state. It still holds both parts of the superposition, each tied to a different
+      state of the apparatus. Measuring devices are large things of very many atoms.
+    quote: applying the Schrödinger equation to a quantum system containing both the thing being measured
   - id: open-problem
     source: hance-solve-measurement-problem
     where: Abstract, section 1, the end of section 3.1 on the Heisenberg cut, and section 5.4 on decoherence
@@ -669,14 +655,12 @@ evidence:
       but not why we do not measure cats in a 50-50 classical mixture of the two.
     quote: We argue that it is a real problem which requires a solution
   - id: gas-test
-    source: schlosshauer-quantum-decoherence
-    where: Section 6.2 with figure 17a, and the last paragraph of section 6.6
-    link: https://arxiv.org/abs/1911.06282
+    source: pedalino-nanoparticle-interferometry
+    where: Section "Interference scans", on what can reduce the predicted contrast, and figure 1c for the vacuum
     says: >-
-      Large molecules called fullerenes make an interference pattern in an interferometer, which shows
-      that each one is in a superposition of places. Section 6.6 calls these spatial superpositions. The
-      pattern gets weaker as the pressure of the gas around them rises. This agrees very well with the
-      theory of decoherence.
+      The experiment sends sodium particles of thousands of atoms through an interferometer and sees a pattern of
+      stripes. Hits by gas particles and heat radiation can make this pattern weaker. Figure 1c shows the setup at an ultrahigh vacuum.
+    quote: the scattering of gas particles and thermal radiation can reduce the predicted contrast
   - id: tests
     source: pedalino-nanoparticle-interferometry
     where: Abstract, first paragraph of the main text, and Discussion

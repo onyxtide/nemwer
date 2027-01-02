@@ -207,11 +207,3 @@ Chosen by title, journal and number of citations. Nobody has read them in full y
 [`papers/bioinformatics.csv`](../papers/bioinformatics.csv) lists 251 papers, all with a confirmed open licence. 8 of them are short explainers written for young readers (`kind` starts with "explainer"), which are good for analogies and first lessons. [How the lists were made](../papers/README.md).
 
 Largest branches: Molecular Biology (186), Artificial Intelligence (9), Health Informatics (8), Genetics (6), Information Systems (6), Information Systems and Management (6), Drug Discovery (5), Cancer Research (3), Cognitive Neuroscience (2), Microbiology (medical) (2), Software (1), Applied Mathematics (1).
-
-## Not for anything new
-
-These papers aren't in the paper lists, and papers come only from those. A map or a lesson still names each of them, so its record stays until something else has taken its place. [More about them](../papers/README.md#papers-outside-the-lists).
-
-| Source | Licence | Notes |
-| --- | --- | --- |
-| [A molecular cell atlas of mouse lemur, an emerging model primate](https://doi.org/10.1038/s41586-025-09113-9)<br>The Tabula Microcebus Consortium and others, 2025, *Nature*<br>[`tabula-microcebus-atlas`](../records/tabula-microcebus-atlas.yaml) | [CC BY 4.0](https://api.crossref.org/works/10.1038/s41586-025-09113-9) | An atlas of the cells of the mouse lemur, read one by one. |

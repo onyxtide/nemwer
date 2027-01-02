@@ -7,21 +7,22 @@ summary: >-
   when DNA is damaged.
 
 animal:
-  model: sea-urchin
-  name: Sea urchin
+  model: mother-mouse
+  name: Mother mouse
   story: >-
-    In dividing sea urchin eggs, Tim Hunt and his colleagues found a protein that is destroyed every
-    time the cells divide. They named such proteins cyclins.
-  source: evans-cyclin
-  where: Abstract
-  link: https://pubmed.ncbi.nlm.nih.gov/6134587/
+    A mouse that is still nursing can already carry her next litter. The new embryos pause as
+    tiny balls of cells, and go on once times are better. What tells a cell to wait, and what
+    lets it go on?
+  source: easwaran-diapause-reversible-arrest
+  where: Introduction, “Diapause across the animal kingdom” and “Transition to diapause via neuro-endocrine signaling”
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC10657177/
 
 concepts:
   - id: cell-cycle-checkpoint
     title: Checkpoints of the cell cycle
     summary: >-
-      At certain points a cell waits until it is large enough, its DNA is copied and whole, and
-      every chromosome is attached.
+      At certain points most cells wait until they are large enough, their DNA is copied and whole,
+      and every chromosome is attached.
     level: core
     needs: [cell-cycle, mitosis]
     sources: [bergtrom-cell-molecular-biology, kimball-biology]
@@ -55,11 +56,10 @@ concepts:
   - id: replication-licensing
     title: Copy once, and only once
     summary: >-
-      Each starting point for copying DNA is loaded once, before copying begins. It can't be loaded
-      again until the cell divides.
+      Before DNA is copied, proteins are loaded at each starting point. Normally, they can't be
+      loaded there again until the cell divides.
     level: advanced
-    needs: [cyclin-dependent-kinase]
-    related: [genetics/dna-replication]
+    needs: [cyclin-dependent-kinase, genetics/dna-replication]
     aliases: [origin-licensing]
     sources: [bergtrom-cell-molecular-biology]
   - id: anaphase-promoting-complex
@@ -77,7 +77,7 @@ concepts:
       A chromosome that isn't attached to the spindle yet sends out a stop signal, which keeps all
       the copies together.
     level: advanced
-    needs: [anaphase-promoting-complex]
+    needs: [cell-cycle-checkpoint, anaphase-promoting-complex]
     aliases: [spindle-assembly-checkpoint]
     sources: [bergtrom-cell-molecular-biology]
   - id: dna-damage-response

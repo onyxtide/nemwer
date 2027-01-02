@@ -123,12 +123,27 @@ Evidence that I read for these lessons:
 
 Page numbers of Hughes and Watrous are the printed ones. The others are pages of the PDF.
 
+## The animals' stories
+
+Since 27 December 2026 every story rests on a listed paper or an open textbook. 14 units have a new animal, each read by an independent reader: `gates-and-interference` fish of the deep reef, `entangled-qubits` elkhorn coral, `entanglement-at-work` moray eel, `quantum-keys` damselfish, `quantum-networks` Swainson's hawk, `quantum-information` grayish baywing, `first-algorithms` rougheye rockfish, `quantum-search` clownfish, `algorithm-toolbox` cuttlefish, `simulating-nature` viceroy, `variational-algorithms` rainbowfish, `error-correction` pilot whale, `better-protected-qubits` box turtle and `what-quantum-computers-are-for` tree finch.
+
+### What the last readers left for the lessons
+
+These are remarks of the readers, not errors in the map. Open the source before a lesson says any of it.
+
+- **Needs that could be added:** `quantum-circuit` for `entangling-qubits`, `phase` for `phase-kickback`, `one-answer-per-run` for `deutsch-jozsa-algorithm`.
+- **Quantum keys:** the partners name their bases only after measuring.
+- **Error correction:** a code of distance 4 corrects no more errors than one of distance 3.
+- **Search:** it needs to know how many answers are marked, and its first round helps only when fewer than half are. One item in a million takes 785 rounds. The list means candidates that a circuit can check (Zalka, quant-ph/9901068). `amplitude-amplification` is hard to read and leaves out the minus sign. The clownfish follows a trail, which an unordered search doesn't have.
+- **Cat states:** say "noticed or made rare" (arXiv 2010.08699).
+- **Learning by trying:** a preprint (arXiv 2604.07639) claims an advantage in memory for machine learning.
+
 ## Agreements with other subjects
 
 - **Quantum mechanics** teaches superposition, the Born rule, interference, entanglement, decoherence, density matrices, spin and Bell's theorem. This subject teaches qubits, gates, circuits, phase in circuits, the Bloch sphere, Bell states, no-cloning, teleportation, channels, fidelity, quantum entropy, algorithms, error correction and hardware. Both maps are in `main`, so the ids of our concepts are final.
 - **Mathematics** called its ids final. This map needs 22 of them. `linear-systems`, `continued-fractions` and `algorithms` are on its list too.
 - **Physics** gave planned ids. This map needs only `josephson-effect` and links to eight more.
-- **Animals:** no two units of any subject share one. All 25 of ours are entered in the shared list. Sea otter, star-nosed mole, bumblebee, chimpanzee, archerfish, cheetah, great bowerbird and hagfish were given back.
+- **Animals:** no two units of any subject share one. All 25 of ours are entered in [the shared list](animals.md).
 - Ids of concepts, lessons and steps never change once they are merged.
 
 ## Next steps, in order

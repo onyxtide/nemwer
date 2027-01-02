@@ -26,8 +26,8 @@ steps:
       How do you find something in the dark, without any light touching it?
 
       Perhaps a cat is asleep in a dark box. A single photon would wake it. You want to know whether it is there, and let it
-      sleep. Two physicists, Elitzur and Vaidman, first told such a story. Theirs held
-      something far more dangerous.[@first-story]
+      sleep. In 1996 three physicists, Kwiat, Weinfurter and Zeilinger, wrote about such a
+      trick: "quantum seeing in the dark".[@in-the-dark]
     visual:
       type: model
       model: schrodinger-cat
@@ -39,7 +39,7 @@ steps:
       options:
         - text: Photons have hit it, so it is awake now
           correct: true
-          say: Yes. You see a thing in torchlight because light bounces off it.[@ordinary-seeing] So ordinary seeing always wakes this cat.
+          say: Yes. You see a thing in torchlight because light bounces off it. So ordinary seeing always wakes this cat.
         - text: Nothing, because light is far too weak to disturb anything
           say: >-
             For most things that is true, and nobody tiptoes past a chair with a torch. This cat, however, wakes from a
@@ -93,8 +93,8 @@ steps:
       With the cat in the box, each photon has three possible fates. The table shows them next to those for an empty
       box.[@empty-box][@cat-in-the-box]
 
-      Exit B clicks only when the cat is there. And the photon that clicks can't have hit it, because a hit swallows the
-      photon or throws it off its path. This is called an
+      Exit B clicks only when the cat is there. And the photon that clicks can't have hit it, because a photon that
+      hits the cat never gets to an exit. This is called an
       [interaction-free measurement](#interaction-free-measurement).[@click-means-there]
     visual:
       type: table
@@ -119,7 +119,7 @@ steps:
         - name: You can't be sure
           items:
             - text: Exit A clicks
-              say: This happens with an empty box, and also in 25% of the cases with a cat.[@a-says-little]
+              say: This happens with an empty box, and also in 25% of the cases with a cat.[@empty-box][@cat-in-the-box]
             - text: Exit A clicks five times in a row
               say: >-
                 Now a cat is very unlikely, because each click had only a 25% chance with it. But it is still
@@ -180,9 +180,9 @@ steps:
   - id: a-ghost-in-the-box
     title: Is it really without touching?
     text: >-
-      The photon that clicked never hit the cat. In that sense nothing touched it. But the trick needs a cat that could
-      have stopped the photon. Physicists who built such a setup stress this: the chance of a hit has to
-      exist.[@must-be-possible]
+      The photon that clicked never hit the cat.[@click-means-there] In that sense nothing touched it. But the trick needs
+      a cat that could have stopped the photon. Exit B only clicks because the cat blocks a way, and a thing that blocks
+      a way can also be hit.[@cat-in-the-box]
     exercise:
       type: choice
       ask: >-
@@ -208,7 +208,7 @@ steps:
     text: >-
       Each photon finds the sleeping cat in 25% of the cases and wakes it in 50%. In the other 25% Exit A clicks, and
       the cat sleeps on.[@cat-in-the-box] Then you can send another photon, and another, until Exit B clicks or the cat
-      wakes.[@one-in-three]
+      wakes.
     exercise:
       type: number
       ask: You go on like this with a cat in the box. How likely are you to find it without waking it? A whole number is enough.
@@ -218,7 +218,7 @@ steps:
       check: sum(0.25*0.25^(n - 1), n, 1, 60)
       right: >-
         One in three. Each photon is twice as likely to wake the cat as to find it asleep. So of three cats, two wake
-        up.[@one-in-three]
+        up.
       wrong:
         - answer: 25
           say: >-
@@ -370,13 +370,12 @@ steps:
         - Where does the curve cross the height of 90%?
 
   - id: done-for-real
-    title: Done for real
+    title: Which trick is best?
     text: >-
-      This is more than a story. It has been done with photons, neutrons and single atoms.[@done-with]
+      On paper, more rounds are always better. In a laboratory, each extra round makes the experiment harder to
+      do.[@hard-to-do] So how much does it bring?
 
-      Real setups lose some light. Of the photons that weren't lost in an experiment from 1999, about two of three found the
-      object without a hit.[@two-of-three] A year earlier, some of the same physicists scanned a human hair, with less light swallowed
-      than usual.[@hair]
+      You have now met five ways to look for a sleeping cat. Time to compare them.
     exercise:
       type: order
       ask: How likely is each of these to find a sleeping cat without waking it, if no light gets lost? Put them in order.
@@ -404,7 +403,7 @@ steps:
           say: >-
             Thirty risks sound worse than six. But each turn is only a fifth as big, and a fifth of the turn has about a
             twenty-fifth of the risk.
-      right: From never[@ordinary-seeing] to 25%, 33%, 66% and 92%.[@cat-in-the-box][@one-in-three][@rounds]
+      right: From never to 25%, 33%, 66% and 92%.[@cat-in-the-box][@rounds]
       hints:
         - Which of them wakes the cat every time?
         - Your slider in the last step also shows six rounds and thirty rounds.
@@ -457,7 +456,7 @@ recap:
   - The photon that clicks at the dark exit never hit the thing that it reveals.[@click-means-there]
   - One photon finds the cat asleep in 25% of the cases and wakes it in 50%.[@cat-in-the-box]
   - Many small turns make a hit unlikely. In a perfect setup, thirty rounds find 92% of the sleeping cats.[@rounds]
-  - Physicists who built such a setup stress that a hit has to be possible, even if it gets very unlikely.[@must-be-possible]
+  - The trick only finds things that can stop a photon. A hit has to be possible, even if it gets very unlikely.[@cat-in-the-box][@rounds]
 
 cards:
   - id: why-the-dark-exit-clicks
@@ -470,7 +469,7 @@ cards:
     ask: >-
       A single photon clicks at an exit that is dark unless something blocks one of the ways. How do you know that it
       didn't hit the thing in the way?
-    answer: A photon that hits it is swallowed or thrown off its path. Either way it reaches no exit.[@click-means-there]
+    answer: A photon that hits the thing in the way never gets to an exit. So a photon that clicks at one has missed it.[@click-means-there]
   - id: chances-with-one-photon
     concept: interaction-free-measurement
     ask: >-
@@ -484,7 +483,7 @@ cards:
   - id: could-have-stopped-it
     concept: interaction-free-measurement
     ask: Which things can't be found by an interaction-free measurement?
-    answer: Things that light passes through unchanged. A hit has to be possible, even if it is very unlikely.[@must-be-possible]
+    answer: Things that light passes through unchanged. They block neither way, so the dark exit stays dark.[@empty-box]
 
 adapted_from:
   - source: rioux-quantum-tutorials
@@ -492,21 +491,14 @@ adapted_from:
     changes: Told with a sleeping cat instead of a pebble, without matrices, with new drawings and exercises.
 
 evidence:
-  - id: first-story
-    source: robens-atomic-bomb-testing
-    where: Section I, page 1, last paragraph, and section II, second paragraph, page 2
-    link: https://arxiv.org/abs/1609.06218
+  - id: in-the-dark
+    source: rioux-quantum-tutorials
+    where: Section 7.19, Interaction Free Measurement - Seeing in the Dark, the reference to the article, and the opening of section 7.20
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.19%3A_Interaction_Free_Measurement_-_Seeing_in_the_Dark
     says: >-
-      Elitzur and Vaidman proposed a device that can pick out live "bombs" from a collection that also holds duds,
-      without triggering them. Such a "live bomb" is triggered by a single photon.
-    quote: a “live bomb” triggered by a single photon
-  - id: ordinary-seeing
-    source: robens-atomic-bomb-testing
-    where: Section I, first paragraph, page 1
-    link: https://arxiv.org/abs/1609.06218
-    says: >-
-      Scattering photons off an object lets one detect that it is there. This also disturbs it a little.
-    quote: scattering photons off an object allows one to detect its presence in a given region of space
+      The tutorial points to the article "Quantum Seeing in the Dark" by Kwiat, Weinfurter and Zeilinger in the
+      November 1996 issue of Scientific American. It is about finding an obstruction without interacting with it.
+    quote: Quantum Seeing in the Dark
   - id: empty-box
     source: rioux-quantum-tutorials
     where: Section 7.19, Interaction Free Measurement - Seeing in the Dark, the first part, up to the probability at D1
@@ -525,38 +517,14 @@ evidence:
       lesson the lower one, which gives the same chances.
     quote: the mere presence of the obstruction causes the probability of detection at D2 to go from zero to 25%
   - id: click-means-there
-    source: robens-atomic-bomb-testing
-    where: Section II, second and third paragraphs, page 2, with figure 1
-    link: https://arxiv.org/abs/1609.06218
+    source: rioux-quantum-tutorials
+    where: Section 7.19, Interaction Free Measurement - Seeing in the Dark, from the first figure to the words "proof of principle", and section 7.20 for the pebble
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.19%3A_Interaction_Free_Measurement_-_Seeing_in_the_Dark
     says: >-
-      A photon that hits the object is blocked and never reaches the detectors. A click at the detector that is
-      otherwise dark shows with certainty that the object is there. The photon could not have reached it if it had
-      touched the object, so the object is found without being touched. The scheme is called interaction-free.
-    quote: Since the photon could not reach the detector if it had touched the object
-  - id: a-says-little
-    source: robens-atomic-bomb-testing
-    where: Section II, third paragraph, page 2, and figure 1(b) for the 25%
-    link: https://arxiv.org/abs/1609.06218
-    says: >-
-      A click at the other detector is not enough to conclude whether the object is there, because it also happens
-      without an object.
-    quote: insufficient knowledge is gained to conclude on whether the object is present
-  - id: must-be-possible
-    source: kwiat-quantum-interrogation
-    where: Page 1, first column, the sentences on the term "interaction-free"
-    link: https://arxiv.org/abs/quant-ph/9909083
-    says: >-
-      The authors stress that the term "interaction-free" only makes sense for objects that block the beam completely. In any
-      case light and object are coupled. In their own setup with many rounds it is even crucial that an interaction is possible,
-      so that it becomes unlikely to happen.
-  - id: one-in-three
-    source: robens-atomic-bomb-testing
-    where: Section II, the paragraph that starts in the second column of page 2 and ends on page 3
-    link: https://arxiv.org/abs/1609.06218
-    says: >-
-      The measurement can be repeated as long as the bomb has not exploded. With 50:50 beam splitters this raises the
-      share of bombs that are found intact from 25% to 1/3.
-    quote: can be straightforwardly increased to 1/3 for 50:50 beam splitters
+      The obstruction absorbs half of the photons, and those reach no detector. A photon at the detector that is otherwise
+      dark signals that the obstruction is there. This is the signature of an interaction-free measurement. Section 7.20
+      says of a similar setup that the photon shows the pebble without an interaction with it.
+    quote: This later result is the signature of interaction-free measurement.
   - id: one-turn
     source: rioux-quantum-tutorials
     where: Section 7.20, Quantum Seeing in the Dark - A Matrix-Tensor Analysis, from "First consider the case" to the state after one cycle, and the matrix PBS' for the pebble
@@ -575,26 +543,10 @@ evidence:
       together. With nothing in the way, six cycles turn the photon by 90°. A pebble in one path absorbs that part each
       time. The photon then comes out as it started in 66% of the cases, and in 34% it is absorbed. Thirty cycles of 3°
       give 92%. The tutorial starts with a flat photon. The lesson swaps flat and upright.
-  - id: done-with
-    source: robens-atomic-bomb-testing
-    where: Abstract, and the end of section I, pages 1 and 2
-    link: https://arxiv.org/abs/1609.06218
+  - id: hard-to-do
+    source: rioux-quantum-tutorials
+    where: Section 7.20, Quantum Seeing in the Dark - A Matrix-Tensor Analysis, the last paragraph
+    link: https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Quantum_Tutorials_(Rioux)/07%3A_Quantum_Optics/7.20%3A_Quantum_Seeing_in_the_Dark_-_A_Matrix-Tensor_Analysis
     says: >-
-      The first experiments of this kind used photons and neutrons. This one used single atoms, held in a lattice of
-      light.
-  - id: two-of-three
-    source: kwiat-quantum-interrogation
-    where: Page 3, right column, the sentences on the raw efficiency of 62.9%, and left column with figure 3 for the losses. Page 1, second column, for what efficiency means
-    link: https://arxiv.org/abs/quant-ph/9909083
-    says: >-
-      The efficiency is the share of photons that reveal the object, out of those that either reveal it or are absorbed or
-      scattered by it. With the object in place, about two thirds of the photons made an interaction-free measurement, and about
-      one third did not. Photons that got lost in the setup are left out of this count. The setup lost some in each round.
-  - id: hair
-    source: white-interaction-free-imaging
-    where: Abstract, page 1, figure 4d for the hair, and page 2 for the steady beam (cw regime)
-    link: https://arxiv.org/abs/quant-ph/9803060
-    says: >-
-      Scans across a human hair, wires and cloth fibres gave their one-dimensional profiles, with less light absorbed or
-      scattered by the object than expected for ordinary imaging. The light was a steady beam, so part of it did hit the
-      objects. All four authors also wrote the paper of 1999.
+      More cycles make the method more reliable, but they are also very hard to do in an experiment.
+    quote: is also experimentally very challenging
