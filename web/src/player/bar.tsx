@@ -2,12 +2,16 @@
 import type { ComponentChildren } from 'preact';
 import { Icon } from '../parts/icon';
 
-export const Bookmark = ({ on, what, words = false, onClick }: { on: boolean; what: string; words?: boolean; onClick(): void }) => (
-  <button type="button" class={`bookmark ${words ? 'link' : 'round'}`} aria-pressed={on} aria-label={`Save ${what}`} title={on ? 'Saved' : 'Save'} onClick={onClick}>
-    <Icon name="save" size={words ? 24 : 26} />
-    {words && (on ? 'Saved' : 'Save')}
-  </button>
-);
+export function Bookmark({ on, what, words = false, onClick }: { on: boolean; what: string; words?: boolean; onClick(): void }) {
+  // the name says what stands on the button, so that it can also be pressed by voice
+  const say = on ? 'Saved' : 'Save';
+  return (
+    <button type="button" class={`bookmark ${words ? 'link' : 'round'}`} aria-pressed={on} aria-label={`${say} ${what}`} title={say} onClick={onClick}>
+      <Icon name="save" size={words ? 24 : 26} />
+      {words && say}
+    </button>
+  );
+}
 
 interface Props {
   title: string;

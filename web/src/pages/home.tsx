@@ -105,7 +105,7 @@ const DEPTH = [
   { name: 'Foundations', text: 'A coin that is still spinning is neither heads nor tails. An atom that nobody has checked is a bit like that.' },
   { name: 'Core', text: 'Each possible state has a number, its amplitude. Square it, and you have the chance of finding that state.' },
   { name: 'Advanced', text: 'A density matrix tells a true superposition from a state that is only unknown.' },
-  { name: 'Expert', text: 'For a grain of dust in ordinary air, a superposition is gone after about 10⁻³¹ seconds. The best vacuum stretches that to 10⁻¹⁴.' },
+  { name: 'Expert', text: 'Decoherence explains why nobody measures a cat that is dead and alive at once. It doesn’t explain why you find only one result.' },
 ];
 
 export default function Home({ data: { cat, box } }: { data: Data }) {

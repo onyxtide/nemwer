@@ -1,21 +1,24 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { alex, CAT } from './example.ts';
+import { alex, CAT, learner, saved } from './example.ts';
 import { expect, memory, onPhone, test } from './nemwer.ts';
 
 const require = createRequire(import.meta.url);
 const AXE_SOURCE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-async function checkAccessibility(page: import('@playwright/test').Page) {
+/** Goes on after a fault, so that one run names the faults of all pages. */
+async function checkAccessibility(page: import('@playwright/test').Page, path: string) {
   await page.addScriptTag({ content: AXE_SOURCE });
   const result = await page.evaluate(async () => {
     const axe = (window as unknown as { axe: { run: (opts: object) => Promise<{ violations: { id: string; impact: string; help: string; nodes: { target: string[] }[] }[] }> } }).axe;
     return axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
   });
-  expect(
+  expect.soft(
     result.violations.map((v) => `${v.id} (${v.impact}): ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+    path,
   ).toEqual([]);
+  expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} is wider than its window`).toBe(0);
 }
 
 async function assertHeroControlsUncovered(page: import('@playwright/test').Page, label: string) {
@@ -323,21 +326,21 @@ test.describe('axe-core accessibility audit', () => {
   test.use({ bypassCSP: true });
 
   for (const look of ['dark', 'light'] as const) {
-    test(`passes axe-core WCAG 2.1 AA checks on home and every app page in ${look} look`, async ({ page, open }) => {
-      test.setTimeout(60_000);
-      // Audit Home as a first-time visitor (returning learners redirect from / to /today)
-      await page.addInitScript((chosen) => {
-        localStorage.setItem('nemwer', JSON.stringify({ app: 'nemwer', version: 1, state: { settings: { name: '', goal: 3, look: chosen, size: 19, aloud: false, still: false }, lessons: {}, concepts: {}, cards: {}, hints: [], mixups: {}, kept: [], days: {} } }));
-      }, look);
+    test(`the home page passes axe-core WCAG 2.1 AA checks for somebody new in ${look} look`, async ({ page }) => {
+      const state = learner([]);
+      state.settings = { ...state.settings, look };
+      await page.addInitScript((text) => localStorage.setItem('nemwer', text), saved(state));
       await page.goto('/', { waitUntil: 'networkidle' });
-      await checkAccessibility(page);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `/ (${look}) overflow`).toBe(0);
+      await checkAccessibility(page, '/');
+    });
 
-      // Audit all learner and site pages with Alex's saved progress
+    test(`every other page passes axe-core WCAG 2.1 AA checks for Alex in ${look} look`, async ({ page, open }) => {
+      test.setTimeout(90_000); // seventeen pages with everything that Alex knows
       const state = alex();
       state.settings.look = look;
       await open('/today', state);
-      await checkAccessibility(page);
+      expect((await memory(page)).cards).toEqual(state.cards);
+      await checkAccessibility(page, '/today');
       for (const path of [...AUDIT_PATHS.slice(1), '/does-not-exist']) {
         await page.evaluate((href) => {
           const link = Object.assign(document.createElement('a'), { href });
@@ -347,8 +350,7 @@ test.describe('axe-core accessibility audit', () => {
         }, path);
         await page.waitForURL(`**${path}`);
         await page.waitForLoadState('networkidle');
-        await checkAccessibility(page);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} (${look}) overflow`).toBe(0);
+        await checkAccessibility(page, path);
       }
     });
   }
